@@ -12,7 +12,8 @@
         "specs/shared-ui-foundation.md",
         "specs/shared-ui-framework-delivery.md",
         "specs/numeric-text-field.md",
-        "specs/multiline-textarea.md"
+        "specs/multiline-textarea.md",
+        "specs/native-ui-kit.md"
       ],
       "workflows": [
         ".github/workflows/copilot_issue.yml",
