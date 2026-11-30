@@ -572,7 +572,9 @@
       "total": 192,
       "exact": 192
     },
-    "humanAndDevice": "Unperformed; no VoiceOver, real touch, Companion or actual 200% zoom claim"
+    "humanAndDevice": "Unperformed; no VoiceOver, real touch, Companion or actual 200% zoom claim",
+    "platform": "macOS ARM64; original full acceptance receipts below are separate from Linux qualification",
+    "linuxQualification": "Independent isolated Linux ARM64 installed run passed in all three engines; see linuxQualification. Remote CI on the comparison-fix commit remains pending."
   },
   "stateReceipts": [
     {
@@ -4325,5 +4327,741 @@
         "helpFollowsReservedRow": false
       }
     }
-  ]
+  ],
+  "originalRepeatability": {
+    "upstream": "Home Assistant frontend 20261028.8 / WebAwesome 3.14.0-ha.2",
+    "sourceRevision": "aacd9cd40e48bb9365c67a697f268755bed022f1",
+    "sourceManifestSha256": "64b2cba69441731f5ab1c926a0dc21b339ba370c8d4d9014b38a1249529a9e4c",
+    "originalSourceFiles": 13,
+    "platform": "Linux ARM64",
+    "chromium": "156.0.8078.4",
+    "playwrightImage": "mcr.microsoft.com/playwright@sha256:f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+    "method": "Two separate pages running only the same unmodified HA Switch renderer, shared 296px card, pinned local fonts and zero-motion capture context. Five cycles of six states in two themes; each raw frame settles through the existing three-frame capture helper. Giving both pages foreground status did not remove the variation. No SDK renderer participates.",
+    "observations": {
+      "samples": 60,
+      "differingSamples": 8,
+      "differingState": "hover-on",
+      "peakRgbChannelDelta": 1,
+      "changedPixelsLight": 61,
+      "changedPixelsDark": 37,
+      "alphaChanges": 0,
+      "earlierSeparateCampaign": {
+        "samples": 60,
+        "differingSamples": 7,
+        "sameBounds": true
+      }
+    },
+    "policy": "Only Linux Chromium hover-on whole/track regions allow the observed <=1 RGB channel and <=61 light / <=37 dark changed pixels, with exact dimensions and zero alpha drift. Labels and all other states/engines retain exact equality. No masking, resampling, blur or source-image editing. All legacy visual gates remain unchanged.",
+    "samples": [
+      {
+        "theme": "light",
+        "run": 0,
+        "state": "off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "15b14792871a86da36dfe1423f24392071f0f4e87e99a90e55e17e614313a22a",
+        "originalBSha256": "15b14792871a86da36dfe1423f24392071f0f4e87e99a90e55e17e614313a22a"
+      },
+      {
+        "theme": "light",
+        "run": 0,
+        "state": "on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "2a7285e1ece985e08c38050581a33741a70e2be8d8c00a2c695070caae490224",
+        "originalBSha256": "2a7285e1ece985e08c38050581a33741a70e2be8d8c00a2c695070caae490224"
+      },
+      {
+        "theme": "light",
+        "run": 0,
+        "state": "hover-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "6a02187083421ed84858a51f4a69885336ccb4e00fff39e717312e2c10766de2",
+        "originalBSha256": "6a02187083421ed84858a51f4a69885336ccb4e00fff39e717312e2c10766de2"
+      },
+      {
+        "theme": "light",
+        "run": 0,
+        "state": "hover-on",
+        "pngExact": false,
+        "changed": 61,
+        "peak": 1,
+        "originalASha256": "179375c9f820e786f2c6dd13c88de9d8ba0a93f5142c79515d5b4a1a77a5b946",
+        "originalBSha256": "16bd99d9ad7770189d90b3d4cab64281fad8b5166e3621793bddc460069ed18e"
+      },
+      {
+        "theme": "light",
+        "run": 0,
+        "state": "focus-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "2e1fa41f8a47c38c9586ac3102504bbcc8514bc95e489f67f4538470a67f3bf3",
+        "originalBSha256": "2e1fa41f8a47c38c9586ac3102504bbcc8514bc95e489f67f4538470a67f3bf3"
+      },
+      {
+        "theme": "light",
+        "run": 0,
+        "state": "focus-on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "3d6cbd10a564fc487e735bb67c0dcd3fb46eb03fa6126a02f1d09dc93db8d1cb",
+        "originalBSha256": "3d6cbd10a564fc487e735bb67c0dcd3fb46eb03fa6126a02f1d09dc93db8d1cb"
+      },
+      {
+        "theme": "light",
+        "run": 1,
+        "state": "off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "15b14792871a86da36dfe1423f24392071f0f4e87e99a90e55e17e614313a22a",
+        "originalBSha256": "15b14792871a86da36dfe1423f24392071f0f4e87e99a90e55e17e614313a22a"
+      },
+      {
+        "theme": "light",
+        "run": 1,
+        "state": "on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "2a7285e1ece985e08c38050581a33741a70e2be8d8c00a2c695070caae490224",
+        "originalBSha256": "2a7285e1ece985e08c38050581a33741a70e2be8d8c00a2c695070caae490224"
+      },
+      {
+        "theme": "light",
+        "run": 1,
+        "state": "hover-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "6a02187083421ed84858a51f4a69885336ccb4e00fff39e717312e2c10766de2",
+        "originalBSha256": "6a02187083421ed84858a51f4a69885336ccb4e00fff39e717312e2c10766de2"
+      },
+      {
+        "theme": "light",
+        "run": 1,
+        "state": "hover-on",
+        "pngExact": false,
+        "changed": 61,
+        "peak": 1,
+        "originalASha256": "179375c9f820e786f2c6dd13c88de9d8ba0a93f5142c79515d5b4a1a77a5b946",
+        "originalBSha256": "16bd99d9ad7770189d90b3d4cab64281fad8b5166e3621793bddc460069ed18e"
+      },
+      {
+        "theme": "light",
+        "run": 1,
+        "state": "focus-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "2e1fa41f8a47c38c9586ac3102504bbcc8514bc95e489f67f4538470a67f3bf3",
+        "originalBSha256": "2e1fa41f8a47c38c9586ac3102504bbcc8514bc95e489f67f4538470a67f3bf3"
+      },
+      {
+        "theme": "light",
+        "run": 1,
+        "state": "focus-on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "3d6cbd10a564fc487e735bb67c0dcd3fb46eb03fa6126a02f1d09dc93db8d1cb",
+        "originalBSha256": "3d6cbd10a564fc487e735bb67c0dcd3fb46eb03fa6126a02f1d09dc93db8d1cb"
+      },
+      {
+        "theme": "light",
+        "run": 2,
+        "state": "off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "15b14792871a86da36dfe1423f24392071f0f4e87e99a90e55e17e614313a22a",
+        "originalBSha256": "15b14792871a86da36dfe1423f24392071f0f4e87e99a90e55e17e614313a22a"
+      },
+      {
+        "theme": "light",
+        "run": 2,
+        "state": "on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "2a7285e1ece985e08c38050581a33741a70e2be8d8c00a2c695070caae490224",
+        "originalBSha256": "2a7285e1ece985e08c38050581a33741a70e2be8d8c00a2c695070caae490224"
+      },
+      {
+        "theme": "light",
+        "run": 2,
+        "state": "hover-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "6a02187083421ed84858a51f4a69885336ccb4e00fff39e717312e2c10766de2",
+        "originalBSha256": "6a02187083421ed84858a51f4a69885336ccb4e00fff39e717312e2c10766de2"
+      },
+      {
+        "theme": "light",
+        "run": 2,
+        "state": "hover-on",
+        "pngExact": false,
+        "changed": 61,
+        "peak": 1,
+        "originalASha256": "179375c9f820e786f2c6dd13c88de9d8ba0a93f5142c79515d5b4a1a77a5b946",
+        "originalBSha256": "16bd99d9ad7770189d90b3d4cab64281fad8b5166e3621793bddc460069ed18e"
+      },
+      {
+        "theme": "light",
+        "run": 2,
+        "state": "focus-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "2e1fa41f8a47c38c9586ac3102504bbcc8514bc95e489f67f4538470a67f3bf3",
+        "originalBSha256": "2e1fa41f8a47c38c9586ac3102504bbcc8514bc95e489f67f4538470a67f3bf3"
+      },
+      {
+        "theme": "light",
+        "run": 2,
+        "state": "focus-on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "3d6cbd10a564fc487e735bb67c0dcd3fb46eb03fa6126a02f1d09dc93db8d1cb",
+        "originalBSha256": "3d6cbd10a564fc487e735bb67c0dcd3fb46eb03fa6126a02f1d09dc93db8d1cb"
+      },
+      {
+        "theme": "light",
+        "run": 3,
+        "state": "off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "15b14792871a86da36dfe1423f24392071f0f4e87e99a90e55e17e614313a22a",
+        "originalBSha256": "15b14792871a86da36dfe1423f24392071f0f4e87e99a90e55e17e614313a22a"
+      },
+      {
+        "theme": "light",
+        "run": 3,
+        "state": "on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "2a7285e1ece985e08c38050581a33741a70e2be8d8c00a2c695070caae490224",
+        "originalBSha256": "2a7285e1ece985e08c38050581a33741a70e2be8d8c00a2c695070caae490224"
+      },
+      {
+        "theme": "light",
+        "run": 3,
+        "state": "hover-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "6a02187083421ed84858a51f4a69885336ccb4e00fff39e717312e2c10766de2",
+        "originalBSha256": "6a02187083421ed84858a51f4a69885336ccb4e00fff39e717312e2c10766de2"
+      },
+      {
+        "theme": "light",
+        "run": 3,
+        "state": "hover-on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "179375c9f820e786f2c6dd13c88de9d8ba0a93f5142c79515d5b4a1a77a5b946",
+        "originalBSha256": "179375c9f820e786f2c6dd13c88de9d8ba0a93f5142c79515d5b4a1a77a5b946"
+      },
+      {
+        "theme": "light",
+        "run": 3,
+        "state": "focus-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "2e1fa41f8a47c38c9586ac3102504bbcc8514bc95e489f67f4538470a67f3bf3",
+        "originalBSha256": "2e1fa41f8a47c38c9586ac3102504bbcc8514bc95e489f67f4538470a67f3bf3"
+      },
+      {
+        "theme": "light",
+        "run": 3,
+        "state": "focus-on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "3d6cbd10a564fc487e735bb67c0dcd3fb46eb03fa6126a02f1d09dc93db8d1cb",
+        "originalBSha256": "3d6cbd10a564fc487e735bb67c0dcd3fb46eb03fa6126a02f1d09dc93db8d1cb"
+      },
+      {
+        "theme": "light",
+        "run": 4,
+        "state": "off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "15b14792871a86da36dfe1423f24392071f0f4e87e99a90e55e17e614313a22a",
+        "originalBSha256": "15b14792871a86da36dfe1423f24392071f0f4e87e99a90e55e17e614313a22a"
+      },
+      {
+        "theme": "light",
+        "run": 4,
+        "state": "on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "2a7285e1ece985e08c38050581a33741a70e2be8d8c00a2c695070caae490224",
+        "originalBSha256": "2a7285e1ece985e08c38050581a33741a70e2be8d8c00a2c695070caae490224"
+      },
+      {
+        "theme": "light",
+        "run": 4,
+        "state": "hover-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "6a02187083421ed84858a51f4a69885336ccb4e00fff39e717312e2c10766de2",
+        "originalBSha256": "6a02187083421ed84858a51f4a69885336ccb4e00fff39e717312e2c10766de2"
+      },
+      {
+        "theme": "light",
+        "run": 4,
+        "state": "hover-on",
+        "pngExact": false,
+        "changed": 61,
+        "peak": 1,
+        "originalASha256": "179375c9f820e786f2c6dd13c88de9d8ba0a93f5142c79515d5b4a1a77a5b946",
+        "originalBSha256": "16bd99d9ad7770189d90b3d4cab64281fad8b5166e3621793bddc460069ed18e"
+      },
+      {
+        "theme": "light",
+        "run": 4,
+        "state": "focus-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "2e1fa41f8a47c38c9586ac3102504bbcc8514bc95e489f67f4538470a67f3bf3",
+        "originalBSha256": "2e1fa41f8a47c38c9586ac3102504bbcc8514bc95e489f67f4538470a67f3bf3"
+      },
+      {
+        "theme": "light",
+        "run": 4,
+        "state": "focus-on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "3d6cbd10a564fc487e735bb67c0dcd3fb46eb03fa6126a02f1d09dc93db8d1cb",
+        "originalBSha256": "3d6cbd10a564fc487e735bb67c0dcd3fb46eb03fa6126a02f1d09dc93db8d1cb"
+      },
+      {
+        "theme": "dark",
+        "run": 0,
+        "state": "off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "8059cb054cb408abba1fd10d87763ecf6a820c52b017cedbce2ef86b2e745e25",
+        "originalBSha256": "8059cb054cb408abba1fd10d87763ecf6a820c52b017cedbce2ef86b2e745e25"
+      },
+      {
+        "theme": "dark",
+        "run": 0,
+        "state": "on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "d5dd1f7307bfeaf8384d8ba7a6083fe74f11ad46fbbb7027dd8cfe4d5f98e07b",
+        "originalBSha256": "d5dd1f7307bfeaf8384d8ba7a6083fe74f11ad46fbbb7027dd8cfe4d5f98e07b"
+      },
+      {
+        "theme": "dark",
+        "run": 0,
+        "state": "hover-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "df5f1376542353d3ccb9deeb81aa651d89b2d4f7fae44e8570fa5c954abdc958",
+        "originalBSha256": "df5f1376542353d3ccb9deeb81aa651d89b2d4f7fae44e8570fa5c954abdc958"
+      },
+      {
+        "theme": "dark",
+        "run": 0,
+        "state": "hover-on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "77e7872091f66fa17fffc450b055f60fe01c925fbd4abe8478ea19aa092e1d11",
+        "originalBSha256": "77e7872091f66fa17fffc450b055f60fe01c925fbd4abe8478ea19aa092e1d11"
+      },
+      {
+        "theme": "dark",
+        "run": 0,
+        "state": "focus-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "abff5d2fdc1abbd8c7c09b8dc45d6f0d63a9303d5d3c09d3a461a3c0347a70d8",
+        "originalBSha256": "abff5d2fdc1abbd8c7c09b8dc45d6f0d63a9303d5d3c09d3a461a3c0347a70d8"
+      },
+      {
+        "theme": "dark",
+        "run": 0,
+        "state": "focus-on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "4cd659c8c766a9f9c8a560af5c8c3fed3a4218f81265be6240603fa5126d0bcc",
+        "originalBSha256": "4cd659c8c766a9f9c8a560af5c8c3fed3a4218f81265be6240603fa5126d0bcc"
+      },
+      {
+        "theme": "dark",
+        "run": 1,
+        "state": "off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "8059cb054cb408abba1fd10d87763ecf6a820c52b017cedbce2ef86b2e745e25",
+        "originalBSha256": "8059cb054cb408abba1fd10d87763ecf6a820c52b017cedbce2ef86b2e745e25"
+      },
+      {
+        "theme": "dark",
+        "run": 1,
+        "state": "on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "d5dd1f7307bfeaf8384d8ba7a6083fe74f11ad46fbbb7027dd8cfe4d5f98e07b",
+        "originalBSha256": "d5dd1f7307bfeaf8384d8ba7a6083fe74f11ad46fbbb7027dd8cfe4d5f98e07b"
+      },
+      {
+        "theme": "dark",
+        "run": 1,
+        "state": "hover-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "df5f1376542353d3ccb9deeb81aa651d89b2d4f7fae44e8570fa5c954abdc958",
+        "originalBSha256": "df5f1376542353d3ccb9deeb81aa651d89b2d4f7fae44e8570fa5c954abdc958"
+      },
+      {
+        "theme": "dark",
+        "run": 1,
+        "state": "hover-on",
+        "pngExact": false,
+        "changed": 37,
+        "peak": 1,
+        "originalASha256": "58c97e5042ec9ac7982ddae8d3f4b7055eaa3a7887a3428924b8443bf52ce1a1",
+        "originalBSha256": "77e7872091f66fa17fffc450b055f60fe01c925fbd4abe8478ea19aa092e1d11"
+      },
+      {
+        "theme": "dark",
+        "run": 1,
+        "state": "focus-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "abff5d2fdc1abbd8c7c09b8dc45d6f0d63a9303d5d3c09d3a461a3c0347a70d8",
+        "originalBSha256": "abff5d2fdc1abbd8c7c09b8dc45d6f0d63a9303d5d3c09d3a461a3c0347a70d8"
+      },
+      {
+        "theme": "dark",
+        "run": 1,
+        "state": "focus-on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "4cd659c8c766a9f9c8a560af5c8c3fed3a4218f81265be6240603fa5126d0bcc",
+        "originalBSha256": "4cd659c8c766a9f9c8a560af5c8c3fed3a4218f81265be6240603fa5126d0bcc"
+      },
+      {
+        "theme": "dark",
+        "run": 2,
+        "state": "off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "8059cb054cb408abba1fd10d87763ecf6a820c52b017cedbce2ef86b2e745e25",
+        "originalBSha256": "8059cb054cb408abba1fd10d87763ecf6a820c52b017cedbce2ef86b2e745e25"
+      },
+      {
+        "theme": "dark",
+        "run": 2,
+        "state": "on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "d5dd1f7307bfeaf8384d8ba7a6083fe74f11ad46fbbb7027dd8cfe4d5f98e07b",
+        "originalBSha256": "d5dd1f7307bfeaf8384d8ba7a6083fe74f11ad46fbbb7027dd8cfe4d5f98e07b"
+      },
+      {
+        "theme": "dark",
+        "run": 2,
+        "state": "hover-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "df5f1376542353d3ccb9deeb81aa651d89b2d4f7fae44e8570fa5c954abdc958",
+        "originalBSha256": "df5f1376542353d3ccb9deeb81aa651d89b2d4f7fae44e8570fa5c954abdc958"
+      },
+      {
+        "theme": "dark",
+        "run": 2,
+        "state": "hover-on",
+        "pngExact": false,
+        "changed": 37,
+        "peak": 1,
+        "originalASha256": "58c97e5042ec9ac7982ddae8d3f4b7055eaa3a7887a3428924b8443bf52ce1a1",
+        "originalBSha256": "77e7872091f66fa17fffc450b055f60fe01c925fbd4abe8478ea19aa092e1d11"
+      },
+      {
+        "theme": "dark",
+        "run": 2,
+        "state": "focus-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "abff5d2fdc1abbd8c7c09b8dc45d6f0d63a9303d5d3c09d3a461a3c0347a70d8",
+        "originalBSha256": "abff5d2fdc1abbd8c7c09b8dc45d6f0d63a9303d5d3c09d3a461a3c0347a70d8"
+      },
+      {
+        "theme": "dark",
+        "run": 2,
+        "state": "focus-on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "4cd659c8c766a9f9c8a560af5c8c3fed3a4218f81265be6240603fa5126d0bcc",
+        "originalBSha256": "4cd659c8c766a9f9c8a560af5c8c3fed3a4218f81265be6240603fa5126d0bcc"
+      },
+      {
+        "theme": "dark",
+        "run": 3,
+        "state": "off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "8059cb054cb408abba1fd10d87763ecf6a820c52b017cedbce2ef86b2e745e25",
+        "originalBSha256": "8059cb054cb408abba1fd10d87763ecf6a820c52b017cedbce2ef86b2e745e25"
+      },
+      {
+        "theme": "dark",
+        "run": 3,
+        "state": "on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "d5dd1f7307bfeaf8384d8ba7a6083fe74f11ad46fbbb7027dd8cfe4d5f98e07b",
+        "originalBSha256": "d5dd1f7307bfeaf8384d8ba7a6083fe74f11ad46fbbb7027dd8cfe4d5f98e07b"
+      },
+      {
+        "theme": "dark",
+        "run": 3,
+        "state": "hover-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "df5f1376542353d3ccb9deeb81aa651d89b2d4f7fae44e8570fa5c954abdc958",
+        "originalBSha256": "df5f1376542353d3ccb9deeb81aa651d89b2d4f7fae44e8570fa5c954abdc958"
+      },
+      {
+        "theme": "dark",
+        "run": 3,
+        "state": "hover-on",
+        "pngExact": false,
+        "changed": 37,
+        "peak": 1,
+        "originalASha256": "58c97e5042ec9ac7982ddae8d3f4b7055eaa3a7887a3428924b8443bf52ce1a1",
+        "originalBSha256": "77e7872091f66fa17fffc450b055f60fe01c925fbd4abe8478ea19aa092e1d11"
+      },
+      {
+        "theme": "dark",
+        "run": 3,
+        "state": "focus-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "abff5d2fdc1abbd8c7c09b8dc45d6f0d63a9303d5d3c09d3a461a3c0347a70d8",
+        "originalBSha256": "abff5d2fdc1abbd8c7c09b8dc45d6f0d63a9303d5d3c09d3a461a3c0347a70d8"
+      },
+      {
+        "theme": "dark",
+        "run": 3,
+        "state": "focus-on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "4cd659c8c766a9f9c8a560af5c8c3fed3a4218f81265be6240603fa5126d0bcc",
+        "originalBSha256": "4cd659c8c766a9f9c8a560af5c8c3fed3a4218f81265be6240603fa5126d0bcc"
+      },
+      {
+        "theme": "dark",
+        "run": 4,
+        "state": "off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "8059cb054cb408abba1fd10d87763ecf6a820c52b017cedbce2ef86b2e745e25",
+        "originalBSha256": "8059cb054cb408abba1fd10d87763ecf6a820c52b017cedbce2ef86b2e745e25"
+      },
+      {
+        "theme": "dark",
+        "run": 4,
+        "state": "on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "d5dd1f7307bfeaf8384d8ba7a6083fe74f11ad46fbbb7027dd8cfe4d5f98e07b",
+        "originalBSha256": "d5dd1f7307bfeaf8384d8ba7a6083fe74f11ad46fbbb7027dd8cfe4d5f98e07b"
+      },
+      {
+        "theme": "dark",
+        "run": 4,
+        "state": "hover-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "df5f1376542353d3ccb9deeb81aa651d89b2d4f7fae44e8570fa5c954abdc958",
+        "originalBSha256": "df5f1376542353d3ccb9deeb81aa651d89b2d4f7fae44e8570fa5c954abdc958"
+      },
+      {
+        "theme": "dark",
+        "run": 4,
+        "state": "hover-on",
+        "pngExact": false,
+        "changed": 37,
+        "peak": 1,
+        "originalASha256": "58c97e5042ec9ac7982ddae8d3f4b7055eaa3a7887a3428924b8443bf52ce1a1",
+        "originalBSha256": "77e7872091f66fa17fffc450b055f60fe01c925fbd4abe8478ea19aa092e1d11"
+      },
+      {
+        "theme": "dark",
+        "run": 4,
+        "state": "focus-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "abff5d2fdc1abbd8c7c09b8dc45d6f0d63a9303d5d3c09d3a461a3c0347a70d8",
+        "originalBSha256": "abff5d2fdc1abbd8c7c09b8dc45d6f0d63a9303d5d3c09d3a461a3c0347a70d8"
+      },
+      {
+        "theme": "dark",
+        "run": 4,
+        "state": "focus-on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "4cd659c8c766a9f9c8a560af5c8c3fed3a4218f81265be6240603fa5126d0bcc",
+        "originalBSha256": "4cd659c8c766a9f9c8a560af5c8c3fed3a4218f81265be6240603fa5126d0bcc"
+      }
+    ]
+  },
+  "linuxQualification": {
+    "source": "Isolated Linux ARM64 copy of aacd9cd plus only the reference-comparison fix; exact published package archives retained",
+    "states": 96,
+    "paintRegions": 192,
+    "exactPaintRegions": 192,
+    "exactWholeFrames": 90,
+    "documentedHintFlowDifferences": 6,
+    "engines": [
+      {
+        "engine": "chromium",
+        "version": "156.0.8078.80",
+        "behavior": {
+          "nativeSwitchRole": true,
+          "spaceAndDirectionalKeys": true,
+          "enterDoesNotSubmit": true,
+          "controlledCancellation": true,
+          "requiredValidation": true,
+          "namedForm": true,
+          "disabled": {
+            "native": true,
+            "entries": []
+          },
+          "fieldsetDisabled": true,
+          "firstLegendEnabled": true,
+          "reset": {
+            "checked": true,
+            "entries": [
+              [
+                "alerts",
+                "on"
+              ]
+            ]
+          },
+          "restored": false,
+          "autocomplete": true
+        },
+        "errors": [],
+        "external": []
+      },
+      {
+        "engine": "firefox",
+        "version": "157.0",
+        "behavior": {
+          "nativeSwitchRole": true,
+          "spaceAndDirectionalKeys": true,
+          "enterDoesNotSubmit": true,
+          "controlledCancellation": true,
+          "requiredValidation": true,
+          "namedForm": true,
+          "disabled": {
+            "native": true,
+            "entries": []
+          },
+          "fieldsetDisabled": true,
+          "firstLegendEnabled": true,
+          "reset": {
+            "checked": true,
+            "entries": [
+              [
+                "alerts",
+                "on"
+              ]
+            ]
+          },
+          "restored": false,
+          "autocomplete": true
+        },
+        "errors": [],
+        "external": []
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "behavior": {
+          "nativeSwitchRole": true,
+          "spaceAndDirectionalKeys": true,
+          "enterDoesNotSubmit": true,
+          "controlledCancellation": true,
+          "requiredValidation": true,
+          "namedForm": true,
+          "disabled": {
+            "native": true,
+            "entries": []
+          },
+          "fieldsetDisabled": true,
+          "firstLegendEnabled": true,
+          "reset": {
+            "checked": true,
+            "entries": [
+              [
+                "alerts",
+                "on"
+              ]
+            ]
+          },
+          "restored": false,
+          "autocomplete": true
+        },
+        "errors": [],
+        "external": []
+      }
+    ],
+    "bounds": "Same-original calibration bound is enforced where the pinned Linux Chromium hover-on border varies; this particular installed run matched exactly in all paint regions.",
+    "strictCheck": "passed",
+    "sourceTestFiles": 114,
+    "sourceTests": 1866,
+    "coverage": "100% global/per-file, 111 complete and 3 empty source files; independent inventory passed",
+    "productArchives": "All five package bytes unchanged from aacd9cd; no production renderer, theme or dependency changed by this correction"
+  }
 }

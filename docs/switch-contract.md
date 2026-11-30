@@ -68,12 +68,20 @@ normal flow, so consecutive controls have no overlapping targets. This differs
 from HA's compact 24px row with a 40px pseudo target; help follows the reserved
 row and therefore has additional spacing. Paint and typography are compared
 independently, and complete screenshots retain that documented layout difference.
-The 16 states in both themes and three engines produce 96 comparisons: 192
+The macOS qualification's 16 states in both themes and three engines produce 96 comparisons: 192
 unmasked paint regions match exactly, as do 90 whole frames. The six hint frames
 retain the documented row-flow difference. See the
 [reference receipts](evidence/ha-switch-reference.json) for the capture context
 and exact per-state results. These automated checks do not qualify real touch,
 VoiceOver, Companion or actual browser zoom.
+Linux Chromium also shows a small original-only raster variation: two identical
+HA renderers differ in the hovered checked border by one RGB level across at
+most 61 light / 37 dark pixels. The reference record preserves a 60-comparison
+self-check and raw image identities. Only that state, engine and painted region
+uses the measured bound; dimensions, alpha, labels and all other states remain
+exact. The comparator-only correction passes the isolated Linux strict check,
+full source/coverage run and all 96 installed comparisons. Remote CI is a
+separate receipt; the five production packages retain their exact prior bytes.
 Original `--ha-switch-*` color,
 border, geometry, marker, shadow and disabled-opacity hooks remain available.
 Only the track is dimmed to the measured HA default of 0.3 when disabled; its

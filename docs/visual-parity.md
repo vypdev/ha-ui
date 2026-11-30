@@ -473,7 +473,7 @@ contexts, and report any intentional accessibility differences. Generated images
 are test evidence. All existing fixed original archives and thresholds remain
 required.
 
-The current Switch installed gate uses this separate original runtime in
+The current macOS Switch installed qualification uses this separate original runtime in
 Chromium, Firefox and WebKit: 16 states × two themes × three engines. All 192
 unmasked track/focus, label and hint regions match exactly. Of 96 whole frames,
 90 also match exactly; six hint frames preserve the extra normal-flow space of
@@ -483,3 +483,16 @@ reported as whole-layout identity. The capture context explicitly sets the same
 public zero-motion token and card surroundings on both pages; original modules
 and screenshot pixels are unchanged. The
 [per-state receipts](evidence/ha-switch-reference.json) preserve these differences.
+
+A separate Linux ARM64 Chromium campaign compares the same original renderer
+against itself. Across 60 comparisons it reproduces eight hovered checked border
+differences: at most one RGB level in 61 light or 37 dark pixels, with unchanged
+alpha. The Switch gate bounds only this engine/state/region to that observed
+variation. Every pixel is still compared, and labels, all other states, geometry
+and computed styles remain exact. The existing original archives, selector
+quantization bounds and every established exact visual gate are unchanged.
+The reference record includes the original-only method and all raw image hashes;
+The isolated Linux run passes all 96 installed comparisons and the complete
+1,866-test source run with full per-file coverage. Remote CI remains a separate
+observed result, and all five production package archives are unchanged by this
+comparator-only correction.

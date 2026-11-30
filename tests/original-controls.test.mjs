@@ -1,3 +1,4 @@
+import {switchRasterAccepted} from './consumers/switch-visual.ts';
 import {afterEach,test,expect} from 'vitest';
 import {cp,mkdtemp,mkdir,readFile,writeFile,rm,symlink,access,readdir} from 'node:fs/promises';
 import {join,resolve,relative,dirname} from 'node:path';
@@ -63,4 +64,20 @@ test('builds and renders the real original with no SDK registration or external 
   const original=await page.locator('ha-switch').evaluate(host=>({registered:customElements.get('ha-switch')===host.constructor,sdk:customElements.get('vyp-ha-switch')!==undefined,track:host.shadowRoot.querySelector('.switch').getBoundingClientRect().toJSON(),thumb:host.shadowRoot.querySelector('.thumb').getBoundingClientRect().toJSON(),font:getComputedStyle(host).fontFamily}));
   expect(original.registered).toBe(true);expect(original.sdk).toBe(false);expect(original.track.width).toBe(48);expect(original.track.height).toBe(24);expect(original.thumb.width).toBe(18);expect(original.font).toContain('Roboto');expect(errors).toEqual([]);expect(external).toEqual([]);
  }finally{await browser.close();await new Promise((done,reject)=>server.httpServer.close(error=>error?reject(error):done()));}
+});
+
+test('limits the observed original-only border quantization to its exact platform, state, region and bound',()=>{
+ const observed={sameDimensions:true,pixels:13024,changedPixels:61,peakChannelDelta:1,meanChannelDelta:.002,changedFraction:61/13024,alphaChanges:0,exact:false,accepted:true};
+ expect(switchRasterAccepted(observed,'chromium','light','hover-on','whole','linux')).toBe(true);
+ expect(switchRasterAccepted({...observed,pixels:2160},'chromium','light','hover-on','track-and-focus','linux')).toBe(true);
+ expect(switchRasterAccepted({...observed,changedPixels:37},'chromium','dark','hover-on','whole','linux')).toBe(true);
+ expect(switchRasterAccepted({...observed,exact:true},'firefox','light','off','label','darwin')).toBe(true);
+ for(const patch of [{sameDimensions:false},{pixels:13025},{changedPixels:62},{changedPixels:0},{peakChannelDelta:2},{alphaChanges:1}])expect(switchRasterAccepted({...observed,...patch},'chromium','light','hover-on','whole','linux')).toBe(false);
+ expect(switchRasterAccepted(observed,'chromium','dark','hover-on','whole','linux')).toBe(false);
+ expect(switchRasterAccepted(observed,'chromium','unknown','hover-on','whole','linux')).toBe(false);
+ expect(switchRasterAccepted(observed,'chromium','light','off','whole','linux')).toBe(false);
+ expect(switchRasterAccepted(observed,'firefox','light','hover-on','whole','linux')).toBe(false);
+ expect(switchRasterAccepted(observed,'chromium','light','hover-on','whole','darwin')).toBe(false);
+ expect(switchRasterAccepted(observed,'chromium','light','hover-on','label','linux')).toBe(false);
+ expect(switchRasterAccepted({...observed,pixels:2161},'chromium','light','hover-on','track-and-focus','linux')).toBe(false);
 });

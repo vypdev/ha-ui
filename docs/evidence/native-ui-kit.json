@@ -18,7 +18,7 @@
       "fingerprint": "sha256:6395866e4e0b88b11d2570f54c9b322e5819050b89995db2e60f16046db8f919",
       "version": "0.1.0-next.5"
     },
-    "stateAtQualification": "Switch working tree based on 7902336713df66137a4a115b8674ebbcf56a42d6; exact locally tested package archives below. Remote qualification remains separately identified by source revision."
+    "stateAtQualification": "Product runtime and exact five archives qualified on aacd9cd; separate comparator-only correction adds no package byte changes and passes full Linux strict/source/coverage plus installed/original gates. Remote results remain separately identified."
   },
   "milestones": [
     {
@@ -86,7 +86,7 @@
       "result": "passed",
       "command": "pnpm exec vitest run --coverage --maxWorkers=2",
       "testFiles": 114,
-      "tests": 1865,
+      "tests": 1866,
       "coverage": {
         "statements": {
           "covered": 4076,
@@ -1068,7 +1068,7 @@
       ],
       "scenario": "All retained baseline/delivery/field/textarea cases and strict full global/per-file coverage and architecture/typing gates remain enabled and pass.",
       "status": "passed for current increment",
-      "evidence": "114 files/1865 tests; 100% global/per-file coverage; all retained strict, packed, SSR, engine and static original visual gates passed"
+      "evidence": "114 files/1866 tests; 100% global/per-file coverage; all retained gates passed, with a separate full Linux source/installed run of the comparator-only correction"
     },
     {
       "id": "HAUI-NativeKit-I46-C060",
@@ -3892,14 +3892,13 @@
     "staticDurationMs": 409778.995458
   },
   "remoteQualification": {
-    "sourceRevision": "7902336713df66137a4a115b8674ebbcf56a42d6",
-    "qualityResult": "passed; preceding pinned-original increment, not the current uncommitted Switch source",
-    "qualityRun": "https://github.com/vypdev/ha-ui/actions/runs/46513319792",
-    "progressAction": "passed",
-    "progressRun": "https://github.com/vypdev/ha-ui/actions/runs/46513319913",
+    "sourceRevision": "aacd9cd40e48bb9365c67a697f268755bed022f1",
+    "qualityResult": "failed in new Switch original/installed hover-on image comparison; source tests and all four compiled package bindings passed",
+    "qualityRun": "https://github.com/vypdev/ha-ui/actions/runs/46528302930",
+    "currentFix": "Isolated full Linux strict/source/coverage and installed/original validation passed. Only the comparator and its regression test change; all five exact aacd9cd production archives remain identical. Remote CI pending on the fix commit.",
     "branchSync": "passed",
     "pullRequestSync": "passed",
-    "currentSwitchIncrement": "All local gates passed; remote checks pending until pushed and observed"
+    "progressAction": "in progress until observed"
   },
   "independentOriginalControls": {
     "status": "Pinned originals and current binary Switch locally qualified",
@@ -4113,6 +4112,124 @@
       "total": 192,
       "exact": 192
     },
-    "humanAndDevice": "Unperformed; no VoiceOver, real touch, Companion or actual 200% zoom claim"
+    "humanAndDevice": "Unperformed; no VoiceOver, real touch, Companion or actual 200% zoom claim",
+    "platform": "macOS ARM64",
+    "linuxOriginalRepeatability": {
+      "reference": "ha-switch-reference.json#/originalRepeatability",
+      "samples": 60,
+      "differingSamples": 8,
+      "scope": "Same original versus itself, hover-on only; peak RGB delta1, 61 light /37 dark pixels; alpha unchanged",
+      "policy": "Only Linux Chromium hover-on whole/track regions allow the observed <=1 RGB channel and <=61 light / <=37 dark changed pixels, with exact dimensions and zero alpha drift. Labels and all other states/engines retain exact equality. No masking, resampling, blur or source-image editing. All legacy visual gates remain unchanged.",
+      "qualification": "Isolated Linux ARM64 strict check, full 1866-test/100% coverage run and all 96 installed/original comparisons passed; remote CI on the fix commit pending"
+    },
+    "linuxQualification": {
+      "source": "Isolated Linux ARM64 copy of aacd9cd plus only the reference-comparison fix; exact published package archives retained",
+      "states": 96,
+      "paintRegions": 192,
+      "exactPaintRegions": 192,
+      "exactWholeFrames": 90,
+      "documentedHintFlowDifferences": 6,
+      "engines": [
+        {
+          "engine": "chromium",
+          "version": "156.0.8078.80",
+          "behavior": {
+            "nativeSwitchRole": true,
+            "spaceAndDirectionalKeys": true,
+            "enterDoesNotSubmit": true,
+            "controlledCancellation": true,
+            "requiredValidation": true,
+            "namedForm": true,
+            "disabled": {
+              "native": true,
+              "entries": []
+            },
+            "fieldsetDisabled": true,
+            "firstLegendEnabled": true,
+            "reset": {
+              "checked": true,
+              "entries": [
+                [
+                  "alerts",
+                  "on"
+                ]
+              ]
+            },
+            "restored": false,
+            "autocomplete": true
+          },
+          "errors": [],
+          "external": []
+        },
+        {
+          "engine": "firefox",
+          "version": "157.0",
+          "behavior": {
+            "nativeSwitchRole": true,
+            "spaceAndDirectionalKeys": true,
+            "enterDoesNotSubmit": true,
+            "controlledCancellation": true,
+            "requiredValidation": true,
+            "namedForm": true,
+            "disabled": {
+              "native": true,
+              "entries": []
+            },
+            "fieldsetDisabled": true,
+            "firstLegendEnabled": true,
+            "reset": {
+              "checked": true,
+              "entries": [
+                [
+                  "alerts",
+                  "on"
+                ]
+              ]
+            },
+            "restored": false,
+            "autocomplete": true
+          },
+          "errors": [],
+          "external": []
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2",
+          "behavior": {
+            "nativeSwitchRole": true,
+            "spaceAndDirectionalKeys": true,
+            "enterDoesNotSubmit": true,
+            "controlledCancellation": true,
+            "requiredValidation": true,
+            "namedForm": true,
+            "disabled": {
+              "native": true,
+              "entries": []
+            },
+            "fieldsetDisabled": true,
+            "firstLegendEnabled": true,
+            "reset": {
+              "checked": true,
+              "entries": [
+                [
+                  "alerts",
+                  "on"
+                ]
+              ]
+            },
+            "restored": false,
+            "autocomplete": true
+          },
+          "errors": [],
+          "external": []
+        }
+      ],
+      "bounds": "Same-original calibration bound is enforced where the pinned Linux Chromium hover-on border varies; this particular installed run matched exactly in all paint regions.",
+      "strictCheck": "passed",
+      "sourceTestFiles": 114,
+      "sourceTests": 1866,
+      "coverage": "100% global/per-file, 111 complete and 3 empty source files; independent inventory passed",
+      "productArchives": "All five package bytes unchanged from aacd9cd; no production renderer, theme or dependency changed by this correction"
+    }
   }
 }
