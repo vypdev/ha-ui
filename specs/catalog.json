@@ -150,7 +150,8 @@
         "packages/core/styles/fonts.css",
         "packages/core/styles/theme.d.ts",
         "packages/core/styles/fonts.d.ts",
-        "tooling/theme-assets.mjs"
+        "tooling/theme-assets.mjs",
+        "tooling/original-controls.mjs"
       ],
       "tests": [
         "tests/contracts/core.test.ts",
@@ -383,7 +384,31 @@
         "tests/browser/button-disclosure.test.ts",
         "tests/consumers/framework-disclosure.ts",
         "tests/consumers/disclosure.ts",
-        "tests/theme-assets-generator.test.mjs"
+        "tests/theme-assets-generator.test.mjs",
+        "tests/original-controls/package.json",
+        "tests/original-controls/pnpm-workspace.yaml",
+        "tests/original-controls/pnpm-lock.yaml",
+        "tests/original-controls/.npmrc",
+        "tests/original-controls/tsconfig.json",
+        "tests/original-controls/assets.d.ts",
+        "tests/original-controls/index.html",
+        "tests/original-controls/entry.ts",
+        "tests/original-controls/fixture.css",
+        "tests/original-controls/manifest.json",
+        "tests/original-controls/upstream/common/dom/fire_event.ts",
+        "tests/original-controls/upstream/common/style/derived-css-vars.ts",
+        "tests/original-controls/upstream/components/ha-switch.ts",
+        "tests/original-controls/upstream/data/haptics.ts",
+        "tests/original-controls/upstream/resources/theme/color/color.globals.ts",
+        "tests/original-controls/upstream/resources/theme/color/core.globals.ts",
+        "tests/original-controls/upstream/resources/theme/color/semantic.globals.ts",
+        "tests/original-controls/upstream/resources/theme/color/wa.globals.ts",
+        "tests/original-controls/upstream/resources/theme/core.globals.ts",
+        "tests/original-controls/upstream/resources/theme/main.globals.ts",
+        "tests/original-controls/upstream/resources/theme/semantic.globals.ts",
+        "tests/original-controls/upstream/resources/theme/typography.globals.ts",
+        "tests/original-controls/upstream/resources/theme/wa.globals.ts",
+        "tests/original-controls.test.mjs"
       ],
       "documentation": [
         "README.md",
@@ -429,7 +454,12 @@
         "docs/native-controls.md",
         "docs/evidence/textarea-reference.json",
         "packages/core/LICENSES/Roboto-Apache-2.0.txt",
-        "packages/core/LICENSES/Noto-Sans-Arabic-OFL-1.1.txt"
+        "packages/core/LICENSES/Noto-Sans-Arabic-OFL-1.1.txt",
+        "tests/original-controls/README.md",
+        "tests/original-controls/NOTICE",
+        "tests/original-controls/LICENSES/Home-Assistant-Apache-2.0.txt",
+        "tests/original-controls/LICENSES/Noto-Sans-Arabic-OFL-1.1.txt",
+        "docs/evidence/ha-switch-reference.json"
       ],
       "readiness": {
         "status": "draft",

@@ -88,7 +88,11 @@ test('test configuration covers every package and authored tool per file without
   expect(source).toContain("completeCoverage(['packages/*/src', 'tooling', 'stories', '.storybook'], 'coverage')");
   expect(source).toContain("exclude:['stories/**/*.stories.ts']");
   const manifest = JSON.parse(readFileSync('package.json', 'utf8'));
-  expect(manifest.scripts.test).toBe('vitest run --coverage && node --test tests/coverage-evidence.test.mjs');
+  expect(manifest.scripts.test).toBe('pnpm reference:prepare && pnpm reference:check && vitest run --coverage && node --test tests/coverage-evidence.test.mjs');
+  expect(manifest.scripts['reference:prepare']).toBe('pnpm --dir tests/original-controls install --frozen-lockfile --ignore-scripts');
+  expect(manifest.scripts['reference:check']).toBe('tsc --noEmit -p tests/original-controls/tsconfig.json');
+  const original=JSON.parse(readFileSync('tests/original-controls/tsconfig.json','utf8'));
+  expect(original.compilerOptions.strict).toBe(true);expect(original.compilerOptions.skipLibCheck).toBe(false);
 });
 
 const adapterFrameworks={react:'react',vue:'vue',angular:'@angular/core',svelte:'svelte'};

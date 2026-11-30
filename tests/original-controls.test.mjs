@@ -1,0 +1,66 @@
+import {afterEach,test,expect} from 'vitest';
+import {cp,mkdtemp,mkdir,readFile,writeFile,rm,symlink,access,readdir} from 'node:fs/promises';
+import {join,resolve,relative,dirname} from 'node:path';
+import {tmpdir} from 'node:os';
+import {createHash} from 'node:crypto';
+import {preview} from 'vite';
+import {chromium} from 'playwright';
+import {verifyOriginalControls,buildOriginalControls} from '../tooling/original-controls.mjs';
+const root=process.cwd(),owned=[];
+afterEach(async()=>{for(const path of owned.splice(0))await rm(path,{recursive:true,force:true});});
+async function fixture(){
+ const target=await mkdtemp(join(tmpdir(),'ha-ui-original-control-'));owned.push(target);
+ await cp(join(root,'tests/original-controls'),join(target,'tests/original-controls'),{recursive:true,filter:path=>!path.includes('node_modules')&&!path.includes('/.vite')});
+ await symlink(join(root,'tests/original-controls/node_modules'),join(target,'tests/original-controls/node_modules'),'dir');
+ const noto='stories/assets/NotoSansArabic-Regular.ttf';await mkdir(dirname(join(target,noto)),{recursive:true});await cp(join(root,noto),join(target,noto));
+ return target;
+}
+async function changeManifest(target,update){const path=join(target,'tests/original-controls/manifest.json'),value=JSON.parse(await readFile(path,'utf8'));update(value);await writeFile(path,JSON.stringify(value));}
+test('pins the unmodified frontend, dependency lock and complete loaded-font bytes',async()=>{
+ const accepted=await verifyOriginalControls(root);expect(accepted.frontend).toBe('20261028.8');expect(accepted.sources).toHaveLength(13);
+ expect(accepted.packages).toEqual({'@home-assistant/webawesome':'3.14.0-ha.2',lit:'3.3.3','roboto-fontface':'0.10.0'});
+});
+test('rejects malformed or incomplete original manifests',async()=>{
+ const target=await fixture(),path=join(target,'tests/original-controls/manifest.json');
+ for(const raw of ['not json','null',JSON.stringify({format:99})]){await writeFile(path,raw);await expect(verifyOriginalControls(target)).rejects.toThrow('invalid_original_reference_manifest');}
+});
+test('rejects a changed compiler, original source, lock, dependency or font instead of accepting new originals',async()=>{
+ for(const kind of ['compiler','source','lock','package','font']){
+  const target=await fixture();
+  if(kind==='compiler')await changeManifest(target,x=>x.compiler.typescript='0');
+  if(kind==='source')await writeFile(join(target,'tests/original-controls/upstream/components/ha-switch.ts'),'changed source');
+  if(kind==='lock')await writeFile(join(target,'tests/original-controls/pnpm-lock.yaml'),'changed lock');
+  if(kind==='package')await changeManifest(target,x=>x.packages.lit='0');
+  if(kind==='font')await changeManifest(target,x=>x.fonts[0].sha256='0'.repeat(64));
+  await expect(verifyOriginalControls(target)).rejects.toThrow('original_reference_'+kind+'_changed');
+ }
+});
+test('rejects traversal and unrelated source roots before reading them',async()=>{
+ for(const path of ['other.ts','upstream/../private.ts','upstream//private.ts','upstream/./private.ts','upstream/\\private.ts']){
+  const target=await fixture();await changeManifest(target,x=>x.sources[0].path=path);await expect(verifyOriginalControls(target)).rejects.toThrow('invalid_original_reference_path');
+ }
+ const target=await fixture();await changeManifest(target,x=>x.fonts[0].source='other');await expect(verifyOriginalControls(target)).rejects.toThrow('invalid_original_reference_path');
+});
+test('rejects output outside build and changed originals before creating reference output',async()=>{
+ await expect(buildOriginalControls(root,'../outside')).rejects.toThrow('invalid_original_reference_output');
+ const target=await fixture();await writeFile(join(target,'tests/original-controls/upstream/components/ha-switch.ts'),'changed');
+ await expect(buildOriginalControls(target,'build/reference')).rejects.toThrow('original_reference_source_changed');await expect(access(join(target,'build'))).rejects.toThrow();
+});
+test('builds and renders the real original with no SDK registration or external requests',{timeout:30000},async()=>{
+ await mkdir(join(root,'build'),{recursive:true});const output=await mkdtemp(join(root,'build/original-controls-test-'));owned.push(output);
+ const result=await buildOriginalControls(root,relative(root,output));expect(result.frontend).toBe('20261028.8');
+ const manifest=JSON.parse(await readFile(join(output,'source-provenance.json'),'utf8'));expect(manifest.sources).toHaveLength(13);
+ const before=await readFile(join(root,'tests/original-controls/upstream/components/ha-switch.ts'));
+ expect(createHash('sha256').update(before).digest('hex')).toBe(manifest.sources.find(x=>x.path==='upstream/components/ha-switch.ts').sha256);
+ expect((await readdir(join(output,'assets'))).some(path=>path.endsWith('.woff2'))).toBe(true);
+ expect(await readFile(join(output,'NOTICE'),'utf8')).toContain('Home Assistant contributors');
+ expect((await readdir(join(output,'LICENSES'))).sort()).toEqual(['Home-Assistant-Apache-2.0.txt','Lit-BSD-3-Clause.txt','Noto-Sans-Arabic-OFL-1.1.txt','Third-party-notices.txt','WebAwesome-MIT.txt','ha-ui-MIT.txt']);
+ const server=await preview({configFile:false,base:'/',build:{outDir:output},preview:{host:'127.0.0.1',port:0},logLevel:'error'}),browser=await chromium.launch();
+ try{
+  const address=server.httpServer.address(),origin='http://127.0.0.1:'+address.port,page=await browser.newPage({viewport:{width:1280,height:900},reducedMotion:'reduce'}),errors=[],external=[];
+  page.on('pageerror',error=>errors.push(error.message));await page.route('**/*',async route=>{if(!route.request().url().startsWith(origin+'/')){external.push(route.request().url());await route.abort();}else await route.continue();});
+  await page.goto(origin);await page.waitForFunction(()=>document.body.dataset.ready==='true');
+  const original=await page.locator('ha-switch').evaluate(host=>({registered:customElements.get('ha-switch')===host.constructor,sdk:customElements.get('vyp-ha-switch')!==undefined,track:host.shadowRoot.querySelector('.switch').getBoundingClientRect().toJSON(),thumb:host.shadowRoot.querySelector('.thumb').getBoundingClientRect().toJSON(),font:getComputedStyle(host).fontFamily}));
+  expect(original.registered).toBe(true);expect(original.sdk).toBe(false);expect(original.track.width).toBe(48);expect(original.track.height).toBe(24);expect(original.thumb.width).toBe(18);expect(original.font).toContain('Roboto');expect(errors).toEqual([]);expect(external).toEqual([]);
+ }finally{await browser.close();await new Promise((done,reject)=>server.httpServer.close(error=>error?reject(error):done()));}
+});

@@ -18,7 +18,7 @@
       "fingerprint": "sha256:7dfac953fd9675966c72ba5d66e053d79ea2c9e35146feb88d93f23ac4f32388",
       "version": "0.1.0-next.5"
     },
-    "stateAtQualification": "Product runtime qualified at fd9b3b3a7125d4ac3ac6dd13562009e775e49696; subsequent 2026-11-30 installed fallback campaign changes fixtures/docs only and reproduces the same five package archives"
+    "stateAtQualification": "Product runtime qualified at fd9b3b3a7125d4ac3ac6dd13562009e775e49696; fallback and independent-original fixture increments retain the same five exact package archives; reference-only source tests add six cases."
   },
   "milestones": [
     {
@@ -83,34 +83,34 @@
     {
       "result": "passed",
       "command": "pnpm exec vitest run --coverage --maxWorkers=2",
-      "testFiles": 106,
-      "tests": 1747,
+      "testFiles": 107,
+      "tests": 1753,
       "coverage": {
         "statements": {
-          "covered": 3680,
-          "total": 3680,
+          "covered": 3728,
+          "total": 3728,
           "percent": 100
         },
         "branches": {
-          "covered": 2535,
-          "total": 2535,
+          "covered": 2580,
+          "total": 2580,
           "percent": 100
         },
         "functions": {
-          "covered": 906,
-          "total": 906,
+          "covered": 912,
+          "total": 912,
           "percent": 100
         },
         "lines": {
-          "covered": 1850,
-          "total": 1850,
+          "covered": 1882,
+          "total": 1882,
           "percent": 100
         },
         "perFile": true,
-        "fullyCoveredFiles": 103,
+        "fullyCoveredFiles": 104,
         "emptyFiles": 3
       },
-      "scope": "All retained source/story/architecture cases plus controlled disclosure, four source bindings and verified font generation; independent coverage inventory passed"
+      "scope": "All retained source/story/architecture cases plus pinned independent original builder, rejection of changed provenance and actual no-SDK Chromium smoke"
     },
     {
       "result": "passed",
@@ -447,7 +447,7 @@
     {
       "result": "passed",
       "command": "pnpm storybook:build",
-      "scope": "Production catalog at repository subpath"
+      "scope": "Production catalog at repository subpath plus separate pinned original runtime with source provenance and licence notices"
     },
     {
       "result": "passed",
@@ -3888,10 +3888,37 @@
     "originalReferencesAndTolerances": "Unchanged"
   },
   "remoteQualification": {
-    "previousIncrement": "bfd87795eec0dcf92b51710b5d70206a0d4a28da",
-    "progressAction": "Failed because copied font binaries could not be assessed; generator now retains reviewable source/provenance and identical package bytes; new remote result pending until observed",
-    "run": "https://github.com/vypdev/ha-ui/actions/runs/46496964609",
-    "qualityRun": "https://github.com/vypdev/ha-ui/actions/runs/46496964650",
-    "qualityResult": "Previous source/coverage/packed/SSR/engine checks passed; combined visual phase timed out at 240s, causing shared-page navigation races. Current per-family pages retain all references/assertions and the total deadline; next remote result pending until observed"
+    "sourceRevision": "118b018427d4a938b97cf662b2d607dcd53ed055",
+    "qualityResult": "passed; complete Linux ARM64 quality pipeline observed",
+    "qualityRun": "https://github.com/vypdev/ha-ui/actions/runs/46504615622",
+    "progressAction": "passed",
+    "progressRun": "https://github.com/vypdev/ha-ui/actions/runs/46504615325",
+    "branchSync": "passed",
+    "pullRequestSync": "passed",
+    "previousFailureResolution": "Copied font binaries replaced by verified generation with identical package bytes; isolated per-family visual pages retain every original and tolerance. No current verification failure is being reclassified as a pass."
+  },
+  "independentOriginalControls": {
+    "status": "Reference preparation passed; SDK switch implementation/acceptance pending",
+    "manifest": "tests/original-controls/manifest.json",
+    "frontend": "20261028.8",
+    "webawesome": "3.14.0-ha.2",
+    "originalSources": 13,
+    "frozenRegistryIntegrities": 34,
+    "referenceTypecheck": "Strict, skipLibCheck=false; exact public declaration aliases",
+    "builderGate": "Source, lock, compiler, package and loaded-font hashes verified before and after compilation; invalid output and changed inputs rejected",
+    "smoke": "Actual separate Chromium page; original registered, SDK unregistered; no external request or page error; 48x24 track, 18x18 thumb",
+    "noticeDelivery": "Static reference carries NOTICE and LICENSES; no original runtime added to SDK packages",
+    "productArchiveIdentity": "All five production package archives exactly match fd9b3b3/118b018 qualified bytes; source root lock and runtime cohort unchanged",
+    "regression": {
+      "sourceTests": 1753,
+      "perFileCoverage": "100% all four metrics",
+      "browserEngines": 3,
+      "staticPhases": 16,
+      "stories": 103,
+      "docs": 12,
+      "accessibilityCombinations": 224,
+      "staticDurationMs": 413310.952417
+    },
+    "newSwitchAcceptance": "Pending; original references are not SDK parity receipts"
   }
 }

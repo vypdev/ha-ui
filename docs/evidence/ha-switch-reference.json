@@ -1,0 +1,387 @@
+{
+  "status": "Original reference preparation only; SDK switch implementation/acceptance pending",
+  "frontend": "20261028.8",
+  "haCoreObserved": "2026.11.3",
+  "manifest": "tests/original-controls/manifest.json",
+  "compilationContext": {
+    "typescript": "6.0.3",
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
+    "litDecoratorSpecifierAlias": "lit/decorators => lit/decorators.js"
+  },
+  "canonicalSmoke": {
+    "reference": {
+      "constructor": "HaSwitch",
+      "nodes": {
+        "host": {
+          "box": {
+            "x": 32,
+            "y": 42,
+            "width": 160.9375,
+            "height": 24
+          },
+          "fontFamily": "Roboto, Noto, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "16.8px",
+          "color": "rgb(20, 20, 20)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px none rgb(20, 20, 20)",
+          "boxSizing": "border-box",
+          "translate": "none",
+          "opacity": "1"
+        },
+        "label": {
+          "box": {
+            "x": 32,
+            "y": 42,
+            "width": 160.9375,
+            "height": 24
+          },
+          "fontFamily": "Roboto, Noto, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "16.8px",
+          "color": "rgb(20, 20, 20)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px none rgb(20, 20, 20)",
+          "boxSizing": "border-box",
+          "translate": "none",
+          "opacity": "1"
+        },
+        "input": {
+          "box": {
+            "x": 32,
+            "y": 47.5,
+            "width": 13,
+            "height": 13
+          },
+          "fontFamily": "Arial",
+          "fontSize": "13.3333px",
+          "lineHeight": "normal",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px none rgb(0, 0, 0)",
+          "boxSizing": "border-box",
+          "translate": "none",
+          "opacity": "0"
+        },
+        "track": {
+          "box": {
+            "x": 32,
+            "y": 42,
+            "width": 48,
+            "height": 24
+          },
+          "fontFamily": "Roboto, Noto, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "16.8px",
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(243, 243, 243)",
+          "border": "1px solid rgb(152, 152, 152)",
+          "boxSizing": "border-box",
+          "translate": "none",
+          "opacity": "1"
+        },
+        "thumb": {
+          "box": {
+            "x": 35,
+            "y": 45,
+            "width": 18,
+            "height": 18
+          },
+          "fontFamily": "Roboto, Noto, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "16.8px",
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(94, 94, 94)",
+          "border": "1px solid rgb(94, 94, 94)",
+          "boxSizing": "border-box",
+          "translate": "-12px",
+          "opacity": "1"
+        },
+        "copy": {
+          "box": {
+            "x": 87,
+            "y": 42,
+            "width": 105.9375,
+            "height": 24
+          },
+          "fontFamily": "Roboto, Noto, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "24px",
+          "color": "rgb(20, 20, 20)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px none rgb(20, 20, 20)",
+          "boxSizing": "border-box",
+          "translate": "none",
+          "opacity": "1"
+        }
+      },
+      "loadedFonts": [
+        {
+          "family": "Roboto",
+          "weight": "400"
+        },
+        {
+          "family": "Roboto",
+          "weight": "500"
+        }
+      ]
+    },
+    "errors": [],
+    "external": []
+  },
+  "intentionalSdkTarget": "Original paint will be retained with a real >=44px native target; original native input is13x13 and label pseudo target min40px",
+  "fullStateAndEngineComparison": "Pending; generated images cannot be the SDKs own originals",
+  "readOnlyInstalledObservation": {
+    "source": "Read-only DOM/computed style of an existing ha-switch in local HA /profile/preferences; no settings changed",
+    "core": "2026.11.3",
+    "frontend": "20261028.8",
+    "theme": "observed dark",
+    "host": {
+      "width": 48,
+      "height": 24,
+      "font": "14px / 16.8px Roboto, Noto, sans-serif"
+    },
+    "track": {
+      "width": 48,
+      "height": 24,
+      "background": "rgb(32, 32, 32)",
+      "border": "1px solid rgb(122, 122, 122)"
+    },
+    "thumb": {
+      "width": 18,
+      "height": 18,
+      "translate": "-12px",
+      "background": "rgb(152, 152, 152)",
+      "border": "1px solid rgb(152, 152, 152)"
+    },
+    "confirmedAbsentTokens": [
+      "--wa-font-size-smaller",
+      "--wa-form-control-hint-line-height",
+      "--wa-form-control-hint-color",
+      "--wa-form-control-required-content-color"
+    ],
+    "scope": "Off state only; no interaction or broad parity assertion."
+  },
+  "keyboardPreparationObservations": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "direction": "ltr",
+      "states": [
+        {
+          "key": "Enter",
+          "checked": false,
+          "changes": [],
+          "submits": 0
+        },
+        {
+          "key": "Space",
+          "checked": true,
+          "changes": [
+            true
+          ],
+          "submits": 0
+        },
+        {
+          "key": "ArrowLeft",
+          "checked": false,
+          "changes": [
+            true,
+            false
+          ],
+          "submits": 0
+        },
+        {
+          "key": "ArrowRight",
+          "checked": true,
+          "changes": [
+            true,
+            false,
+            true
+          ],
+          "submits": 0
+        },
+        {
+          "key": "ArrowRight",
+          "checked": true,
+          "changes": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "submits": 0
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "direction": "rtl",
+      "states": [
+        {
+          "key": "Enter",
+          "checked": false,
+          "changes": [],
+          "submits": 0
+        },
+        {
+          "key": "Space",
+          "checked": true,
+          "changes": [
+            true
+          ],
+          "submits": 0
+        },
+        {
+          "key": "ArrowLeft",
+          "checked": true,
+          "changes": [
+            true,
+            true
+          ],
+          "submits": 0
+        },
+        {
+          "key": "ArrowRight",
+          "checked": false,
+          "changes": [
+            true,
+            true,
+            false
+          ],
+          "submits": 0
+        },
+        {
+          "key": "ArrowRight",
+          "checked": false,
+          "changes": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "submits": 0
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "direction": "ltr",
+      "states": [
+        {
+          "key": "Enter",
+          "checked": false,
+          "changes": [],
+          "submits": 0
+        },
+        {
+          "key": "Space",
+          "checked": true,
+          "changes": [
+            true
+          ],
+          "submits": 0
+        },
+        {
+          "key": "ArrowLeft",
+          "checked": false,
+          "changes": [
+            true,
+            false
+          ],
+          "submits": 0
+        },
+        {
+          "key": "ArrowRight",
+          "checked": true,
+          "changes": [
+            true,
+            false,
+            true
+          ],
+          "submits": 0
+        },
+        {
+          "key": "ArrowRight",
+          "checked": true,
+          "changes": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "submits": 0
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "direction": "rtl",
+      "states": [
+        {
+          "key": "Enter",
+          "checked": false,
+          "changes": [],
+          "submits": 0
+        },
+        {
+          "key": "Space",
+          "checked": true,
+          "changes": [
+            true
+          ],
+          "submits": 0
+        },
+        {
+          "key": "ArrowLeft",
+          "checked": true,
+          "changes": [
+            true,
+            true
+          ],
+          "submits": 0
+        },
+        {
+          "key": "ArrowRight",
+          "checked": false,
+          "changes": [
+            true,
+            true,
+            false
+          ],
+          "submits": 0
+        },
+        {
+          "key": "ArrowRight",
+          "checked": false,
+          "changes": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "submits": 0
+        }
+      ]
+    }
+  ],
+  "contextChecks": {
+    "src/resources/theme/theme.ts": {
+      "url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/resources/theme/theme.ts",
+      "sha256": "e445250b57c73fd54037797782e5cd90a26a9ad3f5b68f4fd7148a64ecef8a29"
+    },
+    "src/resources/append-ha-style.ts": {
+      "url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/resources/append-ha-style.ts",
+      "sha256": "168b78942065151d02703cfdf5a4a85b473bd9deff5f298ea41d24c65638cdfb"
+    },
+    "src/entrypoints/app.ts": {
+      "url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/entrypoints/app.ts",
+      "sha256": "fdd9bde45d0ca8248d61b56999bfeddaa360652c303ca905173480b40ad52774"
+    }
+  },
+  "contextScope": "Raw HA theme modules and local fonts on a fictional 296px card. The checked official theme assembly does not import the general WebAwesome default stylesheet. Missing WA hint/size aliases also observed on the existing installed switch. Full SDK state/engine comparison remains pending."
+}

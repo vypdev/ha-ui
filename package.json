@@ -8,18 +8,21 @@
   },
   "scripts": {
     "check": "pnpm fonts:generate && pnpm cohort:check && tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.consumers.json && svelte-check --tsconfig tsconfig.svelte-source.json && svelte-check --tsconfig tsconfig.svelte-tests.json && tsc --noEmit -p tsconfig.storybook.json",
-    "test": "vitest run --coverage && node --test tests/coverage-evidence.test.mjs",
+    "test": "pnpm reference:prepare && pnpm reference:check && vitest run --coverage && node --test tests/coverage-evidence.test.mjs",
     "build": "pnpm cohort:check && pnpm -r --sort run build",
     "test:package": "node --test tests/consumers/packed.test.ts",
     "test:ssr": "node --test tests/consumers/ssr.test.mjs",
     "storybook": "storybook dev --port 6006 --no-open",
-    "storybook:build": "pnpm build && storybook build --output-dir build/storybook",
+    "storybook:build": "pnpm build && storybook build --output-dir build/storybook && pnpm reference:build",
     "test:storybook": "node --test tests/storybook/static.test.ts",
     "test:engines": "node --test tests/storybook/engines.test.ts",
     "storybook:preview": "vite preview --outDir build/storybook --base /ha-ui/ --port 6006 --strictPort",
     "cohort:generate": "node --input-type=module -e \"import {writeComponentCohort} from './tooling/component-cohort.mjs'; writeComponentCohort();\"",
     "cohort:check": "node --input-type=module -e \"import {checkComponentCohort} from './tooling/component-cohort.mjs'; checkComponentCohort();\"",
-    "fonts:generate": "node --input-type=module -e \"import {writeThemeFonts} from './tooling/theme-assets.mjs'; await writeThemeFonts(process.cwd());\""
+    "fonts:generate": "node --input-type=module -e \"import {writeThemeFonts} from './tooling/theme-assets.mjs'; await writeThemeFonts(process.cwd());\"",
+    "reference:prepare": "pnpm --dir tests/original-controls install --frozen-lockfile --ignore-scripts",
+    "reference:check": "tsc --noEmit -p tests/original-controls/tsconfig.json",
+    "reference:build": "pnpm reference:prepare && pnpm reference:check && node --input-type=module -e \"import {buildOriginalControls} from './tooling/original-controls.mjs'; await buildOriginalControls(process.cwd(),'build/storybook/original-controls');\""
   },
   "devDependencies": {
     "@angular/common": "22.2.4",

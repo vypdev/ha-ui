@@ -1,0 +1,21 @@
+import 'roboto-fontface/css/roboto/roboto-fontface.css';
+import './upstream/components/ha-switch';
+import './fixture.css';
+import {coreStyles} from './upstream/resources/theme/core.globals';
+import {mainStyles} from './upstream/resources/theme/main.globals';
+import {typographyStyles} from './upstream/resources/theme/typography.globals';
+import {coreColorStyles} from './upstream/resources/theme/color/core.globals';
+import {semanticColorStyles,darkSemanticColorStyles} from './upstream/resources/theme/color/semantic.globals';
+import {colorStyles,darkColorStyles} from './upstream/resources/theme/color/color.globals';
+import {semanticStyles,darkSemanticStyles} from './upstream/resources/theme/semantic.globals';
+import {waMainStyles} from './upstream/resources/theme/wa.globals';
+import {waColorStyles} from './upstream/resources/theme/color/wa.globals';
+const query=new URLSearchParams(location.search),dark=query.get('theme')==='dark',rtl=query.get('dir')==='rtl';
+const sheet=document.createElement('style');sheet.textContent=[coreStyles,mainStyles,typographyStyles,coreColorStyles,semanticColorStyles,colorStyles,semanticStyles,waMainStyles,waColorStyles,...(dark?[darkSemanticColorStyles,darkColorStyles,darkSemanticStyles]:[])].map(value=>value.cssText).join('\n')+`
+body{margin:0;padding:32px;background:var(--primary-background-color);color:var(--primary-text-color);font:var(--ha-font-weight-normal) var(--ha-font-size-m)/var(--ha-line-height-normal) var(--ha-font-family-body);-webkit-font-smoothing:var(--ha-font-smoothing);-moz-osx-font-smoothing:var(--ha-moz-osx-font-smoothing)}
+#fixture{display:flex;align-items:center;width:296px;min-height:44px;background:var(--card-background-color);position:relative}
+`;
+document.head.append(sheet);document.documentElement.dir=rtl?'rtl':'ltr';document.documentElement.style.direction=rtl?'rtl':'ltr';
+const component=document.createElement('ha-switch');component.textContent=query.get('label')??'Notify household';component.checked=query.get('checked')==='1';component.disabled=query.get('disabled')==='1';component.required=query.get('required')==='1';component.hint=query.get('hint')??'';component.haptic=false;document.getElementById('fixture')!.append(component);
+await component.updateComplete;await document.fonts.load('400 14px Roboto');await document.fonts.load('500 14px Roboto');await document.fonts.load('400 14px Noto','إعدادات');await document.fonts.ready;
+document.body.dataset.ready='true';

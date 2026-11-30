@@ -1,0 +1,11 @@
+Unmodified Home Assistant frontend source: Copyright Home Assistant contributors,
+Apache License 2.0. Upstream revision: 20261028.8; see manifest.json and LICENSES.
+
+The independent test-only @home-assistant/webawesome dependency 3.14.0-ha.2 is
+Copyright Fonticons, Inc., MIT licensed; its full licence is in LICENSES.
+Lit and its bundled runtime modules are Copyright Google LLC, BSD-3-Clause;
+their licence notices are in LICENSES/Lit-BSD-3-Clause.txt.
+Roboto 0.10.0 font assets are Apache-2.0; Noto Sans Arabic is OFL-1.1 with the
+licence retained here. The authored fixture/builder follow the repository MIT
+licence. The static reference build retains this notice and LICENSES. None of
+the original runtime is included in production SDK packages.

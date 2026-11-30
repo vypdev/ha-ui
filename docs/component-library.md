@@ -501,3 +501,46 @@ reviewed generator and tests below own their source identity.
 | package.json | update |
 | .gitignore | update |
 | tests/theme-assets.test.mjs | update |
+
+
+Independent originals for new families are built from unmodified HA source in an
+isolated, frozen test-only dependency workspace. Generated reference/candidate
+images remain verification outputs. Existing archived originals and all visual
+thresholds remain unchanged. Production packages import none of this runtime.
+
+| Path | Change |
+|---|---|
+| tests/original-controls/package.json | create |
+| tests/original-controls/pnpm-workspace.yaml | create |
+| tests/original-controls/pnpm-lock.yaml | create |
+| tests/original-controls/.npmrc | create |
+| tests/original-controls/tsconfig.json | create |
+| tests/original-controls/assets.d.ts | create |
+| tests/original-controls/index.html | create |
+| tests/original-controls/entry.ts | create |
+| tests/original-controls/fixture.css | create |
+| tests/original-controls/manifest.json | create |
+| tests/original-controls/README.md | create |
+| tests/original-controls/NOTICE | create |
+| tests/original-controls/LICENSES/Home-Assistant-Apache-2.0.txt | create |
+| tests/original-controls/LICENSES/Noto-Sans-Arabic-OFL-1.1.txt | create |
+| tests/original-controls/upstream/common/dom/fire_event.ts | create |
+| tests/original-controls/upstream/common/style/derived-css-vars.ts | create |
+| tests/original-controls/upstream/components/ha-switch.ts | create |
+| tests/original-controls/upstream/data/haptics.ts | create |
+| tests/original-controls/upstream/resources/theme/color/color.globals.ts | create |
+| tests/original-controls/upstream/resources/theme/color/core.globals.ts | create |
+| tests/original-controls/upstream/resources/theme/color/semantic.globals.ts | create |
+| tests/original-controls/upstream/resources/theme/color/wa.globals.ts | create |
+| tests/original-controls/upstream/resources/theme/core.globals.ts | create |
+| tests/original-controls/upstream/resources/theme/main.globals.ts | create |
+| tests/original-controls/upstream/resources/theme/semantic.globals.ts | create |
+| tests/original-controls/upstream/resources/theme/typography.globals.ts | create |
+| tests/original-controls/upstream/resources/theme/wa.globals.ts | create |
+| tooling/original-controls.mjs | create |
+| tests/original-controls.test.mjs | create |
+| docs/evidence/ha-switch-reference.json | create |
+| tests/original-controls/LICENSES/WebAwesome-MIT.txt | create |
+| tests/original-controls/LICENSES/Lit-BSD-3-Clause.txt | create |
+| tests/original-controls/LICENSES/ha-ui-MIT.txt | create |
+| tests/original-controls/LICENSES/Third-party-notices.txt | create |

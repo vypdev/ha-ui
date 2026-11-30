@@ -1,0 +1,154 @@
+{
+  "format": 1,
+  "frontend": "20261028.8",
+  "haCoreObserved": "2026.11.3",
+  "upstream": "https://github.com/home-assistant/frontend/tree/20261028.8",
+  "sources": [
+    {
+      "path": "upstream/common/dom/fire_event.ts",
+      "sha256": "4c1eeb90aefcd6949e3bebaf9501d45780db2f083aaebaca4d0e7ddeb6bfcf75",
+      "bytes": 3252
+    },
+    {
+      "path": "upstream/common/style/derived-css-vars.ts",
+      "sha256": "b508e20c14b595a8e2cf72c7cceaea3fa3ed55f71bbe8581b40ce85aa325698b",
+      "bytes": 3077
+    },
+    {
+      "path": "upstream/components/ha-switch.ts",
+      "sha256": "9342227bcba290e14183474ee35ed493807bb0fd8eaa4d9736be30a61905fa4b",
+      "bytes": 9628
+    },
+    {
+      "path": "upstream/data/haptics.ts",
+      "sha256": "457e6292f322198f0303628a6d05035a5d38329bb33cb3dd6bd4127decd571bf",
+      "bytes": 861
+    },
+    {
+      "path": "upstream/resources/theme/color/color.globals.ts",
+      "sha256": "7ff3e8ec43a1f71511e4e009199233054a60ff9380bc3554aaa207029f72c905",
+      "bytes": 17624
+    },
+    {
+      "path": "upstream/resources/theme/color/core.globals.ts",
+      "sha256": "a85f5888bd2f8b3b64b8c6a39dbe9346ce0894b4e6722e0a6167521e10d37b28",
+      "bytes": 2879
+    },
+    {
+      "path": "upstream/resources/theme/color/semantic.globals.ts",
+      "sha256": "25a35136e5598fc13eae7a1f7d41c2e13bbc83e0b4d0b633a9f8be386afa9de4",
+      "bytes": 14603
+    },
+    {
+      "path": "upstream/resources/theme/color/wa.globals.ts",
+      "sha256": "d521dbdddbd8b45ce08a33678ae38627911f2b2d870cc823639a5088070b31ad",
+      "bytes": 4204
+    },
+    {
+      "path": "upstream/resources/theme/core.globals.ts",
+      "sha256": "1f78b0d154c83849b612e2e04b9320dbb9b098a8957f0752debda5c40a489601",
+      "bytes": 1835
+    },
+    {
+      "path": "upstream/resources/theme/main.globals.ts",
+      "sha256": "231bfdd78598ef17e4eae09a2acba26fccd3b2d1becae96004142fcaec7d2aa2",
+      "bytes": 2866
+    },
+    {
+      "path": "upstream/resources/theme/semantic.globals.ts",
+      "sha256": "164905edf766aa37a2ab7705a77fef6251fa5c888f54f6bdc2619962fb6cab5a",
+      "bytes": 971
+    },
+    {
+      "path": "upstream/resources/theme/typography.globals.ts",
+      "sha256": "d2626552836a43d85e584479841f428b3be587ba98a721cd1d3f8b4c8a68b9c6",
+      "bytes": 1998
+    },
+    {
+      "path": "upstream/resources/theme/wa.globals.ts",
+      "sha256": "f2f3e3da62321a0d494ae8ee3a8b63b74057fc9512667d58deafc73c7097cdbf",
+      "bytes": 2185
+    }
+  ],
+  "lockSha256": "7e86d3afa064ba69fc87afd2306c407556c282ef4b47f4a4856f2accea7d0800",
+  "packages": {
+    "@home-assistant/webawesome": "3.14.0-ha.2",
+    "lit": "3.3.3",
+    "roboto-fontface": "0.10.0"
+  },
+  "originalDependencyIntegrities": {
+    "packageManager": "pnpm10.34.0",
+    "node": "24.20.0",
+    "packages": [
+      "@ctrl/tinycolor@4.1.0",
+      "@floating-ui/core@1.8.0",
+      "@floating-ui/dom@1.8.0",
+      "@floating-ui/utils@0.2.12",
+      "@home-assistant/webawesome@3.14.0-ha.2",
+      "@konnorr/qr-creator@1.1.0",
+      "@lit-labs/ssr-client@1.1.8",
+      "@lit-labs/ssr-dom-shim@1.6.0",
+      "@lit-labs/ssr@4.1.0",
+      "@lit/context@1.1.6",
+      "@lit/react@1.0.8",
+      "@lit/reactive-element@2.1.2",
+      "@parse5/tools@0.3.0",
+      "@shoelace-style/animations@1.2.0",
+      "@shoelace-style/localize@3.2.3",
+      "@types/trusted-types@2.0.7",
+      "composed-offset-position@0.0.6",
+      "data-uri-to-buffer@4.0.1",
+      "enhanced-resolve@5.26.0",
+      "entities@6.0.1",
+      "fetch-blob@3.2.0",
+      "formdata-polyfill@4.0.10",
+      "graceful-fs@4.2.11",
+      "lit-element@4.2.2",
+      "lit-html@3.3.3",
+      "lit@3.3.3",
+      "marked@11.2.0",
+      "nanoid@5.1.16",
+      "node-domexception@1.0.0",
+      "node-fetch@3.3.2",
+      "parse5@7.3.0",
+      "roboto-fontface@0.10.0",
+      "tapable@2.3.3",
+      "web-streams-polyfill@3.3.3"
+    ],
+    "allRegistryIntegritiesMatchOfficialHaLock": true,
+    "officialLock": {
+      "url": "https://github.com/home-assistant/frontend/blob/20261028.8/pnpm-lock.yaml",
+      "sha256": "0656be1994b4a28a00e7f985036566e8b8390c27059d7b406feb9801e24c286b",
+      "yamlDocument": 2,
+      "verifiedPackages": 34
+    }
+  },
+  "fonts": [
+    {
+      "source": "reference",
+      "path": "node_modules/roboto-fontface/fonts/roboto/Roboto-Regular.woff2",
+      "sha256": "47107401d0adb375ab9aa167f9d62489a849d510e740a307b5a4db60e5db3562"
+    },
+    {
+      "source": "reference",
+      "path": "node_modules/roboto-fontface/fonts/roboto/Roboto-Medium.woff2",
+      "sha256": "96025fe9db6578d8bc7f4b8be739750b1490e07221c2b1f16acde2ea7669cedf"
+    },
+    {
+      "source": "repository",
+      "path": "stories/assets/NotoSansArabic-Regular.ttf",
+      "sha256": "bdff3e5659d67e67def05b33f749683b9376ae819d65d3dd62ac4640b3aaef48"
+    }
+  ],
+  "compiler": {
+    "typescript": "6.0.3",
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
+    "litDecoratorSpecifierAlias": "lit/decorators => lit/decorators.js",
+    "declarationAliases": [
+      "Extensionless HA Switch import resolves to the same public switch.d.ts",
+      "Scroll-lock CSS module is explicitly typed as the actual Lit CSSResult"
+    ]
+  },
+  "scope": "Independent reference runtime only. No HA authentication, server connection or SDK component renderer."
+}

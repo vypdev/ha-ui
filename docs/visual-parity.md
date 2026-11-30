@@ -452,3 +452,22 @@ All original reference states, computed-style/geometry checks and raster
 thresholds remain required; splitting execution is not a new visual tolerance.
 The disclosure story adds eight EN/ES × light/dark × narrow/wide accessibility
 runs to the retained matrix (224 combinations, 103 stories and 12 docs entries).
+
+## Building new independent originals
+
+New families can use the separate [original-controls workspace](../tests/original-controls/README.md).
+It builds the unmodified HA frontend 20261028.8 modules with WebAwesome
+3.14.0-ha.2 and a frozen dependency lock. Its manifest records every source and
+loaded-font hash, the complete lock hash, compiler settings and the public Lit
+specifier alias. The build verifies those identities before and after compilation.
+It imports no SDK renderer and has no Home Assistant connection.
+
+`pnpm reference:build` prepares and type-checks that workspace, then writes it to
+`build/storybook/original-controls/` with its source provenance. A Chromium smoke
+test rejects external requests and SDK registration, and checks the original
+switch's 48×24 track and 18×18 thumb. This establishes a reproducible reference;
+it does not establish SDK switch parity. New comparisons must render the original
+and the installed SDK on separate pages, with matching fonts, themes and capture
+contexts, and report any intentional accessibility differences. Generated images
+are test evidence. All existing fixed original archives and thresholds remain
+required.
