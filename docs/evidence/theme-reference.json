@@ -101,5 +101,10 @@
     "roboto": "Existing roboto-fontface@0.10.0 frozen root devDependency",
     "noto": "Existing stories/assets/NotoSansArabic-Regular.ttf",
     "outputs": "Ignored packages/core/styles/fonts/; shipped at the same relative URLs"
+  },
+  "fontFallback": {
+    "status": "passed for current installed foundation in all three engines",
+    "evidence": "docs/evidence/native-ui-kit.json#installedFoundation.fontFallback",
+    "claim": "Usable system fallback, distinct from loaded-Roboto visual parity"
   }
 }

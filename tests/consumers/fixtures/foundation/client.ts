@@ -37,5 +37,5 @@ disclosure.addEventListener('ha-press-request',()=>{disclosure.dataset.requests=
 const arabic=document.createElement('p');arabic.lang='ar';arabic.textContent='إعدادات المنزل';root.append(arabic);
 document.getElementById('mount')!.append(root);
 await Promise.all([...root.querySelectorAll('*')].map(element=>'updateComplete' in element?(element as typeof card).updateComplete:undefined));
-await document.fonts.load('300 14px Roboto');await document.fonts.load('400 14px Roboto');await document.fonts.load('700 14px Roboto');await document.fonts.load('500 14px Roboto');await document.fonts.load('400 14px Noto','إعدادات');await document.fonts.ready;
+const fontLoads=await Promise.allSettled([document.fonts.load('300 14px Roboto'),document.fonts.load('400 14px Roboto'),document.fonts.load('700 14px Roboto'),document.fonts.load('500 14px Roboto'),document.fonts.load('400 14px Noto','إعدادات')]);await document.fonts.ready;root.dataset.fontLoadErrors=String(fontLoads.filter(result=>result.status==='rejected').length);
 root.dataset.ready='true';

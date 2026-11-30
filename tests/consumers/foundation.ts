@@ -27,7 +27,7 @@ export async function exerciseInstalledFoundation(root:string,consumer:string,ch
  await promisify(execFile)(process.execPath,[resolve(root,'node_modules/typescript/bin/tsc'),'-p',join(fixture,'tsconfig.json')],{cwd:consumer});
  await build({configFile:false,root:fixture,base:'./',logLevel:'error',build:{outDir:join(fixture,'dist'),emptyOutDir:true}});
  const owned:Browser[]=[];const isolated=process.platform==='darwin'?await isolatedMacFirefoxHome():null;
- const engines=[{name:'chromium',browser:chromium}],receipts=[];
+ const engines=[{name:'chromium',browser:chromium}],receipts=[],fallbackReceipts=[];
  try{
   for(const [name,type] of [['firefox',firefox],['webkit',webkit]] as const){const browser=await type.launch(name==='firefox'&&isolated!==null?{env:isolated.env}:{});owned.push(browser);engines.push({name,browser});}
   for(const engine of engines){
@@ -83,9 +83,23 @@ export async function exerciseInstalledFoundation(root:string,consumer:string,ch
     assert.equal(await page.locator('main').evaluate(element=>getComputedStyle(element).getPropertyValue('--vyp-ha-animation-play-state').trim()),'paused');
     const disclosure=await exerciseInstalledDisclosure(page);
     for(const receipt of receipts.filter(row=>row.engine===engine.name))Object.assign(receipt,{disclosure});
+    await page.route(/\.(?:woff2|ttf)(?:\?.*)?$/u,route=>route.abort());
+    await page.goto(origin+'/foundation/dist/index.html?theme=light&lang=es&fallback=1');
+    await page.waitForFunction(()=>document.querySelector<HTMLElement>('main')?.dataset.ready==='true');
+    const fallback=await page.evaluate(()=>{
+     const host=document.querySelector<HaSelect>('#inline-period')!,text=host.shadowRoot!.querySelector('.text')!,button=document.querySelector('vyp-ha-button[data-variant=primary]')!.shadowRoot!.querySelector('button')!,target=button.getBoundingClientRect();
+     return{fontErrors:Number(document.querySelector<HTMLElement>('main')!.dataset.fontLoadErrors),loadedFonts:Array.from(document.fonts).filter(face=>face.status==='loaded').map(face=>face.family),fontStatuses:Array.from(document.fonts).map(face=>({family:face.family,weight:face.weight,status:face.status})),robotoCheck:document.fonts.check('400 14px Roboto'),notoCheck:document.fonts.check('400 14px Noto','إعدادات'),viewport:innerWidth,scroll:document.documentElement.scrollWidth,textWidth:text.getBoundingClientRect().width,target:{width:target.width,height:target.height},formName:new FormData(document.querySelector('vyp-ha-card form') as HTMLFormElement).get('name')};
+    });
+    assert.equal(fallback.fontErrors,5);assert.deepEqual(fallback.loadedFonts,[]);assert.equal(fallback.fontStatuses.length,5);assert.ok(fallback.fontStatuses.every(face=>face.status==='error'));assert.ok(fallback.scroll<=fallback.viewport);assert.ok(fallback.textWidth>=24);assert.ok(fallback.target.width>=44&&fallback.target.height>=44);assert.equal(fallback.formName,'Kitchen');
+    await page.getByRole('heading',{name:'Configuración de ejemplo',exact:true}).waitFor();
+    await page.locator('#inline-period').getByRole('button',{name:'Clear selection',exact:true}).click();
+    await page.waitForFunction(()=>document.querySelector<HaSelect>('#inline-period')!.value===null);
+    assert.equal(await page.locator('#inline-form').getAttribute('data-changes'),'1');
+    await page.screenshot({path:resolve(root,'test-results/packed-font-fallback-'+engine.name+'.png'),fullPage:true});
+    fallbackReceipts.push({engine:engine.name,version:engine.browser.version(),...fallback,clearOnce:true,claim:'Usable system fallback; no Roboto visual-parity claim'});
     assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
    }finally{await page.close();}
   }
  }finally{for(const browser of owned)await browser.close();await isolated?.dispose();}
- return {source:'Clean installed package production build; no catalog CSS or external network; contrast numbers are specific measured states, not a blanket conformance claim',receipts};
+ return {source:'Clean installed package production build; no catalog CSS or external network; contrast numbers are specific measured states, not a blanket conformance claim',receipts,fallbackReceipts};
 }

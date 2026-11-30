@@ -18,7 +18,7 @@
       "fingerprint": "sha256:7dfac953fd9675966c72ba5d66e053d79ea2c9e35146feb88d93f23ac4f32388",
       "version": "0.1.0-next.5"
     },
-    "stateAtQualification": "Working tree based on bfd87795eec0dcf92b51710b5d70206a0d4a28da; qualification on 2026-11-30; exact tested package hashes below"
+    "stateAtQualification": "Product runtime qualified at fd9b3b3a7125d4ac3ac6dd13562009e775e49696; subsequent 2026-11-30 installed fallback campaign changes fixtures/docs only and reproduces the same five package archives"
   },
   "milestones": [
     {
@@ -26,7 +26,7 @@
       "status": "partial",
       "scope": "Versioned theme, licensed fonts, alias precedence and explicit accessible profile",
       "completed": "Compatible independent bundles; versioned scoped light/dark/system HA tokens; licensed optional local fonts; explicit accessible and reduced-motion profiles, strict installed CSS exports and three-engine foundation consumers",
-      "remaining": "Missing-font fallback, complete geometry/contrast/zoom matrix and human/device evidence"
+      "remaining": "Complete geometry/contrast/zoom matrix and human/device evidence"
     },
     {
       "id": "coexistence",
@@ -458,6 +458,12 @@
       "result": "passed",
       "command": "pnpm test:storybook",
       "scope": "Complete static production catalog, accessibility matrix, original reference comparison and retained component journeys; selector font fallback adaptation explicitly recorded, captured originals and raster tolerances unchanged"
+    },
+    {
+      "result": "passed",
+      "command": "pnpm check; pnpm test:package",
+      "scope": "Fixture/docs-only missing-font campaign after fd9b3b3: three engines with all font requests blocked, all normal foundation/coexistence cases and four complete compiled framework consumers",
+      "sameProductArchives": true
     }
   ],
   "newCaseInventory": [
@@ -488,8 +494,8 @@
         "HAUI-I46-R1"
       ],
       "scenario": "Body/heading/action font aliases and scale update every control consistently; missing font fallback and actual font-load evidence are recorded.",
-      "status": "partial",
-      "evidence": "Body/action/heading precedence, 1.25 font scale across current families and actual installed font loading passed; blocked/missing-font fallback qualification pending"
+      "status": "passed for current foundation increment",
+      "evidence": "Source role/body/heading/action precedence and1.25 scale across current families; normal installed font-load identity plus genuinely unavailable-font fallback in Chromium/Firefox/WebKit. All five failed faces and readable/usable fallback are recorded; no fallback Roboto-parity claim"
     },
     {
       "id": "HAUI-NativeKit-I46-C004",
@@ -3575,11 +3581,159 @@
           }
         ]
       }
-    ]
+    ],
+    "fontFallback": {
+      "source": "Clean installed production build; all five font requests blocked in each engine",
+      "receipts": [
+        {
+          "engine": "chromium",
+          "version": "156.0.8078.4",
+          "fontErrors": 5,
+          "loadedFonts": [],
+          "fontStatuses": [
+            {
+              "family": "Roboto",
+              "weight": "300",
+              "status": "error"
+            },
+            {
+              "family": "Roboto",
+              "weight": "400",
+              "status": "error"
+            },
+            {
+              "family": "Roboto",
+              "weight": "500",
+              "status": "error"
+            },
+            {
+              "family": "Roboto",
+              "weight": "700",
+              "status": "error"
+            },
+            {
+              "family": "Noto",
+              "weight": "400",
+              "status": "error"
+            }
+          ],
+          "robotoCheck": false,
+          "notoCheck": false,
+          "viewport": 360,
+          "scroll": 360,
+          "textWidth": 232,
+          "target": {
+            "width": 80.671875,
+            "height": 44
+          },
+          "formName": "Kitchen",
+          "clearOnce": true,
+          "claim": "Usable system fallback; no Roboto visual-parity claim"
+        },
+        {
+          "engine": "firefox",
+          "version": "157.0",
+          "fontErrors": 5,
+          "loadedFonts": [],
+          "fontStatuses": [
+            {
+              "family": "Roboto",
+              "weight": "300",
+              "status": "error"
+            },
+            {
+              "family": "Roboto",
+              "weight": "400",
+              "status": "error"
+            },
+            {
+              "family": "Roboto",
+              "weight": "500",
+              "status": "error"
+            },
+            {
+              "family": "Roboto",
+              "weight": "700",
+              "status": "error"
+            },
+            {
+              "family": "Noto",
+              "weight": "400",
+              "status": "error"
+            }
+          ],
+          "robotoCheck": false,
+          "notoCheck": false,
+          "viewport": 360,
+          "scroll": 360,
+          "textWidth": 232,
+          "target": {
+            "width": 80.68333435058594,
+            "height": 44
+          },
+          "formName": "Kitchen",
+          "clearOnce": true,
+          "claim": "Usable system fallback; no Roboto visual-parity claim"
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2",
+          "fontErrors": 5,
+          "loadedFonts": [],
+          "fontStatuses": [
+            {
+              "family": "Roboto",
+              "weight": "300",
+              "status": "error"
+            },
+            {
+              "family": "Roboto",
+              "weight": "400",
+              "status": "error"
+            },
+            {
+              "family": "Roboto",
+              "weight": "500",
+              "status": "error"
+            },
+            {
+              "family": "Roboto",
+              "weight": "700",
+              "status": "error"
+            },
+            {
+              "family": "Noto",
+              "weight": "400",
+              "status": "error"
+            }
+          ],
+          "robotoCheck": true,
+          "notoCheck": true,
+          "viewport": 360,
+          "scroll": 360,
+          "textWidth": 232,
+          "target": {
+            "width": 80.671875,
+            "height": 44
+          },
+          "formName": "Kitchen",
+          "clearOnce": true,
+          "claim": "Usable system fallback; no Roboto visual-parity claim"
+        }
+      ],
+      "assertions": [
+        "Five rejected explicit loads and five FontFace error states; zero loaded web font faces",
+        "Visible Spanish heading and nonzero selector text; no horizontal overflow at360px",
+        "Native target >=44px; native form value retained and clear intent remains singular",
+        "No page errors or external requests; fallback rendering carries no Roboto visual-parity claim"
+      ],
+      "checkCaveat": "FontFaceSet.check is recorded but not treated as proof that a font loaded. WebKit returned true despite all five FontFace states being error.",
+      "apiReference": "https://drafts.csswg.org/css-font-loading/#dom-fontfaceset-check"
+    }
   },
   "remainingLimits": [
     "Common primitives, application composition, optional HA presentation and context bridges remain required",
-    "Independent dark textarea originals, missing-font fallback and actual 200% zoom remain pending",
+    "Independent dark textarea originals, actual 200% zoom remain pending",
     "Human VoiceOver, real touch/virtual keyboard and Companion evidence remain pending",
     "No package publication, deployment or application adoption is asserted"
   ],

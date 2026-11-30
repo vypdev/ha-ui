@@ -117,3 +117,11 @@ serializes the body fallback chain `Roboto, Noto, sans-serif`. The loaded first
 face remains Roboto. Retained originals require the same caption glyph geometry
 and raster bounds for this explicit family-chain adaptation. Other scripts and
 custom font substitutions need their own reference evidence.
+
+Installed fallback qualification blocks all five font downloads in Chromium,
+Firefox and WebKit. The fixture records five rejected loads and five `FontFace`
+error states, then checks visible fallback labels, contained text, 44px targets,
+native form values and a singular clear intent. This proves usable fallback in
+the recorded contexts; fallback screenshots do not prove Roboto visual parity.
+`FontFaceSet.check()` alone does not establish that a requested web font loaded;
+see the [CSS Font Loading check semantics](https://drafts.csswg.org/css-font-loading/#dom-fontfaceset-check).
