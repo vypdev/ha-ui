@@ -23,3 +23,6 @@ export type {TextAreaProps} from './types.js';
 
 export {default as Switch} from './Switch.svelte';
 export type {SwitchProps} from './types.js';
+
+export {default as IconButton} from './IconButton.svelte';
+export type {IconButtonProps} from './types.js';

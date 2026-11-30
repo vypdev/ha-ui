@@ -86,6 +86,12 @@
       ],
       "@vypdev/ha-ui/switch": [
         "./packages/core/src/components/switch.ts"
+      ],
+      "@vypdev/ha-ui/icon-button-contracts": [
+        "./packages/core/src/icon-button-contracts.ts"
+      ],
+      "@vypdev/ha-ui/icon-button": [
+        "./packages/core/src/components/icon-button.ts"
       ]
     }
   },

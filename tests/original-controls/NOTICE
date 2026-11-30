@@ -9,3 +9,5 @@ Roboto 0.10.0 font assets are Apache-2.0; Noto Sans Arabic is OFL-1.1 with the
 licence retained here. The authored fixture/builder follow the repository MIT
 licence. The static reference build retains this notice and LICENSES. None of
 the original runtime is included in production SDK packages.
+
+The original-only runtime also compiles Home Assistant's unmodified ha-icon-button, ha-button and ha-svg-icon (frontend 20261028.8). Source hashes are in manifest.json; these renderers are not included in the SDK.

@@ -173,3 +173,13 @@ optional hidden accessible label and app-owned acceptance. Native Space and logi
 arrows follow the original; no implicit Enter submit bridge or haptic/device/API
 operation is added. No upstream component runtime is imported. Both full original
 licences are retained in LICENSES.
+
+Native icon-command paint adapts Home Assistant frontend 20261028.8 (Apache-2.0):
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-icon-button.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-button.ts
+Modifications: the existing native Button renderer is reused with a required
+accessible name, inert app-owned icon projection, inset focus, original hover,
+selected, active and disabled-group paint, and a minimum-44px native target.
+Controlled pressed/disclosure, native forms and explicit registration retain the
+shared command contract. No HA or Web Awesome runtime, URL navigation or icon
+lookup service is imported. Both original licences remain in LICENSES.

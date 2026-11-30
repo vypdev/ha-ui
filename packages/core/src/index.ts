@@ -24,3 +24,5 @@ export type {TextAreaResize,TextAreaState,TextAreaValidity,TextAreaValueReason,T
 
 export {SwitchInputError,switchState,switchChecked,switchName,switchValue,switchValidity,switchChangeDetail,switchRestoreState,switchRestoreValue} from './switch-contracts.js';
 export type {SwitchState,SwitchValidity,SwitchChangeReason,SwitchChangeDetail} from './switch-contracts.js';
+
+export {iconButtonState,IconButtonInputError,type IconButtonState} from './icon-button-contracts.js';

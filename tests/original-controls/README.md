@@ -18,3 +18,11 @@ source/build/font/context identities and intentional accessibility differences.
 
 The current original switch measurements are preparation evidence. A public SDK
 switch and its visual/behavior acceptance remain pending until implemented.
+
+The icon-button reference (`?family=icon-button`) adds the unmodified HA
+`ha-icon-button`, `ha-button` and `ha-svg-icon` sources. Its exact extensionless
+Lit directive and Web Awesome declaration specifiers resolve to the same public
+modules through explicit build/typecheck aliases. The workspace now pins 16 HA
+source files; its dependency lock, 34 official registry integrities and all font
+bytes remain unchanged. The smoke gate checks both the original Switch and the
+original IconButton with no SDK registration or external request.

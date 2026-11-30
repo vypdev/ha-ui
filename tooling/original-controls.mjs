@@ -19,7 +19,7 @@ function sourcePath(base,path){
 export async function verifyOriginalControls(root){
  const reference=resolve(root,'tests/original-controls');let manifest;
  try{manifest=JSON.parse(await readFile(resolve(reference,'manifest.json'),'utf8'));}catch{throw new Error('invalid_original_reference_manifest');}
- if(!manifest||manifest.format!==1||manifest.frontend!=='20261028.8'||!Array.isArray(manifest.sources)||manifest.sources.length!==13||!Array.isArray(manifest.fonts)||manifest.fonts.length!==3||!manifest.packages||Object.keys(manifest.packages).length!==3||!manifest.compiler)throw new Error('invalid_original_reference_manifest');
+ if(!manifest||manifest.format!==1||manifest.frontend!=='20261028.8'||!Array.isArray(manifest.sources)||manifest.sources.length!==16||!Array.isArray(manifest.fonts)||manifest.fonts.length!==3||!manifest.packages||Object.keys(manifest.packages).length!==3||!manifest.compiler)throw new Error('invalid_original_reference_manifest');
  const accepted=/** @type {OriginalManifest} */ (manifest);
  if(accepted.compiler.typescript!==ts.version)throw new Error('original_reference_compiler_changed');
  for(const source of accepted.sources){
@@ -51,7 +51,7 @@ export async function buildOriginalControls(root,directory){
   const result=ts.transpileModule(code,{fileName:id,compilerOptions:{target:ts.ScriptTarget.ES2024,module:ts.ModuleKind.ESNext,experimentalDecorators:true,useDefineForClassFields:false,sourceMap:true}});
   return{code:result.outputText,map:result.sourceMapText};
  }};
- await build({root:reference,configFile:false,base:'./',plugins:[legacyDecorators],resolve:{alias:[{find:/^lit\/decorators$/u,replacement:'lit/decorators.js'}]},logLevel:'error',build:{outDir:output,emptyOutDir:true,minify:false}});
+ await build({root:reference,configFile:false,base:'./',plugins:[legacyDecorators],resolve:{alias:[{find:/^lit\/decorators$/u,replacement:'lit/decorators.js'},{find:/^lit\/directives\/if-defined$/u,replacement:'lit/directives/if-defined.js'}]},logLevel:'error',build:{outDir:output,emptyOutDir:true,minify:false}});
  await verifyOriginalControls(root);
  await cp(resolve(reference,'LICENSES'),resolve(output,'LICENSES'),{recursive:true});
  await cp(resolve(reference,'NOTICE'),resolve(output,'NOTICE'));

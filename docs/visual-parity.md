@@ -452,7 +452,8 @@ All original reference states, computed-style/geometry checks and raster
 thresholds remain required; splitting execution is not a new visual tolerance.
 The disclosure story adds eight EN/ES × light/dark × narrow/wide accessibility
 runs to the retained matrix. The binary Switch adds another 24 runs; the current
-catalog contains 248 combinations, 113 stories and 13 docs entries.
+catalog now contains 272 combinations, 123 stories and 14 docs entries after
+the IconButton's additional 24 runs.
 
 ## Building new independent originals
 
@@ -496,3 +497,12 @@ The isolated Linux run passes all 96 installed comparisons and the complete
 1,866-test source run with full per-file coverage. Remote CI remains a separate
 observed result, and all five production package archives are unchanged by this
 comparator-only correction.
+
+The plain IconButton installed gate adds 16 states × two themes × three engines.
+All 96 complete frames match the separately compiled original exactly, including
+hover, active, selected, inset focus, disabled group opacity, RTL, scale and size
+hooks. Both pages use an app-owned minimum-44px toolbar cell; intrinsic native
+targets remain independently measured, preserving the original's smaller compact
+target in the evidence. The SDK reserves its own minimum-44px target. The
+[reference record](evidence/ha-icon-button-reference.json) includes raw frame
+identities and keeps specialized icon-toggle/group variants outside this claim.

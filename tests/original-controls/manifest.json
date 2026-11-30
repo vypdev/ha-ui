@@ -15,6 +15,21 @@
       "bytes": 3077
     },
     {
+      "path": "upstream/components/ha-button.ts",
+      "sha256": "3771bd28bd1fdb30d7ec723ada50e66cc53686103850135104d99021cb2e3d91",
+      "bytes": 9725
+    },
+    {
+      "path": "upstream/components/ha-icon-button.ts",
+      "sha256": "e1b16ce34fe16bc8a2958808a14e9c816b47f7b8364fd5633151c69aa25baba9",
+      "bytes": 3416
+    },
+    {
+      "path": "upstream/components/ha-svg-icon.ts",
+      "sha256": "daa493db11dfd8a0dee3ee3b0a91a8225f4df3e90f58a93807dfb5dfdb92e318",
+      "bytes": 1705
+    },
+    {
       "path": "upstream/components/ha-switch.ts",
       "sha256": "9342227bcba290e14183474ee35ed493807bb0fd8eaa4d9736be30a61905fa4b",
       "bytes": 9628
@@ -147,8 +162,10 @@
     "litDecoratorSpecifierAlias": "lit/decorators => lit/decorators.js",
     "declarationAliases": [
       "Extensionless HA Switch import resolves to the same public switch.d.ts",
-      "Scroll-lock CSS module is explicitly typed as the actual Lit CSSResult"
-    ]
+      "Scroll-lock CSS module is explicitly typed as the actual Lit CSSResult",
+      "Extensionless HA Button import resolves to the same public button.d.ts"
+    ],
+    "litDirectiveSpecifierAlias": "lit/directives/if-defined => lit/directives/if-defined.js"
   },
   "scope": "Independent reference runtime only. No HA authentication, server connection or SDK component renderer."
 }

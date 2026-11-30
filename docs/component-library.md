@@ -580,3 +580,43 @@ common primitives and unperformed human/device checks stay open.
 | tests/consumers/switch-visual.ts | create |
 | tests/consumers/fixtures/switch/index.html | create |
 | tests/consumers/fixtures/switch/client.ts | create |
+
+### Native icon button increment
+
+HAUI-I46-R6 / HAUI-NativeKit-I46-C024 adds a named icon command with HA's
+48px default circle, inset focus ring and selected/hover layer. It reuses the
+native button renderer and form/intent policy, with one decorative icon
+projection. The original source is separately compiled and retains its exact
+bytes. The current plain variant passes 96 exact original/clean-installed frames,
+all four compiled bindings and thirteen-element coexistence in both load orders.
+All retained gates pass with 1,947 tests and full per-file coverage; the catalog
+has 123 stories, 14 docs entries and 272 accessibility matrix runs. Specialized
+icon-toggle/group variants and unperformed human/device checks stay open.
+
+| Path | Change |
+| --- | --- |
+| packages/core/src/icon-button-contracts.ts | create |
+| packages/core/src/components/icon-button.ts | create |
+| packages/react/src/icon-button.ts | create |
+| packages/vue/src/icon-button.ts | create |
+| packages/angular/src/icon-button.ts | create |
+| packages/svelte/src/IconButton.svelte | create |
+| tests/contracts/icon-button.test.ts | create |
+| tests/browser/icon-button.test.ts | create |
+| tests/browser/icon-button-framework-fixture.ts | create |
+| tests/browser/react-icon-button.test.ts | create |
+| tests/browser/vue-icon-button.test.ts | create |
+| tests/browser/angular-icon-button.test.ts | create |
+| tests/browser/svelte-icon-button.test.mjs | create |
+| tests/browser/fixtures/SvelteIconButton.svelte | create |
+| stories/icon-button.example.ts | create |
+| stories/icon-button.stories.ts | create |
+| docs/icon-button-contract.md | create |
+| docs/evidence/ha-icon-button-reference.json | create |
+| tests/consumers/icon-buttons.ts | create |
+| tests/consumers/icon-button-visual.ts | create |
+| tests/consumers/fixtures/icon-button/index.html | create |
+| tests/consumers/fixtures/icon-button/client.ts | create |
+| tests/original-controls/upstream/components/ha-icon-button.ts | create |
+| tests/original-controls/upstream/components/ha-button.ts | create |
+| tests/original-controls/upstream/components/ha-svg-icon.ts | create |

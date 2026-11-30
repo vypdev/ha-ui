@@ -1,3 +1,6 @@
+import {IconButton} from '@vypdev/ha-ui-vue';
+import {iconButtonState} from '@vypdev/ha-ui/icon-button-contracts';
+import {registerIconButton} from '@vypdev/ha-ui/icon-button';
 import {Switch} from '@vypdev/ha-ui-vue';
 import {switchState} from '@vypdev/ha-ui/switch-contracts';
 import {registerSwitch,type SwitchChangeEvent} from '@vypdev/ha-ui/switch';
@@ -95,3 +98,14 @@ createApp({setup(){
    visible.value?h(Switch,{id:'bound-switch',state:switchState({label:'Enable household alerts',required:true}),modelValue:checked.value,'onUpdate:modelValue':(value:boolean)=>checked.value=value,disabled:disabled.value,name:'alerts',onCheckedRequest:observe}):null,
    h('button',{type:'submit'},'Save switch'),h('button',{type:'reset'},'Reset switch')])]);
 }}).mount(switchTarget);
+
+registerIconButton();
+const iconTarget=document.createElement('section');document.body.append(iconTarget);
+createApp({setup(){
+ const pressed=shallowRef(false),disabled=shallowRef(false),busy=shallowRef(false),reject=shallowRef(false),visible=shallowRef(true),requests=shallowRef(0),accepted=shallowRef(0),submits=shallowRef(0),saved=shallowRef(''),metadata=shallowRef(false);
+ return()=>h('section',[
+ h('button',{onClick:()=>reject.value=!reject.value},'Reject icon changes'),h('button',{onClick:()=>disabled.value=!disabled.value},'Toggle icon disabled'),h('button',{onClick:()=>busy.value=!busy.value},'Toggle icon busy'),h('button',{onClick:()=>visible.value=!visible.value},'Toggle icon'),
+ ...[['Icon model',String(pressed.value)],['Icon requests',String(requests.value)],['Icon accepted',String(accepted.value)],['Icon submits',String(submits.value)],['Saved icon',saved.value],['Icon submitter',String(metadata.value)]].map(([label,value])=>h('output',{'aria-label':label},value)),
+ h('form',{'aria-label':'Icon action form',onSubmit:(event:Event)=>{event.preventDefault();const form=event.currentTarget as HTMLFormElement,submitter=(event as SubmitEvent).submitter as HTMLButtonElement;saved.value=JSON.stringify([...new FormData(form,submitter)]);metadata.value=submitter===form.querySelector('vyp-ha-icon-button')!.submitter;submits.value++;}},[
+ visible.value?h(IconButton,{id:'bound-icon-button',state:iconButtonState({label:'Pin item',pressed:pressed.value,loading:busy.value}),type:'submit',name:'action',value:'pin',disabled:disabled.value,onPressRequest:(event:ButtonPressEvent)=>{requests.value++;if(reject.value)event.preventDefault();},onPress:()=>{accepted.value++;pressed.value=!pressed.value;}},{icon:()=>h('svg',{viewBox:'0 0 24 24',width:24,height:24,fill:'currentColor','aria-hidden':true,focusable:false},[h('path',{d:'M19 11H13V5H11V11H5V13H11V19H13V13H19Z'})])}):null])]);
+}}).mount(iconTarget);

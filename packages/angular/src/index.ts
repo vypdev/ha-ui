@@ -25,3 +25,5 @@ export {Feedback} from './feedback.js';
 export {TextArea} from './text-area.js';
 
 export {Switch} from './switch.js';
+
+export {IconButton} from './icon-button.js';

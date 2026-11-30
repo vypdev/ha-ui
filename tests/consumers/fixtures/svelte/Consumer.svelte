@@ -1,4 +1,10 @@
 <script lang="ts">
+ import {IconButton} from '@vypdev/ha-ui-svelte';
+ import {iconButtonState} from '@vypdev/ha-ui/icon-button-contracts';
+ let iconPressed=$state(false),iconDisabled=$state(false),iconBusy=$state(false),iconReject=$state(false),iconVisible=$state(true),iconRequests=$state(0),iconAccepted=$state(0),iconSubmits=$state(0),iconSaved=$state(''),iconMetadata=$state(false);
+ function iconObserve(event:ButtonPressEvent){iconRequests++;if(iconReject)event.preventDefault();}
+ function iconSave(event:SubmitEvent){event.preventDefault();const form=event.currentTarget as HTMLFormElement,submitter=event.submitter as HTMLButtonElement;iconSaved=JSON.stringify([...new FormData(form,submitter)]);iconMetadata=submitter===form.querySelector('vyp-ha-icon-button')!.submitter;iconSubmits++;}
+
   import {Switch} from '@vypdev/ha-ui-svelte';
   import {switchState} from '@vypdev/ha-ui/switch-contracts';
   import type {SwitchChangeEvent} from '@vypdev/ha-ui/switch';
@@ -100,3 +106,9 @@
  <output aria-label="Switch model">{String(switchChecked)}</output><output aria-label="Switch events">{switchEvents}</output><output aria-label="Saved switch">{switchSaved}</output>
  <form onsubmit={switchSave}>{#if switchVisible}<Switch id="bound-switch" state={switchState({label:'Enable household alerts',required:true})} checked={switchChecked} disabled={switchDisabled} name="alerts" onCheckedRequest={switchObserve} onCheckedChange={value=>switchChecked=value} />{/if}<button type="submit">Save switch</button><button type="reset">Reset switch</button></form>
 </section>
+
+<section><button onclick={()=>iconReject=!iconReject}>Reject icon changes</button><button onclick={()=>iconDisabled=!iconDisabled}>Toggle icon disabled</button><button onclick={()=>iconBusy=!iconBusy}>Toggle icon busy</button><button onclick={()=>iconVisible=!iconVisible}>Toggle icon</button>
+<output aria-label="Icon model">{String(iconPressed)}</output><output aria-label="Icon requests">{iconRequests}</output><output aria-label="Icon accepted">{iconAccepted}</output><output aria-label="Icon submits">{iconSubmits}</output><output aria-label="Saved icon">{iconSaved}</output><output aria-label="Icon submitter">{String(iconMetadata)}</output>
+<form aria-label="Icon action form" onsubmit={iconSave}>{#if iconVisible}<IconButton id="bound-icon-button" state={iconButtonState({label:'Pin item',pressed:iconPressed,loading:iconBusy})} type="submit" name="action" value="pin" disabled={iconDisabled} onPressRequest={iconObserve} onPress={()=>{iconAccepted++;iconPressed=!iconPressed;}} {icon} />{/if}</form></section>
+
+{#snippet icon()}<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19 11H13V5H11V11H5V13H11V19H13V13H19Z" /></svg>{/snippet}

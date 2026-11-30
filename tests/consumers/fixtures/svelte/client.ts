@@ -1,3 +1,5 @@
+import {registerIconButton} from '@vypdev/ha-ui/icon-button';
+registerIconButton();
 import {registerSwitch} from '@vypdev/ha-ui/switch';
 import {mount} from 'svelte';
 import {registerTabs} from '@vypdev/ha-ui/tabs';

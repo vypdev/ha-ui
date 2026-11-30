@@ -1,0 +1,3599 @@
+{
+  "status": "Current plain IconButton locally qualified against pinned independent originals and clean installed packages",
+  "frontend": "20261028.8",
+  "webawesome": "3.14.0-ha.2",
+  "manifest": "tests/original-controls/manifest.json",
+  "sourceFiles": 16,
+  "sourceIdentity": [
+    {
+      "path": "upstream/components/ha-button.ts",
+      "sha256": "3771bd28bd1fdb30d7ec723ada50e66cc53686103850135104d99021cb2e3d91",
+      "bytes": 9725
+    },
+    {
+      "path": "upstream/components/ha-icon-button.ts",
+      "sha256": "e1b16ce34fe16bc8a2958808a14e9c816b47f7b8364fd5633151c69aa25baba9",
+      "bytes": 3416
+    },
+    {
+      "path": "upstream/components/ha-svg-icon.ts",
+      "sha256": "daa493db11dfd8a0dee3ee3b0a91a8225f4df3e90f58a93807dfb5dfdb92e318",
+      "bytes": 1705
+    }
+  ],
+  "measurements": {
+    "engines": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "samples": 54,
+    "defaultSurface": [
+      48,
+      48
+    ],
+    "defaultIcon": [
+      24,
+      24
+    ],
+    "focusOutlineOffsetCssPx": -4,
+    "hoverOrSelectedLayerOpacity": 0.1,
+    "disabledIconUses": "--ha-color-on-disabled-quiet under the original 0.5-opacity button group",
+    "selectedDisabledLayerRetainsHostColor": true,
+    "disabledGroupOpacity": 0.5,
+    "activeFillUses": "--ha-color-fill-neutral-normal-active"
+  },
+  "knownDifferences": [
+    "The SDK reserves at least a 44px native target for compact custom sizes; original custom size32 measures a 32px native target."
+  ],
+  "humanAndDevice": "Unperformed; no human/device qualification is implied.",
+  "prototypeComparison": {
+    "scope": "Prototype production-module comparison only, not a clean installed package receipt",
+    "states": 96,
+    "engines": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "allExact": true,
+    "errors": [],
+    "installedAcceptance": "pending; source prototype is not a clean installed artifact"
+  },
+  "installedQualification": {
+    "status": "Locally qualified current plain IconButton increment; full common-primitives milestone remains partial",
+    "originalManifest": "tests/original-controls/manifest.json",
+    "frontend": "20261028.8",
+    "webawesome": "3.14.0-ha.2",
+    "sourceFiles": 16,
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "statesPerTheme": 16,
+    "wholeFrames": {
+      "total": 96,
+      "exact": 96
+    },
+    "bindings": [
+      {
+        "framework": "react",
+        "browser": "156.0.8078.4",
+        "actualInstalledBinding": true,
+        "decorativeInertProjection": true,
+        "minimumNativeTarget": 44,
+        "originalRequestOnce": true,
+        "cancellation": true,
+        "controlledPressed": true,
+        "nativeKeyboard": true,
+        "namedForm": true,
+        "realNativeSubmitter": true,
+        "disabledAndLoading": true,
+        "teardownAndRemount": true,
+        "errors": []
+      },
+      {
+        "framework": "vue",
+        "browser": "156.0.8078.4",
+        "actualInstalledBinding": true,
+        "decorativeInertProjection": true,
+        "minimumNativeTarget": 44,
+        "originalRequestOnce": true,
+        "cancellation": true,
+        "controlledPressed": true,
+        "nativeKeyboard": true,
+        "namedForm": true,
+        "realNativeSubmitter": true,
+        "disabledAndLoading": true,
+        "teardownAndRemount": true,
+        "errors": []
+      },
+      {
+        "framework": "angular",
+        "browser": "156.0.8078.4",
+        "actualInstalledBinding": true,
+        "decorativeInertProjection": true,
+        "minimumNativeTarget": 44,
+        "originalRequestOnce": true,
+        "cancellation": true,
+        "controlledPressed": true,
+        "nativeKeyboard": true,
+        "namedForm": true,
+        "realNativeSubmitter": true,
+        "disabledAndLoading": true,
+        "teardownAndRemount": true,
+        "errors": []
+      },
+      {
+        "framework": "svelte",
+        "browser": "156.0.8078.4",
+        "actualInstalledBinding": true,
+        "decorativeInertProjection": true,
+        "minimumNativeTarget": 44,
+        "originalRequestOnce": true,
+        "cancellation": true,
+        "controlledPressed": true,
+        "nativeKeyboard": true,
+        "namedForm": true,
+        "realNativeSubmitter": true,
+        "disabledAndLoading": true,
+        "teardownAndRemount": true,
+        "errors": []
+      }
+    ],
+    "engines": [
+      {
+        "engine": "chromium",
+        "version": "156.0.8078.4",
+        "states": 32,
+        "exactWholeFrames": 32,
+        "behavior": {
+          "namedNativeButton": true,
+          "singularEnterAndSpace": true,
+          "controlledPressed": true,
+          "cancellation": true,
+          "realNativeSubmitter": true,
+          "namedForm": true,
+          "busy": {
+            "focus": true,
+            "nativeDisabled": false,
+            "ariaBusy": "true"
+          },
+          "disabled": true,
+          "fieldsetDisabled": true,
+          "firstLegendEnabled": true,
+          "actualPanel": true,
+          "cleared": true
+        },
+        "errors": [],
+        "external": []
+      },
+      {
+        "engine": "firefox",
+        "version": "157.0",
+        "states": 32,
+        "exactWholeFrames": 32,
+        "behavior": {
+          "namedNativeButton": true,
+          "singularEnterAndSpace": true,
+          "controlledPressed": true,
+          "cancellation": true,
+          "realNativeSubmitter": true,
+          "namedForm": true,
+          "busy": {
+            "focus": true,
+            "nativeDisabled": false,
+            "ariaBusy": "true"
+          },
+          "disabled": true,
+          "fieldsetDisabled": true,
+          "firstLegendEnabled": true,
+          "actualPanel": true,
+          "cleared": true
+        },
+        "errors": [],
+        "external": []
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "states": 32,
+        "exactWholeFrames": 32,
+        "behavior": {
+          "namedNativeButton": true,
+          "singularEnterAndSpace": true,
+          "controlledPressed": true,
+          "cancellation": true,
+          "realNativeSubmitter": true,
+          "namedForm": true,
+          "busy": {
+            "focus": true,
+            "nativeDisabled": false,
+            "ariaBusy": "true"
+          },
+          "disabled": true,
+          "fieldsetDisabled": true,
+          "firstLegendEnabled": true,
+          "actualPanel": true,
+          "cleared": true
+        },
+        "errors": [],
+        "external": []
+      }
+    ],
+    "captureContext": "Separate original and clean installed production pages; 296px card with common 16px surroundings and minimum-44px app-owned toolbar cells. Explicit zero-motion token, reduced motion and pinned local fonts. Raw frames compared exactly without masking, resampling or pixel editing.",
+    "intentionalDifferences": [
+      "Native target reserves at least 44px for compact custom paint sizes; original HA permits a 32px target.",
+      "Pressed semantics, loading, native forms and external disclosure inherit the shared controlled command contract. App-owned icons are inert projection; no icon lookup or HA runtime/API."
+    ],
+    "scopeLimits": [
+      "Targets the plain ha-icon-button; specialized ha-icon-button-toggle/group are not covered by this receipt.",
+      "Actual 200% zoom, VoiceOver, real touch/virtual keyboard and Companion remain unperformed."
+    ]
+  },
+  "stateReceipts": [
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "rest",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "d563d42f0822fce1a447cd40af16d762eb52ce07a7fe525ef7fdaf50e0e6355f"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "d563d42f0822fce1a447cd40af16d762eb52ce07a7fe525ef7fdaf50e0e6355f"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "hover",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "f922ee94a253280ef54268488dfe39e808c226addfa58d8e50895887802d8bf3"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "f922ee94a253280ef54268488dfe39e808c226addfa58d8e50895887802d8bf3"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "focus",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "dc6faa76e23575dc2086190de8e90bb1716438e7ddf8414a61b3ec9d31be1a41"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "dc6faa76e23575dc2086190de8e90bb1716438e7ddf8414a61b3ec9d31be1a41"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "active",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "380468165f48608a2a11afedc061c62645077d3a7aa242eb4e850572faae9591"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "380468165f48608a2a11afedc061c62645077d3a7aa242eb4e850572faae9591"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "selected",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "f922ee94a253280ef54268488dfe39e808c226addfa58d8e50895887802d8bf3"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "f922ee94a253280ef54268488dfe39e808c226addfa58d8e50895887802d8bf3"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "selected-hover",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "f922ee94a253280ef54268488dfe39e808c226addfa58d8e50895887802d8bf3"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "f922ee94a253280ef54268488dfe39e808c226addfa58d8e50895887802d8bf3"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "selected-focus",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "6e1641fc5f856d8b72dd048b0276402bf01ce865a3a990dddb31414fb04691c6"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "6e1641fc5f856d8b72dd048b0276402bf01ce865a3a990dddb31414fb04691c6"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "disabled",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "470ef6f4de83ebdfbb273d6a2436ddc4e8448f0dc6a1f90751be756b4139ff58"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "470ef6f4de83ebdfbb273d6a2436ddc4e8448f0dc6a1f90751be756b4139ff58"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "selected-disabled",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "226f143c7efa95fc2730c7b34f54fb159d3767856f626eb62e42e128184e36c9"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "226f143c7efa95fc2730c7b34f54fb159d3767856f626eb62e42e128184e36c9"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "rtl",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "e7aba5ec2a8bb607c7657443b38b737c3d50f59ab56505a0cbdc9be7ba810e31"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "e7aba5ec2a8bb607c7657443b38b737c3d50f59ab56505a0cbdc9be7ba810e31"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 248,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "scaled",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "d563d42f0822fce1a447cd40af16d762eb52ce07a7fe525ef7fdaf50e0e6355f"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "d563d42f0822fce1a447cd40af16d762eb52ce07a7fe525ef7fdaf50e0e6355f"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "compact",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "fc2884e46c356d487e7adff62e72ac1e12b2387751329072d10121b1dccd56d7"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "fc2884e46c356d487e7adff62e72ac1e12b2387751329072d10121b1dccd56d7"
+      },
+      "pixels": {
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 6,
+          "y": 6,
+          "width": 32,
+          "height": 32
+        },
+        "compactFlowReservation": 12
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "large",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "9532e73451ea6f03fc8ae95f145007fdb5a1c62c6e26d4a6048c0544435a064f"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "9532e73451ea6f03fc8ae95f145007fdb5a1c62c6e26d4a6048c0544435a064f"
+      },
+      "pixels": {
+        "pixels": 16576,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 56,
+          "height": 56
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "custom-color",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "de7219085a418cfbfd5e72d8b7890e94f0527d6516140360dca3a88bf0dcf41a"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "de7219085a418cfbfd5e72d8b7890e94f0527d6516140360dca3a88bf0dcf41a"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "icon20",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "419ff9c558308da2b2e49d47084dfe196e75285b51f421525cf27eebafcc5a41"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "419ff9c558308da2b2e49d47084dfe196e75285b51f421525cf27eebafcc5a41"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "rtl-compact",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "0bfc79246ee1d70931a213c1289517e2aa7b9b2fe9bd6f2d13cd93603f4d0c15"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "0bfc79246ee1d70931a213c1289517e2aa7b9b2fe9bd6f2d13cd93603f4d0c15"
+      },
+      "pixels": {
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 258,
+          "y": 6,
+          "width": 32,
+          "height": 32
+        },
+        "compactFlowReservation": 12
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "rest",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "4a8510783e8c95dc4d28ab342ba5e1030b55e33b1329544bdc91659b7e235e5b"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "4a8510783e8c95dc4d28ab342ba5e1030b55e33b1329544bdc91659b7e235e5b"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "hover",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "7fa90e5101b376baff2fe722b5abe83be8a60a19d9fcb3541ae0058c5056380c"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "7fa90e5101b376baff2fe722b5abe83be8a60a19d9fcb3541ae0058c5056380c"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "focus",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "180b5b4a1082478b9493c8468a7e67fd3f9a233ca9cef4c3858c1b12265504d7"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "180b5b4a1082478b9493c8468a7e67fd3f9a233ca9cef4c3858c1b12265504d7"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "active",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "a342d8b4a7a933404e7e81a44d6fdc9785e10dac0effde911745bf8912cd2fea"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "a342d8b4a7a933404e7e81a44d6fdc9785e10dac0effde911745bf8912cd2fea"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "selected",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "7fa90e5101b376baff2fe722b5abe83be8a60a19d9fcb3541ae0058c5056380c"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "7fa90e5101b376baff2fe722b5abe83be8a60a19d9fcb3541ae0058c5056380c"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "selected-hover",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "7fa90e5101b376baff2fe722b5abe83be8a60a19d9fcb3541ae0058c5056380c"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "7fa90e5101b376baff2fe722b5abe83be8a60a19d9fcb3541ae0058c5056380c"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "selected-focus",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "827417b604ef7457de792c414f57ccf00c713a35ac2bf191b51992b06584f1fc"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "827417b604ef7457de792c414f57ccf00c713a35ac2bf191b51992b06584f1fc"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "disabled",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "c89226e2192c86411c7848b72b28d9dbec8ef7d619d7278bdbb393a8c141a2cc"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "c89226e2192c86411c7848b72b28d9dbec8ef7d619d7278bdbb393a8c141a2cc"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "selected-disabled",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "5ff1f92a29c41fbebb863dbaf589cb0fee4955e2f382ac388198b4d7a1c0fa56"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "5ff1f92a29c41fbebb863dbaf589cb0fee4955e2f382ac388198b4d7a1c0fa56"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "rtl",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "271679698627e8409e14d984d918e995622dfeb822c4ce68fcded1359eeeac68"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "271679698627e8409e14d984d918e995622dfeb822c4ce68fcded1359eeeac68"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 248,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "scaled",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "4a8510783e8c95dc4d28ab342ba5e1030b55e33b1329544bdc91659b7e235e5b"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "4a8510783e8c95dc4d28ab342ba5e1030b55e33b1329544bdc91659b7e235e5b"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "compact",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "90187f1f8322d859534330dac9d998994e61d6bbd434804a7c4d7dd98065782b"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "90187f1f8322d859534330dac9d998994e61d6bbd434804a7c4d7dd98065782b"
+      },
+      "pixels": {
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 6,
+          "y": 6,
+          "width": 32,
+          "height": 32
+        },
+        "compactFlowReservation": 12
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "large",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "1f55f517a375c0df4a8abccf8d88183b9648f832fba12e98cb3fc14615580f18"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "1f55f517a375c0df4a8abccf8d88183b9648f832fba12e98cb3fc14615580f18"
+      },
+      "pixels": {
+        "pixels": 16576,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 56,
+          "height": 56
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "custom-color",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "cf81b9df101d2833a698671ea7fbb158a33f05146d7aa84e3fcb0bb82b98d991"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "cf81b9df101d2833a698671ea7fbb158a33f05146d7aa84e3fcb0bb82b98d991"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "icon20",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "92999b03999f310ac16d5058e74344312670c6f5541e521d6f7c26ea27089cae"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "92999b03999f310ac16d5058e74344312670c6f5541e521d6f7c26ea27089cae"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "rtl-compact",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "b63964f9a7dda560ff2e488b511903a539eaa7cbfc07489d5bc4ff39fb67aceb"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "b63964f9a7dda560ff2e488b511903a539eaa7cbfc07489d5bc4ff39fb67aceb"
+      },
+      "pixels": {
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 258,
+          "y": 6,
+          "width": 32,
+          "height": 32
+        },
+        "compactFlowReservation": 12
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "rest",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "48655e4e3c36c0d055781b3e1eb425a83966eb9067065463a6110ba6535fc124"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "48655e4e3c36c0d055781b3e1eb425a83966eb9067065463a6110ba6535fc124"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "hover",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "b8c617dd74ad98bb0be8ca7b1ced8ed7da135d59264a4f5306bcbaf17bde3928"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "b8c617dd74ad98bb0be8ca7b1ced8ed7da135d59264a4f5306bcbaf17bde3928"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "focus",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "a306d94af3c79c5c9ad79f7367f1e6a6fb95de4aaa6e674e95d5be009014c263"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "a306d94af3c79c5c9ad79f7367f1e6a6fb95de4aaa6e674e95d5be009014c263"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "active",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "f41c4f40ba2bcf64b5e6609816c510ee7427969560f7a658972f98803e4a602d"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "f41c4f40ba2bcf64b5e6609816c510ee7427969560f7a658972f98803e4a602d"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "selected",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "b8c617dd74ad98bb0be8ca7b1ced8ed7da135d59264a4f5306bcbaf17bde3928"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "b8c617dd74ad98bb0be8ca7b1ced8ed7da135d59264a4f5306bcbaf17bde3928"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "selected-hover",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "b8c617dd74ad98bb0be8ca7b1ced8ed7da135d59264a4f5306bcbaf17bde3928"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "b8c617dd74ad98bb0be8ca7b1ced8ed7da135d59264a4f5306bcbaf17bde3928"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "selected-focus",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "6f519fee99420479164e20355933629ff26fe3d13bdfe12838ae93e5be1aa93d"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "6f519fee99420479164e20355933629ff26fe3d13bdfe12838ae93e5be1aa93d"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "disabled",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "20365ccaa385bad9374d7bdcd7c174efa5a87c50c675f494962ee74b2aa2d784"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "20365ccaa385bad9374d7bdcd7c174efa5a87c50c675f494962ee74b2aa2d784"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "selected-disabled",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "f3a64a74fbc399afffa075cab301e2c20056ae57a8f2e84c7d1bc543b3267e77"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "f3a64a74fbc399afffa075cab301e2c20056ae57a8f2e84c7d1bc543b3267e77"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "rtl",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "c864f0cd4657a47dc7080060d93ef30496a5c3035652230c4954287b279f7149"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "c864f0cd4657a47dc7080060d93ef30496a5c3035652230c4954287b279f7149"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 248,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "scaled",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "48655e4e3c36c0d055781b3e1eb425a83966eb9067065463a6110ba6535fc124"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "48655e4e3c36c0d055781b3e1eb425a83966eb9067065463a6110ba6535fc124"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "compact",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "72f052b2a1c08d022e7aac0a73cba2d0eed5b8016319065d49fe2e418534cc6a"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "72f052b2a1c08d022e7aac0a73cba2d0eed5b8016319065d49fe2e418534cc6a"
+      },
+      "pixels": {
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 6,
+          "y": 6,
+          "width": 32,
+          "height": 32
+        },
+        "compactFlowReservation": 12
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "large",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "1e86d7447da2a7e0d7f9253d520b57e30b744c9c6955bea5121f0c1657dcaab0"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "1e86d7447da2a7e0d7f9253d520b57e30b744c9c6955bea5121f0c1657dcaab0"
+      },
+      "pixels": {
+        "pixels": 16576,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 56,
+          "height": 56
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "custom-color",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "7564bf7121e86b1bf2ba300dd26b4b85efe3d7ad03f5f9ac43d7c80f31efad6f"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "7564bf7121e86b1bf2ba300dd26b4b85efe3d7ad03f5f9ac43d7c80f31efad6f"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "icon20",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "d04896972d5087c98513c5f2f69058778106ed53c6e17d223ba2fcd8b5e1f54f"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "d04896972d5087c98513c5f2f69058778106ed53c6e17d223ba2fcd8b5e1f54f"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "rtl-compact",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "1f105bc7ea59d15850705a4632cfc00f6aacfafc77a93a06050fe0d47434311b"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "1f105bc7ea59d15850705a4632cfc00f6aacfafc77a93a06050fe0d47434311b"
+      },
+      "pixels": {
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 258,
+          "y": 6,
+          "width": 32,
+          "height": 32
+        },
+        "compactFlowReservation": 12
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "rest",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "8b20b96739d0e20871b0d54315500e7f0f821cb68ceb8f34341489652cdbdef5"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "8b20b96739d0e20871b0d54315500e7f0f821cb68ceb8f34341489652cdbdef5"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "hover",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "d7c17b17fe320198f7306094c9609ce57388154f5e4749951aa849b156146414"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "d7c17b17fe320198f7306094c9609ce57388154f5e4749951aa849b156146414"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "focus",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "54df2b2f72c89b1a0fb87b8c5aa5d5c592d20a7ab9a77951001d53aa9488768f"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "54df2b2f72c89b1a0fb87b8c5aa5d5c592d20a7ab9a77951001d53aa9488768f"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "active",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "0c3493b346f742c68cc5aba945890371aac14af856b49bc234f6b1f5fae2a9c1"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "0c3493b346f742c68cc5aba945890371aac14af856b49bc234f6b1f5fae2a9c1"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "selected",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "d7c17b17fe320198f7306094c9609ce57388154f5e4749951aa849b156146414"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "d7c17b17fe320198f7306094c9609ce57388154f5e4749951aa849b156146414"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "selected-hover",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "d7c17b17fe320198f7306094c9609ce57388154f5e4749951aa849b156146414"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "d7c17b17fe320198f7306094c9609ce57388154f5e4749951aa849b156146414"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "selected-focus",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "13cb1a569a5d667cb1f4dc30e637ed9eae5fc38b3dde891e08155f75994d1ecf"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "13cb1a569a5d667cb1f4dc30e637ed9eae5fc38b3dde891e08155f75994d1ecf"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "disabled",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "d6af9c6306807e6231ea1577e0f5f9bb4da50bd8841ac374362c1b5593ff7590"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "d6af9c6306807e6231ea1577e0f5f9bb4da50bd8841ac374362c1b5593ff7590"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "selected-disabled",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "40555459652dad655bf66ed8f11ab23b61b64d7c058750d077987af77b4124af"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "40555459652dad655bf66ed8f11ab23b61b64d7c058750d077987af77b4124af"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "rtl",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "9c3dadf45ba0c8968359b829002b5c6a21b9ba260a440d361342aa5a7c8962d4"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "9c3dadf45ba0c8968359b829002b5c6a21b9ba260a440d361342aa5a7c8962d4"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 248,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "scaled",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "8b20b96739d0e20871b0d54315500e7f0f821cb68ceb8f34341489652cdbdef5"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "8b20b96739d0e20871b0d54315500e7f0f821cb68ceb8f34341489652cdbdef5"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "compact",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "319e1e5a28513c42801e30b96e12fb16e38e2395221bc977fbcbecf96a36b9c1"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "319e1e5a28513c42801e30b96e12fb16e38e2395221bc977fbcbecf96a36b9c1"
+      },
+      "pixels": {
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 6,
+          "y": 6,
+          "width": 32,
+          "height": 32
+        },
+        "compactFlowReservation": 12
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "large",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "b2da12b7bf285c6b00e3c04a35b7d1f9d8c882eb9c21aa21aea3808f59998b4e"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "b2da12b7bf285c6b00e3c04a35b7d1f9d8c882eb9c21aa21aea3808f59998b4e"
+      },
+      "pixels": {
+        "pixels": 16576,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 56,
+          "height": 56
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "custom-color",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "248eab756862a1228717c8965f691a3f6c1dc5ed4370eb99991317ca87e13dbd"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "248eab756862a1228717c8965f691a3f6c1dc5ed4370eb99991317ca87e13dbd"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "icon20",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "db96858e3157df36014aca9a00f7b8f75405f1c6ddeb448c83161aa9051b5df4"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "db96858e3157df36014aca9a00f7b8f75405f1c6ddeb448c83161aa9051b5df4"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "rtl-compact",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "af742dcdbf297c8e9ff94328ebc23a3c81a90679e7468170d46464bf08d34e98"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "af742dcdbf297c8e9ff94328ebc23a3c81a90679e7468170d46464bf08d34e98"
+      },
+      "pixels": {
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 258,
+          "y": 6,
+          "width": 32,
+          "height": 32
+        },
+        "compactFlowReservation": 12
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "rest",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "11ef31ca25ea8c3368a5e45209e980477748db5ea094b93eb6aa2aa4ba04c587"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "11ef31ca25ea8c3368a5e45209e980477748db5ea094b93eb6aa2aa4ba04c587"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "hover",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "c78e1b30c0fc43074bcd1244b5c771a8b1328350720c79990718f2d3c1918038"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "c78e1b30c0fc43074bcd1244b5c771a8b1328350720c79990718f2d3c1918038"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "focus",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "4ae4fb683556469768096a74718b9703e5be8faa9b58908c822efaea317728d6"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "4ae4fb683556469768096a74718b9703e5be8faa9b58908c822efaea317728d6"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "active",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "e537ee7d92e7e387dfd12a7ac708e7a72563fec9e6d2eaa136b73f4b03851de3"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "e537ee7d92e7e387dfd12a7ac708e7a72563fec9e6d2eaa136b73f4b03851de3"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "selected",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "c78e1b30c0fc43074bcd1244b5c771a8b1328350720c79990718f2d3c1918038"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "c78e1b30c0fc43074bcd1244b5c771a8b1328350720c79990718f2d3c1918038"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "selected-hover",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "c78e1b30c0fc43074bcd1244b5c771a8b1328350720c79990718f2d3c1918038"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "c78e1b30c0fc43074bcd1244b5c771a8b1328350720c79990718f2d3c1918038"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "selected-focus",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "bb8881985ec4fc1ab5dce3a5685bedc326e73bc603a57b43ef788bf5cc33e546"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "bb8881985ec4fc1ab5dce3a5685bedc326e73bc603a57b43ef788bf5cc33e546"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "disabled",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "17d993c4e8f886b9af1c7eba72419b928bcbb67cc0b86597621f826ed148f95d"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "17d993c4e8f886b9af1c7eba72419b928bcbb67cc0b86597621f826ed148f95d"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "selected-disabled",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "1ee6fc2ab41d3f385a7293388be26234c9a211fae143df90f26c68aa4f806b24"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "1ee6fc2ab41d3f385a7293388be26234c9a211fae143df90f26c68aa4f806b24"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "rtl",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "e9339bb7e1bf8e8fa69de80bbf814d2cd567658927fc4dcf1f376d3c0ea7a503"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "e9339bb7e1bf8e8fa69de80bbf814d2cd567658927fc4dcf1f376d3c0ea7a503"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 248,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "scaled",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "11ef31ca25ea8c3368a5e45209e980477748db5ea094b93eb6aa2aa4ba04c587"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "11ef31ca25ea8c3368a5e45209e980477748db5ea094b93eb6aa2aa4ba04c587"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "compact",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "55b7fbaa386cabcc582c997a62d39fc64317508d5240b0686912c563cd7b0c86"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "55b7fbaa386cabcc582c997a62d39fc64317508d5240b0686912c563cd7b0c86"
+      },
+      "pixels": {
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 6,
+          "y": 6,
+          "width": 32,
+          "height": 32
+        },
+        "compactFlowReservation": 12
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "large",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "b7e002d73baeedb01b244e2385d8d92a5aabed7f7087de417d8bec9f055888c3"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "b7e002d73baeedb01b244e2385d8d92a5aabed7f7087de417d8bec9f055888c3"
+      },
+      "pixels": {
+        "pixels": 16576,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 56,
+          "height": 56
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "custom-color",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "798996af3ca740115b323b9d07bef670973367db17f369b16d7d4a4414ab4bf8"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "798996af3ca740115b323b9d07bef670973367db17f369b16d7d4a4414ab4bf8"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "icon20",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "31ea8b3ae7258ac30b63716558807f13c2148f17664fbbada6f7e18528d84209"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "31ea8b3ae7258ac30b63716558807f13c2148f17664fbbada6f7e18528d84209"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "rtl-compact",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "829800da759d40cc893dbf4fc0e5e556beb899d24304754cc6db37d31cdfcea5"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "829800da759d40cc893dbf4fc0e5e556beb899d24304754cc6db37d31cdfcea5"
+      },
+      "pixels": {
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 258,
+          "y": 6,
+          "width": 32,
+          "height": 32
+        },
+        "compactFlowReservation": 12
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "rest",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "1a5ef77c8e842843a0dda5d241535102e48c1d56055d5d982636139bebe42ce3"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "1a5ef77c8e842843a0dda5d241535102e48c1d56055d5d982636139bebe42ce3"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "hover",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "980e9f167d5b08ece7402b90f7cc9027bba0f68bb2358e170caa65335663e318"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "980e9f167d5b08ece7402b90f7cc9027bba0f68bb2358e170caa65335663e318"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "focus",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "1ea5cb07715fb0b892c307a83136a00cf4ec18a9a3078f3e9ba3ed75eaab5291"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "1ea5cb07715fb0b892c307a83136a00cf4ec18a9a3078f3e9ba3ed75eaab5291"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "active",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "926f65ac72c09aeece30d932f3680b9c4d5eec729c4175d4522c5c33f5dbcc72"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "926f65ac72c09aeece30d932f3680b9c4d5eec729c4175d4522c5c33f5dbcc72"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "selected",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "980e9f167d5b08ece7402b90f7cc9027bba0f68bb2358e170caa65335663e318"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "980e9f167d5b08ece7402b90f7cc9027bba0f68bb2358e170caa65335663e318"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "selected-hover",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "980e9f167d5b08ece7402b90f7cc9027bba0f68bb2358e170caa65335663e318"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "980e9f167d5b08ece7402b90f7cc9027bba0f68bb2358e170caa65335663e318"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "selected-focus",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "05026b8675f0bc91665e5e7e2ca743c915db058249010e0cf6af3642d24ba151"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "05026b8675f0bc91665e5e7e2ca743c915db058249010e0cf6af3642d24ba151"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "disabled",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "f5f1c5352480d790c399b5c42fb4f6d4580f5f9e1d2fb598dd7fb8ab70ff2ec0"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "f5f1c5352480d790c399b5c42fb4f6d4580f5f9e1d2fb598dd7fb8ab70ff2ec0"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "selected-disabled",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "6eff6687ad5b2d7d6b237676a80f138dffd6949565540e818c53a700dd1a56e2"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "6eff6687ad5b2d7d6b237676a80f138dffd6949565540e818c53a700dd1a56e2"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "rtl",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "174165cc1a69692d240a0087bcf7cd01924ba8b67fb3ac5fcadcca249a9d50e9"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "174165cc1a69692d240a0087bcf7cd01924ba8b67fb3ac5fcadcca249a9d50e9"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 248,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "scaled",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "1a5ef77c8e842843a0dda5d241535102e48c1d56055d5d982636139bebe42ce3"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "1a5ef77c8e842843a0dda5d241535102e48c1d56055d5d982636139bebe42ce3"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "compact",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "d513328536cbe3c3f795b32ec0bb013f2e5ed905f35a939c165a30db44145f71"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "d513328536cbe3c3f795b32ec0bb013f2e5ed905f35a939c165a30db44145f71"
+      },
+      "pixels": {
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 6,
+          "y": 6,
+          "width": 32,
+          "height": 32
+        },
+        "compactFlowReservation": 12
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "large",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "29cfee1d94f439ca7e7115858a634142937bb8ca961ddaca06abe6258c6f4c0b"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "29cfee1d94f439ca7e7115858a634142937bb8ca961ddaca06abe6258c6f4c0b"
+      },
+      "pixels": {
+        "pixels": 16576,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 56,
+          "height": 56
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "custom-color",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "8ef63c3cda7bf4427681455bd9078efd9882c741577fd6618d8be50c606a974d"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "8ef63c3cda7bf4427681455bd9078efd9882c741577fd6618d8be50c606a974d"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "icon20",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "c48e4b1157d3ad0a96f41584e1037703044ba3dc9eeab50fa546544120dd9522"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "c48e4b1157d3ad0a96f41584e1037703044ba3dc9eeab50fa546544120dd9522"
+      },
+      "pixels": {
+        "pixels": 14208,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        "compactFlowReservation": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "rtl-compact",
+      "originalImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "26a57233588cf942614700c4a6afc68305917b19656d6e36bbcab8f0e59ad233"
+      },
+      "installedImage": {
+        "frames": 3,
+        "twoConsecutiveEqual": true,
+        "sha256": "26a57233588cf942614700c4a6afc68305917b19656d6e36bbcab8f0e59ad233"
+      },
+      "pixels": {
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "x": 258,
+          "y": 6,
+          "width": 32,
+          "height": 32
+        },
+        "compactFlowReservation": 12
+      }
+    }
+  ]
+}

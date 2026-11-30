@@ -48,3 +48,9 @@ The binary [Switch primitive](docs/switch-contract.md) adds controlled switch se
 all four bindings and an owned native target row. The current increment passes
 independent original/installed comparisons in three engines, with the larger target
 and hint spacing explicitly recorded. The common-primitives milestone remains in progress.
+
+The named [IconButton primitive](docs/icon-button-contract.md) reuses the native
+command renderer with HA toolbar paint, decorative icon projection and inset
+focus. The current increment passes 96 exact original/installed comparisons and
+all four compiled bindings. Its compact target and supported plain variant are
+explicit; specialized icon-toggle/group variants remain separate work.

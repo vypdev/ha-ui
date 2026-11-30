@@ -1,3 +1,4 @@
+import {exerciseFrameworkIconButton} from './icon-buttons.ts';
 import {exerciseFrameworkSwitch} from './switches.ts';
 import {exerciseFrameworkDisclosure} from './framework-disclosure.ts';
 import {exerciseFrameworkTextArea} from './textareas.ts';
@@ -98,6 +99,7 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
       const select=await exerciseFrameworkSelect(page,root,framework);
       const checkbox=await exerciseFrameworkCheckbox(page,root,framework);
       const binarySwitch=await exerciseFrameworkSwitch(page);
+      const iconButton=await exerciseFrameworkIconButton(page);
       const dialog=await exerciseFrameworkDialog(page,root,framework);
       const card=await exerciseFrameworkCard(page,root,framework);
       const layout=await exerciseFrameworkLayout(page,root,framework);
@@ -172,7 +174,7 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
         await notePage.locator('vyp-ha-textarea').screenshot({path:join(root,'test-results','packed-'+framework+'-textarea-dark-es-390.png')});
       }finally{await notePage.close();}
       assert.deepEqual(errors,[]);
-      results.push({framework,compiled:true,frozenOfflineInstall:true,noForeignFramework:true,candidateArchives,props:true,events:true,slots:true,disabled:true,runtimeSpanishAndTheme:true,keyboard:true,teardownAndRemount:true,nativeHostAttributes,navigationIcons,nestedSelectionIsolated:true,textArea,textField,button,disclosure,select,checkbox,binarySwitch,dialog,card,layout,feedback,browser:browser.version(),errors});
+      results.push({framework,compiled:true,frozenOfflineInstall:true,noForeignFramework:true,candidateArchives,props:true,events:true,slots:true,disabled:true,runtimeSpanishAndTheme:true,keyboard:true,teardownAndRemount:true,nativeHostAttributes,navigationIcons,nestedSelectionIsolated:true,textArea,textField,button,disclosure,select,checkbox,binarySwitch,iconButton,dialog,card,layout,feedback,browser:browser.version(),errors});
       console.log('Packed '+framework+' compiler, bindings and real Chromium lifecycle passed');
     } finally {await page.close();await server.close();}
   }

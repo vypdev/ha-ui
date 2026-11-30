@@ -40,12 +40,14 @@ export async function exerciseInstalledCoexistence(root:string,consumer:string,c
     await page.waitForFunction(()=>document.getElementById('receipt')!.dataset.ready==='true');
     const receipt:Receipt=JSON.parse((await page.locator('#receipt').textContent())!);
     assert.equal(receipt.independentConstructors,true);assert.equal(receipt.canonicalAgreement,true);assert.equal(receipt.canonicalConstruction,true);
-    assert.equal(receipt.registeredTags.length,12);assert.match(receipt.fingerprint,/^sha256:[a-f0-9]{64}$/u);
+    assert.equal(receipt.registeredTags.length,13);assert.match(receipt.fingerprint,/^sha256:[a-f0-9]{64}$/u);
     assert.deepEqual(receipt.incompatible,{rejected:true,code:'incompatible_component_cohort',message:'vyp-ha-button registration conflict; load one compatible ha-ui component cohort'});
     assert.equal(receipt.definitionsPreserved,true);assert.equal(receipt.firstFocusPreserved,true);
     for(const name of ['A','B']){
      await page.getByRole('button',{name:'Activate '+name,exact:true}).click();
      assert.equal(await page.locator('form[data-app='+name+']').getAttribute('data-requests'),'1');
+     await page.getByRole('button',{name:'Pin '+name,exact:true}).click();
+     assert.equal(await page.getByRole('button',{name:'Pin '+name,exact:true}).getAttribute('aria-pressed'),'true');
      await page.getByRole('textbox',{name:'Task '+name,exact:true}).fill('Edited '+name);
      await page.getByRole('button',{name:'Submit '+name,exact:true}).click();
      await page.waitForFunction(name=>document.querySelector<HTMLFormElement>('form[data-app='+name+']')!.dataset.submitted!==undefined,name);

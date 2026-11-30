@@ -42,3 +42,6 @@ export type {TextAreaProps} from './text-area.js';
 
 export {Switch} from './switch.js';
 export type {SwitchProps} from './switch.js';
+
+export {IconButton} from './icon-button.js';
+export type {IconButtonProps} from './icon-button.js';

@@ -18,7 +18,7 @@ async function fixture(){
 }
 async function changeManifest(target,update){const path=join(target,'tests/original-controls/manifest.json'),value=JSON.parse(await readFile(path,'utf8'));update(value);await writeFile(path,JSON.stringify(value));}
 test('pins the unmodified frontend, dependency lock and complete loaded-font bytes',async()=>{
- const accepted=await verifyOriginalControls(root);expect(accepted.frontend).toBe('20261028.8');expect(accepted.sources).toHaveLength(13);
+ const accepted=await verifyOriginalControls(root);expect(accepted.frontend).toBe('20261028.8');expect(accepted.sources).toHaveLength(16);
  expect(accepted.packages).toEqual({'@home-assistant/webawesome':'3.14.0-ha.2',lit:'3.3.3','roboto-fontface':'0.10.0'});
 });
 test('rejects malformed or incomplete original manifests',async()=>{
@@ -50,7 +50,7 @@ test('rejects output outside build and changed originals before creating referen
 test('builds and renders the real original with no SDK registration or external requests',{timeout:30000},async()=>{
  await mkdir(join(root,'build'),{recursive:true});const output=await mkdtemp(join(root,'build/original-controls-test-'));owned.push(output);
  const result=await buildOriginalControls(root,relative(root,output));expect(result.frontend).toBe('20261028.8');
- const manifest=JSON.parse(await readFile(join(output,'source-provenance.json'),'utf8'));expect(manifest.sources).toHaveLength(13);
+ const manifest=JSON.parse(await readFile(join(output,'source-provenance.json'),'utf8'));expect(manifest.sources).toHaveLength(16);
  const before=await readFile(join(root,'tests/original-controls/upstream/components/ha-switch.ts'));
  expect(createHash('sha256').update(before).digest('hex')).toBe(manifest.sources.find(x=>x.path==='upstream/components/ha-switch.ts').sha256);
  expect((await readdir(join(output,'assets'))).some(path=>path.endsWith('.woff2'))).toBe(true);
@@ -63,6 +63,10 @@ test('builds and renders the real original with no SDK registration or external 
   await page.goto(origin);await page.waitForFunction(()=>document.body.dataset.ready==='true');
   const original=await page.locator('ha-switch').evaluate(host=>({registered:customElements.get('ha-switch')===host.constructor,sdk:customElements.get('vyp-ha-switch')!==undefined,track:host.shadowRoot.querySelector('.switch').getBoundingClientRect().toJSON(),thumb:host.shadowRoot.querySelector('.thumb').getBoundingClientRect().toJSON(),font:getComputedStyle(host).fontFamily}));
   expect(original.registered).toBe(true);expect(original.sdk).toBe(false);expect(original.track.width).toBe(48);expect(original.track.height).toBe(24);expect(original.thumb.width).toBe(18);expect(original.font).toContain('Roboto');expect(errors).toEqual([]);expect(external).toEqual([]);
+  await page.goto(origin+'/?family=icon-button');await page.waitForFunction(()=>document.body.dataset.ready==='true');
+  const icon=await page.locator('ha-icon-button').evaluate(host=>{const inner=host.shadowRoot.querySelector('ha-button'),native=inner.shadowRoot.querySelector('button');return{original:customElements.get('ha-icon-button')===host.constructor,sdk:customElements.get('vyp-ha-icon-button')!==undefined,nativeLabel:native.getAttribute('aria-label'),target:[native.getBoundingClientRect().width,native.getBoundingClientRect().height],focusOffset:getComputedStyle(native).outlineOffset};});
+  expect(icon).toEqual({original:true,sdk:false,nativeLabel:'Add item',target:[48,48],focusOffset:'-4px'});expect(errors).toEqual([]);expect(external).toEqual([]);
+
  }finally{await browser.close();await new Promise((done,reject)=>server.httpServer.close(error=>error?reject(error):done()));}
 });
 

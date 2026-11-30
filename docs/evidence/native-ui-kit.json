@@ -15,10 +15,10 @@
   "source": {
     "componentCohort": {
       "protocol": 1,
-      "fingerprint": "sha256:6395866e4e0b88b11d2570f54c9b322e5819050b89995db2e60f16046db8f919",
+      "fingerprint": "sha256:d15a0e72a26a427fb0332ea1c44c8c9c4f1b935ee3ea7e8e43769e433132955f",
       "version": "0.1.0-next.5"
     },
-    "stateAtQualification": "Product runtime and exact five archives qualified on aacd9cd; separate comparator-only correction adds no package byte changes and passes full Linux strict/source/coverage plus installed/original gates. Remote results remain separately identified."
+    "stateAtQualification": "IconButton working tree based on 32e181094837b30e223fbd571c0d2f11b19b5b37; exact tested five-package archive identities below. Remote qualification is separately identified by source revision."
   },
   "milestones": [
     {
@@ -30,7 +30,7 @@
     },
     {
       "id": "coexistence",
-      "status": "passed for current twelve-element cohort",
+      "status": "passed for current thirteen-element cohort",
       "scope": "Compatible independently built bundles in both load orders and bounded incompatible-cohort preservation"
     },
     {
@@ -51,8 +51,8 @@
       "id": "primitives",
       "status": "partial",
       "scope": "All approved common public controls and four bindings",
-      "completed": "Binary Switch with four actual installed bindings, native forms and three-engine independent HA reference comparisons",
-      "remaining": "All other approved common public primitives and their full qualification"
+      "completed": "Binary Switch and named plain IconButton, four actual installed bindings, native forms and three-engine independent HA reference comparisons",
+      "remaining": "All other approved public common primitives and full qualification; specialized HA icon-toggle/group variants are not claimed"
     },
     {
       "id": "composition",
@@ -85,39 +85,39 @@
     {
       "result": "passed",
       "command": "pnpm exec vitest run --coverage --maxWorkers=2",
-      "testFiles": 114,
-      "tests": 1866,
+      "testFiles": 121,
+      "tests": 1947,
       "coverage": {
         "statements": {
-          "covered": 4076,
-          "total": 4076,
+          "covered": 4223,
+          "total": 4223,
           "percent": 100
         },
         "branches": {
-          "covered": 2770,
-          "total": 2770,
+          "covered": 2841,
+          "total": 2841,
           "percent": 100
         },
         "functions": {
-          "covered": 1005,
-          "total": 1005,
+          "covered": 1041,
+          "total": 1041,
           "percent": 100
         },
         "lines": {
-          "covered": 2009,
-          "total": 2009,
+          "covered": 2066,
+          "total": 2066,
           "percent": 100
         },
         "perFile": true,
-        "fullyCoveredFiles": 111,
+        "fullyCoveredFiles": 118,
         "emptyFiles": 3
       },
-      "scope": "All retained source/story/architecture cases plus binary Switch contracts, renderer, four source bindings and independent original builder"
+      "scope": "Every retained source/story/architecture case, original builder, Switch raster calibration and new IconButton contracts, shared renderer, all four bindings and catalog examples"
     },
     {
       "result": "passed",
       "command": "pnpm test:package",
-      "scope": "Two sequential independently bounded 180s phases: retained reproducible offline core/four-binding/foundation/disclosure/coexistence consumers, then fresh installed Switch versus separate original HA in three engines. No retained phase or assertion removed.",
+      "scope": "Three sequential independently bounded 180s phases: retained reproducible offline core/four-binding/foundation/disclosure/coexistence consumers, then Switch originals, then fresh installed IconButton versus separate original HA in three engines. No prior phase/assertion removed or deadline increased.",
       "frameworks": [
         "react",
         "vue",
@@ -134,32 +134,32 @@
         {
           "coordinate": "@vypdev/ha-ui",
           "version": "0.1.0-next.5",
-          "sha256": "171a961ee6a9cc4a0a0d81f882f6080cfea2b977b4feb5b62e38363f8a802ca4",
-          "bytes": 608891
+          "sha256": "478bf71f5336ad35582c043a194c9836e3aec2afd716cd1a1660ea487c43c251",
+          "bytes": 612824
         },
         {
           "coordinate": "@vypdev/ha-ui-angular",
           "version": "0.1.0-next.5",
-          "sha256": "48328200a19d4f4e4fd0c789f046522be954ba247956dec202a8f837bb5b43db",
-          "bytes": 13544
+          "sha256": "5209a7608442621ddb5f2f39186e5dfedd25eebd414d5cb576264e83b3605e9b",
+          "bytes": 14015
         },
         {
           "coordinate": "@vypdev/ha-ui-react",
           "version": "0.1.0-next.5",
-          "sha256": "f912a55fc245ba7b0f73dde8461fbde8e0fa25487df82db7f856fa88af197860",
-          "bytes": 14098
+          "sha256": "658b1c6191e939d2c07a3b79e9eaf83a2632eaf2dc3d6d37d6be0826bf7556c4",
+          "bytes": 15123
         },
         {
           "coordinate": "@vypdev/ha-ui-svelte",
           "version": "0.1.0-next.5",
-          "sha256": "0d7556ad35378f9942dc20da344722973bc95240191b05a93e6734cff8e6aa13",
-          "bytes": 6760
+          "sha256": "80af4140236765ad6ceb0b7b48459620e6a92e7eefb09e69324012875ef8f1e2",
+          "bytes": 7040
         },
         {
           "coordinate": "@vypdev/ha-ui-vue",
           "version": "0.1.0-next.5",
-          "sha256": "bc54fdfb0a5ed418079d858c8f8947403548666f55f003b881bdca460966b8d3",
-          "bytes": 14984
+          "sha256": "598bc40d647c27fc0d5940839a3a769b66eece3dc4fc219b2abeeb3091de8ec4",
+          "bytes": 15795
         }
       ],
       "coexistence": {
@@ -187,10 +187,11 @@
               "vyp-ha-grid",
               "vyp-ha-switch",
               "vyp-ha-row",
-              "vyp-ha-feedback"
+              "vyp-ha-feedback",
+              "vyp-ha-icon-button"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:6395866e4e0b88b11d2570f54c9b322e5819050b89995db2e60f16046db8f919",
+            "fingerprint": "sha256:d15a0e72a26a427fb0332ea1c44c8c9c4f1b935ee3ea7e8e43769e433132955f",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -226,10 +227,11 @@
               "vyp-ha-grid",
               "vyp-ha-switch",
               "vyp-ha-row",
-              "vyp-ha-feedback"
+              "vyp-ha-feedback",
+              "vyp-ha-icon-button"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:6395866e4e0b88b11d2570f54c9b322e5819050b89995db2e60f16046db8f919",
+            "fingerprint": "sha256:d15a0e72a26a427fb0332ea1c44c8c9c4f1b935ee3ea7e8e43769e433132955f",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -265,10 +267,11 @@
               "vyp-ha-grid",
               "vyp-ha-switch",
               "vyp-ha-row",
-              "vyp-ha-feedback"
+              "vyp-ha-feedback",
+              "vyp-ha-icon-button"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:6395866e4e0b88b11d2570f54c9b322e5819050b89995db2e60f16046db8f919",
+            "fingerprint": "sha256:d15a0e72a26a427fb0332ea1c44c8c9c4f1b935ee3ea7e8e43769e433132955f",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -304,10 +307,11 @@
               "vyp-ha-grid",
               "vyp-ha-switch",
               "vyp-ha-row",
-              "vyp-ha-feedback"
+              "vyp-ha-feedback",
+              "vyp-ha-icon-button"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:6395866e4e0b88b11d2570f54c9b322e5819050b89995db2e60f16046db8f919",
+            "fingerprint": "sha256:d15a0e72a26a427fb0332ea1c44c8c9c4f1b935ee3ea7e8e43769e433132955f",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -343,10 +347,11 @@
               "vyp-ha-grid",
               "vyp-ha-switch",
               "vyp-ha-row",
-              "vyp-ha-feedback"
+              "vyp-ha-feedback",
+              "vyp-ha-icon-button"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:6395866e4e0b88b11d2570f54c9b322e5819050b89995db2e60f16046db8f919",
+            "fingerprint": "sha256:d15a0e72a26a427fb0332ea1c44c8c9c4f1b935ee3ea7e8e43769e433132955f",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -382,10 +387,11 @@
               "vyp-ha-grid",
               "vyp-ha-switch",
               "vyp-ha-row",
-              "vyp-ha-feedback"
+              "vyp-ha-feedback",
+              "vyp-ha-icon-button"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:6395866e4e0b88b11d2570f54c9b322e5819050b89995db2e60f16046db8f919",
+            "fingerprint": "sha256:d15a0e72a26a427fb0332ea1c44c8c9c4f1b935ee3ea7e8e43769e433132955f",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -737,7 +743,8 @@
         "HAUI-I46-R6"
       ],
       "scenario": "Icon button has a required accessible name, HA toolbar geometry, decorative icon projection and usable hit target.",
-      "status": "pending"
+      "status": "passed for current plain IconButton increment",
+      "evidence": "Required native accessible name/title, inert decorative projection, 48px default paint/inset focus, selected/hover/active/disabled group and >=44px reserved compact target; 96 exact whole-frame original/installed comparisons in three engines and all four actual installed bindings. Specialized ha-icon-button-toggle/group are separate unqualified variants."
     },
     {
       "id": "HAUI-NativeKit-I46-C025",
@@ -1015,7 +1022,7 @@
       ],
       "scenario": "Packed core and all four bindings exercise each new public family, theme assets and three pages through actual installed artifacts.",
       "status": "partial",
-      "evidence": "Current twelve families, theme/fonts and all four actual bindings pass, including the new binary Switch; remaining new families and three pages pending"
+      "evidence": "Current thirteen families, theme/fonts and all four actual bindings pass, including Switch and IconButton; remaining families and three pages pending"
     },
     {
       "id": "HAUI-NativeKit-I46-C055",
@@ -1048,7 +1055,7 @@
       ],
       "scenario": "Independent HA references identify upstream revision/build, capture context, fonts, device scale, states and intentional differences; authored screenshots cannot be their own originals.",
       "status": "partial",
-      "evidence": "Pinned independent HA sources/fonts and original current-family images identified; Switch adds 96 separate original/installed comparisons with explicit capture context and intentional native-target/hint-flow differences; remaining families and textarea dark matrix pending"
+      "evidence": "Pinned independent HA sources/fonts and original current-family images identified; Switch and IconButton add separate state/theme/engine original comparisons with explicit capture context and native-target differences. Remaining families and textarea dark matrix pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C058",
@@ -1068,7 +1075,7 @@
       ],
       "scenario": "All retained baseline/delivery/field/textarea cases and strict full global/per-file coverage and architecture/typing gates remain enabled and pass.",
       "status": "passed for current increment",
-      "evidence": "114 files/1866 tests; 100% global/per-file coverage; all retained gates passed, with a separate full Linux source/installed run of the comparator-only correction"
+      "evidence": "121 files/1947 tests; 100% global/per-file coverage; all retained strict, packed, SSR, engine and static original visual gates passed"
     },
     {
       "id": "HAUI-NativeKit-I46-C060",
@@ -3882,47 +3889,49 @@
     "output": "Same package-relative font URLs and bytes; generated files are not duplicate tracked sources"
   },
   "staticQualification": {
-    "stories": 113,
-    "docs": 13,
-    "accessibilityCombinations": 248,
+    "stories": 123,
+    "docs": 14,
+    "accessibilityCombinations": 272,
     "totalDeadlineMs": 750000,
     "perFamilyDeadlineMs": 120000,
     "independentFamilyPages": true,
-    "originalReferencesAndTolerances": "Unchanged",
-    "staticDurationMs": 409778.995458
+    "originalReferencesAndTolerances": "Every retained static original/reference tolerance unchanged; new installed-family comparisons are separate receipts",
+    "staticDurationMs": 413045.464917
   },
   "remoteQualification": {
-    "sourceRevision": "aacd9cd40e48bb9365c67a697f268755bed022f1",
-    "qualityResult": "failed in new Switch original/installed hover-on image comparison; source tests and all four compiled package bindings passed",
-    "qualityRun": "https://github.com/vypdev/ha-ui/actions/runs/46528302930",
-    "currentFix": "Isolated full Linux strict/source/coverage and installed/original validation passed. Only the comparator and its regression test change; all five exact aacd9cd production archives remain identical. Remote CI pending on the fix commit.",
+    "sourceRevision": "32e181094837b30e223fbd571c0d2f11b19b5b37",
+    "qualityResult": "passed; complete Linux ARM64 quality pipeline observed",
+    "qualityRun": "https://github.com/vypdev/ha-ui/actions/runs/46532130968",
+    "progressAction": "passed",
+    "progressRun": "https://github.com/vypdev/ha-ui/actions/runs/46532130927",
     "branchSync": "passed",
     "pullRequestSync": "passed",
-    "progressAction": "in progress until observed"
+    "previousFailureResolution": "The new Switch comparator exposed hover-on border quantization in Chromium/Linux. A same-original 60-comparison campaign reproduces it. The bounded engine/state/region correction preserves exact labels, alpha, geometry, computed styles and every legacy visual gate; production packages retain the same five byte identities.",
+    "currentIconButtonIncrement": "Uncommitted development; not included in this remote qualification"
   },
   "independentOriginalControls": {
-    "status": "Pinned originals and current binary Switch locally qualified",
+    "status": "Pinned originals, current binary Switch and plain IconButton locally qualified",
     "manifest": "tests/original-controls/manifest.json",
     "frontend": "20261028.8",
     "webawesome": "3.14.0-ha.2",
-    "originalSources": 13,
+    "originalSources": 16,
     "frozenRegistryIntegrities": 34,
     "referenceTypecheck": "Strict, skipLibCheck=false; exact public declaration aliases",
     "builderGate": "Source, lock, compiler, package and loaded-font hashes verified before and after compilation; invalid output and changed inputs rejected",
     "smoke": "Actual separate Chromium page; original registered, SDK unregistered; no external request or page error; 48x24 track, 18x18 thumb",
     "noticeDelivery": "Static reference carries NOTICE and LICENSES; no original runtime added to SDK packages",
-    "productArchiveIdentity": "The Switch increment changes core and all four binding packages; the five current exact archives are recorded in observations. No original runtime is included in SDK packages.",
+    "productArchiveIdentity": "IconButton changes core and all four binding packages; exact current five archives are recorded in observations. No original runtime is included in SDK packages.",
     "regression": {
-      "sourceTests": 1865,
+      "sourceTests": 1947,
       "perFileCoverage": "100% all four metrics",
       "browserEngines": 3,
       "staticPhases": 16,
-      "stories": 113,
-      "docs": 13,
-      "accessibilityCombinations": 248,
-      "staticDurationMs": 409778.995458
+      "stories": 123,
+      "docs": 14,
+      "accessibilityCombinations": 272
     },
-    "newSwitchAcceptance": "C021 passed for current increment; see installedSwitch and ha-switch-reference.json for explicit target and hint-flow differences"
+    "newSwitchAcceptance": "C021 passed for current increment; see installedSwitch and ha-switch-reference.json for explicit target and hint-flow differences",
+    "newIconButtonAcceptance": "C024 passed for current plain IconButton increment; exact 96 frames, app-owned cell context and compact target differences documented"
   },
   "installedSwitch": {
     "status": "Locally qualified current binary Switch increment; full common-primitives milestone remains partial",
@@ -4230,6 +4239,194 @@
       "sourceTests": 1866,
       "coverage": "100% global/per-file, 111 complete and 3 empty source files; independent inventory passed",
       "productArchives": "All five package bytes unchanged from aacd9cd; no production renderer, theme or dependency changed by this correction"
+    },
+    "currentThirteenElementCohort": {
+      "fingerprint": "sha256:d15a0e72a26a427fb0332ea1c44c8c9c4f1b935ee3ea7e8e43769e433132955f",
+      "states": 96,
+      "paintRegions": 192,
+      "exactPaintRegions": 192,
+      "exactWholeFrames": 90,
+      "errors": [
+        [],
+        [],
+        []
+      ],
+      "external": [
+        [],
+        [],
+        []
+      ]
     }
+  },
+  "installedIconButton": {
+    "status": "Locally qualified current plain IconButton increment; full common-primitives milestone remains partial",
+    "originalManifest": "tests/original-controls/manifest.json",
+    "frontend": "20261028.8",
+    "webawesome": "3.14.0-ha.2",
+    "sourceFiles": 16,
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "statesPerTheme": 16,
+    "wholeFrames": {
+      "total": 96,
+      "exact": 96
+    },
+    "bindings": [
+      {
+        "framework": "react",
+        "browser": "156.0.8078.4",
+        "actualInstalledBinding": true,
+        "decorativeInertProjection": true,
+        "minimumNativeTarget": 44,
+        "originalRequestOnce": true,
+        "cancellation": true,
+        "controlledPressed": true,
+        "nativeKeyboard": true,
+        "namedForm": true,
+        "realNativeSubmitter": true,
+        "disabledAndLoading": true,
+        "teardownAndRemount": true,
+        "errors": []
+      },
+      {
+        "framework": "vue",
+        "browser": "156.0.8078.4",
+        "actualInstalledBinding": true,
+        "decorativeInertProjection": true,
+        "minimumNativeTarget": 44,
+        "originalRequestOnce": true,
+        "cancellation": true,
+        "controlledPressed": true,
+        "nativeKeyboard": true,
+        "namedForm": true,
+        "realNativeSubmitter": true,
+        "disabledAndLoading": true,
+        "teardownAndRemount": true,
+        "errors": []
+      },
+      {
+        "framework": "angular",
+        "browser": "156.0.8078.4",
+        "actualInstalledBinding": true,
+        "decorativeInertProjection": true,
+        "minimumNativeTarget": 44,
+        "originalRequestOnce": true,
+        "cancellation": true,
+        "controlledPressed": true,
+        "nativeKeyboard": true,
+        "namedForm": true,
+        "realNativeSubmitter": true,
+        "disabledAndLoading": true,
+        "teardownAndRemount": true,
+        "errors": []
+      },
+      {
+        "framework": "svelte",
+        "browser": "156.0.8078.4",
+        "actualInstalledBinding": true,
+        "decorativeInertProjection": true,
+        "minimumNativeTarget": 44,
+        "originalRequestOnce": true,
+        "cancellation": true,
+        "controlledPressed": true,
+        "nativeKeyboard": true,
+        "namedForm": true,
+        "realNativeSubmitter": true,
+        "disabledAndLoading": true,
+        "teardownAndRemount": true,
+        "errors": []
+      }
+    ],
+    "engines": [
+      {
+        "engine": "chromium",
+        "version": "156.0.8078.4",
+        "states": 32,
+        "exactWholeFrames": 32,
+        "behavior": {
+          "namedNativeButton": true,
+          "singularEnterAndSpace": true,
+          "controlledPressed": true,
+          "cancellation": true,
+          "realNativeSubmitter": true,
+          "namedForm": true,
+          "busy": {
+            "focus": true,
+            "nativeDisabled": false,
+            "ariaBusy": "true"
+          },
+          "disabled": true,
+          "fieldsetDisabled": true,
+          "firstLegendEnabled": true,
+          "actualPanel": true,
+          "cleared": true
+        },
+        "errors": [],
+        "external": []
+      },
+      {
+        "engine": "firefox",
+        "version": "157.0",
+        "states": 32,
+        "exactWholeFrames": 32,
+        "behavior": {
+          "namedNativeButton": true,
+          "singularEnterAndSpace": true,
+          "controlledPressed": true,
+          "cancellation": true,
+          "realNativeSubmitter": true,
+          "namedForm": true,
+          "busy": {
+            "focus": true,
+            "nativeDisabled": false,
+            "ariaBusy": "true"
+          },
+          "disabled": true,
+          "fieldsetDisabled": true,
+          "firstLegendEnabled": true,
+          "actualPanel": true,
+          "cleared": true
+        },
+        "errors": [],
+        "external": []
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "states": 32,
+        "exactWholeFrames": 32,
+        "behavior": {
+          "namedNativeButton": true,
+          "singularEnterAndSpace": true,
+          "controlledPressed": true,
+          "cancellation": true,
+          "realNativeSubmitter": true,
+          "namedForm": true,
+          "busy": {
+            "focus": true,
+            "nativeDisabled": false,
+            "ariaBusy": "true"
+          },
+          "disabled": true,
+          "fieldsetDisabled": true,
+          "firstLegendEnabled": true,
+          "actualPanel": true,
+          "cleared": true
+        },
+        "errors": [],
+        "external": []
+      }
+    ],
+    "captureContext": "Separate original and clean installed production pages; 296px card with common 16px surroundings and minimum-44px app-owned toolbar cells. Explicit zero-motion token, reduced motion and pinned local fonts. Raw frames compared exactly without masking, resampling or pixel editing.",
+    "intentionalDifferences": [
+      "Native target reserves at least 44px for compact custom paint sizes; original HA permits a 32px target.",
+      "Pressed semantics, loading, native forms and external disclosure inherit the shared controlled command contract. App-owned icons are inert projection; no icon lookup or HA runtime/API."
+    ],
+    "scopeLimits": [
+      "Targets the plain ha-icon-button; specialized ha-icon-button-toggle/group are not covered by this receipt.",
+      "Actual 200% zoom, VoiceOver, real touch/virtual keyboard and Companion remain unperformed."
+    ]
   }
 }

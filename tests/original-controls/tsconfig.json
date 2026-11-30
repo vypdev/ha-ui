@@ -20,6 +20,12 @@
       ],
       "@home-assistant/webawesome/dist/components/switch/switch": [
         "./node_modules/@home-assistant/webawesome/dist/components/switch/switch.d.ts"
+      ],
+      "lit/directives/if-defined": [
+        "./node_modules/lit/directives/if-defined.d.ts"
+      ],
+      "@home-assistant/webawesome/dist/components/button/button": [
+        "./node_modules/@home-assistant/webawesome/dist/components/button/button.d.ts"
       ]
     }
   },

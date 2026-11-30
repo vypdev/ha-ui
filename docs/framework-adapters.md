@@ -415,3 +415,18 @@ Source checks and all four compiled installed bindings pass, including cancellat
 named forms, reset and teardown. Independent original comparisons pass in three
 engines; the [evidence record](evidence/native-ui-kit.json) separates exact paint
 agreement from the deliberate larger target and hint spacing.
+
+## Native icon command binding contract
+
+All four packages export `IconButton`, using a required `IconButtonState` from
+`iconButtonState`. The shared native Button owns command, submitter, loading and
+disclosure behavior. React and Svelte expose an `icon` prop/snippet, Vue exposes
+an `icon` slot, and Angular projects `slot="leading"`; the common wrapper makes
+that content inert and decorative. The original `pressRequest`/`onPressRequest`
+event remains cancelable before the validated `press`/`onPress` callback.
+
+The four clean installed consumers verify controlled pressed state, trusted
+Enter/Space, successful form entries and submitter identity, cancellation,
+disabled/loading updates, teardown and remount. The
+[public contract](icon-button-contract.md) records the plain HA reference scope,
+inset focus, compact native target and specialized variants still pending.

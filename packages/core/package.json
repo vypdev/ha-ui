@@ -120,6 +120,14 @@
     "./switch": {
       "types": "./dist/components/switch.d.ts",
       "import": "./dist/components/switch.js"
+    },
+    "./icon-button-contracts": {
+      "types": "./dist/icon-button-contracts.d.ts",
+      "import": "./dist/icon-button-contracts.js"
+    },
+    "./icon-button": {
+      "types": "./dist/components/icon-button.d.ts",
+      "import": "./dist/components/icon-button.js"
     }
   },
   "publishConfig": {

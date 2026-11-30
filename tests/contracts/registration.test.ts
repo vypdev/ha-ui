@@ -1,3 +1,4 @@
+import {registerIconButton} from '../../packages/core/src/components/icon-button.js';
 import {afterEach,expect,test,vi} from 'vitest';
 import {registerSwitch} from '../../packages/core/src/components/switch.js';
 import {registerCheckbox} from '../../packages/core/src/components/checkbox.js';
@@ -23,6 +24,7 @@ test('field registration rejects server rendering without defining its tag',()=>
 
 afterEach(()=>vi.unstubAllGlobals());
 test.each([
+  ['vyp-ha-icon-button',registerIconButton,'registerIconButton requires a browser CustomElementRegistry'],
   ['vyp-ha-switch',registerSwitch,'registerSwitch requires a browser CustomElementRegistry'],
   ['vyp-ha-checkbox',registerCheckbox,'registerCheckbox requires a browser CustomElementRegistry'],
   ['vyp-ha-select',registerSelect,'registerSelect requires a browser CustomElementRegistry'],

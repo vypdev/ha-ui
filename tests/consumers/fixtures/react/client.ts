@@ -1,3 +1,6 @@
+import {IconButton} from '@vypdev/ha-ui-react';
+import {iconButtonState} from '@vypdev/ha-ui/icon-button-contracts';
+import {registerIconButton} from '@vypdev/ha-ui/icon-button';
 import {Switch} from '@vypdev/ha-ui-react';
 import {switchState} from '@vypdev/ha-ui/switch-contracts';
 import {registerSwitch,type SwitchChangeEvent} from '@vypdev/ha-ui/switch';
@@ -98,3 +101,13 @@ function SwitchFixture(){
    createElement('button',{type:'submit'},'Save switch'),createElement('button',{type:'reset'},'Reset switch')));
 }
 const switchTarget=document.createElement('section');document.body.append(switchTarget);createRoot(switchTarget).render(createElement(StrictMode,null,createElement(SwitchFixture)));
+
+registerIconButton();
+function IconFixture(){
+ const [pressed,setPressed]=useState(false),[disabled,setDisabled]=useState(false),[busy,setBusy]=useState(false),[reject,setReject]=useState(false),[visible,setVisible]=useState(true),[requests,setRequests]=useState(0),[accepted,setAccepted]=useState(0),[submits,setSubmits]=useState(0),[saved,setSaved]=useState(''),[metadata,setMetadata]=useState(false);
+ return createElement('section',null,
+  createElement('button',{onClick:()=>setReject(v=>!v)},'Reject icon changes'),createElement('button',{onClick:()=>setDisabled(v=>!v)},'Toggle icon disabled'),createElement('button',{onClick:()=>setBusy(v=>!v)},'Toggle icon busy'),createElement('button',{onClick:()=>setVisible(v=>!v)},'Toggle icon'),
+  ...[['Icon model',String(pressed)],['Icon requests',String(requests)],['Icon accepted',String(accepted)],['Icon submits',String(submits)],['Saved icon',saved],['Icon submitter',String(metadata)]].map(([label,value])=>createElement('output',{'aria-label':label,key:label},value)),
+  createElement('form',{'aria-label':'Icon action form',onSubmit:(event:SyntheticEvent<HTMLFormElement>)=>{event.preventDefault();const form=event.currentTarget,submitter=(event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement;setSaved(JSON.stringify([...new FormData(form,submitter)]));setMetadata(submitter===form.querySelector('vyp-ha-icon-button')!.submitter);setSubmits(v=>v+1);}},visible?createElement(IconButton,{id:'bound-icon-button',state:iconButtonState({label:'Pin item',pressed,loading:busy}),type:'submit',name:'action',value:'pin',disabled,onPressRequest:(event:ButtonPressEvent)=>{setRequests(v=>v+1);if(reject)event.preventDefault();},onPress:()=>{setAccepted(v=>v+1);setPressed(v=>!v);},icon:createElement('svg',{viewBox:'0 0 24 24',width:24,height:24,fill:'currentColor','aria-hidden':true,focusable:false},createElement('path',{d:'M19 11H13V5H11V11H5V13H11V19H13V13H19Z'}))}):null));
+}
+const iconTarget=document.createElement('section');document.body.append(iconTarget);createRoot(iconTarget).render(createElement(IconFixture));

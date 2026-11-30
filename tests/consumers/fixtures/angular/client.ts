@@ -1,3 +1,6 @@
+import {IconButton} from '@vypdev/ha-ui-angular';
+import {iconButtonState} from '@vypdev/ha-ui/icon-button-contracts';
+import {registerIconButton} from '@vypdev/ha-ui/icon-button';
 import {Switch} from '@vypdev/ha-ui-angular';
 import {switchState} from '@vypdev/ha-ui/switch-contracts';
 import {registerSwitch,type SwitchChangeEvent} from '@vypdev/ha-ui/switch';
@@ -112,3 +115,16 @@ class SwitchFixture{
  save(event:Event){event.preventDefault();this.saved.set(JSON.stringify([...new FormData(event.currentTarget as HTMLFormElement)]));}
 }
 document.body.append(document.createElement('switch-fixture'));void bootstrapApplication(SwitchFixture);
+
+registerIconButton();
+@Component({selector:'icon-fixture',standalone:true,imports:[IconButton],template:`
+ <section><button (click)="reject.set(!reject())">Reject icon changes</button><button (click)="disabled.set(!disabled())">Toggle icon disabled</button><button (click)="busy.set(!busy())">Toggle icon busy</button><button (click)="visible.set(!visible())">Toggle icon</button>
+ <output aria-label="Icon model">{{pressed()}}</output><output aria-label="Icon requests">{{requests()}}</output><output aria-label="Icon accepted">{{accepted()}}</output><output aria-label="Icon submits">{{submits()}}</output><output aria-label="Saved icon">{{saved()}}</output><output aria-label="Icon submitter">{{metadata()}}</output>
+ <form aria-label="Icon action form" (submit)="save($event)">@if(visible()){<vyp-ha-icon-button id="bound-icon-button" [state]="state()" type="submit" name="action" value="pin" [disabled]="disabled()" (pressRequest)="observe($event)" (press)="accept()"><svg slot="leading" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19 11H13V5H11V11H5V13H11V19H13V13H19Z" /></svg></vyp-ha-icon-button>}</form></section>`})
+class IconFixture{
+ pressed=signal(false);disabled=signal(false);busy=signal(false);reject=signal(false);visible=signal(true);requests=signal(0);accepted=signal(0);submits=signal(0);saved=signal('');metadata=signal(false);state=computed(()=>iconButtonState({label:'Pin item',pressed:this.pressed(),loading:this.busy()}));
+ observe(event:ButtonPressEvent){this.requests.update(v=>v+1);if(this.reject())event.preventDefault();}
+ accept(){this.accepted.update(v=>v+1);this.pressed.update(v=>!v);}
+ save(event:Event){event.preventDefault();const form=event.currentTarget as HTMLFormElement,submitter=(event as SubmitEvent).submitter as HTMLButtonElement;this.saved.set(JSON.stringify([...new FormData(form,submitter)]));this.metadata.set(submitter===form.querySelector('vyp-ha-icon-button')!.submitter);this.submits.update(v=>v+1);}
+}
+document.body.append(document.createElement('icon-fixture'));void bootstrapApplication(IconFixture);
