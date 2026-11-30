@@ -1,8 +1,10 @@
+import {writeThemeFonts} from '../tooling/theme-assets.mjs';
 import {test,expect} from 'vitest';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 
-test('the shipped theme assets and licensed fonts have exact public package identities',()=>{
+test('the shipped theme assets and licensed fonts have exact public package identities',async()=>{
+ await writeThemeFonts(process.cwd());
  const manifest=JSON.parse(readFileSync('packages/core/package.json','utf8'));
  expect(manifest.exports['./theme.css']).toEqual({types:'./styles/theme.d.ts',default:'./styles/theme.css'});
  expect(manifest.exports['./fonts.css']).toEqual({types:'./styles/fonts.d.ts',default:'./styles/fonts.css'});

@@ -86,7 +86,10 @@ available when animation is paused. No animation is needed to understand state.
 `fonts.css` registers unmodified Roboto 300/400/500/700 WOFF2 from
 `roboto-fontface@0.10.0`, the same dependency used by the reference, and the reviewed
 Noto Sans Arabic regular TTF. Registration is document-wide; loading the file is
-explicit. Relative font URLs are handled by bundlers. Direct serving must preserve
+explicit. The source build verifies all five complete byte hashes and generates package copies
+from the existing locked Roboto dependency and reviewed Noto catalog asset; it does
+not download fonts. Run `pnpm fonts:generate` before serving source files directly.
+Normal check/build commands prepare them. Relative font URLs are handled by bundlers. Direct serving must preserve
 the `styles/fonts` directory. Font display uses `swap`; consumers must wait for
 `document.fonts.ready` before comparing geometry. Fallback rendering is supported,
 but cannot establish Roboto visual parity.

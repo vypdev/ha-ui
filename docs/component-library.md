@@ -390,11 +390,6 @@ embedded mode; standalone mode deliberately installs the versioned reference def
 |---|---|
 | packages/core/styles/theme.css | create |
 | packages/core/styles/fonts.css | create |
-| packages/core/styles/fonts/Roboto-Light.woff2 | create |
-| packages/core/styles/fonts/Roboto-Regular.woff2 | create |
-| packages/core/styles/fonts/Roboto-Medium.woff2 | create |
-| packages/core/styles/fonts/Roboto-Bold.woff2 | create |
-| packages/core/styles/fonts/NotoSansArabic-Regular.ttf | create |
 | packages/core/LICENSES/Roboto-Apache-2.0.txt | create |
 | packages/core/LICENSES/Noto-Sans-Arabic-OFL-1.1.txt | create |
 | docs/theme.md | create |
@@ -465,3 +460,44 @@ The approved R1 font-alias policy extends the selector caption fallback chain.
 The retained visual check records that finite metadata difference and requires a
 loaded Roboto face plus original caption glyph geometry and unchanged raster
 bounds. Captured originals and raster tolerances remain unchanged.
+
+The disclosure increment uses the existing shared button and all four bindings.
+These exact additional identities are declared before implementation.
+
+| Path | Change |
+|---|---|
+| tests/browser/button-disclosure.test.ts | create |
+| tests/consumers/framework-disclosure.ts | create |
+| tests/consumers/disclosure.ts | create |
+| packages/core/src/button-contracts.ts | update |
+| tests/contracts/button.test.ts | update |
+| tests/browser/button-framework-fixture.ts | update |
+| tests/consumers/frameworks.ts | update |
+| tests/consumers/fixtures/react/client.ts | update |
+| tests/consumers/fixtures/vue/client.ts | update |
+| tests/consumers/fixtures/angular/client.ts | update |
+| tests/consumers/fixtures/svelte/Consumer.svelte | update |
+| tests/consumers/foundation.ts | update |
+| tests/consumers/fixtures/foundation/client.ts | update |
+| docs/button-contract.md | update |
+
+| Path | Change |
+|---|---|
+| stories/button.example.ts | update |
+| stories/button.stories.ts | update |
+
+Font binaries are generated package outputs, avoiding duplicate tracked copies of
+already pinned inputs. The build verifies all five complete byte hashes before
+writing any output. Roboto comes from the existing frozen registry dependency;
+Noto comes from the existing reviewed catalog asset. This retains offline package
+loading and the same public relative URLs, with source and licence provenance.
+Files under `packages/core/styles/fonts/` are generated package outputs; the
+reviewed generator and tests below own their source identity.
+
+| Path | Change |
+|---|---|
+| tooling/theme-assets.mjs | create |
+| tests/theme-assets-generator.test.mjs | create |
+| package.json | update |
+| .gitignore | update |
+| tests/theme-assets.test.mjs | update |

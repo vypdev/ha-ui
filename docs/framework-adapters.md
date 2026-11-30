@@ -360,3 +360,45 @@ controlled multiline values and codepoint bounds without changing `TextField`. S
 [the textarea contract](textarea-contract.md) for model ports, native forms, localized
 validity, reset/restoration and the explicit server/client boundary. The packed
 consumer matrix includes a dedicated multiline form for every adapter.
+
+## Button disclosure through every binding
+
+The shared [disclosure contract](button-contract.md#controlled-disclosure) adds
+optional `expanded` and `controlsId` members to the existing state object. The
+application keeps the panel in the same Document/ShadowRoot as the custom host
+and supplies a unique ID there. Use the normal accepted press callback to update
+both state and visibility; canceling the original request prevents that callback.
+No wrapper owns panel state or adds a second native button.
+
+```tsx
+<Button state={buttonState({label:'Details', expanded, controlsId:'details'})}
+  onPress={() => setExpanded(!expanded)} />
+<section id="details" hidden={!expanded}>Application content</section>
+```
+
+```vue
+<Button :state="buttonState({label:'Details', expanded, controlsId:'details'})"
+  @press="expanded = !expanded" />
+<section id="details" :hidden="!expanded">Application content</section>
+```
+
+```html
+<vyp-ha-button
+  [state]="buttonState({label:'Details', expanded:expanded(), controlsId:'details'})"
+  (press)="expanded.set(!expanded())" />
+<section id="details" [hidden]="!expanded()">Application content</section>
+```
+
+```svelte
+<Button state={buttonState({label:'Details', expanded, controlsId:'details'})}
+  onPress={() => expanded = !expanded} />
+<section id="details" hidden={!expanded}>Application content</section>
+```
+
+These are separate application examples, each with its own local `details` ID.
+Import `buttonState` from the DOM-free `/button-contracts` entrypoint and register
+`/button` at the client boundary. In Angular expose the imported factory to the
+template through a class member, as with the other state factories. The native
+reference is updated for panel insertion/replacement and cleared on teardown.
+Unsupported element-reference reflection rejects an invoked disclosure before
+changing accepted state; see the contract for the bounded diagnostic.

@@ -31,6 +31,9 @@ interval.addEventListener('ha-select-request',event=>{interval.value=event.detai
 const inlineLabel=document.createElement('label');inlineLabel.style.cssText='display:inline-flex;align-items:center;gap:8px;min-height:44px';const inlineCheck=document.createElement('input');inlineCheck.type='checkbox';inlineLabel.append(inlineCheck,'Enable automatic synchronization');inlineForm.append(interval,inlineLabel);root.append(inlineForm);
 const row=document.createElement('vyp-ha-row');row.state=rowState({label:'Appearance',description:'Application-owned preferences'});root.append(row);
 const feedback=document.createElement('vyp-ha-feedback');feedback.state=feedbackState({kind:'notice',tone:'info',message:'Example data. No Home Assistant connection.'});root.append(feedback);
+const disclosure=document.createElement('vyp-ha-button');disclosure.id='foundation-disclosure';disclosure.state=buttonState({label:'Integration details',expanded:false,controlsId:'foundation-details'});disclosure.dataset.requests='0';
+const details=document.createElement('section');details.id='foundation-details';details.hidden=true;details.textContent='Application-owned integration details';
+disclosure.addEventListener('ha-press-request',()=>{disclosure.dataset.requests=String(Number(disclosure.dataset.requests)+1);disclosure.state=buttonState({...disclosure.state,expanded:!disclosure.state.expanded});const panel=document.getElementById('foundation-details');if(panel)panel.hidden=!disclosure.state.expanded;});root.append(disclosure,details);
 const arabic=document.createElement('p');arabic.lang='ar';arabic.textContent='إعدادات المنزل';root.append(arabic);
 document.getElementById('mount')!.append(root);
 await Promise.all([...root.querySelectorAll('*')].map(element=>'updateComplete' in element?(element as typeof card).updateComplete:undefined));

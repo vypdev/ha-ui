@@ -15,10 +15,10 @@
   "source": {
     "componentCohort": {
       "protocol": 1,
-      "fingerprint": "sha256:e1763f2319c656489c22959ed46cc079c28bdea54c575a50fdf8a198c3aa0625",
+      "fingerprint": "sha256:7dfac953fd9675966c72ba5d66e053d79ea2c9e35146feb88d93f23ac4f32388",
       "version": "0.1.0-next.5"
     },
-    "stateAtQualification": "Working tree based on d3f17fa7465a13613bfdc19d1162df1f111ea210; qualification runs 2026-11-30; package hashes below identify the tested artifacts"
+    "stateAtQualification": "Working tree based on bfd87795eec0dcf92b51710b5d70206a0d4a28da; qualification on 2026-11-30; exact tested package hashes below"
   },
   "milestones": [
     {
@@ -37,8 +37,8 @@
       "id": "existing-control-corrections",
       "status": "partial",
       "scope": "Selector containment, public disclosure and field AX triage",
-      "completed": "Selector containment; unreproduced field issue remains open for VoiceOver evidence",
-      "remaining": "Public disclosure and actual assistive-technology qualification"
+      "completed": "Selector containment; core native disclosure with actual external panel references, all four bindings and real Chromium AX target checks; field issue remains unreproduced",
+      "remaining": "Human VoiceOver qualification of the reported field issue and complete original visual/device matrix"
     },
     {
       "id": "textarea",
@@ -83,39 +83,39 @@
     {
       "result": "passed",
       "command": "pnpm exec vitest run --coverage --maxWorkers=2",
-      "testFiles": 104,
-      "tests": 1722,
+      "testFiles": 106,
+      "tests": 1747,
       "coverage": {
         "statements": {
-          "covered": 3636,
-          "total": 3636,
+          "covered": 3680,
+          "total": 3680,
           "percent": 100
         },
         "branches": {
-          "covered": 2496,
-          "total": 2496,
+          "covered": 2535,
+          "total": 2535,
           "percent": 100
         },
         "functions": {
-          "covered": 897,
-          "total": 897,
+          "covered": 906,
+          "total": 906,
           "percent": 100
         },
         "lines": {
-          "covered": 1826,
-          "total": 1826,
+          "covered": 1850,
+          "total": 1850,
           "percent": 100
         },
         "perFile": true,
-        "fullyCoveredFiles": 102,
+        "fullyCoveredFiles": 103,
         "emptyFiles": 3
       },
-      "scope": "Retained inventories and new scoped-theme, selector and original textarea behavior; independent coverage inventory also passed"
+      "scope": "All retained source/story/architecture cases plus controlled disclosure, four source bindings and verified font generation; independent coverage inventory passed"
     },
     {
       "result": "passed",
       "command": "pnpm test:package",
-      "scope": "Two reproducible clean offline packs; core plus all four compiled framework bindings; independent bundles and installed production theme/font consumer in all three engines",
+      "scope": "Reproducible clean offline packs; core plus all four real framework bindings; three-engine foundation/disclosure/coexistence. Actual Chromium AX panel identity checked for each installed binding",
       "frameworks": [
         "react",
         "vue",
@@ -132,8 +132,8 @@
         {
           "coordinate": "@vypdev/ha-ui",
           "version": "0.1.0-next.5",
-          "sha256": "255d4fdc9f6e09faa2779450e0145801c84aeb9013bf9aa5ad24be9e52a3a2ac",
-          "bytes": 589162
+          "sha256": "3bf59f7f4246a117d4a2937d28f39c386200e0ae5178d107be7df9aee61c8c2d",
+          "bytes": 591380
         },
         {
           "coordinate": "@vypdev/ha-ui-angular",
@@ -187,7 +187,7 @@
               "vyp-ha-feedback"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:e1763f2319c656489c22959ed46cc079c28bdea54c575a50fdf8a198c3aa0625",
+            "fingerprint": "sha256:7dfac953fd9675966c72ba5d66e053d79ea2c9e35146feb88d93f23ac4f32388",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -225,7 +225,7 @@
               "vyp-ha-feedback"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:e1763f2319c656489c22959ed46cc079c28bdea54c575a50fdf8a198c3aa0625",
+            "fingerprint": "sha256:7dfac953fd9675966c72ba5d66e053d79ea2c9e35146feb88d93f23ac4f32388",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -263,7 +263,7 @@
               "vyp-ha-feedback"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:e1763f2319c656489c22959ed46cc079c28bdea54c575a50fdf8a198c3aa0625",
+            "fingerprint": "sha256:7dfac953fd9675966c72ba5d66e053d79ea2c9e35146feb88d93f23ac4f32388",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -301,7 +301,7 @@
               "vyp-ha-feedback"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:e1763f2319c656489c22959ed46cc079c28bdea54c575a50fdf8a198c3aa0625",
+            "fingerprint": "sha256:7dfac953fd9675966c72ba5d66e053d79ea2c9e35146feb88d93f23ac4f32388",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -339,7 +339,7 @@
               "vyp-ha-feedback"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:e1763f2319c656489c22959ed46cc079c28bdea54c575a50fdf8a198c3aa0625",
+            "fingerprint": "sha256:7dfac953fd9675966c72ba5d66e053d79ea2c9e35146feb88d93f23ac4f32388",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -377,7 +377,7 @@
               "vyp-ha-feedback"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:e1763f2319c656489c22959ed46cc079c28bdea54c575a50fdf8a198c3aa0625",
+            "fingerprint": "sha256:7dfac953fd9675966c72ba5d66e053d79ea2c9e35146feb88d93f23ac4f32388",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -661,7 +661,8 @@
         "HAUI-I46-R4"
       ],
       "scenario": "Core disclosure native button exposes expanded/collapsed state and an AX controls relation resolving to the actual external panel.",
-      "status": "pending"
+      "status": "passed for current disclosure increment",
+      "evidence": "Native expanded state and direct external panel references in Chromium/Firefox/WebKit; actual Chromium AX controls backend target equality verified in each installed binding; dynamic panel/root replacement and teardown passed"
     },
     {
       "id": "HAUI-NativeKit-I46-C018",
@@ -670,7 +671,8 @@
         "HAUI-I46-R4"
       ],
       "scenario": "React, Vue, Angular and Svelte disclosure updates preserve relation, singular keyboard activation, disabled/loading state and stale-event rejection.",
-      "status": "pending"
+      "status": "passed for current disclosure increment",
+      "evidence": "Actual installed React/Vue/Angular/Svelte preserve panel relationship, singular trusted keyboard activation, disabled/loading/cancellation/focus order and stale-event rejection after unmount/remount"
     },
     {
       "id": "HAUI-NativeKit-I46-C019",
@@ -1057,7 +1059,7 @@
       ],
       "scenario": "All retained baseline/delivery/field/textarea cases and strict full global/per-file coverage and architecture/typing gates remain enabled and pass.",
       "status": "passed for current increment",
-      "evidence": "104 files/1722 tests; 100% global and per-file coverage; retained strict checks/architecture/packed/SSR/engine/static gates pass"
+      "evidence": "106 files/1747 tests; 100% global/per-file coverage; all retained strict, packed, SSR, engine and static original visual gates passed"
     },
     {
       "id": "HAUI-NativeKit-I46-C060",
@@ -3576,10 +3578,166 @@
     ]
   },
   "remainingLimits": [
-    "Disclosure API is not yet implemented in this qualified increment",
     "Common primitives, application composition, optional HA presentation and context bridges remain required",
     "Independent dark textarea originals, missing-font fallback and actual 200% zoom remain pending",
     "Human VoiceOver, real touch/virtual keyboard and Companion evidence remain pending",
     "No package publication, deployment or application adoption is asserted"
-  ]
+  ],
+  "installedDisclosure": {
+    "source": "Clean installed candidate; application controls panel visibility; no DOM-only AX approximation",
+    "bindings": [
+      {
+        "framework": "react",
+        "browser": "156.0.8078.4",
+        "collapsed": {
+          "expanded": false,
+          "actualPanelRelated": false
+        },
+        "open": {
+          "expanded": true,
+          "actualPanelRelated": true
+        },
+        "remounted": {
+          "expanded": true,
+          "actualPanelRelated": true
+        },
+        "actualElementReference": true,
+        "singularKeyboardActivation": true,
+        "cancellation": true,
+        "disabledAndLoading": true,
+        "appOwnedPanel": true,
+        "focusOrder": true,
+        "staleEventRejected": true,
+        "teardown": true,
+        "errors": []
+      },
+      {
+        "framework": "vue",
+        "browser": "156.0.8078.4",
+        "collapsed": {
+          "expanded": false,
+          "actualPanelRelated": false
+        },
+        "open": {
+          "expanded": true,
+          "actualPanelRelated": true
+        },
+        "remounted": {
+          "expanded": true,
+          "actualPanelRelated": true
+        },
+        "actualElementReference": true,
+        "singularKeyboardActivation": true,
+        "cancellation": true,
+        "disabledAndLoading": true,
+        "appOwnedPanel": true,
+        "focusOrder": true,
+        "staleEventRejected": true,
+        "teardown": true,
+        "errors": []
+      },
+      {
+        "framework": "angular",
+        "browser": "156.0.8078.4",
+        "collapsed": {
+          "expanded": false,
+          "actualPanelRelated": false
+        },
+        "open": {
+          "expanded": true,
+          "actualPanelRelated": true
+        },
+        "remounted": {
+          "expanded": true,
+          "actualPanelRelated": true
+        },
+        "actualElementReference": true,
+        "singularKeyboardActivation": true,
+        "cancellation": true,
+        "disabledAndLoading": true,
+        "appOwnedPanel": true,
+        "focusOrder": true,
+        "staleEventRejected": true,
+        "teardown": true,
+        "errors": []
+      },
+      {
+        "framework": "svelte",
+        "browser": "156.0.8078.4",
+        "collapsed": {
+          "expanded": false,
+          "actualPanelRelated": false
+        },
+        "open": {
+          "expanded": true,
+          "actualPanelRelated": true
+        },
+        "remounted": {
+          "expanded": true,
+          "actualPanelRelated": true
+        },
+        "actualElementReference": true,
+        "singularKeyboardActivation": true,
+        "cancellation": true,
+        "disabledAndLoading": true,
+        "appOwnedPanel": true,
+        "focusOrder": true,
+        "staleEventRejected": true,
+        "teardown": true,
+        "errors": []
+      }
+    ],
+    "coreEngines": [
+      {
+        "engine": "chromium",
+        "version": "156.0.8078.4",
+        "actualExternalPanel": true,
+        "keyboardOnce": true,
+        "dynamicReplacement": true,
+        "disabledAndLoading": true,
+        "detachAndRemount": true
+      },
+      {
+        "engine": "firefox",
+        "version": "157.0",
+        "actualExternalPanel": true,
+        "keyboardOnce": true,
+        "dynamicReplacement": true,
+        "disabledAndLoading": true,
+        "detachAndRemount": true
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "actualExternalPanel": true,
+        "keyboardOnce": true,
+        "dynamicReplacement": true,
+        "disabledAndLoading": true,
+        "detachAndRemount": true
+      }
+    ],
+    "unsupportedReflection": "Source-browser feature-removal test proves invoked disclosure fails before replacing accepted state; ordinary commands remain usable"
+  },
+  "fontGeneration": {
+    "source": "tooling/theme-assets.mjs",
+    "integrity": "All five full byte hashes validated before outputs; corruption is rejected before any output directory is created",
+    "inputs": "Existing frozen Roboto dependency and reviewed Noto catalog source",
+    "output": "Same package-relative font URLs and bytes; generated files are not duplicate tracked sources"
+  },
+  "staticQualification": {
+    "stories": 103,
+    "docs": 12,
+    "accessibilityCombinations": 224,
+    "totalDeadlineMs": 750000,
+    "perFamilyDeadlineMs": 120000,
+    "independentFamilyPages": true,
+    "originalReferencesAndTolerances": "Unchanged"
+  },
+  "remoteQualification": {
+    "previousIncrement": "bfd87795eec0dcf92b51710b5d70206a0d4a28da",
+    "progressAction": "Failed because copied font binaries could not be assessed; generator now retains reviewable source/provenance and identical package bytes; new remote result pending until observed",
+    "run": "https://github.com/vypdev/ha-ui/actions/runs/46496964609",
+    "qualityRun": "https://github.com/vypdev/ha-ui/actions/runs/46496964650",
+    "qualityResult": "Previous source/coverage/packed/SSR/engine checks passed; combined visual phase timed out at 240s, causing shared-page navigation races. Current per-family pages retain all references/assertions and the total deadline; next remote result pending until observed"
+  }
 }

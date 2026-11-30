@@ -1,3 +1,4 @@
+import {exerciseFrameworkDisclosure} from './framework-disclosure.ts';
 import {exerciseFrameworkTextArea} from './textareas.ts';
 import {exerciseFrameworkFeedback} from './feedback.ts';
 import {exerciseFrameworkLayout} from './layouts.ts';
@@ -92,6 +93,7 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
       }
       const textField=await exerciseField(page);
       const button=await exerciseFrameworkButton(page,root,framework);
+      const disclosure=await exerciseFrameworkDisclosure(page);
       const select=await exerciseFrameworkSelect(page,root,framework);
       const checkbox=await exerciseFrameworkCheckbox(page,root,framework);
       const dialog=await exerciseFrameworkDialog(page,root,framework);
@@ -125,7 +127,7 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
       assert.equal(await page.getByLabel('Selection events').textContent(),'1');
       await page.getByRole('button',{name:'Toggle disabled',exact:true}).click();
       await page.getByRole('tab',{name:'Resumen',exact:true}).focus();await page.keyboard.press('End');await page.keyboard.press('Enter');
-      await page.waitForFunction(()=>document.querySelector('output')!.textContent==='2');
+      await page.waitForFunction(()=>document.querySelector('output[aria-label="Selection events"]')!.textContent==='2');
       const retained=await page.locator('vyp-ha-tabs').elementHandle();assert.ok(retained);
       await page.getByRole('button',{name:'Toggle component',exact:true}).click();
       await page.locator('vyp-ha-tabs').waitFor({state:'detached'});
@@ -133,9 +135,9 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
       assert.equal(await page.getByLabel('Selection events').textContent(),'2','Unmounted adapter must not invoke a retained callback');
       await page.getByRole('button',{name:'Toggle component',exact:true}).click();
       await page.getByRole('tab',{name:'Resumen',exact:true}).click();
-      await page.waitForFunction(()=>document.querySelector('output')!.textContent==='3');
+      await page.waitForFunction(()=>document.querySelector('output[aria-label="Selection events"]')!.textContent==='3');
       await page.getByRole('tab',{name:'Tareas',exact:true}).click();
-      await page.waitForFunction(()=>document.querySelector('output')!.textContent==='4');
+      await page.waitForFunction(()=>document.querySelector('output[aria-label="Selection events"]')!.textContent==='4');
       await page.getByRole('button',{name:'Add task',exact:true}).waitFor({state:'visible'});
       await mkdir(join(root,'test-results'),{recursive:true});
       await page.locator('vyp-ha-tabs').screenshot({path:join(root,'test-results','packed-'+framework+'-dark-es.png')});
@@ -168,7 +170,7 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
         await notePage.locator('vyp-ha-textarea').screenshot({path:join(root,'test-results','packed-'+framework+'-textarea-dark-es-390.png')});
       }finally{await notePage.close();}
       assert.deepEqual(errors,[]);
-      results.push({framework,compiled:true,frozenOfflineInstall:true,noForeignFramework:true,candidateArchives,props:true,events:true,slots:true,disabled:true,runtimeSpanishAndTheme:true,keyboard:true,teardownAndRemount:true,nativeHostAttributes,navigationIcons,nestedSelectionIsolated:true,textArea,textField,button,select,checkbox,dialog,card,layout,feedback,browser:browser.version(),errors});
+      results.push({framework,compiled:true,frozenOfflineInstall:true,noForeignFramework:true,candidateArchives,props:true,events:true,slots:true,disabled:true,runtimeSpanishAndTheme:true,keyboard:true,teardownAndRemount:true,nativeHostAttributes,navigationIcons,nestedSelectionIsolated:true,textArea,textField,button,disclosure,select,checkbox,dialog,card,layout,feedback,browser:browser.version(),errors});
       console.log('Packed '+framework+' compiler, bindings and real Chromium lifecycle passed');
     } finally {await page.close();await server.close();}
   }

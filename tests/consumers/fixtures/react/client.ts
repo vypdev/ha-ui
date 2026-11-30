@@ -17,9 +17,12 @@ import {gridState,rowState} from '@vypdev/ha-ui/layout-contracts';
 import {registerFeedback} from '@vypdev/ha-ui/feedback';
 import {feedbackState} from '@vypdev/ha-ui/feedback-contracts';
 registerTabs();registerField();registerButton();registerSelect();registerCheckbox();registerDialog();registerCard();registerGrid();registerRow();registerFeedback();
+import {buttonState} from '@vypdev/ha-ui/button-contracts';
 const taskDialog=dialogState({title:'Review household task',description:'Review the task before making changes.',confirmLabel:'Confirm task'});
 function Consumer() {
   const [state,setState]=useState(model()),[spanish,setSpanish]=useState(false),[dark,setDark]=useState(false),[disabled,setDisabled]=useState(false),[visible,setVisible]=useState(true),[count,setCount]=useState(0);
+  const [expanded,setExpanded]=useState(false),[disclosureBusy,setDisclosureBusy]=useState(false),[disclosureDisabled,setDisclosureDisabled]=useState(false),[disclosureReject,setDisclosureReject]=useState(false),[disclosureVisible,setDisclosureVisible]=useState(true),[disclosureRequests,setDisclosureRequests]=useState(0);
+  const disclosureRequest=(event:ButtonPressEvent)=>{setDisclosureRequests(count=>count+1);if(disclosureReject)event.preventDefault();};
   const [dialogOpen,setDialogOpen]=useState(false),[dialogMounted,setDialogMounted]=useState(true),[dialogReject,setDialogReject]=useState(false),[dialogAction,setDialogAction]=useState(''),[dialogRequests,setDialogRequests]=useState(0);
   const [cardReviewed,setCardReviewed]=useState(false),[cardVisible,setCardVisible]=useState(true);
   const [layoutReviewed,setLayoutReviewed]=useState(false);
@@ -44,6 +47,9 @@ function Consumer() {
   const toggleDisabled=()=>{setDisabled(!disabled);setState(model(spanish,'overview',!disabled));};
   const style={backgroundColor:dark?'rgb(20,20,20)':'rgb(255,255,255)','--error-color':dark?'#f28b82':'#b3261e','--divider-color':dark?'rgb(66,66,66)':'rgb(224,224,224)','--primary-text-color':dark?'rgb(235,235,235)':'rgb(28,28,28)','--secondary-text-color':dark?'rgb(189,189,189)':'rgb(89,89,89)','--card-background-color':dark?'rgb(20,20,20)':'rgb(255,255,255)'} as CSSProperties;
   return createElement('section',{style},
+    createElement('button',{onClick:()=>setDisclosureBusy(!disclosureBusy)},'Toggle disclosure busy'),createElement('button',{onClick:()=>setDisclosureDisabled(!disclosureDisabled)},'Toggle disclosure disabled'),createElement('button',{onClick:()=>setDisclosureReject(!disclosureReject)},'Reject disclosure'),createElement('button',{onClick:()=>setDisclosureVisible(!disclosureVisible)},'Toggle disclosure mount'),
+    disclosureVisible?createElement(Button,{id:'bound-disclosure',state:buttonState({label:'Extra details',expanded,controlsId:'bound-details',loading:disclosureBusy}),disabled:disclosureDisabled,onPressRequest:disclosureRequest,onPress:()=>setExpanded(!expanded)}):null,
+    createElement('section',{id:'bound-details',role:'region','aria-label':'Integration details',hidden:!expanded},createElement('button',null,'Edit integration details')),createElement('output',{'aria-label':'Disclosure requests'},String(disclosureRequests)),
     createElement('button',{onClick:language},'Switch language'),createElement('button',{onClick:()=>setDark(!dark)},'Toggle theme'),
     createElement('button',{onClick:toggleDisabled},'Toggle disabled'),createElement('button',{onClick:()=>setVisible(!visible)},'Toggle component'),
     createElement('output',{'aria-label':'Selection events'},String(count)),

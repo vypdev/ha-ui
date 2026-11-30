@@ -7,6 +7,9 @@
   import type {SelectValueEvent} from '@vypdev/ha-ui/select';
   import type {SelectMode,SelectSelection} from '@vypdev/ha-ui/select-contracts';
   import {model,fieldModel,actionModel,resetModel,categoryModel,categoryAction,checkModel,checkAction} from './model.js';
+  import {buttonState} from '@vypdev/ha-ui/button-contracts';
+  let expanded=$state(false),disclosureBusy=$state(false),disclosureDisabled=$state(false),disclosureReject=$state(false),disclosureVisible=$state(true),disclosureRequests=$state(0);
+  function disclosureRequest(event:ButtonPressEvent){disclosureRequests++;if(disclosureReject)event.preventDefault();}
   let viewState=$state.raw(model()),spanish=$state(false),dark=$state(false),disabled=$state(false),visible=$state(true),count=$state(0);
   import type {DialogRequestEvent} from '@vypdev/ha-ui/dialog';
   import {dialogState,type DialogRequestDetail} from '@vypdev/ha-ui/dialog-contracts';
@@ -44,6 +47,9 @@
 {#snippet leading()}<span>+</span>{/snippet}
 {#snippet tasks()}<button>Add task</button>{/snippet}
 <section style:--error-color={dark?'#f28b82':'#b3261e'} style:background-color={dark?'rgb(20,20,20)':'rgb(255,255,255)'} style:--divider-color={dark?'rgb(66,66,66)':'rgb(224,224,224)'} style:--primary-text-color={dark?'rgb(235,235,235)':'rgb(28,28,28)'} style:--secondary-text-color={dark?'rgb(189,189,189)':'rgb(89,89,89)'} style:--card-background-color={dark?'rgb(20,20,20)':'rgb(255,255,255)'}>
+  <button onclick={()=>disclosureBusy=!disclosureBusy}>Toggle disclosure busy</button><button onclick={()=>disclosureDisabled=!disclosureDisabled}>Toggle disclosure disabled</button><button onclick={()=>disclosureReject=!disclosureReject}>Reject disclosure</button><button onclick={()=>disclosureVisible=!disclosureVisible}>Toggle disclosure mount</button>
+  {#if disclosureVisible}<Button id="bound-disclosure" state={buttonState({label:'Extra details',expanded,controlsId:'bound-details',loading:disclosureBusy})} disabled={disclosureDisabled} onPressRequest={disclosureRequest} onPress={()=>expanded=!expanded} />{/if}
+  <section id="bound-details" role="region" aria-label="Integration details" hidden={!expanded}><button>Edit integration details</button></section><output aria-label="Disclosure requests">{disclosureRequests}</output>
   <button onclick={language}>Switch language</button><button onclick={()=>dark=!dark}>Toggle theme</button>
   <button onclick={toggleDisabled}>Toggle disabled</button><button onclick={()=>visible=!visible}>Toggle component</button>
   <output aria-label="Selection events">{count}</output>

@@ -443,3 +443,12 @@ The static catalog and the installed core exercise the error-to-empty transition
 submission and retained keyboard focus. The same journey passes Chromium 156.0.8078.80,
 Firefox 157 and WebKit 27.2. The independent accessibility matrix exercises the error,
 empty and loading stories in both languages, themes and viewport sizes.
+
+
+The static gate runs each established visual family on an independent page with
+its own 120-second deadline. Its overall 750-second deadline remains unchanged.
+This prevents a timed-out asynchronous navigation from racing the next family.
+All original reference states, computed-style/geometry checks and raster
+thresholds remain required; splitting execution is not a new visual tolerance.
+The disclosure story adds eight EN/ES × light/dark × narrow/wide accessibility
+runs to the retained matrix (224 combinations, 103 stories and 12 docs entries).

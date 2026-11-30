@@ -3,7 +3,7 @@ import {ButtonInputError,buttonState,buttonType,buttonName,buttonValue,buttonPre
 
 test('snapshots a closed button state with inert labels and explicit defaults',()=>{
  const source={label:'Save <b>task</b>'};const state=buttonState(source);source.label='Changed';
- expect(state).toEqual({label:'Save <b>task</b>',variant:'neutral',size:'medium',loading:false,loadingLabel:'Working…',iconOnly:false,pressed:null});expect(Object.isFrozen(state)).toBe(true);
+ expect(state).toEqual({label:'Save <b>task</b>',variant:'neutral',size:'medium',loading:false,loadingLabel:'Working…',iconOnly:false,pressed:null,expanded:null,controlsId:''});expect(Object.isFrozen(state)).toBe(true);
 });
 test.each(['primary','neutral','danger','success','warning','plain','outlined','filled'])('accepts the documented %s variant',variant=>expect(buttonState({label:'Save',variant}).variant).toBe(variant));
 test.each(['small','medium','large','extra-large'])('accepts the documented %s size',size=>expect(buttonState({label:'Save',size}).size).toBe(size));
@@ -25,3 +25,21 @@ test('validates names independently of literal form values',()=>{
 test('validates and freezes closed press snapshots before framework observers',()=>{const raw={type:'submit'};const detail=buttonPressDetail(raw);raw.type='reset';expect(detail).toEqual({type:'submit'});expect(Object.isFrozen(detail)).toBe(true);});
 test.each([null,[],{},42,{type:'button',extra:true},{type:'image'},{type:42},Object.create({type:'button'})])('rejects malformed press detail (%#)',value=>expect(()=>buttonPressDetail(value)).toThrow(ButtonInputError));
 test('rejects hidden and symbol press-detail extras',()=>{for(const key of [Symbol('extra'),'extra']){const raw={type:'button'};Object.defineProperty(raw,key,{value:true});expect(()=>buttonPressDetail(raw)).toThrow(ButtonInputError);}});
+
+test('disclosure snapshots remain DOM-free and keep pressed independent from expanded',()=>{
+ const value=buttonState({label:'Details',expanded:false,controlsId:'integration:details.main',pressed:true});
+ expect(value.expanded).toBe(false);expect(value.controlsId).toBe('integration:details.main');expect(value.pressed).toBe(true);expect(Object.isFrozen(value)).toBe(true);
+ expect(buttonState({label:'Details',expanded:true,controlsId:'x'.repeat(128)}).controlsId).toHaveLength(128);
+});
+test.each([
+ {expanded:42,controlsId:'panel'},{expanded:'true',controlsId:'panel'},{expanded:false},{expanded:null,controlsId:'panel'},{controlsId:'panel'},
+ {expanded:false,controlsId:null},{expanded:false,controlsId:[]},{expanded:false,controlsId:' '},{expanded:false,controlsId:'two ids'},
+ {expanded:false,controlsId:'x'.repeat(129)},{expanded:false,controlsId:'secret\u0000'},{expanded:false,controlsId:'\ud800'},
+])('rejects malformed or unpaired disclosure configuration without echo (%#)',raw=>{
+ expect(()=>buttonState({label:'Details',...raw})).toThrow(ButtonInputError);
+ try{buttonState({label:'Details',...raw});}catch(error){expect((error as Error).message).toBe('invalid_button');}
+});
+test('legacy constructed button state and inferred state reassignment remain typed without disclosure members',()=>{
+ const legacy:import('../../packages/core/src/button-contracts.js').ButtonState={label:'Legacy',variant:'neutral',size:'medium',loading:false,loadingLabel:'Working',iconOnly:false,pressed:null};
+ let inferred=buttonState({label:'Current'});inferred=legacy;const normalized=buttonState(inferred);expect(normalized.expanded).toBe(null);expect(normalized.controlsId).toBe('');
+});

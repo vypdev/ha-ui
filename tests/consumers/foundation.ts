@@ -1,3 +1,4 @@
+import {exerciseInstalledDisclosure} from './disclosure.ts';
 import assert from 'node:assert/strict';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
@@ -80,6 +81,8 @@ export async function exerciseInstalledFoundation(root:string,consumer:string,ch
     assert.equal(await page.locator('main').evaluate(element=>getComputedStyle(element).backgroundColor),'rgb(17, 17, 17)');
     assert.equal(await page.locator('main').evaluate(element=>getComputedStyle(element).direction),'rtl');
     assert.equal(await page.locator('main').evaluate(element=>getComputedStyle(element).getPropertyValue('--vyp-ha-animation-play-state').trim()),'paused');
+    const disclosure=await exerciseInstalledDisclosure(page);
+    for(const receipt of receipts.filter(row=>row.engine===engine.name))Object.assign(receipt,{disclosure});
     assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
    }finally{await page.close();}
   }

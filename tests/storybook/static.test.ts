@@ -24,7 +24,7 @@ import {createHash} from 'node:crypto';
 import {mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {preview} from 'vite';
-import {chromium} from 'playwright';
+import {chromium,type Page} from 'playwright';
 import type {AxeResults} from 'axe-core';
 import type {HaCheckbox} from '@vypdev/ha-ui/checkbox';
 import type {HaTabs} from '@vypdev/ha-ui/tabs';
@@ -36,7 +36,7 @@ test('the complete static catalog works at the repository subpath with local ass
   const root=resolve(process.env.STORYBOOK_OUTPUT_DIR??'build/storybook'),output=resolve('test-results/storybook');await mkdir(output,{recursive:true});
   const index=JSON.parse(await readFile(resolve(root,'index.json'),'utf8'));
   const entries=Object.values(index.entries) as {id:string;type:string}[];
-  assert.equal(entries.filter(entry=>entry.type==='story').length,102);assert.equal(entries.filter(entry=>entry.type==='docs').length,12);
+  assert.equal(entries.filter(entry=>entry.type==='story').length,103);assert.equal(entries.filter(entry=>entry.type==='docs').length,12);
   const fontFiles=(await readdir(resolve(root,'assets'))).filter(name=>/^NotoSansArabic-Regular-[A-Za-z0-9_-]+\.ttf$/u.test(name));
   assert.equal(fontFiles.length,1,'One local Arabic fallback is required');
   const font=JSON.parse(await readFile(resolve('docs/evidence/ha-card-reference.json'),'utf8')).arabicFont;
@@ -60,7 +60,7 @@ test('the complete static catalog works at the repository subpath with local ass
   let feedbackVisual:Awaited<ReturnType<typeof exerciseFeedbackVisual>>|undefined;
   let layoutVisual:Awaited<ReturnType<typeof exerciseLayoutVisual>>|undefined;
     await t.test('all locale/theme/width accessibility combinations',{timeout:180_000},async()=>{
-    for(const locale of ['en','es'])for(const theme of ['light','dark'])for(const width of [360,960])for(const story of ['navigation-household-sections--long-labels','tabs-local-panels--unselected','forms-text-field--read-only','forms-text-field--error','forms-text-field--empty-optional','forms-text-field--focused-optional','buttons-actions--variants','buttons-actions--loading','forms-select--default','forms-select--multiple','forms-select--single-list','forms-select--multiple-list','forms-checkbox--partial','forms-checkbox--long-label','navigation-household-sections--mixed','tabs-local-panels--icon-only','navigation-household-sections--overflow','tabs-local-panels--overflow','overlays-dialog--alert','overlays-dialog--busy','surfaces-card--default','surfaces-card--with-actions','layout-row--with-action','layout-grid--default','feedback-status--error-notice','feedback-status--empty','feedback-status--loading']) {
+    for(const locale of ['en','es'])for(const theme of ['light','dark'])for(const width of [360,960])for(const story of ['navigation-household-sections--long-labels','tabs-local-panels--unselected','forms-text-field--read-only','forms-text-field--error','forms-text-field--empty-optional','forms-text-field--focused-optional','buttons-actions--variants','buttons-actions--loading','buttons-actions--disclosure','forms-select--default','forms-select--multiple','forms-select--single-list','forms-select--multiple-list','forms-checkbox--partial','forms-checkbox--long-label','navigation-household-sections--mixed','tabs-local-panels--icon-only','navigation-household-sections--overflow','tabs-local-panels--overflow','overlays-dialog--alert','overlays-dialog--busy','surfaces-card--default','surfaces-card--with-actions','layout-row--with-action','layout-grid--default','feedback-status--error-notice','feedback-status--empty','feedback-status--loading']) {
       await page.setViewportSize({width,height:900});
       await page.goto(origin+'/ha-ui/iframe.html?id='+story+'&viewMode=story&globals=locale:'+locale+';theme:'+theme+';width:'+(width===360?'narrow':'wide')+';motion:reduced');
       const automatic=await waitForCatalogStory(page,story);
@@ -93,7 +93,7 @@ test('the complete static catalog works at the repository subpath with local ass
       results.push({story,locale,theme,width,a11yViolations:violations.length,automatic});
     }
     });
-    assert.equal(results.length,216,'The complete accessibility matrix is required');
+    assert.equal(results.length,224,'The retained accessibility matrix plus disclosure is required');
     await t.test('catalog controls, native forms and projected interactions',{timeout:120_000},async()=>{
     await page.goto(origin+'/ha-ui/iframe.html?id=forms-text-field--default&viewMode=story');
     await page.waitForFunction(()=>document.querySelector('[role=status]')?.textContent?.includes('Example submitted: Kitchen'));
@@ -152,34 +152,31 @@ test('the complete static catalog works at the repository subpath with local ass
     interactionEvidence={sameStoryRerender,catalogForms,dialog,card,layout,feedback};
     });
     assert.ok(interactionEvidence,'Complete catalog interactions are required');
-    await t.test('established original HA visual families and single open-menu accessibility',{timeout:240_000},async()=>{
-    const checkboxVisual=await exerciseCheckboxVisual(page,origin,output);
-    const navigationVisual=await exerciseNavigationVisual(page,origin,output);
-    const navigationIconsVisual=await exerciseNavigationIconsVisual(page,origin,output);
-    const navigationOverflowVisual=await exerciseNavigationOverflowVisual(page,origin,output);
-    const buttonVisual=await exerciseButtonVisual(page,origin,output);
-    const fieldVisual=await exerciseFieldVisual(page,origin,output);
-    const selectVisual=await exerciseSelectVisual(page,origin,output);
-    visualEvidence={checkboxVisual,navigationVisual,navigationIconsVisual,navigationOverflowVisual,buttonVisual,fieldVisual,selectVisual};
-    });
-    await t.test('original HA multiple chips, search and open-dialog accessibility',{timeout:120_000},async()=>{
-    selectMultipleVisual=await exerciseSelectMultipleVisual(page,origin,output);
-    });
-    await t.test('original HA visible radio and checkbox lists',{timeout:120_000},async()=>{
-    selectListVisual=await exerciseSelectListVisual(page,origin,output);
-    });
-    await t.test('original HA modal surfaces, footer commands and scroll states',{timeout:120_000},async()=>{
-    dialogVisual=await exerciseDialogVisual(page,origin,output);
-    });
-    await t.test('original HA card surfaces, heading geometry and projected action paint',{timeout:120_000},async()=>{
-    cardVisual=await exerciseCardVisual(page,origin,output);
-    });
-    await t.test('original HA list rows and Lovelace layout',{timeout:120_000},async()=>{
-    layoutVisual=await exerciseLayoutVisual(page,origin,output);
-    });
-    await t.test('original HA notices, empty surfaces and loading indicators',{timeout:120_000},async()=>{
-    feedbackVisual=await exerciseFeedbackVisual(page,origin,output);
-    });
+    // Independent pages prevent a timed-out family from navigating the next family's page.
+    // The top-level 750s budget, original inventories and all raster/style assertions are retained.
+    async function originalFamily<T>(name:string,run:(page:Page)=>Promise<T>):Promise<T>{
+      let result:T|undefined;
+      await t.test(name,{timeout:120_000},async phase=>{
+        const familyPage=await context.newPage();phase.after(()=>familyPage.close());
+        result=await run(familyPage);
+      });
+      assert.ok(result!==undefined,name+' must produce its complete original evidence');return result;
+    }
+    visualEvidence={
+      checkboxVisual:await originalFamily('original HA checkbox states',page=>exerciseCheckboxVisual(page,origin,output)),
+      navigationVisual:await originalFamily('original HA text navigation',page=>exerciseNavigationVisual(page,origin,output)),
+      navigationIconsVisual:await originalFamily('original HA navigation icons',page=>exerciseNavigationIconsVisual(page,origin,output)),
+      navigationOverflowVisual:await originalFamily('original HA navigation overflow',page=>exerciseNavigationOverflowVisual(page,origin,output)),
+      buttonVisual:await originalFamily('original HA button states',page=>exerciseButtonVisual(page,origin,output)),
+      fieldVisual:await originalFamily('original HA text-field states',page=>exerciseFieldVisual(page,origin,output)),
+      selectVisual:await originalFamily('original HA single picker and open-menu accessibility',page=>exerciseSelectVisual(page,origin,output)),
+    };
+    selectMultipleVisual=await originalFamily('original HA multiple chips, search and open-dialog accessibility',page=>exerciseSelectMultipleVisual(page,origin,output));
+    selectListVisual=await originalFamily('original HA visible radio and checkbox lists',page=>exerciseSelectListVisual(page,origin,output));
+    dialogVisual=await originalFamily('original HA modal surfaces, footer commands and scroll states',page=>exerciseDialogVisual(page,origin,output));
+    cardVisual=await originalFamily('original HA card surfaces, heading geometry and projected action paint',page=>exerciseCardVisual(page,origin,output));
+    layoutVisual=await originalFamily('original HA list rows and Lovelace layout',page=>exerciseLayoutVisual(page,origin,output));
+    feedbackVisual=await originalFamily('original HA notices, empty surfaces and loading indicators',page=>exerciseFeedbackVisual(page,origin,output));
     assert.ok(feedbackVisual,'Original feedback visuals are required');
     assert.ok(layoutVisual,'Original layout visuals are required');
     assert.ok(cardVisual,'Original card visuals are required');

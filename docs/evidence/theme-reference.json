@@ -94,5 +94,12 @@
     "Add explicit system/dark and accessible profile selectors and reduced motion",
     "Supply fallback targets for two dangling upstream dark aliases; raw HA palette remains unchanged"
   ],
-  "status": "Versioned assets, source behavior, clean installed three-engine foundation and production SSR qualification passed for current increment; future families and complete human/device matrix remain pending"
+  "status": "Versioned assets, source behavior, clean installed three-engine foundation and production SSR qualification passed for current increment; future families and complete human/device matrix remain pending",
+  "buildInputs": {
+    "generator": "tooling/theme-assets.mjs",
+    "policy": "All five complete SHA-256 values are validated before any package font output is written; offline copy only",
+    "roboto": "Existing roboto-fontface@0.10.0 frozen root devDependency",
+    "noto": "Existing stories/assets/NotoSansArabic-Regular.ttf",
+    "outputs": "Ignored packages/core/styles/fonts/; shipped at the same relative URLs"
+  }
 }

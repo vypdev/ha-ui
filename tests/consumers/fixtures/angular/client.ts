@@ -17,9 +17,13 @@ import {registerGrid,registerRow} from '@vypdev/ha-ui/layout';
 import {gridState,rowState} from '@vypdev/ha-ui/layout-contracts';
 import {registerFeedback} from '@vypdev/ha-ui/feedback';
 import {feedbackState} from '@vypdev/ha-ui/feedback-contracts';
+import {buttonState} from '@vypdev/ha-ui/button-contracts';
 registerTabs();registerField();registerButton();registerSelect();registerCheckbox();registerDialog();registerCard();registerGrid();registerRow();registerFeedback();
 @Component({selector:'fixture-app',standalone:true,imports:[Tabs,TextField,Button,Select,Checkbox,Dialog,Card,Grid,Row,Feedback,ReactiveFormsModule],template:`
   <section [style.--error-color]="dark()?'#f28b82':'#b3261e'" [style.background-color]="dark()?'rgb(20,20,20)':'rgb(255,255,255)'" [style.--divider-color]="dark()?'rgb(66,66,66)':'rgb(224,224,224)'" [style.--primary-text-color]="dark()?'rgb(235,235,235)':'rgb(28,28,28)'" [style.--secondary-text-color]="dark()?'rgb(189,189,189)':'rgb(89,89,89)'" [style.--card-background-color]="dark()?'rgb(20,20,20)':'rgb(255,255,255)'">
+    <button (click)="disclosureBusy.set(!disclosureBusy())">Toggle disclosure busy</button><button (click)="disclosureDisabled.set(!disclosureDisabled())">Toggle disclosure disabled</button><button (click)="disclosureReject.set(!disclosureReject())">Reject disclosure</button><button (click)="disclosureVisible.set(!disclosureVisible())">Toggle disclosure mount</button>
+    @if(disclosureVisible()){<vyp-ha-button id="bound-disclosure" [state]="disclosureState()" [disabled]="disclosureDisabled()" (pressRequest)="disclosureRequest($event)" (press)="expanded.set(!expanded())" />}
+    <section id="bound-details" role="region" aria-label="Integration details" [hidden]="!expanded()"><button>Edit integration details</button></section><output aria-label="Disclosure requests">{{disclosureRequests()}}</output>
     <button (click)="language()">Switch language</button><button (click)="dark.set(!dark())">Toggle theme</button>
     <button (click)="toggleDisabled()">Toggle disabled</button><button (click)="visible.set(!visible())">Toggle component</button>
     <output aria-label="Selection events">{{count()}}</output>
@@ -57,6 +61,9 @@ registerTabs();registerField();registerButton();registerSelect();registerCheckbo
     </form>
   </section>`})
 class Consumer {
+  expanded=signal(false);disclosureBusy=signal(false);disclosureDisabled=signal(false);disclosureReject=signal(false);disclosureVisible=signal(true);disclosureRequests=signal(0);
+  disclosureState=computed(()=>buttonState({label:'Extra details',expanded:this.expanded(),controlsId:'bound-details',loading:this.disclosureBusy()}));
+  disclosureRequest(event:ButtonPressEvent){this.disclosureRequests.update(count=>count+1);if(this.disclosureReject())event.preventDefault();}
   state=signal(model());spanish=signal(false);dark=signal(false);disabled=signal(false);visible=signal(true);count=signal(0);
   group=new FormGroup({task:new FormControl('Kitchen',{nonNullable:true})});fieldVisible=signal(true);reject=signal(false);fieldEvents=signal(0);saved=signal('');fieldState=computed(()=>fieldModel(this.spanish()));
   busy=signal(false);buttonDisabled=signal(false);buttonVisible=signal(true);cancelPress=signal(false);icons=signal(true);presses=signal(0);accepted=signal(0);submits=signal(0);metadata=signal(false);actionState=computed(()=>actionModel(this.spanish(),this.busy()));resetState=resetModel();

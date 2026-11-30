@@ -57,15 +57,16 @@ export class HaButton extends LitElement {
   [hidden]{display:none!important;}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;}
  `;
  #internals=this.attachInternals();#state=buttonState({label:'Action'});#type:ButtonType='button';#name='';#value='';#disabled=false;#formDisabled=false;#formNoValidate=false;
+ #disclosureObserver=new MutationObserver(()=>this.#syncDisclosure());
  #proxy:HTMLButtonElement|null=null;#connection=0;#fromAttribute=false;#restoringAttribute=false;
  #leading=false;#trailing=false;
  readonly #proxyClick=(event:MouseEvent)=>this.#activate(event,true);
  connectedCallback():void{
   super.connectedCallback();this.#connection++;
   if(this.#proxy===null){const proxy=document.createElement('button');proxy.hidden=true;proxy.tabIndex=-1;proxy.slot='native-submitter';proxy.setAttribute('aria-hidden','true');proxy.addEventListener('click',this.#proxyClick);this.#proxy=proxy;this.append(proxy);}
-  this.#sync();
+  this.#sync();this.#watchDisclosure();
  }
- disconnectedCallback():void{super.disconnectedCallback();this.#connection++;}
+ disconnectedCallback():void{super.disconnectedCallback();this.#connection++;this.#disclosureObserver.disconnect();this.#syncDisclosure();}
  attributeChangedCallback(name:string,previous:string|null,next:string|null):void{
   if(this.#restoringAttribute)return;
   try{if(name==='type')buttonType(next??'button');else if(name==='name')buttonName(next??'');else if(name==='value')buttonValue(next??'');}
@@ -73,7 +74,11 @@ export class HaButton extends LitElement {
   this.#fromAttribute=true;super.attributeChangedCallback(name,previous,next);this.#fromAttribute=false;if(name==='form')this.#sync();
  }
  get state():ButtonState{return this.#state;}
- set state(raw:ButtonState){const next=buttonState(raw),previous=this.#state;this.#state=next;this.#sync();this.requestUpdate('state',previous);}
+ set state(raw:ButtonState){
+  const next=buttonState(raw),previous=this.#state;
+  if(next.expanded!=null&&!('ariaControlsElements' in Element.prototype))throw new Error('button_disclosure_requires_element_reflection');
+  this.#state=next;this.#sync();this.#watchDisclosure();this.requestUpdate('state',previous);
+ }
  get type():ButtonType{return this.#type;}
  set type(raw:ButtonType){const next=buttonType(raw);if(next===this.#type)return;this.#type=next;this.#reflect('type',next);this.#sync();this.requestUpdate();}
  get name():string{return this.#name;}
@@ -100,12 +105,22 @@ export class HaButton extends LitElement {
   const owner=this.getAttribute('form');if(owner===null)proxy.removeAttribute('form');else proxy.setAttribute('form',owner);
   const control=this.#control;if(control!==null)control.disabled=this.disabled||this.#formDisabled;
  }
+ #watchDisclosure():void{
+  this.#disclosureObserver.disconnect();
+  if(this.isConnected&&this.state.expanded!=null)this.#disclosureObserver.observe(this.getRootNode(),{subtree:true,childList:true,attributes:true,attributeFilter:['id']});
+  this.#syncDisclosure();
+ }
+ #syncDisclosure():void{
+  const control=this.#control;if(control===null||!('ariaControlsElements' in control))return;
+  const root=this.getRootNode(),panel=this.state.expanded==null||!(root instanceof Document||root instanceof ShadowRoot)?null:root.getElementById(this.state.controlsId!);
+  control.ariaControlsElements=panel===null?null:[panel];
+ }
  #slots=():void=>{
   const filled=(name:string)=>this.shadowRoot!.querySelector<HTMLSlotElement>('slot[name='+name+']')!.assignedElements({flatten:true}).length>0;
   const leading=filled('leading'),trailing=filled('trailing');
   if(leading!==this.#leading||trailing!==this.#trailing){this.#leading=leading;this.#trailing=trailing;this.requestUpdate();}
  };
- protected updated():void{this.#sync();this.#slots();}
+ protected updated():void{this.#sync();this.#syncDisclosure();this.#slots();}
  #activate(event:MouseEvent,native=false):void{
   if(!this.isConnected||this.#unavailable){event.preventDefault();event.stopImmediatePropagation();return;}
   if(event.defaultPrevented)return;
@@ -120,7 +135,7 @@ export class HaButton extends LitElement {
   });
  }
  protected render(){const state=this.state;return html`<button part="button" type="button" data-variant=${state.variant} data-size=${state.size} ?data-icon-only=${state.iconOnly} data-leading=${String(this.#leading)} data-trailing=${String(this.#trailing)}
-  aria-label=${state.label} aria-busy=${String(state.loading)} aria-disabled=${String(this.#unavailable)} aria-pressed=${state.pressed===null?nothing:String(state.pressed)} @click=${this.#activate}>
+  aria-label=${state.label} aria-busy=${String(state.loading)} aria-disabled=${String(this.#unavailable)} aria-pressed=${state.pressed===null?nothing:String(state.pressed)} aria-expanded=${state.expanded==null?nothing:String(state.expanded)} @click=${this.#activate}>
   <span class="surface" part="surface"><span class="icon leading" aria-hidden="true" inert ?hidden=${!this.#leading}><slot name="leading" @slotchange=${this.#slots}></slot></span>
   <span class=${state.iconOnly?'label sr-only':'label'}>${state.label}</span>
   <span class="icon trailing" aria-hidden="true" inert ?hidden=${!this.#trailing}><slot name="trailing" @slotchange=${this.#slots}></slot></span>

@@ -1,6 +1,6 @@
 import type {Meta,StoryObj} from '@storybook/web-components-vite';
 import {expect,waitFor} from 'storybook/test';
-import {renderExample,renderVariants,type Args} from './button.example.js';
+import {renderExample,renderVariants,renderDisclosure,type Args} from './button.example.js';
 import type {HaButton} from '@vypdev/ha-ui/button';
 const meta={title:'Buttons/Actions',component:'vyp-ha-button',tags:['autodocs'],
  args:{label:'',variant:'neutral',size:'medium',type:'button',disabled:false,loading:false,iconOnly:false,pressed:null,cancelRequest:false,invalidField:false,noValidate:false,fieldValue:'Kitchen',requests:0,submissions:0,resets:0,lastSubmission:''},
@@ -21,3 +21,12 @@ export const SkipValidation:Story={args:{type:'submit',invalidField:true,noValid
 export const Reset:Story={args:{type:'reset',fieldValue:'Edited'},play:async({canvasElement})=>{const button=canvasElement.querySelector<HaButton>('vyp-ha-button')!;await button.updateComplete;button.click();await waitFor(()=>expect(canvasElement.querySelector('[role=status]')!.getAttribute('data-resets')).toBe('1'));}};
 export const Canceled:Story={args:{type:'submit',cancelRequest:true},play:async({canvasElement})=>{const button=canvasElement.querySelector<HaButton>('vyp-ha-button')!;await button.updateComplete;button.click();await waitFor(()=>expect(canvasElement.querySelector('[role=status]')!.getAttribute('data-requests')).toBe('1'));await expect(canvasElement.querySelector('[role=status]')!.getAttribute('data-submissions')).toBe('0');}};
 export const SpanishDarkNarrow:Story={globals:{locale:'es',theme:'dark',width:'narrow',motion:'reduced'}};
+
+export const Disclosure:Story={render:renderDisclosure,play:async({canvasElement})=>{
+ const button=canvasElement.querySelector<HaButton>('vyp-ha-button')!;await button.updateComplete;
+ const native=button.shadowRoot!.querySelector('button')!,panel=canvasElement.querySelector<HTMLElement>('section[id]')!;
+ await expect(native.ariaControlsElements).toEqual([panel]);await expect(panel.hidden).toBe(true);
+ button.click();await waitFor(()=>expect(native.getAttribute('aria-expanded')).toBe('true'));await expect(panel.hidden).toBe(false);
+ const cancel=(event:Event)=>event.preventDefault();button.addEventListener('ha-press-request',cancel,{capture:true});button.click();await expect(panel.hidden).toBe(false);button.removeEventListener('ha-press-request',cancel,{capture:true});
+ button.click();await waitFor(()=>expect(panel.hidden).toBe(true));await expect(native.ariaControlsElements).toEqual([panel]);
+}};

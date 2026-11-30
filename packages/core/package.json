@@ -121,6 +121,6 @@
     "lit": "3.3.3"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json"
+    "build": "pnpm -w fonts:generate && tsc -p tsconfig.json"
   }
 }
