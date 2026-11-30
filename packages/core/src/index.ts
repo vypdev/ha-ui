@@ -21,3 +21,6 @@ export type {FeedbackKind,FeedbackState,FeedbackTone} from './feedback-contracts
 
 export {TEXTAREA_MAX_CODEPOINTS,TextAreaInputError,textAreaState,textAreaValue,textAreaName,textAreaValidity,textAreaValueDetail} from './textarea-contracts.js';
 export type {TextAreaResize,TextAreaState,TextAreaValidity,TextAreaValueReason,TextAreaValueDetail} from './textarea-contracts.js';
+
+export {SwitchInputError,switchState,switchChecked,switchName,switchValue,switchValidity,switchChangeDetail,switchRestoreState,switchRestoreValue} from './switch-contracts.js';
+export type {SwitchState,SwitchValidity,SwitchChangeReason,SwitchChangeDetail} from './switch-contracts.js';

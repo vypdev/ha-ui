@@ -1,4 +1,10 @@
 <script lang="ts">
+  import {Switch} from '@vypdev/ha-ui-svelte';
+  import {switchState} from '@vypdev/ha-ui/switch-contracts';
+  import type {SwitchChangeEvent} from '@vypdev/ha-ui/switch';
+  let switchChecked=$state(false),switchDisabled=$state(false),switchReject=$state(false),switchVisible=$state(true),switchEvents=$state(0),switchSaved=$state('');
+  function switchObserve(event:SwitchChangeEvent){switchEvents++;if(switchReject)event.preventDefault();}
+  function switchSave(event:SubmitEvent){event.preventDefault();switchSaved=JSON.stringify([...new FormData(event.currentTarget as HTMLFormElement)]);}
   import {Tabs,TextField,Button,Select,Checkbox,Dialog,Card,Grid,Row,Feedback} from '@vypdev/ha-ui-svelte';
   import type {NavigationSelectionEvent} from '@vypdev/ha-ui/tabs';
   import type {FieldValueEvent} from '@vypdev/ha-ui/field';
@@ -87,4 +93,10 @@
     {#if checkVisible}<Checkbox id="bound-checkbox" state={checkModel(spanish,mixed)} {checked} name="notify" value={checkPayload?'confirmed':'on'} disabled={checkDisabled} onCheckedRequest={checkRequest} onCheckedChange={checkAccept} />{/if}
     <Button state={checkAction(spanish)} type="submit" /><Button state={checkAction(spanish,true)} type="reset" />
   </form>
+</section>
+
+<section>
+ <button onclick={()=>switchReject=!switchReject}>Reject switch changes</button><button onclick={()=>switchDisabled=!switchDisabled}>Toggle switch disabled</button><button onclick={()=>switchVisible=!switchVisible}>Toggle switch</button>
+ <output aria-label="Switch model">{String(switchChecked)}</output><output aria-label="Switch events">{switchEvents}</output><output aria-label="Saved switch">{switchSaved}</output>
+ <form onsubmit={switchSave}>{#if switchVisible}<Switch id="bound-switch" state={switchState({label:'Enable household alerts',required:true})} checked={switchChecked} disabled={switchDisabled} name="alerts" onCheckedRequest={switchObserve} onCheckedChange={value=>switchChecked=value} />{/if}<button type="submit">Save switch</button><button type="reset">Reset switch</button></form>
 </section>

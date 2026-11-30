@@ -1,3 +1,6 @@
+import {Switch} from '@vypdev/ha-ui-react';
+import {switchState} from '@vypdev/ha-ui/switch-contracts';
+import {registerSwitch,type SwitchChangeEvent} from '@vypdev/ha-ui/switch';
 import {createElement,useState,StrictMode,type CSSProperties,type SyntheticEvent} from 'react';
 import {createRoot} from 'react-dom/client';
 import {Tabs,TextField,Button,Select,Checkbox,Dialog,Card,Grid,Row,Feedback} from '@vypdev/ha-ui-react';
@@ -16,7 +19,7 @@ import {registerGrid,registerRow} from '@vypdev/ha-ui/layout';
 import {gridState,rowState} from '@vypdev/ha-ui/layout-contracts';
 import {registerFeedback} from '@vypdev/ha-ui/feedback';
 import {feedbackState} from '@vypdev/ha-ui/feedback-contracts';
-registerTabs();registerField();registerButton();registerSelect();registerCheckbox();registerDialog();registerCard();registerGrid();registerRow();registerFeedback();
+registerSwitch();registerTabs();registerField();registerButton();registerSelect();registerCheckbox();registerDialog();registerCard();registerGrid();registerRow();registerFeedback();
 import {buttonState} from '@vypdev/ha-ui/button-contracts';
 const taskDialog=dialogState({title:'Review household task',description:'Review the task before making changes.',confirmLabel:'Confirm task'});
 function Consumer() {
@@ -83,3 +86,15 @@ function Consumer() {
 
 }
 createRoot(document.querySelector('main')!).render(createElement(StrictMode,null,createElement(Consumer)));
+
+function SwitchFixture(){
+ const [checked,setChecked]=useState(false),[disabled,setDisabled]=useState(false),[reject,setReject]=useState(false),[visible,setVisible]=useState(true),[events,setEvents]=useState(0),[saved,setSaved]=useState('');
+ const observe=(event:SwitchChangeEvent)=>{setEvents(count=>count+1);if(reject)event.preventDefault();};
+ return createElement('section',null,
+  createElement('button',{onClick:()=>setReject(!reject)},'Reject switch changes'),createElement('button',{onClick:()=>setDisabled(!disabled)},'Toggle switch disabled'),createElement('button',{onClick:()=>setVisible(!visible)},'Toggle switch'),
+  createElement('output',{'aria-label':'Switch model'},String(checked)),createElement('output',{'aria-label':'Switch events'},String(events)),createElement('output',{'aria-label':'Saved switch'},saved),
+  createElement('form',{onSubmit:(event:SyntheticEvent<HTMLFormElement>)=>{event.preventDefault();setSaved(JSON.stringify([...new FormData(event.currentTarget)]));}},
+   visible?createElement(Switch,{id:'bound-switch',state:switchState({label:'Enable household alerts',required:true}),checked,disabled,name:'alerts',onCheckedRequest:observe,onCheckedChange:setChecked}):null,
+   createElement('button',{type:'submit'},'Save switch'),createElement('button',{type:'reset'},'Reset switch')));
+}
+const switchTarget=document.createElement('section');document.body.append(switchTarget);createRoot(switchTarget).render(createElement(StrictMode,null,createElement(SwitchFixture)));

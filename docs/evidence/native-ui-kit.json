@@ -15,10 +15,10 @@
   "source": {
     "componentCohort": {
       "protocol": 1,
-      "fingerprint": "sha256:7dfac953fd9675966c72ba5d66e053d79ea2c9e35146feb88d93f23ac4f32388",
+      "fingerprint": "sha256:6395866e4e0b88b11d2570f54c9b322e5819050b89995db2e60f16046db8f919",
       "version": "0.1.0-next.5"
     },
-    "stateAtQualification": "Product runtime qualified at fd9b3b3a7125d4ac3ac6dd13562009e775e49696; fallback and independent-original fixture increments retain the same five exact package archives; reference-only source tests add six cases."
+    "stateAtQualification": "Switch working tree based on 7902336713df66137a4a115b8674ebbcf56a42d6; exact locally tested package archives below. Remote qualification remains separately identified by source revision."
   },
   "milestones": [
     {
@@ -30,7 +30,7 @@
     },
     {
       "id": "coexistence",
-      "status": "passed for current eleven-element cohort",
+      "status": "passed for current twelve-element cohort",
       "scope": "Compatible independently built bundles in both load orders and bounded incompatible-cohort preservation"
     },
     {
@@ -49,8 +49,10 @@
     },
     {
       "id": "primitives",
-      "status": "pending",
-      "scope": "All approved common public controls and four bindings"
+      "status": "partial",
+      "scope": "All approved common public controls and four bindings",
+      "completed": "Binary Switch with four actual installed bindings, native forms and three-engine independent HA reference comparisons",
+      "remaining": "All other approved common public primitives and their full qualification"
     },
     {
       "id": "composition",
@@ -83,39 +85,39 @@
     {
       "result": "passed",
       "command": "pnpm exec vitest run --coverage --maxWorkers=2",
-      "testFiles": 107,
-      "tests": 1753,
+      "testFiles": 114,
+      "tests": 1865,
       "coverage": {
         "statements": {
-          "covered": 3728,
-          "total": 3728,
+          "covered": 4076,
+          "total": 4076,
           "percent": 100
         },
         "branches": {
-          "covered": 2580,
-          "total": 2580,
+          "covered": 2770,
+          "total": 2770,
           "percent": 100
         },
         "functions": {
-          "covered": 912,
-          "total": 912,
+          "covered": 1005,
+          "total": 1005,
           "percent": 100
         },
         "lines": {
-          "covered": 1882,
-          "total": 1882,
+          "covered": 2009,
+          "total": 2009,
           "percent": 100
         },
         "perFile": true,
-        "fullyCoveredFiles": 104,
+        "fullyCoveredFiles": 111,
         "emptyFiles": 3
       },
-      "scope": "All retained source/story/architecture cases plus pinned independent original builder, rejection of changed provenance and actual no-SDK Chromium smoke"
+      "scope": "All retained source/story/architecture cases plus binary Switch contracts, renderer, four source bindings and independent original builder"
     },
     {
       "result": "passed",
       "command": "pnpm test:package",
-      "scope": "Reproducible clean offline packs; core plus all four real framework bindings; three-engine foundation/disclosure/coexistence. Actual Chromium AX panel identity checked for each installed binding",
+      "scope": "Two sequential independently bounded 180s phases: retained reproducible offline core/four-binding/foundation/disclosure/coexistence consumers, then fresh installed Switch versus separate original HA in three engines. No retained phase or assertion removed.",
       "frameworks": [
         "react",
         "vue",
@@ -132,32 +134,32 @@
         {
           "coordinate": "@vypdev/ha-ui",
           "version": "0.1.0-next.5",
-          "sha256": "3bf59f7f4246a117d4a2937d28f39c386200e0ae5178d107be7df9aee61c8c2d",
-          "bytes": 591380
+          "sha256": "171a961ee6a9cc4a0a0d81f882f6080cfea2b977b4feb5b62e38363f8a802ca4",
+          "bytes": 608891
         },
         {
           "coordinate": "@vypdev/ha-ui-angular",
           "version": "0.1.0-next.5",
-          "sha256": "0fdfe164ff3e05cb260a5db6427b106f4dbfbd2ef5fdf5f9af49d59d49704305",
-          "bytes": 12861
+          "sha256": "48328200a19d4f4e4fd0c789f046522be954ba247956dec202a8f837bb5b43db",
+          "bytes": 13544
         },
         {
           "coordinate": "@vypdev/ha-ui-react",
           "version": "0.1.0-next.5",
-          "sha256": "99a8dd209bfb1fa033712fed1beaf969583047f9dcfddbdaedd77811e458b5ad",
-          "bytes": 13497
+          "sha256": "f912a55fc245ba7b0f73dde8461fbde8e0fa25487df82db7f856fa88af197860",
+          "bytes": 14098
         },
         {
           "coordinate": "@vypdev/ha-ui-svelte",
           "version": "0.1.0-next.5",
-          "sha256": "a6338062cce8cb2155a0ae8e4eef1fa355b429f83242213527064f2ceb6f2c8d",
-          "bytes": 6443
+          "sha256": "0d7556ad35378f9942dc20da344722973bc95240191b05a93e6734cff8e6aa13",
+          "bytes": 6760
         },
         {
           "coordinate": "@vypdev/ha-ui-vue",
           "version": "0.1.0-next.5",
-          "sha256": "c7a0ff1e6f6e7fb1cd33d5288a388e338582946808b4afdcccf8e4b15711289c",
-          "bytes": 14179
+          "sha256": "bc54fdfb0a5ed418079d858c8f8947403548666f55f003b881bdca460966b8d3",
+          "bytes": 14984
         }
       ],
       "coexistence": {
@@ -183,11 +185,12 @@
               "vyp-ha-dialog",
               "vyp-ha-card",
               "vyp-ha-grid",
+              "vyp-ha-switch",
               "vyp-ha-row",
               "vyp-ha-feedback"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:7dfac953fd9675966c72ba5d66e053d79ea2c9e35146feb88d93f23ac4f32388",
+            "fingerprint": "sha256:6395866e4e0b88b11d2570f54c9b322e5819050b89995db2e60f16046db8f919",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -221,11 +224,12 @@
               "vyp-ha-dialog",
               "vyp-ha-card",
               "vyp-ha-grid",
+              "vyp-ha-switch",
               "vyp-ha-row",
               "vyp-ha-feedback"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:7dfac953fd9675966c72ba5d66e053d79ea2c9e35146feb88d93f23ac4f32388",
+            "fingerprint": "sha256:6395866e4e0b88b11d2570f54c9b322e5819050b89995db2e60f16046db8f919",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -259,11 +263,12 @@
               "vyp-ha-dialog",
               "vyp-ha-card",
               "vyp-ha-grid",
+              "vyp-ha-switch",
               "vyp-ha-row",
               "vyp-ha-feedback"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:7dfac953fd9675966c72ba5d66e053d79ea2c9e35146feb88d93f23ac4f32388",
+            "fingerprint": "sha256:6395866e4e0b88b11d2570f54c9b322e5819050b89995db2e60f16046db8f919",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -297,11 +302,12 @@
               "vyp-ha-dialog",
               "vyp-ha-card",
               "vyp-ha-grid",
+              "vyp-ha-switch",
               "vyp-ha-row",
               "vyp-ha-feedback"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:7dfac953fd9675966c72ba5d66e053d79ea2c9e35146feb88d93f23ac4f32388",
+            "fingerprint": "sha256:6395866e4e0b88b11d2570f54c9b322e5819050b89995db2e60f16046db8f919",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -335,11 +341,12 @@
               "vyp-ha-dialog",
               "vyp-ha-card",
               "vyp-ha-grid",
+              "vyp-ha-switch",
               "vyp-ha-row",
               "vyp-ha-feedback"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:7dfac953fd9675966c72ba5d66e053d79ea2c9e35146feb88d93f23ac4f32388",
+            "fingerprint": "sha256:6395866e4e0b88b11d2570f54c9b322e5819050b89995db2e60f16046db8f919",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -373,11 +380,12 @@
               "vyp-ha-dialog",
               "vyp-ha-card",
               "vyp-ha-grid",
+              "vyp-ha-switch",
               "vyp-ha-row",
               "vyp-ha-feedback"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:7dfac953fd9675966c72ba5d66e053d79ea2c9e35146feb88d93f23ac4f32388",
+            "fingerprint": "sha256:6395866e4e0b88b11d2570f54c9b322e5819050b89995db2e60f16046db8f919",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -458,12 +466,6 @@
       "result": "passed",
       "command": "pnpm test:storybook",
       "scope": "Complete static production catalog, accessibility matrix, original reference comparison and retained component journeys; selector font fallback adaptation explicitly recorded, captured originals and raster tolerances unchanged"
-    },
-    {
-      "result": "passed",
-      "command": "pnpm check; pnpm test:package",
-      "scope": "Fixture/docs-only missing-font campaign after fd9b3b3: three engines with all font requests blocked, all normal foundation/coexistence cases and four complete compiled framework consumers",
-      "sameProductArchives": true
     }
   ],
   "newCaseInventory": [
@@ -707,7 +709,8 @@
         "HAUI-I46-R6"
       ],
       "scenario": "Switch renders HA geometry with switch semantics, controlled intent, disabled/fieldset and named form/reset behavior.",
-      "status": "pending"
+      "status": "passed for current binary Switch increment",
+      "evidence": "All four actual installed bindings; controlled intent/cancellation, native role/keyboard/validation/named forms/reset/restore/fieldset; 96 independent original state/theme/engine comparisons, 192 exact unmasked paint regions, 90 exact whole frames and six explicitly retained hint-flow differences caused by the reserved 44px native row"
     },
     {
       "id": "HAUI-NativeKit-I46-C022",
@@ -1012,7 +1015,7 @@
       ],
       "scenario": "Packed core and all four bindings exercise each new public family, theme assets and three pages through actual installed artifacts.",
       "status": "partial",
-      "evidence": "Current eleven families, theme/fonts and all four actual bindings pass; new families and three pages pending"
+      "evidence": "Current twelve families, theme/fonts and all four actual bindings pass, including the new binary Switch; remaining new families and three pages pending"
     },
     {
       "id": "HAUI-NativeKit-I46-C055",
@@ -1045,7 +1048,7 @@
       ],
       "scenario": "Independent HA references identify upstream revision/build, capture context, fonts, device scale, states and intentional differences; authored screenshots cannot be their own originals.",
       "status": "partial",
-      "evidence": "Versioned independent HA sources/fonts and original current-family images identified; complete new-family/textarea dark capture pending"
+      "evidence": "Pinned independent HA sources/fonts and original current-family images identified; Switch adds 96 separate original/installed comparisons with explicit capture context and intentional native-target/hint-flow differences; remaining families and textarea dark matrix pending"
     },
     {
       "id": "HAUI-NativeKit-I46-C058",
@@ -1065,7 +1068,7 @@
       ],
       "scenario": "All retained baseline/delivery/field/textarea cases and strict full global/per-file coverage and architecture/typing gates remain enabled and pass.",
       "status": "passed for current increment",
-      "evidence": "106 files/1747 tests; 100% global/per-file coverage; all retained strict, packed, SSR, engine and static original visual gates passed"
+      "evidence": "114 files/1865 tests; 100% global/per-file coverage; all retained strict, packed, SSR, engine and static original visual gates passed"
     },
     {
       "id": "HAUI-NativeKit-I46-C060",
@@ -3879,26 +3882,27 @@
     "output": "Same package-relative font URLs and bytes; generated files are not duplicate tracked sources"
   },
   "staticQualification": {
-    "stories": 103,
-    "docs": 12,
-    "accessibilityCombinations": 224,
+    "stories": 113,
+    "docs": 13,
+    "accessibilityCombinations": 248,
     "totalDeadlineMs": 750000,
     "perFamilyDeadlineMs": 120000,
     "independentFamilyPages": true,
-    "originalReferencesAndTolerances": "Unchanged"
+    "originalReferencesAndTolerances": "Unchanged",
+    "staticDurationMs": 409778.995458
   },
   "remoteQualification": {
-    "sourceRevision": "118b018427d4a938b97cf662b2d607dcd53ed055",
-    "qualityResult": "passed; complete Linux ARM64 quality pipeline observed",
-    "qualityRun": "https://github.com/vypdev/ha-ui/actions/runs/46504615622",
+    "sourceRevision": "7902336713df66137a4a115b8674ebbcf56a42d6",
+    "qualityResult": "passed; preceding pinned-original increment, not the current uncommitted Switch source",
+    "qualityRun": "https://github.com/vypdev/ha-ui/actions/runs/46513319792",
     "progressAction": "passed",
-    "progressRun": "https://github.com/vypdev/ha-ui/actions/runs/46504615325",
+    "progressRun": "https://github.com/vypdev/ha-ui/actions/runs/46513319913",
     "branchSync": "passed",
     "pullRequestSync": "passed",
-    "previousFailureResolution": "Copied font binaries replaced by verified generation with identical package bytes; isolated per-family visual pages retain every original and tolerance. No current verification failure is being reclassified as a pass."
+    "currentSwitchIncrement": "All local gates passed; remote checks pending until pushed and observed"
   },
   "independentOriginalControls": {
-    "status": "Reference preparation passed; SDK switch implementation/acceptance pending",
+    "status": "Pinned originals and current binary Switch locally qualified",
     "manifest": "tests/original-controls/manifest.json",
     "frontend": "20261028.8",
     "webawesome": "3.14.0-ha.2",
@@ -3908,17 +3912,207 @@
     "builderGate": "Source, lock, compiler, package and loaded-font hashes verified before and after compilation; invalid output and changed inputs rejected",
     "smoke": "Actual separate Chromium page; original registered, SDK unregistered; no external request or page error; 48x24 track, 18x18 thumb",
     "noticeDelivery": "Static reference carries NOTICE and LICENSES; no original runtime added to SDK packages",
-    "productArchiveIdentity": "All five production package archives exactly match fd9b3b3/118b018 qualified bytes; source root lock and runtime cohort unchanged",
+    "productArchiveIdentity": "The Switch increment changes core and all four binding packages; the five current exact archives are recorded in observations. No original runtime is included in SDK packages.",
     "regression": {
-      "sourceTests": 1753,
+      "sourceTests": 1865,
       "perFileCoverage": "100% all four metrics",
       "browserEngines": 3,
       "staticPhases": 16,
-      "stories": 103,
-      "docs": 12,
-      "accessibilityCombinations": 224,
-      "staticDurationMs": 413310.952417
+      "stories": 113,
+      "docs": 13,
+      "accessibilityCombinations": 248,
+      "staticDurationMs": 409778.995458
     },
-    "newSwitchAcceptance": "Pending; original references are not SDK parity receipts"
+    "newSwitchAcceptance": "C021 passed for current increment; see installedSwitch and ha-switch-reference.json for explicit target and hint-flow differences"
+  },
+  "installedSwitch": {
+    "status": "Locally qualified current binary Switch increment; full common-primitives milestone remains partial",
+    "originalManifest": "tests/original-controls/manifest.json",
+    "frontend": "20261028.8",
+    "webawesome": "3.14.0-ha.2",
+    "sourceFiles": 13,
+    "statesPerTheme": 16,
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "engines": [
+      {
+        "engine": "chromium",
+        "version": "156.0.8078.4",
+        "states": 32,
+        "exactWholeFrames": 30,
+        "exactPaintRegions": 64,
+        "behavior": {
+          "nativeSwitchRole": true,
+          "spaceAndDirectionalKeys": true,
+          "enterDoesNotSubmit": true,
+          "controlledCancellation": true,
+          "requiredValidation": true,
+          "namedForm": true,
+          "disabled": {
+            "native": true,
+            "entries": []
+          },
+          "fieldsetDisabled": true,
+          "firstLegendEnabled": true,
+          "reset": {
+            "checked": true,
+            "entries": [
+              [
+                "alerts",
+                "on"
+              ]
+            ]
+          },
+          "restored": false,
+          "autocomplete": true
+        },
+        "errors": [],
+        "external": []
+      },
+      {
+        "engine": "firefox",
+        "version": "157.0",
+        "states": 32,
+        "exactWholeFrames": 30,
+        "exactPaintRegions": 64,
+        "behavior": {
+          "nativeSwitchRole": true,
+          "spaceAndDirectionalKeys": true,
+          "enterDoesNotSubmit": true,
+          "controlledCancellation": true,
+          "requiredValidation": true,
+          "namedForm": true,
+          "disabled": {
+            "native": true,
+            "entries": []
+          },
+          "fieldsetDisabled": true,
+          "firstLegendEnabled": true,
+          "reset": {
+            "checked": true,
+            "entries": [
+              [
+                "alerts",
+                "on"
+              ]
+            ]
+          },
+          "restored": false,
+          "autocomplete": true
+        },
+        "errors": [],
+        "external": []
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "states": 32,
+        "exactWholeFrames": 30,
+        "exactPaintRegions": 64,
+        "behavior": {
+          "nativeSwitchRole": true,
+          "spaceAndDirectionalKeys": true,
+          "enterDoesNotSubmit": true,
+          "controlledCancellation": true,
+          "requiredValidation": true,
+          "namedForm": true,
+          "disabled": {
+            "native": true,
+            "entries": []
+          },
+          "fieldsetDisabled": true,
+          "firstLegendEnabled": true,
+          "reset": {
+            "checked": true,
+            "entries": [
+              [
+                "alerts",
+                "on"
+              ]
+            ]
+          },
+          "restored": false,
+          "autocomplete": true
+        },
+        "errors": [],
+        "external": []
+      }
+    ],
+    "bindings": [
+      {
+        "framework": "react",
+        "browser": "156.0.8078.4",
+        "actualInstalledBinding": true,
+        "originalRequestOnce": true,
+        "controlledCancellation": true,
+        "nativeKeyboard": true,
+        "namedForm": true,
+        "disabled": true,
+        "reset": true,
+        "teardownAndRemount": true,
+        "errors": []
+      },
+      {
+        "framework": "vue",
+        "browser": "156.0.8078.4",
+        "actualInstalledBinding": true,
+        "originalRequestOnce": true,
+        "controlledCancellation": true,
+        "nativeKeyboard": true,
+        "namedForm": true,
+        "disabled": true,
+        "reset": true,
+        "teardownAndRemount": true,
+        "errors": []
+      },
+      {
+        "framework": "angular",
+        "browser": "156.0.8078.4",
+        "actualInstalledBinding": true,
+        "originalRequestOnce": true,
+        "controlledCancellation": true,
+        "nativeKeyboard": true,
+        "namedForm": true,
+        "disabled": true,
+        "reset": true,
+        "teardownAndRemount": true,
+        "errors": []
+      },
+      {
+        "framework": "svelte",
+        "browser": "156.0.8078.4",
+        "actualInstalledBinding": true,
+        "originalRequestOnce": true,
+        "controlledCancellation": true,
+        "nativeKeyboard": true,
+        "namedForm": true,
+        "disabled": true,
+        "reset": true,
+        "teardownAndRemount": true,
+        "errors": []
+      }
+    ],
+    "captureContext": {
+      "motion": "System reduced motion plus explicit public --wa-transition-normal:0ms on both separate pages; settled three-frame captures",
+      "surface": "296px fictional card with 16px shared surroundings; DPR 1; exact HA palette; locally loaded Roboto 400/500 and Noto 400 refreshed before measurement",
+      "comparison": "No masking, resampling or pixel editing; track crop includes 6px outset for focus/shadow. Whole frames and independent label/hint regions retained."
+    },
+    "intentionalDifferences": [
+      "Native input and normal-flow row reserve at least 44px, preventing adjacent target overlap; original row is 24px with a 40px pseudo target and 13px native input.",
+      "The six hint cases preserve the resulting 20px row-flow difference; every painted region still compares exactly.",
+      "Caller error text and required validation messages are authored additions. Exact small danger text over #fafafa is 4.4:1; catalog stories explicitly opt into the accessible palette."
+    ],
+    "wholeFrames": {
+      "total": 96,
+      "exact": 90,
+      "documentedHintFlowDifference": 6
+    },
+    "paintRegions": {
+      "total": 192,
+      "exact": 192
+    },
+    "humanAndDevice": "Unperformed; no VoiceOver, real touch, Companion or actual 200% zoom claim"
   }
 }

@@ -80,6 +80,12 @@
       ],
       "@vypdev/ha-ui/textarea": [
         "./packages/core/src/components/textarea.ts"
+      ],
+      "@vypdev/ha-ui/switch-contracts": [
+        "./packages/core/src/switch-contracts.ts"
+      ],
+      "@vypdev/ha-ui/switch": [
+        "./packages/core/src/components/switch.ts"
       ]
     }
   },

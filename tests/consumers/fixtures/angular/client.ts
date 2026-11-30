@@ -1,3 +1,6 @@
+import {Switch} from '@vypdev/ha-ui-angular';
+import {switchState} from '@vypdev/ha-ui/switch-contracts';
+import {registerSwitch,type SwitchChangeEvent} from '@vypdev/ha-ui/switch';
 import {Component,computed,signal} from '@angular/core';
 import {bootstrapApplication} from '@angular/platform-browser';
 import {Tabs,TextField,Button,Select,Checkbox,Dialog,Card,Grid,Row,Feedback} from '@vypdev/ha-ui-angular';
@@ -18,7 +21,7 @@ import {gridState,rowState} from '@vypdev/ha-ui/layout-contracts';
 import {registerFeedback} from '@vypdev/ha-ui/feedback';
 import {feedbackState} from '@vypdev/ha-ui/feedback-contracts';
 import {buttonState} from '@vypdev/ha-ui/button-contracts';
-registerTabs();registerField();registerButton();registerSelect();registerCheckbox();registerDialog();registerCard();registerGrid();registerRow();registerFeedback();
+registerSwitch();registerTabs();registerField();registerButton();registerSelect();registerCheckbox();registerDialog();registerCard();registerGrid();registerRow();registerFeedback();
 @Component({selector:'fixture-app',standalone:true,imports:[Tabs,TextField,Button,Select,Checkbox,Dialog,Card,Grid,Row,Feedback,ReactiveFormsModule],template:`
   <section [style.--error-color]="dark()?'#f28b82':'#b3261e'" [style.background-color]="dark()?'rgb(20,20,20)':'rgb(255,255,255)'" [style.--divider-color]="dark()?'rgb(66,66,66)':'rgb(224,224,224)'" [style.--primary-text-color]="dark()?'rgb(235,235,235)':'rgb(28,28,28)'" [style.--secondary-text-color]="dark()?'rgb(189,189,189)':'rgb(89,89,89)'" [style.--card-background-color]="dark()?'rgb(20,20,20)':'rgb(255,255,255)'">
     <button (click)="disclosureBusy.set(!disclosureBusy())">Toggle disclosure busy</button><button (click)="disclosureDisabled.set(!disclosureDisabled())">Toggle disclosure disabled</button><button (click)="disclosureReject.set(!disclosureReject())">Reject disclosure</button><button (click)="disclosureVisible.set(!disclosureVisible())">Toggle disclosure mount</button>
@@ -97,3 +100,15 @@ class Consumer {
   toggleDisabled(){this.disabled.set(!this.disabled());this.state.set(model(this.spanish(),'overview',this.disabled()));}
 }
 void bootstrapApplication(Consumer);
+
+@Component({selector:'switch-fixture',standalone:true,imports:[Switch,ReactiveFormsModule],template:`
+ <section><button (click)="reject.set(!reject())">Reject switch changes</button><button (click)="toggleDisabled()">Toggle switch disabled</button><button (click)="visible.set(!visible())">Toggle switch</button>
+ <output aria-label="Switch model">{{group.controls.alerts.value}}</output><output aria-label="Switch events">{{events()}}</output><output aria-label="Saved switch">{{saved()}}</output>
+ <form ngNativeValidate [formGroup]="group" (ngSubmit)="save($event)">@if(visible()){<vyp-ha-switch id="bound-switch" [state]="state" name="alerts" formControlName="alerts" (checkedRequest)="observe($event)" />}<button type="submit">Save switch</button><button type="reset">Reset switch</button></form></section>`})
+class SwitchFixture{
+ group=new FormGroup({alerts:new FormControl(false,{nonNullable:true})});state=switchState({label:'Enable household alerts',required:true});reject=signal(false);visible=signal(true);events=signal(0);saved=signal('');
+ observe(event:SwitchChangeEvent){this.events.update(count=>count+1);if(this.reject())event.preventDefault();}
+ toggleDisabled(){const control=this.group.controls.alerts;if(control.disabled)control.enable();else control.disable();}
+ save(event:Event){event.preventDefault();this.saved.set(JSON.stringify([...new FormData(event.currentTarget as HTMLFormElement)]));}
+}
+document.body.append(document.createElement('switch-fixture'));void bootstrapApplication(SwitchFixture);

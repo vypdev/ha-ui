@@ -1,3 +1,6 @@
+import {Switch} from '@vypdev/ha-ui-vue';
+import {switchState} from '@vypdev/ha-ui/switch-contracts';
+import {registerSwitch,type SwitchChangeEvent} from '@vypdev/ha-ui/switch';
 import {createApp,h,shallowRef} from 'vue';
 import {Tabs,TextField,Button,Select,Checkbox,Dialog,Card,Grid,Row,Feedback} from '@vypdev/ha-ui-vue';
 import {registerTabs,type NavigationSelectionEvent} from '@vypdev/ha-ui/tabs';
@@ -15,7 +18,7 @@ import {registerGrid,registerRow} from '@vypdev/ha-ui/layout';
 import {gridState,rowState} from '@vypdev/ha-ui/layout-contracts';
 import {registerFeedback} from '@vypdev/ha-ui/feedback';
 import {feedbackState} from '@vypdev/ha-ui/feedback-contracts';
-registerTabs();registerField();registerButton();registerSelect();registerCheckbox();registerDialog();registerCard();registerGrid();registerRow();registerFeedback();
+registerSwitch();registerTabs();registerField();registerButton();registerSelect();registerCheckbox();registerDialog();registerCard();registerGrid();registerRow();registerFeedback();
 import {buttonState} from '@vypdev/ha-ui/button-contracts';
 const taskDialog=dialogState({title:'Review household task',description:'Review the task before making changes.',confirmLabel:'Confirm task'});
 const nativeHostAttributes={title:'Vue host attributes','aria-description':'Installed Vue host attributes','data-host-attributes':'forwarded'};
@@ -80,3 +83,15 @@ createApp({setup(){
     h('form',{'aria-label':'Checkbox form',onSubmit:checkSave},[checkVisible.value?h(Checkbox,{...nativeHostAttributes,id:'bound-checkbox',state:checkModel(spanish.value,mixed.value),modelValue:checked.value,'onUpdate:modelValue':checkAccept,name:'notify',value:checkPayload.value?'confirmed':'on',disabled:checkDisabled.value,onCheckedRequest:checkRequest}):null,h(Button,{...nativeHostAttributes,state:checkAction(spanish.value),type:'submit'}),h(Button,{...nativeHostAttributes,state:checkAction(spanish.value,true),type:'reset'})]),
   ]);
 }}).mount(document.querySelector('main')!);
+
+const switchTarget=document.createElement('section');document.body.append(switchTarget);
+createApp({setup(){
+ const checked=shallowRef(false),disabled=shallowRef(false),reject=shallowRef(false),visible=shallowRef(true),events=shallowRef(0),saved=shallowRef('');
+ const observe=(event:SwitchChangeEvent)=>{events.value++;if(reject.value)event.preventDefault();};
+ return()=>h('section',[
+  h('button',{onClick:()=>reject.value=!reject.value},'Reject switch changes'),h('button',{onClick:()=>disabled.value=!disabled.value},'Toggle switch disabled'),h('button',{onClick:()=>visible.value=!visible.value},'Toggle switch'),
+  h('output',{'aria-label':'Switch model'},String(checked.value)),h('output',{'aria-label':'Switch events'},String(events.value)),h('output',{'aria-label':'Saved switch'},saved.value),
+  h('form',{onSubmit:(event:Event)=>{event.preventDefault();saved.value=JSON.stringify([...new FormData(event.currentTarget as HTMLFormElement)]);}},[
+   visible.value?h(Switch,{id:'bound-switch',state:switchState({label:'Enable household alerts',required:true}),modelValue:checked.value,'onUpdate:modelValue':(value:boolean)=>checked.value=value,disabled:disabled.value,name:'alerts',onCheckedRequest:observe}):null,
+   h('button',{type:'submit'},'Save switch'),h('button',{type:'reset'},'Reset switch')])]);
+}}).mount(switchTarget);

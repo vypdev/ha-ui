@@ -402,3 +402,16 @@ template through a class member, as with the other state factories. The native
 reference is updated for panel insertion/replacement and cleared on teardown.
 Unsupported element-reference reflection rejects an invoked disclosure before
 changing accepted state; see the contract for the bounded diagnostic.
+
+## Binary switch binding contract
+
+All four packages export `Switch`. React and Svelte expose `checked` with
+`onCheckedRequest`/`onCheckedChange`; Vue uses boolean `modelValue` with
+`checkedRequest`/`update:modelValue`. Angular supports standalone checked binding,
+reactive forms and ngModel. The shared [binary switch contract](switch-contract.md)
+rejects mixed state and retains original Space/directional-key behavior. Enter
+does not add a submit bridge. The 44px native row reserves its hit target in flow.
+Source checks and all four compiled installed bindings pass, including cancellation,
+named forms, reset and teardown. Independent original comparisons pass in three
+engines; the [evidence record](evidence/native-ui-kit.json) separates exact paint
+agreement from the deliberate larger target and hint spacing.

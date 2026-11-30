@@ -470,7 +470,7 @@
           "Storybook Pages delivery and human UX review",
           "Actual Gateway and Domus adoption"
         ],
-        "implementationEvidence": "Partial implementation. All 61 new native-kit cases and retained inventories remain required. Versioned scoped HA theme/licensed generated fonts, independent compatible bundles, selector containment, controlled native disclosure through all four bindings with actual AX panel identity, and four-row textarea/five resize modes pass strict checks, 1747 tests with full per-file coverage, clean installed core/four bindings, three-engine foundation/coexistence/disclosure, actual production SSR and retained original visual gates. Common controls/pages/context bridges and complete human/device/publication/adoption evidence remain required. See docs/evidence/native-ui-kit.json."
+        "implementationEvidence": "Partial implementation. All 61 new native-kit cases and retained inventories remain required. Versioned scoped HA theme/licensed generated fonts, independent compatible bundles, selector containment, controlled native disclosure through all four bindings with actual AX panel identity, four-row textarea/five resize modes, and binary Switch pass strict checks, 1865 tests with full per-file coverage, clean installed core/four bindings, three-engine foundation/coexistence/disclosure and Switch originals, actual production SSR and retained original visual gates. Switch records 192 exact paint regions, 90 exact whole frames and six intentional hint-flow differences. Remaining common controls/pages/context bridges and complete human/device/publication/adoption evidence remain required. See docs/evidence/native-ui-kit.json."
       }
     }
   ]

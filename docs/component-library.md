@@ -544,3 +544,39 @@ thresholds remain unchanged. Production packages import none of this runtime.
 | tests/original-controls/LICENSES/Lit-BSD-3-Clause.txt | create |
 | tests/original-controls/LICENSES/ha-ui-MIT.txt | create |
 | tests/original-controls/LICENSES/Third-party-notices.txt | create |
+
+### Binary switch increment
+
+The first common primitive implements HAUI-I46-R6 / HAUI-NativeKit-I46-C021.
+It uses a binary controlled model, one native switch input, the original HA
+track/thumb hooks, independent original references and four thin bindings.
+The current increment passes installed consumers in all four frameworks and
+96 independent original state/theme/engine comparisons. All 192 unmasked paint
+regions and 90 whole frames match exactly; six hint frames retain the deliberate
+44px native-row spacing difference. All retained gates pass with 1,865 tests,
+full per-file coverage and 248 catalog accessibility combinations. Remaining
+common primitives and unperformed human/device checks stay open.
+
+| Path | Change |
+| --- | --- |
+| packages/core/src/switch-contracts.ts | create |
+| packages/core/src/components/switch.ts | create |
+| packages/react/src/switch.ts | create |
+| packages/vue/src/switch.ts | create |
+| packages/angular/src/switch.ts | create |
+| packages/svelte/src/Switch.svelte | create |
+| tests/contracts/switch.test.ts | create |
+| tests/browser/switch.test.ts | create |
+| tests/browser/switch-framework-fixture.ts | create |
+| tests/browser/react-switch.test.ts | create |
+| tests/browser/vue-switch.test.ts | create |
+| tests/browser/angular-switch.test.ts | create |
+| tests/browser/svelte-switch.test.mjs | create |
+| tests/browser/fixtures/SvelteSwitch.svelte | create |
+| stories/switch.example.ts | create |
+| stories/switch.stories.ts | create |
+| docs/switch-contract.md | create |
+| tests/consumers/switches.ts | create |
+| tests/consumers/switch-visual.ts | create |
+| tests/consumers/fixtures/switch/index.html | create |
+| tests/consumers/fixtures/switch/client.ts | create |

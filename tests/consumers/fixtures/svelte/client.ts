@@ -1,3 +1,4 @@
+import {registerSwitch} from '@vypdev/ha-ui/switch';
 import {mount} from 'svelte';
 import {registerTabs} from '@vypdev/ha-ui/tabs';
 import {registerField} from '@vypdev/ha-ui/field';
@@ -9,4 +10,4 @@ import {registerCard} from '@vypdev/ha-ui/card';
 import {registerGrid,registerRow} from '@vypdev/ha-ui/layout';
 import {registerFeedback} from '@vypdev/ha-ui/feedback';
 import Consumer from './Consumer.svelte';
-registerTabs();registerField();registerButton();registerSelect();registerCheckbox();registerDialog();registerCard();registerGrid();registerRow();registerFeedback();mount(Consumer,{target:document.querySelector('main')!});
+registerSwitch();registerTabs();registerField();registerButton();registerSelect();registerCheckbox();registerDialog();registerCard();registerGrid();registerRow();registerFeedback();mount(Consumer,{target:document.querySelector('main')!});

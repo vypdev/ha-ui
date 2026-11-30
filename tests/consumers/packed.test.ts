@@ -1,3 +1,4 @@
+import {qualifyPackedSwitch} from './switches.ts';
 import {exerciseInstalledLitTextArea,exerciseInstalledTextArea} from './textareas.ts';
 import {exerciseInstalledCoexistence} from './coexistence.ts';
 import {exerciseInstalledFoundation} from './foundation.ts';
@@ -30,6 +31,7 @@ import {exerciseInstalledImplicitSubmit} from './implicit-submit.ts';
 import {exerciseInstalledDialog} from './dialogs.ts';
 import {exerciseFrameworks} from './frameworks.ts';
 
+let installedCohortQualified=false;
 const execute = promisify(execFile);
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const digest = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
@@ -135,7 +137,8 @@ test('the actual packed package is reproducible and passes clean DOM-free and re
     assert.equal(await readFile(join(consumer,'pnpm-lock.yaml'),'utf8'),frozenLock);
     await assert.rejects(readFile(join(cache,'metadata-v1.3/registry.npmjs.org/lit.json')),{code:'ENOENT'});
     await writeFile(join(consumer, 'contract.ts'), `import {navigationState, type NavigationKind} from '@vypdev/ha-ui/contracts';
-import {componentCohort} from '@vypdev/ha-ui';
+import {componentCohort,switchState,switchChecked} from '@vypdev/ha-ui';
+if(!Object.isFrozen(switchState({label:'Alerts'}))||switchChecked(false)!==false)throw Error('Expected pure binary switch policy');
 if(componentCohort.protocol!==1||!/^sha256:[a-f0-9]{64}$/.test(componentCohort.fingerprint))throw Error('Expected pure component cohort metadata');
 import {textFieldState,textFieldValidity,fieldValueDetail} from '@vypdev/ha-ui/field-contracts';
 import {textAreaState,textAreaValidity,textAreaValueDetail} from '@vypdev/ha-ui/textarea-contracts';
@@ -164,7 +167,8 @@ void selected;`);
     await writeFile(join(consumer, 'tsconfig.json'), JSON.stringify({compilerOptions:{target:'ES2024',module:'NodeNext',moduleResolution:'NodeNext',strict:true,noEmit:true,lib:['ES2024'],types:[]},include:['contract.ts']}));
     await execute(process.execPath, [resolve(root, 'node_modules/typescript/bin/tsc'), '-p', 'tsconfig.json'], {cwd: consumer});
     const probe = await execute(process.execPath, ['--input-type=module', '-e', `import {navigationState} from '@vypdev/ha-ui/contracts';
-import {componentCohort} from '@vypdev/ha-ui';
+import {componentCohort,switchState,switchChecked} from '@vypdev/ha-ui';
+if(!Object.isFrozen(switchState({label:'Alerts'}))||switchChecked(false)!==false)throw Error('Expected pure binary switch policy');
 if(!Object.isFrozen(componentCohort)||componentCohort.protocol!==1)throw Error('Expected DOM-free component cohort metadata');
 import {fieldValueDetail} from '@vypdev/ha-ui/field-contracts';
 import {textAreaState,textAreaValueDetail} from '@vypdev/ha-ui/textarea-contracts';
@@ -191,7 +195,7 @@ console.log('Packed contract imported without DOM globals');`], {cwd: consumer})
     assert.match(probe.stdout, /Packed contract imported without DOM globals/u);
     const installed = join(consumer, 'node_modules/@vypdev/ha-ui');
     const packageFiles=['styles/theme.d.ts','styles/fonts.d.ts','styles/theme.css','styles/fonts.css','styles/fonts/Roboto-Light.woff2','styles/fonts/Roboto-Regular.woff2','styles/fonts/Roboto-Medium.woff2','styles/fonts/Roboto-Bold.woff2','styles/fonts/NotoSansArabic-Regular.ttf','LICENSES/Roboto-Apache-2.0.txt','LICENSES/Noto-Sans-Arabic-OFL-1.1.txt','LICENSE','NOTICE','LICENSES/Home-Assistant-Apache-2.0.txt','LICENSES/Font-Awesome-Free-7.0.0.txt','LICENSES/Web-Awesome-3.14.0-ha.2-MIT.txt'];
-    for (const module of ['contracts','index','cohort','components/registration','presentation-text','field-contracts','textarea-contracts','components/textarea','components/tabs','components/field','button-contracts','components/button','select-contracts','components/select','components/select-list','checkbox-contracts','checkbox-mark','components/checkbox','components/implicit-submit','dialog-contracts','components/dialog','card-contracts','components/card','layout-contracts','components/layout','feedback-contracts','components/feedback']) {
+    for (const module of ['switch-contracts','components/switch','contracts','index','cohort','components/registration','presentation-text','field-contracts','textarea-contracts','components/textarea','components/tabs','components/field','button-contracts','components/button','select-contracts','components/select','components/select-list','checkbox-contracts','checkbox-mark','components/checkbox','components/implicit-submit','dialog-contracts','components/dialog','card-contracts','components/card','layout-contracts','components/layout','feedback-contracts','components/feedback']) {
       packageFiles.push('src/'+module+'.ts');
       for (const suffix of ['.js','.js.map','.d.ts','.d.ts.map']) packageFiles.push('dist/'+module+suffix);
     }
@@ -323,13 +327,15 @@ document.querySelector('main')!.append(form);`);
     const sourceLockSha256=digest(sourceLockBytes);
     const candidate=sourceRevision!==null&&sourceRevision===await pristineRevision()?captureCandidate({sourceRevision,lockSha256:sourceLockSha256,artifacts}):null;
     if(candidate)verifyCandidate(candidate,{sourceRevision:candidate.sourceRevision,lockSha256:sourceLockSha256},coordinate=>artifacts.find(artifact=>artifact.coordinate===coordinate)?.bytes);
-    await writeFile(resolve(root,'test-results/packed-cohort.json'),JSON.stringify({scope:'Unpublished navigation, fields, multiline textarea, buttons, checkboxes, typed selects, dialogs, cards, layout and feedback with four framework bindings; no registry publication or full capability acceptance',cohort,reproducible:true,toolchain,sourceLockSha256,candidate},null,2)+'\n');
+    await writeFile(resolve(root,'test-results/packed-cohort.json'),JSON.stringify({scope:'Unpublished navigation, fields, multiline textarea, buttons, checkboxes, binary Switch, typed selects, dialogs, cards, layout and feedback with four framework bindings; no registry publication or full capability acceptance',cohort,reproducible:true,toolchain,sourceLockSha256,candidate},null,2)+'\n');
     await mkdir(resolve(root,'test-results/packages'),{recursive:true});
     for(const file of (await readdir(join(scratch,'pack-1'))).filter(name=>name.endsWith('.tgz')))await writeFile(resolve(root,'test-results/packages',file),await readFile(join(scratch,'pack-1',file)));
-    passed = true;
+    passed = true;installedCohortQualified=true;
   } finally {
     await browser?.close(); await server?.close();
     if (passed) await rm(scratch, {recursive:true});
     else console.error('Failed packed-consumer fixture retained at '+scratch);
   }
 });
+
+test('the installed binary switch matches independent original HA states in three engines',{timeout:180_000},async()=>{assert.equal(installedCohortQualified,true,'The established package/cohort checks must pass before the new family');await qualifyPackedSwitch(root);});

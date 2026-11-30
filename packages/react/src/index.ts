@@ -39,3 +39,6 @@ export type {FeedbackProps} from './feedback.js';
 
 export {TextArea} from './text-area.js';
 export type {TextAreaProps} from './text-area.js';
+
+export {Switch} from './switch.js';
+export type {SwitchProps} from './switch.js';

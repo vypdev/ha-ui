@@ -1,9 +1,10 @@
-import {componentCohort,buttonState,textFieldState,textAreaState,selectState,checkboxState} from '@vypdev/ha-ui';
+import {componentCohort,buttonState,textFieldState,textAreaState,selectState,checkboxState,switchState} from '@vypdev/ha-ui';
 import {registerButton,HaButton} from '@vypdev/ha-ui/button';
 import {registerField} from '@vypdev/ha-ui/field';
 import {registerTextArea} from '@vypdev/ha-ui/textarea';
 import {registerTabs} from '@vypdev/ha-ui/tabs';
 import {registerSelect} from '@vypdev/ha-ui/select';
+import {registerSwitch} from '@vypdev/ha-ui/switch';
 import {registerCheckbox} from '@vypdev/ha-ui/checkbox';
 import {registerDialog} from '@vypdev/ha-ui/dialog';
 import {registerCard} from '@vypdev/ha-ui/card';
@@ -15,7 +16,7 @@ export async function mount(target:HTMLElement,name:string,focus:boolean){
   'vyp-ha-button':registerButton(),'vyp-ha-field':registerField(),'vyp-ha-textarea':registerTextArea(),
   'vyp-ha-tabs':registerTabs(),'vyp-ha-select':registerSelect(),'vyp-ha-checkbox':registerCheckbox(),
   'vyp-ha-dialog':registerDialog(),'vyp-ha-card':registerCard(),'vyp-ha-grid':registerGrid(),
-  'vyp-ha-row':registerRow(),'vyp-ha-feedback':registerFeedback(),
+  'vyp-ha-switch':registerSwitch(),'vyp-ha-row':registerRow(),'vyp-ha-feedback':registerFeedback(),
  };
  const form=document.createElement('form');form.dataset.app=name;form.dataset.requests='0';
  const field=new constructors['vyp-ha-field']();field.name='task';field.defaultValue='Kitchen '+name;
@@ -27,14 +28,15 @@ export async function mount(target:HTMLElement,name:string,focus:boolean){
  select.addEventListener('ha-select-request',event=>{select.value=event.detail.value;});
  const checkbox=new constructors['vyp-ha-checkbox']();checkbox.name='enabled';checkbox.defaultChecked=true;checkbox.state=checkboxState({label:'Enabled '+name});
  checkbox.addEventListener('ha-check-request',event=>{checkbox.checked=event.detail.checked;});
+ const binary=new constructors['vyp-ha-switch']();binary.name='switch-enabled';binary.defaultChecked=true;binary.state=switchState({label:'Switch '+name});binary.addEventListener('ha-switch-request',event=>{binary.checked=event.detail.checked;});
  const activate=new constructors['vyp-ha-button']();activate.state=buttonState({label:'Activate '+name});
  activate.addEventListener('ha-press-request',()=>{form.dataset.requests=String(Number(form.dataset.requests)+1);});
  const submit=new constructors['vyp-ha-button']();submit.type='submit';submit.name='action';submit.value=name;submit.state=buttonState({label:'Submit '+name});
  const reset=new constructors['vyp-ha-button']();reset.type='reset';reset.state=buttonState({label:'Reset '+name});
- form.append(field,textarea,select,checkbox,activate,submit,reset);
+ form.append(field,textarea,select,checkbox,binary,activate,submit,reset);
  form.addEventListener('submit',event=>{event.preventDefault();form.dataset.submitted=JSON.stringify([...new FormData(form,event.submitter as HTMLButtonElement)]);});
  target.replaceChildren(form);
- await Promise.all([field,textarea,select,checkbox,activate,submit,reset].map(control=>control.updateComplete));
+ await Promise.all([field,textarea,select,checkbox,binary,activate,submit,reset].map(control=>control.updateComplete));
  if(focus){field.value='Preserved '+name;await field.updateComplete;field.focus();}
  return {constructors,rawButton:HaButton,cohort:componentCohort,canonicalConstruction:activate.constructor===constructors['vyp-ha-button']};
 }

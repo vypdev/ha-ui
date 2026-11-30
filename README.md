@@ -43,3 +43,8 @@ profiles are distinct. [Independent compatible bundles](docs/component-cohort.md
 reuse canonical registrations. Review the [selector/textarea migration](docs/native-controls.md)
 when moving to the new cohort. The [61-case evidence record](docs/evidence/native-ui-kit.json)
 keeps unimplemented controls, pages and unperformed qualification visible.
+
+The binary [Switch primitive](docs/switch-contract.md) adds controlled switch semantics,
+all four bindings and an owned native target row. The current increment passes
+independent original/installed comparisons in three engines, with the larger target
+and hint spacing explicitly recorded. The common-primitives milestone remains in progress.

@@ -20,3 +20,6 @@ export type {FeedbackProps} from './types.js';
 
 export {default as TextArea} from './TextArea.svelte';
 export type {TextAreaProps} from './types.js';
+
+export {default as Switch} from './Switch.svelte';
+export type {SwitchProps} from './types.js';

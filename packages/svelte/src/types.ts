@@ -61,3 +61,7 @@ export interface TextAreaProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'cl
   state:TextAreaState;value:string;name?:string;defaultValue?:string;disabled?:boolean;form?:string;
   onValueRequest?:(event:TextAreaValueEvent)=>void;onValueChange?:(value:string)=>void;
 }
+
+import type {SwitchState} from '@vypdev/ha-ui/switch-contracts';
+import type {SwitchChangeEvent} from '@vypdev/ha-ui/switch';
+export interface SwitchProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'|'style'|'lang'|'dir'> {state:SwitchState;checked:boolean;defaultChecked?:boolean;value?:string;name?:string;disabled?:boolean;form?:string;onCheckedRequest?:(event:SwitchChangeEvent)=>void;onCheckedChange?:(checked:boolean)=>void;}

@@ -10,7 +10,7 @@
     "check": "pnpm fonts:generate && pnpm cohort:check && tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.consumers.json && svelte-check --tsconfig tsconfig.svelte-source.json && svelte-check --tsconfig tsconfig.svelte-tests.json && tsc --noEmit -p tsconfig.storybook.json",
     "test": "pnpm reference:prepare && pnpm reference:check && vitest run --coverage && node --test tests/coverage-evidence.test.mjs",
     "build": "pnpm cohort:check && pnpm -r --sort run build",
-    "test:package": "node --test tests/consumers/packed.test.ts",
+    "test:package": "pnpm reference:prepare && pnpm reference:check && node --test tests/consumers/packed.test.ts",
     "test:ssr": "node --test tests/consumers/ssr.test.mjs",
     "storybook": "storybook dev --port 6006 --no-open",
     "storybook:build": "pnpm build && storybook build --output-dir build/storybook && pnpm reference:build",

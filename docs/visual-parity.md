@@ -451,7 +451,8 @@ This prevents a timed-out asynchronous navigation from racing the next family.
 All original reference states, computed-style/geometry checks and raster
 thresholds remain required; splitting execution is not a new visual tolerance.
 The disclosure story adds eight EN/ES × light/dark × narrow/wide accessibility
-runs to the retained matrix (224 combinations, 103 stories and 12 docs entries).
+runs to the retained matrix. The binary Switch adds another 24 runs; the current
+catalog contains 248 combinations, 113 stories and 13 docs entries.
 
 ## Building new independent originals
 
@@ -466,8 +467,19 @@ It imports no SDK renderer and has no Home Assistant connection.
 `build/storybook/original-controls/` with its source provenance. A Chromium smoke
 test rejects external requests and SDK registration, and checks the original
 switch's 48×24 track and 18×18 thumb. This establishes a reproducible reference;
-it does not establish SDK switch parity. New comparisons must render the original
+it does not by itself establish SDK switch parity. New comparisons must render the original
 and the installed SDK on separate pages, with matching fonts, themes and capture
 contexts, and report any intentional accessibility differences. Generated images
 are test evidence. All existing fixed original archives and thresholds remain
 required.
+
+The current Switch installed gate uses this separate original runtime in
+Chromium, Firefox and WebKit: 16 states × two themes × three engines. All 192
+unmasked track/focus, label and hint regions match exactly. Of 96 whole frames,
+90 also match exactly; six hint frames preserve the extra normal-flow space of
+the library's minimum-44px native row. Original HA reserves 24px, with a 40px
+pseudo target. This target difference is part of the public contract and is not
+reported as whole-layout identity. The capture context explicitly sets the same
+public zero-motion token and card surroundings on both pages; original modules
+and screenshot pixels are unchanged. The
+[per-state receipts](evidence/ha-switch-reference.json) preserve these differences.

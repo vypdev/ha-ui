@@ -36,7 +36,7 @@ test('the complete static catalog works at the repository subpath with local ass
   const root=resolve(process.env.STORYBOOK_OUTPUT_DIR??'build/storybook'),output=resolve('test-results/storybook');await mkdir(output,{recursive:true});
   const index=JSON.parse(await readFile(resolve(root,'index.json'),'utf8'));
   const entries=Object.values(index.entries) as {id:string;type:string}[];
-  assert.equal(entries.filter(entry=>entry.type==='story').length,103);assert.equal(entries.filter(entry=>entry.type==='docs').length,12);
+  assert.equal(entries.filter(entry=>entry.type==='story').length,113);assert.equal(entries.filter(entry=>entry.type==='docs').length,13);
   const fontFiles=(await readdir(resolve(root,'assets'))).filter(name=>/^NotoSansArabic-Regular-[A-Za-z0-9_-]+\.ttf$/u.test(name));
   assert.equal(fontFiles.length,1,'One local Arabic fallback is required');
   const font=JSON.parse(await readFile(resolve('docs/evidence/ha-card-reference.json'),'utf8')).arabicFont;
@@ -60,13 +60,16 @@ test('the complete static catalog works at the repository subpath with local ass
   let feedbackVisual:Awaited<ReturnType<typeof exerciseFeedbackVisual>>|undefined;
   let layoutVisual:Awaited<ReturnType<typeof exerciseLayoutVisual>>|undefined;
     await t.test('all locale/theme/width accessibility combinations',{timeout:180_000},async()=>{
-    for(const locale of ['en','es'])for(const theme of ['light','dark'])for(const width of [360,960])for(const story of ['navigation-household-sections--long-labels','tabs-local-panels--unselected','forms-text-field--read-only','forms-text-field--error','forms-text-field--empty-optional','forms-text-field--focused-optional','buttons-actions--variants','buttons-actions--loading','buttons-actions--disclosure','forms-select--default','forms-select--multiple','forms-select--single-list','forms-select--multiple-list','forms-checkbox--partial','forms-checkbox--long-label','navigation-household-sections--mixed','tabs-local-panels--icon-only','navigation-household-sections--overflow','tabs-local-panels--overflow','overlays-dialog--alert','overlays-dialog--busy','surfaces-card--default','surfaces-card--with-actions','layout-row--with-action','layout-grid--default','feedback-status--error-notice','feedback-status--empty','feedback-status--loading']) {
+    for(const locale of ['en','es'])for(const theme of ['light','dark'])for(const width of [360,960])for(const story of ['navigation-household-sections--long-labels','tabs-local-panels--unselected','forms-text-field--read-only','forms-text-field--error','forms-text-field--empty-optional','forms-text-field--focused-optional','buttons-actions--variants','buttons-actions--loading','buttons-actions--disclosure','forms-select--default','forms-select--multiple','forms-select--single-list','forms-select--multiple-list','forms-checkbox--partial','forms-checkbox--long-label','forms-switch--default','forms-switch--long-label','forms-switch--hidden-label','navigation-household-sections--mixed','tabs-local-panels--icon-only','navigation-household-sections--overflow','tabs-local-panels--overflow','overlays-dialog--alert','overlays-dialog--busy','surfaces-card--default','surfaces-card--with-actions','layout-row--with-action','layout-grid--default','feedback-status--error-notice','feedback-status--empty','feedback-status--loading']) {
       await page.setViewportSize({width,height:900});
       await page.goto(origin+'/ha-ui/iframe.html?id='+story+'&viewMode=story&globals=locale:'+locale+';theme:'+theme+';width:'+(width===360?'narrow':'wide')+';motion:reduced');
       const automatic=await waitForCatalogStory(page,story);
       const frame=page.locator('main.catalog-frame');await frame.waitFor();assert.equal(await frame.getAttribute('lang'),locale);assert.equal(await frame.getAttribute('data-theme'),theme);
-      await page.waitForFunction(()=>{const controls=[...document.querySelectorAll('vyp-ha-tabs,vyp-ha-field,vyp-ha-button,vyp-ha-select,vyp-ha-checkbox,vyp-ha-card,vyp-ha-row,vyp-ha-grid,vyp-ha-feedback')];return controls.length>0&&controls.every(control=>Boolean(control.shadowRoot?.childElementCount));});
-      assert.ok((await page.locator('vyp-ha-tabs,vyp-ha-field,vyp-ha-button,vyp-ha-select,vyp-ha-checkbox,vyp-ha-card,vyp-ha-row,vyp-ha-grid,vyp-ha-feedback').evaluateAll(elements=>elements.map(element=>getComputedStyle(element).getPropertyValue('--vyp-ha-motion-duration').trim()))).every(value=>value==='0ms'));
+      await page.waitForFunction(()=>{const controls=[...document.querySelectorAll('vyp-ha-tabs,vyp-ha-field,vyp-ha-button,vyp-ha-select,vyp-ha-checkbox,vyp-ha-switch,vyp-ha-card,vyp-ha-row,vyp-ha-grid,vyp-ha-feedback')];return controls.length>0&&controls.every(control=>Boolean(control.shadowRoot?.childElementCount));});
+      const motion=await page.locator('vyp-ha-tabs,vyp-ha-field,vyp-ha-button,vyp-ha-select,vyp-ha-checkbox,vyp-ha-switch,vyp-ha-card,vyp-ha-row,vyp-ha-grid,vyp-ha-feedback').evaluateAll(elements=>elements.map(element=>({tag:element.localName,value:getComputedStyle(element).getPropertyValue('--vyp-ha-motion-duration').trim(),switchDuration:element.localName==='vyp-ha-switch'?getComputedStyle(element.shadowRoot!.querySelector('.switch')!).transitionDuration:null})));
+      // The new external theme stylesheet minifies zero time to 0s; retain every old literal check and reject all nonzero motion.
+      assert.ok(motion.every(row=>row.value==='0ms'||row.tag==='vyp-ha-switch'&&row.value==='0s'));
+      for(const row of motion)if(row.tag==='vyp-ha-switch')assert.ok(row.switchDuration==='0s'||row.switchDuration==='0ms');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'No document-level horizontal clipping');
       await page.evaluate(()=>Promise.all([document.fonts.load('400 14px Roboto'),document.fonts.load('500 14px Roboto')]));assert.equal(await page.evaluate(()=>document.fonts.check('14px Roboto')),true);
       await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
@@ -93,7 +96,7 @@ test('the complete static catalog works at the repository subpath with local ass
       results.push({story,locale,theme,width,a11yViolations:violations.length,automatic});
     }
     });
-    assert.equal(results.length,224,'The retained accessibility matrix plus disclosure is required');
+    assert.equal(results.length,248,'The retained accessibility matrix plus disclosure and binary switch is required');
     await t.test('catalog controls, native forms and projected interactions',{timeout:120_000},async()=>{
     await page.goto(origin+'/ha-ui/iframe.html?id=forms-text-field--default&viewMode=story');
     await page.waitForFunction(()=>document.querySelector('[role=status]')?.textContent?.includes('Example submitted: Kitchen'));

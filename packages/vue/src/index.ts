@@ -30,3 +30,5 @@ export {Grid,Row} from './layout.js';
 export {Feedback} from './feedback.js';
 
 export {TextArea} from './text-area.js';
+
+export {Switch} from './switch.js';
