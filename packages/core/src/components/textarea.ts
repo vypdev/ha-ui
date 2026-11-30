@@ -1,3 +1,4 @@
+import {markComponent,registerComponent} from './registration.js';
 import {LitElement,css,html,nothing} from 'lit';
 import {TextAreaInputError,textAreaName,textAreaState,textAreaValue,textAreaValidity,type TextAreaState,type TextAreaValueReason,type TextAreaValueDetail} from '../textarea-contracts.js';
 
@@ -133,10 +134,9 @@ export class HaTextArea extends LitElement {
     </div>`;
   }
 }
+markComponent(HaTextArea,'vyp-ha-textarea');
 /** Explicit browser registration; importing contracts never defines an element. */
-export function registerTextArea(registry:CustomElementRegistry|undefined=globalThis.customElements):void{
-  if(registry===undefined||typeof document==='undefined')throw new Error('registerTextArea requires a browser CustomElementRegistry');
-  const current=registry.get('vyp-ha-textarea');if(current!==undefined&&current!==HaTextArea)throw new Error('vyp-ha-textarea registration conflict; use one reviewed package cohort');
-  if(current===undefined)registry.define('vyp-ha-textarea',HaTextArea);
+export function registerTextArea(registry:CustomElementRegistry|undefined=globalThis.customElements):typeof HaTextArea{
+ return registerComponent(registry,'vyp-ha-textarea',HaTextArea,'registerTextArea requires a browser CustomElementRegistry');
 }
 declare global {interface HTMLElementTagNameMap {'vyp-ha-textarea':HaTextArea;}}

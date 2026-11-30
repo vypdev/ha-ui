@@ -1,3 +1,4 @@
+import {markComponent,registerComponent} from './registration.js';
 import {NavigationOverflowController} from './navigation-overflow.js';
 import {LitElement, css, html, nothing} from 'lit';
 import {navigationState, type NavigationItem, type NavigationKind, type NavigationState} from '../contracts.js';
@@ -136,13 +137,11 @@ export class HaTabs extends LitElement {
     return html`<div class="frame" part="frame">${this.#scrollControl('start',snapshot)}${this.#list(snapshot)}${this.#scrollControl('end',snapshot)}</div>${snapshot.kind==='panels'?snapshot.items.map(item=>html`<section part="panel" id=${'panel-'+item.id} role="tabpanel" aria-labelledby=${'tab-'+item.id} tabindex="0" ?hidden=${snapshot.selected!==item.id}><slot name=${item.id}></slot></section>`):nothing}`;
   }
 }
+markComponent(HaTabs,'vyp-ha-tabs');
 
 /** Call at the explicit client boundary. Imports never define tags; component rendering and registration require a live browser. */
-export function registerTabs(registry: CustomElementRegistry | undefined = globalThis.customElements): void {
-  if (registry === undefined || typeof document === 'undefined') throw new Error('registerTabs requires a browser CustomElementRegistry');
-  const current=registry.get('vyp-ha-tabs');
-  if (current !== undefined && current !== HaTabs) throw new Error('vyp-ha-tabs registration conflict; use one reviewed package cohort');
-  if (current === undefined) registry.define('vyp-ha-tabs',HaTabs);
+export function registerTabs(registry:CustomElementRegistry|undefined=globalThis.customElements):typeof HaTabs{
+ return registerComponent(registry,'vyp-ha-tabs',HaTabs,'registerTabs requires a browser CustomElementRegistry');
 }
 
 declare global {

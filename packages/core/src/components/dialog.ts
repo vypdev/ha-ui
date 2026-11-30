@@ -1,3 +1,4 @@
+import {markComponent,registerComponent} from './registration.js';
 import {LitElement,css,html,nothing} from 'lit';
 import {buttonState} from '../button-contracts.js';
 import {dialogOpen,dialogRequestDetail,dialogState,type DialogAction,type DialogRequestDetail,type DialogState} from '../dialog-contracts.js';
@@ -156,10 +157,8 @@ export class HaDialog extends LitElement {
    </slot></footer></dialog>`;
  }
 }
-export function registerDialog(registry:CustomElementRegistry|undefined=globalThis.customElements):void {
- if(registry===undefined||typeof document==='undefined')throw new Error('registerDialog requires a browser CustomElementRegistry');
- const existing=registry.get('vyp-ha-dialog');
- if(existing!==undefined&&existing!==HaDialog)throw new Error('vyp-ha-dialog registration conflict; use one reviewed package cohort');
- registerButton(registry);if(existing===undefined)registry.define('vyp-ha-dialog',HaDialog);
+markComponent(HaDialog,'vyp-ha-dialog');
+export function registerDialog(registry:CustomElementRegistry|undefined=globalThis.customElements):typeof HaDialog{
+ return registerComponent(registry,'vyp-ha-dialog',HaDialog,'registerDialog requires a browser CustomElementRegistry',()=>{registerButton(registry);});
 }
 declare global{interface HTMLElementTagNameMap{'vyp-ha-dialog':HaDialog;}interface HTMLElementEventMap{'ha-dialog-request':DialogRequestEvent;}}

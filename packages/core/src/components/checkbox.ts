@@ -1,3 +1,4 @@
+import {markComponent,registerComponent} from './registration.js';
 import {LitElement,css,html,nothing} from 'lit';
 import {implicitSubmit} from './implicit-submit.js';
 import {checkboxCheckPath} from '../checkbox-mark.js';
@@ -85,8 +86,8 @@ export class HaCheckbox extends LitElement {
    ${state.description?html`<div class="help" id="help" part="help">${state.description}</div>`:nothing}${message?html`<div class="error" id="error" part="error" aria-live="polite">${message}</div>`:nothing}</div>`;
  }
 }
-export function registerCheckbox(registry:CustomElementRegistry|undefined=globalThis.customElements):void{
- if(registry===undefined||typeof document==='undefined')throw new Error('registerCheckbox requires a browser CustomElementRegistry');
- const current=registry.get('vyp-ha-checkbox');if(current!==undefined&&current!==HaCheckbox)throw new Error('vyp-ha-checkbox registration conflict; use one reviewed package cohort');if(current===undefined)registry.define('vyp-ha-checkbox',HaCheckbox);
+markComponent(HaCheckbox,'vyp-ha-checkbox');
+export function registerCheckbox(registry:CustomElementRegistry|undefined=globalThis.customElements):typeof HaCheckbox{
+ return registerComponent(registry,'vyp-ha-checkbox',HaCheckbox,'registerCheckbox requires a browser CustomElementRegistry');
 }
 declare global{interface HTMLElementTagNameMap{'vyp-ha-checkbox':HaCheckbox;}interface HTMLElementEventMap{'ha-check-request':CheckboxChangeEvent;}}

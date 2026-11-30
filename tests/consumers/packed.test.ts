@@ -1,4 +1,5 @@
 import {exerciseInstalledLitTextArea,exerciseInstalledTextArea} from './textareas.ts';
+import {exerciseInstalledCoexistence} from './coexistence.ts';
 import {inspectToolchain} from '../../tooling/compatibility.mjs';
 import {canonicalPackageArchive,captureCandidate,verifyCandidate} from '../../tooling/packaging.mjs';
 import {exerciseInstalledFeedback} from './feedback.ts';
@@ -133,6 +134,8 @@ test('the actual packed package is reproducible and passes clean DOM-free and re
     assert.equal(await readFile(join(consumer,'pnpm-lock.yaml'),'utf8'),frozenLock);
     await assert.rejects(readFile(join(cache,'metadata-v1.3/registry.npmjs.org/lit.json')),{code:'ENOENT'});
     await writeFile(join(consumer, 'contract.ts'), `import {navigationState, type NavigationKind} from '@vypdev/ha-ui/contracts';
+import {componentCohort} from '@vypdev/ha-ui';
+if(componentCohort.protocol!==1||!/^sha256:[a-f0-9]{64}$/.test(componentCohort.fingerprint))throw Error('Expected pure component cohort metadata');
 import {textFieldState,textFieldValidity,fieldValueDetail} from '@vypdev/ha-ui/field-contracts';
 import {textAreaState,textAreaValidity,textAreaValueDetail} from '@vypdev/ha-ui/textarea-contracts';
 if(textAreaValidity('😀'.repeat(1000),textAreaState({label:'Notes',maxLength:1000})).flags.tooLong||textAreaValueDetail({value:'Line one\\n😀',reason:'input'}).reason!=='input')throw Error('Expected pure multiline contract');
@@ -160,6 +163,8 @@ void selected;`);
     await writeFile(join(consumer, 'tsconfig.json'), JSON.stringify({compilerOptions:{target:'ES2024',module:'NodeNext',moduleResolution:'NodeNext',strict:true,noEmit:true,lib:['ES2024'],types:[]},include:['contract.ts']}));
     await execute(process.execPath, [resolve(root, 'node_modules/typescript/bin/tsc'), '-p', 'tsconfig.json'], {cwd: consumer});
     const probe = await execute(process.execPath, ['--input-type=module', '-e', `import {navigationState} from '@vypdev/ha-ui/contracts';
+import {componentCohort} from '@vypdev/ha-ui';
+if(!Object.isFrozen(componentCohort)||componentCohort.protocol!==1)throw Error('Expected DOM-free component cohort metadata');
 import {fieldValueDetail} from '@vypdev/ha-ui/field-contracts';
 import {textAreaState,textAreaValueDetail} from '@vypdev/ha-ui/textarea-contracts';
 if(!Object.isFrozen(textAreaState({label:'Notes'}))||textAreaValueDetail({value:'Line one\\n😀',reason:'input'}).value!=='Line one\\n😀')throw Error('Expected DOM-free multiline contract');
@@ -185,7 +190,7 @@ console.log('Packed contract imported without DOM globals');`], {cwd: consumer})
     assert.match(probe.stdout, /Packed contract imported without DOM globals/u);
     const installed = join(consumer, 'node_modules/@vypdev/ha-ui');
     const packageFiles=['LICENSE','NOTICE','LICENSES/Home-Assistant-Apache-2.0.txt','LICENSES/Font-Awesome-Free-7.0.0.txt','LICENSES/Web-Awesome-3.14.0-ha.2-MIT.txt'];
-    for (const module of ['contracts','index','presentation-text','field-contracts','textarea-contracts','components/textarea','components/tabs','components/field','button-contracts','components/button','select-contracts','components/select','components/select-list','checkbox-contracts','checkbox-mark','components/checkbox','components/implicit-submit','dialog-contracts','components/dialog','card-contracts','components/card','layout-contracts','components/layout','feedback-contracts','components/feedback']) {
+    for (const module of ['contracts','index','cohort','components/registration','presentation-text','field-contracts','textarea-contracts','components/textarea','components/tabs','components/field','button-contracts','components/button','select-contracts','components/select','components/select-list','checkbox-contracts','checkbox-mark','components/checkbox','components/implicit-submit','dialog-contracts','components/dialog','card-contracts','components/card','layout-contracts','components/layout','feedback-contracts','components/feedback']) {
       packageFiles.push('src/'+module+'.ts');
       for (const suffix of ['.js','.js.map','.d.ts','.d.ts.map']) packageFiles.push('dist/'+module+suffix);
     }
@@ -307,6 +312,8 @@ document.querySelector('main')!.append(form);`);
     const litTextArea=await exerciseInstalledLitTextArea(browserPage);
     assert.deepEqual(errors,[]);
     await writeFile(resolve(root,'test-results/packed-lit-textarea.json'),JSON.stringify(litTextArea,null,2)+'\n');
+    const coexistence=await exerciseInstalledCoexistence(root,consumer,browser,'http://127.0.0.1:'+address.port);
+    await writeFile(resolve(root,'test-results/packed-coexistence.json'),JSON.stringify(coexistence,null,2)+'\n');
     await browserPage.close();await server.close();server=undefined;
     const frameworks=await exerciseFrameworks(root,scratch,browser);
     await writeFile(resolve(root,'test-results/packed-frameworks.json'),JSON.stringify({scope:'Navigation, single-line fields, multiline textarea, buttons, checkboxes, typed selects, native dialogs, cards, layout and feedback with four framework bindings; SSR is recorded separately and application adoption remains required',frameworks},null,2)+'\n');

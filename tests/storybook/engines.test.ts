@@ -1,10 +1,7 @@
 import assert from 'node:assert/strict';
-import {mkdir,mkdtemp,readdir,readFile,rm,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {createServer} from 'node:http';
-import {extname,join,resolve,sep} from 'node:path';
-import {tmpdir} from 'node:os';
-import {execFile} from 'node:child_process';
-import {promisify} from 'node:util';
+import {extname,resolve,sep} from 'node:path';
 import test from 'node:test';
 import {chromium,firefox,webkit,type Page} from 'playwright';
 import {exerciseInstalledCard} from '../consumers/cards.ts';
@@ -19,6 +16,7 @@ import {exerciseInstalledSelect} from '../consumers/selects.ts';
 import {exerciseCatalogForms} from './form-lifecycle.ts';
 import {waitForCatalogStory} from './lifecycle.ts';
 import {exerciseCatalogTextAreas} from './textareas.ts';
+import {isolatedMacFirefoxHome} from '../consumers/browser-environment.ts';
 
 async function visit(page:Page,origin:string,story:string,globals=''){
  await page.goto(origin+'/ha-ui/iframe.html?id='+story+'&viewMode=story'+globals);
@@ -55,18 +53,6 @@ async function serveStatic(build:string){
  });
  await new Promise<void>((done,reject)=>server.once('error',reject).listen(0,'127.0.0.1',done));
  return server;
-}
-
-async function isolatedMacFirefoxHome(){
- const ownedHome=await mkdtemp(join(tmpdir(),'ha-ui-firefox-home-'));
- return{env:{...process.env,CFFIXED_USER_HOME:ownedHome},dispose:async()=>{
-  // macOS adds deny-delete ACLs to its synthetic standard folders. Never follow links.
-  const directories=[ownedHome];
-  for(const directory of directories)for(const entry of await readdir(directory,{withFileTypes:true}))
-   if(entry.isDirectory())directories.push(join(directory,entry.name));
-  for(const directory of directories.reverse())await promisify(execFile)('/bin/chmod',['-N',directory]);
-  await rm(ownedHome,{recursive:true});
- }};
 }
 
 test('the compiled component families retain behavior in Chromium, Firefox and WebKit',{timeout:240_000},async t=>{

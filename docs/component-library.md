@@ -352,3 +352,31 @@ The bounded `vyp-ha-textarea` increment belongs to the existing shared foundatio
 Its [public contract](textarea-contract.md) and [native companion](../specs/multiline-textarea.md)
 preserve all existing owner requirements and cases. Package validation, reviewed
 cohort publication and actual Domus #157 adoption remain separately evidenced gates.
+
+## Native UI kit implementation
+
+The selected [native UI kit specification](../specs/native-ui-kit.md) adds 61
+acceptance cases to the retained foundation and delivery inventories. Work proceeds
+through foundations and coexistence, existing control corrections, common primitives,
+page composition, optional HA presentation, and installed consumer qualification.
+An implemented first increment does not complete the remaining families or contexts.
+
+The following exact file identities are declared before their implementation. They
+extend the existing capability; the selected specification and its inventories remain
+unchanged. The evidence record distinguishes planned, executed, and pending checks.
+The [independent-bundle contract](component-cohort.md) documents canonical construction,
+compatibility diagnostics and qualification of separately built applications.
+
+| Path | Change |
+|---|---|
+| packages/core/src/cohort.ts | create |
+| packages/core/src/components/registration.ts | create |
+| tooling/component-cohort.mjs | create |
+| tests/component-cohort.test.mjs | create |
+| tests/contracts/component-registration.test.ts | create |
+| tests/consumers/coexistence.ts | create |
+| tests/consumers/browser-environment.ts | create |
+| tests/consumers/fixtures/coexistence/client.ts | create |
+| tests/consumers/fixtures/coexistence/index.html | create |
+| docs/component-cohort.md | create |
+| docs/evidence/native-ui-kit.json | create |

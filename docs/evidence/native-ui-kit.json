@@ -1,0 +1,987 @@
+{
+  "issue": "https://github.com/vypdev/ha-ui/issues/46",
+  "owningSpecification": "specs/native-ui-kit.md",
+  "sddCommit": "2feaf293b2c1a7c3e6c48206e80e4c97dc8b077a",
+  "sddSha256": "35b8c67adb9dad6824774de2921bc0e21aed082f8c9a433884ead0b61c883b71",
+  "status": "Implementation in progress; full native UI kit acceptance pending",
+  "scope": "All nine approved milestones remain required; this record does not promote the proposed shared foundation capability.",
+  "visualReference": {
+    "haCore": "2026.11.3",
+    "haFrontend": "20261028.8",
+    "profileDefault": "exact HA",
+    "accessibleProfile": "explicit opt-in",
+    "humanAndDeviceChecks": "pending unless individually recorded"
+  },
+  "source": {
+    "componentCohort": {
+      "protocol": 1,
+      "fingerprint": "sha256:42358e923c9751ecb99a110750c93dcfc9fb537211d7ecd39d31e02ebf7d7a67",
+      "version": "0.1.0-next.5"
+    },
+    "stateAtQualification": "Uncommitted working tree based on the Action SDD commit"
+  },
+  "milestones": [
+    {
+      "id": "foundation",
+      "status": "partial",
+      "scope": "Versioned themes, fonts, tokens, precedence, contrast and compatible independent bundles",
+      "completed": "Compatible independent bundle registration; visual foundation remains pending"
+    },
+    {
+      "id": "corrections",
+      "status": "pending",
+      "scope": "Selector containment, disclosure AX and original textarea parity"
+    },
+    {
+      "id": "primitives",
+      "status": "pending",
+      "scope": "All approved common public controls and four bindings"
+    },
+    {
+      "id": "composition",
+      "status": "pending",
+      "scope": "Shell, configuration/list/detail/dialog patterns and separate Sections layout"
+    },
+    {
+      "id": "ha-presentation",
+      "status": "pending",
+      "scope": "Optional inert-data pickers, tiles, headings and domain presentation"
+    },
+    {
+      "id": "contexts",
+      "status": "pending",
+      "scope": "Same document, iframe/Ingress and standalone installed consumers"
+    },
+    {
+      "id": "qualification",
+      "status": "pending",
+      "scope": "Independent references, matrix, retained cases, documentation and actual acceptance"
+    }
+  ],
+  "observations": [
+    {
+      "result": "passed",
+      "command": "pnpm check",
+      "scope": "Core/adapters, Node tooling, Svelte source/fixtures and Storybook strict checks"
+    },
+    {
+      "result": "passed",
+      "command": "pnpm test",
+      "testFiles": 100,
+      "tests": 1696,
+      "coverage": {
+        "statements": 100,
+        "branches": 100,
+        "functions": 100,
+        "lines": 100,
+        "perFile": true
+      },
+      "scope": "Source protocol/generator changes plus retained unit, browser and catalog cases"
+    },
+    {
+      "result": "passed",
+      "command": "pnpm test:package",
+      "scope": "Reproducible clean offline installed core and four compiled framework bindings; independent core bundles in three browser engines",
+      "artifact": "test-results/packed-coexistence.json",
+      "frameworks": [
+        "react",
+        "vue",
+        "angular",
+        "svelte"
+      ],
+      "toolchain": {
+        "node": "24.20.0",
+        "pnpm": "10.34.0",
+        "typescript": "6.0.3",
+        "angularCompiler": "22.2.4"
+      },
+      "coexistence": {
+        "source": "Two independent builds of the installed package; third build intentionally changes the cohort fingerprint",
+        "receipts": [
+          {
+            "engine": "chromium",
+            "browserVersion": "156.0.8078.4",
+            "ready": true,
+            "order": [
+              "a",
+              "b"
+            ],
+            "independentConstructors": true,
+            "canonicalAgreement": true,
+            "registeredTags": [
+              "vyp-ha-button",
+              "vyp-ha-field",
+              "vyp-ha-textarea",
+              "vyp-ha-tabs",
+              "vyp-ha-select",
+              "vyp-ha-checkbox",
+              "vyp-ha-dialog",
+              "vyp-ha-card",
+              "vyp-ha-grid",
+              "vyp-ha-row",
+              "vyp-ha-feedback"
+            ],
+            "canonicalConstruction": true,
+            "fingerprint": "sha256:42358e923c9751ecb99a110750c93dcfc9fb537211d7ecd39d31e02ebf7d7a67",
+            "incompatible": {
+              "rejected": true,
+              "code": "incompatible_component_cohort",
+              "message": "vyp-ha-button registration conflict; load one compatible ha-ui component cohort"
+            },
+            "definitionsPreserved": true,
+            "firstFocusPreserved": true,
+            "nativeForms": true,
+            "singularEvents": true,
+            "reset": true,
+            "remountIsolation": true,
+            "consoleErrors": []
+          },
+          {
+            "engine": "chromium",
+            "browserVersion": "156.0.8078.4",
+            "ready": true,
+            "order": [
+              "b",
+              "a"
+            ],
+            "independentConstructors": true,
+            "canonicalAgreement": true,
+            "registeredTags": [
+              "vyp-ha-button",
+              "vyp-ha-field",
+              "vyp-ha-textarea",
+              "vyp-ha-tabs",
+              "vyp-ha-select",
+              "vyp-ha-checkbox",
+              "vyp-ha-dialog",
+              "vyp-ha-card",
+              "vyp-ha-grid",
+              "vyp-ha-row",
+              "vyp-ha-feedback"
+            ],
+            "canonicalConstruction": true,
+            "fingerprint": "sha256:42358e923c9751ecb99a110750c93dcfc9fb537211d7ecd39d31e02ebf7d7a67",
+            "incompatible": {
+              "rejected": true,
+              "code": "incompatible_component_cohort",
+              "message": "vyp-ha-button registration conflict; load one compatible ha-ui component cohort"
+            },
+            "definitionsPreserved": true,
+            "firstFocusPreserved": true,
+            "nativeForms": true,
+            "singularEvents": true,
+            "reset": true,
+            "remountIsolation": true,
+            "consoleErrors": []
+          },
+          {
+            "engine": "firefox",
+            "browserVersion": "157.0",
+            "ready": true,
+            "order": [
+              "a",
+              "b"
+            ],
+            "independentConstructors": true,
+            "canonicalAgreement": true,
+            "registeredTags": [
+              "vyp-ha-button",
+              "vyp-ha-field",
+              "vyp-ha-textarea",
+              "vyp-ha-tabs",
+              "vyp-ha-select",
+              "vyp-ha-checkbox",
+              "vyp-ha-dialog",
+              "vyp-ha-card",
+              "vyp-ha-grid",
+              "vyp-ha-row",
+              "vyp-ha-feedback"
+            ],
+            "canonicalConstruction": true,
+            "fingerprint": "sha256:42358e923c9751ecb99a110750c93dcfc9fb537211d7ecd39d31e02ebf7d7a67",
+            "incompatible": {
+              "rejected": true,
+              "code": "incompatible_component_cohort",
+              "message": "vyp-ha-button registration conflict; load one compatible ha-ui component cohort"
+            },
+            "definitionsPreserved": true,
+            "firstFocusPreserved": true,
+            "nativeForms": true,
+            "singularEvents": true,
+            "reset": true,
+            "remountIsolation": true,
+            "consoleErrors": []
+          },
+          {
+            "engine": "firefox",
+            "browserVersion": "157.0",
+            "ready": true,
+            "order": [
+              "b",
+              "a"
+            ],
+            "independentConstructors": true,
+            "canonicalAgreement": true,
+            "registeredTags": [
+              "vyp-ha-button",
+              "vyp-ha-field",
+              "vyp-ha-textarea",
+              "vyp-ha-tabs",
+              "vyp-ha-select",
+              "vyp-ha-checkbox",
+              "vyp-ha-dialog",
+              "vyp-ha-card",
+              "vyp-ha-grid",
+              "vyp-ha-row",
+              "vyp-ha-feedback"
+            ],
+            "canonicalConstruction": true,
+            "fingerprint": "sha256:42358e923c9751ecb99a110750c93dcfc9fb537211d7ecd39d31e02ebf7d7a67",
+            "incompatible": {
+              "rejected": true,
+              "code": "incompatible_component_cohort",
+              "message": "vyp-ha-button registration conflict; load one compatible ha-ui component cohort"
+            },
+            "definitionsPreserved": true,
+            "firstFocusPreserved": true,
+            "nativeForms": true,
+            "singularEvents": true,
+            "reset": true,
+            "remountIsolation": true,
+            "consoleErrors": []
+          },
+          {
+            "engine": "webkit",
+            "browserVersion": "27.2",
+            "ready": true,
+            "order": [
+              "a",
+              "b"
+            ],
+            "independentConstructors": true,
+            "canonicalAgreement": true,
+            "registeredTags": [
+              "vyp-ha-button",
+              "vyp-ha-field",
+              "vyp-ha-textarea",
+              "vyp-ha-tabs",
+              "vyp-ha-select",
+              "vyp-ha-checkbox",
+              "vyp-ha-dialog",
+              "vyp-ha-card",
+              "vyp-ha-grid",
+              "vyp-ha-row",
+              "vyp-ha-feedback"
+            ],
+            "canonicalConstruction": true,
+            "fingerprint": "sha256:42358e923c9751ecb99a110750c93dcfc9fb537211d7ecd39d31e02ebf7d7a67",
+            "incompatible": {
+              "rejected": true,
+              "code": "incompatible_component_cohort",
+              "message": "vyp-ha-button registration conflict; load one compatible ha-ui component cohort"
+            },
+            "definitionsPreserved": true,
+            "firstFocusPreserved": true,
+            "nativeForms": true,
+            "singularEvents": true,
+            "reset": true,
+            "remountIsolation": true,
+            "consoleErrors": []
+          },
+          {
+            "engine": "webkit",
+            "browserVersion": "27.2",
+            "ready": true,
+            "order": [
+              "b",
+              "a"
+            ],
+            "independentConstructors": true,
+            "canonicalAgreement": true,
+            "registeredTags": [
+              "vyp-ha-button",
+              "vyp-ha-field",
+              "vyp-ha-textarea",
+              "vyp-ha-tabs",
+              "vyp-ha-select",
+              "vyp-ha-checkbox",
+              "vyp-ha-dialog",
+              "vyp-ha-card",
+              "vyp-ha-grid",
+              "vyp-ha-row",
+              "vyp-ha-feedback"
+            ],
+            "canonicalConstruction": true,
+            "fingerprint": "sha256:42358e923c9751ecb99a110750c93dcfc9fb537211d7ecd39d31e02ebf7d7a67",
+            "incompatible": {
+              "rejected": true,
+              "code": "incompatible_component_cohort",
+              "message": "vyp-ha-button registration conflict; load one compatible ha-ui component cohort"
+            },
+            "definitionsPreserved": true,
+            "firstFocusPreserved": true,
+            "nativeForms": true,
+            "singularEvents": true,
+            "reset": true,
+            "remountIsolation": true,
+            "consoleErrors": []
+          }
+        ]
+      },
+      "packageArtifacts": [
+        {
+          "coordinate": "@vypdev/ha-ui",
+          "version": "0.1.0-next.5",
+          "sha256": "f75d83ad45ff7df5bf75fd47927f541e0db90f3fa6d5df3d3629bbfde3ac8459",
+          "bytes": 216594
+        },
+        {
+          "coordinate": "@vypdev/ha-ui-angular",
+          "version": "0.1.0-next.5",
+          "sha256": "0fdfe164ff3e05cb260a5db6427b106f4dbfbd2ef5fdf5f9af49d59d49704305",
+          "bytes": 12861
+        },
+        {
+          "coordinate": "@vypdev/ha-ui-react",
+          "version": "0.1.0-next.5",
+          "sha256": "99a8dd209bfb1fa033712fed1beaf969583047f9dcfddbdaedd77811e458b5ad",
+          "bytes": 13497
+        },
+        {
+          "coordinate": "@vypdev/ha-ui-svelte",
+          "version": "0.1.0-next.5",
+          "sha256": "a6338062cce8cb2155a0ae8e4eef1fa355b429f83242213527064f2ceb6f2c8d",
+          "bytes": 6443
+        },
+        {
+          "coordinate": "@vypdev/ha-ui-vue",
+          "version": "0.1.0-next.5",
+          "sha256": "c7a0ff1e6f6e7fb1cd33d5288a388e338582946808b4afdcccf8e4b15711289c",
+          "bytes": 14179
+        }
+      ]
+    },
+    {
+      "result": "passed",
+      "command": "pnpm test:ssr",
+      "tests": 4,
+      "frameworks": [
+        "Next.js",
+        "Nuxt",
+        "SvelteKit"
+      ],
+      "scope": "Actual installed production shells, server imports, client mount and hydration; registration increment only"
+    }
+  ],
+  "newCaseInventory": [
+    {
+      "id": "HAUI-NativeKit-I46-C001",
+      "area": "Foundation",
+      "requirements": [
+        "HAUI-I46-R1"
+      ],
+      "scenario": "Clean installed package loads foundation CSS and licensed fonts; light and dark surfaces, typography and controls use the declared HA profile without catalog CSS.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C002",
+      "area": "Foundation",
+      "requirements": [
+        "HAUI-I46-R1"
+      ],
+      "scenario": "Embedded consumer inherits a valid host palette; explicit consumer overrides win and two themed subtrees remain independent.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C003",
+      "area": "Foundation",
+      "requirements": [
+        "HAUI-I46-R1"
+      ],
+      "scenario": "Body/heading/action font aliases and scale update every control consistently; missing font fallback and actual font-load evidence are recorded.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C004",
+      "area": "Foundation",
+      "requirements": [
+        "HAUI-I46-R1"
+      ],
+      "scenario": "Spacing/radius/border/shadow/icon-size tokens yield measured HA geometry while interactive hit targets remain usable.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C005",
+      "area": "Foundation",
+      "requirements": [
+        "HAUI-I46-R1",
+        "HAUI-I46-R10"
+      ],
+      "scenario": "Original-reference palette rest, hover, focus, active and disabled states are compared to independent HA captures; mismatches and upstream contrast limitations remain explicit.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C006",
+      "area": "Foundation",
+      "requirements": [
+        "HAUI-I46-R1",
+        "HAUI-I46-R10"
+      ],
+      "scenario": "Accessible opt-in profile measures text, focus and control contrast on actual light/dark backgrounds across interactions; custom themes receive no blanket AA claim.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C007",
+      "area": "Foundation",
+      "requirements": [
+        "HAUI-I46-R1"
+      ],
+      "scenario": "RTL, system and explicit reduced motion, visible keyboard focus and font scaling retain usable visuals without animation-dependent meaning.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C008",
+      "area": "Registration",
+      "requirements": [
+        "HAUI-I46-R2"
+      ],
+      "scenario": "Separate source-independent builds A then B mount and activate controls together in a normal document registry without a second-constructor conflict.",
+      "status": "passed for current registration increment",
+      "evidence": [
+        "tests/contracts/component-registration.test.ts",
+        "tests/component-cohort.test.mjs",
+        "tests/contracts/registration.test.ts",
+        "tests/consumers/coexistence.ts",
+        "test-results/packed-coexistence.json"
+      ]
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C009",
+      "area": "Registration",
+      "requirements": [
+        "HAUI-I46-R2"
+      ],
+      "scenario": "Separate source-independent builds B then A have the same successful coexistence and singular events.",
+      "status": "passed for current registration increment",
+      "evidence": [
+        "tests/contracts/component-registration.test.ts",
+        "tests/component-cohort.test.mjs",
+        "tests/contracts/registration.test.ts",
+        "tests/consumers/coexistence.ts",
+        "test-results/packed-coexistence.json"
+      ]
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C010",
+      "area": "Registration",
+      "requirements": [
+        "HAUI-I46-R2"
+      ],
+      "scenario": "An incompatible cohort produces a bounded diagnostic and leaves the first constructor, rendered UI and activation intact.",
+      "status": "passed for current registration increment",
+      "evidence": [
+        "tests/contracts/component-registration.test.ts",
+        "tests/component-cohort.test.mjs",
+        "tests/contracts/registration.test.ts",
+        "tests/consumers/coexistence.ts",
+        "test-results/packed-coexistence.json"
+      ]
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C011",
+      "area": "Registration",
+      "requirements": [
+        "HAUI-I46-R2"
+      ],
+      "scenario": "An unknown registration is rejected without replacement; documented canonical construction works after compatible reuse.",
+      "status": "passed for current registration increment",
+      "evidence": [
+        "tests/contracts/component-registration.test.ts",
+        "tests/component-cohort.test.mjs",
+        "tests/contracts/registration.test.ts",
+        "tests/consumers/coexistence.ts",
+        "test-results/packed-coexistence.json"
+      ]
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C012",
+      "area": "Registration",
+      "requirements": [
+        "HAUI-I46-R2",
+        "HAUI-I46-R11"
+      ],
+      "scenario": "Repeated explicit registration and nested component dependencies are idempotent; pure/root imports remain DOM-free in a new server process.",
+      "status": "passed for current registration increment",
+      "evidence": [
+        "tests/contracts/component-registration.test.ts",
+        "tests/component-cohort.test.mjs",
+        "tests/contracts/registration.test.ts",
+        "tests/consumers/coexistence.ts",
+        "test-results/packed-coexistence.json"
+      ]
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C013",
+      "area": "Existing controls",
+      "requirements": [
+        "HAUI-I46-R3"
+      ],
+      "scenario": "At 320px, long localized sibling plus selected clearable dropdown retains readable label/value and contained non-overlapping clear/arrow/trigger controls.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C014",
+      "area": "Existing controls",
+      "requirements": [
+        "HAUI-I46-R3"
+      ],
+      "scenario": "At 360px, same layout without clear retains nonzero meaningful text width and no horizontal overflow.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C015",
+      "area": "Existing controls",
+      "requirements": [
+        "HAUI-I46-R3"
+      ],
+      "scenario": "Empty/selected/required dropdown with long labels works in RTL, keyboard traversal and 200% zoom for both clear settings.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C016",
+      "area": "Existing controls",
+      "requirements": [
+        "HAUI-I46-R3"
+      ],
+      "scenario": "Resize/scroll updates popup placement while existing multiple/list modes, form values and teardown remain correct.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C017",
+      "area": "Existing controls",
+      "requirements": [
+        "HAUI-I46-R4"
+      ],
+      "scenario": "Core disclosure native button exposes expanded/collapsed state and an AX controls relation resolving to the actual external panel.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C018",
+      "area": "Existing controls",
+      "requirements": [
+        "HAUI-I46-R4"
+      ],
+      "scenario": "React, Vue, Angular and Svelte disclosure updates preserve relation, singular keyboard activation, disabled/loading state and stale-event rejection.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C019",
+      "area": "Existing controls",
+      "requirements": [
+        "HAUI-I46-R5"
+      ],
+      "scenario": "Original HA textarea empty/filled/placeholder/focus/invalid/disabled/read-only in both themes matches floating-label and four-row geometry with loaded fonts.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C020",
+      "area": "Existing controls",
+      "requirements": [
+        "HAUI-I46-R5"
+      ],
+      "scenario": "None, vertical, horizontal, both and auto resize behave within container/max-height bounds; explicit rows3, Unicode/IME, forms/reset/restore retain their contracts.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C021",
+      "area": "Common primitives",
+      "requirements": [
+        "HAUI-I46-R6"
+      ],
+      "scenario": "Switch renders HA geometry with switch semantics, controlled intent, disabled/fieldset and named form/reset behavior.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C022",
+      "area": "Common primitives",
+      "requirements": [
+        "HAUI-I46-R6"
+      ],
+      "scenario": "Independent radio and radio groups expose labels/legend, exclusive values, arrow navigation, form value and disabled recovery.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C023",
+      "area": "Common primitives",
+      "requirements": [
+        "HAUI-I46-R6"
+      ],
+      "scenario": "Interactive row/list supports links and actions with selected/focus/disabled states and independent secondary actions without nested controls.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C024",
+      "area": "Common primitives",
+      "requirements": [
+        "HAUI-I46-R6"
+      ],
+      "scenario": "Icon button has a required accessible name, HA toolbar geometry, decorative icon projection and usable hit target.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C025",
+      "area": "Common primitives",
+      "requirements": [
+        "HAUI-I46-R6"
+      ],
+      "scenario": "Tooltip opens on hover/focus, dismisses on Escape, exposes description and stays positioned in a narrow scrolling viewport.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C026",
+      "area": "Common primitives",
+      "requirements": [
+        "HAUI-I46-R6"
+      ],
+      "scenario": "Menu supports command/link items, disabled entries, arrows/Home/End/typeahead, outside dismissal and focus return.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C027",
+      "area": "Common primitives",
+      "requirements": [
+        "HAUI-I46-R6"
+      ],
+      "scenario": "Expansion exposes a real disclosure relation, controlled expansion, content focus order and independent actions.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C028",
+      "area": "Common primitives",
+      "requirements": [
+        "HAUI-I46-R6"
+      ],
+      "scenario": "Public chips and badges support inert status, selection and remove intents with accessible labels; not private select-only markup.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C029",
+      "area": "Common primitives",
+      "requirements": [
+        "HAUI-I46-R6"
+      ],
+      "scenario": "Number input validates finite value/bounds/step and localized display while preserving controlled requests and native forms.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C030",
+      "area": "Common primitives",
+      "requirements": [
+        "HAUI-I46-R6"
+      ],
+      "scenario": "Slider supports pointer, touch, arrows/Home/End, min/max/step, disabled state, current value and form behavior.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C031",
+      "area": "Common primitives",
+      "requirements": [
+        "HAUI-I46-R6"
+      ],
+      "scenario": "Date input handles valid/invalid leap dates, bounds and locale without unrequested timezone conversion.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C032",
+      "area": "Common primitives",
+      "requirements": [
+        "HAUI-I46-R6"
+      ],
+      "scenario": "Time input handles supported precision/step, limits, localized display and correction without changing literal accepted value.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C033",
+      "area": "Common primitives",
+      "requirements": [
+        "HAUI-I46-R6"
+      ],
+      "scenario": "Date range preserves start/end ordering, partial edits, bounds, localization and invalid-value recovery.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C034",
+      "area": "Common primitives",
+      "requirements": [
+        "HAUI-I46-R6"
+      ],
+      "scenario": "Toast exposes appropriate live status and recovery action, never removes essential information without an accessible path.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C035",
+      "area": "Common primitives",
+      "requirements": [
+        "HAUI-I46-R6"
+      ],
+      "scenario": "Determinate and indeterminate progress expose correct native/ARIA state, labels, theme and reduced-motion rendering.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C036",
+      "area": "Common primitives",
+      "requirements": [
+        "HAUI-I46-R6"
+      ],
+      "scenario": "Data table exposes sort, selection, groups, pagination, row actions and narrow presentation with stable keyboard semantics.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C037",
+      "area": "Common primitives",
+      "requirements": [
+        "HAUI-I46-R6"
+      ],
+      "scenario": "Search/filter/action pattern exposes query, clear, active filters, result count, loading/empty/error and typed intents without owning data fetch.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C038",
+      "area": "Composition",
+      "requirements": [
+        "HAUI-I46-R7"
+      ],
+      "scenario": "Standalone shell/header/sidebar/drawer works at desktop/tablet/phone widths, including keyboard overlay dismissal, scroll and focus return.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C039",
+      "area": "Composition",
+      "requirements": [
+        "HAUI-I46-R7",
+        "HAUI-I46-R9"
+      ],
+      "scenario": "Embedded page renders content/header/actions without a second HA sidebar or navigation shell.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C040",
+      "area": "Composition",
+      "requirements": [
+        "HAUI-I46-R7"
+      ],
+      "scenario": "Configuration sections, form rows, descriptions/errors and action bar preserve density, long labels and mobile reflow.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C041",
+      "area": "Composition",
+      "requirements": [
+        "HAUI-I46-R7"
+      ],
+      "scenario": "Sections placement supports 12-column spans and reviewed masonry with stable DOM reading order; original plain Grid stays compatible.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C042",
+      "area": "Composition",
+      "requirements": [
+        "HAUI-I46-R7"
+      ],
+      "scenario": "Configuration list filters and actions navigate to a detail form with sections and back through app-owned routing using shipped components.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C043",
+      "area": "Composition",
+      "requirements": [
+        "HAUI-I46-R7"
+      ],
+      "scenario": "Edit/confirmation reference dialog handles validation, pending/error/retry, long content, focus trap and return in standalone and embedded layouts.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C044",
+      "area": "HA presentation",
+      "requirements": [
+        "HAUI-I46-R8"
+      ],
+      "scenario": "Entity picker renders app-supplied grouped/searchable entity data and disabled/unavailable states; selection is only an intent.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C045",
+      "area": "HA presentation",
+      "requirements": [
+        "HAUI-I46-R8"
+      ],
+      "scenario": "Area picker renders inert area metadata, empty/missing data and controlled selection with bounded labels.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C046",
+      "area": "HA presentation",
+      "requirements": [
+        "HAUI-I46-R8"
+      ],
+      "scenario": "Icon picker uses the documented safe icon/path projection and search contract; arbitrary data does not become executable markup.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C047",
+      "area": "HA presentation",
+      "requirements": [
+        "HAUI-I46-R8"
+      ],
+      "scenario": "Tiles/headings/badges render state, units, selection and unavailable presentation using original visual references.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C048",
+      "area": "HA presentation",
+      "requirements": [
+        "HAUI-I46-R8",
+        "HAUI-I46-R11"
+      ],
+      "scenario": "Domain presentation emits bounded intents; test instrumentation proves no authentication, household API, device operation or persistence is performed by the core.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C049",
+      "area": "Contexts",
+      "requirements": [
+        "HAUI-I46-R9"
+      ],
+      "scenario": "Installed same-document consumer receives explicit appearance/locale/direction changes and unmounts without leftover listeners or observers.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C050",
+      "area": "Contexts",
+      "requirements": [
+        "HAUI-I46-R9"
+      ],
+      "scenario": "Installed iframe/Ingress consumer accepts an app-validated allowlisted appearance snapshot without parent credentials/state access.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C051",
+      "area": "Contexts",
+      "requirements": [
+        "HAUI-I46-R9"
+      ],
+      "scenario": "Standalone installed consumer runs its three reference pages with versioned default theme and no HA runtime/server dependency.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C052",
+      "area": "Contexts",
+      "requirements": [
+        "HAUI-I46-R9"
+      ],
+      "scenario": "Malformed, unsupported or stale appearance updates preserve the last accepted state and yield bounded diagnostics under the documented update policy.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C053",
+      "area": "Contexts",
+      "requirements": [
+        "HAUI-I46-R9",
+        "HAUI-I46-R11"
+      ],
+      "scenario": "Two independent instances retain separate accepted state/events, focus and locale through remount and teardown in supported contexts.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C054",
+      "area": "Qualification",
+      "requirements": [
+        "HAUI-I46-R6",
+        "HAUI-I46-R7",
+        "HAUI-I46-R8",
+        "HAUI-I46-R9",
+        "HAUI-I46-R10"
+      ],
+      "scenario": "Packed core and all four bindings exercise each new public family, theme assets and three pages through actual installed artifacts.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C055",
+      "area": "Qualification",
+      "requirements": [
+        "HAUI-I46-R2",
+        "HAUI-I46-R9",
+        "HAUI-I46-R10",
+        "HAUI-I46-R11"
+      ],
+      "scenario": "Next.js, Nuxt and SvelteKit verify new export server-import, client registration and hydration boundaries, not only framework interoperability.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C056",
+      "area": "Qualification",
+      "requirements": [
+        "HAUI-I46-R10"
+      ],
+      "scenario": "Chromium, Firefox and WebKit check 320/360/768/1280px, light/dark, EN/ES, RTL, 200% zoom, focus and scroll; report distinct cases separately from repeated matrix runs.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C057",
+      "area": "Qualification",
+      "requirements": [
+        "HAUI-I46-R10"
+      ],
+      "scenario": "Independent HA references identify upstream revision/build, capture context, fonts, device scale, states and intentional differences; authored screenshots cannot be their own originals.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C058",
+      "area": "Qualification",
+      "requirements": [
+        "HAUI-I46-R10"
+      ],
+      "scenario": "Real touch/virtual keyboard and Companion contexts receive explicit device/human evidence; absent execution stays pending and blocks the corresponding claim.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C059",
+      "area": "Qualification",
+      "requirements": [
+        "HAUI-I46-R10",
+        "HAUI-I46-R11"
+      ],
+      "scenario": "All retained baseline/delivery/field/textarea cases and strict full global/per-file coverage and architecture/typing gates remain enabled and pass.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C060",
+      "area": "Qualification",
+      "requirements": [
+        "HAUI-I46-R10",
+        "HAUI-I46-R11"
+      ],
+      "scenario": "Catalog ownership/generated view, docs, public exports, examples, licences and source-to-artifact identities agree under the original pinned SDK validator.",
+      "status": "pending"
+    },
+    {
+      "id": "HAUI-NativeKit-I46-C061",
+      "area": "Qualification",
+      "requirements": [
+        "HAUI-I46-R10",
+        "HAUI-I46-R11"
+      ],
+      "scenario": "Documented cohort migration/rollback preserves accepted app state; supported peers widen only with evidence and publication/deployment/adoption are separate observed receipts.",
+      "status": "pending"
+    }
+  ],
+  "retainedInventories": "All foundation, framework-delivery, numeric-field and multiline-textarea inventories remain required and are not recounted here.",
+  "publication": "Not requested by this working-tree evidence; package candidate/publication and actual app adoption require their separate observed receipts.",
+  "qualificationEnvironment": {
+    "platform": "darwin",
+    "architecture": "arm64",
+    "macOS": "27.2.1",
+    "firefoxAppData": "Disposable isolated directory, shared helper reused from the existing engine suite",
+    "vendorIssue": "https://github.com/microsoft/playwright/issues/42768"
+  }
+}

@@ -1,3 +1,4 @@
+import {markComponent,registerComponent} from './registration.js';
 import {LitElement,css,nothing} from 'lit';
 import {html,literal} from 'lit/static-html.js';
 import {cardState,type CardState} from '../card-contracts.js';
@@ -62,9 +63,8 @@ export class HaCard extends LitElement {
   </article>`;
  }
 }
-export function registerCard(registry:CustomElementRegistry|undefined=globalThis.customElements):void{
- if(registry===undefined||typeof document==='undefined')throw new Error('registerCard requires a browser CustomElementRegistry');
- const current=registry.get('vyp-ha-card');if(current!==undefined&&current!==HaCard)throw new Error('vyp-ha-card registration conflict; use one reviewed package cohort');
- if(current===undefined)registry.define('vyp-ha-card',HaCard);
+markComponent(HaCard,'vyp-ha-card');
+export function registerCard(registry:CustomElementRegistry|undefined=globalThis.customElements):typeof HaCard{
+ return registerComponent(registry,'vyp-ha-card',HaCard,'registerCard requires a browser CustomElementRegistry');
 }
 declare global{interface HTMLElementTagNameMap{'vyp-ha-card':HaCard;}}

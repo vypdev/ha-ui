@@ -1,3 +1,4 @@
+import {markComponent,registerComponent} from './registration.js';
 import {LitElement,css,html,nothing} from 'lit';
 import {SelectInputError,selectState,selectSelection,selectName,selectValidity,selectEntries,selectRestoreState,selectRestoreValue,type SelectState,type SelectSelection,type SelectValueReason,type SelectValueDetail} from '../select-contracts.js';
 import {moveSelectOption,matchSelectOption} from '../select-navigation.js';
@@ -203,8 +204,8 @@ export class HaSelect extends LitElement {
    ${message?html`<div class="error" id="error" part="error" aria-live="polite">${message}</div>`:nothing}</div>`;
  }
 }
-export function registerSelect(registry:CustomElementRegistry|undefined=globalThis.customElements):void{
- if(registry===undefined||typeof document==='undefined')throw new Error('registerSelect requires a browser CustomElementRegistry');
- const current=registry.get('vyp-ha-select');if(current!==undefined&&current!==HaSelect)throw new Error('vyp-ha-select registration conflict; use one reviewed package cohort');if(current===undefined)registry.define('vyp-ha-select',HaSelect);
+markComponent(HaSelect,'vyp-ha-select');
+export function registerSelect(registry:CustomElementRegistry|undefined=globalThis.customElements):typeof HaSelect{
+ return registerComponent(registry,'vyp-ha-select',HaSelect,'registerSelect requires a browser CustomElementRegistry');
 }
 declare global{interface HTMLElementTagNameMap{'vyp-ha-select':HaSelect;}interface HTMLElementEventMap{'ha-select-request':SelectValueEvent;}}

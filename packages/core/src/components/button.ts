@@ -1,3 +1,4 @@
+import {markComponent,registerComponent} from './registration.js';
 import {LitElement,css,html,nothing} from 'lit';
 import {ButtonInputError,buttonState,buttonType,buttonName,buttonValue,type ButtonState,type ButtonType,type ButtonPressDetail} from '../button-contracts.js';
 export type {ButtonPressDetail} from '../button-contracts.js';
@@ -127,8 +128,8 @@ export class HaButton extends LitElement {
  </button>${state.loading?html`<span class="sr-only" role="status">${state.loadingLabel}</span>`:nothing}`;}
 
 }
-export function registerButton(registry:CustomElementRegistry|undefined=globalThis.customElements):void{
- if(registry===undefined||typeof document==='undefined')throw new Error('registerButton requires a browser CustomElementRegistry');
- const current=registry.get('vyp-ha-button');if(current!==undefined&&current!==HaButton)throw new Error('vyp-ha-button registration conflict; use one reviewed package cohort');if(current===undefined)registry.define('vyp-ha-button',HaButton);
+markComponent(HaButton,'vyp-ha-button');
+export function registerButton(registry:CustomElementRegistry|undefined=globalThis.customElements):typeof HaButton{
+ return registerComponent(registry,'vyp-ha-button',HaButton,'registerButton requires a browser CustomElementRegistry');
 }
 declare global{interface HTMLElementTagNameMap{'vyp-ha-button':HaButton;}interface HTMLElementEventMap{'ha-press-request':ButtonPressEvent;}}

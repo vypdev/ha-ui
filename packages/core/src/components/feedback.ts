@@ -1,3 +1,4 @@
+import {markComponent,registerComponent} from './registration.js';
 import {LitElement,css,html,nothing,svg} from 'lit';
 import {feedbackState,type FeedbackState} from '../feedback-contracts.js';
 
@@ -88,9 +89,8 @@ export class HaFeedback extends LitElement {
   </div>`;
  }
 }
-export function registerFeedback(registry:CustomElementRegistry|undefined=globalThis.customElements):void{
- if(registry===undefined||typeof document==='undefined')throw new Error('registerFeedback requires a browser CustomElementRegistry');
- const current=registry.get('vyp-ha-feedback');if(current!==undefined&&current!==HaFeedback)throw new Error('vyp-ha-feedback registration conflict; use one reviewed package cohort');
- if(current===undefined)registry.define('vyp-ha-feedback',HaFeedback);
+markComponent(HaFeedback,'vyp-ha-feedback');
+export function registerFeedback(registry:CustomElementRegistry|undefined=globalThis.customElements):typeof HaFeedback{
+ return registerComponent(registry,'vyp-ha-feedback',HaFeedback,'registerFeedback requires a browser CustomElementRegistry');
 }
 declare global{interface HTMLElementTagNameMap{'vyp-ha-feedback':HaFeedback;}}

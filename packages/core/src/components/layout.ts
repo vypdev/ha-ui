@@ -1,3 +1,4 @@
+import {markComponent,registerComponent} from './registration.js';
 import {LitElement,css,html,nothing} from 'lit';
 import {styleMap} from 'lit/directives/style-map.js';
 import {gridState,rowState,type GridState,type RowState} from '../layout-contracts.js';
@@ -32,6 +33,7 @@ export class HaRow extends LitElement {
   </div>`;
  }
 }
+markComponent(HaRow,'vyp-ha-row');
 
 export class HaGrid extends LitElement {
  static properties={state:{attribute:false,noAccessor:true}};
@@ -57,13 +59,13 @@ export class HaGrid extends LitElement {
    style=${styleMap({'--_columns':String(state.columns),'--_minimum':state.minColumnWidth+'px'})}><slot></slot></div>`;
  }
 }
+markComponent(HaGrid,'vyp-ha-grid');
 
-function register(name:string,element:CustomElementConstructor,registry:CustomElementRegistry|undefined):void{
- if(registry===undefined||typeof document==='undefined')throw new Error('Layout registration requires a browser CustomElementRegistry');
- const current=registry.get(name);
- if(current!==undefined&&current!==element)throw new Error(name+' registration conflict; use one reviewed package cohort');
- if(current===undefined)registry.define(name,element);
+
+export function registerRow(registry:CustomElementRegistry|undefined=globalThis.customElements):typeof HaRow{
+ return registerComponent(registry,'vyp-ha-row',HaRow,'Layout registration requires a browser CustomElementRegistry');
 }
-export function registerRow(registry:CustomElementRegistry|undefined=globalThis.customElements):void{register('vyp-ha-row',HaRow,registry);}
-export function registerGrid(registry:CustomElementRegistry|undefined=globalThis.customElements):void{register('vyp-ha-grid',HaGrid,registry);}
+export function registerGrid(registry:CustomElementRegistry|undefined=globalThis.customElements):typeof HaGrid{
+ return registerComponent(registry,'vyp-ha-grid',HaGrid,'Layout registration requires a browser CustomElementRegistry');
+}
 declare global{interface HTMLElementTagNameMap{'vyp-ha-row':HaRow;'vyp-ha-grid':HaGrid;}}

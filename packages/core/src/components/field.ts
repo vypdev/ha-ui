@@ -1,3 +1,4 @@
+import {markComponent,registerComponent} from './registration.js';
 import {LitElement,css,html,nothing} from 'lit';
 import {implicitSubmit,trackImplicitBlocker} from './implicit-submit.js';
 import {FieldInputError,textFieldName,textFieldState,textFieldValue,textFieldValidity,type TextFieldState,type FieldValueReason,type FieldValueDetail} from '../field-contracts.js';
@@ -156,11 +157,10 @@ export class HaTextField extends LitElement {
         ${message?html`<div class="error" part="error" id="error" aria-live="polite">${message}</div>`:nothing}</div></div>`;
   }
 }
+markComponent(HaTextField,'vyp-ha-field');
 /** Register once at an explicit browser boundary; never import this entrypoint during SSR rendering. */
-export function registerField(registry:CustomElementRegistry|undefined=globalThis.customElements):void{
-  if(registry===undefined||typeof document==='undefined')throw new Error('registerField requires a browser CustomElementRegistry');
-  const current=registry.get('vyp-ha-field');if(current!==undefined&&current!==HaTextField)throw new Error('vyp-ha-field registration conflict; use one reviewed package cohort');
-  if(current===undefined)registry.define('vyp-ha-field',HaTextField);
+export function registerField(registry:CustomElementRegistry|undefined=globalThis.customElements):typeof HaTextField{
+ return registerComponent(registry,'vyp-ha-field',HaTextField,'registerField requires a browser CustomElementRegistry');
 }
 declare global {
   interface HTMLElementTagNameMap {'vyp-ha-field':HaTextField;}

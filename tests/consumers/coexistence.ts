@@ -1,0 +1,72 @@
+import assert from 'node:assert/strict';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {resolve,join} from 'node:path';
+import {promisify} from 'node:util';
+import {execFile} from 'node:child_process';
+import {build} from 'vite';
+import {firefox,webkit,type Browser} from 'playwright';
+import type {HaTextField} from '@vypdev/ha-ui/field';
+import {isolatedMacFirefoxHome} from './browser-environment.ts';
+
+interface Receipt {
+ ready:boolean;order:string[];independentConstructors:boolean;canonicalAgreement:boolean;
+ canonicalConstruction:boolean;registeredTags:string[];fingerprint:string;definitionsPreserved:boolean;
+ firstFocusPreserved:boolean;incompatible:{rejected:boolean;code:string;message:string};
+}
+
+/** Separate builds from the clean installed tarball, never source aliases/shared output chunks. */
+export async function exerciseInstalledCoexistence(root:string,consumer:string,chromium:Browser,origin:string){
+ const fixture=join(consumer,'coexistence');await mkdir(fixture);
+ for(const file of ['client.ts','index.html'])await writeFile(join(fixture,file),await readFile(resolve(root,'tests/consumers/fixtures/coexistence',file)));
+ await writeFile(join(fixture,'tsconfig.json'),JSON.stringify({compilerOptions:{target:'ES2024',module:'NodeNext',moduleResolution:'NodeNext',strict:true,noEmit:true,lib:['ES2024','DOM'],types:[]},include:['client.ts']}));
+ await promisify(execFile)(process.execPath,[resolve(root,'node_modules/typescript/bin/tsc'),'-p',join(fixture,'tsconfig.json')],{cwd:consumer});
+ for(const name of ['a','b','c']){
+  await build({configFile:false,root:consumer,logLevel:'error',plugins:name==='c'?[{
+   name:'intentional-incompatible-cohort-fixture',
+   transform(code,id){if(id.replaceAll('\\','/').endsWith('/dist/cohort.js'))return code.replace(/sha256:[a-f0-9]{64}/u,'sha256:'+'0'.repeat(64));},
+  }]:[],build:{outDir:join(fixture,name),emptyOutDir:true,minify:false,lib:{entry:join(fixture,'client.ts'),formats:['es'],fileName:()=> 'app.js'}}});
+ }
+ const owned:Browser[]=[];
+ const isolated=process.platform==='darwin'?await isolatedMacFirefoxHome():null;
+ const engines=[{name:'chromium',browser:chromium}];
+ const receipts=[];
+ try{
+  for(const [name,type] of [['firefox',firefox],['webkit',webkit]] as const){const browser=await type.launch(name==='firefox'&&isolated!==null?{env:isolated.env}:{});owned.push(browser);engines.push({name,browser});}
+  for(const engine of engines)for(const order of ['ab','ba']){
+   const page=await engine.browser.newPage({viewport:{width:360,height:800},reducedMotion:'reduce'});
+   const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+   try{
+    await page.goto(origin+'/coexistence/index.html?order='+order);
+    await page.waitForFunction(()=>document.getElementById('receipt')!.dataset.ready==='true');
+    const receipt:Receipt=JSON.parse((await page.locator('#receipt').textContent())!);
+    assert.equal(receipt.independentConstructors,true);assert.equal(receipt.canonicalAgreement,true);assert.equal(receipt.canonicalConstruction,true);
+    assert.equal(receipt.registeredTags.length,11);assert.match(receipt.fingerprint,/^sha256:[a-f0-9]{64}$/u);
+    assert.deepEqual(receipt.incompatible,{rejected:true,code:'incompatible_component_cohort',message:'vyp-ha-button registration conflict; load one compatible ha-ui component cohort'});
+    assert.equal(receipt.definitionsPreserved,true);assert.equal(receipt.firstFocusPreserved,true);
+    for(const name of ['A','B']){
+     await page.getByRole('button',{name:'Activate '+name,exact:true}).click();
+     assert.equal(await page.locator('form[data-app='+name+']').getAttribute('data-requests'),'1');
+     await page.getByRole('textbox',{name:'Task '+name,exact:true}).fill('Edited '+name);
+     await page.getByRole('button',{name:'Submit '+name,exact:true}).click();
+     await page.waitForFunction(name=>document.querySelector<HTMLFormElement>('form[data-app='+name+']')!.dataset.submitted!==undefined,name);
+     const values=JSON.parse((await page.locator('form[data-app='+name+']').getAttribute('data-submitted'))!);
+     assert.deepEqual(values,[['task','Edited '+name],['note','Note '+name+'\n😀'],['period','10'],['enabled','on'],['action',name]]);
+     await page.getByRole('button',{name:'Reset '+name,exact:true}).click();
+     await page.waitForFunction(name=>document.querySelector<HaTextField>('#'+name.toLowerCase()+' vyp-ha-field')!.value==='Kitchen '+name,name);
+     assert.equal(await page.getByRole('textbox',{name:'Task '+name,exact:true}).inputValue(),'Kitchen '+name);
+    }
+    await page.getByRole('button',{name:'Remount applications',exact:true}).click();
+    await page.waitForFunction(()=>document.getElementById('receipt')!.dataset.ready==='true');
+    assert.equal(await page.locator('form[data-app=A]').getAttribute('data-requests'),'0');
+    assert.equal(await page.locator('form[data-app=B]').getAttribute('data-requests'),'0');
+    await page.getByRole('button',{name:'Activate A',exact:true}).click();
+    assert.equal(await page.locator('form[data-app=A]').getAttribute('data-requests'),'1');
+    assert.equal(await page.locator('form[data-app=B]').getAttribute('data-requests'),'0');
+    assert.deepEqual(errors,[]);
+    await page.screenshot({path:resolve(root,'test-results/packed-coexistence-'+engine.name+'-'+order+'.png'),fullPage:true});
+    receipts.push({engine:engine.name,browserVersion:engine.browser.version(),...receipt,nativeForms:true,singularEvents:true,reset:true,remountIsolation:true,consoleErrors:errors});
+   }finally{await page.close();}
+  }
+ }finally{for(const browser of owned)await browser.close();await isolated?.dispose();}
+ return {source:'Two independent builds of the installed package; third build intentionally changes the cohort fingerprint',receipts};
+}
