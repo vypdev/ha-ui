@@ -17,29 +17,38 @@ export class HaTextArea extends LitElement {
     disabled:{type:Boolean,noAccessor:true},readOnly:{attribute:'readonly',type:Boolean,noAccessor:true}};
   // Filled-field typography and theme tokens reuse the attributed HA-derived styles in NOTICE.
   static styles=css`
-    :host{display:block;min-width:0;padding-bottom:var(--ha-input-padding-bottom,var(--ha-space-2,8px));font:var(--ha-font-weight-normal,400) var(--ha-font-size-m,14px)/var(--ha-line-height-normal,1.6) var(--vyp-ha-font-family,var(--ha-font-family-body,var(--primary-font-family,Roboto,Noto,sans-serif)));color:var(--vyp-ha-text,var(--primary-text-color,#141414));text-align:start;}
+    :host{display:block;min-width:0;padding-bottom:var(--ha-textarea-padding-bottom,var(--ha-input-padding-bottom,0px));font:var(--ha-font-weight-normal,400) var(--ha-font-size-m,14px)/var(--ha-line-height-normal,1.6) var(--vyp-ha-font-family,var(--ha-font-family-body,var(--primary-font-family,Roboto,Noto,sans-serif)));color:var(--vyp-ha-text,var(--primary-text-color,#141414));text-align:start;}
     :host([hidden]){display:none;}
     .field{position:relative;min-width:0;}
-    .control{position:relative;min-width:0;box-sizing:border-box;padding:var(--ha-space-3,12px) var(--ha-space-4,16px) var(--ha-space-2,8px);border-radius:var(--vyp-ha-field-radius,4px 4px 0 0);background:var(--vyp-ha-surface,var(--ha-color-form-background,var(--card-background-color,#f3f3f3)));}
+    .control{position:relative;min-width:0;box-sizing:border-box;min-height:56px;padding:var(--ha-space-6,24px) 0 var(--ha-space-2,8px);border-radius:var(--vyp-ha-field-radius,4px 4px 0 0);background:var(--vyp-ha-surface,var(--ha-color-form-background,var(--card-background-color,#f3f3f3)));transition:background-color var(--vyp-ha-motion-duration,var(--ha-animation-duration-fast,150ms)) ease-in-out;}
     .control::after{content:'';position:absolute;inset-inline:0;bottom:0;height:1px;background:var(--vyp-ha-border,var(--ha-color-border-neutral-loud,var(--divider-color,#5e5e5e)));pointer-events:none;}
-    .label{display:block;margin-bottom:var(--ha-space-2,8px);overflow-wrap:anywhere;font-size:var(--ha-font-size-s,12px);line-height:1.4;color:var(--vyp-ha-text-secondary,var(--secondary-text-color,#5e5e5e));}
-    textarea{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:64px;margin:0;padding:0;border:0;outline:none;background:transparent;color:inherit;font:inherit;resize:vertical;overflow-wrap:anywhere;}
-    textarea::placeholder{color:var(--vyp-ha-placeholder,var(--ha-color-neutral-60,var(--vyp-ha-text-secondary,var(--secondary-text-color,#666))));opacity:1;}
-    .control:hover{background:var(--vyp-ha-surface-hover,var(--vyp-ha-surface,var(--ha-color-form-background-hover,var(--card-background-color,#e6e6e6))));}
+    .label{position:absolute;inset-block-start:0;inset-inline-start:0;z-index:1;box-sizing:border-box;width:calc(100% - var(--ha-space-2,8px));margin:var(--ha-space-1,4px) var(--ha-space-1,4px) 0;padding:var(--ha-space-4,16px) var(--ha-space-3,12px) 0;background:var(--vyp-ha-surface,var(--ha-color-form-background,var(--card-background-color,#f3f3f3)));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;font-size:var(--ha-font-size-m,14px);line-height:var(--ha-line-height-condensed,1.2);color:var(--vyp-ha-text-secondary,var(--secondary-text-color,#5e5e5e));transition:padding-top var(--vyp-ha-motion-duration,var(--ha-animation-duration-fast,150ms)) ease-in-out,font-size var(--vyp-ha-motion-duration,var(--ha-animation-duration-fast,150ms)) ease-in-out;}
+    .field[data-raised] .label,:host(:focus-within) .label{padding-top:var(--ha-space-2,8px);font-size:var(--ha-font-size-xs,10px);}
+    textarea{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:0;max-height:var(--ha-textarea-max-height,none);margin:0;padding:0 var(--ha-space-4,16px);border:0;outline:none;background:transparent;color:inherit;font:inherit;resize:none;overflow-wrap:anywhere;}
+    [data-resize=vertical] textarea{resize:vertical;}[data-resize=horizontal] textarea{resize:horizontal;}[data-resize=both] textarea{resize:both;}
+    [data-resize=auto] textarea{min-height:min(calc(var(--_rows) * 1em * var(--ha-line-height-normal,1.6)),var(--ha-textarea-max-height,200px));max-height:var(--ha-textarea-max-height,200px);overflow-y:auto;}
+    textarea::placeholder{color:var(--vyp-ha-placeholder,var(--ha-color-text-secondary,var(--vyp-ha-text-secondary,var(--secondary-text-color,#666))));opacity:1;}
+    .field:not([data-disabled]):hover .control,.field:not([data-disabled]):hover .label{background:var(--vyp-ha-surface-hover,var(--vyp-ha-surface,var(--ha-color-form-background-hover,var(--card-background-color,#e6e6e6))));}
     :host(:focus-within) .control::after{height:2px;background:var(--vyp-ha-primary,var(--primary-color,#00639c));}
     :host(:focus-within) .label{color:var(--vyp-ha-primary,var(--primary-color,#00639c));}
-    .field[data-disabled] .control{opacity:.5;cursor:not-allowed;}.field[data-disabled] textarea{cursor:not-allowed;}
-    .field[data-invalid]:not([data-disabled]) .control::after{height:2px;background:var(--vyp-ha-danger,var(--error-color,#b3261e));}
-    .field[data-invalid]:not([data-disabled]) .label,.error{color:var(--vyp-ha-danger,var(--error-color,#b3261e));}
-    .hint{min-width:0;margin:0 var(--ha-space-3,12px);font-size:var(--ha-font-size-s,12px);color:var(--vyp-ha-text-secondary,var(--secondary-text-color,#5e5e5e));overflow-wrap:anywhere;}
-    .help,.error{padding-top:2px;}.error{font-weight:var(--ha-font-weight-medium,500);}
+    .field[data-disabled] .label{background:var(--vyp-ha-surface-disabled,var(--ha-color-form-background-disabled,#ccc));}
+    .field[data-disabled] .control{background:var(--vyp-ha-surface-disabled,var(--ha-color-form-background-disabled,#ccc));opacity:.5;cursor:not-allowed;}.field[data-disabled] textarea{cursor:not-allowed;}
+    .field[data-invalid]:not([data-disabled]) .control::after{height:2px;background:var(--vyp-ha-danger,var(--ha-color-border-danger-normal,var(--error-color,#b3261e)));}
+    .field[data-invalid]:not([data-disabled]) .label{color:var(--vyp-ha-danger,var(--vyp-ha-invalid-label,var(--ha-color-fill-danger-loud-resting,var(--error-color,#b3261e))));}
+    .error{color:var(--vyp-ha-danger,var(--ha-color-on-danger-quiet,var(--error-color,#b3261e)));}
+    .hint{min-width:0;margin:0 var(--ha-space-3,12px);font-size:var(--ha-font-size-s,12px);line-height:var(--ha-line-height-normal,1.6);color:var(--vyp-ha-text-secondary,var(--secondary-text-color,#5e5e5e));overflow-wrap:anywhere;}
+    .help,.error{padding-top:0;min-height:20px;}.error{font-weight:var(--ha-font-weight-normal,400);}
+    @media(prefers-reduced-motion:reduce){.control,.label{transition:none;}}
+
   `;
+  #resizer=new ResizeObserver(()=>this.#autoSize());
   #internals=this.attachInternals();#state=textAreaState({label:'Value'});
   #value='';#defaultValue='';#name='';#disabled=false;#formDisabled=false;
   #dirty=false;#showValidation=false;#customError='';#composing=false;#revision=0;#compositionRevision=0;
   #pending:Proposal|null=null;#finalComposition:string|null=null;#fromAttribute=false;#restoringAttribute=false;
   constructor(){super();this.addEventListener('invalid',this.#reveal);}
-  connectedCallback():void{super.connectedCallback();this.#sync();}
+  connectedCallback():void{super.connectedCallback();this.#resizer.observe(this);this.#sync();}
+  disconnectedCallback():void{super.disconnectedCallback();this.#resizer.disconnect();}
   attributeChangedCallback(name:string,previous:string|null,next:string|null):void{
     if(this.#restoringAttribute)return;
     try{if(name==='value')textAreaValue(next??'');else if(name==='name')textAreaName(next??'');}
@@ -93,6 +102,12 @@ export class HaTextArea extends LitElement {
     this.#internals.setFormValue(disabled?null:this.value,this.value);
     this.#internals.setValidity(validity.flags,validity.message,control??undefined);
     if(control!==null){control.disabled=disabled;control.readOnly=this.readOnly;if(!this.#composing&&control.value!==this.value)control.value=this.value;}
+    this.#autoSize();
+  }
+  #autoSize():void{
+    const control=this.#input;if(control===null)return;
+    if(this.state.resize!=='auto'){control.style.removeProperty('height');return;}
+    control.style.height='0px';control.style.height=control.scrollHeight+'px';
   }
   protected updated():void{this.#sync();}
   #reveal():void{this.#showValidation=true;this.#sync();this.requestUpdate();}
@@ -122,9 +137,9 @@ export class HaTextArea extends LitElement {
   protected render(){
     const state=this.state,validity=textAreaValidity(this.value,state,this.#customError),message=(this.#showValidation||state.error||this.#customError)?validity.message:'';
     const described=[state.description?'help':'',message?'error':''].filter(Boolean).join(' ');
-    return html`<div class="field" part="field" ?data-disabled=${this.disabled||this.#formDisabled} ?data-invalid=${!!message}>
-      <div class="control" part="control" @click=${()=>this.focus()}>
-        <label class="label" part="label" for="control">${state.label}${state.required?html`<span aria-hidden="true">*</span>`:nothing}</label>
+    return html`<div class="field" part="field" ?data-disabled=${this.disabled||this.#formDisabled} ?data-invalid=${!!message} ?data-raised=${!!(this.value||state.placeholder)}>
+      <label class="label" part="label" for="control">${state.label}${state.required?html`<span aria-hidden="true">*</span>`:nothing}</label>
+      <div class="control" part="control" data-resize=${state.resize} style=${"--_rows:"+state.rows} @click=${()=>this.focus()}>
         <textarea id="control" part="input" rows=${state.rows} .value=${this.value} placeholder=${state.placeholder} ?required=${state.required}
           aria-label=${state.label} aria-invalid=${String(!!message)} aria-describedby=${described||nothing}
           @input=${this.#edit} @blur=${this.#reveal} @compositionstart=${this.#startComposition} @compositionend=${this.#endComposition}></textarea>

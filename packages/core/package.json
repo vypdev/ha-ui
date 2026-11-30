@@ -3,7 +3,7 @@
   "version": "0.1.0-next.5",
   "description": "Shared presentation contracts and components for Home Assistant applications",
   "type": "module",
-  "license": "(MIT AND Apache-2.0 AND CC-BY-4.0)",
+  "license": "(MIT AND Apache-2.0 AND CC-BY-4.0 AND OFL-1.1)",
   "repository": {
     "type": "git",
     "url": "https://github.com/vypdev/ha-ui.git",
@@ -14,9 +14,12 @@
     "src",
     "LICENSE",
     "NOTICE",
-    "LICENSES"
+    "LICENSES",
+    "styles"
   ],
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -101,6 +104,14 @@
     "./textarea": {
       "types": "./dist/components/textarea.d.ts",
       "import": "./dist/components/textarea.js"
+    },
+    "./theme.css": {
+      "types": "./styles/theme.d.ts",
+      "default": "./styles/theme.css"
+    },
+    "./fonts.css": {
+      "types": "./styles/fonts.d.ts",
+      "default": "./styles/fonts.css"
     }
   },
   "publishConfig": {

@@ -131,3 +131,11 @@ The [focused acceptance record](evidence/multiline-textarea.json) maps the eight
 cases to their executable checks. Local component checks, reviewed publication and
 installed application adoption have separate results; no complete foundation
 acceptance follows from this companion increment.
+
+## Native-kit cohort migration
+
+The selected native-kit increment changes only the reviewed visual defaults to four
+rows and resize none, adds five resize modes and HA floating-label geometry. Set
+rows3 / vertical explicitly to retain the previous arrangement. Literal editing,
+IME, codepoint validation and native forms remain required. See
+[native controls](native-controls.md) for the exact migration and reference context.

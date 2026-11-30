@@ -7,7 +7,7 @@ export class HaRow extends LitElement {
  static properties={state:{attribute:false,noAccessor:true}};
  // Home Assistant list row geometry; see NOTICE.
  static styles=css`
-  :host{display:block;min-width:0;}:host([hidden]){display:none;}
+  :host{display:block;min-width:0;font-family:var(--vyp-ha-font-family,var(--ha-font-family-body,var(--primary-font-family,Roboto,Noto,sans-serif)));}:host([hidden]){display:none;}
   .row{box-sizing:border-box;display:flex;align-items:center;gap:var(--ha-md-list-item-gap,var(--ha-space-4,16px));
    padding:var(--ha-space-3,12px) var(--ha-space-4,16px);min-height:56px;
    color:var(--vyp-ha-text,var(--primary-text-color,#141414));text-align:start;
@@ -39,7 +39,7 @@ export class HaGrid extends LitElement {
  static properties={state:{attribute:false,noAccessor:true}};
  // Matches the Home Assistant Lovelace grid gap and fixed tracks; see NOTICE.
  static styles=css`
-  :host{display:block;min-width:0;}:host([hidden]){display:none;}
+  :host{display:block;min-width:0;font-family:var(--vyp-ha-font-family,var(--ha-font-family-body,var(--primary-font-family,Roboto,Noto,sans-serif)));}:host([hidden]){display:none;}
   .grid{display:grid;min-width:0;gap:var(--grid-card-gap,8px);
    grid-template-columns:repeat(var(--_columns),minmax(0,1fr));}
   .grid[data-responsive]{

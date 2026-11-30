@@ -22,6 +22,9 @@ export async function exerciseSsrBoundary(browser,origin,framework){
   await page.goto(origin);
   const barcode=page.getByRole('textbox',{name:'Barcode number',exact:true});
   await barcode.waitFor();
+  await page.evaluate(()=>document.fonts.ready);
+  const foundation=await page.locator('main').evaluate(element=>({mode:element.dataset.vypHaContext,background:getComputedStyle(element).backgroundColor,font:getComputedStyle(element).fontFamily,roboto:[...document.fonts].some(face=>face.family==='Roboto'&&face.weight==='400'&&face.status==='loaded')}));
+  assert.equal(foundation.mode,'standalone');assert.equal(foundation.background,'rgb(250, 250, 250)');assert.match(foundation.font,/Roboto/u);assert.equal(foundation.roboto,true);
   assert.equal(await barcode.getAttribute('type'),'text');
   assert.equal(await barcode.getAttribute('inputmode'),'numeric');
   await barcode.fill('00036000291452');
@@ -70,6 +73,6 @@ export async function exerciseSsrBoundary(browser,origin,framework){
   assert.equal(await count.textContent(),'3');
   await note.fill('Remounted\n😀');assert.equal(await noteEvents.textContent(),String(Number(noteCount)+1));
   assert.deepEqual({errors,warnings,external},{errors:[],warnings:[],external:[]});
-  return {multilineField:true,pureTextareaServerImport:true,multilineNativeForm:true,unicodeCodepoints:true,multilineReset:true,multilineRemountExactlyOnce:true,numericField:true,leadingZeroFormValue:true,serverShell:true,serverFallback:true,browserOnlyRegistration:true,keyboard:true,projectedPanels:true,uniqueRequests:true,unmountAndRemount:true,errors,warnings,external};
+  return {shippedFoundation:foundation,multilineField:true,pureTextareaServerImport:true,multilineNativeForm:true,unicodeCodepoints:true,multilineReset:true,multilineRemountExactlyOnce:true,numericField:true,leadingZeroFormValue:true,serverShell:true,serverFallback:true,browserOnlyRegistration:true,keyboard:true,projectedPanels:true,uniqueRequests:true,unmountAndRemount:true,errors,warnings,external};
  }finally{await page.close();}
 }

@@ -15,22 +15,37 @@
   "source": {
     "componentCohort": {
       "protocol": 1,
-      "fingerprint": "sha256:42358e923c9751ecb99a110750c93dcfc9fb537211d7ecd39d31e02ebf7d7a67",
+      "fingerprint": "sha256:e1763f2319c656489c22959ed46cc079c28bdea54c575a50fdf8a198c3aa0625",
       "version": "0.1.0-next.5"
     },
-    "stateAtQualification": "Uncommitted working tree based on the Action SDD commit"
+    "stateAtQualification": "Working tree based on d3f17fa7465a13613bfdc19d1162df1f111ea210; qualification runs 2026-11-30; package hashes below identify the tested artifacts"
   },
   "milestones": [
     {
-      "id": "foundation",
+      "id": "appearance",
       "status": "partial",
-      "scope": "Versioned themes, fonts, tokens, precedence, contrast and compatible independent bundles",
-      "completed": "Compatible independent bundle registration; visual foundation remains pending"
+      "scope": "Versioned theme, licensed fonts, alias precedence and explicit accessible profile",
+      "completed": "Compatible independent bundles; versioned scoped light/dark/system HA tokens; licensed optional local fonts; explicit accessible and reduced-motion profiles, strict installed CSS exports and three-engine foundation consumers",
+      "remaining": "Missing-font fallback, complete geometry/contrast/zoom matrix and human/device evidence"
     },
     {
-      "id": "corrections",
-      "status": "pending",
-      "scope": "Selector containment, disclosure AX and original textarea parity"
+      "id": "coexistence",
+      "status": "passed for current eleven-element cohort",
+      "scope": "Compatible independently built bundles in both load orders and bounded incompatible-cohort preservation"
+    },
+    {
+      "id": "existing-control-corrections",
+      "status": "partial",
+      "scope": "Selector containment, public disclosure and field AX triage",
+      "completed": "Selector containment; unreproduced field issue remains open for VoiceOver evidence",
+      "remaining": "Public disclosure and actual assistive-technology qualification"
+    },
+    {
+      "id": "textarea",
+      "status": "partial",
+      "scope": "Original floating-label/four-row/no-resize default, five resize modes and retained editing/forms contracts",
+      "completed": "Runtime/source/packed/SSR/engine checks pass",
+      "remaining": "Complete independent original dark-state comparison and human/device evidence"
     },
     {
       "id": "primitives",
@@ -50,39 +65,57 @@
     {
       "id": "contexts",
       "status": "pending",
-      "scope": "Same document, iframe/Ingress and standalone installed consumers"
+      "scope": "Explicit same-document, iframe/Ingress and standalone installed consumers"
     },
     {
       "id": "qualification",
-      "status": "pending",
-      "scope": "Independent references, matrix, retained cases, documentation and actual acceptance"
+      "status": "partial",
+      "scope": "Independent reference matrix, all retained gates, docs and actual acceptance",
+      "remaining": "Full future controls/pages/contexts; unperformed human/device, publication and adoption evidence"
     }
   ],
   "observations": [
     {
       "result": "passed",
       "command": "pnpm check",
-      "scope": "Core/adapters, Node tooling, Svelte source/fixtures and Storybook strict checks"
+      "scope": "Strict core/adapters/tooling/Svelte/Storybook checks and deterministic cohort identity"
     },
     {
       "result": "passed",
-      "command": "pnpm test",
-      "testFiles": 100,
-      "tests": 1696,
+      "command": "pnpm exec vitest run --coverage --maxWorkers=2",
+      "testFiles": 104,
+      "tests": 1722,
       "coverage": {
-        "statements": 100,
-        "branches": 100,
-        "functions": 100,
-        "lines": 100,
-        "perFile": true
+        "statements": {
+          "covered": 3636,
+          "total": 3636,
+          "percent": 100
+        },
+        "branches": {
+          "covered": 2496,
+          "total": 2496,
+          "percent": 100
+        },
+        "functions": {
+          "covered": 897,
+          "total": 897,
+          "percent": 100
+        },
+        "lines": {
+          "covered": 1826,
+          "total": 1826,
+          "percent": 100
+        },
+        "perFile": true,
+        "fullyCoveredFiles": 102,
+        "emptyFiles": 3
       },
-      "scope": "Source protocol/generator changes plus retained unit, browser and catalog cases"
+      "scope": "Retained inventories and new scoped-theme, selector and original textarea behavior; independent coverage inventory also passed"
     },
     {
       "result": "passed",
       "command": "pnpm test:package",
-      "scope": "Reproducible clean offline installed core and four compiled framework bindings; independent core bundles in three browser engines",
-      "artifact": "test-results/packed-coexistence.json",
+      "scope": "Two reproducible clean offline packs; core plus all four compiled framework bindings; independent bundles and installed production theme/font consumer in all three engines",
       "frameworks": [
         "react",
         "vue",
@@ -95,6 +128,38 @@
         "typescript": "6.0.3",
         "angularCompiler": "22.2.4"
       },
+      "packageArtifacts": [
+        {
+          "coordinate": "@vypdev/ha-ui",
+          "version": "0.1.0-next.5",
+          "sha256": "255d4fdc9f6e09faa2779450e0145801c84aeb9013bf9aa5ad24be9e52a3a2ac",
+          "bytes": 589162
+        },
+        {
+          "coordinate": "@vypdev/ha-ui-angular",
+          "version": "0.1.0-next.5",
+          "sha256": "0fdfe164ff3e05cb260a5db6427b106f4dbfbd2ef5fdf5f9af49d59d49704305",
+          "bytes": 12861
+        },
+        {
+          "coordinate": "@vypdev/ha-ui-react",
+          "version": "0.1.0-next.5",
+          "sha256": "99a8dd209bfb1fa033712fed1beaf969583047f9dcfddbdaedd77811e458b5ad",
+          "bytes": 13497
+        },
+        {
+          "coordinate": "@vypdev/ha-ui-svelte",
+          "version": "0.1.0-next.5",
+          "sha256": "a6338062cce8cb2155a0ae8e4eef1fa355b429f83242213527064f2ceb6f2c8d",
+          "bytes": 6443
+        },
+        {
+          "coordinate": "@vypdev/ha-ui-vue",
+          "version": "0.1.0-next.5",
+          "sha256": "c7a0ff1e6f6e7fb1cd33d5288a388e338582946808b4afdcccf8e4b15711289c",
+          "bytes": 14179
+        }
+      ],
       "coexistence": {
         "source": "Two independent builds of the installed package; third build intentionally changes the cohort fingerprint",
         "receipts": [
@@ -122,7 +187,7 @@
               "vyp-ha-feedback"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:42358e923c9751ecb99a110750c93dcfc9fb537211d7ecd39d31e02ebf7d7a67",
+            "fingerprint": "sha256:e1763f2319c656489c22959ed46cc079c28bdea54c575a50fdf8a198c3aa0625",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -160,7 +225,7 @@
               "vyp-ha-feedback"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:42358e923c9751ecb99a110750c93dcfc9fb537211d7ecd39d31e02ebf7d7a67",
+            "fingerprint": "sha256:e1763f2319c656489c22959ed46cc079c28bdea54c575a50fdf8a198c3aa0625",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -198,7 +263,7 @@
               "vyp-ha-feedback"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:42358e923c9751ecb99a110750c93dcfc9fb537211d7ecd39d31e02ebf7d7a67",
+            "fingerprint": "sha256:e1763f2319c656489c22959ed46cc079c28bdea54c575a50fdf8a198c3aa0625",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -236,7 +301,7 @@
               "vyp-ha-feedback"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:42358e923c9751ecb99a110750c93dcfc9fb537211d7ecd39d31e02ebf7d7a67",
+            "fingerprint": "sha256:e1763f2319c656489c22959ed46cc079c28bdea54c575a50fdf8a198c3aa0625",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -274,7 +339,7 @@
               "vyp-ha-feedback"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:42358e923c9751ecb99a110750c93dcfc9fb537211d7ecd39d31e02ebf7d7a67",
+            "fingerprint": "sha256:e1763f2319c656489c22959ed46cc079c28bdea54c575a50fdf8a198c3aa0625",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -312,7 +377,7 @@
               "vyp-ha-feedback"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:42358e923c9751ecb99a110750c93dcfc9fb537211d7ecd39d31e02ebf7d7a67",
+            "fingerprint": "sha256:e1763f2319c656489c22959ed46cc079c28bdea54c575a50fdf8a198c3aa0625",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -327,50 +392,72 @@
             "consoleErrors": []
           }
         ]
-      },
-      "packageArtifacts": [
-        {
-          "coordinate": "@vypdev/ha-ui",
-          "version": "0.1.0-next.5",
-          "sha256": "f75d83ad45ff7df5bf75fd47927f541e0db90f3fa6d5df3d3629bbfde3ac8459",
-          "bytes": 216594
-        },
-        {
-          "coordinate": "@vypdev/ha-ui-angular",
-          "version": "0.1.0-next.5",
-          "sha256": "0fdfe164ff3e05cb260a5db6427b106f4dbfbd2ef5fdf5f9af49d59d49704305",
-          "bytes": 12861
-        },
-        {
-          "coordinate": "@vypdev/ha-ui-react",
-          "version": "0.1.0-next.5",
-          "sha256": "99a8dd209bfb1fa033712fed1beaf969583047f9dcfddbdaedd77811e458b5ad",
-          "bytes": 13497
-        },
-        {
-          "coordinate": "@vypdev/ha-ui-svelte",
-          "version": "0.1.0-next.5",
-          "sha256": "a6338062cce8cb2155a0ae8e4eef1fa355b429f83242213527064f2ceb6f2c8d",
-          "bytes": 6443
-        },
-        {
-          "coordinate": "@vypdev/ha-ui-vue",
-          "version": "0.1.0-next.5",
-          "sha256": "c7a0ff1e6f6e7fb1cd33d5288a388e338582946808b4afdcccf8e4b15711289c",
-          "bytes": 14179
-        }
-      ]
+      }
     },
     {
       "result": "passed",
       "command": "pnpm test:ssr",
       "tests": 4,
+      "scope": "Actual installed Next.js, Nuxt and SvelteKit production shells, pure server imports, client lifecycle and shipped foundation assets",
       "frameworks": [
-        "Next.js",
-        "Nuxt",
-        "SvelteKit"
-      ],
-      "scope": "Actual installed production shells, server imports, client mount and hydration; registration increment only"
+        {
+          "framework": "Next.js",
+          "pin": "16.4.5",
+          "browser": "156.0.8078.4",
+          "shippedFoundation": {
+            "mode": "standalone",
+            "background": "rgb(250, 250, 250)",
+            "font": "Roboto, Noto, sans-serif",
+            "roboto": true
+          },
+          "errors": [],
+          "warnings": [],
+          "external": []
+        },
+        {
+          "framework": "Nuxt",
+          "pin": "4.6.4",
+          "browser": "156.0.8078.4",
+          "shippedFoundation": {
+            "mode": "standalone",
+            "background": "rgb(250, 250, 250)",
+            "font": "Roboto, Noto, sans-serif",
+            "roboto": true
+          },
+          "errors": [],
+          "warnings": [],
+          "external": []
+        },
+        {
+          "framework": "SvelteKit",
+          "pin": "3.1.1",
+          "browser": "156.0.8078.4",
+          "shippedFoundation": {
+            "mode": "standalone",
+            "background": "rgb(250, 250, 250)",
+            "font": "Roboto, Noto, sans-serif",
+            "roboto": true
+          },
+          "errors": [],
+          "warnings": [],
+          "external": []
+        }
+      ]
+    },
+    {
+      "result": "passed",
+      "command": "pnpm storybook:build",
+      "scope": "Production catalog at repository subpath"
+    },
+    {
+      "result": "passed",
+      "command": "pnpm test:engines",
+      "scope": "Retained compiled families and native form/editing behavior in Chromium, Firefox and WebKit"
+    },
+    {
+      "result": "passed",
+      "command": "pnpm test:storybook",
+      "scope": "Complete static production catalog, accessibility matrix, original reference comparison and retained component journeys; selector font fallback adaptation explicitly recorded, captured originals and raster tolerances unchanged"
     }
   ],
   "newCaseInventory": [
@@ -381,7 +468,8 @@
         "HAUI-I46-R1"
       ],
       "scenario": "Clean installed package loads foundation CSS and licensed fonts; light and dark surfaces, typography and controls use the declared HA profile without catalog CSS.",
-      "status": "pending"
+      "status": "passed for current foundation increment",
+      "evidence": "Clean installed production foundation consumer in Chromium, Firefox and WebKit; exact/accessible light/dark, all fonts; no catalog CSS"
     },
     {
       "id": "HAUI-NativeKit-I46-C002",
@@ -390,7 +478,8 @@
         "HAUI-I46-R1"
       ],
       "scenario": "Embedded consumer inherits a valid host palette; explicit consumer overrides win and two themed subtrees remain independent.",
-      "status": "pending"
+      "status": "passed for current foundation increment",
+      "evidence": "Source-browser host inheritance, explicit overrides and separate adjacent subtrees; installed context bridge remains separately pending"
     },
     {
       "id": "HAUI-NativeKit-I46-C003",
@@ -399,7 +488,8 @@
         "HAUI-I46-R1"
       ],
       "scenario": "Body/heading/action font aliases and scale update every control consistently; missing font fallback and actual font-load evidence are recorded.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "Body/action/heading precedence, 1.25 font scale across current families and actual installed font loading passed; blocked/missing-font fallback qualification pending"
     },
     {
       "id": "HAUI-NativeKit-I46-C004",
@@ -408,7 +498,8 @@
         "HAUI-I46-R1"
       ],
       "scenario": "Spacing/radius/border/shadow/icon-size tokens yield measured HA geometry while interactive hit targets remain usable.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "Versioned geometry tokens and retained original visual gates pass for current families; future primitives/pages remain pending"
     },
     {
       "id": "HAUI-NativeKit-I46-C005",
@@ -418,7 +509,8 @@
         "HAUI-I46-R10"
       ],
       "scenario": "Original-reference palette rest, hover, focus, active and disabled states are compared to independent HA captures; mismatches and upstream contrast limitations remain explicit.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "Independent current-family visual references and installed button interaction states pass; full new-family matrix remains pending"
     },
     {
       "id": "HAUI-NativeKit-I46-C006",
@@ -428,7 +520,8 @@
         "HAUI-I46-R10"
       ],
       "scenario": "Accessible opt-in profile measures text, focus and control contrast on actual light/dark backgrounds across interactions; custom themes receive no blanket AA claim.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "Measured accessible-profile button states >=4.5:1, focus >=3:1; source field/textarea/select rest/hover/focus contrast passed. All future controls and device checks pending; no blanket conformance claim"
     },
     {
       "id": "HAUI-NativeKit-I46-C007",
@@ -437,7 +530,8 @@
         "HAUI-I46-R1"
       ],
       "scenario": "RTL, system and explicit reduced motion, visible keyboard focus and font scaling retain usable visuals without animation-dependent meaning.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "System/local reduced motion, RTL and 1.25 scale automated; real 200% zoom and full future families pending"
     },
     {
       "id": "HAUI-NativeKit-I46-C008",
@@ -527,7 +621,8 @@
         "HAUI-I46-R3"
       ],
       "scenario": "At 320px, long localized sibling plus selected clearable dropdown retains readable label/value and contained non-overlapping clear/arrow/trigger controls.",
-      "status": "pending"
+      "status": "passed for current selector increment",
+      "evidence": "Source 296px flex parent and clean installed 320px viewport keep readable text and contained clear/arrow; tiny constrained clear becomes second row"
     },
     {
       "id": "HAUI-NativeKit-I46-C014",
@@ -536,7 +631,8 @@
         "HAUI-I46-R3"
       ],
       "scenario": "At 360px, same layout without clear retains nonzero meaningful text width and no horizontal overflow.",
-      "status": "pending"
+      "status": "passed for current selector increment",
+      "evidence": "With/without clear source-browser matrix and installed 360px viewport passed"
     },
     {
       "id": "HAUI-NativeKit-I46-C015",
@@ -545,7 +641,8 @@
         "HAUI-I46-R3"
       ],
       "scenario": "Empty/selected/required dropdown with long labels works in RTL, keyboard traversal and 200% zoom for both clear settings.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "RTL/long-label/clear source cases and retained keyboard journeys pass; actual browser 200% zoom pending"
     },
     {
       "id": "HAUI-NativeKit-I46-C016",
@@ -554,7 +651,8 @@
         "HAUI-I46-R3"
       ],
       "scenario": "Resize/scroll updates popup placement while existing multiple/list modes, form values and teardown remain correct.",
-      "status": "pending"
+      "status": "passed for current selector increment",
+      "evidence": "Retained original selector geometry/raster and compiled placement/scroll/multiple/list/forms/teardown gates pass"
     },
     {
       "id": "HAUI-NativeKit-I46-C017",
@@ -581,7 +679,8 @@
         "HAUI-I46-R5"
       ],
       "scenario": "Original HA textarea empty/filled/placeholder/focus/invalid/disabled/read-only in both themes matches floating-label and four-row geometry with loaded fonts.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "Independent original light-theme six-state metrics, source geometry/disabled/placeholder/errors/readonly tests pass; independent full dark-state comparison pending"
     },
     {
       "id": "HAUI-NativeKit-I46-C020",
@@ -590,7 +689,8 @@
         "HAUI-I46-R5"
       ],
       "scenario": "None, vertical, horizontal, both and auto resize behave within container/max-height bounds; explicit rows3, Unicode/IME, forms/reset/restore retain their contracts.",
-      "status": "pending"
+      "status": "passed for current textarea increment",
+      "evidence": "All five resize modes, auto cap/shrink/reflow and explicit rows3 pass; retained Unicode/IME/forms/reset/restore and four packed bindings/three SSR shells pass"
     },
     {
       "id": "HAUI-NativeKit-I46-C021",
@@ -903,7 +1003,8 @@
         "HAUI-I46-R10"
       ],
       "scenario": "Packed core and all four bindings exercise each new public family, theme assets and three pages through actual installed artifacts.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "Current eleven families, theme/fonts and all four actual bindings pass; new families and three pages pending"
     },
     {
       "id": "HAUI-NativeKit-I46-C055",
@@ -915,7 +1016,8 @@
         "HAUI-I46-R11"
       ],
       "scenario": "Next.js, Nuxt and SvelteKit verify new export server-import, client registration and hydration boundaries, not only framework interoperability.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "Shipped CSS/fonts and retained component server/client boundaries pass in actual Next.js/Nuxt/SvelteKit; future exports pending"
     },
     {
       "id": "HAUI-NativeKit-I46-C056",
@@ -924,7 +1026,8 @@
         "HAUI-I46-R10"
       ],
       "scenario": "Chromium, Firefox and WebKit check 320/360/768/1280px, light/dark, EN/ES, RTL, 200% zoom, focus and scroll; report distinct cases separately from repeated matrix runs.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "Installed current foundation at 320/360/768/1280 in all three engines, light/dark profiles, Spanish/RTL/system updates and keyboard; actual 200% zoom/full pages pending"
     },
     {
       "id": "HAUI-NativeKit-I46-C057",
@@ -933,7 +1036,8 @@
         "HAUI-I46-R10"
       ],
       "scenario": "Independent HA references identify upstream revision/build, capture context, fonts, device scale, states and intentional differences; authored screenshots cannot be their own originals.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "Versioned independent HA sources/fonts and original current-family images identified; complete new-family/textarea dark capture pending"
     },
     {
       "id": "HAUI-NativeKit-I46-C058",
@@ -952,7 +1056,8 @@
         "HAUI-I46-R11"
       ],
       "scenario": "All retained baseline/delivery/field/textarea cases and strict full global/per-file coverage and architecture/typing gates remain enabled and pass.",
-      "status": "pending"
+      "status": "passed for current increment",
+      "evidence": "104 files/1722 tests; 100% global and per-file coverage; retained strict checks/architecture/packed/SSR/engine/static gates pass"
     },
     {
       "id": "HAUI-NativeKit-I46-C060",
@@ -962,7 +1067,8 @@
         "HAUI-I46-R11"
       ],
       "scenario": "Catalog ownership/generated view, docs, public exports, examples, licences and source-to-artifact identities agree under the original pinned SDK validator.",
-      "status": "pending"
+      "status": "passed for current increment",
+      "evidence": "Original pinned SDK catalog validation, explicit identities, CSS exports and shipped source/assets/licence integrity pass; later families still required"
     },
     {
       "id": "HAUI-NativeKit-I46-C061",
@@ -983,5 +1089,2497 @@
     "macOS": "27.2.1",
     "firefoxAppData": "Disposable isolated directory, shared helper reused from the existing engine suite",
     "vendorIssue": "https://github.com/microsoft/playwright/issues/42768"
-  }
+  },
+  "installedFoundation": {
+    "source": "Clean installed package production build; no catalog CSS or external network; contrast numbers are specific measured states, not a blanket conformance claim",
+    "assertions": [
+      "All five shipped font faces loaded locally",
+      "Eight button variants in rest/hover/active/keyboard-focus/disabled states",
+      "Enabled accessible-profile button text >=4.5:1 and focus >=3:1",
+      "No page error or external requests",
+      "System dark/reduced motion, Spanish heading and RTL update",
+      "Clear intent/native form/reset remain singular and controlled"
+    ],
+    "receipts": [
+      {
+        "engine": "chromium",
+        "version": "156.0.8078.4",
+        "theme": "light",
+        "profile": "ha",
+        "reducedMotion": "reduce",
+        "keyboardTraversal": "Tab",
+        "loadedFonts": [
+          {
+            "family": "Roboto",
+            "weight": "300"
+          },
+          {
+            "family": "Roboto",
+            "weight": "400"
+          },
+          {
+            "family": "Roboto",
+            "weight": "500"
+          },
+          {
+            "family": "Roboto",
+            "weight": "700"
+          },
+          {
+            "family": "Noto",
+            "weight": "400"
+          }
+        ],
+        "bounds": [
+          {
+            "viewport": 320,
+            "scroll": 320,
+            "inline": {
+              "width": 272,
+              "textWidth": 208,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 360,
+            "scroll": 360,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 768,
+            "scroll": 768,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 1280,
+            "scroll": 1280,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          }
+        ],
+        "states": [
+          {
+            "variant": "primary",
+            "textContrast": [
+              3.257356922102058,
+              6.383069738939269,
+              3.257356922102058,
+              3.257356922102058
+            ],
+            "target": {
+              "width": 82,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "neutral",
+            "textContrast": [
+              4.112428564317398,
+              3.4392339218034422,
+              4.112428564317398,
+              4.112428564317398
+            ],
+            "target": {
+              "width": 77.609375,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "danger",
+            "textContrast": [
+              4.594288083114295,
+              7.036337357706681,
+              4.594288083114295,
+              4.594288083114295
+            ],
+            "target": {
+              "width": 77.640625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "success",
+            "textContrast": [
+              4.578242834180451,
+              7.031286867520582,
+              4.578242834180451,
+              4.578242834180451
+            ],
+            "target": {
+              "width": 85.625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "warning",
+            "textContrast": [
+              2.2095594836902666,
+              4.591913248035559,
+              2.2095594836902666,
+              2.2095594836902666
+            ],
+            "target": {
+              "width": 83.984375,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "plain",
+            "textContrast": [
+              3.1207754911016963,
+              2.8484014823281405,
+              3.0481987149292014,
+              3.1207754911016963
+            ],
+            "target": {
+              "width": 64.40625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "outlined",
+            "textContrast": [
+              2.114658437980961,
+              1.9300959798413118,
+              2.114658437980961,
+              2.114658437980961
+            ],
+            "target": {
+              "width": 84.765625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "filled",
+            "textContrast": [
+              2.8484014823281405,
+              2.448793804852969,
+              2.8484014823281405,
+              2.8484014823281405
+            ],
+            "target": {
+              "width": 64.71875,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          }
+        ]
+      },
+      {
+        "engine": "chromium",
+        "version": "156.0.8078.4",
+        "theme": "light",
+        "profile": "accessible",
+        "reducedMotion": "reduce",
+        "keyboardTraversal": "Tab",
+        "loadedFonts": [
+          {
+            "family": "Roboto",
+            "weight": "300"
+          },
+          {
+            "family": "Roboto",
+            "weight": "400"
+          },
+          {
+            "family": "Roboto",
+            "weight": "500"
+          },
+          {
+            "family": "Roboto",
+            "weight": "700"
+          },
+          {
+            "family": "Noto",
+            "weight": "400"
+          }
+        ],
+        "bounds": [
+          {
+            "viewport": 320,
+            "scroll": 320,
+            "inline": {
+              "width": 272,
+              "textWidth": 208,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 360,
+            "scroll": 360,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 768,
+            "scroll": 768,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 1280,
+            "scroll": 1280,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          }
+        ],
+        "states": [
+          {
+            "variant": "primary",
+            "textContrast": [
+              5.405441163169903,
+              7.648202067637987,
+              6.432254688155311,
+              5.405441163169903
+            ],
+            "target": {
+              "width": 82,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(0, 99, 156)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "neutral",
+            "textContrast": [
+              6.21230328407401,
+              5.195364211916622,
+              6.21230328407401,
+              6.21230328407401
+            ],
+            "target": {
+              "width": 77.609375,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(0, 99, 156)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "danger",
+            "textContrast": [
+              6.536488984854359,
+              9.114483224186891,
+              7.551474671096077,
+              6.536488984854359
+            ],
+            "target": {
+              "width": 77.640625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(0, 99, 156)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "success",
+            "textContrast": [
+              6.533465513860856,
+              8.710856337057514,
+              7.797289842318982,
+              6.533465513860856
+            ],
+            "target": {
+              "width": 85.625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(0, 99, 156)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "warning",
+            "textContrast": [
+              7.682637054690973,
+              5.6571154857081805,
+              7.682637054690973,
+              7.682637054690973
+            ],
+            "target": {
+              "width": 83.984375,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(0, 99, 156)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "plain",
+            "textContrast": [
+              6.162549350092419,
+              5.624696410803604,
+              6.019233060244308,
+              6.162549350092419
+            ],
+            "target": {
+              "width": 64.40625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(0, 99, 156)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "outlined",
+            "textContrast": [
+              6.162549350092419,
+              5.624696410803604,
+              6.162549350092419,
+              6.162549350092419
+            ],
+            "target": {
+              "width": 84.765625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(0, 99, 156)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "filled",
+            "textContrast": [
+              5.624696410803604,
+              4.835597021841404,
+              5.624696410803604,
+              5.624696410803604
+            ],
+            "target": {
+              "width": 64.71875,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(0, 99, 156)",
+            "focusOutlineStyle": "solid"
+          }
+        ]
+      },
+      {
+        "engine": "chromium",
+        "version": "156.0.8078.4",
+        "theme": "dark",
+        "profile": "ha",
+        "reducedMotion": "reduce",
+        "keyboardTraversal": "Tab",
+        "loadedFonts": [
+          {
+            "family": "Roboto",
+            "weight": "300"
+          },
+          {
+            "family": "Roboto",
+            "weight": "400"
+          },
+          {
+            "family": "Roboto",
+            "weight": "500"
+          },
+          {
+            "family": "Roboto",
+            "weight": "700"
+          },
+          {
+            "family": "Noto",
+            "weight": "400"
+          }
+        ],
+        "bounds": [
+          {
+            "viewport": 320,
+            "scroll": 320,
+            "inline": {
+              "width": 272,
+              "textWidth": 208,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 360,
+            "scroll": 360,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 768,
+            "scroll": 768,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 1280,
+            "scroll": 1280,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          }
+        ],
+        "states": [
+          {
+            "variant": "primary",
+            "textContrast": [
+              3.257356922102058,
+              6.383069738939269,
+              3.257356922102058,
+              3.257356922102058
+            ],
+            "target": {
+              "width": 82,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "neutral",
+            "textContrast": [
+              8.805929776561292,
+              7.598199401480272,
+              8.805929776561292,
+              8.805929776561292
+            ],
+            "target": {
+              "width": 77.609375,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "danger",
+            "textContrast": [
+              7.036337357706681,
+              9.501516608376265,
+              7.036337357706681,
+              7.036337357706681
+            ],
+            "target": {
+              "width": 77.640625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "success",
+            "textContrast": [
+              7.031286867520582,
+              9.590499542983034,
+              7.031286867520582,
+              7.031286867520582
+            ],
+            "target": {
+              "width": 85.625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "warning",
+            "textContrast": [
+              7.001659298535569,
+              9.526837286886245,
+              7.001659298535569,
+              7.001659298535569
+            ],
+            "target": {
+              "width": 83.984375,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "plain",
+            "textContrast": [
+              9.749527056555118,
+              7.424565964216638,
+              9.473429504224363,
+              9.749527056555118
+            ],
+            "target": {
+              "width": 64.40625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "outlined",
+            "textContrast": [
+              11.377126125289792,
+              8.664032922872167,
+              11.377126125289792,
+              11.377126125289792
+            ],
+            "target": {
+              "width": 84.765625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "filled",
+            "textContrast": [
+              7.424565964216638,
+              5.735281288792931,
+              7.424565964216638,
+              7.424565964216638
+            ],
+            "target": {
+              "width": 64.71875,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          }
+        ]
+      },
+      {
+        "engine": "chromium",
+        "version": "156.0.8078.4",
+        "theme": "dark",
+        "profile": "accessible",
+        "reducedMotion": "reduce",
+        "keyboardTraversal": "Tab",
+        "loadedFonts": [
+          {
+            "family": "Roboto",
+            "weight": "300"
+          },
+          {
+            "family": "Roboto",
+            "weight": "400"
+          },
+          {
+            "family": "Roboto",
+            "weight": "500"
+          },
+          {
+            "family": "Roboto",
+            "weight": "700"
+          },
+          {
+            "family": "Noto",
+            "weight": "400"
+          }
+        ],
+        "bounds": [
+          {
+            "viewport": 320,
+            "scroll": 320,
+            "inline": {
+              "width": 272,
+              "textWidth": 208,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 360,
+            "scroll": 360,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 768,
+            "scroll": 768,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 1280,
+            "scroll": 1280,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          }
+        ],
+        "states": [
+          {
+            "variant": "primary",
+            "textContrast": [
+              10.52890128207022,
+              13.849569843519646,
+              11.099657879048598,
+              10.52890128207022
+            ],
+            "target": {
+              "width": 82,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(144, 202, 249)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "neutral",
+            "textContrast": [
+              8.805929776561292,
+              7.598199401480272,
+              8.805929776561292,
+              8.805929776561292
+            ],
+            "target": {
+              "width": 77.609375,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(144, 202, 249)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "danger",
+            "textContrast": [
+              6.536488984854359,
+              9.114483224186891,
+              7.551474671096077,
+              6.536488984854359
+            ],
+            "target": {
+              "width": 77.640625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(144, 202, 249)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "success",
+            "textContrast": [
+              6.533465513860856,
+              8.710856337057514,
+              7.797289842318982,
+              6.533465513860856
+            ],
+            "target": {
+              "width": 85.625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(144, 202, 249)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "warning",
+            "textContrast": [
+              7.682637054690973,
+              5.6571154857081805,
+              7.682637054690973,
+              7.682637054690973
+            ],
+            "target": {
+              "width": 83.984375,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(144, 202, 249)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "plain",
+            "textContrast": [
+              10.792101806394225,
+              8.218518835766716,
+              10.486479505336414,
+              10.792101806394225
+            ],
+            "target": {
+              "width": 64.40625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(144, 202, 249)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "outlined",
+            "textContrast": [
+              10.792101806394225,
+              8.218518835766716,
+              10.792101806394225,
+              10.792101806394225
+            ],
+            "target": {
+              "width": 84.765625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(144, 202, 249)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "filled",
+            "textContrast": [
+              8.218518835766716,
+              6.348588931331335,
+              8.218518835766716,
+              8.218518835766716
+            ],
+            "target": {
+              "width": 64.71875,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(144, 202, 249)",
+            "focusOutlineStyle": "solid"
+          }
+        ]
+      },
+      {
+        "engine": "firefox",
+        "version": "157.0",
+        "theme": "light",
+        "profile": "ha",
+        "reducedMotion": "reduce",
+        "keyboardTraversal": "Tab",
+        "loadedFonts": [
+          {
+            "family": "Roboto",
+            "weight": "300"
+          },
+          {
+            "family": "Roboto",
+            "weight": "400"
+          },
+          {
+            "family": "Roboto",
+            "weight": "500"
+          },
+          {
+            "family": "Roboto",
+            "weight": "700"
+          },
+          {
+            "family": "Noto",
+            "weight": "400"
+          }
+        ],
+        "bounds": [
+          {
+            "viewport": 320,
+            "scroll": 320,
+            "inline": {
+              "width": 272,
+              "textWidth": 208,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 360,
+            "scroll": 360,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 768,
+            "scroll": 768,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 1280,
+            "scroll": 1280,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          }
+        ],
+        "states": [
+          {
+            "variant": "primary",
+            "textContrast": [
+              3.257356922102058,
+              6.383069738939269,
+              3.257356922102058,
+              3.257356922102058
+            ],
+            "target": {
+              "width": 82,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "neutral",
+            "textContrast": [
+              4.112428564317398,
+              3.4392339218034422,
+              4.112428564317398,
+              4.112428564317398
+            ],
+            "target": {
+              "width": 77.60000610351562,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "danger",
+            "textContrast": [
+              4.594288083114295,
+              7.036337357706681,
+              4.594288083114295,
+              4.594288083114295
+            ],
+            "target": {
+              "width": 77.61665344238281,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "success",
+            "textContrast": [
+              4.578242834180451,
+              7.031286867520582,
+              4.578242834180451,
+              4.578242834180451
+            ],
+            "target": {
+              "width": 85.66667175292969,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "warning",
+            "textContrast": [
+              2.2095594836902666,
+              4.591913248035559,
+              2.2095594836902666,
+              2.2095594836902666
+            ],
+            "target": {
+              "width": 83.96665954589844,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "plain",
+            "textContrast": [
+              3.1207754911016963,
+              2.8484014823281405,
+              3.0481987149292014,
+              3.1207754911016963
+            ],
+            "target": {
+              "width": 64.40000915527344,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "outlined",
+            "textContrast": [
+              2.114658437980961,
+              1.9300959798413118,
+              2.114658437980961,
+              2.114658437980961
+            ],
+            "target": {
+              "width": 84.76666259765625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "filled",
+            "textContrast": [
+              2.8484014823281405,
+              2.448793804852969,
+              2.8484014823281405,
+              2.8484014823281405
+            ],
+            "target": {
+              "width": 64.73333740234375,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          }
+        ]
+      },
+      {
+        "engine": "firefox",
+        "version": "157.0",
+        "theme": "light",
+        "profile": "accessible",
+        "reducedMotion": "reduce",
+        "keyboardTraversal": "Tab",
+        "loadedFonts": [
+          {
+            "family": "Roboto",
+            "weight": "300"
+          },
+          {
+            "family": "Roboto",
+            "weight": "400"
+          },
+          {
+            "family": "Roboto",
+            "weight": "500"
+          },
+          {
+            "family": "Roboto",
+            "weight": "700"
+          },
+          {
+            "family": "Noto",
+            "weight": "400"
+          }
+        ],
+        "bounds": [
+          {
+            "viewport": 320,
+            "scroll": 320,
+            "inline": {
+              "width": 272,
+              "textWidth": 208,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 360,
+            "scroll": 360,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 768,
+            "scroll": 768,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 1280,
+            "scroll": 1280,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          }
+        ],
+        "states": [
+          {
+            "variant": "primary",
+            "textContrast": [
+              5.405441163169903,
+              7.648202067637987,
+              6.432254688155311,
+              5.405441163169903
+            ],
+            "target": {
+              "width": 82,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(0, 99, 156)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "neutral",
+            "textContrast": [
+              6.21230328407401,
+              5.195364211916622,
+              6.21230328407401,
+              6.21230328407401
+            ],
+            "target": {
+              "width": 77.60000610351562,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(0, 99, 156)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "danger",
+            "textContrast": [
+              6.536488984854359,
+              9.114483224186891,
+              7.551474671096077,
+              6.536488984854359
+            ],
+            "target": {
+              "width": 77.61665344238281,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(0, 99, 156)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "success",
+            "textContrast": [
+              6.533465513860856,
+              8.710856337057514,
+              7.797289842318982,
+              6.533465513860856
+            ],
+            "target": {
+              "width": 85.66667175292969,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(0, 99, 156)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "warning",
+            "textContrast": [
+              7.682637054690973,
+              5.6571154857081805,
+              7.682637054690973,
+              7.682637054690973
+            ],
+            "target": {
+              "width": 83.96665954589844,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(0, 99, 156)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "plain",
+            "textContrast": [
+              6.162549350092419,
+              5.624696410803604,
+              6.019233060244308,
+              6.162549350092419
+            ],
+            "target": {
+              "width": 64.40000915527344,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(0, 99, 156)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "outlined",
+            "textContrast": [
+              6.162549350092419,
+              5.624696410803604,
+              6.162549350092419,
+              6.162549350092419
+            ],
+            "target": {
+              "width": 84.76666259765625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(0, 99, 156)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "filled",
+            "textContrast": [
+              5.624696410803604,
+              4.835597021841404,
+              5.624696410803604,
+              5.624696410803604
+            ],
+            "target": {
+              "width": 64.73333740234375,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(0, 99, 156)",
+            "focusOutlineStyle": "solid"
+          }
+        ]
+      },
+      {
+        "engine": "firefox",
+        "version": "157.0",
+        "theme": "dark",
+        "profile": "ha",
+        "reducedMotion": "reduce",
+        "keyboardTraversal": "Tab",
+        "loadedFonts": [
+          {
+            "family": "Roboto",
+            "weight": "300"
+          },
+          {
+            "family": "Roboto",
+            "weight": "400"
+          },
+          {
+            "family": "Roboto",
+            "weight": "500"
+          },
+          {
+            "family": "Roboto",
+            "weight": "700"
+          },
+          {
+            "family": "Noto",
+            "weight": "400"
+          }
+        ],
+        "bounds": [
+          {
+            "viewport": 320,
+            "scroll": 320,
+            "inline": {
+              "width": 272,
+              "textWidth": 208,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 360,
+            "scroll": 360,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 768,
+            "scroll": 768,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 1280,
+            "scroll": 1280,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          }
+        ],
+        "states": [
+          {
+            "variant": "primary",
+            "textContrast": [
+              3.257356922102058,
+              6.383069738939269,
+              3.257356922102058,
+              3.257356922102058
+            ],
+            "target": {
+              "width": 82,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "neutral",
+            "textContrast": [
+              8.805929776561292,
+              7.598199401480272,
+              8.805929776561292,
+              8.805929776561292
+            ],
+            "target": {
+              "width": 77.60000610351562,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "danger",
+            "textContrast": [
+              7.036337357706681,
+              9.501516608376265,
+              7.036337357706681,
+              7.036337357706681
+            ],
+            "target": {
+              "width": 77.61665344238281,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "success",
+            "textContrast": [
+              7.031286867520582,
+              9.590499542983034,
+              7.031286867520582,
+              7.031286867520582
+            ],
+            "target": {
+              "width": 85.66667175292969,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "warning",
+            "textContrast": [
+              7.001659298535569,
+              9.526837286886245,
+              7.001659298535569,
+              7.001659298535569
+            ],
+            "target": {
+              "width": 83.96665954589844,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "plain",
+            "textContrast": [
+              9.749527056555118,
+              7.424565964216638,
+              9.473429504224363,
+              9.749527056555118
+            ],
+            "target": {
+              "width": 64.40000915527344,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "outlined",
+            "textContrast": [
+              11.377126125289792,
+              8.664032922872167,
+              11.377126125289792,
+              11.377126125289792
+            ],
+            "target": {
+              "width": 84.76666259765625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "filled",
+            "textContrast": [
+              7.424565964216638,
+              5.735281288792931,
+              7.424565964216638,
+              7.424565964216638
+            ],
+            "target": {
+              "width": 64.73333740234375,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          }
+        ]
+      },
+      {
+        "engine": "firefox",
+        "version": "157.0",
+        "theme": "dark",
+        "profile": "accessible",
+        "reducedMotion": "reduce",
+        "keyboardTraversal": "Tab",
+        "loadedFonts": [
+          {
+            "family": "Roboto",
+            "weight": "300"
+          },
+          {
+            "family": "Roboto",
+            "weight": "400"
+          },
+          {
+            "family": "Roboto",
+            "weight": "500"
+          },
+          {
+            "family": "Roboto",
+            "weight": "700"
+          },
+          {
+            "family": "Noto",
+            "weight": "400"
+          }
+        ],
+        "bounds": [
+          {
+            "viewport": 320,
+            "scroll": 320,
+            "inline": {
+              "width": 272,
+              "textWidth": 208,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 360,
+            "scroll": 360,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 768,
+            "scroll": 768,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 1280,
+            "scroll": 1280,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          }
+        ],
+        "states": [
+          {
+            "variant": "primary",
+            "textContrast": [
+              10.52890128207022,
+              13.849569843519646,
+              11.099657879048598,
+              10.52890128207022
+            ],
+            "target": {
+              "width": 82,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(144, 202, 249)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "neutral",
+            "textContrast": [
+              8.805929776561292,
+              7.598199401480272,
+              8.805929776561292,
+              8.805929776561292
+            ],
+            "target": {
+              "width": 77.60000610351562,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(144, 202, 249)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "danger",
+            "textContrast": [
+              6.536488984854359,
+              9.114483224186891,
+              7.551474671096077,
+              6.536488984854359
+            ],
+            "target": {
+              "width": 77.61665344238281,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(144, 202, 249)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "success",
+            "textContrast": [
+              6.533465513860856,
+              8.710856337057514,
+              7.797289842318982,
+              6.533465513860856
+            ],
+            "target": {
+              "width": 85.66667175292969,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(144, 202, 249)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "warning",
+            "textContrast": [
+              7.682637054690973,
+              5.6571154857081805,
+              7.682637054690973,
+              7.682637054690973
+            ],
+            "target": {
+              "width": 83.96665954589844,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(144, 202, 249)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "plain",
+            "textContrast": [
+              10.792101806394225,
+              8.218518835766716,
+              10.486479505336414,
+              10.792101806394225
+            ],
+            "target": {
+              "width": 64.40000915527344,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(144, 202, 249)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "outlined",
+            "textContrast": [
+              10.792101806394225,
+              8.218518835766716,
+              10.792101806394225,
+              10.792101806394225
+            ],
+            "target": {
+              "width": 84.76666259765625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(144, 202, 249)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "filled",
+            "textContrast": [
+              8.218518835766716,
+              6.348588931331335,
+              8.218518835766716,
+              8.218518835766716
+            ],
+            "target": {
+              "width": 64.73333740234375,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(144, 202, 249)",
+            "focusOutlineStyle": "solid"
+          }
+        ]
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "theme": "light",
+        "profile": "ha",
+        "reducedMotion": "reduce",
+        "keyboardTraversal": "Option-Tab",
+        "loadedFonts": [
+          {
+            "family": "Roboto",
+            "weight": "300"
+          },
+          {
+            "family": "Roboto",
+            "weight": "400"
+          },
+          {
+            "family": "Roboto",
+            "weight": "500"
+          },
+          {
+            "family": "Roboto",
+            "weight": "700"
+          },
+          {
+            "family": "Noto",
+            "weight": "400"
+          }
+        ],
+        "bounds": [
+          {
+            "viewport": 320,
+            "scroll": 320,
+            "inline": {
+              "width": 272,
+              "textWidth": 208,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 360,
+            "scroll": 360,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 768,
+            "scroll": 768,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 1280,
+            "scroll": 1280,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          }
+        ],
+        "states": [
+          {
+            "variant": "primary",
+            "textContrast": [
+              3.257356922102058,
+              6.383069738939269,
+              3.257356922102058,
+              3.257356922102058
+            ],
+            "target": {
+              "width": 82,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "neutral",
+            "textContrast": [
+              4.112428564317398,
+              3.4392339218034422,
+              4.112428564317398,
+              4.112428564317398
+            ],
+            "target": {
+              "width": 77.609375,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "danger",
+            "textContrast": [
+              4.594288083114295,
+              7.036337357706681,
+              4.594288083114295,
+              4.594288083114295
+            ],
+            "target": {
+              "width": 77.640625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "success",
+            "textContrast": [
+              4.578242834180451,
+              7.031286867520582,
+              4.578242834180451,
+              4.578242834180451
+            ],
+            "target": {
+              "width": 85.625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "warning",
+            "textContrast": [
+              2.2095594836902666,
+              4.591913248035559,
+              2.2095594836902666,
+              2.2095594836902666
+            ],
+            "target": {
+              "width": 83.984375,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "plain",
+            "textContrast": [
+              3.1207754911016963,
+              2.8484014823281405,
+              3.0481987149292014,
+              3.1207754911016963
+            ],
+            "target": {
+              "width": 64.40625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "outlined",
+            "textContrast": [
+              2.114658437980961,
+              1.9300959798413118,
+              2.114658437980961,
+              2.114658437980961
+            ],
+            "target": {
+              "width": 84.765625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "filled",
+            "textContrast": [
+              2.8484014823281405,
+              2.448793804852969,
+              2.8484014823281405,
+              2.8484014823281405
+            ],
+            "target": {
+              "width": 64.71875,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          }
+        ]
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "theme": "light",
+        "profile": "accessible",
+        "reducedMotion": "reduce",
+        "keyboardTraversal": "Option-Tab",
+        "loadedFonts": [
+          {
+            "family": "Roboto",
+            "weight": "300"
+          },
+          {
+            "family": "Roboto",
+            "weight": "400"
+          },
+          {
+            "family": "Roboto",
+            "weight": "500"
+          },
+          {
+            "family": "Roboto",
+            "weight": "700"
+          },
+          {
+            "family": "Noto",
+            "weight": "400"
+          }
+        ],
+        "bounds": [
+          {
+            "viewport": 320,
+            "scroll": 320,
+            "inline": {
+              "width": 272,
+              "textWidth": 208,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 360,
+            "scroll": 360,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 768,
+            "scroll": 768,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 1280,
+            "scroll": 1280,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          }
+        ],
+        "states": [
+          {
+            "variant": "primary",
+            "textContrast": [
+              5.405441163169903,
+              7.648202067637987,
+              6.432254688155311,
+              5.405441163169903
+            ],
+            "target": {
+              "width": 82,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(0, 99, 156)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "neutral",
+            "textContrast": [
+              6.21230328407401,
+              5.195364211916622,
+              6.21230328407401,
+              6.21230328407401
+            ],
+            "target": {
+              "width": 77.609375,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(0, 99, 156)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "danger",
+            "textContrast": [
+              6.536488984854359,
+              9.114483224186891,
+              7.551474671096077,
+              6.536488984854359
+            ],
+            "target": {
+              "width": 77.640625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(0, 99, 156)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "success",
+            "textContrast": [
+              6.533465513860856,
+              8.710856337057514,
+              7.797289842318982,
+              6.533465513860856
+            ],
+            "target": {
+              "width": 85.625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(0, 99, 156)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "warning",
+            "textContrast": [
+              7.682637054690973,
+              5.6571154857081805,
+              7.682637054690973,
+              7.682637054690973
+            ],
+            "target": {
+              "width": 83.984375,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(0, 99, 156)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "plain",
+            "textContrast": [
+              6.162549350092419,
+              5.624696410803604,
+              6.019233060244308,
+              6.162549350092419
+            ],
+            "target": {
+              "width": 64.40625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(0, 99, 156)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "outlined",
+            "textContrast": [
+              6.162549350092419,
+              5.624696410803604,
+              6.162549350092419,
+              6.162549350092419
+            ],
+            "target": {
+              "width": 84.765625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(0, 99, 156)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "filled",
+            "textContrast": [
+              5.624696410803604,
+              4.835597021841404,
+              5.624696410803604,
+              5.624696410803604
+            ],
+            "target": {
+              "width": 64.71875,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(0, 99, 156)",
+            "focusOutlineStyle": "solid"
+          }
+        ]
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "theme": "dark",
+        "profile": "ha",
+        "reducedMotion": "reduce",
+        "keyboardTraversal": "Option-Tab",
+        "loadedFonts": [
+          {
+            "family": "Roboto",
+            "weight": "300"
+          },
+          {
+            "family": "Roboto",
+            "weight": "400"
+          },
+          {
+            "family": "Roboto",
+            "weight": "500"
+          },
+          {
+            "family": "Roboto",
+            "weight": "700"
+          },
+          {
+            "family": "Noto",
+            "weight": "400"
+          }
+        ],
+        "bounds": [
+          {
+            "viewport": 320,
+            "scroll": 320,
+            "inline": {
+              "width": 272,
+              "textWidth": 208,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 360,
+            "scroll": 360,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 768,
+            "scroll": 768,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 1280,
+            "scroll": 1280,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          }
+        ],
+        "states": [
+          {
+            "variant": "primary",
+            "textContrast": [
+              3.257356922102058,
+              6.383069738939269,
+              3.257356922102058,
+              3.257356922102058
+            ],
+            "target": {
+              "width": 82,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "neutral",
+            "textContrast": [
+              8.805929776561292,
+              7.598199401480272,
+              8.805929776561292,
+              8.805929776561292
+            ],
+            "target": {
+              "width": 77.609375,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "danger",
+            "textContrast": [
+              7.036337357706681,
+              9.501516608376265,
+              7.036337357706681,
+              7.036337357706681
+            ],
+            "target": {
+              "width": 77.640625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "success",
+            "textContrast": [
+              7.031286867520582,
+              9.590499542983034,
+              7.031286867520582,
+              7.031286867520582
+            ],
+            "target": {
+              "width": 85.625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "warning",
+            "textContrast": [
+              7.001659298535569,
+              9.526837286886245,
+              7.001659298535569,
+              7.001659298535569
+            ],
+            "target": {
+              "width": 83.984375,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "plain",
+            "textContrast": [
+              9.749527056555118,
+              7.424565964216638,
+              9.473429504224363,
+              9.749527056555118
+            ],
+            "target": {
+              "width": 64.40625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "outlined",
+            "textContrast": [
+              11.377126125289792,
+              8.664032922872167,
+              11.377126125289792,
+              11.377126125289792
+            ],
+            "target": {
+              "width": 84.765625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "filled",
+            "textContrast": [
+              7.424565964216638,
+              5.735281288792931,
+              7.424565964216638,
+              7.424565964216638
+            ],
+            "target": {
+              "width": 64.71875,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(152, 152, 152)",
+            "focusOutlineStyle": "solid"
+          }
+        ]
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "theme": "dark",
+        "profile": "accessible",
+        "reducedMotion": "reduce",
+        "keyboardTraversal": "Option-Tab",
+        "loadedFonts": [
+          {
+            "family": "Roboto",
+            "weight": "300"
+          },
+          {
+            "family": "Roboto",
+            "weight": "400"
+          },
+          {
+            "family": "Roboto",
+            "weight": "500"
+          },
+          {
+            "family": "Roboto",
+            "weight": "700"
+          },
+          {
+            "family": "Noto",
+            "weight": "400"
+          }
+        ],
+        "bounds": [
+          {
+            "viewport": 320,
+            "scroll": 320,
+            "inline": {
+              "width": 272,
+              "textWidth": 208,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 360,
+            "scroll": 360,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 768,
+            "scroll": 768,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          },
+          {
+            "viewport": 1280,
+            "scroll": 1280,
+            "inline": {
+              "width": 296,
+              "textWidth": 232,
+              "contained": true
+            }
+          }
+        ],
+        "states": [
+          {
+            "variant": "primary",
+            "textContrast": [
+              10.52890128207022,
+              13.849569843519646,
+              11.099657879048598,
+              10.52890128207022
+            ],
+            "target": {
+              "width": 82,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(144, 202, 249)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "neutral",
+            "textContrast": [
+              8.805929776561292,
+              7.598199401480272,
+              8.805929776561292,
+              8.805929776561292
+            ],
+            "target": {
+              "width": 77.609375,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(144, 202, 249)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "danger",
+            "textContrast": [
+              6.536488984854359,
+              9.114483224186891,
+              7.551474671096077,
+              6.536488984854359
+            ],
+            "target": {
+              "width": 77.640625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(144, 202, 249)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "success",
+            "textContrast": [
+              6.533465513860856,
+              8.710856337057514,
+              7.797289842318982,
+              6.533465513860856
+            ],
+            "target": {
+              "width": 85.625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(144, 202, 249)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "warning",
+            "textContrast": [
+              7.682637054690973,
+              5.6571154857081805,
+              7.682637054690973,
+              7.682637054690973
+            ],
+            "target": {
+              "width": 83.984375,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(144, 202, 249)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "plain",
+            "textContrast": [
+              10.792101806394225,
+              8.218518835766716,
+              10.486479505336414,
+              10.792101806394225
+            ],
+            "target": {
+              "width": 64.40625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(144, 202, 249)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "outlined",
+            "textContrast": [
+              10.792101806394225,
+              8.218518835766716,
+              10.792101806394225,
+              10.792101806394225
+            ],
+            "target": {
+              "width": 84.765625,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(144, 202, 249)",
+            "focusOutlineStyle": "solid"
+          },
+          {
+            "variant": "filled",
+            "textContrast": [
+              8.218518835766716,
+              6.348588931331335,
+              8.218518835766716,
+              8.218518835766716
+            ],
+            "target": {
+              "width": 64.71875,
+              "height": 44
+            },
+            "fontFamily": "Roboto, Noto, sans-serif",
+            "focusVisible": true,
+            "focusOutline": "rgb(144, 202, 249)",
+            "focusOutlineStyle": "solid"
+          }
+        ]
+      }
+    ]
+  },
+  "remainingLimits": [
+    "Disclosure API is not yet implemented in this qualified increment",
+    "Common primitives, application composition, optional HA presentation and context bridges remain required",
+    "Independent dark textarea originals, missing-font fallback and actual 200% zoom remain pending",
+    "Human VoiceOver, real touch/virtual keyboard and Companion evidence remain pending",
+    "No package publication, deployment or application adoption is asserted"
+  ]
 }

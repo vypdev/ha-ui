@@ -67,15 +67,25 @@ export async function exerciseSelectVisual(page:Page,origin:string,output:string
   }));
   const actual=await host.evaluate(host=>{
    const root=host.shadowRoot!,origin=document.querySelector('#select-capture')!.getBoundingClientRect();
-   const piece=(node:Element|null):Piece|null=>{if(!node)return null;const r=node.getBoundingClientRect(),css=getComputedStyle(node),after=getComputedStyle(node,'::after');const range=document.createRange();range.selectNodeContents(node);const text=range.getBoundingClientRect();return{box:{x:r.x-origin.x,y:r.y-origin.y,width:r.width,height:r.height},glyph:{x:text.x-origin.x,y:text.y-origin.y,width:text.width,height:text.height},style:Object.fromEntries(['fontFamily','fontSize','fontWeight','lineHeight','padding','margin','color','backgroundColor','border','borderRadius','opacity','boxShadow','outline','outlineOffset'].map(key=>[key,css[key as keyof CSSStyleDeclaration]])) as Record<string,string>,after:{height:after.height,backgroundColor:after.backgroundColor}};};
-   return{base:piece(root.querySelector('.picker')),trigger:piece(root.querySelector('#control')),overline:piece(root.querySelector('.overline')),headline:piece(root.querySelector('.headline')),arrow:piece(root.querySelector('.arrow')),helper:piece(root.querySelector('.picker-error,.picker-help')),menu:root.querySelector('.popup')!.matches(':popover-open')?piece(root.querySelector('.popup')):null,options:[...root.querySelectorAll('.option')].map(node=>piece(node)!)};
+   const piece=(node:Element|null):Piece|null=>{if(!node)return null;const r=node.getBoundingClientRect(),css=getComputedStyle(node),after=getComputedStyle(node,'::after');const range=document.createRange();
+    // HA's captured caption range excludes its CSS-generated required marker.
+    // Measure the label node; the unchanged whole raster still checks the marker.
+    if(node.classList.contains('overline')){const label=(host as HaSelect).state.label,labelNode=[...node.childNodes].find(child=>child.nodeType===Node.TEXT_NODE&&child.textContent===label);if(labelNode===undefined)throw Error('Missing candidate caption label');range.selectNodeContents(labelNode);}else range.selectNodeContents(node);
+    const text=range.getBoundingClientRect();return{box:{x:r.x-origin.x,y:r.y-origin.y,width:r.width,height:r.height},glyph:{x:text.x-origin.x,y:text.y-origin.y,width:text.width,height:text.height},style:Object.fromEntries(['fontFamily','fontSize','fontWeight','lineHeight','padding','margin','color','backgroundColor','border','borderRadius','opacity','boxShadow','outline','outlineOffset'].map(key=>[key,css[key as keyof CSSStyleDeclaration]])) as Record<string,string>,after:{height:after.height,backgroundColor:after.backgroundColor}};};
+   return{captionRobotoLoaded:[...document.fonts].some(face=>face.family==='Roboto'&&face.weight==='400'&&face.status==='loaded'),base:piece(root.querySelector('.picker')),trigger:piece(root.querySelector('#control')),overline:piece(root.querySelector('.overline')),headline:piece(root.querySelector('.headline')),arrow:piece(root.querySelector('.arrow')),helper:piece(root.querySelector('.picker-error,.picker-help')),menu:root.querySelector('.popup')!.matches(':popover-open')?piece(root.querySelector('.popup')):null,options:[...root.querySelectorAll('.option')].map(node=>piece(node)!)};
   });
-  const prefix=row.theme+'/'+row.name,local:string[]=[];
+  const prefix=row.theme+'/'+row.name,local:string[]=[];let captionFamilyAdaptation=false;
   const near=(a:Box,b:Box,label:string)=>{for(const key of ['x','y','width','height'] as const)if(Math.abs(a[key]-b[key])>.1)local.push(`${label}/${key}: ${a[key]} vs ${b[key]}`);};
   for(const name of ['base','trigger','overline','headline','arrow','helper','menu'] as const){
    const a=actual[name],b=row.parts[name];if(!a||!b){if(a!==b)local.push(name+' presence');continue;}near(a.box,b.box,name);
    const keys=name==='trigger'?[]:name==='base'?['backgroundColor','borderRadius','opacity']:name==='arrow'?['color']:name==='menu'?['backgroundColor','border','borderRadius','boxShadow']:['fontFamily','fontSize','fontWeight','lineHeight','color'];
-   for(const key of keys)if(a.style[key]!==b.style[key])local.push(`${name}/${key}: ${a.style[key]} vs ${b.style[key]}`);
+   for(const key of keys)if(a.style[key]!==b.style[key]){
+    // R1 deliberately unifies the body alias. A finite chain change must still
+    // use the actual loaded Roboto face and match original glyphs and pixels.
+    if(name==='overline'&&key==='fontFamily'&&a.style[key]==='Roboto, Noto, sans-serif'&&b.style[key]==='Roboto'){
+     assert.equal(actual.captionRobotoLoaded,true);assert.ok(a.glyph!==null&&b.glyph!==null);near(a.glyph,b.glyph,'caption-glyph');captionFamilyAdaptation=true;
+    }else local.push(`${name}/${key}: ${a.style[key]} vs ${b.style[key]}`);
+   }
   }
   for(const key of ['height','backgroundColor'])if(actual.base!.after[key]!==row.parts.base.after[key])local.push(`underline/${key}: ${actual.base!.after[key]} vs ${row.parts.base.after[key]}`);
   if(config.opened){assert.equal(actual.options.length,row.parts.options.length);for(let i=0;i<actual.options.length;i++)near(actual.options[i].box,row.parts.options[i].box,'option'+i);}
@@ -84,7 +94,7 @@ export async function exerciseSelectVisual(page:Page,origin:string,output:string
    const image=new Image();image.src=source;await image.decode();const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;const context=canvas.getContext('2d',{willReadFrequently:true})!;context.drawImage(image,0,0);return{width:canvas.width,height:canvas.height,pixels:Array.from(context.getImageData(0,0,canvas.width,canvas.height).data)};
   })),[original,await readFile(path)].map(bytes=>'data:image/png;base64,'+bytes.toString('base64')));
   const agreement=rasterAgreement({...decoded[0],pixels:Uint8Array.from(decoded[0].pixels)},{...decoded[1],pixels:Uint8Array.from(decoded[1].pixels)});if(!agreement.accepted)local.push('original HA raster exceeds selector quantization bounds');
-  problems.push(...local.map(problem=>prefix+'/'+problem));results.push({platform,architecture,browser,theme:row.theme,name:row.name,geometryMatch:local.every(p=>!/^\w+\/(x|y|width|height):/u.test(p)),identicalPixels:raster.sha256===row.image.sha256,rasterAgreement:agreement,problems:local,referenceImage:row.image,raster,actual});
+  problems.push(...local.map(problem=>prefix+'/'+problem));results.push({platform,architecture,browser,theme:row.theme,name:row.name,captionFamilyAdaptation,geometryMatch:local.every(p=>!/^\w+\/(x|y|width|height):/u.test(p)),identicalPixels:raster.sha256===row.image.sha256,rasterAgreement:agreement,problems:local,referenceImage:row.image,raster,actual});
  }
  await writeFile(resolve(output,'ha-select-parity.json'),JSON.stringify({reference:'docs/evidence/ha-select-reference.json',scope:'Single filled select and menu only; multiple/chips, full browser/framework breadth and application acceptance remain pending.',selectorRasterTolerance,motion,palettes,results,problems},null,2)+'\n');assert.deepEqual(problems,[],'Original HA select paint and geometry');return results;
 }

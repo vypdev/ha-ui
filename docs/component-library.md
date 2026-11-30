@@ -380,3 +380,88 @@ compatibility diagnostics and qualification of separately built applications.
 | tests/consumers/fixtures/coexistence/index.html | create |
 | docs/component-cohort.md | create |
 | docs/evidence/native-ui-kit.json | create |
+
+See the [versioned appearance contract](theme.md) and [existing control migration](native-controls.md).
+
+The foundation increment publishes scoped static assets. Host appearance is inherited in
+embedded mode; standalone mode deliberately installs the versioned reference defaults.
+
+| Path | Change |
+|---|---|
+| packages/core/styles/theme.css | create |
+| packages/core/styles/fonts.css | create |
+| packages/core/styles/fonts/Roboto-Light.woff2 | create |
+| packages/core/styles/fonts/Roboto-Regular.woff2 | create |
+| packages/core/styles/fonts/Roboto-Medium.woff2 | create |
+| packages/core/styles/fonts/Roboto-Bold.woff2 | create |
+| packages/core/styles/fonts/NotoSansArabic-Regular.ttf | create |
+| packages/core/LICENSES/Roboto-Apache-2.0.txt | create |
+| packages/core/LICENSES/Noto-Sans-Arabic-OFL-1.1.txt | create |
+| docs/theme.md | create |
+| docs/evidence/theme-reference.json | create |
+| tests/theme-assets.test.mjs | create |
+| tests/browser/theme.test.ts | create |
+| tests/consumers/foundation.ts | create |
+| tests/consumers/fixtures/foundation/client.ts | create |
+| tests/consumers/fixtures/foundation/index.html | create |
+
+The existing-control corrections retain all form and editing contracts; only the
+selected native-kit visual defaults change in the next cohort.
+
+| Path | Change |
+|---|---|
+| tests/browser/select-containment.test.ts | create |
+| tests/browser/textarea-parity.test.ts | create |
+| docs/native-controls.md | create |
+| docs/evidence/textarea-reference.json | create |
+
+CSS export declarations are shipped for strict installed TypeScript consumers.
+
+| Path | Change |
+|---|---|
+| packages/core/styles/theme.d.ts | create |
+| packages/core/styles/fonts.d.ts | create |
+
+The foundation/correction increment also updates these existing owned identities.
+All changes remain inside the selected companion's retained foundation contract.
+
+| Path | Change |
+|---|---|
+| packages/core/src/components/field.ts | update |
+| packages/core/src/components/button.ts | update |
+| packages/core/src/components/tabs.ts | update |
+| packages/core/src/components/select.ts | update |
+| packages/core/src/components/select-chips.ts | update |
+| packages/core/src/components/checkbox.ts | update |
+| packages/core/src/components/textarea.ts | update |
+| packages/core/src/textarea-contracts.ts | update |
+| packages/core/src/components/card.ts | update |
+| packages/core/src/components/dialog.ts | update |
+| packages/core/src/components/feedback.ts | update |
+| packages/core/src/components/layout.ts | update |
+| packages/core/src/index.ts | update |
+| packages/core/package.json | update |
+| packages/core/NOTICE | update |
+| tests/contracts/textarea.test.ts | update |
+| tests/browser/textarea.test.ts | update |
+| tests/storybook/textareas.ts | update |
+| tests/consumers/packed.test.ts | update |
+
+The production SSR shells now load the same shipped foundation assets.
+
+| Path | Change |
+|---|---|
+| tests/consumers/ssr/fixtures/next/app/layout.jsx | update |
+| tests/consumers/ssr/fixtures/next/app/page.jsx | update |
+| tests/consumers/ssr/fixtures/nuxt/app/app.vue | update |
+| tests/consumers/ssr/fixtures/sveltekit/src/routes/+page.svelte | update |
+| tests/consumers/ssr/journey.mjs | update |
+
+| Path | Change |
+|---|---|
+| tests/storybook/select-visual.ts | update |
+
+The approved R1 font-alias policy extends the selector caption fallback chain.
+The retained visual check records that finite metadata difference and requires a
+loaded Roboto face plus original caption glyph geometry and unchanged raster
+bounds. Captured originals and raster tolerances remain unchanged.

@@ -1,15 +1,15 @@
 import {expect,test} from 'vitest';
-import {TextAreaInputError,textAreaState,textAreaValue,textAreaName,textAreaValidity,textAreaValueDetail} from '../../packages/core/src/textarea-contracts.js';
+import {TextAreaInputError,textAreaState,textAreaValue,textAreaName,textAreaValidity,textAreaValueDetail,type TextAreaState} from '../../packages/core/src/textarea-contracts.js';
 import {textFieldValue,fieldValueDetail} from '../../packages/core/src/field-contracts.js';
 const state=(patch:Record<string,unknown>={})=>({label:'Task title',...patch});
 function reject(action:()=>unknown){expect(action).toThrow(TextAreaInputError);try{action();}catch(error){expect((error as TextAreaInputError).code).toBe('invalid_textarea');expect((error as Error).message).toBe('invalid_textarea');}}
 test('field contracts import without DOM and return immutable independent configuration',()=>{
   expect(typeof document).toBe('undefined');const input=state(),value=textAreaState(input);input.label='Changed';
   expect(value.label).toBe('Task title');expect(Object.isFrozen(value)).toBe(true);
-  expect(value).toEqual({label:'Task title',description:'',placeholder:'',required:false,readOnly:false,minLength:0,maxLength:16384,rows:3,error:'',requiredMessage:'Enter a value.',tooShortMessage:'Enter more characters.',tooLongMessage:'Enter fewer characters.'});
+  expect(value).toEqual({label:'Task title',description:'',placeholder:'',required:false,readOnly:false,minLength:0,maxLength:16384,rows:4,resize:'none',error:'',requiredMessage:'Enter a value.',tooShortMessage:'Enter more characters.',tooLongMessage:'Enter fewer characters.'});
 });
 test('explicit valid values and literal multilingual text remain intact',()=>{
-  const input=state({label:'Título 🧹 <script>literal</script>',description:'Description',placeholder:'A title',required:true,readOnly:true,minLength:2,maxLength:32,rows:5,error:'Review this value',requiredMessage:'Introduce un valor.',tooShortMessage:'Introduce más caracteres.',tooLongMessage:'Introduce menos caracteres.'});
+  const input=state({label:'Título 🧹 <script>literal</script>',description:'Description',placeholder:'A title',required:true,readOnly:true,minLength:2,maxLength:32,rows:5,resize:'none',error:'Review this value',requiredMessage:'Introduce un valor.',tooShortMessage:'Introduce más caracteres.',tooLongMessage:'Introduce menos caracteres.'});
   expect(textAreaState(input)).toEqual(input);
 });
 test.each([null,undefined,[],true,'field',{},Object.create({label:'Inherited'}),state({html:'unsafe'})])('rejects malformed or extended configuration',value=>reject(()=>textAreaState(value)));
@@ -54,8 +54,8 @@ test.each(['input','reset','restore','autocomplete'])('field request %s is valid
 });
 test.each([null,undefined,[],false,'event',{}, {value:'Kitchen'}, {reason:'input'}, {value:'Kitchen',reason:'other'}, {value:42,reason:'input'}, {value:'x',reason:'input',extra:true},Object.assign(Object.create({value:'Inherited'}),{reason:'input',other:true}),Object.assign(Object.create({reason:'input'}),{value:'Kitchen',other:true})])('rejects malformed field intent detail before model use',detail=>reject(()=>textAreaValueDetail(detail)));
 
-test('rows default to three and accept only reviewed integers from two to twenty',()=>{
-  expect(textAreaState(state()).rows).toBe(3);
+test('rows default to four and accept only reviewed integers from two to twenty',()=>{
+  expect(textAreaState(state()).rows).toBe(4);
   for(const rows of [2,3,20])expect(textAreaState(state({rows})).rows).toBe(rows);
   for(const rows of [null,true,'3',1,21,3.5,Infinity,NaN])reject(()=>textAreaState(state({rows})));
 });
@@ -71,4 +71,15 @@ test('the multiline model bridge leaves the established single-line API unchange
   expect(textAreaValueDetail({value,reason:'input'})).toEqual({value,reason:'input'});
   expect(()=>textFieldValue(value)).toThrow();expect(()=>fieldValueDetail({value,reason:'input'})).toThrow();
   for(let point=0;point<32;point++)if(![9,10,13].includes(point))reject(()=>textAreaValue(String.fromCodePoint(point)));
+});
+
+test('resize defaults to none and accepts only the five reviewed HA modes',()=>{
+ expect(textAreaState(state()).resize).toBe('none');
+ for(const resize of ['none','vertical','horizontal','both','auto'])expect(textAreaState(state({resize})).resize).toBe(resize);
+ for(const resize of [null,true,0,'AUTO','inherit',''])reject(()=>textAreaState(state({resize})));
+});
+
+test('older fully constructed state values remain typed and accepted without a resize member',()=>{
+ const legacy:TextAreaState={label:'Legacy note',description:'',placeholder:'',required:false,readOnly:false,minLength:0,maxLength:16384,rows:3,error:'',requiredMessage:'Required',tooShortMessage:'More',tooLongMessage:'Less'};
+ const normalized=textAreaState(legacy);expect(normalized.rows).toBe(3);expect(normalized.resize).toBe('none');
 });

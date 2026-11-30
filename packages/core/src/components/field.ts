@@ -29,11 +29,11 @@ export class HaTextField extends LitElement {
     :host(:focus-within) .label{color:var(--vyp-ha-primary,var(--primary-color,#00639c));}
     :host(:focus-within) .control::after{height:2px;background:var(--vyp-ha-primary,var(--primary-color,#00639c));}
     input{box-sizing:border-box;flex:1;width:100%;min-width:0;min-height:56px;height:56px;margin:0;padding:var(--ha-space-3,12px) 0 0;border:0;border-radius:0;outline:none;background:transparent;color:inherit;font:inherit;text-align:inherit;}
-    input::placeholder{color:var(--vyp-ha-placeholder,var(--ha-color-neutral-60,var(--vyp-ha-text-secondary,var(--secondary-text-color,#666))));opacity:1;}
+    input::placeholder{color:var(--vyp-ha-placeholder,var(--vyp-ha-field-placeholder,var(--ha-color-neutral-60,var(--vyp-ha-text-secondary,var(--secondary-text-color,#666)))));opacity:1;}
     .control:hover{background:var(--vyp-ha-surface-hover,var(--vyp-ha-surface,var(--ha-color-form-background-hover,var(--card-background-color,#e6e6e6))));}
     .field[data-disabled] .control{opacity:.5;cursor:not-allowed;background:var(--vyp-ha-surface-disabled,var(--vyp-ha-surface,var(--ha-color-form-background-disabled,var(--card-background-color,#ccc))));}
     .field[data-disabled] .label{opacity:.5;}input:disabled{cursor:not-allowed;}
-    .field[data-invalid]:not([data-disabled]) .label{color:var(--vyp-ha-danger,var(--ha-color-fill-danger-loud-resting,var(--error-color,#b3261e)));}
+    .field[data-invalid]:not([data-disabled]) .label{color:var(--vyp-ha-danger,var(--vyp-ha-invalid-label,var(--ha-color-fill-danger-loud-resting,var(--error-color,#b3261e))));}
     .field[data-invalid]:not([data-disabled]) .control::after{background:var(--vyp-ha-danger,var(--ha-color-border-danger-normal,var(--error-color,#b3261e)));}
     .hint{display:flex;flex-direction:column;justify-content:center;align-items:stretch;min-width:0;height:0;min-height:0;margin:0 0 0 var(--ha-space-3,12px);font-size:var(--ha-font-size-s,12px);line-height:var(--ha-line-height-normal,1.6);color:var(--vyp-ha-text-secondary,var(--ha-color-text-secondary,var(--secondary-text-color,#5e5e5e)));}
     .hint[data-visible]{height:auto;min-height:var(--ha-space-5,20px);}

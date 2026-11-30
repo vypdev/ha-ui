@@ -17,7 +17,7 @@ export class HaCard extends LitElement {
  static properties={state:{attribute:false,noAccessor:true}};
  // Surface and header paint follow HA's ha-card; see NOTICE.
  static styles=css`
-  :host{display:block;min-width:0;}:host([hidden]){display:none;}
+  :host{display:block;min-width:0;font-family:var(--vyp-ha-font-family,var(--ha-font-family-body,var(--primary-font-family,Roboto,Noto,sans-serif)));}:host([hidden]){display:none;}
   .card{box-sizing:border-box;position:relative;min-width:0;margin:0;
    background:var(--vyp-ha-surface-raised,var(--ha-card-background,var(--card-background-color,#fff)));
    backdrop-filter:var(--ha-card-backdrop-filter,none);box-shadow:var(--ha-card-box-shadow,none);
@@ -27,7 +27,7 @@ export class HaCard extends LitElement {
    transition:background-color var(--vyp-ha-motion-duration,300ms) ease-out,border-color var(--vyp-ha-motion-duration,300ms) ease-out,box-shadow var(--vyp-ha-motion-duration,300ms) ease-out;}
   .card[data-raised]{border:none;box-shadow:var(--ha-card-box-shadow,0 2px 1px -1px rgba(0,0,0,.2),0 1px 1px 0 rgba(0,0,0,.14),0 1px 3px 0 rgba(0,0,0,.12));}
   .heading{display:block;margin:0;color:var(--ha-card-header-color,var(--vyp-ha-text,var(--primary-text-color,#141414)));
-   font-family:var(--ha-card-header-font-family,inherit);font-size:var(--ha-card-header-font-size,var(--ha-font-size-2xl,24px));
+   font-family:var(--ha-card-header-font-family,var(--vyp-ha-font-family,var(--ha-font-family-heading,var(--ha-font-family-body,var(--primary-font-family,Roboto,Noto,sans-serif)))));font-size:var(--ha-card-header-font-size,var(--ha-font-size-2xl,24px));
    font-weight:var(--ha-font-weight-normal,400);letter-spacing:-.012em;line-height:var(--ha-line-height-condensed,1.2);
    padding:var(--ha-space-5,20px) var(--ha-space-4,16px) var(--ha-space-6,24px);}
   .content{padding:var(--ha-space-4,16px);}

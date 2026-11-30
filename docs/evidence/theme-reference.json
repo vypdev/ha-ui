@@ -1,0 +1,98 @@
+{
+  "reference": {
+    "frontend": "20261028.8",
+    "haCore": "2026.11.3"
+  },
+  "sources": [
+    {
+      "source": "https://github.com/home-assistant/frontend/blob/20261028.8/src/resources/theme/core.globals.ts",
+      "sha256": "1f78b0d154c83849b612e2e04b9320dbb9b098a8957f0752debda5c40a489601",
+      "bytes": 1835
+    },
+    {
+      "source": "https://github.com/home-assistant/frontend/blob/20261028.8/src/resources/theme/typography.globals.ts",
+      "sha256": "d2626552836a43d85e584479841f428b3be587ba98a721cd1d3f8b4c8a68b9c6",
+      "bytes": 1998
+    },
+    {
+      "source": "https://github.com/home-assistant/frontend/blob/20261028.8/src/resources/theme/color/core.globals.ts",
+      "sha256": "a85f5888bd2f8b3b64b8c6a39dbe9346ce0894b4e6722e0a6167521e10d37b28",
+      "bytes": 2879
+    },
+    {
+      "source": "https://github.com/home-assistant/frontend/blob/20261028.8/src/resources/theme/color/semantic.globals.ts",
+      "sha256": "25a35136e5598fc13eae7a1f7d41c2e13bbc83e0b4d0b633a9f8be386afa9de4",
+      "bytes": 14603
+    },
+    {
+      "source": "https://github.com/home-assistant/frontend/blob/20261028.8/src/resources/theme/color/color.globals.ts",
+      "sha256": "7ff3e8ec43a1f71511e4e009199233054a60ff9380bc3554aaa207029f72c905",
+      "bytes": 17624
+    },
+    {
+      "source": "https://github.com/home-assistant/frontend/blob/20261028.8/src/resources/theme/semantic.globals.ts",
+      "sha256": "164905edf766aa37a2ab7705a77fef6251fa5c888f54f6bdc2619962fb6cab5a",
+      "bytes": 971
+    },
+    {
+      "source": "https://github.com/home-assistant/frontend/blob/20261028.8/src/resources/theme/wa.globals.ts",
+      "sha256": "f2f3e3da62321a0d494ae8ee3a8b63b74057fc9512667d58deafc73c7097cdbf",
+      "bytes": 2185
+    },
+    {
+      "source": "https://github.com/home-assistant/frontend/blob/20261028.8/src/resources/theme/color/wa.globals.ts",
+      "sha256": "d521dbdddbd8b45ce08a33678ae38627911f2b2d870cc823639a5088070b31ad",
+      "bytes": 4204
+    },
+    {
+      "source": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/input/wa-input-mixin.ts",
+      "sha256": "1f4efc0f49b698ef7c7dbd5a7359e76771d3946290fc6a2da31e48154db5c218",
+      "bytes": 8814,
+      "purpose": "Independent original invalid-label semantics: loud danger fill; accessible profile adapts only its explicit role alias"
+    }
+  ],
+  "fonts": [
+    {
+      "asset": "styles/fonts/Roboto-Light.woff2",
+      "sha256": "1d8f5280afb7f4fa0db5cdfcb751e180788b0f0da1488309c4243ebff11a9591",
+      "weight": 300,
+      "license": "Apache-2.0",
+      "source": "roboto-fontface@0.10.0"
+    },
+    {
+      "asset": "styles/fonts/Roboto-Regular.woff2",
+      "sha256": "47107401d0adb375ab9aa167f9d62489a849d510e740a307b5a4db60e5db3562",
+      "weight": 400,
+      "license": "Apache-2.0",
+      "source": "roboto-fontface@0.10.0"
+    },
+    {
+      "asset": "styles/fonts/Roboto-Medium.woff2",
+      "sha256": "96025fe9db6578d8bc7f4b8be739750b1490e07221c2b1f16acde2ea7669cedf",
+      "weight": 500,
+      "license": "Apache-2.0",
+      "source": "roboto-fontface@0.10.0"
+    },
+    {
+      "asset": "styles/fonts/Roboto-Bold.woff2",
+      "sha256": "8e44376b735dcc9027acbcc8a0df64c3f886a23529eff27b022f344d719e90f2",
+      "weight": 700,
+      "license": "Apache-2.0",
+      "source": "roboto-fontface@0.10.0"
+    },
+    {
+      "asset": "styles/fonts/NotoSansArabic-Regular.ttf",
+      "sha256": "bdff3e5659d67e67def05b33f749683b9376ae819d65d3dd62ac4640b3aaef48",
+      "weight": 400,
+      "license": "OFL-1.1",
+      "source": "Existing reviewed Noto Sans Arabic catalog asset; see LICENSES"
+    }
+  ],
+  "modifications": [
+    "Scope html rules to explicit owned standalone roots; embedded roots inherit palette",
+    "Exclude global scroll locks and document sizing/direction side effects",
+    "Add explicit system/dark and accessible profile selectors and reduced motion",
+    "Supply fallback targets for two dangling upstream dark aliases; raw HA palette remains unchanged"
+  ],
+  "status": "Versioned assets, source behavior, clean installed three-engine foundation and production SSR qualification passed for current increment; future families and complete human/device matrix remain pending"
+}

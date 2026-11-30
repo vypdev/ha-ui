@@ -46,7 +46,9 @@
         "packages/core/src/components/feedback.ts",
         "packages/core/src/feedback-contracts.ts",
         "packages/core/src/textarea-contracts.ts",
-        "packages/core/src/components/textarea.ts"
+        "packages/core/src/components/textarea.ts",
+        "packages/core/styles/theme.css",
+        "packages/core/styles/fonts.css"
       ],
       "code": [
         "packages/core/src/contracts.ts",
@@ -143,7 +145,16 @@
         "stories/textarea.stories.ts",
         "packages/core/src/cohort.ts",
         "packages/core/src/components/registration.ts",
-        "tooling/component-cohort.mjs"
+        "tooling/component-cohort.mjs",
+        "packages/core/styles/theme.css",
+        "packages/core/styles/fonts.css",
+        "packages/core/styles/fonts/Roboto-Light.woff2",
+        "packages/core/styles/fonts/Roboto-Regular.woff2",
+        "packages/core/styles/fonts/Roboto-Medium.woff2",
+        "packages/core/styles/fonts/Roboto-Bold.woff2",
+        "packages/core/styles/fonts/NotoSansArabic-Regular.ttf",
+        "packages/core/styles/theme.d.ts",
+        "packages/core/styles/fonts.d.ts"
       ],
       "tests": [
         "tests/contracts/core.test.ts",
@@ -367,7 +378,12 @@
         "tests/consumers/coexistence.ts",
         "tests/consumers/fixtures/coexistence/client.ts",
         "tests/consumers/fixtures/coexistence/index.html",
-        "tests/consumers/browser-environment.ts"
+        "tests/consumers/browser-environment.ts",
+        "tests/theme-assets.test.mjs",
+        "tests/browser/theme.test.ts",
+        "tests/consumers/foundation.ts",
+        "tests/browser/select-containment.test.ts",
+        "tests/browser/textarea-parity.test.ts"
       ],
       "documentation": [
         "README.md",
@@ -407,7 +423,13 @@
         "docs/textarea-contract.md",
         "docs/evidence/multiline-textarea.json",
         "docs/component-cohort.md",
-        "docs/evidence/native-ui-kit.json"
+        "docs/evidence/native-ui-kit.json",
+        "docs/theme.md",
+        "docs/evidence/theme-reference.json",
+        "docs/native-controls.md",
+        "docs/evidence/textarea-reference.json",
+        "packages/core/LICENSES/Roboto-Apache-2.0.txt",
+        "packages/core/LICENSES/Noto-Sans-Arabic-OFL-1.1.txt"
       ],
       "readiness": {
         "status": "draft",
@@ -418,7 +440,7 @@
           "Storybook Pages delivery and human UX review",
           "Actual Gateway and Domus adoption"
         ],
-        "implementationEvidence": "Partial implementation. The native UI kit companion adds 61 cases while retaining all previous inventories. Compatible source-cohort registration passes strict source checks, full per-file coverage, reproducible clean packed core/four framework consumers and independent-bundle tests in Chromium, Firefox and WebKit, plus actual Next.js/Nuxt/SvelteKit SSR-client qualification. Visual foundation, remaining controls/pages/contexts and human/device/publication/adoption gates remain separately required. See docs/evidence/native-ui-kit.json."
+        "implementationEvidence": "Partial implementation. The native UI kit companion adds 61 cases while retaining previous inventories. Compatible independent bundles, versioned scoped HA theme/licensed fonts, explicit accessible profile, selector containment and original four-row textarea/five resize modes pass strict checks, 1722 tests with full per-file coverage, reproducible clean installed core/four bindings, three-engine foundation/coexistence, actual Next.js/Nuxt/SvelteKit SSR and retained original visual gates. Disclosure, remaining controls/pages/contexts and human/device/publication/adoption gates remain required. See docs/evidence/native-ui-kit.json."
       }
     }
   ]

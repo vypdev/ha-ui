@@ -29,7 +29,7 @@ export class HaDialog extends LitElement {
    box-shadow:var(--dialog-box-shadow,var(--wa-shadow-l,0 6px 12px -3px #0000001f,0 16px 32px -6px #0003));
    backdrop-filter:var(--ha-dialog-surface-backdrop-filter,none);
    transform:translate(calc(var(--safe-area-offset-left,0px) - var(--safe-area-offset-right,0px)),calc(var(--safe-area-offset-top,0px) - var(--safe-area-offset-bottom,0px)));
-   font:400 14px/1.6 var(--vyp-ha-font-family,var(--ha-font-family-body,var(--primary-font-family,Roboto,Noto,sans-serif)));
+   font:var(--ha-font-weight-normal,400) var(--ha-font-size-m,14px)/1.6 var(--vyp-ha-font-family,var(--ha-font-family-body,var(--primary-font-family,Roboto,Noto,sans-serif)));
    overflow:hidden;
   }
   dialog[open]{display:flex;flex-direction:column;}

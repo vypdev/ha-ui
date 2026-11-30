@@ -1,5 +1,6 @@
 import {exerciseInstalledLitTextArea,exerciseInstalledTextArea} from './textareas.ts';
 import {exerciseInstalledCoexistence} from './coexistence.ts';
+import {exerciseInstalledFoundation} from './foundation.ts';
 import {inspectToolchain} from '../../tooling/compatibility.mjs';
 import {canonicalPackageArchive,captureCandidate,verifyCandidate} from '../../tooling/packaging.mjs';
 import {exerciseInstalledFeedback} from './feedback.ts';
@@ -189,7 +190,7 @@ if(value.selected!=='tasks'||!Object.isFrozen(value.items))throw Error('Packed c
 console.log('Packed contract imported without DOM globals');`], {cwd: consumer});
     assert.match(probe.stdout, /Packed contract imported without DOM globals/u);
     const installed = join(consumer, 'node_modules/@vypdev/ha-ui');
-    const packageFiles=['LICENSE','NOTICE','LICENSES/Home-Assistant-Apache-2.0.txt','LICENSES/Font-Awesome-Free-7.0.0.txt','LICENSES/Web-Awesome-3.14.0-ha.2-MIT.txt'];
+    const packageFiles=['styles/theme.d.ts','styles/fonts.d.ts','styles/theme.css','styles/fonts.css','styles/fonts/Roboto-Light.woff2','styles/fonts/Roboto-Regular.woff2','styles/fonts/Roboto-Medium.woff2','styles/fonts/Roboto-Bold.woff2','styles/fonts/NotoSansArabic-Regular.ttf','LICENSES/Roboto-Apache-2.0.txt','LICENSES/Noto-Sans-Arabic-OFL-1.1.txt','LICENSE','NOTICE','LICENSES/Home-Assistant-Apache-2.0.txt','LICENSES/Font-Awesome-Free-7.0.0.txt','LICENSES/Web-Awesome-3.14.0-ha.2-MIT.txt'];
     for (const module of ['contracts','index','cohort','components/registration','presentation-text','field-contracts','textarea-contracts','components/textarea','components/tabs','components/field','button-contracts','components/button','select-contracts','components/select','components/select-list','checkbox-contracts','checkbox-mark','components/checkbox','components/implicit-submit','dialog-contracts','components/dialog','card-contracts','components/card','layout-contracts','components/layout','feedback-contracts','components/feedback']) {
       packageFiles.push('src/'+module+'.ts');
       for (const suffix of ['.js','.js.map','.d.ts','.d.ts.map']) packageFiles.push('dist/'+module+suffix);
@@ -312,6 +313,8 @@ document.querySelector('main')!.append(form);`);
     const litTextArea=await exerciseInstalledLitTextArea(browserPage);
     assert.deepEqual(errors,[]);
     await writeFile(resolve(root,'test-results/packed-lit-textarea.json'),JSON.stringify(litTextArea,null,2)+'\n');
+    const foundation=await exerciseInstalledFoundation(root,consumer,browser,'http://127.0.0.1:'+address.port);
+    await writeFile(resolve(root,'test-results/packed-foundation.json'),JSON.stringify(foundation,null,2)+'\n');
     const coexistence=await exerciseInstalledCoexistence(root,consumer,browser,'http://127.0.0.1:'+address.port);
     await writeFile(resolve(root,'test-results/packed-coexistence.json'),JSON.stringify(coexistence,null,2)+'\n');
     await browserPage.close();await server.close();server=undefined;

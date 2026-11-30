@@ -2,7 +2,7 @@
 
 Shared presentation components for Home Assistant applications, including Gateway and Domus.
 
-The current preview implements upper navigation/local panels, controlled text fields, native-form
+The current preview implements upper navigation/local panels, controlled text fields and multiline textareas, native-form
 buttons, typed single/multiple selects, boolean checkboxes, native dialogs, card surfaces, passive rows, responsive grids and feedback states. React, Vue, Angular and Svelte
 bindings pass source and compiled installed-package consumers. The pinned build/coverage foundation
 and production-backed [Storybook](docs/storybook.md) verify the implemented scope.
@@ -35,3 +35,11 @@ choosing application routes or accepting rendering callbacks. See the
 [delivery companion](specs/shared-ui-framework-delivery.md) and [capability catalog](specs/CATALOG.md).
 [Issue #7](https://github.com/vypdev/ha-ui/issues/7) retains all 64 baseline cases and six delivery
 refinements. Clean checks on this increment do not complete that scope.
+
+The [native UI kit increment](specs/native-ui-kit.md) is in progress. Its
+[versioned theme and optional licensed fonts](docs/theme.md) ship through explicit
+CSS exports; embedded roots inherit the host palette. Exact HA and accessible
+profiles are distinct. [Independent compatible bundles](docs/component-cohort.md)
+reuse canonical registrations. Review the [selector/textarea migration](docs/native-controls.md)
+when moving to the new cohort. The [61-case evidence record](docs/evidence/native-ui-kit.json)
+keeps unimplemented controls, pages and unperformed qualification visible.

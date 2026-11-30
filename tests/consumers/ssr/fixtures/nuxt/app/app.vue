@@ -1,4 +1,6 @@
 <script setup>
+import '@vypdev/ha-ui/theme.css';
+import '@vypdev/ha-ui/fonts.css';
 import {navigationState} from '@vypdev/ha-ui/contracts';
 import {textAreaState} from '@vypdev/ha-ui/textarea-contracts';
 
@@ -8,7 +10,7 @@ const initial=navigationState({kind:'panels',label:'Household sections',selected
 </script>
 
 <template>
-  <main :data-note-limit="noteState.maxLength">
+  <main data-vyp-ha-context="standalone" data-vyp-ha-theme="light" :data-note-limit="noteState.maxLength">
     <h1>Nuxt server shell</h1>
     <ClientOnly>
       <ClientTabs :initial="initial" />

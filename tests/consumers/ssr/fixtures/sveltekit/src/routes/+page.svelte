@@ -1,6 +1,8 @@
 <script>
   import {onMount} from 'svelte';
-  import {navigationState} from '@vypdev/ha-ui/contracts';
+  import '@vypdev/ha-ui/theme.css';
+import '@vypdev/ha-ui/fonts.css';
+import {navigationState} from '@vypdev/ha-ui/contracts';
 import {textAreaState} from '@vypdev/ha-ui/textarea-contracts';
 
   const noteState=textAreaState({label:'Notes',maxLength:1000});
@@ -10,7 +12,7 @@ import {textAreaState} from '@vypdev/ha-ui/textarea-contracts';
   onMount(()=>{void import('./ClientTabs.svelte').then(module=>{ClientTabs=module.default;});});
 </script>
 
-<main data-note-limit={noteState.maxLength}>
+<main data-vyp-ha-context="standalone" data-vyp-ha-theme="light" data-note-limit={noteState.maxLength}>
   <h1>SvelteKit server shell</h1>
   {#if ClientTabs}
     <ClientTabs {initial} />

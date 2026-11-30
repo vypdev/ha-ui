@@ -144,3 +144,21 @@ alert-circle-outline, and playlist-plus.
 Modifications: one app-owned state, separate status and alert announcements, a native empty
 heading, a native projected command, logical placement, and an explicit static reduced-motion
 spinner. No Home Assistant or Web Awesome runtime is included.
+
+Scoped foundation tokens adapt Home Assistant frontend 20261028.8 (Apache-2.0):
+https://github.com/home-assistant/frontend/tree/20261028.8/src/resources/theme
+Modifications: explicit owned roots, inherited embedded appearance, optional accessible
+semantic overrides, explicit/system reduced motion and two documented dangling alias
+fallbacks. No HA document styles, scroll-lock runtime, theme persistence or host access.
+The optional fonts.css registers the unmodified Roboto light/regular/medium/bold WOFF2
+files from roboto-fontface 0.10.0 (Apache-2.0) and the reviewed Noto Sans Arabic regular
+TTF (Copyright 2022 The Noto Project Authors, OFL-1.1). See the packaged licences and
+docs/evidence/theme-reference.json for source and asset identities.
+
+Native-kit textarea floating labels, padding, state paint and resize modes adapt:
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-textarea.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/input/wa-input-mixin.ts
+Modifications: one native controlled textarea, literal/codepoint and IME handling,
+form association, explicit accepted state, bounded auto height with observer teardown,
+container containment and an explicit accessible invalid-label role. The exact profile
+retains HA's loud-danger label treatment. No upstream component runtime is imported.
