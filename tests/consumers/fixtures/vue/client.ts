@@ -1,3 +1,6 @@
+import {Tooltip} from '@vypdev/ha-ui-vue';
+import {tooltipState,type TooltipRequestDetail} from '@vypdev/ha-ui/tooltip-contracts';
+import {registerTooltip,type TooltipRequestEvent} from '@vypdev/ha-ui/tooltip';
 import {InteractiveRow,List} from '@vypdev/ha-ui-vue';
 import {interactiveRowState,listState,type RowPressDetail} from '@vypdev/ha-ui/interactive-row-contracts';
 import {registerList} from '@vypdev/ha-ui/list';
@@ -143,3 +146,14 @@ createApp({setup(){
  visible.value?h(InteractiveRow,{id:'bound-interactive-row',state:interactiveRowState({id:'action',label:spanish.value?'Abrir preferencias':'Open preferences',description:spanish.value?'Preferencias locales':'Local preferences',pressed:pressed.value,disabled:disabled.value}),onPressRequest:observe,onPress:accept},{secondary:()=>h('button',{type:'button',onClick:()=>secondary.value++},'Row secondary')}):null,
  visible.value?h(List,{id:'bound-interactive-list',state:listState({label:spanish.value?'Configuración':'Configuration',kind:'navigation',items:[{id:'first',label:spanish.value?'Primera sección':'First section',href:'#first',current:current.value==='first',disabled:disabled.value},{id:'second',label:spanish.value?'Segunda sección':'Second section',href:'#second',current:current.value==='second',disabled:disabled.value}]}),onPressRequest:observe,onPress:accept},{'secondary-second':()=>h('button',{type:'button',onClick:()=>secondary.value++},'List secondary')}):null]);
 }}).mount(listTarget);
+
+registerTooltip();
+const tooltipTarget=document.createElement('section');document.body.append(tooltipTarget);
+createApp({setup(){
+ const open=shallowRef(false),reject=shallowRef(false),disabled=shallowRef(false),visible=shallowRef(true),spanish=shallowRef(false),requests=shallowRef(0),accepted=shallowRef(0);
+ const observe=(event:TooltipRequestEvent)=>{requests.value++;if(reject.value)event.preventDefault();},accept=(detail:TooltipRequestDetail)=>{accepted.value++;open.value=detail.open;};
+ return()=>h('section',[
+ ...[['Tooltip open',String(open.value)],['Tooltip requests',String(requests.value)],['Tooltip accepted',String(accepted.value)]].map(([label,value])=>h('output',{'aria-label':label},value)),
+ h('button',{type:'button',onClick:()=>reject.value=!reject.value},'Reject tooltip changes'),h('button',{type:'button',onClick:()=>disabled.value=!disabled.value},'Toggle tooltip disabled'),h('button',{type:'button',onClick:()=>visible.value=!visible.value},'Toggle tooltip'),h('button',{type:'button',onClick:()=>spanish.value=!spanish.value},'Tooltip Spanish'),
+ visible.value?h(Tooltip,{id:'bound-tooltip',lang:spanish.value?'es':'en',state:tooltipState({content:spanish.value?'Ayuda adicional de la aplicación':'Additional application help',open:open.value,disabled:disabled.value}),onOpenRequest:observe,onOpenChange:accept},{default:()=>h(Button,{...nativeHostAttributes,state:buttonState({label:spanish.value?'Abrir preferencias':'Show preferences'})})}):null]);
+}}).mount(tooltipTarget);

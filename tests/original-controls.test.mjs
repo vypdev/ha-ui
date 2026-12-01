@@ -18,7 +18,7 @@ async function fixture(){
 }
 async function changeManifest(target,update){const path=join(target,'tests/original-controls/manifest.json'),value=JSON.parse(await readFile(path,'utf8'));update(value);await writeFile(path,JSON.stringify(value));}
 test('pins the unmodified frontend, dependency lock and complete loaded-font bytes',async()=>{
- const accepted=await verifyOriginalControls(root);expect(accepted.frontend).toBe('20261028.8');expect(accepted.sources).toHaveLength(28);
+ const accepted=await verifyOriginalControls(root);expect(accepted.frontend).toBe('20261028.8');expect(accepted.sources).toHaveLength(29);
  expect(accepted.packages).toEqual({'@home-assistant/webawesome':'3.14.0-ha.2',lit:'3.3.3','roboto-fontface':'0.10.0',tinykeys:'4.0.1'});
 });
 test('rejects malformed or incomplete original manifests',async()=>{
@@ -52,7 +52,7 @@ test('rejects output outside build and changed originals before creating referen
 test('builds and renders the real original with no SDK registration or external requests',{timeout:30000},async()=>{
  await mkdir(join(root,'build'),{recursive:true});const output=await mkdtemp(join(root,'build/original-controls-test-'));owned.push(output);
  const result=await buildOriginalControls(root,relative(root,output));expect(result.frontend).toBe('20261028.8');
- const manifest=JSON.parse(await readFile(join(output,'source-provenance.json'),'utf8'));expect(manifest.sources).toHaveLength(28);
+ const manifest=JSON.parse(await readFile(join(output,'source-provenance.json'),'utf8'));expect(manifest.sources).toHaveLength(29);
  const before=await readFile(join(root,'tests/original-controls/upstream/components/ha-switch.ts'));
  expect(createHash('sha256').update(before).digest('hex')).toBe(manifest.sources.find(x=>x.path==='upstream/components/ha-switch.ts').sha256);
  expect((await readdir(join(output,'assets'))).some(path=>path.endsWith('.woff2'))).toBe(true);

@@ -34,3 +34,5 @@ export type {RadioProps,RadioGroupProps} from './types.js';
 export {default as InteractiveRow} from './InteractiveRow.svelte';
 export {default as List} from './List.svelte';
 export type {InteractiveRowProps,ListProps} from './types.js';
+export {default as Tooltip} from './Tooltip.svelte';
+export type {TooltipProps} from './types.js';

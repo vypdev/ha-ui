@@ -110,6 +110,12 @@
       ],
       "@vypdev/ha-ui/list": [
         "./packages/core/src/components/list.ts"
+      ],
+      "@vypdev/ha-ui/tooltip-contracts": [
+        "./packages/core/src/tooltip-contracts.ts"
+      ],
+      "@vypdev/ha-ui/tooltip": [
+        "./packages/core/src/components/tooltip.ts"
       ]
     }
   },

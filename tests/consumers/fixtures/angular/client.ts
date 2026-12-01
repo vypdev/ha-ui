@@ -1,3 +1,6 @@
+import {Tooltip} from '@vypdev/ha-ui-angular';
+import {tooltipState,type TooltipRequestDetail} from '@vypdev/ha-ui/tooltip-contracts';
+import {registerTooltip,type TooltipRequestEvent} from '@vypdev/ha-ui/tooltip';
 import {InteractiveRow,List} from '@vypdev/ha-ui-angular';
 import {interactiveRowState,listState,type RowPressDetail} from '@vypdev/ha-ui/interactive-row-contracts';
 import {registerList} from '@vypdev/ha-ui/list';
@@ -172,3 +175,16 @@ class ListFixture{
  accept(detail:RowPressDetail){this.accepted.update(v=>v+1);if(detail.kind==='action')this.pressed.update(v=>!v);else this.current.set(detail.id);}
 }
 document.body.append(document.createElement('list-fixture'));void bootstrapApplication(ListFixture);
+
+registerTooltip();
+@Component({selector:'tooltip-fixture',standalone:true,imports:[Tooltip,Button],template:`
+ <output aria-label="Tooltip open">{{open()}}</output><output aria-label="Tooltip requests">{{requests()}}</output><output aria-label="Tooltip accepted">{{accepted()}}</output>
+ <button type="button" (click)="reject.set(!reject())">Reject tooltip changes</button><button type="button" (click)="disabled.set(!disabled())">Toggle tooltip disabled</button><button type="button" (click)="visible.set(!visible())">Toggle tooltip</button><button type="button" (click)="spanish.set(!spanish())">Tooltip Spanish</button>
+ @if(visible()){<vyp-ha-tooltip id="bound-tooltip" [attr.lang]="spanish()?'es':'en'" [state]="help()" (openRequest)="observe($event)" (openChange)="accept($event)"><vyp-ha-button [state]="button()" /></vyp-ha-tooltip>}
+`})
+class TooltipFixture{
+ open=signal(false);reject=signal(false);disabled=signal(false);visible=signal(true);spanish=signal(false);requests=signal(0);accepted=signal(0);
+ help=computed(()=>tooltipState({content:this.spanish()?'Ayuda adicional de la aplicación':'Additional application help',open:this.open(),disabled:this.disabled()}));button=computed(()=>buttonState({label:this.spanish()?'Abrir preferencias':'Show preferences'}));
+ observe(event:TooltipRequestEvent){this.requests.update(v=>v+1);if(this.reject())event.preventDefault();}accept(detail:TooltipRequestDetail){this.accepted.update(v=>v+1);this.open.set(detail.open);}
+}
+document.body.append(document.createElement('tooltip-fixture'));void bootstrapApplication(TooltipFixture);

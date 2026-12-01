@@ -32,3 +32,6 @@ export type {RadioState,RadioChangeReason,RadioChangeDetail,RadioValidity,RadioV
 
 export {interactiveRowState,listState,rowPressDetail,moveListFocus,RowListInputError} from './interactive-row-contracts.js';
 export type {InteractiveRowState,ListState,RowPressDetail,ListMovement,RowListErrorCode} from './interactive-row-contracts.js';
+
+export {tooltipState,tooltipRequestDetail,TooltipInputError} from './tooltip-contracts.js';
+export type {TooltipState,TooltipPlacement,TooltipReason,TooltipRequestDetail} from './tooltip-contracts.js';

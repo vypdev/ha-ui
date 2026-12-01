@@ -5,7 +5,7 @@ exact WebAwesome 3.14.0-ha.2 and tinykeys 4.0.1 dependency cohort from HA's
 lock. All 35 registry integrities and the official tinykeys patch are pinned.
 The product imports none of them.
 
-The manifest pins 28 original source files, the complete dependency lock,
+The manifest pins 29 original source files, the complete dependency lock,
 patch and loaded font hashes. Build aliases resolve extensionless imports to
 the same public modules. The recorded compiler transpiles legacy decorators.
 Capture glue sets fictional data, explicit theme/direction and local fonts.
@@ -20,7 +20,7 @@ The check requires identical emitted JavaScript with and without the type.
 On-disk original bytes and the runtime build are unchanged. The manifest
 records the exact exception; changed sources and weakened settings fail.
 
-Switch, IconButton, Radio/RadioGroup and row/list references are separate
+Switch, IconButton, Radio/RadioGroup row/list and Tooltip references are separate
 families. Screenshots compare separate original and installed SDK pages,
 with source/build/font/context identities and explicit accessibility differences.
 Generated comparison screenshots are verification evidence, not replacements

@@ -1,3 +1,6 @@
+import {Tooltip} from '@vypdev/ha-ui-react';
+import {tooltipState,type TooltipRequestDetail} from '@vypdev/ha-ui/tooltip-contracts';
+import {registerTooltip,type TooltipRequestEvent} from '@vypdev/ha-ui/tooltip';
 import {InteractiveRow,List} from '@vypdev/ha-ui-react';
 import {interactiveRowState,listState,type RowPressDetail} from '@vypdev/ha-ui/interactive-row-contracts';
 import {registerList} from '@vypdev/ha-ui/list';
@@ -146,3 +149,14 @@ function ListFixture(){
  visible?createElement(List,{id:'bound-interactive-list',state:listState({label:spanish?'Configuración':'Configuration',kind:'navigation',items:[{id:'first',label:spanish?'Primera sección':'First section',href:'#first',current:current==='first',disabled},{id:'second',label:spanish?'Segunda sección':'Second section',href:'#second',current:current==='second',disabled}]}),onPressRequest:navigation,onPress:accept,secondary:{second:createElement('button',{type:'button',onClick:()=>setSecondary(v=>v+1)},'List secondary')}}):null);
 }
 const listTarget=document.createElement('section');document.body.append(listTarget);createRoot(listTarget).render(createElement(StrictMode,null,createElement(ListFixture)));
+
+registerTooltip();
+function TooltipFixture(){
+ const[open,setOpen]=useState(false),[reject,setReject]=useState(false),[disabled,setDisabled]=useState(false),[visible,setVisible]=useState(true),[spanish,setSpanish]=useState(false),[requests,setRequests]=useState(0),[accepted,setAccepted]=useState(0);
+ const observe=(event:TooltipRequestEvent)=>{setRequests(v=>v+1);if(reject)event.preventDefault();},accept=(detail:TooltipRequestDetail)=>{setAccepted(v=>v+1);setOpen(detail.open);};
+ return createElement('section',null,
+ ...[['Tooltip open',String(open)],['Tooltip requests',String(requests)],['Tooltip accepted',String(accepted)]].map(([label,value])=>createElement('output',{'aria-label':label,key:label},value)),
+ ...[['Reject tooltip changes',()=>setReject(v=>!v)],['Toggle tooltip disabled',()=>setDisabled(v=>!v)],['Toggle tooltip',()=>setVisible(v=>!v)],['Tooltip Spanish',()=>setSpanish(v=>!v)]].map(([label,action])=>createElement('button',{key:String(label),type:'button',onClick:action as ()=>void},String(label))),
+ visible?createElement(Tooltip,{id:'bound-tooltip',lang:spanish?'es':'en',state:tooltipState({content:spanish?'Ayuda adicional de la aplicación':'Additional application help',open,disabled}),onOpenRequest:observe,onOpenChange:accept},createElement(Button,{state:buttonState({label:spanish?'Abrir preferencias':'Show preferences'})})):null);
+}
+const tooltipTarget=document.createElement('section');document.body.append(tooltipTarget);createRoot(tooltipTarget).render(createElement(StrictMode,null,createElement(TooltipFixture)));

@@ -1,4 +1,11 @@
 <script lang="ts">
+ import {Tooltip} from '@vypdev/ha-ui-svelte';
+ import {tooltipState,type TooltipRequestDetail} from '@vypdev/ha-ui/tooltip-contracts';
+ import type {TooltipRequestEvent} from '@vypdev/ha-ui/tooltip';
+ let tooltipOpen=$state(false),tooltipReject=$state(false),tooltipDisabled=$state(false),tooltipVisible=$state(true),tooltipSpanish=$state(false),tooltipRequests=$state(0),tooltipAccepted=$state(0);
+ function tooltipObserve(event:TooltipRequestEvent){tooltipRequests++;if(tooltipReject)event.preventDefault();}
+ function tooltipAccept(detail:TooltipRequestDetail){tooltipAccepted++;tooltipOpen=detail.open;}
+
  import {InteractiveRow,List} from '@vypdev/ha-ui-svelte';
  import {interactiveRowState,listState,type RowPressDetail} from '@vypdev/ha-ui/interactive-row-contracts';
  import type {RowPressEvent} from '@vypdev/ha-ui/interactive-row';
@@ -148,4 +155,11 @@ import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
  {#snippet listSecondaryCommand()}<button type="button" onclick={()=>listSecondary++}>List secondary</button>{/snippet}
  <List id="bound-interactive-list" state={listState({label:listSpanish?'Configuración':'Configuration',kind:'navigation',items:[{id:'first',label:listSpanish?'Primera sección':'First section',href:'#first',current:listCurrent==='first',disabled:listDisabled},{id:'second',label:listSpanish?'Segunda sección':'Second section',href:'#second',current:listCurrent==='second',disabled:listDisabled}]})} onPressRequest={listObserve} onPress={listAccept} secondary={{second:listSecondaryCommand}} />
  {/if}
+</section>
+
+<section>
+ <output aria-label="Tooltip open">{String(tooltipOpen)}</output><output aria-label="Tooltip requests">{tooltipRequests}</output><output aria-label="Tooltip accepted">{tooltipAccepted}</output>
+ <button type="button" onclick={()=>tooltipReject=!tooltipReject}>Reject tooltip changes</button><button type="button" onclick={()=>tooltipDisabled=!tooltipDisabled}>Toggle tooltip disabled</button><button type="button" onclick={()=>tooltipVisible=!tooltipVisible}>Toggle tooltip</button><button type="button" onclick={()=>tooltipSpanish=!tooltipSpanish}>Tooltip Spanish</button>
+ {#snippet tooltipTrigger()}<Button state={buttonState({label:tooltipSpanish?'Abrir preferencias':'Show preferences'})} />{/snippet}
+ {#if tooltipVisible}<Tooltip id="bound-tooltip" lang={tooltipSpanish?'es':'en'} state={tooltipState({content:tooltipSpanish?'Ayuda adicional de la aplicación':'Additional application help',open:tooltipOpen,disabled:tooltipDisabled})} onOpenRequest={tooltipObserve} onOpenChange={tooltipAccept} children={tooltipTrigger} />{/if}
 </section>

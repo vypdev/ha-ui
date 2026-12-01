@@ -152,6 +152,14 @@
     "./list": {
       "types": "./dist/components/list.d.ts",
       "import": "./dist/components/list.js"
+    },
+    "./tooltip-contracts": {
+      "types": "./dist/tooltip-contracts.d.ts",
+      "import": "./dist/tooltip-contracts.js"
+    },
+    "./tooltip": {
+      "types": "./dist/components/tooltip.d.ts",
+      "import": "./dist/components/tooltip.js"
     }
   },
   "publishConfig": {

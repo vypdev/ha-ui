@@ -32,3 +32,4 @@ export {Radio} from './radio.js';
 export {RadioGroup} from './radio-group.js';
 
 export {InteractiveRow,List} from './interactive-list.js';
+export {Tooltip} from './tooltip.js';

@@ -141,6 +141,10 @@
       "path": "upstream/components/ha-settings-row.ts",
       "sha256": "9fb20d28532e9ac33ea004fe0be5ba5cb7eb01f6ecb1696e3620d997f440560f",
       "bytes": 4342
+    },
+    {
+      "path": "upstream/components/ha-tooltip.ts",
+      "sha256": "3a6833197f8536684b6ea7d78aecabc6ad14788c5384926c3d003570a34e92ed"
     }
   ],
   "lockSha256": "f7450af3ef5fa850e32e2ffa4807a3a1527b03eb39aceabfc69399b3ad2deec3",

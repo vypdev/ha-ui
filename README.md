@@ -67,3 +67,10 @@ native action/link targets, controlled current/pressed state and independent
 secondary commands. All four installed bindings and 180 exact original/installed
 frames pass. Their native title/help and compact target flow are explicit;
 whole-sidebar and settings-page composition remain separate work.
+
+
+[Tooltip](docs/tooltip-contract.md) adds controlled hover/focus help with actual
+native descriptions, viewport positioning and owned cleanup. All four compiled
+bindings and 96 exact original/installed frames pass in three engines. Narrow
+ShadowRoot scrolling and a desktop Spanish/dark example at real 200% zoom are
+recorded; human/device qualification remains pending.

@@ -38,6 +38,9 @@
       ],
       "@home-assistant/webawesome/dist/internal/slot": [
         "./node_modules/@home-assistant/webawesome/dist/internal/slot.d.ts"
+      ],
+      "@home-assistant/webawesome/dist/components/tooltip/tooltip": [
+        "./node_modules/@home-assistant/webawesome/dist/components/tooltip/tooltip.d.ts"
       ]
     }
   },

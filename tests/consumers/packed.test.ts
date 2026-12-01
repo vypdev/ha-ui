@@ -1,3 +1,4 @@
+import {qualifyPackedTooltip} from './tooltips.ts';
 import {qualifyPackedInteractiveList} from './interactive-lists.ts';
 import {qualifyPackedRadio} from './radios.ts';
 import {qualifyPackedIconButton} from './icon-buttons.ts';
@@ -208,7 +209,7 @@ console.log('Packed contract imported without DOM globals');`], {cwd: consumer})
     assert.match(probe.stdout, /Packed contract imported without DOM globals/u);
     const installed = join(consumer, 'node_modules/@vypdev/ha-ui');
     const packageFiles=['styles/theme.d.ts','styles/fonts.d.ts','styles/theme.css','styles/fonts.css','styles/fonts/Roboto-Light.woff2','styles/fonts/Roboto-Regular.woff2','styles/fonts/Roboto-Medium.woff2','styles/fonts/Roboto-Bold.woff2','styles/fonts/NotoSansArabic-Regular.ttf','LICENSES/Roboto-Apache-2.0.txt','LICENSES/Noto-Sans-Arabic-OFL-1.1.txt','LICENSE','NOTICE','LICENSES/Home-Assistant-Apache-2.0.txt','LICENSES/Font-Awesome-Free-7.0.0.txt','LICENSES/Web-Awesome-3.14.0-ha.2-MIT.txt'];
-    for (const module of ['interactive-row-contracts','components/interactive-row','components/list','components/ripple','radio-contracts','components/radio','components/radio-group','icon-button-contracts','components/icon-button','switch-contracts','components/switch','contracts','index','cohort','components/registration','presentation-text','field-contracts','textarea-contracts','components/textarea','components/tabs','components/field','button-contracts','components/button','select-contracts','components/select','components/select-list','checkbox-contracts','checkbox-mark','components/checkbox','components/implicit-submit','dialog-contracts','components/dialog','card-contracts','components/card','layout-contracts','components/layout','feedback-contracts','components/feedback']) {
+    for (const module of ['tooltip-contracts','components/tooltip','components/transient-position','interactive-row-contracts','components/interactive-row','components/list','components/ripple','radio-contracts','components/radio','components/radio-group','icon-button-contracts','components/icon-button','switch-contracts','components/switch','contracts','index','cohort','components/registration','presentation-text','field-contracts','textarea-contracts','components/textarea','components/tabs','components/field','button-contracts','components/button','select-contracts','components/select','components/select-list','checkbox-contracts','checkbox-mark','components/checkbox','components/implicit-submit','dialog-contracts','components/dialog','card-contracts','components/card','layout-contracts','components/layout','feedback-contracts','components/feedback']) {
       packageFiles.push('src/'+module+'.ts');
       for (const suffix of ['.js','.js.map','.d.ts','.d.ts.map']) packageFiles.push('dist/'+module+suffix);
     }
@@ -361,4 +362,6 @@ test('installed radio groups match original HA in three engines',{timeout:180_00
 
 let installedListQualified=false;
 test('installed interactive rows match independent original HA in three engines',{timeout:180_000},async()=>{assert.equal(installedCohortQualified&&installedSwitchQualified&&installedIconQualified&&installedRadioQualified&&installedRadioGroupQualified,true,'All retained installed-family phases must pass before interactive rows');await qualifyPackedInteractiveList(root,'interactive-row');installedListQualified=true;});
-test('installed interactive lists match independent original HA in three engines',{timeout:180_000},async()=>{assert.equal(installedListQualified,true,'Independent installed row qualification must pass before lists');await qualifyPackedInteractiveList(root,'list');});
+let installedRowsAndListsQualified=false;
+test('installed interactive lists match independent original HA in three engines',{timeout:180_000},async()=>{assert.equal(installedListQualified,true,'Independent installed row qualification must pass before lists');await qualifyPackedInteractiveList(root,'list');installedRowsAndListsQualified=true;});
+test('installed tooltip matches independent original HA and native descriptions in three engines',{timeout:180_000},async()=>{assert.equal(installedRowsAndListsQualified,true,'All retained installed-family phases must pass before tooltip');await qualifyPackedTooltip(root);});

@@ -684,8 +684,8 @@ HAUI-I46-R6 / HAUI-NativeKit-I46-C023 now has separate current-density
 InteractiveRow/List exports, preserving passive Row. Native action/link semantics,
 application-owned current/pressed state, roving focus and independent secondary
 siblings pass four actual installed bindings and 180 exact original/installed
-frames. Source validation passes 2,269 tests and full per-file coverage; the
-160-story/17-doc catalog passes 344 accessibility combinations. Ripple-related
+frames. The row/list increment passed 2,269 source tests and full per-file coverage; its
+160-story/17-doc catalog passed 344 accessibility combinations. Ripple-related
 axe contrast incompletes are retained explicitly and reproduced on the originals;
 accessible-profile text colors also pass direct composed-background checks.
 See [the contract](interactive-row-contract.md) and
@@ -736,3 +736,46 @@ separate work.
 | tests/consumers/fixtures/interactive-list/client.ts | create |
 | tests/original-controls/LICENSES/tinykeys-MIT.txt | create |
 | docs/evidence/ha-interactive-list-reference.json | create |
+
+### Controlled native Tooltip
+
+HAUI-I46-R6 / HAUI-NativeKit-I46-C025 adds controlled hover/focus help,
+actual native descriptions and owned transient positioning without a Home
+Assistant runtime. All four installed bindings and 96 exact unmasked original
+frames pass. Real narrow ShadowRoot scrolling and desktop 200% Spanish/dark zoom
+are recorded separately. Current source validation passes 2,355 tests with full
+per-file coverage; the 168-story/18-doc catalog passes 368 accessibility
+combinations. Contrast checker incompletes and measured opaque-color ratios
+remain explicit. See [the contract](tooltip-contract.md) and
+[cohort-bound evidence](evidence/ha-tooltip-reference.json). Twelve other common
+primitive cases, the remaining milestones and human/device qualification remain
+required.
+
+| Path | Change |
+| --- | --- |
+| packages/core/src/tooltip-contracts.ts | create |
+| packages/core/src/components/tooltip.ts | create |
+| packages/core/src/components/transient-position.ts | create |
+| tests/contracts/tooltip.test.ts | create |
+| tests/browser/tooltip.test.ts | create |
+| tests/browser/transient-position.test.ts | create |
+| packages/react/src/tooltip.ts | create |
+| packages/vue/src/tooltip.ts | create |
+| packages/angular/src/tooltip.ts | create |
+| packages/svelte/src/Tooltip.svelte | create |
+| tests/browser/tooltip-framework-fixture.ts | create |
+| tests/browser/react-tooltip.test.ts | create |
+| tests/browser/vue-tooltip.test.ts | create |
+| tests/browser/angular-tooltip.test.ts | create |
+| tests/browser/svelte-tooltip.test.mjs | create |
+| tests/browser/fixtures/SvelteTooltip.svelte | create |
+| docs/tooltip-contract.md | create |
+| tests/original-controls/upstream/components/ha-tooltip.ts | create |
+| stories/tooltip.example.ts | create |
+| stories/tooltip.stories.ts | create |
+| tests/browser/tooltip-example.test.ts | create |
+| tests/consumers/tooltips.ts | create |
+| tests/consumers/tooltip-visual.ts | create |
+| tests/consumers/fixtures/tooltip/index.html | create |
+| tests/consumers/fixtures/tooltip/client.ts | create |
+| docs/evidence/ha-tooltip-reference.json | create |

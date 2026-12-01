@@ -83,3 +83,7 @@ import type {RowPressEvent} from '@vypdev/ha-ui/interactive-row';
 import type {ListPressEvent} from '@vypdev/ha-ui/list';
 export interface InteractiveRowProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'|'style'|'lang'|'dir'> {state:InteractiveRowState;onPressRequest?:(event:RowPressEvent)=>void;onPress?:(detail:RowPressDetail)=>void;leading?:Snippet;trailing?:Snippet;secondary?:Snippet;}
 export interface ListProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'|'style'|'lang'|'dir'> {state:ListState;onPressRequest?:(event:ListPressEvent)=>void;onPress?:(detail:RowPressDetail)=>void;leading?:Readonly<Record<string,Snippet>>;trailing?:Readonly<Record<string,Snippet>>;secondary?:Readonly<Record<string,Snippet>>;}
+
+import type {TooltipState,TooltipRequestDetail} from '@vypdev/ha-ui/tooltip-contracts';
+import type {TooltipRequestEvent} from '@vypdev/ha-ui/tooltip';
+export interface TooltipProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'|'style'|'lang'|'dir'> {state:TooltipState;anchor?:HTMLElement|null;children?:Snippet;onOpenRequest?:(event:TooltipRequestEvent)=>void;onOpenChange?:(detail:TooltipRequestDetail)=>void;}

@@ -1,3 +1,5 @@
+import {registerTooltip} from '@vypdev/ha-ui/tooltip';
+registerTooltip();
 import {registerList} from '@vypdev/ha-ui/list';
 registerList();
 import {registerRadioGroup} from '@vypdev/ha-ui/radio-group';
