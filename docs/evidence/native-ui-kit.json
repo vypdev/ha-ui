@@ -954,7 +954,7 @@
       ],
       "scenario": "Search/filter/action pattern exposes query, clear, active filters, result count, loading/empty/error and typed intents without owning data fetch.",
       "status": "partial",
-      "evidence": "The shared renderer and four source bindings implement controlled search, filter groups, counts, result states and commands. The filter mode changes from dock to modal at the component's available width. Chromium source tests cover caret, IME, veto, focus, retry and resize. The catalog exercise projects the shared DataTable with fictional rows. Matching-artifact installed, SSR, independent originals and physical-device acceptance remain pending."
+      "evidence": "The shared renderer and all four installed bindings implement controlled search, filter groups, counts, result states and commands. The filter mode changes from dock to modal at the component's available width. Chromium source tests cover caret, IME, veto, focus, retry and resize. Production Next.js, Nuxt and SvelteKit exercise the same package and projected DataTable. The pinned Chromium, Firefox and WebKit pass the production interaction journey. Independent originals, remote and physical-device acceptance remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C038",
@@ -12896,6 +12896,16 @@
     "desktopLiveReference": "Home Assistant Settings, Entities, Spanish dark. Toolbar includes an active filter count and outlined search beside sorting, grouping and selection. Narrow emulation at 360 CSS px puts search above those controls and opens filters in an adaptive dialog.",
     "referenceFrontendSource": "20261028.8",
     "kitLayout": "Filters dock above 600 CSS px of available component width and open as a bottom sheet in narrower containers. Standalone app owns data, routing and actions.",
+    "packed": {
+      "frameworks": ["React", "Vue", "Angular", "Svelte"],
+      "durationMs": 131693.679426,
+      "coreArchiveSha256": "b7c3874313dcf521ec4af5318509b092ab9acc37aed64e6d870bce0b1998898b",
+      "coexistence": {"tags": 36, "independentLoadOrders": 2, "engines": 3},
+      "verified": ["query and veto", "modal and focus return", "checked filter", "action recovery", "DOM-free contract"]
+    },
+    "productionSSR": ["Next.js", "Nuxt", "SvelteKit"],
+    "productionBrowsers": ["Chromium", "Firefox", "WebKit"],
+    "catalogAccessibility": {"stories": 277, "docs": 34, "combinations": 880, "durationMs": 199400.833132},
     "previousCandidate": {
       "cohort": "sha256:a30bfe5d8093f3862ef54641e0299ab3f34d85ab42d40c620e89349aa03ccac7",
       "installedConsumers": ["React", "Vue", "Angular", "Svelte"],
@@ -12903,7 +12913,7 @@
       "productionEngines": ["Chromium", "Firefox", "WebKit"],
       "staticFailure": "The unassigned projected table lost resolved theme properties during loading. The current candidate keeps its slot assigned inside a hidden wrapper."
     },
-    "pending": ["matching-artifact installed consumers and SSR", "production browser and catalog matrix", "independent whole-frame original comparison", "physical mobile and virtual keyboard", "Companion"]
+    "pending": ["matching-head remote qualification", "independent whole-frame original comparison", "physical mobile and virtual keyboard", "Companion"]
   },
   "dataTableLiveReference": {
     "context": "Home Assistant Settings, Entities, Spanish dark. Closed the filter drawer and exited selection mode after inspection.",
