@@ -287,3 +287,11 @@ The calendar uses native dialog and button primitives, Gregorian civil-date arit
 localized inert labels and app-controlled acceptance, without importing
 Home Assistant, Web Awesome, Cally or an icon loader at runtime. The icon
 paths are based on the attributed Material Design Icons above.
+
+Segmented time field layout adapts the Home Assistant frontend 20261028.8
+(Apache-2.0) time input and base time input:
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-time-input.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-base-time-input.ts
+The time field uses native spinbuttons and the kit's shared select renderer.
+The model retains civil-time literals and sends app-controlled value requests.
+The clear icon is based on the attributed Material Design Icons above.

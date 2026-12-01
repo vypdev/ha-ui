@@ -5,12 +5,15 @@ import {TestBed,type ComponentFixture} from '@angular/core/testing';
 import {BrowserTestingModule,platformBrowserTesting} from '@angular/platform-browser/testing';
 import {FormControl,FormGroup,ReactiveFormsModule,FormsModule,NgModel} from '@angular/forms';
 import {By} from '@angular/platform-browser';
-import {DateField,NumberField,Slider,TextField} from '../../packages/angular/src/index.js';
+import {DateField,TimeField,NumberField,Slider,TextField} from '../../packages/angular/src/index.js';
 import {registerSlider,type SliderEvent} from '../../packages/core/src/components/slider.js';
 import {sliderHost,sliderModel,proposeSlider,nestedSliderRequest} from './field-framework-fixture.js';
 import {registerDateField,type DateFieldEvent} from '../../packages/core/src/components/date-field.js';
+import {registerTimeField,type TimeFieldEvent} from '../../packages/core/src/components/time-field.js';
 import {dateHost,dateModel,proposeDate,nestedDateRequest} from './field-framework-fixture.js';
+import {timeHost,timeModel,proposeTime,nestedTimeRequest} from './field-framework-fixture.js';
 import type {DateFieldValue} from '../../packages/core/src/date-field-contracts.js';
+import type {TimeFieldValue} from '../../packages/core/src/time-field-contracts.js';
 import {registerNumberField,type NumberFieldEvent} from '../../packages/core/src/components/number-field.js';
 import type {NumberFieldValue} from '../../packages/core/src/number-field-contracts.js';
 import {numberHost,numberModel,proposeNumber,nestedNumberRequest} from './field-framework-fixture.js';
@@ -131,6 +134,50 @@ test('standalone Angular date bindings reflect input props without a form direct
   proposeDate(host,'2024-03-01');host.dispatchEvent(new FocusEvent('focusout',{relatedTarget:host}));
   host.focus();host.shadowRoot!.querySelector('input')!.blur();
   expect(fixture.componentInstance.observe).toHaveBeenCalledTimes(1);expect(host.value).toBe('2024-02-28');
+});
+
+@Component({standalone:true,imports:[TimeField,ReactiveFormsModule],template:`
+ <form id="time-form" [formGroup]="group">
+  <vyp-ha-time-field [state]="state()" defaultValue="08:05" name="time" [form]="'time-form'" formControlName="time" (valueRequest)="observe($event)" />
+ </form>`})
+class TimeConsumer {
+  state=signal(timeModel());
+  group=new FormGroup({time:new FormControl<TimeFieldValue>(null)});
+  observe=vi.fn((event:TimeFieldEvent)=>{if(event.detail.value==='09:01')event.preventDefault();});
+}
+@Component({standalone:true,imports:[TimeField],template:`
+ <form><vyp-ha-time-field [state]="state" value="08:05" [disabled]="disabled()" (valueRequest)="observe($event)" /></form>`})
+class PlainTimeConsumer{
+  state=timeModel();
+  disabled=signal(true);
+  observe=vi.fn((_event:TimeFieldEvent)=>{});
+}
+
+test('Angular time CVA validates, retains veto and handles native reset and teardown',async()=>{
+  registerTimeField();const fixture=TestBed.createComponent(TimeConsumer);fixture.detectChanges();await fixture.whenStable();
+  const host=timeHost(),{group,observe,state}=fixture.componentInstance;await host.updateComplete;
+  const control=group.controls.time;
+  expect(control.errors?.['haTimeField'].valueMissing).toBe(true);
+  nestedTimeRequest(host);proposeTime(host,'09:01');expect(observe).toHaveBeenCalledTimes(1);expect(control.value).toBeNull();
+  proposeTime(host,'09:02');expect(control.value).toBe('09:02');expect(control.valid).toBe(true);
+  expect(formEntries()).toEqual([['time','09:02']]);
+  control.setValue('07:59');expect(control.errors?.['haTimeField'].rangeUnderflow).toBe(true);
+  state.set(timeModel({readOnly:true}));fixture.detectChanges();expect(control.valid).toBe(true);
+  state.set(timeModel());fixture.detectChanges();expect(control.valid).toBe(false);
+  host.dispatchEvent(new FocusEvent('focusout',{relatedTarget:host}));
+  host.focus();host.shadowRoot!.querySelector('input')!.blur();expect(control.touched).toBe(true);
+  host.form!.reset();expect(control.value).toBeNull();expect(host.value).toBeNull();expect(control.pristine).toBe(true);
+  control.disable();await host.updateComplete;expect(formEntries()).toEqual([]);
+  fixture.destroy();proposeTime(host,'09:03');expect(observe).toHaveBeenCalledTimes(3);
+});
+
+test('standalone Angular time bindings reflect input props without a form directive',async()=>{
+  registerTimeField();const fixture=TestBed.createComponent(PlainTimeConsumer);fixture.detectChanges();await fixture.whenStable();
+  const host=timeHost();await host.updateComplete;expect(host.disabled).toBe(true);
+  fixture.componentInstance.disabled.set(false);fixture.detectChanges();await host.updateComplete;
+  proposeTime(host,'09:01');host.dispatchEvent(new FocusEvent('focusout',{relatedTarget:host}));
+  host.focus();host.shadowRoot!.querySelector('input')!.blur();
+  expect(fixture.componentInstance.observe).toHaveBeenCalledTimes(1);expect(host.value).toBe('08:05');
 });
 
 @Component({standalone:true,imports:[NumberField,ReactiveFormsModule],template:`

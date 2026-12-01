@@ -1,5 +1,5 @@
 <script setup>
-import {sectionsState, progressState, dateFieldState,numberFieldState, sliderState, toastState} from '@vypdev/ha-ui';
+import {sectionsState, progressState, dateFieldState,timeFieldState,numberFieldState, sliderState, toastState} from '@vypdev/ha-ui';
 const dashboardState = sectionsState({label: 'SSR dashboard', items: [{id: 'task', columns: 12}]});
 const taskProgress = progressState({label: 'SSR task progress', value: 3, max: 4});
 import {registerSections} from '@vypdev/ha-ui/sections';
@@ -7,15 +7,17 @@ import {registerProgress} from '@vypdev/ha-ui/progress';
 registerSections();
 registerProgress();
 import {registerDateField} from '@vypdev/ha-ui/date-field';
+import {registerTimeField} from '@vypdev/ha-ui/time-field';
 import {registerNumberField} from '@vypdev/ha-ui/number-field';
 import {registerSlider} from '@vypdev/ha-ui/slider';
 import {registerToast} from '@vypdev/ha-ui/toast';
-registerDateField();registerNumberField();registerSlider();registerToast();
+registerDateField();registerTimeField();registerNumberField();registerSlider();registerToast();
 const dateState=dateFieldState({label:'SSR start date',min:'2024-02-01',max:'2024-04-30',today:'2024-02-28'});
+const timeState=timeFieldState({label:'SSR start time',clock:24,precision:'millisecond'});
 const setpointState=numberFieldState({label:'SSR setpoint',min:-10,max:35,step:0.25});
 const brightnessState=sliderState({label:'SSR brightness',step:5});
 import {ref,shallowRef} from 'vue';
-import {Tabs,TextField,TextArea,Menu,Expansion,Chip,Badge,SettingsSection,FormRow,PageActions,Sections,Progress,DateField,NumberField,Slider,Toast} from '@vypdev/ha-ui-vue';
+import {Tabs,TextField,TextArea,Menu,Expansion,Chip,Badge,SettingsSection,FormRow,PageActions,Sections,Progress,DateField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-vue';
 import {registerTextArea} from '@vypdev/ha-ui/textarea';
 import {textAreaState} from '@vypdev/ha-ui/textarea-contracts';
 import {registerTabs} from '@vypdev/ha-ui/tabs';
@@ -36,7 +38,7 @@ import {registerChip} from '@vypdev/ha-ui/chip';
 import {registerBadge} from '@vypdev/ha-ui/badge';
 import {chipState,badgeState} from '@vypdev/ha-ui/chip-badge-contracts';
 registerChip();registerBadge();
-const setpoint=ref(2.5),brightness=ref(35),date=ref('2024-02-28');
+const setpoint=ref(2.5),brightness=ref(35),date=ref('2024-02-28'),time=ref('08:05:07.04');
 const toastOpen=ref(true);
 const compactFilterModel=selected=>chipState({id:'filter',label:'SSR filter',kind:'filter',selected});
 const compactInputModel=chipState({id:'input',label:'SSR item',kind:'input',removeLabel:'Remove SSR item'});
@@ -62,6 +64,7 @@ const settingsName=ref('Kitchen'),settingsSubmits=ref(0);
 <form v-if="mounted" aria-label="SSR numeric form">
   <NumberField :state="setpointState" v-model="setpoint" :default-value="2.5" name="setpoint" />
   <DateField :state="dateState" v-model="date" default-value="2024-02-28" name="start" />
+  <TimeField :state="timeState" v-model="time" default-value="08:05:07.04" name="time" />
   <Slider :state="brightnessState" v-model="brightness" :default-value="35" name="brightness" />
 </form>
 <Toast v-if="mounted" id="ssr-toast" :state="toastState({message:'SSR sync complete',placement:'inline',open:toastOpen,dismissLabel:'Close SSR notification'})"

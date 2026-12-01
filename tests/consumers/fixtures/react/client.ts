@@ -217,19 +217,21 @@ registerSections();registerProgress();
 import {shellState} from '@vypdev/ha-ui/shell-contracts';
 import {registerAppShell} from '@vypdev/ha-ui/shell';
 registerAppShell();
-import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DateField,NumberField,Slider,Toast} from '@vypdev/ha-ui-react';
-import {dateFieldState,numberFieldState,sliderState,toastState,type NumberFieldValue,type DateFieldValue} from '@vypdev/ha-ui';
+import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DateField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-react';
+import {dateFieldState,timeFieldState,numberFieldState,sliderState,toastState,type NumberFieldValue,type DateFieldValue,type TimeFieldValue} from '@vypdev/ha-ui';
 import {registerDateField} from '@vypdev/ha-ui/date-field';
+import {registerTimeField} from '@vypdev/ha-ui/time-field';
 import {registerNumberField} from '@vypdev/ha-ui/number-field';
 import {registerSlider} from '@vypdev/ha-ui/slider';
 import {registerToast} from '@vypdev/ha-ui/toast';
-registerDateField();registerNumberField();registerSlider();registerToast();
+registerDateField();registerTimeField();registerNumberField();registerSlider();registerToast();
 const setpointState=numberFieldState({label:'Installed setpoint',min:-10,max:35,step:0.25,required:true});
 const startDateState=dateFieldState({label:'Installed start date',min:'2024-02-01',max:'2024-04-30',today:'2024-02-28'});
+ const startTimeState=timeFieldState({label:'Installed start time',clock:24,precision:'millisecond'});
  const brightnessState=sliderState({label:'Installed brightness',step:5});
 function SettingsFixture(){
  const [drawerOpen,setDrawerOpen]=useState(false);
- const [setpoint,setSetpoint]=useState<NumberFieldValue>(2.5),[brightness,setBrightness]=useState(35),[date,setDate]=useState<DateFieldValue>('2024-02-28');
+ const [setpoint,setSetpoint]=useState<NumberFieldValue>(2.5),[brightness,setBrightness]=useState(35),[date,setDate]=useState<DateFieldValue>('2024-02-28'),[time,setTime]=useState<TimeFieldValue>('08:05:07.04');
  const [notice,setNotice]=useState<'alert'|'status'|'closed'>('alert');
  const [spanish,setSpanish]=useState(false),[visible,setVisible]=useState(true),[name,setName]=useState('Kitchen'),[saved,setSaved]=useState(''),[submits,setSubmits]=useState(0);
  return createElement('section',null,createElement('button',{onClick:()=>setSpanish(!spanish)},'Settings Spanish'),createElement('button',{onClick:()=>setVisible(!visible)},'Toggle settings components'),createElement('output',{'aria-label':'Settings saved'},saved),createElement('output',{'aria-label':'Settings submits'},String(submits)),
@@ -246,6 +248,8 @@ function SettingsFixture(){
     onValueRequest:event=>{if(event.detail.value===12)event.preventDefault();}}),
    createElement(DateField,{state:startDateState,value:date,defaultValue:'2024-02-28',name:'start',onValueChange:setDate,
     onValueRequest:event=>{if(event.detail.value==='2024-03-01')event.preventDefault();}}),
+   createElement(TimeField,{state:startTimeState,value:time,defaultValue:'08:05:07.04',name:'time',onValueChange:setTime,
+    onValueRequest:event=>{if(event.detail.value==='08:59:07.04')event.preventDefault();}}),
    createElement(Slider,{state:brightnessState,value:brightness,defaultValue:35,name:'brightness',onValueChange:setBrightness,
     onValueRequest:event=>{if(event.detail.value===25)event.preventDefault();}})):null,
  visible?createElement(Toast,{id:'bound-toast',state:toastState({placement:'inline',open:notice!=='closed',tone:notice==='alert'?'alert':'status',

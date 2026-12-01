@@ -173,6 +173,23 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     await page.setViewportSize({width:360,height:760});
     const dateField={localizedSpanishDark:true,leapBoundary:true,rtlKeys:true,nativeFormAndReset:true,modes:['sheet','anchored'],focusRestored:true};
 
+    await visit(page,origin,'forms-time-field--milliseconds','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
+    const time=page.getByRole('group',{name:'Hora de inicio',exact:true});
+    const minutes=time.getByRole('spinbutton',{name:'Minutos',exact:true});
+    const milliseconds=time.getByRole('spinbutton',{name:'Milisegundos',exact:true});
+    assert.equal(await milliseconds.inputValue(),'070');
+    await minutes.fill('61');
+    await minutes.press('Enter');
+    assert.equal(await minutes.getAttribute('aria-invalid'),'true');
+    await minutes.fill('15');
+    await minutes.press('Enter');
+    await page.waitForFunction(()=>new FormData(document.querySelector('form')!).get('time')==='17:15:59.07');
+    await page.getByRole('button',{name:'Guardar hora',exact:true}).click();
+    await page.getByText('17:15:59.07',{exact:true}).waitFor();
+    await page.getByRole('button',{name:'Restablecer hora',exact:true}).click();
+    await page.waitForFunction(()=>new FormData(document.querySelector('form')!).get('time')==='08:05');
+    const timeField={nativeSpinbuttons:true,localizedSpanishDark:true,invalidCorrection:true,literalPrecision:true,nativeFormAndReset:true};
+
     await visit(page,origin,'forms-slider--right-to-left','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
     const slider=page.getByRole('slider',{name:'Brillo',exact:true});
     assert.equal(await slider.inputValue(),'65');
@@ -198,7 +215,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     const toastNotice={nativeTopLayer:true,spanish:true,keyboardCloseAndReopen:true};
 
     assert.deepEqual({errors,external,badAssets},{errors:[],external:[],badAssets:[]});
-    evidence.push({engine,version:browser.version(),panels,overflow,forms,implicitSubmit,decimalField,textArea,checkbox,select,dialog,card,layout,feedback,compact,settings,nativeDashboard,numberField,dateField,sliderField,toastNotice,errors,external,badAssets});
+    evidence.push({engine,version:browser.version(),panels,overflow,forms,implicitSubmit,decimalField,textArea,checkbox,select,dialog,card,layout,feedback,compact,settings,nativeDashboard,numberField,dateField,timeField,sliderField,toastNotice,errors,external,badAssets});
    }finally{await browser?.close();await isolated?.dispose();}
   });
   assert.equal(evidence.length,3,'Every supported browser family must pass');

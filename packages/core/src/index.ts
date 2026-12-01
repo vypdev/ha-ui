@@ -67,3 +67,5 @@ export {toastIntent, toastState, ToastInputError} from './toast-contracts.js';
 export type {ToastIntent, ToastState} from './toast-contracts.js';
 export {dateFieldIntent, dateFieldState, dateFieldValue, dateFieldValidity, formatDateFieldValue, DateFieldInputError} from './date-field-contracts.js';
 export type {DateFieldIntent, DateFieldReason, DateFieldState, DateFieldValue, DatePickerLabels} from './date-field-contracts.js';
+export {timeFieldIntent, timeFieldState, timeFieldValue, timeFieldValidity, TimeFieldInputError} from './time-field-contracts.js';
+export type {TimeFieldClock, TimeFieldIntent, TimeFieldLabels, TimeFieldPrecision, TimeFieldReason, TimeFieldState, TimeFieldValue} from './time-field-contracts.js';

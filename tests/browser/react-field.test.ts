@@ -1,12 +1,15 @@
 import {afterEach,expect,test,vi} from 'vitest';
 import {act,createElement,StrictMode,useState} from 'react';
 import {createRoot,type Root} from 'react-dom/client';
-import {DateField,NumberField,Slider,TextField} from '../../packages/react/src/index.js';
+import {DateField,TimeField,NumberField,Slider,TextField} from '../../packages/react/src/index.js';
 import {registerSlider,type SliderEvent} from '../../packages/core/src/components/slider.js';
 import {sliderHost,sliderModel,proposeSlider,nestedSliderRequest} from './field-framework-fixture.js';
 import {registerDateField,type DateFieldEvent} from '../../packages/core/src/components/date-field.js';
+import {registerTimeField,type TimeFieldEvent} from '../../packages/core/src/components/time-field.js';
 import {dateHost,dateModel,proposeDate,nestedDateRequest} from './field-framework-fixture.js';
+import {timeHost,timeModel,proposeTime,nestedTimeRequest} from './field-framework-fixture.js';
 import type {DateFieldValue} from '../../packages/core/src/date-field-contracts.js';
+import type {TimeFieldValue} from '../../packages/core/src/time-field-contracts.js';
 import {registerNumberField,type NumberFieldEvent} from '../../packages/core/src/components/number-field.js';
 import type {NumberFieldValue} from '../../packages/core/src/number-field-contracts.js';
 import {numberHost,numberModel,proposeNumber,nestedNumberRequest} from './field-framework-fixture.js';
@@ -88,6 +91,30 @@ test('React date field controls nullable model, veto, form reset and teardown',a
   await act(()=>proposeDate(host,'2024-03-02'));expect(host.value).toBe('2024-02-28');expect(host.hasAttribute('form')).toBe(false);
   await act(()=>root!.unmount());root=undefined;
   proposeDate(host,'2024-03-02');expect(observe).toHaveBeenCalledTimes(3);
+});
+
+test('React time field controls nullable model, veto, form reset and teardown',async()=>{
+  registerTimeField();
+  const container=document.createElement('main');document.body.append(container);root=createRoot(container);
+  const observe=vi.fn((event:TimeFieldEvent)=>{if(event.detail.value==='09:01')event.preventDefault();});
+  const state=timeModel();
+  function Consumer({options}:{options:boolean}){
+    const [value,setValue]=useState<TimeFieldValue>(null);
+    return createElement('form',{id:'time-form'},createElement(TimeField,{state,value,
+      ...(options&&{name:'time',defaultValue:'08:05',disabled:false,form:'time-form',onValueRequest:observe,onValueChange:setValue})}));
+  }
+  await act(()=>root!.render(createElement(Consumer,{options:true})));
+  const host=timeHost();await host.updateComplete;
+  expect(host.value).toBeNull();expect(host.form?.id).toBe('time-form');
+  await act(()=>{nestedTimeRequest(host);proposeTime(host,'09:01');});
+  expect(host.value).toBeNull();expect(observe).toHaveBeenCalledTimes(1);
+  await act(()=>proposeTime(host,'09:02'));
+  expect(host.value).toBe('09:02');expect(formEntries()).toEqual([['time','09:02']]);
+  await act(()=>host.form!.reset());expect(host.value).toBe('08:05');
+  await act(()=>root!.render(createElement(Consumer,{options:false})));
+  await act(()=>proposeTime(host,'09:03'));expect(host.value).toBe('08:05');expect(host.hasAttribute('form')).toBe(false);
+  await act(()=>root!.unmount());root=undefined;
+  proposeTime(host,'09:03');expect(observe).toHaveBeenCalledTimes(3);
 });
 
 test('React number field controls nullable model, veto, form reset and teardown',async()=>{

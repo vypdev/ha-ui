@@ -49,6 +49,14 @@
       "types": "./dist/components/date-field.d.ts",
       "import": "./dist/components/date-field.js"
     },
+    "./time-field-contracts": {
+      "types": "./dist/time-field-contracts.d.ts",
+      "import": "./dist/time-field-contracts.js"
+    },
+    "./time-field": {
+      "types": "./dist/components/time-field.d.ts",
+      "import": "./dist/components/time-field.js"
+    },
     "./number-field-contracts": {
       "types": "./dist/number-field-contracts.d.ts",
       "import": "./dist/number-field-contracts.js"

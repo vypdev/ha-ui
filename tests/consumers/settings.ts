@@ -74,11 +74,25 @@ export async function exerciseFrameworkSettings(page:Page){
  assert.equal(await date.inputValue(),'2/29/2024');
  await page.keyboard.press('Escape');
  await calendar.waitFor({state:'hidden'});
- assert.deepEqual(await numeric.evaluate(form=>[...new FormData(form as HTMLFormElement)]),[['setpoint','-2.25'],['start','2024-02-29'],['brightness','100']]);
+ const time=numeric.getByRole('group',{name:'Installed start time'});
+ const minutes=time.getByRole('spinbutton',{name:'Minutes'});
+ const fraction=time.getByRole('spinbutton',{name:'Milliseconds'});
+ assert.equal(await fraction.inputValue(),'040');
+ await minutes.fill('62');
+ await minutes.press('Enter');
+ assert.equal(await minutes.getAttribute('aria-invalid'),'true');
+ assert.equal(await numeric.evaluate(form=>new FormData(form as HTMLFormElement).get('time')),'08:05:07.04');
+ await minutes.fill('59');
+ await minutes.press('Enter');
+ await page.waitForFunction(()=>document.querySelector('vyp-ha-time-field')?.shadowRoot?.querySelector<HTMLInputElement>('#minute')?.value==='05');
+ await minutes.fill('15');
+ await minutes.press('Enter');
+ await page.waitForFunction(()=>new FormData(document.querySelector<HTMLFormElement>('#bound-numeric-form')!).get('time')==='08:15:07.04');
+ assert.deepEqual(await numeric.evaluate(form=>[...new FormData(form as HTMLFormElement)]),[['setpoint','-2.25'],['start','2024-02-29'],['time','08:15:07.04'],['brightness','100']]);
  await numeric.evaluate(form=>(form as HTMLFormElement).reset());
  await page.waitForFunction(()=>{
    const data=new FormData(document.querySelector<HTMLFormElement>('#bound-numeric-form')!);
-   return data.get('setpoint')==='2.5'&&data.get('brightness')==='35'&&data.get('start')==='2024-02-28';
+   return data.get('setpoint')==='2.5'&&data.get('brightness')==='35'&&data.get('start')==='2024-02-28'&&data.get('time')==='08:05:07.04';
  });
  const toast=page.locator('#bound-toast');
  await toast.getByRole('alert').getByText('Settings sync paused.',{exact:true}).waitFor();
@@ -86,5 +100,5 @@ export async function exerciseFrameworkSettings(page:Page){
  await toast.getByRole('status').getByText('Settings synced.',{exact:true}).waitFor();
  await toast.getByRole('button',{name:'Close settings notice',exact:true}).press('Space');
  await toast.locator('[part=toast]').waitFor({state:'hidden'});
- return{shellDrawerAndFocus:true,progressUnknownToKnown:true,sectionsResizeAndFocus:true,actualCompiledBinding:true,nativeForm:true,nativeKeyboard:true,acceptedValueAndFocusPreserved:true,runtimeSpanish:true,narrow320:true,teardownAndSingularRemount:true,numericControls:{nativeForm:true,negativeDecimal:true,sliderRtlAndEnd:true,controlledVeto:true,reset:true},dateField:{leapDay:true,draftAndVeto:true,nativeFormAndReset:true},toastRecovery:true};
+ return{shellDrawerAndFocus:true,progressUnknownToKnown:true,sectionsResizeAndFocus:true,actualCompiledBinding:true,nativeForm:true,nativeKeyboard:true,acceptedValueAndFocusPreserved:true,runtimeSpanish:true,narrow320:true,teardownAndSingularRemount:true,numericControls:{nativeForm:true,negativeDecimal:true,sliderRtlAndEnd:true,controlledVeto:true,reset:true},dateField:{leapDay:true,draftAndVeto:true,nativeFormAndReset:true},timeField:{literalPrecision:true,invalidCorrection:true,controlledVeto:true,nativeReset:true},toastRecovery:true};
 }

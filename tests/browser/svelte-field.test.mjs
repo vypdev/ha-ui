@@ -3,12 +3,15 @@ import {mount,unmount,flushSync} from 'svelte';
 import Consumer from './fixtures/SvelteField.svelte';
 import TextField from '../../packages/svelte/src/Field.svelte';
 import DateField from '../../packages/svelte/src/DateField.svelte';
+import TimeField from '../../packages/svelte/src/TimeField.svelte';
 import NumberField from '../../packages/svelte/src/NumberField.svelte';
 import Slider from '../../packages/svelte/src/Slider.svelte';
 import {registerSlider} from '../../packages/core/src/components/slider.js';
 import {sliderHost,sliderModel,proposeSlider,nestedSliderRequest} from './field-framework-fixture.js';
 import {registerDateField} from '../../packages/core/src/components/date-field.js';
+import {registerTimeField} from '../../packages/core/src/components/time-field.js';
 import {dateHost,dateModel,proposeDate,nestedDateRequest} from './field-framework-fixture.js';
+import {timeHost,timeModel,proposeTime,nestedTimeRequest} from './field-framework-fixture.js';
 import {registerNumberField} from '../../packages/core/src/components/number-field.js';
 import {numberHost,numberModel,proposeNumber,nestedNumberRequest} from './field-framework-fixture.js';
 import {registerField} from '../../packages/core/src/components/field.js';
@@ -66,6 +69,22 @@ test('Svelte date field keeps a controlled model and releases observers',async()
   owner.reset();expect(host.value).toBe('2024-02-28');
   await unmount(instance);instance=undefined;
   proposeDate(host,'2024-03-02');expect(observe).toHaveBeenCalledTimes(3);
+});
+
+test('Svelte time field keeps a controlled model and releases observers',async()=>{
+  registerTimeField();const state=timeModel();
+  attach(TimeField,{state,value:null});const first=timeHost();await first.updateComplete;
+  proposeTime(first,'09:01');expect(first.value).toBeNull();await unmount(instance);instance=undefined;
+  const observe=vi.fn(event=>{if(event.detail.value==='09:01')event.preventDefault();});
+  const change=vi.fn(value=>{timeHost().value=value;});
+  const owner=document.createElement('form');owner.id='time-form';document.body.append(owner);
+  attach(TimeField,{state,value:null,form:owner.id,name:'time',defaultValue:'08:05',disabled:false,onValueRequest:observe,onValueChange:change});
+  const host=timeHost();await host.updateComplete;
+  nestedTimeRequest(host);proposeTime(host,'09:01');expect(change).not.toHaveBeenCalled();expect(observe).toHaveBeenCalledTimes(1);
+  proposeTime(host,'09:02');expect(host.value).toBe('09:02');expect(formEntries()).toEqual([['time','09:02']]);
+  owner.reset();expect(host.value).toBe('08:05');
+  await unmount(instance);instance=undefined;
+  proposeTime(host,'09:03');expect(observe).toHaveBeenCalledTimes(3);
 });
 
 test('Svelte number field keeps a controlled model and releases observers',async()=>{

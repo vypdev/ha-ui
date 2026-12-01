@@ -1,11 +1,14 @@
 import {afterEach,expect,test,vi} from 'vitest';
 import {createApp,h,nextTick,shallowRef,type App} from 'vue';
-import {DateField,NumberField,Slider,TextField} from '../../packages/vue/src/index.js';
+import {DateField,TimeField,NumberField,Slider,TextField} from '../../packages/vue/src/index.js';
 import {registerSlider,type SliderEvent} from '../../packages/core/src/components/slider.js';
 import {sliderHost,sliderModel,proposeSlider,nestedSliderRequest} from './field-framework-fixture.js';
 import {registerDateField,type DateFieldEvent} from '../../packages/core/src/components/date-field.js';
+import {registerTimeField,type TimeFieldEvent} from '../../packages/core/src/components/time-field.js';
 import {dateHost,dateModel,proposeDate,nestedDateRequest} from './field-framework-fixture.js';
+import {timeHost,timeModel,proposeTime,nestedTimeRequest} from './field-framework-fixture.js';
 import type {DateFieldValue} from '../../packages/core/src/date-field-contracts.js';
+import type {TimeFieldValue} from '../../packages/core/src/time-field-contracts.js';
 import {registerNumberField,type NumberFieldEvent} from '../../packages/core/src/components/number-field.js';
 import type {NumberFieldValue} from '../../packages/core/src/number-field-contracts.js';
 import {numberHost,numberModel,proposeNumber,nestedNumberRequest} from './field-framework-fixture.js';
@@ -71,6 +74,23 @@ test('Vue date field accepts a nullable model and native reset',async()=>{
   expect(model.value).toBe('2024-02-29');expect(formEntries()).toEqual([['date','2024-02-29']]);
   host.form!.reset();await nextTick();expect(model.value).toBe('2024-02-28');
   app.unmount();app=undefined;proposeDate(host,'2024-03-02');expect(observe).toHaveBeenCalledTimes(3);
+});
+
+test('Vue time field accepts a nullable model and native reset',async()=>{
+  registerTimeField();
+  const model=shallowRef<TimeFieldValue>(null),external=shallowRef(false),state=timeModel();
+  const observe=vi.fn((event:TimeFieldEvent)=>{if(event.detail.value==='09:01')event.preventDefault();});
+  const target=document.createElement('main');document.body.append(target);
+  app=createApp({render:()=>h('form',{id:'time-form'},[h(TimeField,{state,modelValue:model.value,
+    name:'time',defaultValue:'08:05',form:external.value?'time-form':undefined,onValueRequest:observe,
+    'onUpdate:modelValue':(value:TimeFieldValue)=>{model.value=value;}})])});
+  app.mount(target);
+  const host=timeHost();await host.updateComplete;
+  expect(host.value).toBeNull();nestedTimeRequest(host);proposeTime(host,'09:01');expect(observe).toHaveBeenCalledTimes(1);
+  external.value=true;await nextTick();proposeTime(host,'09:02');await nextTick();
+  expect(model.value).toBe('09:02');expect(formEntries()).toEqual([['time','09:02']]);
+  host.form!.reset();await nextTick();expect(model.value).toBe('08:05');
+  app.unmount();app=undefined;proposeTime(host,'09:03');expect(observe).toHaveBeenCalledTimes(3);
 });
 
 test('Vue number field accepts a nullable model and native reset',async()=>{
