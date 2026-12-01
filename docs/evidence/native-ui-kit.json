@@ -9481,7 +9481,15 @@
     "staticDurationMs": 438706.816875
   },
   "remoteQualification": {
-    "status": "Pending publication/qualification of this exact InteractiveRow/List increment; previous Radio revision remains separately recorded.",
+    "sourceRevision": "51323f883c66cf5e2f648100ec797ba21fafb6a1",
+    "status": "CI, Branch Sync and PR passed. Commit assessment exhausted its fixed evidence-review time budget after 1/3 acceptance batches; no complete matching-head acceptance claimed.",
+    "ci": "https://github.com/vypdev/ha-ui/actions/runs/46579795358",
+    "branchSync": "https://github.com/vypdev/ha-ui/actions/runs/46579795372",
+    "pullRequest": "https://github.com/vypdev/ha-ui/actions/runs/46579801447",
+    "commit": "https://github.com/vypdev/ha-ui/actions/runs/46579795532",
+    "failure": "validation.evidence-unavailable; batch 2; reason time-budget; source tests and installed CI passed.",
+    "recovery": "Lossless repeated-value compaction of all 180 row/list receipts; same expanded byte hash and unchanged production archives. Pending new-head complete assessment.",
+    "rollback": "Previous bf8c64a Radio cohort retained until all four workflows pass for the repaired head.",
     "componentCohort": "sha256:ad69f5ba6d342d3b428b34d6299e5f1b6c6b401d053b9230c0f67b37ef575f87",
     "previousQualifiedSourceRevision": "bf8c64a2ee43f6119a215df56dcf9d12335da431"
   },

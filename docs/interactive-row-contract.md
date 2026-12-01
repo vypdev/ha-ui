@@ -165,3 +165,28 @@ as a contrast pass. Accessible-profile tests also measure title and supporting
 text against the actual composited selection/card background. Exact reference
 paint, automated contrast, human assistive-technology and hardware checks remain
 distinct evidence.
+
+
+## Lossless evidence encoding
+
+The row/list reference retains all 180 original/installed visual receipts and
+all native behavior, geometry, font, contrast, archive and provenance fields.
+Repeated values use local JSON pointers into `sharedValues`. Summaries stay
+expanded; each visual receipt and shared value occupies one line. This reduces
+the evidence from 1,504,469 to 341,245 bytes without changing a result.
+
+To reconstruct the exact previously qualified document, recursively replace
+objects containing only `$ref` with their `#/sharedValues/<sha256>` value inside
+`stateReceipts`, then remove `sharedValues` and `evidenceEncoding`. Every shared
+key hashes its expanded value using UTF-8 Python `json.dumps(value,
+ensure_ascii=False,sort_keys=True,separators=(',',':'))`. The expanded document's
+canonical hash and original pretty-printed byte hash are recorded in
+`evidenceEncoding`; expansion was verified byte-for-byte against commit
+`51323f883c66cf5e2f648100ec797ba21fafb6a1`. No thresholds, reference states, source
+files or production archives change in this evidence-only repair.
+
+CI, Branch Sync and PR checks passed for that commit. Its Commit workflow
+[exhausted its evidence-assessment time budget](https://github.com/vypdev/ha-ui/actions/runs/46579795532)
+after one of three acceptance batches. The previous fully qualified Radio
+cohort remains the rollback until a complete matching-head assessment passes.
+The native UI kit and human/device qualification remain incomplete.
