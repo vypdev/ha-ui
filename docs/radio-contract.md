@@ -97,3 +97,16 @@ The original radio-button appearance is outside this default-circle receipt.
 Real 200% zoom, VoiceOver, physical touch, virtual keyboard and Companion remain
 unperformed for this new family. Earlier real-zoom observations of the selector,
 Switch and IconButton do not qualify radios.
+
+
+The full 150 original/installed receipts in
+[the reference evidence](evidence/ha-radio-reference.json) use standard local JSON
+pointers into `sharedValues` to avoid repeating measurement objects. Only
+`stateReceipts` is encoded. Recursively expand each pointer and verify its value
+against the SHA-256 key, then omit `evidenceEncoding` and `sharedValues`. Python
+`json.dumps(value,ensure_ascii=False,indent=2)` plus a final newline reproduces the
+recorded expanded document byte hash. The canonical document hash is also
+recorded. Independent reconstruction was byte-identical to the complete evidence
+at `447425789e72c9d6afc7618f5f5c33f1dc3b87a8`; no record, image hash, behavior
+observation or limitation was removed. This representation changes no renderer,
+archive, test, comparison threshold or qualification result.

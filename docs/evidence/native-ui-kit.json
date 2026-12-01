@@ -9494,7 +9494,7 @@
     "staticDurationMs": 452597.930167
   },
   "remoteQualification": {
-    "status": "Pending publication/qualification of the source-test pointer-isolation repair. Product code, cohort and all five previously qualified local archives are unchanged.",
+    "status": "Pending publication/qualification of documentation-only lossless Radio evidence compaction. Product source, cohort, five archives, tests, SDD and thresholds unchanged from4474257.",
     "componentCohort": "sha256:1c69b42b5fe6c21cba808ef71aea19ddcbd6885ce758b482295423bb203cb032",
     "previousQualifiedSourceRevision": "fd274e437db7a3731de333c4147ebfcbdd9b8620"
   },
@@ -11321,5 +11321,26 @@
       "allFourMetricsPercent": 100
     },
     "limitations": "This repair adds portable test isolation, not human/device qualification or a change to Tooltip behavior."
+  },
+  "previousTooltipPointerRemoteQualification": {
+    "sourceRevision": "447425789e72c9d6afc7618f5f5c33f1dc3b87a8",
+    "ci": "https://github.com/vypdev/ha-ui/actions/runs/46601657954",
+    "ciAttempt1": "Source2355/154 and first installed phase/four actual compiled bindings passed. Retained Switch Chromium/light/focus-off part crop differed in two pixels, peak RGB3, alpha unchanged; whole frame exact. Exact same CI archives subsequently passed all96 installed Switch cases locally in Linux. Cause remains unresolved; no new tolerance is inferred.",
+    "ciAttempt2": "Unchanged-head failed quality job repeated to test reproducibility; result pending. Original failure and artifacts retained.",
+    "commit": "https://github.com/vypdev/ha-ui/actions/runs/46601657931",
+    "commitResult": "Fixed evidence-review time budget exhausted in acceptance batch2; only1/3 batches verified. No complete matching-head acceptance.",
+    "branchSync": "passed",
+    "pullRequest": "passed"
+  },
+  "reviewEvidenceEncoding": {
+    "reference": "docs/evidence/ha-radio-reference.json",
+    "beforeBytes": 1117829,
+    "afterBytes": 435563,
+    "recordsPreserved": 150,
+    "sharedValues": 239,
+    "losslessExpandedByteEqualityToRevision": "447425789e72c9d6afc7618f5f5c33f1dc3b87a8",
+    "expandedDocumentSha256": "e72ae1eb5e29614d8af0be08c87b9cbab3bbf0caaa6dadc10b37b94454e12118",
+    "canonicalSha256": "a7aa17061f409235478d1772b700668c53243560c8588ec67081629bd8ba588a",
+    "purpose": "Reduce duplicated evidence within the fixed review budget without changing any source assertion, capture or acceptance threshold."
   }
 }
