@@ -197,6 +197,10 @@ test('presents busy, empty, ready and recovery states without invoking actions o
   const log = listen(element);
   expect(element.shadowRoot?.querySelector('.results')?.getAttribute('aria-busy')).toBe('true');
   await expect.element(text('Loading devices')).toBeVisible();
+  const projection = element.shadowRoot!.querySelector<HTMLSlotElement>('slot:not([name])')!;
+  const [device] = projection.assignedElements();
+  expect(device?.textContent).toBe('Open lamp');
+  expect(projection.parentElement?.hidden).toBe(true);
   await expect.element(button('Open lamp')).not.toBeInTheDocument();
   element.state = {...element.state!, results: {phase: 'empty', message: 'No matches'}};
   await expect.element(text('No matches')).toBeVisible();
@@ -207,6 +211,8 @@ test('presents busy, empty, ready and recovery states without invoking actions o
   await expect.element(text('1 result')).toBeVisible();
   expect(element.shadowRoot?.activeElement).toBe(element.shadowRoot?.querySelector('input[type=search]'));
   await expect.element(button('Open lamp')).toBeVisible();
+  expect(projection.assignedElements()[0]).toBe(device);
+  expect(projection.parentElement?.hidden).toBe(false);
   await click('Add device');
   expect(log).toHaveBeenLastCalledWith({kind: 'action', actionId: 'new'});
   element.state = {...element.state!, disabled: true, groups: [], results: {phase: 'ready', count: null}};

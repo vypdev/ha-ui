@@ -351,7 +351,7 @@ export class HaSearchFilters extends LitElement {
       <div class="workspace" ?data-docked=${docked}>
         ${docked ? html`<aside id="filter-panel" aria-labelledby="filter-title">${this.#panel(active, count)}</aside>` : nothing}
         <div class="results" part="results" aria-busy=${results.phase === 'loading'}>
-          ${results.phase === 'ready' ? html`<slot></slot>` : nothing}
+          <div class="projected" ?hidden=${results.phase !== 'ready'}><slot></slot></div>
           ${results.phase === 'error' && results.retryLabel ? html`<button type="button" ?disabled=${disabled}
             @click=${() => this.#request({kind: 'retry'})}>${results.retryLabel}</button>` : nothing}
         </div>

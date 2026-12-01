@@ -12890,12 +12890,19 @@
     "pending": ["independent whole-frame original comparison", "physical mobile", "Companion"]
   },
   "searchFiltersIncrement": {
-    "cohort": "sha256:a30bfe5d8093f3862ef54641e0299ab3f34d85ab42d40c620e89349aa03ccac7",
+    "cohort": "sha256:eb4b8615c95763b0a5beb42fc7687b42fe9cd51b67f5b320fd07d6dc17ca13ed",
     "source": {"testsPassed": 2941, "filesPassed": 227, "fullyCoveredAuthoredFiles": 265, "allFourCoverageMetricsPercent": 100},
     "sourceBindings": ["React", "Vue", "Angular", "Svelte"],
     "desktopLiveReference": "Home Assistant Settings, Entities, Spanish dark. Toolbar includes an active filter count and outlined search beside sorting, grouping and selection. Narrow emulation at 360 CSS px puts search above those controls and opens filters in an adaptive dialog.",
     "referenceFrontendSource": "20261028.8",
     "kitLayout": "Filters dock above 600 CSS px of available component width and open as a bottom sheet in narrower containers. Standalone app owns data, routing and actions.",
+    "previousCandidate": {
+      "cohort": "sha256:a30bfe5d8093f3862ef54641e0299ab3f34d85ab42d40c620e89349aa03ccac7",
+      "installedConsumers": ["React", "Vue", "Angular", "Svelte"],
+      "productionSSR": ["Next.js", "Nuxt", "SvelteKit"],
+      "productionEngines": ["Chromium", "Firefox", "WebKit"],
+      "staticFailure": "The unassigned projected table lost resolved theme properties during loading. The current candidate keeps its slot assigned inside a hidden wrapper."
+    },
     "pending": ["matching-artifact installed consumers and SSR", "production browser and catalog matrix", "independent whole-frame original comparison", "physical mobile and virtual keyboard", "Companion"]
   },
   "dataTableLiveReference": {
