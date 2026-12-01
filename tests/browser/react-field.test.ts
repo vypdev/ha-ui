@@ -1,9 +1,12 @@
 import {afterEach,expect,test,vi} from 'vitest';
 import {act,createElement,StrictMode,useState} from 'react';
 import {createRoot,type Root} from 'react-dom/client';
-import {NumberField,Slider,TextField} from '../../packages/react/src/index.js';
+import {DateField,NumberField,Slider,TextField} from '../../packages/react/src/index.js';
 import {registerSlider,type SliderEvent} from '../../packages/core/src/components/slider.js';
 import {sliderHost,sliderModel,proposeSlider,nestedSliderRequest} from './field-framework-fixture.js';
+import {registerDateField,type DateFieldEvent} from '../../packages/core/src/components/date-field.js';
+import {dateHost,dateModel,proposeDate,nestedDateRequest} from './field-framework-fixture.js';
+import type {DateFieldValue} from '../../packages/core/src/date-field-contracts.js';
 import {registerNumberField,type NumberFieldEvent} from '../../packages/core/src/components/number-field.js';
 import type {NumberFieldValue} from '../../packages/core/src/number-field-contracts.js';
 import {numberHost,numberModel,proposeNumber,nestedNumberRequest} from './field-framework-fixture.js';
@@ -62,6 +65,30 @@ test('ignores requests from a nested field without canceling the DOM event',asyn
 test('rejects malformed native request detail before either application callback',async()=>{registerField();const observe=vi.fn((event:FieldValueEvent)=>event.preventDefault());const field=await render({observe});await field.updateComplete;expect(malformedRequest(field)).toHaveLength(1);expect(observe).not.toHaveBeenCalled();expect(current).toBe('Kitchen');});
 
 test('uses the validated snapshot if an observer mutates a foreign event payload',async()=>{registerField();const field=await render({observe:event=>{Reflect.set(event.detail,'value',42);}});await field.updateComplete;await act(()=>mutableRequest(field));await field.updateComplete;expect(current).toBe('Snapshot');expect(field.value).toBe('Snapshot');});
+
+test('React date field controls nullable model, veto, form reset and teardown',async()=>{
+  registerDateField();
+  const container=document.createElement('main');document.body.append(container);root=createRoot(container);
+  const observe=vi.fn((event:DateFieldEvent)=>{if(event.detail.value==='2024-03-01')event.preventDefault();});
+  const state=dateModel();
+  function Consumer({options}:{options:boolean}){
+    const [value,setValue]=useState<DateFieldValue>(null);
+    return createElement('form',{id:'date-form'},createElement(DateField,{state,value,
+      ...(options&&{name:'date',defaultValue:'2024-02-28',disabled:false,form:'date-form',onValueRequest:observe,onValueChange:setValue})}));
+  }
+  await act(()=>root!.render(createElement(Consumer,{options:true})));
+  const host=dateHost();await host.updateComplete;
+  expect(host.value).toBeNull();expect(host.form?.id).toBe('date-form');
+  await act(()=>{nestedDateRequest(host);proposeDate(host,'2024-03-01');});
+  expect(host.value).toBeNull();expect(observe).toHaveBeenCalledTimes(1);
+  await act(()=>proposeDate(host,'2024-02-29'));
+  expect(host.value).toBe('2024-02-29');expect(formEntries()).toEqual([['date','2024-02-29']]);
+  await act(()=>host.form!.reset());expect(host.value).toBe('2024-02-28');
+  await act(()=>root!.render(createElement(Consumer,{options:false})));
+  await act(()=>proposeDate(host,'2024-03-02'));expect(host.value).toBe('2024-02-28');expect(host.hasAttribute('form')).toBe(false);
+  await act(()=>root!.unmount());root=undefined;
+  proposeDate(host,'2024-03-02');expect(observe).toHaveBeenCalledTimes(3);
+});
 
 test('React number field controls nullable model, veto, form reset and teardown',async()=>{
   registerNumberField();

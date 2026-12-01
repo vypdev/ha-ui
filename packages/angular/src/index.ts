@@ -14,6 +14,7 @@ export class Tabs implements OnChanges,OnDestroy {
   ngOnDestroy():void {this.#stop();}
 }
 export {TextField} from './text-field.js';
+export {DateField} from './date-field.js';
 export {NumberField} from './number-field.js';
 export {Slider} from './slider.js';
 export {Toast} from './toast.js';

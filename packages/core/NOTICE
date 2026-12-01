@@ -276,3 +276,14 @@ https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/lovelace/s
 Application shell dimensions and token names are based on Home Assistant frontend (Apache-2.0):
 https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-drawer.ts
 https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-top-app-bar-fixed.ts
+
+Date field and calendar geometry adapt the Home Assistant frontend 20261028.8
+(Apache-2.0) date field, adaptive popover, and calendar styles:
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-date-input.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-adaptive-popover.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/date-picker/ha-dialog-date-picker.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/date-picker/styles.ts
+The calendar uses native dialog and button primitives, Gregorian civil-date arithmetic,
+localized inert labels and app-controlled acceptance, without importing
+Home Assistant, Web Awesome, Cally or an icon loader at runtime. The icon
+paths are based on the attributed Material Design Icons above.

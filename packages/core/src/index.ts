@@ -65,3 +65,5 @@ export {sliderIntent, sliderMarkers, sliderPosition, sliderState, sliderValue, S
 export type {SliderIntent, SliderReason, SliderState} from './slider-contracts.js';
 export {toastIntent, toastState, ToastInputError} from './toast-contracts.js';
 export type {ToastIntent, ToastState} from './toast-contracts.js';
+export {dateFieldIntent, dateFieldState, dateFieldValue, dateFieldValidity, formatDateFieldValue, DateFieldInputError} from './date-field-contracts.js';
+export type {DateFieldIntent, DateFieldReason, DateFieldState, DateFieldValue, DatePickerLabels} from './date-field-contracts.js';

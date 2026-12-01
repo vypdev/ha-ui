@@ -1,5 +1,6 @@
 import {settingsSectionState,formRowState,pageActionsState} from '@vypdev/ha-ui/settings-contracts';
-import {numberFieldState,sliderState,toastState} from '@vypdev/ha-ui';
+import {dateFieldState,numberFieldState,sliderState,toastState} from '@vypdev/ha-ui';
+const serverDate=dateFieldState({label:'SSR start date',min:'2024-02-01'});
 const serverNumber=numberFieldState({label:'SSR setpoint',step:0.25});
 const serverSlider=sliderState({label:'SSR brightness',max:100});
 const serverToast=toastState({message:'SSR sync complete'});
@@ -22,5 +23,5 @@ export default async function Page() {
   const noteState=textAreaState({label:'Notes',maxLength:1000});
   const state=navigationState({kind:'panels',label:'Household sections',selected:'overview',
     items:[{id:'overview',label:'Overview'},{id:'tasks',label:'Tasks'}]});
-  return <main data-ssr-toast-open={String(serverToast.open)} data-number-step={serverNumber.step} data-slider-max={serverSlider.max} data-vyp-ha-context="standalone" data-vyp-ha-theme="light" data-settings-heading={serverSettings.section.heading} data-note-limit={noteState.maxLength} data-menu-items={serverMenu.items.length} data-expansion-open={String(serverExpansion.expanded)} data-chip-selected={String(serverChip.selected)} data-badge-value={serverBadge.value}><h1>Next.js server shell</h1><Boundary initial={state} /></main>;
+  return <main data-date-min={serverDate.min} data-ssr-toast-open={String(serverToast.open)} data-number-step={serverNumber.step} data-slider-max={serverSlider.max} data-vyp-ha-context="standalone" data-vyp-ha-theme="light" data-settings-heading={serverSettings.section.heading} data-note-limit={noteState.maxLength} data-menu-items={serverMenu.items.length} data-expansion-open={String(serverExpansion.expanded)} data-chip-selected={String(serverChip.selected)} data-badge-value={serverBadge.value}><h1>Next.js server shell</h1><Boundary initial={state} /></main>;
 }

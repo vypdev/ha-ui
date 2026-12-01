@@ -2,10 +2,13 @@ import {afterEach,expect,test,vi} from 'vitest';
 import {mount,unmount,flushSync} from 'svelte';
 import Consumer from './fixtures/SvelteField.svelte';
 import TextField from '../../packages/svelte/src/Field.svelte';
+import DateField from '../../packages/svelte/src/DateField.svelte';
 import NumberField from '../../packages/svelte/src/NumberField.svelte';
 import Slider from '../../packages/svelte/src/Slider.svelte';
 import {registerSlider} from '../../packages/core/src/components/slider.js';
 import {sliderHost,sliderModel,proposeSlider,nestedSliderRequest} from './field-framework-fixture.js';
+import {registerDateField} from '../../packages/core/src/components/date-field.js';
+import {dateHost,dateModel,proposeDate,nestedDateRequest} from './field-framework-fixture.js';
 import {registerNumberField} from '../../packages/core/src/components/number-field.js';
 import {numberHost,numberModel,proposeNumber,nestedNumberRequest} from './field-framework-fixture.js';
 import {registerField} from '../../packages/core/src/components/field.js';
@@ -48,6 +51,22 @@ test('ignores requests from a nested field without canceling the DOM event',asyn
 test('rejects malformed native request detail before Svelte callbacks',async()=>{registerField();const observe=vi.fn(event=>event.preventDefault()),consumer=attach(Consumer,{observe}),field=fieldHost();await field.updateComplete;expect(malformedRequest(field)).toHaveLength(1);expect(observe).not.toHaveBeenCalled();expect(consumer.current()).toBe('Kitchen');});
 
 test('application rune updates use the validated snapshot after a foreign payload is mutated',async()=>{registerField();const consumer=attach(Consumer,{observe:event=>{Reflect.set(event.detail,'value',42);}}),field=fieldHost();await field.updateComplete;flushSync(()=>mutableRequest(field));await field.updateComplete;expect(consumer.current()).toBe('Snapshot');expect(field.value).toBe('Snapshot');});
+
+test('Svelte date field keeps a controlled model and releases observers',async()=>{
+  registerDateField();const state=dateModel();
+  attach(DateField,{state,value:null});const first=dateHost();await first.updateComplete;
+  proposeDate(first,'2024-03-01');expect(first.value).toBeNull();await unmount(instance);instance=undefined;
+  const observe=vi.fn(event=>{if(event.detail.value==='2024-03-01')event.preventDefault();});
+  const change=vi.fn(value=>{dateHost().value=value;});
+  const owner=document.createElement('form');owner.id='date-form';document.body.append(owner);
+  attach(DateField,{state,value:null,form:owner.id,name:'date',defaultValue:'2024-02-28',disabled:false,onValueRequest:observe,onValueChange:change});
+  const host=dateHost();await host.updateComplete;
+  nestedDateRequest(host);proposeDate(host,'2024-03-01');expect(change).not.toHaveBeenCalled();expect(observe).toHaveBeenCalledTimes(1);
+  proposeDate(host,'2024-02-29');expect(host.value).toBe('2024-02-29');expect(formEntries()).toEqual([['date','2024-02-29']]);
+  owner.reset();expect(host.value).toBe('2024-02-28');
+  await unmount(instance);instance=undefined;
+  proposeDate(host,'2024-03-02');expect(observe).toHaveBeenCalledTimes(3);
+});
 
 test('Svelte number field keeps a controlled model and releases observers',async()=>{
   registerNumberField();const state=numberModel();

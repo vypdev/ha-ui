@@ -864,7 +864,7 @@
       ],
       "scenario": "Public chips and badges support inert status, selection and remove intents with accessible labels; not private select-only markup.",
       "status": "partial",
-      "evidence": "The 35c Linux installed archives reproduce 60 exact Badge frames and native command/status semantics across Chromium, Firefox and WebKit. Chip still fails Assist focus equality in Chromium (one pixel, peak RGB delta 3, no alpha difference). The family remains partial. VoiceOver is deferred by the user. Real mobile and Companion remain pending."
+      "evidence": "The 35c Linux installed archives reproduce 60 exact Badge frames and native command/status semantics across Chromium, Firefox and WebKit. CI reproduces the Assist Chip focus discrepancy in Chromium/Linux (one pixel, peak RGB delta 3, no alpha difference). A line-height repaint can match later screenshots, while fresh-document line-height changes and removal of primary focus listeners leave the first focused frame different. The family remains partial. VoiceOver is deferred by the user. Real mobile and Companion remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C029",
@@ -893,7 +893,8 @@
         "HAUI-I46-R6"
       ],
       "scenario": "Date input handles valid/invalid leap dates, bounds and locale without unrequested timezone conversion.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "The shared date field and all four installed adapters pass civil leap days, app-owned acceptance and veto, bounds, native form reset/restore and ISO submission. The installed control works after hydration in Next.js, Nuxt and SvelteKit. A local Home Assistant comparison measured the nested date dialog and narrow bottom sheet. Whole-frame original parity and physical-device evidence remain open."
     },
     {
       "id": "HAUI-NativeKit-I46-C032",
@@ -12802,6 +12803,76 @@
       "accessibilityCombinations": 664,
       "staticPhases": 16
     },
-    "qualification": "Local installed base, Slider and Toast phases passed. Complete current static, remaining native families, matching-head remote and device acceptance are tracked separately."
+    "catalog": {
+      "stories": 243,
+      "docs": 29,
+      "accessibilityCombinations": 688,
+      "staticPhases": 16
+    },
+    "remoteCommit": "32c39108854ee64886cb42060557b9345976e2df",
+    "remoteCI": {
+      "run": "https://github.com/vypdev/ha-ui/actions/runs/46747948511",
+      "installedPhasesPassed": 15,
+      "installedPhasesTotal": 16,
+      "failure": "Exact Assist Chip focus pixels differ in Chromium/Linux. The remote failure reproduces the local discrepancy; no tolerance was added."
+    },
+    "qualification": "Local installed base, Slider and Toast and the static catalog passed. Matching-head remote and device acceptance remain open."
+  },
+  "dateFieldIncrement": {
+    "cohort": "sha256:74fb29944774932302f1bf65bcc62fc100a01a8ec3509847479411da1b9c8bd5",
+    "source": {
+      "testsPassed": 2801,
+      "filesPassed": 215,
+      "fullyCoveredAuthoredFiles": 235,
+      "allFourCoverageMetricsPercent": 100
+    },
+    "packed": {
+      "durationMs": 136221.420799,
+      "frameworks": ["React", "Vue", "Angular", "Svelte"],
+      "dateChecks": ["leap selection", "uncommitted draft", "app veto", "native form submission and reset"],
+      "coreArchiveSha256": "51116ee00ba8f98b3cfb3c5513d1e1b303ff8a737c23a540fcba19650ad0f320",
+      "coexistence": {"tags": 32, "independentLoadOrders": 2, "engines": 3}
+    },
+    "productionSSR": ["Next.js", "Nuxt", "SvelteKit"],
+    "productionBrowsers": {
+      "engines": ["Chromium", "Firefox", "WebKit"],
+      "verified": ["360px bottom sheet", "960px anchored calendar", "Spanish and RTL keyboard", "leap boundary", "native submission and reset", "Escape and focus return"]
+    },
+    "catalog": {
+      "stories": 250,
+      "docs": 30,
+      "accessibilityCombinations": 728,
+      "staticPhasesPassed": 16
+    },
+    "referenceFrontendSource": "20261028.8",
+    "liveReference": {
+      "context": "Home Assistant Calendar, Add event, Start date. The draft was closed without saving.",
+      "locale": "es-ES",
+      "theme": "dark",
+      "viewportCssPixels": [1728, 996],
+      "devicePixelRatio": 2,
+      "mode": "centered dialog from a dialog, no anchor exposed",
+      "referenceDate": "2026-12-01",
+      "dialogCssPixels": [320, 525],
+      "headerHeight": 68,
+      "separatorHeightWithMargins": 33,
+      "monthCssPixels": [280, 294],
+      "weekdayRowHeight": 31.5,
+      "weekRowHeight": 42,
+      "standardDaySize": 32,
+      "selectedDaySize": 40,
+      "footerHeight": 68,
+      "limits": "Nested dialog measurement. Whole-frame pixel equivalence, pinned live build identity, physical touch and Companion evidence remain open."
+    },
+    "liveNarrowReference": {
+      "context": "The same Home Assistant Calendar editor and date, in a Chrome viewport override. The event draft was closed without saving and the viewport override was reset.",
+      "viewportCssPixels": [360, 760],
+      "devicePixelRatio": 1,
+      "surface": {"x": 0, "y": 235, "width": 360, "height": 525, "topRadius": 20},
+      "handle": {"width": 40, "height": 4, "overlaysHeader": true},
+      "scrim": {"color": "transparent", "backgroundBrightness": 0.68},
+      "monthCssPixels": [280, 294],
+      "limits": "Browser-size emulation. Device touch and Companion remain pending."
+    }
   }
 }

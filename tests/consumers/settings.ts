@@ -59,11 +59,26 @@ export async function exerciseFrameworkSettings(page:Page){
  assert.equal(await brightness.inputValue(),'30');
  await brightness.press('End');
  await page.waitForFunction(()=>new FormData(document.querySelector<HTMLFormElement>('#bound-numeric-form')!).get('brightness')==='100');
- assert.deepEqual(await numeric.evaluate(form=>[...new FormData(form as HTMLFormElement)]),[['setpoint','-2.25'],['brightness','100']]);
+ const date=numeric.getByRole('combobox',{name:'Installed start date',exact:true});
+ const calendar=numeric.getByRole('dialog');
+ await date.press('Enter');
+ await calendar.locator('[data-date="2024-02-29"]').click();
+ assert.equal(await numeric.evaluate(form=>new FormData(form as HTMLFormElement).get('start')),'2024-02-28');
+ await calendar.getByRole('button',{name:'OK',exact:true}).click();
+ await page.waitForFunction(()=>new FormData(document.querySelector<HTMLFormElement>('#bound-numeric-form')!).get('start')==='2024-02-29');
+ await date.press('Space');
+ await calendar.getByRole('button',{name:'Next month',exact:true}).click();
+ await calendar.locator('[data-date="2024-03-01"]').click();
+ await calendar.getByRole('button',{name:'OK',exact:true}).click();
+ assert.equal(await calendar.isVisible(),true);
+ assert.equal(await date.inputValue(),'2/29/2024');
+ await page.keyboard.press('Escape');
+ await calendar.waitFor({state:'hidden'});
+ assert.deepEqual(await numeric.evaluate(form=>[...new FormData(form as HTMLFormElement)]),[['setpoint','-2.25'],['start','2024-02-29'],['brightness','100']]);
  await numeric.evaluate(form=>(form as HTMLFormElement).reset());
  await page.waitForFunction(()=>{
    const data=new FormData(document.querySelector<HTMLFormElement>('#bound-numeric-form')!);
-   return data.get('setpoint')==='2.5'&&data.get('brightness')==='35';
+   return data.get('setpoint')==='2.5'&&data.get('brightness')==='35'&&data.get('start')==='2024-02-28';
  });
  const toast=page.locator('#bound-toast');
  await toast.getByRole('alert').getByText('Settings sync paused.',{exact:true}).waitFor();
@@ -71,5 +86,5 @@ export async function exerciseFrameworkSettings(page:Page){
  await toast.getByRole('status').getByText('Settings synced.',{exact:true}).waitFor();
  await toast.getByRole('button',{name:'Close settings notice',exact:true}).press('Space');
  await toast.locator('[part=toast]').waitFor({state:'hidden'});
- return{shellDrawerAndFocus:true,progressUnknownToKnown:true,sectionsResizeAndFocus:true,actualCompiledBinding:true,nativeForm:true,nativeKeyboard:true,acceptedValueAndFocusPreserved:true,runtimeSpanish:true,narrow320:true,teardownAndSingularRemount:true,numericControls:{nativeForm:true,negativeDecimal:true,sliderRtlAndEnd:true,controlledVeto:true,reset:true},toastRecovery:true};
+ return{shellDrawerAndFocus:true,progressUnknownToKnown:true,sectionsResizeAndFocus:true,actualCompiledBinding:true,nativeForm:true,nativeKeyboard:true,acceptedValueAndFocusPreserved:true,runtimeSpanish:true,narrow320:true,teardownAndSingularRemount:true,numericControls:{nativeForm:true,negativeDecimal:true,sliderRtlAndEnd:true,controlledVeto:true,reset:true},dateField:{leapDay:true,draftAndVeto:true,nativeFormAndReset:true},toastRecovery:true};
 }

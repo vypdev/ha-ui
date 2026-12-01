@@ -1,15 +1,17 @@
 'use client';
-import {sectionsState, progressState, numberFieldState, sliderState, toastState} from '@vypdev/ha-ui';
+import {sectionsState, progressState, dateFieldState,numberFieldState, sliderState, toastState} from '@vypdev/ha-ui';
 const dashboardState = sectionsState({label: 'SSR dashboard', items: [{id: 'task', columns: 12}]});
 const taskProgress = progressState({label: 'SSR task progress', value: 3, max: 4});
 import {registerSections} from '@vypdev/ha-ui/sections';
 import {registerProgress} from '@vypdev/ha-ui/progress';
 registerSections();
 registerProgress();
+import {registerDateField} from '@vypdev/ha-ui/date-field';
 import {registerNumberField} from '@vypdev/ha-ui/number-field';
 import {registerSlider} from '@vypdev/ha-ui/slider';
 import {registerToast} from '@vypdev/ha-ui/toast';
-registerNumberField();registerSlider();registerToast();
+registerDateField();registerNumberField();registerSlider();registerToast();
+const dateState=dateFieldState({label:'SSR start date',min:'2024-02-01',max:'2024-04-30',today:'2024-02-28'});
 const setpointState=numberFieldState({label:'SSR setpoint',min:-10,max:35,step:0.25});
 const brightnessState=sliderState({label:'SSR brightness',step:5});
 import {registerTextArea} from '@vypdev/ha-ui/textarea';
@@ -18,7 +20,7 @@ import {registerSettingsSection,registerFormRow,registerPageActions} from '@vypd
 import {settingsSectionState,formRowState,pageActionsState} from '@vypdev/ha-ui/settings-contracts';
 registerSettingsSection();registerFormRow();registerPageActions();
 import {useState} from 'react';
-import {Tabs,TextField,TextArea,Menu,Expansion,Chip,Badge,SettingsSection,FormRow,PageActions,Sections,Progress,NumberField,Slider,Toast} from '@vypdev/ha-ui-react';
+import {Tabs,TextField,TextArea,Menu,Expansion,Chip,Badge,SettingsSection,FormRow,PageActions,Sections,Progress,DateField,NumberField,Slider,Toast} from '@vypdev/ha-ui-react';
 import {registerTabs} from '@vypdev/ha-ui/tabs';
 import {registerField} from '@vypdev/ha-ui/field';
 import {textFieldState} from '@vypdev/ha-ui/field-contracts';
@@ -45,7 +47,7 @@ const barcodeState=textFieldState({label:'Barcode number',inputMode:'numeric'});
 export default function ClientTabs({initial}) {
   const [toastOpen,setToastOpen]=useState(true);
 
-  const [setpoint,setSetpoint]=useState(2.5),[brightness,setBrightness]=useState(35);
+  const [setpoint,setSetpoint]=useState(2.5),[brightness,setBrightness]=useState(35),[date,setDate]=useState('2024-02-28');
 
   const [state,setState]=useState(initial),[count,setCount]=useState(0),[mounted,setMounted]=useState(true);
   const [barcode,setBarcode]=useState('00012345'),[note,setNote]=useState('Initial\n😀'),[noteEvents,setNoteEvents]=useState(0);
@@ -59,6 +61,7 @@ export default function ClientTabs({initial}) {
   return <>
         {mounted&&<form aria-label="SSR numeric form">
       <NumberField state={setpointState} value={setpoint} defaultValue={2.5} name="setpoint" onValueChange={setSetpoint}/>
+      <DateField state={dateState} value={date} defaultValue="2024-02-28" name="start" onValueChange={setDate}/>
       <Slider state={brightnessState} value={brightness} defaultValue={35} name="brightness" onValueChange={setBrightness}/>
     </form>}
     {mounted&&<Toast id="ssr-toast" state={toastState({message:'SSR sync complete',placement:'inline',open:toastOpen,dismissLabel:'Close SSR notification'})}

@@ -22,6 +22,8 @@ export function Tabs({state,onSelectionRequest,children,id,className,style,dir,l
 }
 export {TextField} from './text-field.js';
 export type {TextFieldProps} from './text-field.js';
+export {DateField} from './date-field.js';
+export type {DateFieldProps} from './date-field.js';
 export {NumberField} from './number-field.js';
 export type {NumberFieldProps} from './number-field.js';
 export {Slider} from './slider.js';

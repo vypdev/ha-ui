@@ -1,8 +1,11 @@
 import {afterEach,expect,test,vi} from 'vitest';
 import {createApp,h,nextTick,shallowRef,type App} from 'vue';
-import {NumberField,Slider,TextField} from '../../packages/vue/src/index.js';
+import {DateField,NumberField,Slider,TextField} from '../../packages/vue/src/index.js';
 import {registerSlider,type SliderEvent} from '../../packages/core/src/components/slider.js';
 import {sliderHost,sliderModel,proposeSlider,nestedSliderRequest} from './field-framework-fixture.js';
+import {registerDateField,type DateFieldEvent} from '../../packages/core/src/components/date-field.js';
+import {dateHost,dateModel,proposeDate,nestedDateRequest} from './field-framework-fixture.js';
+import type {DateFieldValue} from '../../packages/core/src/date-field-contracts.js';
 import {registerNumberField,type NumberFieldEvent} from '../../packages/core/src/components/number-field.js';
 import type {NumberFieldValue} from '../../packages/core/src/number-field-contracts.js';
 import {numberHost,numberModel,proposeNumber,nestedNumberRequest} from './field-framework-fixture.js';
@@ -52,6 +55,23 @@ test('ignores requests from a nested field without canceling the DOM event',asyn
 test('rejects malformed native request detail before the app or model subscriber',async()=>{registerField();const observe=vi.fn((event:FieldValueEvent)=>event.preventDefault()),model=mount(observe),field=fieldHost();await field.updateComplete;expect(malformedRequest(field)).toHaveLength(1);expect(observe).not.toHaveBeenCalled();expect(model.value.value).toBe('Kitchen');});
 
 test('model updates use the validated snapshot after a foreign payload is mutated',async()=>{registerField();const model=mount(event=>{Reflect.set(event.detail,'value',42);}),field=fieldHost();await field.updateComplete;mutableRequest(field);await nextTick();await field.updateComplete;expect(model.value.value).toBe('Snapshot');expect(field.value).toBe('Snapshot');});
+
+test('Vue date field accepts a nullable model and native reset',async()=>{
+  registerDateField();
+  const model=shallowRef<DateFieldValue>(null),external=shallowRef(false),state=dateModel();
+  const observe=vi.fn((event:DateFieldEvent)=>{if(event.detail.value==='2024-03-01')event.preventDefault();});
+  const target=document.createElement('main');document.body.append(target);
+  app=createApp({render:()=>h('form',{id:'date-form'},[h(DateField,{state,modelValue:model.value,
+    name:'date',defaultValue:'2024-02-28',form:external.value?'date-form':undefined,onValueRequest:observe,
+    'onUpdate:modelValue':(value:DateFieldValue)=>{model.value=value;}})])});
+  app.mount(target);
+  const host=dateHost();await host.updateComplete;
+  expect(host.value).toBeNull();nestedDateRequest(host);proposeDate(host,'2024-03-01');expect(observe).toHaveBeenCalledTimes(1);
+  external.value=true;await nextTick();proposeDate(host,'2024-02-29');await nextTick();
+  expect(model.value).toBe('2024-02-29');expect(formEntries()).toEqual([['date','2024-02-29']]);
+  host.form!.reset();await nextTick();expect(model.value).toBe('2024-02-28');
+  app.unmount();app=undefined;proposeDate(host,'2024-03-02');expect(observe).toHaveBeenCalledTimes(3);
+});
 
 test('Vue number field accepts a nullable model and native reset',async()=>{
   registerNumberField();

@@ -9,6 +9,8 @@ export interface TabsProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'
 }
 
 import type {TextFieldState} from '@vypdev/ha-ui/field-contracts';
+import type {DateFieldState, DateFieldValue} from '@vypdev/ha-ui/date-field-contracts';
+import type {DateFieldEvent} from '@vypdev/ha-ui/date-field';
 import type {NumberFieldState, NumberFieldValue} from '@vypdev/ha-ui/number-field-contracts';
 import type {NumberFieldEvent} from '@vypdev/ha-ui/number-field';
 import type {SliderState} from '@vypdev/ha-ui/slider-contracts';
@@ -31,6 +33,17 @@ export interface SliderProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'c
   form?: string;
   onValueRequest?: (event: SliderEvent) => void;
   onValueChange?: (value: number) => void;
+}
+
+export interface DateFieldProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'class' | 'style' | 'dir' | 'lang'> {
+  state: DateFieldState;
+  value: DateFieldValue;
+  defaultValue?: DateFieldValue;
+  name?: string;
+  disabled?: boolean;
+  form?: string;
+  onValueRequest?: (event: DateFieldEvent) => void;
+  onValueChange?: (value: DateFieldValue) => void;
 }
 
 export interface NumberFieldProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'class' | 'style' | 'dir' | 'lang'> {

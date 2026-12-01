@@ -1,3 +1,5 @@
+import type {HaDateField} from '../../packages/core/src/components/date-field.js';
+import {dateFieldState} from '../../packages/core/src/date-field-contracts.js';
 import {textFieldState} from '../../packages/core/src/field-contracts.js';
 import type {HaTextField} from '../../packages/core/src/components/field.js';
 import type {HaNumberField} from '../../packages/core/src/components/number-field.js';
@@ -44,4 +46,14 @@ export function nestedFieldRequest(host:HaTextField){
   const request=new CustomEvent('ha-value-request',{detail:{value:'Nested',reason:'input'},bubbles:true,composed:true,cancelable:true});
   child.dispatchEvent(request);
   return request;
+}
+
+export const dateHost=()=>document.querySelector('vyp-ha-date-field')!;
+export const dateModel=(patch={})=>dateFieldState({label:'Start date',min:'2024-02-01',max:'2024-04-30',required:true,...patch});
+export function proposeDate(host:HaDateField,value:string){
+  host.dispatchEvent(new CustomEvent('ha-date-value-request',{detail:{value,reason:'select'},bubbles:true,composed:true,cancelable:true}));
+}
+export function nestedDateRequest(host:HaDateField){
+  const child=document.createElement('span');host.append(child);
+  child.dispatchEvent(new CustomEvent('ha-date-value-request',{detail:{value:'2024-03-01',reason:'select'},bubbles:true,composed:true,cancelable:true}));
 }

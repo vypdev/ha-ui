@@ -108,6 +108,7 @@ theme, locale and direction to an integration root.
 - [Dashboard Sections](docs/sections-contract.md)
 - [Appearance snapshots](docs/appearance-contract.md)
 
+[Date field](docs/date-field-contract.md) provides a controlled civil date with an adaptive calendar and native form submission.
 [Number field](docs/number-field-contract.md) adds a native numeric control
 with app-controlled edits, units, bounds, decimal steps and form submission.
 [Slider](docs/slider-contract.md) adds a horizontal range control with a

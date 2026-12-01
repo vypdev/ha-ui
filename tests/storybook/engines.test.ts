@@ -147,6 +147,32 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     const numberField={nativeStep:true,nativeFormSubmission:true,nativeReset:true,localizedSpanishDark:true};
 
+    await visit(page,origin,'forms-date-field--right-to-left','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
+    const date=page.getByRole('combobox',{name:'Fecha de inicio',exact:true});
+    assert.equal(await date.inputValue(),'29/2/2024');
+    await date.press('Enter');
+    const calendar=page.getByRole('dialog');
+    await calendar.waitFor();
+    assert.equal(await calendar.getAttribute('data-mode'),'sheet');
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('Enter');
+    assert.equal(await calendar.locator('[data-date="2024-03-01"]').getAttribute('aria-pressed'),'true');
+    await calendar.getByRole('button',{name:'Aceptar',exact:true}).click();
+    await calendar.waitFor({state:'hidden'});
+    await page.getByRole('button',{name:'Guardar fecha',exact:true}).click();
+    await page.getByText('2024-03-01',{exact:true}).waitFor();
+    await page.getByRole('button',{name:'Restablecer fecha',exact:true}).click();
+    await page.waitForFunction(()=>document.querySelector('vyp-ha-date-field')?.shadowRoot?.querySelector('input')?.value==='28/2/2024');
+    await page.setViewportSize({width:960,height:900});
+    await date.press('Space');
+    await calendar.waitFor();
+    assert.equal(await calendar.getAttribute('data-mode'),'anchored');
+    await page.keyboard.press('Escape');
+    await calendar.waitFor({state:'hidden'});
+    assert.equal(await date.evaluate(input=>input.getRootNode() instanceof ShadowRoot&&(input.getRootNode() as ShadowRoot).activeElement===input),true);
+    await page.setViewportSize({width:360,height:760});
+    const dateField={localizedSpanishDark:true,leapBoundary:true,rtlKeys:true,nativeFormAndReset:true,modes:['sheet','anchored'],focusRestored:true};
+
     await visit(page,origin,'forms-slider--right-to-left','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
     const slider=page.getByRole('slider',{name:'Brillo',exact:true});
     assert.equal(await slider.inputValue(),'65');
@@ -172,7 +198,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     const toastNotice={nativeTopLayer:true,spanish:true,keyboardCloseAndReopen:true};
 
     assert.deepEqual({errors,external,badAssets},{errors:[],external:[],badAssets:[]});
-    evidence.push({engine,version:browser.version(),panels,overflow,forms,implicitSubmit,decimalField,textArea,checkbox,select,dialog,card,layout,feedback,compact,settings,nativeDashboard,numberField,sliderField,toastNotice,errors,external,badAssets});
+    evidence.push({engine,version:browser.version(),panels,overflow,forms,implicitSubmit,decimalField,textArea,checkbox,select,dialog,card,layout,feedback,compact,settings,nativeDashboard,numberField,dateField,sliderField,toastNotice,errors,external,badAssets});
    }finally{await browser?.close();await isolated?.dispose();}
   });
   assert.equal(evidence.length,3,'Every supported browser family must pass');

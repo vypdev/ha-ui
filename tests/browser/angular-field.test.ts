@@ -5,9 +5,12 @@ import {TestBed,type ComponentFixture} from '@angular/core/testing';
 import {BrowserTestingModule,platformBrowserTesting} from '@angular/platform-browser/testing';
 import {FormControl,FormGroup,ReactiveFormsModule,FormsModule,NgModel} from '@angular/forms';
 import {By} from '@angular/platform-browser';
-import {NumberField,Slider,TextField} from '../../packages/angular/src/index.js';
+import {DateField,NumberField,Slider,TextField} from '../../packages/angular/src/index.js';
 import {registerSlider,type SliderEvent} from '../../packages/core/src/components/slider.js';
 import {sliderHost,sliderModel,proposeSlider,nestedSliderRequest} from './field-framework-fixture.js';
+import {registerDateField,type DateFieldEvent} from '../../packages/core/src/components/date-field.js';
+import {dateHost,dateModel,proposeDate,nestedDateRequest} from './field-framework-fixture.js';
+import type {DateFieldValue} from '../../packages/core/src/date-field-contracts.js';
 import {registerNumberField,type NumberFieldEvent} from '../../packages/core/src/components/number-field.js';
 import type {NumberFieldValue} from '../../packages/core/src/number-field-contracts.js';
 import {numberHost,numberModel,proposeNumber,nestedNumberRequest} from './field-framework-fixture.js';
@@ -85,6 +88,50 @@ test('ignores requests from a nested field without canceling the DOM event',asyn
 test('rejects malformed native request detail before Angular output or model changes',async()=>{registerField();const fixture=reactive(),field=fieldHost();await settle(fixture);fixture.componentInstance.observe.mockImplementation(event=>event.preventDefault());expect(malformedRequest(field)).toHaveLength(1);expect(fixture.componentInstance.observe).not.toHaveBeenCalled();expect(fixture.componentInstance.group.controls.task.value).toBe('Kitchen');});
 
 test('CVA uses its validated snapshot after a foreign payload is mutated',async()=>{registerField();const fixture=reactive(),field=fieldHost();await settle(fixture);fixture.componentInstance.observe.mockImplementation(event=>{Reflect.set(event.detail,'value',42);});mutableRequest(field);await settle(fixture);expect(fixture.componentInstance.group.controls.task.value).toBe('Snapshot');expect(field.value).toBe('Snapshot');});
+
+@Component({standalone:true,imports:[DateField,ReactiveFormsModule],template:`
+ <form id="date-form" [formGroup]="group">
+  <vyp-ha-date-field [state]="state()" defaultValue="2024-02-28" name="date" [form]="'date-form'" formControlName="date" (valueRequest)="observe($event)" />
+ </form>`})
+class DateConsumer {
+  state=signal(dateModel());
+  group=new FormGroup({date:new FormControl<DateFieldValue>(null)});
+  observe=vi.fn((event:DateFieldEvent)=>{if(event.detail.value==='2024-03-01')event.preventDefault();});
+}
+@Component({standalone:true,imports:[DateField],template:`
+ <form><vyp-ha-date-field [state]="state" value="2024-02-28" [disabled]="disabled()" (valueRequest)="observe($event)" /></form>`})
+class PlainDateConsumer{
+  state=dateModel();
+  disabled=signal(true);
+  observe=vi.fn((_event:DateFieldEvent)=>{});
+}
+
+test('Angular date CVA validates, retains veto and handles native reset and teardown',async()=>{
+  registerDateField();const fixture=TestBed.createComponent(DateConsumer);fixture.detectChanges();await fixture.whenStable();
+  const host=dateHost(),{group,observe,state}=fixture.componentInstance;await host.updateComplete;
+  const control=group.controls.date;
+  expect(control.errors?.['haDateField'].valueMissing).toBe(true);
+  nestedDateRequest(host);proposeDate(host,'2024-03-01');expect(observe).toHaveBeenCalledTimes(1);expect(control.value).toBeNull();
+  proposeDate(host,'2024-02-29');expect(control.value).toBe('2024-02-29');expect(control.valid).toBe(true);
+  expect(formEntries()).toEqual([['date','2024-02-29']]);
+  control.setValue('2024-01-31');expect(control.errors?.['haDateField'].rangeUnderflow).toBe(true);
+  state.set(dateModel({readOnly:true}));fixture.detectChanges();expect(control.valid).toBe(true);
+  state.set(dateModel());fixture.detectChanges();expect(control.valid).toBe(false);
+  host.dispatchEvent(new FocusEvent('focusout',{relatedTarget:host}));
+  host.focus();host.shadowRoot!.querySelector('input')!.blur();expect(control.touched).toBe(true);
+  host.form!.reset();expect(control.value).toBeNull();expect(host.value).toBeNull();expect(control.pristine).toBe(true);
+  control.disable();await host.updateComplete;expect(formEntries()).toEqual([]);
+  fixture.destroy();proposeDate(host,'2024-03-02');expect(observe).toHaveBeenCalledTimes(3);
+});
+
+test('standalone Angular date bindings reflect input props without a form directive',async()=>{
+  registerDateField();const fixture=TestBed.createComponent(PlainDateConsumer);fixture.detectChanges();await fixture.whenStable();
+  const host=dateHost();await host.updateComplete;expect(host.disabled).toBe(true);
+  fixture.componentInstance.disabled.set(false);fixture.detectChanges();await host.updateComplete;
+  proposeDate(host,'2024-03-01');host.dispatchEvent(new FocusEvent('focusout',{relatedTarget:host}));
+  host.focus();host.shadowRoot!.querySelector('input')!.blur();
+  expect(fixture.componentInstance.observe).toHaveBeenCalledTimes(1);expect(host.value).toBe('2024-02-28');
+});
 
 @Component({standalone:true,imports:[NumberField,ReactiveFormsModule],template:`
  <form id="number-form" [formGroup]="group">

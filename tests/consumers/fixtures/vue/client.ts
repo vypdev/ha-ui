@@ -214,17 +214,19 @@ registerSections();registerProgress();
 import {shellState} from '@vypdev/ha-ui/shell-contracts';
 import {registerAppShell} from '@vypdev/ha-ui/shell';
 registerAppShell();
-import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,NumberField,Slider,Toast} from '@vypdev/ha-ui-vue';
-import {numberFieldState,sliderState,toastState,type ToastIntent,type NumberFieldValue} from '@vypdev/ha-ui';
+import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DateField,NumberField,Slider,Toast} from '@vypdev/ha-ui-vue';
+import {dateFieldState,numberFieldState,sliderState,toastState,type ToastIntent,type NumberFieldValue,type DateFieldValue} from '@vypdev/ha-ui';
+import {registerDateField,type DateFieldEvent} from '@vypdev/ha-ui/date-field';
 import {registerNumberField,type NumberFieldEvent} from '@vypdev/ha-ui/number-field';
 import {registerSlider,type SliderEvent} from '@vypdev/ha-ui/slider';
 import {registerToast} from '@vypdev/ha-ui/toast';
-registerNumberField();registerSlider();registerToast();
+registerDateField();registerNumberField();registerSlider();registerToast();
 const setpointState=numberFieldState({label:'Installed setpoint',min:-10,max:35,step:0.25,required:true});
-const brightnessState=sliderState({label:'Installed brightness',step:5});
+const startDateState=dateFieldState({label:'Installed start date',min:'2024-02-01',max:'2024-04-30',today:'2024-02-28'});
+ const brightnessState=sliderState({label:'Installed brightness',step:5});
 const settingsTarget=document.createElement('section');document.body.append(settingsTarget);
 createApp(defineComponent({setup(){const drawerOpen=ref(false),spanish=ref(false),visible=ref(true),name=ref('Kitchen'),saved=ref(''),submits=ref(0);
- const setpoint=ref<NumberFieldValue>(2.5),brightness=ref(35),notice=ref<'alert'|'status'|'closed'>('alert');return()=>h('section',[
+ const setpoint=ref<NumberFieldValue>(2.5),brightness=ref(35),date=ref<DateFieldValue>('2024-02-28'),notice=ref<'alert'|'status'|'closed'>('alert');return()=>h('section',[
  h('button',{onClick:()=>spanish.value=!spanish.value},'Settings Spanish'),h('button',{onClick:()=>visible.value=!visible.value},'Toggle settings components'),h('output',{'aria-label':'Settings saved'},saved.value),h('output',{'aria-label':'Settings submits'},String(submits.value)),
  visible.value?h(AppShell,{id:'bound-shell',style:{width:'320px'},state:shellState({title:'App workspace',context:'standalone',drawerOpen:drawerOpen.value}),
   onIntent:detail=>drawerOpen.value=detail.open},{sidebar:()=>h('a',{href:'#settings-pane'},'Settings page')}):null,
@@ -237,6 +239,8 @@ createApp(defineComponent({setup(){const drawerOpen=ref(false),spanish=ref(false
  visible.value?h('form',{id:'bound-numeric-form',dir:spanish.value?'rtl':'ltr'},[
    h(NumberField,{state:setpointState,modelValue:setpoint.value,defaultValue:2.5,name:'setpoint',
     'onUpdate:modelValue':(value:NumberFieldValue)=>{setpoint.value=value;},onValueRequest:(event:NumberFieldEvent)=>{if(event.detail.value===12)event.preventDefault();}}),
+   h(DateField,{state:startDateState,modelValue:date.value,defaultValue:'2024-02-28',name:'start',
+    'onUpdate:modelValue':(value:DateFieldValue)=>{date.value=value;},onValueRequest:(event:DateFieldEvent)=>{if(event.detail.value==='2024-03-01')event.preventDefault();}}),
    h(Slider,{state:brightnessState,modelValue:brightness.value,defaultValue:35,name:'brightness',
     'onUpdate:modelValue':(value:number)=>{brightness.value=value;},onValueRequest:(event:SliderEvent)=>{if(event.detail.value===25)event.preventDefault();}}),
  ]):null,
