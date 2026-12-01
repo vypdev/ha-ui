@@ -430,3 +430,30 @@ Enter/Space, successful form entries and submitter identity, cancellation,
 disabled/loading updates, teardown and remount. The
 [public contract](icon-button-contract.md) records the plain HA reference scope,
 inset focus, compact native target and specialized variants still pending.
+
+## Radio and radio-group binding contracts
+
+All four packages export `Radio` and `RadioGroup`. Register their core tags
+explicitly at the client boundary with `registerRadio` or `registerRadioGroup`.
+The latter registers the compatible radio dependency. Each binding delegates
+rendering, native forms and keyboard behavior to that same shared core.
+
+For independent radios, React and Svelte expose boolean `checked` with
+`onCheckedRequest`/`onCheckedChange`; Vue uses boolean `modelValue` with
+`checkedRequest`/`update:modelValue`. Derive all peers from one application
+selection. Angular's explicit checked binding is also boolean; its Forms CVA
+uses one shared `string | null` selection and each radio's literal string
+`value`, following the native-radio model. Accessors belonging to the same
+FormControl coordinate model writes without modifying another control.
+
+`RadioGroup` exposes a typed string, finite number, boolean or null selection.
+React/Svelte use `value` and `onValueRequest`/`onValueChange`; Vue uses
+`modelValue`, `valueRequest` and `update:modelValue`; Angular provides a typed
+scalar CVA and explicit value binding. Requests preserve the original event and
+can be canceled before the accepted callback. A boolean `false` option remains
+a valid typed selection, distinct from null.
+
+The four installed consumers cover native Space/arrows, successful named form
+entries, cancellation, disabled selection recovery, reset, callback replacement
+and retained-host teardown/remount. See the [public contract](radio-contract.md)
+for scoped peer membership, actual legend and unavailable-value semantics.

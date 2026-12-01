@@ -92,6 +92,15 @@
       ],
       "@vypdev/ha-ui/icon-button": [
         "./packages/core/src/components/icon-button.ts"
+      ],
+      "@vypdev/ha-ui/radio-contracts": [
+        "./packages/core/src/radio-contracts.ts"
+      ],
+      "@vypdev/ha-ui/radio": [
+        "./packages/core/src/components/radio.ts"
+      ],
+      "@vypdev/ha-ui/radio-group": [
+        "./packages/core/src/components/radio-group.ts"
       ]
     }
   },

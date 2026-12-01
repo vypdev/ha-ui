@@ -452,8 +452,8 @@ All original reference states, computed-style/geometry checks and raster
 thresholds remain required; splitting execution is not a new visual tolerance.
 The disclosure story adds eight EN/ES × light/dark × narrow/wide accessibility
 runs to the retained matrix. The binary Switch adds another 24 runs; the current
-catalog now contains 272 combinations, 123 stories and 14 docs entries after
-the IconButton's additional 24 runs.
+catalog now contains 296 combinations, 136 stories and 15 docs entries after
+the IconButton's 24 runs and the Radio/RadioGroup's additional 24 runs.
 
 ## Building new independent originals
 
@@ -506,3 +506,24 @@ targets remain independently measured, preserving the original's smaller compact
 target in the evidence. The SDK reserves its own minimum-44px target. The
 [reference record](evidence/ha-icon-button-reference.json) includes raw frame
 identities and keeps specialized icon-toggle/group variants outside this claim.
+
+The independent Radio and RadioGroup gate adds eleven independent and fourteen
+group states, each in two themes and three engines. All 150 complete frames
+match separately compiled originals exactly. Matching card surroundings, pinned
+loaded fonts and public zero-motion tokens are explicit capture inputs. Styles,
+circle/label geometry and native targets are checked independently; unmodified
+PNG and RGBA comparisons use no masks or changed pixels.
+
+The SDK reserves minimum-44px native targets, provides a real legend and keeps
+required markers out of the accessible name. Disabled/removed accepted group
+options become unavailable and contribute no successful form entry until the
+app accepts an enabled option. These semantics deliberately differ from the
+original and remain recorded in [the reference evidence](evidence/ha-radio-reference.json).
+The default circle appearance is qualified; radio-button appearance and human,
+device and real-zoom checks for this new family remain pending.
+
+Live local configuration navigation also confirms a separate remaining gap:
+current HA uses `ha-list-item-button` with 14px headline, 12px supporting text
+and a measured two-line height of 65.59375px. The existing passive SDK Row uses
+16/14px and a 72px two-line minimum. Its retained contract is not evidence for
+the current interactive navigation-row pattern. That new family is pending.

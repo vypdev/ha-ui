@@ -26,3 +26,5 @@ modules through explicit build/typecheck aliases. The workspace now pins 16 HA
 source files; its dependency lock, 34 official registry integrities and all font
 bytes remain unchanged. The smoke gate checks both the original Switch and the
 original IconButton with no SDK registration or external request.
+
+Radio and radio-group references add two unmodified modules to the same frozen cohort (18 original files total). Standalone options and groups are distinct comparison families; the SDK group legend and unavailable-value recovery are documented differences.

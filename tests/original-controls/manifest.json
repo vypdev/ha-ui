@@ -83,6 +83,14 @@
       "path": "upstream/resources/theme/wa.globals.ts",
       "sha256": "f2f3e3da62321a0d494ae8ee3a8b63b74057fc9512667d58deafc73c7097cdbf",
       "bytes": 2185
+    },
+    {
+      "path": "upstream/components/radio/ha-radio-group.ts",
+      "sha256": "0ba78fce991fbc91ee59d9073bd7407a9044927270659d1ed349d10a5723abc9"
+    },
+    {
+      "path": "upstream/components/radio/ha-radio-option.ts",
+      "sha256": "407d3099d656b2f8d3daf698714027de7ff9800af5c8fb6d5955f589e0e2875e"
     }
   ],
   "lockSha256": "7e86d3afa064ba69fc87afd2306c407556c282ef4b47f4a4856f2accea7d0800",

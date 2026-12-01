@@ -1,3 +1,7 @@
+import {Radio,RadioGroup} from '@vypdev/ha-ui-react';
+import {radioState,radioGroupState,type RadioSelection} from '@vypdev/ha-ui/radio-contracts';
+import {registerRadioGroup,type RadioValueEvent} from '@vypdev/ha-ui/radio-group';
+import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
 import {IconButton} from '@vypdev/ha-ui-react';
 import {iconButtonState} from '@vypdev/ha-ui/icon-button-contracts';
 import {registerIconButton} from '@vypdev/ha-ui/icon-button';
@@ -111,3 +115,17 @@ function IconFixture(){
   createElement('form',{'aria-label':'Icon action form',onSubmit:(event:SyntheticEvent<HTMLFormElement>)=>{event.preventDefault();const form=event.currentTarget,submitter=(event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement;setSaved(JSON.stringify([...new FormData(form,submitter)]));setMetadata(submitter===form.querySelector('vyp-ha-icon-button')!.submitter);setSubmits(v=>v+1);}},visible?createElement(IconButton,{id:'bound-icon-button',state:iconButtonState({label:'Pin item',pressed,loading:busy}),type:'submit',name:'action',value:'pin',disabled,onPressRequest:(event:ButtonPressEvent)=>{setRequests(v=>v+1);if(reject)event.preventDefault();},onPress:()=>{setAccepted(v=>v+1);setPressed(v=>!v);},icon:createElement('svg',{viewBox:'0 0 24 24',width:24,height:24,fill:'currentColor','aria-hidden':true,focusable:false},createElement('path',{d:'M19 11H13V5H11V11H5V13H11V19H13V13H19Z'}))}):null));
 }
 const iconTarget=document.createElement('section');document.body.append(iconTarget);createRoot(iconTarget).render(createElement(IconFixture));
+
+registerRadioGroup();
+function RadioFixture(){
+ const [mode,setMode]=useState<RadioSelection>(null),[digest,setDigest]=useState<string|null>(null),[disabled,setDisabled]=useState(false),[reject,setReject]=useState(false),[visible,setVisible]=useState(true),[events,setEvents]=useState(0),[digestEvents,setDigestEvents]=useState(0),[saved,setSaved]=useState('');
+ const observe=(event:RadioValueEvent)=>{setEvents(n=>n+1);if(reject)event.preventDefault();},digestObserve=(event:RadioChangeEvent)=>{setDigestEvents(n=>n+1);if(reject)event.preventDefault();};
+ return createElement('section',null,
+  createElement('button',{onClick:()=>setReject(v=>!v)},'Reject radio changes'),createElement('button',{onClick:()=>setDisabled(v=>!v)},'Toggle radio disabled'),createElement('button',{onClick:()=>setVisible(v=>!v)},'Toggle radios'),
+  ...[['Radio model',JSON.stringify(mode)],['Digest model',JSON.stringify(digest)],['Radio events',String(events)],['Digest events',String(digestEvents)],['Saved radios',saved]].map(([label,value])=>createElement('output',{'aria-label':label,key:label},value)),
+  createElement('form',{'aria-label':'Radio form',onSubmit:(event:SyntheticEvent<HTMLFormElement>)=>{event.preventDefault();setSaved(JSON.stringify([...new FormData(event.currentTarget)]));}},
+   visible?createElement(RadioGroup,{id:'bound-radio-group',state:radioGroupState({label:'Notification mode',required:true,options:[{label:'Quiet',value:false},{label:'Mentions',value:1},{label:'All',value:'all'}]}),value:mode,disabled,name:'mode',onValueRequest:observe,onValueChange:setMode}):null,
+   ...(visible?['off','on'].map((value,index)=>createElement(Radio,{key:value,id:'bound-radio-'+value,state:radioState({label:index===0?'Disable digest':'Enable digest'}),name:'digest',value,checked:digest===value,disabled,onCheckedRequest:digestObserve,onCheckedChange:(checked:boolean)=>setDigest(checked?value:null)})):[]),
+   createElement('button',{type:'submit'},'Save radios'),createElement('button',{type:'reset'},'Reset radios')));
+}
+const radioTarget=document.createElement('section');document.body.append(radioTarget);createRoot(radioTarget).render(createElement(RadioFixture));

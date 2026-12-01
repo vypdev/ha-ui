@@ -1,6 +1,8 @@
 import 'roboto-fontface/css/roboto/roboto-fontface.css';
 import './upstream/components/ha-switch';
 import './upstream/components/ha-icon-button';
+import './upstream/components/radio/ha-radio-group';
+import './upstream/components/radio/ha-radio-option';
 import './fixture.css';
 import {coreStyles} from './upstream/resources/theme/core.globals';
 import {mainStyles} from './upstream/resources/theme/main.globals';
@@ -19,6 +21,14 @@ body{margin:0;padding:32px;background:var(--primary-background-color);color:var(
 document.head.append(sheet);document.documentElement.dir=rtl?'rtl':'ltr';document.documentElement.style.direction=rtl?'rtl':'ltr';
 if(query.get('family')==='icon-button'){
  const component=document.createElement('ha-icon-button');component.label=query.get('label')??'Add item';component.path='M19 11H13V5H11V11H5V13H11V19H13V13H19Z';component.disabled=query.get('disabled')==='1';component.selected=query.get('selected')==='1';document.getElementById('fixture')!.append(component);await component.updateComplete;await component.shadowRoot!.querySelector('ha-button')!.updateComplete;
+}else if(query.get('family')==='radio'||query.get('family')==='radio-group'){
+ if(query.get('family')==='radio'){
+  const component=document.createElement('ha-radio-option');component.textContent=query.get('label')??'Notify household';component.value='notify';component.checked=query.get('checked')==='1';component.disabled=query.get('disabled')==='1';document.getElementById('fixture')!.append(component);await component.updateComplete;
+ }else{
+  const component=document.createElement('ha-radio-group');component.label=query.get('label')??'Notification mode';component.name='mode';component.value=query.get('value')??'';component.required=query.get('required')==='1';component.disabled=query.get('disabled')==='1';component.orientation=query.get('orientation')==='horizontal'?'horizontal':'vertical';component.hint=query.get('hint')??'';
+  for(const [value,label] of [['off','Off'],['mentions','Mentions only'],['all','All updates']]){const option=document.createElement('ha-radio-option');option.value=value;option.textContent=label;option.disabled=query.get('disabledOption')===value;component.append(option);}
+  document.getElementById('fixture')!.append(component);await component.updateComplete;await Promise.all([...component.querySelectorAll('ha-radio-option')].map(radio=>radio.updateComplete));await new Promise<void>(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())));await Promise.all([...component.querySelectorAll('ha-radio-option')].map(radio=>radio.updateComplete));
+ }
 }else{
  const component=document.createElement('ha-switch');component.textContent=query.get('label')??'Notify household';component.checked=query.get('checked')==='1';component.disabled=query.get('disabled')==='1';component.required=query.get('required')==='1';component.hint=query.get('hint')??'';component.haptic=false;document.getElementById('fixture')!.append(component);await component.updateComplete;
 }

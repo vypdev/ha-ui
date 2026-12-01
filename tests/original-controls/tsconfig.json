@@ -26,6 +26,12 @@
       ],
       "@home-assistant/webawesome/dist/components/button/button": [
         "./node_modules/@home-assistant/webawesome/dist/components/button/button.d.ts"
+      ],
+      "@home-assistant/webawesome/dist/components/radio/radio": [
+        "./node_modules/@home-assistant/webawesome/dist/components/radio/radio.d.ts"
+      ],
+      "@home-assistant/webawesome/dist/components/radio-group/radio-group": [
+        "./node_modules/@home-assistant/webawesome/dist/components/radio-group/radio-group.d.ts"
       ]
     }
   },

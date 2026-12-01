@@ -11,3 +11,5 @@ licence. The static reference build retains this notice and LICENSES. None of
 the original runtime is included in production SDK packages.
 
 The original-only runtime also compiles Home Assistant's unmodified ha-icon-button, ha-button and ha-svg-icon (frontend 20261028.8). Source hashes are in manifest.json; these renderers are not included in the SDK.
+
+The original-only runtime also compiles the unmodified ha-radio-group and ha-radio-option modules at the same pinned revision. These test references are not SDK runtime dependencies.

@@ -45,3 +45,8 @@ export type {SwitchProps} from './switch.js';
 
 export {IconButton} from './icon-button.js';
 export type {IconButtonProps} from './icon-button.js';
+
+export {Radio} from './radio.js';
+export {RadioGroup} from './radio-group.js';
+export type {RadioProps} from './radio.js';
+export type {RadioGroupProps} from './radio-group.js';

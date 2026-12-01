@@ -1,0 +1,99 @@
+# Radio and radio group
+
+Status: the default independent Radio and RadioGroup are locally qualified for
+HAUI-I46-R6 / HAUI-NativeKit-I46-C022. Strict source checks, full per-file coverage,
+four clean installed bindings and 150 exact original/installed frames pass in
+three engines. The common-primitives milestone remains partial; the evidence
+record separately identifies remote results and unperformed checks.
+
+`@vypdev/ha-ui/radio-contracts` exports bounded immutable presentation state.
+`@vypdev/ha-ui/radio` exports `HaRadio` and explicit `registerRadio()`;
+`@vypdev/ha-ui/radio-group` exports `HaRadioGroup` and
+`registerRadioGroup()`, which also registers the compatible radio dependency.
+Use the returned canonical constructors when constructing elements directly.
+Root contract imports remain independent of DOM registration.
+
+## Independent radio
+
+`radioState({label})` accepts description, error, required, labelHidden and
+requiredMessage. Text limits and literal Unicode follow the existing switch
+presentation contract; the default required message is “Select this option.”
+The model ports are `checked`, `defaultChecked`, literal string `value`, `name`
+and `disabled`, with native external `form` ownership and fieldset behavior.
+
+Accepted `checked=true` unchecks compatible SDK peers with the same nonempty
+name, form owner and host root. Empty names are independent. Changing a name,
+owner, root or connection updates membership and the single Tab entry. This
+coordination is necessary because the real native inputs live in separate
+Shadow Roots. It covers this compatible SDK cohort; unrelated native inputs
+do not join the SDK peer set.
+
+A checked disabled peer satisfies the group's required constraint, as specified
+for native HTML radios, while contributing no successful form entry. Arrow
+navigation skips disabled peers and wraps. Up/Left move to the previous enabled
+option; Down/Right move to the next, including RTL, matching the pinned HA
+reference. From an empty group, navigation uses the first enabled option as
+the origin. Space selects without toggling a checked radio off.
+
+`ha-radio-request` carries a frozen `{checked, reason}` snapshot. Reasons are
+change, reset, restore and autocomplete. Unhandled or canceled requests retain
+the accepted selection. Programmatic writes emit no request. A native canceled
+click is reconciled after the browser's rollback; disconnection cancels that
+owned timer and releases peer membership.
+
+For related React, Vue, Svelte or explicit Angular checked bindings, derive every
+checked prop from one application selection and update that selection in the
+request handler. Two separate Boolean application models do not express one
+exclusive choice. Angular Forms instead uses a shared `string | null` model,
+like native radio CVAs: each radio's `value` identifies its selection. Accessors
+of the same FormControl update together; nullable/nonnullable defaults and
+updateOn change/blur/submit remain Angular-owned.
+
+## Radio group
+
+`radioGroupState({label, options})` adds one labeled group. Options use distinct
+string, finite number or Boolean values and bounded labels; arrays contain at
+most 256 options. The source regression exercises that full limit through
+selection, disabled-option recovery and native form data. `orientation` is vertical by default or horizontal with
+wrapping. Description, error, required, requiredMessage, unavailableMessage
+and emptyMessage are explicit presentation settings. Required markers are
+decorative; native/ARIA required state carries their meaning without adding an
+asterisk to the accessible name. A real legend names the radiogroup; every
+option reuses `HaRadio` and its native input.
+
+The group owns one `value` / `defaultValue` of type string, number, Boolean or
+null, one name and one successful native form entry. Its internal radios do not
+duplicate outer-form entries. `ha-radio-group-request` carries frozen
+`{value, reason}` with the same four reasons. The application supplies the next
+accepted value. All four bindings expose typed value requests and callbacks;
+Angular RadioGroup CVA preserves the scalar type.
+
+A removed or disabled accepted option remains the application value, becomes
+unavailable, displays no checked option and contributes no form entry. Explicit
+selection of an enabled option recovers the group. This deliberately improves
+on the pinned original, which can retain and submit its old value with no
+checked option. No substitute is silently accepted. Invalid configuration and
+stale events preserve the accepted model and use `invalid_radio` diagnostics.
+
+## Appearance and evidence
+
+The shared radio paints the original 20px circle, 2px border, 0.7 dot scale,
+control margins, 0.5 disabled opacity and HA radio-option color hooks. Native
+targets reserve at least 44px. The group exposes the original required-marker
+hooks, option spacing and both orientations. Exact HA theme tokens are default;
+contrast and the explicit accessible profile remain separate qualifications.
+
+[The reference record](evidence/ha-radio-reference.json) retains the two official
+frontend 20261028.8 source hashes and six original-only engine/direction probes
+separately from installed qualification. Eleven independent and fourteen group
+states, each in two themes and three engines, produce 150 exact whole frames.
+These include keyboard focus, hover, disabled state, required markers, horizontal
+layout, long labels, RTL, scale and color hooks. Geometry, styles, native targets
+and raw image identities remain independently recorded. Captures use matching
+296px cards, loaded reference fonts and explicit zero-motion tokens; no masking
+or pixel modification is applied.
+
+The original radio-button appearance is outside this default-circle receipt.
+Real 200% zoom, VoiceOver, physical touch, virtual keyboard and Companion remain
+unperformed for this new family. Earlier real-zoom observations of the selector,
+Switch and IconButton do not qualify radios.

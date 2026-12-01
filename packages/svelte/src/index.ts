@@ -26,3 +26,7 @@ export type {SwitchProps} from './types.js';
 
 export {default as IconButton} from './IconButton.svelte';
 export type {IconButtonProps} from './types.js';
+
+export {default as Radio} from './Radio.svelte';
+export {default as RadioGroup} from './RadioGroup.svelte';
+export type {RadioProps,RadioGroupProps} from './types.js';

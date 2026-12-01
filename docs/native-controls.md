@@ -49,3 +49,18 @@ the HA build and capture context. Surface measurements are canonical; an initial
 reference grid stretched some host boxes and is explicitly annotated. New SDK
 screenshots are separate candidate evidence. Device keyboard, assistive
 technology and Companion acceptance remain distinct checks.
+
+## Observed desktop browser zoom
+
+The current compiled catalog was exercised in Chrome using the native browser
+zoom menu at 200%, with Spanish/light/reduced-motion stories in a 360px-wide
+container. The selector menu, pointer and keyboard selection, and independent
+clear action worked; Space activated the compact icon command and the switch.
+The clear and compact command targets remained 44px, and the switch target
+remained 48 by 44px. The 864px CSS viewport had no horizontal document overflow.
+Native Actual Size restored the browser to 100% after the check.
+
+This observation is recorded separately in
+[the native-kit ledger](evidence/native-ui-kit.json). It does not qualify real
+zoom in other engines, RTL, long labels, dark mode, full application pages,
+assistive technology or physical devices.

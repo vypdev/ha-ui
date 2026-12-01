@@ -68,3 +68,12 @@ export interface SwitchProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'clas
 
 import type {IconButtonState} from '@vypdev/ha-ui/icon-button-contracts';
 export interface IconButtonProps extends Omit<ButtonProps,'state'|'leading'|'trailing'> {state:IconButtonState;icon?:Snippet;}
+
+import type {RadioState} from '@vypdev/ha-ui/radio-contracts';
+import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
+export interface RadioProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'|'style'|'lang'|'dir'> {state:RadioState;checked:boolean;defaultChecked?:boolean;value?:string;name?:string;disabled?:boolean;form?:string;onCheckedRequest?:(event:RadioChangeEvent)=>void;onCheckedChange?:(checked:boolean)=>void;}
+
+
+import type {RadioGroupState,RadioSelection} from '@vypdev/ha-ui/radio-contracts';
+import type {RadioValueEvent} from '@vypdev/ha-ui/radio-group';
+export interface RadioGroupProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'|'style'|'lang'|'dir'> {state:RadioGroupState;value:RadioSelection;name?:string;defaultValue?:RadioSelection;disabled?:boolean;form?:string;onValueRequest?:(event:RadioValueEvent)=>void;onValueChange?:(value:RadioSelection)=>void;}

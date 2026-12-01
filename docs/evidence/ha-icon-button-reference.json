@@ -68,7 +68,7 @@
     "originalManifest": "tests/original-controls/manifest.json",
     "frontend": "20261028.8",
     "webawesome": "3.14.0-ha.2",
-    "sourceFiles": 16,
+    "sourceFiles": 18,
     "themes": [
       "light",
       "dark"
@@ -231,7 +231,7 @@
     ],
     "scopeLimits": [
       "Targets the plain ha-icon-button; specialized ha-icon-button-toggle/group are not covered by this receipt.",
-      "Actual 200% zoom, VoiceOver, real touch/virtual keyboard and Companion remain unperformed."
+      "Real Chrome desktop 200% zoom verified separately for the compact story; other zoom scenarios, VoiceOver, real touch/virtual keyboard and Companion remain unperformed."
     ]
   },
   "stateReceipts": [

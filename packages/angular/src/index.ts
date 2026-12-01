@@ -27,3 +27,6 @@ export {TextArea} from './text-area.js';
 export {Switch} from './switch.js';
 
 export {IconButton} from './icon-button.js';
+
+export {Radio} from './radio.js';
+export {RadioGroup} from './radio-group.js';

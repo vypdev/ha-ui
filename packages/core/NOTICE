@@ -183,3 +183,13 @@ selected, active and disabled-group paint, and a minimum-44px native target.
 Controlled pressed/disclosure, native forms and explicit registration retain the
 shared command contract. No HA or Web Awesome runtime, URL navigation or icon
 lookup service is imported. Both original licences remain in LICENSES.
+
+Radio and group paint adapts Home Assistant frontend 20261028.8 (Apache-2.0)
+and Web Awesome 3.14.0-ha.2 (MIT):
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/radio/ha-radio-option.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/radio/ha-radio-group.ts
+Modifications: one native controlled radio renderer, name/form/root-scoped SDK
+peer coordination, a real group legend, typed group values, bounded intents,
+native form/reset/restore behavior and minimum-44px targets. Unavailable group
+values require explicit app recovery and contribute no successful form entry.
+No HA/Web Awesome runtime is imported; full original licences remain in LICENSES.

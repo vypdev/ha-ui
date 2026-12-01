@@ -67,6 +67,10 @@ test('the accessible profile is explicit and leaves the exact palette independen
  const originals=await button(exact),light=await button(adapted),night=await button(dark);
  expect(getComputedStyle(surface(originals)).backgroundColor).toBe('rgb(0, 154, 199)');expect(getComputedStyle(surface(light)).backgroundColor).toBe('rgb(0, 111, 174)');expect(getComputedStyle(surface(night)).backgroundColor).toBe('rgb(144, 202, 249)');expect(getComputedStyle(surface(night)).color).toBe('rgb(20, 20, 20)');
  expect(getComputedStyle(adapted).getPropertyValue('--ha-color-primary-40').trim()).toBe('#009ac7');
+ // A consumer using the supported legacy on-accent alias must retain the adapted dark contrast.
+ for(const control of [light,night])control.style.setProperty('--vyp-ha-on-accent','var(--text-primary-color)');
+ expect(getComputedStyle(surface(light)).color).toBe('rgb(255, 255, 255)');expect(getComputedStyle(surface(night)).color).toBe('rgb(20, 20, 20)');
+ adapted.style.setProperty('--text-primary-color','rgb(1, 2, 3)');expect(getComputedStyle(surface(light)).color).toBe('rgb(1, 2, 3)');
  const warning=await button(dark,'warning');expect(getComputedStyle(surface(warning)).backgroundColor).toBe('rgb(255, 147, 66)');expect(getComputedStyle(surface(warning)).color).toBe('rgb(36, 27, 12)');
 });
 

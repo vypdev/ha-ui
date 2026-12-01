@@ -19,7 +19,7 @@ function sourcePath(base,path){
 export async function verifyOriginalControls(root){
  const reference=resolve(root,'tests/original-controls');let manifest;
  try{manifest=JSON.parse(await readFile(resolve(reference,'manifest.json'),'utf8'));}catch{throw new Error('invalid_original_reference_manifest');}
- if(!manifest||manifest.format!==1||manifest.frontend!=='20261028.8'||!Array.isArray(manifest.sources)||manifest.sources.length!==16||!Array.isArray(manifest.fonts)||manifest.fonts.length!==3||!manifest.packages||Object.keys(manifest.packages).length!==3||!manifest.compiler)throw new Error('invalid_original_reference_manifest');
+ if(!manifest||manifest.format!==1||manifest.frontend!=='20261028.8'||!Array.isArray(manifest.sources)||manifest.sources.length!==18||!Array.isArray(manifest.fonts)||manifest.fonts.length!==3||!manifest.packages||Object.keys(manifest.packages).length!==3||!manifest.compiler)throw new Error('invalid_original_reference_manifest');
  const accepted=/** @type {OriginalManifest} */ (manifest);
  if(accepted.compiler.typescript!==ts.version)throw new Error('original_reference_compiler_changed');
  for(const source of accepted.sources){

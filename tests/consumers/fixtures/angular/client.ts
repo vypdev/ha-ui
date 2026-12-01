@@ -1,3 +1,7 @@
+import {Radio,RadioGroup} from '@vypdev/ha-ui-angular';
+import {radioState,radioGroupState,type RadioSelection} from '@vypdev/ha-ui/radio-contracts';
+import {registerRadioGroup,type RadioValueEvent} from '@vypdev/ha-ui/radio-group';
+import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
 import {IconButton} from '@vypdev/ha-ui-angular';
 import {iconButtonState} from '@vypdev/ha-ui/icon-button-contracts';
 import {registerIconButton} from '@vypdev/ha-ui/icon-button';
@@ -128,3 +132,22 @@ class IconFixture{
  save(event:Event){event.preventDefault();const form=event.currentTarget as HTMLFormElement,submitter=(event as SubmitEvent).submitter as HTMLButtonElement;this.saved.set(JSON.stringify([...new FormData(form,submitter)]));this.metadata.set(submitter===form.querySelector('vyp-ha-icon-button')!.submitter);this.submits.update(v=>v+1);}
 }
 document.body.append(document.createElement('icon-fixture'));void bootstrapApplication(IconFixture);
+
+registerRadioGroup();
+@Component({selector:'radio-fixture',standalone:true,imports:[Radio,RadioGroup,ReactiveFormsModule],template:`
+ <section><button (click)="reject.set(!reject())">Reject radio changes</button><button (click)="toggleDisabled()">Toggle radio disabled</button><button (click)="visible.set(!visible())">Toggle radios</button>
+ <output aria-label="Radio model">{{json(group.controls.mode.value)}}</output><output aria-label="Digest model">{{json(group.controls.digest.value)}}</output><output aria-label="Radio events">{{events()}}</output><output aria-label="Digest events">{{digestEvents()}}</output><output aria-label="Saved radios">{{saved()}}</output>
+ <form ngNativeValidate [formGroup]="group" aria-label="Radio form" (submit)="save($event)">@if(visible()){
+ <vyp-ha-radio-group id="bound-radio-group" [state]="state" name="mode" formControlName="mode" (valueRequest)="observe($event)" />
+ <vyp-ha-radio id="bound-radio-off" [state]="off" name="digest" value="off" formControlName="digest" (checkedRequest)="digestObserve($event)" />
+ <vyp-ha-radio id="bound-radio-on" [state]="on" name="digest" value="on" formControlName="digest" (checkedRequest)="digestObserve($event)" />
+ }<button type="submit">Save radios</button><button type="reset">Reset radios</button></form></section>`})
+class RadioFixture{
+ group=new FormGroup({mode:new FormControl<RadioSelection>(null),digest:new FormControl<string|null>(null)});state=radioGroupState({label:'Notification mode',required:true,options:[{label:'Quiet',value:false},{label:'Mentions',value:1},{label:'All',value:'all'}]});off=radioState({label:'Disable digest'});on=radioState({label:'Enable digest'});reject=signal(false);visible=signal(true);events=signal(0);digestEvents=signal(0);saved=signal('');
+ json(value:unknown){return JSON.stringify(value);}
+ observe(event:RadioValueEvent){this.events.update(n=>n+1);if(this.reject())event.preventDefault();}
+ digestObserve(event:RadioChangeEvent){this.digestEvents.update(n=>n+1);if(this.reject())event.preventDefault();}
+ toggleDisabled(){if(this.group.disabled)this.group.enable();else this.group.disable();}
+ save(event:Event){event.preventDefault();this.saved.set(JSON.stringify([...new FormData(event.currentTarget as HTMLFormElement)]));}
+}
+document.body.append(document.createElement('radio-fixture'));void bootstrapApplication(RadioFixture);

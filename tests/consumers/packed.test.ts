@@ -1,3 +1,4 @@
+import {qualifyPackedRadio} from './radios.ts';
 import {qualifyPackedIconButton} from './icon-buttons.ts';
 import {qualifyPackedSwitch} from './switches.ts';
 import {exerciseInstalledLitTextArea,exerciseInstalledTextArea} from './textareas.ts';
@@ -32,7 +33,7 @@ import {exerciseInstalledImplicitSubmit} from './implicit-submit.ts';
 import {exerciseInstalledDialog} from './dialogs.ts';
 import {exerciseFrameworks} from './frameworks.ts';
 
-let installedCohortQualified=false;let installedSwitchQualified=false;
+let installedCohortQualified=false;let installedSwitchQualified=false;let installedIconQualified=false;let installedRadioQualified=false;
 const execute = promisify(execFile);
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const digest = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
@@ -198,7 +199,7 @@ console.log('Packed contract imported without DOM globals');`], {cwd: consumer})
     assert.match(probe.stdout, /Packed contract imported without DOM globals/u);
     const installed = join(consumer, 'node_modules/@vypdev/ha-ui');
     const packageFiles=['styles/theme.d.ts','styles/fonts.d.ts','styles/theme.css','styles/fonts.css','styles/fonts/Roboto-Light.woff2','styles/fonts/Roboto-Regular.woff2','styles/fonts/Roboto-Medium.woff2','styles/fonts/Roboto-Bold.woff2','styles/fonts/NotoSansArabic-Regular.ttf','LICENSES/Roboto-Apache-2.0.txt','LICENSES/Noto-Sans-Arabic-OFL-1.1.txt','LICENSE','NOTICE','LICENSES/Home-Assistant-Apache-2.0.txt','LICENSES/Font-Awesome-Free-7.0.0.txt','LICENSES/Web-Awesome-3.14.0-ha.2-MIT.txt'];
-    for (const module of ['icon-button-contracts','components/icon-button','switch-contracts','components/switch','contracts','index','cohort','components/registration','presentation-text','field-contracts','textarea-contracts','components/textarea','components/tabs','components/field','button-contracts','components/button','select-contracts','components/select','components/select-list','checkbox-contracts','checkbox-mark','components/checkbox','components/implicit-submit','dialog-contracts','components/dialog','card-contracts','components/card','layout-contracts','components/layout','feedback-contracts','components/feedback']) {
+    for (const module of ['radio-contracts','components/radio','components/radio-group','icon-button-contracts','components/icon-button','switch-contracts','components/switch','contracts','index','cohort','components/registration','presentation-text','field-contracts','textarea-contracts','components/textarea','components/tabs','components/field','button-contracts','components/button','select-contracts','components/select','components/select-list','checkbox-contracts','checkbox-mark','components/checkbox','components/implicit-submit','dialog-contracts','components/dialog','card-contracts','components/card','layout-contracts','components/layout','feedback-contracts','components/feedback']) {
       packageFiles.push('src/'+module+'.ts');
       for (const suffix of ['.js','.js.map','.d.ts','.d.ts.map']) packageFiles.push('dist/'+module+suffix);
     }
@@ -343,4 +344,8 @@ document.querySelector('main')!.append(form);`);
 
 test('the installed binary switch matches independent original HA states in three engines',{timeout:180_000},async()=>{assert.equal(installedCohortQualified,true,'The established package/cohort checks must pass before the new family');await qualifyPackedSwitch(root);installedSwitchQualified=true;});
 
-test('the installed native icon button matches independent original HA states in three engines',{timeout:180_000},async()=>{assert.equal(installedCohortQualified&&installedSwitchQualified,true,'Retained package and binary Switch checks must pass before the new family');await qualifyPackedIconButton(root);});
+test('the installed native icon button matches independent original HA states in three engines',{timeout:180_000},async()=>{assert.equal(installedCohortQualified&&installedSwitchQualified,true,'Retained package and binary Switch checks must pass before the new family');await qualifyPackedIconButton(root);installedIconQualified=true;});
+
+test('installed independent radios match original HA in three engines',{timeout:180_000},async()=>{assert.equal(installedCohortQualified&&installedSwitchQualified&&installedIconQualified,true,'All retained installed-family phases must pass before radios');await qualifyPackedRadio(root,'radio');installedRadioQualified=true;});
+
+test('installed radio groups match original HA in three engines',{timeout:180_000},async()=>{assert.equal(installedCohortQualified&&installedSwitchQualified&&installedIconQualified&&installedRadioQualified,true,'Retained phases and independent radios must pass before radio groups');await qualifyPackedRadio(root,'radio-group');});

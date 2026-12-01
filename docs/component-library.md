@@ -589,8 +589,8 @@ native button renderer and form/intent policy, with one decorative icon
 projection. The original source is separately compiled and retains its exact
 bytes. The current plain variant passes 96 exact original/clean-installed frames,
 all four compiled bindings and thirteen-element coexistence in both load orders.
-All retained gates pass with 1,947 tests and full per-file coverage; the catalog
-has 123 stories, 14 docs entries and 272 accessibility matrix runs. Specialized
+That increment at `77d9895` passed 1,947 tests and full per-file coverage, with
+123 stories, 14 docs entries and 272 accessibility matrix runs. Specialized
 icon-toggle/group variants and unperformed human/device checks stay open.
 
 | Path | Change |
@@ -620,3 +620,60 @@ icon-toggle/group variants and unperformed human/device checks stay open.
 | tests/original-controls/upstream/components/ha-icon-button.ts | create |
 | tests/original-controls/upstream/components/ha-button.ts | create |
 | tests/original-controls/upstream/components/ha-svg-icon.ts | create |
+
+### Radio and radio-group increment
+
+HAUI-I46-R6 / HAUI-NativeKit-I46-C022 adds independent native radios with
+name/form/root-scoped exclusivity, plus a typed group with an actual legend and
+the same radio renderer. Controlled acceptance, cancellation, disabled recovery,
+arrow navigation and native forms pass in all four installed bindings. The
+default appearances pass 150 exact original/installed whole frames in three
+engines. [The contract](radio-contract.md) records the intentional native-target
+and unavailable-value differences; radio-button appearance remains unqualified.
+
+The increment passes 2,126 tests in 134 files with full per-file coverage, five
+sequential installed-package phases, production SSR and every retained original
+gate. Fifteen tags coexist in both load orders. The catalog contains 136 stories,
+15 docs entries and 296 accessibility combinations. Remote results remain bound
+to their observed revision in the [evidence record](evidence/native-ui-kit.json).
+The common-primitives milestone and the complete native kit remain partial.
+
+| Path | Change |
+| --- | --- |
+| packages/core/src/radio-contracts.ts | create |
+| packages/core/src/components/radio.ts | create |
+| packages/core/src/components/radio-group.ts | create |
+| packages/react/src/radio.ts | create |
+| packages/react/src/radio-group.ts | create |
+| packages/vue/src/radio.ts | create |
+| packages/vue/src/radio-group.ts | create |
+| packages/angular/src/radio.ts | create |
+| packages/angular/src/radio-group.ts | create |
+| packages/svelte/src/Radio.svelte | create |
+| packages/svelte/src/RadioGroup.svelte | create |
+| tests/contracts/radio.test.ts | create |
+| tests/browser/radio.test.ts | create |
+| tests/browser/radio-group.test.ts | create |
+| tests/browser/radio-framework-fixture.ts | create |
+| tests/browser/react-radio.test.ts | create |
+| tests/browser/vue-radio.test.ts | create |
+| tests/browser/angular-radio.test.ts | create |
+| tests/browser/svelte-radio.test.mjs | create |
+| tests/browser/fixtures/SvelteRadio.svelte | create |
+| stories/radio.example.ts | create |
+| stories/radio.stories.ts | create |
+| docs/radio-contract.md | create |
+| docs/evidence/ha-radio-reference.json | create |
+| tests/consumers/radios.ts | create |
+| tests/consumers/radio-visual.ts | create |
+| tests/consumers/fixtures/radio/index.html | create |
+| tests/consumers/fixtures/radio/client.ts | create |
+| tests/original-controls/upstream/components/radio/ha-radio-group.ts | create |
+| tests/original-controls/upstream/components/radio/ha-radio-option.ts | create |
+| tests/browser/radio-group-framework-fixture.ts | create |
+| tests/browser/react-radio-group.test.ts | create |
+| tests/browser/vue-radio-group.test.ts | create |
+| tests/browser/angular-radio-group.test.ts | create |
+| tests/browser/svelte-radio-group.test.mjs | create |
+| tests/browser/fixtures/SvelteRadioGroup.svelte | create |
+| tests/browser/radio-example.test.ts | create |

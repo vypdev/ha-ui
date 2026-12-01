@@ -26,3 +26,6 @@ export {SwitchInputError,switchState,switchChecked,switchName,switchValue,switch
 export type {SwitchState,SwitchValidity,SwitchChangeReason,SwitchChangeDetail} from './switch-contracts.js';
 
 export {iconButtonState,IconButtonInputError,type IconButtonState} from './icon-button-contracts.js';
+
+export {RadioInputError,radioState,radioChecked,radioName,radioValue,radioChangeDetail,radioRestoreState,radioRestoreValue,radioValidity,radioSelection,radioGroupState,radioGroupValidity,radioGroupEntries,radioValueDetail,radioGroupRestoreState,radioGroupRestoreValue} from './radio-contracts.js';
+export type {RadioState,RadioChangeReason,RadioChangeDetail,RadioValidity,RadioValue,RadioSelection,RadioGroupState,RadioValueDetail} from './radio-contracts.js';

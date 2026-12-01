@@ -67,6 +67,9 @@ qualification; neither a custom theme nor the default receives a blanket WCAG cl
 danger and success surfaces, readable warning text, invalid field labels/control
 borders and stronger focus colors.
 Its dark theme uses light blue with dark foreground on loud primary surfaces.
+The accessible profile also maps the legacy `--text-primary-color` alias to
+`--ha-color-on-primary-loud`, so controls using that alias receive the same
+readable foreground. Explicit consumer overrides still win.
 When using this profile embedded, explicitly supply `data-vyp-ha-theme` to identify
 the host palette. It adjusts semantic colors and retains the raw reference palette.
 The `--vyp-ha-invalid-label` role preserves HA loud-danger label paint by default

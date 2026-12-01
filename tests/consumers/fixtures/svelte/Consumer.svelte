@@ -1,4 +1,14 @@
 <script lang="ts">
+import {Radio,RadioGroup} from '@vypdev/ha-ui-svelte';
+import {radioState,radioGroupState,type RadioSelection} from '@vypdev/ha-ui/radio-contracts';
+import type {RadioValueEvent} from '@vypdev/ha-ui/radio-group';
+import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
+
+ let radioMode=$state<RadioSelection>(null),digestMode=$state<string|null>(null),radioDisabled=$state(false),radioReject=$state(false),radiosVisible=$state(true),radioEvents=$state(0),digestEvents=$state(0),radiosSaved=$state('');
+ function radioObserve(event:RadioValueEvent){radioEvents++;if(radioReject)event.preventDefault();}
+ function digestObserve(event:RadioChangeEvent){digestEvents++;if(radioReject)event.preventDefault();}
+ function radiosSave(event:SubmitEvent){event.preventDefault();radiosSaved=JSON.stringify([...new FormData(event.currentTarget as HTMLFormElement)]);}
+
  import {IconButton} from '@vypdev/ha-ui-svelte';
  import {iconButtonState} from '@vypdev/ha-ui/icon-button-contracts';
  let iconPressed=$state(false),iconDisabled=$state(false),iconBusy=$state(false),iconReject=$state(false),iconVisible=$state(true),iconRequests=$state(0),iconAccepted=$state(0),iconSubmits=$state(0),iconSaved=$state(''),iconMetadata=$state(false);
@@ -112,3 +122,11 @@
 <form aria-label="Icon action form" onsubmit={iconSave}>{#if iconVisible}<IconButton id="bound-icon-button" state={iconButtonState({label:'Pin item',pressed:iconPressed,loading:iconBusy})} type="submit" name="action" value="pin" disabled={iconDisabled} onPressRequest={iconObserve} onPress={()=>{iconAccepted++;iconPressed=!iconPressed;}} {icon} />{/if}</form></section>
 
 {#snippet icon()}<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19 11H13V5H11V11H5V13H11V19H13V13H19Z" /></svg>{/snippet}
+
+<section><button onclick={()=>radioReject=!radioReject}>Reject radio changes</button><button onclick={()=>radioDisabled=!radioDisabled}>Toggle radio disabled</button><button onclick={()=>radiosVisible=!radiosVisible}>Toggle radios</button>
+<output aria-label="Radio model">{JSON.stringify(radioMode)}</output><output aria-label="Digest model">{JSON.stringify(digestMode)}</output><output aria-label="Radio events">{radioEvents}</output><output aria-label="Digest events">{digestEvents}</output><output aria-label="Saved radios">{radiosSaved}</output>
+<form aria-label="Radio form" onsubmit={radiosSave}>{#if radiosVisible}
+<RadioGroup id="bound-radio-group" state={radioGroupState({label:'Notification mode',required:true,options:[{label:'Quiet',value:false},{label:'Mentions',value:1},{label:'All',value:'all'}]})} value={radioMode} name="mode" disabled={radioDisabled} onValueRequest={radioObserve} onValueChange={value=>radioMode=value} />
+<Radio id="bound-radio-off" state={radioState({label:'Disable digest'})} checked={digestMode==='off'} value="off" name="digest" disabled={radioDisabled} onCheckedRequest={digestObserve} onCheckedChange={checked=>digestMode=checked?'off':null} />
+<Radio id="bound-radio-on" state={radioState({label:'Enable digest'})} checked={digestMode==='on'} value="on" name="digest" disabled={radioDisabled} onCheckedRequest={digestObserve} onCheckedChange={checked=>digestMode=checked?'on':null} />
+{/if}<button type="submit">Save radios</button><button type="reset">Reset radios</button></form></section>

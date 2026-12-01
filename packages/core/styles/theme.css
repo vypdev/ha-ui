@@ -1263,6 +1263,7 @@
   :where([data-vyp-ha-context="standalone"][data-vyp-ha-theme="system"]) { color-scheme: dark; }
 }
 :where([data-vyp-ha-context][data-vyp-ha-profile="accessible"]){
+  --text-primary-color: var(--ha-color-on-primary-loud);
   --ha-color-border-neutral-normal: #7a7a7a;
   --ha-color-on-danger-quiet: #b3261e;
   --ha-color-border-danger-normal: #b3261e;

@@ -54,3 +54,9 @@ command renderer with HA toolbar paint, decorative icon projection and inset
 focus. The current increment passes 96 exact original/installed comparisons and
 all four compiled bindings. Its compact target and supported plain variant are
 explicit; specialized icon-toggle/group variants remain separate work.
+
+Independent [Radio and RadioGroup](docs/radio-contract.md) add native exclusive
+selection and a real group legend, with controlled values, forms and all four
+bindings. Their default appearances pass 150 exact original/installed frames
+across three engines. Disabled-option recovery and larger native targets are
+explicit differences; radio-button appearance remains unqualified.

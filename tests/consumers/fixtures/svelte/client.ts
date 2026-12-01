@@ -1,5 +1,6 @@
+import {registerRadioGroup} from '@vypdev/ha-ui/radio-group';
 import {registerIconButton} from '@vypdev/ha-ui/icon-button';
-registerIconButton();
+registerIconButton();registerRadioGroup();
 import {registerSwitch} from '@vypdev/ha-ui/switch';
 import {mount} from 'svelte';
 import {registerTabs} from '@vypdev/ha-ui/tabs';
