@@ -1,5 +1,5 @@
 import '@vypdev/ha-ui/theme.css';
-import {afterEach,expect,test,vi} from 'vitest';
+import {afterEach,beforeEach,expect,test,vi} from 'vitest';
 import {userEvent} from 'vitest/browser';
 import {tooltipState,TooltipInputError} from '../../packages/core/src/tooltip-contracts.js';
 import {HaTooltip,registerTooltip,type TooltipRequestEvent} from '../../packages/core/src/components/tooltip.js';
@@ -11,6 +11,9 @@ async function mount(patch:Record<string,unknown>={},accept=false){
  const seen:TooltipRequestEvent[]=[];tooltip.addEventListener('ha-tooltip-request',event=>{seen.push(event);if(accept&&!event.defaultPrevented)tooltip.state=state({...tooltip.state,open:event.detail.open});});return{tooltip,button,seen};
 }
 const pointer=(target:HTMLElement,type:string,options:PointerEventInit={})=>target.dispatchEvent(new PointerEvent(type,{bubbles:true,composed:true,pointerType:'mouse',...options}));
+// A real mouse at the runner's default (0,0) otherwise hovers the first native button.
+// Put it beyond the popup's viewport inset before testing synthetic touch/focus/gap inputs.
+beforeEach(async()=>{const neutral=document.createElement('div');neutral.style.cssText='position:fixed;right:0;bottom:0;width:4px;height:4px';document.body.append(neutral);await userEvent.hover(neutral);});
 afterEach(()=>{vi.restoreAllMocks();vi.useRealTimers();document.body.replaceChildren();});
 
 test('empty construction, canonical registration and validated replacement preserve accepted UI',async()=>{

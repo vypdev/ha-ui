@@ -9494,7 +9494,7 @@
     "staticDurationMs": 452597.930167
   },
   "remoteQualification": {
-    "status": "Pending publication/qualification of this exact Tooltip increment; previous row/list qualification remains separately recorded.",
+    "status": "Pending publication/qualification of the source-test pointer-isolation repair. Product code, cohort and all five previously qualified local archives are unchanged.",
     "componentCohort": "sha256:1c69b42b5fe6c21cba808ef71aea19ddcbd6885ce758b482295423bb203cb032",
     "previousQualifiedSourceRevision": "fd274e437db7a3731de333c4147ebfcbdd9b8620"
   },
@@ -11262,5 +11262,64 @@
     },
     "contrast": "See complete direct ratios and static incompletes in docs/evidence/ha-tooltip-reference.json",
     "evidence": "docs/evidence/ha-tooltip-reference.json"
+  },
+  "previousTooltipRemoteQualification": {
+    "sourceRevision": "9696c2470fb775cc5c7e415fdef5cca0d5c7f8cb",
+    "status": "CI failed in two Tooltip source-browser cases. Branch Sync and PR passed; Commit assessment was still running at this observation.",
+    "remote": [
+      {
+        "conclusion": "success",
+        "databaseId": 46597885952,
+        "headSha": "9696c2470fb775cc5c7e415fdef5cca0d5c7f8cb",
+        "status": "completed",
+        "url": "https://github.com/vypdev/ha-ui/actions/runs/46597885952",
+        "workflowName": "Copilot - Pull Request"
+      },
+      {
+        "conclusion": "",
+        "databaseId": 46597877778,
+        "headSha": "9696c2470fb775cc5c7e415fdef5cca0d5c7f8cb",
+        "status": "in_progress",
+        "url": "https://github.com/vypdev/ha-ui/actions/runs/46597877778",
+        "workflowName": "Copilot - Commit"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 46597877718,
+        "headSha": "9696c2470fb775cc5c7e415fdef5cca0d5c7f8cb",
+        "status": "completed",
+        "url": "https://github.com/vypdev/ha-ui/actions/runs/46597877718",
+        "workflowName": "Copilot - Branch Sync"
+      },
+      {
+        "conclusion": "failure",
+        "databaseId": 46597877824,
+        "headSha": "9696c2470fb775cc5c7e415fdef5cca0d5c7f8cb",
+        "status": "completed",
+        "url": "https://github.com/vypdev/ha-ui/actions/runs/46597877824",
+        "workflowName": "CI Check"
+      }
+    ],
+    "diagnosis": "Linux trusted mouse pointerover at its default0,0 generated a valid hover while source tests assumed the pointer was outside. The same product sources passed all26 Tooltip cases after explicit pointer isolation. No product or assertion change was required."
+  },
+  "tooltipSourceTestIsolation": {
+    "scope": "Test fixture only; every existing expectation, coverage gate and deadline retained.",
+    "change": "Before each Tooltip source test, park the real pointer on a fixed neutral target outside the popup viewport inset. Synthetic touch, focus and bridge inputs then have the stated initial condition. Real hover behavior remains covered by the installed original/SDK comparisons.",
+    "reproduction": {
+      "publishedSourceRevision": "9696c2470fb775cc5c7e415fdef5cca0d5c7f8cb",
+      "environment": "Same pinned Playwright1.64.1 Linux ARM64 image used by CI",
+      "before": "23/26 Tooltip source cases passed; traces captured isTrusted=true,pointerType=mouse and a valid hover request.",
+      "after": "26/26 passed in three repeated runs; full default-parallelism source run2355/2355 passed.",
+      "macOS": "Strict checks and2355/2355 source tests passed independently with local frozen dependencies.",
+      "productionAndToolingInputsByteIdentical": 155,
+      "sameFiveProductArchives": true
+    },
+    "coverage": {
+      "runtimeFiles": 151,
+      "fullyCoveredFiles": 148,
+      "emptyFiles": 3,
+      "allFourMetricsPercent": 100
+    },
+    "limitations": "This repair adds portable test isolation, not human/device qualification or a change to Tooltip behavior."
   }
 }
