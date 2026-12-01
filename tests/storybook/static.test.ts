@@ -46,9 +46,11 @@ test('the complete static catalog works at the repository subpath with local ass
   try {
   browser=await chromium.launch();const errors:string[]=[],external:string[]=[],badAssets:string[]=[];
   const address=server.httpServer.address();assert.ok(address&&typeof address==='object');const origin='http://127.0.0.1:'+address.port;
-  const context=await browser.newContext({viewport:{width:1280,height:900},reducedMotion:'reduce'});
+  const createContext=async()=>{const context=await browser!.newContext({viewport:{width:1280,height:900},reducedMotion:'reduce'});
   await context.route('**/*',async route=>{const url=new URL(route.request().url());if(url.origin!==origin){external.push(url.origin+url.pathname);await route.abort();}else await route.continue();});
   context.on('page',page=>{page.on('pageerror',error=>errors.push(error.message));page.on('response',response=>{if(response.status()>=400)badAssets.push(response.status()+' '+new URL(response.url()).pathname);});});
+  return context;};
+  const context=await createContext();
   type Completion=Awaited<ReturnType<typeof waitForCatalogStory>>;
   const page=await context.newPage();const results:{story:string;locale:string;theme:string;width:number;a11yViolations:number;a11yIncomplete?:{id:string;nodes:number}[];automatic:Completion}[]=[];
   let interactionEvidence:{sameStoryRerender:{firstRun:Completion;secondRun:Completion;thirdRun:Completion};catalogForms:Awaited<ReturnType<typeof exerciseCatalogForms>>;dialog:Awaited<ReturnType<typeof exerciseInstalledDialog>>;card:Awaited<ReturnType<typeof exerciseInstalledCard>>;layout:Awaited<ReturnType<typeof exerciseInstalledLayout>>;feedback:Awaited<ReturnType<typeof exerciseInstalledFeedback>>}|undefined;
@@ -60,8 +62,13 @@ test('the complete static catalog works at the repository subpath with local ass
   let feedbackVisual:Awaited<ReturnType<typeof exerciseFeedbackVisual>>|undefined;
   let layoutVisual:Awaited<ReturnType<typeof exerciseLayoutVisual>>|undefined;
     await t.test('all locale/theme/width accessibility combinations',{timeout:180_000},async()=>{
-    for(const locale of ['en','es'])for(const theme of ['light','dark'])for(const width of [360,960])for(const story of ['navigation-household-sections--long-labels','tabs-local-panels--unselected','forms-text-field--read-only','forms-text-field--error','forms-text-field--empty-optional','forms-text-field--focused-optional','buttons-actions--variants','buttons-actions--loading','buttons-actions--disclosure','forms-select--default','forms-select--multiple','forms-select--single-list','forms-select--multiple-list','forms-checkbox--partial','forms-checkbox--long-label','forms-radio--default','forms-radio--independent','forms-radio--horizontal','lists-interactive-row--default','lists-interactive-row--with-secondary','lists-interactive-row--long-label','lists-list--default','lists-list--with-secondary','lists-list--long-label','forms-switch--default','forms-switch--long-label','forms-switch--hidden-label','buttons-icon-button--default','buttons-icon-button--toggle','buttons-icon-button--compact','navigation-household-sections--mixed','tabs-local-panels--icon-only','navigation-household-sections--overflow','tabs-local-panels--overflow','overlays-tooltip--default','overlays-tooltip--open','overlays-tooltip--long-help','overlays-dialog--alert','overlays-dialog--busy','surfaces-card--default','surfaces-card--with-actions','layout-row--with-action','layout-grid--default','feedback-status--error-notice','feedback-status--empty','feedback-status--loading']) {
-      await page.setViewportSize({width,height:900});
+    // Two isolated contexts retain actual focus while bounding total matrix time.
+    const dimensions:{locale:string;theme:string;width:number}[]=[];for(const locale of ['en','es'])for(const theme of ['light','dark'])for(const width of [360,960])dimensions.push({locale,theme,width});
+    let next=0;
+    const worker=async()=>{const matrixContext=await createContext(),page=await matrixContext.newPage();try{
+    for(let job=next++;job<dimensions.length;job=next++){const {locale,theme,width}=dimensions[job];
+    await page.setViewportSize({width,height:900});
+    for(const story of ['navigation-household-sections--long-labels','tabs-local-panels--unselected','forms-text-field--read-only','forms-text-field--error','forms-text-field--empty-optional','forms-text-field--focused-optional','buttons-actions--variants','buttons-actions--loading','buttons-actions--disclosure','forms-select--default','forms-select--multiple','forms-select--single-list','forms-select--multiple-list','forms-checkbox--partial','forms-checkbox--long-label','forms-radio--default','forms-radio--independent','forms-radio--horizontal','lists-interactive-row--default','lists-interactive-row--with-secondary','lists-interactive-row--long-label','lists-list--default','lists-list--with-secondary','lists-list--long-label','forms-switch--default','forms-switch--long-label','forms-switch--hidden-label','buttons-icon-button--default','buttons-icon-button--toggle','buttons-icon-button--compact','navigation-household-sections--mixed','tabs-local-panels--icon-only','navigation-household-sections--overflow','tabs-local-panels--overflow','overlays-tooltip--default','overlays-tooltip--open','overlays-tooltip--long-help','overlays-dialog--alert','overlays-dialog--busy','surfaces-card--default','surfaces-card--with-actions','layout-row--with-action','layout-grid--default','feedback-status--error-notice','feedback-status--empty','feedback-status--loading']) {
       await page.goto(origin+'/ha-ui/iframe.html?id='+story+'&viewMode=story&globals=locale:'+locale+';theme:'+theme+';width:'+(width===360?'narrow':'wide')+';motion:reduced');
       const automatic=await waitForCatalogStory(page,story);
       const frame=page.locator('main.catalog-frame');await frame.waitFor();assert.equal(await frame.getAttribute('lang'),locale);assert.equal(await frame.getAttribute('data-theme'),theme);
@@ -104,6 +111,9 @@ test('the complete static catalog works at the repository subpath with local ass
       if(story==='feedback-status--loading')assert.equal(await page.locator('vyp-ha-feedback .spinner svg').evaluate(element=>getComputedStyle(element).animationName),'none');
       results.push({story,locale,theme,width,a11yViolations:violations.length,...(story.startsWith('lists-')||story.startsWith('overlays-tooltip--')?{a11yIncomplete:accessibility.incomplete}:{}),automatic});
     }
+    }}finally{await matrixContext.close();}};
+    await Promise.all([worker(),worker()]);
+    results.sort((a,b)=>a.locale.localeCompare(b.locale)||a.theme.localeCompare(b.theme)||a.width-b.width||a.story.localeCompare(b.story));
     });
     assert.equal(results.length,368,'The retained accessibility matrix plus disclosure, Switch, IconButton, Radio/RadioGroup, interactive rows/lists and Tooltip is required');
     await t.test('catalog controls, native forms and projected interactions',{timeout:120_000},async()=>{

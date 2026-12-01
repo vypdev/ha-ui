@@ -9494,7 +9494,7 @@
     "staticDurationMs": 452597.930167
   },
   "remoteQualification": {
-    "status": "Pending publication/qualification of documentation-only lossless Radio evidence compaction. Product source, cohort, five archives, tests, SDD and thresholds unchanged from4474257.",
+    "status": "Pending publication and matching-head remote verification of an execution-only test repair. All assertions, cases, deadlines and visual thresholds are retained. Product source, cohort, five archives and immutable SDD unchanged from6f8339f.",
     "componentCohort": "sha256:1c69b42b5fe6c21cba808ef71aea19ddcbd6885ce758b482295423bb203cb032",
     "previousQualifiedSourceRevision": "fd274e437db7a3731de333c4147ebfcbdd9b8620"
   },
@@ -11326,7 +11326,7 @@
     "sourceRevision": "447425789e72c9d6afc7618f5f5c33f1dc3b87a8",
     "ci": "https://github.com/vypdev/ha-ui/actions/runs/46601657954",
     "ciAttempt1": "Source2355/154 and first installed phase/four actual compiled bindings passed. Retained Switch Chromium/light/focus-off part crop differed in two pixels, peak RGB3, alpha unchanged; whole frame exact. Exact same CI archives subsequently passed all96 installed Switch cases locally in Linux. Cause remains unresolved; no new tolerance is inferred.",
-    "ciAttempt2": "Unchanged-head failed quality job repeated to test reproducibility; result pending. Original failure and artifacts retained.",
+    "ciAttempt2": "All2355 source tests, eight installed phases (including Switch), SSR and three-engine catalog behavior passed. The static accessibility matrix reached266/368 before its unchanged180s deadline. No source or visual assertion failed in this attempt; incomplete static qualification is not a pass.",
     "commit": "https://github.com/vypdev/ha-ui/actions/runs/46601657931",
     "commitResult": "Fixed evidence-review time budget exhausted in acceptance batch2; only1/3 batches verified. No complete matching-head acceptance.",
     "branchSync": "passed",
@@ -11342,5 +11342,74 @@
     "expandedDocumentSha256": "e72ae1eb5e29614d8af0be08c87b9cbab3bbf0caaa6dadc10b37b94454e12118",
     "canonicalSha256": "a7aa17061f409235478d1772b700668c53243560c8588ec67081629bd8ba588a",
     "purpose": "Reduce duplicated evidence within the fixed review budget without changing any source assertion, capture or acceptance threshold."
+  },
+  "previousTooltipEvidenceRemoteQualification": {
+    "sourceRevision": "6f8339f41b8fddac1fd4989e29e418fa43d54ba1",
+    "status": "All four workflows completed: Commit, Branch Sync and PR passed; CI failed on three source-test deadlines. Uncommitted execution-only repair retains all assertions and deadlines: limited source workers and two isolated accessibility contexts. Linux source2355/154 and full static16 phases,368 combinations passed; macOS source passed and static repetition pending. Menu and Expansion remain uncommitted and separately unqualified.",
+    "remote": {
+      "Copilot - Pull Request": {
+        "status": "completed",
+        "conclusion": "success",
+        "headSha": "6f8339f41b8fddac1fd4989e29e418fa43d54ba1",
+        "url": "https://github.com/vypdev/ha-ui/actions/runs/46610612590"
+      },
+      "CI Check": {
+        "status": "completed",
+        "conclusion": "failure",
+        "headSha": "6f8339f41b8fddac1fd4989e29e418fa43d54ba1",
+        "url": "https://github.com/vypdev/ha-ui/actions/runs/46610604168"
+      },
+      "Copilot - Branch Sync": {
+        "status": "completed",
+        "conclusion": "success",
+        "headSha": "6f8339f41b8fddac1fd4989e29e418fa43d54ba1",
+        "url": "https://github.com/vypdev/ha-ui/actions/runs/46610603948"
+      },
+      "Copilot - Commit": {
+        "status": "completed",
+        "conclusion": "success",
+        "headSha": "6f8339f41b8fddac1fd4989e29e418fa43d54ba1",
+        "url": "https://github.com/vypdev/ha-ui/actions/runs/46610604045"
+      }
+    }
+  },
+  "tooltipExecutionRepair": {
+    "scope": "Execution scheduling only; no product behavior or gate relaxation. Menu/Expansion work is excluded.",
+    "observedFailure": {
+      "sourceRevision": "6f8339f41b8fddac1fd4989e29e418fa43d54ba1",
+      "sourceTests": "Three timeouts: accessible light/dark theme matrix15000ms each and original strict compiler test30000ms;2352/2355 passed.",
+      "priorStatic": "At4474257 attempt2 the complete quality pipeline reached static accessibility, where266/368 combinations exceeded180000ms."
+    },
+    "changes": [
+      "Limit Vitest source workers to2 to avoid environment-dependent browser/compiler contention.",
+      "Run the same46 stories across8 locale/theme/width tuples in two separate browser contexts. Keep the180000ms matrix and750000ms parent deadlines; all original paint, geometry, keyboard, font and no-external-resource assertions remain."
+    ],
+    "source": {
+      "tests": 2355,
+      "files": 154,
+      "runtimeFiles": 151,
+      "fullyCoveredFiles": 148,
+      "emptyFiles": 3,
+      "allFourCoverageMetricsPercent": 100,
+      "LinuxAndMacOSPassed": true
+    },
+    "static": {
+      "stories": 168,
+      "docs": 18,
+      "distinctCombinations": 368,
+      "all16PhasesPassedInBothEnvironments": true,
+      "linuxMatrixMs": 110742.836004,
+      "linuxParentMs": 516267.670198,
+      "macOSMatrixMs": 85775.947042,
+      "macOSParentMs": 400532.268625,
+      "allPriorOriginalVisualThresholdsUnchanged": true
+    },
+    "independence": {
+      "productInputsByteIdentical": 247,
+      "fiveProductArchivesByteIdentical": true,
+      "componentCohort": "sha256:1c69b42b5fe6c21cba808ef71aea19ddcbd6885ce758b482295423bb203cb032",
+      "sddUnchanged": true
+    },
+    "remaining": "New matching-head remote verification is pending. The earlier two-pixel Switch focus crop failure is retained as unresolved; unchanged-head attempt2 and independent same-archive Linux Switch replay passed, with no new tolerance."
   }
 }
