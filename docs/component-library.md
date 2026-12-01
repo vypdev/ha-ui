@@ -677,3 +677,62 @@ The common-primitives milestone and the complete native kit remain partial.
 | tests/browser/svelte-radio-group.test.mjs | create |
 | tests/browser/fixtures/SvelteRadioGroup.svelte | create |
 | tests/browser/radio-example.test.ts | create |
+
+### Current HA interactive rows and lists
+
+HAUI-I46-R6 / HAUI-NativeKit-I46-C023 now has separate current-density
+InteractiveRow/List exports, preserving passive Row. Native action/link semantics,
+application-owned current/pressed state, roving focus and independent secondary
+siblings pass four actual installed bindings and 180 exact original/installed
+frames. Source validation passes 2,269 tests and full per-file coverage; the
+160-story/17-doc catalog passes 344 accessibility combinations. Ripple-related
+axe contrast incompletes are retained explicitly and reproduced on the originals;
+accessible-profile text colors also pass direct composed-background checks.
+See [the contract](interactive-row-contract.md) and
+[cohort-bound evidence](evidence/ha-interactive-list-reference.json). Whole shell,
+settings rows, remaining common controls and human/device qualification remain
+separate work.
+
+| Path | Change |
+| --- | --- |
+| packages/core/src/interactive-row-contracts.ts | create |
+| tests/contracts/interactive-row.test.ts | create |
+| docs/interactive-row-contract.md | create |
+| packages/core/src/components/ripple.ts | create |
+| packages/core/src/components/interactive-row.ts | create |
+| packages/core/src/components/list.ts | create |
+| tests/browser/ripple.test.ts | create |
+| tests/browser/interactive-row.test.ts | create |
+| tests/browser/list.test.ts | create |
+| packages/react/src/interactive-list.ts | create |
+| packages/vue/src/interactive-list.ts | create |
+| packages/angular/src/interactive-list.ts | create |
+| packages/svelte/src/InteractiveRow.svelte | create |
+| packages/svelte/src/List.svelte | create |
+| tests/browser/interactive-list-framework-fixture.ts | create |
+| tests/browser/react-interactive-list.test.ts | create |
+| tests/browser/vue-interactive-list.test.ts | create |
+| tests/browser/angular-interactive-list.test.ts | create |
+| tests/browser/svelte-interactive-list.test.mjs | create |
+| tests/browser/fixtures/SvelteInteractiveList.svelte | create |
+| stories/interactive-list.example.ts | create |
+| stories/interactive-row.stories.ts | create |
+| stories/interactive-list.stories.ts | create |
+| tests/browser/interactive-list-example.test.ts | create |
+| tests/original-controls/upstream/components/item/ha-row-item.ts | create |
+| tests/original-controls/upstream/components/item/ha-list-item-base.ts | create |
+| tests/original-controls/upstream/components/item/ha-list-item-button.ts | create |
+| tests/original-controls/upstream/components/list/ha-list-base.ts | create |
+| tests/original-controls/upstream/components/list/ha-list-nav.ts | create |
+| tests/original-controls/upstream/components/list/types.ts | create |
+| tests/original-controls/upstream/components/ha-ripple.ts | create |
+| tests/original-controls/upstream/common/dom/compare-node-order.ts | create |
+| tests/original-controls/upstream/resources/styles.ts | create |
+| tests/original-controls/upstream/components/ha-settings-row.ts | create |
+| tests/original-controls/patches/tinykeys@4.0.1.patch | create |
+| tests/consumers/interactive-lists.ts | create |
+| tests/consumers/interactive-list-visual.ts | create |
+| tests/consumers/fixtures/interactive-list/index.html | create |
+| tests/consumers/fixtures/interactive-list/client.ts | create |
+| tests/original-controls/LICENSES/tinykeys-MIT.txt | create |
+| docs/evidence/ha-interactive-list-reference.json | create |

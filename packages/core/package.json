@@ -140,6 +140,18 @@
     "./radio-group": {
       "types": "./dist/components/radio-group.d.ts",
       "import": "./dist/components/radio-group.js"
+    },
+    "./interactive-row-contracts": {
+      "types": "./dist/interactive-row-contracts.d.ts",
+      "import": "./dist/interactive-row-contracts.js"
+    },
+    "./interactive-row": {
+      "types": "./dist/components/interactive-row.d.ts",
+      "import": "./dist/components/interactive-row.js"
+    },
+    "./list": {
+      "types": "./dist/components/list.d.ts",
+      "import": "./dist/components/list.js"
     }
   },
   "publishConfig": {

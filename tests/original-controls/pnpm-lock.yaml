@@ -60,6 +60,11 @@ overrides:
   '@home-assistant/webawesome@3.14.0-ha.2>marked': 11.2.0
   '@home-assistant/webawesome@3.14.0-ha.2>nanoid': 5.1.16
 
+patchedDependencies:
+  tinykeys@4.0.1:
+    hash: cdc7ece96d53357d38ff3c124a2553f86e3a5dc333d641d223eb6f07e28275f0
+    path: patches/tinykeys@4.0.1.patch
+
 importers:
 
   .:
@@ -73,6 +78,9 @@ importers:
       roboto-fontface:
         specifier: 0.10.0
         version: 0.10.0
+      tinykeys:
+        specifier: 4.0.1
+        version: 4.0.1(patch_hash=cdc7ece96d53357d38ff3c124a2553f86e3a5dc333d641d223eb6f07e28275f0)
 
 packages:
 
@@ -199,6 +207,10 @@ packages:
   tapable@2.3.3:
     resolution: {integrity: sha512-uxc/zpqFg6x7C8vOE7lh6Lbda8eEL9zmVm/PLeTPBRhh1xCgdWaQ+J1CUieGpIfm2HdtsUpRv+HshiasBMcc6A==}
     engines: {node: '>=6'}
+
+  tinykeys@4.0.1:
+    resolution: {integrity: sha512-rClxhLQl+I5UMB5Ny7sfnZqDNa51u7h7h4gJV2UWslwADHEw75IuVPCnWrpO/otM7jHrHpwcZdRHd+//SiI55A==}
+    engines: {node: '>=22'}
 
   web-streams-polyfill@3.3.3:
     resolution: {integrity: sha512-d2JWLCivmZYTSIoge9MsgFCZrt571BikcWGYkjC1khllbTeDlGqZ2D8vD8E/lJa8WGWbb7Plm8/XJYV7IJHZZw==}
@@ -341,5 +353,7 @@ snapshots:
   roboto-fontface@0.10.0: {}
 
   tapable@2.3.3: {}
+
+  tinykeys@4.0.1(patch_hash=cdc7ece96d53357d38ff3c124a2553f86e3a5dc333d641d223eb6f07e28275f0): {}
 
   web-streams-polyfill@3.3.3: {}

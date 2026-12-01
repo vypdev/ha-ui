@@ -1,5 +1,26 @@
 ha-ui authored source: Copyright 2026 vypdev, MIT license (see LICENSE).
 
+Interactive-row ripple geometry and visual state timing adapt Home Assistant
+frontend 20261028.8 ha-ripple, Apache License 2.0:
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-ripple.ts
+Modifications: an internal controller paints owned native controls, cancels all
+owned touch/release timers on replacement or teardown, and honors the explicit
+local motion-duration override. No HA runtime module is imported.
+
+Interactive-row layout and focus adapt the same frontend's Apache-2.0 item family:
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/item/ha-row-item.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/item/ha-list-item-base.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/item/ha-list-item-button.ts
+Modifications: native primary focus, explicit immutable state and cancelable
+intent, minimum-44px native targets, literal label/description relationships,
+inert decorative projection and independent sibling secondary commands.
+List keyboard conventions also adapt ha-list-base and ha-list-nav at that version:
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/list/ha-list-base.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/list/ha-list-nav.ts
+Modifications: bounded immutable rows, actual ul/li and native primary focus,
+controlled cancelable intents, explicit disabled recovery, keyed rows and owned
+focus restoration. No tinykeys, original list runtime or HA data is imported.
+
 Checkbox visual styles adapt Home Assistant frontend ha-checkbox, Apache License 2.0.
 Source: https://github.com/home-assistant/frontend/blob/027d9578ec9663b8aa22f50c24274a7cd9d001c1/src/components/ha-checkbox.ts
 Modifications: native controlled ElementInternals input, public theme fallback values,

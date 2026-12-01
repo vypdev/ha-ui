@@ -1,3 +1,5 @@
+import {registerList} from '@vypdev/ha-ui/list';
+registerList();
 import {registerRadioGroup} from '@vypdev/ha-ui/radio-group';
 import {registerIconButton} from '@vypdev/ha-ui/icon-button';
 registerIconButton();registerRadioGroup();

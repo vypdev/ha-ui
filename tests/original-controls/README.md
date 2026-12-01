@@ -1,30 +1,32 @@
 # Independent Home Assistant originals
 
-This private test workspace builds unmodified frontend 20261028.8 and the exact
-WebAwesome 3.14.0-ha.2 dependency cohort from the official HA lock. All 34 package
-integrities were verified against that lock. The product imports none of them.
+This private test workspace builds unmodified frontend 20261028.8 with the
+exact WebAwesome 3.14.0-ha.2 and tinykeys 4.0.1 dependency cohort from HA's
+lock. All 35 registry integrities and the official tinykeys patch are pinned.
+The product imports none of them.
 
-The manifest pins complete frontend-source, lock and font hashes. The bundler
-resolves HA's extensionless Lit decorator specifier to its public .js export and
-transpiles legacy decorators with the recorded compiler settings. Capture glue
-sets a fictional 296px card surface, explicit theme/direction and local fonts.
-It does not replace the original control renderer. Haptics stay disabled; no HA
-server, authentication or household API is available.
+The manifest pins 28 original source files, the complete dependency lock,
+patch and loaded font hashes. Build aliases resolve extensionless imports to
+the same public modules. The recorded compiler transpiles legacy decorators.
+Capture glue sets fictional data, explicit theme/direction and local fonts.
+It never replaces original control renderers. No authentication, HA connection
+or household API is available. Haptics remain disabled.
 
-Original/candidate screenshots are generated verification evidence, not new
-tracked binary archives. Existing fixed original archives remain required.
-Future comparison must use separate original and installed-SDK pages and report
-source/build/font/context identities and intentional accessibility differences.
+`pnpm reference:check` retains strict checking and `skipLibCheck: false`.
+The original `compare-node-order.ts` triggers TS7022 under TypeScript 6's
+stricter inference, while HA disables `noImplicitAny`. A compiler-host-only,
+full-hash-bound `ParentNode | null` annotation breaks that inference cycle.
+The check requires identical emitted JavaScript with and without the type.
+On-disk original bytes and the runtime build are unchanged. The manifest
+records the exact exception; changed sources and weakened settings fail.
 
-The current original switch measurements are preparation evidence. A public SDK
-switch and its visual/behavior acceptance remain pending until implemented.
+Switch, IconButton, Radio/RadioGroup and row/list references are separate
+families. Screenshots compare separate original and installed SDK pages,
+with source/build/font/context identities and explicit accessibility differences.
+Generated comparison screenshots are verification evidence, not replacements
+for existing fixed original archives.
 
-The icon-button reference (`?family=icon-button`) adds the unmodified HA
-`ha-icon-button`, `ha-button` and `ha-svg-icon` sources. Its exact extensionless
-Lit directive and Web Awesome declaration specifiers resolve to the same public
-modules through explicit build/typecheck aliases. The workspace now pins 16 HA
-source files; its dependency lock, 34 official registry integrities and all font
-bytes remain unchanged. The smoke gate checks both the original Switch and the
-original IconButton with no SDK registration or external request.
-
-Radio and radio-group references add two unmodified modules to the same frozen cohort (18 original files total). Standalone options and groups are distinct comparison families; the SDK group legend and unavailable-value recovery are documented differences.
+The official patch contains literal unified-diff context prefixes before tabs.
+Keep those upstream bytes intact rather than reformatting fixture data. Generic
+whitespace checks exclude `upstream/` and `patches/`; complete source/patch hashes
+remain mandatory before and after the reference build.

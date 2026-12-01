@@ -1,3 +1,7 @@
+import {InteractiveRow,List} from '@vypdev/ha-ui-vue';
+import {interactiveRowState,listState,type RowPressDetail} from '@vypdev/ha-ui/interactive-row-contracts';
+import {registerList} from '@vypdev/ha-ui/list';
+import type {RowPressEvent} from '@vypdev/ha-ui/interactive-row';
 import {Radio,RadioGroup} from '@vypdev/ha-ui-vue';
 import {radioState,radioGroupState,type RadioSelection} from '@vypdev/ha-ui/radio-contracts';
 import {registerRadioGroup,type RadioValueEvent} from '@vypdev/ha-ui/radio-group';
@@ -127,3 +131,15 @@ createApp({setup(){
  ...(visible.value?['off','on'].map((value,index)=>h(Radio,{key:value,id:'bound-radio-'+value,state:radioState({label:index===0?'Disable digest':'Enable digest'}),name:'digest',value,modelValue:digest.value===value,disabled:disabled.value,onCheckedRequest:digestObserve,'onUpdate:modelValue':(checked:boolean)=>digest.value=checked?value:null})):[]),
  h('button',{type:'submit'},'Save radios'),h('button',{type:'reset'},'Reset radios')])]);
 }}).mount(radioTarget);
+
+registerList();
+const listTarget=document.createElement('section');document.body.append(listTarget);
+createApp({setup(){
+ const current=shallowRef('first'),pressed=shallowRef(false),reject=shallowRef(false),disabled=shallowRef(false),visible=shallowRef(true),spanish=shallowRef(false),requests=shallowRef(0),accepted=shallowRef(0),secondary=shallowRef(0);
+ const observe=(event:RowPressEvent)=>{requests.value++;if(reject.value)event.preventDefault();},accept=(detail:RowPressDetail)=>{accepted.value++;if(detail.kind==='action')pressed.value=!pressed.value;else current.value=detail.id;};
+ return()=>h('section',[
+ ...[['Reject list changes',()=>reject.value=!reject.value],['Toggle list disabled',()=>disabled.value=!disabled.value],['Toggle interactive list',()=>visible.value=!visible.value],['Translate list',()=>spanish.value=!spanish.value]].map(([label,action])=>h('button',{onClick:action},String(label))),
+ ...[['List current',current.value],['Row pressed',String(pressed.value)],['List requests',String(requests.value)],['List accepted',String(accepted.value)],['List secondary',String(secondary.value)]].map(([label,value])=>h('output',{'aria-label':label},value)),
+ visible.value?h(InteractiveRow,{id:'bound-interactive-row',state:interactiveRowState({id:'action',label:spanish.value?'Abrir preferencias':'Open preferences',description:spanish.value?'Preferencias locales':'Local preferences',pressed:pressed.value,disabled:disabled.value}),onPressRequest:observe,onPress:accept},{secondary:()=>h('button',{type:'button',onClick:()=>secondary.value++},'Row secondary')}):null,
+ visible.value?h(List,{id:'bound-interactive-list',state:listState({label:spanish.value?'Configuración':'Configuration',kind:'navigation',items:[{id:'first',label:spanish.value?'Primera sección':'First section',href:'#first',current:current.value==='first',disabled:disabled.value},{id:'second',label:spanish.value?'Segunda sección':'Second section',href:'#second',current:current.value==='second',disabled:disabled.value}]}),onPressRequest:observe,onPress:accept},{'secondary-second':()=>h('button',{type:'button',onClick:()=>secondary.value++},'List secondary')}):null]);
+}}).mount(listTarget);

@@ -91,13 +91,64 @@
     {
       "path": "upstream/components/radio/ha-radio-option.ts",
       "sha256": "407d3099d656b2f8d3daf698714027de7ff9800af5c8fb6d5955f589e0e2875e"
+    },
+    {
+      "path": "upstream/components/item/ha-row-item.ts",
+      "sha256": "6a7ff6370bc202a0c522bebfd198093df18ec41a816cc9333c8f8bda299390dd",
+      "bytes": 6215
+    },
+    {
+      "path": "upstream/components/item/ha-list-item-base.ts",
+      "sha256": "6ad11804eac54a4d0614ea047a7496f907b17ae02799dbe543d78fad536cee97",
+      "bytes": 5045
+    },
+    {
+      "path": "upstream/components/item/ha-list-item-button.ts",
+      "sha256": "e7e61c4f05e007b77a278c18825bc56defc274d7df5e6723440031ef449179da",
+      "bytes": 3106
+    },
+    {
+      "path": "upstream/components/list/ha-list-base.ts",
+      "sha256": "20d1b1b4f4ffd037ecb3515e554ae40e9af40679e7fe3b427a5381e4887e6c42",
+      "bytes": 13950
+    },
+    {
+      "path": "upstream/components/list/ha-list-nav.ts",
+      "sha256": "d9d6dfad75d3f75f462b46882775343103aefd8fd8ae1dd3e839af20428a21b8",
+      "bytes": 1344
+    },
+    {
+      "path": "upstream/components/list/types.ts",
+      "sha256": "dd73ca93059a19066f91f1785652b06878cda03879488b28d9dee9162ff640a8",
+      "bytes": 969
+    },
+    {
+      "path": "upstream/components/ha-ripple.ts",
+      "sha256": "b95af0bb3237f1ec6dfab869f12d31edb4a33337eb37d582be3bdc1368cbf196",
+      "bytes": 10729
+    },
+    {
+      "path": "upstream/common/dom/compare-node-order.ts",
+      "sha256": "5e075ac131003713320a36f69c8c89f08bb8912554b4eb9b107ccbd4b336d73b",
+      "bytes": 1551
+    },
+    {
+      "path": "upstream/resources/styles.ts",
+      "sha256": "9b118b138a9f8655391e88df21450fa0c1adb1b49b3721f93b552b37cc05af42",
+      "bytes": 6556
+    },
+    {
+      "path": "upstream/components/ha-settings-row.ts",
+      "sha256": "9fb20d28532e9ac33ea004fe0be5ba5cb7eb01f6ecb1696e3620d997f440560f",
+      "bytes": 4342
     }
   ],
-  "lockSha256": "7e86d3afa064ba69fc87afd2306c407556c282ef4b47f4a4856f2accea7d0800",
+  "lockSha256": "f7450af3ef5fa850e32e2ffa4807a3a1527b03eb39aceabfc69399b3ad2deec3",
   "packages": {
     "@home-assistant/webawesome": "3.14.0-ha.2",
     "lit": "3.3.3",
-    "roboto-fontface": "0.10.0"
+    "roboto-fontface": "0.10.0",
+    "tinykeys": "4.0.1"
   },
   "originalDependencyIntegrities": {
     "packageManager": "pnpm10.34.0",
@@ -136,14 +187,15 @@
       "parse5@7.3.0",
       "roboto-fontface@0.10.0",
       "tapable@2.3.3",
-      "web-streams-polyfill@3.3.3"
+      "web-streams-polyfill@3.3.3",
+      "tinykeys@4.0.1"
     ],
     "allRegistryIntegritiesMatchOfficialHaLock": true,
     "officialLock": {
       "url": "https://github.com/home-assistant/frontend/blob/20261028.8/pnpm-lock.yaml",
       "sha256": "0656be1994b4a28a00e7f985036566e8b8390c27059d7b406feb9801e24c286b",
       "yamlDocument": 2,
-      "verifiedPackages": 34
+      "verifiedPackages": 35
     }
   },
   "fonts": [
@@ -171,9 +223,25 @@
     "declarationAliases": [
       "Extensionless HA Switch import resolves to the same public switch.d.ts",
       "Scroll-lock CSS module is explicitly typed as the actual Lit CSSResult",
-      "Extensionless HA Button import resolves to the same public button.d.ts"
+      "Extensionless HA Button import resolves to the same public button.d.ts",
+      "Extensionless HA list slot import resolves to the same public internal/slot.d.ts",
+      "Extensionless HA class-map import resolves to the same public Lit directive declaration"
     ],
-    "litDirectiveSpecifierAlias": "lit/directives/if-defined => lit/directives/if-defined.js"
+    "litDirectiveSpecifierAlias": "lit/directives/if-defined => lit/directives/if-defined.js",
+    "compilerOnlyAnnotation": {
+      "file": "upstream/common/dom/compare-node-order.ts",
+      "sha256": "5e075ac131003713320a36f69c8c89f08bb8912554b4eb9b107ccbd4b336d73b",
+      "before": "const parent = cur.parentNode;",
+      "after": "const parent: ParentNode | null = cur.parentNode;",
+      "reason": "HA disables noImplicitAny; stricter TS6 inference reports TS7022. A hash-bound compiler-host annotation breaks the inference cycle; exact emitted JavaScript equivalence is required. Runtime builds always consume the unchanged original file."
+    }
   },
-  "scope": "Independent reference runtime only. No HA authentication, server connection or SDK component renderer."
+  "scope": "Independent reference runtime only. No HA authentication, server connection or SDK component renderer.",
+  "patches": [
+    {
+      "path": "patches/tinykeys@4.0.1.patch",
+      "sha256": "cdc7ece96d53357d38ff3c124a2553f86e3a5dc333d641d223eb6f07e28275f0",
+      "upstream": "https://github.com/home-assistant/frontend/blob/20261028.8/patches/tinykeys@4.0.1.patch"
+    }
+  ]
 }

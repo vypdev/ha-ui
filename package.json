@@ -21,7 +21,7 @@
     "cohort:check": "node --input-type=module -e \"import {checkComponentCohort} from './tooling/component-cohort.mjs'; checkComponentCohort();\"",
     "fonts:generate": "node --input-type=module -e \"import {writeThemeFonts} from './tooling/theme-assets.mjs'; await writeThemeFonts(process.cwd());\"",
     "reference:prepare": "pnpm --dir tests/original-controls install --frozen-lockfile --ignore-scripts",
-    "reference:check": "tsc --noEmit -p tests/original-controls/tsconfig.json",
+    "reference:check": "node --input-type=module -e \"import {checkOriginalControls} from './tooling/original-controls.mjs'; await checkOriginalControls(process.cwd());\"",
     "reference:build": "pnpm reference:prepare && pnpm reference:check && node --input-type=module -e \"import {buildOriginalControls} from './tooling/original-controls.mjs'; await buildOriginalControls(process.cwd(),'build/storybook/original-controls');\""
   },
   "devDependencies": {

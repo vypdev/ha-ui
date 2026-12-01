@@ -1,4 +1,11 @@
 <script lang="ts">
+ import {InteractiveRow,List} from '@vypdev/ha-ui-svelte';
+ import {interactiveRowState,listState,type RowPressDetail} from '@vypdev/ha-ui/interactive-row-contracts';
+ import type {RowPressEvent} from '@vypdev/ha-ui/interactive-row';
+ let listCurrent=$state('first'),rowPressed=$state(false),listReject=$state(false),listDisabled=$state(false),listVisible=$state(true),listSpanish=$state(false),listRequests=$state(0),listAccepted=$state(0),listSecondary=$state(0);
+ function listObserve(event:RowPressEvent){listRequests++;if(listReject)event.preventDefault();}
+ function listAccept(detail:RowPressDetail){listAccepted++;if(detail.kind==='action')rowPressed=!rowPressed;else listCurrent=detail.id;}
+
 import {Radio,RadioGroup} from '@vypdev/ha-ui-svelte';
 import {radioState,radioGroupState,type RadioSelection} from '@vypdev/ha-ui/radio-contracts';
 import type {RadioValueEvent} from '@vypdev/ha-ui/radio-group';
@@ -130,3 +137,15 @@ import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
 <Radio id="bound-radio-off" state={radioState({label:'Disable digest'})} checked={digestMode==='off'} value="off" name="digest" disabled={radioDisabled} onCheckedRequest={digestObserve} onCheckedChange={checked=>digestMode=checked?'off':null} />
 <Radio id="bound-radio-on" state={radioState({label:'Enable digest'})} checked={digestMode==='on'} value="on" name="digest" disabled={radioDisabled} onCheckedRequest={digestObserve} onCheckedChange={checked=>digestMode=checked?'on':null} />
 {/if}<button type="submit">Save radios</button><button type="reset">Reset radios</button></form></section>
+
+<section aria-label="Interactive list example">
+ <button onclick={()=>listReject=!listReject}>Reject list changes</button><button onclick={()=>listDisabled=!listDisabled}>Toggle list disabled</button><button onclick={()=>listVisible=!listVisible}>Toggle interactive list</button><button onclick={()=>listSpanish=!listSpanish}>Translate list</button>
+ <output aria-label="List current">{listCurrent}</output><output aria-label="Row pressed">{String(rowPressed)}</output><output aria-label="List requests">{listRequests}</output><output aria-label="List accepted">{listAccepted}</output><output aria-label="List secondary">{listSecondary}</output>
+ {#if listVisible}
+ <InteractiveRow id="bound-interactive-row" state={interactiveRowState({id:'action',label:listSpanish?'Abrir preferencias':'Open preferences',description:listSpanish?'Preferencias locales':'Local preferences',pressed:rowPressed,disabled:listDisabled})} onPressRequest={listObserve} onPress={listAccept}>
+ {#snippet secondary()}<button type="button" onclick={()=>listSecondary++}>Row secondary</button>{/snippet}
+ </InteractiveRow>
+ {#snippet listSecondaryCommand()}<button type="button" onclick={()=>listSecondary++}>List secondary</button>{/snippet}
+ <List id="bound-interactive-list" state={listState({label:listSpanish?'Configuración':'Configuration',kind:'navigation',items:[{id:'first',label:listSpanish?'Primera sección':'First section',href:'#first',current:listCurrent==='first',disabled:listDisabled},{id:'second',label:listSpanish?'Segunda sección':'Second section',href:'#second',current:listCurrent==='second',disabled:listDisabled}]})} onPressRequest={listObserve} onPress={listAccept} secondary={{second:listSecondaryCommand}} />
+ {/if}
+</section>

@@ -15,10 +15,10 @@
   "source": {
     "componentCohort": {
       "protocol": 1,
-      "fingerprint": "sha256:4a774bc8f93b0b9e1d62f14a0a878d50cc52abd11c014c112b5bad61f0022db8",
+      "fingerprint": "sha256:ad69f5ba6d342d3b428b34d6299e5f1b6c6b401d053b9230c0f67b37ef575f87",
       "version": "0.1.0-next.5"
     },
-    "stateAtQualification": "Radio/RadioGroup working tree based on 77d9895441e3d357cc49764295e816cdaa3466fc. Exact five-package archive identities are recorded below; remote qualification is separately bound to its source revision."
+    "stateAtQualification": "Uncommitted working tree on the exact Action-managed issue46 branch; source/archive hashes bind this receipt without a self-referential commit claim."
   },
   "milestones": [
     {
@@ -30,7 +30,7 @@
     },
     {
       "id": "coexistence",
-      "status": "passed for current fifteen-element cohort",
+      "status": "passed for current seventeen-element cohort",
       "scope": "Compatible independently built bundles in both load orders and bounded incompatible-cohort preservation"
     },
     {
@@ -51,8 +51,8 @@
       "id": "primitives",
       "status": "partial",
       "scope": "All approved common public controls and four bindings",
-      "completed": "Binary Switch, plain IconButton, independent Radio and RadioGroup: four actual installed bindings, native forms and three-engine independent original comparisons",
-      "remaining": "Other approved common primitives and full qualification; specialized icon-toggle/group and radio-button appearances remain separate unqualified variants"
+      "completed": "Binary Switch, plain IconButton, default Radio/RadioGroup and InteractiveRow/List: four installed bindings, native behavior and three-engine independent original comparisons",
+      "remaining": "Thirteen other approved primitive cases and full qualification; specialized icon/radio variants and whole-page composition remain separately unqualified."
     },
     {
       "id": "composition",
@@ -85,31 +85,31 @@
     {
       "result": "passed",
       "command": "pnpm exec vitest run --coverage --maxWorkers=2",
-      "testFiles": 134,
-      "tests": 2126,
+      "testFiles": 145,
+      "tests": 2269,
       "coverage": {
         "statements": {
-          "covered": 4973,
-          "total": 4973,
+          "covered": 5628,
+          "total": 5628,
           "percent": 100
         },
         "branches": {
-          "covered": 3230,
-          "total": 3230,
+          "covered": 3705,
+          "total": 3705,
           "percent": 100
         },
         "functions": {
-          "covered": 1249,
-          "total": 1249,
+          "covered": 1417,
+          "total": 1417,
           "percent": 100
         },
         "lines": {
-          "covered": 2335,
-          "total": 2335,
+          "covered": 2565,
+          "total": 2565,
           "percent": 100
         },
         "perFile": true,
-        "fullyCoveredFiles": 130,
+        "fullyCoveredFiles": 140,
         "emptyFiles": 3
       },
       "scope": "All retained source/story/architecture cases and new independent/grouped radio contracts, shared renderer, peer coordination, four bindings and catalog examples"
@@ -117,7 +117,7 @@
     {
       "result": "passed",
       "command": "pnpm test:package",
-      "scope": "Five sequential independently bounded 180s phases: retained reproducible offline core/four-binding/foundation/disclosure/coexistence consumers, Switch, IconButton, independent Radio and RadioGroup. The new two-family aggregate was split after its 180s timeout. Existing phases, comparisons, thresholds and deadlines are preserved.",
+      "scope": "Seven retained/additive installed phases, reproducible five-package cohort, seventeen-tag coexistence in both orders, four actual compiled bindings and all old family checks.",
       "frameworks": [
         "react",
         "vue",
@@ -134,32 +134,32 @@
         {
           "coordinate": "@vypdev/ha-ui",
           "version": "0.1.0-next.5",
-          "sha256": "98cfa6896d9b2be7fba98c1ee4ea5b232a30b0f075eb18e7d256858e60033c28",
-          "bytes": 639265
+          "sha256": "15d8e72607e217a29ce7a2f7402cee0d16306a3e5126feef6e6d882427d8b7de",
+          "bytes": 671539
         },
         {
           "coordinate": "@vypdev/ha-ui-angular",
           "version": "0.1.0-next.5",
-          "sha256": "7faf2ebcb06de5deadf82bae9bcc70a43ad6d36c3c4cbc51668443ec82e6b959",
-          "bytes": 16785
+          "sha256": "84334b2624cf87a70e6bbc08b22d372dbdfcb8ad42f433d558ff426c09329540",
+          "bytes": 18118
         },
         {
           "coordinate": "@vypdev/ha-ui-react",
           "version": "0.1.0-next.5",
-          "sha256": "727fc225d9fe645156e56803375361981c28ee60198e12104982f2154f54987c",
-          "bytes": 16591
+          "sha256": "5e399d58216853cf978cf6b2c4a480765c0e693c03624f09449065d93311836f",
+          "bytes": 19297
         },
         {
           "coordinate": "@vypdev/ha-ui-svelte",
           "version": "0.1.0-next.5",
-          "sha256": "13b87964139fa5139a51082934817008f3c5f890ba2c4eef7a6d75238b77d523",
-          "bytes": 7686
+          "sha256": "0970b512ecb78a086bde372f99dab9b502b58cbd4885c4089edb3b531c985f40",
+          "bytes": 8485
         },
         {
           "coordinate": "@vypdev/ha-ui-vue",
           "version": "0.1.0-next.5",
-          "sha256": "9968a7469c8649d2e83ee8e8e6f8e14b4063785eba131b01f467cc7c695ee00c",
-          "bytes": 17207
+          "sha256": "4f4e2e24e9aea928ae22ea512ede77dccb8f7ecb1bb3043bab7329783b7507c6",
+          "bytes": 19316
         }
       ],
       "coexistence": {
@@ -190,10 +190,12 @@
               "vyp-ha-feedback",
               "vyp-ha-icon-button",
               "vyp-ha-radio",
-              "vyp-ha-radio-group"
+              "vyp-ha-radio-group",
+              "vyp-ha-interactive-row",
+              "vyp-ha-list"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:4a774bc8f93b0b9e1d62f14a0a878d50cc52abd11c014c112b5bad61f0022db8",
+            "fingerprint": "sha256:ad69f5ba6d342d3b428b34d6299e5f1b6c6b401d053b9230c0f67b37ef575f87",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -232,10 +234,12 @@
               "vyp-ha-feedback",
               "vyp-ha-icon-button",
               "vyp-ha-radio",
-              "vyp-ha-radio-group"
+              "vyp-ha-radio-group",
+              "vyp-ha-interactive-row",
+              "vyp-ha-list"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:4a774bc8f93b0b9e1d62f14a0a878d50cc52abd11c014c112b5bad61f0022db8",
+            "fingerprint": "sha256:ad69f5ba6d342d3b428b34d6299e5f1b6c6b401d053b9230c0f67b37ef575f87",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -274,10 +278,12 @@
               "vyp-ha-feedback",
               "vyp-ha-icon-button",
               "vyp-ha-radio",
-              "vyp-ha-radio-group"
+              "vyp-ha-radio-group",
+              "vyp-ha-interactive-row",
+              "vyp-ha-list"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:4a774bc8f93b0b9e1d62f14a0a878d50cc52abd11c014c112b5bad61f0022db8",
+            "fingerprint": "sha256:ad69f5ba6d342d3b428b34d6299e5f1b6c6b401d053b9230c0f67b37ef575f87",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -316,10 +322,12 @@
               "vyp-ha-feedback",
               "vyp-ha-icon-button",
               "vyp-ha-radio",
-              "vyp-ha-radio-group"
+              "vyp-ha-radio-group",
+              "vyp-ha-interactive-row",
+              "vyp-ha-list"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:4a774bc8f93b0b9e1d62f14a0a878d50cc52abd11c014c112b5bad61f0022db8",
+            "fingerprint": "sha256:ad69f5ba6d342d3b428b34d6299e5f1b6c6b401d053b9230c0f67b37ef575f87",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -358,10 +366,12 @@
               "vyp-ha-feedback",
               "vyp-ha-icon-button",
               "vyp-ha-radio",
-              "vyp-ha-radio-group"
+              "vyp-ha-radio-group",
+              "vyp-ha-interactive-row",
+              "vyp-ha-list"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:4a774bc8f93b0b9e1d62f14a0a878d50cc52abd11c014c112b5bad61f0022db8",
+            "fingerprint": "sha256:ad69f5ba6d342d3b428b34d6299e5f1b6c6b401d053b9230c0f67b37ef575f87",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -400,10 +410,12 @@
               "vyp-ha-feedback",
               "vyp-ha-icon-button",
               "vyp-ha-radio",
-              "vyp-ha-radio-group"
+              "vyp-ha-radio-group",
+              "vyp-ha-interactive-row",
+              "vyp-ha-list"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:4a774bc8f93b0b9e1d62f14a0a878d50cc52abd11c014c112b5bad61f0022db8",
+            "fingerprint": "sha256:ad69f5ba6d342d3b428b34d6299e5f1b6c6b401d053b9230c0f67b37ef575f87",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -747,8 +759,8 @@
         "HAUI-I46-R6"
       ],
       "scenario": "Interactive row/list supports links and actions with selected/focus/disabled states and independent secondary actions without nested controls.",
-      "status": "pending",
-      "evidence": "Pending. Live local configuration navigation uses ha-list-item-button: 14px headline, 12px supporting text, 65.59375px two-line height. Existing passive SDK Row uses 16/14px and 72px minimum; a separate current-HA interactive row/list is required while preserving that legacy contract."
+      "status": "passed for current InteractiveRow/List increment",
+      "evidence": "Shared native action/link targets, distinct native name/help, current/pressed ownership, vertical roving focus, disabled/removed recovery and immediate stale-link revocation; independent secondary siblings, four compiled installed bindings and 180 exact raw original/installed whole frames in Chromium/Firefox/WebKit. See docs/evidence/ha-interactive-list-reference.json; whole sidebar/settings pages and human/device gates remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C024",
@@ -1089,7 +1101,7 @@
       ],
       "scenario": "All retained baseline/delivery/field/textarea cases and strict full global/per-file coverage and architecture/typing gates remain enabled and pass.",
       "status": "passed for current increment",
-      "evidence": "134 files/2126 tests; 100% global/per-file coverage; all retained strict, packed, SSR, engine and static original visual gates passed for the current increment."
+      "evidence": "145 files/2269 tests; 100% global/per-file metrics over 143 runtime files (140 fully covered, 3 empty); strict, seven packed phases, SSR, three-engine and retained static gates passed for this increment."
     },
     {
       "id": "HAUI-NativeKit-I46-C060",
@@ -9459,48 +9471,41 @@
     "output": "Same package-relative font URLs and bytes; generated files are not duplicate tracked sources"
   },
   "staticQualification": {
-    "stories": 136,
-    "docs": 15,
-    "accessibilityCombinations": 296,
+    "stories": 160,
+    "docs": 17,
+    "accessibilityCombinations": 344,
     "totalDeadlineMs": 750000,
     "perFamilyDeadlineMs": 120000,
     "independentFamilyPages": true,
     "originalReferencesAndTolerances": "Every retained static original/reference tolerance unchanged; new installed-family comparisons are separate receipts",
-    "staticDurationMs": 434813.586458
+    "staticDurationMs": 438706.816875
   },
   "remoteQualification": {
-    "sourceRevision": "77d9895441e3d357cc49764295e816cdaa3466fc",
-    "qualityResult": "passed; complete Linux ARM64 quality pipeline observed",
-    "qualityRun": "https://github.com/vypdev/ha-ui/actions/runs/46539218981",
-    "progressAction": "passed",
-    "progressRun": "https://github.com/vypdev/ha-ui/actions/runs/46539218458",
-    "branchSync": "passed",
-    "pullRequestSync": "passed",
-    "previousFailureResolution": "The new Switch comparator exposed hover-on border quantization in Chromium/Linux. A same-original 60-comparison campaign reproduces it. The bounded engine/state/region correction preserves exact labels, alpha, geometry, computed styles and every legacy visual gate; production packages retain the same five byte identities.",
-    "currentIconButtonIncrement": "All four remote workflows passed at source revision 77d9895441e3d357cc49764295e816cdaa3466fc. This receipt excludes subsequent uncommitted Radio/RadioGroup development.",
-    "previousQualifiedSourceRevision": "32e181094837b30e223fbd571c0d2f11b19b5b37"
+    "status": "Pending publication/qualification of this exact InteractiveRow/List increment; previous Radio revision remains separately recorded.",
+    "componentCohort": "sha256:ad69f5ba6d342d3b428b34d6299e5f1b6c6b401d053b9230c0f67b37ef575f87",
+    "previousQualifiedSourceRevision": "bf8c64a2ee43f6119a215df56dcf9d12335da431"
   },
   "independentOriginalControls": {
-    "status": "Pinned originals, Switch, plain IconButton and default Radio/RadioGroup locally qualified",
+    "status": "Pinned originals and current Switch/IconButton/Radio/RadioGroup/InteractiveRow/List automated increments locally qualified",
     "manifest": "tests/original-controls/manifest.json",
     "frontend": "20261028.8",
     "webawesome": "3.14.0-ha.2",
-    "originalSources": 18,
-    "frozenRegistryIntegrities": 34,
-    "referenceTypecheck": "Strict, skipLibCheck=false; exact public declaration aliases",
+    "originalSources": 28,
+    "frozenRegistryIntegrities": 35,
+    "referenceTypecheck": "Strict, skipLibCheck=false; exact aliases and one hash-bound compiler-host-only type annotation with identical emitted JavaScript",
     "builderGate": "Source, lock, compiler, package and loaded-font hashes verified before and after compilation; invalid output and changed inputs rejected",
     "smoke": "Actual isolated Chromium original Switch, IconButton, independent Radio and RadioGroup with no SDK registration, external request or page error",
     "noticeDelivery": "Static reference carries NOTICE and LICENSES; no original runtime added to SDK packages",
     "productArchiveIdentity": "Current core and four binding archives are recorded in observations; no HA or Web Awesome runtime is included in SDK packages.",
     "regression": {
-      "sourceTests": 2126,
-      "testFiles": 134,
+      "sourceTests": 2269,
+      "testFiles": 145,
       "perFileCoverage": "100% all four metrics",
       "browserEngines": 3,
       "staticPhases": 16,
-      "stories": 136,
-      "docs": 15,
-      "accessibilityCombinations": 296
+      "stories": 160,
+      "docs": 17,
+      "accessibilityCombinations": 344
     },
     "newSwitchAcceptance": "C021 passed for current increment; see installedSwitch and ha-switch-reference.json for explicit target and hint-flow differences",
     "newIconButtonAcceptance": "C024 passed for current plain IconButton increment; exact 96 frames, app-owned cell context and compact target differences documented",
@@ -10552,10 +10557,23 @@
         "checked": 1
       },
       "scope": "Source regression and prototype timing only; no cross-device or installed performance guarantee."
+    },
+    "remoteQualification": {
+      "sourceRevision": "bf8c64a2ee43f6119a215df56dcf9d12335da431",
+      "qualityResult": "passed; complete Linux ARM64 quality pipeline observed",
+      "qualityRun": "https://github.com/vypdev/ha-ui/actions/runs/46558249854",
+      "progressAction": "passed",
+      "progressRun": "https://github.com/vypdev/ha-ui/actions/runs/46558249857",
+      "branchSync": "passed",
+      "branchSyncRun": "https://github.com/vypdev/ha-ui/actions/runs/46558249891",
+      "pullRequestSync": "passed",
+      "pullRequestRun": "https://github.com/vypdev/ha-ui/actions/runs/46558256356",
+      "currentRadioIncrement": "All four remote workflows passed at bf8c64a. This receipt excludes subsequent uncommitted InteractiveRow/List/Ripple development.",
+      "previousQualifiedSourceRevision": "77d9895441e3d357cc49764295e816cdaa3466fc"
     }
   },
   "nextRowListResearch": {
-    "status": "Read-only research, implementation and qualification pending",
+    "status": "Current interactive row/list C023 automated increment passed; settings-row and whole-sidebar composition remain pending.",
     "frontend": "20261028.8",
     "localPaths": [
       "/config/dashboard",
@@ -10590,5 +10608,385 @@
       "twoLineMinimumPx": 72
     },
     "consequence": "Keep the passive Row contract. Implement current navigation/action rows, lists and settings rows as separate qualified patterns; do not infer acceptance from the older passive-row reference."
+  },
+  "previousIconRemoteQualification": {
+    "sourceRevision": "77d9895441e3d357cc49764295e816cdaa3466fc",
+    "qualityResult": "passed; complete Linux ARM64 quality pipeline observed",
+    "qualityRun": "https://github.com/vypdev/ha-ui/actions/runs/46539218981",
+    "progressAction": "passed",
+    "progressRun": "https://github.com/vypdev/ha-ui/actions/runs/46539218458",
+    "branchSync": "passed",
+    "pullRequestSync": "passed",
+    "previousFailureResolution": "The new Switch comparator exposed hover-on border quantization in Chromium/Linux. A same-original 60-comparison campaign reproduces it. The bounded engine/state/region correction preserves exact labels, alpha, geometry, computed styles and every legacy visual gate; production packages retain the same five byte identities.",
+    "currentIconButtonIncrement": "All four remote workflows passed at source revision 77d9895441e3d357cc49764295e816cdaa3466fc. This receipt excludes subsequent uncommitted Radio/RadioGroup development.",
+    "previousQualifiedSourceRevision": "32e181094837b30e223fbd571c0d2f11b19b5b37"
+  },
+  "previousRadioRemoteQualification": {
+    "sourceRevision": "bf8c64a2ee43f6119a215df56dcf9d12335da431",
+    "qualityResult": "passed; complete Linux ARM64 quality pipeline observed",
+    "qualityRun": "https://github.com/vypdev/ha-ui/actions/runs/46558249854",
+    "progressAction": "passed",
+    "progressRun": "https://github.com/vypdev/ha-ui/actions/runs/46558249857",
+    "branchSync": "passed",
+    "branchSyncRun": "https://github.com/vypdev/ha-ui/actions/runs/46558249891",
+    "pullRequestSync": "passed",
+    "pullRequestRun": "https://github.com/vypdev/ha-ui/actions/runs/46558256356",
+    "currentRadioIncrement": "All four remote workflows passed at bf8c64a. This receipt excludes subsequent uncommitted InteractiveRow/List/Ripple development.",
+    "previousQualifiedSourceRevision": "77d9895441e3d357cc49764295e816cdaa3466fc"
+  },
+  "installedInteractiveList": {
+    "reference": {
+      "haCoreObserved": "2026.11.3",
+      "frontend": "20261028.8",
+      "manifest": "tests/original-controls/manifest.json",
+      "originalSources": 28,
+      "frozenRegistryIntegrities": 35,
+      "sourceBytesUnmodified": true,
+      "strictTypecheck": true,
+      "skipLibCheck": false,
+      "compilerOnlyAnnotation": {
+        "file": "upstream/common/dom/compare-node-order.ts",
+        "sha256": "5e075ac131003713320a36f69c8c89f08bb8912554b4eb9b107ccbd4b336d73b",
+        "before": "const parent = cur.parentNode;",
+        "after": "const parent: ParentNode | null = cur.parentNode;",
+        "reason": "HA disables noImplicitAny; stricter TS6 inference reports TS7022. A hash-bound compiler-host annotation breaks the inference cycle; exact emitted JavaScript equivalence is required. Runtime builds always consume the unchanged original file."
+      }
+    },
+    "scope": "C023 shared InteractiveRow/List/Ripple with four thin bindings; no whole-sidebar, shell or complete native-kit acceptance",
+    "status": "Automated current-cohort increment passed; human/device limits remain explicit",
+    "source": {
+      "componentCohort": {
+        "protocol": 1,
+        "fingerprint": "sha256:ad69f5ba6d342d3b428b34d6299e5f1b6c6b401d053b9230c0f67b37ef575f87",
+        "version": "0.1.0-next.5"
+      },
+      "stateAtQualification": "Uncommitted working tree on the exact Action-managed issue46 branch; source/archive hashes bind this receipt without a self-referential commit claim.",
+      "archives": [
+        {
+          "coordinate": "@vypdev/ha-ui",
+          "version": "0.1.0-next.5",
+          "sha256": "15d8e72607e217a29ce7a2f7402cee0d16306a3e5126feef6e6d882427d8b7de",
+          "bytes": 671539
+        },
+        {
+          "coordinate": "@vypdev/ha-ui-angular",
+          "version": "0.1.0-next.5",
+          "sha256": "84334b2624cf87a70e6bbc08b22d372dbdfcb8ad42f433d558ff426c09329540",
+          "bytes": 18118
+        },
+        {
+          "coordinate": "@vypdev/ha-ui-react",
+          "version": "0.1.0-next.5",
+          "sha256": "5e399d58216853cf978cf6b2c4a480765c0e693c03624f09449065d93311836f",
+          "bytes": 19297
+        },
+        {
+          "coordinate": "@vypdev/ha-ui-svelte",
+          "version": "0.1.0-next.5",
+          "sha256": "0970b512ecb78a086bde372f99dab9b502b58cbd4885c4089edb3b531c985f40",
+          "bytes": 8485
+        },
+        {
+          "coordinate": "@vypdev/ha-ui-vue",
+          "version": "0.1.0-next.5",
+          "sha256": "4f4e2e24e9aea928ae22ea512ede77dccb8f7ecb1bb3043bab7329783b7507c6",
+          "bytes": 19316
+        }
+      ]
+    },
+    "nativeComparison": {
+      "sourceIndependentPages": true,
+      "engines": 3,
+      "themes": 2,
+      "rowCases": 20,
+      "listCases": 10,
+      "exactWholeFrames": 180,
+      "rgbaPolicy": "Every raw unmasked whole frame exact; no new tolerance, scaling or pixel edits.",
+      "nativePrimaryMinimumPx": 44
+    },
+    "intentionalCandidateDifferences": [
+      "Actual native button/link focus and intents instead of original host Tab stop and inner tabindex=-1.",
+      "Native UL/LI with optional named NAV; accepted current/pressed state remains application-owned.",
+      "Title names the control from visible contents; supporting text is an explicitly referenced native description, excluded from name-from-content.",
+      "Independent secondary siblings; reference composition combines original HA row and original icon button rather than claiming a complete HA page.",
+      "Compact original 40px painted row plus 4px spacing matches SDK 40px paint within its 44px native primary target."
+    ],
+    "contrast": {
+      "accessibleProfile": "Explicit opt-in only",
+      "directGate": "Title/help contrast against actual composed card/selected backgrounds >=4.5 in both themes; tests/browser/interactive-row.test.ts",
+      "checkerLimit": {
+        "scope": "Pinned unmodified original HA row/list only; source-independent checker diagnosis",
+        "receipts": [
+          {
+            "theme": "light",
+            "violations": [],
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "nodes": [
+                  {
+                    "target": [
+                      [
+                        "ha-list-item-button:nth-child(1)",
+                        ".headline[part=\"headline\"]"
+                      ]
+                    ],
+                    "reasons": [
+                      {
+                        "id": "color-contrast",
+                        "data": {
+                          "contrastRatio": 0,
+                          "fontSize": "10.5pt (14px)",
+                          "fontWeight": "normal",
+                          "messageKey": "bgOverlap",
+                          "expectedContrastRatio": "4.5:1"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "target": [
+                      [
+                        "ha-list-item-button:nth-child(1)",
+                        ".supporting[part=\"supporting-text\"]"
+                      ]
+                    ],
+                    "reasons": [
+                      {
+                        "id": "color-contrast",
+                        "data": {
+                          "contrastRatio": 0,
+                          "fontSize": "9.0pt (12px)",
+                          "fontWeight": "normal",
+                          "messageKey": "bgOverlap",
+                          "expectedContrastRatio": "4.5:1"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "target": [
+                      [
+                        "ha-list-item-button:nth-child(3)",
+                        ".headline[part=\"headline\"]"
+                      ]
+                    ],
+                    "reasons": [
+                      {
+                        "id": "color-contrast",
+                        "data": {
+                          "contrastRatio": 0,
+                          "fontSize": "10.5pt (14px)",
+                          "fontWeight": "normal",
+                          "messageKey": "bgOverlap",
+                          "expectedContrastRatio": "4.5:1"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "target": [
+                      [
+                        "ha-list-item-button:nth-child(3)",
+                        ".supporting[part=\"supporting-text\"]"
+                      ]
+                    ],
+                    "reasons": [
+                      {
+                        "id": "color-contrast",
+                        "data": {
+                          "contrastRatio": 0,
+                          "fontSize": "9.0pt (12px)",
+                          "fontWeight": "normal",
+                          "messageKey": "bgOverlap",
+                          "expectedContrastRatio": "4.5:1"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "theme": "dark",
+            "violations": [],
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "nodes": [
+                  {
+                    "target": [
+                      [
+                        "ha-list-item-button:nth-child(1)",
+                        ".headline[part=\"headline\"]"
+                      ]
+                    ],
+                    "reasons": [
+                      {
+                        "id": "color-contrast",
+                        "data": {
+                          "contrastRatio": 0,
+                          "fontSize": "10.5pt (14px)",
+                          "fontWeight": "normal",
+                          "messageKey": "bgOverlap",
+                          "expectedContrastRatio": "4.5:1"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "target": [
+                      [
+                        "ha-list-item-button:nth-child(1)",
+                        ".supporting[part=\"supporting-text\"]"
+                      ]
+                    ],
+                    "reasons": [
+                      {
+                        "id": "color-contrast",
+                        "data": {
+                          "contrastRatio": 0,
+                          "fontSize": "9.0pt (12px)",
+                          "fontWeight": "normal",
+                          "messageKey": "bgOverlap",
+                          "expectedContrastRatio": "4.5:1"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "target": [
+                      [
+                        "ha-list-item-button:nth-child(3)",
+                        ".headline[part=\"headline\"]"
+                      ]
+                    ],
+                    "reasons": [
+                      {
+                        "id": "color-contrast",
+                        "data": {
+                          "contrastRatio": 0,
+                          "fontSize": "10.5pt (14px)",
+                          "fontWeight": "normal",
+                          "messageKey": "bgOverlap",
+                          "expectedContrastRatio": "4.5:1"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "target": [
+                      [
+                        "ha-list-item-button:nth-child(3)",
+                        ".supporting[part=\"supporting-text\"]"
+                      ]
+                    ],
+                    "reasons": [
+                      {
+                        "id": "color-contrast",
+                        "data": {
+                          "contrastRatio": 0,
+                          "fontSize": "9.0pt (12px)",
+                          "fontWeight": "normal",
+                          "messageKey": "bgOverlap",
+                          "expectedContrastRatio": "4.5:1"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "interpretation": "Zero axe violations is separate from incomplete contrast. Original HA ripple layers reproduce bgOverlap; no blanket AA or human/device qualification is inferred.",
+      "nameDescriptionReference": "https://www.w3.org/TR/2026/WD-accname-1.2-20261104/#computation-steps"
+    },
+    "sourceQualification": {
+      "testFiles": 145,
+      "tests": 2269,
+      "runtimeFiles": 143,
+      "fullyCoveredFiles": 140,
+      "emptyFiles": 3,
+      "coverage": {
+        "lines": {
+          "total": 2565,
+          "covered": 2565,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 5628,
+          "covered": 5628,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 1417,
+          "covered": 1417,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 3705,
+          "covered": 3705,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branchesTrue": {
+          "total": 0,
+          "covered": 0,
+          "skipped": 0,
+          "pct": 100
+        }
+      }
+    },
+    "remaining": [
+      "Whole sidebar/drawer/shell and settings form rows remain R7 work.",
+      "Hardware touch, human VoiceOver, virtual keyboard and Companion remain pending gates.",
+      "Publication/deployment and actual application adoption are not asserted.",
+      "Other approved common primitives and all remaining native-kit milestones remain required."
+    ],
+    "realBrowserZoom": {
+      "cohort": "sha256:ad69f5ba6d342d3b428b34d6299e5f1b6c6b401d053b9230c0f67b37ef575f87",
+      "scope": "Observed real native Chrome View menu zoom on final compiled catalog; desktop Chrome only, not a complete device/matrix qualification.",
+      "story": "lists-list--long-label",
+      "locale": "es",
+      "theme": "dark",
+      "frameWidth": 360,
+      "actualZoomPercent": 200,
+      "viewport": [
+        864,
+        470
+      ],
+      "dpr": 4,
+      "documentWidth": 864,
+      "primaryTargets": [
+        264,
+        65.59765625
+      ],
+      "nativeContainsVisibleTitle": true,
+      "nativeDescriptionReference": "description",
+      "nativeHelp": "Gestiona las preferencias de la aplicación.",
+      "noDuplicateStandaloneTextInAX": true,
+      "arrowFocusDidNotChangeCurrent": true,
+      "spaceSelectedAreas": true,
+      "secondaryPreservedCurrent": true,
+      "restoredViewport": [
+        1728,
+        940
+      ],
+      "restoredDpr": 2,
+      "tab": "1082214785",
+      "catalogReady": true,
+      "deliverable": true,
+      "ownedDuplicateTabsClosed": [
+        "1082214782",
+        "1082214758"
+      ]
+    },
+    "evidence": "docs/evidence/ha-interactive-list-reference.json"
   }
 }

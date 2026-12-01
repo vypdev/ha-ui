@@ -32,6 +32,12 @@
       ],
       "@home-assistant/webawesome/dist/components/radio-group/radio-group": [
         "./node_modules/@home-assistant/webawesome/dist/components/radio-group/radio-group.d.ts"
+      ],
+      "lit/directives/class-map": [
+        "./node_modules/lit/directives/class-map.d.ts"
+      ],
+      "@home-assistant/webawesome/dist/internal/slot": [
+        "./node_modules/@home-assistant/webawesome/dist/internal/slot.d.ts"
       ]
     }
   },

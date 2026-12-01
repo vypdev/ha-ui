@@ -1,3 +1,5 @@
+import './upstream/components/list/ha-list-nav';
+import './upstream/components/item/ha-list-item-button';
 import 'roboto-fontface/css/roboto/roboto-fontface.css';
 import './upstream/components/ha-switch';
 import './upstream/components/ha-icon-button';
@@ -19,7 +21,12 @@ body{margin:0;padding:32px;background:var(--primary-background-color);color:var(
 #fixture{display:flex;align-items:center;width:296px;min-height:44px;background:var(--card-background-color);position:relative}
 `;
 document.head.append(sheet);document.documentElement.dir=rtl?'rtl':'ltr';document.documentElement.style.direction=rtl?'rtl':'ltr';
-if(query.get('family')==='icon-button'){
+if(query.get('family')==='interactive-row'||query.get('family')==='list'){
+ const fixture=document.getElementById('fixture')!;fixture.style.display='block';
+ const list=document.createElement('ha-list-nav');list.ariaLabel='Configuration';
+ for(const [index,label]of ['General','Automations','Areas'].entries()){const row=document.createElement('ha-list-item-button');row.headline=label;row.supportingText='Configure this application';row.href='#item-'+index;row.disabled=index===1;list.append(row);}
+ fixture.append(list);await list.updateComplete;await Promise.all([...list.querySelectorAll('ha-list-item-button')].map(row=>row.updateComplete));
+}else if(query.get('family')==='icon-button'){
  const component=document.createElement('ha-icon-button');component.label=query.get('label')??'Add item';component.path='M19 11H13V5H11V11H5V13H11V19H13V13H19Z';component.disabled=query.get('disabled')==='1';component.selected=query.get('selected')==='1';document.getElementById('fixture')!.append(component);await component.updateComplete;await component.shadowRoot!.querySelector('ha-button')!.updateComplete;
 }else if(query.get('family')==='radio'||query.get('family')==='radio-group'){
  if(query.get('family')==='radio'){

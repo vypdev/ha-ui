@@ -50,3 +50,6 @@ export {Radio} from './radio.js';
 export {RadioGroup} from './radio-group.js';
 export type {RadioProps} from './radio.js';
 export type {RadioGroupProps} from './radio-group.js';
+
+export {InteractiveRow,List} from './interactive-list.js';
+export type {InteractiveRowProps,ListProps} from './interactive-list.js';

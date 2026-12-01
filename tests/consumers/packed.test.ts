@@ -1,3 +1,4 @@
+import {qualifyPackedInteractiveList} from './interactive-lists.ts';
 import {qualifyPackedRadio} from './radios.ts';
 import {qualifyPackedIconButton} from './icon-buttons.ts';
 import {qualifyPackedSwitch} from './switches.ts';
@@ -33,7 +34,7 @@ import {exerciseInstalledImplicitSubmit} from './implicit-submit.ts';
 import {exerciseInstalledDialog} from './dialogs.ts';
 import {exerciseFrameworks} from './frameworks.ts';
 
-let installedCohortQualified=false;let installedSwitchQualified=false;let installedIconQualified=false;let installedRadioQualified=false;
+let installedCohortQualified=false;let installedSwitchQualified=false;let installedIconQualified=false;let installedRadioQualified=false;let installedRadioGroupQualified=false;
 const execute = promisify(execFile);
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const digest = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
@@ -140,6 +141,10 @@ test('the actual packed package is reproducible and passes clean DOM-free and re
     await assert.rejects(readFile(join(cache,'metadata-v1.3/registry.npmjs.org/lit.json')),{code:'ENOENT'});
     await writeFile(join(consumer, 'contract.ts'), `import {navigationState, type NavigationKind} from '@vypdev/ha-ui/contracts';
 import {componentCohort,iconButtonState,switchState,switchChecked} from '@vypdev/ha-ui';
+import {interactiveRowState,listState,moveListFocus,rowPressDetail} from '@vypdev/ha-ui/interactive-row-contracts';
+const nativeList=listState({label:'Configuration',items:[{id:'general',label:'General'}]});
+if(!Object.isFrozen(nativeList.items)||moveListFocus(nativeList,null,'first')!=='general'||interactiveRowState({id:'open',label:'Open'}).href!==null||rowPressDetail({id:'open',kind:'action'}).kind!=='action')throw Error('Expected immutable DOM-free row and list contracts');
+
 if(!iconButtonState({label:'Pin'}).iconOnly)throw Error('Expected pure named icon command policy');
 if(!Object.isFrozen(switchState({label:'Alerts'}))||switchChecked(false)!==false)throw Error('Expected pure binary switch policy');
 if(componentCohort.protocol!==1||!/^sha256:[a-f0-9]{64}$/.test(componentCohort.fingerprint))throw Error('Expected pure component cohort metadata');
@@ -171,6 +176,10 @@ void selected;`);
     await execute(process.execPath, [resolve(root, 'node_modules/typescript/bin/tsc'), '-p', 'tsconfig.json'], {cwd: consumer});
     const probe = await execute(process.execPath, ['--input-type=module', '-e', `import {navigationState} from '@vypdev/ha-ui/contracts';
 import {componentCohort,iconButtonState,switchState,switchChecked} from '@vypdev/ha-ui';
+import {interactiveRowState,listState,moveListFocus,rowPressDetail} from '@vypdev/ha-ui/interactive-row-contracts';
+const nativeList=listState({label:'Configuration',items:[{id:'general',label:'General'}]});
+if(!Object.isFrozen(nativeList.items)||moveListFocus(nativeList,null,'first')!=='general'||interactiveRowState({id:'open',label:'Open'}).href!==null||rowPressDetail({id:'open',kind:'action'}).kind!=='action')throw Error('Expected immutable DOM-free row and list contracts');
+
 if(!iconButtonState({label:'Pin'}).iconOnly)throw Error('Expected pure named icon command policy');
 if(!Object.isFrozen(switchState({label:'Alerts'}))||switchChecked(false)!==false)throw Error('Expected pure binary switch policy');
 if(!Object.isFrozen(componentCohort)||componentCohort.protocol!==1)throw Error('Expected DOM-free component cohort metadata');
@@ -199,7 +208,7 @@ console.log('Packed contract imported without DOM globals');`], {cwd: consumer})
     assert.match(probe.stdout, /Packed contract imported without DOM globals/u);
     const installed = join(consumer, 'node_modules/@vypdev/ha-ui');
     const packageFiles=['styles/theme.d.ts','styles/fonts.d.ts','styles/theme.css','styles/fonts.css','styles/fonts/Roboto-Light.woff2','styles/fonts/Roboto-Regular.woff2','styles/fonts/Roboto-Medium.woff2','styles/fonts/Roboto-Bold.woff2','styles/fonts/NotoSansArabic-Regular.ttf','LICENSES/Roboto-Apache-2.0.txt','LICENSES/Noto-Sans-Arabic-OFL-1.1.txt','LICENSE','NOTICE','LICENSES/Home-Assistant-Apache-2.0.txt','LICENSES/Font-Awesome-Free-7.0.0.txt','LICENSES/Web-Awesome-3.14.0-ha.2-MIT.txt'];
-    for (const module of ['radio-contracts','components/radio','components/radio-group','icon-button-contracts','components/icon-button','switch-contracts','components/switch','contracts','index','cohort','components/registration','presentation-text','field-contracts','textarea-contracts','components/textarea','components/tabs','components/field','button-contracts','components/button','select-contracts','components/select','components/select-list','checkbox-contracts','checkbox-mark','components/checkbox','components/implicit-submit','dialog-contracts','components/dialog','card-contracts','components/card','layout-contracts','components/layout','feedback-contracts','components/feedback']) {
+    for (const module of ['interactive-row-contracts','components/interactive-row','components/list','components/ripple','radio-contracts','components/radio','components/radio-group','icon-button-contracts','components/icon-button','switch-contracts','components/switch','contracts','index','cohort','components/registration','presentation-text','field-contracts','textarea-contracts','components/textarea','components/tabs','components/field','button-contracts','components/button','select-contracts','components/select','components/select-list','checkbox-contracts','checkbox-mark','components/checkbox','components/implicit-submit','dialog-contracts','components/dialog','card-contracts','components/card','layout-contracts','components/layout','feedback-contracts','components/feedback']) {
       packageFiles.push('src/'+module+'.ts');
       for (const suffix of ['.js','.js.map','.d.ts','.d.ts.map']) packageFiles.push('dist/'+module+suffix);
     }
@@ -348,4 +357,8 @@ test('the installed native icon button matches independent original HA states in
 
 test('installed independent radios match original HA in three engines',{timeout:180_000},async()=>{assert.equal(installedCohortQualified&&installedSwitchQualified&&installedIconQualified,true,'All retained installed-family phases must pass before radios');await qualifyPackedRadio(root,'radio');installedRadioQualified=true;});
 
-test('installed radio groups match original HA in three engines',{timeout:180_000},async()=>{assert.equal(installedCohortQualified&&installedSwitchQualified&&installedIconQualified&&installedRadioQualified,true,'Retained phases and independent radios must pass before radio groups');await qualifyPackedRadio(root,'radio-group');});
+test('installed radio groups match original HA in three engines',{timeout:180_000},async()=>{assert.equal(installedCohortQualified&&installedSwitchQualified&&installedIconQualified&&installedRadioQualified,true,'Retained phases and independent radios must pass before radio groups');await qualifyPackedRadio(root,'radio-group');installedRadioGroupQualified=true;});
+
+let installedListQualified=false;
+test('installed interactive rows match independent original HA in three engines',{timeout:180_000},async()=>{assert.equal(installedCohortQualified&&installedSwitchQualified&&installedIconQualified&&installedRadioQualified&&installedRadioGroupQualified,true,'All retained installed-family phases must pass before interactive rows');await qualifyPackedInteractiveList(root,'interactive-row');installedListQualified=true;});
+test('installed interactive lists match independent original HA in three engines',{timeout:180_000},async()=>{assert.equal(installedListQualified,true,'Independent installed row qualification must pass before lists');await qualifyPackedInteractiveList(root,'list');});

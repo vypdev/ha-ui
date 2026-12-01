@@ -60,3 +60,10 @@ selection and a real group legend, with controlled values, forms and all four
 bindings. Their default appearances pass 150 exact original/installed frames
 across three engines. Disabled-option recovery and larger native targets are
 explicit differences; radio-button appearance remains unqualified.
+
+
+[InteractiveRow and List](docs/interactive-row-contract.md) add current HA density,
+native action/link targets, controlled current/pressed state and independent
+secondary commands. All four installed bindings and 180 exact original/installed
+frames pass. Their native title/help and compact target flow are explicit;
+whole-sidebar and settings-page composition remain separate work.

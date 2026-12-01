@@ -35,6 +35,7 @@ test('the pure contract does not acquire framework or application imports', () =
   expect(imports(readFileSync('packages/core/src/icon-button-contracts.ts','utf8'))).toEqual(['./button-contracts.js']);
   expect(imports(readFileSync('packages/core/src/switch-contracts.ts','utf8'))).toEqual(['./presentation-text.js']);
   expect(imports(readFileSync('packages/core/src/radio-contracts.ts','utf8'))).toEqual(['./switch-contracts.js','./select-contracts.js']);
+  expect(imports(readFileSync('packages/core/src/interactive-row-contracts.ts','utf8'))).toEqual(['./contracts.js','./layout-contracts.js']);
   expect(imports(readFileSync('packages/core/src/checkbox-contracts.ts','utf8'))).toEqual(['./presentation-text.js']);
   expect(imports(readFileSync('packages/core/src/select-contracts.ts','utf8'))).toEqual(['./presentation-text.js']);
   expect(imports(readFileSync('packages/core/src/field-contracts.ts','utf8'))).toEqual(['./presentation-text.js']);
@@ -93,7 +94,7 @@ test('test configuration covers every package and authored tool per file without
   const manifest = JSON.parse(readFileSync('package.json', 'utf8'));
   expect(manifest.scripts.test).toBe('pnpm reference:prepare && pnpm reference:check && vitest run --coverage && node --test tests/coverage-evidence.test.mjs');
   expect(manifest.scripts['reference:prepare']).toBe('pnpm --dir tests/original-controls install --frozen-lockfile --ignore-scripts');
-  expect(manifest.scripts['reference:check']).toBe('tsc --noEmit -p tests/original-controls/tsconfig.json');
+  expect(manifest.scripts['reference:check']).toBe('node --input-type=module -e "import {checkOriginalControls} from \'./tooling/original-controls.mjs\'; await checkOriginalControls(process.cwd());"');
   const original=JSON.parse(readFileSync('tests/original-controls/tsconfig.json','utf8'));
   expect(original.compilerOptions.strict).toBe(true);expect(original.compilerOptions.skipLibCheck).toBe(false);
 });
@@ -128,7 +129,7 @@ test('framework entrypoints never import the core DOM renderer at runtime or reg
     const code=file.endsWith('.svelte')?original.match(/<script[^>]*>([\s\S]*?)<\/script>/u)[1]:original;
     const parsed=ts.createSourceFile('source.ts',code,ts.ScriptTarget.Latest,true);
     for (const node of parsed.statements) if (ts.isImportDeclaration(node) && node.moduleSpecifier.text.startsWith('@vypdev/ha-ui'))
-      expect(node.importClause.isTypeOnly||['@vypdev/ha-ui/radio-contracts','@vypdev/ha-ui/icon-button-contracts','@vypdev/ha-ui/switch-contracts','@vypdev/ha-ui/textarea-contracts','@vypdev/ha-ui/field-contracts','@vypdev/ha-ui/button-contracts','@vypdev/ha-ui/select-contracts','@vypdev/ha-ui/checkbox-contracts','@vypdev/ha-ui/dialog-contracts'].includes(node.moduleSpecifier.text),file).toBe(true);
+      expect(node.importClause.isTypeOnly||['@vypdev/ha-ui/interactive-row-contracts','@vypdev/ha-ui/radio-contracts','@vypdev/ha-ui/icon-button-contracts','@vypdev/ha-ui/switch-contracts','@vypdev/ha-ui/textarea-contracts','@vypdev/ha-ui/field-contracts','@vypdev/ha-ui/button-contracts','@vypdev/ha-ui/select-contracts','@vypdev/ha-ui/checkbox-contracts','@vypdev/ha-ui/dialog-contracts'].includes(node.moduleSpecifier.text),file).toBe(true);
     expect(code).not.toMatch(/customElements|registerTabs/u);
   }
 });

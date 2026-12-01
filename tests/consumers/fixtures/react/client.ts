@@ -1,3 +1,7 @@
+import {InteractiveRow,List} from '@vypdev/ha-ui-react';
+import {interactiveRowState,listState,type RowPressDetail} from '@vypdev/ha-ui/interactive-row-contracts';
+import {registerList} from '@vypdev/ha-ui/list';
+import type {RowPressEvent} from '@vypdev/ha-ui/interactive-row';
 import {Radio,RadioGroup} from '@vypdev/ha-ui-react';
 import {radioState,radioGroupState,type RadioSelection} from '@vypdev/ha-ui/radio-contracts';
 import {registerRadioGroup,type RadioValueEvent} from '@vypdev/ha-ui/radio-group';
@@ -129,3 +133,16 @@ function RadioFixture(){
    createElement('button',{type:'submit'},'Save radios'),createElement('button',{type:'reset'},'Reset radios')));
 }
 const radioTarget=document.createElement('section');document.body.append(radioTarget);createRoot(radioTarget).render(createElement(RadioFixture));
+
+registerList();
+function ListFixture(){
+ const [current,setCurrent]=useState('first'),[pressed,setPressed]=useState(false),[reject,setReject]=useState(false),[disabled,setDisabled]=useState(false),[visible,setVisible]=useState(true),[spanish,setSpanish]=useState(false),[requests,setRequests]=useState(0),[accepted,setAccepted]=useState(0),[secondary,setSecondary]=useState(0);
+ const rowObserve=(event:RowPressEvent)=>{setRequests(v=>v+1);if(reject)event.preventDefault();},accept=(detail:RowPressDetail)=>{setAccepted(v=>v+1);if(detail.kind==='action')setPressed(v=>!v);else setCurrent(detail.id);};
+ const navigation=(event:RowPressEvent)=>{setRequests(v=>v+1);if(reject)event.preventDefault();};
+ return createElement('section',null,
+ ...[['Reject list changes',()=>setReject(v=>!v)],['Toggle list disabled',()=>setDisabled(v=>!v)],['Toggle interactive list',()=>setVisible(v=>!v)],['Translate list',()=>setSpanish(v=>!v)]].map(([label,action])=>createElement('button',{key:String(label),onClick:action as ()=>void},String(label))),
+ ...[['List current',current],['Row pressed',String(pressed)],['List requests',String(requests)],['List accepted',String(accepted)],['List secondary',String(secondary)]].map(([label,value])=>createElement('output',{'aria-label':label,key:label},value)),
+ visible?createElement(InteractiveRow,{id:'bound-interactive-row',state:interactiveRowState({id:'action',label:spanish?'Abrir preferencias':'Open preferences',description:spanish?'Preferencias locales':'Local preferences',pressed,disabled}),onPressRequest:rowObserve,onPress:accept,secondary:createElement('button',{type:'button',onClick:()=>setSecondary(v=>v+1)},'Row secondary')}):null,
+ visible?createElement(List,{id:'bound-interactive-list',state:listState({label:spanish?'Configuración':'Configuration',kind:'navigation',items:[{id:'first',label:spanish?'Primera sección':'First section',href:'#first',current:current==='first',disabled},{id:'second',label:spanish?'Segunda sección':'Second section',href:'#second',current:current==='second',disabled}]}),onPressRequest:navigation,onPress:accept,secondary:{second:createElement('button',{type:'button',onClick:()=>setSecondary(v=>v+1)},'List secondary')}}):null);
+}
+const listTarget=document.createElement('section');document.body.append(listTarget);createRoot(listTarget).render(createElement(StrictMode,null,createElement(ListFixture)));

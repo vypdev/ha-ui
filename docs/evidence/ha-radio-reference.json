@@ -4696,6 +4696,19 @@
         "checked": 1
       },
       "scope": "Source regression and prototype timing only; no cross-device or installed performance guarantee."
+    },
+    "remoteQualification": {
+      "sourceRevision": "bf8c64a2ee43f6119a215df56dcf9d12335da431",
+      "qualityResult": "passed; complete Linux ARM64 quality pipeline observed",
+      "qualityRun": "https://github.com/vypdev/ha-ui/actions/runs/46558249854",
+      "progressAction": "passed",
+      "progressRun": "https://github.com/vypdev/ha-ui/actions/runs/46558249857",
+      "branchSync": "passed",
+      "branchSyncRun": "https://github.com/vypdev/ha-ui/actions/runs/46558249891",
+      "pullRequestSync": "passed",
+      "pullRequestRun": "https://github.com/vypdev/ha-ui/actions/runs/46558256356",
+      "currentRadioIncrement": "All four remote workflows passed at bf8c64a. This receipt excludes subsequent uncommitted InteractiveRow/List/Ripple development.",
+      "previousQualifiedSourceRevision": "77d9895441e3d357cc49764295e816cdaa3466fc"
     }
   },
   "stateReceipts": [

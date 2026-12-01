@@ -6,6 +6,7 @@ import {registerButton} from '@vypdev/ha-ui/button';
 import {registerIconButton} from '@vypdev/ha-ui/icon-button';
 import {registerSwitch} from '@vypdev/ha-ui/switch';
 import {registerRadioGroup} from '@vypdev/ha-ui/radio-group';
+import {registerList} from '@vypdev/ha-ui/list';
 import {registerCheckbox} from '@vypdev/ha-ui/checkbox';
 import {registerSelect} from '@vypdev/ha-ui/select';
 import {registerField} from '@vypdev/ha-ui/field';
@@ -16,7 +17,7 @@ import {registerGrid,registerRow} from '@vypdev/ha-ui/layout';
 import {registerFeedback} from '@vypdev/ha-ui/feedback';
 import {catalogFrame} from '../stories/catalog-frame.js';
 const preview:Preview={
-  beforeAll:()=>{registerTabs();registerField();registerTextArea();registerButton();registerIconButton();registerSelect();registerCheckbox();registerSwitch();registerRadioGroup();registerDialog();registerCard();registerGrid();registerRow();registerFeedback();return observeCatalogCompletion(addons.getChannel(),document.documentElement);},decorators:[catalogFrame],
+  beforeAll:()=>{registerTabs();registerField();registerTextArea();registerButton();registerIconButton();registerSelect();registerCheckbox();registerSwitch();registerRadioGroup();registerList();registerDialog();registerCard();registerGrid();registerRow();registerFeedback();return observeCatalogCompletion(addons.getChannel(),document.documentElement);},decorators:[catalogFrame],
   initialGlobals:{theme:'light',locale:'en',width:'wide',motion:'system'},
   globalTypes:{
     theme:{description:'HA-compatible theme',toolbar:{title:'Theme',icon:'circlehollow',items:[{value:'light',title:'Light'},{value:'dark',title:'Dark'}],dynamicTitle:true}},

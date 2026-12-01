@@ -6,7 +6,8 @@
   "dependencies": {
     "@home-assistant/webawesome": "3.14.0-ha.2",
     "lit": "3.3.3",
-    "roboto-fontface": "0.10.0"
+    "roboto-fontface": "0.10.0",
+    "tinykeys": "4.0.1"
   },
   "pnpm": {
     "overrides": {
@@ -64,6 +65,9 @@
       "@home-assistant/webawesome@3.14.0-ha.2>lit": "3.3.3",
       "@home-assistant/webawesome@3.14.0-ha.2>marked": "11.2.0",
       "@home-assistant/webawesome@3.14.0-ha.2>nanoid": "5.1.16"
+    },
+    "patchedDependencies": {
+      "tinykeys@4.0.1": "patches/tinykeys@4.0.1.patch"
     }
   }
 }

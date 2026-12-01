@@ -101,6 +101,15 @@
       ],
       "@vypdev/ha-ui/radio-group": [
         "./packages/core/src/components/radio-group.ts"
+      ],
+      "@vypdev/ha-ui/interactive-row-contracts": [
+        "./packages/core/src/interactive-row-contracts.ts"
+      ],
+      "@vypdev/ha-ui/interactive-row": [
+        "./packages/core/src/components/interactive-row.ts"
+      ],
+      "@vypdev/ha-ui/list": [
+        "./packages/core/src/components/list.ts"
       ]
     }
   },

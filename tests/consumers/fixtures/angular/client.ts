@@ -1,3 +1,7 @@
+import {InteractiveRow,List} from '@vypdev/ha-ui-angular';
+import {interactiveRowState,listState,type RowPressDetail} from '@vypdev/ha-ui/interactive-row-contracts';
+import {registerList} from '@vypdev/ha-ui/list';
+import type {RowPressEvent} from '@vypdev/ha-ui/interactive-row';
 import {Radio,RadioGroup} from '@vypdev/ha-ui-angular';
 import {radioState,radioGroupState,type RadioSelection} from '@vypdev/ha-ui/radio-contracts';
 import {registerRadioGroup,type RadioValueEvent} from '@vypdev/ha-ui/radio-group';
@@ -151,3 +155,20 @@ class RadioFixture{
  save(event:Event){event.preventDefault();this.saved.set(JSON.stringify([...new FormData(event.currentTarget as HTMLFormElement)]));}
 }
 document.body.append(document.createElement('radio-fixture'));void bootstrapApplication(RadioFixture);
+
+registerList();
+@Component({selector:'list-fixture',standalone:true,imports:[InteractiveRow,List],template:`
+ <section><button (click)="reject.set(!reject())">Reject list changes</button><button (click)="disabled.set(!disabled())">Toggle list disabled</button><button (click)="visible.set(!visible())">Toggle interactive list</button><button (click)="spanish.set(!spanish())">Translate list</button>
+ <output aria-label="List current">{{current()}}</output><output aria-label="Row pressed">{{pressed()}}</output><output aria-label="List requests">{{requests()}}</output><output aria-label="List accepted">{{accepted()}}</output><output aria-label="List secondary">{{secondary()}}</output>
+ @if(visible()){
+ <vyp-ha-interactive-row id="bound-interactive-row" [state]="row()" (pressRequest)="observe($event)" (press)="accept($event)"><button slot="secondary" type="button" (click)="secondary.set(secondary()+1)">Row secondary</button></vyp-ha-interactive-row>
+ <vyp-ha-list id="bound-interactive-list" [state]="list()" (pressRequest)="observe($event)" (press)="accept($event)"><button slot="secondary-second" type="button" (click)="secondary.set(secondary()+1)">List secondary</button></vyp-ha-list>
+ }</section>`})
+class ListFixture{
+ current=signal('first');pressed=signal(false);reject=signal(false);disabled=signal(false);visible=signal(true);spanish=signal(false);requests=signal(0);accepted=signal(0);secondary=signal(0);
+ row=computed(()=>interactiveRowState({id:'action',label:this.spanish()?'Abrir preferencias':'Open preferences',description:this.spanish()?'Preferencias locales':'Local preferences',pressed:this.pressed(),disabled:this.disabled()}));
+ list=computed(()=>listState({label:this.spanish()?'Configuración':'Configuration',kind:'navigation',items:[{id:'first',label:this.spanish()?'Primera sección':'First section',href:'#first',current:this.current()==='first',disabled:this.disabled()},{id:'second',label:this.spanish()?'Segunda sección':'Second section',href:'#second',current:this.current()==='second',disabled:this.disabled()}]}));
+ observe(event:RowPressEvent){this.requests.update(v=>v+1);if(this.reject())event.preventDefault();}
+ accept(detail:RowPressDetail){this.accepted.update(v=>v+1);if(detail.kind==='action')this.pressed.update(v=>!v);else this.current.set(detail.id);}
+}
+document.body.append(document.createElement('list-fixture'));void bootstrapApplication(ListFixture);
