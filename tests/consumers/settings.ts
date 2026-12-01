@@ -88,17 +88,37 @@ export async function exerciseFrameworkSettings(page:Page){
  await minutes.fill('15');
  await minutes.press('Enter');
  await page.waitForFunction(()=>new FormData(document.querySelector<HTMLFormElement>('#bound-numeric-form')!).get('time')==='08:15:07.04');
- assert.deepEqual(await numeric.evaluate(form=>[...new FormData(form as HTMLFormElement)]),[['setpoint','-2.25'],['start','2024-02-29'],['time','08:15:07.04'],['brightness','100']]);
+ const windowFormValue=(start:string,end:string)=>JSON.stringify({start:{date:start,time:null},end:{date:end,time:null}});
+ const originalWindow=windowFormValue('2024-02-28','2024-03-01');
+ const range=numeric.locator('vyp-ha-date-range-field');
+ const rangeTrigger=range.locator('#trigger');
+ await rangeTrigger.press('Space');
+ const rangeDialog=range.getByRole('dialog',{name:'Select date range'});
+ const select=rangeDialog.getByRole('button',{name:'Select',exact:true});
+ await rangeDialog.locator('[data-date="2024-02-29"]').click();
+ assert.ok(await select.isDisabled());
+ assert.equal(await numeric.evaluate(form=>new FormData(form as HTMLFormElement).get('window')),originalWindow);
+ await rangeDialog.locator('[data-date="2024-03-02"]').click();
+ await select.click();
+ assert.ok(await rangeDialog.isVisible());
+ assert.equal(await numeric.evaluate(form=>new FormData(form as HTMLFormElement).get('window')),originalWindow);
+ await rangeDialog.locator('[data-date="2024-03-01"]').click();
+ await rangeDialog.locator('[data-date="2024-02-29"]').click();
+ await select.click();
+ await rangeDialog.waitFor({state:'hidden'});
+ const acceptedWindow=windowFormValue('2024-02-29','2024-03-01');
+ await page.waitForFunction(value=>new FormData(document.querySelector<HTMLFormElement>('#bound-numeric-form')!).get('window')===value,acceptedWindow);
+ assert.deepEqual(await numeric.evaluate(form=>[...new FormData(form as HTMLFormElement)]),[['setpoint','-2.25'],['start','2024-02-29'],['time','08:15:07.04'],['window',acceptedWindow],['brightness','100']]);
  await numeric.evaluate(form=>(form as HTMLFormElement).reset());
- await page.waitForFunction(()=>{
+ await page.waitForFunction(originalWindow=>{
    const data=new FormData(document.querySelector<HTMLFormElement>('#bound-numeric-form')!);
-   return data.get('setpoint')==='2.5'&&data.get('brightness')==='35'&&data.get('start')==='2024-02-28'&&data.get('time')==='08:05:07.04';
- });
+   return data.get('setpoint')==='2.5'&&data.get('brightness')==='35'&&data.get('start')==='2024-02-28'&&data.get('time')==='08:05:07.04'&&data.get('window')===originalWindow;
+ },originalWindow);
  const toast=page.locator('#bound-toast');
  await toast.getByRole('alert').getByText('Settings sync paused.',{exact:true}).waitFor();
  await toast.getByRole('button',{name:'Retry settings',exact:true}).press('Enter');
  await toast.getByRole('status').getByText('Settings synced.',{exact:true}).waitFor();
  await toast.getByRole('button',{name:'Close settings notice',exact:true}).press('Space');
  await toast.locator('[part=toast]').waitFor({state:'hidden'});
- return{shellDrawerAndFocus:true,progressUnknownToKnown:true,sectionsResizeAndFocus:true,actualCompiledBinding:true,nativeForm:true,nativeKeyboard:true,acceptedValueAndFocusPreserved:true,runtimeSpanish:true,narrow320:true,teardownAndSingularRemount:true,numericControls:{nativeForm:true,negativeDecimal:true,sliderRtlAndEnd:true,controlledVeto:true,reset:true},dateField:{leapDay:true,draftAndVeto:true,nativeFormAndReset:true},timeField:{literalPrecision:true,invalidCorrection:true,controlledVeto:true,nativeReset:true},toastRecovery:true};
+ return{shellDrawerAndFocus:true,progressUnknownToKnown:true,sectionsResizeAndFocus:true,actualCompiledBinding:true,nativeForm:true,nativeKeyboard:true,acceptedValueAndFocusPreserved:true,runtimeSpanish:true,narrow320:true,teardownAndSingularRemount:true,numericControls:{nativeForm:true,negativeDecimal:true,sliderRtlAndEnd:true,controlledVeto:true,reset:true},dateField:{leapDay:true,draftAndVeto:true,nativeFormAndReset:true},dateRangeField:{partialDraft:true,controlledVeto:true,leapBoundary:true,nativeFormAndReset:true},timeField:{literalPrecision:true,invalidCorrection:true,controlledVeto:true,nativeReset:true},toastRecovery:true};
 }

@@ -295,3 +295,9 @@ https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-bas
 The time field uses native spinbuttons and the kit's shared select renderer.
 The model retains civil-time literals and sends app-controlled value requests.
 The clear icon is based on the attributed Material Design Icons above.
+
+Date range rendering adapts the Home Assistant frontend 20261028.8
+src/components/date-picker/ha-date-range-picker.ts and date-range-picker.ts
+layouts, at https://github.com/home-assistant/frontend/tree/20261028.8,
+licensed under the Apache License, Version 2.0. Calendar icons and date input
+geometry reuse the sources credited in the date field notice.

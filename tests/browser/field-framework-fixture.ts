@@ -1,3 +1,5 @@
+import type {HaDateRangeField} from '../../packages/core/src/components/date-range-field.js';
+import {dateRangeFieldState,dateRangeValue} from '../../packages/core/src/date-range-field-contracts.js';
 import type {HaDateField} from '../../packages/core/src/components/date-field.js';
 import type {HaTimeField} from '../../packages/core/src/components/time-field.js';
 import {dateFieldState} from '../../packages/core/src/date-field-contracts.js';
@@ -68,4 +70,16 @@ export function proposeTime(host:HaTimeField,value:string){
 export function nestedTimeRequest(host:HaTimeField){
   const child=document.createElement('span');host.append(child);
   child.dispatchEvent(new CustomEvent('ha-time-value-request',{detail:{value:'09:01',reason:'input'},bubbles:true,composed:true,cancelable:true}));
+}
+
+export const dateRangeAt = (date: string) => dateRangeValue({start: {date}, end: {date}})!;
+export const dateRangeHost = () => document.querySelector('vyp-ha-date-range-field')!;
+export const dateRangeModel = (patch = {}) => dateRangeFieldState({label: 'Date range', min: '2024-02-20', max: '2024-03-20', required: true, ...patch});
+export function proposeDateRange(host: HaDateRangeField, date: string) {
+  host.dispatchEvent(new CustomEvent('ha-date-range-request', {detail: {value: dateRangeAt(date), reason: 'select'}, bubbles: true, composed: true, cancelable: true}));
+}
+export function nestedDateRangeRequest(host: HaDateRangeField) {
+  const child = document.createElement('span');
+  host.append(child);
+  child.dispatchEvent(new CustomEvent('ha-date-range-request', {detail: {value: dateRangeAt('2024-02-25'), reason: 'select'}, bubbles: true, composed: true, cancelable: true}));
 }

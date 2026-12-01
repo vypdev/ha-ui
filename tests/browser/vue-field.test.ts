@@ -1,6 +1,9 @@
+import {dateRangeAt,dateRangeHost,dateRangeModel,nestedDateRangeRequest,proposeDateRange} from './field-framework-fixture.js';
+import {dateRangeFormValue,type DateRangeValue} from '../../packages/core/src/date-range-field-contracts.js';
+import {registerDateRangeField,type DateRangeEvent} from '../../packages/core/src/components/date-range-field.js';
 import {afterEach,expect,test,vi} from 'vitest';
 import {createApp,h,nextTick,shallowRef,type App} from 'vue';
-import {DateField,TimeField,NumberField,Slider,TextField} from '../../packages/vue/src/index.js';
+import {DateField,DateRangeField,TimeField,NumberField,Slider,TextField} from '../../packages/vue/src/index.js';
 import {registerSlider,type SliderEvent} from '../../packages/core/src/components/slider.js';
 import {sliderHost,sliderModel,proposeSlider,nestedSliderRequest} from './field-framework-fixture.js';
 import {registerDateField,type DateFieldEvent} from '../../packages/core/src/components/date-field.js';
@@ -91,6 +94,23 @@ test('Vue time field accepts a nullable model and native reset',async()=>{
   expect(model.value).toBe('09:02');expect(formEntries()).toEqual([['time','09:02']]);
   host.form!.reset();await nextTick();expect(model.value).toBe('08:05');
   app.unmount();app=undefined;proposeTime(host,'09:03');expect(observe).toHaveBeenCalledTimes(3);
+});
+
+test('Vue date range field accepts a nullable model and native reset',async()=>{
+  registerDateRangeField();
+  const model=shallowRef<DateRangeValue>(null),external=shallowRef(false),state=dateRangeModel();
+  const observe=vi.fn((event:DateRangeEvent)=>{if(event.detail.value?.end.date==='2024-02-25')event.preventDefault();});
+  const target=document.createElement('main');document.body.append(target);
+  app=createApp({render:()=>h('form',{id:'range-form'},[h(DateRangeField,{state,modelValue:model.value,
+    name:'window',defaultValue:dateRangeAt('2024-02-24'),form:external.value?'range-form':undefined,onValueRequest:observe,
+    'onUpdate:modelValue':(value:DateRangeValue)=>{model.value=value;}})])});
+  app.mount(target);
+  const host=dateRangeHost();await host.updateComplete;
+  expect(host.value).toBeNull();nestedDateRangeRequest(host);proposeDateRange(host,'2024-02-25');expect(observe).toHaveBeenCalledTimes(1);
+  external.value=true;await nextTick();proposeDateRange(host,'2024-02-26');await nextTick();
+  expect(model.value).toEqual(dateRangeAt('2024-02-26'));expect(formEntries()).toEqual([['window',dateRangeFormValue(dateRangeAt('2024-02-26'))]]);
+  host.form!.reset();await nextTick();expect(model.value).toEqual(dateRangeAt('2024-02-24'));
+  app.unmount();app=undefined;proposeDateRange(host,'2024-02-27');expect(observe).toHaveBeenCalledTimes(3);
 });
 
 test('Vue number field accepts a nullable model and native reset',async()=>{

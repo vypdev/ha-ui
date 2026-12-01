@@ -45,6 +45,12 @@
       "@vypdev/ha-ui/time-field": [
         "./packages/core/src/components/time-field.ts"
       ],
+      "@vypdev/ha-ui/date-range-field-contracts": [
+        "./packages/core/src/date-range-field-contracts.ts"
+      ],
+      "@vypdev/ha-ui/date-range-field": [
+        "./packages/core/src/components/date-range-field.ts"
+      ],
       "@vypdev/ha-ui/number-field-contracts": [
         "./packages/core/src/number-field-contracts.ts"
       ],

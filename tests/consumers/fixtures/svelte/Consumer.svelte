@@ -1,16 +1,18 @@
 <script lang="ts">
- import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DateField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-svelte';
+ import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-svelte';
  import {shellState} from '@vypdev/ha-ui/shell-contracts';
  let settingsDrawer=$state(false);
- import {sectionsState,progressState,dateFieldState,timeFieldState,numberFieldState,sliderState,toastState,type NumberFieldValue,type DateFieldValue,type TimeFieldValue} from '@vypdev/ha-ui';
+ import {sectionsState,progressState,dateFieldState,dateRangeFieldState,dateRangeValue,timeFieldState,numberFieldState,sliderState,toastState,type NumberFieldValue,type DateFieldValue,type TimeFieldValue,type DateRangeValue} from '@vypdev/ha-ui';
  const settingsDashboard=sectionsState({label:'Installed dashboard',layout:'masonry',items:[{id:'job',columns:6,compactColumns:12},{id:'controls',columns:6,compactColumns:12}]});
  import {settingsSectionState,formRowState,pageActionsState} from '@vypdev/ha-ui/settings-contracts';
  let settingsSpanish=$state(false),settingsVisible=$state(true),settingsName=$state('Kitchen'),settingsSaved=$state(''),settingsSubmits=$state(0);
  const setpointState=numberFieldState({label:'Installed setpoint',min:-10,max:35,step:0.25,required:true});
  const startDateState=dateFieldState({label:'Installed start date',min:'2024-02-01',max:'2024-04-30',today:'2024-02-28'});
  const startTimeState=timeFieldState({label:'Installed start time',clock:24,precision:'millisecond'});
+ const defaultRange=dateRangeValue({start:{date:'2024-02-28'},end:{date:'2024-03-01'}})!;
+ const rangeState=dateRangeFieldState({label:'Installed history range',today:'2024-02-28'});
  const brightnessState=sliderState({label:'Installed brightness',step:5});
- let setpoint=$state<NumberFieldValue>(2.5),brightness=$state(35),date=$state<DateFieldValue>('2024-02-28'),time=$state<TimeFieldValue>('08:05:07.04');
+ let setpoint=$state<NumberFieldValue>(2.5),brightness=$state(35),date=$state<DateFieldValue>('2024-02-28'),time=$state<TimeFieldValue>('08:05:07.04'),range=$state<DateRangeValue>(defaultRange);
  let notice=$state<'alert'|'status'|'closed'>('alert');
  function settingsSave(event:SubmitEvent){event.preventDefault();settingsSaved=JSON.stringify([...new FormData(event.currentTarget as HTMLFormElement)]);settingsSubmits++;}
 
@@ -238,6 +240,8 @@ import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
    onValueChange={value=>date=value} onValueRequest={event=>{if(event.detail.value==='2024-03-01')event.preventDefault();}} />
   <TimeField state={startTimeState} value={time} defaultValue="08:05:07.04" name="time"
    onValueChange={value=>time=value} onValueRequest={event=>{if(event.detail.value==='08:59:07.04')event.preventDefault();}} />
+  <DateRangeField state={rangeState} value={range} defaultValue={defaultRange} name="window"
+   onValueChange={value=>range=value} onValueRequest={event=>{if(event.detail.value?.end.date==='2024-03-02')event.preventDefault();}} />
   <Slider state={brightnessState} value={brightness} defaultValue={35} name="brightness"
    onValueChange={value=>brightness=value} onValueRequest={event=>{if(event.detail.value===25)event.preventDefault();}} />
  </form>

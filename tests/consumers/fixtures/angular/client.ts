@@ -256,15 +256,16 @@ registerSections();registerProgress();
 import {shellState} from '@vypdev/ha-ui/shell-contracts';
 import {registerAppShell} from '@vypdev/ha-ui/shell';
 registerAppShell();
-import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DateField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-angular';
-import {dateFieldState,timeFieldState,numberFieldState,sliderState,toastState,type DateFieldValue,type TimeFieldValue} from '@vypdev/ha-ui';
+import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-angular';
+import {dateFieldState,dateRangeFieldState,dateRangeValue,timeFieldState,numberFieldState,sliderState,toastState,type DateFieldValue,type TimeFieldValue,type DateRangeValue} from '@vypdev/ha-ui';
 import {registerDateField,type DateFieldEvent} from '@vypdev/ha-ui/date-field';
+import {registerDateRangeField,type DateRangeEvent} from '@vypdev/ha-ui/date-range-field';
 import {registerTimeField,type TimeFieldEvent} from '@vypdev/ha-ui/time-field';
 import {registerNumberField,type NumberFieldEvent} from '@vypdev/ha-ui/number-field';
 import {registerSlider,type SliderEvent} from '@vypdev/ha-ui/slider';
 import {registerToast} from '@vypdev/ha-ui/toast';
-registerDateField();registerTimeField();registerNumberField();registerSlider();registerToast();
-@Component({selector:'settings-fixture',standalone:true,imports:[SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DateField,TimeField,NumberField,Slider,Toast,ReactiveFormsModule],template:`
+registerDateField();registerDateRangeField();registerTimeField();registerNumberField();registerSlider();registerToast();
+@Component({selector:'settings-fixture',standalone:true,imports:[SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DateField,DateRangeField,TimeField,NumberField,Slider,Toast,ReactiveFormsModule],template:`
 <section><button type="button" (click)="spanish.set(!spanish())">Settings Spanish</button><button type="button" (click)="visible.set(!visible())">Toggle settings components</button><output aria-label="Settings saved">{{saved()}}</output><output aria-label="Settings submits">{{submits()}}</output>
 @if(visible()){<vyp-ha-app-shell id="bound-shell" style="width:320px" [state]="shell()" (intent)="drawerOpen.set($event.open)">
  <a slot="sidebar" href="#settings-pane">Settings page</a>
@@ -278,6 +279,7 @@ registerDateField();registerTimeField();registerNumberField();registerSlider();r
  <vyp-ha-number-field [state]="setpointState" [defaultValue]="2.5" name="setpoint" formControlName="setpoint" (valueRequest)="checkSetpoint($event)" />
  <vyp-ha-date-field [state]="startDateState" defaultValue="2024-02-28" name="start" formControlName="start" (valueRequest)="checkDate($event)" />
  <vyp-ha-time-field [state]="startTimeState" defaultValue="08:05:07.04" name="time" formControlName="time" (valueRequest)="checkTime($event)" />
+ <vyp-ha-date-range-field [state]="rangeState" [defaultValue]="defaultRange" name="window" formControlName="window" (valueRequest)="checkRange($event)" />
  <vyp-ha-slider [state]="brightnessState" [defaultValue]="35" name="brightness" formControlName="brightness" (valueRequest)="checkBrightness($event)" />
 </form><vyp-ha-toast id="bound-toast" [state]="toast()" (intent)="notice.set($event.reason==='action'?'status':'closed')" />}</section>`})
 class SettingsFixture{
@@ -286,14 +288,17 @@ class SettingsFixture{
  readonly setpointState=numberFieldState({label:'Installed setpoint',min:-10,max:35,step:0.25,required:true});
  readonly startDateState=dateFieldState({label:'Installed start date',min:'2024-02-01',max:'2024-04-30',today:'2024-02-28'});
  readonly startTimeState=timeFieldState({label:'Installed start time',clock:24,precision:'millisecond'});
+ readonly defaultRange=dateRangeValue({start:{date:'2024-02-28'},end:{date:'2024-03-01'}})!;
+ readonly rangeState=dateRangeFieldState({label:'Installed history range',today:'2024-02-28'});
  readonly brightnessState=sliderState({label:'Installed brightness',step:5});
- readonly numeric=new FormGroup({setpoint:new FormControl(2.5,{nonNullable:true}),start:new FormControl<DateFieldValue>('2024-02-28',{nonNullable:true}),time:new FormControl<TimeFieldValue>('08:05:07.04',{nonNullable:true}),brightness:new FormControl(35,{nonNullable:true})});
+ readonly numeric=new FormGroup({setpoint:new FormControl(2.5,{nonNullable:true}),start:new FormControl<DateFieldValue>('2024-02-28',{nonNullable:true}),time:new FormControl<TimeFieldValue>('08:05:07.04',{nonNullable:true}),window:new FormControl<DateRangeValue>(this.defaultRange,{nonNullable:true}),brightness:new FormControl(35,{nonNullable:true})});
  readonly notice=signal<'alert'|'status'|'closed'>('alert');
  readonly toast=computed(()=>toastState({placement:'inline',open:this.notice()!=='closed',tone:this.notice()==='alert'?'alert':'status',
   message:this.notice()==='alert'?'Settings sync paused.':'Settings synced.',actionLabel:this.notice()==='alert'?'Retry settings':'',dismissLabel:'Close settings notice'}));
  checkSetpoint(event:NumberFieldEvent){if(event.detail.value===12)event.preventDefault();}
  checkDate(event:DateFieldEvent){if(event.detail.value==='2024-03-01')event.preventDefault();}
  checkTime(event:TimeFieldEvent){if(event.detail.value==='08:59:07.04')event.preventDefault();}
+ checkRange(event:DateRangeEvent){if(event.detail.value?.end.date==='2024-03-02')event.preventDefault();}
  checkBrightness(event:SliderEvent){if(event.detail.value===25)event.preventDefault();}
  readonly shell=computed(()=>shellState({title:'App workspace',context:'standalone',drawerOpen:this.drawerOpen()}));
  readonly dashboard=sectionsState({label:'Installed dashboard',layout:'masonry',items:[{id:'job',columns:6,compactColumns:12},{id:'controls',columns:6,compactColumns:12}]});

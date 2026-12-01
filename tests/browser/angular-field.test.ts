@@ -1,3 +1,6 @@
+import {dateRangeAt,dateRangeHost,dateRangeModel,nestedDateRangeRequest,proposeDateRange} from './field-framework-fixture.js';
+import {dateRangeFormValue,type DateRangeValue} from '../../packages/core/src/date-range-field-contracts.js';
+import {registerDateRangeField,type DateRangeEvent} from '../../packages/core/src/components/date-range-field.js';
 import '@angular/compiler';
 import {afterEach,expect,test,vi} from 'vitest';
 import {Component,signal} from '@angular/core';
@@ -5,7 +8,7 @@ import {TestBed,type ComponentFixture} from '@angular/core/testing';
 import {BrowserTestingModule,platformBrowserTesting} from '@angular/platform-browser/testing';
 import {FormControl,FormGroup,ReactiveFormsModule,FormsModule,NgModel} from '@angular/forms';
 import {By} from '@angular/platform-browser';
-import {DateField,TimeField,NumberField,Slider,TextField} from '../../packages/angular/src/index.js';
+import {DateField,DateRangeField,TimeField,NumberField,Slider,TextField} from '../../packages/angular/src/index.js';
 import {registerSlider,type SliderEvent} from '../../packages/core/src/components/slider.js';
 import {sliderHost,sliderModel,proposeSlider,nestedSliderRequest} from './field-framework-fixture.js';
 import {registerDateField,type DateFieldEvent} from '../../packages/core/src/components/date-field.js';
@@ -178,6 +181,52 @@ test('standalone Angular time bindings reflect input props without a form direct
   proposeTime(host,'09:01');host.dispatchEvent(new FocusEvent('focusout',{relatedTarget:host}));
   host.focus();host.shadowRoot!.querySelector('input')!.blur();
   expect(fixture.componentInstance.observe).toHaveBeenCalledTimes(1);expect(host.value).toBe('08:05');
+});
+
+@Component({standalone:true,imports:[DateRangeField,ReactiveFormsModule],template:`
+ <form id="range-form" [formGroup]="group">
+  <vyp-ha-date-range-field [state]="state()" [defaultValue]="initial" name="window" [form]="'range-form'" formControlName="window" (valueRequest)="observe($event)" />
+ </form>`})
+class DateRangeConsumer {
+  initial=dateRangeAt('2024-02-24');
+  state=signal(dateRangeModel());
+  group=new FormGroup({window:new FormControl<DateRangeValue>(null)});
+  observe=vi.fn((event:DateRangeEvent)=>{if(event.detail.value?.end.date==='2024-02-25')event.preventDefault();});
+}
+@Component({standalone:true,imports:[DateRangeField],template:`
+ <form><vyp-ha-date-range-field [state]="state" [value]="initial" [disabled]="disabled()" (valueRequest)="observe($event)" /></form>`})
+class PlainDateRangeConsumer{
+  initial=dateRangeAt('2024-02-24');
+  state=dateRangeModel();
+  disabled=signal(true);
+  observe=vi.fn((_event:DateRangeEvent)=>{});
+}
+
+test('Angular date range CVA validates, retains veto and handles native reset and teardown',async()=>{
+  registerDateRangeField();const fixture=TestBed.createComponent(DateRangeConsumer);fixture.detectChanges();await fixture.whenStable();
+  const host=dateRangeHost(),{group,observe,state}=fixture.componentInstance;await host.updateComplete;
+  const control=group.controls.window;
+  expect(control.errors?.['haDateRangeField'].valueMissing).toBe(true);
+  nestedDateRangeRequest(host);proposeDateRange(host,'2024-02-25');expect(observe).toHaveBeenCalledTimes(1);expect(control.value).toBeNull();
+  proposeDateRange(host,'2024-02-26');expect(control.value).toEqual(dateRangeAt('2024-02-26'));expect(control.valid).toBe(true);
+  expect(formEntries()).toEqual([['window',dateRangeFormValue(dateRangeAt('2024-02-26'))]]);
+  control.setValue(dateRangeAt('2024-02-19'));expect(control.errors?.['haDateRangeField'].rangeUnderflow).toBe(true);
+  state.set(dateRangeModel({readOnly:true}));fixture.detectChanges();expect(control.valid).toBe(true);
+  state.set(dateRangeModel());fixture.detectChanges();expect(control.valid).toBe(false);
+  host.dispatchEvent(new FocusEvent('focusout',{relatedTarget:host}));
+  host.focus();host.shadowRoot!.querySelector<HTMLButtonElement>('#trigger')!.blur();expect(control.touched).toBe(true);
+  host.form!.reset();expect(control.value).toBeNull();expect(host.value).toBeNull();expect(control.pristine).toBe(true);
+  control.disable();await host.updateComplete;expect(formEntries()).toEqual([]);
+  fixture.destroy();proposeDateRange(host,'2024-02-27');expect(observe).toHaveBeenCalledTimes(3);
+});
+
+test('standalone Angular date range bindings reflect input props without a form directive',async()=>{
+  registerDateRangeField();const fixture=TestBed.createComponent(PlainDateRangeConsumer);fixture.detectChanges();await fixture.whenStable();
+  const host=dateRangeHost();await host.updateComplete;expect(host.disabled).toBe(true);
+  fixture.componentInstance.disabled.set(false);fixture.detectChanges();await host.updateComplete;
+  proposeDateRange(host,'2024-02-25');host.dispatchEvent(new FocusEvent('focusout',{relatedTarget:host}));
+  host.focus();host.shadowRoot!.querySelector<HTMLButtonElement>('#trigger')!.blur();
+  expect(fixture.componentInstance.observe).toHaveBeenCalledTimes(1);expect(host.value).toEqual(dateRangeAt('2024-02-24'));
 });
 
 @Component({standalone:true,imports:[NumberField,ReactiveFormsModule],template:`

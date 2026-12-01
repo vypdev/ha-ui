@@ -23,6 +23,7 @@ export const Tabs=defineComponent({
 export {TextField} from './text-field.js';
 export {DateField} from './date-field.js';
 export {TimeField} from './time-field.js';
+export {DateRangeField} from './date-range-field.js';
 export {NumberField} from './number-field.js';
 export {Slider} from './slider.js';
 export {Toast} from './toast.js';

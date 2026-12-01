@@ -1,3 +1,7 @@
+import {dateRangeAt,dateRangeHost,dateRangeModel,nestedDateRangeRequest,proposeDateRange} from './field-framework-fixture.js';
+import {dateRangeFormValue} from '../../packages/core/src/date-range-field-contracts.js';
+import {registerDateRangeField} from '../../packages/core/src/components/date-range-field.js';
+import DateRangeField from '../../packages/svelte/src/DateRangeField.svelte';
 import {afterEach,expect,test,vi} from 'vitest';
 import {mount,unmount,flushSync} from 'svelte';
 import Consumer from './fixtures/SvelteField.svelte';
@@ -85,6 +89,22 @@ test('Svelte time field keeps a controlled model and releases observers',async()
   owner.reset();expect(host.value).toBe('08:05');
   await unmount(instance);instance=undefined;
   proposeTime(host,'09:03');expect(observe).toHaveBeenCalledTimes(3);
+});
+
+test('Svelte date range field keeps a controlled model and releases observers',async()=>{
+  registerDateRangeField();const state=dateRangeModel();
+  attach(DateRangeField,{state,value:null});const first=dateRangeHost();await first.updateComplete;
+  proposeDateRange(first,'2024-02-25');expect(first.value).toBeNull();await unmount(instance);instance=undefined;
+  const observe=vi.fn(event=>{if(event.detail.value?.end.date==='2024-02-25')event.preventDefault();});
+  const change=vi.fn(value=>{dateRangeHost().value=value;});
+  const owner=document.createElement('form');owner.id='range-form';document.body.append(owner);
+  attach(DateRangeField,{state,value:null,form:owner.id,name:'window',defaultValue:dateRangeAt('2024-02-24'),disabled:false,onValueRequest:observe,onValueChange:change});
+  const host=dateRangeHost();await host.updateComplete;
+  nestedDateRangeRequest(host);proposeDateRange(host,'2024-02-25');expect(change).not.toHaveBeenCalled();expect(observe).toHaveBeenCalledTimes(1);
+  proposeDateRange(host,'2024-02-26');expect(host.value).toEqual(dateRangeAt('2024-02-26'));expect(formEntries()).toEqual([['window',dateRangeFormValue(dateRangeAt('2024-02-26'))]]);
+  owner.reset();expect(host.value).toEqual(dateRangeAt('2024-02-24'));
+  await unmount(instance);instance=undefined;
+  proposeDateRange(host,'2024-02-27');expect(observe).toHaveBeenCalledTimes(3);
 });
 
 test('Svelte number field keeps a controlled model and releases observers',async()=>{

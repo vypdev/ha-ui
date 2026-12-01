@@ -190,6 +190,34 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     await page.waitForFunction(()=>new FormData(document.querySelector('form')!).get('time')==='08:05');
     const timeField={nativeSpinbuttons:true,localizedSpanishDark:true,invalidCorrection:true,literalPrecision:true,nativeFormAndReset:true};
 
+    await visit(page,origin,'forms-date-range--timed-range','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
+    const range=page.locator('vyp-ha-date-range-field');
+    const rangeTrigger=range.locator('#trigger');
+    const rangeDialog=range.getByRole('dialog',{name:'Seleccionar intervalo de fechas'});
+    assert.equal(await rangeDialog.getAttribute('data-mode'),'sheet');
+    assert.ok(await rangeDialog.locator('.preset-chips').isVisible());
+    const startMinutes=rangeDialog.getByRole('group',{name:'Tiempo desde',exact:true}).getByRole('spinbutton',{name:'Minutos',exact:true});
+    await startMinutes.fill('61');
+    await startMinutes.press('Enter');
+    assert.equal(await startMinutes.getAttribute('aria-invalid'),'true');
+    await startMinutes.fill('20');
+    await startMinutes.press('Enter');
+    await rangeDialog.getByRole('button',{name:'Seleccionar',exact:true}).click();
+    await rangeDialog.waitFor({state:'hidden'});
+    await page.waitForFunction(()=>JSON.parse(String(new FormData(document.querySelector('form')!).get('window'))).start.time==='08:20');
+    assert.ok(await rangeTrigger.evaluate(control=>(control.getRootNode() as ShadowRoot).activeElement===control));
+    await page.setViewportSize({width:960,height:900});
+    await rangeTrigger.press('Enter');
+    assert.equal(await rangeDialog.getAttribute('data-mode'),'anchored');
+    assert.ok(await rangeDialog.locator('.preset-list').isVisible());
+    await rangeDialog.getByRole('button',{name:'Solo hoy',exact:true}).click();
+    await rangeDialog.waitFor({state:'hidden'});
+    await page.waitForFunction(()=>JSON.parse(String(new FormData(document.querySelector('form')!).get('window'))).start.date==='2024-02-29');
+    await page.getByRole('button',{name:'Restablecer intervalo',exact:true}).click();
+    await page.waitForFunction(()=>JSON.parse(String(new FormData(document.querySelector('form')!).get('window'))).start.time==='08:05');
+    await page.setViewportSize({width:360,height:760});
+    const dateRangeField={modes:['sheet','anchored'],localizedSpanishDark:true,presetListAndChips:true,timeCorrection:true,nativeFormAndReset:true,focusRestored:true};
+
     await visit(page,origin,'forms-slider--right-to-left','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
     const slider=page.getByRole('slider',{name:'Brillo',exact:true});
     assert.equal(await slider.inputValue(),'65');
@@ -215,7 +243,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     const toastNotice={nativeTopLayer:true,spanish:true,keyboardCloseAndReopen:true};
 
     assert.deepEqual({errors,external,badAssets},{errors:[],external:[],badAssets:[]});
-    evidence.push({engine,version:browser.version(),panels,overflow,forms,implicitSubmit,decimalField,textArea,checkbox,select,dialog,card,layout,feedback,compact,settings,nativeDashboard,numberField,dateField,timeField,sliderField,toastNotice,errors,external,badAssets});
+    evidence.push({engine,version:browser.version(),panels,overflow,forms,implicitSubmit,decimalField,textArea,checkbox,select,dialog,card,layout,feedback,compact,settings,nativeDashboard,numberField,dateField,dateRangeField,timeField,sliderField,toastNotice,errors,external,badAssets});
    }finally{await browser?.close();await isolated?.dispose();}
   });
   assert.equal(evidence.length,3,'Every supported browser family must pass');

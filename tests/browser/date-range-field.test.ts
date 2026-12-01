@@ -1,0 +1,219 @@
+import {afterEach, expect, test, vi} from 'vitest';
+import {page, userEvent} from 'vitest/browser';
+import {type DateRangeValue, dateRangeFieldState, dateRangeFormValue, dateRangeValue} from '../../packages/core/src/date-range-field-contracts.js';
+import {type HaDateRangeField, registerDateRangeField} from '../../packages/core/src/components/date-range-field.js';
+
+const dates = (start: string, end: string) => dateRangeValue({start: {date: start}, end: {date: end}})!;
+const seed = dates('2024-02-28', '2024-03-01');
+const config = (state = {}) => dateRangeFieldState({label: 'Date range', locale: 'es-ES', today: '2024-02-15', ...state});
+const shadow = (field: HaDateRangeField) => field.shadowRoot!;
+const button = (field: HaDateRangeField, selector: string) => shadow(field).querySelector<HTMLButtonElement>(selector)!;
+async function mount(state = {}, value: DateRangeValue = seed) {
+  registerDateRangeField();
+  const form = document.createElement('form');
+  const field = document.createElement('vyp-ha-date-range-field');
+  field.name = 'window';
+  field.state = config(state);
+  field.defaultValue = value;
+  form.append(field);
+  document.body.append(form);
+  await field.updateComplete;
+  return {field, form, trigger: button(field, '#trigger')};
+}
+function accept(field: HaDateRangeField) {
+  field.addEventListener('ha-date-range-request', event => {if (!event.defaultPrevented) field.value = event.detail.value;});
+}
+async function click(field: HaDateRangeField, selector: string) {
+  button(field, selector).click();
+  await field.updateComplete;
+}
+afterEach(async () => {
+  document.body.replaceChildren();
+  await page.viewport(1280, 900);
+});
+
+test('uses a desktop popover and keeps a partial or vetoed leap range out of the native form', async () => {
+  await page.viewport(1280, 900);
+  const {field, form, trigger} = await mount({min: '2024-02-28', max: '2024-03-05', clearable: true}, null);
+  const veto = vi.fn(event => event.preventDefault());
+  field.addEventListener('ha-date-range-request', veto);
+  accept(field);
+  trigger.focus();
+  await userEvent.keyboard('{Enter}');
+  expect(shadow(field).querySelector('dialog')?.dataset.mode).toBe('anchored');
+  expect(shadow(field).activeElement?.getAttribute('data-date')).toBe('2024-02-28');
+  expect(button(field, '[data-date="2024-02-27"]').disabled).toBe(true);
+  expect(button(field, '.confirm').disabled).toBe(true);
+  await click(field, '[data-date="2024-03-02"]');
+  expect(button(field, '.confirm').disabled).toBe(true);
+  button(field, '.confirm').dispatchEvent(new Event('click'));
+  expect(veto).not.toHaveBeenCalled();
+  expect(shadow(field).querySelector('[role=status]')?.textContent).toBe('Selecciona las dos fechas.');
+  await click(field, '[data-date="2024-02-29"]');
+  expect(button(field, '[data-date="2024-02-29"]').getAttribute('aria-pressed')).toBe('true');
+  expect(button(field, '[data-date="2024-03-01"]').parentElement?.dataset.band).toBe('interior');
+  expect(new FormData(form).get('window')).toBe('');
+  await click(field, '.confirm');
+  expect(veto).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({detail: {value: dates('2024-02-29', '2024-03-02'), reason: 'select'}}));
+  expect(shadow(field).querySelector('dialog')?.open).toBe(true);
+  field.removeEventListener('ha-date-range-request', veto);
+  await click(field, '.confirm');
+  expect(new FormData(form).get('window')).toBe(dateRangeFormValue(dates('2024-02-29', '2024-03-02')));
+  expect(shadow(field).activeElement).toBe(trigger);
+  await click(field, '#trigger');
+  await click(field, 'footer .cancel');
+  expect(new FormData(form).get('window')).toBe('');
+});
+
+test('uses a bottom sheet with preset chips, RTL keyboard and focus return', async () => {
+  await page.viewport(360, 760);
+  const {field, form, trigger} = await mount({presets: [
+    {id: 'today', label: 'Hoy completo', value: dates('2024-02-15', '2024-02-15')},
+    {id: 'latest', label: 'Últimos días', value: seed},
+  ], timePicker: true});
+  const request = vi.fn();
+  field.addEventListener('ha-date-range-request', request);
+  accept(field);
+  field.dir = 'rtl';
+  await click(field, '#trigger');
+  const dialog = shadow(field).querySelector('dialog')!;
+  expect(dialog.dataset.mode).toBe('sheet');
+  expect(shadow(field).querySelector('.surface')?.getBoundingClientRect().width).toBe(360);
+  expect(shadow(field).querySelector('table')?.getBoundingClientRect().width).toBe(280);
+  expect(shadow(field).querySelectorAll('vyp-ha-time-field')).toHaveLength(2);
+  await userEvent.keyboard('{ArrowRight}');
+  expect(shadow(field).activeElement?.getAttribute('data-date')).toBe('2024-02-27');
+  await userEvent.keyboard('{Escape}');
+  expect(shadow(field).activeElement).toBe(trigger);
+  await click(field, '#trigger');
+  await userEvent.click(page.getByRole('button', {name: 'Hoy completo', exact: true}));
+  expect(request.mock.lastCall?.[0].detail).toEqual({reason: 'preset', presetId: 'today', value: dates('2024-02-15', '2024-02-15')});
+  expect(new FormData(form).get('window')).toContain('2024-02-15');
+});
+
+test('corrects malformed and reversed time drafts and preserves minutes and fractional precision on submit', async () => {
+  const timed = dateRangeValue({start: {date: '2024-02-29', time: '08:05:12.07'}, end: {date: '2024-02-29', time: '09:00'}})!;
+  const {field, form} = await mount({timePicker: true}, timed);
+  accept(field);
+  await click(field, '#trigger');
+  const times = shadow(field).querySelectorAll('vyp-ha-time-field');
+  function edit(index: number, segment: string, raw: string) {
+    const input = times[index].shadowRoot!.querySelector<HTMLInputElement>(`#${segment}`)!;
+    input.value = raw;
+    input.dispatchEvent(new Event('input'));
+    input.dispatchEvent(new Event('change'));
+  }
+  edit(0, 'minute', '60');
+  expect(times[0].validity.badInput).toBe(true);
+  await click(field, '.confirm');
+  expect(shadow(field).querySelector('dialog')?.open).toBe(true);
+  edit(0, 'minute', '15');
+  edit(1, 'hour', '7');
+  await field.updateComplete;
+  expect(button(field, '.confirm').disabled).toBe(true);
+  expect(shadow(field).querySelector('[role=status]')?.textContent).toContain('posterior');
+  expect(new FormData(form).get('window')).toBe(dateRangeFormValue(timed));
+  edit(1, 'hour', '10');
+  await field.updateComplete;
+  await click(field, '.confirm');
+  expect(field.value?.start.time).toBe('08:15:12.07');
+  expect(field.value?.end.time).toBe('10:00');
+  form.reset();
+  expect(field.value).toEqual(timed);
+});
+
+test('exposes native form validation, restore, relative navigation and disabled fieldsets', async () => {
+  const {field, form, trigger} = await mount({required: true, description: 'Choose a period.'}, null);
+  accept(field);
+  expect(field.form).toBe(form);
+  expect(field.labels).toHaveLength(0);
+  expect(field.name).toBe('window');
+  expect(field.willValidate).toBe(true);
+  expect(field.reportValidity()).toBe(false);
+  expect(field.checkValidity()).toBe(false);
+  expect(field.validity.valueMissing).toBe(true);
+  expect(field.validationMessage).toContain('intervalo');
+  await field.updateComplete;
+  expect(trigger.getAttribute('aria-describedby')).toBe('help error');
+  field.formStateRestoreCallback(dateRangeFormValue(seed), 'restore');
+  expect(field.value).toEqual(seed);
+  await field.updateComplete;
+  await click(field, '[aria-label="Intervalo siguiente"]');
+  expect(field.value).toEqual(dates('2024-03-02', '2024-03-04'));
+  await click(field, '[aria-label="Intervalo anterior"]');
+  expect(field.value).toEqual(seed);
+  field.formStateRestoreCallback('', 'autocomplete');
+  expect(field.value).toBeNull();
+  const fieldset = document.createElement('fieldset');
+  fieldset.append(field);
+  form.append(fieldset);
+  fieldset.disabled = true;
+  await field.updateComplete;
+  expect(trigger.disabled).toBe(true);
+  expect(new FormData(form).has('window')).toBe(false);
+  fieldset.disabled = false;
+  field.disabled = true;
+  expect(field.hasAttribute('disabled')).toBe(true);
+  field.removeAttribute('disabled');
+  expect(field.disabled).toBe(false);
+  field.state = config({readOnly: true, navigation: false});
+  await field.updateComplete;
+  expect(field.hasAttribute('readonly')).toBe(true);
+  await click(field, '#trigger');
+  expect(shadow(field).querySelector('dialog')).toBeNull();
+});
+
+test('updates an open draft when the host changes bounds or locale and accepts a desktop preset', async () => {
+  const preset = {id: 'this-week', label: 'Esta semana', value: dates('2024-03-01', '2024-03-03')};
+  const {field, trigger} = await mount({presets: [preset]});
+  accept(field);
+  expect(document.createElement('vyp-ha-date-range-field').name).toBe('');
+  await click(field, '#trigger');
+  const stale = button(field, '[data-date="2024-02-28"]');
+  const stalePreset = button(field, '.preset');
+  field.state = config({presets: [preset], min: '2024-03-05', today: null});
+  stale.dispatchEvent(new Event('click'));
+  stalePreset.dispatchEvent(new Event('click'));
+  await field.updateComplete;
+  expect(button(field, '.confirm').disabled).toBe(true);
+  expect(shadow(field).activeElement?.getAttribute('data-date')).toBe('2024-03-05');
+  expect(field.value).toEqual(seed);
+  field.state = config({presets: [preset]});
+  field.value = preset.value;
+  await field.updateComplete;
+  expect(button(field, '[data-date="2024-03-01"]').getAttribute('aria-pressed')).toBe('true');
+  await click(field, '[aria-label="Hoy"]');
+  expect(shadow(field).activeElement?.getAttribute('data-date')).toBe('2024-02-15');
+  expect(button(field, '.preset').getAttribute('aria-pressed')).toBe('true');
+  await click(field, '.preset');
+  expect(shadow(field).activeElement).toBe(trigger);
+  expect(field.value).toEqual(preset.value);
+  field.state = config({today: null, required: true});
+  await field.updateComplete;
+  await click(field, '#trigger');
+  await click(field, '.confirm');
+  expect(shadow(field).querySelector('dialog')).toBeNull();
+});
+
+test('ignores a vetoed time intent and stale actions after disconnection or disable', async () => {
+  const {field} = await mount({timePicker: true});
+  const request = vi.fn();
+  field.addEventListener('ha-date-range-request', request);
+  await click(field, '#trigger');
+  const time = shadow(field).querySelector('vyp-ha-time-field')!;
+  const intent = new CustomEvent('ha-time-value-request', {detail: {value: '03:00', reason: 'input'}, bubbles: true, cancelable: true});
+  intent.preventDefault();
+  time.dispatchEvent(intent);
+  await field.updateComplete;
+  expect(time.value).toBeNull();
+  const day = button(field, '[data-date="2024-02-28"]');
+  const confirm = button(field, '.confirm');
+  const next = button(field, '[aria-label="Intervalo siguiente"]');
+  field.disabled = true;
+  day.dispatchEvent(new Event('click'));
+  confirm.dispatchEvent(new Event('click'));
+  next.dispatchEvent(new Event('click'));
+  await field.updateComplete;
+  field.remove();
+  expect(request).not.toHaveBeenCalled();
+});

@@ -11,8 +11,10 @@ export interface TabsProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'
 import type {TextFieldState} from '@vypdev/ha-ui/field-contracts';
 import type {DateFieldState, DateFieldValue} from '@vypdev/ha-ui/date-field-contracts';
 import type {TimeFieldState, TimeFieldValue} from '@vypdev/ha-ui/time-field-contracts';
+import type {DateRangeFieldState, DateRangeValue} from '@vypdev/ha-ui/date-range-field-contracts';
 import type {DateFieldEvent} from '@vypdev/ha-ui/date-field';
 import type {TimeFieldEvent} from '@vypdev/ha-ui/time-field';
+import type {DateRangeEvent} from '@vypdev/ha-ui/date-range-field';
 import type {NumberFieldState, NumberFieldValue} from '@vypdev/ha-ui/number-field-contracts';
 import type {NumberFieldEvent} from '@vypdev/ha-ui/number-field';
 import type {SliderState} from '@vypdev/ha-ui/slider-contracts';
@@ -57,6 +59,17 @@ export interface TimeFieldProps extends Pick<HTMLAttributes<HTMLElement>, 'id' |
   form?: string;
   onValueRequest?: (event: TimeFieldEvent) => void;
   onValueChange?: (value: TimeFieldValue) => void;
+}
+
+export interface DateRangeFieldProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'class' | 'style' | 'dir' | 'lang'> {
+  state: DateRangeFieldState;
+  value: DateRangeValue;
+  defaultValue?: DateRangeValue;
+  name?: string;
+  disabled?: boolean;
+  form?: string;
+  onValueRequest?: (event: DateRangeEvent) => void;
+  onValueChange?: (value: DateRangeValue) => void;
 }
 
 export interface NumberFieldProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'class' | 'style' | 'dir' | 'lang'> {

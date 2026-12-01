@@ -1,7 +1,10 @@
+import {dateRangeAt,dateRangeHost,dateRangeModel,nestedDateRangeRequest,proposeDateRange} from './field-framework-fixture.js';
+import {dateRangeFormValue,type DateRangeValue} from '../../packages/core/src/date-range-field-contracts.js';
+import {registerDateRangeField,type DateRangeEvent} from '../../packages/core/src/components/date-range-field.js';
 import {afterEach,expect,test,vi} from 'vitest';
 import {act,createElement,StrictMode,useState} from 'react';
 import {createRoot,type Root} from 'react-dom/client';
-import {DateField,TimeField,NumberField,Slider,TextField} from '../../packages/react/src/index.js';
+import {DateField,DateRangeField,TimeField,NumberField,Slider,TextField} from '../../packages/react/src/index.js';
 import {registerSlider,type SliderEvent} from '../../packages/core/src/components/slider.js';
 import {sliderHost,sliderModel,proposeSlider,nestedSliderRequest} from './field-framework-fixture.js';
 import {registerDateField,type DateFieldEvent} from '../../packages/core/src/components/date-field.js';
@@ -115,6 +118,30 @@ test('React time field controls nullable model, veto, form reset and teardown',a
   await act(()=>proposeTime(host,'09:03'));expect(host.value).toBe('08:05');expect(host.hasAttribute('form')).toBe(false);
   await act(()=>root!.unmount());root=undefined;
   proposeTime(host,'09:03');expect(observe).toHaveBeenCalledTimes(3);
+});
+
+test('React date range field controls nullable model, veto, form reset and teardown',async()=>{
+  registerDateRangeField();
+  const container=document.createElement('main');document.body.append(container);root=createRoot(container);
+  const observe=vi.fn((event:DateRangeEvent)=>{if(event.detail.value?.end.date==='2024-02-25')event.preventDefault();});
+  const state=dateRangeModel();
+  function Consumer({options}:{options:boolean}){
+    const [value,setValue]=useState<DateRangeValue>(null);
+    return createElement('form',{id:'range-form'},createElement(DateRangeField,{state,value,
+      ...(options&&{name:'window',defaultValue:dateRangeAt('2024-02-24'),disabled:false,form:'range-form',onValueRequest:observe,onValueChange:setValue})}));
+  }
+  await act(()=>root!.render(createElement(Consumer,{options:true})));
+  const host=dateRangeHost();await host.updateComplete;
+  expect(host.value).toBeNull();expect(host.form?.id).toBe('range-form');
+  await act(()=>{nestedDateRangeRequest(host);proposeDateRange(host,'2024-02-25');});
+  expect(host.value).toBeNull();expect(observe).toHaveBeenCalledTimes(1);
+  await act(()=>proposeDateRange(host,'2024-02-26'));
+  expect(host.value).toEqual(dateRangeAt('2024-02-26'));expect(formEntries()).toEqual([['window',dateRangeFormValue(dateRangeAt('2024-02-26'))]]);
+  await act(()=>host.form!.reset());expect(host.value).toEqual(dateRangeAt('2024-02-24'));
+  await act(()=>root!.render(createElement(Consumer,{options:false})));
+  await act(()=>proposeDateRange(host,'2024-02-27'));expect(host.value).toEqual(dateRangeAt('2024-02-24'));expect(host.hasAttribute('form')).toBe(false);
+  await act(()=>root!.unmount());root=undefined;
+  proposeDateRange(host,'2024-02-27');expect(observe).toHaveBeenCalledTimes(3);
 });
 
 test('React number field controls nullable model, veto, form reset and teardown',async()=>{

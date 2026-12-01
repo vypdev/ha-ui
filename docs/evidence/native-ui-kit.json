@@ -913,8 +913,8 @@
         "HAUI-I46-R6"
       ],
       "scenario": "Date range preserves start/end ordering, partial edits, bounds, localization and invalid-value recovery.",
-      "status": "pending",
-      "evidence": "The open Home Assistant History picker was measured in dark Spanish desktop Chrome. It places presets beside the month and two optional time fields below it, with a separate Cancel/Select footer. The shared range contract, components and installed acceptance remain pending."
+      "status": "partial",
+      "evidence": "The adaptive calendar shares focus and navigation with Date Field. The four installed bindings preserve a partial draft, accept reverse-order leap-day selection, honor app veto and retain native form submission and reset. The original History picker was measured on desktop and at 360 CSS pixels. Independent original raster comparison and physical-device acceptance remain open."
     },
     {
       "id": "HAUI-NativeKit-I46-C034",
@@ -943,7 +943,8 @@
         "HAUI-I46-R6"
       ],
       "scenario": "Data table exposes sort, selection, groups, pagination, row actions and narrow presentation with stable keyboard semantics.",
-      "status": "pending"
+      "status": "pending",
+      "evidence": "Measured the local Home Assistant Entities table. It uses a 57 px header and 60 px grouped rows on desktop, with 72 px grouped rows at 360 px. Selection mode adds a header checkbox column. The kit implementation and installed acceptance are pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C037",
@@ -952,7 +953,8 @@
         "HAUI-I46-R6"
       ],
       "scenario": "Search/filter/action pattern exposes query, clear, active filters, result count, loading/empty/error and typed intents without owning data fetch.",
-      "status": "pending"
+      "status": "pending",
+      "evidence": "Observed the local Entities toolbar with search, an active-filter count, grouping, sorting, and a distinct selection mode. At 360 px search moves to the top and filters open in a dismissible drawer. The kit implementation and installed acceptance are pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C038",
@@ -12820,6 +12822,40 @@
     },
     "qualification": "Local installed base, Slider and Toast and the static catalog passed. Matching-head remote and device acceptance remain open."
   },
+  "dateRangeFieldIncrement": {
+    "cohort": "sha256:a75557397c949176064609d8592b0de4b0c786e6037ab63c6ba49c1e5d43540d",
+    "source": {"testsPassed": 2847, "filesPassed": 221, "fullyCoveredAuthoredFiles": 250, "allFourCoverageMetricsPercent": 100},
+    "packed": {
+      "frameworks": ["React", "Vue", "Angular", "Svelte"],
+      "durationMs": 144009.047128,
+      "coreArchiveSha256": "9c8332b3f32906e931e27e8d86a9b36a2142d12475475bc6547095ed79349280",
+      "checks": ["partial draft", "leap day", "app veto", "native submission and reset"],
+      "coexistence": {"tags": 34, "independentLoadOrders": 2, "engines": 3}
+    },
+    "productionSSR": ["Next.js", "Nuxt", "SvelteKit"],
+    "productionBrowsers": {
+      "engines": ["Chromium", "Firefox", "WebKit"],
+      "verified": ["Spanish dark and RTL", "360 px sheet with preset chips", "960 px popover with a preset list", "time correction", "native submission and reset", "focus return"]
+    },
+    "focusedCatalog": {"variants": 7, "combinations": 56, "automaticAndFullAccessibilityChecksPassed": true},
+    "catalogIndex": {"stories": 263, "docs": 32},
+    "installedGeometry": {
+      "notes": "Rounded CSS pixels for the Spanish dark timed-range story compiled from the Linux cohort, measured in desktop Chromium. The headings and data come from the story fixture. Whole-frame original comparison remains open.",
+      "anchored": {"viewport": [960, 900], "pane": [481, 602], "presets": [145, 545], "calendarColumn": [336, 545], "timeGroup": [127, 165], "footer": [481, 57]},
+      "sheet": {"viewport": [360, 760], "pane": [360, 679], "top": 81, "presets": [360, 57], "calendarColumn": [360, 545], "timeGroup": [127, 165], "footer": [360, 57]}
+    },
+    "referenceFrontendSource": "20261028.8",
+    "reference": "See the Spanish dark Home Assistant History measurements at dateRangeReference. Source geometry, adapted browser behavior and installed tests have independent scope.",
+    "pending": ["independent whole-frame original comparison", "physical touch and virtual keyboard", "Companion"]
+  },
+  "dataTableLiveReference": {
+    "context": "Home Assistant Settings, Entities, Spanish dark. Closed the filter drawer and exited selection mode after inspection.",
+    "referenceFrontendSource": "20261028.8",
+    "desktop": {"viewportCssPixels": [1728, 996], "devicePixelRatio": 2, "tableWidth": 1472, "headerHeight": 57, "rowHeight": 60, "groupHeaderHeight": 60, "columns": 6},
+    "narrow": {"viewportCssPixels": [360, 760], "devicePixelRatio": 1, "tableWidth": 360, "headerHeight": 57, "rowHeight": 72, "groupHeaderHeight": 72, "columns": 6},
+    "behavior": ["virtualized row scroller", "separate sort and group controls", "compact filter drawer", "one header checkbox column in selection mode"],
+    "limits": "Desktop browser and desktop viewport emulation. Household data and row contents are omitted."
+  },
   "timeFieldIncrement": {
     "cohort": "sha256:496c8b7e676425893f1eb7953c4ba8a0c8b2e7637e62556ae60dda299d73084c",
     "source": {
@@ -12836,9 +12872,17 @@
     },
     "packed": {
       "frameworks": ["React", "Vue", "Angular", "Svelte"],
+      "durationMs": 134118.979408,
       "timeChecks": ["literal fraction precision", "invalid draft correction", "app-owned veto", "native form reset"],
       "coreArchiveSha256": "97f659c610f848fc560f090fcd8d8ef3afcfde010807c0ba4243fba696b10d51",
       "coexistence": {"tags": 33, "independentLoadOrders": 2, "engines": 3}
+    },
+    "remoteQualification": {
+      "head": "cd45a149a8d1417b157b7f1dcbb723c0dab78329",
+      "run": "https://github.com/vypdev/ha-ui/actions/runs/46760441877",
+      "installedPhasesPassed": 15,
+      "installedPhasesFailed": 1,
+      "failure": "Chromium/Linux exact Assist Chip focus frame, chromium/light/assist-focus."
     },
     "productionSSR": ["Next.js", "Nuxt", "SvelteKit"],
     "productionBrowsers": {

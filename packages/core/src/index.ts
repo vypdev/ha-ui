@@ -69,3 +69,5 @@ export {dateFieldIntent, dateFieldState, dateFieldValue, dateFieldValidity, form
 export type {DateFieldIntent, DateFieldReason, DateFieldState, DateFieldValue, DatePickerLabels} from './date-field-contracts.js';
 export {timeFieldIntent, timeFieldState, timeFieldValue, timeFieldValidity, TimeFieldInputError} from './time-field-contracts.js';
 export type {TimeFieldClock, TimeFieldIntent, TimeFieldLabels, TimeFieldPrecision, TimeFieldReason, TimeFieldState, TimeFieldValue} from './time-field-contracts.js';
+export {dateRangeFieldState, dateRangeFieldValidity, dateRangeIntent, dateRangeValue, dateRangeFormValue, restoreDateRange, DateRangeInputError} from './date-range-field-contracts.js';
+export type {DateRange, DateRangeFieldState, DateRangeValue, DateRangeIntent, DateRangeLabels, DateRangePoint, DateRangePreset, DateRangeReason} from './date-range-field-contracts.js';
