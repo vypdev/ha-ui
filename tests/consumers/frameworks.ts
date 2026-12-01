@@ -36,7 +36,9 @@ const execute=promisify(execFile);
 export async function exerciseFrameworks(root:string,scratch:string,browser:Browser) {
   const sourceLock=parse(await readFile(join(root,'pnpm-lock.yaml'),'utf8'));
   const results=[];
-  for (const framework of ['react','vue','angular','svelte']) {
+  const frameworks=['react','vue','angular','svelte'];
+  const prepare=async(framework:string)=>{
+    const started=performance.now();
     const folder=join(scratch,'consumer-'+framework);
     await cp(join(root,'tests/consumers/fixtures',framework),folder,{recursive:true});
     await fixtureFonts(root,folder);
@@ -71,6 +73,20 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
     const compiler=framework==='svelte'?join(root,'node_modules/svelte-check/bin/svelte-check'):framework==='angular'?join(root,'node_modules/@angular/compiler-cli/bundles/src/bin/ngc.js'):join(folder,'node_modules/typescript/bin/tsc');
     const args=framework==='svelte'?['--tsconfig','tsconfig.json']:['-p','tsconfig.json'];
     await execute(process.execPath,[compiler,...args],{cwd:folder});
+    console.log('Prepared installed '+framework+' and strict compiler in '+Math.round(performance.now()-started)+'ms');
+    return{framework,folder,candidateArchives};
+  };
+  // Frozen offline inputs and compiler outputs are independent per consumer.
+  // Bound preparation to two; browser interaction and every assertion stay sequential.
+  const prepared:Awaited<ReturnType<typeof prepare>>[]=[];
+  for(let offset=0;offset<frameworks.length;offset+=2){
+    const batch=await Promise.allSettled(frameworks.slice(offset,offset+2).map(prepare));
+    const failed=batch.find(result=>result.status==='rejected');
+    if(failed?.status==='rejected')throw failed.reason;
+    for(const result of batch)if(result.status==='fulfilled')prepared.push(result.value);
+  }
+  for(const{framework,folder,candidateArchives}of prepared){
+    const started=performance.now();
     const plugins:Plugin[]=framework==='angular'?[{
       name:'official-angular-linker',enforce:'pre',
       async transform(code,id) {
@@ -183,7 +199,7 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
       }finally{await notePage.close();}
       assert.deepEqual(errors,[]);
       results.push({framework,compiled:true,frozenOfflineInstall:true,noForeignFramework:true,candidateArchives,props:true,events:true,slots:true,disabled:true,runtimeSpanishAndTheme:true,keyboard:true,teardownAndRemount:true,nativeHostAttributes,navigationIcons,nestedSelectionIsolated:true,textArea,textField,button,disclosure,select,checkbox,binarySwitch,iconButton,radio,interactiveList,tooltip,transients,dialog,card,layout,feedback,browser:browser.version(),errors});
-      console.log('Packed '+framework+' compiler, bindings and real Chromium lifecycle passed');
+      console.log('Packed '+framework+' compiler, bindings and real Chromium lifecycle passed; sequential browser assertions '+Math.round(performance.now()-started)+'ms');
     } finally {await page.close();await server.close();}
   }
   return results;

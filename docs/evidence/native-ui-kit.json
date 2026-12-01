@@ -15,7 +15,7 @@
   "source": {
     "componentCohort": {
       "protocol": 1,
-      "fingerprint": "sha256:56547b89caae33e34ae1b8161f0155c7ef8c8340188aa495d7c914c7ac4713c0",
+      "fingerprint": "sha256:8a3e4f9c345d97591e20abd70d5cec0d4519713d166bfce389de6094d463b9de",
       "version": "0.1.0-next.5"
     },
     "stateAtQualification": "Uncommitted working tree on exact Action-managed issue46 branch; source/archive hashes bind evidence without a self-referential commit claim."
@@ -117,7 +117,7 @@
     {
       "result": "passed",
       "command": "pnpm test:package",
-      "scope": "All10 installed phases, reproducible five-package cohort, twenty-tag coexistence in both orders, all4compiledbindings and every established family retained. Menu96exact frames; Expansion84 with81exact and3explicitly bounded Chromium dark translucent-border quantization frames.",
+      "scope": "All10 installed phases, reproducible five-package cohort, twenty-tag coexistence in both orders, all4compiledbindings and every established family retained. Current actual Menu/Expansion exact and bounded counts are recorded in their independently built family receipts; no image masks, resampling or edits.",
       "frameworks": [
         "react",
         "vue",
@@ -134,8 +134,8 @@
         {
           "coordinate": "@vypdev/ha-ui",
           "version": "0.1.0-next.5",
-          "sha256": "95805b6b2624596182446ec184eae2645c1648d497ddb399e3ae8f55e4486ef3",
-          "bytes": 729367
+          "sha256": "bba26d963d6b403e0447f4b2b3d01f71d6f7fff1b81a7cad533defa3bf2bf23c",
+          "bytes": 729558
         },
         {
           "coordinate": "@vypdev/ha-ui-angular",
@@ -167,7 +167,7 @@
         "receipts": [
           {
             "engine": "chromium",
-            "browserVersion": "156.0.8078.4",
+            "browserVersion": "156.0.8078.80",
             "ready": true,
             "order": [
               "a",
@@ -198,7 +198,7 @@
               "vyp-ha-expansion"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:56547b89caae33e34ae1b8161f0155c7ef8c8340188aa495d7c914c7ac4713c0",
+            "fingerprint": "sha256:8a3e4f9c345d97591e20abd70d5cec0d4519713d166bfce389de6094d463b9de",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -216,7 +216,7 @@
           },
           {
             "engine": "chromium",
-            "browserVersion": "156.0.8078.4",
+            "browserVersion": "156.0.8078.80",
             "ready": true,
             "order": [
               "b",
@@ -247,7 +247,7 @@
               "vyp-ha-expansion"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:56547b89caae33e34ae1b8161f0155c7ef8c8340188aa495d7c914c7ac4713c0",
+            "fingerprint": "sha256:8a3e4f9c345d97591e20abd70d5cec0d4519713d166bfce389de6094d463b9de",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -296,7 +296,7 @@
               "vyp-ha-expansion"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:56547b89caae33e34ae1b8161f0155c7ef8c8340188aa495d7c914c7ac4713c0",
+            "fingerprint": "sha256:8a3e4f9c345d97591e20abd70d5cec0d4519713d166bfce389de6094d463b9de",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -345,7 +345,7 @@
               "vyp-ha-expansion"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:56547b89caae33e34ae1b8161f0155c7ef8c8340188aa495d7c914c7ac4713c0",
+            "fingerprint": "sha256:8a3e4f9c345d97591e20abd70d5cec0d4519713d166bfce389de6094d463b9de",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -394,7 +394,7 @@
               "vyp-ha-expansion"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:56547b89caae33e34ae1b8161f0155c7ef8c8340188aa495d7c914c7ac4713c0",
+            "fingerprint": "sha256:8a3e4f9c345d97591e20abd70d5cec0d4519713d166bfce389de6094d463b9de",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -443,7 +443,7 @@
               "vyp-ha-expansion"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:56547b89caae33e34ae1b8161f0155c7ef8c8340188aa495d7c914c7ac4713c0",
+            "fingerprint": "sha256:8a3e4f9c345d97591e20abd70d5cec0d4519713d166bfce389de6094d463b9de",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -848,7 +848,7 @@
       ],
       "scenario": "Expansion exposes a real disclosure relation, controlled expansion, content focus order and independent actions.",
       "status": "passed for current automated Expansion increment",
-      "evidence": "Native summary and real owned region, independent actions, preserved input/FormData/inert focus, cancellation/teardown; all4installedbindings;84wholeframes3eng,81exact and3explicit RGB1 dark-border quantization receipts. Actual productionSSR3shells. See docs/evidence/ha-expansion-reference.json. Human/device gates pending."
+      "evidence": "Native summary and real owned region, independent actions, preserved input/FormData/inert focus, cancellation/teardown; all4installedbindings;84wholeframes3eng with actual exact/bounded counts in the family receipt and the unchanged RGB1/128px Chromium dark outlined policy. Actual productionSSR3shells. See docs/evidence/ha-expansion-reference.json. Human/device gates pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C028",
@@ -1132,7 +1132,7 @@
       ],
       "scenario": "Independent HA references identify upstream revision/build, capture context, fonts, device scale, states and intentional differences; authored screenshots cannot be their own originals.",
       "status": "partial",
-      "evidence": "Pinned independent HA sources/fonts and original images identified. Switch, IconButton and Radio/RadioGroup add separate original/state/theme/engine comparisons with explicit native-target and semantic differences. Remaining families and textarea dark matrix stay pending. Tooltip adds 96 exact unmasked frames from 29 unmodified original source files, with no new raster exception. Menu adds96exact wholeframes; Expansion adds84wholeframes with81exact and3explicitly bounded Chromium dark alpha-border quantization.33unmodifiedoriginalsources/36frozenintegrities; no masks or image edits."
+      "evidence": "Pinned independent HA sources/fonts and original images identified. Switch, IconButton and Radio/RadioGroup add separate original/state/theme/engine comparisons with explicit native-target and semantic differences. Remaining families and textarea dark matrix stay pending. Tooltip adds 96 exact unmasked frames from 29 unmodified original source files, with no new raster exception. Menu adds96wholeframes; Expansion adds84wholeframes with exact/bounded counts derived from actual receipts and the unchanged explicit dark-border policy.33unmodifiedoriginalsources/36frozenintegrities; no masks or image edits."
     },
     {
       "id": "HAUI-NativeKit-I46-C058",
@@ -9529,11 +9529,11 @@
     "perFamilyDeadlineMs": 120000,
     "independentFamilyPages": true,
     "originalReferencesAndTolerances": "Every retained static original/reference tolerance unchanged; new installed-family comparisons are separate receipts",
-    "staticDurationMs": 440425.502375
+    "staticDurationMs": 399924.394317
   },
   "remoteQualification": {
-    "status": "Local Menu/Expansion qualification passed; normal publication/matching-head remote workflows pending. Previous Tooltip42fcd41 all4success remains separately recorded.",
-    "componentCohort": "sha256:56547b89caae33e34ae1b8161f0155c7ef8c8340188aa495d7c914c7ac4713c0",
+    "status": "Repaired8a complete local Linux qualification passed; matching-head remote workflows pending. Previous344failed execution/evidence budgets; glyph clipping separately fixed. Previous Tooltip42all4success remains qualified rollback.",
+    "componentCohort": "sha256:8a3e4f9c345d97591e20abd70d5cec0d4519713d166bfce389de6094d463b9de",
     "previousQualifiedSourceRevision": "42fcd41b64194b7c636ccd3900050649a763bb58"
   },
   "independentOriginalControls": {
@@ -11583,7 +11583,7 @@
     "source": {
       "componentCohort": {
         "protocol": 1,
-        "fingerprint": "sha256:56547b89caae33e34ae1b8161f0155c7ef8c8340188aa495d7c914c7ac4713c0",
+        "fingerprint": "sha256:8a3e4f9c345d97591e20abd70d5cec0d4519713d166bfce389de6094d463b9de",
         "version": "0.1.0-next.5"
       },
       "stateAtQualification": "Uncommitted working tree on exact Action-managed issue46 branch; source/archive hashes bind evidence without a self-referential commit claim.",
@@ -11591,8 +11591,8 @@
         {
           "coordinate": "@vypdev/ha-ui",
           "version": "0.1.0-next.5",
-          "sha256": "95805b6b2624596182446ec184eae2645c1648d497ddb399e3ae8f55e4486ef3",
-          "bytes": 729367
+          "sha256": "bba26d963d6b403e0447f4b2b3d01f71d6f7fff1b81a7cad533defa3bf2bf23c",
+          "bytes": 729558
         },
         {
           "coordinate": "@vypdev/ha-ui-angular",
@@ -11717,7 +11717,7 @@
     ],
     "desktopBrowserObservation": {
       "url": "http://127.0.0.1:6172/ha-ui/?path=/story/overlays-menu--spanish-dark-narrow&globals=theme:dark;locale:es;width:narrow;motion:reduced",
-      "nativeZoomPercent": null,
+      "nativeZoomPercent": 200,
       "locale": "es",
       "theme": "dark",
       "profile": "accessible",
@@ -11727,7 +11727,7 @@
         "left": 10,
         "right": 310,
         "height": 177.59375,
-        "bottom": 380.0390625,
+        "bottom": 346.4453125,
         "withinViewport": true,
         "documentOverflow": false
       },
@@ -11741,11 +11741,27 @@
       "actualFocusOnDanger": true,
       "typeaheadMovedToEdit": true,
       "enterStatus": "Edición solicitada.",
-      "nativeZoom200": "pending"
+      "nativeZoom200": {
+        "nativeUIReportedPercent": 200,
+        "iframeWidth": 564,
+        "devicePixelRatio": 4,
+        "popup": {
+          "left": 118,
+          "right": 503.42578125,
+          "height": 110.85546875,
+          "bottom": 120.85546875
+        },
+        "withinViewport": true,
+        "documentOverflow": false,
+        "endFocusedDanger": true,
+        "typeaheadFocusedEdit": true,
+        "enterStatus": "Edición solicitada.",
+        "focusReturnedToTrigger": true
+      }
     },
     "remaining": [
       "Human VoiceOver, hardware touch, virtual keyboard and Companion remain unperformed.",
-      "Actual desktopChrome320px Spanish/dark examples passed. Native200% zoom for these new examples remains unperformed; previous Tooltip zoom proof does not qualify them.",
+      "Actual desktop320px and native200% zoom passed for these two Spanish/dark examples and were restored. The complete viewport/locale/platform/native-zoom matrix remains required.",
       "No blanket AA/custom-theme, npm publication, deployment or application-adoption claim.",
       "Ten additional primitive cases, page/shell/Sections, inert HA presentation and context bridges remain required."
     ],
@@ -11791,7 +11807,7 @@
     "source": {
       "componentCohort": {
         "protocol": 1,
-        "fingerprint": "sha256:56547b89caae33e34ae1b8161f0155c7ef8c8340188aa495d7c914c7ac4713c0",
+        "fingerprint": "sha256:8a3e4f9c345d97591e20abd70d5cec0d4519713d166bfce389de6094d463b9de",
         "version": "0.1.0-next.5"
       },
       "stateAtQualification": "Uncommitted working tree on exact Action-managed issue46 branch; source/archive hashes bind evidence without a self-referential commit claim.",
@@ -11799,8 +11815,8 @@
         {
           "coordinate": "@vypdev/ha-ui",
           "version": "0.1.0-next.5",
-          "sha256": "95805b6b2624596182446ec184eae2645c1648d497ddb399e3ae8f55e4486ef3",
-          "bytes": 729367
+          "sha256": "bba26d963d6b403e0447f4b2b3d01f71d6f7fff1b81a7cad533defa3bf2bf23c",
+          "bytes": 729558
         },
         {
           "coordinate": "@vypdev/ha-ui-angular",
@@ -12086,7 +12102,7 @@
     ],
     "desktopBrowserObservation": {
       "url": "http://127.0.0.1:6172/ha-ui/?path=/story/surfaces-expansion--spanish-dark-narrow&globals=theme:dark;locale:es;width:narrow;motion:reduced",
-      "nativeZoomPercent": null,
+      "nativeZoomPercent": 200,
       "locale": "es",
       "theme": "dark",
       "profile": "accessible",
@@ -12102,14 +12118,204 @@
       },
       "reopenedValue": "Salón de pruebas",
       "saveStatus": "Cambios guardados.",
-      "nativeZoom200": "pending"
+      "nativeZoom200": {
+        "nativeUIReportedPercent": 200,
+        "iframeWidth": 564,
+        "devicePixelRatio": 4,
+        "documentOverflow": false,
+        "typedValue": "Salón al 200 %",
+        "collapse": {
+          "expanded": "false",
+          "height": 0,
+          "ariaHidden": "true",
+          "summaryFocus": true
+        },
+        "spaceReopened": true,
+        "reopenedValue": "Salón al 200 %",
+        "saveStatus": "Cambios guardados."
+      },
+      "nativeSummaryOverflow": "visible"
     },
     "remaining": [
       "Human VoiceOver, hardware touch, virtual keyboard and Companion remain unperformed.",
-      "Actual desktopChrome320px Spanish/dark examples passed. Native200% zoom for these new examples remains unperformed; previous Tooltip zoom proof does not qualify them.",
+      "Actual desktop320px and native200% zoom passed for these two Spanish/dark examples and were restored. The complete viewport/locale/platform/native-zoom matrix remains required.",
       "No blanket AA/custom-theme, npm publication, deployment or application-adoption claim.",
       "Ten additional primitive cases, page/shell/Sections, inert HA presentation and context bridges remain required."
     ],
     "evidence": "docs/evidence/ha-expansion-reference.json"
+  },
+  "previousMenuExpansionRemoteQualification": {
+    "sourceRevision": "34462498edba7f8b2e012c9f4ae4dd05414d4ba8",
+    "componentCohort": "sha256:56547b89caae33e34ae1b8161f0155c7ef8c8340188aa495d7c914c7ac4713c0",
+    "status": "Two matching-head workflows passed; CI first installed180s phase timed out and Commit complete-evidence assessment exhausted fixed budget at part22of23. No remote qualification. All2499source tests/165files and full coverage passed in actualCI; actual5archives match local hashes;4compiledbindings finished after deadline.",
+    "remote": {
+      "Copilot - Pull Request": {
+        "status": "completed",
+        "conclusion": "success",
+        "headSha": "34462498edba7f8b2e012c9f4ae4dd05414d4ba8",
+        "url": "https://github.com/vypdev/ha-ui/actions/runs/46647763185"
+      },
+      "Copilot - Commit": {
+        "status": "completed",
+        "conclusion": "failure",
+        "headSha": "34462498edba7f8b2e012c9f4ae4dd05414d4ba8",
+        "url": "https://github.com/vypdev/ha-ui/actions/runs/46647754706"
+      },
+      "CI Check": {
+        "status": "completed",
+        "conclusion": "failure",
+        "headSha": "34462498edba7f8b2e012c9f4ae4dd05414d4ba8",
+        "url": "https://github.com/vypdev/ha-ui/actions/runs/46647754865"
+      },
+      "Copilot - Branch Sync": {
+        "status": "completed",
+        "conclusion": "success",
+        "headSha": "34462498edba7f8b2e012c9f4ae4dd05414d4ba8",
+        "url": "https://github.com/vypdev/ha-ui/actions/runs/46647755088"
+      }
+    },
+    "failureSummary": "CI superó las pruebas de código pero agotó el límite de180s de la fase inicial de paquetes. La evaluación del commit agotó su presupuesto al recorrer23 partes. Los dos fallos siguen pendientes de corrección y cualificación remota."
+  },
+  "menuExpansionExecutionRepair": {
+    "scope": "Execution/evidence representation repair plus separately diagnosed Expansion native-summary glyph-ink clipping fix. The historical565archives remain unchanged as pre-fix evidence; the repaired8a cohort requires new archives and complete qualification. SDD, phase deadlines and raster policies retained. C028 excluded.",
+    "firstRemoteFailure": {
+      "ci": "https://github.com/vypdev/ha-ui/actions/runs/46647754865",
+      "firstInstalledPhaseMs": 180004.184469,
+      "deadlineMs": 180000,
+      "fourBindingsFinishedAfterDeadline": true,
+      "commitAssessment": "https://github.com/vypdev/ha-ui/actions/runs/46647754706",
+      "reason": "Fixed complete-evidence budget exhausted while processing part22of23; no acceptance percentage published."
+    },
+    "actualFailedCIArtifact": {
+      "id": 15490302080,
+      "sha256": "6e704730852859c08049e8c341954321b6343f90c7bc6cced623de8596706fd0",
+      "allFiveArchivesMatchPreviouslyQualifiedLocalBytes": true,
+      "sourceTests": 2499,
+      "testFiles": 165,
+      "globalAndPerFileCoverage100": true,
+      "workflowStillFailed": true
+    },
+    "preparation": {
+      "sourceRevision": "34462498edba7f8b2e012c9f4ae4dd05414d4ba8",
+      "assertionExpressions": 32,
+      "assertionsByteIdenticalInOriginalOrder": true,
+      "familyExerciseCalls": 18,
+      "familyExerciseCallsByteIdenticalInOriginalOrder": true,
+      "firstPhaseAndEveryOtherTestDeadlineByteIdentical": true,
+      "workflowByteIdentical": true,
+      "onlyConcurrency": "Two independent frozen offline installs/strict compilers. All browser interactions remain sequential.",
+      "frameworkHelperSha256": "e58182a69f1f2a124f5176327a59ada1f458e00d4185377422423fcb763c7724"
+    },
+    "evidenceEncoding": {
+      "format": "local-json-pointer-shared-values-v3-indexed-pruned",
+      "completeExpandedDocumentsUnchanged": true,
+      "allOriginalAndActualStateRecordsPreserved": true,
+      "previousBytes": 459369,
+      "currentBytes": 349644,
+      "savedBytes": 109725,
+      "verification": [
+        {
+          "family": "menu",
+          "entireExpandedDocumentEqual": true,
+          "rawCLIStateReceiptsEqual": true,
+          "oldExpandedHashesUnchanged": true,
+          "frames": 96,
+          "candidateBytes": 209786,
+          "candidateSha256": "c0d2b6d360fddafe82d394da2ee18695bf624b96af4312e7e20e81d195a4c3e9"
+        },
+        {
+          "family": "expansion",
+          "entireExpandedDocumentEqual": true,
+          "rawCLIStateReceiptsEqual": true,
+          "oldExpandedHashesUnchanged": true,
+          "frames": 84,
+          "candidateBytes": 139858,
+          "candidateSha256": "a181e7704ec9a876eb3f5ffb8b1fb5f351b9445c46e9fb3c62dff3ccd320d516"
+        }
+      ],
+      "scope": "Historical565 execution-only v2-to-v3 lossless representation proof. Current repaired8a receipts have new archives/source/observations and separately verified complete expanded hashes.",
+      "currentRepairedCohort": {
+        "format": "local-json-pointer-shared-values-v3-indexed-pruned",
+        "verification": [
+          {
+            "family": "menu",
+            "entireExpandedDocumentEqual": true,
+            "rawCLIStateReceiptsEqual": true,
+            "expandedDocumentShaVerified": true,
+            "frames": 96,
+            "candidateBytes": 212641,
+            "candidateSha256": "43e5789a07064da993f5cb53567e21779a3981f20161d4a8365d90620be03564"
+          },
+          {
+            "family": "expansion",
+            "entireExpandedDocumentEqual": true,
+            "rawCLIStateReceiptsEqual": true,
+            "expandedDocumentShaVerified": true,
+            "frames": 84,
+            "candidateBytes": 140321,
+            "candidateSha256": "cb5ab3d7b90f172724b06c4f2ac9ce7d210c7c4b9100cb5273d83c0ff05c9cd2"
+          }
+        ],
+        "expandedBytes": 2318152,
+        "compactBytes": 352962
+      }
+    },
+    "linuxQualification": {
+      "status": "Complete sequential pinned-Linux campaign passed with unchanged assertions, individual deadlines and raster policies.",
+      "imageDigest": "mcr.microsoft.com/playwright@sha256:f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+      "sourceTests": 2499,
+      "testFiles": 165,
+      "globalAndPerFileCoverage100": true,
+      "installedPhases": 10,
+      "firstPhaseMs": 115708.09223,
+      "deadlineMs": 180000,
+      "installedTotalMs": 569594.187706,
+      "productionSSRShells": 3,
+      "ssrTests": 4,
+      "ssrTotalMs": 23431.162668,
+      "engineTests": 4,
+      "engineTotalMs": 61709.499629,
+      "staticTests": 16,
+      "staticTotalMs": 400338.783446,
+      "matrixCombinations": 416,
+      "matrixMs": 90141.084535,
+      "matrixDeadlineMs": 180000,
+      "rawCombinedLogSha256": "98b8528f1124254010858257c765660892b7be43a49bc3cea5fad50f29eff094"
+    }
+  },
+  "workingCandidate": {
+    "componentCohort": "sha256:8a3e4f9c345d97591e20abd70d5cec0d4519713d166bfce389de6094d463b9de",
+    "status": "Complete local repaired8a Linux qualification and same-archive macOS Expansion qualification passed. Both actual desktop320px and native200% examples passed/restored. Matching-head remote and human/device evidence remain pending."
+  },
+  "menuExpansionRenderingRepair": {
+    "previousCohort": "sha256:56547b89caae33e34ae1b8161f0155c7ef8c8340188aa495d7c914c7ac4713c0",
+    "candidateCohort": "sha256:8a3e4f9c345d97591e20abd70d5cec0d4519713d166bfce389de6094d463b9de",
+    "cause": "Inset native summary starts atx40; overflow:hidden clipped the original LCD text fringe atx39. Equivalent geometry/computed fonts alone missed the3pixel difference.",
+    "causalProbe": {
+      "currentArchiveModuleBytesVerified": true,
+      "originalSourceUntouched": true,
+      "before": {
+        "changedPixels": 3,
+        "peakRGBDelta": 30,
+        "alphaChanges": 0
+      },
+      "afterOnlyOverflowVisible": {
+        "changedPixels": 0,
+        "peakRGBDelta": 0,
+        "alphaChanges": 0
+      },
+      "notInstalledQualification": true
+    },
+    "sourceChange": "Preserve native summary glyph ink with overflow:visible. Header wrapping and geometry retained. No image edits, masks or new precision allowance.",
+    "completeQualification": "New repaired8a clean five-archive cohort passed strict/source/all10 installed phases/actual3productionSSR/3engines/all16static phases on pinned Linux. Same exact core archive additionally passed all84Expansion frames and native behavior in all3macOS engines;81exact/3unchanged RGB1border bounds. Actual desktop320px and separate native200% zoom of both Spanish/dark examples passed and were restored.",
+    "macSameArchive": {
+      "coreSha256": "bba26d963d6b403e0447f4b2b3d01f71d6f7fff1b81a7cad533defa3bf2bf23c",
+      "frames": 84,
+      "exact": 81,
+      "bounded": 3,
+      "rawReceiptSha256": "35211b88a30184c50412afd00d533e9acc3df68935cdae60bdbb199bb253f3f5",
+      "consoleErrors": 0,
+      "externalRequests": 0
+    }
   }
 }

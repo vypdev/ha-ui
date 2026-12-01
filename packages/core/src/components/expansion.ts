@@ -13,7 +13,8 @@ export class HaExpansion extends LitElement {
   .top{display:flex;align-items:center;padding:var(--expansion-panel-summary-padding,0 8px);border-radius:var(--ha-card-border-radius,var(--ha-border-radius-lg,12px));}
   .top.expanded{border-bottom-left-radius:0;border-bottom-right-radius:0;}
   .top:has(.summary:focus){background:var(--input-fill-color,#f5f5f5);}
-  .summary{box-sizing:border-box;flex:1;display:flex;align-items:center;min-width:0;min-height:48px;padding:0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;font-weight:var(--ha-font-weight-medium,500);text-align:start;cursor:pointer;overflow:hidden;outline:none;}
+  /* The inset native button must preserve LCD glyph ink outside its text box. */
+  .summary{box-sizing:border-box;flex:1;display:flex;align-items:center;min-width:0;min-height:48px;padding:0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;font-weight:var(--ha-font-weight-medium,500);text-align:start;cursor:pointer;overflow:visible;outline:none;}
   .summary:disabled{cursor:default;opacity:.5;}
   .header{flex:1;min-width:0;overflow-wrap:anywhere;color:var(--primary-text-color,#212121);}
   .secondary{display:block;color:var(--secondary-text-color,#727272);font-size:var(--ha-font-size-s,12px);}

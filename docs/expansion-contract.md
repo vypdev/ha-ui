@@ -64,6 +64,12 @@ description is supplementary help. The icon is decorative. The summary retains
 the original 48px minimum height and the shared HA font, surface and chevron
 tokens.
 
+The inset native summary preserves glyph ink outside its text box. On Linux,
+clipping at that inset cuts the original font's LCD fringe even when every box
+and computed font property agrees. The renderer keeps this ink visible while
+the header retains bounded wrapping; the whole-frame comparison stays exact for
+the light collapsed state.
+
 Collapsing keeps the projected nodes mounted, applies `inert` and
 `aria-hidden` to the region and removes its content from keyboard navigation.
 Native input values and form entries remain application-owned. If focus was in
