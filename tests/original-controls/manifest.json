@@ -145,14 +145,35 @@
     {
       "path": "upstream/components/ha-tooltip.ts",
       "sha256": "3a6833197f8536684b6ea7d78aecabc6ad14788c5384926c3d003570a34e92ed"
+    },
+    {
+      "path": "upstream/components/ha-dropdown.ts",
+      "sha256": "04920e4ca35b8880e3b2c959407196e3f9122bb8f067758efbfcf66de3d6a341",
+      "bytes": 4540
+    },
+    {
+      "path": "upstream/components/ha-dropdown-item.ts",
+      "sha256": "ff594fd2fd49c0dd22b1e4a06f2f1ac8e7509be577d8afd90a10a0213a257486",
+      "bytes": 2225
+    },
+    {
+      "path": "upstream/components/ha-expansion-panel.ts",
+      "sha256": "7d5f248348e7a21dece73ebccd04754d53c857951ff9de8fb4d3b82572358ea7",
+      "bytes": 6670
+    },
+    {
+      "path": "upstream/common/util/render-status.ts",
+      "sha256": "c400bbf85718239e170931a7af1349da7d7d350a26492a061663aa3bd0ccddd1",
+      "bytes": 224
     }
   ],
-  "lockSha256": "f7450af3ef5fa850e32e2ffa4807a3a1527b03eb39aceabfc69399b3ad2deec3",
+  "lockSha256": "a8c3faf0fc5995706e84fd2dd7514be965a3b2421acfa942461cb2df40841323",
   "packages": {
     "@home-assistant/webawesome": "3.14.0-ha.2",
     "lit": "3.3.3",
     "roboto-fontface": "0.10.0",
-    "tinykeys": "4.0.1"
+    "tinykeys": "4.0.1",
+    "@mdi/js": "7.4.47"
   },
   "originalDependencyIntegrities": {
     "packageManager": "pnpm10.34.0",
@@ -170,6 +191,7 @@
       "@lit/context@1.1.6",
       "@lit/react@1.0.8",
       "@lit/reactive-element@2.1.2",
+      "@mdi/js@7.4.47",
       "@parse5/tools@0.3.0",
       "@shoelace-style/animations@1.2.0",
       "@shoelace-style/localize@3.2.3",
@@ -191,15 +213,15 @@
       "parse5@7.3.0",
       "roboto-fontface@0.10.0",
       "tapable@2.3.3",
-      "web-streams-polyfill@3.3.3",
-      "tinykeys@4.0.1"
+      "tinykeys@4.0.1",
+      "web-streams-polyfill@3.3.3"
     ],
     "allRegistryIntegritiesMatchOfficialHaLock": true,
     "officialLock": {
       "url": "https://github.com/home-assistant/frontend/blob/20261028.8/pnpm-lock.yaml",
       "sha256": "0656be1994b4a28a00e7f985036566e8b8390c27059d7b406feb9801e24c286b",
       "yamlDocument": 2,
-      "verifiedPackages": 35
+      "verifiedPackages": 36
     }
   },
   "fonts": [
@@ -229,7 +251,9 @@
       "Scroll-lock CSS module is explicitly typed as the actual Lit CSSResult",
       "Extensionless HA Button import resolves to the same public button.d.ts",
       "Extensionless HA list slot import resolves to the same public internal/slot.d.ts",
-      "Extensionless HA class-map import resolves to the same public Lit directive declaration"
+      "Extensionless HA class-map import resolves to the same public Lit directive declaration",
+      "Extensionless HA Dropdown and DropdownItem imports resolve to their same public declarations",
+      "Extensionless HA side-effect Icon import resolves to the same public icon.d.ts"
     ],
     "litDirectiveSpecifierAlias": "lit/directives/if-defined => lit/directives/if-defined.js",
     "compilerOnlyAnnotation": {
@@ -238,7 +262,31 @@
       "before": "const parent = cur.parentNode;",
       "after": "const parent: ParentNode | null = cur.parentNode;",
       "reason": "HA disables noImplicitAny; stricter TS6 inference reports TS7022. A hash-bound compiler-host annotation breaks the inference cycle; exact emitted JavaScript equivalence is required. Runtime builds always consume the unchanged original file."
-    }
+    },
+    "compilerOnlyAnnotations": [
+      {
+        "file": "upstream/common/dom/compare-node-order.ts",
+        "sha256": "5e075ac131003713320a36f69c8c89f08bb8912554b4eb9b107ccbd4b336d73b",
+        "before": "const parent = cur.parentNode;",
+        "after": "const parent: ParentNode | null = cur.parentNode;",
+        "reason": "HA disables noImplicitAny; stricter TS6 inference reports TS7022. A hash-bound compiler-host annotation breaks the inference cycle; exact emitted JavaScript equivalence is required. Runtime builds always consume the unchanged original file."
+      },
+      {
+        "file": "upstream/components/ha-expansion-panel.ts",
+        "sha256": "7d5f248348e7a21dece73ebccd04754d53c857951ff9de8fb4d3b82572358ea7",
+        "replacements": [
+          {
+            "before": "_toggleContainer(ev):",
+            "after": "_toggleContainer(ev: Event & {readonly key?: string}):"
+          },
+          {
+            "before": "_focusChanged(ev) {",
+            "after": "_focusChanged(ev: FocusEvent) {"
+          }
+        ],
+        "reason": "The original omits two event parameter types because HA disables noImplicitAny. The strict compiler host adds actual Event/FocusEvent types only; exact emitted JavaScript equivalence is required. Runtime builds always consume the unchanged original file."
+      }
+    ]
   },
   "scope": "Independent reference runtime only. No HA authentication, server connection or SDK component renderer.",
   "patches": [

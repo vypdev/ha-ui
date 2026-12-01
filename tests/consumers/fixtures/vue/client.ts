@@ -157,3 +157,31 @@ createApp({setup(){
  h('button',{type:'button',onClick:()=>reject.value=!reject.value},'Reject tooltip changes'),h('button',{type:'button',onClick:()=>disabled.value=!disabled.value},'Toggle tooltip disabled'),h('button',{type:'button',onClick:()=>visible.value=!visible.value},'Toggle tooltip'),h('button',{type:'button',onClick:()=>spanish.value=!spanish.value},'Tooltip Spanish'),
  visible.value?h(Tooltip,{id:'bound-tooltip',lang:spanish.value?'es':'en',state:tooltipState({content:spanish.value?'Ayuda adicional de la aplicación':'Additional application help',open:open.value,disabled:disabled.value}),onOpenRequest:observe,onOpenChange:accept},{default:()=>h(Button,{...nativeHostAttributes,state:buttonState({label:spanish.value?'Abrir preferencias':'Show preferences'})})}):null]);
 }}).mount(tooltipTarget);
+
+import {Menu,Expansion} from '@vypdev/ha-ui-vue';
+
+import {menuBindingModel,expansionBindingModel} from './model.js';
+import {registerMenu,type MenuRequestEvent,type MenuSelectEvent} from '@vypdev/ha-ui/menu';
+import type {MenuRequestDetail,MenuSelectDetail} from '@vypdev/ha-ui/menu-contracts';
+import {registerExpansion,type ExpansionRequestEvent} from '@vypdev/ha-ui/expansion';
+import type {ExpansionRequestDetail} from '@vypdev/ha-ui/expansion-contracts';
+registerMenu();registerExpansion();
+
+const menuTarget=document.createElement('section');document.body.append(menuTarget);
+createApp({setup(){
+ const open=shallowRef(false),reject=shallowRef(false),disabled=shallowRef(false),visible=shallowRef(true),spanish=shallowRef(false),requests=shallowRef(0),accepted=shallowRef(0),selected=shallowRef(''),selections=shallowRef(0);
+ const observe=(event:MenuRequestEvent)=>{requests.value++;if(reject.value)event.preventDefault();},accept=(detail:MenuRequestDetail)=>{accepted.value++;open.value=detail.open;},selectObserve=(event:MenuSelectEvent)=>{selections.value++;if(reject.value)event.preventDefault();},select=(detail:MenuSelectDetail)=>{selected.value=JSON.stringify(detail);};
+ return()=>h('section',{'data-vyp-ha-context':'standalone','data-vyp-ha-theme':spanish.value?'dark':'light'},[
+ ...[['Menu open',String(open.value)],['Menu requests',String(requests.value)],['Menu accepted',String(accepted.value)],['Menu selected',selected.value],['Menu selections',String(selections.value)]].map(([label,value])=>h('output',{'aria-label':label},value)),
+ h('button',{type:'button',onClick:()=>reject.value=!reject.value},'Reject menu changes'),h('button',{type:'button',onClick:()=>disabled.value=!disabled.value},'Toggle menu disabled'),h('button',{type:'button',onClick:()=>visible.value=!visible.value},'Toggle menu'),h('button',{type:'button',onClick:()=>spanish.value=!spanish.value},'Menu Spanish'),
+ visible.value?h(Menu,{id:'bound-menu',lang:spanish.value?'es':'en',state:menuBindingModel(spanish.value,open.value,disabled.value),onOpenRequest:observe,onOpenChange:accept,onSelectRequest:selectObserve,onSelect:select}):null]);
+}}).mount(menuTarget);
+const expansionTarget=document.createElement('section');document.body.append(expansionTarget);
+createApp({setup(){
+ const expanded=shallowRef(false),reject=shallowRef(false),disabled=shallowRef(false),visible=shallowRef(true),spanish=shallowRef(false),requests=shallowRef(0),accepted=shallowRef(0),secondary=shallowRef(0);
+ const observe=(event:ExpansionRequestEvent)=>{requests.value++;if(reject.value)event.preventDefault();},accept=(detail:ExpansionRequestDetail)=>{accepted.value++;expanded.value=detail.expanded;};
+ return()=>h('section',{'data-vyp-ha-context':'standalone','data-vyp-ha-theme':spanish.value?'dark':'light'},[
+ ...[['Expansion expanded',String(expanded.value)],['Expansion requests',String(requests.value)],['Expansion accepted',String(accepted.value)],['Expansion secondary',String(secondary.value)]].map(([label,value])=>h('output',{'aria-label':label},value)),
+ h('button',{type:'button',onClick:()=>reject.value=!reject.value},'Reject expansion changes'),h('button',{type:'button',onClick:()=>disabled.value=!disabled.value},'Toggle expansion disabled'),h('button',{type:'button',onClick:()=>visible.value=!visible.value},'Toggle expansion'),h('button',{type:'button',onClick:()=>spanish.value=!spanish.value},'Expansion Spanish'),
+ visible.value?h(Expansion,{id:'bound-expansion',lang:spanish.value?'es':'en',state:expansionBindingModel(spanish.value,expanded.value,disabled.value),onExpandedRequest:observe,onExpandedChange:accept},{default:()=>h('input',{'aria-label':'Expansion draft',defaultValue:'Draft'}),leading:()=>h('span','+'),actions:()=>h(Button,{...nativeHostAttributes,state:buttonState({label:'Expansion secondary action'}),onPress:()=>secondary.value++})}):null]);
+}}).mount(expansionTarget);

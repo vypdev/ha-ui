@@ -40,3 +40,6 @@ export {RadioGroup} from './radio-group.js';
 
 export {InteractiveRow,List} from './interactive-list.js';
 export {Tooltip} from './tooltip.js';
+
+export {Menu} from './menu.js';
+export {Expansion} from './expansion.js';

@@ -55,3 +55,8 @@ export {InteractiveRow,List} from './interactive-list.js';
 export type {InteractiveRowProps,ListProps} from './interactive-list.js';
 export {Tooltip} from './tooltip.js';
 export type {TooltipProps} from './tooltip.js';
+
+export {Menu} from './menu.js';
+export type {MenuProps} from './menu.js';
+export {Expansion} from './expansion.js';
+export type {ExpansionProps} from './expansion.js';

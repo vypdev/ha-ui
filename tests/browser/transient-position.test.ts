@@ -8,7 +8,7 @@ function fixture(placement:TooltipPlacement='top'){
  const anchor=document.createElement('button'),surface=document.createElement('span');anchor.textContent='Trigger';anchor.style.cssText='position:fixed;left:160px;top:200px;width:80px;height:40px';surface.textContent='Supplemental help';surface.setAttribute('popover','manual');surface.style.cssText='position:fixed;inset:auto;margin:0;padding:0;border:0;width:120px;height:60px;max-width:var(--vyp-ha-transient-width)';document.body.append(anchor,surface);
  return{anchor,surface,position,unavailable,controller:controller!,show:()=>position.show(anchor,surface,placement)};
 }
-afterEach(()=>{vi.unstubAllGlobals();document.body.replaceChildren();});
+afterEach(()=>{vi.restoreAllMocks();vi.unstubAllGlobals();document.body.replaceChildren();});
 
 test('all twelve placements use real anchor geometry and eight-pixel distance',()=>{
  for(const side of ['top','bottom','left','right'])for(const suffix of ['','-start','-end']){
@@ -59,4 +59,17 @@ test('all four actual popup gaps expose a bounded hover bridge and closed sessio
 });
 test('a point inside the bridge bounding box but outside its sloping edge remains outside',()=>{
  const {anchor,surface,position,show}=fixture('bottom-start');surface.style.width='240px';show();const a=anchor.getBoundingClientRect(),b=surface.getBoundingClientRect();expect(position.containsBridge(b.right-1,(a.bottom+b.top)/2)).toBe(false);position.close();
+});
+test('resize delivery coalesces outside the observer and retired frames cannot touch a new session',()=>{
+ const observers:ResizeObserverCallback[]=[],frames:FrameRequestCallback[]=[];
+ vi.stubGlobal('ResizeObserver',class {constructor(callback:ResizeObserverCallback){observers.push(callback);}observe(){}disconnect(){}});
+ vi.spyOn(window,'requestAnimationFrame').mockImplementation(callback=>{frames.push(callback);return frames.length;});
+ const cancel=vi.spyOn(window,'cancelAnimationFrame').mockImplementation(()=>{});
+ const {anchor,surface,position,show}=fixture('bottom-start');show();const initial=surface.style.left;
+ anchor.style.left='280px';observers[0]([],{} as ResizeObserver);observers[0]([],{} as ResizeObserver);
+ expect(frames).toHaveLength(1);expect(surface.style.left).toBe(initial);frames[0](0);expect(surface.style.left).toBe('280px');
+ observers[0]([],{} as ResizeObserver);expect(frames).toHaveLength(2);position.close();expect(cancel).toHaveBeenCalledWith(2);
+ show();observers[0]([],{} as ResizeObserver);expect(frames).toHaveLength(2);
+ anchor.style.left='200px';observers[1]([],{} as ResizeObserver);expect(frames).toHaveLength(3);
+ frames[1](0);expect(surface.style.left).toBe('280px');frames[2](0);expect(surface.style.left).toBe('200px');position.close();
 });

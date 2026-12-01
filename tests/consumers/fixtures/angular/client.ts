@@ -188,3 +188,35 @@ class TooltipFixture{
  observe(event:TooltipRequestEvent){this.requests.update(v=>v+1);if(this.reject())event.preventDefault();}accept(detail:TooltipRequestDetail){this.accepted.update(v=>v+1);this.open.set(detail.open);}
 }
 document.body.append(document.createElement('tooltip-fixture'));void bootstrapApplication(TooltipFixture);
+
+import {Menu,Expansion} from '@vypdev/ha-ui-angular';
+
+import {menuBindingModel,expansionBindingModel} from './model.js';
+import {registerMenu,type MenuRequestEvent,type MenuSelectEvent} from '@vypdev/ha-ui/menu';
+import type {MenuRequestDetail,MenuSelectDetail} from '@vypdev/ha-ui/menu-contracts';
+import {registerExpansion,type ExpansionRequestEvent} from '@vypdev/ha-ui/expansion';
+import type {ExpansionRequestDetail} from '@vypdev/ha-ui/expansion-contracts';
+registerMenu();registerExpansion();
+
+@Component({selector:'menu-fixture',standalone:true,imports:[Menu],template:`
+ <section data-vyp-ha-context="standalone" [attr.data-vyp-ha-theme]="spanish()?'dark':'light'">
+ <output aria-label="Menu open">{{open()}}</output><output aria-label="Menu requests">{{requests()}}</output><output aria-label="Menu accepted">{{accepted()}}</output><output aria-label="Menu selected">{{selected()}}</output><output aria-label="Menu selections">{{selections()}}</output>
+ <button type="button" (click)="reject.set(!reject())">Reject menu changes</button><button type="button" (click)="disabled.set(!disabled())">Toggle menu disabled</button><button type="button" (click)="visible.set(!visible())">Toggle menu</button><button type="button" (click)="spanish.set(!spanish())">Menu Spanish</button>
+ @if(visible()){<vyp-ha-menu id="bound-menu" [attr.lang]="spanish()?'es':'en'" [state]="menu()" (openRequest)="observe($event)" (openChange)="accept($event)" (selectRequest)="selectObserve($event)" (select)="select($event)" />}
+ </section>`})
+class MenuFixture{
+ open=signal(false);reject=signal(false);disabled=signal(false);visible=signal(true);spanish=signal(false);requests=signal(0);accepted=signal(0);selected=signal('');selections=signal(0);menu=computed(()=>menuBindingModel(this.spanish(),this.open(),this.disabled()));
+ observe(event:MenuRequestEvent){this.requests.update(v=>v+1);if(this.reject())event.preventDefault();}accept(detail:MenuRequestDetail){this.accepted.update(v=>v+1);this.open.set(detail.open);}selectObserve(event:MenuSelectEvent){this.selections.update(v=>v+1);if(this.reject())event.preventDefault();}select(detail:MenuSelectDetail){this.selected.set(JSON.stringify(detail));}
+}
+document.body.append(document.createElement('menu-fixture'));void bootstrapApplication(MenuFixture);
+@Component({selector:'expansion-fixture',standalone:true,imports:[Expansion,Button],template:`
+ <section data-vyp-ha-context="standalone" [attr.data-vyp-ha-theme]="spanish()?'dark':'light'">
+ <output aria-label="Expansion expanded">{{expanded()}}</output><output aria-label="Expansion requests">{{requests()}}</output><output aria-label="Expansion accepted">{{accepted()}}</output><output aria-label="Expansion secondary">{{secondary()}}</output>
+ <button type="button" (click)="reject.set(!reject())">Reject expansion changes</button><button type="button" (click)="disabled.set(!disabled())">Toggle expansion disabled</button><button type="button" (click)="visible.set(!visible())">Toggle expansion</button><button type="button" (click)="spanish.set(!spanish())">Expansion Spanish</button>
+ @if(visible()){<vyp-ha-expansion id="bound-expansion" [attr.lang]="spanish()?'es':'en'" [state]="expansion()" (expandedRequest)="observe($event)" (expandedChange)="accept($event)"><span slot="leading-icon">+</span><input aria-label="Expansion draft" value="Draft" /><vyp-ha-button slot="actions" [state]="secondaryState" (press)="secondary.set(secondary()+1)" /></vyp-ha-expansion>}
+ </section>`})
+class ExpansionFixture{
+ expanded=signal(false);reject=signal(false);disabled=signal(false);visible=signal(true);spanish=signal(false);requests=signal(0);accepted=signal(0);secondary=signal(0);expansion=computed(()=>expansionBindingModel(this.spanish(),this.expanded(),this.disabled()));secondaryState=buttonState({label:'Expansion secondary action'});
+ observe(event:ExpansionRequestEvent){this.requests.update(v=>v+1);if(this.reject())event.preventDefault();}accept(detail:ExpansionRequestDetail){this.accepted.update(v=>v+1);this.expanded.set(detail.expanded);}
+}
+document.body.append(document.createElement('expansion-fixture'));void bootstrapApplication(ExpansionFixture);

@@ -74,3 +74,11 @@ native descriptions, viewport positioning and owned cleanup. All four compiled
 bindings and 96 exact original/installed frames pass in three engines. Narrow
 ShadowRoot scrolling and a desktop Spanish/dark example at real 200% zoom are
 recorded; human/device qualification remains pending.
+
+[Menu](docs/menu-contract.md) and [Expansion](docs/expansion-contract.md) add
+controlled command/link menus and a native
+disclosure with a real region, retained application forms and independent
+secondary actions. Their four bindings share the core renderers. Source, clean
+installed packages, independent-original comparisons, production SSR and catalog
+checks pass locally. Matching-head remote and human/device qualification remain
+separate; the contracts retain the exact visual results and pending zoom checks.

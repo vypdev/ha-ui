@@ -42,7 +42,7 @@ export async function exerciseInstalledCoexistence(root:string,consumer:string,c
     await page.waitForFunction(()=>document.getElementById('receipt')!.dataset.ready==='true');
     const receipt:Receipt=JSON.parse((await page.locator('#receipt').textContent())!);
     assert.equal(receipt.independentConstructors,true);assert.equal(receipt.canonicalAgreement,true);assert.equal(receipt.canonicalConstruction,true);
-    assert.equal(receipt.registeredTags.length,18);assert.ok(['vyp-ha-radio','vyp-ha-radio-group','vyp-ha-interactive-row','vyp-ha-list','vyp-ha-tooltip'].every(tag=>receipt.registeredTags.includes(tag)));assert.match(receipt.fingerprint,/^sha256:[a-f0-9]{64}$/u);
+    assert.equal(receipt.registeredTags.length,20);assert.ok(['vyp-ha-radio','vyp-ha-radio-group','vyp-ha-interactive-row','vyp-ha-list','vyp-ha-tooltip','vyp-ha-menu','vyp-ha-expansion'].every(tag=>receipt.registeredTags.includes(tag)));assert.match(receipt.fingerprint,/^sha256:[a-f0-9]{64}$/u);
     assert.deepEqual(receipt.incompatible,{rejected:true,code:'incompatible_component_cohort',message:'vyp-ha-button registration conflict; load one compatible ha-ui component cohort'});
     assert.equal(receipt.definitionsPreserved,true);assert.equal(receipt.firstFocusPreserved,true);
     for(const name of ['A','B']){
@@ -56,6 +56,8 @@ export async function exerciseInstalledCoexistence(root:string,consumer:string,c
      await page.getByRole('button',{name:'Row command '+name,exact:true}).click();assert.equal(await page.getByRole('button',{name:'Row command '+name,exact:true}).getAttribute('aria-pressed'),'true');
      await page.getByRole('button',{name:'List command '+name,exact:true}).click();assert.equal(await page.locator('form[data-app='+name+']').getAttribute('data-list-requests'),'1');
      await page.getByRole('button',{name:'Tooltip help '+name,exact:true}).focus();await page.waitForFunction(name=>document.querySelector('form[data-app='+name+'] vyp-ha-tooltip')!.querySelector('[role=tooltip]')!.matches(':popover-open'),name);await page.keyboard.press('Escape');assert.equal(await page.locator('form[data-app='+name+']').getAttribute('data-tooltip-requests'),'2');
+     await page.getByRole('button',{name:'Menu '+name,exact:true}).click();await page.getByRole('menuitem',{name:'Menu command '+name,exact:true}).click();assert.equal(await page.locator('form[data-app='+name+']').getAttribute('data-menu-requests'),'2');assert.equal(await page.locator('form[data-app='+name+']').getAttribute('data-menu-selections'),'1');
+     await page.getByRole('button',{name:'Expansion '+name,exact:true}).click();await page.getByRole('button',{name:'Expansion content '+name,exact:true}).waitFor();await page.getByRole('button',{name:'Expansion '+name,exact:true}).click();assert.equal(await page.locator('form[data-app='+name+']').getAttribute('data-expansion-requests'),'2');
      await page.getByRole('textbox',{name:'Task '+name,exact:true}).fill('Edited '+name);
      await page.getByRole('button',{name:'Submit '+name,exact:true}).click();
      await page.waitForFunction(name=>document.querySelector<HTMLFormElement>('form[data-app='+name+']')!.dataset.submitted!==undefined,name);
@@ -74,7 +76,7 @@ export async function exerciseInstalledCoexistence(root:string,consumer:string,c
     assert.equal(await page.locator('form[data-app=B]').getAttribute('data-requests'),'0');
     assert.deepEqual(errors,[]);
     await page.screenshot({path:resolve(root,'test-results/packed-coexistence-'+engine.name+'-'+order+'.png'),fullPage:true});
-    receipts.push({engine:engine.name,browserVersion:engine.browser.version(),...receipt,nativeForms:true,singularEvents:true,tooltipNativeDescriptionAndEscape:true,reset:true,remountIsolation:true,consoleErrors:errors});
+    receipts.push({engine:engine.name,browserVersion:engine.browser.version(),...receipt,nativeForms:true,singularEvents:true,tooltipNativeDescriptionAndEscape:true,menuAndExpansionCanonicalEvents:true,reset:true,remountIsolation:true,consoleErrors:errors});
    }finally{await page.close();}
   }
  }finally{for(const browser of owned)await browser.close();await isolated?.dispose();}

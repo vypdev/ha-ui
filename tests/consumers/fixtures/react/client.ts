@@ -160,3 +160,31 @@ function TooltipFixture(){
  visible?createElement(Tooltip,{id:'bound-tooltip',lang:spanish?'es':'en',state:tooltipState({content:spanish?'Ayuda adicional de la aplicación':'Additional application help',open,disabled}),onOpenRequest:observe,onOpenChange:accept},createElement(Button,{state:buttonState({label:spanish?'Abrir preferencias':'Show preferences'})})):null);
 }
 const tooltipTarget=document.createElement('section');document.body.append(tooltipTarget);createRoot(tooltipTarget).render(createElement(StrictMode,null,createElement(TooltipFixture)));
+
+import {Menu,Expansion} from '@vypdev/ha-ui-react';
+
+import {menuBindingModel,expansionBindingModel} from './model.js';
+import {registerMenu,type MenuRequestEvent,type MenuSelectEvent} from '@vypdev/ha-ui/menu';
+import type {MenuRequestDetail,MenuSelectDetail} from '@vypdev/ha-ui/menu-contracts';
+import {registerExpansion,type ExpansionRequestEvent} from '@vypdev/ha-ui/expansion';
+import type {ExpansionRequestDetail} from '@vypdev/ha-ui/expansion-contracts';
+registerMenu();registerExpansion();
+
+function MenuFixture(){
+ const[open,setOpen]=useState(false),[reject,setReject]=useState(false),[disabled,setDisabled]=useState(false),[visible,setVisible]=useState(true),[spanish,setSpanish]=useState(false),[requests,setRequests]=useState(0),[accepted,setAccepted]=useState(0),[selected,setSelected]=useState(''),[selections,setSelections]=useState(0);
+ const observe=(event:MenuRequestEvent)=>{setRequests(v=>v+1);if(reject)event.preventDefault();},accept=(detail:MenuRequestDetail)=>{setAccepted(v=>v+1);setOpen(detail.open);},selectObserve=(event:MenuSelectEvent)=>{setSelections(v=>v+1);if(reject)event.preventDefault();},select=(detail:MenuSelectDetail)=>setSelected(JSON.stringify(detail));
+ return createElement('section',{'data-vyp-ha-context':'standalone','data-vyp-ha-theme':spanish?'dark':'light'},
+ ...[['Menu open',String(open)],['Menu requests',String(requests)],['Menu accepted',String(accepted)],['Menu selected',selected],['Menu selections',String(selections)]].map(([label,value])=>createElement('output',{'aria-label':label,key:label},value)),
+ ...[['Reject menu changes',()=>setReject(v=>!v)],['Toggle menu disabled',()=>setDisabled(v=>!v)],['Toggle menu',()=>setVisible(v=>!v)],['Menu Spanish',()=>setSpanish(v=>!v)]].map(([label,action])=>createElement('button',{key:String(label),type:'button',onClick:action as ()=>void},String(label))),
+ visible?createElement(Menu,{id:'bound-menu',lang:spanish?'es':'en',state:menuBindingModel(spanish,open,disabled),onOpenRequest:observe,onOpenChange:accept,onSelectRequest:selectObserve,onSelect:select}):null);
+}
+const menuTarget=document.createElement('section');document.body.append(menuTarget);createRoot(menuTarget).render(createElement(StrictMode,null,createElement(MenuFixture)));
+function ExpansionFixture(){
+ const[expanded,setExpanded]=useState(false),[reject,setReject]=useState(false),[disabled,setDisabled]=useState(false),[visible,setVisible]=useState(true),[spanish,setSpanish]=useState(false),[requests,setRequests]=useState(0),[accepted,setAccepted]=useState(0),[secondary,setSecondary]=useState(0);
+ const observe=(event:ExpansionRequestEvent)=>{setRequests(v=>v+1);if(reject)event.preventDefault();},accept=(detail:ExpansionRequestDetail)=>{setAccepted(v=>v+1);setExpanded(detail.expanded);};
+ return createElement('section',{'data-vyp-ha-context':'standalone','data-vyp-ha-theme':spanish?'dark':'light'},
+ ...[['Expansion expanded',String(expanded)],['Expansion requests',String(requests)],['Expansion accepted',String(accepted)],['Expansion secondary',String(secondary)]].map(([label,value])=>createElement('output',{'aria-label':label,key:label},value)),
+ ...[['Reject expansion changes',()=>setReject(v=>!v)],['Toggle expansion disabled',()=>setDisabled(v=>!v)],['Toggle expansion',()=>setVisible(v=>!v)],['Expansion Spanish',()=>setSpanish(v=>!v)]].map(([label,action])=>createElement('button',{key:String(label),type:'button',onClick:action as ()=>void},String(label))),
+ visible?createElement(Expansion,{id:'bound-expansion',lang:spanish?'es':'en',state:expansionBindingModel(spanish,expanded,disabled),onExpandedRequest:observe,onExpandedChange:accept,leading:createElement('span',null,'+'),actions:createElement(Button,{state:buttonState({label:'Expansion secondary action'}),onPress:()=>setSecondary(v=>v+1)})},createElement('input',{'aria-label':'Expansion draft',defaultValue:'Draft'})):null);
+}
+const expansionTarget=document.createElement('section');document.body.append(expansionTarget);createRoot(expansionTarget).render(createElement(StrictMode,null,createElement(ExpansionFixture)));

@@ -9,6 +9,9 @@ export async function exerciseSsrBoundary(browser,origin,framework){
  assert.doesNotMatch(markup,/<vyp-ha-field(?:\s|>)/u);
  assert.doesNotMatch(markup,/<vyp-ha-textarea(?:\s|>)/u);
  assert.match(markup,/data-note-limit="1000"/u,'The actual server executes the pure textarea contract');
+ assert.match(markup,/data-menu-items="1"/u,'The actual server executes the pure menu contract');
+ assert.match(markup,/data-expansion-open="false"/u,'The actual server executes the pure expansion contract');
+ assert.doesNotMatch(markup,/<vyp-ha-(?:menu|expansion)(?:\s|>)/u);
  assert.doesNotMatch(markup,/<vyp-ha-tabs(?:\s|>)/u,'The server shell must not render the browser control');
  const page=await browser.newPage({viewport:{width:360,height:640}});
  const errors=[],warnings=[],external=[];
@@ -59,11 +62,33 @@ export async function exerciseSsrBoundary(browser,origin,framework){
   await overview.click();
   await page.getByRole('tabpanel',{name:'Overview'}).waitFor();
   assert.equal(await count.textContent(),'2');
+  const menu=page.locator('#ssr-menu'),expansion=page.locator('#ssr-expansion'),transientCount=page.getByLabel('SSR transient requests');
+  const menuTrigger=menu.getByRole('button',{name:'SSR application actions',exact:true}),summary=expansion.getByRole('button',{name:'SSR preferences',exact:true});
+  await menuTrigger.focus();await page.keyboard.press('ArrowDown');await page.getByRole('menuitem',{name:'SSR details',exact:true}).waitFor();
+  assert.equal(await menuTrigger.evaluate(native=>{const root=native.getRootNode().host.getRootNode();return root.host.id==='ssr-menu'&&native.ariaControlsElements?.[0]===root.querySelector('[role=menu]');}),true);
+  await page.getByRole('menuitem',{name:'SSR details',exact:true}).click();await page.waitForFunction(()=>document.querySelector('[aria-label="SSR selected"]').textContent==='details');
+  await page.waitForFunction(()=>document.querySelector('#ssr-menu').shadowRoot.querySelector('[data-trigger]').shadowRoot.querySelector('button').ariaExpanded==='false');
+  await summary.focus();await page.keyboard.press('Enter');
+  // fill() does not hit-test clipped content. Wait for the real opening to
+  // finish so text cannot go to the previously focused native field.
+  await page.waitForFunction(()=>{const body=document.querySelector('#ssr-expansion').shadowRoot.querySelector('[part=content]');return body.style.height==='auto'&&!body.inert;});
+  const draft=page.getByRole('textbox',{name:'SSR draft',exact:true});await draft.fill('SSR retained draft');
+  assert.equal(await draft.evaluate(input=>input.matches(':focus')),true);assert.equal(await draft.inputValue(),'SSR retained draft');
+  assert.equal(await summary.evaluate(native=>native.ariaControlsElements?.[0]===native.getRootNode().querySelector('[role=region]')),true);
+  await summary.focus();await page.keyboard.press('Space');await page.waitForFunction(()=>document.querySelector('#ssr-expansion').state.expanded===false);
+  assert.equal(await expansion.locator('.content').evaluate(region=>region.inert),true);
+  assert.equal(await expansion.locator('input').inputValue(),'SSR retained draft');
+  await page.waitForFunction(()=>document.querySelector('[aria-label="SSR transient requests"]').textContent==='4');
+  const retainedMenu=await menu.elementHandle(),retainedExpansion=await expansion.elementHandle();assert.ok(retainedMenu&&retainedExpansion);
   const retained=await root.elementHandle();
   assert.ok(retained);
   const toggle=page.getByRole('button',{name:'Toggle controls'});
   await toggle.click();await root.waitFor({state:'detached'});
   await noteHost.waitFor({state:'detached'});
+  await menu.waitFor({state:'detached'});await expansion.waitFor({state:'detached'});
+  await retainedMenu.evaluate(host=>host.dispatchEvent(new CustomEvent('ha-menu-request',{detail:{open:true,reason:'trigger'},cancelable:true})));
+  await retainedExpansion.evaluate(host=>host.dispatchEvent(new CustomEvent('ha-expansion-request',{detail:{expanded:true},cancelable:true})));
+  assert.equal(await transientCount.textContent(),'4');
   await retainedNote.evaluate(host=>host.formStateRestoreCallback('Retired\nDraft','restore'));
   assert.equal(await noteEvents.textContent(),noteCount);
   await retained.evaluate(node=>node.shadowRoot.querySelector('#tab-tasks').click());
@@ -71,8 +96,14 @@ export async function exerciseSsrBoundary(browser,origin,framework){
   await toggle.click();await tasks.click();
   await page.getByRole('tabpanel',{name:'Tasks'}).waitFor();
   assert.equal(await count.textContent(),'3');
+  await menuTrigger.focus();await page.keyboard.press('ArrowDown');await page.getByRole('menuitem',{name:'SSR details',exact:true}).waitFor();await page.keyboard.press('Escape');
+  await page.waitForFunction(()=>document.querySelector('#ssr-menu').shadowRoot.querySelector('[data-trigger]').shadowRoot.querySelector('button').ariaExpanded==='false');
+  await summary.focus();assert.equal(await summary.evaluate(native=>native.matches(':focus')),true);await page.keyboard.press('Enter');
+  await page.waitForFunction(()=>{const body=document.querySelector('#ssr-expansion').shadowRoot.querySelector('[part=content]');return body.style.height==='auto'&&!body.inert;});
+  await summary.focus();await page.keyboard.press('Space');
+  await page.waitForFunction(()=>document.querySelector('[aria-label="SSR transient requests"]').textContent==='8');
   await note.fill('Remounted\n😀');assert.equal(await noteEvents.textContent(),String(Number(noteCount)+1));
   assert.deepEqual({errors,warnings,external},{errors:[],warnings:[],external:[]});
-  return {shippedFoundation:foundation,multilineField:true,pureTextareaServerImport:true,multilineNativeForm:true,unicodeCodepoints:true,multilineReset:true,multilineRemountExactlyOnce:true,numericField:true,leadingZeroFormValue:true,serverShell:true,serverFallback:true,browserOnlyRegistration:true,keyboard:true,projectedPanels:true,uniqueRequests:true,unmountAndRemount:true,errors,warnings,external};
+  return {shippedFoundation:foundation,pureMenuAndExpansionServerImports:true,actualInstalledMenuAndExpansion:true,nativeTransientRelations:true,transientKeyboard:true,transientRetainedInput:true,transientTeardownAndRemount:true,multilineField:true,pureTextareaServerImport:true,multilineNativeForm:true,unicodeCodepoints:true,multilineReset:true,multilineRemountExactlyOnce:true,numericField:true,leadingZeroFormValue:true,serverShell:true,serverFallback:true,browserOnlyRegistration:true,keyboard:true,projectedPanels:true,uniqueRequests:true,unmountAndRemount:true,errors,warnings,external};
  }finally{await page.close();}
 }

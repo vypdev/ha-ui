@@ -1,8 +1,16 @@
 # Shared component library
 
-The current source implements the DOM-independent navigation contract, one controlled upper
-navigation/panel renderer, a single-line text field, a native-form button, typed single/multiple selects, boolean checkboxes and the tested quality/build foundation. The renderer passes direct
-Chromium and clean actual-package browser consumers. Four navigation, text-field form, button, select, checkbox, dialog, card, layout and feedback adapters also pass real compiled package consumers. Framework SSR, public Storybook hosting, publication and consumer migrations remain required. The [primary Draft](../specs/shared-ui-foundation.md),
+The current source implements controlled navigation, text fields and textareas,
+native-form buttons, selects, checkboxes, dialogs, cards, layout and feedback,
+plus Switch, IconButton, Radio/RadioGroup, interactive rows/lists, Tooltip, Menu
+and Expansion.
+The qualified cohort passes actual installed consumers and compiled React, Vue,
+Angular and Svelte bindings. Production Next.js, Nuxt and SvelteKit shells verify
+the server/client boundary. Menu and Expansion pass the complete local source,
+installed and independent-reference campaign; matching-head remote and human/device
+qualification remain separate.
+Public Storybook hosting, publication and application migrations remain open.
+The [primary Draft](../specs/shared-ui-foundation.md),
 [capability catalog](../specs/CATALOG.md) and [feature issue #7](https://github.com/vypdev/ha-ui/issues/7)
 hold the proposed contract and pending acceptance gates.
 
@@ -35,10 +43,10 @@ No private HA bundles, parent-frame DOM, storage, credentials or API access belo
 
 ## Compatibility and adoption
 
-Exact supported versions, peer ranges, signatures and export paths are pending engineering verification.
-Next.js, Nuxt and SvelteKit need explicit tested client/import boundaries; a generic Web Component
-claim does not prove SSR or hydration support. The initial goal is a server shell with client-mounted
-components, not universal server rendering of Shadow DOM.
+See the [compatibility record](compatibility.md) for tested versions, peers and
+export boundaries. The production SSR fixtures verify server shells with
+client-mounted controls. They do not establish universal server rendering or
+hydration of Shadow DOM, nor acceptance of untested framework versions.
 
 The first navigation preview exercises the proposed DOM contract and reviewed Gateway dashboard
 geometry. It does not establish broad extraction or a supported framework cohort. Before extending
@@ -743,13 +751,14 @@ HAUI-I46-R6 / HAUI-NativeKit-I46-C025 adds controlled hover/focus help,
 actual native descriptions and owned transient positioning without a Home
 Assistant runtime. All four installed bindings and 96 exact unmasked original
 frames pass. Real narrow ShadowRoot scrolling and desktop 200% Spanish/dark zoom
-are recorded separately. Current source validation passes 2,355 tests with full
-per-file coverage; the 168-story/18-doc catalog passes 368 accessibility
+are recorded separately. Its published qualification passed 2,355 tests with full
+per-file coverage and a 168-story/18-doc catalog with 368 accessibility
 combinations. Contrast checker incompletes and measured opaque-color ratios
 remain explicit. See [the contract](tooltip-contract.md) and
 [cohort-bound evidence](evidence/ha-tooltip-reference.json). Twelve other common
-primitive cases, the remaining milestones and human/device qualification remain
-required.
+primitive cases were still required at that qualification; the Menu/Expansion
+increment below advances two of them. The remaining milestones and human/device
+qualification remain required.
 
 | Path | Change |
 | --- | --- |
@@ -779,3 +788,76 @@ required.
 | tests/consumers/fixtures/tooltip/index.html | create |
 | tests/consumers/fixtures/tooltip/client.ts | create |
 | docs/evidence/ha-tooltip-reference.json | create |
+
+### Controlled native Menu and Expansion
+
+HAUI-NativeKit-I46-C026 and HAUI-NativeKit-I46-C027 add native command/link menus
+with roving focus, typeahead, dismissal and focus return, plus a native disclosure
+with an actual controlled region and independent secondary actions. Both use
+application-owned accepted state and four thin bindings. The complete local
+campaign passes 2,499 source tests with full per-file coverage, all ten installed
+phases, twenty-tag coexistence, three production SSR shells and the 185-story/
+20-doc catalog with 416 accessibility cases. Menu has 96 exact whole-frame
+comparisons; Expansion has 81 exact frames and three bounded Chromium dark-border
+quantization cases out of 84. See their contracts and cohort-bound receipts below.
+Actual desktop Chrome at 320px in Spanish/dark also passes. Native 200% zoom of
+these new examples and human/device checks remain unperformed. Tooltip at
+42fcd41 remains the latest matching-head remote qualification until this increment
+passes its own workflows. Ten further primitive cases and all remaining approved
+milestones remain required.
+
+| Path | Change |
+| --- | --- |
+| packages/core/src/menu-contracts.ts | create |
+| packages/core/src/components/menu.ts | create |
+| packages/core/src/expansion-contracts.ts | create |
+| packages/core/src/components/expansion.ts | create |
+| packages/react/src/menu.ts | create |
+| packages/vue/src/menu.ts | create |
+| packages/angular/src/menu.ts | create |
+| packages/svelte/src/Menu.svelte | create |
+| packages/react/src/expansion.ts | create |
+| packages/vue/src/expansion.ts | create |
+| packages/angular/src/expansion.ts | create |
+| packages/svelte/src/Expansion.svelte | create |
+| tests/contracts/menu.test.ts | create |
+| tests/contracts/expansion.test.ts | create |
+| tests/browser/menu.test.ts | create |
+| tests/browser/expansion.test.ts | create |
+| tests/browser/transient-framework-fixture.ts | create |
+| tests/browser/react-transients.test.ts | create |
+| tests/browser/vue-transients.test.ts | create |
+| tests/browser/angular-transients.test.ts | create |
+| tests/browser/svelte-transients.test.mjs | create |
+| tests/browser/fixtures/SvelteTransients.svelte | create |
+| stories/menu.example.ts | create |
+| stories/menu.stories.ts | create |
+| stories/expansion.example.ts | create |
+| stories/expansion.stories.ts | create |
+| tests/browser/transient-examples.test.ts | create |
+| tests/original-controls/upstream/components/ha-dropdown.ts | create |
+| tests/original-controls/upstream/components/ha-dropdown-item.ts | create |
+| tests/original-controls/upstream/components/ha-expansion-panel.ts | create |
+| tests/original-controls/upstream/common/util/render-status.ts | create |
+| tests/original-controls/LICENSES/mdi-js-Apache-2.0.txt | create |
+| tests/consumers/menus.ts | create |
+| tests/consumers/menu-visual.ts | create |
+| tests/consumers/transient-visual.ts | create |
+| tests/consumers/transients.ts | create |
+| tests/consumers/expansions.ts | create |
+| tests/consumers/expansion-visual.ts | create |
+| tests/consumers/fixtures/menu/index.html | create |
+| tests/consumers/fixtures/menu/client.ts | create |
+| tests/consumers/fixtures/expansion/index.html | create |
+| tests/consumers/fixtures/expansion/client.ts | create |
+| docs/menu-contract.md | create |
+| docs/expansion-contract.md | create |
+| docs/evidence/ha-menu-reference.json | create |
+| docs/evidence/ha-expansion-reference.json | create |
+| tests/consumers/ssr/journey.mjs | update |
+| tests/consumers/ssr/fixtures/next/app/page.jsx | update |
+| tests/consumers/ssr/fixtures/next/app/client-tabs.jsx | update |
+| tests/consumers/ssr/fixtures/nuxt/app/app.vue | update |
+| tests/consumers/ssr/fixtures/nuxt/app/components/ClientTabs.client.vue | update |
+| tests/consumers/ssr/fixtures/sveltekit/src/routes/+page.svelte | update |
+| tests/consumers/ssr/fixtures/sveltekit/src/routes/ClientTabs.svelte | update |

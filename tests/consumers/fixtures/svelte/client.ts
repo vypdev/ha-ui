@@ -1,3 +1,6 @@
+import {registerMenu} from '@vypdev/ha-ui/menu';
+import {registerExpansion} from '@vypdev/ha-ui/expansion';
+registerMenu();registerExpansion();
 import {registerTooltip} from '@vypdev/ha-ui/tooltip';
 registerTooltip();
 import {registerList} from '@vypdev/ha-ui/list';

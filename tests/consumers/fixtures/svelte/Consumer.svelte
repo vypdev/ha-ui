@@ -1,4 +1,20 @@
 <script lang="ts">
+
+ import {Menu,Expansion} from '@vypdev/ha-ui-svelte';
+ import {menuBindingModel,expansionBindingModel} from './model.js';
+ import type {MenuRequestEvent,MenuSelectEvent} from '@vypdev/ha-ui/menu';
+ import type {MenuRequestDetail,MenuSelectDetail} from '@vypdev/ha-ui/menu-contracts';
+ import type {ExpansionRequestEvent} from '@vypdev/ha-ui/expansion';
+ import type {ExpansionRequestDetail} from '@vypdev/ha-ui/expansion-contracts';
+ let menuOpen=$state(false),menuReject=$state(false),menuDisabled=$state(false),menuVisible=$state(true),menuSpanish=$state(false),menuRequests=$state(0),menuAccepted=$state(0),menuSelected=$state(''),menuSelections=$state(0);
+ function menuObserve(event:MenuRequestEvent){menuRequests++;if(menuReject)event.preventDefault();}
+ function menuAccept(detail:MenuRequestDetail){menuAccepted++;menuOpen=detail.open;}
+ function menuSelectObserve(event:MenuSelectEvent){menuSelections++;if(menuReject)event.preventDefault();}
+ function menuSelect(detail:MenuSelectDetail){menuSelected=JSON.stringify(detail);}
+ let expansionExpanded=$state(false),expansionReject=$state(false),expansionDisabled=$state(false),expansionVisible=$state(true),expansionSpanish=$state(false),expansionRequests=$state(0),expansionAccepted=$state(0),expansionSecondary=$state(0);
+ function expansionObserve(event:ExpansionRequestEvent){expansionRequests++;if(expansionReject)event.preventDefault();}
+ function expansionAccept(detail:ExpansionRequestDetail){expansionAccepted++;expansionExpanded=detail.expanded;}
+
  import {Tooltip} from '@vypdev/ha-ui-svelte';
  import {tooltipState,type TooltipRequestDetail} from '@vypdev/ha-ui/tooltip-contracts';
  import type {TooltipRequestEvent} from '@vypdev/ha-ui/tooltip';
@@ -162,4 +178,17 @@ import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
  <button type="button" onclick={()=>tooltipReject=!tooltipReject}>Reject tooltip changes</button><button type="button" onclick={()=>tooltipDisabled=!tooltipDisabled}>Toggle tooltip disabled</button><button type="button" onclick={()=>tooltipVisible=!tooltipVisible}>Toggle tooltip</button><button type="button" onclick={()=>tooltipSpanish=!tooltipSpanish}>Tooltip Spanish</button>
  {#snippet tooltipTrigger()}<Button state={buttonState({label:tooltipSpanish?'Abrir preferencias':'Show preferences'})} />{/snippet}
  {#if tooltipVisible}<Tooltip id="bound-tooltip" lang={tooltipSpanish?'es':'en'} state={tooltipState({content:tooltipSpanish?'Ayuda adicional de la aplicación':'Additional application help',open:tooltipOpen,disabled:tooltipDisabled})} onOpenRequest={tooltipObserve} onOpenChange={tooltipAccept} children={tooltipTrigger} />{/if}
+</section>
+
+<section data-vyp-ha-context="standalone" data-vyp-ha-theme={menuSpanish?'dark':'light'}>
+ <output aria-label="Menu open">{String(menuOpen)}</output><output aria-label="Menu requests">{menuRequests}</output><output aria-label="Menu accepted">{menuAccepted}</output><output aria-label="Menu selected">{menuSelected}</output><output aria-label="Menu selections">{menuSelections}</output>
+ <button type="button" onclick={()=>menuReject=!menuReject}>Reject menu changes</button><button type="button" onclick={()=>menuDisabled=!menuDisabled}>Toggle menu disabled</button><button type="button" onclick={()=>menuVisible=!menuVisible}>Toggle menu</button><button type="button" onclick={()=>menuSpanish=!menuSpanish}>Menu Spanish</button>
+ {#if menuVisible}<Menu id="bound-menu" lang={menuSpanish?'es':'en'} state={menuBindingModel(menuSpanish,menuOpen,menuDisabled)} onOpenRequest={menuObserve} onOpenChange={menuAccept} onSelectRequest={menuSelectObserve} onSelect={menuSelect} />{/if}
+</section>
+<section data-vyp-ha-context="standalone" data-vyp-ha-theme={expansionSpanish?'dark':'light'}>
+ <output aria-label="Expansion expanded">{String(expansionExpanded)}</output><output aria-label="Expansion requests">{expansionRequests}</output><output aria-label="Expansion accepted">{expansionAccepted}</output><output aria-label="Expansion secondary">{expansionSecondary}</output>
+ <button type="button" onclick={()=>expansionReject=!expansionReject}>Reject expansion changes</button><button type="button" onclick={()=>expansionDisabled=!expansionDisabled}>Toggle expansion disabled</button><button type="button" onclick={()=>expansionVisible=!expansionVisible}>Toggle expansion</button><button type="button" onclick={()=>expansionSpanish=!expansionSpanish}>Expansion Spanish</button>
+ {#snippet expansionLeading()}<span>+</span>{/snippet}
+ {#snippet expansionActions()}<Button state={buttonState({label:'Expansion secondary action'})} onPress={()=>expansionSecondary++} />{/snippet}
+ {#if expansionVisible}<Expansion id="bound-expansion" lang={expansionSpanish?'es':'en'} state={expansionBindingModel(expansionSpanish,expansionExpanded,expansionDisabled)} onExpandedRequest={expansionObserve} onExpandedChange={expansionAccept} leading={expansionLeading} actions={expansionActions}><input aria-label="Expansion draft" value="Draft" /></Expansion>{/if}
 </section>

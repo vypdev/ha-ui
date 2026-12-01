@@ -20,7 +20,7 @@ function sourcePath(base,path){
 export async function verifyOriginalControls(root){
  const reference=resolve(root,'tests/original-controls');let manifest;
  try{manifest=JSON.parse(await readFile(resolve(reference,'manifest.json'),'utf8'));}catch{throw new Error('invalid_original_reference_manifest');}
- if(!manifest||manifest.format!==1||manifest.frontend!=='20261028.8'||!Array.isArray(manifest.sources)||manifest.sources.length!==29||!Array.isArray(manifest.fonts)||manifest.fonts.length!==3||!Array.isArray(manifest.patches)||manifest.patches.length!==1||!manifest.packages||Object.keys(manifest.packages).length!==4||!manifest.compiler)throw new Error('invalid_original_reference_manifest');
+ if(!manifest||manifest.format!==1||manifest.frontend!=='20261028.8'||!Array.isArray(manifest.sources)||manifest.sources.length!==33||!Array.isArray(manifest.fonts)||manifest.fonts.length!==3||!Array.isArray(manifest.patches)||manifest.patches.length!==1||!manifest.packages||Object.keys(manifest.packages).length!==5||!manifest.compiler)throw new Error('invalid_original_reference_manifest');
  const accepted=/** @type {OriginalManifest} */ (manifest);
  if(accepted.compiler.typescript!==ts.version)throw new Error('original_reference_compiler_changed');
  for(const source of accepted.sources){
@@ -43,25 +43,34 @@ export async function verifyOriginalControls(root){
  return accepted;
 }
 /** Strictly check all originals, retaining their exact on-disk and runtime bytes.
- * One TS6 inference-cycle annotation exists only inside this compiler host.
+ * Hash-bound TS6 annotations exist only inside this compiler host.
  * @param {string} root repository root
  */
 export async function checkOriginalControls(root){
  await verifyOriginalControls(root);
- const reference=resolve(root,'tests/original-controls'),file=resolve(reference,'upstream/common/dom/compare-node-order.ts'),source=await readFile(file,'utf8');
- if(digest(source)!=='5e075ac131003713320a36f69c8c89f08bb8912554b4eb9b107ccbd4b336d73b')throw new Error('original_reference_annotation_source_changed');
- const annotated=source.replace('const parent = cur.parentNode;','const parent: ParentNode | null = cur.parentNode;');
+ const reference=resolve(root,'tests/original-controls');
  const config=ts.readConfigFile(resolve(reference,'tsconfig.json'),ts.sys.readFile);
  if(config.error)throw new Error('invalid_original_reference_typecheck_config');
  const parsed=ts.parseJsonConfigFileContent(config.config,ts.sys,reference);
  if(parsed.errors.length||parsed.options.strict!==true||parsed.options.skipLibCheck!==false||parsed.options.noImplicitAny===false)throw new Error('invalid_original_reference_typecheck_config');
- const emit=/** @param {string} text */text=>ts.transpileModule(text,{fileName:file,compilerOptions:{...parsed.options,noEmit:false,sourceMap:false}}).outputText;
- assert.equal(emit(source),emit(annotated),'original_reference_annotation_runtime_changed');
+ const annotations=[
+  {path:'upstream/common/dom/compare-node-order.ts',sha256:'5e075ac131003713320a36f69c8c89f08bb8912554b4eb9b107ccbd4b336d73b',replacements:[['const parent = cur.parentNode;','const parent: ParentNode | null = cur.parentNode;']]},
+  {path:'upstream/components/ha-expansion-panel.ts',sha256:'7d5f248348e7a21dece73ebccd04754d53c857951ff9de8fb4d3b82572358ea7',replacements:[['_toggleContainer(ev):','_toggleContainer(ev: Event & {readonly key?: string}):'],['_focusChanged(ev) {','_focusChanged(ev: FocusEvent) {']]},
+ ];
+ const annotatedSources=new Map(),receipts=[];
+ for(const annotation of annotations){
+  const file=resolve(reference,annotation.path),source=await readFile(file,'utf8');
+  if(digest(source)!==annotation.sha256)throw new Error('original_reference_annotation_source_changed');
+  let annotated=source;for(const [before,after]of annotation.replacements)annotated=annotated.replace(before,after);
+  const emit=/** @param {string} text */text=>ts.transpileModule(text,{fileName:file,compilerOptions:{...parsed.options,noEmit:false,sourceMap:false}}).outputText;
+  assert.equal(emit(source),emit(annotated),'original_reference_annotation_runtime_changed');
+  annotatedSources.set(file,annotated);receipts.push({file:annotation.path,runtimeBytesIdentical:true});
+ }
  const host=ts.createCompilerHost(parsed.options),read=host.readFile.bind(host);
- host.readFile=name=>name===file?annotated:read(name);
+ host.readFile=name=>annotatedSources.get(name)??read(name);
  const program=ts.createProgram(parsed.fileNames,parsed.options,host),diagnostics=ts.getPreEmitDiagnostics(program);
  if(diagnostics.length)throw new Error(ts.formatDiagnosticsWithColorAndContext(diagnostics,{getCanonicalFileName:name=>name,getCurrentDirectory:()=>reference,getNewLine:()=> '\n'}));
- return{compiler:ts.version,strict:true,skipLibCheck:false,originalSourcesUnmodified:true,compilerOnlyAnnotation:{file:relative(reference,file),runtimeBytesIdentical:true},diagnostics:0};
+ return{compiler:ts.version,strict:true,skipLibCheck:false,originalSourcesUnmodified:true,compilerOnlyAnnotation:receipts[0],compilerOnlyAnnotations:receipts,diagnostics:0};
 }
 /** Build a separate immutable-original runtime, never an SDK renderer.
  * @param {string} root repository root

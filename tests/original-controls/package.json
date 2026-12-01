@@ -5,6 +5,7 @@
   "packageManager": "pnpm@10.34.0",
   "dependencies": {
     "@home-assistant/webawesome": "3.14.0-ha.2",
+    "@mdi/js": "7.4.47",
     "lit": "3.3.3",
     "roboto-fontface": "0.10.0",
     "tinykeys": "4.0.1"

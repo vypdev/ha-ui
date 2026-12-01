@@ -1,4 +1,8 @@
+import {mdiDotsVertical} from '@mdi/js';
 import './upstream/components/ha-tooltip';
+import './upstream/components/ha-dropdown';
+import './upstream/components/ha-dropdown-item';
+import './upstream/components/ha-expansion-panel';
 import './upstream/components/list/ha-list-nav';
 import './upstream/components/item/ha-list-item-button';
 import 'roboto-fontface/css/roboto/roboto-fontface.css';
@@ -22,7 +26,14 @@ body{margin:0;padding:32px;background:var(--primary-background-color);color:var(
 #fixture{display:flex;align-items:center;width:296px;min-height:44px;background:var(--card-background-color);position:relative}
 `;
 document.head.append(sheet);document.documentElement.dir=rtl?'rtl':'ltr';document.documentElement.style.direction=rtl?'rtl':'ltr';
-if(query.get('family')==='tooltip'){
+if(query.get('family')==='menu'){
+ const dropdown=document.createElement('ha-dropdown'),trigger=document.createElement('ha-icon-button');
+ trigger.slot='trigger';trigger.label='Application actions';trigger.path=mdiDotsVertical;dropdown.append(trigger);
+ for(const [index,label]of ['Edit','Unavailable','Details','Remove'].entries()){const item=document.createElement('ha-dropdown-item');item.value=String(index);item.textContent=label;item.disabled=index===1;if(index===2)item.href='#details';if(index===3)item.variant='danger';dropdown.append(item);}
+ document.getElementById('fixture')!.append(dropdown);await dropdown.updateComplete;await trigger.updateComplete;await Promise.all([...dropdown.querySelectorAll('ha-dropdown-item')].map(item=>item.updateComplete));dropdown.open=query.get('open')!=='0';await dropdown.updateComplete;
+}else if(query.get('family')==='expansion'){
+ const fixture=document.getElementById('fixture')!;fixture.style.display='block';const panel=document.createElement('ha-expansion-panel');panel.header='Advanced preferences';panel.secondary='Application-owned controls';panel.expanded=query.get('expanded')==='1';panel.outlined=query.get('outlined')==='1';panel.leftChevron=query.get('leftChevron')==='1';const content=document.createElement('p');content.textContent='Application-owned content';panel.append(content);fixture.append(panel);await panel.updateComplete;
+}else if(query.get('family')==='tooltip'){
  const fixture=document.getElementById('fixture')!;fixture.style.marginTop='96px';
  const anchor=document.createElement('button');anchor.type='button';anchor.textContent='More information';anchor.id='tooltip-anchor';fixture.append(anchor);
  const tooltip=document.createElement('ha-tooltip');tooltip.for='tooltip-anchor';tooltip.textContent=query.get('content')??'Additional information';fixture.append(tooltip);await tooltip.updateComplete;tooltip.open=true;await tooltip.updateComplete;

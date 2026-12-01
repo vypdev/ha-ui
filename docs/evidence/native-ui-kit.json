@@ -15,10 +15,10 @@
   "source": {
     "componentCohort": {
       "protocol": 1,
-      "fingerprint": "sha256:1c69b42b5fe6c21cba808ef71aea19ddcbd6885ce758b482295423bb203cb032",
+      "fingerprint": "sha256:56547b89caae33e34ae1b8161f0155c7ef8c8340188aa495d7c914c7ac4713c0",
       "version": "0.1.0-next.5"
     },
-    "stateAtQualification": "Uncommitted working tree on the exact Action-managed issue46 branch. Source/archive hashes bind this receipt without a self-referential commit claim."
+    "stateAtQualification": "Uncommitted working tree on exact Action-managed issue46 branch; source/archive hashes bind evidence without a self-referential commit claim."
   },
   "milestones": [
     {
@@ -30,7 +30,7 @@
     },
     {
       "id": "coexistence",
-      "status": "passed for current eighteen-element cohort",
+      "status": "passed for current twenty-element cohort",
       "scope": "Compatible independently built bundles in both load orders and bounded incompatible-cohort preservation"
     },
     {
@@ -51,8 +51,8 @@
       "id": "primitives",
       "status": "partial",
       "scope": "All approved common public controls and four bindings",
-      "completed": "Binary Switch, plain IconButton, default Radio/RadioGroup and InteractiveRow/List: four installed bindings, native behavior and three-engine independent original comparisons; controlled Tooltip with native descriptions and owned positioning",
-      "remaining": "Twelve other approved primitive cases and full qualification; specialized icon/radio variants and whole-page composition remain separately unqualified."
+      "completed": "Binary Switch, plain IconButton, default Radio/RadioGroup and InteractiveRow/List: four installed bindings, native behavior and three-engine independent original comparisons; controlled Tooltip with native descriptions and owned positioning; native controlled Menu and Expansion with four bindings",
+      "remaining": "Ten other approved primitive cases and full qualification; specialized icon/radio/menu variants and whole-page composition remain separately unqualified."
     },
     {
       "id": "composition",
@@ -85,39 +85,39 @@
     {
       "result": "passed",
       "command": "pnpm exec vitest run --coverage --maxWorkers=2",
-      "testFiles": 154,
-      "tests": 2355,
+      "testFiles": 165,
+      "tests": 2499,
       "coverage": {
         "statements": {
-          "covered": 6110,
-          "total": 6110,
+          "covered": 6764,
+          "total": 6764,
           "percent": 100
         },
         "branches": {
-          "covered": 4040,
-          "total": 4040,
+          "covered": 4516,
+          "total": 4516,
           "percent": 100
         },
         "functions": {
-          "covered": 1512,
-          "total": 1512,
+          "covered": 1661,
+          "total": 1661,
           "percent": 100
         },
         "lines": {
-          "covered": 2768,
-          "total": 2768,
+          "covered": 2974,
+          "total": 2974,
           "percent": 100
         },
         "perFile": true,
-        "fullyCoveredFiles": 148,
+        "fullyCoveredFiles": 162,
         "emptyFiles": 3
       },
-      "scope": "All retained source/story/architecture cases and current Tooltip contracts, renderer, positioning, four bindings and catalog examples"
+      "scope": "All retained source/story/architecture cases and current Menu/Expansion contracts, shared positioning, four bindings and catalog examples"
     },
     {
       "result": "passed",
       "command": "pnpm test:package",
-      "scope": "Eight retained/additive installed phases, reproducible five-package cohort, eighteen-tag coexistence in both orders, four actual compiled bindings and all established family checks; additional installed Tooltip scroll/contrast proof passed against those exact archives.",
+      "scope": "All10 installed phases, reproducible five-package cohort, twenty-tag coexistence in both orders, all4compiledbindings and every established family retained. Menu96exact frames; Expansion84 with81exact and3explicitly bounded Chromium dark translucent-border quantization frames.",
       "frameworks": [
         "react",
         "vue",
@@ -134,32 +134,32 @@
         {
           "coordinate": "@vypdev/ha-ui",
           "version": "0.1.0-next.5",
-          "sha256": "b0b04e8eb478d6cc92874a8d107a2741abc93f2c405a8f10a7f5f4631be23329",
-          "bytes": 695470
+          "sha256": "95805b6b2624596182446ec184eae2645c1648d497ddb399e3ae8f55e4486ef3",
+          "bytes": 729367
         },
         {
           "coordinate": "@vypdev/ha-ui-angular",
           "version": "0.1.0-next.5",
-          "sha256": "7e33bd7f9bddde76382cd68ac738a46379017a39740cc3875c983270212df1b7",
-          "bytes": 18913
+          "sha256": "704d18640948967ba79cfe2bc89b6a19ca132e4e1be6ccc7280cc9f778a14ca7",
+          "bytes": 20556
         },
         {
           "coordinate": "@vypdev/ha-ui-react",
           "version": "0.1.0-next.5",
-          "sha256": "f4b2f4b2bd85ef3583f4214c6e89272483ba48af4cff2723c38b070e98ab8aa2",
-          "bytes": 20565
+          "sha256": "9783cdadcd04e0160245242bba5051590862e2669e80e678ebfa99023f6b596b",
+          "bytes": 22794
         },
         {
           "coordinate": "@vypdev/ha-ui-svelte",
           "version": "0.1.0-next.5",
-          "sha256": "284c461c7fe3ca90d350d0e7e104290b0f31f36fe5f183612cf9b677e8c2725c",
-          "bytes": 8940
+          "sha256": "9708cc953fbf5b0d29c637625825590ad0881fe97e06d8bb9ac3cfeea593975f",
+          "bytes": 10077
         },
         {
           "coordinate": "@vypdev/ha-ui-vue",
           "version": "0.1.0-next.5",
-          "sha256": "35b6b7321d23863d83d3e8e1ae003d79b30d0150bcdae5af500a3b87c6db2973",
-          "bytes": 20442
+          "sha256": "dd335dba70ebd8783fca3ef5bbeddb987c544984b12eaebdecc44ada0358c8df",
+          "bytes": 22717
         }
       ],
       "coexistence": {
@@ -193,10 +193,12 @@
               "vyp-ha-radio-group",
               "vyp-ha-interactive-row",
               "vyp-ha-list",
-              "vyp-ha-tooltip"
+              "vyp-ha-tooltip",
+              "vyp-ha-menu",
+              "vyp-ha-expansion"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:1c69b42b5fe6c21cba808ef71aea19ddcbd6885ce758b482295423bb203cb032",
+            "fingerprint": "sha256:56547b89caae33e34ae1b8161f0155c7ef8c8340188aa495d7c914c7ac4713c0",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -207,6 +209,7 @@
             "nativeForms": true,
             "singularEvents": true,
             "tooltipNativeDescriptionAndEscape": true,
+            "menuAndExpansionCanonicalEvents": true,
             "reset": true,
             "remountIsolation": true,
             "consoleErrors": []
@@ -239,10 +242,12 @@
               "vyp-ha-radio-group",
               "vyp-ha-interactive-row",
               "vyp-ha-list",
-              "vyp-ha-tooltip"
+              "vyp-ha-tooltip",
+              "vyp-ha-menu",
+              "vyp-ha-expansion"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:1c69b42b5fe6c21cba808ef71aea19ddcbd6885ce758b482295423bb203cb032",
+            "fingerprint": "sha256:56547b89caae33e34ae1b8161f0155c7ef8c8340188aa495d7c914c7ac4713c0",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -253,6 +258,7 @@
             "nativeForms": true,
             "singularEvents": true,
             "tooltipNativeDescriptionAndEscape": true,
+            "menuAndExpansionCanonicalEvents": true,
             "reset": true,
             "remountIsolation": true,
             "consoleErrors": []
@@ -285,10 +291,12 @@
               "vyp-ha-radio-group",
               "vyp-ha-interactive-row",
               "vyp-ha-list",
-              "vyp-ha-tooltip"
+              "vyp-ha-tooltip",
+              "vyp-ha-menu",
+              "vyp-ha-expansion"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:1c69b42b5fe6c21cba808ef71aea19ddcbd6885ce758b482295423bb203cb032",
+            "fingerprint": "sha256:56547b89caae33e34ae1b8161f0155c7ef8c8340188aa495d7c914c7ac4713c0",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -299,6 +307,7 @@
             "nativeForms": true,
             "singularEvents": true,
             "tooltipNativeDescriptionAndEscape": true,
+            "menuAndExpansionCanonicalEvents": true,
             "reset": true,
             "remountIsolation": true,
             "consoleErrors": []
@@ -331,10 +340,12 @@
               "vyp-ha-radio-group",
               "vyp-ha-interactive-row",
               "vyp-ha-list",
-              "vyp-ha-tooltip"
+              "vyp-ha-tooltip",
+              "vyp-ha-menu",
+              "vyp-ha-expansion"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:1c69b42b5fe6c21cba808ef71aea19ddcbd6885ce758b482295423bb203cb032",
+            "fingerprint": "sha256:56547b89caae33e34ae1b8161f0155c7ef8c8340188aa495d7c914c7ac4713c0",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -345,6 +356,7 @@
             "nativeForms": true,
             "singularEvents": true,
             "tooltipNativeDescriptionAndEscape": true,
+            "menuAndExpansionCanonicalEvents": true,
             "reset": true,
             "remountIsolation": true,
             "consoleErrors": []
@@ -377,10 +389,12 @@
               "vyp-ha-radio-group",
               "vyp-ha-interactive-row",
               "vyp-ha-list",
-              "vyp-ha-tooltip"
+              "vyp-ha-tooltip",
+              "vyp-ha-menu",
+              "vyp-ha-expansion"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:1c69b42b5fe6c21cba808ef71aea19ddcbd6885ce758b482295423bb203cb032",
+            "fingerprint": "sha256:56547b89caae33e34ae1b8161f0155c7ef8c8340188aa495d7c914c7ac4713c0",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -391,6 +405,7 @@
             "nativeForms": true,
             "singularEvents": true,
             "tooltipNativeDescriptionAndEscape": true,
+            "menuAndExpansionCanonicalEvents": true,
             "reset": true,
             "remountIsolation": true,
             "consoleErrors": []
@@ -423,10 +438,12 @@
               "vyp-ha-radio-group",
               "vyp-ha-interactive-row",
               "vyp-ha-list",
-              "vyp-ha-tooltip"
+              "vyp-ha-tooltip",
+              "vyp-ha-menu",
+              "vyp-ha-expansion"
             ],
             "canonicalConstruction": true,
-            "fingerprint": "sha256:1c69b42b5fe6c21cba808ef71aea19ddcbd6885ce758b482295423bb203cb032",
+            "fingerprint": "sha256:56547b89caae33e34ae1b8161f0155c7ef8c8340188aa495d7c914c7ac4713c0",
             "incompatible": {
               "rejected": true,
               "code": "incompatible_component_cohort",
@@ -437,6 +454,7 @@
             "nativeForms": true,
             "singularEvents": true,
             "tooltipNativeDescriptionAndEscape": true,
+            "menuAndExpansionCanonicalEvents": true,
             "reset": true,
             "remountIsolation": true,
             "consoleErrors": []
@@ -448,7 +466,7 @@
       "result": "passed",
       "command": "pnpm test:ssr",
       "tests": 4,
-      "scope": "Actual installed Next.js, Nuxt and SvelteKit production shells, pure server imports, client lifecycle and shipped foundation assets",
+      "scope": "Actual installed Next.js, Nuxt and SvelteKit production shells: pure Menu/Expansion server contracts, native client relations/keyboard, retained draft through collapse and teardown/remount; established foundation checks retained.",
       "frameworks": [
         {
           "framework": "Next.js",
@@ -462,7 +480,13 @@
           },
           "errors": [],
           "warnings": [],
-          "external": []
+          "external": [],
+          "pureMenuAndExpansionServerImports": true,
+          "actualInstalledMenuAndExpansion": true,
+          "nativeTransientRelations": true,
+          "transientKeyboard": true,
+          "transientRetainedInput": true,
+          "transientTeardownAndRemount": true
         },
         {
           "framework": "Nuxt",
@@ -476,7 +500,13 @@
           },
           "errors": [],
           "warnings": [],
-          "external": []
+          "external": [],
+          "pureMenuAndExpansionServerImports": true,
+          "actualInstalledMenuAndExpansion": true,
+          "nativeTransientRelations": true,
+          "transientKeyboard": true,
+          "transientRetainedInput": true,
+          "transientTeardownAndRemount": true
         },
         {
           "framework": "SvelteKit",
@@ -490,7 +520,13 @@
           },
           "errors": [],
           "warnings": [],
-          "external": []
+          "external": [],
+          "pureMenuAndExpansionServerImports": true,
+          "actualInstalledMenuAndExpansion": true,
+          "nativeTransientRelations": true,
+          "transientKeyboard": true,
+          "transientRetainedInput": true,
+          "transientTeardownAndRemount": true
         }
       ]
     },
@@ -801,7 +837,8 @@
         "HAUI-I46-R6"
       ],
       "scenario": "Menu supports command/link items, disabled entries, arrows/Home/End/typeahead, outside dismissal and focus return.",
-      "status": "pending"
+      "status": "passed for current automated Menu increment",
+      "evidence": "Native command/link targets, actual trigger relation, arrows/Home/End/typeahead, cancellation, outside/Tab and focus return; all4installedbindings;96exact wholeframes3eng; real document/ShadowRoot20pxscroll and resize. See docs/evidence/ha-menu-reference.json. Human/device gates pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C027",
@@ -810,7 +847,8 @@
         "HAUI-I46-R6"
       ],
       "scenario": "Expansion exposes a real disclosure relation, controlled expansion, content focus order and independent actions.",
-      "status": "pending"
+      "status": "passed for current automated Expansion increment",
+      "evidence": "Native summary and real owned region, independent actions, preserved input/FormData/inert focus, cancellation/teardown; all4installedbindings;84wholeframes3eng,81exact and3explicit RGB1 dark-border quantization receipts. Actual productionSSR3shells. See docs/evidence/ha-expansion-reference.json. Human/device gates pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C028",
@@ -1094,7 +1132,7 @@
       ],
       "scenario": "Independent HA references identify upstream revision/build, capture context, fonts, device scale, states and intentional differences; authored screenshots cannot be their own originals.",
       "status": "partial",
-      "evidence": "Pinned independent HA sources/fonts and original images identified. Switch, IconButton and Radio/RadioGroup add separate original/state/theme/engine comparisons with explicit native-target and semantic differences. Remaining families and textarea dark matrix stay pending. Tooltip adds 96 exact unmasked frames from 29 unmodified original source files, with no new raster exception."
+      "evidence": "Pinned independent HA sources/fonts and original images identified. Switch, IconButton and Radio/RadioGroup add separate original/state/theme/engine comparisons with explicit native-target and semantic differences. Remaining families and textarea dark matrix stay pending. Tooltip adds 96 exact unmasked frames from 29 unmodified original source files, with no new raster exception. Menu adds96exact wholeframes; Expansion adds84wholeframes with81exact and3explicitly bounded Chromium dark alpha-border quantization.33unmodifiedoriginalsources/36frozenintegrities; no masks or image edits."
     },
     {
       "id": "HAUI-NativeKit-I46-C058",
@@ -1114,7 +1152,7 @@
       ],
       "scenario": "All retained baseline/delivery/field/textarea cases and strict full global/per-file coverage and architecture/typing gates remain enabled and pass.",
       "status": "passed for current increment",
-      "evidence": "154 files/2355 tests; 100% global/per-file metrics over 151 runtime files (148 fully covered, 3 empty); strict, eight packed phases, SSR, three-engine and all retained static gates passed."
+      "evidence": "165files/2499tests;100% global/per-file metrics over165runtimefiles(162full,3empty); strict,10packedphases, actual3shellSSR,3engines and all16retained static phases pass."
     },
     {
       "id": "HAUI-NativeKit-I46-C060",
@@ -9338,7 +9376,7 @@
   },
   "remainingLimits": [
     "Common primitives, application composition, optional HA presentation and context bridges remain required",
-    "Independent dark textarea originals and the remaining real-200%-zoom matrix remain pending",
+    "Independent dark textarea originals and the remaining native 200% zoom matrix, including the new Menu/Expansion examples, remain pending; actual desktop Chrome320px Spanish/dark passed for both.",
     "Human VoiceOver, real touch/virtual keyboard and Companion evidence remain pending",
     "No package publication, deployment or application adoption is asserted"
   ],
@@ -9484,26 +9522,26 @@
     "output": "Same package-relative font URLs and bytes; generated files are not duplicate tracked sources"
   },
   "staticQualification": {
-    "stories": 168,
-    "docs": 18,
-    "accessibilityCombinations": 368,
+    "stories": 185,
+    "docs": 20,
+    "accessibilityCombinations": 416,
     "totalDeadlineMs": 750000,
     "perFamilyDeadlineMs": 120000,
     "independentFamilyPages": true,
     "originalReferencesAndTolerances": "Every retained static original/reference tolerance unchanged; new installed-family comparisons are separate receipts",
-    "staticDurationMs": 452597.930167
+    "staticDurationMs": 440425.502375
   },
   "remoteQualification": {
-    "status": "Pending publication/matching-head validation of a workflow orchestration budget correction. Global CI cap20min is insufficient for the complete sequential pipeline; set30min while keeping every test/phase timeout, assertion, required case and visual threshold. Product source/cohort, five archives and immutable SDD unchanged.",
-    "componentCohort": "sha256:1c69b42b5fe6c21cba808ef71aea19ddcbd6885ce758b482295423bb203cb032",
-    "previousQualifiedSourceRevision": "fd274e437db7a3731de333c4147ebfcbdd9b8620"
+    "status": "Local Menu/Expansion qualification passed; normal publication/matching-head remote workflows pending. Previous Tooltip42fcd41 all4success remains separately recorded.",
+    "componentCohort": "sha256:56547b89caae33e34ae1b8161f0155c7ef8c8340188aa495d7c914c7ac4713c0",
+    "previousQualifiedSourceRevision": "42fcd41b64194b7c636ccd3900050649a763bb58"
   },
   "independentOriginalControls": {
-    "status": "Pinned originals and current Switch/IconButton/Radio/RadioGroup/InteractiveRow/List/Tooltip automated increments locally qualified",
+    "status": "Pinned originals and current Switch/IconButton/Radio/RadioGroup/InteractiveRow/List/Tooltip/Menu/Expansion automated increments locally qualified",
     "manifest": "tests/original-controls/manifest.json",
     "frontend": "20261028.8",
     "webawesome": "3.14.0-ha.2",
-    "originalSources": 29,
+    "originalSources": 33,
     "frozenRegistryIntegrities": 35,
     "referenceTypecheck": "Strict, skipLibCheck=false; exact aliases and one hash-bound compiler-host-only type annotation with identical emitted JavaScript",
     "builderGate": "Source, lock, compiler, package and loaded-font hashes verified before and after compilation; invalid output and changed inputs rejected",
@@ -9511,14 +9549,14 @@
     "noticeDelivery": "Static reference carries NOTICE and LICENSES; no original runtime added to SDK packages",
     "productArchiveIdentity": "Current core and four binding archives are recorded in observations; no HA or Web Awesome runtime is included in SDK packages.",
     "regression": {
-      "sourceTests": 2355,
-      "testFiles": 154,
+      "sourceTests": 2499,
+      "testFiles": 165,
       "perFileCoverage": "100% all four metrics",
       "browserEngines": 3,
       "staticPhases": 16,
-      "stories": 168,
-      "docs": 18,
-      "accessibilityCombinations": 368
+      "stories": 185,
+      "docs": 20,
+      "accessibilityCombinations": 416
     },
     "newSwitchAcceptance": "C021 passed for current increment; see installedSwitch and ha-switch-reference.json for explicit target and hint-flow differences",
     "newIconButtonAcceptance": "C024 passed for current plain IconButton increment; exact 96 frames, app-owned cell context and compact target differences documented",
@@ -11472,6 +11510,606 @@
       "retainedVisualPhaseMs": 120000,
       "installedFamilyMs": 180000
     },
-    "limitations": "The orchestration budget increase is not a successful CI result. New matching-head execution must complete every phase; Menu/Expansion WIP remains excluded."
+    "limitations": "The orchestration budget increase is not a successful CI result. New matching-head execution must complete every phase; Menu/Expansion WIP remains excluded.",
+    "currentQualification": "Tooltip42fcd41 matching-head CI, Commit, Branch Sync and PR workflows all succeeded; current Menu/Expansion source cohort still awaits its own matching-head remote qualification."
+  },
+  "qualifiedTooltip42RemoteQualification": {
+    "sourceRevision": "42fcd41b64194b7c636ccd3900050649a763bb58",
+    "status": "All four matching-head remote workflows passed. CI completed in24m49s with all source, eight installed, SSR, engine and sixteen static phases. Actual remote artifacts match the five qualified Tooltip archives; product source, cohort and immutable SDD unchanged. Menu/Expansion remain uncommitted.",
+    "remote": {
+      "Copilot - Pull Request": {
+        "status": "completed",
+        "conclusion": "success",
+        "headSha": "42fcd41b64194b7c636ccd3900050649a763bb58",
+        "url": "https://github.com/vypdev/ha-ui/actions/runs/46622084668"
+      },
+      "Copilot - Branch Sync": {
+        "status": "completed",
+        "conclusion": "success",
+        "headSha": "42fcd41b64194b7c636ccd3900050649a763bb58",
+        "url": "https://github.com/vypdev/ha-ui/actions/runs/46622073143"
+      },
+      "CI Check": {
+        "status": "completed",
+        "conclusion": "success",
+        "headSha": "42fcd41b64194b7c636ccd3900050649a763bb58",
+        "url": "https://github.com/vypdev/ha-ui/actions/runs/46622073233"
+      },
+      "Copilot - Commit": {
+        "status": "completed",
+        "conclusion": "success",
+        "headSha": "42fcd41b64194b7c636ccd3900050649a763bb58",
+        "url": "https://github.com/vypdev/ha-ui/actions/runs/46622073273"
+      }
+    }
+  },
+  "installedMenu": {
+    "reference": {
+      "haCoreObserved": "2026.11.3",
+      "frontend": "20261028.8",
+      "manifest": "tests/original-controls/manifest.json",
+      "originalSources": 33,
+      "frozenRegistryIntegrities": 36,
+      "sourceBytesUnmodified": true,
+      "strictTypecheck": true,
+      "skipLibCheck": false,
+      "compilerOnlyAnnotations": [
+        {
+          "file": "upstream/common/dom/compare-node-order.ts",
+          "sha256": "5e075ac131003713320a36f69c8c89f08bb8912554b4eb9b107ccbd4b336d73b",
+          "before": "const parent = cur.parentNode;",
+          "after": "const parent: ParentNode | null = cur.parentNode;",
+          "reason": "HA disables noImplicitAny; stricter TS6 inference reports TS7022. A hash-bound compiler-host annotation breaks the inference cycle; exact emitted JavaScript equivalence is required. Runtime builds always consume the unchanged original file."
+        },
+        {
+          "file": "upstream/components/ha-expansion-panel.ts",
+          "sha256": "7d5f248348e7a21dece73ebccd04754d53c857951ff9de8fb4d3b82572358ea7",
+          "replacements": [
+            {
+              "before": "_toggleContainer(ev):",
+              "after": "_toggleContainer(ev: Event & {readonly key?: string}):"
+            },
+            {
+              "before": "_focusChanged(ev) {",
+              "after": "_focusChanged(ev: FocusEvent) {"
+            }
+          ],
+          "reason": "The original omits two event parameter types because HA disables noImplicitAny. The strict compiler host adds actual Event/FocusEvent types only; exact emitted JavaScript equivalence is required. Runtime builds always consume the unchanged original file."
+        }
+      ]
+    },
+    "scope": "HAUI-NativeKit-I46-C026 controlled menu baseline; all nine milestones and remaining primitive families remain required.",
+    "status": "Current automated source/installed/catalog increment passed; human/device limits remain explicit.",
+    "source": {
+      "componentCohort": {
+        "protocol": 1,
+        "fingerprint": "sha256:56547b89caae33e34ae1b8161f0155c7ef8c8340188aa495d7c914c7ac4713c0",
+        "version": "0.1.0-next.5"
+      },
+      "stateAtQualification": "Uncommitted working tree on exact Action-managed issue46 branch; source/archive hashes bind evidence without a self-referential commit claim.",
+      "archives": [
+        {
+          "coordinate": "@vypdev/ha-ui",
+          "version": "0.1.0-next.5",
+          "sha256": "95805b6b2624596182446ec184eae2645c1648d497ddb399e3ae8f55e4486ef3",
+          "bytes": 729367
+        },
+        {
+          "coordinate": "@vypdev/ha-ui-angular",
+          "version": "0.1.0-next.5",
+          "sha256": "704d18640948967ba79cfe2bc89b6a19ca132e4e1be6ccc7280cc9f778a14ca7",
+          "bytes": 20556
+        },
+        {
+          "coordinate": "@vypdev/ha-ui-react",
+          "version": "0.1.0-next.5",
+          "sha256": "9783cdadcd04e0160245242bba5051590862e2669e80e678ebfa99023f6b596b",
+          "bytes": 22794
+        },
+        {
+          "coordinate": "@vypdev/ha-ui-svelte",
+          "version": "0.1.0-next.5",
+          "sha256": "9708cc953fbf5b0d29c637625825590ad0881fe97e06d8bb9ac3cfeea593975f",
+          "bytes": 10077
+        },
+        {
+          "coordinate": "@vypdev/ha-ui-vue",
+          "version": "0.1.0-next.5",
+          "sha256": "dd335dba70ebd8783fca3ef5bbeddb987c544984b12eaebdecc44ada0358c8df",
+          "bytes": 22717
+        }
+      ]
+    },
+    "nativeComparison": {
+      "sourceIndependentPages": true,
+      "engines": 3,
+      "themes": 2,
+      "statesPerTheme": 16,
+      "wholeFrames": 96,
+      "exactWholeFrames": 96,
+      "boundedQuantizationFrames": [],
+      "originalOnlyVariance": [],
+      "rgbaPolicy": "All raw whole-frame pixels compared without masks, resampling or edits. Menu and all non-excepted Expansion states exact. Only Chromium dark outlined Expansion: fixed3 original complete renders, maximum1 RGB level in128 whole-frame pixels, unchanged alpha. Both original variance and candidate differences retained.",
+      "contexts": "Each state starts in independent browser contexts with common page theme/font/viewport/direction context; original component styles/sources remain unmodified. Native Enter opens the focused Menu references before arrows/Home/End. Expanded original waits for its actual overflow-completion callback."
+    },
+    "sourceQualification": {
+      "tests": 2499,
+      "testFiles": 165,
+      "runtimeFiles": 165,
+      "fullyCoveredFiles": 162,
+      "emptyFiles": 3,
+      "coverage": {
+        "lines": {
+          "total": 2974,
+          "covered": 2974,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 6764,
+          "covered": 6764,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 1661,
+          "covered": 1661,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 4516,
+          "covered": 4516,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branchesTrue": {
+          "total": 0,
+          "covered": 0,
+          "skipped": 0,
+          "pct": 100
+        }
+      }
+    },
+    "productionSSR": [
+      {
+        "framework": "Next.js",
+        "pureContractServerExecution": true,
+        "actualInstalledClient": true,
+        "nativeRelations": true,
+        "keyboard": true,
+        "retainedInput": true,
+        "teardownAndRemount": true,
+        "errors": [],
+        "warnings": [],
+        "external": []
+      },
+      {
+        "framework": "Nuxt",
+        "pureContractServerExecution": true,
+        "actualInstalledClient": true,
+        "nativeRelations": true,
+        "keyboard": true,
+        "retainedInput": true,
+        "teardownAndRemount": true,
+        "errors": [],
+        "warnings": [],
+        "external": []
+      },
+      {
+        "framework": "SvelteKit",
+        "pureContractServerExecution": true,
+        "actualInstalledClient": true,
+        "nativeRelations": true,
+        "keyboard": true,
+        "retainedInput": true,
+        "teardownAndRemount": true,
+        "errors": [],
+        "warnings": [],
+        "external": []
+      }
+    ],
+    "intentionalCandidateDifferences": [
+      "Accepted state, routing and operations remain application-owned; events are bounded and cancelable. No HA connection, credentials, storage or private runtime enters product code.",
+      "Commands use native buttons, destinations native anchors and a real owned native trigger/menu relation. Modified native links keep browser navigation without application selection.",
+      "Typeahead retains the original1000ms delay with bounded accent-insensitive matching, repeated initials and wrap/disabled recovery. Flat commands/links only; checkbox/radio/submenus/arbitrary item contents remain unqualified.",
+      "Text trigger keeps a44px native hit target around40px HA paint; placement anchors from that public paint part. Owned resize delivery uses one generation-guarded frame outside ResizeObserver notification."
+    ],
+    "desktopBrowserObservation": {
+      "url": "http://127.0.0.1:6172/ha-ui/?path=/story/overlays-menu--spanish-dark-narrow&globals=theme:dark;locale:es;width:narrow;motion:reduced",
+      "nativeZoomPercent": null,
+      "locale": "es",
+      "theme": "dark",
+      "profile": "accessible",
+      "actualIframeWidth": 320,
+      "actualIframeHeight": 719,
+      "popup": {
+        "left": 10,
+        "right": 310,
+        "height": 177.59375,
+        "bottom": 380.0390625,
+        "withinViewport": true,
+        "documentOverflow": false
+      },
+      "nativeTargets": [
+        "BUTTON",
+        "BUTTON disabled",
+        "A",
+        "BUTTON"
+      ],
+      "nativeKeyboardEnd": true,
+      "actualFocusOnDanger": true,
+      "typeaheadMovedToEdit": true,
+      "enterStatus": "Edición solicitada.",
+      "nativeZoom200": "pending"
+    },
+    "remaining": [
+      "Human VoiceOver, hardware touch, virtual keyboard and Companion remain unperformed.",
+      "Actual desktopChrome320px Spanish/dark examples passed. Native200% zoom for these new examples remains unperformed; previous Tooltip zoom proof does not qualify them.",
+      "No blanket AA/custom-theme, npm publication, deployment or application-adoption claim.",
+      "Ten additional primitive cases, page/shell/Sections, inert HA presentation and context bridges remain required."
+    ],
+    "evidence": "docs/evidence/ha-menu-reference.json"
+  },
+  "installedExpansion": {
+    "reference": {
+      "haCoreObserved": "2026.11.3",
+      "frontend": "20261028.8",
+      "manifest": "tests/original-controls/manifest.json",
+      "originalSources": 33,
+      "frozenRegistryIntegrities": 36,
+      "sourceBytesUnmodified": true,
+      "strictTypecheck": true,
+      "skipLibCheck": false,
+      "compilerOnlyAnnotations": [
+        {
+          "file": "upstream/common/dom/compare-node-order.ts",
+          "sha256": "5e075ac131003713320a36f69c8c89f08bb8912554b4eb9b107ccbd4b336d73b",
+          "before": "const parent = cur.parentNode;",
+          "after": "const parent: ParentNode | null = cur.parentNode;",
+          "reason": "HA disables noImplicitAny; stricter TS6 inference reports TS7022. A hash-bound compiler-host annotation breaks the inference cycle; exact emitted JavaScript equivalence is required. Runtime builds always consume the unchanged original file."
+        },
+        {
+          "file": "upstream/components/ha-expansion-panel.ts",
+          "sha256": "7d5f248348e7a21dece73ebccd04754d53c857951ff9de8fb4d3b82572358ea7",
+          "replacements": [
+            {
+              "before": "_toggleContainer(ev):",
+              "after": "_toggleContainer(ev: Event & {readonly key?: string}):"
+            },
+            {
+              "before": "_focusChanged(ev) {",
+              "after": "_focusChanged(ev: FocusEvent) {"
+            }
+          ],
+          "reason": "The original omits two event parameter types because HA disables noImplicitAny. The strict compiler host adds actual Event/FocusEvent types only; exact emitted JavaScript equivalence is required. Runtime builds always consume the unchanged original file."
+        }
+      ]
+    },
+    "scope": "HAUI-NativeKit-I46-C027 controlled expansion baseline; all nine milestones and remaining primitive families remain required.",
+    "status": "Current automated source/installed/catalog increment passed; human/device limits remain explicit.",
+    "source": {
+      "componentCohort": {
+        "protocol": 1,
+        "fingerprint": "sha256:56547b89caae33e34ae1b8161f0155c7ef8c8340188aa495d7c914c7ac4713c0",
+        "version": "0.1.0-next.5"
+      },
+      "stateAtQualification": "Uncommitted working tree on exact Action-managed issue46 branch; source/archive hashes bind evidence without a self-referential commit claim.",
+      "archives": [
+        {
+          "coordinate": "@vypdev/ha-ui",
+          "version": "0.1.0-next.5",
+          "sha256": "95805b6b2624596182446ec184eae2645c1648d497ddb399e3ae8f55e4486ef3",
+          "bytes": 729367
+        },
+        {
+          "coordinate": "@vypdev/ha-ui-angular",
+          "version": "0.1.0-next.5",
+          "sha256": "704d18640948967ba79cfe2bc89b6a19ca132e4e1be6ccc7280cc9f778a14ca7",
+          "bytes": 20556
+        },
+        {
+          "coordinate": "@vypdev/ha-ui-react",
+          "version": "0.1.0-next.5",
+          "sha256": "9783cdadcd04e0160245242bba5051590862e2669e80e678ebfa99023f6b596b",
+          "bytes": 22794
+        },
+        {
+          "coordinate": "@vypdev/ha-ui-svelte",
+          "version": "0.1.0-next.5",
+          "sha256": "9708cc953fbf5b0d29c637625825590ad0881fe97e06d8bb9ac3cfeea593975f",
+          "bytes": 10077
+        },
+        {
+          "coordinate": "@vypdev/ha-ui-vue",
+          "version": "0.1.0-next.5",
+          "sha256": "dd335dba70ebd8783fca3ef5bbeddb987c544984b12eaebdecc44ada0358c8df",
+          "bytes": 22717
+        }
+      ]
+    },
+    "nativeComparison": {
+      "sourceIndependentPages": true,
+      "engines": 3,
+      "themes": 2,
+      "statesPerTheme": 14,
+      "wholeFrames": 84,
+      "exactWholeFrames": 81,
+      "boundedQuantizationFrames": [
+        {
+          "engine": "chromium",
+          "theme": "dark",
+          "state": "outlined-expanded",
+          "pixels": {
+            "pixels": 384000,
+            "changedPixels": 22,
+            "peakChannelDelta": 1,
+            "meanChannelDelta": 5.7291666666666666e-05,
+            "changedFraction": 5.7291666666666666e-05,
+            "alphaChanges": 0,
+            "exact": false,
+            "accepted": true
+          },
+          "precision": "chromium-dark-alpha-border: maximum1 RGB level in128 whole-frame pixels, alpha unchanged"
+        },
+        {
+          "engine": "chromium",
+          "theme": "dark",
+          "state": "long-narrow",
+          "pixels": {
+            "pixels": 128000,
+            "changedPixels": 51,
+            "peakChannelDelta": 1,
+            "meanChannelDelta": 0.0003984375,
+            "changedFraction": 0.0003984375,
+            "alphaChanges": 0,
+            "exact": false,
+            "accepted": true
+          },
+          "precision": "chromium-dark-alpha-border: maximum1 RGB level in128 whole-frame pixels, alpha unchanged"
+        },
+        {
+          "engine": "chromium",
+          "theme": "dark",
+          "state": "scaled",
+          "pixels": {
+            "pixels": 384000,
+            "changedPixels": 27,
+            "peakChannelDelta": 1,
+            "meanChannelDelta": 7.03125e-05,
+            "changedFraction": 7.03125e-05,
+            "alphaChanges": 0,
+            "exact": false,
+            "accepted": true
+          },
+          "precision": "chromium-dark-alpha-border: maximum1 RGB level in128 whole-frame pixels, alpha unchanged"
+        }
+      ],
+      "originalOnlyVariance": [
+        {
+          "engine": "chromium",
+          "theme": "dark",
+          "state": "outlined",
+          "comparisons": [
+            {
+              "pixels": 384000,
+              "changedPixels": 0,
+              "peakChannelDelta": 0,
+              "meanChannelDelta": 0,
+              "changedFraction": 0,
+              "alphaChanges": 0,
+              "exact": true,
+              "accepted": true
+            },
+            {
+              "pixels": 384000,
+              "changedPixels": 51,
+              "peakChannelDelta": 1,
+              "meanChannelDelta": 0.0001328125,
+              "changedFraction": 0.0001328125,
+              "alphaChanges": 0,
+              "exact": false,
+              "accepted": true
+            },
+            {
+              "pixels": 384000,
+              "changedPixels": 51,
+              "peakChannelDelta": 1,
+              "meanChannelDelta": 0.0001328125,
+              "changedFraction": 0.0001328125,
+              "alphaChanges": 0,
+              "exact": false,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "theme": "dark",
+          "state": "outlined-expanded",
+          "comparisons": [
+            {
+              "pixels": 384000,
+              "changedPixels": 0,
+              "peakChannelDelta": 0,
+              "meanChannelDelta": 0,
+              "changedFraction": 0,
+              "alphaChanges": 0,
+              "exact": true,
+              "accepted": true
+            },
+            {
+              "pixels": 384000,
+              "changedPixels": 19,
+              "peakChannelDelta": 1,
+              "meanChannelDelta": 4.9479166666666665e-05,
+              "changedFraction": 4.9479166666666665e-05,
+              "alphaChanges": 0,
+              "exact": false,
+              "accepted": true
+            },
+            {
+              "pixels": 384000,
+              "changedPixels": 19,
+              "peakChannelDelta": 1,
+              "meanChannelDelta": 4.9479166666666665e-05,
+              "changedFraction": 4.9479166666666665e-05,
+              "alphaChanges": 0,
+              "exact": false,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "theme": "dark",
+          "state": "scaled",
+          "comparisons": [
+            {
+              "pixels": 384000,
+              "changedPixels": 0,
+              "peakChannelDelta": 0,
+              "meanChannelDelta": 0,
+              "changedFraction": 0,
+              "alphaChanges": 0,
+              "exact": true,
+              "accepted": true
+            },
+            {
+              "pixels": 384000,
+              "changedPixels": 24,
+              "peakChannelDelta": 1,
+              "meanChannelDelta": 6.25e-05,
+              "changedFraction": 6.25e-05,
+              "alphaChanges": 0,
+              "exact": false,
+              "accepted": true
+            },
+            {
+              "pixels": 384000,
+              "changedPixels": 24,
+              "peakChannelDelta": 1,
+              "meanChannelDelta": 6.25e-05,
+              "changedFraction": 6.25e-05,
+              "alphaChanges": 0,
+              "exact": false,
+              "accepted": true
+            }
+          ]
+        }
+      ],
+      "rgbaPolicy": "All raw whole-frame pixels compared without masks, resampling or edits. Menu and all non-excepted Expansion states exact. Only Chromium dark outlined Expansion: fixed3 original complete renders, maximum1 RGB level in128 whole-frame pixels, unchanged alpha. Both original variance and candidate differences retained.",
+      "contexts": "Each state starts in independent browser contexts with common page theme/font/viewport/direction context; original component styles/sources remain unmodified. Native Enter opens the focused Menu references before arrows/Home/End. Expanded original waits for its actual overflow-completion callback."
+    },
+    "sourceQualification": {
+      "tests": 2499,
+      "testFiles": 165,
+      "runtimeFiles": 165,
+      "fullyCoveredFiles": 162,
+      "emptyFiles": 3,
+      "coverage": {
+        "lines": {
+          "total": 2974,
+          "covered": 2974,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 6764,
+          "covered": 6764,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 1661,
+          "covered": 1661,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 4516,
+          "covered": 4516,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branchesTrue": {
+          "total": 0,
+          "covered": 0,
+          "skipped": 0,
+          "pct": 100
+        }
+      }
+    },
+    "productionSSR": [
+      {
+        "framework": "Next.js",
+        "pureContractServerExecution": true,
+        "actualInstalledClient": true,
+        "nativeRelations": true,
+        "keyboard": true,
+        "retainedInput": true,
+        "teardownAndRemount": true,
+        "errors": [],
+        "warnings": [],
+        "external": []
+      },
+      {
+        "framework": "Nuxt",
+        "pureContractServerExecution": true,
+        "actualInstalledClient": true,
+        "nativeRelations": true,
+        "keyboard": true,
+        "retainedInput": true,
+        "teardownAndRemount": true,
+        "errors": [],
+        "warnings": [],
+        "external": []
+      },
+      {
+        "framework": "SvelteKit",
+        "pureContractServerExecution": true,
+        "actualInstalledClient": true,
+        "nativeRelations": true,
+        "keyboard": true,
+        "retainedInput": true,
+        "teardownAndRemount": true,
+        "errors": [],
+        "warnings": [],
+        "external": []
+      }
+    ],
+    "intentionalCandidateDifferences": [
+      "Accepted state, routing and operations remain application-owned; events are bounded and cancelable. No HA connection, credentials, storage or private runtime enters product code.",
+      "The original uses a DIV rolebutton and points controls at missing sect1. SDK uses a native button and actual owned region, with independent sibling actions.",
+      "Both original and SDK keep application light-DOM nodes mounted; SDK retains the slot and uses inert/aria-hidden during collapse. Original no-collapse is not a disabled-state reference.",
+      "Uncontrolled input, native forms and owned content focus survive collapse. Programmatic typing/focus must wait for actual visible opening, not merely an asynchronously accepted boolean."
+    ],
+    "desktopBrowserObservation": {
+      "url": "http://127.0.0.1:6172/ha-ui/?path=/story/surfaces-expansion--spanish-dark-narrow&globals=theme:dark;locale:es;width:narrow;motion:reduced",
+      "nativeZoomPercent": null,
+      "locale": "es",
+      "theme": "dark",
+      "profile": "accessible",
+      "actualIframeWidth": 320,
+      "documentOverflow": false,
+      "typedValue": "Salón de pruebas",
+      "actualNativeInputFocused": true,
+      "collapse": {
+        "expanded": "false",
+        "height": 0,
+        "ariaHidden": "true",
+        "focusOnSummary": true
+      },
+      "reopenedValue": "Salón de pruebas",
+      "saveStatus": "Cambios guardados.",
+      "nativeZoom200": "pending"
+    },
+    "remaining": [
+      "Human VoiceOver, hardware touch, virtual keyboard and Companion remain unperformed.",
+      "Actual desktopChrome320px Spanish/dark examples passed. Native200% zoom for these new examples remains unperformed; previous Tooltip zoom proof does not qualify them.",
+      "No blanket AA/custom-theme, npm publication, deployment or application-adoption claim.",
+      "Ten additional primitive cases, page/shell/Sections, inert HA presentation and context bridges remain required."
+    ],
+    "evidence": "docs/evidence/ha-expansion-reference.json"
   }
 }

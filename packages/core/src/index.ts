@@ -35,3 +35,8 @@ export type {InteractiveRowState,ListState,RowPressDetail,ListMovement,RowListEr
 
 export {tooltipState,tooltipRequestDetail,TooltipInputError} from './tooltip-contracts.js';
 export type {TooltipState,TooltipPlacement,TooltipReason,TooltipRequestDetail} from './tooltip-contracts.js';
+
+export {menuState,menuRequestDetail,menuSelectDetail,moveMenuFocus,findMenuItem,MenuInputError} from './menu-contracts.js';
+export type {MenuState,MenuItem,MenuPlacement,MenuReason,MenuRequestDetail,MenuSelectDetail} from './menu-contracts.js';
+export {expansionState,expansionRequestDetail,ExpansionInputError} from './expansion-contracts.js';
+export type {ExpansionState,ExpansionRequestDetail} from './expansion-contracts.js';

@@ -1,5 +1,22 @@
 ha-ui authored source: Copyright 2026 vypdev, MIT license (see LICENSE).
 
+Menu appearance adapts Home Assistant frontend 20261028.8 ha-dropdown and
+ha-dropdown-item, Apache License 2.0:
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-dropdown.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-dropdown-item.ts
+Modifications: native command/link targets, explicit controlled intents, owned
+keyboard/typeahead/focus behavior and independent top-layer positioning. No
+WebAwesome or HA runtime module is included.
+
+Expansion appearance adapts the same frontend's ha-expansion-panel and
+ha-svg-icon, Apache License 2.0:
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-expansion-panel.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-svg-icon.ts
+Modifications: native summary button and real named region, supplementary help,
+inert preserved application content, independent sibling actions and owned
+animation cleanup. The dots-vertical and chevron-down SVG paths are unmodified
+Material Design Icons 7.4.47; see LICENSES/Material-Design-Icons-7.4.47.txt.
+
 Interactive-row ripple geometry and visual state timing adapt Home Assistant
 frontend 20261028.8 ha-ripple, Apache License 2.0:
 https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-ripple.ts

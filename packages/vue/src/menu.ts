@@ -1,0 +1,8 @@
+import {defineComponent,h,onMounted,onBeforeUnmount,shallowRef,watch,type PropType} from 'vue';
+import {nativeHostAttributes} from './native-host-attributes.js';
+import {menuRequestDetail,menuSelectDetail,type MenuState,type MenuRequestDetail,type MenuSelectDetail} from '@vypdev/ha-ui/menu-contracts';
+import type {HaMenu,MenuRequestEvent,MenuSelectEvent} from '@vypdev/ha-ui/menu';
+export const Menu=defineComponent({name:'HaUiMenu',inheritAttrs:false,props:{state:{type:Object as PropType<MenuState>,required:true}},emits:{openRequest:(_event:MenuRequestEvent)=>true,openChange:(_detail:MenuRequestDetail)=>true,selectRequest:(_event:MenuSelectEvent)=>true,select:(_detail:MenuSelectDetail)=>true},setup(props,{attrs,emit}){
+ const element=shallowRef<HaMenu|null>(null),apply=()=>{element.value!.state=props.state;},open=(event:MenuRequestEvent)=>{if(event.composedPath()[0]!==element.value)return;const detail=menuRequestDetail(event.detail);emit('openRequest',event);if(!event.defaultPrevented)emit('openChange',detail);},select=(event:MenuSelectEvent)=>{if(event.composedPath()[0]!==element.value)return;const detail=menuSelectDetail(event.detail);emit('selectRequest',event);if(!event.defaultPrevented)emit('select',detail);};
+ onMounted(()=>{apply();element.value!.addEventListener('ha-menu-request',open);element.value!.addEventListener('ha-menu-select',select);});watch(()=>props.state,apply,{flush:'post'});onBeforeUnmount(()=>{element.value!.removeEventListener('ha-menu-request',open);element.value!.removeEventListener('ha-menu-select',select);});return()=>h('vyp-ha-menu',{...nativeHostAttributes(attrs),ref:element});
+}});

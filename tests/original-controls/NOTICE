@@ -17,3 +17,8 @@ The original-only runtime also compiles the unmodified ha-radio-group and ha-rad
 The list reference uses Luke Jackson's tinykeys 4.0.1 (MIT) with Home
 Assistant's exact pinned upstream patch. See LICENSES/tinykeys-MIT.txt
 and manifest.json. The original source files are never modified.
+
+The original-only Menu and Expansion references use @mdi/js 7.4.47.
+Its complete Pictogrammers Free License is retained in
+LICENSES/mdi-js-Apache-2.0.txt (icons Apache-2.0, code MIT).
+No MDI or WebAwesome runtime is included in production SDK packages.

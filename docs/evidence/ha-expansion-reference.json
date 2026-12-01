@@ -1,0 +1,1106 @@
+{
+  "reference": {
+    "haCoreObserved": "2026.11.3",
+    "frontend": "20261028.8",
+    "manifest": "tests/original-controls/manifest.json",
+    "originalSources": 33,
+    "frozenRegistryIntegrities": 36,
+    "sourceBytesUnmodified": true,
+    "strictTypecheck": true,
+    "skipLibCheck": false,
+    "compilerOnlyAnnotations": [
+      {
+        "file": "upstream/common/dom/compare-node-order.ts",
+        "sha256": "5e075ac131003713320a36f69c8c89f08bb8912554b4eb9b107ccbd4b336d73b",
+        "before": "const parent = cur.parentNode;",
+        "after": "const parent: ParentNode | null = cur.parentNode;",
+        "reason": "HA disables noImplicitAny; stricter TS6 inference reports TS7022. A hash-bound compiler-host annotation breaks the inference cycle; exact emitted JavaScript equivalence is required. Runtime builds always consume the unchanged original file."
+      },
+      {
+        "file": "upstream/components/ha-expansion-panel.ts",
+        "sha256": "7d5f248348e7a21dece73ebccd04754d53c857951ff9de8fb4d3b82572358ea7",
+        "replacements": [
+          {
+            "before": "_toggleContainer(ev):",
+            "after": "_toggleContainer(ev: Event & {readonly key?: string}):"
+          },
+          {
+            "before": "_focusChanged(ev) {",
+            "after": "_focusChanged(ev: FocusEvent) {"
+          }
+        ],
+        "reason": "The original omits two event parameter types because HA disables noImplicitAny. The strict compiler host adds actual Event/FocusEvent types only; exact emitted JavaScript equivalence is required. Runtime builds always consume the unchanged original file."
+      }
+    ]
+  },
+  "scope": "HAUI-NativeKit-I46-C027 controlled expansion baseline; all nine milestones and remaining primitive families remain required.",
+  "status": "Current automated source/installed/catalog increment passed; human/device limits remain explicit.",
+  "source": {
+    "componentCohort": {
+      "protocol": 1,
+      "fingerprint": "sha256:56547b89caae33e34ae1b8161f0155c7ef8c8340188aa495d7c914c7ac4713c0",
+      "version": "0.1.0-next.5"
+    },
+    "stateAtQualification": "Uncommitted working tree on exact Action-managed issue46 branch; source/archive hashes bind evidence without a self-referential commit claim.",
+    "archives": [
+      {
+        "coordinate": "@vypdev/ha-ui",
+        "version": "0.1.0-next.5",
+        "sha256": "95805b6b2624596182446ec184eae2645c1648d497ddb399e3ae8f55e4486ef3",
+        "bytes": 729367
+      },
+      {
+        "coordinate": "@vypdev/ha-ui-angular",
+        "version": "0.1.0-next.5",
+        "sha256": "704d18640948967ba79cfe2bc89b6a19ca132e4e1be6ccc7280cc9f778a14ca7",
+        "bytes": 20556
+      },
+      {
+        "coordinate": "@vypdev/ha-ui-react",
+        "version": "0.1.0-next.5",
+        "sha256": "9783cdadcd04e0160245242bba5051590862e2669e80e678ebfa99023f6b596b",
+        "bytes": 22794
+      },
+      {
+        "coordinate": "@vypdev/ha-ui-svelte",
+        "version": "0.1.0-next.5",
+        "sha256": "9708cc953fbf5b0d29c637625825590ad0881fe97e06d8bb9ac3cfeea593975f",
+        "bytes": 10077
+      },
+      {
+        "coordinate": "@vypdev/ha-ui-vue",
+        "version": "0.1.0-next.5",
+        "sha256": "dd335dba70ebd8783fca3ef5bbeddb987c544984b12eaebdecc44ada0358c8df",
+        "bytes": 22717
+      }
+    ]
+  },
+  "nativeComparison": {
+    "sourceIndependentPages": true,
+    "engines": 3,
+    "themes": 2,
+    "statesPerTheme": 14,
+    "wholeFrames": 84,
+    "exactWholeFrames": 81,
+    "boundedQuantizationFrames": [
+      {
+        "engine": "chromium",
+        "theme": "dark",
+        "state": "outlined-expanded",
+        "pixels": {
+          "pixels": 384000,
+          "changedPixels": 22,
+          "peakChannelDelta": 1,
+          "meanChannelDelta": 5.7291666666666666e-05,
+          "changedFraction": 5.7291666666666666e-05,
+          "alphaChanges": 0,
+          "exact": false,
+          "accepted": true
+        },
+        "precision": "chromium-dark-alpha-border: maximum1 RGB level in128 whole-frame pixels, alpha unchanged"
+      },
+      {
+        "engine": "chromium",
+        "theme": "dark",
+        "state": "long-narrow",
+        "pixels": {
+          "pixels": 128000,
+          "changedPixels": 51,
+          "peakChannelDelta": 1,
+          "meanChannelDelta": 0.0003984375,
+          "changedFraction": 0.0003984375,
+          "alphaChanges": 0,
+          "exact": false,
+          "accepted": true
+        },
+        "precision": "chromium-dark-alpha-border: maximum1 RGB level in128 whole-frame pixels, alpha unchanged"
+      },
+      {
+        "engine": "chromium",
+        "theme": "dark",
+        "state": "scaled",
+        "pixels": {
+          "pixels": 384000,
+          "changedPixels": 27,
+          "peakChannelDelta": 1,
+          "meanChannelDelta": 7.03125e-05,
+          "changedFraction": 7.03125e-05,
+          "alphaChanges": 0,
+          "exact": false,
+          "accepted": true
+        },
+        "precision": "chromium-dark-alpha-border: maximum1 RGB level in128 whole-frame pixels, alpha unchanged"
+      }
+    ],
+    "originalOnlyVariance": [
+      {
+        "engine": "chromium",
+        "theme": "dark",
+        "state": "outlined",
+        "comparisons": [
+          {
+            "pixels": 384000,
+            "changedPixels": 0,
+            "peakChannelDelta": 0,
+            "meanChannelDelta": 0,
+            "changedFraction": 0,
+            "alphaChanges": 0,
+            "exact": true,
+            "accepted": true
+          },
+          {
+            "pixels": 384000,
+            "changedPixels": 51,
+            "peakChannelDelta": 1,
+            "meanChannelDelta": 0.0001328125,
+            "changedFraction": 0.0001328125,
+            "alphaChanges": 0,
+            "exact": false,
+            "accepted": true
+          },
+          {
+            "pixels": 384000,
+            "changedPixels": 51,
+            "peakChannelDelta": 1,
+            "meanChannelDelta": 0.0001328125,
+            "changedFraction": 0.0001328125,
+            "alphaChanges": 0,
+            "exact": false,
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "engine": "chromium",
+        "theme": "dark",
+        "state": "outlined-expanded",
+        "comparisons": [
+          {
+            "pixels": 384000,
+            "changedPixels": 0,
+            "peakChannelDelta": 0,
+            "meanChannelDelta": 0,
+            "changedFraction": 0,
+            "alphaChanges": 0,
+            "exact": true,
+            "accepted": true
+          },
+          {
+            "pixels": 384000,
+            "changedPixels": 19,
+            "peakChannelDelta": 1,
+            "meanChannelDelta": 4.9479166666666665e-05,
+            "changedFraction": 4.9479166666666665e-05,
+            "alphaChanges": 0,
+            "exact": false,
+            "accepted": true
+          },
+          {
+            "pixels": 384000,
+            "changedPixels": 19,
+            "peakChannelDelta": 1,
+            "meanChannelDelta": 4.9479166666666665e-05,
+            "changedFraction": 4.9479166666666665e-05,
+            "alphaChanges": 0,
+            "exact": false,
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "engine": "chromium",
+        "theme": "dark",
+        "state": "scaled",
+        "comparisons": [
+          {
+            "pixels": 384000,
+            "changedPixels": 0,
+            "peakChannelDelta": 0,
+            "meanChannelDelta": 0,
+            "changedFraction": 0,
+            "alphaChanges": 0,
+            "exact": true,
+            "accepted": true
+          },
+          {
+            "pixels": 384000,
+            "changedPixels": 24,
+            "peakChannelDelta": 1,
+            "meanChannelDelta": 6.25e-05,
+            "changedFraction": 6.25e-05,
+            "alphaChanges": 0,
+            "exact": false,
+            "accepted": true
+          },
+          {
+            "pixels": 384000,
+            "changedPixels": 24,
+            "peakChannelDelta": 1,
+            "meanChannelDelta": 6.25e-05,
+            "changedFraction": 6.25e-05,
+            "alphaChanges": 0,
+            "exact": false,
+            "accepted": true
+          }
+        ]
+      }
+    ],
+    "rgbaPolicy": "All raw whole-frame pixels compared without masks, resampling or edits. Menu and all non-excepted Expansion states exact. Only Chromium dark outlined Expansion: fixed3 original complete renders, maximum1 RGB level in128 whole-frame pixels, unchanged alpha. Both original variance and candidate differences retained.",
+    "contexts": "Each state starts in independent browser contexts with common page theme/font/viewport/direction context; original component styles/sources remain unmodified. Native Enter opens the focused Menu references before arrows/Home/End. Expanded original waits for its actual overflow-completion callback."
+  },
+  "sourceQualification": {
+    "tests": 2499,
+    "testFiles": 165,
+    "runtimeFiles": 165,
+    "fullyCoveredFiles": 162,
+    "emptyFiles": 3,
+    "coverage": {
+      "lines": {
+        "total": 2974,
+        "covered": 2974,
+        "skipped": 0,
+        "pct": 100
+      },
+      "statements": {
+        "total": 6764,
+        "covered": 6764,
+        "skipped": 0,
+        "pct": 100
+      },
+      "functions": {
+        "total": 1661,
+        "covered": 1661,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 4516,
+        "covered": 4516,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branchesTrue": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 100
+      }
+    }
+  },
+  "installedBindings": [
+    {
+      "framework": "react",
+      "compiled": true,
+      "frozenOfflineInstall": true,
+      "candidateArchives": [
+        {
+          "file": "file:../pack-1/vypdev-ha-ui-react-0.1.0-next.5.tgz",
+          "sha256": "9783cdadcd04e0160245242bba5051590862e2669e80e678ebfa99023f6b596b"
+        },
+        {
+          "file": "file:../pack-1/vypdev-ha-ui-0.1.0-next.5.tgz",
+          "sha256": "95805b6b2624596182446ec184eae2645c1648d497ddb399e3ae8f55e4486ef3"
+        }
+      ],
+      "errors": [],
+      "behavior": {
+        "actualBackendAX": {
+          "actualNativeBackendNode": true,
+          "role": "button",
+          "name": "Advanced preferences",
+          "description": "Application-owned controls",
+          "expanded": true,
+          "actualControls": 1
+        },
+        "spanishBackendAX": {
+          "actualNativeBackendNode": true,
+          "role": "button",
+          "name": "Preferencias avanzadas",
+          "description": "Controles de la aplicación",
+          "expanded": true,
+          "actualControls": 1
+        },
+        "keyboard": true,
+        "controlledAndCanceled": true,
+        "nativeDisabled": true,
+        "independentSecondary": true,
+        "retainedApplicationInput": true,
+        "spanishAndDark": true,
+        "teardownAndRemount": true,
+        "singularCallbacks": true
+      }
+    },
+    {
+      "framework": "vue",
+      "compiled": true,
+      "frozenOfflineInstall": true,
+      "candidateArchives": [
+        {
+          "file": "file:../pack-1/vypdev-ha-ui-vue-0.1.0-next.5.tgz",
+          "sha256": "dd335dba70ebd8783fca3ef5bbeddb987c544984b12eaebdecc44ada0358c8df"
+        },
+        {
+          "file": "file:../pack-1/vypdev-ha-ui-0.1.0-next.5.tgz",
+          "sha256": "95805b6b2624596182446ec184eae2645c1648d497ddb399e3ae8f55e4486ef3"
+        }
+      ],
+      "errors": [],
+      "behavior": {
+        "actualBackendAX": {
+          "actualNativeBackendNode": true,
+          "role": "button",
+          "name": "Advanced preferences",
+          "description": "Application-owned controls",
+          "expanded": true,
+          "actualControls": 1
+        },
+        "spanishBackendAX": {
+          "actualNativeBackendNode": true,
+          "role": "button",
+          "name": "Preferencias avanzadas",
+          "description": "Controles de la aplicación",
+          "expanded": true,
+          "actualControls": 1
+        },
+        "keyboard": true,
+        "controlledAndCanceled": true,
+        "nativeDisabled": true,
+        "independentSecondary": true,
+        "retainedApplicationInput": true,
+        "spanishAndDark": true,
+        "teardownAndRemount": true,
+        "singularCallbacks": true
+      }
+    },
+    {
+      "framework": "angular",
+      "compiled": true,
+      "frozenOfflineInstall": true,
+      "candidateArchives": [
+        {
+          "file": "file:../pack-1/vypdev-ha-ui-angular-0.1.0-next.5.tgz",
+          "sha256": "704d18640948967ba79cfe2bc89b6a19ca132e4e1be6ccc7280cc9f778a14ca7"
+        },
+        {
+          "file": "file:../pack-1/vypdev-ha-ui-0.1.0-next.5.tgz",
+          "sha256": "95805b6b2624596182446ec184eae2645c1648d497ddb399e3ae8f55e4486ef3"
+        }
+      ],
+      "errors": [],
+      "behavior": {
+        "actualBackendAX": {
+          "actualNativeBackendNode": true,
+          "role": "button",
+          "name": "Advanced preferences",
+          "description": "Application-owned controls",
+          "expanded": true,
+          "actualControls": 1
+        },
+        "spanishBackendAX": {
+          "actualNativeBackendNode": true,
+          "role": "button",
+          "name": "Preferencias avanzadas",
+          "description": "Controles de la aplicación",
+          "expanded": true,
+          "actualControls": 1
+        },
+        "keyboard": true,
+        "controlledAndCanceled": true,
+        "nativeDisabled": true,
+        "independentSecondary": true,
+        "retainedApplicationInput": true,
+        "spanishAndDark": true,
+        "teardownAndRemount": true,
+        "singularCallbacks": true
+      }
+    },
+    {
+      "framework": "svelte",
+      "compiled": true,
+      "frozenOfflineInstall": true,
+      "candidateArchives": [
+        {
+          "file": "file:../pack-1/vypdev-ha-ui-svelte-0.1.0-next.5.tgz",
+          "sha256": "9708cc953fbf5b0d29c637625825590ad0881fe97e06d8bb9ac3cfeea593975f"
+        },
+        {
+          "file": "file:../pack-1/vypdev-ha-ui-0.1.0-next.5.tgz",
+          "sha256": "95805b6b2624596182446ec184eae2645c1648d497ddb399e3ae8f55e4486ef3"
+        }
+      ],
+      "errors": [],
+      "behavior": {
+        "actualBackendAX": {
+          "actualNativeBackendNode": true,
+          "role": "button",
+          "name": "Advanced preferences",
+          "description": "Application-owned controls",
+          "expanded": true,
+          "actualControls": 1
+        },
+        "spanishBackendAX": {
+          "actualNativeBackendNode": true,
+          "role": "button",
+          "name": "Preferencias avanzadas",
+          "description": "Controles de la aplicación",
+          "expanded": true,
+          "actualControls": 1
+        },
+        "keyboard": true,
+        "controlledAndCanceled": true,
+        "nativeDisabled": true,
+        "independentSecondary": true,
+        "retainedApplicationInput": true,
+        "spanishAndDark": true,
+        "teardownAndRemount": true,
+        "singularCallbacks": true
+      }
+    }
+  ],
+  "productionSSR": [
+    {
+      "framework": "Next.js",
+      "pureContractServerExecution": true,
+      "actualInstalledClient": true,
+      "nativeRelations": true,
+      "keyboard": true,
+      "retainedInput": true,
+      "teardownAndRemount": true,
+      "errors": [],
+      "warnings": [],
+      "external": []
+    },
+    {
+      "framework": "Nuxt",
+      "pureContractServerExecution": true,
+      "actualInstalledClient": true,
+      "nativeRelations": true,
+      "keyboard": true,
+      "retainedInput": true,
+      "teardownAndRemount": true,
+      "errors": [],
+      "warnings": [],
+      "external": []
+    },
+    {
+      "framework": "SvelteKit",
+      "pureContractServerExecution": true,
+      "actualInstalledClient": true,
+      "nativeRelations": true,
+      "keyboard": true,
+      "retainedInput": true,
+      "teardownAndRemount": true,
+      "errors": [],
+      "warnings": [],
+      "external": []
+    }
+  ],
+  "staticChecker": [
+    {
+      "story": "surfaces-expansion--default",
+      "locale": "en",
+      "theme": "dark",
+      "width": 360,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--expanded",
+      "locale": "en",
+      "theme": "dark",
+      "width": 360,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--with-actions",
+      "locale": "en",
+      "theme": "dark",
+      "width": 360,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--default",
+      "locale": "en",
+      "theme": "dark",
+      "width": 960,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--expanded",
+      "locale": "en",
+      "theme": "dark",
+      "width": 960,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--with-actions",
+      "locale": "en",
+      "theme": "dark",
+      "width": 960,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--default",
+      "locale": "en",
+      "theme": "light",
+      "width": 360,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--expanded",
+      "locale": "en",
+      "theme": "light",
+      "width": 360,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--with-actions",
+      "locale": "en",
+      "theme": "light",
+      "width": 360,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--default",
+      "locale": "en",
+      "theme": "light",
+      "width": 960,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--expanded",
+      "locale": "en",
+      "theme": "light",
+      "width": 960,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--with-actions",
+      "locale": "en",
+      "theme": "light",
+      "width": 960,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--default",
+      "locale": "es",
+      "theme": "dark",
+      "width": 360,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--expanded",
+      "locale": "es",
+      "theme": "dark",
+      "width": 360,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--with-actions",
+      "locale": "es",
+      "theme": "dark",
+      "width": 360,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--default",
+      "locale": "es",
+      "theme": "dark",
+      "width": 960,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--expanded",
+      "locale": "es",
+      "theme": "dark",
+      "width": 960,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--with-actions",
+      "locale": "es",
+      "theme": "dark",
+      "width": 960,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--default",
+      "locale": "es",
+      "theme": "light",
+      "width": 360,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--expanded",
+      "locale": "es",
+      "theme": "light",
+      "width": 360,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--with-actions",
+      "locale": "es",
+      "theme": "light",
+      "width": 360,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--default",
+      "locale": "es",
+      "theme": "light",
+      "width": 960,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--expanded",
+      "locale": "es",
+      "theme": "light",
+      "width": 960,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--with-actions",
+      "locale": "es",
+      "theme": "light",
+      "width": 960,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    }
+  ],
+  "intentionalCandidateDifferences": [
+    "Accepted state, routing and operations remain application-owned; events are bounded and cancelable. No HA connection, credentials, storage or private runtime enters product code.",
+    "The original uses a DIV rolebutton and points controls at missing sect1. SDK uses a native button and actual owned region, with independent sibling actions.",
+    "Both original and SDK keep application light-DOM nodes mounted; SDK retains the slot and uses inert/aria-hidden during collapse. Original no-collapse is not a disabled-state reference.",
+    "Uncontrolled input, native forms and owned content focus survive collapse. Programmatic typing/focus must wait for actual visible opening, not merely an asynchronously accepted boolean."
+  ],
+  "desktopBrowserObservation": {
+    "url": "http://127.0.0.1:6172/ha-ui/?path=/story/surfaces-expansion--spanish-dark-narrow&globals=theme:dark;locale:es;width:narrow;motion:reduced",
+    "nativeZoomPercent": null,
+    "locale": "es",
+    "theme": "dark",
+    "profile": "accessible",
+    "actualIframeWidth": 320,
+    "documentOverflow": false,
+    "typedValue": "Salón de pruebas",
+    "actualNativeInputFocused": true,
+    "collapse": {
+      "expanded": "false",
+      "height": 0,
+      "ariaHidden": "true",
+      "focusOnSummary": true
+    },
+    "reopenedValue": "Salón de pruebas",
+    "saveStatus": "Cambios guardados.",
+    "nativeZoom200": "pending"
+  },
+  "remaining": [
+    "Human VoiceOver, hardware touch, virtual keyboard and Companion remain unperformed.",
+    "Actual desktopChrome320px Spanish/dark examples passed. Native200% zoom for these new examples remains unperformed; previous Tooltip zoom proof does not qualify them.",
+    "No blanket AA/custom-theme, npm publication, deployment or application-adoption claim.",
+    "Ten additional primitive cases, page/shell/Sections, inert HA presentation and context bridges remain required."
+  ],
+  "stateReceipts": {
+    "scope": "expansion: clean installed renderer versus independent unmodified originals. Whole-frame original comparison with explicit per-frame precision; native keyboard, actual Chromium AX, lifecycle and ownership. Human/device qualification remains pending.",
+    "receipts": [
+      {
+        "engine": "chromium",
+        "version": "156.0.8078.4",
+        "referenceBuild": {
+          "$ref": "#/sharedValues/s0001"
+        },
+        "provenance": {
+          "$ref": "#/sharedValues/s0002"
+        },
+        "visuals": [
+          {"engine":"chromium","theme":"light","state":"collapsed","reference":{"$ref":"#/sharedValues/s0050"},"actual":{"$ref":"#/sharedValues/s0056"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"13e75798b0b2c4de05abb5f738258933d6c3905ab57d8c35ae5edcaea2faccec"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"13e75798b0b2c4de05abb5f738258933d6c3905ab57d8c35ae5edcaea2faccec"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-light-collapsed.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"13e75798b0b2c4de05abb5f738258933d6c3905ab57d8c35ae5edcaea2faccec"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"chromium","theme":"light","state":"expanded","reference":{"$ref":"#/sharedValues/s0058"},"actual":{"$ref":"#/sharedValues/s0061"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"32ec208ccafaba9930d6a77e2a106b0de1a14c74a813803ad96a90f15a0a6e9b"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"32ec208ccafaba9930d6a77e2a106b0de1a14c74a813803ad96a90f15a0a6e9b"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-light-expanded.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"32ec208ccafaba9930d6a77e2a106b0de1a14c74a813803ad96a90f15a0a6e9b"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"chromium","theme":"light","state":"outlined","reference":{"$ref":"#/sharedValues/s0062"},"actual":{"$ref":"#/sharedValues/s0067"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"ed83a31945026f8004e93edd50269aa68ffec60d72bbf69f4dd01edd626b7ec1"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"ed83a31945026f8004e93edd50269aa68ffec60d72bbf69f4dd01edd626b7ec1"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-light-outlined.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"ed83a31945026f8004e93edd50269aa68ffec60d72bbf69f4dd01edd626b7ec1"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"chromium","theme":"light","state":"outlined-expanded","reference":{"$ref":"#/sharedValues/s0068"},"actual":{"$ref":"#/sharedValues/s0071"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"9f37e9a40ee0ae68c658df3e930c8df54c337fb8a9a2e44aa55ce6dd60e4b572"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"9f37e9a40ee0ae68c658df3e930c8df54c337fb8a9a2e44aa55ce6dd60e4b572"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-light-outlined-expanded.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"9f37e9a40ee0ae68c658df3e930c8df54c337fb8a9a2e44aa55ce6dd60e4b572"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"chromium","theme":"light","state":"without-description","reference":{"$ref":"#/sharedValues/s0072"},"actual":{"$ref":"#/sharedValues/s0074"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"8412bc3c58b628cae18002275bfa88ec5edadc77400426d9dd8f2bb82ec4116c"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"8412bc3c58b628cae18002275bfa88ec5edadc77400426d9dd8f2bb82ec4116c"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-light-without-description.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"8412bc3c58b628cae18002275bfa88ec5edadc77400426d9dd8f2bb82ec4116c"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"chromium","theme":"light","state":"left-chevron","reference":{"$ref":"#/sharedValues/s0075"},"actual":{"$ref":"#/sharedValues/s0077"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"0034703149574e7d025d69777b0971cdd3208c95ddc21363ba5ff8db8360dad6"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"0034703149574e7d025d69777b0971cdd3208c95ddc21363ba5ff8db8360dad6"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-light-left-chevron.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"0034703149574e7d025d69777b0971cdd3208c95ddc21363ba5ff8db8360dad6"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"chromium","theme":"light","state":"left-chevron-expanded","reference":{"$ref":"#/sharedValues/s0078"},"actual":{"$ref":"#/sharedValues/s0079"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"39c0ee3fb09cccc290db01cd7c52e129a2f483bc89fa64cce83b40df53c21d36"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"39c0ee3fb09cccc290db01cd7c52e129a2f483bc89fa64cce83b40df53c21d36"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-light-left-chevron-expanded.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"39c0ee3fb09cccc290db01cd7c52e129a2f483bc89fa64cce83b40df53c21d36"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"chromium","theme":"light","state":"leading-icon","reference":{"$ref":"#/sharedValues/s0080"},"actual":{"$ref":"#/sharedValues/s0082"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"85c29b957d3c9d15e60e544e491257324dda29f259e59b748ce6a4f114c57049"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"85c29b957d3c9d15e60e544e491257324dda29f259e59b748ce6a4f114c57049"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-light-leading-icon.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"85c29b957d3c9d15e60e544e491257324dda29f259e59b748ce6a4f114c57049"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"chromium","theme":"light","state":"secondary-actions","reference":{"$ref":"#/sharedValues/s0083"},"actual":{"$ref":"#/sharedValues/s0085"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"72890786a8270b3f5c97b387ba61ba4f6b79dcf3c20e5e78aad428660bfc6dcc"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"72890786a8270b3f5c97b387ba61ba4f6b79dcf3c20e5e78aad428660bfc6dcc"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-light-secondary-actions.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"72890786a8270b3f5c97b387ba61ba4f6b79dcf3c20e5e78aad428660bfc6dcc"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"chromium","theme":"light","state":"long-narrow","reference":{"$ref":"#/sharedValues/s0086"},"actual":{"$ref":"#/sharedValues/s0090"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"91fe13569cca738a0c68624fe9ec05069588f972c08be9f38c57c2e3686ed8dd"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"91fe13569cca738a0c68624fe9ec05069588f972c08be9f38c57c2e3686ed8dd"},"pixels":{"$ref":"#/sharedValues/s0091"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-light-long-narrow.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"91fe13569cca738a0c68624fe9ec05069588f972c08be9f38c57c2e3686ed8dd"},"index":0,"pixels":{"$ref":"#/sharedValues/s0091"},"originalAgreement":{"$ref":"#/sharedValues/s0091"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"chromium","theme":"light","state":"rtl","reference":{"$ref":"#/sharedValues/s0092"},"actual":{"$ref":"#/sharedValues/s0096"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"8ee1423772ea3a5b3cc9ccb703cb9be02f76c46ad3a0a23c5a988a80ffff6432"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"8ee1423772ea3a5b3cc9ccb703cb9be02f76c46ad3a0a23c5a988a80ffff6432"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-light-rtl.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"8ee1423772ea3a5b3cc9ccb703cb9be02f76c46ad3a0a23c5a988a80ffff6432"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"chromium","theme":"light","state":"scaled","reference":{"$ref":"#/sharedValues/s0097"},"actual":{"$ref":"#/sharedValues/s0104"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"7eaf809551be1a547b7e6a20520748f7fe72d8cb07e0f427b021b980a3e60f21"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"7eaf809551be1a547b7e6a20520748f7fe72d8cb07e0f427b021b980a3e60f21"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-light-scaled.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"7eaf809551be1a547b7e6a20520748f7fe72d8cb07e0f427b021b980a3e60f21"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"chromium","theme":"light","state":"focus","reference":{"$ref":"#/sharedValues/s0050"},"actual":{"$ref":"#/sharedValues/s0056"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"91e03e34a28d7e17cb0eeb78289ab0f77924f7ff78be80bf79d1c4b2fd893aa9"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"91e03e34a28d7e17cb0eeb78289ab0f77924f7ff78be80bf79d1c4b2fd893aa9"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-light-focus.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"91e03e34a28d7e17cb0eeb78289ab0f77924f7ff78be80bf79d1c4b2fd893aa9"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"chromium","theme":"light","state":"focus-expanded","reference":{"$ref":"#/sharedValues/s0058"},"actual":{"$ref":"#/sharedValues/s0061"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"7aeb8e5a854848295ca6277c33f30f4fa26e9a7a61edae5a4147c1b9fc56db5e"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"7aeb8e5a854848295ca6277c33f30f4fa26e9a7a61edae5a4147c1b9fc56db5e"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-light-focus-expanded.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"7aeb8e5a854848295ca6277c33f30f4fa26e9a7a61edae5a4147c1b9fc56db5e"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"chromium","theme":"dark","state":"collapsed","reference":{"$ref":"#/sharedValues/s0105"},"actual":{"$ref":"#/sharedValues/s0111"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"13334d93e21a7430093e094c5cee1024039be74521af65d08b609430c7872842"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"13334d93e21a7430093e094c5cee1024039be74521af65d08b609430c7872842"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-dark-collapsed.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"13334d93e21a7430093e094c5cee1024039be74521af65d08b609430c7872842"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"chromium","theme":"dark","state":"expanded","reference":{"$ref":"#/sharedValues/s0112"},"actual":{"$ref":"#/sharedValues/s0115"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"4e9d9c321a33d7a1b787e3793e147eeadb6b6f41cb7d97b7b86d25df6911ec64"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"4e9d9c321a33d7a1b787e3793e147eeadb6b6f41cb7d97b7b86d25df6911ec64"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-dark-expanded.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"4e9d9c321a33d7a1b787e3793e147eeadb6b6f41cb7d97b7b86d25df6911ec64"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"chromium","theme":"dark","state":"outlined","reference":{"$ref":"#/sharedValues/s0116"},"actual":{"$ref":"#/sharedValues/s0121"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"449e340023cf7bc00242f630d318254218654abf65038f5a750b3ed39463fd2d"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"449e340023cf7bc00242f630d318254218654abf65038f5a750b3ed39463fd2d"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-dark-outlined.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"449e340023cf7bc00242f630d318254218654abf65038f5a750b3ed39463fd2d"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}},{"file":"test-results/expansion-original-chromium-dark-outlined.reference-1.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"adc97b9d455b837533a9bf4a7c36c8093180d8fb9f0ddae17cd8409663121d15"},"index":1,"pixels":{"$ref":"#/sharedValues/s0122"},"originalAgreement":{"$ref":"#/sharedValues/s0122"}},{"file":"test-results/expansion-original-chromium-dark-outlined.reference-2.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"adc97b9d455b837533a9bf4a7c36c8093180d8fb9f0ddae17cd8409663121d15"},"index":2,"pixels":{"$ref":"#/sharedValues/s0122"},"originalAgreement":{"$ref":"#/sharedValues/s0122"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"chromium","theme":"dark","state":"outlined-expanded","reference":{"$ref":"#/sharedValues/s0123"},"actual":{"$ref":"#/sharedValues/s0126"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"cedfa0feef89a1f023baf13401be08e05f800a12a42dd1fc52cd03450c7acc90"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"d58d7075e5c93b5bab6235367567906593df7a7b521d3dabce5c787265e8bdae"},"pixels":{"$ref":"#/sharedValues/s0127"},"matchedOriginal":0,"precision":"chromium-dark-alpha-border: maximum1 RGB level in128 whole-frame pixels, alpha unchanged","originalVariants":[{"file":"test-results/expansion-original-chromium-dark-outlined-expanded.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"cedfa0feef89a1f023baf13401be08e05f800a12a42dd1fc52cd03450c7acc90"},"index":0,"pixels":{"$ref":"#/sharedValues/s0127"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}},{"file":"test-results/expansion-original-chromium-dark-outlined-expanded.reference-1.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"dca7e52889804dd98bc1a2d82c52037e61960d7dc14c81dbe9fed31f906989a1"},"index":1,"pixels":{"$ref":"#/sharedValues/s0128"},"originalAgreement":{"$ref":"#/sharedValues/s0129"}},{"file":"test-results/expansion-original-chromium-dark-outlined-expanded.reference-2.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"dca7e52889804dd98bc1a2d82c52037e61960d7dc14c81dbe9fed31f906989a1"},"index":2,"pixels":{"$ref":"#/sharedValues/s0128"},"originalAgreement":{"$ref":"#/sharedValues/s0129"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"chromium","theme":"dark","state":"without-description","reference":{"$ref":"#/sharedValues/s0130"},"actual":{"$ref":"#/sharedValues/s0132"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"bbfcca8fa7b7a3e6e2381a4b7ae0430a162f14e241b75856df9b1f3528a6d76e"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"bbfcca8fa7b7a3e6e2381a4b7ae0430a162f14e241b75856df9b1f3528a6d76e"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-dark-without-description.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"bbfcca8fa7b7a3e6e2381a4b7ae0430a162f14e241b75856df9b1f3528a6d76e"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"chromium","theme":"dark","state":"left-chevron","reference":{"$ref":"#/sharedValues/s0133"},"actual":{"$ref":"#/sharedValues/s0135"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"6a5cc1c95e5b84a19b4e762de5e21a732537ca9be61e3b03414d354659f7b471"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"6a5cc1c95e5b84a19b4e762de5e21a732537ca9be61e3b03414d354659f7b471"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-dark-left-chevron.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"6a5cc1c95e5b84a19b4e762de5e21a732537ca9be61e3b03414d354659f7b471"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"chromium","theme":"dark","state":"left-chevron-expanded","reference":{"$ref":"#/sharedValues/s0136"},"actual":{"$ref":"#/sharedValues/s0137"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"b879cda58b58ab4c10fdc75ca4b323e75bfc4de4cfc416b3734f6df38eacce45"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"b879cda58b58ab4c10fdc75ca4b323e75bfc4de4cfc416b3734f6df38eacce45"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-dark-left-chevron-expanded.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"b879cda58b58ab4c10fdc75ca4b323e75bfc4de4cfc416b3734f6df38eacce45"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"chromium","theme":"dark","state":"leading-icon","reference":{"$ref":"#/sharedValues/s0138"},"actual":{"$ref":"#/sharedValues/s0140"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"60c4724a1c69569e352ae32c62cfd4fa54652d2c430da3a251912b444482d8ae"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"60c4724a1c69569e352ae32c62cfd4fa54652d2c430da3a251912b444482d8ae"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-dark-leading-icon.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"60c4724a1c69569e352ae32c62cfd4fa54652d2c430da3a251912b444482d8ae"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"chromium","theme":"dark","state":"secondary-actions","reference":{"$ref":"#/sharedValues/s0141"},"actual":{"$ref":"#/sharedValues/s0143"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"eea682cc1600c598c2258b13ce93f69e577a20be2065e09f0bcb1ef18a68f920"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"eea682cc1600c598c2258b13ce93f69e577a20be2065e09f0bcb1ef18a68f920"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-dark-secondary-actions.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"eea682cc1600c598c2258b13ce93f69e577a20be2065e09f0bcb1ef18a68f920"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"chromium","theme":"dark","state":"long-narrow","reference":{"$ref":"#/sharedValues/s0144"},"actual":{"$ref":"#/sharedValues/s0148"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"c6903022d143d5d16f4687599a6c7bdb1b17206724e4d5b7bc505447cef2f059"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"ff08cffa5c63c7f0449d3e87be6e3fcda6a9b653c47d695fb55a6271f3ef9652"},"pixels":{"$ref":"#/sharedValues/s0149"},"matchedOriginal":0,"precision":"chromium-dark-alpha-border: maximum1 RGB level in128 whole-frame pixels, alpha unchanged","originalVariants":[{"file":"test-results/expansion-original-chromium-dark-long-narrow.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"c6903022d143d5d16f4687599a6c7bdb1b17206724e4d5b7bc505447cef2f059"},"index":0,"pixels":{"$ref":"#/sharedValues/s0149"},"originalAgreement":{"$ref":"#/sharedValues/s0091"}},{"file":"test-results/expansion-original-chromium-dark-long-narrow.reference-1.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"c6903022d143d5d16f4687599a6c7bdb1b17206724e4d5b7bc505447cef2f059"},"index":1,"pixels":{"$ref":"#/sharedValues/s0149"},"originalAgreement":{"$ref":"#/sharedValues/s0091"}},{"file":"test-results/expansion-original-chromium-dark-long-narrow.reference-2.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"c6903022d143d5d16f4687599a6c7bdb1b17206724e4d5b7bc505447cef2f059"},"index":2,"pixels":{"$ref":"#/sharedValues/s0149"},"originalAgreement":{"$ref":"#/sharedValues/s0091"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"chromium","theme":"dark","state":"rtl","reference":{"$ref":"#/sharedValues/s0150"},"actual":{"$ref":"#/sharedValues/s0154"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"52f6740dbb292ae5d3673eab48c61c84391e50f214a037454cd7ea59f3330ce9"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"52f6740dbb292ae5d3673eab48c61c84391e50f214a037454cd7ea59f3330ce9"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-dark-rtl.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"52f6740dbb292ae5d3673eab48c61c84391e50f214a037454cd7ea59f3330ce9"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"chromium","theme":"dark","state":"scaled","reference":{"$ref":"#/sharedValues/s0155"},"actual":{"$ref":"#/sharedValues/s0162"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"fd04b9bc70b3044a5d6a7b7dafb8f444d3c74195b9eecb7357d0eca4cd2a9bc7"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"0e9ea114cbd0ba2b3fea954dd4a4a964f5d8f7b728c419070e535a89806bc0c0"},"pixels":{"$ref":"#/sharedValues/s0163"},"matchedOriginal":0,"precision":"chromium-dark-alpha-border: maximum1 RGB level in128 whole-frame pixels, alpha unchanged","originalVariants":[{"file":"test-results/expansion-original-chromium-dark-scaled.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"fd04b9bc70b3044a5d6a7b7dafb8f444d3c74195b9eecb7357d0eca4cd2a9bc7"},"index":0,"pixels":{"$ref":"#/sharedValues/s0163"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}},{"file":"test-results/expansion-original-chromium-dark-scaled.reference-1.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"a8080d14f3083d7c837c80b5ba43e818d0f96f8c886a3d4d4a10a05aca8c4992"},"index":1,"pixels":{"$ref":"#/sharedValues/s0122"},"originalAgreement":{"$ref":"#/sharedValues/s0164"}},{"file":"test-results/expansion-original-chromium-dark-scaled.reference-2.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"a8080d14f3083d7c837c80b5ba43e818d0f96f8c886a3d4d4a10a05aca8c4992"},"index":2,"pixels":{"$ref":"#/sharedValues/s0122"},"originalAgreement":{"$ref":"#/sharedValues/s0164"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"chromium","theme":"dark","state":"focus","reference":{"$ref":"#/sharedValues/s0105"},"actual":{"$ref":"#/sharedValues/s0111"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"36be85720ec10edb9c4c421a859416046a95fbd587c58e96cd5f3d0cfa0279ce"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"36be85720ec10edb9c4c421a859416046a95fbd587c58e96cd5f3d0cfa0279ce"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-dark-focus.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"36be85720ec10edb9c4c421a859416046a95fbd587c58e96cd5f3d0cfa0279ce"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"chromium","theme":"dark","state":"focus-expanded","reference":{"$ref":"#/sharedValues/s0112"},"actual":{"$ref":"#/sharedValues/s0115"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"25184c230f0df76e17c50b6a1949ac3a40b443f582ca6c926a7b8000b1112124"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"25184c230f0df76e17c50b6a1949ac3a40b443f582ca6c926a7b8000b1112124"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-dark-focus-expanded.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"25184c230f0df76e17c50b6a1949ac3a40b443f582ca6c926a7b8000b1112124"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."}
+        ],
+        "behavior": {
+          "nativeAX": {
+            "actualNativeBackendNode": true,
+            "role": "button",
+            "name": "Advanced preferences",
+            "description": "Application-owned controls",
+            "expanded": true,
+            "actualControls": 1
+          },
+          "actualNativeKeyboard": true,
+          "actualRelation": true,
+          "independentSecondary": true,
+          "retainedNativeFormValue": true,
+          "collapsedContentInert": true,
+          "contentFocusReturn": true,
+          "outsideFocusNotStolen": true,
+          "shadowRootDisabledFallback": {
+            "$ref": "#/sharedValues/s0165"
+          },
+          "neverSubmitsParentForm": true,
+          "cancellation": true,
+          "teardown": {
+            "noDetachedIntent": true,
+            "applicationValueRetained": true
+          }
+        },
+        "errors": [],
+        "external": []
+      },
+      {
+        "engine": "firefox",
+        "version": "157.0",
+        "referenceBuild": {
+          "$ref": "#/sharedValues/s0001"
+        },
+        "provenance": {
+          "$ref": "#/sharedValues/s0002"
+        },
+        "visuals": [
+          {"engine":"firefox","theme":"light","state":"collapsed","reference":{"$ref":"#/sharedValues/s0166"},"actual":{"$ref":"#/sharedValues/s0168"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"d09783d121900c8ff0a7b96332676b6a480e7b5c408c1daacbef859fa375f76e"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"d09783d121900c8ff0a7b96332676b6a480e7b5c408c1daacbef859fa375f76e"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-light-collapsed.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"d09783d121900c8ff0a7b96332676b6a480e7b5c408c1daacbef859fa375f76e"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"firefox","theme":"light","state":"expanded","reference":{"$ref":"#/sharedValues/s0169"},"actual":{"$ref":"#/sharedValues/s0172"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"ebf68c40ef8211b0f4b11721b97df113d323e3da2992958d76bf0472ccc5ab90"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"ebf68c40ef8211b0f4b11721b97df113d323e3da2992958d76bf0472ccc5ab90"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-light-expanded.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"ebf68c40ef8211b0f4b11721b97df113d323e3da2992958d76bf0472ccc5ab90"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"firefox","theme":"light","state":"outlined","reference":{"host":{"$ref":"#/sharedValues/s0063"},"header":{"$ref":"#/sharedValues/s0173"},"chevron":{"box":{"x":295,"y":45,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"none"},"region":{"$ref":"#/sharedValues/s0066"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"false","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/s0063"},"header":{"$ref":"#/sharedValues/s0173"},"chevron":{"box":{"x":295,"y":45,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"none"},"region":{"$ref":"#/sharedValues/s0066"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"false","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"4a7d8a122b4e4b729716f553853d5c1c79b6501b508513c39125c6b657595da0"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"4a7d8a122b4e4b729716f553853d5c1c79b6501b508513c39125c6b657595da0"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-light-outlined.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"4a7d8a122b4e4b729716f553853d5c1c79b6501b508513c39125c6b657595da0"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"firefox","theme":"light","state":"outlined-expanded","reference":{"host":{"$ref":"#/sharedValues/s0174"},"header":{"$ref":"#/sharedValues/s0173"},"chevron":{"box":{"x":295,"y":45,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0175"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/s0174"},"header":{"$ref":"#/sharedValues/s0173"},"chevron":{"box":{"x":295,"y":45,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0175"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"eef8c4a9d72cf19c82ab7d79fc9d68d5f19e1cc86cb5bd80960b975de9c78538"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"eef8c4a9d72cf19c82ab7d79fc9d68d5f19e1cc86cb5bd80960b975de9c78538"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-light-outlined-expanded.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"eef8c4a9d72cf19c82ab7d79fc9d68d5f19e1cc86cb5bd80960b975de9c78538"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"firefox","theme":"light","state":"without-description","reference":{"host":{"$ref":"#/sharedValues/s0170"},"header":{"$ref":"#/sharedValues/s0176"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0171"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/s0170"},"header":{"$ref":"#/sharedValues/s0176"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0171"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"d6857c201a928253a0eedd88e53378439f21f32502ff6c02675d27a5451e1cbf"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"d6857c201a928253a0eedd88e53378439f21f32502ff6c02675d27a5451e1cbf"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-light-without-description.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"d6857c201a928253a0eedd88e53378439f21f32502ff6c02675d27a5451e1cbf"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"firefox","theme":"light","state":"left-chevron","reference":{"host":{"$ref":"#/sharedValues/s0051"},"header":{"$ref":"#/sharedValues/s0177"},"chevron":{"box":{"x":40,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"none"},"region":{"$ref":"#/sharedValues/s0055"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"false","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/s0051"},"header":{"$ref":"#/sharedValues/s0177"},"chevron":{"box":{"x":40,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"none"},"region":{"$ref":"#/sharedValues/s0055"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"false","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"853854fdd0a27b3a22e57d626131312a0a1a98380a4aefe6d59b587f3e0a6e8c"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"853854fdd0a27b3a22e57d626131312a0a1a98380a4aefe6d59b587f3e0a6e8c"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-light-left-chevron.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"853854fdd0a27b3a22e57d626131312a0a1a98380a4aefe6d59b587f3e0a6e8c"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"firefox","theme":"light","state":"left-chevron-expanded","reference":{"host":{"$ref":"#/sharedValues/s0170"},"header":{"$ref":"#/sharedValues/s0177"},"chevron":{"box":{"x":40,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0171"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/s0170"},"header":{"$ref":"#/sharedValues/s0177"},"chevron":{"box":{"x":40,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0171"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"45cf8991a0e9d133f2d45db352bd78a03eca064cc373f5e72b33d3d16fc28d34"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"45cf8991a0e9d133f2d45db352bd78a03eca064cc373f5e72b33d3d16fc28d34"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-light-left-chevron-expanded.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"45cf8991a0e9d133f2d45db352bd78a03eca064cc373f5e72b33d3d16fc28d34"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"firefox","theme":"light","state":"leading-icon","reference":{"host":{"$ref":"#/sharedValues/s0170"},"header":{"$ref":"#/sharedValues/s0178"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0171"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/s0170"},"header":{"$ref":"#/sharedValues/s0178"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0171"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"d400b9b85449c7ca61d43a1bb358ea314c4ac0d78f995c641e2236f915cf0518"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"d400b9b85449c7ca61d43a1bb358ea314c4ac0d78f995c641e2236f915cf0518"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-light-leading-icon.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"d400b9b85449c7ca61d43a1bb358ea314c4ac0d78f995c641e2236f915cf0518"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"firefox","theme":"light","state":"secondary-actions","reference":{"host":{"$ref":"#/sharedValues/s0170"},"header":{"$ref":"#/sharedValues/s0179"},"chevron":{"box":{"x":248,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0171"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/s0170"},"header":{"$ref":"#/sharedValues/s0179"},"chevron":{"box":{"x":248,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0171"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"23bb45269ec3f926a59ff870699b5b37d33d52ed22e4e9ffbaad1e6e96131bc8"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"23bb45269ec3f926a59ff870699b5b37d33d52ed22e4e9ffbaad1e6e96131bc8"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-light-secondary-actions.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"23bb45269ec3f926a59ff870699b5b37d33d52ed22e4e9ffbaad1e6e96131bc8"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"firefox","theme":"light","state":"long-narrow","reference":{"host":{"$ref":"#/sharedValues/s0180"},"header":{"$ref":"#/sharedValues/s0181"},"chevron":{"$ref":"#/sharedValues/s0182"},"region":{"$ref":"#/sharedValues/s0183"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":86.39999389648438},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":320,"viewport":320},"actual":{"host":{"$ref":"#/sharedValues/s0180"},"header":{"$ref":"#/sharedValues/s0181"},"chevron":{"$ref":"#/sharedValues/s0182"},"region":{"$ref":"#/sharedValues/s0183"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":86.39999389648438},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":320,"viewport":320},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"086bdfbf80b392679a5b229ce655577fdf389097926cbd5a990c6f16b4207c3f"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"086bdfbf80b392679a5b229ce655577fdf389097926cbd5a990c6f16b4207c3f"},"pixels":{"$ref":"#/sharedValues/s0091"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-light-long-narrow.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"086bdfbf80b392679a5b229ce655577fdf389097926cbd5a990c6f16b4207c3f"},"index":0,"pixels":{"$ref":"#/sharedValues/s0091"},"originalAgreement":{"$ref":"#/sharedValues/s0091"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"firefox","theme":"light","state":"rtl","reference":{"host":{"$ref":"#/sharedValues/s0184"},"header":{"$ref":"#/sharedValues/s0185"},"chevron":{"box":{"x":896,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0186"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/s0184"},"header":{"$ref":"#/sharedValues/s0185"},"chevron":{"box":{"x":896,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0186"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"d17158a7312e9beb6ab74feb693fc047635034e0d6d44700985cfb30bbffb96e"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"d17158a7312e9beb6ab74feb693fc047635034e0d6d44700985cfb30bbffb96e"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-light-rtl.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"d17158a7312e9beb6ab74feb693fc047635034e0d6d44700985cfb30bbffb96e"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"firefox","theme":"light","state":"scaled","reference":{"$ref":"#/sharedValues/s0097"},"actual":{"$ref":"#/sharedValues/s0104"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"3b9c33d3ee37047eac19532a5b2c63c0226350faf7431712f2bd8f29307b2ccc"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"3b9c33d3ee37047eac19532a5b2c63c0226350faf7431712f2bd8f29307b2ccc"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-light-scaled.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"3b9c33d3ee37047eac19532a5b2c63c0226350faf7431712f2bd8f29307b2ccc"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"firefox","theme":"light","state":"focus","reference":{"$ref":"#/sharedValues/s0166"},"actual":{"$ref":"#/sharedValues/s0168"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"2fb8249f151818e2252c3e85e0be9f97990b4436d2a70fb63ab1cb6c5a85cbb4"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"2fb8249f151818e2252c3e85e0be9f97990b4436d2a70fb63ab1cb6c5a85cbb4"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-light-focus.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"2fb8249f151818e2252c3e85e0be9f97990b4436d2a70fb63ab1cb6c5a85cbb4"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"firefox","theme":"light","state":"focus-expanded","reference":{"$ref":"#/sharedValues/s0169"},"actual":{"$ref":"#/sharedValues/s0172"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"9789ae52eca2a6ea5df482fe137ea60aa0a2aa8a729ee489fe6489f0d43bf70a"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"9789ae52eca2a6ea5df482fe137ea60aa0a2aa8a729ee489fe6489f0d43bf70a"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-light-focus-expanded.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"9789ae52eca2a6ea5df482fe137ea60aa0a2aa8a729ee489fe6489f0d43bf70a"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"firefox","theme":"dark","state":"collapsed","reference":{"$ref":"#/sharedValues/s0187"},"actual":{"$ref":"#/sharedValues/s0189"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"49a24cd0f37d27f0a58a31bc82862270357766a8063a64da9e0f190a9b983df6"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"49a24cd0f37d27f0a58a31bc82862270357766a8063a64da9e0f190a9b983df6"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-dark-collapsed.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"49a24cd0f37d27f0a58a31bc82862270357766a8063a64da9e0f190a9b983df6"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"firefox","theme":"dark","state":"expanded","reference":{"$ref":"#/sharedValues/s0190"},"actual":{"$ref":"#/sharedValues/s0193"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"12752c4b693f24216a843598b1f4e79747720b512b617c49f99b06d813b961b7"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"12752c4b693f24216a843598b1f4e79747720b512b617c49f99b06d813b961b7"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-dark-expanded.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"12752c4b693f24216a843598b1f4e79747720b512b617c49f99b06d813b961b7"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"firefox","theme":"dark","state":"outlined","reference":{"host":{"$ref":"#/sharedValues/s0117"},"header":{"$ref":"#/sharedValues/s0194"},"chevron":{"box":{"x":295,"y":45,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"none"},"region":{"$ref":"#/sharedValues/s0120"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"false","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/s0117"},"header":{"$ref":"#/sharedValues/s0194"},"chevron":{"box":{"x":295,"y":45,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"none"},"region":{"$ref":"#/sharedValues/s0120"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"false","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"b9e5087b5a1032d242fdf8e3d29721a52f33f122036d36ebf5c067de395962d4"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"b9e5087b5a1032d242fdf8e3d29721a52f33f122036d36ebf5c067de395962d4"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-dark-outlined.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"b9e5087b5a1032d242fdf8e3d29721a52f33f122036d36ebf5c067de395962d4"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"firefox","theme":"dark","state":"outlined-expanded","reference":{"host":{"$ref":"#/sharedValues/s0195"},"header":{"$ref":"#/sharedValues/s0194"},"chevron":{"box":{"x":295,"y":45,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0196"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/s0195"},"header":{"$ref":"#/sharedValues/s0194"},"chevron":{"box":{"x":295,"y":45,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0196"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"7acda6e6d590f8007c4aae0a201b337ec2fb597fe064ed52ff229fd3407a65d6"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"7acda6e6d590f8007c4aae0a201b337ec2fb597fe064ed52ff229fd3407a65d6"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-dark-outlined-expanded.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"7acda6e6d590f8007c4aae0a201b337ec2fb597fe064ed52ff229fd3407a65d6"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"firefox","theme":"dark","state":"without-description","reference":{"host":{"$ref":"#/sharedValues/s0191"},"header":{"$ref":"#/sharedValues/s0197"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0192"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/s0191"},"header":{"$ref":"#/sharedValues/s0197"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0192"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"6933d75779abc78d5dfaf3ecef180a1720de3f5ef5568d8eb1b56c92d1d37c23"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"6933d75779abc78d5dfaf3ecef180a1720de3f5ef5568d8eb1b56c92d1d37c23"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-dark-without-description.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"6933d75779abc78d5dfaf3ecef180a1720de3f5ef5568d8eb1b56c92d1d37c23"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"firefox","theme":"dark","state":"left-chevron","reference":{"host":{"$ref":"#/sharedValues/s0106"},"header":{"$ref":"#/sharedValues/s0198"},"chevron":{"box":{"x":40,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"none"},"region":{"$ref":"#/sharedValues/s0110"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"false","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/s0106"},"header":{"$ref":"#/sharedValues/s0198"},"chevron":{"box":{"x":40,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"none"},"region":{"$ref":"#/sharedValues/s0110"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"false","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"3b0087927b3ce41ff3a71dcb9df81a7abdbc90b2e0dc60189c54acd5992665f2"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"3b0087927b3ce41ff3a71dcb9df81a7abdbc90b2e0dc60189c54acd5992665f2"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-dark-left-chevron.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"3b0087927b3ce41ff3a71dcb9df81a7abdbc90b2e0dc60189c54acd5992665f2"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"firefox","theme":"dark","state":"left-chevron-expanded","reference":{"host":{"$ref":"#/sharedValues/s0191"},"header":{"$ref":"#/sharedValues/s0198"},"chevron":{"box":{"x":40,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0192"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/s0191"},"header":{"$ref":"#/sharedValues/s0198"},"chevron":{"box":{"x":40,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0192"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"a54644b84145cb13df29ec6941cadccee963248b9a73b40f36ca52946db7e1a5"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"a54644b84145cb13df29ec6941cadccee963248b9a73b40f36ca52946db7e1a5"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-dark-left-chevron-expanded.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"a54644b84145cb13df29ec6941cadccee963248b9a73b40f36ca52946db7e1a5"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"firefox","theme":"dark","state":"leading-icon","reference":{"host":{"$ref":"#/sharedValues/s0191"},"header":{"$ref":"#/sharedValues/s0199"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0192"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/s0191"},"header":{"$ref":"#/sharedValues/s0199"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0192"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"cae8189c34db7fe709bf0647784818538c15d26747c0e2e60399787de15d237e"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"cae8189c34db7fe709bf0647784818538c15d26747c0e2e60399787de15d237e"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-dark-leading-icon.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"cae8189c34db7fe709bf0647784818538c15d26747c0e2e60399787de15d237e"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"firefox","theme":"dark","state":"secondary-actions","reference":{"host":{"$ref":"#/sharedValues/s0191"},"header":{"$ref":"#/sharedValues/s0200"},"chevron":{"box":{"x":248,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0192"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/s0191"},"header":{"$ref":"#/sharedValues/s0200"},"chevron":{"box":{"x":248,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0192"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"8e8e4772a8f00c9f6bdb02f54c7d10ce74156be068172a354b0a32b23f6bd3d0"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"8e8e4772a8f00c9f6bdb02f54c7d10ce74156be068172a354b0a32b23f6bd3d0"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-dark-secondary-actions.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"8e8e4772a8f00c9f6bdb02f54c7d10ce74156be068172a354b0a32b23f6bd3d0"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"firefox","theme":"dark","state":"long-narrow","reference":{"host":{"$ref":"#/sharedValues/s0201"},"header":{"$ref":"#/sharedValues/s0202"},"chevron":{"$ref":"#/sharedValues/s0203"},"region":{"$ref":"#/sharedValues/s0204"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":86.39999389648438},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":320,"viewport":320},"actual":{"host":{"$ref":"#/sharedValues/s0201"},"header":{"$ref":"#/sharedValues/s0202"},"chevron":{"$ref":"#/sharedValues/s0203"},"region":{"$ref":"#/sharedValues/s0204"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":86.39999389648438},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":320,"viewport":320},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"baf63f6355df28525926450d1a4e55ffa83c70bdd9b2178c30eaaa9bd9a71686"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"baf63f6355df28525926450d1a4e55ffa83c70bdd9b2178c30eaaa9bd9a71686"},"pixels":{"$ref":"#/sharedValues/s0091"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-dark-long-narrow.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"baf63f6355df28525926450d1a4e55ffa83c70bdd9b2178c30eaaa9bd9a71686"},"index":0,"pixels":{"$ref":"#/sharedValues/s0091"},"originalAgreement":{"$ref":"#/sharedValues/s0091"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"firefox","theme":"dark","state":"rtl","reference":{"host":{"$ref":"#/sharedValues/s0205"},"header":{"$ref":"#/sharedValues/s0206"},"chevron":{"box":{"x":896,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0207"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/s0205"},"header":{"$ref":"#/sharedValues/s0206"},"chevron":{"box":{"x":896,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0207"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"18a761074e0ba770e919bf8f2cadaaba6912dc521d16c43614b6e3468d10d2e0"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"18a761074e0ba770e919bf8f2cadaaba6912dc521d16c43614b6e3468d10d2e0"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-dark-rtl.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"18a761074e0ba770e919bf8f2cadaaba6912dc521d16c43614b6e3468d10d2e0"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"firefox","theme":"dark","state":"scaled","reference":{"$ref":"#/sharedValues/s0155"},"actual":{"$ref":"#/sharedValues/s0162"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"5ea82e29a913a3d4e68a3914d329d246e9455bd6e15dc22122ba89b609b855f0"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"5ea82e29a913a3d4e68a3914d329d246e9455bd6e15dc22122ba89b609b855f0"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-dark-scaled.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"5ea82e29a913a3d4e68a3914d329d246e9455bd6e15dc22122ba89b609b855f0"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"firefox","theme":"dark","state":"focus","reference":{"$ref":"#/sharedValues/s0187"},"actual":{"$ref":"#/sharedValues/s0189"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"76cbf17013bc0afde90974c55ee3daa8c1772efed904c1928e4ff28cfbe89b46"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"76cbf17013bc0afde90974c55ee3daa8c1772efed904c1928e4ff28cfbe89b46"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-dark-focus.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"76cbf17013bc0afde90974c55ee3daa8c1772efed904c1928e4ff28cfbe89b46"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"firefox","theme":"dark","state":"focus-expanded","reference":{"$ref":"#/sharedValues/s0190"},"actual":{"$ref":"#/sharedValues/s0193"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"6db3c93cef5989d5dd8a58dc0a969e7fac219071c15b9aa52e8ddccf4de0a0c2"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"6db3c93cef5989d5dd8a58dc0a969e7fac219071c15b9aa52e8ddccf4de0a0c2"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-dark-focus-expanded.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"6db3c93cef5989d5dd8a58dc0a969e7fac219071c15b9aa52e8ddccf4de0a0c2"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."}
+        ],
+        "behavior": {
+          "$ref": "#/sharedValues/s0208"
+        },
+        "errors": [],
+        "external": []
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "referenceBuild": {
+          "$ref": "#/sharedValues/s0001"
+        },
+        "provenance": {
+          "$ref": "#/sharedValues/s0002"
+        },
+        "visuals": [
+          {"engine":"webkit","theme":"light","state":"collapsed","reference":{"$ref":"#/sharedValues/s0050"},"actual":{"$ref":"#/sharedValues/s0056"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"b3886607619fa4cd6f82426ab413a75b780d1ca958ec9b31b0bcc9cdf784e4b9"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"b3886607619fa4cd6f82426ab413a75b780d1ca958ec9b31b0bcc9cdf784e4b9"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-light-collapsed.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"b3886607619fa4cd6f82426ab413a75b780d1ca958ec9b31b0bcc9cdf784e4b9"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"webkit","theme":"light","state":"expanded","reference":{"$ref":"#/sharedValues/s0058"},"actual":{"$ref":"#/sharedValues/s0061"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"ef675dcd50017ef79463dcf48b70f73b022a3a7e0b498624c7c7052e7784d828"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"ef675dcd50017ef79463dcf48b70f73b022a3a7e0b498624c7c7052e7784d828"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-light-expanded.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"ef675dcd50017ef79463dcf48b70f73b022a3a7e0b498624c7c7052e7784d828"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"webkit","theme":"light","state":"outlined","reference":{"$ref":"#/sharedValues/s0062"},"actual":{"$ref":"#/sharedValues/s0067"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"7256810e0184520ca75e0404d5049c55a42f003a473250e462dcb79c4a91e851"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"7256810e0184520ca75e0404d5049c55a42f003a473250e462dcb79c4a91e851"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-light-outlined.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"7256810e0184520ca75e0404d5049c55a42f003a473250e462dcb79c4a91e851"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"webkit","theme":"light","state":"outlined-expanded","reference":{"$ref":"#/sharedValues/s0068"},"actual":{"$ref":"#/sharedValues/s0071"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"4a9a2bb1f6ca622fdb43592a4b308dc4421ed7facbfa3d9b87fc420f57d4f23d"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"4a9a2bb1f6ca622fdb43592a4b308dc4421ed7facbfa3d9b87fc420f57d4f23d"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-light-outlined-expanded.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"4a9a2bb1f6ca622fdb43592a4b308dc4421ed7facbfa3d9b87fc420f57d4f23d"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"webkit","theme":"light","state":"without-description","reference":{"$ref":"#/sharedValues/s0072"},"actual":{"$ref":"#/sharedValues/s0074"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"f5b04d5368f92b0cf93b5bbb05834231066f50777894c4d07b065f60442f635c"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"f5b04d5368f92b0cf93b5bbb05834231066f50777894c4d07b065f60442f635c"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-light-without-description.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"f5b04d5368f92b0cf93b5bbb05834231066f50777894c4d07b065f60442f635c"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"webkit","theme":"light","state":"left-chevron","reference":{"$ref":"#/sharedValues/s0075"},"actual":{"$ref":"#/sharedValues/s0077"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"c551db075f8e3ecf89abdac960d38b9d9ca6c1e6399160caf77aaa804d59d4c3"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"c551db075f8e3ecf89abdac960d38b9d9ca6c1e6399160caf77aaa804d59d4c3"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-light-left-chevron.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"c551db075f8e3ecf89abdac960d38b9d9ca6c1e6399160caf77aaa804d59d4c3"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"webkit","theme":"light","state":"left-chevron-expanded","reference":{"$ref":"#/sharedValues/s0078"},"actual":{"$ref":"#/sharedValues/s0079"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"0bf3c81aacfb27a7680c9cd7eaf9f3be340ff9506396eef1b644079db21fe79e"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"0bf3c81aacfb27a7680c9cd7eaf9f3be340ff9506396eef1b644079db21fe79e"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-light-left-chevron-expanded.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"0bf3c81aacfb27a7680c9cd7eaf9f3be340ff9506396eef1b644079db21fe79e"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"webkit","theme":"light","state":"leading-icon","reference":{"$ref":"#/sharedValues/s0080"},"actual":{"$ref":"#/sharedValues/s0082"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"54de387ecb4c1c7f69cf360a4215ba97c3b030beeb9e05574506dc80a0686b06"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"54de387ecb4c1c7f69cf360a4215ba97c3b030beeb9e05574506dc80a0686b06"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-light-leading-icon.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"54de387ecb4c1c7f69cf360a4215ba97c3b030beeb9e05574506dc80a0686b06"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"webkit","theme":"light","state":"secondary-actions","reference":{"$ref":"#/sharedValues/s0083"},"actual":{"$ref":"#/sharedValues/s0085"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"978e841d9efde09d2be5b1ec98520fa292b3a8c0079f6fe037d2a0f4f0f3f2bf"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"978e841d9efde09d2be5b1ec98520fa292b3a8c0079f6fe037d2a0f4f0f3f2bf"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-light-secondary-actions.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"978e841d9efde09d2be5b1ec98520fa292b3a8c0079f6fe037d2a0f4f0f3f2bf"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"webkit","theme":"light","state":"long-narrow","reference":{"$ref":"#/sharedValues/s0086"},"actual":{"$ref":"#/sharedValues/s0090"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"c23163f2f7b6cd2e54925229e3174102966cd0fcd6bf3df48a25308f90658d76"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"c23163f2f7b6cd2e54925229e3174102966cd0fcd6bf3df48a25308f90658d76"},"pixels":{"$ref":"#/sharedValues/s0091"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-light-long-narrow.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"c23163f2f7b6cd2e54925229e3174102966cd0fcd6bf3df48a25308f90658d76"},"index":0,"pixels":{"$ref":"#/sharedValues/s0091"},"originalAgreement":{"$ref":"#/sharedValues/s0091"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"webkit","theme":"light","state":"rtl","reference":{"$ref":"#/sharedValues/s0092"},"actual":{"$ref":"#/sharedValues/s0096"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"304ec20c8017459a29087a18789d376ddf820ad3073b8bf2a9dfb919de6c0e0f"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"304ec20c8017459a29087a18789d376ddf820ad3073b8bf2a9dfb919de6c0e0f"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-light-rtl.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"304ec20c8017459a29087a18789d376ddf820ad3073b8bf2a9dfb919de6c0e0f"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"webkit","theme":"light","state":"scaled","reference":{"$ref":"#/sharedValues/s0097"},"actual":{"$ref":"#/sharedValues/s0104"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"8acca31dd675d8714a9fe2dfc63290822407bb64ac14762a97a57ac76fa4e8ba"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"8acca31dd675d8714a9fe2dfc63290822407bb64ac14762a97a57ac76fa4e8ba"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-light-scaled.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"8acca31dd675d8714a9fe2dfc63290822407bb64ac14762a97a57ac76fa4e8ba"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"webkit","theme":"light","state":"focus","reference":{"$ref":"#/sharedValues/s0050"},"actual":{"$ref":"#/sharedValues/s0056"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"163c6c54c29be25f1f936171de9c687758fe869085bfa322e71181117afcbd7f"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"163c6c54c29be25f1f936171de9c687758fe869085bfa322e71181117afcbd7f"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-light-focus.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"163c6c54c29be25f1f936171de9c687758fe869085bfa322e71181117afcbd7f"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"webkit","theme":"light","state":"focus-expanded","reference":{"$ref":"#/sharedValues/s0058"},"actual":{"$ref":"#/sharedValues/s0061"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"23c7a3f8520542b14b4f3e79082996c73085bffd1e2fb2c0b852339321d5b116"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"23c7a3f8520542b14b4f3e79082996c73085bffd1e2fb2c0b852339321d5b116"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-light-focus-expanded.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"23c7a3f8520542b14b4f3e79082996c73085bffd1e2fb2c0b852339321d5b116"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"webkit","theme":"dark","state":"collapsed","reference":{"$ref":"#/sharedValues/s0105"},"actual":{"$ref":"#/sharedValues/s0111"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"7714f2c5614551759f05c7b58c10061bbf1a5be01ca7dab4e0accd0cafa5d0b7"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"7714f2c5614551759f05c7b58c10061bbf1a5be01ca7dab4e0accd0cafa5d0b7"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-dark-collapsed.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"7714f2c5614551759f05c7b58c10061bbf1a5be01ca7dab4e0accd0cafa5d0b7"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"webkit","theme":"dark","state":"expanded","reference":{"$ref":"#/sharedValues/s0112"},"actual":{"$ref":"#/sharedValues/s0115"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"dace926c71fc9888588d1807528ba6af7d34ef175173bfae713026cff4cc8948"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"dace926c71fc9888588d1807528ba6af7d34ef175173bfae713026cff4cc8948"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-dark-expanded.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"dace926c71fc9888588d1807528ba6af7d34ef175173bfae713026cff4cc8948"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"webkit","theme":"dark","state":"outlined","reference":{"$ref":"#/sharedValues/s0116"},"actual":{"$ref":"#/sharedValues/s0121"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"f940f1592a90d83fb972aead1f7443e2ea12097a17c27e9bcf8fe8fdb6493d85"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"f940f1592a90d83fb972aead1f7443e2ea12097a17c27e9bcf8fe8fdb6493d85"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-dark-outlined.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"f940f1592a90d83fb972aead1f7443e2ea12097a17c27e9bcf8fe8fdb6493d85"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"webkit","theme":"dark","state":"outlined-expanded","reference":{"$ref":"#/sharedValues/s0123"},"actual":{"$ref":"#/sharedValues/s0126"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"6301a0c1d71a1579c31595f938994fe2fe90f13b6adab44d3cddb7fcff9ab01c"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"6301a0c1d71a1579c31595f938994fe2fe90f13b6adab44d3cddb7fcff9ab01c"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-dark-outlined-expanded.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"6301a0c1d71a1579c31595f938994fe2fe90f13b6adab44d3cddb7fcff9ab01c"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"webkit","theme":"dark","state":"without-description","reference":{"$ref":"#/sharedValues/s0130"},"actual":{"$ref":"#/sharedValues/s0132"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"0854f209c8a4f81179418bd50e5b6bd4a26a27ac50f4a274a1d7d999ebc050b3"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"0854f209c8a4f81179418bd50e5b6bd4a26a27ac50f4a274a1d7d999ebc050b3"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-dark-without-description.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"0854f209c8a4f81179418bd50e5b6bd4a26a27ac50f4a274a1d7d999ebc050b3"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"webkit","theme":"dark","state":"left-chevron","reference":{"$ref":"#/sharedValues/s0133"},"actual":{"$ref":"#/sharedValues/s0135"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"0e55d4673d3632d55af6c26c1e9c35a80a7a93a58fd8dd9bc5ee27ecae4846b5"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"0e55d4673d3632d55af6c26c1e9c35a80a7a93a58fd8dd9bc5ee27ecae4846b5"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-dark-left-chevron.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"0e55d4673d3632d55af6c26c1e9c35a80a7a93a58fd8dd9bc5ee27ecae4846b5"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"webkit","theme":"dark","state":"left-chevron-expanded","reference":{"$ref":"#/sharedValues/s0136"},"actual":{"$ref":"#/sharedValues/s0137"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"7f6bf67864be97cb91dffbfa7fd8f4bb1cd8a3a44cad99ce2ae223c24e006056"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"7f6bf67864be97cb91dffbfa7fd8f4bb1cd8a3a44cad99ce2ae223c24e006056"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-dark-left-chevron-expanded.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"7f6bf67864be97cb91dffbfa7fd8f4bb1cd8a3a44cad99ce2ae223c24e006056"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"webkit","theme":"dark","state":"leading-icon","reference":{"$ref":"#/sharedValues/s0138"},"actual":{"$ref":"#/sharedValues/s0140"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"a0a315f09f633028dcc821e498f1e5beb7d6064abc7aa56abbf46a2b717fb958"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"a0a315f09f633028dcc821e498f1e5beb7d6064abc7aa56abbf46a2b717fb958"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-dark-leading-icon.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"a0a315f09f633028dcc821e498f1e5beb7d6064abc7aa56abbf46a2b717fb958"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"webkit","theme":"dark","state":"secondary-actions","reference":{"$ref":"#/sharedValues/s0141"},"actual":{"$ref":"#/sharedValues/s0143"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"5bc65e0450297a1a0ef181e0a11efe4eedae2719730755958401e253be0afa97"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"5bc65e0450297a1a0ef181e0a11efe4eedae2719730755958401e253be0afa97"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-dark-secondary-actions.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"5bc65e0450297a1a0ef181e0a11efe4eedae2719730755958401e253be0afa97"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"webkit","theme":"dark","state":"long-narrow","reference":{"$ref":"#/sharedValues/s0144"},"actual":{"$ref":"#/sharedValues/s0148"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"cf70be4f430589701cb1814066a060e4f3626d0b4c94a97863899d2c0e6e9fe5"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"cf70be4f430589701cb1814066a060e4f3626d0b4c94a97863899d2c0e6e9fe5"},"pixels":{"$ref":"#/sharedValues/s0091"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-dark-long-narrow.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"cf70be4f430589701cb1814066a060e4f3626d0b4c94a97863899d2c0e6e9fe5"},"index":0,"pixels":{"$ref":"#/sharedValues/s0091"},"originalAgreement":{"$ref":"#/sharedValues/s0091"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"webkit","theme":"dark","state":"rtl","reference":{"$ref":"#/sharedValues/s0150"},"actual":{"$ref":"#/sharedValues/s0154"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"bf07a25c1b565e2f9c5d6a1705a8d148e74dbab3206c5632f6697ac9bbfcd693"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"bf07a25c1b565e2f9c5d6a1705a8d148e74dbab3206c5632f6697ac9bbfcd693"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-dark-rtl.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"bf07a25c1b565e2f9c5d6a1705a8d148e74dbab3206c5632f6697ac9bbfcd693"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"webkit","theme":"dark","state":"scaled","reference":{"$ref":"#/sharedValues/s0155"},"actual":{"$ref":"#/sharedValues/s0162"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"20dca6dd5c90257fc0d5261165c10cc9c9fe54dfa9a16b678e597df070e41442"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"20dca6dd5c90257fc0d5261165c10cc9c9fe54dfa9a16b678e597df070e41442"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-dark-scaled.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"20dca6dd5c90257fc0d5261165c10cc9c9fe54dfa9a16b678e597df070e41442"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"webkit","theme":"dark","state":"focus","reference":{"$ref":"#/sharedValues/s0105"},"actual":{"$ref":"#/sharedValues/s0111"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"512371272b7c75621cbee28479ae20f3324c8ba7beaf7c3270c2bd71796b0ea1"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"512371272b7c75621cbee28479ae20f3324c8ba7beaf7c3270c2bd71796b0ea1"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-dark-focus.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"512371272b7c75621cbee28479ae20f3324c8ba7beaf7c3270c2bd71796b0ea1"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."},
+          {"engine":"webkit","theme":"dark","state":"focus-expanded","reference":{"$ref":"#/sharedValues/s0112"},"actual":{"$ref":"#/sharedValues/s0115"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"79c74930323d70828db40865ea33ad34f9ed743fee197470774368a50dd0f0fb"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"79c74930323d70828db40865ea33ad34f9ed743fee197470774368a50dd0f0fb"},"pixels":{"$ref":"#/sharedValues/s0057"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-dark-focus-expanded.png","capture":{"frames":3,"twoConsecutiveEqual":true,"sha256":"79c74930323d70828db40865ea33ad34f9ed743fee197470774368a50dd0f0fb"},"index":0,"pixels":{"$ref":"#/sharedValues/s0057"},"originalAgreement":{"$ref":"#/sharedValues/s0057"}}],"policy":"Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id."}
+        ],
+        "behavior": {
+          "$ref": "#/sharedValues/s0208"
+        },
+        "errors": [],
+        "external": []
+      }
+    ]
+  },
+  "evidenceEncoding": {
+    "format": "local-json-pointer-shared-values-v2-indexed",
+    "integrity": "Whole expanded document SHA-256 and canonical SHA-256. Indexed shared keys avoid repeating content hashes at every local JSON pointer.",
+    "expandedDocumentSha256": "eef7a8c12bd7d82235d54c64a6176fc86f1dc888a9334dfd647ae575008db7ba",
+    "expandedCanonicalSha256": "76b4a86a1efef64205a2aa1578b2cb095fd6d3c542b6954d3bd06da6e6b22faf",
+    "expandedSerialization": "Python json.dumps(value,ensure_ascii=False,indent=2) plus final newline; recursively expand only stateReceipts local JSON pointers and omit evidenceEncoding/sharedValues.",
+    "recordsPreserved": 84,
+    "lossless": true
+  },
+  "sharedValues": {
+    "s0001": {"directory":"build/expansion-original-HPpZUn","frontend":"20261028.8","sources":33,"lockSha256":"a8c3faf0fc5995706e84fd2dd7514be965a3b2421acfa942461cb2df40841323"},
+    "s0002": {"format":1,"frontend":"20261028.8","haCoreObserved":"2026.11.3","upstream":"https://github.com/home-assistant/frontend/tree/20261028.8","sources":{"$ref":"#/sharedValues/s0003"},"lockSha256":"a8c3faf0fc5995706e84fd2dd7514be965a3b2421acfa942461cb2df40841323","packages":{"@home-assistant/webawesome":"3.14.0-ha.2","lit":"3.3.3","roboto-fontface":"0.10.0","tinykeys":"4.0.1","@mdi/js":"7.4.47"},"originalDependencyIntegrities":{"$ref":"#/sharedValues/s0035"},"fonts":{"$ref":"#/sharedValues/s0038"},"compiler":{"$ref":"#/sharedValues/s0042"},"scope":"Independent reference runtime only. No HA authentication, server connection or SDK component renderer.","patches":{"$ref":"#/sharedValues/s0048"}},
+    "s0003": [{"$ref":"#/sharedValues/s0004"},{"$ref":"#/sharedValues/s0005"},{"$ref":"#/sharedValues/s0006"},{"$ref":"#/sharedValues/s0007"},{"$ref":"#/sharedValues/s0008"},{"$ref":"#/sharedValues/s0009"},{"path":"upstream/data/haptics.ts","sha256":"457e6292f322198f0303628a6d05035a5d38329bb33cb3dd6bd4127decd571bf","bytes":861},{"$ref":"#/sharedValues/s0010"},{"$ref":"#/sharedValues/s0011"},{"$ref":"#/sharedValues/s0012"},{"$ref":"#/sharedValues/s0013"},{"$ref":"#/sharedValues/s0014"},{"$ref":"#/sharedValues/s0015"},{"$ref":"#/sharedValues/s0016"},{"$ref":"#/sharedValues/s0017"},{"$ref":"#/sharedValues/s0018"},{"$ref":"#/sharedValues/s0019"},{"$ref":"#/sharedValues/s0020"},{"$ref":"#/sharedValues/s0021"},{"$ref":"#/sharedValues/s0022"},{"$ref":"#/sharedValues/s0023"},{"$ref":"#/sharedValues/s0024"},{"$ref":"#/sharedValues/s0025"},{"$ref":"#/sharedValues/s0026"},{"$ref":"#/sharedValues/s0027"},{"$ref":"#/sharedValues/s0028"},{"$ref":"#/sharedValues/s0029"},{"$ref":"#/sharedValues/s0030"},{"path":"upstream/components/ha-tooltip.ts","sha256":"3a6833197f8536684b6ea7d78aecabc6ad14788c5384926c3d003570a34e92ed"},{"$ref":"#/sharedValues/s0031"},{"$ref":"#/sharedValues/s0032"},{"$ref":"#/sharedValues/s0033"},{"$ref":"#/sharedValues/s0034"}],
+    "s0004": {"path":"upstream/common/dom/fire_event.ts","sha256":"4c1eeb90aefcd6949e3bebaf9501d45780db2f083aaebaca4d0e7ddeb6bfcf75","bytes":3252},
+    "s0005": {"path":"upstream/common/style/derived-css-vars.ts","sha256":"b508e20c14b595a8e2cf72c7cceaea3fa3ed55f71bbe8581b40ce85aa325698b","bytes":3077},
+    "s0006": {"path":"upstream/components/ha-button.ts","sha256":"3771bd28bd1fdb30d7ec723ada50e66cc53686103850135104d99021cb2e3d91","bytes":9725},
+    "s0007": {"path":"upstream/components/ha-icon-button.ts","sha256":"e1b16ce34fe16bc8a2958808a14e9c816b47f7b8364fd5633151c69aa25baba9","bytes":3416},
+    "s0008": {"path":"upstream/components/ha-svg-icon.ts","sha256":"daa493db11dfd8a0dee3ee3b0a91a8225f4df3e90f58a93807dfb5dfdb92e318","bytes":1705},
+    "s0009": {"path":"upstream/components/ha-switch.ts","sha256":"9342227bcba290e14183474ee35ed493807bb0fd8eaa4d9736be30a61905fa4b","bytes":9628},
+    "s0010": {"path":"upstream/resources/theme/color/color.globals.ts","sha256":"7ff3e8ec43a1f71511e4e009199233054a60ff9380bc3554aaa207029f72c905","bytes":17624},
+    "s0011": {"path":"upstream/resources/theme/color/core.globals.ts","sha256":"a85f5888bd2f8b3b64b8c6a39dbe9346ce0894b4e6722e0a6167521e10d37b28","bytes":2879},
+    "s0012": {"path":"upstream/resources/theme/color/semantic.globals.ts","sha256":"25a35136e5598fc13eae7a1f7d41c2e13bbc83e0b4d0b633a9f8be386afa9de4","bytes":14603},
+    "s0013": {"path":"upstream/resources/theme/color/wa.globals.ts","sha256":"d521dbdddbd8b45ce08a33678ae38627911f2b2d870cc823639a5088070b31ad","bytes":4204},
+    "s0014": {"path":"upstream/resources/theme/core.globals.ts","sha256":"1f78b0d154c83849b612e2e04b9320dbb9b098a8957f0752debda5c40a489601","bytes":1835},
+    "s0015": {"path":"upstream/resources/theme/main.globals.ts","sha256":"231bfdd78598ef17e4eae09a2acba26fccd3b2d1becae96004142fcaec7d2aa2","bytes":2866},
+    "s0016": {"path":"upstream/resources/theme/semantic.globals.ts","sha256":"164905edf766aa37a2ab7705a77fef6251fa5c888f54f6bdc2619962fb6cab5a","bytes":971},
+    "s0017": {"path":"upstream/resources/theme/typography.globals.ts","sha256":"d2626552836a43d85e584479841f428b3be587ba98a721cd1d3f8b4c8a68b9c6","bytes":1998},
+    "s0018": {"path":"upstream/resources/theme/wa.globals.ts","sha256":"f2f3e3da62321a0d494ae8ee3a8b63b74057fc9512667d58deafc73c7097cdbf","bytes":2185},
+    "s0019": {"path":"upstream/components/radio/ha-radio-group.ts","sha256":"0ba78fce991fbc91ee59d9073bd7407a9044927270659d1ed349d10a5723abc9"},
+    "s0020": {"path":"upstream/components/radio/ha-radio-option.ts","sha256":"407d3099d656b2f8d3daf698714027de7ff9800af5c8fb6d5955f589e0e2875e"},
+    "s0021": {"path":"upstream/components/item/ha-row-item.ts","sha256":"6a7ff6370bc202a0c522bebfd198093df18ec41a816cc9333c8f8bda299390dd","bytes":6215},
+    "s0022": {"path":"upstream/components/item/ha-list-item-base.ts","sha256":"6ad11804eac54a4d0614ea047a7496f907b17ae02799dbe543d78fad536cee97","bytes":5045},
+    "s0023": {"path":"upstream/components/item/ha-list-item-button.ts","sha256":"e7e61c4f05e007b77a278c18825bc56defc274d7df5e6723440031ef449179da","bytes":3106},
+    "s0024": {"path":"upstream/components/list/ha-list-base.ts","sha256":"20d1b1b4f4ffd037ecb3515e554ae40e9af40679e7fe3b427a5381e4887e6c42","bytes":13950},
+    "s0025": {"path":"upstream/components/list/ha-list-nav.ts","sha256":"d9d6dfad75d3f75f462b46882775343103aefd8fd8ae1dd3e839af20428a21b8","bytes":1344},
+    "s0026": {"path":"upstream/components/list/types.ts","sha256":"dd73ca93059a19066f91f1785652b06878cda03879488b28d9dee9162ff640a8","bytes":969},
+    "s0027": {"path":"upstream/components/ha-ripple.ts","sha256":"b95af0bb3237f1ec6dfab869f12d31edb4a33337eb37d582be3bdc1368cbf196","bytes":10729},
+    "s0028": {"path":"upstream/common/dom/compare-node-order.ts","sha256":"5e075ac131003713320a36f69c8c89f08bb8912554b4eb9b107ccbd4b336d73b","bytes":1551},
+    "s0029": {"path":"upstream/resources/styles.ts","sha256":"9b118b138a9f8655391e88df21450fa0c1adb1b49b3721f93b552b37cc05af42","bytes":6556},
+    "s0030": {"path":"upstream/components/ha-settings-row.ts","sha256":"9fb20d28532e9ac33ea004fe0be5ba5cb7eb01f6ecb1696e3620d997f440560f","bytes":4342},
+    "s0031": {"path":"upstream/components/ha-dropdown.ts","sha256":"04920e4ca35b8880e3b2c959407196e3f9122bb8f067758efbfcf66de3d6a341","bytes":4540},
+    "s0032": {"path":"upstream/components/ha-dropdown-item.ts","sha256":"ff594fd2fd49c0dd22b1e4a06f2f1ac8e7509be577d8afd90a10a0213a257486","bytes":2225},
+    "s0033": {"path":"upstream/components/ha-expansion-panel.ts","sha256":"7d5f248348e7a21dece73ebccd04754d53c857951ff9de8fb4d3b82572358ea7","bytes":6670},
+    "s0034": {"path":"upstream/common/util/render-status.ts","sha256":"c400bbf85718239e170931a7af1349da7d7d350a26492a061663aa3bd0ccddd1","bytes":224},
+    "s0035": {"packageManager":"pnpm10.34.0","node":"24.20.0","packages":{"$ref":"#/sharedValues/s0036"},"allRegistryIntegritiesMatchOfficialHaLock":true,"officialLock":{"$ref":"#/sharedValues/s0037"}},
+    "s0036": ["@ctrl/tinycolor@4.1.0","@floating-ui/core@1.8.0","@floating-ui/dom@1.8.0","@floating-ui/utils@0.2.12","@home-assistant/webawesome@3.14.0-ha.2","@konnorr/qr-creator@1.1.0","@lit-labs/ssr-client@1.1.8","@lit-labs/ssr-dom-shim@1.6.0","@lit-labs/ssr@4.1.0","@lit/context@1.1.6","@lit/react@1.0.8","@lit/reactive-element@2.1.2","@mdi/js@7.4.47","@parse5/tools@0.3.0","@shoelace-style/animations@1.2.0","@shoelace-style/localize@3.2.3","@types/trusted-types@2.0.7","composed-offset-position@0.0.6","data-uri-to-buffer@4.0.1","enhanced-resolve@5.26.0","entities@6.0.1","fetch-blob@3.2.0","formdata-polyfill@4.0.10","graceful-fs@4.2.11","lit-element@4.2.2","lit-html@3.3.3","lit@3.3.3","marked@11.2.0","nanoid@5.1.16","node-domexception@1.0.0","node-fetch@3.3.2","parse5@7.3.0","roboto-fontface@0.10.0","tapable@2.3.3","tinykeys@4.0.1","web-streams-polyfill@3.3.3"],
+    "s0037": {"url":"https://github.com/home-assistant/frontend/blob/20261028.8/pnpm-lock.yaml","sha256":"0656be1994b4a28a00e7f985036566e8b8390c27059d7b406feb9801e24c286b","yamlDocument":2,"verifiedPackages":36},
+    "s0038": [{"$ref":"#/sharedValues/s0039"},{"$ref":"#/sharedValues/s0040"},{"$ref":"#/sharedValues/s0041"}],
+    "s0039": {"source":"reference","path":"node_modules/roboto-fontface/fonts/roboto/Roboto-Regular.woff2","sha256":"47107401d0adb375ab9aa167f9d62489a849d510e740a307b5a4db60e5db3562"},
+    "s0040": {"source":"reference","path":"node_modules/roboto-fontface/fonts/roboto/Roboto-Medium.woff2","sha256":"96025fe9db6578d8bc7f4b8be739750b1490e07221c2b1f16acde2ea7669cedf"},
+    "s0041": {"source":"repository","path":"stories/assets/NotoSansArabic-Regular.ttf","sha256":"bdff3e5659d67e67def05b33f749683b9376ae819d65d3dd62ac4640b3aaef48"},
+    "s0042": {"typescript":"6.0.3","experimentalDecorators":true,"useDefineForClassFields":false,"litDecoratorSpecifierAlias":"lit/decorators => lit/decorators.js","declarationAliases":{"$ref":"#/sharedValues/s0043"},"litDirectiveSpecifierAlias":"lit/directives/if-defined => lit/directives/if-defined.js","compilerOnlyAnnotation":{"$ref":"#/sharedValues/s0044"},"compilerOnlyAnnotations":{"$ref":"#/sharedValues/s0045"}},
+    "s0043": ["Extensionless HA Switch import resolves to the same public switch.d.ts","Scroll-lock CSS module is explicitly typed as the actual Lit CSSResult","Extensionless HA Button import resolves to the same public button.d.ts","Extensionless HA list slot import resolves to the same public internal/slot.d.ts","Extensionless HA class-map import resolves to the same public Lit directive declaration","Extensionless HA Dropdown and DropdownItem imports resolve to their same public declarations","Extensionless HA side-effect Icon import resolves to the same public icon.d.ts"],
+    "s0044": {"file":"upstream/common/dom/compare-node-order.ts","sha256":"5e075ac131003713320a36f69c8c89f08bb8912554b4eb9b107ccbd4b336d73b","before":"const parent = cur.parentNode;","after":"const parent: ParentNode | null = cur.parentNode;","reason":"HA disables noImplicitAny; stricter TS6 inference reports TS7022. A hash-bound compiler-host annotation breaks the inference cycle; exact emitted JavaScript equivalence is required. Runtime builds always consume the unchanged original file."},
+    "s0045": [{"$ref":"#/sharedValues/s0044"},{"$ref":"#/sharedValues/s0046"}],
+    "s0046": {"file":"upstream/components/ha-expansion-panel.ts","sha256":"7d5f248348e7a21dece73ebccd04754d53c857951ff9de8fb4d3b82572358ea7","replacements":{"$ref":"#/sharedValues/s0047"},"reason":"The original omits two event parameter types because HA disables noImplicitAny. The strict compiler host adds actual Event/FocusEvent types only; exact emitted JavaScript equivalence is required. Runtime builds always consume the unchanged original file."},
+    "s0047": [{"before":"_toggleContainer(ev):","after":"_toggleContainer(ev: Event & {readonly key?: string}):"},{"before":"_focusChanged(ev) {","after":"_focusChanged(ev: FocusEvent) {"}],
+    "s0048": [{"$ref":"#/sharedValues/s0049"}],
+    "s0049": {"path":"patches/tinykeys@4.0.1.patch","sha256":"cdc7ece96d53357d38ff3c124a2553f86e3a5dc333d641d223eb6f07e28275f0","upstream":"https://github.com/home-assistant/frontend/blob/20261028.8/patches/tinykeys@4.0.1.patch"},
+    "s0050": {"host":{"$ref":"#/sharedValues/s0051"},"header":{"$ref":"#/sharedValues/s0053"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"none"},"region":{"$ref":"#/sharedValues/s0055"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"false","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "s0051": {"box":{"x":32,"y":32,"width":296,"height":48},"styles":{"$ref":"#/sharedValues/s0052"}},
+    "s0052": {"fontFamily":"Roboto, Noto, sans-serif","fontSize":"14px","fontWeight":"400","lineHeight":"22.4px","borderWidth":"0px","borderColor":"rgb(20, 20, 20)","borderRadius":"0px","backgroundColor":"rgba(0, 0, 0, 0)","color":"rgb(20, 20, 20)","boxShadow":"none"},
+    "s0053": {"box":{"x":40,"y":35.203125,"width":248,"height":41.578125},"styles":{"$ref":"#/sharedValues/s0054"}},
+    "s0054": {"fontFamily":"Roboto, Noto, sans-serif","fontSize":"14px","fontWeight":"500","lineHeight":"22.4px","borderWidth":"0px","borderColor":"rgb(20, 20, 20)","borderRadius":"0px","backgroundColor":"rgba(0, 0, 0, 0)","color":"rgb(20, 20, 20)","boxShadow":"none"},
+    "s0055": {"box":{"x":32,"y":80,"width":296,"height":0},"styles":{"$ref":"#/sharedValues/s0052"},"hidden":"true"},
+    "s0056": {"host":{"$ref":"#/sharedValues/s0051"},"header":{"$ref":"#/sharedValues/s0053"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"none"},"region":{"$ref":"#/sharedValues/s0055"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"false","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "s0057": {"pixels":384000,"changedPixels":0,"peakChannelDelta":0,"meanChannelDelta":0,"changedFraction":0,"alphaChanges":0,"exact":true,"accepted":true},
+    "s0058": {"host":{"$ref":"#/sharedValues/s0059"},"header":{"$ref":"#/sharedValues/s0053"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0060"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "s0059": {"box":{"x":32,"y":32,"width":296,"height":84.390625},"styles":{"$ref":"#/sharedValues/s0052"}},
+    "s0060": {"box":{"x":32,"y":94,"width":296,"height":22.390625},"styles":{"$ref":"#/sharedValues/s0052"},"hidden":"false"},
+    "s0061": {"host":{"$ref":"#/sharedValues/s0059"},"header":{"$ref":"#/sharedValues/s0053"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0060"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "s0062": {"host":{"$ref":"#/sharedValues/s0063"},"header":{"$ref":"#/sharedValues/s0065"},"chevron":{"box":{"x":295,"y":45,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"none"},"region":{"$ref":"#/sharedValues/s0066"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"false","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "s0063": {"box":{"x":32,"y":32,"width":296,"height":50},"styles":{"$ref":"#/sharedValues/s0064"}},
+    "s0064": {"fontFamily":"Roboto, Noto, sans-serif","fontSize":"14px","fontWeight":"400","lineHeight":"22.4px","borderWidth":"1px","borderColor":"rgba(0, 0, 0, 0.12)","borderRadius":"12px","backgroundColor":"rgba(0, 0, 0, 0)","color":"rgb(20, 20, 20)","boxShadow":"none"},
+    "s0065": {"box":{"x":41,"y":36.203125,"width":246,"height":41.578125},"styles":{"$ref":"#/sharedValues/s0054"}},
+    "s0066": {"box":{"x":33,"y":81,"width":294,"height":0},"styles":{"$ref":"#/sharedValues/s0052"},"hidden":"true"},
+    "s0067": {"host":{"$ref":"#/sharedValues/s0063"},"header":{"$ref":"#/sharedValues/s0065"},"chevron":{"box":{"x":295,"y":45,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"none"},"region":{"$ref":"#/sharedValues/s0066"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"false","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "s0068": {"host":{"$ref":"#/sharedValues/s0069"},"header":{"$ref":"#/sharedValues/s0065"},"chevron":{"box":{"x":295,"y":45,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0070"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "s0069": {"box":{"x":32,"y":32,"width":296,"height":100.390625},"styles":{"$ref":"#/sharedValues/s0064"}},
+    "s0070": {"box":{"x":33,"y":95,"width":294,"height":22.390625},"styles":{"$ref":"#/sharedValues/s0052"},"hidden":"false"},
+    "s0071": {"host":{"$ref":"#/sharedValues/s0069"},"header":{"$ref":"#/sharedValues/s0065"},"chevron":{"box":{"x":295,"y":45,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0070"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "s0072": {"host":{"$ref":"#/sharedValues/s0059"},"header":{"$ref":"#/sharedValues/s0073"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0060"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "s0073": {"box":{"x":40,"y":44.796875,"width":248,"height":22.390625},"styles":{"$ref":"#/sharedValues/s0054"}},
+    "s0074": {"host":{"$ref":"#/sharedValues/s0059"},"header":{"$ref":"#/sharedValues/s0073"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0060"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "s0075": {"host":{"$ref":"#/sharedValues/s0051"},"header":{"$ref":"#/sharedValues/s0076"},"chevron":{"box":{"x":40,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"none"},"region":{"$ref":"#/sharedValues/s0055"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"false","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "s0076": {"box":{"x":72,"y":35.203125,"width":248,"height":41.578125},"styles":{"$ref":"#/sharedValues/s0054"}},
+    "s0077": {"host":{"$ref":"#/sharedValues/s0051"},"header":{"$ref":"#/sharedValues/s0076"},"chevron":{"box":{"x":40,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"none"},"region":{"$ref":"#/sharedValues/s0055"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"false","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "s0078": {"host":{"$ref":"#/sharedValues/s0059"},"header":{"$ref":"#/sharedValues/s0076"},"chevron":{"box":{"x":40,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0060"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "s0079": {"host":{"$ref":"#/sharedValues/s0059"},"header":{"$ref":"#/sharedValues/s0076"},"chevron":{"box":{"x":40,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0060"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "s0080": {"host":{"$ref":"#/sharedValues/s0059"},"header":{"$ref":"#/sharedValues/s0081"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0060"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "s0081": {"box":{"x":72,"y":35.203125,"width":216,"height":41.578125},"styles":{"$ref":"#/sharedValues/s0054"}},
+    "s0082": {"host":{"$ref":"#/sharedValues/s0059"},"header":{"$ref":"#/sharedValues/s0081"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0060"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "s0083": {"host":{"$ref":"#/sharedValues/s0059"},"header":{"$ref":"#/sharedValues/s0084"},"chevron":{"box":{"x":248,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0060"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "s0084": {"box":{"x":72,"y":35.203125,"width":168,"height":41.578125},"styles":{"$ref":"#/sharedValues/s0054"}},
+    "s0085": {"host":{"$ref":"#/sharedValues/s0059"},"header":{"$ref":"#/sharedValues/s0084"},"chevron":{"box":{"x":248,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0060"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "s0086": {"host":{"$ref":"#/sharedValues/s0087"},"header":{"$ref":"#/sharedValues/s0088"},"chevron":{"box":{"x":255,"y":64.171875,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0089"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":86.359375},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":320,"viewport":320},
+    "s0087": {"box":{"x":32,"y":32,"width":256,"height":138.75},"styles":{"$ref":"#/sharedValues/s0064"}},
+    "s0088": {"box":{"x":41,"y":33,"width":206,"height":86.359375},"styles":{"$ref":"#/sharedValues/s0054"}},
+    "s0089": {"box":{"x":33,"y":133.359375,"width":254,"height":22.390625},"styles":{"$ref":"#/sharedValues/s0052"},"hidden":"false"},
+    "s0090": {"host":{"$ref":"#/sharedValues/s0087"},"header":{"$ref":"#/sharedValues/s0088"},"chevron":{"box":{"x":255,"y":64.171875,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0089"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":86.359375},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":320,"viewport":320},
+    "s0091": {"pixels":128000,"changedPixels":0,"peakChannelDelta":0,"meanChannelDelta":0,"changedFraction":0,"alphaChanges":0,"exact":true,"accepted":true},
+    "s0092": {"host":{"$ref":"#/sharedValues/s0093"},"header":{"$ref":"#/sharedValues/s0094"},"chevron":{"box":{"x":896,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0095"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "s0093": {"box":{"x":632,"y":32,"width":296,"height":84.390625},"styles":{"$ref":"#/sharedValues/s0052"}},
+    "s0094": {"box":{"x":640,"y":35.203125,"width":216,"height":41.578125},"styles":{"$ref":"#/sharedValues/s0054"}},
+    "s0095": {"box":{"x":632,"y":94,"width":296,"height":22.390625},"styles":{"$ref":"#/sharedValues/s0052"},"hidden":"false"},
+    "s0096": {"host":{"$ref":"#/sharedValues/s0093"},"header":{"$ref":"#/sharedValues/s0094"},"chevron":{"box":{"x":896,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0095"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "s0097": {"host":{"$ref":"#/sharedValues/s0098"},"header":{"$ref":"#/sharedValues/s0100"},"chevron":{"box":{"x":295,"y":47,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0102"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":52},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "s0098": {"box":{"x":32,"y":32,"width":296,"height":117},"styles":{"$ref":"#/sharedValues/s0099"}},
+    "s0099": {"fontFamily":"Roboto, Noto, sans-serif","fontSize":"17.5px","fontWeight":"400","lineHeight":"28px","borderWidth":"1px","borderColor":"rgba(0, 0, 0, 0.12)","borderRadius":"12px","backgroundColor":"rgba(0, 0, 0, 0)","color":"rgb(20, 20, 20)","boxShadow":"none"},
+    "s0100": {"box":{"x":41,"y":33,"width":246,"height":52},"styles":{"$ref":"#/sharedValues/s0101"}},
+    "s0101": {"fontFamily":"Roboto, Noto, sans-serif","fontSize":"17.5px","fontWeight":"500","lineHeight":"28px","borderWidth":"0px","borderColor":"rgb(20, 20, 20)","borderRadius":"0px","backgroundColor":"rgba(0, 0, 0, 0)","color":"rgb(20, 20, 20)","boxShadow":"none"},
+    "s0102": {"box":{"x":33,"y":102.5,"width":294,"height":28},"styles":{"$ref":"#/sharedValues/s0103"},"hidden":"false"},
+    "s0103": {"fontFamily":"Roboto, Noto, sans-serif","fontSize":"17.5px","fontWeight":"400","lineHeight":"28px","borderWidth":"0px","borderColor":"rgb(20, 20, 20)","borderRadius":"0px","backgroundColor":"rgba(0, 0, 0, 0)","color":"rgb(20, 20, 20)","boxShadow":"none"},
+    "s0104": {"host":{"$ref":"#/sharedValues/s0098"},"header":{"$ref":"#/sharedValues/s0100"},"chevron":{"box":{"x":295,"y":47,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0102"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":52},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "s0105": {"host":{"$ref":"#/sharedValues/s0106"},"header":{"$ref":"#/sharedValues/s0108"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"none"},"region":{"$ref":"#/sharedValues/s0110"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"false","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "s0106": {"box":{"x":32,"y":32,"width":296,"height":48},"styles":{"$ref":"#/sharedValues/s0107"}},
+    "s0107": {"fontFamily":"Roboto, Noto, sans-serif","fontSize":"14px","fontWeight":"400","lineHeight":"22.4px","borderWidth":"0px","borderColor":"rgb(225, 225, 225)","borderRadius":"0px","backgroundColor":"rgba(0, 0, 0, 0)","color":"rgb(225, 225, 225)","boxShadow":"none"},
+    "s0108": {"box":{"x":40,"y":35.203125,"width":248,"height":41.578125},"styles":{"$ref":"#/sharedValues/s0109"}},
+    "s0109": {"fontFamily":"Roboto, Noto, sans-serif","fontSize":"14px","fontWeight":"500","lineHeight":"22.4px","borderWidth":"0px","borderColor":"rgb(225, 225, 225)","borderRadius":"0px","backgroundColor":"rgba(0, 0, 0, 0)","color":"rgb(225, 225, 225)","boxShadow":"none"},
+    "s0110": {"box":{"x":32,"y":80,"width":296,"height":0},"styles":{"$ref":"#/sharedValues/s0107"},"hidden":"true"},
+    "s0111": {"host":{"$ref":"#/sharedValues/s0106"},"header":{"$ref":"#/sharedValues/s0108"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"none"},"region":{"$ref":"#/sharedValues/s0110"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"false","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "s0112": {"host":{"$ref":"#/sharedValues/s0113"},"header":{"$ref":"#/sharedValues/s0108"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0114"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "s0113": {"box":{"x":32,"y":32,"width":296,"height":84.390625},"styles":{"$ref":"#/sharedValues/s0107"}},
+    "s0114": {"box":{"x":32,"y":94,"width":296,"height":22.390625},"styles":{"$ref":"#/sharedValues/s0107"},"hidden":"false"},
+    "s0115": {"host":{"$ref":"#/sharedValues/s0113"},"header":{"$ref":"#/sharedValues/s0108"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0114"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "s0116": {"host":{"$ref":"#/sharedValues/s0117"},"header":{"$ref":"#/sharedValues/s0119"},"chevron":{"box":{"x":295,"y":45,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"none"},"region":{"$ref":"#/sharedValues/s0120"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"false","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "s0117": {"box":{"x":32,"y":32,"width":296,"height":50},"styles":{"$ref":"#/sharedValues/s0118"}},
+    "s0118": {"fontFamily":"Roboto, Noto, sans-serif","fontSize":"14px","fontWeight":"400","lineHeight":"22.4px","borderWidth":"1px","borderColor":"rgba(225, 225, 225, 0.12)","borderRadius":"12px","backgroundColor":"rgba(0, 0, 0, 0)","color":"rgb(225, 225, 225)","boxShadow":"none"},
+    "s0119": {"box":{"x":41,"y":36.203125,"width":246,"height":41.578125},"styles":{"$ref":"#/sharedValues/s0109"}},
+    "s0120": {"box":{"x":33,"y":81,"width":294,"height":0},"styles":{"$ref":"#/sharedValues/s0107"},"hidden":"true"},
+    "s0121": {"host":{"$ref":"#/sharedValues/s0117"},"header":{"$ref":"#/sharedValues/s0119"},"chevron":{"box":{"x":295,"y":45,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"none"},"region":{"$ref":"#/sharedValues/s0120"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"false","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "s0122": {"pixels":384000,"changedPixels":51,"peakChannelDelta":1,"meanChannelDelta":0.0001328125,"changedFraction":0.0001328125,"alphaChanges":0,"exact":false,"accepted":true},
+    "s0123": {"host":{"$ref":"#/sharedValues/s0124"},"header":{"$ref":"#/sharedValues/s0119"},"chevron":{"box":{"x":295,"y":45,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0125"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "s0124": {"box":{"x":32,"y":32,"width":296,"height":100.390625},"styles":{"$ref":"#/sharedValues/s0118"}},
+    "s0125": {"box":{"x":33,"y":95,"width":294,"height":22.390625},"styles":{"$ref":"#/sharedValues/s0107"},"hidden":"false"},
+    "s0126": {"host":{"$ref":"#/sharedValues/s0124"},"header":{"$ref":"#/sharedValues/s0119"},"chevron":{"box":{"x":295,"y":45,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0125"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "s0127": {"pixels":384000,"changedPixels":22,"peakChannelDelta":1,"meanChannelDelta":5.7291666666666666e-05,"changedFraction":5.7291666666666666e-05,"alphaChanges":0,"exact":false,"accepted":true},
+    "s0128": {"pixels":384000,"changedPixels":41,"peakChannelDelta":1,"meanChannelDelta":0.00010677083333333334,"changedFraction":0.00010677083333333334,"alphaChanges":0,"exact":false,"accepted":true},
+    "s0129": {"pixels":384000,"changedPixels":19,"peakChannelDelta":1,"meanChannelDelta":4.9479166666666665e-05,"changedFraction":4.9479166666666665e-05,"alphaChanges":0,"exact":false,"accepted":true},
+    "s0130": {"host":{"$ref":"#/sharedValues/s0113"},"header":{"$ref":"#/sharedValues/s0131"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0114"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "s0131": {"box":{"x":40,"y":44.796875,"width":248,"height":22.390625},"styles":{"$ref":"#/sharedValues/s0109"}},
+    "s0132": {"host":{"$ref":"#/sharedValues/s0113"},"header":{"$ref":"#/sharedValues/s0131"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0114"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "s0133": {"host":{"$ref":"#/sharedValues/s0106"},"header":{"$ref":"#/sharedValues/s0134"},"chevron":{"box":{"x":40,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"none"},"region":{"$ref":"#/sharedValues/s0110"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"false","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "s0134": {"box":{"x":72,"y":35.203125,"width":248,"height":41.578125},"styles":{"$ref":"#/sharedValues/s0109"}},
+    "s0135": {"host":{"$ref":"#/sharedValues/s0106"},"header":{"$ref":"#/sharedValues/s0134"},"chevron":{"box":{"x":40,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"none"},"region":{"$ref":"#/sharedValues/s0110"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"false","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "s0136": {"host":{"$ref":"#/sharedValues/s0113"},"header":{"$ref":"#/sharedValues/s0134"},"chevron":{"box":{"x":40,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0114"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "s0137": {"host":{"$ref":"#/sharedValues/s0113"},"header":{"$ref":"#/sharedValues/s0134"},"chevron":{"box":{"x":40,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0114"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "s0138": {"host":{"$ref":"#/sharedValues/s0113"},"header":{"$ref":"#/sharedValues/s0139"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0114"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "s0139": {"box":{"x":72,"y":35.203125,"width":216,"height":41.578125},"styles":{"$ref":"#/sharedValues/s0109"}},
+    "s0140": {"host":{"$ref":"#/sharedValues/s0113"},"header":{"$ref":"#/sharedValues/s0139"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0114"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "s0141": {"host":{"$ref":"#/sharedValues/s0113"},"header":{"$ref":"#/sharedValues/s0142"},"chevron":{"box":{"x":248,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0114"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "s0142": {"box":{"x":72,"y":35.203125,"width":168,"height":41.578125},"styles":{"$ref":"#/sharedValues/s0109"}},
+    "s0143": {"host":{"$ref":"#/sharedValues/s0113"},"header":{"$ref":"#/sharedValues/s0142"},"chevron":{"box":{"x":248,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0114"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "s0144": {"host":{"$ref":"#/sharedValues/s0145"},"header":{"$ref":"#/sharedValues/s0146"},"chevron":{"box":{"x":255,"y":64.171875,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0147"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":86.359375},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":320,"viewport":320},
+    "s0145": {"box":{"x":32,"y":32,"width":256,"height":138.75},"styles":{"$ref":"#/sharedValues/s0118"}},
+    "s0146": {"box":{"x":41,"y":33,"width":206,"height":86.359375},"styles":{"$ref":"#/sharedValues/s0109"}},
+    "s0147": {"box":{"x":33,"y":133.359375,"width":254,"height":22.390625},"styles":{"$ref":"#/sharedValues/s0107"},"hidden":"false"},
+    "s0148": {"host":{"$ref":"#/sharedValues/s0145"},"header":{"$ref":"#/sharedValues/s0146"},"chevron":{"box":{"x":255,"y":64.171875,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0147"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":86.359375},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":320,"viewport":320},
+    "s0149": {"pixels":128000,"changedPixels":51,"peakChannelDelta":1,"meanChannelDelta":0.0003984375,"changedFraction":0.0003984375,"alphaChanges":0,"exact":false,"accepted":true},
+    "s0150": {"host":{"$ref":"#/sharedValues/s0151"},"header":{"$ref":"#/sharedValues/s0152"},"chevron":{"box":{"x":896,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0153"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "s0151": {"box":{"x":632,"y":32,"width":296,"height":84.390625},"styles":{"$ref":"#/sharedValues/s0107"}},
+    "s0152": {"box":{"x":640,"y":35.203125,"width":216,"height":41.578125},"styles":{"$ref":"#/sharedValues/s0109"}},
+    "s0153": {"box":{"x":632,"y":94,"width":296,"height":22.390625},"styles":{"$ref":"#/sharedValues/s0107"},"hidden":"false"},
+    "s0154": {"host":{"$ref":"#/sharedValues/s0151"},"header":{"$ref":"#/sharedValues/s0152"},"chevron":{"box":{"x":896,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0153"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "s0155": {"host":{"$ref":"#/sharedValues/s0156"},"header":{"$ref":"#/sharedValues/s0158"},"chevron":{"box":{"x":295,"y":47,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0160"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":52},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "s0156": {"box":{"x":32,"y":32,"width":296,"height":117},"styles":{"$ref":"#/sharedValues/s0157"}},
+    "s0157": {"fontFamily":"Roboto, Noto, sans-serif","fontSize":"17.5px","fontWeight":"400","lineHeight":"28px","borderWidth":"1px","borderColor":"rgba(225, 225, 225, 0.12)","borderRadius":"12px","backgroundColor":"rgba(0, 0, 0, 0)","color":"rgb(225, 225, 225)","boxShadow":"none"},
+    "s0158": {"box":{"x":41,"y":33,"width":246,"height":52},"styles":{"$ref":"#/sharedValues/s0159"}},
+    "s0159": {"fontFamily":"Roboto, Noto, sans-serif","fontSize":"17.5px","fontWeight":"500","lineHeight":"28px","borderWidth":"0px","borderColor":"rgb(225, 225, 225)","borderRadius":"0px","backgroundColor":"rgba(0, 0, 0, 0)","color":"rgb(225, 225, 225)","boxShadow":"none"},
+    "s0160": {"box":{"x":33,"y":102.5,"width":294,"height":28},"styles":{"$ref":"#/sharedValues/s0161"},"hidden":"false"},
+    "s0161": {"fontFamily":"Roboto, Noto, sans-serif","fontSize":"17.5px","fontWeight":"400","lineHeight":"28px","borderWidth":"0px","borderColor":"rgb(225, 225, 225)","borderRadius":"0px","backgroundColor":"rgba(0, 0, 0, 0)","color":"rgb(225, 225, 225)","boxShadow":"none"},
+    "s0162": {"host":{"$ref":"#/sharedValues/s0156"},"header":{"$ref":"#/sharedValues/s0158"},"chevron":{"box":{"x":295,"y":47,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0160"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":52},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "s0163": {"pixels":384000,"changedPixels":27,"peakChannelDelta":1,"meanChannelDelta":7.03125e-05,"changedFraction":7.03125e-05,"alphaChanges":0,"exact":false,"accepted":true},
+    "s0164": {"pixels":384000,"changedPixels":24,"peakChannelDelta":1,"meanChannelDelta":6.25e-05,"changedFraction":6.25e-05,"alphaChanges":0,"exact":false,"accepted":true},
+    "s0165": {"nativeDisabled":true,"namedFallback":true,"focusRetained":true,"noDisabledIntent":true,"formValue":"Draft <b>literal</b> 🧹"},
+    "s0166": {"host":{"$ref":"#/sharedValues/s0051"},"header":{"$ref":"#/sharedValues/s0167"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"none"},"region":{"$ref":"#/sharedValues/s0055"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"false","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "s0167": {"box":{"x":40,"y":35.19999694824219,"width":248,"height":41.600006103515625},"styles":{"$ref":"#/sharedValues/s0054"}},
+    "s0168": {"host":{"$ref":"#/sharedValues/s0051"},"header":{"$ref":"#/sharedValues/s0167"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"none"},"region":{"$ref":"#/sharedValues/s0055"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"false","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "s0169": {"host":{"$ref":"#/sharedValues/s0170"},"header":{"$ref":"#/sharedValues/s0167"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0171"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "s0170": {"box":{"x":32,"y":32,"width":296,"height":84.39999389648438},"styles":{"$ref":"#/sharedValues/s0052"}},
+    "s0171": {"box":{"x":32,"y":94,"width":296,"height":22.399993896484375},"styles":{"$ref":"#/sharedValues/s0052"},"hidden":"false"},
+    "s0172": {"host":{"$ref":"#/sharedValues/s0170"},"header":{"$ref":"#/sharedValues/s0167"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0171"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "s0173": {"box":{"x":41,"y":36.19999694824219,"width":246,"height":41.600006103515625},"styles":{"$ref":"#/sharedValues/s0054"}},
+    "s0174": {"box":{"x":32,"y":32,"width":296,"height":100.39999389648438},"styles":{"$ref":"#/sharedValues/s0064"}},
+    "s0175": {"box":{"x":33,"y":95,"width":294,"height":22.399993896484375},"styles":{"$ref":"#/sharedValues/s0052"},"hidden":"false"},
+    "s0176": {"box":{"x":40,"y":44.80000305175781,"width":248,"height":22.399993896484375},"styles":{"$ref":"#/sharedValues/s0054"}},
+    "s0177": {"box":{"x":72,"y":35.19999694824219,"width":248,"height":41.600006103515625},"styles":{"$ref":"#/sharedValues/s0054"}},
+    "s0178": {"box":{"x":72,"y":35.19999694824219,"width":216,"height":41.600006103515625},"styles":{"$ref":"#/sharedValues/s0054"}},
+    "s0179": {"box":{"x":72,"y":35.19999694824219,"width":168,"height":41.600006103515625},"styles":{"$ref":"#/sharedValues/s0054"}},
+    "s0180": {"box":{"x":32,"y":32,"width":256,"height":138.8000030517578},"styles":{"$ref":"#/sharedValues/s0064"}},
+    "s0181": {"box":{"x":41,"y":33,"width":206,"height":86.39999389648438},"styles":{"$ref":"#/sharedValues/s0054"}},
+    "s0182": {"box":{"x":255,"y":64.19999694824219,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},
+    "s0183": {"box":{"x":33,"y":133.39999389648438,"width":254,"height":22.400009155273438},"styles":{"$ref":"#/sharedValues/s0052"},"hidden":"false"},
+    "s0184": {"box":{"x":632,"y":32,"width":296,"height":84.39999389648438},"styles":{"$ref":"#/sharedValues/s0052"}},
+    "s0185": {"box":{"x":640,"y":35.19999694824219,"width":216,"height":41.600006103515625},"styles":{"$ref":"#/sharedValues/s0054"}},
+    "s0186": {"box":{"x":632,"y":94,"width":296,"height":22.399993896484375},"styles":{"$ref":"#/sharedValues/s0052"},"hidden":"false"},
+    "s0187": {"host":{"$ref":"#/sharedValues/s0106"},"header":{"$ref":"#/sharedValues/s0188"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"none"},"region":{"$ref":"#/sharedValues/s0110"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"false","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "s0188": {"box":{"x":40,"y":35.19999694824219,"width":248,"height":41.600006103515625},"styles":{"$ref":"#/sharedValues/s0109"}},
+    "s0189": {"host":{"$ref":"#/sharedValues/s0106"},"header":{"$ref":"#/sharedValues/s0188"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"none"},"region":{"$ref":"#/sharedValues/s0110"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"false","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "s0190": {"host":{"$ref":"#/sharedValues/s0191"},"header":{"$ref":"#/sharedValues/s0188"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0192"},"nativeSummary":{"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":48},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "s0191": {"box":{"x":32,"y":32,"width":296,"height":84.39999389648438},"styles":{"$ref":"#/sharedValues/s0107"}},
+    "s0192": {"box":{"x":32,"y":94,"width":296,"height":22.399993896484375},"styles":{"$ref":"#/sharedValues/s0107"},"hidden":"false"},
+    "s0193": {"host":{"$ref":"#/sharedValues/s0191"},"header":{"$ref":"#/sharedValues/s0188"},"chevron":{"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},"region":{"$ref":"#/sharedValues/s0192"},"nativeSummary":{"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":48},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "s0194": {"box":{"x":41,"y":36.19999694824219,"width":246,"height":41.600006103515625},"styles":{"$ref":"#/sharedValues/s0109"}},
+    "s0195": {"box":{"x":32,"y":32,"width":296,"height":100.39999389648438},"styles":{"$ref":"#/sharedValues/s0118"}},
+    "s0196": {"box":{"x":33,"y":95,"width":294,"height":22.399993896484375},"styles":{"$ref":"#/sharedValues/s0107"},"hidden":"false"},
+    "s0197": {"box":{"x":40,"y":44.80000305175781,"width":248,"height":22.399993896484375},"styles":{"$ref":"#/sharedValues/s0109"}},
+    "s0198": {"box":{"x":72,"y":35.19999694824219,"width":248,"height":41.600006103515625},"styles":{"$ref":"#/sharedValues/s0109"}},
+    "s0199": {"box":{"x":72,"y":35.19999694824219,"width":216,"height":41.600006103515625},"styles":{"$ref":"#/sharedValues/s0109"}},
+    "s0200": {"box":{"x":72,"y":35.19999694824219,"width":168,"height":41.600006103515625},"styles":{"$ref":"#/sharedValues/s0109"}},
+    "s0201": {"box":{"x":32,"y":32,"width":256,"height":138.8000030517578},"styles":{"$ref":"#/sharedValues/s0118"}},
+    "s0202": {"box":{"x":41,"y":33,"width":206,"height":86.39999389648438},"styles":{"$ref":"#/sharedValues/s0109"}},
+    "s0203": {"box":{"x":255,"y":64.19999694824219,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},
+    "s0204": {"box":{"x":33,"y":133.39999389648438,"width":254,"height":22.400009155273438},"styles":{"$ref":"#/sharedValues/s0107"},"hidden":"false"},
+    "s0205": {"box":{"x":632,"y":32,"width":296,"height":84.39999389648438},"styles":{"$ref":"#/sharedValues/s0107"}},
+    "s0206": {"box":{"x":640,"y":35.19999694824219,"width":216,"height":41.600006103515625},"styles":{"$ref":"#/sharedValues/s0109"}},
+    "s0207": {"box":{"x":632,"y":94,"width":296,"height":22.399993896484375},"styles":{"$ref":"#/sharedValues/s0107"},"hidden":"false"},
+    "s0208": {"nativeAX":null,"actualNativeKeyboard":true,"actualRelation":true,"independentSecondary":true,"retainedNativeFormValue":true,"collapsedContentInert":true,"contentFocusReturn":true,"outsideFocusNotStolen":true,"shadowRootDisabledFallback":{"$ref":"#/sharedValues/s0165"},"neverSubmitsParentForm":true,"cancellation":true,"teardown":{"noDetachedIntent":true,"applicationValueRetained":true}}
+  }
+}

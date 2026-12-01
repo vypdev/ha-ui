@@ -41,6 +41,15 @@
       ],
       "@home-assistant/webawesome/dist/components/tooltip/tooltip": [
         "./node_modules/@home-assistant/webawesome/dist/components/tooltip/tooltip.d.ts"
+      ],
+      "@home-assistant/webawesome/dist/components/dropdown/dropdown": [
+        "./node_modules/@home-assistant/webawesome/dist/components/dropdown/dropdown.d.ts"
+      ],
+      "@home-assistant/webawesome/dist/components/dropdown-item/dropdown-item": [
+        "./node_modules/@home-assistant/webawesome/dist/components/dropdown-item/dropdown-item.d.ts"
+      ],
+      "@home-assistant/webawesome/dist/components/icon/icon": [
+        "./node_modules/@home-assistant/webawesome/dist/components/icon/icon.d.ts"
       ]
     }
   },

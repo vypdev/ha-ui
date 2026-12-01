@@ -36,3 +36,7 @@ export {default as List} from './List.svelte';
 export type {InteractiveRowProps,ListProps} from './types.js';
 export {default as Tooltip} from './Tooltip.svelte';
 export type {TooltipProps} from './types.js';
+
+export {default as Menu} from './Menu.svelte';
+export {default as Expansion} from './Expansion.svelte';
+export type {MenuProps,ExpansionProps} from './types.js';

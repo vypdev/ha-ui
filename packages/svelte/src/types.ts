@@ -87,3 +87,10 @@ export interface ListProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'
 import type {TooltipState,TooltipRequestDetail} from '@vypdev/ha-ui/tooltip-contracts';
 import type {TooltipRequestEvent} from '@vypdev/ha-ui/tooltip';
 export interface TooltipProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'|'style'|'lang'|'dir'> {state:TooltipState;anchor?:HTMLElement|null;children?:Snippet;onOpenRequest?:(event:TooltipRequestEvent)=>void;onOpenChange?:(detail:TooltipRequestDetail)=>void;}
+
+import type {MenuState,MenuRequestDetail,MenuSelectDetail} from '@vypdev/ha-ui/menu-contracts';
+import type {MenuRequestEvent,MenuSelectEvent} from '@vypdev/ha-ui/menu';
+export interface MenuProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'|'style'|'lang'|'dir'> {state:MenuState;onOpenRequest?:(event:MenuRequestEvent)=>void;onOpenChange?:(detail:MenuRequestDetail)=>void;onSelectRequest?:(event:MenuSelectEvent)=>void;onSelect?:(detail:MenuSelectDetail)=>void;}
+import type {ExpansionState,ExpansionRequestDetail} from '@vypdev/ha-ui/expansion-contracts';
+import type {ExpansionRequestEvent} from '@vypdev/ha-ui/expansion';
+export interface ExpansionProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'|'style'|'lang'|'dir'> {state:ExpansionState;children?:Snippet;leading?:Snippet;actions?:Snippet;onExpandedRequest?:(event:ExpansionRequestEvent)=>void;onExpandedChange?:(detail:ExpansionRequestDetail)=>void;}

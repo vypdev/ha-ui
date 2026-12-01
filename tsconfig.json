@@ -116,6 +116,18 @@
       ],
       "@vypdev/ha-ui/tooltip": [
         "./packages/core/src/components/tooltip.ts"
+      ],
+      "@vypdev/ha-ui/menu-contracts": [
+        "./packages/core/src/menu-contracts.ts"
+      ],
+      "@vypdev/ha-ui/menu": [
+        "./packages/core/src/components/menu.ts"
+      ],
+      "@vypdev/ha-ui/expansion-contracts": [
+        "./packages/core/src/expansion-contracts.ts"
+      ],
+      "@vypdev/ha-ui/expansion": [
+        "./packages/core/src/components/expansion.ts"
       ]
     }
   },

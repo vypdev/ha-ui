@@ -457,3 +457,31 @@ The four installed consumers cover native Space/arrows, successful named form
 entries, cancellation, disabled selection recovery, reset, callback replacement
 and retained-host teardown/remount. See the [public contract](radio-contract.md)
 for scoped peer membership, actual legend and unavailable-value semantics.
+
+## Controlled Menu and Expansion bindings
+
+All four packages export `Menu` and `Expansion`. Explicitly register their core
+tags at the client boundary; Menu also registers its compatible shared trigger.
+Use the pure `menuState` and `expansionState` factories from the core contract
+entrypoints. The application supplies the next accepted state.
+
+Menu exposes `openRequest`/`openChange` and `selectRequest`/`select` through each
+framework's existing callback/output naming convention. Expansion exposes
+`expandedRequest`/`expandedChange`. Request observers receive the cancelable
+original event before the accepted callback receives its validated frozen detail.
+Descendant intents do not invoke the outer binding's callback.
+
+Expansion projects default application content, a decorative leading icon and
+independent actions. React uses `children`, `leading` and `actions`; Vue uses
+default, `leading` and `actions` slots; Svelte uses the corresponding snippets.
+Angular projects normal children plus `slot="leading-icon"` and `slot="actions"`.
+The core keeps application forms mounted while collapsed. Secondary commands
+are siblings of the actual disclosure button.
+
+Source coverage, all four compiled installed binding journeys, all ten installed
+phases, independent-original comparisons and the complete local catalog pass.
+Production Next.js, Nuxt and SvelteKit shells execute pure contracts on the server
+and verify native relations, keyboard interaction, retained draft content and
+teardown/remount on the client. Matching-head remote and human/device qualification
+remain separate; see the [Menu](menu-contract.md) and [Expansion](expansion-contract.md)
+contracts for precise visual results and remaining zoom checks.

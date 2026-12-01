@@ -35,6 +35,8 @@ test('the pure contract does not acquire framework or application imports', () =
   expect(imports(readFileSync('packages/core/src/icon-button-contracts.ts','utf8'))).toEqual(['./button-contracts.js']);
   expect(imports(readFileSync('packages/core/src/switch-contracts.ts','utf8'))).toEqual(['./presentation-text.js']);
   expect(imports(readFileSync('packages/core/src/radio-contracts.ts','utf8'))).toEqual(['./switch-contracts.js','./select-contracts.js']);
+  expect(imports(readFileSync('packages/core/src/menu-contracts.ts','utf8'))).toEqual(['./interactive-row-contracts.js','./presentation-text.js']);
+  expect(imports(readFileSync('packages/core/src/expansion-contracts.ts','utf8'))).toEqual(['./presentation-text.js']);
   expect(imports(readFileSync('packages/core/src/tooltip-contracts.ts','utf8'))).toEqual(['./presentation-text.js']);
   expect(imports(readFileSync('packages/core/src/interactive-row-contracts.ts','utf8'))).toEqual(['./contracts.js','./layout-contracts.js']);
   expect(imports(readFileSync('packages/core/src/checkbox-contracts.ts','utf8'))).toEqual(['./presentation-text.js']);
@@ -130,7 +132,7 @@ test('framework entrypoints never import the core DOM renderer at runtime or reg
     const code=file.endsWith('.svelte')?original.match(/<script[^>]*>([\s\S]*?)<\/script>/u)[1]:original;
     const parsed=ts.createSourceFile('source.ts',code,ts.ScriptTarget.Latest,true);
     for (const node of parsed.statements) if (ts.isImportDeclaration(node) && node.moduleSpecifier.text.startsWith('@vypdev/ha-ui'))
-      expect(node.importClause.isTypeOnly||['@vypdev/ha-ui/tooltip-contracts','@vypdev/ha-ui/interactive-row-contracts','@vypdev/ha-ui/radio-contracts','@vypdev/ha-ui/icon-button-contracts','@vypdev/ha-ui/switch-contracts','@vypdev/ha-ui/textarea-contracts','@vypdev/ha-ui/field-contracts','@vypdev/ha-ui/button-contracts','@vypdev/ha-ui/select-contracts','@vypdev/ha-ui/checkbox-contracts','@vypdev/ha-ui/dialog-contracts'].includes(node.moduleSpecifier.text),file).toBe(true);
+      expect(node.importClause.isTypeOnly||['@vypdev/ha-ui/menu-contracts','@vypdev/ha-ui/expansion-contracts','@vypdev/ha-ui/tooltip-contracts','@vypdev/ha-ui/interactive-row-contracts','@vypdev/ha-ui/radio-contracts','@vypdev/ha-ui/icon-button-contracts','@vypdev/ha-ui/switch-contracts','@vypdev/ha-ui/textarea-contracts','@vypdev/ha-ui/field-contracts','@vypdev/ha-ui/button-contracts','@vypdev/ha-ui/select-contracts','@vypdev/ha-ui/checkbox-contracts','@vypdev/ha-ui/dialog-contracts'].includes(node.moduleSpecifier.text),file).toBe(true);
     expect(code).not.toMatch(/customElements|registerTabs/u);
   }
 });

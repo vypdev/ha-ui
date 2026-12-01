@@ -54,7 +54,9 @@ original non-scrolling paint; scrolling is enabled only for actual overflow.
 An unnecessary Chromium scroll paint layer changed dark glyphs by one RGB
 level, so this was corrected in the renderer rather than hidden by a tolerance.
 Serialized CSS dimensions preserve the original centered subpixel placement
-when font scale is fractional. Disconnection cancels timers,
+when font scale is fractional. Resize delivery coalesces into an owned frame
+outside ResizeObserver notification; retired observers and queued frames cannot
+reposition a new session. Disconnection cancels frames, timers,
 observers, the popover and the owned description relation. No parent state,
 credentials, storage, household API or private HA runtime is read.
 
