@@ -9,6 +9,40 @@ export interface TabsProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'
 }
 
 import type {TextFieldState} from '@vypdev/ha-ui/field-contracts';
+import type {NumberFieldState, NumberFieldValue} from '@vypdev/ha-ui/number-field-contracts';
+import type {NumberFieldEvent} from '@vypdev/ha-ui/number-field';
+import type {SliderState} from '@vypdev/ha-ui/slider-contracts';
+import type {SliderEvent} from '@vypdev/ha-ui/slider';
+import type {ToastIntent, ToastState} from '@vypdev/ha-ui/toast-contracts';
+import type {ToastRequestEvent} from '@vypdev/ha-ui/toast';
+
+export interface ToastProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'class' | 'style' | 'dir' | 'lang'> {
+  state: ToastState;
+  onRequest?: (event: ToastRequestEvent) => void;
+  onIntent?: (intent: ToastIntent) => void;
+}
+
+export interface SliderProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'class' | 'style' | 'dir' | 'lang'> {
+  state: SliderState;
+  value: number;
+  defaultValue?: number;
+  disabled?: boolean;
+  name?: string;
+  form?: string;
+  onValueRequest?: (event: SliderEvent) => void;
+  onValueChange?: (value: number) => void;
+}
+
+export interface NumberFieldProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'class' | 'style' | 'dir' | 'lang'> {
+  state: NumberFieldState;
+  value: NumberFieldValue;
+  defaultValue?: NumberFieldValue;
+  name?: string;
+  disabled?: boolean;
+  form?: string;
+  onValueRequest?: (event: NumberFieldEvent) => void;
+  onValueChange?: (value: NumberFieldValue) => void;
+}
 import type {FieldValueEvent} from '@vypdev/ha-ui/field';
 export interface TextFieldProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'|'style'|'lang'|'dir'> {
   state:TextFieldState;value:string;name?:string;defaultValue?:string;disabled?:boolean;form?:string;
@@ -94,3 +128,34 @@ export interface MenuProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'
 import type {ExpansionState,ExpansionRequestDetail} from '@vypdev/ha-ui/expansion-contracts';
 import type {ExpansionRequestEvent} from '@vypdev/ha-ui/expansion';
 export interface ExpansionProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'|'style'|'lang'|'dir'> {state:ExpansionState;children?:Snippet;leading?:Snippet;actions?:Snippet;onExpandedRequest?:(event:ExpansionRequestEvent)=>void;onExpandedChange?:(detail:ExpansionRequestDetail)=>void;}
+
+import type {ChipState,ChipIntent} from '@vypdev/ha-ui/chip-badge-contracts';
+import type {ChipRequestEvent} from '@vypdev/ha-ui/chip';
+export interface ChipProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'|'style'|'lang'|'dir'> {state:ChipState;onRequest?:(event:ChipRequestEvent)=>void;onIntent?:(detail:ChipIntent)=>void;}
+
+import type {BadgeState,BadgeIntent} from '@vypdev/ha-ui/chip-badge-contracts';
+import type {BadgeRequestEvent} from '@vypdev/ha-ui/badge';
+export interface BadgeProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'|'style'|'lang'|'dir'> {state:BadgeState;onPressRequest?:(event:BadgeRequestEvent)=>void;onPress?:(detail:BadgeIntent)=>void;}
+
+import type {SettingsSectionState,FormRowState,PageActionsState} from '@vypdev/ha-ui/settings-contracts';
+export interface SettingsSectionProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'|'style'|'lang'|'dir'>{state:SettingsSectionState;children?:Snippet;}
+export interface FormRowProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'|'style'|'lang'|'dir'>{state:FormRowState;children?:Snippet;prefix?:Snippet;}
+export interface PageActionsProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'|'style'|'lang'|'dir'>{state:PageActionsState;children?:Snippet;}
+
+import type {ProgressState} from '@vypdev/ha-ui/progress-contracts';
+export interface ProgressProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'|'style'|'lang'|'dir'>{state:ProgressState;}
+
+import type {SectionsState} from '@vypdev/ha-ui/sections-contracts';
+export interface SectionsProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'class' | 'style' | 'lang' | 'dir'> {state: SectionsState; cards?: Readonly<Record<string, Snippet>>;}
+
+import type {ShellIntent, ShellState} from '@vypdev/ha-ui/shell-contracts';
+import type {ShellRequestEvent} from '@vypdev/ha-ui/shell';
+export interface AppShellProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'class' | 'style' | 'lang' | 'dir'> {
+  state: ShellState;
+  children?: Snippet;
+  sidebar?: Snippet;
+  leading?: Snippet;
+  actions?: Snippet;
+  onRequest?: (event: ShellRequestEvent) => void;
+  onIntent?: (detail: ShellIntent) => void;
+}

@@ -1,0 +1,8 @@
+import {defineComponent,h,onMounted,shallowRef,watch,type PropType} from 'vue';
+import type {SettingsSectionState,FormRowState,PageActionsState} from '@vypdev/ha-ui/settings-contracts';
+import type {HaSettingsSection,HaFormRow,HaPageActions} from '@vypdev/ha-ui/settings';
+import {nativeHostAttributes} from './native-host-attributes.js';
+function useHost<T extends HTMLElement&{state:S|undefined},S>(state:()=>S){const ref=shallowRef<T|null>(null);const apply=()=>{ref.value!.state=state();};onMounted(apply);watch(state,apply,{flush:'post'});return ref;}
+export const SettingsSection=defineComponent({name:'HaUiSettingsSection',inheritAttrs:false,props:{state:{type:Object as PropType<SettingsSectionState>,required:true}},setup(props,{attrs,slots}){const ref=useHost<HaSettingsSection,SettingsSectionState>(()=>props.state);return()=>h('vyp-ha-settings-section',{...nativeHostAttributes(attrs),ref},slots.default?.());}});
+export const FormRow=defineComponent({name:'HaUiFormRow',inheritAttrs:false,props:{state:{type:Object as PropType<FormRowState>,required:true}},setup(props,{attrs,slots}){const ref=useHost<HaFormRow,FormRowState>(()=>props.state);return()=>h('vyp-ha-form-row',{...nativeHostAttributes(attrs),ref},[slots.prefix?h('div',{slot:'prefix','data-vyp-ha-settings-projection':''},slots.prefix()):null,slots.default?.()]);}});
+export const PageActions=defineComponent({name:'HaUiPageActions',inheritAttrs:false,props:{state:{type:Object as PropType<PageActionsState>,required:true}},setup(props,{attrs,slots}){const ref=useHost<HaPageActions,PageActionsState>(()=>props.state);return()=>h('vyp-ha-page-actions',{...nativeHostAttributes(attrs),ref},slots.default?.());}});

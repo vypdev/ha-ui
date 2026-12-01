@@ -1,6 +1,11 @@
 import {afterEach,expect,test,vi} from 'vitest';
 import {createApp,h,nextTick,shallowRef,type App} from 'vue';
-import {TextField} from '../../packages/vue/src/index.js';
+import {NumberField,Slider,TextField} from '../../packages/vue/src/index.js';
+import {registerSlider,type SliderEvent} from '../../packages/core/src/components/slider.js';
+import {sliderHost,sliderModel,proposeSlider,nestedSliderRequest} from './field-framework-fixture.js';
+import {registerNumberField,type NumberFieldEvent} from '../../packages/core/src/components/number-field.js';
+import type {NumberFieldValue} from '../../packages/core/src/number-field-contracts.js';
+import {numberHost,numberModel,proposeNumber,nestedNumberRequest} from './field-framework-fixture.js';
 import {registerField,type FieldValueEvent} from '../../packages/core/src/components/field.js';
 import {fieldModel,fieldHost,fieldInput,propose,formEntries,malformedRequest,mutableRequest,nestedFieldRequest} from './field-framework-fixture.js';
 let app:App|undefined;
@@ -47,3 +52,38 @@ test('ignores requests from a nested field without canceling the DOM event',asyn
 test('rejects malformed native request detail before the app or model subscriber',async()=>{registerField();const observe=vi.fn((event:FieldValueEvent)=>event.preventDefault()),model=mount(observe),field=fieldHost();await field.updateComplete;expect(malformedRequest(field)).toHaveLength(1);expect(observe).not.toHaveBeenCalled();expect(model.value.value).toBe('Kitchen');});
 
 test('model updates use the validated snapshot after a foreign payload is mutated',async()=>{registerField();const model=mount(event=>{Reflect.set(event.detail,'value',42);}),field=fieldHost();await field.updateComplete;mutableRequest(field);await nextTick();await field.updateComplete;expect(model.value.value).toBe('Snapshot');expect(field.value).toBe('Snapshot');});
+
+test('Vue number field accepts a nullable model and native reset',async()=>{
+  registerNumberField();
+  const model=shallowRef<NumberFieldValue>(null),external=shallowRef(false),state=numberModel();
+  const observe=vi.fn((event:NumberFieldEvent)=>{if(event.detail.value===12)event.preventDefault();});
+  const target=document.createElement('main');document.body.append(target);
+  app=createApp({render:()=>h('form',{id:'number-form'},[h(NumberField,{state,modelValue:model.value,
+    name:'setpoint',defaultValue:20,form:external.value?'number-form':undefined,onValueRequest:observe,
+    'onUpdate:modelValue':(value:NumberFieldValue)=>{model.value=value;}})])});
+  app.mount(target);
+  const host=numberHost();await host.updateComplete;
+  expect(host.value).toBeNull();nestedNumberRequest(host);proposeNumber(host,'12');expect(observe).toHaveBeenCalledTimes(1);
+  external.value=true;await nextTick();proposeNumber(host,'-2.25');await nextTick();
+  expect(model.value).toBe(-2.25);expect(formEntries()).toEqual([['setpoint','-2.25']]);
+  host.form!.reset();await nextTick();expect(model.value).toBe(20);
+  app.unmount();app=undefined;proposeNumber(host,'21');expect(observe).toHaveBeenCalledTimes(3);
+});
+
+test('Vue slider binds numeric proposals through v-model and cleans up on unmount',async()=>{
+  registerSlider();
+  const model=shallowRef(35),external=shallowRef(false),state=sliderModel();
+  const observe=vi.fn((event:SliderEvent)=>{if(event.detail.value===25)event.preventDefault();});
+  const target=document.createElement('main');document.body.append(target);
+  app=createApp({render:()=>h('form',{id:'slider-form'},[h(Slider,{state,modelValue:model.value,
+    name:'brightness',defaultValue:external.value?40:undefined,form:external.value?'slider-form':undefined,onValueRequest:observe,
+    'onUpdate:modelValue':(value:number)=>{model.value=value;}})])});
+  app.mount(target);
+  const host=sliderHost();await host.updateComplete;
+  expect(host.defaultValue).toBe(0);
+  nestedSliderRequest(host);proposeSlider(host,25);expect(observe).toHaveBeenCalledTimes(1);
+  external.value=true;await nextTick();proposeSlider(host,45);await nextTick();
+  expect(model.value).toBe(45);expect(formEntries()).toEqual([['brightness','45']]);
+  host.form!.reset();await nextTick();expect(model.value).toBe(40);
+  app.unmount();app=undefined;proposeSlider(host,60);expect(observe).toHaveBeenCalledTimes(3);
+});

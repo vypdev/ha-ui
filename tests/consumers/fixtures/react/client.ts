@@ -107,7 +107,7 @@ function SwitchFixture(){
  return createElement('section',null,
   createElement('button',{onClick:()=>setReject(!reject)},'Reject switch changes'),createElement('button',{onClick:()=>setDisabled(!disabled)},'Toggle switch disabled'),createElement('button',{onClick:()=>setVisible(!visible)},'Toggle switch'),
   createElement('output',{'aria-label':'Switch model'},String(checked)),createElement('output',{'aria-label':'Switch events'},String(events)),createElement('output',{'aria-label':'Saved switch'},saved),
-  createElement('form',{onSubmit:(event:SyntheticEvent<HTMLFormElement>)=>{event.preventDefault();setSaved(JSON.stringify([...new FormData(event.currentTarget)]));}},
+ createElement('form',{onSubmit:(event:SyntheticEvent<HTMLFormElement>)=>{event.preventDefault();setSaved(JSON.stringify([...new FormData(event.currentTarget)]));}},
    visible?createElement(Switch,{id:'bound-switch',state:switchState({label:'Enable household alerts',required:true}),checked,disabled,name:'alerts',onCheckedRequest:observe,onCheckedChange:setChecked}):null,
    createElement('button',{type:'submit'},'Save switch'),createElement('button',{type:'reset'},'Reset switch')));
 }
@@ -188,3 +188,64 @@ function ExpansionFixture(){
  visible?createElement(Expansion,{id:'bound-expansion',lang:spanish?'es':'en',state:expansionBindingModel(spanish,expanded,disabled),onExpandedRequest:observe,onExpandedChange:accept,leading:createElement('span',null,'+'),actions:createElement(Button,{state:buttonState({label:'Expansion secondary action'}),onPress:()=>setSecondary(v=>v+1)})},createElement('input',{'aria-label':'Expansion draft',defaultValue:'Draft'})):null);
 }
 const expansionTarget=document.createElement('section');document.body.append(expansionTarget);createRoot(expansionTarget).render(createElement(StrictMode,null,createElement(ExpansionFixture)));
+
+import {registerChip,type ChipRequestEvent} from '@vypdev/ha-ui/chip';
+import {registerBadge,type BadgeRequestEvent} from '@vypdev/ha-ui/badge';
+import type {ChipIntent} from '@vypdev/ha-ui/chip-badge-contracts';
+import {compactFilterModel,compactInputModel,compactBadgeModel} from './model.js';
+registerChip();registerBadge();
+
+import {Chip,Badge} from '@vypdev/ha-ui-react';
+function CompactFixture(){
+ const[selected,setSelected]=useState(false),[reject,setReject]=useState(false),[disabled,setDisabled]=useState(false),[visible,setVisible]=useState(true),[spanish,setSpanish]=useState(false),[requests,setRequests]=useState(0),[accepted,setAccepted]=useState(0),[removals,setRemovals]=useState(0),[badgeRequests,setBadgeRequests]=useState(0),[badgeAccepted,setBadgeAccepted]=useState(0);
+ const observe=(event:ChipRequestEvent)=>{setRequests(v=>v+1);if(reject)event.preventDefault();},accept=(detail:ChipIntent)=>{setAccepted(v=>v+1);if(detail.kind==='select')setSelected(detail.selected);if(detail.kind==='remove')setRemovals(v=>v+1);},badgeObserve=(event:BadgeRequestEvent)=>{setBadgeRequests(v=>v+1);if(reject)event.preventDefault();};
+ return createElement('section',{'data-vyp-ha-context':'standalone','data-vyp-ha-theme':spanish?'dark':'light'},
+ ...[['Compact selected',String(selected)],['Compact chip requests',String(requests)],['Compact chip accepted',String(accepted)],['Compact removals',String(removals)],['Compact badge requests',String(badgeRequests)],['Compact badge accepted',String(badgeAccepted)]].map(([label,value])=>createElement('output',{'aria-label':label,key:label},value)),
+ ...[['Reject compact changes',()=>setReject(v=>!v)],['Toggle compact disabled',()=>setDisabled(v=>!v)],['Toggle compact components',()=>setVisible(v=>!v)],['Compact Spanish',()=>setSpanish(v=>!v)]].map(([label,action])=>createElement('button',{key:String(label),type:'button',onClick:action as ()=>void},String(label))),
+ visible?createElement('div',null,createElement(Chip,{id:'bound-filter-chip',lang:spanish?'es':'en',state:compactFilterModel(spanish,selected,disabled),onRequest:observe,onIntent:accept}),createElement(Chip,{id:'bound-input-chip',lang:spanish?'es':'en',state:compactInputModel(spanish,disabled),onRequest:observe,onIntent:accept}),createElement(Badge,{id:'bound-badge',lang:spanish?'es':'en',state:compactBadgeModel(spanish,disabled),onPressRequest:badgeObserve,onPress:()=>setBadgeAccepted(v=>v+1)})):null);
+}
+const compactTarget=document.createElement('section');document.body.append(compactTarget);createRoot(compactTarget).render(createElement(StrictMode,null,createElement(CompactFixture)));
+
+import {settingsSectionState,formRowState,pageActionsState} from '@vypdev/ha-ui/settings-contracts';
+import {registerSettingsSection,registerFormRow,registerPageActions} from '@vypdev/ha-ui/settings';
+registerSettingsSection();registerFormRow();registerPageActions();
+
+import {sectionsState,progressState} from '@vypdev/ha-ui';
+import {registerSections} from '@vypdev/ha-ui/sections';
+import {registerProgress} from '@vypdev/ha-ui/progress';
+registerSections();registerProgress();
+import {shellState} from '@vypdev/ha-ui/shell-contracts';
+import {registerAppShell} from '@vypdev/ha-ui/shell';
+registerAppShell();
+import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,NumberField,Slider,Toast} from '@vypdev/ha-ui-react';
+import {numberFieldState,sliderState,toastState,type NumberFieldValue} from '@vypdev/ha-ui';
+import {registerNumberField} from '@vypdev/ha-ui/number-field';
+import {registerSlider} from '@vypdev/ha-ui/slider';
+import {registerToast} from '@vypdev/ha-ui/toast';
+registerNumberField();registerSlider();registerToast();
+const setpointState=numberFieldState({label:'Installed setpoint',min:-10,max:35,step:0.25,required:true});
+const brightnessState=sliderState({label:'Installed brightness',step:5});
+function SettingsFixture(){
+ const [drawerOpen,setDrawerOpen]=useState(false);
+ const [setpoint,setSetpoint]=useState<NumberFieldValue>(2.5),[brightness,setBrightness]=useState(35);
+ const [notice,setNotice]=useState<'alert'|'status'|'closed'>('alert');
+ const [spanish,setSpanish]=useState(false),[visible,setVisible]=useState(true),[name,setName]=useState('Kitchen'),[saved,setSaved]=useState(''),[submits,setSubmits]=useState(0);
+ return createElement('section',null,createElement('button',{onClick:()=>setSpanish(!spanish)},'Settings Spanish'),createElement('button',{onClick:()=>setVisible(!visible)},'Toggle settings components'),createElement('output',{'aria-label':'Settings saved'},saved),createElement('output',{'aria-label':'Settings submits'},String(submits)),
+ visible?createElement(AppShell,{id:'bound-shell',style:{width:320},state:shellState({title:'App workspace',context:'standalone',drawerOpen}),
+  sidebar:createElement('a',{href:'#settings-pane'},'Settings page'),onIntent:detail=>setDrawerOpen(detail.open)}):null,
+ visible?createElement(Sections,{id:'bound-dashboard',style:{width:500},state:sectionsState({label:'Installed dashboard',layout:'masonry',items:[{id:'job',columns:6,compactColumns:12},{id:'controls',columns:6,compactColumns:12}]})},
+   createElement('div',{slot:'job'},createElement(Progress,{state:progressState(spanish?{label:'Importación',value:3,max:4}:{label:'Import'})})),
+   createElement('button',{slot:'controls',type:'button'},'Import options')):null,
+ createElement('form',{onSubmit:(event:SyntheticEvent<HTMLFormElement>)=>{event.preventDefault();setSaved(JSON.stringify([...new FormData(event.currentTarget)]));setSubmits(v=>v+1);}},visible?createElement(SettingsSection,{id:'bound-settings',lang:spanish?'es':'en',style:{width:800},state:settingsSectionState({heading:spanish?'Preferencias de integración':'Integration preferences',description:spanish?'Solo esta app':'This app only'})},
+ createElement(FormRow,{state:formRowState({heading:spanish?'Nombre para mostrar':'Display name',description:name})},createElement('input',{'aria-label':'Settings application name',name:'application',value:name,onInput:(event:SyntheticEvent<HTMLInputElement>)=>setName(event.currentTarget.value)})),
+ createElement(PageActions,{state:pageActionsState({label:spanish?'Acciones de preferencias':'Preference actions'})},createElement('button',{type:'submit'},'Save settings'))):null),
+ visible?createElement('form',{id:'bound-numeric-form',dir:spanish?'rtl':'ltr'},
+   createElement(NumberField,{state:setpointState,value:setpoint,defaultValue:2.5,name:'setpoint',onValueChange:setSetpoint,
+    onValueRequest:event=>{if(event.detail.value===12)event.preventDefault();}}),
+   createElement(Slider,{state:brightnessState,value:brightness,defaultValue:35,name:'brightness',onValueChange:setBrightness,
+    onValueRequest:event=>{if(event.detail.value===25)event.preventDefault();}})):null,
+ visible?createElement(Toast,{id:'bound-toast',state:toastState({placement:'inline',open:notice!=='closed',tone:notice==='alert'?'alert':'status',
+   message:notice==='alert'?'Settings sync paused.':'Settings synced.',actionLabel:notice==='alert'?'Retry settings':'',dismissLabel:'Close settings notice'}),
+   onIntent:detail=>setNotice(detail.reason==='action'?'status':'closed')}):null);
+}
+const settingsTarget=document.createElement('section');document.body.append(settingsTarget);createRoot(settingsTarget).render(createElement(SettingsFixture));

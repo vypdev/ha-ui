@@ -1,13 +1,14 @@
 import regularFont from 'roboto-fontface/fonts/roboto/Roboto-Regular.woff2?url';
 import mediumFont from 'roboto-fontface/fonts/roboto/Roboto-Medium.woff2?url';
 import arabicFont from './assets/NotoSansArabic-Regular.ttf?url';
-import {html} from 'lit';
+import {html, literal} from 'lit/static-html.js';
 import {styleMap} from 'lit/directives/style-map.js';
 import type {Decorator} from '@storybook/web-components-vite';
 import {catalogSettings,catalogPalettes} from './catalog-state.js';
 /** App-like composition only; the production elements own all control markup and styling. */
 export const catalogFrame:Decorator=(Story,context)=>{
   const settings=catalogSettings(context.globals);
+  const frameTag=context.parameters.ownsMainLandmark ? literal`div` : literal`main`;
   return html`<style>
     @font-face {font-family:Roboto;font-style:normal;font-weight:400;font-display:block;src:url(${regularFont}) format("woff2");}
     @font-face {font-family:Roboto;font-style:normal;font-weight:500;font-display:block;src:url(${mediumFont}) format("woff2");}
@@ -26,6 +27,6 @@ export const catalogFrame:Decorator=(Story,context)=>{
     .example-content {padding:16px 0;} .example-content h2 {font-size:20px;margin:0 0 8px;} .example-content p {margin:0;}
     .example-form {display:grid;gap:16px;} .example-actions {display:flex;flex-wrap:wrap;gap:8px;}
     .example-actions > button {min-height:44px;padding:8px 16px;font:inherit;}
-  </style><main class="catalog-frame" lang=${settings.locale} data-theme=${settings.theme} data-motion=${settings.motion}
-    style=${styleMap({...catalogPalettes[settings.theme],maxWidth:settings.width+'px'})}>${Story()}</main>`;
+  </style><${frameTag} class="catalog-frame" lang=${settings.locale} data-theme=${settings.theme} data-motion=${settings.motion}
+    style=${styleMap({...catalogPalettes[settings.theme],maxWidth:settings.width+'px'})}>${Story()}</${frameTag}>`;
 };

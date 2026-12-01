@@ -30,15 +30,17 @@
     },
     {
       "id": "coexistence",
-      "status": "passed for current twenty-element cohort",
-      "scope": "Compatible independently built bundles in both load orders and bounded incompatible-cohort preservation"
+      "status": "partial for the current number-field cohort",
+      "scope": "Compatible independently built bundles in both load orders and bounded incompatible-cohort preservation",
+      "completed": "The installed 3122 cohort verified 31 component tags in both independent build orders across Chromium, Firefox and WebKit.",
+      "remaining": "Repeat installed coexistence for the subsequent control families and the final candidate."
     },
     {
       "id": "existing-control-corrections",
       "status": "partial",
       "scope": "Selector containment, public disclosure and field AX triage",
       "completed": "Selector containment; core native disclosure with actual external panel references, all four bindings and real Chromium AX target checks; field issue remains unreproduced",
-      "remaining": "Human VoiceOver qualification of the reported field issue and complete original visual/device matrix"
+      "remaining": "Complete original visual and device matrix. VoiceOver for the reported field issue is deferred by the user."
     },
     {
       "id": "textarea",
@@ -51,13 +53,15 @@
       "id": "primitives",
       "status": "partial",
       "scope": "All approved common public controls and four bindings",
-      "completed": "Binary Switch, plain IconButton, default Radio/RadioGroup and InteractiveRow/List: four installed bindings, native behavior and three-engine independent original comparisons; controlled Tooltip with native descriptions and owned positioning; native controlled Menu and Expansion with four bindings",
-      "remaining": "Ten other approved primitive cases and full qualification; specialized icon/radio/menu variants and whole-page composition remain separately unqualified."
+      "completed": "Installed original comparisons cover Switch, IconButton, Radio/RadioGroup, InteractiveRow/List, Tooltip, Menu, Expansion, Badge, Progress, Slider and Toast. Number field, Slider and Toast pass installed journeys in React, Vue, Angular and Svelte in the 3122 archives.",
+      "remaining": "Chip focus parity, independent Number field visuals, and implementation of Date, Time, Date range, Data table and Search/filter/actions."
     },
     {
       "id": "composition",
-      "status": "pending",
-      "scope": "Shell, configuration/list/detail/dialog patterns and separate Sections layout"
+      "status": "partial",
+      "scope": "Shell, configuration/list/detail/dialog patterns and separate Sections layout",
+      "completed": "Settings sections, form rows, action bars, standalone and embedded shell, and 12-column Sections with masonry are implemented. The 35c installed campaign passed native checks with all four bindings and 54 exact original settings-row images.",
+      "remaining": "Complete reference pages, whole-page originals, double-width Sections, physical devices, and application-owned list/detail/dialog journeys."
     },
     {
       "id": "ha-presentation",
@@ -66,8 +70,10 @@
     },
     {
       "id": "contexts",
-      "status": "pending",
-      "scope": "Explicit same-document, iframe/Ingress and standalone installed consumers"
+      "status": "partial",
+      "scope": "Explicit same-document, iframe/Ingress and standalone installed consumers",
+      "completed": "Installed same-document and separate-origin iframe fixtures verify scoped, revisioned appearance changes with locale, direction and teardown.",
+      "remaining": "The three standalone reference pages, actual Home Assistant Ingress and Companion."
     },
     {
       "id": "qualification",
@@ -857,7 +863,8 @@
         "HAUI-I46-R6"
       ],
       "scenario": "Public chips and badges support inert status, selection and remove intents with accessible labels; not private select-only markup.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "The 35c Linux installed archives reproduce 60 exact Badge frames and native command/status semantics across Chromium, Firefox and WebKit. Chip still fails Assist focus equality in Chromium (one pixel, peak RGB delta 3, no alpha difference). The family remains partial. VoiceOver is deferred by the user. Real mobile and Companion remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C029",
@@ -866,7 +873,8 @@
         "HAUI-I46-R6"
       ],
       "scenario": "Number input validates finite value/bounds/step and localized display while preserving controlled requests and native forms.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "The 3122 reproducible archives pass negative decimal editing, controlled veto, native form serialization and reset in installed React, Vue, Angular and Svelte. Production Next.js, Nuxt and SvelteKit exercise the installed number field after hydration. The compiled example submits the canonical decimal and displays the localized value in three engines. Independent HA visual parity and physical keyboard/Companion evidence remain open."
     },
     {
       "id": "HAUI-NativeKit-I46-C030",
@@ -875,7 +883,8 @@
         "HAUI-I46-R6"
       ],
       "scenario": "Slider supports pointer, touch, arrows/Home/End, min/max/step, disabled state, current value and form behavior.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "The 3122 installed slider matched 54 whole original Home Assistant frames across Chromium, Firefox and WebKit, including focus, RTL, limits, disabled, both thumb sizes and markers. Installed pointer drag, veto, Home/End, RTL, disabled and reset passed in all three engines. Chromium browser touch passed. The nested inset formula matched the original geometry after the Firefox rounding probe. Physical-device and full-page evidence remain open."
     },
     {
       "id": "HAUI-NativeKit-I46-C031",
@@ -911,7 +920,8 @@
         "HAUI-I46-R6"
       ],
       "scenario": "Toast exposes appropriate live status and recovery action, never removes essential information without an accessible path.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "The 3122 installed toast matches 30 whole original frames across Chromium, Firefox and WebKit. Live alert/status, app-vetoed recovery, native keyboard recovery and dismissal pass in the same three engines and installed React, Vue, Angular and Svelte. Passive timeouts pause on hover and focus; alerts and recovery actions persist. Physical-device verification remains open."
     },
     {
       "id": "HAUI-NativeKit-I46-C035",
@@ -920,7 +930,8 @@
         "HAUI-I46-R6"
       ],
       "scenario": "Determinate and indeterminate progress expose correct native/ARIA state, labels, theme and reduced-motion rendering.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "Installed progress matches all 48 original frames in Chromium, Firefox and WebKit. All four compiled bindings and actual SSR passed in the documented local package. Wider device acceptance is pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C036",
@@ -947,7 +958,8 @@
         "HAUI-I46-R7"
       ],
       "scenario": "Standalone shell/header/sidebar/drawer works at desktop/tablet/phone widths, including keyboard overlay dismissal, scroll and focus return.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "Shared standalone shell docks its sidebar above 767 px and shows a native modal drawer on small containers. Source and installed tests cover keyboard dismissal, cancellation, focus return and teardown."
     },
     {
       "id": "HAUI-NativeKit-I46-C039",
@@ -957,7 +969,8 @@
         "HAUI-I46-R9"
       ],
       "scenario": "Embedded page renders content/header/actions without a second HA sidebar or navigation shell.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "Embedded shell projects content and header actions without a second navigation surface. Source and current installed verification are tracked separately."
     },
     {
       "id": "HAUI-NativeKit-I46-C040",
@@ -966,7 +979,8 @@
         "HAUI-I46-R7"
       ],
       "scenario": "Configuration sections, form rows, descriptions/errors and action bar preserve density, long labels and mobile reflow.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "Observed959partial: shared settings section/form row/page actions in4compiled installed bindings, native forms, retained focus, Spanish,320px and remount;25tag coexistence x2orders x3engines;3productionSSR and3productionengines;54whole original-row frames exact;213stories/23docs/512combinations and all16static phases pass. Full page section/action originals and real mobile/Companion remain required."
     },
     {
       "id": "HAUI-NativeKit-I46-C041",
@@ -975,7 +989,8 @@
         "HAUI-I46-R7"
       ],
       "scenario": "Sections placement supports 12-column spans and reviewed masonry with stable DOM reading order; original plain Grid stays compatible.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "Sections uses 12 tracks and compact item spans. Ordered masonry preserves source and keyboard order while repacking. The 35c production test passed Chromium, Firefox and WebKit after correcting width rounding. The 24-track double section observed in HA remains open."
     },
     {
       "id": "HAUI-NativeKit-I46-C042",
@@ -1048,7 +1063,8 @@
         "HAUI-I46-R9"
       ],
       "scenario": "Installed same-document consumer receives explicit appearance/locale/direction changes and unmounts without leftover listeners or observers.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "Installed same-document appearance inherits the host palette and applies explicit, isolated locale and direction updates. Complete reference-page/device checks remain."
     },
     {
       "id": "HAUI-NativeKit-I46-C050",
@@ -1057,7 +1073,8 @@
         "HAUI-I46-R9"
       ],
       "scenario": "Installed iframe/Ingress consumer accepts an app-validated allowlisted appearance snapshot without parent credentials/state access.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "Installed separate-origin iframe receives only app-validated snapshots. Same-origin sibling sender with wrong source is ignored. Real HA Ingress and Companion are pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C051",
@@ -1075,7 +1092,8 @@
         "HAUI-I46-R9"
       ],
       "scenario": "Malformed, unsupported or stale appearance updates preserve the last accepted state and yield bounded diagnostics under the documented update policy.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "Installed frame rejects stale and invalid updates with bounded codes and keeps its last accepted revision."
     },
     {
       "id": "HAUI-NativeKit-I46-C053",
@@ -1085,7 +1103,8 @@
         "HAUI-I46-R11"
       ],
       "scenario": "Two independent instances retain separate accepted state/events, focus and locale through remount and teardown in supported contexts.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "Installed embedded, standalone and iframe settings remain separate. The frame listener is disposed by the application."
     },
     {
       "id": "HAUI-NativeKit-I46-C054",
@@ -12284,8 +12303,23 @@
     }
   },
   "workingCandidate": {
-    "componentCohort": "sha256:8a3e4f9c345d97591e20abd70d5cec0d4519713d166bfce389de6094d463b9de",
-    "status": "Complete local repaired8a Linux qualification and same-archive macOS Expansion qualification passed. Both actual desktop320px and native200% examples passed/restored. Matching-head remote and human/device evidence remain pending."
+    "componentCohort": "sha256:3122a7ec0cf31b4f1648293348fcf99bdfe0493193375fc9189aa0e792454bd7",
+    "status": "Current source adds the native horizontal slider and controlled toast notifications. Linux verified the reproducible base, 31-tag coexistence, 84 exact original frames and three production SSR consumers. The full static catalog and matching-head remote acceptance remain separate.",
+    "previousInstalledEvidence": "sha256:ed0fffd3df52337d7fa84e5a4cad36ed7209f4c5e0ddd0dd210c3d10dfe764aa",
+    "catalogPlanned": {
+      "stories": 243,
+      "docs": 29,
+      "matrix": 688
+    },
+    "remote": "Current source remains local. The published draft and previous rollback are recorded separately.",
+    "userScope": {
+      "VoiceOver": "Deferred by user.",
+      "mobileCompanion": "Pending real-device execution."
+    },
+    "sourceTests": 2730,
+    "sourceTestFiles": 212,
+    "runtimeFilesFullyCovered": 226,
+    "coveragePercent": 100
   },
   "menuExpansionRenderingRepair": {
     "previousCohort": "sha256:56547b89caae33e34ae1b8161f0155c7ef8c8340188aa495d7c914c7ac4713c0",
@@ -12317,5 +12351,457 @@
       "consoleErrors": 0,
       "externalRequests": 0
     }
+  },
+  "previousChipBadgeWorkingCandidate": {
+    "status": "Partial C028 increment; independently executed source, reproducible base packages/four compiled bindings,3SSR,3engines and16static phases pass. Full12 installed-family gate is not qualified.",
+    "componentCohort": "sha256:d5675df96118e31fbf0cfbebc1753262edb2f74398128b68b62137505aa0865f",
+    "sourceTests": 2605,
+    "testFiles": 175,
+    "runtimeFiles": 178,
+    "allFourCoverageMetricsPercent": 100,
+    "reproducibleArchives": [
+      {
+        "coordinate": "@vypdev/ha-ui",
+        "version": "0.1.0-next.5",
+        "sha256": "0c10e641786a639f27be0a5c8416d253a2e8ec809b898e7a405d4cd2db7bfebf",
+        "bytes": 749722
+      },
+      {
+        "coordinate": "@vypdev/ha-ui-angular",
+        "version": "0.1.0-next.5",
+        "sha256": "f5671c590b78aeeacd19d4865c1d5901c36325f5b90103fe29c380778ae3b020",
+        "bytes": 21531
+      },
+      {
+        "coordinate": "@vypdev/ha-ui-react",
+        "version": "0.1.0-next.5",
+        "sha256": "3bfd30f85248b9125548076fdfe8a93109c5ba2d5eebe79ce0bfcec3a7977ed4",
+        "bytes": 24921
+      },
+      {
+        "coordinate": "@vypdev/ha-ui-svelte",
+        "version": "0.1.0-next.5",
+        "sha256": "62bf5b5a064e46d2eefc9ba805f6f40b83825343303da177ffe84a19e229e1d2",
+        "bytes": 10700
+      },
+      {
+        "coordinate": "@vypdev/ha-ui-vue",
+        "version": "0.1.0-next.5",
+        "sha256": "4f5d8e872507fbb0612d4d307410ab843baacd0b54bfec3b40a0feafc48ba8fa",
+        "bytes": 24571
+      }
+    ],
+    "compiledBindings": [
+      "react",
+      "vue",
+      "angular",
+      "svelte"
+    ],
+    "productionSSR": [
+      "Next.js",
+      "Nuxt",
+      "SvelteKit"
+    ],
+    "productionEngines": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "catalog": {
+      "stories": 204,
+      "docs": 22,
+      "matrix": 464,
+      "staticPhasesPassed": 16,
+      "staticDurationMs": 380813.149701,
+      "selectorFrames": 38,
+      "selectorDurationMs": 25934.690510999993,
+      "selectorProblems": []
+    },
+    "independentOriginalPaint": {
+      "status": "Incomplete: latest targeted SOURCE-only focus exploration16/18;2ChromiumAssistChipframes each1pixelRGB3alpha0. Badge focus passes3engines. Full198 installed Chip/Badge matrix and complete12phase run remain required.",
+      "noPrecisionAllowanceAdded": true
+    },
+    "userScope": {
+      "VoiceOver": "Deferred by explicit user instruction for now; not performed or passed, does not block this requested phase.",
+      "mobileAndCompanion": "Remain requested; actual hardware/device evidence pending."
+    },
+    "remote": "Uncommitted C028 working candidate; no matching-head remote qualification. Published280 remains separately recorded; Tooltip42 remains fully qualified rollback."
+  },
+  "installedSettings": {
+    "status": "Partial C028/C040 local increment. Source, base reproducible artifacts/four bindings,3SSR,3engines,54native-row frames and16static phases pass. The full13phase retained installed-family chain is NOT qualified; Chip focus and other approved milestones remain pending.",
+    "componentCohort": "sha256:959ff9a9e62fc00ade38ebaecb87220b80d4fd552321654c752a283f5913dfbd",
+    "source": {
+      "tests": 2626,
+      "files": 183,
+      "runtimeFiles": 187,
+      "allFourCoverageMetricsPercent": 100
+    },
+    "reproducibleArchives": [
+      {
+        "coordinate": "@vypdev/ha-ui",
+        "version": "0.1.0-next.5",
+        "sha256": "4b6d76675be70c6c05265458ad490803b4e7124efd47391c819ee5c21ccb56f9",
+        "bytes": 757726
+      },
+      {
+        "coordinate": "@vypdev/ha-ui-angular",
+        "version": "0.1.0-next.5",
+        "sha256": "b090996ff7f80693a0dfffac6e55a63f4a83efa384885daf0605cd26108bf43e",
+        "bytes": 22286
+      },
+      {
+        "coordinate": "@vypdev/ha-ui-react",
+        "version": "0.1.0-next.5",
+        "sha256": "f4a32f09878b0ccf90db845400ded66609b6a59db771c82f7e3d3360cddfce6a",
+        "bytes": 26127
+      },
+      {
+        "coordinate": "@vypdev/ha-ui-svelte",
+        "version": "0.1.0-next.5",
+        "sha256": "f1bd0be53940e2431c5562998bb4b7497344bdfce580a7d9a54b49c7c9be9905",
+        "bytes": 11455
+      },
+      {
+        "coordinate": "@vypdev/ha-ui-vue",
+        "version": "0.1.0-next.5",
+        "sha256": "d7e7e0c3968147d39c4d882b7f3e9a4658b710ad41938857f78504dc929ed64e",
+        "bytes": 25880
+      }
+    ],
+    "baseInstalledPhaseMs": 134530.30704,
+    "unchangedBaseDeadlineMs": 180000,
+    "actualCompiledBindings": [
+      "React",
+      "Vue",
+      "Angular",
+      "Svelte"
+    ],
+    "settingsJourneyMs": {
+      "react": 186.16257899999619,
+      "vue": 175.50250400000368,
+      "angular": 260.92026800000167,
+      "svelte": 175.5403789999982
+    },
+    "coexistence": {
+      "tags": 25,
+      "orders": 2,
+      "engines": 3
+    },
+    "productionSSR": [
+      "Next.js",
+      "Nuxt",
+      "SvelteKit"
+    ],
+    "productionEngines": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "independentOriginalRow": {
+      "frames": 54,
+      "exact": 54,
+      "engines": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "wholeUnmodifiedFrames": true,
+      "documentContained": true
+    },
+    "catalog": {
+      "stories": 213,
+      "docs": 23,
+      "matrix": 512,
+      "staticPhasesPassed": 16,
+      "staticDurationMs": 432482.684873,
+      "singleSelector38FramesMs": 27522.54296
+    },
+    "remaining": "Full retained installed-family chain, current-source Chip/Badge198frame matrix and matching-head remote acceptance are incomplete. Original section/action composition in full pages and real mobile/Companion remain pending. VoiceOver is explicitly deferred, not passed."
+  },
+  "installedProgress": {
+    "cohort": "sha256:4ba88190657dbdfacb97630b2507d59b0d1dce33c78f406478c7d8c0c0f2e00d",
+    "status": "Installed comparison passed",
+    "reference": "Home Assistant frontend 20261028.8, unmodified ha-progress-bar",
+    "engines": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "wholeFrames": 48,
+    "exactFrames": 48,
+    "animationComparison": "Normal-motion loading and unknown progress sampled at equal paused animation times. Known values also tested with reduced motion.",
+    "separateReducedMotionBehavior": "The installed SDK keeps a static striped unknown state, omits aria-valuenow while indeterminate, and exposes the actual value, maximum and value text for known progress.",
+    "compiledFrameworks": [
+      "React",
+      "Vue",
+      "Angular",
+      "Svelte"
+    ],
+    "limitations": "Device coverage and confirmation across complete reference pages remain open."
+  },
+  "installedAppearance": {
+    "cohort": "sha256:4ba88190657dbdfacb97630b2507d59b0d1dce33c78f406478c7d8c0c0f2e00d",
+    "status": "Installed browser exercise passed",
+    "sameDocumentInheritedPalette": true,
+    "separateFrameOrigin": true,
+    "wrongSourceIgnored": true,
+    "scopedUpdates": true,
+    "staleAndInvalidRejected": true,
+    "disposal": true,
+    "standaloneVerification": "Installed fixture confirms independence of appearance. Three standalone reference pages remain pending.",
+    "productionSSR": [
+      "Next.js",
+      "Nuxt",
+      "SvelteKit"
+    ]
+  },
+  "liveShellSectionsReference": {
+    "browser": "Chrome desktop",
+    "appearance": "dark",
+    "viewportCssPx": 1728,
+    "headerHeightTokenCssPx": 56,
+    "sidebarWidthTokenCssPx": 256,
+    "expandedSidebarMeasuredCssPx": 255,
+    "sectionBaseColumns": 12,
+    "doubleSpanColumns": 24,
+    "rowAndColumnGapCssPx": 8,
+    "rowHeightTokenCssPx": 56
+  },
+  "installedShellSectionsIncrement": {
+    "cohort": "sha256:35c05df100dff689730b0daae25bea797822e6be1b70ea75e1b29747f65f2f15",
+    "archiveDigests": [
+      {
+        "coordinate": "@vypdev/ha-ui",
+        "version": "0.1.0-next.5",
+        "sha256": "7e3c2890b2148dbf5df81b7e7339dbd36070d731820371746cae238f54240fd4",
+        "bytes": 793298
+      },
+      {
+        "coordinate": "@vypdev/ha-ui-angular",
+        "version": "0.1.0-next.5",
+        "sha256": "965828c1e01a6479ac5661d49f807b0cd7bdee9512196c9de2b29c2f6f0ec3e3",
+        "bytes": 23720
+      },
+      {
+        "coordinate": "@vypdev/ha-ui-react",
+        "version": "0.1.0-next.5",
+        "sha256": "c2f6d2b8004ab54058193d9c9a5057f5e6c45c3cf24274d6a2dc94b509bdb33b",
+        "bytes": 28475
+      },
+      {
+        "coordinate": "@vypdev/ha-ui-svelte",
+        "version": "0.1.0-next.5",
+        "sha256": "761c321b840f72b28bc4cc0d8dd51e4a1e4170759d74e2faf9bcee330c23b2af",
+        "bytes": 12342
+      },
+      {
+        "coordinate": "@vypdev/ha-ui-vue",
+        "version": "0.1.0-next.5",
+        "sha256": "f1d95067bb34d1acceecda76c78f546489fadfbf6983901f3428b65a80ca30d7",
+        "bytes": 28530
+      }
+    ],
+    "reproducibleInstalledFrameworks": [
+      "react",
+      "vue",
+      "angular",
+      "svelte"
+    ],
+    "installedSuite": {
+      "passed": 13,
+      "failed": 1,
+      "failedFamily": "Chip"
+    },
+    "coexistence": {
+      "tags": 28,
+      "orders": 2,
+      "engines": 3
+    },
+    "productionSSR": 3,
+    "productionEngines": 3,
+    "comparedOriginalFrames": {
+      "badge": {
+        "frames": 60,
+        "exact": 60,
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      },
+      "progress": {
+        "frames": 48,
+        "exact": 48,
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      },
+      "settings-row": {
+        "frames": 54,
+        "exact": 54,
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    "appearance": {
+      "sameDocument": true,
+      "separateFrameOrigin": true,
+      "wrongSourceIgnored": true,
+      "scopedUpdates": true,
+      "staleAndInvalidRejected": true,
+      "disposal": true
+    },
+    "chipFocus": {
+      "changedPixels": 1,
+      "peakRGBDelta": 3,
+      "alphaChanges": 0,
+      "exactComparisonPassed": false
+    },
+    "catalog": "All 16 static phases passed, including 616 accessibility combinations after corrections to locale overrides, reduced-motion assertions and sidebar link contrast.",
+    "status": "Local installed evidence for the 35c component source. Matching-head remote and real-device acceptance are still open."
+  },
+  "installedSliderToastIncrement": {
+    "cohort": "sha256:3122a7ec0cf31b4f1648293348fcf99bdfe0493193375fc9189aa0e792454bd7",
+    "archiveDigests": [
+      {
+        "coordinate": "@vypdev/ha-ui",
+        "version": "0.1.0-next.5",
+        "sha256": "5237170186022c642e7f973cc33e5699ff9736e130c011eafd22f80a0b484ea3",
+        "bytes": 836194
+      },
+      {
+        "coordinate": "@vypdev/ha-ui-angular",
+        "version": "0.1.0-next.5",
+        "sha256": "d1b642a22e8f0477153892688310c4d670c737b1f75fe5ae56010f60c04a8173",
+        "bytes": 27796
+      },
+      {
+        "coordinate": "@vypdev/ha-ui-react",
+        "version": "0.1.0-next.5",
+        "sha256": "441e3e9b9afbe3c16cc6c5192e01dd4dd11a1ab54424f2197e57a30575778206",
+        "bytes": 31943
+      },
+      {
+        "coordinate": "@vypdev/ha-ui-svelte",
+        "version": "0.1.0-next.5",
+        "sha256": "ffaa1c5ce75b9901eb9d1aba4258feab856c9859fb0a582b44d3a7ee54ee3d4c",
+        "bytes": 13609
+      },
+      {
+        "coordinate": "@vypdev/ha-ui-vue",
+        "version": "0.1.0-next.5",
+        "sha256": "7d292f10f1cf90c33671c2a5ea1c6c3a264ac5bb6296a818516f04877e254549",
+        "bytes": 32574
+      }
+    ],
+    "reproducibleInstalledFrameworks": [
+      "react",
+      "vue",
+      "angular",
+      "svelte"
+    ],
+    "coexistence": {
+      "tags": 31,
+      "orders": 2,
+      "engines": 3
+    },
+    "productionSSR": [
+      "Next.js",
+      "Nuxt",
+      "SvelteKit"
+    ],
+    "productionEngines": [
+      "Chromium",
+      "Firefox",
+      "WebKit"
+    ],
+    "comparedOriginalFrames": {
+      "slider": {
+        "frames": 54,
+        "exact": 54,
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "behaviorByEngine": {
+          "chromium": {
+            "controlledVeto": true,
+            "pointerDrag": true,
+            "homeEnd": true,
+            "rtl": true,
+            "reset": true,
+            "disabled": true,
+            "browserTouch": true
+          },
+          "firefox": {
+            "controlledVeto": true,
+            "pointerDrag": true,
+            "homeEnd": true,
+            "rtl": true,
+            "reset": true,
+            "disabled": true,
+            "browserTouch": false
+          },
+          "webkit": {
+            "controlledVeto": true,
+            "pointerDrag": true,
+            "homeEnd": true,
+            "rtl": true,
+            "reset": true,
+            "disabled": true,
+            "browserTouch": false
+          }
+        }
+      },
+      "toast": {
+        "frames": 30,
+        "exact": 30,
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "behaviorByEngine": {
+          "chromium": {
+            "liveAlertAndStatus": true,
+            "recoveryVetoRetainsAction": true,
+            "keyboardRecoveryAndDismissal": true
+          },
+          "firefox": {
+            "liveAlertAndStatus": true,
+            "recoveryVetoRetainsAction": true,
+            "keyboardRecoveryAndDismissal": true
+          },
+          "webkit": {
+            "liveAlertAndStatus": true,
+            "recoveryVetoRetainsAction": true,
+            "keyboardRecoveryAndDismissal": true
+          }
+        }
+      }
+    },
+    "referenceFrontend": "20261028.8",
+    "priorCatalog": {
+      "cohort": "sha256:ed0fffd3df52337d7fa84e5a4cad36ed7209f4c5e0ddd0dd210c3d10dfe764aa",
+      "stories": 239,
+      "docs": 28,
+      "accessibilityCombinations": 664,
+      "staticPhases": 16
+    },
+    "qualification": "Local installed base, Slider and Toast phases passed. Complete current static, remaining native families, matching-head remote and device acceptance are tracked separately."
   }
 }

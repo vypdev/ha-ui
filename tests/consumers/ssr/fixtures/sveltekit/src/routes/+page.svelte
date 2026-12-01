@@ -2,10 +2,20 @@
   import {onMount} from 'svelte';
   import '@vypdev/ha-ui/theme.css';
 import '@vypdev/ha-ui/fonts.css';
+import {settingsSectionState,formRowState,pageActionsState} from '@vypdev/ha-ui/settings-contracts';
+import {numberFieldState,sliderState,toastState} from '@vypdev/ha-ui';
+const serverNumber=numberFieldState({label:'SSR setpoint',step:0.25});
+const serverSlider=sliderState({label:'SSR brightness',max:100});
+const serverToast=toastState({message:'SSR sync complete'});
+const serverSettings={section:settingsSectionState({heading:'SSR integration settings'}),row:formRowState({heading:'SSR app name'}),actions:pageActionsState({label:'SSR settings actions'})};
 import {navigationState} from '@vypdev/ha-ui/contracts';
 import {textAreaState} from '@vypdev/ha-ui/textarea-contracts';
 import {menuState} from '@vypdev/ha-ui/menu-contracts';
 import {expansionState} from '@vypdev/ha-ui/expansion-contracts';
+import {chipState,badgeState} from '@vypdev/ha-ui/chip-badge-contracts';
+const serverChip=chipState({id:'filter',label:'SSR filter',kind:'filter'});
+const serverBadge=badgeState({id:'badge',value:'Ready'});
+
 const serverMenu=menuState({label:'SSR application actions',items:[{id:'details',label:'SSR details'}]});
 const serverExpansion=expansionState({label:'SSR preferences'});
 
@@ -16,7 +26,7 @@ const serverExpansion=expansionState({label:'SSR preferences'});
   onMount(()=>{void import('./ClientTabs.svelte').then(module=>{ClientTabs=module.default;});});
 </script>
 
-<main data-vyp-ha-context="standalone" data-vyp-ha-theme="light" data-note-limit={noteState.maxLength} data-menu-items={serverMenu.items.length} data-expansion-open={String(serverExpansion.expanded)}>
+<main data-ssr-toast-open={String(serverToast.open)} data-number-step={serverNumber.step} data-slider-max={serverSlider.max} data-vyp-ha-context="standalone" data-vyp-ha-theme="light" data-settings-heading={serverSettings.section.heading} data-note-limit={noteState.maxLength} data-menu-items={serverMenu.items.length} data-expansion-open={String(serverExpansion.expanded)} data-chip-selected={String(serverChip.selected)} data-badge-value={serverBadge.value}>
   <h1>SvelteKit server shell</h1>
   {#if ClientTabs}
     <ClientTabs {initial} />

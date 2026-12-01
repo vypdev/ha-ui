@@ -1,7 +1,33 @@
 import {textFieldState} from '../../packages/core/src/field-contracts.js';
 import type {HaTextField} from '../../packages/core/src/components/field.js';
+import type {HaNumberField} from '../../packages/core/src/components/number-field.js';
+import {numberFieldState} from '../../packages/core/src/number-field-contracts.js';
+import type {HaSlider} from '../../packages/core/src/components/slider.js';
+import {sliderState} from '../../packages/core/src/slider-contracts.js';
 export const fieldModel=(patch:Record<string,unknown>={})=>textFieldState({label:'Task name',description:'A household task.',required:true,minLength:2,maxLength:20,...patch});
 export const fieldHost=()=>document.querySelector('vyp-ha-field')!;
+export const numberHost=()=>document.querySelector('vyp-ha-number-field')!;
+export const numberModel=(patch={})=>numberFieldState({label:'Setpoint',min:-10,max:35,step:0.25,required:true,...patch});
+export const sliderHost=()=>document.querySelector('vyp-ha-slider')!;
+export const sliderModel=(patch={})=>sliderState({label:'Brightness',step:5,...patch});
+export function proposeSlider(host:HaSlider,value:number){
+  const control=host.shadowRoot!.querySelector('input')!;
+  control.valueAsNumber=value;
+  control.dispatchEvent(new InputEvent('input',{bubbles:true,composed:true}));
+}
+export function nestedSliderRequest(host:HaSlider){
+  const child=document.createElement('span');host.append(child);
+  child.dispatchEvent(new CustomEvent('ha-slider-request',{detail:{value:25,reason:'input'},bubbles:true,composed:true,cancelable:true}));
+}
+export function proposeNumber(host:HaNumberField,value:string){
+  const control=host.shadowRoot!.querySelector('input')!;
+  control.value=value;
+  control.dispatchEvent(new InputEvent('input',{bubbles:true,composed:true}));
+}
+export function nestedNumberRequest(host:HaNumberField){
+  const child=document.createElement('span');host.append(child);
+  child.dispatchEvent(new CustomEvent('ha-number-value-request',{detail:{value:12,reason:'input'},bubbles:true,composed:true,cancelable:true}));
+}
 export const fieldInput=(host:HaTextField)=>host.shadowRoot!.querySelector('input')!;
 export function propose(host:HaTextField,value:string){fieldInput(host).value=value;fieldInput(host).dispatchEvent(new InputEvent('input',{bubbles:true,composed:true}));}
 export const formEntries=()=>[...new FormData(document.querySelector('form')!).entries()];

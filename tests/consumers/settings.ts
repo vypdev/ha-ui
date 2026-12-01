@@ -1,0 +1,75 @@
+import assert from 'node:assert/strict';
+import type {Page} from 'playwright';
+import type {HaFormRow} from '@vypdev/ha-ui/settings';
+/** Execute the actual compiled adapter from an independently installed archive. */
+export async function exerciseFrameworkSettings(page:Page){
+ const section=page.locator('#bound-settings'),field=section.getByRole('textbox',{name:'Settings application name'}),save=section.getByRole('button',{name:'Save settings',exact:true});
+ const shell=page.locator('#bound-shell');
+ const toggle=shell.getByRole('button',{name:'Open navigation',exact:true});
+ await toggle.click();
+ const drawer=shell.getByRole('dialog',{name:'Application navigation',exact:true});
+ await drawer.waitFor();
+ await shell.getByRole('link',{name:'Settings page',exact:true}).waitFor();
+ await page.keyboard.press('Escape');
+ await drawer.waitFor({state:'hidden'});
+ assert.equal(await toggle.evaluate(node=>node.getRootNode() instanceof ShadowRoot && (node.getRootNode() as ShadowRoot).activeElement===node),true);
+
+ const dashboard=page.locator('#bound-dashboard');
+ const progress=dashboard.getByRole('progressbar',{name:'Import',exact:true});
+ await progress.waitFor();
+ assert.equal(await progress.getAttribute('aria-valuenow'),null);
+ const projected=dashboard.getByRole('button',{name:'Import options',exact:true});
+ await projected.focus();
+ await dashboard.evaluate(host=>{host.style.width='320px';});
+ await page.waitForFunction(()=>{
+   const cells=document.querySelector('#bound-dashboard')!.shadowRoot!.querySelectorAll('[part=card]');
+   return cells[1].getBoundingClientRect().top>cells[0].getBoundingClientRect().bottom;
+ });
+ assert.equal(await projected.evaluate(button=>button===document.activeElement),true);
+ await section.getByRole('heading',{name:'Integration preferences',exact:true}).waitFor();
+ assert.equal(await section.locator('vyp-ha-form-row').evaluate(host=>getComputedStyle(host.shadowRoot!.querySelector('.row')!).flexDirection),'row');
+ await field.fill('Studio');
+ await page.waitForFunction(()=>document.querySelector<HaFormRow>('#bound-settings vyp-ha-form-row')!.state?.description==='Studio');
+ assert.equal(await field.evaluate(e=>document.activeElement===e),true,'accepted app input preserves the focused projected node');
+ await page.keyboard.press('Tab');assert.equal(await save.evaluate(e=>document.activeElement===e),true,'native projected tab order');await page.keyboard.press('Enter');
+ await page.waitForFunction(()=>document.querySelector('[aria-label="Settings submits"]')!.textContent==='1');
+ assert.deepEqual(JSON.parse(await page.getByLabel('Settings saved',{exact:true}).textContent()??'null'),[['application','Studio']]);
+ await page.getByRole('button',{name:'Settings Spanish',exact:true}).click();await section.getByRole('heading',{name:'Preferencias de integración',exact:true}).waitFor();assert.equal(await field.inputValue(),'Studio');
+ const localized=dashboard.getByRole('progressbar',{name:'Importación',exact:true});
+ assert.equal(await localized.getAttribute('aria-valuenow'),'3');
+ assert.equal(await localized.getAttribute('aria-valuemax'),'4');
+ assert.equal(await section.getAttribute('lang'),'es');await section.getByRole('group',{name:'Acciones de preferencias',exact:true}).waitFor();
+ await section.evaluate(host=>{host.style.width='320px';});
+ assert.equal(await section.locator('vyp-ha-form-row').evaluate(host=>getComputedStyle(host.shadowRoot!.querySelector('.row')!).flexDirection),'column');assert.equal(await section.evaluate(host=>host.scrollWidth),320);
+ const accepted=await field.elementHandle();await page.getByRole('button',{name:'Toggle settings components',exact:true}).click();await section.waitFor({state:'detached'});await dashboard.waitFor({state:'detached'});assert.equal(await accepted!.evaluate(host=>host.isConnected),false);await accepted!.dispose();
+ await page.getByRole('button',{name:'Toggle settings components',exact:true}).click();await field.waitFor();assert.equal(await field.inputValue(),'Studio');await save.click();await page.waitForFunction(()=>document.querySelector('[aria-label="Settings submits"]')!.textContent==='2');
+ assert.equal(await localized.getAttribute('aria-valuenow'),'3');
+ const numeric=page.locator('#bound-numeric-form');
+ const setpoint=numeric.getByRole('spinbutton',{name:'Installed setpoint',exact:true});
+ const brightness=numeric.getByRole('slider',{name:'Installed brightness',exact:true});
+ await setpoint.waitFor();
+ assert.equal(await setpoint.inputValue(),'2.5');
+ await setpoint.fill('12');
+ assert.equal(await setpoint.inputValue(),'2.5');
+ await setpoint.fill('-2.25');
+ await page.waitForFunction(()=>new FormData(document.querySelector<HTMLFormElement>('#bound-numeric-form')!).get('setpoint')==='-2.25');
+ await brightness.press('ArrowRight');
+ await page.waitForFunction(()=>new FormData(document.querySelector<HTMLFormElement>('#bound-numeric-form')!).get('brightness')==='30');
+ await brightness.press('ArrowRight');
+ assert.equal(await brightness.inputValue(),'30');
+ await brightness.press('End');
+ await page.waitForFunction(()=>new FormData(document.querySelector<HTMLFormElement>('#bound-numeric-form')!).get('brightness')==='100');
+ assert.deepEqual(await numeric.evaluate(form=>[...new FormData(form as HTMLFormElement)]),[['setpoint','-2.25'],['brightness','100']]);
+ await numeric.evaluate(form=>(form as HTMLFormElement).reset());
+ await page.waitForFunction(()=>{
+   const data=new FormData(document.querySelector<HTMLFormElement>('#bound-numeric-form')!);
+   return data.get('setpoint')==='2.5'&&data.get('brightness')==='35';
+ });
+ const toast=page.locator('#bound-toast');
+ await toast.getByRole('alert').getByText('Settings sync paused.',{exact:true}).waitFor();
+ await toast.getByRole('button',{name:'Retry settings',exact:true}).press('Enter');
+ await toast.getByRole('status').getByText('Settings synced.',{exact:true}).waitFor();
+ await toast.getByRole('button',{name:'Close settings notice',exact:true}).press('Space');
+ await toast.locator('[part=toast]').waitFor({state:'hidden'});
+ return{shellDrawerAndFocus:true,progressUnknownToKnown:true,sectionsResizeAndFocus:true,actualCompiledBinding:true,nativeForm:true,nativeKeyboard:true,acceptedValueAndFocusPreserved:true,runtimeSpanish:true,narrow320:true,teardownAndSingularRemount:true,numericControls:{nativeForm:true,negativeDecimal:true,sliderRtlAndEnd:true,controlledVeto:true,reset:true},toastRecovery:true};
+}

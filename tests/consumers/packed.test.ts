@@ -1,3 +1,9 @@
+import {exerciseInstalledAppearance} from './appearance.ts';
+import {qualifyPackedProgress} from './progress-visual.ts';
+import {qualifyPackedSlider} from './slider-visual.ts';
+import {qualifyPackedToast} from './toast-visual.ts';
+import {qualifyPackedSettings} from './settings-visual.ts';
+import {qualifyPackedChip,qualifyPackedBadge} from './chips-badges.ts';
 import {qualifyPackedTooltip} from './tooltips.ts';
 import {qualifyPackedMenu} from './menus.ts';
 import {qualifyPackedExpansion} from './expansions.ts';
@@ -37,7 +43,7 @@ import {exerciseInstalledImplicitSubmit} from './implicit-submit.ts';
 import {exerciseInstalledDialog} from './dialogs.ts';
 import {exerciseFrameworks} from './frameworks.ts';
 
-let installedCohortQualified=false;let installedSwitchQualified=false;let installedIconQualified=false;let installedRadioQualified=false;let installedRadioGroupQualified=false;
+let installedCohortQualified=false;
 const execute = promisify(execFile);
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const digest = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
@@ -211,7 +217,7 @@ console.log('Packed contract imported without DOM globals');`], {cwd: consumer})
     assert.match(probe.stdout, /Packed contract imported without DOM globals/u);
     const installed = join(consumer, 'node_modules/@vypdev/ha-ui');
     const packageFiles=['styles/theme.d.ts','styles/fonts.d.ts','styles/theme.css','styles/fonts.css','styles/fonts/Roboto-Light.woff2','styles/fonts/Roboto-Regular.woff2','styles/fonts/Roboto-Medium.woff2','styles/fonts/Roboto-Bold.woff2','styles/fonts/NotoSansArabic-Regular.ttf','LICENSES/Roboto-Apache-2.0.txt','LICENSES/Noto-Sans-Arabic-OFL-1.1.txt','LICENSE','NOTICE','LICENSES/Home-Assistant-Apache-2.0.txt','LICENSES/Font-Awesome-Free-7.0.0.txt','LICENSES/Web-Awesome-3.14.0-ha.2-MIT.txt'];
-    for (const module of ['menu-contracts','components/menu','expansion-contracts','components/expansion','tooltip-contracts','components/tooltip','components/transient-position','interactive-row-contracts','components/interactive-row','components/list','components/ripple','radio-contracts','components/radio','components/radio-group','icon-button-contracts','components/icon-button','switch-contracts','components/switch','contracts','index','cohort','components/registration','presentation-text','field-contracts','textarea-contracts','components/textarea','components/tabs','components/field','button-contracts','components/button','select-contracts','components/select','components/select-list','checkbox-contracts','checkbox-mark','components/checkbox','components/implicit-submit','dialog-contracts','components/dialog','card-contracts','components/card','layout-contracts','components/layout','feedback-contracts','components/feedback']) {
+    for (const module of ['toast-contracts','components/toast','number-field-contracts','components/number-field','slider-contracts','components/slider','decimal-steps','shell-contracts','components/shell','appearance-contracts','appearance','sections-contracts','components/sections','progress-contracts','components/progress','menu-contracts','components/menu','expansion-contracts','components/expansion','tooltip-contracts','components/tooltip','components/transient-position','interactive-row-contracts','components/interactive-row','components/list','components/ripple','radio-contracts','components/radio','components/radio-group','icon-button-contracts','components/icon-button','switch-contracts','components/switch','contracts','index','cohort','components/registration','presentation-text','field-contracts','textarea-contracts','components/textarea','components/tabs','components/field','button-contracts','components/button','select-contracts','components/select','components/select-list','checkbox-contracts','checkbox-mark','components/checkbox','components/implicit-submit','dialog-contracts','components/dialog','card-contracts','components/card','layout-contracts','components/layout','feedback-contracts','components/feedback']) {
       packageFiles.push('src/'+module+'.ts');
       for (const suffix of ['.js','.js.map','.d.ts','.d.ts.map']) packageFiles.push('dist/'+module+suffix);
     }
@@ -335,6 +341,7 @@ document.querySelector('main')!.append(form);`);
     await writeFile(resolve(root,'test-results/packed-lit-textarea.json'),JSON.stringify(litTextArea,null,2)+'\n');
     const foundation=await exerciseInstalledFoundation(root,consumer,browser,'http://127.0.0.1:'+address.port);
     await writeFile(resolve(root,'test-results/packed-foundation.json'),JSON.stringify(foundation,null,2)+'\n');
+    await exerciseInstalledAppearance(root,consumer,browser,'http://127.0.0.1:'+address.port);
     const coexistence=await exerciseInstalledCoexistence(root,consumer,browser,'http://127.0.0.1:'+address.port);
     await writeFile(resolve(root,'test-results/packed-coexistence.json'),JSON.stringify(coexistence,null,2)+'\n');
     await browserPage.close();await server.close();server=undefined;
@@ -354,19 +361,27 @@ document.querySelector('main')!.append(form);`);
   }
 });
 
-test('the installed binary switch matches independent original HA states in three engines',{timeout:180_000},async()=>{assert.equal(installedCohortQualified,true,'The established package/cohort checks must pass before the new family');await qualifyPackedSwitch(root);installedSwitchQualified=true;});
+// Every family consumes the same verified archives. A visual failure in one
+// family must still leave the other families' results available for review.
+function installedFamily(name:string, qualify:()=>Promise<unknown>){
+  test(name,{timeout:180_000},async()=>{
+    assert.equal(installedCohortQualified,true,'The base phase must verify the installed archives first');
+    await qualify();
+  });
+}
 
-test('the installed native icon button matches independent original HA states in three engines',{timeout:180_000},async()=>{assert.equal(installedCohortQualified&&installedSwitchQualified,true,'Retained package and binary Switch checks must pass before the new family');await qualifyPackedIconButton(root);installedIconQualified=true;});
-
-test('installed independent radios match original HA in three engines',{timeout:180_000},async()=>{assert.equal(installedCohortQualified&&installedSwitchQualified&&installedIconQualified,true,'All retained installed-family phases must pass before radios');await qualifyPackedRadio(root,'radio');installedRadioQualified=true;});
-
-test('installed radio groups match original HA in three engines',{timeout:180_000},async()=>{assert.equal(installedCohortQualified&&installedSwitchQualified&&installedIconQualified&&installedRadioQualified,true,'Retained phases and independent radios must pass before radio groups');await qualifyPackedRadio(root,'radio-group');installedRadioGroupQualified=true;});
-
-let installedListQualified=false;
-test('installed interactive rows match independent original HA in three engines',{timeout:180_000},async()=>{assert.equal(installedCohortQualified&&installedSwitchQualified&&installedIconQualified&&installedRadioQualified&&installedRadioGroupQualified,true,'All retained installed-family phases must pass before interactive rows');await qualifyPackedInteractiveList(root,'interactive-row');installedListQualified=true;});
-let installedRowsAndListsQualified=false;
-test('installed interactive lists match independent original HA in three engines',{timeout:180_000},async()=>{assert.equal(installedListQualified,true,'Independent installed row qualification must pass before lists');await qualifyPackedInteractiveList(root,'list');installedRowsAndListsQualified=true;});
-let installedTooltipQualified=false,installedMenuQualified=false;
-test('installed tooltip matches independent original HA and native descriptions in three engines',{timeout:180_000},async()=>{assert.equal(installedRowsAndListsQualified,true,'All retained installed-family phases must pass before tooltip');await qualifyPackedTooltip(root);installedTooltipQualified=true;});
-test('installed menu matches independent HA command/link surfaces and native focus in three engines',{timeout:180_000},async()=>{assert.equal(installedTooltipQualified,true,'All retained installed phases must pass before Menu');await qualifyPackedMenu(root);installedMenuQualified=true;});
-test('installed expansion matches independent HA surfaces with a real controlled native disclosure',{timeout:180_000},async()=>{assert.equal(installedMenuQualified,true,'Menu and every retained installed phase must pass before Expansion');await qualifyPackedExpansion(root);});
+installedFamily('the installed binary switch matches independent original HA states in three engines',()=>qualifyPackedSwitch(root));
+installedFamily('the installed native icon button matches independent original HA states in three engines',()=>qualifyPackedIconButton(root));
+installedFamily('installed independent radios match original HA in three engines',()=>qualifyPackedRadio(root,'radio'));
+installedFamily('installed radio groups match original HA in three engines',()=>qualifyPackedRadio(root,'radio-group'));
+installedFamily('installed interactive rows match independent original HA in three engines',()=>qualifyPackedInteractiveList(root,'interactive-row'));
+installedFamily('installed interactive lists match independent original HA in three engines',()=>qualifyPackedInteractiveList(root,'list'));
+installedFamily('installed tooltip matches independent original HA and native descriptions in three engines',()=>qualifyPackedTooltip(root));
+installedFamily('installed menu matches independent HA command/link surfaces and native focus in three engines',()=>qualifyPackedMenu(root));
+installedFamily('installed expansion matches independent HA surfaces with a real controlled native disclosure',()=>qualifyPackedExpansion(root));
+installedFamily('installed public chips match independent original HA and controlled native intents',()=>qualifyPackedChip(root));
+installedFamily('installed public badges match independent original HA and native command/status semantics',()=>qualifyPackedBadge(root));
+installedFamily('installed settings rows match independent original HA without replacing projected controls',()=>qualifyPackedSettings(root));
+installedFamily('installed progress matches independent original HA and exposes controlled accessible values',()=>qualifyPackedProgress(root));
+installedFamily('installed sliders match independent original HA and preserve keyboard, pointer and form state',()=>qualifyPackedSlider(root));
+installedFamily('installed toasts match independent original HA and preserve live recovery and dismissal',()=>qualifyPackedToast(root));

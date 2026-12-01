@@ -484,4 +484,82 @@ Production Next.js, Nuxt and SvelteKit shells execute pure contracts on the serv
 and verify native relations, keyboard interaction, retained draft content and
 teardown/remount on the client. Matching-head remote and human/device qualification
 remain separate; see the [Menu](menu-contract.md) and [Expansion](expansion-contract.md)
-contracts for precise visual results and remaining zoom checks.
+contracts for precise visual results. Actual native Chrome200% checks pass for
+these two examples; the complete zoom/device matrix remains open.
+
+## Controlled Chip and Badge bindings
+
+All four packages export `Chip` and `Badge`. Explicitly call `registerChip` and
+`registerBadge` at the client boundary; their pure state and intent factories
+are available from `@vypdev/ha-ui/chip-badge-contracts` without browser globals.
+
+Chip exposes `onRequest`/`onIntent` in React and Svelte, and `request`/`intent`
+in Vue and Angular. Badge exposes `onPressRequest`/`onPress`, or
+`pressRequest`/`press`. Each original cancelable request is observed before the
+validated frozen detail reaches the accepted callback. Descendant requests are
+isolated and subscriptions are released on unmount.
+
+The app accepts filter selection by supplying new state and owns collection
+removal. Input chips require an explicit localized removal label; status chips
+and badges stay inert. Native badge commands support Enter and Space. Labels,
+values and decorative paths are literal supplied data. See the
+[contract and current qualification limits](chip-badge-contract.md).
+
+## Settings composition bindings
+
+All four adapters export `SettingsSection`, `FormRow` and `PageActions`. Register
+`registerSettingsSection`, `registerFormRow` and `registerPageActions` explicitly
+from `@vypdev/ha-ui/settings` at the browser boundary. Create frozen states through
+`settingsSectionState`, `formRowState` and `pageActionsState` from the DOM-free
+`settings-contracts` entry. Each binding projects ordinary children; FormRow also
+projects a `prefix` (React/Svelte prop, Vue named slot, Angular `slot="prefix"`).
+The shared renderer owns density and reflow. Application fields keep their own
+accessible labels, forms, accepted values and handlers. See the [complete
+contract](settings-contract.md). Installed acceptance is recorded separately from
+source interoperability.
+
+## Passive Progress bindings
+
+Every adapter exports `Progress` with one `ProgressState`. Explicitly register
+`registerProgress` from `@vypdev/ha-ui/progress` at the client boundary and create
+states through the pure `progressState` factory. Value/maximum and localized value
+text are application-owned. This passive component has no change callback, form
+value or operation side effect. See the [progress contract](progress-contract.md).
+
+## Layout and appearance
+
+Use `AppShell` and `Sections` in React, Vue, Angular or Svelte to compose
+the page. These bindings delegate drawer focus, responsive placement and
+layout to the same web components. The host app supplies routing and
+accepts drawer requests. Apply the same appearance snapshots to a
+same-document panel, isolated frame or standalone root.
+
+- [Application shell](shell-contract.md)
+- [Dashboard Sections](sections-contract.md)
+- [Appearance snapshots](appearance-contract.md)
+
+## Number field bindings
+
+The four adapters export `NumberField`. Register the shared element from
+`@vypdev/ha-ui/number-field` before mounting. React and Svelte expose
+`value` and `onValueChange`. Vue uses `v-model`, and Angular supports a
+nullable numeric form control and the `valueRequest` output. The model
+holds a finite number or `null` for the empty state. A request listener
+can veto an edit synchronously. See the [Number field contract](number-field-contract.md).
+
+## Slider bindings
+
+The four adapters export `Slider`. Register the shared element from
+`@vypdev/ha-ui/slider` at the browser entry point. React and Svelte expose
+`value` and `onValueChange`. Vue uses `v-model`, and Angular supports a
+numeric form control and the `valueRequest` output. The renderer follows
+the app's accepted value, with synchronous veto and native form reset.
+See the [Slider contract](slider-contract.md).
+
+## Toast bindings
+
+The four adapters export `Toast`. Register the shared element from
+`@vypdev/ha-ui/toast` at the browser entry point. The app supplies open
+state, message, tone and recovery labels. The adapter exposes the original
+cancelable request and the validated intent after veto handling.
+See the [Toast contract](toast-contract.md).

@@ -1,8 +1,17 @@
+import './upstream/components/progress/ha-progress-bar';
+import './upstream/components/ha-slider';
+import './upstream/components/ha-toast';
+import './upstream/components/ha-settings-row';
 import {mdiDotsVertical} from '@mdi/js';
 import './upstream/components/ha-tooltip';
 import './upstream/components/ha-dropdown';
 import './upstream/components/ha-dropdown-item';
 import './upstream/components/ha-expansion-panel';
+import './upstream/components/chips/ha-assist-chip';
+import './upstream/components/chips/ha-filter-chip';
+import './upstream/components/chips/ha-input-chip';
+import './upstream/components/chips/ha-chip-set';
+import './upstream/components/ha-badge';
 import './upstream/components/list/ha-list-nav';
 import './upstream/components/item/ha-list-item-button';
 import 'roboto-fontface/css/roboto/roboto-fontface.css';
@@ -26,7 +35,15 @@ body{margin:0;padding:32px;background:var(--primary-background-color);color:var(
 #fixture{display:flex;align-items:center;width:296px;min-height:44px;background:var(--card-background-color);position:relative}
 `;
 document.head.append(sheet);document.documentElement.dir=rtl?'rtl':'ltr';document.documentElement.style.direction=rtl?'rtl':'ltr';
-if(query.get('family')==='menu'){
+if(query.get('family')==='toast'){
+ const toast=document.createElement('ha-toast');toast.labelText='Settings saved';toast.timeoutMs=0;
+ document.getElementById('fixture')!.append(toast);await toast.show();
+}else if(query.get('family')==='slider'){
+ const slider=document.createElement('ha-slider');slider.accessibleLabel='Brightness';slider.withTooltip=false;
+ document.getElementById('fixture')!.append(slider);await slider.updateComplete;
+}else if(query.get('family')==='chip'||query.get('family')==='badge'){
+ const host=document.createElement(query.get('family')==='chip'?'ha-assist-chip':'ha-badge');host.textContent='Living room';document.getElementById('fixture')!.append(host);await host.updateComplete;
+}else if(query.get('family')==='menu'){
  const dropdown=document.createElement('ha-dropdown'),trigger=document.createElement('ha-icon-button');
  trigger.slot='trigger';trigger.label='Application actions';trigger.path=mdiDotsVertical;dropdown.append(trigger);
  for(const [index,label]of ['Edit','Unavailable','Details','Remove'].entries()){const item=document.createElement('ha-dropdown-item');item.value=String(index);item.textContent=label;item.disabled=index===1;if(index===2)item.href='#details';if(index===3)item.variant='danger';dropdown.append(item);}

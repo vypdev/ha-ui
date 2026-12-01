@@ -1,3 +1,9 @@
+
+import {registerChip,type ChipRequestEvent} from '@vypdev/ha-ui/chip';
+import {registerBadge,type BadgeRequestEvent} from '@vypdev/ha-ui/badge';
+import type {ChipIntent} from '@vypdev/ha-ui/chip-badge-contracts';
+import {compactFilterModel,compactInputModel,compactBadgeModel} from './model.js';
+registerChip();registerBadge();
 import {registerMenu} from '@vypdev/ha-ui/menu';
 import {registerExpansion} from '@vypdev/ha-ui/expansion';
 registerMenu();registerExpansion();
@@ -21,3 +27,17 @@ import {registerGrid,registerRow} from '@vypdev/ha-ui/layout';
 import {registerFeedback} from '@vypdev/ha-ui/feedback';
 import Consumer from './Consumer.svelte';
 registerSwitch();registerTabs();registerField();registerButton();registerSelect();registerCheckbox();registerDialog();registerCard();registerGrid();registerRow();registerFeedback();mount(Consumer,{target:document.querySelector('main')!});
+
+import {settingsSectionState,formRowState,pageActionsState} from '@vypdev/ha-ui/settings-contracts';
+import {registerSettingsSection,registerFormRow,registerPageActions} from '@vypdev/ha-ui/settings';
+registerSettingsSection();registerFormRow();registerPageActions();
+
+import {registerSections} from '@vypdev/ha-ui/sections';
+import {registerProgress} from '@vypdev/ha-ui/progress';
+registerSections();registerProgress();
+import {registerNumberField} from '@vypdev/ha-ui/number-field';
+import {registerSlider} from '@vypdev/ha-ui/slider';
+import {registerToast} from '@vypdev/ha-ui/toast';
+registerNumberField();registerSlider();registerToast();
+import {registerAppShell} from '@vypdev/ha-ui/shell';
+registerAppShell();

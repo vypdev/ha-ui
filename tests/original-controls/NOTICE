@@ -22,3 +22,19 @@ The original-only Menu and Expansion references use @mdi/js 7.4.47.
 Its complete Pictogrammers Free License is retained in
 LICENSES/mdi-js-Apache-2.0.txt (icons Apache-2.0, code MIT).
 No MDI or WebAwesome runtime is included in production SDK packages.
+
+The chip/badge reference extension retains unmodified ha-chip-base, assist/filter/
+input chips, chip-set and ha-badge sources at the same official frontend revision.
+Native badge DIV semantics and original chip mutation/removal behavior are retained
+for independent comparison; they are not silently replaced by SDK implementations.
+
+Progress bar original (Apache-2.0):
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/progress/ha-progress-bar.ts
+
+The horizontal slider original and its window-name helpers are unchanged
+Home Assistant frontend 20261028.8 source files (Apache-2.0).
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-slider.ts
+
+The viewport and stacked toast references retain the original HA toast and
+popover feature detection (Apache-2.0) at the same revision.
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-toast.ts

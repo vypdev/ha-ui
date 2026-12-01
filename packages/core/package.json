@@ -41,6 +41,30 @@
       "types": "./dist/components/field.d.ts",
       "import": "./dist/components/field.js"
     },
+    "./number-field-contracts": {
+      "types": "./dist/number-field-contracts.d.ts",
+      "import": "./dist/number-field-contracts.js"
+    },
+    "./number-field": {
+      "types": "./dist/components/number-field.d.ts",
+      "import": "./dist/components/number-field.js"
+    },
+    "./slider-contracts": {
+      "types": "./dist/slider-contracts.d.ts",
+      "import": "./dist/slider-contracts.js"
+    },
+    "./slider": {
+      "types": "./dist/components/slider.d.ts",
+      "import": "./dist/components/slider.js"
+    },
+    "./toast-contracts": {
+      "types": "./dist/toast-contracts.d.ts",
+      "import": "./dist/toast-contracts.js"
+    },
+    "./toast": {
+      "types": "./dist/components/toast.d.ts",
+      "import": "./dist/components/toast.js"
+    },
     "./button-contracts": {
       "types": "./dist/button-contracts.d.ts",
       "import": "./dist/button-contracts.js"
@@ -176,6 +200,58 @@
     "./expansion": {
       "types": "./dist/components/expansion.d.ts",
       "import": "./dist/components/expansion.js"
+    },
+    "./chip-badge-contracts": {
+      "types": "./dist/chip-badge-contracts.d.ts",
+      "import": "./dist/chip-badge-contracts.js"
+    },
+    "./chip": {
+      "types": "./dist/components/chip.d.ts",
+      "import": "./dist/components/chip.js"
+    },
+    "./badge": {
+      "types": "./dist/components/badge.d.ts",
+      "import": "./dist/components/badge.js"
+    },
+    "./settings-contracts": {
+      "types": "./dist/settings-contracts.d.ts",
+      "import": "./dist/settings-contracts.js"
+    },
+    "./settings": {
+      "types": "./dist/components/settings.d.ts",
+      "import": "./dist/components/settings.js"
+    },
+    "./progress-contracts": {
+      "types": "./dist/progress-contracts.d.ts",
+      "import": "./dist/progress-contracts.js"
+    },
+    "./progress": {
+      "types": "./dist/components/progress.d.ts",
+      "import": "./dist/components/progress.js"
+    },
+    "./sections-contracts": {
+      "types": "./dist/sections-contracts.d.ts",
+      "import": "./dist/sections-contracts.js"
+    },
+    "./sections": {
+      "types": "./dist/components/sections.d.ts",
+      "import": "./dist/components/sections.js"
+    },
+    "./appearance-contracts": {
+      "types": "./dist/appearance-contracts.d.ts",
+      "import": "./dist/appearance-contracts.js"
+    },
+    "./appearance": {
+      "types": "./dist/appearance.d.ts",
+      "import": "./dist/appearance.js"
+    },
+    "./shell-contracts": {
+      "types": "./dist/shell-contracts.d.ts",
+      "import": "./dist/shell-contracts.js"
+    },
+    "./shell": {
+      "types": "./dist/components/shell.d.ts",
+      "import": "./dist/components/shell.js"
     }
   },
   "publishConfig": {

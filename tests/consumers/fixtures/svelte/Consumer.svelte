@@ -1,4 +1,25 @@
 <script lang="ts">
+ import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,NumberField,Slider,Toast} from '@vypdev/ha-ui-svelte';
+ import {shellState} from '@vypdev/ha-ui/shell-contracts';
+ let settingsDrawer=$state(false);
+ import {sectionsState,progressState,numberFieldState,sliderState,toastState,type NumberFieldValue} from '@vypdev/ha-ui';
+ const settingsDashboard=sectionsState({label:'Installed dashboard',layout:'masonry',items:[{id:'job',columns:6,compactColumns:12},{id:'controls',columns:6,compactColumns:12}]});
+ import {settingsSectionState,formRowState,pageActionsState} from '@vypdev/ha-ui/settings-contracts';
+ let settingsSpanish=$state(false),settingsVisible=$state(true),settingsName=$state('Kitchen'),settingsSaved=$state(''),settingsSubmits=$state(0);
+ const setpointState=numberFieldState({label:'Installed setpoint',min:-10,max:35,step:0.25,required:true});
+ const brightnessState=sliderState({label:'Installed brightness',step:5});
+ let setpoint=$state<NumberFieldValue>(2.5),brightness=$state(35);
+ let notice=$state<'alert'|'status'|'closed'>('alert');
+ function settingsSave(event:SubmitEvent){event.preventDefault();settingsSaved=JSON.stringify([...new FormData(event.currentTarget as HTMLFormElement)]);settingsSubmits++;}
+
+ import {Chip,Badge} from '@vypdev/ha-ui-svelte';
+ import {compactFilterModel,compactInputModel,compactBadgeModel} from './model.js';
+ import type {ChipRequestEvent} from '@vypdev/ha-ui/chip';
+ import type {BadgeRequestEvent} from '@vypdev/ha-ui/badge';
+ import type {ChipIntent} from '@vypdev/ha-ui/chip-badge-contracts';
+ let compactSelected=$state(false),compactReject=$state(false),compactDisabled=$state(false),compactVisible=$state(true),compactSpanish=$state(false),compactRequests=$state(0),compactAccepted=$state(0),compactRemovals=$state(0),compactBadgeRequests=$state(0),compactBadgeAccepted=$state(0);
+ function compactObserve(event:ChipRequestEvent){compactRequests++;if(compactReject)event.preventDefault();}function compactAccept(detail:ChipIntent){compactAccepted++;if(detail.kind==='select')compactSelected=detail.selected;if(detail.kind==='remove')compactRemovals++;}function compactBadgeObserve(event:BadgeRequestEvent){compactBadgeRequests++;if(compactReject)event.preventDefault();}
+
 
  import {Menu,Expansion} from '@vypdev/ha-ui-svelte';
  import {menuBindingModel,expansionBindingModel} from './model.js';
@@ -192,3 +213,29 @@ import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
  {#snippet expansionActions()}<Button state={buttonState({label:'Expansion secondary action'})} onPress={()=>expansionSecondary++} />{/snippet}
  {#if expansionVisible}<Expansion id="bound-expansion" lang={expansionSpanish?'es':'en'} state={expansionBindingModel(expansionSpanish,expansionExpanded,expansionDisabled)} onExpandedRequest={expansionObserve} onExpandedChange={expansionAccept} leading={expansionLeading} actions={expansionActions}><input aria-label="Expansion draft" value="Draft" /></Expansion>{/if}
 </section>
+
+<section data-vyp-ha-context="standalone" data-vyp-ha-theme={compactSpanish?'dark':'light'}>
+<output aria-label="Compact selected">{String(compactSelected)}</output><output aria-label="Compact chip requests">{compactRequests}</output><output aria-label="Compact chip accepted">{compactAccepted}</output><output aria-label="Compact removals">{compactRemovals}</output><output aria-label="Compact badge requests">{compactBadgeRequests}</output><output aria-label="Compact badge accepted">{compactBadgeAccepted}</output>
+<button type="button" onclick={()=>compactReject=!compactReject}>Reject compact changes</button><button type="button" onclick={()=>compactDisabled=!compactDisabled}>Toggle compact disabled</button><button type="button" onclick={()=>compactVisible=!compactVisible}>Toggle compact components</button><button type="button" onclick={()=>compactSpanish=!compactSpanish}>Compact Spanish</button>
+{#if compactVisible}<Chip id="bound-filter-chip" lang={compactSpanish?'es':'en'} state={compactFilterModel(compactSpanish,compactSelected,compactDisabled)} onRequest={compactObserve} onIntent={compactAccept}/><Chip id="bound-input-chip" lang={compactSpanish?'es':'en'} state={compactInputModel(compactSpanish,compactDisabled)} onRequest={compactObserve} onIntent={compactAccept}/><Badge id="bound-badge" lang={compactSpanish?'es':'en'} state={compactBadgeModel(compactSpanish,compactDisabled)} onPressRequest={compactBadgeObserve} onPress={()=>compactBadgeAccepted++}/>{/if}
+</section>
+
+<section><button type="button" onclick={()=>settingsSpanish=!settingsSpanish}>Settings Spanish</button><button type="button" onclick={()=>settingsVisible=!settingsVisible}>Toggle settings components</button><output aria-label="Settings saved">{settingsSaved}</output><output aria-label="Settings submits">{settingsSubmits}</output>
+ {#snippet shellSidebar()}<a href="#settings-pane">Settings page</a>{/snippet}
+ {#if settingsVisible}<AppShell id="bound-shell" style="width:320px" state={shellState({title:'App workspace',context:'standalone',drawerOpen:settingsDrawer})}
+  sidebar={shellSidebar} onIntent={detail=>settingsDrawer=detail.open}/>{/if}
+ {#snippet job()}<Progress state={progressState(settingsSpanish?{label:'Importación',value:3,max:4}:{label:'Import'})}/>{/snippet}
+ {#snippet controls()}<button type="button">Import options</button>{/snippet}
+ {#if settingsVisible}<Sections id="bound-dashboard" style="width:500px" state={settingsDashboard} cards={{job,controls}}/>{/if}
+<form onsubmit={settingsSave}>{#if settingsVisible}<SettingsSection id="bound-settings" lang={settingsSpanish?'es':'en'} style="width:800px" state={settingsSectionState({heading:settingsSpanish?'Preferencias de integración':'Integration preferences',description:settingsSpanish?'Solo esta app':'This app only'})}><FormRow state={formRowState({heading:settingsSpanish?'Nombre para mostrar':'Display name',description:settingsName})}><input aria-label="Settings application name" name="application" bind:value={settingsName}/></FormRow><PageActions state={pageActionsState({label:settingsSpanish?'Acciones de preferencias':'Preference actions'})}><button type="submit">Save settings</button></PageActions></SettingsSection>{/if}</form>
+{#if settingsVisible}
+ <form id="bound-numeric-form" dir={settingsSpanish?'rtl':'ltr'}>
+  <NumberField state={setpointState} value={setpoint} defaultValue={2.5} name="setpoint"
+   onValueChange={value=>setpoint=value} onValueRequest={event=>{if(event.detail.value===12)event.preventDefault();}} />
+  <Slider state={brightnessState} value={brightness} defaultValue={35} name="brightness"
+   onValueChange={value=>brightness=value} onValueRequest={event=>{if(event.detail.value===25)event.preventDefault();}} />
+ </form>
+ <Toast id="bound-toast" state={toastState({placement:'inline',open:notice!=='closed',tone:notice==='alert'?'alert':'status',
+  message:notice==='alert'?'Settings sync paused.':'Settings synced.',actionLabel:notice==='alert'?'Retry settings':'',dismissLabel:'Close settings notice'})}
+  onIntent={detail=>notice=detail.reason==='action'?'status':'closed'} />
+{/if}</section>

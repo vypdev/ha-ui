@@ -22,6 +22,12 @@ export function Tabs({state,onSelectionRequest,children,id,className,style,dir,l
 }
 export {TextField} from './text-field.js';
 export type {TextFieldProps} from './text-field.js';
+export {NumberField} from './number-field.js';
+export type {NumberFieldProps} from './number-field.js';
+export {Slider} from './slider.js';
+export type {SliderProps} from './slider.js';
+export {Toast} from './toast.js';
+export type {ToastProps} from './toast.js';
 export {Button} from './button.js';
 export type {ButtonProps} from './button.js';
 export {Select} from './select.js';
@@ -32,8 +38,8 @@ export {Dialog} from './dialog.js';
 export type {DialogProps} from './dialog.js';
 export {Card} from './card.js';
 export type {CardProps} from './card.js';
-export {Grid,Row} from './layout.js';
-export type {GridProps,RowProps} from './layout.js';
+export {Grid,Row,Sections} from './layout.js';
+export type {GridProps,RowProps,SectionsProps} from './layout.js';
 export {Feedback} from './feedback.js';
 export type {FeedbackProps} from './feedback.js';
 
@@ -60,3 +66,18 @@ export {Menu} from './menu.js';
 export type {MenuProps} from './menu.js';
 export {Expansion} from './expansion.js';
 export type {ExpansionProps} from './expansion.js';
+
+export {Chip} from './chip.js';
+export type {ChipProps} from './chip.js';
+
+export {Badge} from './badge.js';
+export type {BadgeProps} from './badge.js';
+
+export {SettingsSection,FormRow,PageActions} from './settings.js';
+export type {SettingsSectionProps,FormRowProps,PageActionsProps} from './settings.js';
+
+export {Progress} from './progress.js';
+export type {ProgressProps} from './progress.js';
+
+export {AppShell} from './shell.js';
+export type {AppShellProps} from './shell.js';

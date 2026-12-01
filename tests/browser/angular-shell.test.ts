@@ -1,0 +1,48 @@
+import '@angular/compiler';
+import {afterEach} from 'vitest';
+import {Component, signal} from '@angular/core';
+import {TestBed} from '@angular/core/testing';
+import {BrowserTestingModule, platformBrowserTesting} from '@angular/platform-browser/testing';
+import {AppShell, Toast} from '../../packages/angular/src/index.js';
+import {initialShell, shellAdapterCases, initialToast,toastAdapterCases,type ShellOptions,type ToastOptions} from './shell-framework-fixture.js';
+
+TestBed.initTestEnvironment(BrowserTestingModule, platformBrowserTesting());
+@Component({standalone: true, imports: [AppShell], template: `
+  <vyp-ha-app-shell [state]="options().state"
+    (request)="options().onRequest?.($event)" (intent)="options().onIntent?.($event)">
+    @if (options().project) {
+      <span slot="leading">Before</span><button slot="actions">Save</button>
+      <a slot="sidebar" href="#overview">Overview</a>
+    }
+    <p>Settings content</p>
+  </vyp-ha-app-shell>
+`})
+class Consumer {options = signal<ShellOptions>({state: initialShell, project: false});}
+afterEach(() => TestBed.resetTestingModule());
+shellAdapterCases(async (target, initial) => {
+  const fixture = TestBed.createComponent(Consumer);
+  target.append(fixture.nativeElement);
+  fixture.componentInstance.options.set(initial);
+  fixture.detectChanges();
+  await fixture.whenStable();
+  return {update: async patch => {
+    fixture.componentInstance.options.update(value => ({...value, ...patch}));
+    fixture.detectChanges();
+    await fixture.whenStable();
+  }, unmount: async () => {fixture.destroy(); fixture.nativeElement.remove();}};
+});
+
+@Component({standalone:true,imports:[Toast],template:`
+ <vyp-ha-toast [state]="options().state" (request)="options().onRequest?.($event)" (intent)="options().onIntent?.($event)" />
+`})
+class ToastConsumer {options=signal<ToastOptions>({state:initialToast});}
+toastAdapterCases(async(target,initial)=>{
+  const fixture=TestBed.createComponent(ToastConsumer);
+  target.append(fixture.nativeElement);
+  fixture.componentInstance.options.set(initial);
+  fixture.detectChanges();await fixture.whenStable();
+  return {update:async patch=>{
+    fixture.componentInstance.options.update(value=>({...value,...patch}));
+    fixture.detectChanges();await fixture.whenStable();
+  },unmount:async()=>{fixture.destroy();fixture.nativeElement.remove();}};
+});

@@ -1,0 +1,38 @@
+# Application shell
+
+Register `registerAppShell()` from `@vypdev/ha-ui/shell` in the browser.
+`shellState` is available as a pure factory from the package root or
+`@vypdev/ha-ui/shell-contracts`. The four framework packages export
+`AppShell`.
+
+Provide a page title and a context. Use `standalone` for an independent app
+with its own navigation. Use `embedded` for content inside a Home Assistant
+page or Ingress frame. Embedded mode renders the title, toolbar and page
+without an additional navigation column. Use only one main landmark at the
+integration boundary.
+
+The default slot holds the page. The `sidebar` slot holds destinations,
+`leading` holds a page-specific leading action such as a back button, and
+`actions` holds toolbar actions. Use the corresponding props in React or
+snippets in Svelte, named slots in Vue, and native slot attributes in Angular.
+Links and route selection belong to the application.
+Project a `vyp-ha-list` of links for theme-aware navigation rows and current
+page styling in the docked sidebar and drawer.
+
+Standalone mode docks the sidebar above 767 px of available width. Below
+that width, it moves the same navigation into a native modal dialog.
+Changing the layout preserves the projected nodes. The application accepts
+`ha-shell-request` by updating `drawerOpen`. Toggle, close, Escape, and
+backdrop requests carry their reason and the proposed open state. The modal
+keeps focus inside and returns it to the toggle on dismissal initiated from
+the drawer. Hidden or detached shells release the modal.
+
+Supply localized labels for the navigation landmark and open/close buttons.
+Host appearance follows the surrounding theme variables, including
+`--header-height`, `--ha-sidebar-width`, and Home Assistant's header and sidebar
+paint variables.
+
+The local Home Assistant overview measured a 56 px header token and a
+256 px expanded sidebar token. The production shell uses those defaults.
+Whole-page visual comparison, real mobile and Companion behavior remain
+part of the integration acceptance.

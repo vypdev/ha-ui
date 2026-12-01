@@ -1,0 +1,121 @@
+import {afterEach, describe, expect, it} from 'vitest';
+import {page, userEvent} from 'vitest/browser';
+import {registerAppShell} from '../../packages/core/src/components/shell.js';
+import {shellState, type ShellIntent} from '../../packages/core/src/shell-contracts.js';
+
+registerAppShell();
+afterEach(() => document.body.replaceChildren());
+
+async function shell(context: 'standalone' | 'embedded', width: number) {
+  const host = document.createElement('vyp-ha-app-shell');
+  host.style.width = width + 'px';
+  const base = shellState({title: 'Integration settings', context});
+  host.state = base;
+  const sidebar = document.createElement('a');
+  sidebar.href = '#devices';
+  sidebar.textContent = 'Devices';
+  sidebar.slot = 'sidebar';
+  const content = document.createElement('button');
+  content.textContent = 'Edit schedule';
+  const action = document.createElement('button');
+  action.slot = 'actions';
+  action.textContent = 'Save settings';
+  host.append(sidebar, content, action);
+  document.body.append(host);
+  await host.updateComplete;
+  return {host, base, sidebar, content};
+}
+
+describe('application shell', () => {
+  it('projects an embedded page and toolbar without rendering a second sidebar', async () => {
+    const empty = document.createElement('vyp-ha-app-shell');
+    document.body.append(empty);
+    await empty.updateComplete;
+    expect(empty.shadowRoot!.querySelector('header')).toBeNull();
+    const {host, base} = await shell('embedded', 320);
+    await expect.element(page.getByRole('heading', {name: 'Integration settings'})).toBeVisible();
+    await expect.element(page.getByRole('button', {name: 'Save settings'})).toBeVisible();
+    await expect.element(page.getByRole('button', {name: 'Edit schedule'})).toBeVisible();
+    expect(host.shadowRoot!.querySelector('dialog, nav')).toBeNull();
+    expect(() => {host.state = {...base, drawerOpen: true};}).toThrow('invalid_shell');
+    expect(host.state).toEqual(base);
+    expect(registerAppShell()).toBe(customElements.get('vyp-ha-app-shell'));
+    expect(() => registerAppShell({get: () => class extends HTMLElement {}} as unknown as CustomElementRegistry)).toThrow();
+  });
+
+  it('controls modal requests, restores focus, and preserves projection across desktop and phone layouts', async () => {
+    const {host, base, sidebar, content} = await shell('standalone', 1000);
+    const dock = host.shadowRoot!.querySelector('aside')!;
+    const intents: ShellIntent[] = [];
+    let accept = false;
+    host.addEventListener('ha-shell-request', event => {
+      intents.push(event.detail);
+      if (accept && !event.defaultPrevented) host.state = {...host.state!, drawerOpen: event.detail.open};
+    });
+    expect(host.shadowRoot!.querySelector('dialog')).toBeNull();
+    expect(dock.getBoundingClientRect().width).toBe(256);
+    await expect.element(page.getByRole('link', {name: 'Devices'})).toBeVisible();
+    expect(host.shadowRoot!.querySelector('.toggle')).toBeNull();
+
+    host.style.width = '320px';
+    const trigger = page.getByRole('button', {name: 'Open navigation'});
+    await expect.element(trigger).toBeVisible();
+    let drawer = host.shadowRoot!.querySelector('dialog')!;
+    drawer.dispatchEvent(new Event('cancel', {cancelable: true}));
+    expect(intents).toHaveLength(0);
+    await trigger.click();
+    expect(intents.at(-1)).toEqual({open: true, reason: 'toggle'});
+    expect(drawer.open).toBe(false);
+    accept = true;
+    await trigger.click();
+    await expect.poll(() => drawer.matches(':modal')).toBe(true);
+    host.state = {...host.state!, title: 'Updated settings'};
+    await host.updateComplete;
+    expect(drawer.matches(':modal')).toBe(true);
+    expect(drawer.querySelector('slot')!.assignedElements()[0]).toBe(sidebar);
+    expect(drawer.getBoundingClientRect().height).toBe(window.innerHeight);
+    expect(host.shadowRoot!.activeElement?.getAttribute('aria-label')).toBe('Close navigation');
+    content.focus();
+    expect(document.activeElement).not.toBe(content);
+
+    accept = false;
+    await userEvent.keyboard('{Escape}');
+    expect(intents.at(-1)).toEqual({open: false, reason: 'escape'});
+    expect(drawer.matches(':modal')).toBe(true);
+    accept = true;
+    await userEvent.keyboard('{Escape}');
+    await expect.poll(() => drawer.open).toBe(false);
+    expect(host.shadowRoot!.activeElement?.getAttribute('aria-label')).toBe('Open navigation');
+
+    await trigger.click();
+    await page.getByRole('button', {name: 'Close navigation'}).click();
+    expect(intents.at(-1)).toEqual({open: false, reason: 'dismiss'});
+    expect(drawer.open).toBe(false);
+    await trigger.click();
+    drawer.dispatchEvent(new MouseEvent('click', {clientX: drawer.getBoundingClientRect().left + 10, clientY: 10, bubbles: true}));
+    expect(drawer.matches(':modal')).toBe(true);
+    drawer.dispatchEvent(new MouseEvent('click', {clientX: drawer.getBoundingClientRect().right + 10, bubbles: true}));
+    expect(intents.at(-1)).toEqual({open: false, reason: 'backdrop'});
+    await host.updateComplete;
+    expect(drawer.open).toBe(false);
+
+    host.state = {...base, drawerOpen: true};
+    await host.updateComplete;
+    host.style.width = '1000px';
+    await expect.poll(() => host.shadowRoot!.querySelector('aside')?.querySelector('slot')?.assignedElements()[0]).toBe(sidebar);
+    expect(drawer.matches(':modal')).toBe(false);
+    drawer.dispatchEvent(new Event('cancel', {cancelable: true}));
+    expect(intents.at(-1)).toEqual({open: false, reason: 'backdrop'});
+    host.style.width = '320px';
+    await expect.poll(() => host.shadowRoot!.querySelector('dialog')?.matches(':modal')).toBe(true);
+    drawer = host.shadowRoot!.querySelector('dialog')!;
+    host.hidden = true;
+    await host.updateComplete;
+    expect(drawer.open).toBe(false);
+    host.hidden = false;
+    await host.updateComplete;
+    expect(drawer.matches(':modal')).toBe(true);
+    host.remove();
+    expect(drawer.open).toBe(false);
+  });
+});

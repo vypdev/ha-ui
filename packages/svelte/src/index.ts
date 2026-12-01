@@ -2,6 +2,12 @@ export {default as Tabs} from './Tabs.svelte';
 export type {TabsProps} from './types.js';
 export {default as TextField} from './Field.svelte';
 export type {TextFieldProps} from './types.js';
+export {default as NumberField} from './NumberField.svelte';
+export type {NumberFieldProps} from './types.js';
+export {default as Slider} from './Slider.svelte';
+export type {SliderProps} from './types.js';
+export {default as Toast} from './Toast.svelte';
+export type {ToastProps} from './types.js';
 export {default as Button} from './Button.svelte';
 export type {ButtonProps} from './types.js';
 export {default as Select} from './Select.svelte';
@@ -40,3 +46,21 @@ export type {TooltipProps} from './types.js';
 export {default as Menu} from './Menu.svelte';
 export {default as Expansion} from './Expansion.svelte';
 export type {MenuProps,ExpansionProps} from './types.js';
+
+export {default as Chip} from './Chip.svelte';
+
+export {default as Badge} from './Badge.svelte';
+
+export {default as SettingsSection} from './SettingsSection.svelte';
+export {default as FormRow} from './FormRow.svelte';
+export {default as PageActions} from './PageActions.svelte';
+export type {SettingsSectionProps,FormRowProps,PageActionsProps} from './types.js';
+
+export {default as Progress} from './Progress.svelte';
+export type {ProgressProps} from './types.js';
+
+export {default as Sections} from './Sections.svelte';
+export type {SectionsProps} from './types.js';
+
+export {default as AppShell} from './AppShell.svelte';
+export type {AppShellProps} from './types.js';

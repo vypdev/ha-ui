@@ -220,3 +220,77 @@ class ExpansionFixture{
  observe(event:ExpansionRequestEvent){this.requests.update(v=>v+1);if(this.reject())event.preventDefault();}accept(detail:ExpansionRequestDetail){this.accepted.update(v=>v+1);this.expanded.set(detail.expanded);}
 }
 document.body.append(document.createElement('expansion-fixture'));void bootstrapApplication(ExpansionFixture);
+
+import {registerChip,type ChipRequestEvent} from '@vypdev/ha-ui/chip';
+import {registerBadge,type BadgeRequestEvent} from '@vypdev/ha-ui/badge';
+import type {ChipIntent} from '@vypdev/ha-ui/chip-badge-contracts';
+import {compactFilterModel,compactInputModel,compactBadgeModel} from './model.js';
+registerChip();registerBadge();
+
+import {Chip,Badge} from '@vypdev/ha-ui-angular';
+@Component({selector:'compact-fixture',standalone:true,imports:[Chip,Badge],template:`
+<section data-vyp-ha-context="standalone" [attr.data-vyp-ha-theme]="spanish()?'dark':'light'">
+<output aria-label="Compact selected">{{selected()}}</output><output aria-label="Compact chip requests">{{requests()}}</output><output aria-label="Compact chip accepted">{{accepted()}}</output><output aria-label="Compact removals">{{removals()}}</output><output aria-label="Compact badge requests">{{badgeRequests()}}</output><output aria-label="Compact badge accepted">{{badgeAccepted()}}</output>
+<button type="button" (click)="toggleReject()">Reject compact changes</button><button type="button" (click)="toggleDisabled()">Toggle compact disabled</button><button type="button" (click)="toggleVisible()">Toggle compact components</button><button type="button" (click)="toggleSpanish()">Compact Spanish</button>
+@if(visible()){
+<vyp-ha-chip id="bound-filter-chip" [attr.lang]="spanish()?'es':'en'" [state]="filter()" (request)="observe($event)" (intent)="accept($event)"></vyp-ha-chip>
+<vyp-ha-chip id="bound-input-chip" [attr.lang]="spanish()?'es':'en'" [state]="input()" (request)="observe($event)" (intent)="accept($event)"></vyp-ha-chip>
+<vyp-ha-badge id="bound-badge" [attr.lang]="spanish()?'es':'en'" [state]="badge()" (pressRequest)="badgeObserve($event)" (press)="badgeAccept()"></vyp-ha-badge>
+}</section>`})
+class CompactFixture{
+ readonly selected=signal(false);readonly reject=signal(false);readonly disabled=signal(false);readonly visible=signal(true);readonly spanish=signal(false);readonly requests=signal(0);readonly accepted=signal(0);readonly removals=signal(0);readonly badgeRequests=signal(0);readonly badgeAccepted=signal(0);
+ readonly filter=computed(()=>compactFilterModel(this.spanish(),this.selected(),this.disabled()));readonly input=computed(()=>compactInputModel(this.spanish(),this.disabled()));readonly badge=computed(()=>compactBadgeModel(this.spanish(),this.disabled()));
+ observe(event:ChipRequestEvent){this.requests.update(v=>v+1);if(this.reject())event.preventDefault();}accept(detail:ChipIntent){this.accepted.update(v=>v+1);if(detail.kind==='select')this.selected.set(detail.selected);if(detail.kind==='remove')this.removals.update(v=>v+1);}badgeObserve(event:BadgeRequestEvent){this.badgeRequests.update(v=>v+1);if(this.reject())event.preventDefault();}badgeAccept(){this.badgeAccepted.update(v=>v+1);}
+ toggleReject(){this.reject.update(v=>!v);}toggleDisabled(){this.disabled.update(v=>!v);}toggleVisible(){this.visible.update(v=>!v);}toggleSpanish(){this.spanish.update(v=>!v);}
+}
+const compactTarget=document.createElement('compact-fixture');document.body.append(compactTarget);await bootstrapApplication(CompactFixture);
+
+import {settingsSectionState,formRowState,pageActionsState} from '@vypdev/ha-ui/settings-contracts';
+import {registerSettingsSection,registerFormRow,registerPageActions} from '@vypdev/ha-ui/settings';
+registerSettingsSection();registerFormRow();registerPageActions();
+
+import {sectionsState,progressState} from '@vypdev/ha-ui';
+import {registerSections} from '@vypdev/ha-ui/sections';
+import {registerProgress} from '@vypdev/ha-ui/progress';
+registerSections();registerProgress();
+import {shellState} from '@vypdev/ha-ui/shell-contracts';
+import {registerAppShell} from '@vypdev/ha-ui/shell';
+registerAppShell();
+import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,NumberField,Slider,Toast} from '@vypdev/ha-ui-angular';
+import {numberFieldState,sliderState,toastState} from '@vypdev/ha-ui';
+import {registerNumberField,type NumberFieldEvent} from '@vypdev/ha-ui/number-field';
+import {registerSlider,type SliderEvent} from '@vypdev/ha-ui/slider';
+import {registerToast} from '@vypdev/ha-ui/toast';
+registerNumberField();registerSlider();registerToast();
+@Component({selector:'settings-fixture',standalone:true,imports:[SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,NumberField,Slider,Toast,ReactiveFormsModule],template:`
+<section><button type="button" (click)="spanish.set(!spanish())">Settings Spanish</button><button type="button" (click)="visible.set(!visible())">Toggle settings components</button><output aria-label="Settings saved">{{saved()}}</output><output aria-label="Settings submits">{{submits()}}</output>
+@if(visible()){<vyp-ha-app-shell id="bound-shell" style="width:320px" [state]="shell()" (intent)="drawerOpen.set($event.open)">
+ <a slot="sidebar" href="#settings-pane">Settings page</a>
+ </vyp-ha-app-shell>}
+@if(visible()){<vyp-ha-sections id="bound-dashboard" style="width:500px" [state]="dashboard">
+ <div slot="job"><vyp-ha-progress [state]="progress()"></vyp-ha-progress></div>
+ <button slot="controls" type="button">Import options</button>
+ </vyp-ha-sections>}
+<form (submit)="save($event)">@if(visible()){<vyp-ha-settings-section id="bound-settings" [attr.lang]="spanish()?'es':'en'" style="width:800px" [state]="section()"><vyp-ha-form-row [state]="row()"><input aria-label="Settings application name" name="application" [value]="name()" (input)="edit($event)" /></vyp-ha-form-row><vyp-ha-page-actions [state]="actions()"><button type="submit">Save settings</button></vyp-ha-page-actions></vyp-ha-settings-section>}</form>
+@if(visible()){<form id="bound-numeric-form" [attr.dir]="spanish()?'rtl':'ltr'" [formGroup]="numeric">
+ <vyp-ha-number-field [state]="setpointState" [defaultValue]="2.5" name="setpoint" formControlName="setpoint" (valueRequest)="checkSetpoint($event)" />
+ <vyp-ha-slider [state]="brightnessState" [defaultValue]="35" name="brightness" formControlName="brightness" (valueRequest)="checkBrightness($event)" />
+</form><vyp-ha-toast id="bound-toast" [state]="toast()" (intent)="notice.set($event.reason==='action'?'status':'closed')" />}</section>`})
+class SettingsFixture{
+ readonly spanish=signal(false);readonly visible=signal(true);readonly name=signal('Kitchen');readonly saved=signal('');readonly submits=signal(0);
+ readonly drawerOpen=signal(false);
+ readonly setpointState=numberFieldState({label:'Installed setpoint',min:-10,max:35,step:0.25,required:true});
+ readonly brightnessState=sliderState({label:'Installed brightness',step:5});
+ readonly numeric=new FormGroup({setpoint:new FormControl(2.5,{nonNullable:true}),brightness:new FormControl(35,{nonNullable:true})});
+ readonly notice=signal<'alert'|'status'|'closed'>('alert');
+ readonly toast=computed(()=>toastState({placement:'inline',open:this.notice()!=='closed',tone:this.notice()==='alert'?'alert':'status',
+  message:this.notice()==='alert'?'Settings sync paused.':'Settings synced.',actionLabel:this.notice()==='alert'?'Retry settings':'',dismissLabel:'Close settings notice'}));
+ checkSetpoint(event:NumberFieldEvent){if(event.detail.value===12)event.preventDefault();}
+ checkBrightness(event:SliderEvent){if(event.detail.value===25)event.preventDefault();}
+ readonly shell=computed(()=>shellState({title:'App workspace',context:'standalone',drawerOpen:this.drawerOpen()}));
+ readonly dashboard=sectionsState({label:'Installed dashboard',layout:'masonry',items:[{id:'job',columns:6,compactColumns:12},{id:'controls',columns:6,compactColumns:12}]});
+ readonly progress=computed(()=>progressState(this.spanish()?{label:'Importación',value:3,max:4}:{label:'Import'}));
+ readonly section=computed(()=>settingsSectionState({heading:this.spanish()?'Preferencias de integración':'Integration preferences',description:this.spanish()?'Solo esta app':'This app only'}));readonly row=computed(()=>formRowState({heading:this.spanish()?'Nombre para mostrar':'Display name',description:this.name()}));readonly actions=computed(()=>pageActionsState({label:this.spanish()?'Acciones de preferencias':'Preference actions'}));
+ edit(event:Event){this.name.set((event.target as HTMLInputElement).value);}save(event:SubmitEvent){event.preventDefault();this.saved.set(JSON.stringify([...new FormData(event.currentTarget as HTMLFormElement)]));this.submits.update(v=>v+1);}
+}
+const settingsTarget=document.createElement('settings-fixture');document.body.append(settingsTarget);await bootstrapApplication(SettingsFixture);

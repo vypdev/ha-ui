@@ -1,0 +1,52 @@
+import {presentationText} from './presentation-text.js';
+
+export interface ShellState {
+  readonly title: string;
+  readonly context: 'embedded' | 'standalone';
+  readonly navigationLabel: string;
+  readonly openLabel: string;
+  readonly closeLabel: string;
+  readonly drawerOpen: boolean;
+}
+
+export type ShellIntent = Readonly<{
+  open: boolean;
+  reason: 'toggle' | 'dismiss' | 'escape' | 'backdrop';
+}>;
+
+export class ShellInputError extends Error {
+  readonly code = 'invalid_shell';
+
+  constructor() {
+    super('invalid_shell');
+    this.name = 'ShellInputError';
+  }
+}
+
+function record(raw: unknown, keys: readonly string[]): Record<string, unknown> {
+  if (
+    typeof raw !== 'object' || raw === null || Array.isArray(raw)
+    || Reflect.ownKeys(raw).some(key => typeof key !== 'string' || !keys.includes(key))
+  ) throw new ShellInputError();
+  return raw as Record<string, unknown>;
+}
+
+export function shellState(raw: unknown): ShellState {
+  const {
+    title, context = 'embedded', drawerOpen = false,
+    navigationLabel = 'Application navigation', openLabel = 'Open navigation', closeLabel = 'Close navigation',
+  } = record(raw, ['title', 'context', 'drawerOpen', 'navigationLabel', 'openLabel', 'closeLabel']);
+  if (!presentationText(title, 256)
+    || !presentationText(navigationLabel, 256) || !presentationText(openLabel, 256) || !presentationText(closeLabel, 256)
+    || (context !== 'embedded' && context !== 'standalone')
+    || typeof drawerOpen !== 'boolean' || (drawerOpen && context === 'embedded')) throw new ShellInputError();
+  return Object.freeze({title, context, navigationLabel, openLabel, closeLabel, drawerOpen});
+}
+
+export function shellIntent(raw: unknown): ShellIntent {
+  const {open, reason} = record(raw, ['open', 'reason']);
+  if (typeof open !== 'boolean'
+    || (reason !== 'toggle' && reason !== 'dismiss' && reason !== 'escape' && reason !== 'backdrop')
+    || (open && reason !== 'toggle')) throw new ShellInputError();
+  return Object.freeze({open, reason});
+}

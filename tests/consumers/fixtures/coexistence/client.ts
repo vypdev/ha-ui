@@ -1,3 +1,16 @@
+import {registerAppShell} from '@vypdev/ha-ui/shell';
+import {shellState} from '@vypdev/ha-ui/shell-contracts';
+import {registerSections} from '@vypdev/ha-ui/sections';
+import {registerProgress} from '@vypdev/ha-ui/progress';
+import {sectionsState, progressState, numberFieldState, sliderState, toastState} from '@vypdev/ha-ui';
+import {registerNumberField} from '@vypdev/ha-ui/number-field';
+import {registerSlider} from '@vypdev/ha-ui/slider';
+import {registerToast} from '@vypdev/ha-ui/toast';
+import {registerSettingsSection,registerFormRow,registerPageActions} from '@vypdev/ha-ui/settings';
+import {settingsSectionState,formRowState,pageActionsState} from '@vypdev/ha-ui/settings-contracts';
+import {registerChip} from '@vypdev/ha-ui/chip';
+import {registerBadge} from '@vypdev/ha-ui/badge';
+import {chipState,badgeState} from '@vypdev/ha-ui/chip-badge-contracts';
 import {registerTooltip} from '@vypdev/ha-ui/tooltip';
 import {tooltipState} from '@vypdev/ha-ui/tooltip-contracts';
 import {registerMenu} from '@vypdev/ha-ui/menu';
@@ -32,7 +45,12 @@ export async function mount(target:HTMLElement,name:string,focus:boolean){
   'vyp-ha-switch':registerSwitch(),'vyp-ha-row':registerRow(),'vyp-ha-feedback':registerFeedback(),'vyp-ha-icon-button':registerIconButton(),
   'vyp-ha-radio':registerRadio(),'vyp-ha-radio-group':registerRadioGroup(),
   'vyp-ha-interactive-row':registerInteractiveRow(),'vyp-ha-list':registerList(),'vyp-ha-tooltip':registerTooltip(),
-  'vyp-ha-menu':registerMenu(),'vyp-ha-expansion':registerExpansion(),
+  'vyp-ha-menu':registerMenu(),'vyp-ha-expansion':registerExpansion(),'vyp-ha-chip':registerChip(),'vyp-ha-badge':registerBadge(),
+  'vyp-ha-app-shell':registerAppShell(),
+  'vyp-ha-number-field':registerNumberField(),'vyp-ha-slider':registerSlider(),
+  'vyp-ha-toast':registerToast(),
+  'vyp-ha-sections':registerSections(),'vyp-ha-progress':registerProgress(),
+  'vyp-ha-settings-section':registerSettingsSection(),'vyp-ha-form-row':registerFormRow(),'vyp-ha-page-actions':registerPageActions(),
  };
  const form=document.createElement('form');form.dataset.app=name;form.dataset.requests='0';
  const field=new constructors['vyp-ha-field']();field.name='task';field.defaultValue='Kitchen '+name;
@@ -55,14 +73,35 @@ export async function mount(target:HTMLElement,name:string,focus:boolean){
  const tooltip=new constructors['vyp-ha-tooltip'](),help=new constructors['vyp-ha-button']();help.state=buttonState({label:'Tooltip help '+name});tooltip.state=tooltipState({content:'Application help '+name});tooltip.append(help);tooltip.addEventListener('ha-tooltip-request',event=>{form.dataset.tooltipRequests=String(Number(form.dataset.tooltipRequests??0)+1);tooltip.state=tooltipState({...tooltip.state!,open:event.detail.open});});
  const menu=new constructors['vyp-ha-menu']();menu.state=menuState({label:'Menu '+name,items:[{id:'command',label:'Menu command '+name}]});menu.addEventListener('ha-menu-request',event=>{form.dataset.menuRequests=String(Number(form.dataset.menuRequests??0)+1);menu.state=menuState({...menu.state!,open:event.detail.open});});menu.addEventListener('ha-menu-select',()=>{form.dataset.menuSelections=String(Number(form.dataset.menuSelections??0)+1);});
  const expansion=new constructors['vyp-ha-expansion']();expansion.state=expansionState({label:'Expansion '+name});expansion.style.setProperty('--vyp-ha-motion-duration','0ms');const content=document.createElement('button');content.type='button';content.textContent='Expansion content '+name;expansion.append(content);expansion.addEventListener('ha-expansion-request',event=>{form.dataset.expansionRequests=String(Number(form.dataset.expansionRequests??0)+1);expansion.state=expansionState({...expansion.state!,expanded:event.detail.expanded});});
+ const chip=new constructors['vyp-ha-chip']();chip.state=chipState({id:'chip-'+name,label:'Chip '+name,kind:'filter'});chip.addEventListener('ha-chip-request',event=>{form.dataset.chipRequests=String(Number(form.dataset.chipRequests??0)+1);if(event.detail.kind==='select')chip.state=chipState({...chip.state!,selected:event.detail.selected});});
+ const badge=new constructors['vyp-ha-badge']();badge.state=badgeState({id:'badge-'+name,value:'Ready',label:'Badge '+name,kind:'action'});badge.addEventListener('ha-badge-request',()=>{form.dataset.badgeRequests=String(Number(form.dataset.badgeRequests??0)+1);});
+ const settings=new constructors['vyp-ha-settings-section']();settings.state=settingsSectionState({heading:'Settings '+name});const settingsRow=new constructors['vyp-ha-form-row']();settingsRow.state=formRowState({heading:'Preferences '+name,description:'This app only'});const settingsActions=new constructors['vyp-ha-page-actions']();settingsActions.state=pageActionsState({label:'Settings actions '+name});const settingsCommand=document.createElement('button');settingsCommand.type='button';settingsCommand.textContent='Review settings '+name;settingsCommand.addEventListener('click',()=>{form.dataset.settingsRequests=String(Number(form.dataset.settingsRequests??0)+1);});settingsActions.append(settingsCommand);settings.append(settingsRow,settingsActions);
+ const sections=new constructors['vyp-ha-sections']();
+ sections.state=sectionsState({label:'Dashboard '+name,layout:'masonry',items:[{id:'progress',rows:1}]});
+ const progress=new constructors['vyp-ha-progress']();
+ progress.slot='progress';progress.state=progressState({label:'Progress '+name,value:4,max:8});
+ sections.append(progress);
+ const shell=new constructors['vyp-ha-app-shell']();
+ shell.state=shellState({title:'Workspace '+name});shell.append(sections);
+ const number=new constructors['vyp-ha-number-field']();
+ number.state=numberFieldState({label:'Setpoint '+name,step:0.25});number.value=2.5;
+ const slider=new constructors['vyp-ha-slider']();
+ slider.state=sliderState({label:'Brightness '+name,step:5});slider.value=35;
+ slider.addEventListener('ha-slider-request',event=>{slider.value=event.detail.value;});
+ settingsRow.append(number,slider);
+ const toast=new constructors['vyp-ha-toast']();
+ toast.state=toastState({message:'Settings ready '+name,placement:'inline',dismissLabel:'Close notice '+name});
+ settingsCommand.addEventListener('click',()=>{toast.state=toastState({...toast.state!,open:true});});
+ toast.addEventListener('ha-toast-request',()=>{toast.state=toastState({...toast.state!,open:false});});
+ settings.append(toast);
  const submit=new constructors['vyp-ha-button']();submit.type='submit';submit.name='action';submit.value=name;submit.state=buttonState({label:'Submit '+name});
  const reset=new constructors['vyp-ha-button']();reset.type='reset';reset.state=buttonState({label:'Reset '+name});
- form.append(field,textarea,select,checkbox,binary,activate,icon,radio,group,command,list,tooltip,menu,expansion,submit,reset);
+ form.append(field,textarea,select,checkbox,binary,activate,icon,radio,group,command,list,tooltip,menu,expansion,chip,badge,settings,shell,submit,reset);
  form.addEventListener('submit',event=>{event.preventDefault();form.dataset.submitted=JSON.stringify([...new FormData(form,event.submitter as HTMLButtonElement)]);});
  target.replaceChildren(form);
- await Promise.all([field,textarea,select,checkbox,binary,activate,icon,radio,group,command,list,tooltip,menu,expansion,help,submit,reset].map(control=>control.updateComplete));await Promise.all([...group.shadowRoot!.querySelectorAll('vyp-ha-radio')].map(control=>control.updateComplete));
+ await Promise.all([field,textarea,select,checkbox,binary,activate,icon,radio,group,command,list,tooltip,menu,expansion,chip,badge,settings,settingsRow,settingsActions,shell,sections,progress,number,slider,toast,help,submit,reset].map(control=>control.updateComplete));await Promise.all([...group.shadowRoot!.querySelectorAll('vyp-ha-radio')].map(control=>control.updateComplete));
  await Promise.all([...list.shadowRoot!.querySelectorAll('vyp-ha-interactive-row')].map(control=>control.updateComplete));
  tooltip.anchor=help.shadowRoot!.querySelector('button')!;
  if(focus){field.value='Preserved '+name;await field.updateComplete;field.focus();}
- return {constructors,rawButton:HaButton,cohort:componentCohort,canonicalConstruction:menu.constructor===constructors['vyp-ha-menu']&&expansion.constructor===constructors['vyp-ha-expansion']&&tooltip.constructor===constructors['vyp-ha-tooltip']&&activate.constructor===constructors['vyp-ha-button']&&icon.constructor===constructors['vyp-ha-icon-button']&&radio.constructor===constructors['vyp-ha-radio']&&group.constructor===constructors['vyp-ha-radio-group']&&command.constructor===constructors['vyp-ha-interactive-row']&&list.constructor===constructors['vyp-ha-list']&&list.shadowRoot!.querySelector('vyp-ha-interactive-row')!.constructor===constructors['vyp-ha-interactive-row']};
+ return {constructors,rawButton:HaButton,cohort:componentCohort,canonicalConstruction:toast.constructor===constructors['vyp-ha-toast']&&number.constructor===constructors['vyp-ha-number-field']&&slider.constructor===constructors['vyp-ha-slider']&&shell.constructor===constructors['vyp-ha-app-shell']&&sections.constructor===constructors['vyp-ha-sections']&&progress.constructor===constructors['vyp-ha-progress']&&settings.constructor===constructors['vyp-ha-settings-section']&&settingsRow.constructor===constructors['vyp-ha-form-row']&&settingsActions.constructor===constructors['vyp-ha-page-actions']&&chip.constructor===constructors['vyp-ha-chip']&&badge.constructor===constructors['vyp-ha-badge']&&menu.constructor===constructors['vyp-ha-menu']&&expansion.constructor===constructors['vyp-ha-expansion']&&tooltip.constructor===constructors['vyp-ha-tooltip']&&activate.constructor===constructors['vyp-ha-button']&&icon.constructor===constructors['vyp-ha-icon-button']&&radio.constructor===constructors['vyp-ha-radio']&&group.constructor===constructors['vyp-ha-radio-group']&&command.constructor===constructors['vyp-ha-interactive-row']&&list.constructor===constructors['vyp-ha-list']&&list.shadowRoot!.querySelector('vyp-ha-interactive-row')!.constructor===constructors['vyp-ha-interactive-row']};
 }

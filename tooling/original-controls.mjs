@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto';
-import {readFile,writeFile,cp} from 'node:fs/promises';
+import {readFile,writeFile,cp,realpath} from 'node:fs/promises';
 import {resolve,relative,sep} from 'node:path';
 import {build} from 'vite';
 import ts from 'typescript';
@@ -20,7 +20,7 @@ function sourcePath(base,path){
 export async function verifyOriginalControls(root){
  const reference=resolve(root,'tests/original-controls');let manifest;
  try{manifest=JSON.parse(await readFile(resolve(reference,'manifest.json'),'utf8'));}catch{throw new Error('invalid_original_reference_manifest');}
- if(!manifest||manifest.format!==1||manifest.frontend!=='20261028.8'||!Array.isArray(manifest.sources)||manifest.sources.length!==33||!Array.isArray(manifest.fonts)||manifest.fonts.length!==3||!Array.isArray(manifest.patches)||manifest.patches.length!==1||!manifest.packages||Object.keys(manifest.packages).length!==5||!manifest.compiler)throw new Error('invalid_original_reference_manifest');
+ if(!manifest||manifest.format!==1||manifest.frontend!=='20261028.8'||!Array.isArray(manifest.sources)||manifest.sources.length!==45||!Array.isArray(manifest.fonts)||manifest.fonts.length!==3||!Array.isArray(manifest.patches)||manifest.patches.length!==1||!manifest.packages||Object.keys(manifest.packages).length!==5||!manifest.compiler)throw new Error('invalid_original_reference_manifest');
  const accepted=/** @type {OriginalManifest} */ (manifest);
  if(accepted.compiler.typescript!==ts.version)throw new Error('original_reference_compiler_changed');
  for(const source of accepted.sources){
@@ -66,6 +66,16 @@ export async function checkOriginalControls(root){
   assert.equal(emit(source),emit(annotated),'original_reference_annotation_runtime_changed');
   annotatedSources.set(file,annotated);receipts.push({file:annotation.path,runtimeBytesIdentical:true});
  }
+ // The pinned declaration infers an invariant subtype validator in a static
+ // override. The reference subclass does not access this internal getter.
+ const sliderTypes='node_modules/@home-assistant/webawesome/dist/components/slider/slider.d.ts';
+ const sliderFile=resolve(reference,sliderTypes),declaration=await readFile(sliderFile,'utf8');
+ assert.equal(digest(declaration),'6ecbbe4d2983bb7e73eef7d1e2901b450cb62969a84aa4f047380bee2f29972f','original_reference_slider_declaration_changed');
+ const sliderOverride=declaration.replace(/static get validators\(\): [^;]+;/u,'static get validators(): typeof WebAwesomeFormAssociatedElement.validators;');
+ assert.notEqual(sliderOverride,declaration);
+ annotatedSources.set(sliderFile,sliderOverride);
+ annotatedSources.set(await realpath(sliderFile),sliderOverride);
+ receipts.push({file:sliderTypes,runtimeBytesIdentical:true});
  const host=ts.createCompilerHost(parsed.options),read=host.readFile.bind(host);
  host.readFile=name=>annotatedSources.get(name)??read(name);
  const program=ts.createProgram(parsed.fileNames,parsed.options,host),diagnostics=ts.getPreEmitDiagnostics(program);
@@ -86,7 +96,7 @@ export async function buildOriginalControls(root,directory){
   const result=ts.transpileModule(code,{fileName:id,compilerOptions:{target:ts.ScriptTarget.ES2024,module:ts.ModuleKind.ESNext,experimentalDecorators:true,useDefineForClassFields:false,sourceMap:true}});
   return{code:result.outputText,map:result.sourceMapText};
  }};
- await build({root:reference,configFile:false,base:'./',plugins:[legacyDecorators],resolve:{alias:[{find:/^lit\/decorators$/u,replacement:'lit/decorators.js'},{find:/^lit\/directives\/(if-defined|class-map)$/u,replacement:'lit/directives/$1.js'},{find:/^@home-assistant\/webawesome\/dist\/internal\/slot$/u,replacement:'@home-assistant/webawesome/dist/internal/slot.js'}]},logLevel:'error',build:{outDir:output,emptyOutDir:true,minify:false}});
+ await build({root:reference,configFile:false,base:'./',plugins:[legacyDecorators],resolve:{alias:[{find:/^lit\/decorators$/u,replacement:'lit/decorators.js'},{find:/^lit\/directives\/(if-defined|class-map|style-map)$/u,replacement:'lit/directives/$1.js'},{find:/^@home-assistant\/webawesome\/dist\/internal\/slot$/u,replacement:'@home-assistant/webawesome/dist/internal/slot.js'}]},logLevel:'error',build:{outDir:output,emptyOutDir:true,minify:false}});
  await verifyOriginalControls(root);
  await cp(resolve(reference,'LICENSES'),resolve(output,'LICENSES'),{recursive:true});
  await cp(resolve(reference,'NOTICE'),resolve(output,'NOTICE'));

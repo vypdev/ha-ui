@@ -36,6 +36,9 @@
       "lit/directives/class-map": [
         "./node_modules/lit/directives/class-map.d.ts"
       ],
+      "lit/directives/style-map": [
+        "./node_modules/lit/directives/style-map.d.ts"
+      ],
       "@home-assistant/webawesome/dist/internal/slot": [
         "./node_modules/@home-assistant/webawesome/dist/internal/slot.d.ts"
       ],
@@ -50,6 +53,12 @@
       ],
       "@home-assistant/webawesome/dist/components/icon/icon": [
         "./node_modules/@home-assistant/webawesome/dist/components/icon/icon.d.ts"
+      ],
+      "@home-assistant/webawesome/dist/components/progress-bar/progress-bar": [
+        "./node_modules/@home-assistant/webawesome/dist/components/progress-bar/progress-bar.d.ts"
+      ],
+      "@home-assistant/webawesome/dist/components/slider/slider": [
+        "./node_modules/@home-assistant/webawesome/dist/components/slider/slider.d.ts"
       ]
     }
   },

@@ -1,0 +1,87 @@
+import {afterEach, expect, test, vi} from 'vitest';
+import {page} from 'vitest/browser';
+import {registerAppShell, type ShellRequestEvent} from '../../packages/core/src/components/shell.js';
+import {shellState, type ShellIntent, type ShellState} from '../../packages/core/src/shell-contracts.js';
+import {registerToast, type ToastRequestEvent} from '../../packages/core/src/components/toast.js';
+import {toastState, type ToastIntent, type ToastState} from '../../packages/core/src/toast-contracts.js';
+
+export const initialShell = shellState({title: 'Preferences', context: 'standalone'});
+export interface ShellOptions {
+  state: ShellState;
+  project: boolean;
+  onRequest?: (event: ShellRequestEvent) => void;
+  onIntent?: (intent: ShellIntent) => void;
+}
+type Mount = {update(patch: Partial<ShellOptions>): Promise<void>; unmount(): Promise<void>};
+
+export interface ToastOptions {
+  state: ToastState;
+  onRequest?: (event: ToastRequestEvent) => void;
+  onIntent?: (intent: ToastIntent) => void;
+}
+type ToastMount = {update(patch: Partial<ToastOptions>): Promise<void>; unmount(): Promise<void>};
+export const initialToast = toastState({message:'Resume the update.',placement:'inline',open:true,actionLabel:'Retry update'});
+
+export function toastAdapterCases(mount: (target:HTMLElement, options:ToastOptions)=>Promise<ToastMount>) {
+  test('validates notification requests, respects veto and unsubscribes on teardown',async()=>{
+    registerToast();
+    const target=document.createElement('div');document.body.append(target);
+    const observed=vi.fn(),accepted=vi.fn();
+    const app=await mount(target,{state:initialToast});
+    const host=target.querySelector('vyp-ha-toast')!;
+    const action=page.getByRole('button',{name:'Retry update'});
+    try {
+      await action.click();
+      await app.update({onRequest:event=>{observed(event.detail);event.preventDefault();},onIntent:accepted});
+      const nested=document.createElement('span');
+      host.append(nested);
+      nested.dispatchEvent(new CustomEvent('ha-toast-request',{detail:{reason:'action'},bubbles:true,composed:true}));
+      await action.click();
+      expect(observed).toHaveBeenCalledExactlyOnceWith({reason:'action'});
+      expect(accepted).not.toHaveBeenCalled();
+      await app.update({onRequest:event=>observed(event.detail),state:toastState({...initialToast,message:'Update paused.'})});
+      await action.click();
+      expect(accepted).toHaveBeenCalledExactlyOnceWith({reason:'action'});
+      await expect.element(page.getByRole('status')).toHaveTextContent('Update paused.');
+    } finally {await app.unmount();}
+    host.dispatchEvent(new CustomEvent('ha-toast-request',{detail:{reason:'action'},cancelable:true}));
+    expect(observed).toHaveBeenCalledTimes(2);
+    expect(accepted).toHaveBeenCalledTimes(1);
+  });
+}
+
+export function shellAdapterCases(mount: (target: HTMLElement, options: ShellOptions) => Promise<Mount>) {
+  afterEach(() => document.body.replaceChildren());
+  test('projects shell landmarks, validates requests and honors veto and teardown', async () => {
+    registerAppShell();
+    const target = document.createElement('div');
+    target.style.width = '320px';
+    document.body.append(target);
+    const requested = vi.fn(), accepted = vi.fn();
+    const app = await mount(target, {state: initialShell, project: false});
+    try {
+      const trigger = page.getByRole('button', {name: 'Open navigation'});
+      await trigger.click();
+      await app.update({project: true, onRequest: event => {requested(event.detail); event.preventDefault();}, onIntent: accepted});
+      await expect.element(page.getByRole('button', {name: 'Save'})).toBeVisible();
+      await trigger.click();
+      expect(requested).toHaveBeenLastCalledWith({open: true, reason: 'toggle'});
+      expect(accepted).not.toHaveBeenCalled();
+      const host = target.querySelector('vyp-ha-app-shell')!;
+      host.querySelector('span')!.dispatchEvent(new CustomEvent('ha-shell-request', {bubbles: true, detail: {open: true, reason: 'toggle'}}));
+      expect(requested).toHaveBeenCalledTimes(1);
+
+      await app.update({onRequest: event => requested(event.detail)});
+      await trigger.click();
+      expect(accepted).toHaveBeenCalledWith({open: true, reason: 'toggle'});
+      await app.update({state: shellState({...initialShell, drawerOpen: true})});
+      await expect.element(page.getByRole('link', {name: 'Overview'})).toBeVisible();
+      await page.getByRole('button', {name: 'Close navigation'}).click();
+      expect(accepted).toHaveBeenLastCalledWith({open: false, reason: 'dismiss'});
+      await app.update({state: shellState({title: 'Ajustes', context: 'embedded'})});
+      await expect.element(page.getByRole('heading', {name: 'Ajustes'})).toBeVisible();
+      expect(host.shadowRoot!.querySelector('dialog')).toBeNull();
+    } finally {await app.unmount();}
+    expect(target.querySelector('vyp-ha-app-shell')).toBeNull();
+  });
+}

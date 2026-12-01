@@ -18,7 +18,7 @@ async function fixture(){
 }
 async function changeManifest(target,update){const path=join(target,'tests/original-controls/manifest.json'),value=JSON.parse(await readFile(path,'utf8'));update(value);await writeFile(path,JSON.stringify(value));}
 test('pins the unmodified frontend, dependency lock and complete loaded-font bytes',async()=>{
- const accepted=await verifyOriginalControls(root);expect(accepted.frontend).toBe('20261028.8');expect(accepted.sources).toHaveLength(33);
+ const accepted=await verifyOriginalControls(root);expect(accepted.frontend).toBe('20261028.8');expect(accepted.sources).toHaveLength(45);
  expect(accepted.packages).toEqual({'@home-assistant/webawesome':'3.14.0-ha.2','@mdi/js':'7.4.47',lit:'3.3.3','roboto-fontface':'0.10.0',tinykeys:'4.0.1'});
 });
 test('rejects malformed or incomplete original manifests',async()=>{
@@ -38,11 +38,14 @@ test('rejects a changed compiler, original source, lock, dependency or font inst
  }
 });
 test('rejects traversal and unrelated source roots before reading them',async()=>{
+ const target=await fixture(),manifestPath=join(target,'tests/original-controls/manifest.json'),originalManifest=await readFile(manifestPath);
+ // Only manifest fields change in these cases. Restore exact bytes between
+ // probes instead of copying the complete reference/font tree seven times.
  for(const path of ['other.ts','upstream/../private.ts','upstream//private.ts','upstream/./private.ts','upstream/\\private.ts']){
-  const target=await fixture();await changeManifest(target,x=>x.sources[0].path=path);await expect(verifyOriginalControls(target)).rejects.toThrow('invalid_original_reference_path');
+  await writeFile(manifestPath,originalManifest);await changeManifest(target,x=>x.sources[0].path=path);await expect(verifyOriginalControls(target)).rejects.toThrow('invalid_original_reference_path');
  }
- const patchTarget=await fixture();await changeManifest(patchTarget,x=>x.patches[0].path='other');await expect(verifyOriginalControls(patchTarget)).rejects.toThrow('invalid_original_reference_path');
- const target=await fixture();await changeManifest(target,x=>x.fonts[0].source='other');await expect(verifyOriginalControls(target)).rejects.toThrow('invalid_original_reference_path');
+ await writeFile(manifestPath,originalManifest);await changeManifest(target,x=>x.patches[0].path='other');await expect(verifyOriginalControls(target)).rejects.toThrow('invalid_original_reference_path');
+ await writeFile(manifestPath,originalManifest);await changeManifest(target,x=>x.fonts[0].source='other');await expect(verifyOriginalControls(target)).rejects.toThrow('invalid_original_reference_path');
 });
 test('rejects output outside build and changed originals before creating reference output',async()=>{
  await expect(buildOriginalControls(root,'../outside')).rejects.toThrow('invalid_original_reference_output');
@@ -52,7 +55,7 @@ test('rejects output outside build and changed originals before creating referen
 test('builds and renders the real original with no SDK registration or external requests',{timeout:30000},async()=>{
  await mkdir(join(root,'build'),{recursive:true});const output=await mkdtemp(join(root,'build/original-controls-test-'));owned.push(output);
  const result=await buildOriginalControls(root,relative(root,output));expect(result.frontend).toBe('20261028.8');
- const manifest=JSON.parse(await readFile(join(output,'source-provenance.json'),'utf8'));expect(manifest.sources).toHaveLength(33);
+ const manifest=JSON.parse(await readFile(join(output,'source-provenance.json'),'utf8'));expect(manifest.sources).toHaveLength(45);
  const before=await readFile(join(root,'tests/original-controls/upstream/components/ha-switch.ts'));
  expect(createHash('sha256').update(before).digest('hex')).toBe(manifest.sources.find(x=>x.path==='upstream/components/ha-switch.ts').sha256);
  expect((await readdir(join(output,'assets'))).some(path=>path.endsWith('.woff2'))).toBe(true);
@@ -77,6 +80,13 @@ test('builds and renders the real original with no SDK registration or external 
   await page.goto(origin+'/?family=list');await page.waitForFunction(()=>document.body.dataset.ready==='true');const first=page.locator('ha-list-item-button').first();await first.focus();await page.keyboard.press('ArrowDown');expect(await page.locator('ha-list-item-button').last().evaluate(host=>host===document.activeElement)).toBe(true);expect(await page.evaluate(()=>customElements.get('vyp-ha-list')===undefined)).toBe(true);expect(errors).toEqual([]);expect(external).toEqual([]);
   await page.goto(origin+'/?family=menu');await page.waitForFunction(()=>document.body.dataset.ready==='true');expect(await page.getByRole('menuitem',{name:'Edit',exact:true}).count()).toBe(1);expect(await page.locator('ha-dropdown-item').evaluateAll(items=>items.map(item=>item.getBoundingClientRect().height))).toEqual([40,40,40,40]);expect(await page.evaluate(()=>customElements.get('vyp-ha-menu')===undefined)).toBe(true);
   await page.goto(origin+'/?family=expansion&expanded=1');await page.waitForFunction(()=>document.body.dataset.ready==='true');expect(await page.getByRole('button',{name:'Advanced preferences Application-owned controls',exact:true}).getAttribute('aria-expanded')).toBe('true');expect(await page.getByRole('region').count()).toBe(1);expect(await page.evaluate(()=>customElements.get('vyp-ha-expansion')===undefined)).toBe(true);expect(errors).toEqual([]);expect(external).toEqual([]);
+  await page.goto(origin+'/?family=slider');await page.waitForFunction(()=>document.body.dataset.ready==='true');
+  const slider=page.getByRole('slider',{name:'Brightness',exact:true});
+  await slider.press('ArrowRight');expect(await slider.getAttribute('aria-valuenow')).toBe('1');
+  expect(await page.evaluate(()=>customElements.get('vyp-ha-slider')===undefined)).toBe(true);
+  await page.goto(origin+'/?family=toast');await page.waitForFunction(()=>document.body.dataset.ready==='true');
+  expect(await page.locator('ha-toast .toast').evaluate(panel=>panel.matches(':popover-open'))).toBe(true);
+  expect(await page.evaluate(()=>customElements.get('vyp-ha-toast')===undefined)).toBe(true);
  }finally{await browser.close();await new Promise((done,reject)=>server.httpServer.close(error=>error?reject(error):done()));}
 });
 
@@ -98,9 +108,10 @@ test('limits the observed original-only border quantization to its exact platfor
 
 test('strict original checking preserves runtime bytes and rejects weakened or invalid compiler inputs',{timeout:30000},async()=>{
  const accepted=await checkOriginalControls(root);expect(accepted).toMatchObject({strict:true,skipLibCheck:false,originalSourcesUnmodified:true,diagnostics:0,compilerOnlyAnnotation:{runtimeBytesIdentical:true}});
+ expect(accepted.compilerOnlyAnnotations).toContainEqual({file:'node_modules/@home-assistant/webawesome/dist/components/slider/slider.d.ts',runtimeBytesIdentical:true});
  const target=await fixture(),configPath=join(target,'tests/original-controls/tsconfig.json'),config=await readFile(configPath,'utf8');
  for(const source of ['not json',JSON.stringify({compilerOptions:{strict:true,skipLibCheck:false,notACompilerOption:true}}),JSON.stringify({compilerOptions:{strict:false,skipLibCheck:false}}),JSON.stringify({compilerOptions:{strict:true,skipLibCheck:true}}),JSON.stringify({compilerOptions:{strict:true,skipLibCheck:false,noImplicitAny:false}})]){await writeFile(configPath,source);await expect(checkOriginalControls(target)).rejects.toThrow('invalid_original_reference_typecheck_config');}
  await writeFile(configPath,config);await writeFile(join(target,'tests/original-controls/entry.ts'),'const broken: string = 1;');await expect(checkOriginalControls(target)).rejects.toThrow('TS2322');
- expect(accepted.compilerOnlyAnnotations).toHaveLength(2);expect(accepted.compilerOnlyAnnotations.every(annotation=>annotation.runtimeBytesIdentical)).toBe(true);
+ expect(accepted.compilerOnlyAnnotations).toHaveLength(3);expect(accepted.compilerOnlyAnnotations.every(annotation=>annotation.runtimeBytesIdentical)).toBe(true);
  for(const name of ['upstream/common/dom/compare-node-order.ts','upstream/components/ha-expansion-panel.ts']){const separate=await fixture(),file=join(separate,'tests/original-controls',name),changed=(await readFile(file,'utf8'))+'\n';await writeFile(file,changed);await changeManifest(separate,x=>x.sources.find(item=>item.path===name).sha256=createHash('sha256').update(changed).digest('hex'));await expect(checkOriginalControls(separate)).rejects.toThrow('original_reference_annotation_source_changed');}
 });

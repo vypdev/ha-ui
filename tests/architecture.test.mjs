@@ -32,9 +32,15 @@ function allowed(specifier) {
 test('the pure contract does not acquire framework or application imports', () => {
   const code = readFileSync('packages/core/src/contracts.ts', 'utf8');
   expect(imports(code)).toEqual(['./presentation-text.js']);
+  expect(imports(readFileSync('packages/core/src/settings-contracts.ts','utf8'))).toEqual(['./presentation-text.js']);
+  expect(imports(readFileSync('packages/core/src/progress-contracts.ts','utf8'))).toEqual(['./presentation-text.js']);
+  expect(imports(readFileSync('packages/core/src/sections-contracts.ts','utf8'))).toEqual(['./presentation-text.js']);
+  expect(imports(readFileSync('packages/core/src/appearance-contracts.ts','utf8'))).toEqual([]);
+  expect(imports(readFileSync('packages/core/src/shell-contracts.ts','utf8'))).toEqual(['./presentation-text.js']);
   expect(imports(readFileSync('packages/core/src/icon-button-contracts.ts','utf8'))).toEqual(['./button-contracts.js']);
   expect(imports(readFileSync('packages/core/src/switch-contracts.ts','utf8'))).toEqual(['./presentation-text.js']);
   expect(imports(readFileSync('packages/core/src/radio-contracts.ts','utf8'))).toEqual(['./switch-contracts.js','./select-contracts.js']);
+  expect(imports(readFileSync('packages/core/src/chip-badge-contracts.ts','utf8'))).toEqual(['./interactive-row-contracts.js','./presentation-text.js']);
   expect(imports(readFileSync('packages/core/src/menu-contracts.ts','utf8'))).toEqual(['./interactive-row-contracts.js','./presentation-text.js']);
   expect(imports(readFileSync('packages/core/src/expansion-contracts.ts','utf8'))).toEqual(['./presentation-text.js']);
   expect(imports(readFileSync('packages/core/src/tooltip-contracts.ts','utf8'))).toEqual(['./presentation-text.js']);
@@ -42,6 +48,10 @@ test('the pure contract does not acquire framework or application imports', () =
   expect(imports(readFileSync('packages/core/src/checkbox-contracts.ts','utf8'))).toEqual(['./presentation-text.js']);
   expect(imports(readFileSync('packages/core/src/select-contracts.ts','utf8'))).toEqual(['./presentation-text.js']);
   expect(imports(readFileSync('packages/core/src/field-contracts.ts','utf8'))).toEqual(['./presentation-text.js']);
+  expect(imports(readFileSync('packages/core/src/number-field-contracts.ts','utf8'))).toEqual(['./presentation-text.js','./decimal-steps.js']);
+  expect(imports(readFileSync('packages/core/src/slider-contracts.ts','utf8'))).toEqual(['./presentation-text.js','./decimal-steps.js']);
+  expect(imports(readFileSync('packages/core/src/toast-contracts.ts','utf8'))).toEqual(['./presentation-text.js']);
+  expect(imports(readFileSync('packages/core/src/decimal-steps.ts','utf8'))).toEqual([]);
   expect(imports(readFileSync('packages/core/src/button-contracts.ts','utf8'))).toEqual(['./presentation-text.js']);
   expect(imports(readFileSync('packages/core/src/dialog-contracts.ts','utf8'))).toEqual(['./presentation-text.js']);
   expect(imports(readFileSync('packages/core/src/card-contracts.ts','utf8'))).toEqual(['./presentation-text.js']);
@@ -132,7 +142,7 @@ test('framework entrypoints never import the core DOM renderer at runtime or reg
     const code=file.endsWith('.svelte')?original.match(/<script[^>]*>([\s\S]*?)<\/script>/u)[1]:original;
     const parsed=ts.createSourceFile('source.ts',code,ts.ScriptTarget.Latest,true);
     for (const node of parsed.statements) if (ts.isImportDeclaration(node) && node.moduleSpecifier.text.startsWith('@vypdev/ha-ui'))
-      expect(node.importClause.isTypeOnly||['@vypdev/ha-ui/menu-contracts','@vypdev/ha-ui/expansion-contracts','@vypdev/ha-ui/tooltip-contracts','@vypdev/ha-ui/interactive-row-contracts','@vypdev/ha-ui/radio-contracts','@vypdev/ha-ui/icon-button-contracts','@vypdev/ha-ui/switch-contracts','@vypdev/ha-ui/textarea-contracts','@vypdev/ha-ui/field-contracts','@vypdev/ha-ui/button-contracts','@vypdev/ha-ui/select-contracts','@vypdev/ha-ui/checkbox-contracts','@vypdev/ha-ui/dialog-contracts'].includes(node.moduleSpecifier.text),file).toBe(true);
+      expect(node.importClause.isTypeOnly||['@vypdev/ha-ui/toast-contracts','@vypdev/ha-ui/slider-contracts','@vypdev/ha-ui/number-field-contracts','@vypdev/ha-ui/shell-contracts','@vypdev/ha-ui/chip-badge-contracts','@vypdev/ha-ui/menu-contracts','@vypdev/ha-ui/expansion-contracts','@vypdev/ha-ui/tooltip-contracts','@vypdev/ha-ui/interactive-row-contracts','@vypdev/ha-ui/radio-contracts','@vypdev/ha-ui/icon-button-contracts','@vypdev/ha-ui/switch-contracts','@vypdev/ha-ui/textarea-contracts','@vypdev/ha-ui/field-contracts','@vypdev/ha-ui/button-contracts','@vypdev/ha-ui/select-contracts','@vypdev/ha-ui/checkbox-contracts','@vypdev/ha-ui/dialog-contracts'].includes(node.moduleSpecifier.text),file).toBe(true);
     expect(code).not.toMatch(/customElements|registerTabs/u);
   }
 });
@@ -161,7 +171,7 @@ test('strict checks cover the source, Node consumer tooling and every Svelte fix
 test('CSF test definitions delegate all rendering to independently covered examples',()=>{
   for(const file of globSync('stories/**/*.stories.ts')) {
     const code=readFileSync(file,'utf8');
-    expect(code).toContain('render:renderExample');
+    expect(code).toMatch(/\brender:\s*renderExample\b/u);
     expect(imports(code).some(path=>path.endsWith('.example.js'))).toBe(true);
     expect(code).not.toMatch(/html`|catalogExample\(|customElements\.define|attachShadow|<style/u);
   }

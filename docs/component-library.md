@@ -800,8 +800,10 @@ phases, twenty-tag coexistence, three production SSR shells and the 185-story/
 20-doc catalog with 416 accessibility cases. Menu has 96 exact whole-frame
 comparisons; Expansion has 81 exact frames and three bounded Chromium dark-border
 quantization cases out of 84. See their contracts and cohort-bound receipts below.
-Actual desktop Chrome at 320px in Spanish/dark also passes. Native 200% zoom of
-these new examples and human/device checks remain unperformed. Tooltip at
+Actual desktop Chrome at 320px in Spanish/dark also passes. Separate actual
+native Chrome 200% zoom passes Menu keyboard/typeahead/viewport containment
+and Expansion edit/collapse/reopen/save, with native Actual Size restoring100%.
+Human/device checks remain unperformed. Tooltip at
 42fcd41 remains the latest matching-head remote qualification until this increment
 passes its own workflows. Ten further primitive cases and all remaining approved
 milestones remain required.
@@ -861,3 +863,328 @@ milestones remain required.
 | tests/consumers/ssr/fixtures/nuxt/app/components/ClientTabs.client.vue | update |
 | tests/consumers/ssr/fixtures/sveltekit/src/routes/+page.svelte | update |
 | tests/consumers/ssr/fixtures/sveltekit/src/routes/ClientTabs.svelte | update |
+
+### Chip and Badge design in progress
+
+HAUI-NativeKit-I46-C028 is the next additive family. Independent research of
+frontend 20261028.8 covers 66 original-only frames in three engines and two
+themes. Chips have 32px paint; badges have 36px paint. The original chip label
+computes to 12.25px/17.5px with HA's 14px root, rather than the inherited 14px
+button text. Original interactive badges use DIV button semantics without
+native Enter/Space activation. These observations guide the new native renderer;
+they do not establish SDK parity or installed acceptance.
+
+The design separates inert status, command, accepted filter selection and
+removal. Removal remains an application-owned cancelable intent and never deletes
+the host automatically. Four bindings, installed consumers, original comparisons,
+SSR, catalog and retained gates remain required before this case is accepted.
+The published Menu/Expansion qualification and its evidence remain separate.
+
+The current C028 source campaign passes2,605 tests in175 files with100%
+global/per-file coverage across178 runtime files. An earlier Chromium source exploration matched66 complete raw original/SDK
+frames exactly. The latest Linux source focus subset passes16of18 frames;
+two Assist Chip focus frames remain one RGB3pixel different. Badge focus now
+matches all three engines after preserving glyph ink. Four actual installed
+bindings, three production SSR shells and the204story/22doc catalog with464
+automated combinations pass. These checks do not qualify the still-incomplete
+198frame installed-original matrix or the complete12phase installed gate.
+VoiceOver is deferred by the current user instruction; mobile/Companion remain
+requested and unperformed. No new raster precision allowance was added.
+
+| Path | Change |
+| --- | --- |
+| packages/core/src/chip-badge-contracts.ts | create |
+| packages/core/src/components/chip.ts | create |
+| packages/core/src/components/badge.ts | create |
+| tests/contracts/chip-badge.test.ts | create |
+| tests/browser/chip.test.ts | create |
+| tests/browser/badge.test.ts | create |
+| docs/chip-badge-contract.md | create |
+| packages/react/src/chip.ts | create |
+| packages/react/src/badge.ts | create |
+| packages/vue/src/chip.ts | create |
+| packages/vue/src/badge.ts | create |
+| packages/angular/src/chip.ts | create |
+| packages/angular/src/badge.ts | create |
+| packages/svelte/src/Chip.svelte | create |
+| packages/svelte/src/Badge.svelte | create |
+| tests/browser/chip-badge-framework-fixture.ts | create |
+| tests/browser/react-chip-badge.test.ts | create |
+| tests/browser/vue-chip-badge.test.ts | create |
+| tests/browser/angular-chip-badge.test.ts | create |
+| tests/browser/svelte-chip-badge.test.mjs | create |
+| tests/browser/fixtures/SvelteChipsBadges.svelte | create |
+| tests/original-controls/upstream/components/chips/ha-chip-base.ts | create |
+| tests/original-controls/upstream/components/chips/ha-assist-chip.ts | create |
+| tests/original-controls/upstream/components/chips/ha-filter-chip.ts | create |
+| tests/original-controls/upstream/components/chips/ha-input-chip.ts | create |
+| tests/original-controls/upstream/components/chips/ha-chip-set.ts | create |
+| tests/original-controls/upstream/components/ha-badge.ts | create |
+
+The next C028 acceptance increment adds independent installed comparisons and
+public examples. Source-only prototype results do not qualify these new paths.
+
+| Path | Change |
+| --- | --- |
+| tests/consumers/chips-badges.ts | create |
+| tests/consumers/chip-badge-visual.ts | create |
+| tests/consumers/fixtures/chip/client.ts | create |
+| tests/consumers/fixtures/chip/index.html | create |
+| tests/consumers/fixtures/badge/client.ts | create |
+| tests/consumers/fixtures/badge/index.html | create |
+| stories/chip.example.ts | create |
+| stories/chip.stories.ts | create |
+| stories/badge.example.ts | create |
+| stories/badge.stories.ts | create |
+| tests/browser/chip-badge-example.test.ts | create |
+| docs/evidence/ha-chip-badge-reference.json | create |
+
+
+### Settings composition increment (C040, partial)
+
+SettingsSection, FormRow and PageActions share one core renderer and four thin
+bindings. A real section heading names the group; each projected field retains
+its own accessible label, validation, native form association and accepted value.
+Rows reproduce HA density, supporting text and prefixes, and stack within a narrow
+container. Descriptions/errors remain visible and long localized headings wrap.
+The named wrapping action group preserves native Tab order and application-owned
+submit/reset behavior. See [the complete contract](settings-contract.md).
+
+Observed local cohort959passes2,626tests in183files with strict full coverage,
+five reproducible archives, four actual compiled settings bindings,25tag
+coexistence in both orders across3engines,3productionSSR shells and3production
+engines. All54whole original-row frames match exactly. The213story/23doc catalog
+passes512combinations and all16static phases. These observations qualify that
+partial cohort; the later Progress source cohort requires its own artifacts.
+
+C040 remains partial pending section/action composition against full original
+pages and real mobile/Companion evidence. The full retained native-family chain,
+Chip/Badge matrix and matching-head remote acceptance are incomplete. Shell,
+embedded page modes, Sections/masonry and three complete pages remain required.
+VoiceOver is explicitly deferred by the user; it is not represented as passed.
+
+| Path | Change |
+| --- | --- |
+| packages/core/src/settings-contracts.ts | create |
+| packages/core/src/components/settings.ts | create |
+| packages/react/src/settings.ts | create |
+| packages/vue/src/settings.ts | create |
+| packages/angular/src/settings.ts | create |
+| packages/svelte/src/SettingsSection.svelte | create |
+| packages/svelte/src/FormRow.svelte | create |
+| packages/svelte/src/PageActions.svelte | create |
+| tests/contracts/settings.test.ts | create |
+| tests/browser/settings.test.ts | create |
+| tests/browser/settings-framework-fixture.ts | create |
+| tests/browser/react-settings.test.ts | create |
+| tests/browser/vue-settings.test.ts | create |
+| tests/browser/angular-settings.test.ts | create |
+| tests/browser/svelte-settings.test.mjs | create |
+| tests/browser/fixtures/SvelteSettings.svelte | create |
+| stories/settings.example.ts | create |
+| stories/settings.stories.ts | create |
+| tests/browser/settings-example.test.ts | create |
+| docs/settings-contract.md | create |
+| tests/consumers/settings.ts | create |
+| tests/consumers/settings-visual.ts | create |
+| tests/consumers/fixtures/settings-row/client.ts | create |
+| tests/consumers/fixtures/settings-row/index.html | create |
+
+### Progress design increment (C035, partial)
+
+The next common primitive adds a public HA progress bar with finite bounded values,
+a positive maximum, app-supplied localized value text and an explicit unknown
+value. It is passive presentation: no network, timers, form values or operation
+ownership. Shared CSS reproduces the pinned HA/Web Awesome track, indicator and
+indeterminate paint. System and inherited explicit zero motion retain a static
+unknown-value cue. All four bindings delegate to this renderer. Current source,
+original, installed, SSR/catalog and device acceptance remain pending until run;
+this declaration does not close C035 or the other approved primitive cases.
+
+| Path | Change |
+| --- | --- |
+| packages/core/src/progress-contracts.ts | create |
+| packages/core/src/components/progress.ts | create |
+| packages/react/src/progress.ts | create |
+| packages/vue/src/progress.ts | create |
+| packages/angular/src/progress.ts | create |
+| packages/svelte/src/Progress.svelte | create |
+| tests/contracts/progress.test.ts | create |
+| tests/browser/progress.test.ts | create |
+| tests/browser/progress-framework-fixture.ts | create |
+| tests/browser/react-progress.test.ts | create |
+| tests/browser/vue-progress.test.ts | create |
+| tests/browser/angular-progress.test.ts | create |
+| tests/browser/svelte-progress.test.mjs | create |
+| tests/browser/fixtures/SvelteProgress.svelte | create |
+| stories/progress.example.ts | create |
+| stories/progress.stories.ts | create |
+| tests/browser/progress-example.test.ts | create |
+| docs/progress-contract.md | create |
+
+
+The current Progress source increment passes2,650tests in191files with100%global
+and per-file coverage across194runtime files (191nonempty and3empty entries),
+strict typing with0errors/0warnings, and14focused core/framework/example tests.
+Its planned223story/24doc/560combination production catalog and native/installed
+acceptance remain unperformed. Prior959settings qualification stays separate.
+
+
+The installed Progress comparison uses the unmodified HA progress bar and
+the bundled Web Awesome implementation. It checks whole frames at rest and
+at fixed animation phases. The separate SDK keyboard, ARIA and reduced motion
+checks cover the behavior of the public interface.
+
+| Path | Change |
+| --- | --- |
+| tests/original-controls/upstream/components/progress/ha-progress-bar.ts | create |
+| tests/consumers/progress-visual.ts | create |
+| tests/consumers/fixtures/progress/client.ts | create |
+| tests/consumers/fixtures/progress/index.html | create |
+
+### Sections (C041)
+
+Sections uses the 12-track card grid, 8 px gaps, and 56 px row unit from
+Home Assistant. Applications can set a different span for compact containers
+and can opt into masonry placement based on measured content heights. Named
+slots keep content, keyboard navigation, and assistive reading in the same
+order as the item list when cards resize or their content changes.
+
+| Path | Change |
+| --- | --- |
+| packages/core/src/components/sections.ts | create |
+| packages/core/src/sections-contracts.ts | create |
+| packages/svelte/src/Sections.svelte | create |
+| stories/sections.example.ts | create |
+| stories/sections.stories.ts | create |
+| tests/contracts/sections.test.ts | create |
+| tests/browser/sections.test.ts | create |
+| docs/sections-contract.md | create |
+
+### Appearance snapshots (C049–C053)
+
+Applications can apply a revisioned appearance snapshot to an owned root.
+The same contract supports same-document embedding, iframe or Ingress,
+and standalone mode. The controller applies only a documented palette,
+locale, direction, motion preference, profile, and font scale.
+
+| Path | Change |
+| --- | --- |
+| packages/core/src/appearance-contracts.ts | create |
+| packages/core/src/appearance.ts | create |
+| tests/contracts/appearance.test.ts | create |
+| tests/browser/appearance.test.ts | create |
+| docs/appearance-contract.md | create |
+
+The installed appearance exercise serves the host and frame from two
+different origins. It applies the same snapshot contract in each app,
+checks inherited versus independent palettes, and verifies that the frame
+keeps its last accepted appearance through invalid and stale updates.
+
+| Path | Change |
+| --- | --- |
+| tests/consumers/appearance.ts | create |
+| tests/consumers/fixtures/appearance/index.html | create |
+| tests/consumers/fixtures/appearance/client.ts | create |
+
+### Application shell (C038–C039)
+
+The shell has one title, a toolbar, an application content slot, and a
+navigation projection. Standalone mode presents the same sidebar content
+in a docked column or a modal drawer. Embedded mode projects the page
+header, actions and content into the host page. Open and close requests
+go to the application, which also owns navigation and the accepted state.
+
+| Path | Change |
+| --- | --- |
+| packages/core/src/shell-contracts.ts | create |
+| packages/core/src/components/shell.ts | create |
+| packages/react/src/shell.ts | create |
+| packages/vue/src/shell.ts | create |
+| packages/angular/src/shell.ts | create |
+| packages/svelte/src/AppShell.svelte | create |
+| tests/contracts/shell.test.ts | create |
+| tests/browser/shell.test.ts | create |
+| docs/shell-contract.md | create |
+
+| Path | Change |
+| --- | --- |
+| tests/browser/shell-framework-fixture.ts | create |
+| tests/browser/react-shell.test.ts | create |
+| tests/browser/vue-shell.test.ts | create |
+| tests/browser/angular-shell.test.ts | create |
+| tests/browser/svelte-shell.test.mjs | create |
+| tests/browser/fixtures/SvelteShell.svelte | create |
+| stories/shell.example.ts | create |
+| stories/shell.stories.ts | create |
+
+### Number field (C029)
+
+The numeric field extends the catalog with a native spinbutton, a finite
+number or an empty value, browser constraint validation and application
+acceptance of proposed changes. It uses the established text-field theme.
+
+| Path | Change |
+| --- | --- |
+| packages/core/src/number-field-contracts.ts | create |
+| packages/core/src/components/number-field.ts | create |
+| packages/react/src/number-field.ts | create |
+| packages/vue/src/number-field.ts | create |
+| packages/angular/src/number-field.ts | create |
+| packages/svelte/src/NumberField.svelte | create |
+| tests/contracts/number-field.test.ts | create |
+| tests/browser/number-field.test.ts | create |
+| stories/number-field.example.ts | create |
+| stories/number-field.stories.ts | create |
+| docs/number-field-contract.md | create |
+
+### Slider (C030)
+
+The horizontal slider follows the Home Assistant form control's track and
+thumb dimensions. The native range input owns focus and keyboard semantics,
+and an app-controlled value drives the visible track and form entry.
+
+| Path | Change |
+| --- | --- |
+| packages/core/src/decimal-steps.ts | create |
+| packages/core/src/slider-contracts.ts | create |
+| packages/core/src/components/slider.ts | create |
+| packages/react/src/slider.ts | create |
+| packages/vue/src/slider.ts | create |
+| packages/angular/src/slider.ts | create |
+| packages/svelte/src/Slider.svelte | create |
+| tests/contracts/slider.test.ts | create |
+| tests/browser/slider.test.ts | create |
+| stories/slider.example.ts | create |
+| stories/slider.stories.ts | create |
+| docs/slider-contract.md | create |
+| tests/original-controls/upstream/components/ha-slider.ts | create |
+| tests/original-controls/upstream/common/dom/get_main_window.ts | create |
+| tests/original-controls/upstream/data/main_window.ts | create |
+| tests/consumers/slider-visual.ts | create |
+| tests/consumers/fixtures/slider/client.ts | create |
+| tests/consumers/fixtures/slider/index.html | create |
+
+### Toast (C034)
+
+The toast presents app-owned messages, a live announcement, optional recovery
+and controlled dismissal. Inline and viewport placement share one renderer.
+
+| Path | Change |
+| --- | --- |
+| packages/core/src/toast-contracts.ts | create |
+| packages/core/src/components/toast.ts | create |
+| packages/react/src/toast.ts | create |
+| packages/vue/src/toast.ts | create |
+| packages/angular/src/toast.ts | create |
+| packages/svelte/src/Toast.svelte | create |
+| tests/contracts/toast.test.ts | create |
+| tests/browser/toast.test.ts | create |
+| stories/toast.example.ts | create |
+| stories/toast.stories.ts | create |
+| docs/toast-contract.md | create |
+| tests/original-controls/upstream/components/ha-toast.ts | create |
+| tests/original-controls/upstream/common/feature-detect/support-popover.ts | create |
+| tests/consumers/toast-visual.ts | create |
+| tests/consumers/fixtures/toast/client.ts | create |
+| tests/consumers/fixtures/toast/index.html | create |

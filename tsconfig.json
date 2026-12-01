@@ -33,6 +33,24 @@
       "@vypdev/ha-ui/field": [
         "./packages/core/src/components/field.ts"
       ],
+      "@vypdev/ha-ui/number-field-contracts": [
+        "./packages/core/src/number-field-contracts.ts"
+      ],
+      "@vypdev/ha-ui/number-field": [
+        "./packages/core/src/components/number-field.ts"
+      ],
+      "@vypdev/ha-ui/slider-contracts": [
+        "./packages/core/src/slider-contracts.ts"
+      ],
+      "@vypdev/ha-ui/slider": [
+        "./packages/core/src/components/slider.ts"
+      ],
+      "@vypdev/ha-ui/toast-contracts": [
+        "./packages/core/src/toast-contracts.ts"
+      ],
+      "@vypdev/ha-ui/toast": [
+        "./packages/core/src/components/toast.ts"
+      ],
       "@vypdev/ha-ui/button-contracts": [
         "./packages/core/src/button-contracts.ts"
       ],
@@ -128,6 +146,45 @@
       ],
       "@vypdev/ha-ui/expansion": [
         "./packages/core/src/components/expansion.ts"
+      ],
+      "@vypdev/ha-ui/chip-badge-contracts": [
+        "./packages/core/src/chip-badge-contracts.ts"
+      ],
+      "@vypdev/ha-ui/chip": [
+        "./packages/core/src/components/chip.ts"
+      ],
+      "@vypdev/ha-ui/badge": [
+        "./packages/core/src/components/badge.ts"
+      ],
+      "@vypdev/ha-ui/settings-contracts": [
+        "./packages/core/src/settings-contracts.ts"
+      ],
+      "@vypdev/ha-ui/settings": [
+        "./packages/core/src/components/settings.ts"
+      ],
+      "@vypdev/ha-ui/progress-contracts": [
+        "./packages/core/src/progress-contracts.ts"
+      ],
+      "@vypdev/ha-ui/progress": [
+        "./packages/core/src/components/progress.ts"
+      ],
+      "@vypdev/ha-ui/sections-contracts": [
+        "./packages/core/src/sections-contracts.ts"
+      ],
+      "@vypdev/ha-ui/sections": [
+        "./packages/core/src/components/sections.ts"
+      ],
+      "@vypdev/ha-ui/appearance-contracts": [
+        "./packages/core/src/appearance-contracts.ts"
+      ],
+      "@vypdev/ha-ui/appearance": [
+        "./packages/core/src/appearance.ts"
+      ],
+      "@vypdev/ha-ui/shell-contracts": [
+        "./packages/core/src/shell-contracts.ts"
+      ],
+      "@vypdev/ha-ui/shell": [
+        "./packages/core/src/components/shell.ts"
       ]
     }
   },

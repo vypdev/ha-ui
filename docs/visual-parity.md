@@ -522,8 +522,30 @@ original and remain recorded in [the reference evidence](evidence/ha-radio-refer
 The default circle appearance is qualified; radio-button appearance and human,
 device and real-zoom checks for this new family remain pending.
 
-Live local configuration navigation also confirms a separate remaining gap:
+The baseline local configuration audit identified this separate gap:
 current HA uses `ha-list-item-button` with 14px headline, 12px supporting text
 and a measured two-line height of 65.59375px. The existing passive SDK Row uses
 16/14px and a 72px two-line minimum. Its retained contract is not evidence for
-the current interactive navigation-row pattern. That new family is pending.
+the current interactive navigation-row pattern. The subsequent public
+InteractiveRow/List family addresses this density separately from passive Row;
+its [cohort-bound receipt](evidence/ha-interactive-list-reference.json) records
+180 exact original/installed frames and the retained behavior differences.
+
+
+The subsequent Tooltip gate requires96 exact complete original/installed frames.
+Menu requires96 exact frames; Expansion records84 frames,81 exact and three
+explicit Chromium dark outlined-border cases limited to one RGB level in128
+pixels with unchanged alpha. Their whole-frame originals, capture inputs and
+intentional semantic differences remain in their separate reference receipts.
+Local package, production SSR and static checks pass for their recorded cohort;
+remote qualification remains separate from those local observations.
+
+Chip/Badge source exploration currently matches66 complete raw Chromium frames,
+including Assist-specific theme aliases and explicit generic host override
+precedence. This source exploration is not clean installed/all-engine acceptance.
+The independent original runtime uses39 unchanged sources and the same frozen
+registry inputs. Chip comparisons align the original's effective1ms reduced
+capture input on both runtimes; the shipped stronger zero-motion profile is
+checked separately on the actual inner controls in the catalog. No frame is
+masked, edited or resampled. See the [contract](chip-badge-contract.md) for
+current limits and intentional controlled-state/native-button differences.

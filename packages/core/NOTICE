@@ -231,3 +231,48 @@ peer coordination, a real group legend, typed group values, bounded intents,
 native form/reset/restore behavior and minimum-44px targets. Unavailable group
 values require explicit app recovery and contribute no successful form entry.
 No HA/Web Awesome runtime is imported; full original licences remain in LICENSES.
+
+Compact chip/badge paint adapts Home Assistant frontend20261028.8 (Apache-2.0):
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/chips/ha-chip-base.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/chips/ha-filter-chip.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/chips/ha-input-chip.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-badge.ts
+Modifications: frozen controlled data-only contracts; inert status; native sibling
+chip commands, accepted selection and explicit localized removal; native badge
+buttons; app-owned selection/removal and routing/operations. Label sizing derives
+from the HA font token rather than an unrelated app document root. Check/close
+SVG paths adapt the already-attributed Material Design Icons7.4.47 Apache-2.0
+source; full Apache licence is retained in LICENSES. No HA/WebAwesome runtime,
+entity lookup, authentication, household operation or persistence is imported.
+
+Settings row geometry and supporting text adapt Home Assistant frontend20261028.8
+(Apache-2.0):
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-settings-row.ts
+Modifications: frozen app-owned presentation contracts, logical layout, explicit
+and container-based narrow modes, wrapping text, visible alert errors, semantic
+section headings and named wrapping action groups. Projected native controls keep
+their labels, forms, accepted state and focus. No upstream runtime is included.
+
+Progress track, indicator and highlight paint adapt HA frontend20261028.8
+(Apache-2.0) and Web Awesome3.14.0-ha.2 (MIT) at the reviewed artifact above:
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/progress/ha-progress-bar.ts
+Modifications: frozen finite app-owned value/maximum, required accessible label,
+localized value text, explicit unknown value and reduced-motion static uncertainty.
+No operation, timer, authentication, persistence or upstream runtime is included.
+
+Horizontal slider track, thumb, marker and tooltip styling adapts Home
+Assistant frontend 20261028.8 ha-slider (Apache-2.0) and Web Awesome
+3.14.0-ha.2 slider.styles.js (MIT), with a native range input, controlled
+proposals and form association.
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-slider.ts
+
+Toast surface and inset geometry adapt Home Assistant frontend 20261028.8
+ha-toast (Apache-2.0) with controlled app requests and separate live regions.
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-toast.ts
+
+Sections metrics adapted from Home Assistant frontend (Apache-2.0):
+https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/lovelace/sections/hui-grid-section.ts
+
+Application shell dimensions and token names are based on Home Assistant frontend (Apache-2.0):
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-drawer.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-top-app-bar-fixed.ts

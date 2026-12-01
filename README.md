@@ -81,4 +81,36 @@ disclosure with a real region, retained application forms and independent
 secondary actions. Their four bindings share the core renderers. Source, clean
 installed packages, independent-original comparisons, production SSR and catalog
 checks pass locally. Matching-head remote and human/device qualification remain
-separate; the contracts retain the exact visual results and pending zoom checks.
+separate. Actual desktop Spanish/dark320px and native Chrome200% checks pass
+for these two examples; the complete device/zoom matrix remains open.
+
+[Chip and Badge](docs/chip-badge-contract.md) are the next additive family under
+qualification. Public inert status, controlled filter selection, independent
+localized removal and native badge commands share one renderer through all four
+bindings. Source checks and clean compiled binding journeys pass; complete
+installed-original, SSR, catalog and device acceptance remain in progress.
+
+[Settings composition](docs/settings-contract.md) adds shared settings sections,
+responsive form rows and native form action groups in all four bindings. Source
+validation passes; independent native, installed and full-page acceptance remain
+separately tracked in the native-kit evidence.
+
+[Progress](docs/progress-contract.md) is the next common primitive in development:
+passive known/unknown values, localized accessible text and static reduced-motion
+presentation through all four shared bindings. Its native and installed
+qualification remains separate from the settings increment.
+
+The composition layer includes a responsive application shell and a
+12-track Sections layout. The appearance controller applies an explicit
+theme, locale and direction to an integration root.
+
+- [Application shell](docs/shell-contract.md)
+- [Dashboard Sections](docs/sections-contract.md)
+- [Appearance snapshots](docs/appearance-contract.md)
+
+[Number field](docs/number-field-contract.md) adds a native numeric control
+with app-controlled edits, units, bounds, decimal steps and form submission.
+[Slider](docs/slider-contract.md) adds a horizontal range control with a
+controlled value, keyboard and touch input, and native form ownership.
+[Toast](docs/toast-contract.md) adds live status, a recovery action and
+controlled dismissal in a viewport or notification stack.

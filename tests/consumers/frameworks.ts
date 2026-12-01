@@ -1,3 +1,5 @@
+import {exerciseFrameworkSettings} from './settings.ts';
+import {exerciseFrameworkCompact} from './chips-badges.ts';
 import {exerciseFrameworkTooltip} from './tooltips.ts';
 import {exerciseFrameworkTransients} from './transients.ts';
 import {exerciseFrameworkInteractiveList} from './interactive-lists.ts';
@@ -87,6 +89,8 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
   }
   for(const{framework,folder,candidateArchives}of prepared){
     const started=performance.now();
+    const timingsMs:Record<string,number>={};
+    const measure=async<T>(name:string,run:()=>Promise<T>):Promise<T>=>{const before=performance.now();try{return await run();}finally{timingsMs[name]=performance.now()-before;}};
     const plugins:Plugin[]=framework==='angular'?[{
       name:'official-angular-linker',enforce:'pre',
       async transform(code,id) {
@@ -113,21 +117,23 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
         assert.deepEqual([...new Set(nativeHostAttributes.map(row=>row.tag))].sort(),['vyp-ha-tabs','vyp-ha-field','vyp-ha-button','vyp-ha-select','vyp-ha-checkbox'].sort());
         for(const row of nativeHostAttributes){assert.equal(row.title,'Vue host attributes');assert.equal(row.description,'Installed Vue host attributes');assert.equal(row.proof,'forwarded');assert.equal(row.hidden,'none');assert.ok(row.visibleHeight>0);assert.deepEqual(row.whileHidden,row.before);}
       }
-      const textField=await exerciseField(page);
-      const button=await exerciseFrameworkButton(page,root,framework);
-      const disclosure=await exerciseFrameworkDisclosure(page);
-      const select=await exerciseFrameworkSelect(page,root,framework);
-      const checkbox=await exerciseFrameworkCheckbox(page,root,framework);
-      const binarySwitch=await exerciseFrameworkSwitch(page);
-      const iconButton=await exerciseFrameworkIconButton(page);
-      const radio=await exerciseFrameworkRadio(page);
-      const interactiveList=await exerciseFrameworkInteractiveList(page);
-      const tooltip=await exerciseFrameworkTooltip(page);
-      const transients=await exerciseFrameworkTransients(page);
-      const dialog=await exerciseFrameworkDialog(page,root,framework);
-      const card=await exerciseFrameworkCard(page,root,framework);
-      const layout=await exerciseFrameworkLayout(page,root,framework);
-      const feedback=await exerciseFrameworkFeedback(page,root,framework);
+      const textField=await measure('textField',()=>exerciseField(page));
+      const button=await measure('button',()=>exerciseFrameworkButton(page,root,framework));
+      const disclosure=await measure('disclosure',()=>exerciseFrameworkDisclosure(page));
+      const select=await measure('select',()=>exerciseFrameworkSelect(page,root,framework));
+      const checkbox=await measure('checkbox',()=>exerciseFrameworkCheckbox(page,root,framework));
+      const binarySwitch=await measure('binarySwitch',()=>exerciseFrameworkSwitch(page));
+      const iconButton=await measure('iconButton',()=>exerciseFrameworkIconButton(page));
+      const radio=await measure('radio',()=>exerciseFrameworkRadio(page));
+      const interactiveList=await measure('interactiveList',()=>exerciseFrameworkInteractiveList(page));
+      const tooltip=await measure('tooltip',()=>exerciseFrameworkTooltip(page));
+      const transients=await measure('transients',()=>exerciseFrameworkTransients(page));
+      const compact=await measure('compact',()=>exerciseFrameworkCompact(page));
+      const settings=await measure('settings',()=>exerciseFrameworkSettings(page));
+      const dialog=await measure('dialog',()=>exerciseFrameworkDialog(page,root,framework));
+      const card=await measure('card',()=>exerciseFrameworkCard(page,root,framework));
+      const layout=await measure('layout',()=>exerciseFrameworkLayout(page,root,framework));
+      const feedback=await measure('feedback',()=>exerciseFrameworkFeedback(page,root,framework));
       const navigationIcons=await assertBoundNavigationIcons(page);
       const nestedSelection=await page.locator('vyp-ha-tabs').evaluate(async host=>{
         const nested=document.createElement('vyp-ha-tabs');let bubbled=0;
@@ -198,7 +204,7 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
         await notePage.locator('vyp-ha-textarea').screenshot({path:join(root,'test-results','packed-'+framework+'-textarea-dark-es-390.png')});
       }finally{await notePage.close();}
       assert.deepEqual(errors,[]);
-      results.push({framework,compiled:true,frozenOfflineInstall:true,noForeignFramework:true,candidateArchives,props:true,events:true,slots:true,disabled:true,runtimeSpanishAndTheme:true,keyboard:true,teardownAndRemount:true,nativeHostAttributes,navigationIcons,nestedSelectionIsolated:true,textArea,textField,button,disclosure,select,checkbox,binarySwitch,iconButton,radio,interactiveList,tooltip,transients,dialog,card,layout,feedback,browser:browser.version(),errors});
+      results.push({framework,timingsMs,compiled:true,frozenOfflineInstall:true,noForeignFramework:true,candidateArchives,props:true,events:true,slots:true,disabled:true,runtimeSpanishAndTheme:true,keyboard:true,teardownAndRemount:true,nativeHostAttributes,navigationIcons,nestedSelectionIsolated:true,textArea,textField,button,disclosure,select,checkbox,binarySwitch,iconButton,radio,interactiveList,tooltip,transients,compact,settings,dialog,card,layout,feedback,browser:browser.version(),errors});
       console.log('Packed '+framework+' compiler, bindings and real Chromium lifecycle passed; sequential browser assertions '+Math.round(performance.now()-started)+'ms');
     } finally {await page.close();await server.close();}
   }

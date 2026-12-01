@@ -1,7 +1,12 @@
 import {afterEach,expect,test,vi} from 'vitest';
 import {act,createElement,StrictMode,useState} from 'react';
 import {createRoot,type Root} from 'react-dom/client';
-import {TextField} from '../../packages/react/src/index.js';
+import {NumberField,Slider,TextField} from '../../packages/react/src/index.js';
+import {registerSlider,type SliderEvent} from '../../packages/core/src/components/slider.js';
+import {sliderHost,sliderModel,proposeSlider,nestedSliderRequest} from './field-framework-fixture.js';
+import {registerNumberField,type NumberFieldEvent} from '../../packages/core/src/components/number-field.js';
+import type {NumberFieldValue} from '../../packages/core/src/number-field-contracts.js';
+import {numberHost,numberModel,proposeNumber,nestedNumberRequest} from './field-framework-fixture.js';
 import {registerField,type FieldValueEvent} from '../../packages/core/src/components/field.js';
 import {fieldModel,fieldHost,fieldInput,propose,formEntries,malformedRequest,mutableRequest,nestedFieldRequest} from './field-framework-fixture.js';
 import type {TextFieldState} from '../../packages/core/src/field-contracts.js';
@@ -57,3 +62,50 @@ test('ignores requests from a nested field without canceling the DOM event',asyn
 test('rejects malformed native request detail before either application callback',async()=>{registerField();const observe=vi.fn((event:FieldValueEvent)=>event.preventDefault());const field=await render({observe});await field.updateComplete;expect(malformedRequest(field)).toHaveLength(1);expect(observe).not.toHaveBeenCalled();expect(current).toBe('Kitchen');});
 
 test('uses the validated snapshot if an observer mutates a foreign event payload',async()=>{registerField();const field=await render({observe:event=>{Reflect.set(event.detail,'value',42);}});await field.updateComplete;await act(()=>mutableRequest(field));await field.updateComplete;expect(current).toBe('Snapshot');expect(field.value).toBe('Snapshot');});
+
+test('React number field controls nullable model, veto, form reset and teardown',async()=>{
+  registerNumberField();
+  const container=document.createElement('main');document.body.append(container);root=createRoot(container);
+  const observe=vi.fn((event:NumberFieldEvent)=>{if(event.detail.value===12)event.preventDefault();});
+  const state=numberModel();
+  function Consumer({options}:{options:boolean}){
+    const [value,setValue]=useState<NumberFieldValue>(null);
+    return createElement('form',{id:'number-form'},createElement(NumberField,{state,value,
+      ...(options&&{name:'setpoint',defaultValue:20,disabled:false,form:'number-form',onValueRequest:observe,onValueChange:setValue})}));
+  }
+  await act(()=>root!.render(createElement(Consumer,{options:true})));
+  const host=numberHost();await host.updateComplete;
+  expect(host.value).toBeNull();expect(host.form?.id).toBe('number-form');
+  await act(()=>{nestedNumberRequest(host);proposeNumber(host,'12');});
+  expect(host.value).toBeNull();expect(observe).toHaveBeenCalledTimes(1);
+  await act(()=>proposeNumber(host,'-2.25'));
+  expect(host.value).toBe(-2.25);expect(formEntries()).toEqual([['setpoint','-2.25']]);
+  await act(()=>host.form!.reset());expect(host.value).toBe(20);
+  await act(()=>root!.render(createElement(Consumer,{options:false})));
+  await act(()=>proposeNumber(host,'21'));expect(host.value).toBe(20);expect(host.hasAttribute('form')).toBe(false);
+  await act(()=>root!.unmount());root=undefined;
+  proposeNumber(host,'21');expect(observe).toHaveBeenCalledTimes(3);
+});
+
+test('React slider accepts controlled changes, vetoes and restores the default',async()=>{
+  registerSlider();
+  const container=document.createElement('main');document.body.append(container);root=createRoot(container);
+  const observe=vi.fn((event:SliderEvent)=>{if(event.detail.value===25)event.preventDefault();});
+  const state=sliderModel();
+  function Consumer({options}:{options:boolean}){
+    const [value,setValue]=useState(35);
+    return createElement('form',{id:'slider-form'},createElement(Slider,{state,value,
+      ...(options&&{name:'brightness',defaultValue:40,disabled:false,form:'slider-form',onValueRequest:observe,onValueChange:setValue})}));
+  }
+  await act(()=>root!.render(createElement(Consumer,{options:true})));
+  const host=sliderHost();await host.updateComplete;
+  expect(host.form?.id).toBe('slider-form');
+  await act(()=>{nestedSliderRequest(host);proposeSlider(host,25);});
+  expect(host.value).toBe(35);expect(observe).toHaveBeenCalledTimes(1);
+  await act(()=>proposeSlider(host,45));expect(formEntries()).toEqual([['brightness','45']]);
+  await act(()=>host.form!.reset());expect(host.value).toBe(40);
+  await act(()=>root!.render(createElement(Consumer,{options:false})));
+  await act(()=>proposeSlider(host,60));expect(host.value).toBe(40);expect(host.hasAttribute('form')).toBe(false);
+  await act(()=>root!.unmount());root=undefined;
+  proposeSlider(host,55);expect(observe).toHaveBeenCalledTimes(3);
+});

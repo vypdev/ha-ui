@@ -5,7 +5,12 @@ import {TestBed,type ComponentFixture} from '@angular/core/testing';
 import {BrowserTestingModule,platformBrowserTesting} from '@angular/platform-browser/testing';
 import {FormControl,FormGroup,ReactiveFormsModule,FormsModule,NgModel} from '@angular/forms';
 import {By} from '@angular/platform-browser';
-import {TextField} from '../../packages/angular/src/index.js';
+import {NumberField,Slider,TextField} from '../../packages/angular/src/index.js';
+import {registerSlider,type SliderEvent} from '../../packages/core/src/components/slider.js';
+import {sliderHost,sliderModel,proposeSlider,nestedSliderRequest} from './field-framework-fixture.js';
+import {registerNumberField,type NumberFieldEvent} from '../../packages/core/src/components/number-field.js';
+import type {NumberFieldValue} from '../../packages/core/src/number-field-contracts.js';
+import {numberHost,numberModel,proposeNumber,nestedNumberRequest} from './field-framework-fixture.js';
 import {registerField,type FieldValueEvent} from '../../packages/core/src/components/field.js';
 import {fieldModel,fieldHost,fieldInput,propose,formEntries,malformedRequest,mutableRequest,nestedFieldRequest} from './field-framework-fixture.js';
 TestBed.initTestEnvironment(BrowserTestingModule,platformBrowserTesting());
@@ -80,3 +85,87 @@ test('ignores requests from a nested field without canceling the DOM event',asyn
 test('rejects malformed native request detail before Angular output or model changes',async()=>{registerField();const fixture=reactive(),field=fieldHost();await settle(fixture);fixture.componentInstance.observe.mockImplementation(event=>event.preventDefault());expect(malformedRequest(field)).toHaveLength(1);expect(fixture.componentInstance.observe).not.toHaveBeenCalled();expect(fixture.componentInstance.group.controls.task.value).toBe('Kitchen');});
 
 test('CVA uses its validated snapshot after a foreign payload is mutated',async()=>{registerField();const fixture=reactive(),field=fieldHost();await settle(fixture);fixture.componentInstance.observe.mockImplementation(event=>{Reflect.set(event.detail,'value',42);});mutableRequest(field);await settle(fixture);expect(fixture.componentInstance.group.controls.task.value).toBe('Snapshot');expect(field.value).toBe('Snapshot');});
+
+@Component({standalone:true,imports:[NumberField,ReactiveFormsModule],template:`
+ <form id="number-form" [formGroup]="group">
+  <vyp-ha-number-field [state]="state()" [defaultValue]="20" name="setpoint" [form]="'number-form'" formControlName="setpoint" (valueRequest)="observe($event)" />
+ </form>`})
+class NumberConsumer {
+  state=signal(numberModel());
+  group=new FormGroup({setpoint:new FormControl<NumberFieldValue>(null)});
+  observe=vi.fn((event:NumberFieldEvent)=>{if(event.detail.value===12)event.preventDefault();});
+}
+@Component({standalone:true,imports:[NumberField],template:`
+ <form><vyp-ha-number-field [state]="state" [value]="7" [disabled]="disabled()" (valueRequest)="observe($event)" /></form>`})
+class PlainNumberConsumer{
+  state=numberModel();
+  disabled=signal(true);
+  observe=vi.fn((_event:NumberFieldEvent)=>{});
+}
+
+test('Angular numeric CVA validates, retains veto and handles native reset and teardown',async()=>{
+  registerNumberField();const fixture=TestBed.createComponent(NumberConsumer);fixture.detectChanges();await fixture.whenStable();
+  const host=numberHost(),{group,observe,state}=fixture.componentInstance;await host.updateComplete;
+  const control=group.controls.setpoint;
+  expect(control.errors?.['haNumberField'].valueMissing).toBe(true);
+  nestedNumberRequest(host);proposeNumber(host,'12');expect(observe).toHaveBeenCalledTimes(1);expect(control.value).toBeNull();
+  proposeNumber(host,'-2.25');expect(control.value).toBe(-2.25);expect(control.valid).toBe(true);
+  expect(formEntries()).toEqual([['setpoint','-2.25']]);
+  control.setValue(-2.1);expect(control.errors?.['haNumberField'].stepMismatch).toBe(true);
+  state.set(numberModel({readOnly:true}));fixture.detectChanges();expect(control.valid).toBe(true);
+  state.set(numberModel());fixture.detectChanges();expect(control.valid).toBe(false);
+  host.focus();host.blur();expect(control.touched).toBe(true);
+  host.form!.reset();expect(control.value).toBeNull();expect(host.value).toBeNull();expect(control.pristine).toBe(true);
+  control.disable();await host.updateComplete;expect(formEntries()).toEqual([]);
+  fixture.destroy();proposeNumber(host,'21');expect(observe).toHaveBeenCalledTimes(3);
+});
+
+test('standalone Angular number bindings reflect input props without a form directive',async()=>{
+  registerNumberField();const fixture=TestBed.createComponent(PlainNumberConsumer);fixture.detectChanges();await fixture.whenStable();
+  const host=numberHost();await host.updateComplete;expect(host.disabled).toBe(true);
+  fixture.componentInstance.disabled.set(false);fixture.detectChanges();await host.updateComplete;
+  proposeNumber(host,'12');host.focus();host.blur();
+  expect(fixture.componentInstance.observe).toHaveBeenCalledTimes(1);expect(host.value).toBe(7);
+});
+
+@Component({standalone:true,imports:[Slider,ReactiveFormsModule],template:`
+ <form id="slider-form" [formGroup]="group">
+  <vyp-ha-slider [state]="state()" [defaultValue]="40" [form]="'slider-form'" name="brightness" formControlName="brightness" (valueRequest)="observe($event)" />
+ </form>`})
+class SliderConsumer {
+  state=signal(sliderModel());
+  group=new FormGroup({brightness:new FormControl<number|null>(null)});
+  observe=vi.fn((event:SliderEvent)=>{if(event.detail.value===25)event.preventDefault();});
+}
+@Component({standalone:true,imports:[Slider],template:`
+ <form><vyp-ha-slider [state]="state" [value]="value()" [disabled]="disabled()" (valueRequest)="observe($event)" /></form>`})
+class PlainSliderConsumer {
+  state=sliderModel();
+  value=signal<number|undefined>(undefined);
+  disabled=signal(true);
+  observe=vi.fn((_event:SliderEvent)=>{});
+}
+
+test('Angular slider CVA handles veto, form submission, focus, reset and teardown',async()=>{
+  registerSlider();const fixture=TestBed.createComponent(SliderConsumer);fixture.detectChanges();await fixture.whenStable();
+  const host=sliderHost(),{group,observe,state}=fixture.componentInstance;await host.updateComplete;
+  const control=group.controls.brightness;
+  expect(host.value).toBe(40);
+  state.set(sliderModel({min:10}));fixture.detectChanges();expect(host.value).toBe(40);
+  nestedSliderRequest(host);proposeSlider(host,25);expect(observe).toHaveBeenCalledTimes(1);expect(control.value).toBeNull();
+  proposeSlider(host,45);expect(control.value).toBe(45);expect(formEntries()).toEqual([['brightness','45']]);
+  state.set(sliderModel({min:15}));fixture.detectChanges();expect(host.value).toBe(45);
+  host.focus();host.blur();expect(control.touched).toBe(true);
+  host.form!.reset();expect(control.value).toBeNull();expect(host.value).toBe(40);expect(control.pristine).toBe(true);
+  control.disable();await host.updateComplete;expect(formEntries()).toEqual([]);
+  fixture.destroy();proposeSlider(host,60);expect(observe).toHaveBeenCalledTimes(3);
+});
+
+test('standalone Angular slider reflects its props without a form directive',async()=>{
+  registerSlider();const fixture=TestBed.createComponent(PlainSliderConsumer);fixture.detectChanges();await fixture.whenStable();
+  const host=sliderHost();await host.updateComplete;expect(host.disabled).toBe(true);
+  expect(host.value).toBe(0);
+  fixture.componentInstance.value.set(7);fixture.componentInstance.disabled.set(false);fixture.detectChanges();await host.updateComplete;
+  proposeSlider(host,45);host.focus();host.blur();
+  expect(fixture.componentInstance.observe).toHaveBeenCalledTimes(1);expect(host.value).toBe(5);
+});

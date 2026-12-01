@@ -1,0 +1,192 @@
+import {LitElement, css, html, nothing} from 'lit';
+import {markComponent, registerComponent} from './registration.js';
+import {shellIntent, shellState, type ShellIntent, type ShellState} from '../shell-contracts.js';
+
+export type ShellRequestEvent = CustomEvent<ShellIntent>;
+
+/** One projected sidebar switches between a docked column and a native modal drawer. */
+export class HaAppShell extends LitElement {
+  static properties = {state: {attribute: false, noAccessor: true}};
+  static get observedAttributes() {return [...super.observedAttributes, 'hidden'];}
+  static styles = css`
+    :host {
+      display: block;
+      min-inline-size: 0;
+      color: var(--vyp-ha-text, var(--primary-text-color, #141414));
+      font: var(--ha-font-weight-normal, 400) var(--ha-font-size-m, 14px)/var(--ha-line-height-normal, 1.6)
+        var(--vyp-ha-font-family, var(--ha-font-family-body, Roboto, sans-serif));
+      --_sidebar: var(--ha-sidebar-width, 256px);
+    }
+    :host([hidden]) {display: none;}
+    .shell[data-docked] {display: grid; grid-template-columns: minmax(0, var(--_sidebar)) minmax(0, 1fr);}
+    .main {min-inline-size: 0;}
+    header, .drawer-title {
+      display: flex;
+      align-items: center;
+      box-sizing: border-box;
+      min-block-size: var(--header-height, 56px);
+      gap: var(--ha-space-2, 8px);
+      padding-inline: var(--ha-space-4, 16px);
+    }
+    header {
+      color: var(--app-header-text-color, var(--primary-text-color, #141414));
+      background: var(--app-header-background-color, var(--card-background-color, #fff));
+      border-block-end: var(--app-header-border-bottom, 1px solid var(--divider-color, #e0e0e0));
+    }
+    .shell[data-standalone] header {position: sticky; inset-block-start: 0; z-index: 4;}
+    h1 {flex: 1; min-inline-size: 0; margin: 0; overflow-wrap: anywhere;
+      font: inherit; font-size: var(--ha-font-size-xl, 20px); font-weight: var(--ha-font-weight-medium, 500);}
+    .actions {display: flex; flex: 0 1 auto; min-inline-size: 0; flex-wrap: wrap; justify-content: flex-end;}
+    .content {min-inline-size: 0;}
+    .sidebar {
+      box-sizing: border-box;
+      border: 0;
+      border-inline-end: 1px solid var(--divider-color, #e0e0e0);
+      color: var(--sidebar-text-color, var(--primary-text-color, #141414));
+      background: var(--sidebar-background-color, var(--card-background-color, #fff));
+      overflow: auto;
+      overscroll-behavior: contain;
+      padding: 0;
+      margin: 0;
+      max-block-size: 100dvh;
+      max-inline-size: 100vw;
+    }
+    .sidebar {block-size: 100dvh;}
+    aside.sidebar {position: sticky; inset-block-start: 0; min-inline-size: 0;}
+    dialog[open] {inline-size: min(var(--_sidebar), 90vw);}
+    dialog:modal {position: fixed; inset-block: 0; inset-inline: 0 auto;}
+    dialog::backdrop {background: var(--ha-dialog-scrim-color, rgb(0 0 0 / .32));}
+    .drawer-title {border-block-end: 1px solid var(--divider-color, #e0e0e0); font-size: var(--ha-font-size-xl, 20px);}
+    .drawer-title span {min-inline-size: 0; flex: 1; overflow-wrap: anywhere;}
+    button {
+      flex: none; inline-size: 44px; block-size: 44px; border: 0; border-radius: 50%;
+      color: inherit; background: transparent; cursor: pointer; display: grid; place-items: center;
+    }
+    @media (hover: hover) {button:hover {background: color-mix(in srgb, currentColor 8%, transparent);}}
+    button:focus-visible {outline: var(--wa-focus-ring, 2px solid currentColor); outline-offset: -2px;}
+    svg {inline-size: 24px; block-size: 24px; fill: currentColor;}
+  `;
+
+  #state: ShellState | undefined;
+  #resize: ResizeObserver | undefined;
+  #compact = false;
+
+  get state(): ShellState | undefined {return this.#state;}
+
+  set state(raw: ShellState) {
+    const previous = this.#state;
+    this.#state = shellState(raw);
+    this.requestUpdate('state', previous);
+  }
+
+  connectedCallback(): void {
+    super.connectedCallback();
+    this.#compact = this.clientWidth <= 767;
+    this.#resize = new ResizeObserver(entries => {
+      const compact = entries[0].contentRect.width <= 767;
+      if (compact === this.#compact) return;
+      this.#compact = compact;
+      this.requestUpdate();
+    });
+    this.#resize.observe(this);
+    this.requestUpdate();
+  }
+
+  attributeChangedCallback(name: string, previous: string | null, next: string | null): void {
+    super.attributeChangedCallback(name, previous, next);
+    this.requestUpdate();
+  }
+
+  disconnectedCallback(): void {
+    this.#resize?.disconnect();
+    this.#drawer?.close();
+    super.disconnectedCallback();
+  }
+
+  get #drawer(): HTMLDialogElement | null {
+    return this.shadowRoot?.querySelector('dialog') ?? null;
+  }
+
+  protected updated(): void {
+    const drawer = this.#drawer;
+    if (!drawer || !this.isConnected) return;
+    if (this.state!.drawerOpen && !this.hidden) {
+      if (!drawer.open) drawer.showModal();
+    } else if (drawer.open) {
+      const restore = drawer.contains(this.shadowRoot!.activeElement);
+      drawer.close();
+      if (restore) this.shadowRoot!.querySelector<HTMLButtonElement>('.toggle')?.focus({preventScroll: true});
+    }
+  }
+
+  #request(reason: ShellIntent['reason']) {
+    const state = this.#state!;
+    if (state.context !== 'standalone' || !this.#compact || !this.isConnected) return;
+    const open = reason === 'toggle' && !state.drawerOpen;
+    if (open === state.drawerOpen) return;
+    const detail = shellIntent({open, reason});
+    const event: ShellRequestEvent = new CustomEvent('ha-shell-request', {detail, bubbles: true, composed: true, cancelable: true});
+    this.dispatchEvent(event);
+  }
+
+  #cancel(event: Event) {
+    event.preventDefault();
+    this.#request('escape');
+  }
+
+  #backdrop(event: MouseEvent) {
+    const drawer = event.currentTarget as HTMLDialogElement;
+    if (event.target !== drawer || !drawer.matches(':modal')) return;
+    const {x, y, width, height} = drawer.getBoundingClientRect();
+    const outsideInline = Math.abs(event.clientX - x - width / 2) > width / 2;
+    const outsideBlock = Math.abs(event.clientY - y - height / 2) > height / 2;
+    if (outsideInline || outsideBlock) this.#request('backdrop');
+  }
+
+  protected render() {
+    const state = this.state;
+    if (!state) return nothing;
+    const standalone = state.context === 'standalone';
+    const navigation = html`
+      <div class="drawer-title" part="sidebar-heading">
+        <span id="drawer-heading">${state.navigationLabel}</span>
+        ${this.#compact ? html`
+          <button type="button" class="dismiss" autofocus aria-label=${state.closeLabel} @click=${() => this.#request('dismiss')}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.6 12 10.6 18 4.6 19.4 6 13.4 12 19.4 18 18 19.4 12 13.4 6 19.4 4.6 18 10.6 12 4.6 6Z"></path></svg>
+          </button>` : nothing}
+      </div>
+      <nav aria-label=${state.navigationLabel}><slot name="sidebar"></slot></nav>
+    `;
+    return html`
+      <div class="shell" ?data-standalone=${standalone} ?data-docked=${standalone && !this.#compact}>
+        ${standalone ? this.#compact ? html`
+          <dialog id="drawer" class="sidebar" part="sidebar" aria-labelledby="drawer-heading"
+            @cancel=${this.#cancel} @click=${this.#backdrop}>${navigation}</dialog>
+          ` : html`<aside class="sidebar" part="sidebar">${navigation}</aside>` : nothing}
+        <div class="main">
+          <header part="header">
+            ${standalone && this.#compact ? html`
+              <button type="button" class="toggle" aria-label=${state.openLabel}
+                aria-controls="drawer" aria-expanded=${String(state.drawerOpen)} @click=${() => this.#request('toggle')}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6H21V8H3ZM3 11H21V13H3ZM3 16H21V18H3Z"></path></svg>
+              </button>` : nothing}
+            <slot name="leading"></slot>
+            <h1 part="title">${state.title}</h1>
+            <div class="actions" part="toolbar"><slot name="actions"></slot></div>
+          </header>
+          <div class="content" part="content" role=${standalone ? 'main' : nothing}><slot></slot></div>
+        </div>
+      </div>
+    `;
+  }
+}
+markComponent(HaAppShell, 'vyp-ha-app-shell');
+
+export function registerAppShell(registry: CustomElementRegistry | undefined = globalThis.customElements): typeof HaAppShell {
+  return registerComponent(registry, 'vyp-ha-app-shell', HaAppShell, 'AppShell registration requires a browser CustomElementRegistry');
+}
+
+declare global {
+  interface HTMLElementTagNameMap {'vyp-ha-app-shell': HaAppShell;}
+  interface HTMLElementEventMap {'ha-shell-request': ShellRequestEvent;}
+}

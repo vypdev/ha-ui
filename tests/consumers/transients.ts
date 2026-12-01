@@ -40,7 +40,7 @@ export async function exerciseFrameworkTransients(page:Page){
  return{menu:{actualNativeRelation:relation,actualBackendAX:menuAX,keyboard:true,selectionCancellation:true,openingCancellation:true,nativeDisabled:true,nativeNavigation:true,spanishAndDark:true,teardownAndRemount:true,singularCallbacks:true},expansion:{actualBackendAX:expansionAX,spanishBackendAX:spanishExpansionAX,keyboard:true,controlledAndCanceled:true,nativeDisabled:true,independentSecondary:true,retainedApplicationInput:true,spanishAndDark:true,teardownAndRemount:true,singularCallbacks:true}};
 }
 
-export type TransientFamily='menu'|'expansion';
+export type TransientFamily='menu'|'expansion'|'chip'|'badge'|'settings-row'|'progress'|'slider'|'toast';
 type VisualExercise=(original:Page,candidate:Page,output:string,engine:string,theme:string)=>Promise<unknown[]>;
 type BehaviorExercise=(page:Page,engine:string)=>Promise<unknown>;
 /** Shared lifecycle only; each family retains its own independent visual/behavior assertions. */

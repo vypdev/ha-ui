@@ -20,7 +20,8 @@ export async function exerciseSelectVisual(page:Page,origin:string,output:string
  const platform=await page.evaluate(()=>/Linux/u.test(navigator.userAgent)?'linux':/Mac OS X/u.test(navigator.userAgent)?'macos':null);assert.ok(platform);const architecture=process.arch,browser=page.context().browser()!.version();
  const rows=reference.states.filter(row=>row.platform===platform&&row.architecture===architecture);assert.equal(rows.length,38,'A complete original HA reference is required for '+platform+'/'+architecture);
  assert.equal(reference.referenceRepeatsComplete,true);
- const results=[],problems:string[]=[],palettes=[];await page.setViewportSize({width:1280,height:900});const require=createRequire(import.meta.url);
+ const comparator='data:text/javascript;base64,'+(await readFile(resolve('tooling/raster.mjs'))).toString('base64');
+ const results=[],problems:string[]=[],palettes=[];const started=performance.now();await page.setViewportSize({width:1280,height:900});const require=createRequire(import.meta.url);
  await page.goto(origin+'/ha-ui/iframe.html?id=forms-select--default&viewMode=story');await waitForCatalogStory(page,'forms-select--default');
  await page.evaluate(async state=>{const host=document.createElement('vyp-ha-select');host.id='motion-select';host.state=state;document.body.append(host);await host.updateComplete;},selectState({label:'Motion proof',options:[]}));
  const duration=()=>page.locator('#motion-select').evaluate(host=>parseFloat(getComputedStyle(host.shadowRoot!.querySelector('.picker')!,'::before').transitionDuration));
@@ -38,7 +39,9 @@ export async function exerciseSelectVisual(page:Page,origin:string,output:string
   palettes.push({theme,mode,automatic,violations});problems.push(...violations.map(result=>`${theme}/${mode}/axe/${result.id}`));
  }
  await writeFile(resolve(output,'ha-select-accessibility.json'),JSON.stringify({scope:'Default-rule independent axe scans of actual catalog palettes with open pointer/keyboard/error/empty menus. Original HA token parity is separate.',palettes},null,2)+'\n');
+ const accessibilityMs=performance.now()-started;
  for(const row of rows){
+  const frameStarted=performance.now();
   const config=row.configuration,story='forms-select--disabled';await page.goto(origin+'/ha-ui/iframe.html?id='+story+'&viewMode=story');await waitForCatalogStory(page,story);
   const original=await readOriginalRaster(row.image);
   const state=selectState({label:config.label,options:config.options,placeholder:config.placeholder,description:config.helper,error:config.error,required:config.required,clearable:config.clearable});
@@ -90,11 +93,18 @@ export async function exerciseSelectVisual(page:Page,origin:string,output:string
   for(const key of ['height','backgroundColor'])if(actual.base!.after[key]!==row.parts.base.after[key])local.push(`underline/${key}: ${actual.base!.after[key]} vs ${row.parts.base.after[key]}`);
   if(config.opened){assert.equal(actual.options.length,row.parts.options.length);for(let i=0;i<actual.options.length;i++)near(actual.options[i].box,row.parts.options[i].box,'option'+i);}
   const path=resolve(output,'ha-select-'+row.theme+'-'+row.name+'.png'),raster=await captureSettledElement(page,'#select-capture',path);
-  const decoded=await page.evaluate(async sources=>Promise.all(sources.map(async source=>{
-   const image=new Image();image.src=source;await image.decode();const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;const context=canvas.getContext('2d',{willReadFrequently:true})!;context.drawImage(image,0,0);return{width:canvas.width,height:canvas.height,pixels:Array.from(context.getImageData(0,0,canvas.width,canvas.height).data)};
-  })),[original,await readFile(path)].map(bytes=>'data:image/png;base64,'+bytes.toString('base64')));
-  const agreement=rasterAgreement({...decoded[0],pixels:Uint8Array.from(decoded[0].pixels)},{...decoded[1],pixels:Uint8Array.from(decoded[1].pixels)});if(!agreement.accepted)local.push('original HA raster exceeds selector quantization bounds');
-  problems.push(...local.map(problem=>prefix+'/'+problem));results.push({platform,architecture,browser,theme:row.theme,name:row.name,captionFamilyAdaptation,geometryMatch:local.every(p=>!/^\w+\/(x|y|width|height):/u.test(p)),identicalPixels:raster.sha256===row.image.sha256,rasterAgreement:agreement,problems:local,referenceImage:row.image,raster,actual});
+  // Compare every unchanged pixel in the browser with the same reviewed pure
+  // comparator. Returning its receipt avoids serializing millions of RGBA
+  // numbers through the browser protocol for each of the38 reference states.
+  const agreement=await page.evaluate(async({sources,comparator})=>{
+   const compare:typeof rasterAgreement=(await import(comparator)).rasterAgreement;
+   const decoded=await Promise.all(sources.map(async source=>{
+    const image=new Image();image.src=source;await image.decode();const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;const context=canvas.getContext('2d',{willReadFrequently:true})!;context.drawImage(image,0,0);const rgba=context.getImageData(0,0,canvas.width,canvas.height).data;
+    return{width:canvas.width,height:canvas.height,pixels:new Uint8Array(rgba.buffer,rgba.byteOffset,rgba.byteLength)};
+   }));return compare(decoded[0],decoded[1]);
+  },{sources:[original,await readFile(path)].map(bytes=>'data:image/png;base64,'+bytes.toString('base64')),comparator});
+  if(!agreement.accepted)local.push('original HA raster exceeds selector quantization bounds');
+  problems.push(...local.map(problem=>prefix+'/'+problem));results.push({durationMs:performance.now()-frameStarted,platform,architecture,browser,theme:row.theme,name:row.name,captionFamilyAdaptation,geometryMatch:local.every(p=>!/^\w+\/(x|y|width|height):/u.test(p)),identicalPixels:raster.sha256===row.image.sha256,rasterAgreement:agreement,problems:local,referenceImage:row.image,raster,actual});
  }
- await writeFile(resolve(output,'ha-select-parity.json'),JSON.stringify({reference:'docs/evidence/ha-select-reference.json',scope:'Single filled select and menu only; multiple/chips, full browser/framework breadth and application acceptance remain pending.',selectorRasterTolerance,motion,palettes,results,problems},null,2)+'\n');assert.deepEqual(problems,[],'Original HA select paint and geometry');return results;
+ await writeFile(resolve(output,'ha-select-parity.json'),JSON.stringify({reference:'docs/evidence/ha-select-reference.json',scope:'Single filled select and menu only; multiple/chips, full browser/framework breadth and application acceptance remain pending.',selectorRasterTolerance,timing:{accessibilityMs,totalMs:performance.now()-started},motion,palettes,results,problems},null,2)+'\n');assert.deepEqual(problems,[],'Original HA select paint and geometry');return results;
 }

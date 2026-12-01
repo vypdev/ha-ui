@@ -1,0 +1,99 @@
+import assert from 'node:assert/strict';
+import type {Page} from 'playwright';
+import type {HaChip} from '@vypdev/ha-ui/chip';
+import type {HaBadge} from '@vypdev/ha-ui/badge';
+import {transientView,transientFrames,isolatedTransientState,type TransientView} from './transient-visual.ts';
+
+export interface CompactVisualState extends TransientView {
+ id:string;kind?:'status'|'assist'|'filter'|'input';selected?:boolean;disabled?:boolean;
+ removeOnly?:boolean;icon?:boolean;action?:boolean;iconOnly?:boolean;label?:boolean;
+ long?:boolean;focus?:boolean;hover?:boolean;pressed?:boolean;custom?:boolean;generic?:boolean;
+}
+export const chipVisualStates:readonly CompactVisualState[]=[
+ {id:'status',kind:'status'},
+ {id:'assist',kind:'assist'},{id:'assist-icon',kind:'assist',icon:true},
+ {id:'assist-custom',kind:'assist',icon:true,custom:true},{id:'assist-generic-override',kind:'assist',icon:true,custom:true,generic:true},
+ {id:'assist-disabled',kind:'assist',disabled:true},{id:'assist-hover',kind:'assist',hover:true},
+ {id:'assist-active',kind:'assist',pressed:true},{id:'assist-focus',kind:'assist',focus:true},{id:'filter',kind:'filter'},
+ {id:'filter-selected',kind:'filter',selected:true},{id:'filter-selected-disabled',kind:'filter',selected:true,disabled:true},
+ {id:'filter-selected-focus',kind:'filter',selected:true,focus:true},
+ {id:'filter-custom',kind:'filter',selected:true,custom:true},
+ {id:'input',kind:'input'},{id:'input-icon',kind:'input',icon:true},
+ {id:'input-selected',kind:'input',selected:true},{id:'input-selected-disabled',kind:'input',selected:true,disabled:true},
+ {id:'input-remove-only',kind:'input',removeOnly:true},{id:'input-rtl',kind:'input',icon:true,rtl:true},
+ {id:'input-scaled',kind:'input',selected:true,scale:1.25},
+ {id:'input-long-narrow',kind:'input',long:true,narrow:true},{id:'input-custom',kind:'input',selected:true,icon:true,custom:true},
+];
+export const badgeVisualStates:readonly CompactVisualState[]=[
+ {id:'status'},{id:'label',label:true},{id:'icon',label:true,icon:true},
+ {id:'action',label:true,action:true},{id:'icon-only',icon:true,iconOnly:true,action:true},
+ {id:'hover',label:true,action:true,hover:true},{id:'focus',label:true,action:true,focus:true},
+ {id:'rtl',label:true,icon:true,rtl:true},{id:'scaled',label:true,icon:true,scale:1.25},
+ {id:'custom',label:true,icon:true,custom:true},
+];
+type OriginalCompact=HTMLElement&{
+ updateComplete:Promise<boolean>;selected:boolean;disabled:boolean;removeOnly:boolean;
+ type:'badge'|'button';label:string;iconOnly:boolean;accessibleLabel:string;
+};
+/** Shared fixture content and external theme variables only; original component paint is untouched. */
+export async function configureCompact(page:Page,original:boolean,family:'chip'|'badge',config:CompactVisualState){
+ await transientView(page,config);
+ await page.evaluate(async({original,family,config})=>{
+  const fixture=document.getElementById('fixture')!;fixture.replaceChildren();fixture.style.display='flex';fixture.style.alignItems='center';
+  const kind=config.kind??'assist',host=document.createElement(original?(family==='badge'?'ha-badge':'ha-'+(kind==='status'?'assist':kind)+'-chip'):'vyp-ha-'+family);host.id='measured-compact';
+  // HA forces1ms for reduced chip motion. Match that effective capture input
+  // in both runtimes; the kit's stronger0ms profile is checked in the catalog.
+  const captureDuration=family==='chip'?'1ms':'0ms';host.style.setProperty('--wa-transition-fast',captureDuration);host.style.setProperty('--vyp-ha-motion-duration',captureDuration);
+  const label=config.long?'Living room preferences for this application':'Living room',path='M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z';
+  // The actual original icon consumes --mdc-icon-size from the original badge.
+  // An unsized external SVG would test its300px default, not HA icon composition.
+  const icon=()=>{const icon=document.createElement('ha-svg-icon') as HTMLElement&{path:string};icon.path=path;icon.slot='icon';icon.setAttribute('aria-hidden','true');return icon;};
+  if(original){
+   const reference=host as OriginalCompact;
+   if(family==='chip'){reference.textContent=label;reference.selected=config.selected===true;reference.disabled=config.disabled===true;reference.removeOnly=config.removeOnly===true;}
+   else{reference.textContent='21 °C';reference.label=config.label?'Climate':'';reference.type=config.action?'button':'badge';reference.iconOnly=config.iconOnly===true;reference.accessibleLabel='Climate status';}
+   if(config.icon)host.append(icon());
+  }else if(family==='chip'){
+   (host as HaChip).state={id:'room',label,kind,selected:config.selected===true,disabled:config.disabled===true,removeOnly:config.removeOnly===true,removeLabel:kind==='input'?'Remove Living room':'',iconPath:config.icon?path:null};
+  }else (host as HaBadge).state={id:'climate',value:'21 °C',label:config.label?'Climate':'',kind:config.action?'action':'status',disabled:false,iconOnly:config.iconOnly===true,accessibleLabel:config.iconOnly?'Climate status':'',iconPath:config.icon?path:null};
+  if(config.custom){
+   const variables=family==='badge'?{'--badge-color':'#176b48','--ha-badge-size':'40px','--ha-badge-border-radius':'10px','--ha-card-border-color':'#176b48'}:kind==='assist'?{'--ha-assist-chip-label-text-color':'#176b48','--ha-assist-chip-container-color':'#cfe8d8','--ha-assist-chip-container-opacity':'.72','--ha-assist-chip-outline-color':'#176b48','--ha-assist-chip-icon-label-space':'12px','--ha-assist-chip-leading-space':'20px','--ha-assist-chip-trailing-space':'24px','--ha-assist-chip-container-shape':'10px'}:kind==='filter'?{'--ha-filter-chip-selected-container-color':'#cfe8d8','--ha-filter-chip-selected-outline-width':'2px','--ha-chip-outline-color':'#176b48'}:{'--ha-input-chip-selected-container-color':'#cfe8d8','--ha-input-chip-selected-container-opacity':'.72','--ha-input-chip-selected-outline-width':'2px','--ha-input-chip-icon-size':'24px','--ha-chip-outline-color':'#176b48'};
+   for(const[key,value]of Object.entries(variables))host.style.setProperty(key,value);
+  }
+  if(config.generic)for(const[key,value]of Object.entries({'--ha-chip-label-color':'#176b48','--ha-chip-container-color':'#d8e5f2','--ha-chip-container-opacity':'.8','--ha-chip-outline-color':'#28368f','--ha-chip-icon-label-space':'6px','--ha-button-border-radius':'6px','--ha-button-height':'36px','--ha-chip-icon-size':'24px'}))host.style.setProperty(key,value);
+  fixture.append(host);await(host as OriginalCompact|HaChip|HaBadge).updateComplete;
+  await new Promise<void>(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())));
+ },{original,family,config});
+ const target=page.locator('#measured-compact').locator(family==='badge'?'.badge':'.primary');
+ if(config.focus){await page.locator('#before').focus();await page.keyboard.press(process.platform==='darwin'&&page.context().browser()!.browserType().name()==='webkit'?'Alt+Tab':'Tab');assert.equal(await target.evaluate(e=>e.matches(':focus-visible')),true);}
+ if(config.hover||config.pressed)await target.hover();
+ if(config.pressed)await page.mouse.down();
+}
+async function measure(page:Page,family:'chip'|'badge'){
+ return page.evaluate(family=>{
+  const host=document.getElementById('measured-compact')!,root=host.shadowRoot!,surface=root.querySelector(family==='badge'?'.badge':'.container')!,label=root.querySelector('.label'),value=family==='badge'?root.querySelector('.value,.content'):label;
+  const box=(e:Element)=>{const r=e.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height};};
+  const text=(e:Element|null)=>{if(!e)return null;const s=getComputedStyle(e);return{fontFamily:s.fontFamily,fontSize:s.fontSize,lineHeight:s.lineHeight,fontWeight:s.fontWeight,color:s.color,paddingBlockStart:s.paddingBlockStart,paddingBlockEnd:s.paddingBlockEnd};};
+  const styles=getComputedStyle(surface),before=getComputedStyle(surface,'::before'),after=getComputedStyle(surface,'::after'),primary=getComputedStyle((root.querySelector('.primary,.remove,.badge')??root.querySelector('.content'))!);
+  return{box:box(surface),label:text(label),value:text(value),borderRadius:styles.borderRadius,background:styles.backgroundColor,primary:{background:primary.backgroundColor,color:primary.color,transitionDuration:primary.transitionDuration},before:{background:before.backgroundColor,opacity:before.opacity},after:{borderWidth:after.borderWidth,borderColor:after.borderColor},originalRegistered:customElements.get('ha-badge')!==undefined,sdkRegistered:customElements.get('vyp-ha-'+family)!==undefined,scrollWidth:document.documentElement.scrollWidth,viewport:innerWidth};
+ },family);
+}
+export async function exerciseCompactState(original:Page,candidate:Page,output:string,engine:string,theme:string,family:'chip'|'badge',state:CompactVisualState){
+ return isolatedTransientState(original,candidate,async(reference,installed)=>{
+   await configureCompact(reference,true,family,state);await configureCompact(installed,false,family,state);
+   const a=await measure(reference,family),b=await measure(installed,family),label=family+'/'+engine+'/'+theme+'/'+state.id;
+   assert.equal(a.originalRegistered&&!a.sdkRegistered,true);assert.equal(b.sdkRegistered&&!b.originalRegistered,true);
+   if(family==='chip'&&state.kind!=='status')for(const paint of [a,b])assert.equal(paint.primary.transitionDuration,'0.001s',label+' same effective native capture motion');
+   for(const key of ['x','y','width','height'] as const)assert.ok(Math.abs(a.box[key]-b.box[key])<=.1,label+' surface '+key);
+   for(const key of ['label','value','borderRadius','background'] as const)assert.deepEqual(b[key],a[key],label+' effective '+key);
+   if(family==='chip'){assert.deepEqual(b.before,a.before,label+' background layer');assert.deepEqual(b.after,a.after,label+' outline layer');}
+   assert.equal(b.scrollWidth,b.viewport,label+' document overflow');
+   const frames=await transientFrames(reference,installed,output,family,engine,theme,state.id,{reference:a,actual:b});
+   return{engine,theme,state:state.id,reference:a,actual:b,...frames,policy:'Separate immutable original and clean installed runtimes. Every raw whole-frame pixel must match exactly; no image masks, resampling, edits or new tolerance.'};
+ });
+}
+export async function exerciseCompactVisual(original:Page,candidate:Page,output:string,engine:string,theme:string,family:'chip'|'badge'){
+ const receipts=[];
+ for(const state of family==='chip'?chipVisualStates:badgeVisualStates)receipts.push(await exerciseCompactState(original,candidate,output,engine,theme,family,state));
+ return receipts;
+}

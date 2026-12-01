@@ -93,8 +93,86 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     await visit(page,origin,'feedback-status--default');
     const feedback=await exerciseInstalledFeedback(page);
     const textArea=await exerciseCatalogTextAreas(page,origin,resolve('test-results'),engine);
+    await visit(page,origin,'primitives-chip--default');await page.locator('vyp-ha-chip .primary').press('Space');await page.waitForFunction(()=>document.querySelector('vyp-ha-chip')!.state!.selected===false);
+    await visit(page,origin,'primitives-chip--input');await page.getByRole('button',{name:'Remove Living room',exact:true}).press('Enter');await page.waitForFunction(()=>document.querySelector('vyp-ha-chip')===null);await page.getByRole('button',{name:'Restore chip',exact:true}).click();await page.locator('vyp-ha-chip .remove').waitFor();
+    await visit(page,origin,'primitives-badge--default');assert.equal(await page.locator('vyp-ha-badge button,[role=button]').count(),0);
+    await visit(page,origin,'primitives-badge--icon-only','&globals=locale:es;theme:dark;width:narrow;motion:reduced');await page.evaluate(()=>{const host=document.querySelector('vyp-ha-badge')!;host.setAttribute('data-native-requests','0');host.addEventListener('ha-badge-request',()=>host.setAttribute('data-native-requests',String(Number(host.getAttribute('data-native-requests'))+1)));});await page.getByRole('button',{name:'Detalles de la aplicación',exact:true}).press('Space');assert.equal(await page.locator('vyp-ha-badge').getAttribute('data-native-requests'),'1');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    const compact={nativeFilterKeyboard:true,applicationRemovalAndRestore:true,inertBadgeStatus:true,namedSpanishDarkBadgeKeyboard:true,noDocumentOverflow:true};
+    await visit(page,origin,'composition-settings--default','&globals=locale:en;theme:light;motion:reduced');
+    const settingsField=page.getByRole('textbox',{name:'Application name',exact:true});await settingsField.fill('Studio');await page.getByRole('button',{name:'Save',exact:true}).click();await page.getByRole('status').filter({hasText:'Preferences saved in this example.'}).waitFor();
+    assert.deepEqual(await page.locator('form').evaluate(form=>[...new FormData(form as HTMLFormElement)]),[['application-name','Studio'],['notifications','on']]);
+    await visit(page,origin,'composition-settings--narrow','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
+    await page.getByRole('textbox',{name:'Nombre de la aplicación',exact:true}).waitFor();
+    assert.equal(await page.locator('vyp-ha-form-row').first().evaluate(host=>getComputedStyle(host.shadowRoot!.querySelector('.row')!).flexDirection),'column');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    const settings={nativeControlledField:true,nativeFormSubmission:true,narrow320:true,localizedSpanishDark:true};
+
+    await visit(page,origin,'feedback-progress--indeterminate','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
+    const bar=page.getByRole('progressbar',{name:'Progreso de importación',exact:true});
+    assert.equal(await bar.getAttribute('aria-valuenow'),null);
+    assert.deepEqual(await bar.evaluate(track=>{
+      const fill=track.querySelector<HTMLElement>('.indicator')!;
+      return [getComputedStyle(fill).animationName,fill.offsetWidth===(track as HTMLElement).offsetWidth];
+    }),['none',true]);
+    await visit(page,origin,'composition-sections--narrow','&globals=locale:es;theme:dark;width:narrow');
+    const dashboard=page.getByRole('region',{name:'Resumen del hogar',exact:true});
+    await dashboard.waitFor();
+    await page.locator('vyp-ha-sections').getByRole('heading',{name:'Iluminación',exact:true}).waitFor();
+    assert.equal(await dashboard.locator('.cell[part=card]').count(),4);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    assert.equal(await dashboard.locator('.cell[part=card]').first().evaluate(cell=>cell.getBoundingClientRect().width),await dashboard.evaluate(region=>region.getBoundingClientRect().width));
+    await visit(page,origin,'composition-application-shell--narrow','&globals=locale:es;theme:light;width:narrow');
+    const drawerButton=page.getByRole('button',{name:'Abrir menú',exact:true});
+    await drawerButton.click();
+    const modal=page.getByRole('dialog',{name:'Navegación',exact:true});
+    await modal.waitFor();
+    assert.equal(await modal.evaluate(dialog=>dialog.matches(':modal')),true);
+    await page.keyboard.press('Escape');
+    await modal.waitFor({state:'hidden'});
+    assert.equal(await drawerButton.getAttribute('aria-expanded'),'false');
+    await visit(page,origin,'composition-application-shell--embedded');
+    assert.equal(await page.locator('vyp-ha-app-shell').getByRole('navigation').count(),0);
+    const nativeDashboard={staticUnknownProgress:true,spanReflow:true,localizedSpanishDark:true,modalAndEmbeddedShell:true};
+
+    await visit(page,origin,'forms-number-field--default','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
+    const spinbutton=page.getByRole('spinbutton',{name:'Temperatura objetivo',exact:true});
+    assert.equal(await spinbutton.inputValue(),'21.5');
+    await spinbutton.press('ArrowUp');
+    await spinbutton.press('ArrowUp');
+    assert.equal(await spinbutton.inputValue(),'22.5');
+    await page.getByRole('button',{name:'Guardar temperatura',exact:true}).click();
+    await page.getByText('22,5 °C',{exact:true}).waitFor();
+    await page.getByRole('button',{name:'Restablecer temperatura',exact:true}).click();
+    await page.waitForFunction(()=>document.querySelector('vyp-ha-number-field')?.shadowRoot?.querySelector('input')?.valueAsNumber===21.5);
+    assert.equal(await spinbutton.inputValue(),'21.5');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    const numberField={nativeStep:true,nativeFormSubmission:true,nativeReset:true,localizedSpanishDark:true};
+
+    await visit(page,origin,'forms-slider--right-to-left','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
+    const slider=page.getByRole('slider',{name:'Brillo',exact:true});
+    assert.equal(await slider.inputValue(),'65');
+    await slider.press('ArrowRight');
+    assert.equal(await slider.inputValue(),'60');
+    await slider.press('Home');
+    assert.equal(await slider.inputValue(),'0');
+    await slider.press('End');
+    assert.equal(await slider.inputValue(),'100');
+    await page.getByRole('button',{name:'Restablecer brillo',exact:true}).click();
+    await page.waitForFunction(()=>new FormData(document.querySelector('form')!).get('brightness')==='50');
+    const sliderField={nativeRtlKeys:true,homeEnd:true,nativeReset:true};
+
+    await visit(page,origin,'feedback-toast--viewport','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
+    const notice=page.locator('vyp-ha-toast');
+    await notice.getByRole('status').getByText('Ajustes guardados.',{exact:true}).waitFor();
+    assert.equal(await notice.locator('[part=toast]').evaluate(panel=>panel.matches(':popover-open')),true);
+    await notice.getByRole('button',{name:'Cerrar aviso',exact:true}).press('Space');
+    await notice.locator('[part=toast]').waitFor({state:'hidden'});
+    await page.getByRole('button',{name:'Mostrar aviso',exact:true}).press('Enter');
+    await notice.getByRole('status').getByText('Ajustes guardados.',{exact:true}).waitFor();
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    const toastNotice={nativeTopLayer:true,spanish:true,keyboardCloseAndReopen:true};
+
     assert.deepEqual({errors,external,badAssets},{errors:[],external:[],badAssets:[]});
-    evidence.push({engine,version:browser.version(),panels,overflow,forms,implicitSubmit,decimalField,textArea,checkbox,select,dialog,card,layout,feedback,errors,external,badAssets});
+    evidence.push({engine,version:browser.version(),panels,overflow,forms,implicitSubmit,decimalField,textArea,checkbox,select,dialog,card,layout,feedback,compact,settings,nativeDashboard,numberField,sliderField,toastNotice,errors,external,badAssets});
    }finally{await browser?.close();await isolated?.dispose();}
   });
   assert.equal(evidence.length,3,'Every supported browser family must pass');
