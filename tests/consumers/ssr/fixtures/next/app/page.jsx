@@ -1,6 +1,7 @@
 import {settingsSectionState,formRowState,pageActionsState} from '@vypdev/ha-ui/settings-contracts';
-import {dateFieldState,dateRangeFieldState,timeFieldState,numberFieldState,sliderState,toastState} from '@vypdev/ha-ui';
+import {dateFieldState,dateRangeFieldState,dataTableState,timeFieldState,numberFieldState,sliderState,toastState} from '@vypdev/ha-ui';
 const serverDate=dateFieldState({label:'SSR start date',min:'2024-02-01'});
+const serverTable=dataTableState({label:'SSR entities',columns:[{id:'entity',label:'Entity'}]});
 const serverRange=dateRangeFieldState({label:'SSR history range',min:'2024-02-01'});
 const serverTime=timeFieldState({label:'SSR start time',precision:'millisecond'});
 const serverNumber=numberFieldState({label:'SSR setpoint',step:0.25});
@@ -25,5 +26,5 @@ export default async function Page() {
   const noteState=textAreaState({label:'Notes',maxLength:1000});
   const state=navigationState({kind:'panels',label:'Household sections',selected:'overview',
     items:[{id:'overview',label:'Overview'},{id:'tasks',label:'Tasks'}]});
-  return <main data-date-min={serverDate.min} data-range-min={serverRange.min} data-time-precision={serverTime.precision} data-ssr-toast-open={String(serverToast.open)} data-number-step={serverNumber.step} data-slider-max={serverSlider.max} data-vyp-ha-context="standalone" data-vyp-ha-theme="light" data-settings-heading={serverSettings.section.heading} data-note-limit={noteState.maxLength} data-menu-items={serverMenu.items.length} data-expansion-open={String(serverExpansion.expanded)} data-chip-selected={String(serverChip.selected)} data-badge-value={serverBadge.value}><h1>Next.js server shell</h1><Boundary initial={state} /></main>;
+  return <main data-date-min={serverDate.min} data-table-columns={serverTable.columns.length} data-range-min={serverRange.min} data-time-precision={serverTime.precision} data-ssr-toast-open={String(serverToast.open)} data-number-step={serverNumber.step} data-slider-max={serverSlider.max} data-vyp-ha-context="standalone" data-vyp-ha-theme="light" data-settings-heading={serverSettings.section.heading} data-note-limit={noteState.maxLength} data-menu-items={serverMenu.items.length} data-expansion-open={String(serverExpansion.expanded)} data-chip-selected={String(serverChip.selected)} data-badge-value={serverBadge.value}><h1>Next.js server shell</h1><Boundary initial={state} /></main>;
 }

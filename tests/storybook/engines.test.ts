@@ -1,3 +1,4 @@
+import type {HaDataTable} from '@vypdev/ha-ui/data-table';
 import assert from 'node:assert/strict';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {createServer} from 'node:http';
@@ -218,6 +219,29 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     await page.setViewportSize({width:360,height:760});
     const dateRangeField={modes:['sheet','anchored'],localizedSpanishDark:true,presetListAndChips:true,timeCorrection:true,nativeFormAndReset:true,focusRestored:true};
 
+    await visit(page,origin,'tables-data-table--compact','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
+    const table=page.getByRole('table',{name:'Dispositivos de la integración',exact:true});
+    assert.equal(await table.getByRole('columnheader',{name:'Área',exact:true}).count(),0);
+    assert.equal(await table.locator('.header').evaluate(row=>row.getBoundingClientRect().height),57);
+    assert.equal(await table.locator('.data-row').first().evaluate(row=>row.getBoundingClientRect().height),72);
+    await page.getByRole('button',{name:'Ordenar por',exact:true}).press('Enter');
+    await page.getByRole('menuitem',{name:'Entidad',exact:true}).click();
+    await table.locator('[aria-sort=ascending]').waitFor();
+    await page.getByRole('button',{name:'Acceder al modo de selección',exact:true}).click();
+    const plug=table.getByRole('checkbox',{name:'Seleccionar Smart plug',exact:true});
+    await plug.press('Space');
+    await page.waitForFunction(()=>document.querySelector<HaDataTable>('vyp-ha-data-table')?.state?.selected.includes('plug'));
+    await page.getByRole('button',{name:'Página siguiente',exact:true}).click();
+    await page.getByText('Página 2 de 2',{exact:true}).waitFor();
+    await page.getByRole('button',{name:'Página anterior',exact:true}).click();
+    await plug.waitFor();
+    assert.equal(await plug.isChecked(),true);
+    const rowActions=table.getByRole('button',{name:'Acciones · Smart plug',exact:true});
+    await rowActions.click();
+    await page.getByRole('menuitem',{name:'Detalles',exact:true}).click();
+    await page.getByText('plug · details',{exact:true}).waitFor();
+    const dataTable={compactGeometry:true,localizedSpanishDark:true,sortMenu:true,groupedPages:true,keyboardSelection:true,rowAction:true};
+
     await visit(page,origin,'forms-slider--right-to-left','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
     const slider=page.getByRole('slider',{name:'Brillo',exact:true});
     assert.equal(await slider.inputValue(),'65');
@@ -243,7 +267,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     const toastNotice={nativeTopLayer:true,spanish:true,keyboardCloseAndReopen:true};
 
     assert.deepEqual({errors,external,badAssets},{errors:[],external:[],badAssets:[]});
-    evidence.push({engine,version:browser.version(),panels,overflow,forms,implicitSubmit,decimalField,textArea,checkbox,select,dialog,card,layout,feedback,compact,settings,nativeDashboard,numberField,dateField,dateRangeField,timeField,sliderField,toastNotice,errors,external,badAssets});
+    evidence.push({engine,version:browser.version(),panels,overflow,forms,implicitSubmit,decimalField,textArea,checkbox,select,dialog,card,layout,feedback,compact,settings,nativeDashboard,numberField,dateField,dateRangeField,dataTable,timeField,sliderField,toastNotice,errors,external,badAssets});
    }finally{await browser?.close();await isolated?.dispose();}
   });
   assert.equal(evidence.length,3,'Every supported browser family must pass');

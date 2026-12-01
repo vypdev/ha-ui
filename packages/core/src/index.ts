@@ -71,3 +71,5 @@ export {timeFieldIntent, timeFieldState, timeFieldValue, timeFieldValidity, Time
 export type {TimeFieldClock, TimeFieldIntent, TimeFieldLabels, TimeFieldPrecision, TimeFieldReason, TimeFieldState, TimeFieldValue} from './time-field-contracts.js';
 export {dateRangeFieldState, dateRangeFieldValidity, dateRangeIntent, dateRangeValue, dateRangeFormValue, restoreDateRange, DateRangeInputError} from './date-range-field-contracts.js';
 export type {DateRange, DateRangeFieldState, DateRangeValue, DateRangeIntent, DateRangeLabels, DateRangePoint, DateRangePreset, DateRangeReason} from './date-range-field-contracts.js';
+export {dataTableIntent, dataTableState, DataTableInputError} from './data-table-contracts.js';
+export type {DataTableAction, DataTableCell, DataTableColumn, DataTableDirection, DataTableIntent, DataTableLabels, DataTableRow, DataTableSort, DataTableState} from './data-table-contracts.js';

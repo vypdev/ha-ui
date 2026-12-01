@@ -1,3 +1,5 @@
+import {registerDataTable, type DataTableEvent} from '../../packages/core/src/components/data-table.js';
+import {dataTableState, type DataTableIntent, type DataTableState} from '../../packages/core/src/data-table-contracts.js';
 import {afterEach, expect, test, vi} from 'vitest';
 import {page} from 'vitest/browser';
 import {registerAppShell, type ShellRequestEvent} from '../../packages/core/src/components/shell.js';
@@ -83,5 +85,44 @@ export function shellAdapterCases(mount: (target: HTMLElement, options: ShellOpt
       expect(host.shadowRoot!.querySelector('dialog')).toBeNull();
     } finally {await app.unmount();}
     expect(target.querySelector('vyp-ha-app-shell')).toBeNull();
+  });
+}
+
+export interface DataTableOptions {
+  state: DataTableState;
+  onRequest?: (event: DataTableEvent) => void;
+  onIntent?: (intent: DataTableIntent) => void;
+}
+type DataTableMount = {update(patch: Partial<DataTableOptions>): Promise<void>; unmount(): Promise<void>};
+export const initialDataTable = dataTableState({label: 'Devices', columns: [{id: 'entity', label: 'Entity', sortable: true}],
+  rows: [{id: 'light', cells: {entity: 'Lamp'}, openable: true}]});
+
+export function dataTableAdapterCases(mount: (target: HTMLElement, options: DataTableOptions) => Promise<DataTableMount>) {
+  test('maps table state and intents while respecting veto and unmount', async () => {
+    registerDataTable();
+    const target = document.createElement('div');
+    document.body.append(target);
+    const observed = vi.fn(), accepted = vi.fn();
+    const app = await mount(target, {state: initialDataTable});
+    const host = target.querySelector('vyp-ha-data-table')!;
+    const action = page.getByRole('button', {name: 'Lamp', exact: true});
+    const detail = {kind: 'open-row', rowId: 'light'};
+    try {
+      await action.click();
+      await app.update({onRequest: event => {observed(event.detail); event.preventDefault();}, onIntent: accepted});
+      const nested = document.createElement('span');
+      host.append(nested);
+      nested.dispatchEvent(new CustomEvent('ha-data-table-request', {detail, bubbles: true, composed: true}));
+      await action.click();
+      expect(observed).toHaveBeenCalledExactlyOnceWith(detail);
+      expect(accepted).not.toHaveBeenCalled();
+      await app.update({onRequest: event => observed(event.detail), state: dataTableState({...initialDataTable, label: 'Household devices'})});
+      await action.click();
+      expect(accepted).toHaveBeenCalledExactlyOnceWith(detail);
+      await expect.element(page.getByRole('table', {name: 'Household devices'})).toBeVisible();
+    } finally {await app.unmount();}
+    host.dispatchEvent(new CustomEvent('ha-data-table-request', {detail, cancelable: true}));
+    expect(observed).toHaveBeenCalledTimes(2);
+    expect(accepted).toHaveBeenCalledTimes(1);
   });
 }

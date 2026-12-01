@@ -3,8 +3,8 @@ import {afterEach} from 'vitest';
 import {Component, signal} from '@angular/core';
 import {TestBed} from '@angular/core/testing';
 import {BrowserTestingModule, platformBrowserTesting} from '@angular/platform-browser/testing';
-import {AppShell, Toast} from '../../packages/angular/src/index.js';
-import {initialShell, shellAdapterCases, initialToast,toastAdapterCases,type ShellOptions,type ToastOptions} from './shell-framework-fixture.js';
+import {AppShell, Toast, DataTable} from '../../packages/angular/src/index.js';
+import {initialShell, shellAdapterCases, initialToast,initialDataTable,toastAdapterCases,dataTableAdapterCases,type ShellOptions,type ToastOptions,type DataTableOptions} from './shell-framework-fixture.js';
 
 TestBed.initTestEnvironment(BrowserTestingModule, platformBrowserTesting());
 @Component({standalone: true, imports: [AppShell], template: `
@@ -38,6 +38,21 @@ shellAdapterCases(async (target, initial) => {
 class ToastConsumer {options=signal<ToastOptions>({state:initialToast});}
 toastAdapterCases(async(target,initial)=>{
   const fixture=TestBed.createComponent(ToastConsumer);
+  target.append(fixture.nativeElement);
+  fixture.componentInstance.options.set(initial);
+  fixture.detectChanges();await fixture.whenStable();
+  return {update:async patch=>{
+    fixture.componentInstance.options.update(value=>({...value,...patch}));
+    fixture.detectChanges();await fixture.whenStable();
+  },unmount:async()=>{fixture.destroy();fixture.nativeElement.remove();}};
+});
+
+@Component({standalone:true,imports:[DataTable],template:`
+ <vyp-ha-data-table [state]="options().state" (request)="options().onRequest?.($event)" (intent)="options().onIntent?.($event)" />
+`})
+class DataTableConsumer {options=signal<DataTableOptions>({state:initialDataTable});}
+dataTableAdapterCases(async(target,initial)=>{
+  const fixture=TestBed.createComponent(DataTableConsumer);
   target.append(fixture.nativeElement);
   fixture.componentInstance.options.set(initial);
   fixture.detectChanges();await fixture.whenStable();

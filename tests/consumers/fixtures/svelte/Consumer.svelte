@@ -1,5 +1,7 @@
 <script lang="ts">
- import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-svelte';
+ import {installedTable,applyInstalledTable} from './data-table-fixture.js';
+ import type {DataTableIntent} from '@vypdev/ha-ui/data-table-contracts';
+ import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-svelte';
  import {shellState} from '@vypdev/ha-ui/shell-contracts';
  let settingsDrawer=$state(false);
  import {sectionsState,progressState,dateFieldState,dateRangeFieldState,dateRangeValue,timeFieldState,numberFieldState,sliderState,toastState,type NumberFieldValue,type DateFieldValue,type TimeFieldValue,type DateRangeValue} from '@vypdev/ha-ui';
@@ -8,6 +10,11 @@
  let settingsSpanish=$state(false),settingsVisible=$state(true),settingsName=$state('Kitchen'),settingsSaved=$state(''),settingsSubmits=$state(0);
  const setpointState=numberFieldState({label:'Installed setpoint',min:-10,max:35,step:0.25,required:true});
  const startDateState=dateFieldState({label:'Installed start date',min:'2024-02-01',max:'2024-04-30',today:'2024-02-28'});
+ let table=$state.raw(installedTable),tableAction=$state('');
+ function acceptTable(detail:DataTableIntent){
+  table=applyInstalledTable(table,detail);
+  if(detail.kind==='row-action')tableAction=detail.rowId+' · '+detail.actionId;
+ }
  const startTimeState=timeFieldState({label:'Installed start time',clock:24,precision:'millisecond'});
  const defaultRange=dateRangeValue({start:{date:'2024-02-28'},end:{date:'2024-03-01'}})!;
  const rangeState=dateRangeFieldState({label:'Installed history range',today:'2024-02-28'});
@@ -245,6 +252,9 @@ import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
   <Slider state={brightnessState} value={brightness} defaultValue={35} name="brightness"
    onValueChange={value=>brightness=value} onValueRequest={event=>{if(event.detail.value===25)event.preventDefault();}} />
  </form>
+ <DataTable id="bound-data-table" state={table} onIntent={acceptTable}
+  onRequest={event=>{if(event.detail.kind==='row-action'&&event.detail.actionId==='edit')event.preventDefault();}} />
+ <output aria-label="Installed table action">{tableAction}</output>
  <Toast id="bound-toast" state={toastState({placement:'inline',open:notice!=='closed',tone:notice==='alert'?'alert':'status',
   message:notice==='alert'?'Settings sync paused.':'Settings synced.',actionLabel:notice==='alert'?'Retry settings':'',dismissLabel:'Close settings notice'})}
   onIntent={detail=>notice=detail.reason==='action'?'status':'closed'} />

@@ -20,12 +20,20 @@ import type {NumberFieldEvent} from '@vypdev/ha-ui/number-field';
 import type {SliderState} from '@vypdev/ha-ui/slider-contracts';
 import type {SliderEvent} from '@vypdev/ha-ui/slider';
 import type {ToastIntent, ToastState} from '@vypdev/ha-ui/toast-contracts';
+import type {DataTableIntent, DataTableState} from '@vypdev/ha-ui/data-table-contracts';
 import type {ToastRequestEvent} from '@vypdev/ha-ui/toast';
+import type {DataTableEvent} from '@vypdev/ha-ui/data-table';
 
 export interface ToastProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'class' | 'style' | 'dir' | 'lang'> {
   state: ToastState;
   onRequest?: (event: ToastRequestEvent) => void;
   onIntent?: (intent: ToastIntent) => void;
+}
+
+export interface DataTableProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'class' | 'style' | 'dir' | 'lang'> {
+  state: DataTableState;
+  onRequest?: (event: DataTableEvent) => void;
+  onIntent?: (intent: DataTableIntent) => void;
 }
 
 export interface SliderProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'class' | 'style' | 'dir' | 'lang'> {

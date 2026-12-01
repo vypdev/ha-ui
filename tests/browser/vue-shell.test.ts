@@ -1,6 +1,6 @@
 import {createApp, h, nextTick, shallowRef} from 'vue';
-import {AppShell, Toast} from '../../packages/vue/src/index.js';
-import {shellAdapterCases,toastAdapterCases} from './shell-framework-fixture.js';
+import {AppShell, Toast, DataTable} from '../../packages/vue/src/index.js';
+import {shellAdapterCases,toastAdapterCases,dataTableAdapterCases} from './shell-framework-fixture.js';
 
 shellAdapterCases(async (target, initial) => {
   const options = shallowRef(initial);
@@ -21,6 +21,13 @@ shellAdapterCases(async (target, initial) => {
 toastAdapterCases(async (target,initial)=>{
   const options=shallowRef(initial);
   const app=createApp({render:()=>h(Toast,options.value)});
+  app.mount(target);
+  return {update:async patch=>{options.value={...options.value,...patch};await nextTick();},unmount:async()=>{app.unmount();}};
+});
+
+dataTableAdapterCases(async (target,initial)=>{
+  const options=shallowRef(initial);
+  const app=createApp({render:()=>h(DataTable,options.value)});
   app.mount(target);
   return {update:async patch=>{options.value={...options.value,...patch};await nextTick();},unmount:async()=>{app.unmount();}};
 });

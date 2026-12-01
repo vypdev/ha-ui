@@ -1,5 +1,5 @@
 <script setup>
-import {sectionsState, progressState, dateFieldState,dateRangeFieldState,dateRangeValue,timeFieldState,numberFieldState, sliderState, toastState} from '@vypdev/ha-ui';
+import {sectionsState, progressState, dateFieldState,dateRangeFieldState,dateRangeValue,dataTableState,timeFieldState,numberFieldState, sliderState, toastState} from '@vypdev/ha-ui';
 const dashboardState = sectionsState({label: 'SSR dashboard', items: [{id: 'task', columns: 12}]});
 const taskProgress = progressState({label: 'SSR task progress', value: 3, max: 4});
 import {registerSections} from '@vypdev/ha-ui/sections';
@@ -7,20 +7,23 @@ import {registerProgress} from '@vypdev/ha-ui/progress';
 registerSections();
 registerProgress();
 import {registerDateField} from '@vypdev/ha-ui/date-field';
+import {registerDataTable} from '@vypdev/ha-ui/data-table';
 import {registerDateRangeField} from '@vypdev/ha-ui/date-range-field';
 import {registerTimeField} from '@vypdev/ha-ui/time-field';
 import {registerNumberField} from '@vypdev/ha-ui/number-field';
 import {registerSlider} from '@vypdev/ha-ui/slider';
 import {registerToast} from '@vypdev/ha-ui/toast';
-registerDateField();registerDateRangeField();registerTimeField();registerNumberField();registerSlider();registerToast();
+registerDateField();registerDateRangeField();registerDataTable();registerTimeField();registerNumberField();registerSlider();registerToast();
 const dateState=dateFieldState({label:'SSR start date',min:'2024-02-01',max:'2024-04-30',today:'2024-02-28'});
+const tableState=dataTableState({label:'SSR entities',columns:[{id:'entity',label:'SSR entity',sortable:true}],
+ rows:[{id:'lamp',cells:{entity:'Lamp'}},{id:'door',cells:{entity:'Door'}}]});
 const defaultRange=dateRangeValue({start:{date:'2024-02-28'},end:{date:'2024-03-01'}});
 const rangeState=dateRangeFieldState({label:'SSR history range',today:'2024-02-28'});
 const timeState=timeFieldState({label:'SSR start time',clock:24,precision:'millisecond'});
 const setpointState=numberFieldState({label:'SSR setpoint',min:-10,max:35,step:0.25});
 const brightnessState=sliderState({label:'SSR brightness',step:5});
 import {ref,shallowRef} from 'vue';
-import {Tabs,TextField,TextArea,Menu,Expansion,Chip,Badge,SettingsSection,FormRow,PageActions,Sections,Progress,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-vue';
+import {Tabs,TextField,TextArea,Menu,Expansion,Chip,Badge,SettingsSection,FormRow,PageActions,Sections,Progress,DataTable,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-vue';
 import {registerTextArea} from '@vypdev/ha-ui/textarea';
 import {textAreaState} from '@vypdev/ha-ui/textarea-contracts';
 import {registerTabs} from '@vypdev/ha-ui/tabs';
@@ -41,6 +44,7 @@ import {registerChip} from '@vypdev/ha-ui/chip';
 import {registerBadge} from '@vypdev/ha-ui/badge';
 import {chipState,badgeState} from '@vypdev/ha-ui/chip-badge-contracts';
 registerChip();registerBadge();
+const table=ref(tableState);
 const setpoint=ref(2.5),brightness=ref(35),date=ref('2024-02-28'),time=ref('08:05:07.04'),range=ref(defaultRange);
 const toastOpen=ref(true);
 const compactFilterModel=selected=>chipState({id:'filter',label:'SSR filter',kind:'filter',selected});
@@ -71,6 +75,7 @@ const settingsName=ref('Kitchen'),settingsSubmits=ref(0);
   <DateRangeField :state="rangeState" v-model="range" :default-value="defaultRange" name="window" />
   <Slider :state="brightnessState" v-model="brightness" :default-value="35" name="brightness" />
 </form>
+  <DataTable v-if="mounted" id="ssr-data-table" :state="table" @intent="detail=>{if(detail.kind==='sort')table={...table,sort:{column:detail.column,direction:detail.direction}};}" />
 <Toast v-if="mounted" id="ssr-toast" :state="toastState({message:'SSR sync complete',placement:'inline',open:toastOpen,dismissLabel:'Close SSR notification'})"
  @intent="toastOpen=false" />
 <output aria-label="SSR settings submits">{{settingsSubmits}}</output><form v-if="mounted" @submit.prevent="settingsSubmits++"><SettingsSection id="ssr-settings" :state="settingsSectionState({heading:'SSR integration settings'})"><FormRow :state="formRowState({heading:'SSR app name',description:settingsName})"><input aria-label="SSR settings name" name="application" v-model="settingsName"/></FormRow><PageActions :state="pageActionsState({label:'SSR settings actions'})"><button type="submit">Save SSR settings</button></PageActions><Sections :state="dashboardState"><div slot="task"><Progress :state="taskProgress" /></div></Sections></SettingsSection></form>

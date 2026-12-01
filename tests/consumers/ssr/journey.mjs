@@ -10,12 +10,13 @@ export async function exerciseSsrBoundary(browser,origin,framework){
  assert.doesNotMatch(markup,/<vyp-ha-textarea(?:\s|>)/u);
  assert.match(markup,/data-note-limit="1000"/u,'The actual server executes the pure textarea contract');
  assert.match(markup,/data-date-min="2024-02-01"/u,'The server executes the pure date field contract');
+ assert.match(markup,/data-table-columns="1"/u,'The server executes the pure table contract');
  assert.match(markup,/data-range-min="2024-02-01"/u,'The server executes the pure civil range contract');
  assert.match(markup,/data-time-precision="millisecond"/u,'The server executes the pure time field contract');
  assert.match(markup,/data-number-step="0\.25"/u,'The server executes the pure number field contract');
  assert.match(markup,/data-slider-max="100"/u,'The server executes the pure slider contract');
  assert.match(markup,/data-ssr-toast-open="false"/u,'The server executes the pure toast contract');
- assert.doesNotMatch(markup,/<vyp-ha-(?:date-range-field|time-field|date-field|number-field|slider|toast)(?:\s|>)/u);
+ assert.doesNotMatch(markup,/<vyp-ha-(?:data-table|date-range-field|time-field|date-field|number-field|slider|toast)(?:\s|>)/u);
  assert.match(markup,/data-menu-items="1"/u,'The actual server executes the pure menu contract');
  assert.match(markup,/data-expansion-open="false"/u,'The actual server executes the pure expansion contract');
  assert.doesNotMatch(markup,/<vyp-ha-(?:menu|expansion)(?:\s|>)/u);
@@ -137,6 +138,10 @@ export async function exerciseSsrBoundary(browser,origin,framework){
   assert.deepEqual(await numeric.evaluate(form=>[...new FormData(form)]),[['setpoint','-2.25'],['start','2024-02-29'],['time','08:15:07.04'],['window',acceptedWindow],['brightness','100']]);
   await numeric.evaluate(form=>form.reset());
   await page.waitForFunction(()=>document.querySelector('vyp-ha-number-field').value===2.5&&document.querySelector('vyp-ha-slider').value===35&&document.querySelector('vyp-ha-date-field').value==='2024-02-28'&&document.querySelector('vyp-ha-time-field').value==='08:05:07.04'&&document.querySelector('vyp-ha-date-range-field').value?.start.date==='2024-02-28');
+  const table=page.locator('#ssr-data-table');
+  await table.getByRole('button',{name:'SSR entity',exact:true}).press('Enter');
+  await table.locator('[aria-sort=ascending]').waitFor();
+  assert.equal((await table.getByRole('rowheader').first().textContent())?.trim(),'Door');
   const toast=page.locator('#ssr-toast');
   await toast.getByRole('status').filter({hasText:'SSR sync complete'}).waitFor();
   await toast.getByRole('button',{name:'Close SSR notification'}).press('Space');
@@ -176,6 +181,6 @@ export async function exerciseSsrBoundary(browser,origin,framework){
   assert.equal(await brightness.inputValue(),'35');
   assert.equal(await setpoint.inputValue(),'2.5');
   assert.equal(await toast.locator('[part=toast]').isHidden(),true);
-  return {pureDateRangeServerImport:true,nativeDateRangeDraftAndForm:true,pureTimeServerImport:true,nativeTimePrecisionAndForm:true,pureDateServerImport:true,nativeDateSheetAndForm:true,pureNumericAndToastServerImports:true,nativeNumberAndSliderForm:true,toastDismissAndRemount:true,pureSettingsServerImports:true,actualInstalledSettings:true,settingsNativeFormAndRetainedRemount:true,shippedFoundation:foundation,pureChipBadgeServerImports:true,actualInstalledChipBadge:true,compactKeyboardAndSelection:true,controlledCompactRemoval:true,compactTeardownAndRemount:true,pureMenuAndExpansionServerImports:true,actualInstalledMenuAndExpansion:true,nativeTransientRelations:true,transientKeyboard:true,transientRetainedInput:true,transientTeardownAndRemount:true,multilineField:true,pureTextareaServerImport:true,multilineNativeForm:true,unicodeCodepoints:true,multilineReset:true,multilineRemountExactlyOnce:true,numericField:true,leadingZeroFormValue:true,serverShell:true,serverFallback:true,browserOnlyRegistration:true,keyboard:true,projectedPanels:true,uniqueRequests:true,unmountAndRemount:true,errors,warnings,external};
+  return {pureDataTableServerImport:true,hydratedDataTableSort:true,pureDateRangeServerImport:true,nativeDateRangeDraftAndForm:true,pureTimeServerImport:true,nativeTimePrecisionAndForm:true,pureDateServerImport:true,nativeDateSheetAndForm:true,pureNumericAndToastServerImports:true,nativeNumberAndSliderForm:true,toastDismissAndRemount:true,pureSettingsServerImports:true,actualInstalledSettings:true,settingsNativeFormAndRetainedRemount:true,shippedFoundation:foundation,pureChipBadgeServerImports:true,actualInstalledChipBadge:true,compactKeyboardAndSelection:true,controlledCompactRemoval:true,compactTeardownAndRemount:true,pureMenuAndExpansionServerImports:true,actualInstalledMenuAndExpansion:true,nativeTransientRelations:true,transientKeyboard:true,transientRetainedInput:true,transientTeardownAndRemount:true,multilineField:true,pureTextareaServerImport:true,multilineNativeForm:true,unicodeCodepoints:true,multilineReset:true,multilineRemountExactlyOnce:true,numericField:true,leadingZeroFormValue:true,serverShell:true,serverFallback:true,browserOnlyRegistration:true,keyboard:true,projectedPanels:true,uniqueRequests:true,unmountAndRemount:true,errors,warnings,external};
  }finally{await page.close();}
 }

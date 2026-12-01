@@ -1,0 +1,63 @@
+import {expect, test} from 'vitest';
+import {dataTableIntent, dataTableState} from '../../packages/core/src/data-table-contracts.js';
+import {dataTableView} from '../../packages/core/src/data-table-view.js';
+
+const columns = [{id: 'name', label: 'Entity', sortable: true}, {id: 'area', label: 'Area', sortable: true, groupable: true},
+  {id: 'power', label: 'Power', sortable: true, numeric: true, showNarrow: true}];
+const label = 'Entities';
+const iconPath = 'M3 3L20 12 3 21Z';
+const row = {id: 'light', cells: {name: 'Lamp 2', area: 'Hall', power: 12.5}, iconPath,
+  actions: [{id: 'edit', label: 'Edit', iconPath}, {id: 'remove', label: 'Remove', disabled: true, danger: true}]};
+
+test('validates inert columns, cell values, actions, localized labels and current state', () => {
+  const state = dataTableState({label, columns, rows: [row], locale: 'es-es', primary: 'name', sort: {column: 'name', direction: 'ascending'},
+    groupBy: 'area', selectable: true, selectionMode: true, selected: ['light'], collapsed: [null], labels: {icon: 'Icono de entidad'}});
+  expect(state).toMatchObject({locale: 'es-ES', primary: 'name', labels: {icon: 'Icono de entidad', nextPage: 'Página siguiente'}});
+  expect(state.rows[0]).toMatchObject({openable: false, selectable: true, iconPath, actions: [{id: 'edit'}, {id: 'remove', disabled: true}]});
+  for (const frozen of [state, state.labels, state.columns, state.sort, state.columns[0], state.rows, state.rows[0].cells, state.rows[0].actions[0], state.selected]) {
+    expect(Object.isFrozen(frozen)).toBe(true);
+  }
+  expect(dataTableState({label, columns}).labels.nextPage).toBe('Next page');
+  const invalidRows = [{...row, cells: {typo: false}}, {...row, cells: {name: NaN}}, {...row, cells: {power: 90n}},
+    {...row, iconPath: '<svg/>'}, {...row, actions: [{id: 'x'.repeat(97), label: 'Edit'}]},
+    {...row, actions: [{id: 'edit', label: ''}]}, {...row, actions: [{id: 'edit', label: 'Edit', href: '#x'}]}, {...row, openable: 1}];
+  for (const raw of [null, [], {label, columns: []}, {label, columns: Array(25).fill(columns[0])}, {label, columns: [columns[0], columns[0]]},
+    {label, columns: Array(1)}, {label, columns: [{...columns[0], id: '#bad'}]}, {label, columns, primary: 'missing'}, {label: '', columns},
+    {label, columns, [Symbol('extra')]: ''}, {label, columns, get rows() {throw Error('accessor executed');}},
+    {label, columns, locale: 'no_locale'}, {label, columns, labels: {bogus: 'Help'}}, {label, columns, page: -1},
+    {label, columns, page: 1.5}, {label, columns, pageSize: 201}, {label, columns, pageSize: '5'},
+    {label, columns, selected: ['a', 'a']}, {label, columns, rows: [row, row]}, {label, columns, groupBy: 'power'},
+    {label, columns, sort: {column: 'unknown', direction: 'ascending'}}, {label, columns, sort: {column: 'area', direction: 'asc'}},
+    ...invalidRows.map(item => ({label, columns, rows: [item]}))]) expect(() => dataTableState(raw)).toThrow('invalid_data_table');
+});
+
+test('projects stable natural sort, grouped pagination, collapsed groups and visible selection', () => {
+  const rows = [row, {id: 'door', cells: {name: 'Door 10', area: 'Garage', power: 10}, selectable: false},
+    {id: 'door2', cells: {name: 'Door 2', area: 'Garage', power: false}},
+    {id: 'door3', cells: {name: 'Door 2', area: 'Garage', power: true}},
+    {id: 'other', cells: {name: '', area: null, power: 'Unknown'}}, {id: 'unavailable', cells: {}}];
+  const state = dataTableState({label, columns, rows, pageSize: 2, sort: {column: 'name', direction: 'ascending'}, groupBy: 'area', selected: ['door2', 'light', 'offscreen']});
+  const view = dataTableView(state);
+  expect(view.groups).toMatchObject([{key: 'Garage', count: 3, collapsed: false, rows: [{id: 'door2'}, {id: 'door3'}]}]);
+  expect(view).toMatchObject({page: 0, pageCount: 3, resultCount: 6, selectable: ['door2', 'door3'], allSelected: false, someSelected: true, hasIcons: true, hasActions: true});
+  expect(dataTableView({...state, selected: ['door2', 'door3']}).allSelected).toBe(true);
+  expect(dataTableView({...state, selected: []}).someSelected).toBe(false);
+  expect(dataTableView({...state, collapsed: ['Garage']}).groups).toMatchObject([{key: 'Garage', count: 3, collapsed: true, rows: []}, {key: 'Hall', rows: [{id: 'light'}]}]);
+  expect(dataTableView({...state, page: 5}).groups[0].key).toBeNull();
+  expect(dataTableView({...state, groupBy: null, sort: null, pageSize: 10}).visibleRows.map(item => item.id)).toEqual(rows.map(item => item.id));
+  expect(dataTableView({...state, groupBy: null, sort: {column: 'power', direction: 'descending'}, pageSize: 10}).visibleRows.map(item => item.id)).toEqual(['other', 'light', 'door', 'door3', 'door2', 'unavailable']);
+  expect(dataTableView({...state, sort: {column: 'area', direction: 'descending'}}).groups[0].key).toBe('Hall');
+  expect(dataTableView({...state, rows: []})).toMatchObject({pageCount: 1, allSelected: false, someSelected: false, groups: []});
+});
+
+test('checks every typed request and rejects unrecognized keys and mass selections', () => {
+  const intents = [{kind: 'sort', column: 'name', direction: 'descending'}, {kind: 'group', column: 'area'}, {kind: 'group', column: null},
+    {kind: 'group-toggle', group: false, expanded: true}, {kind: 'selection', scope: 'row', rows: ['light'], checked: true},
+    {kind: 'selection', scope: 'page', rows: ['light', 'door'], checked: false}, {kind: 'selection-mode', enabled: false},
+    {kind: 'page', page: 1}, {kind: 'open-row', rowId: 'light'}, {kind: 'row-action', rowId: 'light', actionId: 'edit'}];
+  for (const intent of intents) expect(dataTableIntent(intent)).toEqual(intent);
+  const selection = {kind: 'selection', scope: 'row', rows: ['light'], checked: false};
+  for (const raw of [{kind: 'unknown'}, {...selection, scope: 'all'}, {...selection, rows: []}, {...selection, rows: ['a', 'b']},
+    {...selection, scope: 'page', rows: ['a', 'a']}, {...selection, checked: 'false'}, {kind: 'sort', column: 'name', direction: 'up'},
+    {kind: 'page', page: 2, rowId: 'other'}]) expect(() => dataTableIntent(raw)).toThrow('invalid_data_table');
+});

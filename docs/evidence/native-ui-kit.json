@@ -943,8 +943,8 @@
         "HAUI-I46-R6"
       ],
       "scenario": "Data table exposes sort, selection, groups, pagination, row actions and narrow presentation with stable keyboard semantics.",
-      "status": "pending",
-      "evidence": "Measured the local Home Assistant Entities table. It uses a 57 px header and 60 px grouped rows on desktop, with 72 px grouped rows at 360 px. Selection mode adds a header checkbox column. The kit implementation and installed acceptance are pending."
+      "status": "partial",
+      "evidence": "The shared table implements sorting, grouping, app-controlled selection, pagination and row actions. All four installed bindings exercise these controls and honor a row-action veto. The compact example keeps secondary values under the row title and matches the measured 57/60/72 px header and row heights. Chromium, Firefox and WebKit pass navigation, selection and row actions. Independent whole-frame originals and physical-device validation remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C037",
@@ -12839,6 +12839,14 @@
     },
     "focusedCatalog": {"variants": 7, "combinations": 56, "automaticAndFullAccessibilityChecksPassed": true},
     "catalogIndex": {"stories": 263, "docs": 32},
+    "pinnedLinuxCatalog": {"accessibilityCombinations": 800, "staticPhasesPassed": 16, "pageErrors": 0, "externalRequests": 0, "failedAssets": 0},
+    "remoteQualification": {
+      "head": "a83b1a1f6f8beb7fc4098c68d0fd2b889e7e9b3d",
+      "run": "https://github.com/vypdev/ha-ui/actions/runs/46764819667",
+      "installedPhasesPassed": 15,
+      "installedPhasesFailed": 1,
+      "failure": "Chromium/Linux exact Assist Chip focus frame, chromium/light/assist-focus."
+    },
     "installedGeometry": {
       "notes": "Rounded CSS pixels for the Spanish dark timed-range story compiled from the Linux cohort, measured in desktop Chromium. The headings and data come from the story fixture. Whole-frame original comparison remains open.",
       "anchored": {"viewport": [960, 900], "pane": [481, 602], "presets": [145, 545], "calendarColumn": [336, 545], "timeGroup": [127, 165], "footer": [481, 57]},
@@ -12847,6 +12855,32 @@
     "referenceFrontendSource": "20261028.8",
     "reference": "See the Spanish dark Home Assistant History measurements at dateRangeReference. Source geometry, adapted browser behavior and installed tests have independent scope.",
     "pending": ["independent whole-frame original comparison", "physical touch and virtual keyboard", "Companion"]
+  },
+  "dataTableIncrement": {
+    "cohort": "sha256:356bd4a91d5bb9b62093325ca85f6737570a553b27b13fa20058e2742c85745a",
+    "source": {"testsPassed": 2867, "filesPassed": 224, "fullyCoveredAuthoredFiles": 258, "allFourCoverageMetricsPercent": 100},
+    "packed": {
+      "frameworks": ["React", "Vue", "Angular", "Svelte"],
+      "durationMs": 133765.214213,
+      "coreArchiveSha256": "85330b00f5afaf1245538b2ef5abb7eb6108be4f5aad0873d0b7eec497caa453",
+      "checks": ["sort", "groups", "pagination", "selection", "row actions and application veto"],
+      "coexistence": {"tags": 35, "independentLoadOrders": 2, "engines": 3}
+    },
+    "productionSSR": ["Next.js", "Nuxt", "SvelteKit"],
+    "productionBrowsers": {
+      "engines": ["Chromium", "Firefox", "WebKit"],
+      "verified": ["compact row geometry", "Spanish dark and RTL", "sort menu", "grouped pages", "keyboard selection", "row action"]
+    },
+    "focusedCatalog": {"variants": 7, "combinations": 56, "automaticAndFullAccessibilityChecksPassed": true},
+    "catalogIndex": {"stories": 270, "docs": 33},
+    "pinnedLinuxAccessibilityMatrix": {"combinations": 832, "durationMs": 216272.521133},
+    "installedGeometry": {
+      "wide": {"viewport": [960, 900], "tableWidth": 926, "headerHeight": 57, "rowHeight": 60, "groupHeaderHeight": 60},
+      "compact": {"viewport": [360, 760], "tableWidth": 326, "headerHeight": 57, "rowHeight": 72, "groupHeaderHeight": 72},
+      "stickyHeader": {"scrollTop": 120, "firstRowMovement": 120, "headerTop": 74, "scrollerTop": 74},
+      "notes": "Rounded CSS pixels for Spanish dark fixtures with Catalog gutters. The table uses page-based rendering. The live Entities view virtualizes rows."
+    },
+    "pending": ["independent whole-frame original comparison", "physical mobile", "Companion"]
   },
   "dataTableLiveReference": {
     "context": "Home Assistant Settings, Entities, Spanish dark. Closed the filter drawer and exited selection mode after inspection.",

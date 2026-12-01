@@ -214,15 +214,18 @@ registerSections();registerProgress();
 import {shellState} from '@vypdev/ha-ui/shell-contracts';
 import {registerAppShell} from '@vypdev/ha-ui/shell';
 registerAppShell();
-import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-vue';
+import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-vue';
 import {dateFieldState,dateRangeFieldState,dateRangeValue,timeFieldState,numberFieldState,sliderState,toastState,type ToastIntent,type NumberFieldValue,type DateFieldValue,type TimeFieldValue,type DateRangeValue} from '@vypdev/ha-ui';
 import {registerDateField,type DateFieldEvent} from '@vypdev/ha-ui/date-field';
+import {registerDataTable,type DataTableEvent} from '@vypdev/ha-ui/data-table';
+import type {DataTableIntent} from '@vypdev/ha-ui/data-table-contracts';
+import {installedTable,applyInstalledTable} from './data-table-fixture.js';
 import {registerDateRangeField,type DateRangeEvent} from '@vypdev/ha-ui/date-range-field';
 import {registerTimeField,type TimeFieldEvent} from '@vypdev/ha-ui/time-field';
 import {registerNumberField,type NumberFieldEvent} from '@vypdev/ha-ui/number-field';
 import {registerSlider,type SliderEvent} from '@vypdev/ha-ui/slider';
 import {registerToast} from '@vypdev/ha-ui/toast';
-registerDateField();registerDateRangeField();registerTimeField();registerNumberField();registerSlider();registerToast();
+registerDateField();registerDateRangeField();registerDataTable();registerTimeField();registerNumberField();registerSlider();registerToast();
 const setpointState=numberFieldState({label:'Installed setpoint',min:-10,max:35,step:0.25,required:true});
 const startDateState=dateFieldState({label:'Installed start date',min:'2024-02-01',max:'2024-04-30',today:'2024-02-28'});
  const startTimeState=timeFieldState({label:'Installed start time',clock:24,precision:'millisecond'});
@@ -231,6 +234,11 @@ const startDateState=dateFieldState({label:'Installed start date',min:'2024-02-0
  const brightnessState=sliderState({label:'Installed brightness',step:5});
 const settingsTarget=document.createElement('section');document.body.append(settingsTarget);
 createApp(defineComponent({setup(){const drawerOpen=ref(false),spanish=ref(false),visible=ref(true),name=ref('Kitchen'),saved=ref(''),submits=ref(0);
+ const table=shallowRef(installedTable),tableAction=ref('');
+ function acceptTable(detail:DataTableIntent){
+  table.value=applyInstalledTable(table.value,detail);
+  if(detail.kind==='row-action')tableAction.value=detail.rowId+' · '+detail.actionId;
+ }
  const setpoint=ref<NumberFieldValue>(2.5),brightness=ref(35),date=ref<DateFieldValue>('2024-02-28'),time=ref<TimeFieldValue>('08:05:07.04'),range=ref<DateRangeValue>(defaultRange),notice=ref<'alert'|'status'|'closed'>('alert');return()=>h('section',[
  h('button',{onClick:()=>spanish.value=!spanish.value},'Settings Spanish'),h('button',{onClick:()=>visible.value=!visible.value},'Toggle settings components'),h('output',{'aria-label':'Settings saved'},saved.value),h('output',{'aria-label':'Settings submits'},String(submits.value)),
  visible.value?h(AppShell,{id:'bound-shell',style:{width:'320px'},state:shellState({title:'App workspace',context:'standalone',drawerOpen:drawerOpen.value}),
@@ -253,6 +261,9 @@ createApp(defineComponent({setup(){const drawerOpen=ref(false),spanish=ref(false
    h(Slider,{state:brightnessState,modelValue:brightness.value,defaultValue:35,name:'brightness',
     'onUpdate:modelValue':(value:number)=>{brightness.value=value;},onValueRequest:(event:SliderEvent)=>{if(event.detail.value===25)event.preventDefault();}}),
  ]):null,
+ visible.value?h(DataTable,{id:'bound-data-table',state:table.value,onIntent:acceptTable,
+  onRequest:(event:DataTableEvent)=>{if(event.detail.kind==='row-action'&&event.detail.actionId==='edit')event.preventDefault();}}):null,
+ h('output',{'aria-label':'Installed table action'},tableAction.value),
  visible.value?h(Toast,{id:'bound-toast',state:toastState({placement:'inline',open:notice.value!=='closed',tone:notice.value==='alert'?'alert':'status',
    message:notice.value==='alert'?'Settings sync paused.':'Settings synced.',actionLabel:notice.value==='alert'?'Retry settings':'',dismissLabel:'Close settings notice'}),
    onIntent:(detail:ToastIntent)=>{notice.value=detail.reason==='action'?'status':'closed';}}):null]);}})).mount(settingsTarget);

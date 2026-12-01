@@ -43,6 +43,7 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
     const started=performance.now();
     const folder=join(scratch,'consumer-'+framework);
     await cp(join(root,'tests/consumers/fixtures',framework),folder,{recursive:true});
+    await cp(join(root,'tests/consumers/data-table-fixture.ts'),join(folder,'data-table-fixture.ts'));
     await fixtureFonts(root,folder);
     const lock=parse(await readFile(join(folder,'pnpm-lock.yaml'),'utf8'));
     const candidateArchives=[];

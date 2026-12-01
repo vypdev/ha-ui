@@ -27,6 +27,7 @@ export {DateRangeField} from './date-range-field.js';
 export {NumberField} from './number-field.js';
 export {Slider} from './slider.js';
 export {Toast} from './toast.js';
+export {DataTable} from './data-table.js';
 export {Button} from './button.js';
 export {Select} from './select.js';
 export {Checkbox} from './checkbox.js';

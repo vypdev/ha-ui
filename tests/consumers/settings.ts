@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import type {Page} from 'playwright';
 import type {HaFormRow} from '@vypdev/ha-ui/settings';
+import type {HaDataTable} from '@vypdev/ha-ui/data-table';
 /** Execute the actual compiled adapter from an independently installed archive. */
 export async function exerciseFrameworkSettings(page:Page){
  const section=page.locator('#bound-settings'),field=section.getByRole('textbox',{name:'Settings application name'}),save=section.getByRole('button',{name:'Save settings',exact:true});
@@ -114,11 +115,36 @@ export async function exerciseFrameworkSettings(page:Page){
    const data=new FormData(document.querySelector<HTMLFormElement>('#bound-numeric-form')!);
    return data.get('setpoint')==='2.5'&&data.get('brightness')==='35'&&data.get('start')==='2024-02-28'&&data.get('time')==='08:05:07.04'&&data.get('window')===originalWindow;
  },originalWindow);
+ const table=page.locator('#bound-data-table');
+ const tableHeader=table.getByRole('columnheader',{name:'Entity',exact:true});
+ await tableHeader.getByRole('button',{name:'Entity',exact:true}).press('Enter');
+ await table.locator('[aria-sort=ascending]').waitFor();
+ await table.getByRole('rowheader').first().getByRole('button',{name:'Door sensor',exact:true}).waitFor();
+ await table.getByRole('button',{name:'Next page',exact:true}).click();
+ await table.getByText('Page 2 of 2',{exact:true}).waitFor();
+ const menu=table.getByRole('menu');
+ await table.getByRole('button',{name:'Actions · Lamp 10',exact:true}).click();
+ await menu.getByRole('menuitem',{name:'Edit row',exact:true}).click();
+ assert.ok(await menu.isVisible());
+ assert.equal(await page.getByLabel('Installed table action',{exact:true}).textContent(),'');
+ await menu.getByRole('menuitem',{name:'Show details',exact:true}).click();
+ await menu.waitFor({state:'hidden'});
+ await page.getByText('light-10 · details',{exact:true}).waitFor();
+ await table.getByRole('button',{name:'Enter selection mode',exact:true}).click();
+ const row=table.getByRole('checkbox',{name:'Select Lamp 10',exact:true});
+ await row.press('Space');
+ await page.waitForFunction(()=>document.querySelector<HaDataTable>('vyp-ha-data-table')?.state?.selected.includes('light-10'));
+ await table.getByRole('button',{name:'Previous page',exact:true}).click();
+ await table.getByText('Page 1 of 2',{exact:true}).waitFor();
+ await table.getByRole('button',{name:'Group by',exact:true}).click();
+ await menu.getByRole('menuitem',{name:'Area',exact:true}).click();
+ await table.getByRole('button',{name:/^Collapse group Hall /}).waitFor();
+ assert.equal(await row.isChecked(),true);
  const toast=page.locator('#bound-toast');
  await toast.getByRole('alert').getByText('Settings sync paused.',{exact:true}).waitFor();
  await toast.getByRole('button',{name:'Retry settings',exact:true}).press('Enter');
  await toast.getByRole('status').getByText('Settings synced.',{exact:true}).waitFor();
  await toast.getByRole('button',{name:'Close settings notice',exact:true}).press('Space');
  await toast.locator('[part=toast]').waitFor({state:'hidden'});
- return{shellDrawerAndFocus:true,progressUnknownToKnown:true,sectionsResizeAndFocus:true,actualCompiledBinding:true,nativeForm:true,nativeKeyboard:true,acceptedValueAndFocusPreserved:true,runtimeSpanish:true,narrow320:true,teardownAndSingularRemount:true,numericControls:{nativeForm:true,negativeDecimal:true,sliderRtlAndEnd:true,controlledVeto:true,reset:true},dateField:{leapDay:true,draftAndVeto:true,nativeFormAndReset:true},dateRangeField:{partialDraft:true,controlledVeto:true,leapBoundary:true,nativeFormAndReset:true},timeField:{literalPrecision:true,invalidCorrection:true,controlledVeto:true,nativeReset:true},toastRecovery:true};
+ return{shellDrawerAndFocus:true,progressUnknownToKnown:true,sectionsResizeAndFocus:true,actualCompiledBinding:true,nativeForm:true,nativeKeyboard:true,acceptedValueAndFocusPreserved:true,runtimeSpanish:true,narrow320:true,teardownAndSingularRemount:true,numericControls:{nativeForm:true,negativeDecimal:true,sliderRtlAndEnd:true,controlledVeto:true,reset:true},dateField:{leapDay:true,draftAndVeto:true,nativeFormAndReset:true},dataTable:{sort:true,groups:true,pagination:true,selection:true,rowActionsAndVeto:true},dateRangeField:{partialDraft:true,controlledVeto:true,leapBoundary:true,nativeFormAndReset:true},timeField:{literalPrecision:true,invalidCorrection:true,controlledVeto:true,nativeReset:true},toastRecovery:true};
 }
