@@ -306,3 +306,10 @@ Data table geometry and compact row composition reference Home Assistant fronten
 20261028.8 src/components/data-table/ha-data-table.ts, licensed under the Apache
 License, Version 2.0, at https://github.com/home-assistant/frontend/tree/20261028.8.
 Table glyph paths follow materialdesignicons.com (Pictogrammers), Apache 2.0.
+
+Search and filter pane composition references Home Assistant frontend 20261028.8
+(Apache License, Version 2.0):
+https://github.com/home-assistant/frontend/blob/20261028.8/src/layouts/hass-tabs-subpage-data-table.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-filter-pane.ts
+The kit uses native search, filter and dialog controls, app-owned result state
+and controlled commands. The local search, filter and close glyphs are authored.

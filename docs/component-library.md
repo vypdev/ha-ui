@@ -1188,3 +1188,26 @@ and controlled dismissal. Inline and viewport placement share one renderer.
 | tests/consumers/toast-visual.ts | create |
 | tests/consumers/fixtures/toast/client.ts | create |
 | tests/consumers/fixtures/toast/index.html | create |
+
+### Search, filters and actions (C037)
+
+The shared search control proposes exact query edits and supports clearing,
+active filter groups, counts, result phases, retry and application commands.
+The results can project a data table or another application view. The filter
+panel docks beside the results on wide layouts and opens in a native modal
+on compact layouts. The application supplies the accepted state and data.
+
+| Path | Change |
+| --- | --- |
+| packages/core/src/search-filters-contracts.ts | create |
+| packages/core/src/components/search-filters.ts | create |
+| packages/react/src/search-filters.ts | create |
+| packages/vue/src/search-filters.ts | create |
+| packages/angular/src/search-filters.ts | create |
+| packages/svelte/src/SearchFilters.svelte | create |
+| tests/contracts/search-filters.test.ts | create |
+| tests/browser/search-filters.test.ts | create |
+| tests/consumers/search-filters-fixture.ts | create |
+| stories/search-filters.example.ts | create |
+| stories/search-filters.stories.ts | create |
+| docs/search-filters-contract.md | create |

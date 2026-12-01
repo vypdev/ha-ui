@@ -1,8 +1,8 @@
 import {vi} from 'vitest';
 import {act, createElement as h, StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
-import {AppShell, Toast, DataTable} from '../../packages/react/src/index.js';
-import {shellAdapterCases,toastAdapterCases,dataTableAdapterCases} from './shell-framework-fixture.js';
+import {AppShell, Toast, DataTable, SearchFilters} from '../../packages/react/src/index.js';
+import {shellAdapterCases,toastAdapterCases,dataTableAdapterCases,searchFiltersAdapterCases} from './shell-framework-fixture.js';
 
 vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
 shellAdapterCases(async (target, initial) => {
@@ -33,4 +33,18 @@ dataTableAdapterCases(async (target, initial)=>{
   const render=()=>act(()=>root.render(h(DataTable,options)));
   await render();
   return {update:async patch=>{options={...options,...patch};await render();},unmount:async()=>{await act(()=>root.unmount());}};
+});
+
+searchFiltersAdapterCases(async (target, initial) => {
+  const root = createRoot(target);
+  let options = initial;
+  const render = () => {
+    const {project, ...props} = options;
+    return act(() => root.render(h(SearchFilters, {
+      ...props, actions: project ? h('button', null, 'More') : undefined,
+    }, project ? h('p', null, 'Projected device') : undefined)));
+  };
+  await render();
+  return {update: async patch => {options = {...options, ...patch}; await render();},
+    unmount: async () => {await act(() => root.unmount());}};
 });

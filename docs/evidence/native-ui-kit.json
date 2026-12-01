@@ -953,8 +953,8 @@
         "HAUI-I46-R6"
       ],
       "scenario": "Search/filter/action pattern exposes query, clear, active filters, result count, loading/empty/error and typed intents without owning data fetch.",
-      "status": "pending",
-      "evidence": "Observed the local Entities toolbar with search, an active-filter count, grouping, sorting, and a distinct selection mode. At 360 px search moves to the top and filters open in a dismissible drawer. The kit implementation and installed acceptance are pending."
+      "status": "partial",
+      "evidence": "The shared renderer and four source bindings implement controlled search, filter groups, counts, result states and commands. The filter mode changes from dock to modal at the component's available width. Chromium source tests cover caret, IME, veto, focus, retry and resize. The catalog exercise projects the shared DataTable with fictional rows. Matching-artifact installed, SSR, independent originals and physical-device acceptance remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C038",
@@ -12874,6 +12874,13 @@
     "focusedCatalog": {"variants": 7, "combinations": 56, "automaticAndFullAccessibilityChecksPassed": true},
     "catalogIndex": {"stories": 270, "docs": 33},
     "pinnedLinuxAccessibilityMatrix": {"combinations": 832, "durationMs": 216272.521133},
+    "matchingHeadRemoteQualification": {
+      "head": "2f4d35a330e1eee867920699db77512f26387012",
+      "run": "https://github.com/vypdev/ha-ui/actions/runs/46769498299",
+      "installedPhasesPassed": 15,
+      "installedPhasesFailed": 1,
+      "failure": "Chromium/Linux exact Assist Chip focus frame, chromium/light/assist-focus. Installed Badge passed."
+    },
     "installedGeometry": {
       "wide": {"viewport": [960, 900], "tableWidth": 926, "headerHeight": 57, "rowHeight": 60, "groupHeaderHeight": 60},
       "compact": {"viewport": [360, 760], "tableWidth": 326, "headerHeight": 57, "rowHeight": 72, "groupHeaderHeight": 72},
@@ -12881,6 +12888,15 @@
       "notes": "Rounded CSS pixels for Spanish dark fixtures with Catalog gutters. The table uses page-based rendering. The live Entities view virtualizes rows."
     },
     "pending": ["independent whole-frame original comparison", "physical mobile", "Companion"]
+  },
+  "searchFiltersIncrement": {
+    "cohort": "sha256:a30bfe5d8093f3862ef54641e0299ab3f34d85ab42d40c620e89349aa03ccac7",
+    "source": {"testsPassed": 2941, "filesPassed": 227, "fullyCoveredAuthoredFiles": 265, "allFourCoverageMetricsPercent": 100},
+    "sourceBindings": ["React", "Vue", "Angular", "Svelte"],
+    "desktopLiveReference": "Home Assistant Settings, Entities, Spanish dark. Toolbar includes an active filter count and outlined search beside sorting, grouping and selection. Narrow emulation at 360 CSS px puts search above those controls and opens filters in an adaptive dialog.",
+    "referenceFrontendSource": "20261028.8",
+    "kitLayout": "Filters dock above 600 CSS px of available component width and open as a bottom sheet in narrower containers. Standalone app owns data, routing and actions.",
+    "pending": ["matching-artifact installed consumers and SSR", "production browser and catalog matrix", "independent whole-frame original comparison", "physical mobile and virtual keyboard", "Companion"]
   },
   "dataTableLiveReference": {
     "context": "Home Assistant Settings, Entities, Spanish dark. Closed the filter drawer and exited selection mode after inspection.",

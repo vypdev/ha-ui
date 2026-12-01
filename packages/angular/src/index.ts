@@ -53,3 +53,4 @@ export {SettingsSection,FormRow,PageActions} from './settings.js';
 export {Progress} from './progress.js';
 
 export {AppShell} from './shell.js';
+export {SearchFilters} from './search-filters.js';

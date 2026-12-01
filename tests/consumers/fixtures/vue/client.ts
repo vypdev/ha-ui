@@ -214,9 +214,12 @@ registerSections();registerProgress();
 import {shellState} from '@vypdev/ha-ui/shell-contracts';
 import {registerAppShell} from '@vypdev/ha-ui/shell';
 registerAppShell();
-import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-vue';
+import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,SearchFilters,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-vue';
 import {dateFieldState,dateRangeFieldState,dateRangeValue,timeFieldState,numberFieldState,sliderState,toastState,type ToastIntent,type NumberFieldValue,type DateFieldValue,type TimeFieldValue,type DateRangeValue} from '@vypdev/ha-ui';
 import {registerDateField,type DateFieldEvent} from '@vypdev/ha-ui/date-field';
+import {registerSearchFilters,type SearchFilterEvent} from '@vypdev/ha-ui/search-filters';
+import type {SearchFilterIntent} from '@vypdev/ha-ui/search-filters-contracts';
+import {installedSearch,acceptInstalledSearch} from './search-filters-fixture.js';
 import {registerDataTable,type DataTableEvent} from '@vypdev/ha-ui/data-table';
 import type {DataTableIntent} from '@vypdev/ha-ui/data-table-contracts';
 import {installedTable,applyInstalledTable} from './data-table-fixture.js';
@@ -225,7 +228,7 @@ import {registerTimeField,type TimeFieldEvent} from '@vypdev/ha-ui/time-field';
 import {registerNumberField,type NumberFieldEvent} from '@vypdev/ha-ui/number-field';
 import {registerSlider,type SliderEvent} from '@vypdev/ha-ui/slider';
 import {registerToast} from '@vypdev/ha-ui/toast';
-registerDateField();registerDateRangeField();registerDataTable();registerTimeField();registerNumberField();registerSlider();registerToast();
+registerDateField();registerDateRangeField();registerDataTable();registerSearchFilters();registerTimeField();registerNumberField();registerSlider();registerToast();
 const setpointState=numberFieldState({label:'Installed setpoint',min:-10,max:35,step:0.25,required:true});
 const startDateState=dateFieldState({label:'Installed start date',min:'2024-02-01',max:'2024-04-30',today:'2024-02-28'});
  const startTimeState=timeFieldState({label:'Installed start time',clock:24,precision:'millisecond'});
@@ -234,6 +237,7 @@ const startDateState=dateFieldState({label:'Installed start date',min:'2024-02-0
  const brightnessState=sliderState({label:'Installed brightness',step:5});
 const settingsTarget=document.createElement('section');document.body.append(settingsTarget);
 createApp(defineComponent({setup(){const drawerOpen=ref(false),spanish=ref(false),visible=ref(true),name=ref('Kitchen'),saved=ref(''),submits=ref(0);
+ const search=shallowRef(installedSearch);
  const table=shallowRef(installedTable),tableAction=ref('');
  function acceptTable(detail:DataTableIntent){
   table.value=applyInstalledTable(table.value,detail);
@@ -264,6 +268,10 @@ createApp(defineComponent({setup(){const drawerOpen=ref(false),spanish=ref(false
  visible.value?h(DataTable,{id:'bound-data-table',state:table.value,onIntent:acceptTable,
   onRequest:(event:DataTableEvent)=>{if(event.detail.kind==='row-action'&&event.detail.actionId==='edit')event.preventDefault();}}):null,
  h('output',{'aria-label':'Installed table action'},tableAction.value),
+ visible.value?h(SearchFilters,{id:'bound-search',style:{width:'320px'},state:search.value,
+  onRequest:(event:SearchFilterEvent)=>{if(event.detail.kind==='query'&&event.detail.value==='blocked')event.preventDefault();},
+  onIntent:(detail:SearchFilterIntent)=>{search.value=acceptInstalledSearch(search.value,detail);}},
+  {default:()=>h('p',null,'Installed device results')}):null,
  visible.value?h(Toast,{id:'bound-toast',state:toastState({placement:'inline',open:notice.value!=='closed',tone:notice.value==='alert'?'alert':'status',
    message:notice.value==='alert'?'Settings sync paused.':'Settings synced.',actionLabel:notice.value==='alert'?'Retry settings':'',dismissLabel:'Close settings notice'}),
    onIntent:(detail:ToastIntent)=>{notice.value=detail.reason==='action'?'status':'closed';}}):null]);}})).mount(settingsTarget);

@@ -112,6 +112,7 @@ theme, locale and direction to an integration root.
 [Time field](docs/time-field-contract.md) provides localized, segmented civil time with exact form serialization.
 [Date range field](docs/date-range-field-contract.md) adds an adaptive calendar with presets and optional civil times.
 [Data table](docs/data-table-contract.md) provides controlled sorting, grouping, selection and pagination with a compact layout.
+[Search and filters](docs/search-filters-contract.md) adds a search field, adaptive filter panel and app-owned actions around the table or other results.
 [Number field](docs/number-field-contract.md) adds a native numeric control
 with app-controlled edits, units, bounds, decimal steps and form submission.
 [Slider](docs/slider-contract.md) adds a horizontal range control with a

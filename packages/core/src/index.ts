@@ -73,3 +73,5 @@ export {dateRangeFieldState, dateRangeFieldValidity, dateRangeIntent, dateRangeV
 export type {DateRange, DateRangeFieldState, DateRangeValue, DateRangeIntent, DateRangeLabels, DateRangePoint, DateRangePreset, DateRangeReason} from './date-range-field-contracts.js';
 export {dataTableIntent, dataTableState, DataTableInputError} from './data-table-contracts.js';
 export type {DataTableAction, DataTableCell, DataTableColumn, DataTableDirection, DataTableIntent, DataTableLabels, DataTableRow, DataTableSort, DataTableState} from './data-table-contracts.js';
+export {searchFilterIntent, searchFiltersState, SearchFiltersInputError} from './search-filters-contracts.js';
+export type {FilterGroup, FilterOption, SearchFilterIntent, SearchFiltersLabels, SearchFiltersState, SearchResults} from './search-filters-contracts.js';

@@ -89,3 +89,5 @@ export type {ProgressProps} from './progress.js';
 
 export {AppShell} from './shell.js';
 export type {AppShellProps} from './shell.js';
+export {SearchFilters} from './search-filters.js';
+export type {SearchFiltersProps} from './search-filters.js';

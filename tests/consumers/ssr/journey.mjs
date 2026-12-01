@@ -11,12 +11,13 @@ export async function exerciseSsrBoundary(browser,origin,framework){
  assert.match(markup,/data-note-limit="1000"/u,'The actual server executes the pure textarea contract');
  assert.match(markup,/data-date-min="2024-02-01"/u,'The server executes the pure date field contract');
  assert.match(markup,/data-table-columns="1"/u,'The server executes the pure table contract');
+ assert.match(markup,/data-search-locale="es-ES"/u,'The server executes the pure search and filters contract');
  assert.match(markup,/data-range-min="2024-02-01"/u,'The server executes the pure civil range contract');
  assert.match(markup,/data-time-precision="millisecond"/u,'The server executes the pure time field contract');
  assert.match(markup,/data-number-step="0\.25"/u,'The server executes the pure number field contract');
  assert.match(markup,/data-slider-max="100"/u,'The server executes the pure slider contract');
  assert.match(markup,/data-ssr-toast-open="false"/u,'The server executes the pure toast contract');
- assert.doesNotMatch(markup,/<vyp-ha-(?:data-table|date-range-field|time-field|date-field|number-field|slider|toast)(?:\s|>)/u);
+ assert.doesNotMatch(markup,/<vyp-ha-(?:search-filters|data-table|date-range-field|time-field|date-field|number-field|slider|toast)(?:\s|>)/u);
  assert.match(markup,/data-menu-items="1"/u,'The actual server executes the pure menu contract');
  assert.match(markup,/data-expansion-open="false"/u,'The actual server executes the pure expansion contract');
  assert.doesNotMatch(markup,/<vyp-ha-(?:menu|expansion)(?:\s|>)/u);
@@ -142,6 +143,14 @@ export async function exerciseSsrBoundary(browser,origin,framework){
   await table.getByRole('button',{name:'SSR entity',exact:true}).press('Enter');
   await table.locator('[aria-sort=ascending]').waitFor();
   assert.equal((await table.getByRole('rowheader').first().textContent())?.trim(),'Door');
+  const search=page.locator('#ssr-search');
+  const query=search.getByRole('searchbox',{name:'Search SSR devices',exact:true});
+  await query.fill('SSR lamp');
+  await page.waitForFunction(()=>document.querySelector('#ssr-search').state?.query==='SSR lamp');
+  assert.equal(await search.getByRole('table',{name:'SSR entities',exact:true}).isVisible(),true);
+  await search.getByRole('button',{name:'Clear search',exact:true}).press('Space');
+  await page.waitForFunction(()=>document.querySelector('#ssr-search').state?.query==='');
+  assert.equal(await query.evaluate(input=>input.matches(':focus')),true);
   const toast=page.locator('#ssr-toast');
   await toast.getByRole('status').filter({hasText:'SSR sync complete'}).waitFor();
   await toast.getByRole('button',{name:'Close SSR notification'}).press('Space');
@@ -154,6 +163,7 @@ export async function exerciseSsrBoundary(browser,origin,framework){
   await settings.waitFor({state:'detached'});
   await numeric.waitFor({state:'detached'});
   await toast.waitFor({state:'detached'});
+  await search.waitFor({state:'detached'});
   await chip.waitFor({state:'detached'});await inputChip.waitFor({state:'detached'});await badge.waitFor({state:'detached'});
   await retainedChip.evaluate(host=>host.dispatchEvent(new CustomEvent('ha-chip-request',{detail:{id:'filter',kind:'select',selected:false},cancelable:true})));
   await retainedInputChip.evaluate(host=>host.dispatchEvent(new CustomEvent('ha-chip-request',{detail:{id:'input',kind:'remove'},cancelable:true})));
@@ -181,6 +191,6 @@ export async function exerciseSsrBoundary(browser,origin,framework){
   assert.equal(await brightness.inputValue(),'35');
   assert.equal(await setpoint.inputValue(),'2.5');
   assert.equal(await toast.locator('[part=toast]').isHidden(),true);
-  return {pureDataTableServerImport:true,hydratedDataTableSort:true,pureDateRangeServerImport:true,nativeDateRangeDraftAndForm:true,pureTimeServerImport:true,nativeTimePrecisionAndForm:true,pureDateServerImport:true,nativeDateSheetAndForm:true,pureNumericAndToastServerImports:true,nativeNumberAndSliderForm:true,toastDismissAndRemount:true,pureSettingsServerImports:true,actualInstalledSettings:true,settingsNativeFormAndRetainedRemount:true,shippedFoundation:foundation,pureChipBadgeServerImports:true,actualInstalledChipBadge:true,compactKeyboardAndSelection:true,controlledCompactRemoval:true,compactTeardownAndRemount:true,pureMenuAndExpansionServerImports:true,actualInstalledMenuAndExpansion:true,nativeTransientRelations:true,transientKeyboard:true,transientRetainedInput:true,transientTeardownAndRemount:true,multilineField:true,pureTextareaServerImport:true,multilineNativeForm:true,unicodeCodepoints:true,multilineReset:true,multilineRemountExactlyOnce:true,numericField:true,leadingZeroFormValue:true,serverShell:true,serverFallback:true,browserOnlyRegistration:true,keyboard:true,projectedPanels:true,uniqueRequests:true,unmountAndRemount:true,errors,warnings,external};
+  return {pureSearchFiltersServerImport:true,hydratedSearchAndProjectedTable:true,pureDataTableServerImport:true,hydratedDataTableSort:true,pureDateRangeServerImport:true,nativeDateRangeDraftAndForm:true,pureTimeServerImport:true,nativeTimePrecisionAndForm:true,pureDateServerImport:true,nativeDateSheetAndForm:true,pureNumericAndToastServerImports:true,nativeNumberAndSliderForm:true,toastDismissAndRemount:true,pureSettingsServerImports:true,actualInstalledSettings:true,settingsNativeFormAndRetainedRemount:true,shippedFoundation:foundation,pureChipBadgeServerImports:true,actualInstalledChipBadge:true,compactKeyboardAndSelection:true,controlledCompactRemoval:true,compactTeardownAndRemount:true,pureMenuAndExpansionServerImports:true,actualInstalledMenuAndExpansion:true,nativeTransientRelations:true,transientKeyboard:true,transientRetainedInput:true,transientTeardownAndRemount:true,multilineField:true,pureTextareaServerImport:true,multilineNativeForm:true,unicodeCodepoints:true,multilineReset:true,multilineRemountExactlyOnce:true,numericField:true,leadingZeroFormValue:true,serverShell:true,serverFallback:true,browserOnlyRegistration:true,keyboard:true,projectedPanels:true,uniqueRequests:true,unmountAndRemount:true,errors,warnings,external};
  }finally{await page.close();}
 }

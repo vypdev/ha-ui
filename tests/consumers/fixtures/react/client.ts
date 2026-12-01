@@ -217,9 +217,11 @@ registerSections();registerProgress();
 import {shellState} from '@vypdev/ha-ui/shell-contracts';
 import {registerAppShell} from '@vypdev/ha-ui/shell';
 registerAppShell();
-import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-react';
+import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,SearchFilters,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-react';
 import {dateFieldState,dateRangeFieldState,dateRangeValue,timeFieldState,numberFieldState,sliderState,toastState,type NumberFieldValue,type DateFieldValue,type TimeFieldValue,type DateRangeValue} from '@vypdev/ha-ui';
 import {registerDateField} from '@vypdev/ha-ui/date-field';
+import {registerSearchFilters} from '@vypdev/ha-ui/search-filters';
+import {installedSearch,acceptInstalledSearch} from './search-filters-fixture.js';
 import {registerDataTable} from '@vypdev/ha-ui/data-table';
 import type {DataTableIntent} from '@vypdev/ha-ui/data-table-contracts';
 import {installedTable,applyInstalledTable} from './data-table-fixture.js';
@@ -228,7 +230,7 @@ import {registerTimeField} from '@vypdev/ha-ui/time-field';
 import {registerNumberField} from '@vypdev/ha-ui/number-field';
 import {registerSlider} from '@vypdev/ha-ui/slider';
 import {registerToast} from '@vypdev/ha-ui/toast';
-registerDateField();registerDateRangeField();registerDataTable();registerTimeField();registerNumberField();registerSlider();registerToast();
+registerDateField();registerDateRangeField();registerDataTable();registerSearchFilters();registerTimeField();registerNumberField();registerSlider();registerToast();
 const setpointState=numberFieldState({label:'Installed setpoint',min:-10,max:35,step:0.25,required:true});
 const startDateState=dateFieldState({label:'Installed start date',min:'2024-02-01',max:'2024-04-30',today:'2024-02-28'});
  const startTimeState=timeFieldState({label:'Installed start time',clock:24,precision:'millisecond'});
@@ -236,6 +238,7 @@ const startDateState=dateFieldState({label:'Installed start date',min:'2024-02-0
  const rangeState=dateRangeFieldState({label:'Installed history range',today:'2024-02-28'});
  const brightnessState=sliderState({label:'Installed brightness',step:5});
 function SettingsFixture(){
+ const [search,setSearch]=useState(installedSearch);
  const [table,setTable]=useState(installedTable),[tableAction,setTableAction]=useState('');
  function acceptTable(detail:DataTableIntent){
   setTable(current=>applyInstalledTable(current,detail));
@@ -268,6 +271,10 @@ function SettingsFixture(){
  visible?createElement(DataTable,{id:'bound-data-table',state:table,onIntent:acceptTable,
   onRequest:event=>{if(event.detail.kind==='row-action'&&event.detail.actionId==='edit')event.preventDefault();}}):null,
  createElement('output',{'aria-label':'Installed table action'},tableAction),
+ visible?createElement(SearchFilters,{id:'bound-search',style:{width:320},state:search,
+  onRequest:event=>{if(event.detail.kind==='query'&&event.detail.value==='blocked')event.preventDefault();},
+  onIntent:detail=>setSearch(current=>acceptInstalledSearch(current,detail))},
+  createElement('p',null,'Installed device results')):null,
  visible?createElement(Toast,{id:'bound-toast',state:toastState({placement:'inline',open:notice!=='closed',tone:notice==='alert'?'alert':'status',
    message:notice==='alert'?'Settings sync paused.':'Settings synced.',actionLabel:notice==='alert'?'Retry settings':'',dismissLabel:'Close settings notice'}),
    onIntent:detail=>setNotice(detail.reason==='action'?'status':'closed')}):null);

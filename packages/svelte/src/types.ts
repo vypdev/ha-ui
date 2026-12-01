@@ -206,3 +206,14 @@ export interface AppShellProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 
   onRequest?: (event: ShellRequestEvent) => void;
   onIntent?: (detail: ShellIntent) => void;
 }
+
+import type {SearchFilterIntent, SearchFiltersState} from '@vypdev/ha-ui/search-filters-contracts';
+import type {SearchFilterEvent} from '@vypdev/ha-ui/search-filters';
+
+export interface SearchFiltersProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'class' | 'style' | 'lang' | 'dir'> {
+  state: SearchFiltersState;
+  children?: Snippet;
+  actions?: Snippet;
+  onRequest?: (event: SearchFilterEvent) => void;
+  onIntent?: (intent: SearchFilterIntent) => void;
+}

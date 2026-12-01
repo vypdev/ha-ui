@@ -2,21 +2,29 @@
   import {untrack} from 'svelte';
   import AppShell from '../../../packages/svelte/src/AppShell.svelte';
   import DataTable from '../../../packages/svelte/src/DataTable.svelte';
+  import SearchFilters from '../../../packages/svelte/src/SearchFilters.svelte';
   import Toast from '../../../packages/svelte/src/Toast.svelte';
-  import {initialShell,type ShellOptions,type ToastOptions,type DataTableOptions} from '../shell-framework-fixture.js';
-  let {options,toastOptions,tableOptions}: {options?: ShellOptions;toastOptions?:ToastOptions;tableOptions?:DataTableOptions} = $props();
+  import {initialShell,type ShellOptions,type ToastOptions,type DataTableOptions,type SearchFiltersOptions} from '../shell-framework-fixture.js';
+  let {options,toastOptions,tableOptions,searchOptions}: {options?: ShellOptions;toastOptions?:ToastOptions;tableOptions?:DataTableOptions;searchOptions?:SearchFiltersOptions} = $props();
   let current = $state.raw(untrack(() => options ?? {state:initialShell,project:false}));
+  let search = $state.raw(untrack(() => searchOptions));
   let table=$state.raw(untrack(()=>tableOptions));
   let notification=$state.raw(untrack(()=>toastOptions));
   export function update(patch: Partial<ShellOptions>) {current = {...current, ...patch};}
   export function updateTable(patch: Partial<DataTableOptions>) {table={...table!,...patch};}
+  export function updateSearch(patch: Partial<SearchFiltersOptions>) {search = {...search!, ...patch};}
   export function updateToast(patch: Partial<ToastOptions>) {notification={...notification!,...patch};}
 </script>
 
 {#snippet leading()}<span>Before</span>{/snippet}
 {#snippet actions()}<button type="button">Save</button>{/snippet}
 {#snippet sidebar()}<a href="#overview">Overview</a>{/snippet}
-{#if notification}
+{#snippet more()}<button type="button">More</button>{/snippet}
+{#snippet projectedDevice()}<p>Projected device</p>{/snippet}
+{#if search}
+  <SearchFilters state={search.state} onRequest={search.onRequest} onIntent={search.onIntent}
+    actions={search.project ? more : undefined} children={search.project ? projectedDevice : undefined}/>
+{:else if notification}
   <Toast state={notification.state} onRequest={notification.onRequest} onIntent={notification.onIntent}/>
 {:else if table}
   <DataTable state={table.state} onRequest={table.onRequest} onIntent={table.onIntent}/>

@@ -6,6 +6,8 @@ import {registerAppShell, type ShellRequestEvent} from '../../packages/core/src/
 import {shellState, type ShellIntent, type ShellState} from '../../packages/core/src/shell-contracts.js';
 import {registerToast, type ToastRequestEvent} from '../../packages/core/src/components/toast.js';
 import {toastState, type ToastIntent, type ToastState} from '../../packages/core/src/toast-contracts.js';
+import {registerSearchFilters, type SearchFilterEvent} from '../../packages/core/src/components/search-filters.js';
+import {searchFiltersState, type SearchFilterIntent, type SearchFiltersState} from '../../packages/core/src/search-filters-contracts.js';
 
 export const initialShell = shellState({title: 'Preferences', context: 'standalone'});
 export interface ShellOptions {
@@ -122,6 +124,50 @@ export function dataTableAdapterCases(mount: (target: HTMLElement, options: Data
       await expect.element(page.getByRole('table', {name: 'Household devices'})).toBeVisible();
     } finally {await app.unmount();}
     host.dispatchEvent(new CustomEvent('ha-data-table-request', {detail, cancelable: true}));
+    expect(observed).toHaveBeenCalledTimes(2);
+    expect(accepted).toHaveBeenCalledTimes(1);
+  });
+}
+
+export interface SearchFiltersOptions {
+  state: SearchFiltersState;
+  project: boolean;
+  onRequest?: (event: SearchFilterEvent) => void;
+  onIntent?: (intent: SearchFilterIntent) => void;
+}
+
+export const initialSearchFilters = searchFiltersState({
+  label: 'Devices', searchLabel: 'Search devices', actions: [{id: 'add', label: 'Add device'}],
+});
+
+export function searchFiltersAdapterCases(mount: (target: HTMLElement, options: SearchFiltersOptions) => Promise<{
+  update(patch: Partial<SearchFiltersOptions>): Promise<void>;
+  unmount(): Promise<void>;
+}>) {
+  test('projects search results and actions and ignores vetoed or nested requests', async () => {
+    registerSearchFilters();
+    const target = document.createElement('div');
+    document.body.append(target);
+    const observed = vi.fn(), accepted = vi.fn();
+    const app = await mount(target, {state: initialSearchFilters, project: false});
+    const host = target.querySelector('vyp-ha-search-filters')!;
+    const action = page.getByRole('button', {name: 'Add device', exact: true});
+    const detail = {kind: 'action', actionId: 'add'};
+    try {
+      await action.click();
+      await app.update({project: true, onRequest: event => {observed(event.detail); event.preventDefault();}, onIntent: accepted});
+      await expect.element(page.getByText('Projected device', {exact: true})).toBeVisible();
+      await expect.element(page.getByRole('button', {name: 'More'})).toBeVisible();
+      host.querySelector('p')!.dispatchEvent(new CustomEvent('ha-search-filters-request', {detail, bubbles: true, composed: true}));
+      await action.click();
+      expect(observed).toHaveBeenCalledExactlyOnceWith(detail);
+      expect(accepted).not.toHaveBeenCalled();
+      await app.update({onRequest: event => observed(event.detail), state: searchFiltersState({...initialSearchFilters, locale: 'es', query: 'Luz'})});
+      await expect.element(page.getByRole('searchbox')).toHaveValue('Luz');
+      await action.click();
+      expect(accepted).toHaveBeenCalledExactlyOnceWith(detail);
+    } finally {await app.unmount();}
+    host.dispatchEvent(new CustomEvent('ha-search-filters-request', {detail, cancelable: true}));
     expect(observed).toHaveBeenCalledTimes(2);
     expect(accepted).toHaveBeenCalledTimes(1);
   });

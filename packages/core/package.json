@@ -65,6 +65,14 @@
       "types": "./dist/components/date-range-field.d.ts",
       "import": "./dist/components/date-range-field.js"
     },
+      "./search-filters-contracts": {
+        "types": "./dist/search-filters-contracts.d.ts",
+        "import": "./dist/search-filters-contracts.js"
+      },
+      "./search-filters": {
+        "types": "./dist/components/search-filters.d.ts",
+        "import": "./dist/components/search-filters.js"
+      },
     "./data-table-contracts": {
       "types": "./dist/data-table-contracts.d.ts",
       "import": "./dist/data-table-contracts.js"

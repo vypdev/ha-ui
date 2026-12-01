@@ -538,6 +538,14 @@ same-document panel, isolated frame or standalone root.
 - [Dashboard Sections](sections-contract.md)
 - [Appearance snapshots](appearance-contract.md)
 
+## Search, filters and actions
+
+The four adapters export `SearchFilters`. Register the shared element from
+`@vypdev/ha-ui/search-filters` in the browser. Project a table or another
+result view into the default slot. The application receives query, filter,
+panel, retry and action requests, then supplies the accepted state and
+result phase. See the [search and filters contract](search-filters-contract.md).
+
 ## Number field bindings
 
 The four adapters export `NumberField`. Register the shared element from

@@ -242,6 +242,37 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     await page.getByText('plug · details',{exact:true}).waitFor();
     const dataTable={compactGeometry:true,localizedSpanishDark:true,sortMenu:true,groupedPages:true,keyboardSelection:true,rowAction:true};
 
+    await visit(page,origin,'tables-search-and-filters--open','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
+    const filterDialog=page.getByRole('dialog',{name:'Filtros',exact:true});
+    await filterDialog.waitFor();
+    assert.equal(await filterDialog.evaluate(dialog=>dialog.matches(':modal')&&getComputedStyle(dialog).direction==='rtl'),true);
+    await filterDialog.getByRole('button',{name:'Quitar filtros',exact:true}).click();
+    await filterDialog.getByRole('button',{name:'Cerrar',exact:true}).press('Escape');
+    await filterDialog.waitFor({state:'hidden'});
+    const filters=page.getByRole('button',{name:'Filtros',exact:true});
+    assert.equal(await filters.evaluate(button=>button.matches(':focus')),true);
+    const search=page.getByRole('searchbox',{name:'Buscar dispositivos',exact:true});
+    await search.fill('Lámpara');
+    await page.getByText('1 resultado',{exact:true}).waitFor();
+    const results=page.getByRole('table',{name:'Dispositivos de la integración',exact:true});
+    await results.getByRole('button',{name:'Lámpara',exact:true}).click();
+    const lastAction=page.locator('output[aria-label="Última acción"]');
+    await lastAction.filter({hasText:'Lámpara'}).waitFor();
+    await search.press('Escape');
+    assert.equal(await search.inputValue(),'');
+    await filters.click();
+    await filterDialog.getByRole('checkbox',{name:'Despacho',exact:true}).press('Space');
+    await filterDialog.getByRole('button',{name:'Mostrar resultados (1)',exact:true}).click();
+    await results.getByRole('button',{name:'Ventilador',exact:true}).waitFor();
+    await page.getByRole('button',{name:'Añadir dispositivo',exact:true}).click();
+    await lastAction.filter({hasText:'Añadir dispositivo'}).waitFor();
+    await page.setViewportSize({width:960,height:900});
+    await visit(page,origin,'tables-search-and-filters--open','&globals=locale:es;theme:dark;width:wide;motion:reduced');
+    await page.getByRole('complementary',{name:'Filtros',exact:true}).waitFor();
+    assert.equal(await filterDialog.count(),0);
+    const searchFilters={spanishDarkAndRtl:true,narrowModalAndFocusReturn:true,dockedPanel:true,searchAndClear:true,filterAndResult:true,actions:true};
+
+    await page.setViewportSize({width:360,height:760});
     await visit(page,origin,'forms-slider--right-to-left','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
     const slider=page.getByRole('slider',{name:'Brillo',exact:true});
     assert.equal(await slider.inputValue(),'65');
@@ -267,7 +298,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     const toastNotice={nativeTopLayer:true,spanish:true,keyboardCloseAndReopen:true};
 
     assert.deepEqual({errors,external,badAssets},{errors:[],external:[],badAssets:[]});
-    evidence.push({engine,version:browser.version(),panels,overflow,forms,implicitSubmit,decimalField,textArea,checkbox,select,dialog,card,layout,feedback,compact,settings,nativeDashboard,numberField,dateField,dateRangeField,dataTable,timeField,sliderField,toastNotice,errors,external,badAssets});
+    evidence.push({engine,version:browser.version(),panels,overflow,forms,implicitSubmit,decimalField,textArea,checkbox,select,dialog,card,layout,feedback,compact,settings,nativeDashboard,numberField,dateField,dateRangeField,dataTable,searchFilters,timeField,sliderField,toastNotice,errors,external,badAssets});
    }finally{await browser?.close();await isolated?.dispose();}
   });
   assert.equal(evidence.length,3,'Every supported browser family must pass');

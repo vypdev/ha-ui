@@ -1,7 +1,7 @@
 <script lang="ts">
  import {installedTable,applyInstalledTable} from './data-table-fixture.js';
  import type {DataTableIntent} from '@vypdev/ha-ui/data-table-contracts';
- import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-svelte';
+ import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,SearchFilters,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-svelte';
  import {shellState} from '@vypdev/ha-ui/shell-contracts';
  let settingsDrawer=$state(false);
  import {sectionsState,progressState,dateFieldState,dateRangeFieldState,dateRangeValue,timeFieldState,numberFieldState,sliderState,toastState,type NumberFieldValue,type DateFieldValue,type TimeFieldValue,type DateRangeValue} from '@vypdev/ha-ui';
@@ -10,6 +10,12 @@
  let settingsSpanish=$state(false),settingsVisible=$state(true),settingsName=$state('Kitchen'),settingsSaved=$state(''),settingsSubmits=$state(0);
  const setpointState=numberFieldState({label:'Installed setpoint',min:-10,max:35,step:0.25,required:true});
  const startDateState=dateFieldState({label:'Installed start date',min:'2024-02-01',max:'2024-04-30',today:'2024-02-28'});
+ import type {SearchFilterEvent} from '@vypdev/ha-ui/search-filters';
+ import type {SearchFilterIntent} from '@vypdev/ha-ui/search-filters-contracts';
+ import {installedSearch,acceptInstalledSearch} from './search-filters-fixture.js';
+ let search=$state.raw(installedSearch);
+ function checkSearch(event:SearchFilterEvent){if(event.detail.kind==='query'&&event.detail.value==='blocked')event.preventDefault();}
+ function acceptSearch(detail:SearchFilterIntent){search=acceptInstalledSearch(search,detail);}
  let table=$state.raw(installedTable),tableAction=$state('');
  function acceptTable(detail:DataTableIntent){
   table=applyInstalledTable(table,detail);
@@ -255,6 +261,7 @@ import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
  <DataTable id="bound-data-table" state={table} onIntent={acceptTable}
   onRequest={event=>{if(event.detail.kind==='row-action'&&event.detail.actionId==='edit')event.preventDefault();}} />
  <output aria-label="Installed table action">{tableAction}</output>
+ <SearchFilters id="bound-search" style="width:320px" state={search} onRequest={checkSearch} onIntent={acceptSearch}><p>Installed device results</p></SearchFilters>
  <Toast id="bound-toast" state={toastState({placement:'inline',open:notice!=='closed',tone:notice==='alert'?'alert':'status',
   message:notice==='alert'?'Settings sync paused.':'Settings synced.',actionLabel:notice==='alert'?'Retry settings':'',dismissLabel:'Close settings notice'})}
   onIntent={detail=>notice=detail.reason==='action'?'status':'closed'} />

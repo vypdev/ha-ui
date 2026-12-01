@@ -72,3 +72,5 @@ export type {SectionsProps} from './types.js';
 
 export {default as AppShell} from './AppShell.svelte';
 export type {AppShellProps} from './types.js';
+export {default as SearchFilters} from './SearchFilters.svelte';
+export type {SearchFiltersProps} from './types.js';
