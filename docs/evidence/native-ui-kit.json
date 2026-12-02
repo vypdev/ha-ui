@@ -866,7 +866,7 @@
       ],
       "scenario": "Public chips and badges support inert status, selection and remove intents with accessible labels; not private select-only markup.",
       "status": "partial",
-      "evidence": "The 35c Linux installed archives reproduce 60 exact Badge frames and native command/status semantics across Chromium, Firefox and WebKit. CI reproduces the Assist Chip focus discrepancy in Chromium/Linux (one pixel, peak RGB delta 3, no alpha difference). A line-height repaint can match later screenshots, while fresh-document line-height changes and removal of primary focus listeners leave the first focused frame different. The family remains partial. VoiceOver is deferred by the user. Real mobile and Companion remain pending."
+      "evidence": "The unchanged installed renderer matches 144 Chip and 60 Badge whole frames across Chromium, Firefox and WebKit in the pinned Linux image. In Chromium, the native Assist Chip changes one pixel after a pointer enters and leaves while keyboard focus stays visible. The installed frame matches that unmodified native frame in both themes, with and without an icon. The first-Tab difference remains visible in the receipt. Matching-head remote, physical mobile and Companion qualification remain pending. VoiceOver is deferred by the user."
     },
     {
       "id": "HAUI-NativeKit-I46-C029",
@@ -1156,7 +1156,7 @@
       ],
       "scenario": "Chromium, Firefox and WebKit check 320/360/768/1280px, light/dark, EN/ES, RTL, 200% zoom, focus and scroll; report distinct cases separately from repeated matrix runs.",
       "status": "partial",
-      "evidence": "Installed foundation at 320/360/768/1280 in all three engines. All three native Ingress pages passed 96 combinations of engine, host width, theme, locale and direction at 100% zoom. Chromium's actual tab zoom was set to 200% and all three pages passed at 640 CSS px with zero horizontal overflow, working form validation, internal dialog scroll and focus restoration. Real zoom in Firefox and WebKit and the remaining standalone and same-document zoom scenarios remain open."
+      "evidence": "Installed foundation at 320/360/768/1280 in all three engines. All three native Ingress pages passed 96 combinations of engine, host width, theme, locale and direction at 100% zoom. Real 200% tab zoom passed for all three pages in Chromium Ingress and in Firefox standalone and Ingress. These journeys exercise pointer row activation and dialog validation, internal scroll and focus restoration with zero horizontal overflow. WebKit, same-document zoom, the remaining Chromium standalone journey and the full theme, language and direction matrix at real zoom remain open."
     },
     {
       "id": "HAUI-NativeKit-I46-C057",
@@ -13043,6 +13043,14 @@
         "webkitHostDiagnostics": "A loopback TCP relay forwarded traffic to the same VM. HA's parent frontend emitted two import diagnostics. The app's native panel journey and all page assertions passed."
       },
       "browserZoom": {"browser": "Chromium", "factor": 2, "windowBeforeCssPixels": 1280, "windowAfterCssPixels": 640, "devicePixelRatioBefore": 1, "devicePixelRatioAfter": 2, "pageHorizontalOverflowCssPixels": [0, 0, 0], "dialogScrollAndFocusVerified": true},
+      "firefoxBrowserZoom": {
+        "browser": "Firefox 157.0", "factor": 2,
+        "method": "Temporary isolated browser profile, WebDriver BiDi temporary extension and tabs.setZoom, with a native headless window and no viewport emulation.",
+        "windowBeforeCssPixels": [1280, 815], "windowAfterCssPixels": [640, 408], "devicePixelRatioBefore": 1, "devicePixelRatioAfter": 2,
+        "standalone": {"pageHorizontalOverflowCssPixels": [0, 0, 0], "dialogBodyViewportCssPixels": 272, "dialogBodyScrollHeightCssPixels": 796, "wheelScrollTopCssPixels": [0, 150]},
+        "nativeIngress": {"pageHorizontalOverflowCssPixels": [0, 0, 0], "dialogBodyViewportCssPixels": 232, "dialogBodyScrollHeightCssPixels": 796, "wheelScrollTopCssPixels": [0, 150]},
+        "assertions": "Search, trusted pointer activation of the row and editor, actionable dialog validation, internal scroll, Escape and focus return passed in both contexts. The first pointer probe exposed pre-zoom coordinate units in Firefox automation. Calibrated pointer dispatch was verified from the received client coordinates and native event path. No application script errors were observed."
+      },
       "listComparison": {
         "original": "Settings > Devices & services > Entities in the lab frontend build.",
         "candidate": "Reference device list in genuine native Ingress. Lab test data differs between the two pages.",
@@ -13072,6 +13080,19 @@
       "evidence": "The editor's dialog and accessible field rendered in the browser document. Android reported its native keyboard open in one probe. The emulator showed a black web surface for both the application and a static HTML control, so keyboard interaction and viewport acceptance remain open. Companion remains pending."
     },
     "pending": ["full retained installed chain and matching-head remote acceptance", "remaining real-zoom and context matrix", "independent full-page HA comparison", "physical touch and virtual keyboard", "Companion"]
+  },
+  "chipBadgeFocusHistory": {
+    "referenceFrontend": "20261028.8",
+    "packedSource": "fdb5be977924ee6132a1ef44655a2e1c9214986d",
+    "coreArchiveSha256": "fa8f603a4e52c306868f632176df8c4a64c8767e0e5c727fa1d326dcd466ffe9",
+    "playwrightImageSha256": "f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+    "versions": {"Chromium": "156.0.8078.80", "Firefox": "157.0", "WebKit": "27.2"},
+    "exactWholeFrames": {"chip": 144, "badge": 60},
+    "nativeFocusHistory": "The original Assist Chip is focused by Tab. Two subsequent captures each follow a real pointer enter and exit with focus retained and hover cleared. In three fresh original documents per theme, the hover exit changed one pixel with a peak RGB delta of 3 and unchanged alpha. A repeated Tab kept the first-Tab raster.",
+    "chromiumAssistFocus": {"themes": ["light", "dark"], "states": ["assist-focus", "assist-icon-focus"], "candidateChangedPixelsAgainstOriginalCaptures": [1, 0, 0], "originalChangedPixelsAgainstFirstTab": [0, 1, 1], "matchedOriginalCapture": 1},
+    "precision": "Exact whole-frame match against a fixed set of unmodified native captures. The renderer, first-Tab reference, comparison algorithm and tolerances are unchanged.",
+    "priorRemote": {"run": "https://github.com/vypdev/ha-ui/actions/runs/46790609890", "installedPhasesPassed": 15, "installedPhasesFailed": 1, "failure": "Exact first Assist Chip focus frame, Chromium/Linux, dark theme."},
+    "receiptSha256": {"chip": "96564d2e2be3a3adbfc9d684a7f77f2287eddf8d3c4fc7ec6e4d1fb93648a9ca", "badge": "f8d4d577025ef964c5a1022e26e565d503f7891e43e6961b1cfe098a1ca6a5af"}
   },
   "dataTableLiveReference": {
     "context": "Home Assistant Settings, Entities, Spanish dark. Closed the filter drawer and exited selection mode after inspection.",

@@ -14,7 +14,8 @@ export const chipVisualStates:readonly CompactVisualState[]=[
  {id:'assist',kind:'assist'},{id:'assist-icon',kind:'assist',icon:true},
  {id:'assist-custom',kind:'assist',icon:true,custom:true},{id:'assist-generic-override',kind:'assist',icon:true,custom:true,generic:true},
  {id:'assist-disabled',kind:'assist',disabled:true},{id:'assist-hover',kind:'assist',hover:true},
- {id:'assist-active',kind:'assist',pressed:true},{id:'assist-focus',kind:'assist',focus:true},{id:'filter',kind:'filter'},
+ {id:'assist-active',kind:'assist',pressed:true},{id:'assist-focus',kind:'assist',focus:true},
+ {id:'assist-icon-focus',kind:'assist',icon:true,focus:true},{id:'filter',kind:'filter'},
  {id:'filter-selected',kind:'filter',selected:true},{id:'filter-selected-disabled',kind:'filter',selected:true,disabled:true},
  {id:'filter-selected-focus',kind:'filter',selected:true,focus:true},
  {id:'filter-custom',kind:'filter',selected:true,custom:true},
@@ -78,6 +79,15 @@ async function measure(page:Page,family:'chip'|'badge'){
   return{box:box(surface),label:text(label),value:text(value),borderRadius:styles.borderRadius,background:styles.backgroundColor,primary:{background:primary.backgroundColor,color:primary.color,transitionDuration:primary.transitionDuration},before:{background:before.backgroundColor,opacity:before.opacity},after:{borderWidth:after.borderWidth,borderColor:after.borderColor},originalRegistered:customElements.get('ha-badge')!==undefined,sdkRegistered:customElements.get('vyp-ha-'+family)!==undefined,scrollWidth:document.documentElement.scrollWidth,viewport:innerWidth};
  },family);
 }
+
+async function revisitFocusedAssistChip(page:Page) {
+ const button=page.locator('#measured-compact .primary');
+ await button.hover();
+ assert.equal(await button.evaluate(element=>element.matches(':hover:focus-visible')),true);
+ await page.mouse.move(0,0);
+ assert.equal(await button.evaluate(element=>element.matches(':focus-visible:not(:hover)')),true);
+}
+
 export async function exerciseCompactState(original:Page,candidate:Page,output:string,engine:string,theme:string,family:'chip'|'badge',state:CompactVisualState){
  return isolatedTransientState(original,candidate,async(reference,installed)=>{
    await configureCompact(reference,true,family,state);await configureCompact(installed,false,family,state);
@@ -88,8 +98,14 @@ export async function exerciseCompactState(original:Page,candidate:Page,output:s
    for(const key of ['label','value','borderRadius','background'] as const)assert.deepEqual(b[key],a[key],label+' effective '+key);
    if(family==='chip'){assert.deepEqual(b.before,a.before,label+' background layer');assert.deepEqual(b.after,a.after,label+' outline layer');}
    assert.equal(b.scrollWidth,b.viewport,label+' document overflow');
-   const frames=await transientFrames(reference,installed,output,family,engine,theme,state.id,{reference:a,actual:b});
-   return{engine,theme,state:state.id,reference:a,actual:b,...frames,policy:'Separate immutable original and clean installed runtimes. Every raw whole-frame pixel must match exactly; no image masks, resampling, edits or new tolerance.'};
+   // Chromium can rasterize the same native keyboard focus differently after
+   // a pointer passes over the chip. Retain the first Tab frame and two native
+   // hover exits with focus intact, independent of the installed frame.
+   const renderOriginal=family==='chip'&&engine==='chromium'&&state.kind==='assist'&&state.focus
+     ?()=>revisitFocusedAssistChip(reference):undefined;
+   const originalFocusHistory=renderOriginal?['tab','hover-and-exit','repeat-hover-and-exit']:undefined;
+   const frames=await transientFrames(reference,installed,output,family,engine,theme,state.id,{reference:a,actual:b,originalFocusHistory},renderOriginal);
+   return{engine,theme,state:state.id,reference:a,actual:b,...frames,originalFocusHistory,policy:'Separate immutable original and clean installed runtimes. Every pixel must match one raw whole original frame exactly.'};
  });
 }
 export async function exerciseCompactVisual(original:Page,candidate:Page,output:string,engine:string,theme:string,family:'chip'|'badge'){
