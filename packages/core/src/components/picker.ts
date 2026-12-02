@@ -62,7 +62,10 @@ export class HaPicker extends LitElement {
       display: block; margin: 0 0 var(--ha-space-2, 8px);
       line-height: normal; overflow-wrap: anywhere;
     }
-    .overline {font-size: .75em; line-height: 1.15rem; color: var(--mdc-select-label-ink-color, var(--_context));}
+    .overline {
+      font-size: .75em; line-height: calc(1.15 * var(--ha-font-size-m, 14px));
+      color: var(--mdc-select-label-ink-color, var(--_context));
+    }
     .helper {color: var(--_context); margin: var(--ha-space-2, 8px) 0 0; overflow-wrap: anywhere;}
     button {
       border: 0; color: inherit; background: transparent; padding: 0; font: inherit; cursor: pointer;

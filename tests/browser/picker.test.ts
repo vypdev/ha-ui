@@ -98,6 +98,20 @@ test('uses the HA field, search and row sizes in the compact sheet and desktop p
   expect([clear.width, clear.height]).toEqual([32, 44]);
   expect(arrow.left + arrow.width / 2 - (clear.left + clear.width / 2)).toBe(32);
   expect(root.querySelector('.trigger path')?.getAttribute('d')).toMatch(/^M20 2H4/u);
+
+  const label = root.querySelector('.overline')!;
+  const hostFont = document.documentElement.style.fontSize;
+  try {
+    element.style.setProperty('--ha-font-size-m', '14px');
+    for (const fontSize of ['14px', '16px']) {
+      document.documentElement.style.fontSize = fontSize;
+      expect(getComputedStyle(label).lineHeight).toBe('16.1px');
+    }
+    element.style.setProperty('--ha-font-size-m', '16px');
+    expect(getComputedStyle(label).lineHeight).toBe('18.4px');
+  } finally {
+    document.documentElement.style.fontSize = hostFont;
+  }
 });
 
 function touch(target: Element, type: string, time: number, x: number, y: number, contacts = 1, cancelable = true) {

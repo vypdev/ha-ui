@@ -1037,7 +1037,7 @@
       ],
       "scenario": "Area picker renders inert area metadata, empty/missing data and controlled selection with bounded labels.",
       "status": "partial",
-      "evidence": "The shared renderer accepts bounded area IDs and literal metadata, reports missing and empty entries with localized copy, and preserves the query while changing between the modal and anchored modes. All four installed adapters select supplied areas. Next.js, Nuxt and SvelteKit pass area search and selection after hydration. In 36 independent native comparisons, the panel and search matched geometry in the anchored and sheet modes and the keyboard accepted the same area. The installed picker sheet and original HA agreed on dismissal across 44 emulated Chromium touch journeys spanning entity, area and icon pickers. The wholeRegistryDeviceDetailEditorQualification matches all 48 clear-icon centers and tests clearing and canceling a device editor draft in each engine. Complete raster comparisons and physical-device acceptance remain open."
+      "evidence": "The shared renderer accepts bounded area IDs and literal metadata, reports missing and empty entries with localized copy, and preserves the query while changing between the modal and anchored modes. All four installed adapters select supplied areas. Next.js, Nuxt and SvelteKit pass area search and selection after hydration. In 36 independent native comparisons, the panel and search matched geometry in the anchored and sheet modes and the keyboard accepted the same area. The installed picker sheet and original HA agreed on dismissal across 44 emulated Chromium touch journeys spanning entity, area and icon pickers. The wholeRegistryDeviceDetailEditorQualification matches all 48 clear-icon centers and tests clearing and canceling a device editor draft in each engine. The deviceEditorPickerTypographyQualification matches both text rectangles in all 48 selected-area comparisons, with 32 exact field crops. Complete raster comparisons and physical-device acceptance remain open."
     },
     {
       "id": "HAUI-NativeKit-I46-C046",
@@ -15263,6 +15263,26 @@
     "draftJourneys": "In Chromium, Firefox and WebKit at 360 CSS pixels, clearing the selected area makes the draft empty. Cancel and reopen restore the original area on both screens. Both editors close with Cancel after the check.",
     "remaining": "The selected area text still carries a vertical paint offset. The standalone desktop sidebar and the page behind the editor contribute to the full-frame differences. Chromium dark also retains the previously observed one-channel label-fill variation. Complete raster agreement, physical devices, Companion and matching-revision remote CI remain open.",
     "receiptSha256": {"Chromium": "7cf8bd8d603941669b8b769ac58c0108822bc76508115af757305a425ea0ebd6", "Firefox": "ff663b5188a1c2ef2ecd68f67ccd63ec168d07b030716c90161c6ab38398fd76", "WebKit": "bdb9a410e7dae43c127078756ba49aa6055819835679ed9d01d67bbb5f5dff40", "draftJourneys": "550fea8529abac7d1c580ee10fc804d18d6dc0ed6de82935a27027cfb8cd5691"}
+  },
+  "deviceEditorPickerTypographyQualification": {
+    "reference": "The same Demo AC and selected area from wholeRegistryDeviceDetailEditorQualification. The browser clock, stock frontend and supplied registry data are identical. Firefox waits for the translated Device info and Controls headings before capture.",
+    "upstream": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-combo-box-item.ts", "sha256": "54793f6ad3ee75e1a51305a1c66331ead16c20e988464346428d821d84aed4d0"},
+    "baseline": {"revision": "644c49e396a6b11f392fdcfe256b68ba750860f0", "coreArchiveSha256": "6b8abe96c9d8842972bebe156f7e73c83659453121aabecda70db03d3f4454db"},
+    "candidate": {"coreCohort": "sha256:a4f32dbc2732df0f73034104e6c88729a49b2ab70d37dea19b96d6bc01b20745", "coreArchiveSha256": "cbc880240232129d9197ab4704ab458c899d1062ddd61cf45710e41f0fe6880e"},
+    "change": "The picker overline derives its line height from the scoped font token. The browser regression test keeps the 16.1 CSS pixel line height with both 14 and 16 pixel document roots. Raising the scoped font size from 14 to 16 pixels changes the line height to 18.4 pixels.",
+    "matrix": {
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"}, "theme": ["light", "dark"], "direction": ["ltr", "rtl"], "locale": "en-US",
+      "viewportsCssPixels": [[320, 840], [360, 840], [768, 840], [1280, 840]], "configurations": 48,
+      "matchingLabelTextRectanglesBeforeAndAfter": [16, 48], "matchingSelectedValueTextRectanglesBeforeAndAfter": [0, 48],
+      "matchingDialogRectangles": 48, "matchingClearCenters": 48,
+      "exactAreaFieldCropsBeforeAndAfter": [0, 32], "candidateChangedPixelsInAreaCropRange": [0, 58],
+      "wholeEditorFramesWithFewerChangedPixels": 48, "exactEditorInteriorCrops": 26,
+      "maximumEditorInteriorPixelsDifferingByMoreThanOneChannelLevelPercent": 0.1504,
+      "candidateFocusRestoredAfterCancel": 48, "documentedPageErrors": 0
+    },
+    "compactChromiumExample": {"viewportCssPixels": [360, 840], "theme": "light", "direction": "ltr", "wholeEditorChangedPixelsBeforeAndAfter": [4830, 4116], "editorInteriorPixelsWithChannelDifferenceGreaterThanOneBeforeAndAfter": [735, 28]},
+    "remaining": "Area icon and button antialiasing can still vary. The desktop sidebar, page behind the editor and Chromium dark label-fill shade remain the largest full-frame differences. Physical devices, Companion and matching-revision remote CI remain open.",
+    "receiptSha256": {"Chromium": "9eb7e28cb86aed92b8260abd1fb2404df48bb7075607d4485b21538adac1fe6b", "Firefox": "2ff1fe8b08da8c8e2abae3b326215c17bf10206c32c535597491c4dde9d191f1", "WebKit": "ed6bb2d6422c3e7920a4a4f158aed2cf3b6a6b752da77005661de5e561648db4"}
   },
   "installedRegistryDeviceToolbar": {
     "baselineRevision": "69f08abe5b1180e7a529e38d19a9d30fdb0f77d5",
