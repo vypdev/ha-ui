@@ -346,7 +346,7 @@ class SettingsFixture{
  checkRange(event:DateRangeEvent){if(event.detail.value?.end.date==='2024-03-02')event.preventDefault();}
  checkBrightness(event:SliderEvent){if(event.detail.value===25)event.preventDefault();}
  readonly shell=computed(()=>shellState({title:'App workspace',context:'standalone',drawerOpen:this.drawerOpen()}));
- readonly dashboard=sectionsState({label:'Installed dashboard',layout:'masonry',items:[{id:'job',columns:6,compactColumns:12},{id:'controls',columns:6,compactColumns:12}]});
+ readonly dashboard=sectionsState({label:'Installed dashboard',layout:'masonry',columns:24,items:[{id:'job',columns:12,compactColumns:12},{id:'controls',columns:12,compactColumns:12}]});
  readonly progress=computed(()=>progressState(this.spanish()?{label:'Importación',value:3,max:4}:{label:'Import'}));
  readonly section=computed(()=>settingsSectionState({heading:this.spanish()?'Preferencias de integración':'Integration preferences',description:this.spanish()?'Solo esta app':'This app only'}));readonly row=computed(()=>formRowState({heading:this.spanish()?'Nombre para mostrar':'Display name',description:this.name()}));readonly actions=computed(()=>pageActionsState({label:this.spanish()?'Acciones de preferencias':'Preference actions'}));
  edit(event:Event){this.name.set((event.target as HTMLInputElement).value);}save(event:SubmitEvent){event.preventDefault();this.saved.set(JSON.stringify([...new FormData(event.currentTarget as HTMLFormElement)]));this.submits.update(v=>v+1);}

@@ -19,6 +19,8 @@ export async function exerciseFrameworkSettings(page:Page){
  const progress=dashboard.getByRole('progressbar',{name:'Import',exact:true});
  await progress.waitFor();
  assert.equal(await progress.getAttribute('aria-valuenow'),null);
+ const sectionGrid=dashboard.locator('[part=sections]');
+ assert.equal(await sectionGrid.evaluate(grid=>getComputedStyle(grid).getPropertyValue('--tracks').trim()),'24');
  const projected=dashboard.getByRole('button',{name:'Import options',exact:true});
  await projected.focus();
  await dashboard.evaluate(host=>{host.style.width='320px';});
@@ -26,6 +28,7 @@ export async function exerciseFrameworkSettings(page:Page){
    const cells=document.querySelector('#bound-dashboard')!.shadowRoot!.querySelectorAll('[part=card]');
    return cells[1].getBoundingClientRect().top>cells[0].getBoundingClientRect().bottom;
  });
+ assert.equal(await sectionGrid.evaluate(grid=>getComputedStyle(grid).getPropertyValue('--tracks').trim()),'12');
  assert.equal(await projected.evaluate(button=>button===document.activeElement),true);
  await section.getByRole('heading',{name:'Integration preferences',exact:true}).waitFor();
  assert.equal(await section.locator('vyp-ha-form-row').evaluate(host=>getComputedStyle(host.shadowRoot!.querySelector('.row')!).flexDirection),'row');

@@ -1045,7 +1045,8 @@ checks cover the behavior of the public interface.
 ### Sections (C041)
 
 Sections uses the 12-track card grid, 8 px gaps, and 56 px row unit from
-Home Assistant. Applications can set a different span for compact containers
+Home Assistant. A double section can use 24 tracks on wide containers and
+returns to 12 when compact. Applications can set a different compact span
 and can opt into masonry placement based on measured content heights. Named
 slots keep content, keyboard navigation, and assistive reading in the same
 order as the item list when cards resize or their content changes.
@@ -1060,6 +1061,14 @@ order as the item list when cards resize or their content changes.
 | tests/contracts/sections.test.ts | create |
 | tests/browser/sections.test.ts | create |
 | docs/sections-contract.md | create |
+
+### Configuration reference pages (C042–C043, C049–C053)
+
+The [configuration reference application](../examples/consumers/README.md#configuration-reference-application)
+connects a searchable device list, detail form and edit dialog. It owns routing,
+filters, accepted changes and retry. The same app mounts in a host document,
+runs in a standalone document and can be framed at a nested path. The frame
+applies explicit appearance snapshots from its configured parent.
 
 ### Appearance snapshots (C049–C053)
 

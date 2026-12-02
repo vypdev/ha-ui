@@ -1,7 +1,7 @@
 import {LitElement, css, html, nothing} from 'lit';
 import {repeat} from 'lit/directives/repeat.js';
 import {styleMap} from 'lit/directives/style-map.js';
-import {placeSectionCards, sectionsState, type SectionsState} from '../sections-contracts.js';
+import {placeSectionCards, SECTION_COLUMNS, sectionsState, type SectionsState} from '../sections-contracts.js';
 import {markComponent, registerComponent} from './registration.js';
 
 export class HaSections extends LitElement {
@@ -12,7 +12,8 @@ export class HaSections extends LitElement {
     .sections {
       position: relative;
       display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
+      --tracks: var(--section-tracks);
+      grid-template-columns: repeat(var(--tracks), minmax(0, 1fr));
       grid-auto-flow: row;
       align-items: start;
       row-gap: var(--ha-section-grid-row-gap, 8px);
@@ -29,6 +30,7 @@ export class HaSections extends LitElement {
       overflow-wrap: anywhere;
     }
     @container (max-width: 430px) {
+      .sections {--tracks: 12;}
       .cell {--span: var(--compact-columns);}
     }
     .sections[data-masonry] {display: block; block-size: var(--masonry-height);}
@@ -41,13 +43,14 @@ export class HaSections extends LitElement {
       --track-space: calc(100% + var(--ha-section-grid-column-gap, 8px));
       position: absolute;
       inset-block-start: var(--masonry-top, 0px);
-      inset-inline-start: calc(var(--track-space) * var(--masonry-column, 0) / 12);
-      inline-size: max(0px, calc(var(--track-space) * var(--span) / 12 - var(--ha-section-grid-column-gap, 8px)));
+      inset-inline-start: calc(var(--track-space) * var(--masonry-column, 0) / var(--tracks));
+      inline-size: max(0px, calc(var(--track-space) * var(--span) / var(--tracks) - var(--ha-section-grid-column-gap, 8px)));
     }
   `;
 
   #state = sectionsState({});
   #observer: ResizeObserver | undefined;
+  #placementFrame = 0;
 
   get state(): SectionsState {return this.#state;}
 
@@ -74,7 +77,11 @@ export class HaSections extends LitElement {
     const surface = this.renderRoot.querySelector<HTMLElement>('.sections')!;
     const gap = surface.querySelector<HTMLElement>('.row-gap')!;
     const cells = Array.from(surface.querySelectorAll<HTMLElement>('.cell'));
-    this.#observer = new ResizeObserver(() => this.#place(surface, gap, cells));
+    this.#observer = new ResizeObserver(() => {
+      // Placing cards changes the measured surface height. Write after observer delivery.
+      cancelAnimationFrame(this.#placementFrame);
+      this.#placementFrame = requestAnimationFrame(() => this.#place(surface, gap, cells));
+    });
     this.#observer.observe(surface);
     this.#observer.observe(gap);
     for (const cell of cells) this.#observer.observe(cell);
@@ -84,6 +91,7 @@ export class HaSections extends LitElement {
   #stopObserving() {
     this.#observer?.disconnect();
     this.#observer = undefined;
+    cancelAnimationFrame(this.#placementFrame);
   }
 
   #place(surface: HTMLElement, gapProbe: HTMLElement, cells: HTMLElement[]) {
@@ -92,7 +100,8 @@ export class HaSections extends LitElement {
       const style = getComputedStyle(cell);
       return {columns: Number(style.getPropertyValue('--span')), height: Number.parseFloat(style.blockSize) || 0};
     });
-    const {positions, height} = placeSectionCards(cards, gap);
+    const tracks = Number(getComputedStyle(surface).getPropertyValue('--tracks')) === 24 ? 24 : SECTION_COLUMNS;
+    const {positions, height} = placeSectionCards(cards, gap, tracks);
     for (const [index, cell] of cells.entries()) {
       const {column, top} = positions[index];
       cell.style.setProperty('--masonry-column', String(column));
@@ -102,10 +111,10 @@ export class HaSections extends LitElement {
   }
 
   protected render() {
-    const {items, layout, label} = this.state;
+    const {items, layout, label, columns = SECTION_COLUMNS} = this.state;
     return html`
       <div class="sections" part="sections" role=${label ? 'region' : nothing}
-        aria-label=${label || nothing} ?data-masonry=${layout === 'masonry'}>
+        aria-label=${label || nothing} ?data-masonry=${layout === 'masonry'} style=${styleMap({'--section-tracks': String(columns)})}>
         ${layout === 'masonry' ? html`<span aria-hidden="true" class="row-gap"></span>` : nothing}
         ${repeat(items, item => item.id, item => html`
           <div class="cell" part="card" style=${styleMap({

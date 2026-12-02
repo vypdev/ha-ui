@@ -84,4 +84,29 @@ describe('Dashboard Sections', () => {
     await host.updateComplete;
     expect(position(host).map(cell => cell.y)).toEqual([0, 38, 86, 134]);
   });
+
+  it('contains 24 desktop tracks and repacks the same nodes into 12 compact tracks in both modes', async () => {
+    const host = await dashboard('grid');
+    const double = [12, 6, 6, 24].map((columns, index) => ({...items[index], columns}));
+    const root = host.shadowRoot!.querySelector<HTMLElement>('.sections')!;
+    const scales = (trackCount: number) => getComputedStyle(root).gridTemplateColumns.split(' ').length === trackCount;
+    const focused = host.querySelector<HTMLButtonElement>('[slot="four"] button')!;
+    focused.focus();
+    host.state = sectionsState({columns: 24, items: double});
+    await host.updateComplete;
+    expect(scales(24)).toBe(true);
+    expect(position(host).map(({x, width}) => [x, width])).toEqual([[0, 296], [304, 144], [456, 144], [0, 600]]);
+    host.style.width = '320px';
+    expect(scales(12)).toBe(true);
+    expect(position(host).map(({x, y, width}) => [x, y, width])).toEqual([[0, 0, 320], [0, 128, 320], [0, 176, 320], [0, 224, 320]]);
+    host.state = sectionsState({columns: 24, items: double, layout: 'masonry'});
+    await host.updateComplete;
+    expect(position(host).map(({y}) => y)).toEqual([0, 128, 176, 224]);
+    host.dir = 'rtl';
+    host.style.width = '600px';
+    await expect.poll(() => position(host).map(({x, y, width}) => [x, y, width]))
+      .toEqual([[304, 0, 296], [152, 0, 144], [0, 0, 144], [0, 128, 600]]);
+    expect(document.activeElement).toBe(focused);
+    expect(host.querySelector('[slot="four"] button')).toBe(focused);
+  });
 });

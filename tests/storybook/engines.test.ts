@@ -121,6 +121,14 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     assert.equal(await dashboard.locator('.cell[part=card]').count(),4);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     assert.equal(await dashboard.locator('.cell[part=card]').first().evaluate(cell=>cell.getBoundingClientRect().width),await dashboard.evaluate(region=>region.getBoundingClientRect().width));
+    await visit(page,origin,'composition-sections--double-width','&globals=locale:es;theme:dark');
+    const double = page.locator('vyp-ha-sections');
+    const tracks = double.locator('[part=sections]');
+    await double.evaluate(host => {host.style.inlineSize = '600px';});
+    assert.equal(await tracks.evaluate(grid => getComputedStyle(grid).getPropertyValue('--tracks').trim()), '24');
+    await double.evaluate(host => {host.style.inlineSize = '320px'; host.setAttribute('dir', 'rtl');});
+    assert.equal(await tracks.evaluate(grid => getComputedStyle(grid).getPropertyValue('--tracks').trim()), '12');
+    assert.deepEqual(await double.getByRole('heading', {level: 3}).allTextContents(), ['Clima', 'Iluminación', 'Energía', 'Entrada']);
     await visit(page,origin,'composition-application-shell--narrow','&globals=locale:es;theme:light;width:narrow');
     const drawerButton=page.getByRole('button',{name:'Abrir menú',exact:true});
     await drawerButton.click();
@@ -132,7 +140,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     assert.equal(await drawerButton.getAttribute('aria-expanded'),'false');
     await visit(page,origin,'composition-application-shell--embedded');
     assert.equal(await page.locator('vyp-ha-app-shell').getByRole('navigation').count(),0);
-    const nativeDashboard={staticUnknownProgress:true,spanReflow:true,localizedSpanishDark:true,modalAndEmbeddedShell:true};
+    const nativeDashboard={staticUnknownProgress:true,spanReflow:true,doubleWidthDesktopAndCompactRtl:true,localizedSpanishDark:true,modalAndEmbeddedShell:true};
 
     await visit(page,origin,'forms-number-field--default','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
     const spinbutton=page.getByRole('spinbutton',{name:'Temperatura objetivo',exact:true});

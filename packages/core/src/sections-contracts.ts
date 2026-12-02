@@ -1,6 +1,7 @@
 import {presentationText} from './presentation-text.js';
 
 export const SECTION_COLUMNS = 12;
+export type SectionColumns = 12 | 24;
 
 export interface SectionItem {
   readonly id: string;
@@ -13,6 +14,7 @@ export interface SectionsState {
   readonly items: readonly SectionItem[];
   readonly layout: 'grid' | 'masonry';
   readonly label: string;
+  readonly columns?: SectionColumns;
 }
 
 export class SectionsInputError extends Error {
@@ -37,34 +39,36 @@ function span(value: unknown, minimum: number, maximum: number): value is number
 }
 
 export function sectionsState(raw: unknown): SectionsState {
-  const {items = [], layout = 'grid', label = ''} = record(raw, ['items', 'layout', 'label']);
+  const {items = [], layout = 'grid', label = '', columns: tracks = SECTION_COLUMNS} = record(raw, ['items', 'layout', 'label', 'columns']);
   if (!Array.isArray(items) || items.length > 128 || (layout !== 'grid' && layout !== 'masonry')
-    || !presentationText(label, 256, true)) throw new SectionsInputError();
+    || !presentationText(label, 256, true) || (tracks !== SECTION_COLUMNS && tracks !== 24)) throw new SectionsInputError();
 
   const ids = new Set<string>();
   const entries = Array.from(items, item => {
-    const {id, columns = SECTION_COLUMNS, compactColumns = columns, rows = 0} =
+    const {id, columns = tracks, compactColumns, rows = 0} =
       record(item, ['id', 'columns', 'compactColumns', 'rows']);
     if (typeof id !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/u.test(id) || ids.has(id)
-      || !span(columns, 1, SECTION_COLUMNS) || !span(compactColumns, 1, SECTION_COLUMNS)
-      || !span(rows, 0, 24)) throw new SectionsInputError();
+      || !span(columns, 1, tracks) || !span(rows, 0, 24)) throw new SectionsInputError();
+    const compact = compactColumns === undefined ? Math.min(columns, SECTION_COLUMNS) : compactColumns;
+    if (!span(compact, 1, SECTION_COLUMNS)) throw new SectionsInputError();
 
     ids.add(id);
-    return Object.freeze({id, columns, compactColumns, rows});
+    return Object.freeze({id, columns, compactColumns: compact, rows});
   });
-  return Object.freeze({items: Object.freeze(entries), layout, label});
+  const normalized: SectionsState = {items: Object.freeze(entries), layout, label};
+  return Object.freeze(tracks === SECTION_COLUMNS ? normalized : {...normalized, columns: tracks});
 }
 
 /** Pack along the logical inline axis while preserving row-major reading order. */
-export function placeSectionCards(cards: readonly {columns: number; height: number}[], gap: number) {
-  const columnBottoms = Array<number>(SECTION_COLUMNS).fill(0);
+export function placeSectionCards(cards: readonly {columns: number; height: number}[], gap: number, tracks: SectionColumns = SECTION_COLUMNS) {
+  const columnBottoms = Array<number>(tracks).fill(0);
   let previousTop = 0;
   let previousColumn = 0;
 
   const positions = cards.map(({columns, height}) => {
     let bestTop = Infinity;
     let bestColumn = 0;
-    for (let column = 0; column <= SECTION_COLUMNS - columns; column++) {
+    for (let column = 0; column <= tracks - columns; column++) {
       const firstAllowedTop = column < previousColumn ? previousTop + Math.max(gap, 1) : previousTop;
       const occupied = Math.max(...columnBottoms.slice(column, column + columns));
       const top = Math.max(firstAllowedTop, occupied);

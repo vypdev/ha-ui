@@ -18,15 +18,24 @@ describe('Sections state', () => {
   it('rejects invalid and ambiguous placement without coercion', () => {
     for (const raw of [
       undefined, null, [], {extra: true}, {[Symbol()]: 'value'}, {label: 99},
-      {layout: 'dense'}, {items: {}}, {items: Array(129).fill({id: 'valid'})},
+      {layout: 'dense'}, {columns: 18}, {columns: '24'}, {items: {}}, {items: Array(129).fill({id: 'valid'})},
       {items: Array(1)}, {items: [{id: '<invalid>'}]}, {items: [{}]},
       {items: [{id: 'dup'}, {id: 'dup'}]}, {items: [{id: 'x', columns: 13}]},
       {items: [{id: 'x', compactColumns: 0}]}, {items: [{id: 'x', rows: 25}]},
+      {columns: 24, items: [{id: 'x', columns: 25}]}, {columns: 24, items: [{id: 'x', columns: 24, compactColumns: 13}]},
       {items: [{id: 'x', columns: '6'}]}, {items: [{id: 'x', rows: 1.5}]},
     ]) {
       expect(() => sectionsState(raw)).toThrow(SectionsInputError);
     }
     expect(new SectionsInputError().code).toBe('invalid_sections');
+  });
+
+  it('accepts double sections with bounded compact spans without changing 12-track defaults', () => {
+    expect(sectionsState({columns: 12})).toEqual(sectionsState({}));
+    const state = sectionsState({columns: 24, items: [{id: 'wide'}, {id: 'middle', columns: 18}, {id: 'small', columns: 6}]});
+    expect(state.columns).toBe(24);
+    expect(state.items.map(item => [item.columns, item.compactColumns])).toEqual([[24, 12], [18, 12], [6, 6]]);
+    expect(sectionsState(state)).toEqual(state);
   });
 });
 
@@ -49,5 +58,13 @@ describe('Sections masonry', () => {
       {columns: 3, height: 30}, {columns: 1, height: 12},
     ], 0);
     expect(positions.map(({column, top}) => [top, column])).toEqual([[0, 0], [0, 3], [20, 3], [20, 6]]);
+  });
+
+  it('packs two groups of tracks and a full-span card in a double section', () => {
+    const grid = placeSectionCards([
+      {columns: 12, height: 120}, {columns: 6, height: 40}, {columns: 6, height: 40}, {columns: 24, height: 30},
+    ], 8, 24);
+    expect(grid.positions.map(({column, top}) => [column, top])).toEqual([[0, 0], [12, 0], [18, 0], [0, 128]]);
+    expect(grid.height).toBe(158);
   });
 });

@@ -53,27 +53,29 @@
       "id": "primitives",
       "status": "partial",
       "scope": "All approved common public controls and four bindings",
-      "completed": "Installed original comparisons cover Switch, IconButton, Radio/RadioGroup, InteractiveRow/List, Tooltip, Menu, Expansion, Badge, Progress, Slider and Toast. Number field, Slider and Toast pass installed journeys in React, Vue, Angular and Svelte in the 3122 archives.",
-      "remaining": "Chip focus parity, independent Number field visuals, and implementation of Date, Time, Date range, Data table and Search/filter/actions."
+      "completed": "Installed original comparisons cover Switch, IconButton, Radio/RadioGroup, InteractiveRow/List, Tooltip, Menu, Expansion, Badge, Progress, Slider and Toast. Number, Slider, Date, Time, Date range, Toast, Progress, Data table and Search/filters/actions are implemented in the four bindings.",
+      "remaining": "Exact Assist Chip focus, the outstanding independent control captures and the full retained installed gate on the final revision."
     },
     {
       "id": "composition",
       "status": "partial",
       "scope": "Shell, configuration/list/detail/dialog patterns and separate Sections layout",
-      "completed": "Settings sections, form rows, action bars, standalone and embedded shell, and 12-column Sections with masonry are implemented. The 35c installed campaign passed native checks with all four bindings and 54 exact original settings-row images.",
-      "remaining": "Complete reference pages, whole-page originals, double-width Sections, physical devices, and application-owned list/detail/dialog journeys."
+      "completed": "Settings sections, form rows, action bars, shell, 12- and 24-column Sections with masonry and an application-owned list/detail/editor journey are implemented. The 35c installed campaign passed native checks with all four bindings and 54 exact original settings-row images.",
+      "remaining": "Installed acceptance for the reference app and double-width Sections, independent whole-page originals, and physical devices."
     },
     {
       "id": "ha-presentation",
-      "status": "pending",
-      "scope": "Optional inert-data pickers, tiles, headings and domain presentation"
+      "status": "partial",
+      "scope": "Optional inert-data pickers, tiles, headings and domain presentation",
+      "completed": "Entity, area and icon pickers, tile, heading and localized state display passed all four installed bindings and three production browser engines in their recorded cohorts.",
+      "remaining": "Independent whole-frame comparison, full reference journeys and device acceptance on the final revision."
     },
     {
       "id": "contexts",
       "status": "partial",
       "scope": "Explicit same-document, iframe/Ingress and standalone installed consumers",
-      "completed": "Installed same-document and separate-origin iframe fixtures verify scoped, revisioned appearance changes with locale, direction and teardown.",
-      "remaining": "The three standalone reference pages, actual Home Assistant Ingress and Companion."
+      "completed": "Installed same-document and separate-origin iframe fixtures verify scoped, revisioned appearance changes with locale, direction and teardown. The reference app has three routes and runs standalone or embedded from the same source.",
+      "remaining": "Exact installed reference-app validation, actual Home Assistant Ingress and Companion."
     },
     {
       "id": "qualification",
@@ -995,7 +997,7 @@
       ],
       "scenario": "Sections placement supports 12-column spans and reviewed masonry with stable DOM reading order; original plain Grid stays compatible.",
       "status": "partial",
-      "evidence": "Sections uses 12 tracks and compact item spans. Ordered masonry preserves source and keyboard order while repacking. The 35c production test passed Chromium, Firefox and WebKit after correcting width rounding. The 24-track double section observed in HA remains open."
+      "evidence": "Sections defaults to 12 tracks and accepts the 24-track double width observed in HA. The browser source suite exercises grid and masonry at 600px and reflows to 12 compact tracks at 320px, in RTL, with the same nodes, reading order and focus. Packed and independent full-page validation remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C042",
@@ -1004,7 +1006,8 @@
         "HAUI-I46-R7"
       ],
       "scenario": "Configuration list filters and actions navigate to a detail form with sections and back through app-owned routing using shipped components.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "The production reference app exercises the configuration list, text and area filters, row actions, detail sections and app-owned return routing with retained filters. Packed, original full-page and real-device validation remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C043",
@@ -1013,7 +1016,8 @@
         "HAUI-I46-R7"
       ],
       "scenario": "Edit/confirmation reference dialog handles validation, pending/error/retry, long content, focus trap and return in standalone and embedded layouts.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "The production editor handles required-field feedback, guarded pending state, retry, retaining the draft on error, app-owned acceptance, cancellation and restoring the opener. The narrow frame exercises scrolling and an appearance change during editing. Packed, original full-page and real-device validation remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C044",
@@ -1074,7 +1078,7 @@
       ],
       "scenario": "Installed same-document consumer receives explicit appearance/locale/direction changes and unmounts without leftover listeners or observers.",
       "status": "partial",
-      "evidence": "Installed same-document appearance inherits the host palette and applies explicit, isolated locale and direction updates. Complete reference-page/device checks remain."
+      "evidence": "Installed same-document appearance inherits the host palette and applies explicit, isolated locale and direction updates. The production reference app independently mounts two instances, navigates one, changes its appearance and disposes it while leaving the second mounted. Exact packed reference and device checks remain."
     },
     {
       "id": "HAUI-NativeKit-I46-C050",
@@ -1084,7 +1088,7 @@
       ],
       "scenario": "Installed iframe/Ingress consumer accepts an app-validated allowlisted appearance snapshot without parent credentials/state access.",
       "status": "partial",
-      "evidence": "Installed separate-origin iframe receives only app-validated snapshots. Same-origin sibling sender with wrong source is ignored. Real HA Ingress and Companion are pending."
+      "evidence": "Installed separate-origin iframe receives only app-validated snapshots. Same-origin sibling sender with wrong source is ignored. The production reference app preserves a draft during a palette, locale and direction update in a separate-origin frame under a nested path. Real HA Ingress and Companion are pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C051",
@@ -1093,7 +1097,8 @@
         "HAUI-I46-R9"
       ],
       "scenario": "Standalone installed consumer runs its three reference pages with versioned default theme and no HA runtime/server dependency.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "One production app delivers list, detail and editor as hash routes, using local sample device data, the shipped versioned theme and an injectable save operation. Installed archive verification of the full journey remains pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C052",
@@ -12986,7 +12991,29 @@
     },
     "productionSSR": {"frameworks": ["Next.js", "Nuxt", "SvelteKit"], "durationMs": 25402.909997, "pureDashboardStateOnServer": true, "hydratedHeadingTileAndUnits": true},
     "productionEngines": {"engines": ["Chromium", "Firefox", "WebKit"], "durationMs": 92250.712776},
-    "pending": ["full static catalog matrix", "matching-head remote qualification", "independent whole-frame comparison", "physical mobile and Companion"]
+    "catalogAccessibility": {"stories": 290, "docs": 36, "combinations": 960, "staticPhasesPassed": 16, "violations": 0, "errors": 0, "externalRequests": 0, "badAssets": 0},
+    "matchingHeadCI": {
+      "head": "1bec8d9a295d4e4033bc75973b2303b2d0c0e4c6",
+      "run": "https://github.com/vypdev/ha-ui/actions/runs/46780402908",
+      "installedPhasesPassed": 15, "installedPhasesFailed": 1,
+      "failure": "Exact first Assist Chip focus frame, Chromium/Linux, light theme."
+    },
+    "pending": ["matching-head remote qualification", "independent whole-frame comparison", "physical mobile and Companion"]
+  },
+  "compositionReferenceIncrement": {
+    "cohort": "sha256:6359f23c64a997e6c77a754b4f94adba49e03fa7201ff5530ed8f01e2c60de1b",
+    "examplePath": "examples/consumers/native-ui-kit",
+    "source": {"testsPassed": 3045, "filesPassed": 233, "fullyCoveredAuthoredFiles": 282, "allFourCoverageMetricsPercent": 100},
+    "pages": ["Configuration list", "Device detail", "Edit dialog"],
+    "doubleSections": {"wideTracks": 24, "compactTracks": 12, "gridAndMasonry": true, "orderingAndFocusPreserved": true, "testedWidthsCssPixels": [600, 320]},
+    "localProduction": {
+      "scope": "Vite production build against the compiled workspace core on macOS, with a separate-origin frame under a nested path and two mounts in one host document.",
+      "engines": ["Chromium", "Firefox", "WebKit"],
+      "widthsCssPixels": [360, 1280],
+      "cases": ["text and area filtering", "retained filters on return", "row action", "controlled area selection and cancellation", "required error", "pending Escape guard", "retry with retained draft", "app-owned save", "modal focus and restoration", "body scrolling", "breakpoint changes while mounted", "live Spanish dark RTL and invalid/stale rejection", "same-document isolation and teardown"],
+      "browserErrors": 0, "externalRequests": 0, "applicationDataRequests": 0
+    },
+    "pending": ["exact installed archive campaign", "complete reference-page viewport, locale, theme and zoom matrix", "independent full-page HA captures", "actual Home Assistant Ingress", "physical touch and virtual keyboard", "Companion"]
   },
   "dataTableLiveReference": {
     "context": "Home Assistant Settings, Entities, Spanish dark. Closed the filter drawer and exited selection mode after inspection.",

@@ -1,4 +1,5 @@
 import {exerciseInstalledAppearance} from './appearance.ts';
+import {exerciseReferencePages} from './reference-pages.ts';
 import {qualifyPackedProgress} from './progress-visual.ts';
 import {qualifyPackedSlider} from './slider-visual.ts';
 import {qualifyPackedToast} from './toast-visual.ts';
@@ -360,6 +361,7 @@ document.querySelector('main')!.append(form);`);
     const foundation=await exerciseInstalledFoundation(root,consumer,browser,'http://127.0.0.1:'+address.port);
     await writeFile(resolve(root,'test-results/packed-foundation.json'),JSON.stringify(foundation,null,2)+'\n');
     await exerciseInstalledAppearance(root,consumer,browser,'http://127.0.0.1:'+address.port);
+    await exerciseReferencePages(root,consumer,browser,'http://127.0.0.1:'+address.port);
     const coexistence=await exerciseInstalledCoexistence(root,consumer,browser,'http://127.0.0.1:'+address.port);
     await writeFile(resolve(root,'test-results/packed-coexistence.json'),JSON.stringify(coexistence,null,2)+'\n');
     await browserPage.close();await server.close();server=undefined;

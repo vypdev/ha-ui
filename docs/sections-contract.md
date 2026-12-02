@@ -20,8 +20,11 @@ Project the climate card with `slot="climate"` and the lights card with
 Each ID names a slot and must be unique within the layout. In Svelte, pass named snippets as the `cards` prop keyed by item ID. The item list controls
 visual order, keyboard navigation, and screen reader order.
 
-Spans range from 1 to 12 and default to 12. `compactColumns` inherits `columns`
-and takes effect at container widths of 430 px or less. A row span sets a minimum
+Spans range from 1 to 12 and default to 12. Set `columns: 24` on the section
+to allow spans of up to 24 and make unspecified desktop spans full-width.
+`compactColumns` inherits the item span up to a maximum of 12. At container
+widths of 430 px or less, either kind of section has 12 tracks and uses its
+compact spans. A row span sets a minimum
 height in 56 px units with the intervening gaps. A span of zero uses the card's
 content height. The component uses Home Assistant's
 `--ha-section-grid-column-gap`, `--ha-section-grid-row-gap` and
@@ -39,7 +42,6 @@ The ordered masonry mode uses measured card heights and preserves reading
 order. It can leave gaps where a denser placement would move later content
 ahead of earlier cards.
 
-The live Home Assistant dashboard also uses double-width sections. Its
-visible double-width section has 24 tracks, with the same 8 px gaps and
-56 px row unit. The current component covers a single 12-track section.
-A dashboard layout that spans multiple sections remains open.
+The live Home Assistant dashboard uses 24 tracks in a double-width section,
+with the same 8 px gaps and 56 px row unit. Compose multiple sections in the
+surrounding application layout.

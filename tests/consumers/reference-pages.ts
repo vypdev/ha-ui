@@ -1,0 +1,214 @@
+import assert from 'node:assert/strict';
+import {cp, mkdir, writeFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import type {Browser, Page} from 'playwright';
+import {build, preview} from 'vite';
+
+const device = 'Hall temperature sensor';
+const renamed = 'Entrance temperature sensor';
+const hallRoute = /#\/devices\/hall-sensor$/u;
+const editRoute = /#\/devices\/hall-sensor\/edit$/u;
+
+async function exerciseStandalone(page: Page, url: string) {
+  await page.setViewportSize({width: 1280, height: 900});
+  await page.goto(url + '?simulate=retry');
+  await page.getByRole('navigation', {name: 'Integration settings'}).waitFor();
+  const search = page.getByRole('searchbox', {name: 'Search devices'});
+  const table = page.getByRole('table');
+  const hall = table.getByRole('button', {name: device, exact: true});
+  await search.fill('sensor.hall_temperature');
+  await hall.waitFor();
+  assert.equal(await table.getByRole('row').count(), 2);
+  await page.getByRole('button', {name: 'Reset view'}).click();
+  await table.getByRole('button', {name: 'Patio temperature sensor', exact: true}).waitFor();
+  await page.getByRole('button', {name: 'Filters', exact: true}).click();
+  await page.getByRole('checkbox', {name: 'Hall', exact: true}).check();
+  assert.equal(await table.getByRole('row').count(), 2);
+  await hall.click();
+  await page.waitForURL(hallRoute);
+  await page.getByRole('heading', {name: 'Identification'}).waitFor();
+  await page.locator('vyp-ha-tile').getByText('21.5\u00a0°C').waitFor();
+  await page.getByRole('button', {name: 'Back to devices'}).click();
+  await hall.waitFor();
+  assert.equal(await table.getByRole('row').count(), 2, 'The return route retains the accepted filter');
+
+  await hall.click();
+  const opener = page.getByRole('button', {name: 'Edit device', exact: true});
+  await opener.click();
+  await page.waitForURL(editRoute);
+  const dialog = page.locator('vyp-ha-dialog');
+  await dialog.getByRole('dialog', {name: 'Edit device'}).waitFor();
+  const name = dialog.getByRole('textbox', {name: 'Display name'});
+  await name.waitFor();
+  assert.equal(await name.evaluate(element => element.matches(':focus')), true);
+  await name.fill('');
+  await dialog.getByRole('button', {name: 'Save changes'}).click();
+  await dialog.getByText('Enter a display name.').waitFor();
+  assert.equal(await name.evaluate(element => element.matches(':focus')), true);
+  await name.fill(renamed);
+  await dialog.getByRole('textbox', {name: 'Maintenance notes'}).fill('Replace battery next spring.\nCheck the calibration afterwards.');
+  await dialog.getByRole('button', {name: 'Save changes'}).click();
+  await dialog.getByText('Saving changes…').waitFor({state: 'attached'});
+  await page.keyboard.press('Escape');
+  await dialog.getByText('The changes could not be saved.', {exact: false}).waitFor();
+  assert.equal(await name.inputValue(), renamed);
+  await dialog.getByRole('button', {name: 'Retry save'}).click();
+  await dialog.waitFor({state: 'hidden'});
+  await page.waitForURL(hallRoute);
+  await page.getByRole('heading', {name: renamed, level: 1}).waitFor();
+  assert.equal(await opener.evaluate(element => element.matches(':focus')), true);
+  assert.match(await page.getByRole('textbox', {name: 'Maintenance notes'}).inputValue(), /calibration/u);
+  await page.goBack();
+  await page.waitForURL(/#\/devices$/u);
+  await table.getByRole('button', {name: renamed, exact: true}).waitFor();
+  await table.getByRole('button', {name: `Actions · ${renamed}`}).click();
+  await page.getByRole('menuitem', {name: 'Edit device'}).click();
+  await page.waitForURL(editRoute);
+  await dialog.getByRole('button', {name: 'Area Hall'}).click();
+  await dialog.getByRole('option', {name: 'Workshop'}).click();
+  await dialog.getByRole('button', {name: 'Area Workshop'}).waitFor();
+  await dialog.getByRole('button', {name: 'Cancel'}).click();
+  await dialog.waitFor({state: 'hidden'});
+  await page.waitForURL(hallRoute);
+  assert.equal(await page.getByRole('textbox', {name: 'Area'}).inputValue(), 'Hall');
+  await page.setViewportSize({width: 360, height: 540});
+  await page.getByRole('button', {name: 'Open navigation'}).waitFor();
+  await page.getByRole('heading', {name: renamed, level: 1}).waitFor();
+}
+
+async function exerciseFrame(page: Page, parent: string, url: string) {
+  await page.setViewportSize({width: 360, height: 540});
+  await page.goto(parent + '/reference-pages-host.html');
+  const address = new URL(url);
+  const origin = address.origin;
+  address.searchParams.set('parentOrigin', parent);
+  await page.evaluate(source => {
+    const frame = document.createElement('iframe');
+    frame.id = 'example';
+    frame.title = 'Integration example';
+    frame.src = source;
+    frame.style.cssText = 'display:block;width:100%;height:100dvh;border:0';
+    document.body.append(frame);
+  }, address.href);
+  const frame = page.frameLocator('#example');
+  await frame.getByRole('table').waitFor();
+  assert.equal(await frame.getByRole('main').count(), 1);
+  assert.equal(await frame.getByRole('navigation').count(), 0);
+  const send = (snapshot: unknown) => page.locator('#example').evaluate((element, payload) => {
+    (element as HTMLIFrameElement).contentWindow!.postMessage({type: 'ha-ui:appearance', snapshot: payload.snapshot}, payload.origin);
+  }, {origin, snapshot});
+
+  const hall = frame.getByRole('button', {name: device, exact: true});
+  await hall.click();
+  const opener = frame.getByRole('button', {name: 'Edit device', exact: true});
+  await opener.click();
+  const dialog = frame.locator('vyp-ha-dialog');
+  await dialog.getByRole('dialog', {name: 'Edit device'}).waitFor();
+  const input = dialog.getByRole('textbox', {name: 'Display name'});
+  await input.fill('Draft in iframe');
+  const snapshot = {version: 1, revision: 1, theme: 'dark', locale: 'es', direction: 'rtl'};
+  await send(snapshot);
+  const configuration = frame.locator('#configuration[data-appearance-revision="1"]');
+  await configuration.waitFor();
+  assert.equal(await configuration.getAttribute('lang'), 'es');
+  assert.equal(await configuration.getAttribute('dir'), 'rtl');
+  assert.equal(await configuration.getAttribute('data-vyp-ha-theme'), 'dark');
+  await send({...snapshot, revision: 0});
+  await frame.locator('[data-appearance-error="stale_appearance"]').waitFor();
+  await send({...snapshot, revision: 2, palette: {text: 'invalid'}});
+  await frame.locator('[data-appearance-error="invalid_appearance"]').waitFor();
+  assert.equal(await configuration.getAttribute('dir'), 'rtl');
+  const translatedInput = dialog.getByRole('textbox', {name: 'Nombre visible'});
+  assert.equal(await translatedInput.inputValue(), 'Draft in iframe');
+  assert.equal(await translatedInput.evaluate(element => element.matches(':focus')), true);
+  assert.equal(await dialog.getByRole('dialog').evaluate(element => {
+    const scrollBody = element.querySelector<HTMLElement>('[part="body"]')!;
+    return scrollBody.scrollHeight > scrollBody.clientHeight && element.scrollWidth === element.clientWidth;
+  }), true);
+  await translatedInput.press('Tab');
+  assert.equal(await dialog.evaluate(host => host.contains(host.ownerDocument.activeElement)), true,
+    'Tab cannot move focus from the top-layer editor to the background');
+  await dialog.getByRole('button', {name: 'Cancelar'}).click();
+  await dialog.waitFor({state: 'hidden'});
+  await frame.getByRole('heading', {name: device, level: 1}).waitFor();
+  assert.equal(await frame.getByRole('button', {name: 'Editar dispositivo'}).evaluate(element => element.matches(':focus')), true);
+  assert.notEqual(new URL(page.url()).origin, origin);
+}
+
+async function exerciseSameDocument(page: Page, url: string) {
+  await page.setViewportSize({width: 1280, height: 900});
+  await page.goto(url + 'same-document.html');
+  const first = page.locator('#first');
+  const second = page.locator('#second');
+  await first.getByRole('table').waitFor();
+  await second.getByRole('table').waitFor();
+  assert.equal(await page.getByRole('main').count(), 1);
+  assert.equal(await page.getByRole('navigation').count(), 0);
+  assert.equal(await first.evaluate(element => getComputedStyle(element).getPropertyValue('--primary-text-color').trim()), '#435566');
+  await first.getByRole('button', {name: device, exact: true}).click();
+  await page.getByRole('button', {name: 'Change appearance'}).click();
+  await first.getByRole('heading', {name: 'Identificación'}).waitFor();
+  assert.equal(await first.getAttribute('dir'), 'rtl');
+  assert.equal(await second.getAttribute('dir'), 'ltr');
+  await second.getByRole('table').waitFor();
+  await page.getByRole('button', {name: 'Unmount first'}).click();
+  assert.equal(await first.locator('vyp-ha-app-shell').count(), 0);
+  assert.equal(await first.getAttribute('lang'), null);
+  assert.equal(await first.getAttribute('data-vyp-ha-context'), null);
+  await second.getByRole('table').waitFor();
+}
+
+export async function exerciseReferencePages(root: string, consumer: string, browser: Browser, parent: string) {
+  const source = join(consumer, 'reference-pages');
+  await mkdir(source);
+  for (const name of ['index.html', 'main.ts', 'configuration.ts', 'model.ts', 'device-list.ts', 'device-view.ts']) {
+    await cp(join(root, 'examples/consumers/native-ui-kit', name), join(source, name));
+  }
+  await writeFile(join(consumer, 'reference-pages-host.html'), '<!doctype html><meta charset="utf-8"><title>Host</title><style>body{margin:0}</style>');
+  const sameDocumentHtml = join(source, 'same-document.html');
+  await writeFile(sameDocumentHtml, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Same-document host</title>
+    <button id="update">Change appearance</button><button id="unmount">Unmount first</button>
+    <main style="--primary-text-color:#435566"><div id="first"></div><div id="second"></div></main>
+    <script type="module">
+      import {mountConfiguration} from './configuration.ts';
+      const options = {context: 'embedded', appearance: {version: 1, revision: 0, locale: 'en'}, save: async () => {}};
+      const first = mountConfiguration(document.querySelector('#first'), options);
+      mountConfiguration(document.querySelector('#second'), options);
+      document.querySelector('#update').addEventListener('click', () => first.updateAppearance({version: 1, revision: 1, locale: 'es', direction: 'rtl', theme: 'dark'}));
+      document.querySelector('#unmount').addEventListener('click', () => first.dispose());
+    </script></html>`);
+  const outDir = join(source, 'dist');
+  const base = '/api/hassio_ingress/reference-pages/';
+  await build({root: source, configFile: false, base: './', logLevel: 'error', build: {
+    outDir, rolldownOptions: {input: [join(source, 'index.html'), sameDocumentHtml]},
+  }});
+  const server = await preview({root: source, configFile: false, base, build: {outDir}, logLevel: 'error', preview: {host: '127.0.0.1', port: 0}});
+  const address = server.httpServer.address();
+  assert.ok(address && typeof address === 'object');
+  const url = `http://127.0.0.1:${address.port}${base}`;
+  const page = await browser.newPage();
+  page.setDefaultTimeout(5000);
+  const errors: string[] = [];
+  const requestOrigins = new Set<string>();
+  const dataRequests: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('request', request => {
+    requestOrigins.add(new URL(request.url()).origin);
+    if (['xhr', 'fetch'].includes(request.resourceType())) dataRequests.push(request.resourceType());
+  });
+  try {
+    await exerciseStandalone(page, url);
+    await exerciseFrame(page, parent, url);
+    await exerciseSameDocument(page, url);
+    assert.deepEqual(errors, []);
+    assert.deepEqual(dataRequests, []);
+    assert.deepEqual([...requestOrigins].sort(), [parent, new URL(url).origin].sort());
+    const receipt = {production: true, engine: browser.browserType().name(), pages: ['list', 'detail', 'edit'], standalone: true, separatelyServedFrame: true, sameDocument: true,
+      ingressStyleSubpath: base, filterRetention: true, validation: true, pendingAndRetry: true, restoredFocus: true,
+      narrowScrollingDialog: true, dynamicAppearance: true, isolatedDocument: true, externalRequests: 0};
+    await writeFile(join(root, 'test-results/packed-reference-pages.json'), JSON.stringify(receipt, null, 2) + '\n');
+  } finally {
+    await page.close();
+    await new Promise<void>((done, reject) => server.httpServer.close(error => error ? reject(error) : done()));
+  }
+}

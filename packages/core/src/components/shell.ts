@@ -69,6 +69,7 @@ export class HaAppShell extends LitElement {
 
   #state: ShellState | undefined;
   #resize: ResizeObserver | undefined;
+  #measurement = 0;
   #compact = false;
 
   get state(): ShellState | undefined {return this.#state;}
@@ -84,9 +85,12 @@ export class HaAppShell extends LitElement {
     this.#compact = this.clientWidth <= 767;
     this.#resize = new ResizeObserver(entries => {
       const compact = entries[0].contentRect.width <= 767;
-      if (compact === this.#compact) return;
-      this.#compact = compact;
-      this.requestUpdate();
+      cancelAnimationFrame(this.#measurement);
+      this.#measurement = requestAnimationFrame(() => {
+        if (compact === this.#compact) return;
+        this.#compact = compact;
+        this.requestUpdate();
+      });
     });
     this.#resize.observe(this);
     this.requestUpdate();
@@ -99,6 +103,7 @@ export class HaAppShell extends LitElement {
 
   disconnectedCallback(): void {
     this.#resize?.disconnect();
+    cancelAnimationFrame(this.#measurement);
     this.#drawer?.close();
     super.disconnectedCallback();
   }
