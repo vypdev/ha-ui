@@ -20,6 +20,21 @@ test('foreign values are read once and the maximum item count remains bounded',(
  const state=menuState({get label(){calls.label++;return 'Actions';},get items(){calls.items++;return source;}});expect(calls).toEqual({label:1,items:1,itemLabel:1,length:1});expect(state.items[0].label).toBe('One');
  expect(menuState(input({items:Array.from({length:256},(_,index)=>({id:'i'+index,label:'Item '+index}))})).items).toHaveLength(256);
 });
+test('menu presentation accepts grouped items and a link-only navigation chevron',()=>{
+ const next=menuState(input({items:[
+  {id:'details',label:'Details',href:'#details',navigationChevron:true},
+  {id:'reload',label:'Reload',separatorBefore:true},
+  {id:'edit',label:'Edit',separatorBefore:false,navigationChevron:false},
+ ]}));
+ expect(next.items[0].navigationChevron).toBe(true);
+ expect(next.items[1].separatorBefore).toBe(true);
+ expect(next.items[2]).not.toHaveProperty('separatorBefore');
+ expect(next.items[2]).not.toHaveProperty('navigationChevron');
+ expect(menuState(next)).toEqual(next);
+ for(const patch of [{separatorBefore:1},{navigationChevron:'true'},{navigationChevron:true}]){
+  invalid(()=>menuState(input({items:[{id:'one',label:'Item',...patch}]})));
+ }
+});
 test('vertical focus wraps and skips disabled entries without invoking or selecting anything',()=>{
  expect(moveMenuFocus(input(),null,'first')).toBe('one');expect(moveMenuFocus(input(),null,'last')).toBe('danger');expect(moveMenuFocus(input(),'one','next')).toBe('two');expect(moveMenuFocus(input(),'two','previous')).toBe('one');expect(moveMenuFocus(input(),'danger','next')).toBe('one');expect(moveMenuFocus(input(),'one','previous')).toBe('danger');expect(moveMenuFocus(input(),'off','next')).toBe('two');expect(moveMenuFocus(input(),'gone','next')).toBe('one');expect(moveMenuFocus(input(),'gone','previous')).toBe('danger');expect(moveMenuFocus(input({items:items.map(item=>({...item,disabled:true}))}),'one','next')).toBe(null);
  for(const [current,move]of [[null,'page'],['','next'],[7,'previous'],['\ud800','first']])invalid(()=>moveMenuFocus(input(),current,move));

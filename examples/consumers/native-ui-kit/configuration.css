@@ -136,10 +136,12 @@ vyp-ha-app-shell[data-reference-device-detail]::part(title) {
   font-weight: var(--ha-font-weight-normal, 400);
 }
 
-.reference-device-toolbar-button {
-  --vyp-ha-button-height: var(--ha-icon-button-size, 48px);
-  --vyp-ha-primary: var(--secondary-text-color, #5e5e5e);
+.reference-device-back, .reference-device-actions {
+  color: var(--sidebar-icon-color, var(--secondary-text-color, #595959));
 }
+
+.reference-device-actions {display: flex; align-items: center;}
+.reference-device-actions[hidden], .reference-device-actions > vyp-ha-menu[hidden] {display: none;}
 
 .reference-registry-back {
   display: grid;

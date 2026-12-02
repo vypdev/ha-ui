@@ -751,6 +751,31 @@ async function exerciseDeviceContext(page: Page, url: string) {
   await integrationIcon.evaluate(image => (image as HTMLImageElement).decode());
   assert.equal((await integrationIcon.boundingBox())?.width, 24);
 
+  const toolbar = page.locator('.reference-device-actions');
+  const overflow = toolbar.getByRole('button', {name: 'Menu', exact: true});
+  const edit = toolbar.getByRole('button', {name: 'Edit device', exact: true});
+  const [editBox, menuBox] = await Promise.all([edit.boundingBox(), overflow.boundingBox()]);
+  assert.ok(editBox && menuBox);
+  assert.deepEqual([editBox.width, menuBox.width, editBox.height, menuBox.height], [48, 48, 48, 48]);
+  assert.equal(editBox.x + editBox.width, menuBox.x);
+  assert.equal(await overflow.getAttribute('aria-haspopup'), 'menu');
+  await overflow.press('ArrowDown');
+  const destination = toolbar.getByRole('menuitem', {name: 'Registry documentation'});
+  await destination.waitFor();
+  assert.equal(await destination.getAttribute('href'), '#registry-documentation');
+  assert.equal(await destination.evaluate(element => element.matches(':focus')), true);
+  assert.equal(await toolbar.getByRole('separator').count(), 1);
+  assert.equal(await destination.locator('[part=navigation-chevron]').getAttribute('aria-hidden'), 'true');
+  const command = toolbar.getByRole('menuitem', {name: 'Refresh entity metadata'});
+  await destination.press('ArrowDown');
+  assert.equal(await command.evaluate(element => element.matches(':focus')), true);
+  await command.press('Enter');
+  await page.getByText('workshop-sensor:refresh:1', {exact: true}).waitFor();
+  assert.equal(await command.isVisible(), true);
+  await command.press('Escape');
+  await command.waitFor({state: 'hidden'});
+  assert.equal(await overflow.evaluate(element => element.matches(':focus')), true);
+
   await page.getByRole('button', {name: 'Change appearance', exact: true}).click();
   await page.getByRole('link', {name: 'En Machine room', exact: true}).waitFor();
   await page.waitForFunction(() => {
@@ -759,7 +784,19 @@ async function exerciseDeviceContext(page: Page, url: string) {
     return logo?.src.endsWith('context-light.svg') && logo.naturalWidth > 0 &&
       icon?.src.endsWith('context-dark.svg') && icon.naturalWidth > 0;
   });
-  await page.getByRole('button', {name: 'Editar dispositivo', exact: true}).press('Enter');
+  const localizedOverflow = toolbar.getByRole('button', {name: 'Menú', exact: true});
+  const localizedEdit = toolbar.getByRole('button', {name: 'Editar dispositivo', exact: true});
+  const [rtlMenuBox, rtlEditBox] = await Promise.all([localizedOverflow.boundingBox(), localizedEdit.boundingBox()]);
+  assert.ok(rtlMenuBox && rtlEditBox);
+  assert.equal(rtlMenuBox.x + rtlMenuBox.width, rtlEditBox.x);
+  await localizedOverflow.press('ArrowUp');
+  await command.waitFor();
+  assert.equal(await command.evaluate(element => element.matches(':focus')), true);
+  await command.press('Enter');
+  await page.getByText('workshop-sensor:refresh:2', {exact: true}).waitFor();
+  await command.waitFor({state: 'hidden'});
+  assert.equal(await localizedOverflow.evaluate(element => element.matches(':focus')), true);
+  await localizedEdit.press('Enter');
   const editor = page.locator('vyp-ha-dialog').filter({has: page.locator('form.reference-editor-fields')});
   await editor.getByRole('button', {name: 'Área Machine room', exact: true}).press('Enter');
   await page.getByRole('option', {name: 'Service bay', exact: true}).click();
@@ -1185,15 +1222,23 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
   }
   await writeFile(registryDeviceContextHtml, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Device context</title>
     <meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0}</style>
-    <button id="appearance">Change appearance</button><div id="device-context"></div><script type="module">
+    <button id="appearance">Change appearance</button><output id="result"></output><div id="device-context"></div><script type="module">
       import '@vypdev/ha-ui/fonts.css';
       import {mountConfiguration} from './configuration.ts';
       import {initialDevices, registryAreaPath} from './model.ts';
       const sample = initialDevices.find(item => item.id === 'workshop-sensor');
       const device = {...sample, area: 'room', integrationIcon: {light: './context-light.svg', dark: './context-dark.svg'},
-        integrationLogo: {light: './context-light.svg', dark: './context-missing.svg'}};
+        integrationLogo: {light: './context-light.svg', dark: './context-missing.svg'}, toolbarActions: [
+          {id:'docs', label:'Registry documentation', href:'#registry-documentation', navigationChevron:true},
+          {id:'refresh', label:'Refresh entity metadata', separatorBefore:true},
+        ]};
+      let attempts = 0;
       const app = mountConfiguration(document.querySelector('#device-context'), {context:'embedded', deviceList:'registry',
         appearance:{version:1, revision:0, locale:'en', theme:'light'}, route:{kind:'detail', id:device.id}, devices:[device], save:async()=>{},
+        onDeviceToolbarAction:(deviceId, actionId)=>{
+          document.querySelector('#result').textContent = [deviceId, actionId, ++attempts].join(':');
+          return attempts > 1;
+        },
         registryCatalog:{floors:[], integrations:[], areas:[{id:'room', label:'Machine room', href:'#machine-room', iconPath:registryAreaPath},
           {id:'bay', label:'Service bay', href:'#service-bay'}]}});
       document.querySelector('#appearance').addEventListener('click',()=>app.updateAppearance({version:1, revision:1, locale:'es', direction:'rtl', theme:'dark'}));
@@ -1257,6 +1302,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
         searchableLabelColor: true, localizedLabelColor: true, updatedLabelPaletteInIframe: true},
       registryDetail: {columnCounts: [3, 2, 1], sourceOrder: true, focusOnResize: true, links: true, menu: true,
         customAreaCatalogInDetailAndEditor: true, sameOriginArtworkAndDarkFallback: true,
+        toolbar: {adjacentIconTargets: 48, localizedRtl: true, groups: true, navigationChevron: true, commandVeto: true, restoresTriggerFocus: true},
         relatedDialog: true, disabledEntities: true, activeToggle: true, vetoedToggle: true,
         entityDialogAndFocusReturn: true, groupedRelatedLinks: true,
         activity: {datedGroups: true, narrowScroll: true, detailsAndFocusReturn: true, openOnResize: true, localizedRtl: true, empty: true}},

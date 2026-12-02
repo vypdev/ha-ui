@@ -113,3 +113,13 @@ use `integrationLogo` in the header and `integrationIcon` in the integration lin
 The registry list also displays `integrationIcon` in the device row. Each image
 uses a same-origin `light` image and accepts an optional `dark` image. The
 light image serves as the fallback when the dark asset fails.
+
+`Device.toolbarActions` populates the device header's overflow menu with
+application-supplied labels, optional icons and destinations. The application
+can group actions with `separatorBefore` and show a link's directional
+chevron with `navigationChevron`. Handle commands through
+`onDeviceToolbarAction(deviceId, actionId)` and
+return `false` to keep the menu open. Commands require that callback. Links use
+their declared destinations, and a device with no available actions omits the
+menu. The shared menu provides keyboard navigation and restores trigger focus
+on Escape or command acceptance.

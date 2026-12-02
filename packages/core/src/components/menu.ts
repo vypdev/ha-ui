@@ -32,6 +32,10 @@ export class HaMenu extends LitElement {
   .icon{display:flex;flex:0 0 auto;align-items:center;width:24px;height:24px;margin-inline-end:.75em;color:var(--ha-color-on-neutral-normal,currentColor);}
   .danger .icon{color:var(--ha-color-on-danger-quiet,#d92f2f);}.current .icon{color:var(--primary-color,#03a9f4);}
   .icon svg{width:24px;height:24px;fill:currentColor;}
+  .separator{display:grid;align-items:center;flex:none;block-size:var(--ha-space-2,8px);}
+  .separator::before{content:'';border-block-start:1px solid var(--wa-color-surface-border,var(--ha-color-border-neutral-quiet,#e6e6e6));}
+  .navigation-chevron{flex:none;inline-size:24px;block-size:24px;margin-inline-start:.75em;fill:var(--ha-color-text-secondary,var(--secondary-text-color,#5e5e5e));}
+  .navigation-chevron:dir(rtl){transform:scaleX(-1);}
  `;
  readonly #id='vyp-ha-menu-'+ ++HaMenu.#nextId;
  #state:MenuState|undefined;#triggerState:ButtonState|undefined;#active:string|null=null;#edge:'first'|'last'='first';#focusNeeded=false;#generation=0;
@@ -117,13 +121,16 @@ export class HaMenu extends LitElement {
   const index=state.items.findIndex(item=>item.id===this.#active),origin=Array.from(query).length>1?index>0?state.items[index-1].id:null:this.#active,match=findMenuItem(state,origin,query);
   if(match!==null){this.#active=match;this.#focusItem();this.requestUpdate();}
  };
- #contents(item:MenuItem){return html`${item.iconPath===null?nothing:html`<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d=${item.iconPath}></path></svg></span>`}<span class="label">${item.label}</span>`;}
+ #contents(item:MenuItem){
+  return html`${item.iconPath===null?nothing:html`<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d=${item.iconPath}></path></svg></span>`}<span class="label">${item.label}</span>${item.navigationChevron?html`<svg class="navigation-chevron" part="navigation-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"></path></svg>`:nothing}`;
+ }
  protected render(){
   const state=this.#state;if(state===undefined)return nothing;
   return html`${state.trigger==='icon'?html`<vyp-ha-icon-button data-trigger part="trigger" .state=${this.#triggerState} .disabled=${state.disabled} ?data-menu-open=${state.open&&!state.disabled} @ha-press-request=${this.#triggerPress}><svg slot="leading" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z"></path></svg></vyp-ha-icon-button>`:html`<vyp-ha-button data-trigger part="trigger" .state=${this.#triggerState} .disabled=${state.disabled} @ha-press-request=${this.#triggerPress}><slot name="trigger-trailing" slot="trailing"></slot></vyp-ha-button>`}
    <div class="popup" popover="manual"><div class="menu" part="menu" id=${this.#id} role="menu" aria-label=${state.label} tabindex="-1">${repeat(state.items,item=>item.id,item=>{
     const disabled=state.disabled||item.disabled,classes='item '+(item.danger?'danger ':'')+(item.current?'current':''),tabindex=state.open&&!disabled&&item.id===this.#active?0:-1;
-    return item.href===null?html`<button class=${classes} part="item" type="button" role="menuitem" data-item=${item.id} ?disabled=${disabled} aria-disabled=${String(disabled)} tabindex=${tabindex} @focus=${this.#focus} @click=${this.#select}>${this.#contents(item)}</button>`:html`<a class=${classes} part="item" role="menuitem" data-item=${item.id} href=${disabled?nothing:item.href} aria-current=${item.current?'page':nothing} aria-disabled=${String(disabled)} tabindex=${tabindex} @focus=${this.#focus} @click=${this.#select}>${this.#contents(item)}</a>`;
+    const control=item.href===null?html`<button class=${classes} part="item" type="button" role="menuitem" data-item=${item.id} ?disabled=${disabled} aria-disabled=${String(disabled)} tabindex=${tabindex} @focus=${this.#focus} @click=${this.#select}>${this.#contents(item)}</button>`:html`<a class=${classes} part="item" role="menuitem" data-item=${item.id} href=${disabled?nothing:item.href} aria-current=${item.current?'page':nothing} aria-disabled=${String(disabled)} tabindex=${tabindex} @focus=${this.#focus} @click=${this.#select}>${this.#contents(item)}</a>`;
+    return html`${item.separatorBefore?html`<div class="separator" part="separator" role="separator"></div>`:nothing}${control}`;
    })}</div></div>`;
  }
 }

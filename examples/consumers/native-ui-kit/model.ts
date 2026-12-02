@@ -1,4 +1,5 @@
 import type {StateDisplayValue} from '@vypdev/ha-ui/dashboard-contracts';
+import type {MenuItem} from '@vypdev/ha-ui/menu-contracts';
 
 export interface RegistryDestination {
   readonly label: string;
@@ -9,6 +10,9 @@ export interface RegistryArtwork {
   readonly light: string;
   readonly dark?: string;
 }
+
+export type RegistryToolbarItem = Pick<MenuItem, 'id' | 'label'> &
+  Partial<Pick<MenuItem, 'href' | 'iconPath' | 'disabled' | 'danger' | 'separatorBefore' | 'navigationChevron'>>;
 
 export interface RegistryEntity {
   readonly id: string;
@@ -84,6 +88,7 @@ export interface Device {
   readonly relatedAreas?: readonly string[];
   readonly integrationIcon?: RegistryArtwork;
   readonly integrationLogo?: RegistryArtwork;
+  readonly toolbarActions?: readonly RegistryToolbarItem[];
   /** A numeric percentage or a binary low-battery reading. */
   readonly battery?: number | boolean;
   readonly batteryCharging?: boolean;
@@ -120,10 +125,13 @@ export const initialDeviceBrands: readonly DeviceBrand[] = [
 
 export const temperaturePath = 'M15 13V5A3 3 0 0 0 9 5V13A5 5 0 1 0 15 13M12 20A3 3 0 0 1 11 14V5A1 1 0 0 1 13 5V14A3 3 0 0 1 12 20Z';
 
+// Device toolbar glyphs use Material Design Icons from Pictogrammers. See packages/core/NOTICE.
 export const initialDevices: readonly Device[] = [
   {id: 'hall-sensor', entityId: 'sensor.hall_temperature', name: 'Hall temperature sensor', area: 'hall', notes: '', temperature: 21.5},
   {id: 'patio-sensor', entityId: 'sensor.patio_temperature', name: 'Patio temperature sensor', area: 'patio', notes: '', temperature: null},
   {id: 'workshop-sensor', entityId: 'sensor.workshop_temperature', name: 'Workshop temperature sensor', area: 'workshop', temperature: 19.2, battery: 92,
+    toolbarActions: [{id: 'entities', label: 'Entities', href: '#/entities', navigationChevron: true,
+      iconPath: 'M11 13.5V21.5H3V13.5H11M9 15.5H5V19.5H9V15.5M12 2L17.5 11H6.5L12 2M12 5.86L10.08 9H13.92L12 5.86M17.5 13A4.5 4.5 0 1 1 17.5 22A4.5 4.5 0 0 1 17.5 13M17.5 15A2.5 2.5 0 1 0 17.5 20A2.5 2.5 0 0 0 17.5 15Z'}],
     registration: {kind: 'device', originalName: 'Workshop temperature sensor', model: 'Temperature sensor',
       manufacturer: 'Example integration', version: '1.0.0', enabled: true, labels: [],
       detail: {

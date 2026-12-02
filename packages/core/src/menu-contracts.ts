@@ -3,7 +3,17 @@ import {presentationText} from './presentation-text.js';
 
 export type MenuPlacement='bottom-start'|'bottom-end'|'top-start'|'top-end';
 export type MenuReason='trigger'|'keyboard'|'escape'|'outside'|'blur'|'select'|'unavailable';
-export interface MenuItem {readonly id:string;readonly label:string;readonly href:string|null;readonly disabled:boolean;readonly current:boolean;readonly danger:boolean;readonly iconPath:string|null;}
+export interface MenuItem {
+ readonly id:string;
+ readonly label:string;
+ readonly href:string|null;
+ readonly disabled:boolean;
+ readonly current:boolean;
+ readonly danger:boolean;
+ readonly iconPath:string|null;
+ readonly separatorBefore?:true;
+ readonly navigationChevron?:true;
+}
 export interface MenuState {readonly label:string;readonly items:readonly MenuItem[];readonly open:boolean;readonly disabled:boolean;readonly placement:MenuPlacement;readonly trigger:'icon'|'button';}
 export interface MenuRequestDetail {readonly open:boolean;readonly reason:MenuReason;}
 export type MenuSelectDetail=RowPressDetail;
@@ -21,10 +31,14 @@ export function menuState(raw:unknown):MenuState{
   const length=source.length,items:MenuItem[]=[];if(!Number.isSafeInteger(length)||length<1||length>256)throw new MenuInputError();
   for(let index=0;index<length;index++){
    if(!Object.hasOwn(source,index))throw new MenuInputError();
-   const {id,label:itemLabel,href,disabled:itemDisabled,current=false,danger=false,iconPath}=record(source[index],['id','label','href','disabled','current','danger','iconPath'],['id','label']);
-   if(typeof danger!=='boolean')throw new MenuInputError();
+   const {id,label:itemLabel,href,disabled:itemDisabled,current=false,danger=false,iconPath,
+    separatorBefore=false,navigationChevron=false}=record(source[index],
+    ['id','label','href','disabled','current','danger','iconPath','separatorBefore','navigationChevron'],['id','label']);
+   if(typeof danger!=='boolean'||typeof separatorBefore!=='boolean'||typeof navigationChevron!=='boolean')throw new MenuInputError();
    const item=interactiveRowState({id,label:itemLabel,href,disabled:itemDisabled,current,iconPath});
-   items.push(Object.freeze({id:item.id,label:item.label,href:item.href,disabled:item.disabled,current:item.current,danger,iconPath:item.iconPath}));
+   if(navigationChevron&&item.href===null)throw new MenuInputError();
+   items.push(Object.freeze({id:item.id,label:item.label,href:item.href,disabled:item.disabled,current:item.current,danger,
+    iconPath:item.iconPath,...(separatorBefore?{separatorBefore:true}:{}),...(navigationChevron?{navigationChevron:true}:{})}));
   }
   if(new Set(items.map(item=>item.id)).size!==length||items.filter(item=>item.current).length>1)throw new MenuInputError();
   return Object.freeze({label,items:Object.freeze(items),open,disabled,placement:placement as MenuPlacement,trigger});

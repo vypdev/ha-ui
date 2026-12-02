@@ -26,6 +26,26 @@ test('the actual native trigger controls the real menu and ArrowDown opens with 
 test('ArrowUp, arrows, Home and End wrap and skip disabled entries without activating them',async()=>{
  const{menu,selects}=await mount();trigger(menu).focus();await userEvent.keyboard('{ArrowUp}');await settled(menu);expect(active(menu)).toBe('last');await userEvent.keyboard('{ArrowDown}');await settled(menu);expect(active(menu)).toBe('one');await userEvent.keyboard('{ArrowDown}');await settled(menu);expect(active(menu)).toBe('link');await userEvent.keyboard('{ArrowUp}');await settled(menu);expect(active(menu)).toBe('one');await userEvent.keyboard('{End}');expect(active(menu)).toBe('last');await userEvent.keyboard('{Home}');expect(active(menu)).toBe('one');expect(selects).toEqual([]);expect(menu.shadowRoot!.querySelectorAll('[data-item][tabindex="0"]')).toHaveLength(1);
 });
+test('group separators stay out of roving focus and navigation chevrons follow direction',async()=>{
+ const {menu,selects}=await mount({open:true,items:[
+  {id:'link',label:'Details',href:'#details',navigationChevron:true},
+  {id:'reload',label:'Reload',separatorBefore:true},
+ ]});
+ await settled(menu);
+ const divider=surface(menu).querySelector<HTMLElement>('[role=separator]')!;
+ const chevron=surface(menu).querySelector<SVGElement>('[part=navigation-chevron]')!;
+ expect(divider.getBoundingClientRect().height).toBe(8);
+ expect(divider.tabIndex).toBe(-1);
+ expect(chevron.getAttribute('aria-hidden')).toBe('true');
+ expect(chevron.getAttribute('focusable')).toBe('false');
+ expect(getComputedStyle(chevron).transform).toBe('none');
+ menu.dir='rtl';
+ expect(getComputedStyle(chevron).transform).toBe('matrix(-1, 0, 0, 1, 0, 0)');
+ expect(active(menu)).toBe('link');
+ await userEvent.keyboard('{ArrowDown}');
+ expect(active(menu)).toBe('reload');
+ expect(selects).toEqual([]);
+});
 test('typeahead handles accents, multi-character prefixes, repeats and expiry without selecting',async()=>{
  const{menu,selects}=await mount({open:true});await settled(menu);await userEvent.keyboard('b');expect(active(menu)).toBe('link');await userEvent.keyboard('B');expect(active(menu)).toBe('last');await userEvent.keyboard('r');expect(active(menu)).toBe('last');await new Promise(resolve=>setTimeout(resolve,1010));await userEvent.keyboard('a');expect(active(menu)).toBe('one');expect(selects).toEqual([]);
 });

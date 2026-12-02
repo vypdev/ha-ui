@@ -15181,6 +15181,32 @@
     "receiptSha256": {"detail": "6d9e87b03a3f5bb37866237e6057de5e2950d8d8774ab33895b27e910a7bf2f6", "editor": "f032fdb8116dd3c9adf099f70d5aae26ef26f02d4b68fd06201f5ecfa3bec8e8", "editorRegions": "3c8bd5474528adb5d6444d92d0d227b7726ab1844703a3014b4858e5e1aa64a0", "ingress": "53dccca22c265db9e4397c1b05b9280e62efc712cd21e7f6ac61d82158f2a128", "ingressDeployment": "5614beed28b364c398beceae370508e1dd35c1788317d19cb172bd3bae2b4634"},
     "remaining": "The area label paint, device toolbar overflow and editor paint still differ. The measurements cover one directly assigned device with one active control and its recorded activity. Inferred areas, multiple integrations, physical touch, Companion and matching-revision remote CI remain open."
   },
+  "installedRegistryDeviceToolbar": {
+    "baselineRevision": "69f08abe5b1180e7a529e38d19a9d30fdb0f77d5",
+    "coreCohort": "sha256:80511c24f9037f7c7ac8a9339f81e5e6f67aab7fc94cc8e8d980e4a1c2c1b82d",
+    "coreArchiveSha256": "bba5b288e2d9531b6adedfeabe0f8620562ea072c3a870be643a0c1ec7ed2de4",
+    "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8. Both applications rendered the same test-lab Demo AC device, area, artwork, switch, five activity entries and two toolbar options. The reference app receives inert link and command definitions. The test intentionally rejects the command and dismisses each official menu and editor without changing registry state.",
+    "upstream": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/config/devices/ha-config-device-page.ts",
+    "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+    "pairedJourneys": 24,
+    "viewportsCssPixels": [[320, 840], [360, 840], [768, 840], [1280, 840]],
+    "themes": ["light", "dark"],
+    "appearance": {"locale": "en-US", "direction": "ltr", "devicePixelRatio": 1},
+    "matchedGeometry": {"iconTargets": 48, "targetSizeCssPixels": [48, 48], "menuRows": 48, "menuRowHeightCssPixels": 40, "separatorGapCssPixels": 8, "editorRectangles": 24},
+    "popupCrop": {"exactFrames": 14, "changedPixelsPercentWithFlatMenu": [18.9033, 19.1919], "changedPixelsPercentWithGroupedMenu": [0, 0.0321]},
+    "fullDetailChangedPixelsPercentBeforeAndAfter": {"compact": [[1.0721, 1.8274], [0.9673, 1.7128]], "desktop": [[2.3198, 2.6865], [2.2904, 2.6803]]},
+    "installedReferencePages": "Production standalone, embedded, and separately served frame fixtures passed in three engines. The embedded fixture checks grouped keyboard focus, native link semantics and focus recovery after both a rejected command and an accepted command, including after switching to Spanish and dark RTL.",
+    "ingress": {"journeys": 3, "matchingProtectedAssetsPerEngine": 13, "anonymousStatus": 401, "assertions": "The grouped menu keeps its keyboard order, mirrors the chevron and restores trigger focus after an app-vetoed command and Escape. The same Ingress session opens and cancels the device editor and retains the selected area after applying a live Spanish, dark and RTL appearance."},
+    "editorDarkPaint": {"sampledStockAndCandidateGrayLevels": {"Chromium": [39, 40], "Firefox": [39, 39], "WebKit": [40, 40]}, "observation": "An opaque sRGB mix corrected Chromium and changed the native-matching WebKit shade. The existing editor keeps the Home Assistant form fill token."},
+    "receiptSha256": {
+      "paired": "16f301255b6784e6f55a6d8d240520b643d49b8f6fe658d86e5f22dd3cdd86f1",
+      "metrics": "447ac8097cd3ff31db9c63a8ff645455d2a375a7247a5987f9100e1ea3755f4c",
+      "editorPaintProbe": "77121863c2f9c8a0fc42c1e5fe1bb587b562dc12ba621de9cfc915a1cff6b8e3",
+      "ingress": "63ef3e0af0351bcdc429c554400b8c9b173bd4c4e987541e6daa129cf4f6f98a",
+      "ingressDeployment": "d46f106377917ec54a334c86eccab7a51eb7d8b8ecf291c6835d195e2433d810"
+    },
+    "remaining": "Whole-detail and editor paint still differ. Paired menu rasters use one device and English LTR. Further device data, multiple integrations, mirrored stock menu captures, physical mobile and Companion and matching-revision remote verification remain open."
+  },
   "packedCohortRoundTrip": {
     "candidate": "Two standalone production builds of the registry reference app served at the same origin. The test supplies an app-owned localStorage callback for synthetic device names and reads the accepted names when mounting either build.",
     "previous": {"sourceRevision": "4e9ea4ab9db9744c8842c42355c98079f2736200",

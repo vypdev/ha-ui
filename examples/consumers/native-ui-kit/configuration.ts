@@ -17,7 +17,9 @@ import {registerField} from '@vypdev/ha-ui/field';
 import {listState} from '@vypdev/ha-ui/interactive-row-contracts';
 import {registerList} from '@vypdev/ha-ui/list';
 import {registerGrid} from '@vypdev/ha-ui/layout';
+import {iconButtonState} from '@vypdev/ha-ui/icon-button-contracts';
 import {registerMenu} from '@vypdev/ha-ui/menu';
+import {menuState} from '@vypdev/ha-ui/menu-contracts';
 import {registerPicker} from '@vypdev/ha-ui/picker';
 import {registerSelect} from '@vypdev/ha-ui/select';
 import {shellState} from '@vypdev/ha-ui/shell-contracts';
@@ -46,6 +48,7 @@ interface ConfigurationOptions {
   registryLabels?: readonly RegistryLabel[];
   onNavigate?: (route: Route, replace: boolean) => void;
   onEntityToggle?: (deviceId: string, entityId: string, checked: boolean) => boolean;
+  onDeviceToolbarAction?: (deviceId: string, actionId: string) => boolean | void;
   save: (next: Device, signal: AbortSignal) => Promise<void>;
 }
 
@@ -90,9 +93,11 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   const shell = document.createElement('vyp-ha-app-shell');
   const sidebar = document.createElement('vyp-ha-list');
   const sections = document.createElement('vyp-ha-tabs');
-  const back = document.createElement('vyp-ha-button');
+  const back = document.createElement('vyp-ha-icon-button');
   const registryBack = document.createElement('a');
-  const edit = document.createElement('vyp-ha-button');
+  const edit = document.createElement('vyp-ha-icon-button');
+  const deviceActions = document.createElement('div');
+  const deviceMenu = document.createElement('vyp-ha-menu');
   const add = document.createElement('vyp-ha-button');
   const content = document.createElement('div');
   const toast = document.createElement('vyp-ha-toast');
@@ -109,16 +114,17 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   registryBack.className = 'reference-registry-back';
   registryBack.href = routeHref(sectionRoute('integrations'));
   registryBack.append(backIcon.cloneNode(true));
-  edit.slot = 'actions';
-  back.className = 'reference-device-toolbar-button';
-  edit.className = 'reference-device-toolbar-button';
+  back.className = 'reference-device-back';
+  deviceActions.slot = 'actions';
+  deviceActions.className = 'reference-device-actions';
+  deviceActions.append(edit, deviceMenu);
   add.slot = 'floating-actions';
   add.className = 'reference-add-device';
   add.hidden = true;
   back.append(backIcon);
   edit.append(editIcon);
   add.append(toolbarIcon(document, 'M19 13H13V19H11V13H5V11H11V5H13V11H19V13Z'));
-  shell.append(sidebar, back, registryBack, edit, sections, content, toast, add);
+  shell.append(sidebar, back, registryBack, deviceActions, sections, content, toast, add);
 
   let devices = [...(options.devices ?? initialDevices)];
   const labelRegistry = createLabelRegistry(options.registryLabels);
@@ -131,6 +137,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   let addEditor: ReturnType<typeof createDeviceEditor> | undefined;
   let addedDeviceCount = 0;
   let editorId: string | undefined;
+  let menuDeviceId: string | undefined;
   let sectionPage = 0;
   const list = createDeviceList(document, navigate, options.deviceList, options.registryCatalog, labelRegistry.get);
   let listScroll: typeof list.element.scrollPosition | undefined;
@@ -149,6 +156,14 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   });
   edit.addEventListener('ha-press-request', event => {
     if (!event.defaultPrevented && route.kind === 'detail') navigate({kind: 'edit', id: route.id});
+  });
+  deviceMenu.addEventListener('ha-menu-request', event => {
+    if (event.defaultPrevented || route.kind !== 'detail' || deviceMenu.hidden) return;
+    deviceMenu.state = menuState({...deviceMenu.state, open: event.detail.open});
+  });
+  deviceMenu.addEventListener('ha-menu-select', event => {
+    if (event.defaultPrevented || route.kind !== 'detail' || event.detail.kind !== 'action') return;
+    if (options.onDeviceToolbarAction?.(route.id, event.detail.id) === false) event.preventDefault();
   });
   add.addEventListener('ha-press-request', event => {
     if (!event.defaultPrevented) openBrandSelector();
@@ -365,11 +380,20 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
     back.hidden = !device;
     registryBack.hidden = !registryList;
     registryBack.setAttribute('aria-label', copy.registryBack);
-    edit.hidden = !device;
+    deviceActions.hidden = !device;
+    const toolbarItems = device?.toolbarActions?.filter(item => item.href != null || options.onDeviceToolbarAction) ?? [];
+    deviceMenu.hidden = !toolbarItems.length;
+    if (toolbarItems.length) {
+      const open = route.kind === 'detail' && menuDeviceId === device?.id && deviceMenu.state?.open;
+      deviceMenu.state = menuState({label: copy.registryMenu, placement: 'bottom-end', open: open ?? false, items: toolbarItems});
+    } else if (deviceMenu.state?.open) {
+      deviceMenu.state = menuState({...deviceMenu.state, open: false, disabled: true});
+    }
+    menuDeviceId = device?.id;
     add.hidden = !registryList;
     shell.toggleAttribute('data-reference-device-detail', !!device);
-    back.state = buttonState({label: copy.back, iconOnly: true, variant: 'plain'});
-    edit.state = buttonState({label: copy.edit, iconOnly: true, variant: 'plain'});
+    back.state = iconButtonState({label: copy.back});
+    edit.state = iconButtonState({label: copy.edit});
     add.state = buttonState({label: copy.addDevice, variant: 'primary', size: 'large'});
     const dark = theme === 'dark' || (theme === 'system' && systemTheme.matches);
     if (device) {

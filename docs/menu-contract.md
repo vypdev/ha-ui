@@ -55,6 +55,10 @@ may be current. Factories read each property once and produce deeply frozen
 records; sparse arrays, unknown fields, invalid values and throwing accessors
 fail with the bounded `invalid_menu` error.
 
+Set `separatorBefore: true` on an item to start a new visual group. The
+separator has no focus target. A link can set `navigationChevron: true` to
+show a decorative chevron that follows the current text direction.
+
 `ha-menu-request` carries `{open, reason}`. Reasons are `trigger`, `keyboard`,
 `escape`, `outside`, `blur`, `select` and `unavailable`; opening is valid only for
 trigger or keyboard requests. `ha-menu-select` carries `{id, kind}` where kind
@@ -108,7 +112,7 @@ DropdownItem sources with the official frozen dependencies. Its source hashes,
 strict compiler receipt and licences are retained independently. The SDK has no
 HA/WebAwesome runtime, router, authentication, storage or household connection.
 
-The baseline covers flat commands and links. HA checkbox/radio menu items,
+The baseline covers commands, links and visual separators. HA checkbox/radio menu items,
 submenus and arbitrary custom item contents are not claimed by this increment.
 The [cohort-bound evidence](evidence/ha-menu-reference.json) records 96 exact
 unmasked whole frames across three engines and two themes, native keyboard and
