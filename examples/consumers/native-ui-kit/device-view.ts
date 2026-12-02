@@ -1,22 +1,16 @@
+import {cardState} from '@vypdev/ha-ui/card-contracts';
 import {tileState} from '@vypdev/ha-ui/dashboard-contracts';
 import {dialogState} from '@vypdev/ha-ui/dialog-contracts';
 import {feedbackState} from '@vypdev/ha-ui/feedback-contracts';
 import {textFieldState, textFieldValidity} from '@vypdev/ha-ui/field-contracts';
 import {gridState} from '@vypdev/ha-ui/layout-contracts';
 import {areaPickerState} from '@vypdev/ha-ui/picker-contracts';
-import {formRowState, settingsSectionState} from '@vypdev/ha-ui/settings-contracts';
 import {textAreaState} from '@vypdev/ha-ui/textarea-contracts';
 import {areaName, areas, temperaturePath, type Copy, type Device} from './model.js';
 
 type Save = (next: Device, signal: AbortSignal) => Promise<void>;
 
 function createFields(document: Document, editable: boolean) {
-  const form = document.createElement('form');
-  const identity = document.createElement('vyp-ha-settings-section');
-  const maintenance = document.createElement('vyp-ha-settings-section');
-  const nameRow = document.createElement('vyp-ha-form-row');
-  const areaRow = document.createElement('vyp-ha-form-row');
-  const notesRow = document.createElement('vyp-ha-form-row');
   const name = document.createElement('vyp-ha-field');
   const area = document.createElement('vyp-ha-field');
   const picker = document.createElement('vyp-ha-picker');
@@ -24,19 +18,7 @@ function createFields(document: Document, editable: boolean) {
   name.name = 'name';
   area.name = 'area';
   notes.name = 'notes';
-  nameRow.append(name);
-  areaRow.append(editable ? picker : area);
-  notesRow.append(notes);
-  identity.append(nameRow, areaRow);
-  maintenance.append(notesRow);
-  form.append(identity, maintenance);
-
   function refresh(device: Device, copy: Copy, locale: string, pending = false, didValidate = false) {
-    identity.state = settingsSectionState({heading: copy.identity, description: copy.identityDescription});
-    maintenance.state = settingsSectionState({heading: copy.maintenance, description: copy.notesDescription});
-    nameRow.state = formRowState({heading: copy.name, layout: editable ? 'stacked' : 'auto'});
-    areaRow.state = formRowState({heading: copy.area, layout: editable ? 'stacked' : 'auto'});
-    notesRow.state = formRowState({heading: copy.notes, layout: 'stacked'});
     const policy = textFieldState({
       label: copy.name, required: editable, readOnly: !editable, maxLength: 80,
       requiredMessage: copy.requiredName, tooLongMessage: copy.longName,
@@ -58,17 +40,36 @@ function createFields(document: Document, editable: boolean) {
     return error;
   }
 
-  return {form, name, notes, picker, refresh};
+  return {name, area, notes, picker, refresh};
 }
 
 export function createDeviceDetail(document: Document) {
-  const element = document.createElement('vyp-ha-grid');
-  element.state = gridState({columns: 1});
+  const element = document.createElement('div');
+  element.className = 'reference-device-detail';
+  const entity = document.createElement('p');
+  entity.className = 'reference-device-entity';
+  const grid = document.createElement('vyp-ha-grid');
+  grid.className = 'reference-device-cards';
+  grid.state = gridState({columns: 3, minColumnWidth: 320});
+  const identity = document.createElement('vyp-ha-card');
+  const current = document.createElement('vyp-ha-card');
+  const maintenance = document.createElement('vyp-ha-card');
   const currentReading = document.createElement('vyp-ha-tile');
   const fields = createFields(document, false);
-  element.append(currentReading, fields.form);
+  const fieldGroup = document.createElement('div');
+  fieldGroup.className = 'reference-device-fields';
+  fieldGroup.append(fields.name, fields.area);
+  identity.append(fieldGroup);
+  current.append(currentReading);
+  maintenance.append(fields.notes);
+  grid.append(identity, current, maintenance);
+  element.append(entity, grid);
 
   function refresh(device: Device, copy: Copy, locale: string) {
+    entity.textContent = device.entityId;
+    identity.state = cardState({title: copy.identity});
+    current.state = cardState({title: copy.review});
+    maintenance.state = cardState({title: copy.maintenance});
     currentReading.state = reading(device, copy, locale);
     fields.refresh(device, copy, locale);
   }
@@ -78,17 +79,16 @@ export function createDeviceDetail(document: Document) {
 
 export function createDeviceEditor(document: Document, original: Device, save: Save, accept: (next: Device) => void, close: () => void) {
   const element = document.createElement('vyp-ha-dialog');
-  const {form, name, notes, picker, refresh: refreshFields} = createFields(document, true);
+  const form = document.createElement('form');
+  form.className = 'reference-device-fields';
+  const {name, notes, picker, refresh: refreshFields} = createFields(document, true);
   const failure = document.createElement('vyp-ha-feedback');
-  const review = document.createElement('vyp-ha-settings-section');
   const currentReading = document.createElement('vyp-ha-tile');
   const submit = document.createElement('button');
   submit.type = 'submit';
   submit.hidden = true;
   form.noValidate = true;
-  form.prepend(failure);
-  review.append(currentReading);
-  form.append(review, submit);
+  form.append(failure, name, picker, notes, currentReading, submit);
   name.setAttribute('autofocus', '');
   element.append(form);
 
@@ -103,29 +103,34 @@ export function createDeviceEditor(document: Document, original: Device, save: S
     copy = nextCopy;
     locale = nextLocale;
     refreshFields(draft, copy, locale, !!pending, didValidate);
-    review.state = settingsSectionState({heading: copy.review});
     currentReading.state = reading(original, copy, locale);
     failure.state = feedbackState({kind: 'notice', tone: 'error', message: copy.failure});
     failure.hidden = !didFail;
     element.state = dialogState({
-      title: copy.edit, subtitle: original.name, description: copy.editDescription,
+      title: original.name, presentation: 'adaptive',
       closeLabel: copy.close, cancelLabel: copy.cancel, confirmLabel: didFail ? copy.retry : copy.save,
-      pending: !!pending, pendingLabel: copy.saving, guardDismiss: !!pending,
+      pending: !!pending, pendingLabel: copy.saving, guardDismiss: !!pending, confirmDisabled: !changed(),
     });
+  }
+
+  function changed() {
+    return draft.name.trim() !== original.name || draft.area !== original.area || draft.notes !== original.notes;
   }
 
   name.addEventListener('ha-value-request', event => {
     if (event.defaultPrevented || pending) return;
     draft = {...draft, name: event.detail.value};
-    refreshFields(draft, copy, locale, false, didValidate);
+    refresh(copy, locale);
   });
   notes.addEventListener('ha-value-request', event => {
-    if (!event.defaultPrevented && !pending) {draft = {...draft, notes: event.detail.value}; notes.value = draft.notes;}
+    if (event.defaultPrevented || pending) return;
+    draft = {...draft, notes: event.detail.value};
+    refresh(copy, locale);
   });
   picker.addEventListener('ha-picker-request', event => {
     if (event.defaultPrevented || pending) return;
     draft = {...draft, area: event.detail.value};
-    refreshFields(draft, copy, locale, false, didValidate);
+    refresh(copy, locale);
   });
   element.addEventListener('ha-dialog-request', event => {
     if (event.defaultPrevented) return;
@@ -139,7 +144,7 @@ export function createDeviceEditor(document: Document, original: Device, save: S
   });
 
   async function submitDraft() {
-    if (pending) return;
+    if (pending || !changed()) return;
     didValidate = true;
     const error = refreshFields(draft, copy, locale, false, didValidate);
     if (error) {name.focus(); return;}

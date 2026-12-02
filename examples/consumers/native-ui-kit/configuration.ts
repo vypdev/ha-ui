@@ -1,7 +1,10 @@
+/// <reference types="vite/client" />
 import '@vypdev/ha-ui/theme.css';
+import './configuration.css';
 import {mountAppearance, type AppearanceContext} from '@vypdev/ha-ui/appearance';
 import {buttonState} from '@vypdev/ha-ui/button-contracts';
 import {registerButton} from '@vypdev/ha-ui/button';
+import {registerCard} from '@vypdev/ha-ui/card';
 import {registerTile} from '@vypdev/ha-ui/dashboard';
 import {registerDataTable} from '@vypdev/ha-ui/data-table';
 import {registerDialog} from '@vypdev/ha-ui/dialog';
@@ -11,8 +14,6 @@ import {listState} from '@vypdev/ha-ui/interactive-row-contracts';
 import {registerList} from '@vypdev/ha-ui/list';
 import {registerGrid} from '@vypdev/ha-ui/layout';
 import {registerPicker} from '@vypdev/ha-ui/picker';
-import {pageActionsState} from '@vypdev/ha-ui/settings-contracts';
-import {registerFormRow, registerPageActions, registerSettingsSection} from '@vypdev/ha-ui/settings';
 import {shellState} from '@vypdev/ha-ui/shell-contracts';
 import {registerAppShell} from '@vypdev/ha-ui/shell';
 import {registerTextArea} from '@vypdev/ha-ui/textarea';
@@ -30,18 +31,29 @@ interface ConfigurationOptions {
   save: (next: Device, signal: AbortSignal) => Promise<void>;
 }
 
+function toolbarIcon(document: Document, pathData: string) {
+  const namespace = 'http://www.w3.org/2000/svg';
+  const icon = document.createElementNS(namespace, 'svg');
+  const path = document.createElementNS(namespace, 'path');
+  icon.setAttribute('slot', 'leading');
+  icon.setAttribute('viewBox', '0 0 24 24');
+  icon.setAttribute('aria-hidden', 'true');
+  icon.setAttribute('fill', 'currentColor');
+  path.setAttribute('d', pathData);
+  icon.append(path);
+  return icon;
+}
+
 export function mountConfiguration(root: HTMLElement, options: ConfigurationOptions) {
   const document = root.ownerDocument;
   const registry = document.defaultView!.customElements;
   registerAppShell(registry);
   registerList(registry);
   registerButton(registry);
+  registerCard(registry);
   registerDataTable(registry);
   registerGrid(registry);
   registerTile(registry);
-  registerSettingsSection(registry);
-  registerFormRow(registry);
-  registerPageActions(registry);
   registerField(registry);
   registerTextArea(registry);
   registerPicker(registry);
@@ -54,26 +66,21 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   const sidebar = document.createElement('vyp-ha-list');
   const back = document.createElement('vyp-ha-button');
   const edit = document.createElement('vyp-ha-button');
-  const actions = document.createElement('vyp-ha-page-actions');
   const content = document.createElement('div');
   const toast = document.createElement('vyp-ha-toast');
-  const backIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  const backPath = document.createElementNS(backIcon.namespaceURI, 'path');
-  backIcon.setAttribute('slot', 'leading');
-  backIcon.setAttribute('viewBox', '0 0 24 24');
-  backIcon.setAttribute('aria-hidden', 'true');
-  backIcon.setAttribute('fill', 'currentColor');
+  const backIcon = toolbarIcon(document, 'M20 11H7.83L13.42 5.41 12 4 4 12l8 8 1.42-1.41L7.83 13H20v-2Z');
   backIcon.style.transform = 'scaleX(var(--scale-direction, 1))';
-  backPath.setAttribute('d', 'M20 11H7.83L13.42 5.41 12 4 4 12l8 8 1.42-1.41L7.83 13H20v-2Z');
-  backIcon.append(backPath);
+  const editIcon = toolbarIcon(document, 'M3 17.25V21h3.75l11.06-11.06-3.75-3.75L3 17.25Zm17.71-10.1a1 1 0 0 0 0-1.42l-2.34-2.34a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82Z');
   content.tabIndex = -1;
   if (options.context === 'ingress') content.setAttribute('role', 'main');
   sidebar.slot = 'sidebar';
   back.slot = 'leading';
+  edit.slot = 'actions';
+  back.className = 'reference-device-toolbar-button';
+  edit.className = 'reference-device-toolbar-button';
   back.append(backIcon);
-  actions.slot = 'actions';
-  actions.append(edit);
-  shell.append(sidebar, back, actions, content, toast);
+  edit.append(editIcon);
+  shell.append(sidebar, back, edit, content, toast);
 
   let devices = [...initialDevices];
   let route: Route = {kind: 'list'};
@@ -166,10 +173,10 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
       navigationLabel: copy.navigation, openLabel: copy.openNavigation, closeLabel: copy.closeNavigation});
     sidebar.state = listState({label: copy.navigation, items: [{id: 'devices', label: copy.devices, href: routeHref({kind: 'list'}), current: route.kind === 'list'}]});
     back.hidden = !device;
-    actions.hidden = !device;
+    edit.hidden = !device;
+    shell.toggleAttribute('data-reference-device-detail', !!device);
     back.state = buttonState({label: copy.back, iconOnly: true, variant: 'plain'});
-    edit.state = buttonState({label: copy.edit, variant: 'primary'});
-    actions.state = pageActionsState({label: copy.actions});
+    edit.state = buttonState({label: copy.edit, iconOnly: true, variant: 'plain'});
     if (device) detail.refresh(device, copy, locale);
     else list.refresh(devices, copy, locale);
     editor?.refresh(copy, locale);

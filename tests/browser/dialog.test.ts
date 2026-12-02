@@ -22,6 +22,51 @@ test('a real modal is named, opens silently, and returns focus after accepted co
  expect(seen.map(event=>event.detail)).toEqual([{action:'confirm'}]);expect(seen[0].cancelable&&seen[0].bubbles&&seen[0].composed&&Object.isFrozen(seen[0].detail)).toBe(true);
 });
 
+test('an adaptive modal becomes a bottom sheet while preserving the open draft and focus',async()=>{
+ await page.viewport(1200,900);
+ try{
+  const content=document.createElement('div'),input=document.createElement('input');
+  input.autofocus=true;input.setAttribute('aria-label','Draft');
+  content.style.minHeight='900px';content.append(input);
+  const {host,opener,seen}=await mount({presentation:'adaptive'},content);
+  await page.elementLocator(opener).click();
+  const dialog=surface(host);
+  expect(dialog.getBoundingClientRect().width).toBe(580);
+  expect(getComputedStyle(dialog).borderBottomLeftRadius).toBe('24px');
+  await page.elementLocator(input).fill('Retained draft');
+  await page.viewport(768,720);
+  await expect.poll(()=>dialog.hasAttribute('data-sheet')).toBe(true);
+  const sheet=dialog.getBoundingClientRect();
+  expect(sheet.width).toBe(innerWidth);
+  expect(sheet.bottom).toBe(innerHeight);
+  expect(getComputedStyle(dialog).borderTopLeftRadius).toBe('20px');
+  expect(getComputedStyle(dialog).borderBottomLeftRadius).toBe('0px');
+  const body=dialog.querySelector('[part=body]')!;
+  expect(body.scrollHeight).toBeGreaterThan(body.clientHeight);
+  expect(dialog.matches(':modal')).toBe(true);
+  expect(document.activeElement).toBe(input);
+  expect(input.value).toBe('Retained draft');
+  host.state=dialogState({...host.state,title:'Edit the task?'});
+  await host.updateComplete;
+  expect(dialog.hasAttribute('data-sheet')).toBe(true);
+  expect(document.activeElement).toBe(input);
+
+  await page.viewport(1000,460);
+  expect(dialog.getBoundingClientRect().bottom).toBe(innerHeight);
+  expect(dialog.getBoundingClientRect().width).toBe(innerWidth);
+  host.state=dialogState({...host.state,presentation:'dialog'});
+  await host.updateComplete;
+  expect(dialog.hasAttribute('data-sheet')).toBe(false);
+  host.state=dialogState({...host.state,presentation:'adaptive'});
+  await host.updateComplete;
+  expect(dialog.hasAttribute('data-sheet')).toBe(true);
+  host.addEventListener('ha-dialog-request',()=>{host.open=false;});
+  await userEvent.keyboard('{Escape}');
+  expect(seen.map(event=>event.detail.action)).toEqual(['escape']);
+  expect(document.activeElement).toBe(opener);
+ }finally{await page.viewport(1200,900);}
+});
+
 test('Escape, cancel and close emit distinct requests while an unacknowledged modal stays open',async()=>{
  const {host,opener,seen}=await mount();await page.elementLocator(opener).click();
  host.addEventListener('ha-dialog-request',event=>event.preventDefault());

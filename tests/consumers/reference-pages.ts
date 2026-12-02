@@ -45,6 +45,10 @@ async function exerciseStandalone(page: Page, url: string) {
   await hall.click();
   await page.waitForURL(hallRoute);
   await page.getByRole('heading', {name: 'Identification'}).waitFor();
+  const cards = page.locator('.reference-device-cards > vyp-ha-card');
+  assert.equal(await cards.count(), 3);
+  const desktopCards = await cards.evaluateAll(elements => elements.map(element => element.getBoundingClientRect().top));
+  assert.deepEqual(desktopCards, [desktopCards[0], desktopCards[0], desktopCards[0]]);
   await page.locator('vyp-ha-tile').getByText('21.5\u00a0°C').waitFor();
   await page.getByRole('button', {name: 'Back to devices'}).click();
   await hall.waitFor();
@@ -55,7 +59,10 @@ async function exerciseStandalone(page: Page, url: string) {
   await opener.click();
   await page.waitForURL(editRoute);
   const dialog = page.locator('vyp-ha-dialog');
-  await dialog.getByRole('dialog', {name: 'Edit device'}).waitFor();
+  const surface = dialog.getByRole('dialog', {name: device, exact: true});
+  await surface.waitFor();
+  assert.equal((await surface.boundingBox())?.width, 580);
+  assert.equal(await dialog.getByRole('button', {name: 'Save changes'}).isDisabled(), true);
   const name = dialog.getByRole('textbox', {name: 'Display name'});
   await name.waitFor();
   assert.equal(await name.evaluate(element => element.matches(':focus')), true);
@@ -92,6 +99,8 @@ async function exerciseStandalone(page: Page, url: string) {
   await page.setViewportSize({width: 360, height: 540});
   await page.getByRole('button', {name: 'Open navigation'}).waitFor();
   await page.getByRole('heading', {name: renamed, level: 1}).waitFor();
+  const narrowCards = await cards.evaluateAll(elements => elements.map(element => element.getBoundingClientRect().top));
+  assert.ok(narrowCards[0] < narrowCards[1] && narrowCards[1] < narrowCards[2]);
 }
 
 async function exerciseFrame(page: Page, parent: string, url: string) {
@@ -121,7 +130,12 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   const opener = frame.getByRole('button', {name: 'Edit device', exact: true});
   await opener.click();
   const dialog = frame.locator('vyp-ha-dialog');
-  await dialog.getByRole('dialog', {name: 'Edit device'}).waitFor();
+  const surface = dialog.getByRole('dialog', {name: device, exact: true});
+  await surface.waitFor();
+  assert.equal(await surface.evaluate(element => {
+    const box = element.getBoundingClientRect();
+    return box.bottom === element.ownerDocument.defaultView!.innerHeight && getComputedStyle(element).borderTopLeftRadius === '20px';
+  }), true);
   const input = dialog.getByRole('textbox', {name: 'Display name'});
   await input.fill('Draft in iframe');
   const snapshot = {version: 1, revision: 1, theme: 'dark', locale: 'es', direction: 'rtl'};
@@ -179,7 +193,7 @@ async function exerciseSameDocument(page: Page, url: string) {
 export async function exerciseReferencePages(root: string, consumer: string, browser: Browser, parent: string) {
   const source = join(consumer, 'reference-pages');
   await mkdir(source);
-  for (const name of ['index.html', 'main.ts', 'configuration.ts', 'model.ts', 'device-list.ts', 'device-view.ts']) {
+  for (const name of ['index.html', 'main.ts', 'configuration.ts', 'configuration.css', 'model.ts', 'device-list.ts', 'device-view.ts']) {
     await cp(join(root, 'examples/consumers/native-ui-kit', name), join(source, name));
   }
   await writeFile(join(consumer, 'reference-pages-host.html'), '<!doctype html><meta charset="utf-8"><title>Host</title><style>body{margin:0}</style>');

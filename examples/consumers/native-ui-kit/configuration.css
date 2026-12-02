@@ -1,0 +1,50 @@
+vyp-ha-app-shell[data-reference-device-detail]::part(header) {
+  padding-inline: var(--ha-space-3, 12px);
+}
+
+vyp-ha-app-shell[data-reference-device-detail]::part(title) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reference-device-toolbar-button {
+  --vyp-ha-button-height: var(--ha-icon-button-size, 48px);
+  --vyp-ha-primary: var(--secondary-text-color, #5e5e5e);
+}
+
+.reference-device-detail {
+  box-sizing: border-box;
+  max-inline-size: 1280px;
+  margin: var(--ha-space-8, 32px) auto;
+  padding: var(--ha-space-2, 8px) var(--ha-space-4, 16px);
+}
+
+.reference-device-entity {
+  display: flex;
+  align-items: center;
+  min-block-size: 30px;
+  margin: 0 0 var(--ha-space-4, 16px);
+  color: var(--secondary-text-color, #5e5e5e);
+  overflow-wrap: anywhere;
+}
+
+.reference-device-cards {
+  --grid-card-gap: var(--ha-space-4, 16px);
+}
+
+.reference-device-cards::part(grid) {
+  align-items: start;
+}
+
+.reference-device-fields {
+  display: grid;
+  gap: var(--ha-space-4, 16px);
+  min-inline-size: 0;
+}
+
+@media (max-width: 870px) {
+  .reference-device-detail {
+    margin-block-start: 0;
+  }
+}

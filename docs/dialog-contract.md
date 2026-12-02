@@ -19,6 +19,12 @@ small, medium, large and full. A standard dialog uses the HA full-screen present
 a narrow or short viewport; an alert retains a centered surface. Alert uses the
 `alertdialog` role and is intended for an interruption that requires a response.
 
+Set `presentation: 'adaptive'` to use the native configuration pattern. At widths of
+870 px or less, or heights of 500 px or less, the modal sits at the bottom with rounded
+top corners and a scrollable body. The same modal and projected controls stay mounted
+when the viewport crosses the breakpoint, preserving focus and input. This presentation
+uses a plain Cancel button and keeps the same request contract.
+
 Close, Cancel and Confirm use localized labels. Close and Cancel have English defaults;
 an empty Cancel or Confirm label hides that action. Confirm supports primary and danger
 tones. `pending` displays an announced busy state and blocks confirmation; a disabled

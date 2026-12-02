@@ -7,10 +7,15 @@ test('dialog defaults and explicit display state are immutable and preserve iner
  const raw={...defaults,title:'<img src=x onerror=alert(1)>',subtitle:'Household settings',description:'Kitchen supplies',kind:'alert',width:'small',closeLabel:'Cerrar',cancelLabel:'',confirmLabel:'Eliminar',confirmTone:'danger',confirmDisabled:true,pending:true,pendingLabel:'Guardando…',guardDismiss:true};
  const accepted=dialogState(raw);expect(accepted).toEqual(raw);expect(Object.isFrozen(accepted)).toBe(true);raw.title='Changed';expect(accepted.title).toContain('<img');
  for(const width of ['small','medium','large','full'])expect(dialogState({title:'Task',width}).width).toBe(width);
+ for(const presentation of ['dialog','adaptive'])expect(dialogState({title:'Task',presentation}).presentation).toBe(presentation);
 });
 
 test.each([null,[],42,{},Object.create({title:'Inherited'}),{title:'Task',unexpected:true},{title:'Task',[Symbol('unexpected')]:true},{title:''},{title:' '},{title:'a\n'},{title:'😀'.repeat(257)},{title:'Task',subtitle:null},{title:'Task',description:'x'.repeat(1025)},{title:'Task',kind:'confirmation'},{title:'Task',width:false},{title:'Task',width:'compact'},{title:'Task',closeLabel:''},{title:'Task',confirmTone:'warning'},{title:'Task',confirmDisabled:1},{title:'Task',pending:'true'},{title:'Task',guardDismiss:null}])('rejects an invalid dialog state: %j',raw=>{
  expect(()=>dialogState(raw)).toThrow(DialogInputError);
+});
+
+test('rejects unknown dialog presentations',()=>{
+ expect(()=>dialogState({title:'Task',presentation:'sheet'})).toThrow(DialogInputError);
 });
 
 test('dialog requests are closed typed values and open accepts only booleans',()=>{

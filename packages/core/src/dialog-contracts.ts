@@ -2,11 +2,13 @@ import {presentationText} from './presentation-text.js';
 
 export type DialogKind='standard'|'alert';
 export type DialogWidth='small'|'medium'|'large'|'full';
+export type DialogPresentation='dialog'|'adaptive';
 export type DialogConfirmTone='primary'|'danger';
 export type DialogAction='confirm'|'cancel'|'close'|'escape'|'scrim'|'native';
 export interface DialogState {
  readonly title:string;readonly subtitle:string;readonly description:string;
  readonly kind:DialogKind;readonly width:DialogWidth;
+ readonly presentation?:DialogPresentation;
  readonly closeLabel:string;readonly cancelLabel:string;readonly confirmLabel:string;
  readonly confirmTone:DialogConfirmTone;readonly confirmDisabled:boolean;
  readonly pending:boolean;readonly pendingLabel:string;readonly guardDismiss:boolean;
@@ -15,7 +17,7 @@ export interface DialogRequestDetail {readonly action:DialogAction;}
 export class DialogInputError extends Error {
  readonly code='invalid_dialog';constructor(){super('invalid_dialog');this.name='DialogInputError';}
 }
-const keys=['title','subtitle','description','kind','width','closeLabel','cancelLabel','confirmLabel','confirmTone','confirmDisabled','pending','pendingLabel','guardDismiss'];
+const keys=['title','subtitle','description','kind','width','presentation','closeLabel','cancelLabel','confirmLabel','confirmTone','confirmDisabled','pending','pendingLabel','guardDismiss'];
 const actions=['confirm','cancel','close','escape','scrim','native'] as const;
 function invalid():never{throw new DialogInputError();}
 export function dialogOpen(raw:unknown):boolean{if(typeof raw!=='boolean')invalid();return raw;}
@@ -33,6 +35,7 @@ export function dialogState(raw:unknown):DialogState {
  return Object.freeze({
   title:text('title',256,''),subtitle:text('subtitle',256,'',true),description:text('description',1024,'',true),
   kind:option('kind',['standard','alert'],'standard'),width:option('width',['small','medium','large','full'],'medium'),
+  ...(value.presentation===undefined?{}:{presentation:option('presentation',['dialog','adaptive'],'dialog')}),
   closeLabel:text('closeLabel',256,'Close'),cancelLabel:text('cancelLabel',256,'Cancel',true),confirmLabel:text('confirmLabel',256,'',true),
   confirmTone:option('confirmTone',['primary','danger'],'primary'),confirmDisabled:flag('confirmDisabled'),
   pending:flag('pending'),pendingLabel:text('pendingLabel',512,'Working…'),guardDismiss:flag('guardDismiss'),

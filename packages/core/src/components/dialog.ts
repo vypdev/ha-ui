@@ -5,6 +5,7 @@ import {dialogOpen,dialogRequestDetail,dialogState,type DialogAction,type Dialog
 import {registerButton} from './button.js';
 export type {DialogRequestDetail} from '../dialog-contracts.js';
 export type DialogRequestEvent=CustomEvent<DialogRequestDetail>;
+const adaptiveViewport='(max-width: 870px), (max-height: 500px)';
 
 function focusedElement(document:Document):HTMLElement|null {
  let focus=document.activeElement;
@@ -59,12 +60,22 @@ export class HaDialog extends LitElement {
   ::slotted(div[slot=footer]){display:flex;flex-wrap:wrap;align-items:center;gap:var(--ha-space-3,12px);}
   @media(min-width:450px) and (min-height:500px){.header{padding-inline:var(--ha-space-2,8px) var(--ha-space-4,16px);}}
   @media(max-width:450px),(max-height:500px){
-   dialog[data-kind=standard]{--surface-width:var(--ha-dialog-width-full,100vw);max-height:var(--ha-dialog-max-height,100dvh);min-height:var(--ha-dialog-min-height,100dvh);margin:0;border-radius:0;transform:none;
+   dialog[data-kind=standard]:not([data-presentation=adaptive]){--surface-width:var(--ha-dialog-width-full,100vw);max-height:var(--ha-dialog-max-height,100dvh);min-height:var(--ha-dialog-min-height,100dvh);margin:0;border-radius:0;transform:none;
     padding:var(--safe-area-inset-top,0px) var(--safe-area-inset-right,0px) var(--safe-area-inset-bottom,0px) var(--safe-area-inset-left,0px);}
+  }
+  dialog[data-sheet]{
+   --surface-width:min(100%,var(--ha-bottom-sheet-max-width,100%));
+   --sheet-radius:var(--ha-bottom-sheet-border-radius,var(--ha-border-radius-2xl,20px));
+   inset:auto 0 0;margin:0 auto;min-height:0;
+   max-height:min(var(--ha-bottom-sheet-max-height,90dvh),calc(100dvh - max(var(--safe-area-inset-top,0px),48px)));
+   border-radius:var(--sheet-radius) var(--sheet-radius) 0 0;
+   background:var(--ha-bottom-sheet-surface-background,var(--vyp-ha-surface-raised,var(--ha-dialog-surface-background,var(--card-background-color,#fff))));
+   transform:none;padding:0 var(--safe-area-inset-right,0px) var(--safe-area-inset-bottom,0px) var(--safe-area-inset-left,0px);
   }
  `;
  #state=dialogState({title:'Dialog'});#open=false;#rendered:DialogState|null=null;
  #opener:HTMLElement|null=null;#scrimPointer=false;#footer=false;#resize:ResizeObserver|null=null;
+ #adaptiveMedia:MediaQueryList|null=null;
  get state():DialogState{return this.#state;}
  set state(raw:DialogState){const next=dialogState(raw),previous=this.#state;this.#state=next;this.requestUpdate('state',previous);}
  get open():boolean{return this.#open;}
@@ -76,6 +87,13 @@ export class HaDialog extends LitElement {
   if(!this.isConnected)return;
   const dialog=this.#dialog!;this.#rendered=this.state;
   if(!this.open){this.#closeModal();return;}
+  if(this.state.presentation==='adaptive'){
+   if(!this.#adaptiveMedia){
+    this.#adaptiveMedia=this.ownerDocument.defaultView!.matchMedia(adaptiveViewport);
+    this.#adaptiveMedia.addEventListener('change',this.#placeSheet);
+    this.#placeSheet();
+   }
+  }else this.#stopAdaptive();
   if(!dialog.open){
    this.#opener??=focusedElement(this.ownerDocument);dialog.showModal();
    if(this.isConnected&&this.open&&dialog.open){
@@ -93,9 +111,17 @@ export class HaDialog extends LitElement {
  }
  #closeModal():void{
   const opener=this.#opener;this.#opener=null;this.#scrimPointer=false;
+  this.#stopAdaptive();
   this.#resize?.disconnect();this.#resize=null;
   const dialog=this.#dialog;if(dialog?.open)dialog.close();
   if(opener?.isConnected&&this.ownerDocument.activeElement===this.ownerDocument.body)opener.focus({preventScroll:true});
+ }
+ // Read the owning frame's current media state when reopened after an iframe resize.
+ #placeSheet=():void=>{this.#dialog!.toggleAttribute('data-sheet',this.#adaptiveMedia!.matches);};
+ #stopAdaptive():void{
+  if(!this.#adaptiveMedia)return;
+  this.#adaptiveMedia.removeEventListener('change',this.#placeSheet);this.#adaptiveMedia=null;
+  this.#dialog!.removeAttribute('data-sheet');
  }
  #request(action:DialogAction,state=this.state):void {
   if(!this.isConnected||!this.open||state!==this.state||state!==this.#rendered)return;
@@ -140,6 +166,7 @@ export class HaDialog extends LitElement {
   const state=this.state;
   return html`<dialog part="dialog" role=${state.kind==='alert'?'alertdialog':nothing} aria-labelledby="dialog-title"
    aria-describedby=${state.description?'dialog-description':nothing} data-kind=${state.kind} data-width=${state.width}
+   data-presentation=${state.presentation??nothing}
    @cancel=${this.#cancel} @close=${this.#closed} @pointerdown=${this.#pointerDown} @pointercancel=${this.#pointerCancel} @click=${this.#click}>
    <header class="header" part="header"><vyp-ha-button class="close" part="close" .state=${buttonState({label:state.closeLabel,variant:'plain',iconOnly:true})}
     @ha-press-request=${(event:Event)=>this.#fromButton('close',state,event)}><svg slot="leading" viewBox="0 0 24 24" aria-hidden="true"><path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12Z"></path></svg></vyp-ha-button>
@@ -149,7 +176,7 @@ export class HaDialog extends LitElement {
     ${state.description?html`<p id="dialog-description" class="description">${state.description}</p>`:nothing}<slot></slot>
    </div></div><div class="fade-top" aria-hidden="true"></div><div class="fade-bottom" aria-hidden="true"></div></div>
    <footer class="footer" part="footer" ?hidden=${!this.#footer&&!state.cancelLabel&&!state.confirmLabel}><slot name="footer" @slotchange=${this.#slotChanged}>
-    ${state.cancelLabel?html`<vyp-ha-button data-action="cancel" .state=${buttonState({label:state.cancelLabel,variant:'neutral'})}
+    ${state.cancelLabel?html`<vyp-ha-button data-action="cancel" .state=${buttonState({label:state.cancelLabel,variant:state.presentation==='adaptive'?'plain':'neutral'})}
      @ha-press-request=${(event:Event)=>this.#fromButton('cancel',state,event)}></vyp-ha-button>`:nothing}
     ${state.confirmLabel?html`<vyp-ha-button data-action="confirm" .disabled=${state.confirmDisabled}
      .state=${buttonState({label:state.confirmLabel,variant:state.confirmTone,loading:state.pending,loadingLabel:state.pendingLabel})}

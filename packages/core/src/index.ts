@@ -11,7 +11,7 @@ export type {SelectValue,SelectSelection,SelectOption,SelectState,SelectMode,Sel
 export {CheckboxInputError,checkboxState,checkboxChecked,checkboxName,checkboxValue,checkboxValidity,checkboxChangeDetail,checkboxRestoreState,checkboxRestoreValue} from './checkbox-contracts.js';
 export type {CheckboxState,CheckboxValidity,CheckboxChangeReason,CheckboxChangeDetail} from './checkbox-contracts.js';
 export {DialogInputError,dialogState,dialogOpen,dialogRequestDetail} from './dialog-contracts.js';
-export type {DialogKind,DialogWidth,DialogConfirmTone,DialogAction,DialogState,DialogRequestDetail} from './dialog-contracts.js';
+export type {DialogKind,DialogWidth,DialogPresentation,DialogConfirmTone,DialogAction,DialogState,DialogRequestDetail} from './dialog-contracts.js';
 export {CardInputError,cardState} from './card-contracts.js';
 export type {CardHeadingLevel,CardState} from './card-contracts.js';
 export {LayoutInputError,gridState,rowState} from './layout-contracts.js';

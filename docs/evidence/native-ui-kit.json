@@ -1007,7 +1007,7 @@
       ],
       "scenario": "Configuration list filters and actions navigate to a detail form with sections and back through app-owned routing using shipped components.",
       "status": "partial",
-      "evidence": "The production reference app exercises the configuration list, text and area filters, row actions, detail sections and app-owned return routing with retained filters. This journey passed on Linux Chromium against the cleanly installed core archive. Original full-page and real-device validation remain pending."
+      "evidence": "The production reference app exercises list search, area filters, row actions, detail cards and return routing with retained filters. In native Ingress the detail matches the measured HA device page's 56 px toolbar and 3/2/1 responsive column geometry. The sample uses its own device data. Full-page raster parity and real-device validation remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C043",
@@ -1017,7 +1017,7 @@
       ],
       "scenario": "Edit/confirmation reference dialog handles validation, pending/error/retry, long content, focus trap and return in standalone and embedded layouts.",
       "status": "partial",
-      "evidence": "The production editor handles required-field feedback, guarded pending state, retry, retaining the draft on error, app-owned acceptance, cancellation and restoring the opener. The narrow frame exercises scrolling and an appearance change during editing. Both contexts passed on Linux Chromium against the cleanly installed core archive. Original full-page and real-device validation remain pending."
+      "evidence": "The production editor handles required-field feedback, guarded pending state, retry, draft retention, cancellation and restoring the opener. The adaptive dialog matches the native 580 px desktop width, the full-width narrow bottom sheet and the 68 px header/footer. The installed Ingress app passed 96 engine, width and appearance combinations, including dialog reopen after resizing in WebKit. Full-page raster parity and real-device validation remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C044",
@@ -13093,6 +13093,19 @@
     "precision": "Exact whole-frame match against a fixed set of unmodified native captures. The renderer, first-Tab reference, comparison algorithm and tolerances are unchanged.",
     "priorRemote": {"run": "https://github.com/vypdev/ha-ui/actions/runs/46790609890", "installedPhasesPassed": 15, "installedPhasesFailed": 1, "failure": "Exact first Assist Chip focus frame, Chromium/Linux, dark theme."},
     "receiptSha256": {"chip": "96564d2e2be3a3adbfc9d684a7f77f2287eddf8d3c4fc7ec6e4d1fb93648a9ca", "badge": "f8d4d577025ef964c5a1022e26e565d503f7891e43e6961b1cfe098a1ca6a5af"}
+  },
+  "deviceDetailComposition": {
+    "referenceFrontend": "20261028.8",
+    "original": "Read-only captures of the native device registry detail and edit dialog for the lab add-on's registered service. The native form was closed with Cancel.",
+    "candidate": "The reference device detail and editor in the same HAOS 18.4/Core 2026.11.3/Supervisor 2026.11.0 lab using genuine Ingress.",
+    "coreCohort": "sha256:aefd90ef3aa0e19e30306a1f2c8b91380d40684d2cc4a81cbc680ea1921c9889",
+    "bundleSha256": {"html": "5f69a32433f6b899ae4167f44af561e1e9ebe9c9b23d0b4113478174ebaef440", "script": "52a966c66c70da8430f3de9d64505fa3947094be501a32822c9ebb06c43c3138", "style": "184d60ef60c9f7ec11d31365d4f7db5c9a1c22a89663171e154daa6928ef87d8"},
+    "hostWidthsCssPixels": [1280, 768, 360], "iframeWidthsCssPixels": [1024, 768, 360], "devicePixelRatio": 1,
+    "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+    "detail": {"oldToolbarHeights": [78, 78, 97], "nativeAndNewToolbarHeights": [56, 56, 56], "columnCounts": [3, 2, 1], "columnWidths": [320, 360, 328], "columnGap": 16, "cardRadius": 12, "firstCardTopWithinPanel": [142, 110, 110]},
+    "editor": {"nativeAndNewWidths": [580, 768, 360], "nativeAndNewHeaderHeight": 68, "nativeAndNewFooterHeight": 68, "firstFieldOffsetFromDialogTop": 68, "desktopRadius": 24, "sheetTopRadius": 20, "oldDesktopHeight": 820, "newDesktopHeight": 570.75, "nativeDesktopHeight": 444.171875},
+    "matrix": {"engineAppearanceWidthCombinations": 96, "pageVisits": 288, "sheetVisits": 72, "hostWidths": [320, 360, 768, 1280], "themes": ["light", "dark"], "locales": ["en", "es"], "directions": ["ltr", "rtl"], "applicationRuntimeErrors": 0, "ingressAssetFailures": 0, "hostDiagnostics": {"Firefox": 1, "WebKit": 2}},
+    "remaining": "Page content differs. The editor retains a textarea, reading preview and required-field space and has a different overall height. Ingress contains the scrim within its own iframe. Full-page raster and physical touch, keyboard and Companion evidence remain open."
   },
   "dataTableLiveReference": {
     "context": "Home Assistant Settings, Entities, Spanish dark. Closed the filter drawer and exited selection mode after inspection.",
