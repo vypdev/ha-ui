@@ -13,6 +13,7 @@ export class HaToast extends LitElement {
   static styles = css`
     :host {
       display: block;
+      position: relative;
       font: var(--ha-font-weight-normal, 400) var(--ha-font-size-m, 14px)/var(--ha-line-height-normal, 1.6)
         var(--vyp-ha-font-family, var(--ha-font-family-body, Roboto, sans-serif));
     }
@@ -63,7 +64,8 @@ export class HaToast extends LitElement {
     @media (hover: hover) {button:hover {background: color-mix(in srgb, currentColor 12%, transparent);}}
     svg {inline-size: 24px; block-size: 24px; fill: currentColor;}
     .live {
-      position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px;
+      position: absolute; inset-block-start: 0; inset-inline-start: 0;
+      inline-size: 1px; block-size: 1px; padding: 0; margin: 0;
       overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
     }
     @media (max-width: 450px), (max-height: 500px) {

@@ -80,6 +80,30 @@ test('mounts empty live regions before a message is supplied',async()=>{
   expect(announce(toast,'alert').textContent).toBe('');
 });
 
+test('keeps notification regions inside an embedded root when its direction changes', async () => {
+  const toast = await mount({open:true, placement:'inline'});
+  const root = document.createElement('section');
+  root.style.cssText = 'position:relative;inline-size:350px';
+  document.body.append(root);
+  root.append(toast);
+  await toast.updateComplete;
+  const bounds = root.getBoundingClientRect();
+  const status = announce(toast, 'status');
+  const alert = announce(toast, 'alert');
+
+  for (const dir of ['ltr', 'rtl']) {
+    root.dir = dir;
+    for (const region of [status, alert]) {
+      const {left, right} = region.getBoundingClientRect();
+      expect(left).toBeGreaterThanOrEqual(bounds.left);
+      expect(right).toBeLessThanOrEqual(bounds.right);
+    }
+    expect(root.scrollWidth).toBe(root.clientWidth);
+    expect(announce(toast, 'status')).toBe(status);
+    expect(status.textContent).toBe('Settings saved');
+  }
+});
+
 test('an alert retains its recovery action when the app vetoes or delays the change', async () => {
   const toast = await mount({open:true, placement:'inline', tone:'alert', message:'Refresh failed', actionLabel:'Retry'});
   expect(announce(toast, 'alert').textContent).toBe('Refresh failed');

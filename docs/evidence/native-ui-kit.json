@@ -74,7 +74,7 @@
       "id": "contexts",
       "status": "partial",
       "scope": "Explicit same-document, iframe/Ingress and standalone installed consumers",
-      "completed": "Installed same-document and separate-origin iframe fixtures verify scoped, revisioned appearance changes with locale, direction and teardown. The same three-route app passed through Supervisor Ingress on Home Assistant OS in Chromium, Firefox and WebKit.",
+      "completed": "Installed same-document and separate-origin iframe fixtures verify scoped, revisioned appearance changes with locale, direction and teardown. Chromium and Firefox also ran two same-document mounts at actual 200% tab zoom. The same three-route app passed through Supervisor Ingress on Home Assistant OS in Chromium, Firefox and WebKit.",
       "remaining": "Companion, physical touch and virtual keyboard, and the remaining real-zoom cases. Stock Ingress appearance still needs an app-owned host that supplies the explicit snapshot."
     },
     {
@@ -1156,7 +1156,7 @@
       ],
       "scenario": "Chromium, Firefox and WebKit check 320/360/768/1280px, light/dark, EN/ES, RTL, 200% zoom, focus and scroll; report distinct cases separately from repeated matrix runs.",
       "status": "partial",
-      "evidence": "Installed foundation at 320/360/768/1280 in all three engines. All three native Ingress pages passed 96 combinations of engine, host width, theme, locale and direction at 100% zoom. Real 200% tab zoom passed for all three pages in Chromium Ingress, Firefox standalone and Ingress, and Safari standalone with Spanish, dark theme and RTL. These journeys exercise pointer row activation, dialog validation, internal scroll and focus restoration with zero horizontal overflow at 200%. Safari Ingress, same-document zoom, Chromium standalone and the remaining real-zoom appearance combinations remain open."
+      "evidence": "Installed foundation at 320/360/768/1280 in all three engines. All three native Ingress pages passed 96 combinations of engine, host width, theme, locale and direction at 100% zoom. Chromium and Firefox passed 32 journeys through list, detail and editor at actual 200% tab zoom in same-document and standalone contexts. These journeys cover both themes, languages and directions, trusted row activation, dialog validation, internal scroll and focus restoration with no horizontal overflow. Prior receipts cover actual 200% zoom in Chromium Ingress, Firefox Ingress and Safari standalone with Spanish, dark theme and RTL. Safari same-document and Ingress and remaining real-zoom appearance and host-width combinations stay open."
     },
     {
       "id": "HAUI-NativeKit-I46-C057",
@@ -13134,6 +13134,18 @@
     "editor": {"sheetSizeCssPixels": [400, 252], "bodyViewportAndContentCssPixels": [116, 435], "initialAndNotesFocusScrollTopCssPixels": [0, 217]},
     "journey": "Typed Hall in the search field and observed one result. Trusted clicks opened the device and editor. Clearing the name and saving displayed the required message and restored input focus. Focusing maintenance notes scrolled the body and left the actions visible. Escape restored focus to Editar dispositivo. The wheel action was not verified.",
     "receiptSha256": "fa863f44ba62d64bc47353cb416c374d8b93cbc890fa89ffc721d1d2cb414e03"
+  },
+  "embeddedAndStandaloneTabZoom": {
+    "candidate": "Two byte-identical packs of the core with the toast live-region containment fix. The standalone app was built from the production reference entry point. The same-document fixture mounted the same compiled components twice and supplied explicit, independent appearance snapshots and palettes.",
+    "coreCohort": "sha256:452c55609e9778ee60d21660a5ee61106bcb3b40c7f4138a38901fee2c038795",
+    "archiveSha256": "4f772e2a8337caa834c5dcb94be6d78552f4a06182f5c4178475d32daffa838c",
+    "bundleIndexSha256": {"embedded": "a5fde7cfb923105a4703c13abadda75c16c0c25187c8c3a02646dacffcf9b813", "standalone": "2d64a0e4463039e6af8796b23760f08e12e5b6b5e1d564fa982bf972129ef7ee"},
+    "zoomMethod": "Chromium and Firefox tab zoom APIs returned 2. At 200%, window width changed from 1280 to 640 CSS pixels and device pixel ratio from 1 to 2. Visual viewport scale stayed at 1.",
+    "matrix": {"versions": {"Chromium": "156.0.8078.4", "Firefox": "157.0"}, "contexts": ["embedded", "standalone"], "languages": ["en-US", "es-ES"], "directions": ["ltr", "rtl"], "themes": ["light", "dark"], "journeys": 32, "routeVisits": 96},
+    "assertions": "Every journey verified a trusted pointer opening the filtered device row, validation focus, zero document and editor-body horizontal overflow, wheel scroll from 0 to 165 CSS pixels inside the editor, and Escape restoring focus. Embedded journeys changed the first app's theme, language and direction while the editor was open. Its draft and focus survived, the second app and host retained their appearance, and the second app still worked after unmounting the first. No page errors or asset failures were observed.",
+    "correctedRegression": "At real 200% Chromium zoom the previous release let the off-screen announcement spans extend outside the host after switching to RTL. The document reported 641 CSS pixels against a 640 CSS pixel layout. The fix anchors both spans to the toast host without a negative margin. A browser regression verifies containment in both directions and stable live announcements.",
+    "receiptSha256": {"Chromium": "a8c95aac1df1be860a26f0ff3bfe7f5d82d691fa17780b40259b45a15ddc852f", "Firefox": "f5e41fb18dacda4d265e77f68ac071f543440b962927e504a9b6303623448974"},
+    "remaining": "Safari did not connect through the native test session for the same-document run. Safari Ingress, the remaining real-zoom Ingress and width combinations, physical touch, virtual keyboards and Companion remain open."
   },
   "dataTableMatchedRows": {
     "reference": "Home Assistant Settings > Devices & services > Entities in the disposable HAOS 18.4/Core 2026.11.3 lab, stock frontend 20261028.8. The comparison used the native search and cleared grouping through the native toolbar.",
