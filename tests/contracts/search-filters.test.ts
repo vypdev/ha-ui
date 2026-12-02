@@ -43,6 +43,17 @@ test('keeps the optional placeholder independent of the search label', () => {
   expect(searchFiltersState({...state, placeholder: ''}).placeholder).toBe('');
 });
 
+test('round-trips an ordered floor group and a separate count before text search', () => {
+  const floor = {id: 'ground', label: 'Ground floor', iconPath: 'M1 1H4Z'};
+  const hall = {id: 'hall', label: 'Hall', parentId: 'ground'};
+  const state = searchFiltersState({...config, filterResultCount: 12, results: {phase: 'ready', count: 1},
+    groups: [{id: 'area', label: 'Areas', options: [floor, hall], selected: ['hall']}]});
+  expect(state.filterResultCount).toBe(12);
+  expect(state.groups[0].options).toMatchObject([floor, hall]);
+  expect(searchFiltersState(state)).toEqual(state);
+  expect(requestFilter(state.groups[0], 'ground', true)).toEqual({kind: 'filter', groupId: 'area', selected: ['hall', 'ground']});
+});
+
 test('proposes bounded group changes and retains accepted values for disabled and unknown options', () => {
   const {groups: [multiple, single]} = searchFiltersState({...config, groups: [group, {...group, id: 'one', mode: 'single'}]});
   expect(requestFilter(multiple, 'missing', true)).toBeNull();
@@ -96,7 +107,11 @@ test.each([
   {...config, groups: Array(1)}, {...config, groups: Object.defineProperty([group], '0', {get() {throw new Error('unread');}})},
   {...config, groups: [{...group, mode: 'unbounded'}]}, {...config, groups: [group, group]},
   {...config, groups: [{...group, options: [options[0], options[0]]}]},
+  {...config, groups: [{...group, options: [{...options[0], parentId: 'missing'}]}]},
+  {...config, groups: [{...group, options: [options[0], {...options[1], iconPath: '<path>'}]}]},
+  {...config, groups: [{...group, options: [options[0], {...options[1], parentId: 'hall'}, {...options[2], parentId: 'kitchen'}]}]},
   {...config, groups: [{...group, selected: ['missing']}]},
+  {...config, filterResultCount: -1}, {...config, filterResultCount: '12'},
   {...config, groups: [{...group, mode: 'single', selected: ['hall', 'kitchen']}]},
   {...config, results: {phase: 'ready', count: false}}, {...config, results: {phase: 'ready', count: -1}},
   {...config, results: {phase: 'ready', count: 1.5}}, {...config, results: {phase: 'ready', message: 'wrong shape'}},

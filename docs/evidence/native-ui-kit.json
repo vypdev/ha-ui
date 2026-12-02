@@ -956,7 +956,7 @@
       ],
       "scenario": "Search/filter/action pattern exposes query, clear, active filters, result count, loading/empty/error and typed intents without owning data fetch.",
       "status": "partial",
-      "evidence": "The shared renderer and all four installed bindings implement controlled search, filter groups, counts, result states and commands. The integrated table filter pane matches the native 750/751 px available-width transition, with accordion groups, an adaptive modal and dock geometry. All 42 modal rectangles and 18 dock widths and inline offsets matched the installed original. Focus and accepted options survive resize and Escape in actual Supervisor Ingress on three engines. Standalone SearchFilters and the ready count, IME, veto, retry and toolbar focus remain covered. See registrySearchPlaceholderQualification and installedFilterPaneQualification. Full-page raster, final remote CI and physical-device acceptance remain pending."
+      "evidence": "The shared renderer and all four installed bindings implement controlled search, filter groups, counts, result states and commands. The integrated table filter pane matches the native 750/751 px available-width transition, with accordion groups, an adaptive modal and dock geometry. All 42 modal rectangles and 18 dock widths and inline offsets matched the installed original. The four registry groups and floor hierarchy match the original's combined result counts and rows in three engines, including through Supervisor Ingress. Standalone SearchFilters and the ready count, IME, veto, retry and toolbar focus remain covered. See registrySearchPlaceholderQualification, installedFilterPaneQualification and installedRegistryFacetsQualification. Full-page raster, final remote CI and physical-device acceptance remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C038",
@@ -15016,6 +15016,59 @@
       "ingress": "c5a40c8615d99a7435fc3e6d5d4c29a0bc57926f9bd244a5e3bb06401ddd01df"
     },
     "remaining": "The reference app supplies Areas. The stock registry also supplies Integrations, Status and Labels and groups areas by floor. Complete raster parity, a paired RTL campaign, physical Android and iOS, and matching-revision remote qualification remain open."
+  },
+  "installedRegistryFacetsQualification": {
+    "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8 in a loopback-only lab. Four inert Demo devices were temporarily assigned to two areas and a label, with one disabled device. All eight registry edits and created records were reverted.",
+    "upstream": [
+      "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/config/devices/ha-config-devices-dashboard.ts",
+      "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-filter-floor-areas.ts",
+      "https://github.com/home-assistant/frontend/blob/20261028.8/src/common/controllers/filter-panel-controller.ts"
+    ],
+    "baselineRevision": "4409e916835cd4bbd9cf23ece5ec2bf5b8134ab7",
+    "coreCohort": "sha256:8cc14a88ae7b6709a19a211c6ceaf924222e7d8ee464a554511f4b8af7cddc53",
+    "coreArchiveSha256": "e398ac310f5fa8f396a4c40a47c54d3d17c548a3adb673a6481e082b78b6dd47",
+    "nativeComparison": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "viewportCssPixels": [360, 840], "locale": "en-US", "direction": "ltr",
+      "pairedJourneys": 3, "equalExpandedAreasRectangles": 3, "expandedAreasRectangleCssPixels": [0, 152, 360, 473],
+      "selectedGroups": ["floor", "integration", "label", "disabled status", "another area"],
+      "stockAndKitCounts": [2, 2, 1, 2, 3], "matchingFinalDeviceNames": ["Back Garden", "Basement Floor Wet", "Carbon dioxide"],
+      "queryPlaceholderAfterTextSearch": "Search 3 devices",
+      "raster": {
+        "collapsedGroupsCropCssPixels": [0, 152, 360, 196],
+        "collapsedChangedPixels": {"Chromium": 36, "Firefox": 0, "WebKit": 56},
+        "expandedAreasChangedPixelsPercent": {"Chromium": 12.5411, "Firefox": 10.5350, "WebKit": 12.3890},
+        "remainingDifferences": "Selected-row fill, tree connectors and the reference app's extra Unassigned option contribute to the expanded crop differences."
+      }
+    },
+    "productionConsumers": {
+      "browserEngines": ["Chromium", "Firefox", "WebKit"],
+      "assertions": "The installed reference runs the three pages and the filter intersection. A floor checkbox remains independent from its area checkbox and supplies its accessible description. Clearing Status returns focus to its header in all three engines. Clearing every group preserves the search text. A device associated through a related area is included when that floor is chosen."
+    },
+    "supervisorIngress": {
+      "deploymentSha256": "2eae0f2868be29733b9024b3ab8e5a08eba0ff1e92da06226f76dab0c166cac5",
+      "journeys": 3, "anonymousStatus": 401, "matchingProtectedAssetsPerEngine": 9,
+      "frameWidthCssPixels": 360, "counts": [2, 2, 1, 2, 3]
+    },
+    "androidCompanion": {
+      "platform": "Android 17 emulator, official Companion 2026.11.1-minimal",
+      "journeys": 1,
+      "assertions": "Touch selected the same floor, integration, label, disabled status and second area over genuine Supervisor Ingress. The search hint and footer showed three results. Applying the filters showed the same three Demo devices and an active count of four filter groups.",
+      "screenshotSha256": {
+        "floor": "97359edcd31d92d01071f87cf85f7252fac80e80a05feaa8ad77b7c78d352439",
+        "oneResult": "bd9317502750d3170bbdee719a5514f540ecf25886c897f3c86ce5bac6acfa72",
+        "disabledIncluded": "4dcb8b368fb4ac8833121197691aa1e02174a59ad4f1a0b5546d25074a75a312",
+        "threeResults": "18ee28f4eb534c7f66f0caae768d2afd7baf59c117f3bdedab6c78ab8b378db6",
+        "applied": "75bfe3c766a2d12db71389a3fbb39082d087db9178b77344d316a594f3763cc9"
+      }
+    },
+    "sourceVerification": {"tests": 3134, "testFiles": 233, "fullyCoveredAuthoredFiles": 286, "coverageAllMetricsPercent": 100},
+    "receiptSha256": {
+      "nativeFacets": "caa92e59a9b42a5592e60d3e5057d157163c174cf022f1f814598a0f83a9e7dc",
+      "raster": "57c6a6cce1351a30924d23111a24da9a1851e4da6909a8199e59f195e064150b",
+      "ingress": "f0e01ccd74d3340e04eeba4b6cc54f56791523cc083abceab29353270c1e32d6"
+    },
+    "remaining": "Expanded-row and whole-page raster parity, a paired RTL campaign, physical Android and iOS, and matching-revision remote qualification remain open."
   },
   "packedCohortRoundTrip": {
     "candidate": "Two standalone production builds of the registry reference app served at the same origin. The test supplies an app-owned localStorage callback for synthetic device names and reads the accepted names when mounting either build.",

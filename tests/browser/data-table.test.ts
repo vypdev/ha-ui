@@ -177,10 +177,14 @@ test('preserves the open filter group, checked option and its focus across the n
   const search = searchFiltersState({
     label: 'Entity filters', searchLabel: 'Search entities',
     groups: [
-      {id: 'area', label: 'Areas', options: [{id: 'hall', label: 'Hall'}]},
-      {id: 'state', label: 'Status', options: [{id: 'available', label: 'Available'}]},
+      {id: 'area', label: 'Areas', options: [
+        {id: 'ground', label: 'Ground floor', iconPath: 'M1 1H4Z'},
+        {id: 'hall', label: 'Hall', parentId: 'ground'},
+        {id: 'garage', label: 'Garage', parentId: 'ground'},
+      ]},
+      {id: 'state', label: 'Status', mode: 'single', options: [{id: 'available', label: 'Available'}]},
     ],
-    labels: {showResults: 'Show {count} results'}, results: {phase: 'ready', count: 4},
+    labels: {showResults: 'Show {count} results'}, results: {phase: 'ready', count: 4}, filterResultCount: 7,
   });
   const table = await mount({search, selectable: true}, 751);
   table.addEventListener('ha-search-filters-request', event => {
@@ -205,6 +209,12 @@ test('preserves the open filter group, checked option and its focus across the n
   await expect.element(hall).not.toBeInTheDocument();
   await click('Areas');
   await expect.element(button('Areas')).toHaveAttribute('aria-controls', 'filter-group-area');
+  await expect.element(hall).toHaveAttribute('aria-describedby', 'filter-option-area:ground');
+  const parent = searchRoot.getElementById('filter-option-area:ground')!;
+  expect(parent.textContent).toBe('Ground floor');
+  expect(parent.parentElement?.querySelector('.option-icon svg path')?.getAttribute('d')).toBe('M1 1H4Z');
+  expect(hall.element().parentElement?.hasAttribute('data-last-child')).toBe(false);
+  expect(page.getByRole('checkbox', {name: 'Garage'}).element().parentElement?.hasAttribute('data-last-child')).toBe(true);
   await userEvent.click(hall);
   expect(searchRoot.activeElement).toBe(hall.element());
 
@@ -221,7 +231,7 @@ test('preserves the open filter group, checked option and its focus across the n
     expect(bounds.width).toBe(innerWidth);
     expect(bounds.height).toBeCloseTo(Math.min(innerHeight * .9, innerHeight - 48), 1);
   }
-  await expect.element(button('Show 4 results')).toBeVisible();
+  await expect.element(button('Show 7 results')).toBeVisible();
 
   table.style.width = '751px';
   await expect.element(docked).toBeVisible();
@@ -229,9 +239,9 @@ test('preserves the open filter group, checked option and its focus across the n
   await expect.poll(() => searchRoot.activeElement).toBe(hall.element());
   await click('Status');
   await expect.element(hall).not.toBeInTheDocument();
-  await expect.element(page.getByRole('checkbox', {name: 'Available'})).toBeVisible();
+  await expect.element(page.getByRole('radio', {name: 'Available'})).toBeVisible();
   await click('Status');
-  await expect.element(page.getByRole('checkbox', {name: 'Available'})).not.toBeInTheDocument();
+  await expect.element(page.getByRole('radio', {name: 'Available'})).not.toBeInTheDocument();
   table.style.width = '750px';
   await expect.element(dialog).toBeVisible();
   await expect.poll(() => searchRoot.activeElement).toBe(button('Status').element());
@@ -244,6 +254,11 @@ test('preserves the open filter group, checked option and its focus across the n
   expect(table.state?.search?.groups[0].selected).toEqual(['hall']);
   await userEvent.keyboard('{Escape}');
   await click('Filters (1)');
+  await click('Clear filters: Areas');
+  expect(searchRoot.activeElement).toBe(button('Areas').element());
+  expect(table.state?.search?.groups[0].selected).toEqual([]);
+  await click('Areas');
+  await userEvent.click(hall);
   await click('Clear filters');
   await expect.element(button('Clear filters')).not.toBeInTheDocument();
   expect(table.state?.search?.groups[0].selected).toEqual([]);

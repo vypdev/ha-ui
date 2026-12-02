@@ -4,7 +4,8 @@ import {dialogState} from '@vypdev/ha-ui/dialog-contracts';
 import {listState} from '@vypdev/ha-ui/interactive-row-contracts';
 import {menuState} from '@vypdev/ha-ui/menu-contracts';
 import {searchFiltersState} from '@vypdev/ha-ui/search-filters-contracts';
-import {areaName, areas, temperaturePath, type Copy, type Device, type DeviceBrand, type Route} from './model.js';
+import {areaName, areas, temperaturePath, type Copy, type Device, type DeviceBrand, type RegistryFilterCatalog, type RegistryLabel, type Route} from './model.js';
+import {createRegistryFilters} from './registry-filters.js';
 
 // Material Design Icons 7.4.47 from Pictogrammers, Apache 2.0.
 const batteryPaths = {
@@ -145,7 +146,8 @@ export function createDeviceBrandSelector(document: Document, catalog: readonly 
   return {element, refresh, open, dispose() {element.open = false; element.remove();}};
 }
 
-export function createDeviceList(document: Document, navigate: (route: Route) => void, appearance: 'registry' | undefined) {
+export function createDeviceList(document: Document, navigate: (route: Route) => void, appearance: 'registry' | undefined,
+  catalog: RegistryFilterCatalog | undefined, getLabels: (copy: Copy) => readonly RegistryLabel[]) {
   const element = document.createElement('vyp-ha-data-table');
   element.className = 'reference-device-list';
   const searchMenu = createMenu();
@@ -160,6 +162,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
   let panelOpen = false;
   let selectedAreas: readonly string[] = [];
   const registry = appearance === 'registry';
+  const registryFilters = registry ? createRegistryFilters(catalog, getLabels) : undefined;
   element.toggleAttribute('data-reference-registry-list', registry);
   const defaultSort: DataTableSort | null = registry ? {column: 'name', direction: 'ascending'} : null;
   let sort = defaultSort;
@@ -256,10 +259,12 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
     }
     const needle = query.trim().toLocaleLowerCase(locale);
     const integrationName = (device: Device) => device.integration ?? device.registration?.detail?.integration.label ?? copy.exampleIntegration;
-    const available = selectedAreas.length === 0 ? devices
-      : devices.filter(device => selectedAreas.includes(device.area ?? 'unassigned'));
+    const projection = registryFilters?.resolve(devices, copy, locale);
+    const displayArea = projection?.areaLabel ?? ((id: string | null) => areaName(copy, id));
+    const available = projection?.available ?? (selectedAreas.length === 0 ? devices
+      : devices.filter(device => selectedAreas.includes(device.area ?? 'unassigned')));
     const filtered = available.filter(device =>
-      [device.name, device.entityId, areaName(copy, device.area), ...(registry
+      [device.name, device.entityId, displayArea(device.area), ...(registry
         ? [integrationName(device), device.registration?.model ?? '', device.registration?.manufacturer ?? ''] : [])]
         .some(value => value.toLocaleLowerCase(locale).includes(needle)),
     );
@@ -272,8 +277,9 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
     const search = searchFiltersState({
       label: copy.devices, searchLabel: copy.search, locale, query, filtersOpen: panelOpen,
       placeholder,
-      labels: registry ? {showResults: filtered.length === 1 ? copy.registryResultsOne : copy.registryResultsMany} : {},
-      groups: [{id: 'area', label: registry ? copy.registryAreas : copy.area, mode: 'multiple', selected: selectedAreas,
+      filterResultCount: registry ? available.length : undefined,
+      labels: registry ? {showResults: available.length === 1 ? copy.registryResultsOne : copy.registryResultsMany} : {},
+      groups: projection?.groups ?? [{id: 'area', label: copy.area, mode: 'multiple', selected: selectedAreas,
         options: [...areas, 'unassigned'].map(id => ({id, label: areaName(copy, id === 'unassigned' ? null : id)}))}],
       actions: registry ? [] : [{id: 'reset', label: copy.reset}],
       results: filtered.length ? {phase: 'ready', count: filtered.length} : {phase: 'empty', message: copy.noResults},
@@ -296,7 +302,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
       rows: filtered.map(device => ({
         id: device.id, iconPath: temperaturePath, openable: true, actions: registry ? [] : [{id: 'edit', label: copy.edit}],
         cells: registry ? {
-          name: device.name, area: device.area === null ? null : areaName(copy, device.area), integration: integrationName(device),
+          name: device.name, area: device.area === null ? null : displayArea(device.area), integration: integrationName(device),
           manufacturer: device.registration?.manufacturer || copy.registryUnknown, model: device.registration?.model || copy.registryUnknown,
           battery: batteryValue(device.battery),
         } : {name: device.name, area: areaName(copy, device.area), temperature: formatStateDisplay(stateDisplayState({
@@ -308,6 +314,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
 
   function reset() {
     query = ''; selectedAreas = []; sort = defaultSort; groupBy = null; collapsed = []; page = 0;
+    registryFilters?.clear();
     selectionMode = false; selected.clear();
     refresh(current.devices, current.copy, current.locale, current.dark);
   }
@@ -329,8 +336,12 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
     switch (intent.kind) {
       case 'query': query = intent.value; page = 0; break;
       case 'filter-pane': panelOpen = intent.open; break;
-      case 'filter': selectedAreas = intent.selected; page = 0; break;
-      case 'clear-filters': selectedAreas = []; page = 0; break;
+      case 'filter':
+        if (registryFilters) registryFilters.set(intent.groupId, intent.selected);
+        else selectedAreas = intent.selected;
+        page = 0;
+        break;
+      case 'clear-filters': registryFilters?.clear(); selectedAreas = []; page = 0; break;
       case 'action':
         if (intent.actionId === 'reset') reset();
         return;

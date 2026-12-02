@@ -95,6 +95,16 @@ Project one default-size IconButton or Menu into `search-action` to add a comman
 
 The table sends the cancelable `ha-search-filters-request` event from its host. React and Svelte expose `onSearchRequest` and `onSearchIntent` callbacks. Vue and Angular expose `searchRequest` and `searchIntent` events. Call `preventDefault()` in the request handler to veto a request before the intent callback runs. Update the search state and the rows together when accepting a query or filter change. [Search and filters contract](search-filters-contract.md)
 
+The device registry reference combines Areas, Integrations, Status and
+Labels. `mountConfiguration` accepts a `registryCatalog` with floors, areas
+and integrations plus a `registryLabels` catalog. The app supplies device
+integrations and areas as IDs and can include `relatedAreas` when a device
+belongs to an area through an associated entity. Selecting a floor includes
+devices from its areas. Choices within a group are alternatives, and active
+groups are applied together. The Disabled option includes disabled devices
+alongside enabled devices. The app updates the search hint and pane count
+from the structured filters and applies the text query to those results.
+
 ## Column customization
 
 Pass `columnLayout: {}` to enable the Customize table action with the declared column order and default visibility. The dialog keeps the primary column visible at the start, supports the row icon column, and lets users hide, show or reorder secondary columns. Drag a visible column by its handle or focus the handle and use Arrow Up and Arrow Down. A column with `defaultHidden: true` starts hidden. Restore defaults requests the declared initial layout and closes the dialog when the request is accepted.

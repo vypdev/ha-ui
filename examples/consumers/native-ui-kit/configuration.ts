@@ -31,7 +31,7 @@ import {createDeviceBrandSelector, createDeviceList} from './device-list.js';
 import {createDeviceDetail, createDeviceEditor} from './device-view.js';
 import {
   copyFor, createLabelRegistry, initialDeviceBrands, initialDevices, registrySectionIcons, registrySections, routeHref, sectionRoute,
-  type Copy, type Device, type DeviceBrand, type Route,
+  type Copy, type Device, type DeviceBrand, type RegistryFilterCatalog, type RegistryLabel, type Route,
 } from './model.js';
 
 interface ConfigurationOptions {
@@ -41,6 +41,8 @@ interface ConfigurationOptions {
   devices?: readonly Device[];
   deviceList?: 'registry';
   deviceBrands?: readonly DeviceBrand[];
+  registryCatalog?: RegistryFilterCatalog;
+  registryLabels?: readonly RegistryLabel[];
   onNavigate?: (route: Route, replace: boolean) => void;
   onEntityToggle?: (deviceId: string, entityId: string, checked: boolean) => boolean;
   save: (next: Device, signal: AbortSignal) => Promise<void>;
@@ -117,7 +119,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   shell.append(sidebar, back, registryBack, edit, sections, content, toast, add);
 
   let devices = [...(options.devices ?? initialDevices)];
-  const labelRegistry = createLabelRegistry();
+  const labelRegistry = createLabelRegistry(options.registryLabels);
   let route: Route = {kind: 'list'};
   let drawerOpen = false;
   let showSaved = false;
@@ -128,7 +130,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   let addedDeviceCount = 0;
   let editorId: string | undefined;
   let sectionPage = 0;
-  const list = createDeviceList(document, navigate, options.deviceList);
+  const list = createDeviceList(document, navigate, options.deviceList, options.registryCatalog, labelRegistry.get);
   let listScroll: typeof list.element.scrollPosition | undefined;
   shell.append(list.headerActions);
   const detail = createDeviceDetail(document, toggleEntity);

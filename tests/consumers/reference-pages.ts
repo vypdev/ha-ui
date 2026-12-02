@@ -832,6 +832,50 @@ async function exerciseRegistryScroll(page: Page, parent: string, url: string) {
   }
 }
 
+async function exerciseRegistryFacetFilters(page: Page, url: string) {
+  await page.setViewportSize({width: 360, height: 760});
+  await page.goto(url + 'registry-scroll.html');
+  const table = page.locator('vyp-ha-data-table');
+  const query = table.getByRole('searchbox', {name: 'Search devices'});
+  const dialog = page.getByRole('dialog', {name: 'Filters', exact: true});
+  const command = (name: string) => dialog.getByRole('button', {name, exact: true});
+  const option = (name: string) => dialog.getByRole('checkbox', {name, exact: true});
+  await table.getByRole('button', {name: 'Filters', exact: true}).click();
+  for (const name of ['Areas', 'Integrations', 'Status', 'Labels']) await command(name).waitFor();
+  await command('Areas').click();
+  await option('Ground floor').check();
+  assert.equal(await option('Hall').isChecked(), false);
+  assert.equal(await option('Hall').getAttribute('aria-describedby'),
+    await option('Ground floor').locator('xpath=..').locator('.option-label').getAttribute('id'));
+  await command('Integrations').click();
+  await option('MQTT').check();
+  await command('Labels').click();
+  await option('Priority').check();
+  await command('Show 1 result').waitFor();
+  await command('Status').click();
+  await option('Disabled').check();
+  await command('Show 2 results').waitFor();
+  await command('Areas').click();
+  await option('Workshop').check();
+  await command('Show 3 results').click();
+  const row = table.getByRole('button', {name: /^Fixture device (1|3|63)$/u});
+  assert.deepEqual(await row.evaluateAll(nodes => nodes.map(node => node.textContent?.trim())),
+    ['Fixture device 1', 'Fixture device 3', 'Fixture device 63']);
+  await query.fill('Fixture device 3');
+  await table.getByRole('button', {name: 'Fixture device 3', exact: true}).waitFor();
+  assert.equal(await query.getAttribute('placeholder'), 'Search 3 devices');
+  assert.equal(await table.locator('.data-row').count(), 1);
+  await table.getByRole('button', {name: 'Filters (4)', exact: true}).click();
+  await command('Show 3 results').waitFor();
+  await command('Clear filters: Status').click();
+  await command('Show 2 results').waitFor();
+  assert.equal(await command('Status').evaluate(button => button.matches(':focus')), true);
+  await command('Clear filters').click();
+  await command('Show 62 results').click();
+  assert.equal(await query.inputValue(), 'Fixture device 3');
+  assert.equal(await query.getAttribute('placeholder'), 'Search 62 devices');
+}
+
 async function exerciseRegistryColumns(page: Page, url: string) {
   await page.setViewportSize({width: 1280, height: 900});
   await page.goto(url + '?list=registry');
@@ -1015,7 +1059,7 @@ async function exerciseRegistryAdd(page: Page, url: string) {
 export async function exerciseReferencePages(root: string, consumer: string, browser: Browser, parent: string) {
   const source = join(consumer, 'reference-pages');
   await mkdir(source);
-  for (const name of ['index.html', 'main.ts', 'configuration.ts', 'configuration.css', 'model.ts', 'device-list.ts', 'device-view.ts', 'label-view.ts', 'registry-view.ts']) {
+  for (const name of ['index.html', 'main.ts', 'configuration.ts', 'configuration.css', 'model.ts', 'device-list.ts', 'device-view.ts', 'label-view.ts', 'registry-view.ts', 'registry-filters.ts']) {
     await cp(join(root, 'examples/consumers/native-ui-kit', name), join(source, name));
   }
   await writeFile(join(consumer, 'reference-pages-host.html'), '<!doctype html><meta charset="utf-8"><title>Host</title><style>body{margin:0}</style>');
@@ -1042,14 +1086,22 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     <script type="module">
       import '@vypdev/ha-ui/fonts.css';
       import {mountConfiguration} from './configuration.ts';
-      const devices = Array.from({length: 62}, (_, index) => {
+      const devices = Array.from({length: 63}, (_, index) => {
         const n = index + 1;
-        return {id: 'device-' + n, entityId: 'sensor.fixture_' + n, name: 'Fixture device ' + n,
-          area: n <= 2 ? 'workshop' : 'hall', temperature: null};
+        const name = 'Fixture device ' + n;
+        return {id: 'device-' + n, entityId: 'sensor.fixture_' + n, name,
+          area: n <= 2 ? 'workshop' : n === 63 ? null : 'hall', temperature: null,
+          ...(n === 63 ? {relatedAreas: ['hall']} : {}),
+          integrationIds: n === 3 ? ['mqtt', 'zigbee'] : n === 2 || n === 4 ? ['zigbee'] : ['mqtt'],
+          ...([1, 3, 4, 63].includes(n) ? {registration: {kind: 'device', originalName: name, model: '',
+            manufacturer: '', version: '', enabled: n !== 63, labels: [n === 4 ? 'guest' : 'priority']}} : {})};
       });
       mountConfiguration(document.querySelector('#registry'), {
         context: window.parent === window ? 'standalone' : 'ingress',
         appearance: {version: 1, revision: 0, locale: 'en'}, deviceList: 'registry', devices, save: async () => {},
+        registryCatalog: {floors: [{id: 'ground', label: 'Ground floor'}],
+          areas: [{id: 'hall', label: 'Hall', floorId: 'ground'}, {id: 'workshop', label: 'Workshop'}],
+          integrations: [{id: 'mqtt', label: 'MQTT'}, {id: 'zigbee', label: 'Zigbee Home Automation'}]},
       });
     </script></html>`);
   const outDir = join(source, 'dist');
@@ -1078,6 +1130,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     await exerciseFrame(page, parent, url);
     await exerciseSameDocument(page, url);
     await exerciseRegistryScroll(page, parent, url);
+    await exerciseRegistryFacetFilters(page, url);
     await exerciseRegistryColumns(page, url);
     await exerciseRegistryHeader(page, url);
     await exerciseRegistryAdd(page, url);

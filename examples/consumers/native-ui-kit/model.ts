@@ -75,11 +75,19 @@ export interface Device {
   readonly notes?: string;
   readonly temperature: number | null;
   readonly integration?: string;
+  readonly integrationIds?: readonly string[];
+  readonly relatedAreas?: readonly string[];
   readonly integrationIcon?: {readonly light: string; readonly dark?: string};
   /** A numeric percentage or a binary low-battery reading. */
   readonly battery?: number | boolean;
   readonly batteryCharging?: boolean;
   readonly registration?: DeviceRegistration;
+}
+
+export interface RegistryFilterCatalog {
+  readonly floors: readonly {readonly id: string; readonly label: string; readonly iconPath?: string}[];
+  readonly areas: readonly {readonly id: string; readonly label: string; readonly floorId?: string; readonly iconPath?: string}[];
+  readonly integrations: readonly {readonly id: string; readonly label: string; readonly iconPath?: string}[];
 }
 
 export interface DeviceBrand {
@@ -145,15 +153,15 @@ export const registryLabelIcons = [
   {id: 'mdi:home', iconPath: 'M10 20V14H14V20H19V12H22L12 3 2 12H5V20Z'},
 ] as const;
 
-export function createLabelRegistry() {
-  const updated = new Map<string, RegistryLabel>();
+export function createLabelRegistry(initial?: readonly RegistryLabel[]) {
+  const updated = new Map(initial?.map(label => [label.id, label]));
   const cached = new Map<Copy, readonly RegistryLabel[]>();
   let nextId = 1;
 
   function get(copy: Copy): readonly RegistryLabel[] {
     const previous = cached.get(copy);
     if (previous) return previous;
-    const defaults = deviceLabels.filter(label => !updated.has(label.value)).map(label => ({
+    const defaults = (initial === undefined ? deviceLabels : []).filter(label => !updated.has(label.value)).map(label => ({
       id: label.value, name: copy[label.value], color: label.color,
       icon: label.value === 'priority' ? 'mdi:star' : null, description: '',
     }));
@@ -166,7 +174,10 @@ export function createLabelRegistry() {
     const entries = get(copy);
     if ((!current && entries.length === 256) || entries.some(label =>
       label.id !== current?.id && label.name.toLowerCase() === draft.name.toLowerCase())) return null;
-    const id = current?.id ?? `label-${nextId++}`;
+    let id = current?.id;
+    if (id === undefined) {
+      do {id = `label-${nextId++}`;} while (updated.has(id));
+    }
     updated.set(id, {...draft, id});
     cached.clear();
     return id;
@@ -197,6 +208,7 @@ const english = {
   closeNavigation: 'Close navigation', back: 'Back to devices', search: 'Search devices',
   registrySearchOne: 'Search {count} device', registrySearchMany: 'Search {count} devices',
   registryResultsOne: 'Show {count} result', registryResultsMany: 'Show {count} results', registryAreas: 'Areas',
+  registryState: 'Status', registryDisabledFilter: 'Disabled', registryLabels: 'Labels', registryGroundFloor: 'Ground floor',
   registryBack: 'Back to integrations',
   name: 'Display name', area: 'Area', temperature: 'Temperature', unassigned: 'Unassigned',
   hall: 'Hall', patio: 'Patio', workshop: 'Workshop', unavailable: 'Unavailable',
@@ -242,6 +254,7 @@ const spanish: Copy = {
   closeNavigation: 'Cerrar navegación', back: 'Volver a los dispositivos', search: 'Buscar dispositivos',
   registrySearchOne: 'Buscar {count} dispositivo', registrySearchMany: 'Buscar {count} dispositivos',
   registryResultsOne: 'Mostrar {count} resultado', registryResultsMany: 'Mostrar {count} resultados', registryAreas: 'Áreas',
+  registryState: 'Estado', registryDisabledFilter: 'Deshabilitado', registryLabels: 'Etiquetas', registryGroundFloor: 'Planta baja',
   registryBack: 'Volver a integraciones',
   name: 'Nombre visible', area: 'Área', temperature: 'Temperatura', unassigned: 'Sin asignar',
   hall: 'Entrada', patio: 'Patio', workshop: 'Taller', unavailable: 'No disponible',

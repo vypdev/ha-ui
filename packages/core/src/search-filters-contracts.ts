@@ -1,15 +1,21 @@
-import {presentationText} from './presentation-text.js';
+import {presentationIconPath, presentationText} from './presentation-text.js';
+
+const maxFilterOptions = 256;
 
 export interface FilterOption {
   readonly id: string;
   readonly label: string;
   readonly disabled: boolean;
 }
+export interface FilterGroupOption extends FilterOption {
+  readonly iconPath?: string;
+  readonly parentId?: string;
+}
 export interface FilterGroup {
   readonly id: string;
   readonly label: string;
   readonly mode: 'single' | 'multiple';
-  readonly options: readonly FilterOption[];
+  readonly options: readonly FilterGroupOption[];
   readonly selected: readonly string[];
 }
 export type SearchResults =
@@ -58,6 +64,7 @@ export interface SearchFiltersState {
   readonly label: string;
   readonly searchLabel: string;
   readonly placeholder?: string;
+  readonly filterResultCount?: number;
   readonly locale: string;
   readonly labels: SearchFiltersLabels;
   readonly query: string;
@@ -118,6 +125,15 @@ function option(raw: unknown): FilterOption {
   return Object.freeze({id: key(id), label: title(label), disabled: bool(disabled)});
 }
 
+function groupOption(raw: unknown): FilterGroupOption {
+  const {parentId, iconPath, ...base} = record(raw, ['id', 'label', 'disabled', 'parentId', 'iconPath']);
+  if (iconPath !== undefined && !presentationIconPath(iconPath)) throw new SearchFiltersInputError();
+  return Object.freeze({...option(base),
+    ...(parentId === undefined ? {} : {parentId: key(parentId)}),
+    ...(iconPath === undefined ? {} : {iconPath}),
+  });
+}
+
 function unique<T>(items: readonly T[], identity: (item: T) => string): readonly T[] {
   if (new Set(items.map(identity)).size !== items.length) throw new SearchFiltersInputError();
   return items;
@@ -126,18 +142,27 @@ function unique<T>(items: readonly T[], identity: (item: T) => string): readonly
 function group(raw: unknown): FilterGroup {
   const {id, label, mode = 'multiple', options: entries, selected = []} = record(raw, ['id', 'label', 'mode', 'options', 'selected']);
   if (mode !== 'single' && mode !== 'multiple') throw new SearchFiltersInputError();
-  const options = unique(list(entries, 128, option), item => item.id);
-  const ids = unique(list(selected, mode === 'single' ? 1 : 128, key), item => item);
+  const options = unique(list(entries, maxFilterOptions, groupOption), item => item.id);
+  let parent: string | undefined;
+  for (const entry of options) {
+    if (entry.parentId === undefined) parent = entry.id;
+    else if (entry.parentId !== parent) throw new SearchFiltersInputError();
+  }
+  const ids = unique(list(selected, mode === 'single' ? 1 : maxFilterOptions, key), item => item);
   if (ids.some(id => !options.some(entry => entry.id === id))) throw new SearchFiltersInputError();
   return Object.freeze({id: key(id), label: title(label), mode, options, selected: ids});
+}
+
+function resultCount(count: unknown): number {
+  if (typeof count !== 'number' || !Number.isSafeInteger(count) || count < 0) throw new SearchFiltersInputError();
+  return count;
 }
 
 function result(raw: unknown): SearchResults {
   const {phase, count = null, message, retryLabel = null} = record(raw, ['phase', 'count', 'message', 'retryLabel']);
   if (phase === 'ready') {
-    if (count !== null && (typeof count !== 'number' || !Number.isSafeInteger(count) || count < 0)) throw new SearchFiltersInputError();
     if (message !== undefined || retryLabel !== null) throw new SearchFiltersInputError();
-    return Object.freeze({phase, count});
+    return Object.freeze({phase, count: count === null ? null : resultCount(count)});
   }
   if (count !== null) throw new SearchFiltersInputError();
   if (phase === 'loading' || phase === 'empty') {
@@ -162,13 +187,14 @@ function labels(raw: unknown, fallback: SearchFiltersLabels): SearchFiltersLabel
 }
 
 export function searchFiltersState(raw: unknown): SearchFiltersState {
-  const {label, searchLabel, placeholder, query = '', locale = 'en-US', labels: overrides = {}, filtersOpen = false,
+  const {label, searchLabel, placeholder, filterResultCount, query = '', locale = 'en-US', labels: overrides = {}, filtersOpen = false,
     groups = [], actions = [], results = {phase: 'ready'}, disabled = false} =
-    record(raw, ['label', 'searchLabel', 'placeholder', 'query', 'locale', 'labels', 'filtersOpen', 'groups', 'actions', 'results', 'disabled']);
+    record(raw, ['label', 'searchLabel', 'placeholder', 'filterResultCount', 'query', 'locale', 'labels', 'filtersOpen', 'groups', 'actions', 'results', 'disabled']);
   let language: Intl.Locale;
   try {language = new Intl.Locale(title(locale, 48));} catch {throw new SearchFiltersInputError();}
   return Object.freeze({label: title(label), searchLabel: title(searchLabel), query: searchQuery(query), locale: language.toString(),
     ...(placeholder === undefined ? {} : {placeholder: placeholder === '' ? '' : title(placeholder, 256)}),
+    ...(filterResultCount === undefined ? {} : {filterResultCount: resultCount(filterResultCount)}),
     labels: labels(overrides, language.language === 'es' ? spanish : english),
     filtersOpen: bool(filtersOpen), groups: unique(list(groups, 32, group), item => item.id),
     actions: unique(list(actions, 24, option), item => item.id), results: result(results), disabled: bool(disabled)});
@@ -193,7 +219,7 @@ export function searchFilterIntent(raw: unknown): SearchFilterIntent {
       return Object.freeze({kind, value, reason});
     }
     case 'filter-pane': return Object.freeze({kind, open: bool(data.open)});
-    case 'filter': return Object.freeze({kind, groupId: key(data.groupId), selected: unique(list(data.selected, 128, key), id => id)});
+    case 'filter': return Object.freeze({kind, groupId: key(data.groupId), selected: unique(list(data.selected, maxFilterOptions, key), id => id)});
     case 'clear-filters':
     case 'retry': return Object.freeze({kind});
     default: return Object.freeze({kind: 'action', actionId: key(data.actionId)});

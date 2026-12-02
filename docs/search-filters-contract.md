@@ -64,8 +64,20 @@ At 600 px and below, it opens as a native modal bottom sheet. Dismissal
 requests a state update and restores focus. Accepting a new result count
 updates the live announcement and, when open, the sheet's results button.
 Provide `labels.showResults` with a `{count}` placeholder to place the
-localized count in the button text. The data table uses an adaptive pane
-at its own 750 px breakpoint and exposes filters as expandable groups.
+localized count in the button text. Supply `filterResultCount` when the
+button should show the number of records after structured filters are applied.
+The `results` count still describes the displayed results after text search.
+
+A group accepts up to 256 options. Give an option an optional validated
+`iconPath` and give a child option the `parentId` of the preceding root
+option in that group. Keep siblings together after their parent. The parent
+and its children remain independent choices with stable IDs. An application
+can interpret a parent choice as a location including all of its children.
+
+The data table uses an adaptive pane at its own 750 px breakpoint and
+exposes filters as expandable groups. The expanded group uses the available
+space and scrolls its options within the pane. Clearing one group requests
+a `filter` intent with an empty selection for that group.
 See the [data table contract](data-table-contract.md#search-and-filters-in-the-table-toolbar).
 The [Home Assistant table shell](https://github.com/home-assistant/frontend/blob/20261028.8/src/layouts/hass-tabs-subpage-data-table.ts)
 and [filter pane](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-filter-pane.ts)
