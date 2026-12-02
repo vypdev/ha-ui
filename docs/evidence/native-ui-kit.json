@@ -866,7 +866,7 @@
       ],
       "scenario": "Public chips and badges support inert status, selection and remove intents with accessible labels; not private select-only markup.",
       "status": "partial",
-      "evidence": "The installed renderer matches 144 Chip and 60 Badge whole frames across Chromium, Firefox and WebKit in the pinned Linux image. In Chromium, the native Assist Chip changes one pixel after a pointer enters and leaves while keyboard focus stays visible. The installed frame matches that unmodified native frame in both themes, with and without an icon. The first-Tab difference remains in the receipt. Both families passed the installed visual phase in GitHub runs 46793035046 and 46798934010. Final-revision CI, physical mobile and Companion qualification remain pending. VoiceOver is deferred by the user."
+      "evidence": "The installed renderer matches 156 Chip and 60 Badge whole frames across Chromium, Firefox and WebKit in the pinned Linux image. The expanded matrix includes keyboard focus on a long Assist Chip at 320 pixels and an icon Assist Chip in RTL. The stock and installed Assist Chip send identical rounded focus strokes to Chromium. The stock first-Tab and pointer-exit images still differ even when their final paint command lists are identical. The CI comparison accepts only an exact unmodified native frame. Final-revision CI, physical mobile and Companion qualification remain pending. VoiceOver is deferred by the user."
     },
     {
       "id": "HAUI-NativeKit-I46-C029",
@@ -13094,6 +13094,26 @@
     "priorRemote": {"run": "https://github.com/vypdev/ha-ui/actions/runs/46790609890", "installedPhasesPassed": 15, "installedPhasesFailed": 1, "failure": "Exact first Assist Chip focus frame, Chromium/Linux, dark theme."},
     "receiptSha256": {"chip": "96564d2e2be3a3adbfc9d684a7f77f2287eddf8d3c4fc7ec6e4d1fb93648a9ca", "badge": "f8d4d577025ef964c5a1022e26e565d503f7891e43e6961b1cfe098a1ca6a5af"}
   },
+  "chipBadgeFirstTabQualification": {
+    "referenceFrontend": "20261028.8",
+    "packedSource": "25723ecb6ab954a31070a99a4e75bdfa0c4e7b28",
+    "coreArchiveSha256": "494342d79828f5eb441844c18d30cca191bc9aa964d95cbdebaff0532f8b7418",
+    "playwrightImageSha256": "f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+    "versions": {"Chromium": "156.0.8078.80", "Firefox": "157.0", "WebKit": "27.2"},
+    "wholeExactFrames": {"chip": 156, "badge": 60},
+    "expandedCases": {"newCases": ["long Assist Chip at 320 pixels with visible keyboard focus", "Assist Chip with an icon and visible keyboard focus in RTL"], "newExactWholeFrames": 12, "firstTabInChromiumComparedWithInstalledChangedPixels": {"longLight": 1, "longDark": 1, "rtlLight": 2, "rtlDark": 1}},
+    "focusRepetitions": {
+      "stockChangedPixelCssCoordinate": [28, 53], "lightStockFirstTabAndExitRgb": [[156, 156, 156], [153, 153, 153]], "darkStockFirstTabAndExitRgb": [[146, 146, 146], [149, 149, 149]], "alpha": 255,
+      "sameComputedButtonStyle": true, "stockFirstTabAndExitFinalPaintCommandListsEqual": true,
+      "focusPaintCommand": {"operation": "drawRRect", "boundsLeftTopRightBottomCssPixels": [29, 35, 131, 73], "radiusCssPixels": 19, "strokeWidthCssPixels": 2, "color": "#989898", "antiAlias": true, "sameForStockAndInstalled": true},
+      "defaultHeadless": {"runs": 18, "installedExactFirstTab": 0, "installedExactAfterStockHoverExit": 18},
+      "softwareRasterFlag": {"runs": 18, "installedExactFirstTab": 1, "installedExactAfterStockHoverExit": 17},
+      "headedAcrossTwoPageOrders": {"runs": 20, "installedExactFirstTab": 7, "installedExactAfterStockHoverExit": 13, "stockLabelForms": ["slotted text", "public label property"]},
+      "matchedFixtureBackground": {"runs": 18, "description": "Removing a duplicate same-color fixture background rectangle produced the identical diagnostic receipt."}
+    },
+    "conclusion": "The measured one-pixel difference persists in the default Linux first-Tab comparison. The stock browser itself emits both exact pixel values with identical final drawing commands. The expanded qualification applies the existing complete-frame requirement against the fixed native keyboard and pointer-exit histories.",
+    "receiptSha256": {"chip": "7e14320cfaac1afe915ec8c0b47ae448b98a210fc00e62326dd1395538bd58aa", "badge": "feb1280a39abe98f450aaa326e21e7929d8f4cf38414a618a3e4e166a6098116", "defaultHeadless": "7839f1dec131b83ab705e0574aeec9e2014619c44e0d5feed13f095329a9e4fe", "softwareRasterFlag": "9ad970371af77f7774a60bd5f220cfdc4ffad7bce1afd30db9a3512a02292f89", "headedPairedPages": "6f5135f04c82d5f618bfa8c99531e97676bd6084ad33138268f93ce050d08dd8", "headedSinglePage": "d97c9e81c106c5b576bd352863ce480b1561a48a6d33aafe075d2a3a1ace307f", "chromiumDisplayListTrace": "7070940d0bffaabb621912101b15a90518e3efd65a5aef3e9720de9e94afce83"}
+  },
   "menuFocusHistory": {
     "referenceFrontend": "20261028.8",
     "packedSource": "8531738b7366005fc14bd0a27a05a56a83ed176e",
@@ -13104,6 +13124,7 @@
     "priorRemote": {"run": "https://github.com/vypdev/ha-ui/actions/runs/46793035046", "installedPhasesPassed": 15, "installedPhasesFailed": 1, "failedState": "chromium/light/focus-first", "differingCoordinate": [35, 88], "originalRgb": [158, 158, 158], "installedRgb": [161, 161, 161], "alphaChanges": 0},
     "nativeKeyboardHistory": "Three fresh original-only runs each reproduced the remote candidate frame in full after End followed by Home. The first item was keyboard-focused and clear of hover. A separate set of three pointer-enter/exit sequences retained the initial native frame.",
     "policy": "The first Home state and two End then Home repetitions form a fixed reference set for Chromium focus-first in each theme. The candidate must match one full raw original frame exactly. The renderer and exact comparator are unchanged.",
+    "subsequentRemoteFailure": {"run": "https://github.com/vypdev/ha-ui/actions/runs/46806820132", "revision": "935ad06039dd6ce822c36b27c302a07aa71245d6", "failedState": "chromium/dark/focus-first", "differingCoordinate": [35, 88], "originalRgb": [139, 139, 139], "installedRgb": [144, 144, 144], "originalVariantCount": 3, "originalVariantsIdentical": true, "receiptSha256": "2854e7983df787bea9ea3c30010eb5ceba17e7f28a7664274cae0fd297944a7b"},
     "remoteCandidateAndLocalFocusVariantSha256": "34d1f59ffbec339a16b5fafc6cda70843de21c147e8212609ab859bfa2582fe2",
     "receiptSha256": {"originalOnly": "e737984ae0471e84a612b2ef11d358c1119ebdfa762a3610709278bb67bf2ce9", "installedMenu": "53a63b0237ae5fc5e1877b62548308c12f0f99a39d1e0089268d5c0ebaf7b441"}
   },
