@@ -1057,7 +1057,7 @@
       ],
       "scenario": "Tiles/headings/badges render state, units, selection and unavailable presentation using original visual references.",
       "status": "partial",
-      "evidence": "An independent original dashboard comparison matched the card surface, icon geometry, icon paint and actions in all 336 installed tile pairs. All 48 unavailable indicators matched the native geometry and color. The visible translated state strings matched in 120 of 120 comparisons. 198 complete tile crops were exact. Source tests verify heading hierarchy, projected badges, selected styling and keyboard actions. Full tile raster parity, independent heading and projected-badge references and real-device acceptance remain open."
+      "evidence": "An independent original dashboard comparison matched the card surface, icon geometry, icon paint and actions in all 336 installed tile pairs. All 48 unavailable indicators matched the native geometry and color. The visible translated state strings matched in 120 of 120 comparisons. 198 complete tile crops were exact. A second comparison against an original Home Assistant dashboard matched heading, title and badge-rail geometry in 240 pairs. 208 complete heading crops were exact. All 48 desktop drag and 8 emulated touch journeys passed. Full tile raster parity, broader heading accessibility profiles and physical-device acceptance remain open."
     },
     {
       "id": "HAUI-NativeKit-I46-C048",
@@ -1068,7 +1068,7 @@
       ],
       "scenario": "Domain presentation emits bounded intents; test instrumentation proves no authentication, household API, device operation or persistence is performed by the core.",
       "status": "partial",
-      "evidence": "Picker, tile and heading requests are bounded and cancelable. Tests exercise keyboard selection, independent tile/icon/feature activation and projected badges. Source browser instrumentation sees no fetch or storage writes from those core interactions. All four packed bindings verified tile action veto and an independent feature. Reference-page and device acceptance remain pending."
+      "evidence": "Picker, tile and heading requests are bounded and cancelable. Tests exercise keyboard selection, independent tile/icon/feature activation and projected badges. Source browser instrumentation sees no fetch or storage writes from those core interactions. All four packed bindings verified tile action veto, an independent feature and independent heading and projected badge activations. Reference-page and device acceptance remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C049",
@@ -12626,6 +12626,70 @@
       "chromium": "9461812c544356da4cc9998e108e3655d58dc82d025609f2b7c668a777071710",
       "firefox": "ab980f7cb79b4db39fa1ec2f98161ab997700fbe3a02730c438ae23be9dd91c7",
       "webkit": "413d526622e8aa5ed24383f38d7ed0e7236f5da7134c7b697172be2eb26dc839"
+    }
+  },
+  "installedHeadingDashboardComparison": {
+    "reference": "Unmodified Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The original Heading card runs in a dashboard in the disposable lab. Identical inert states and command icons are supplied to the original and the standalone installed fixture.",
+    "candidate": "The standalone fixture imports the core archive reproduced byte for byte in a second pack. It uses the public Badge heading and heading-button appearances and the same available width, background, font and direction as the original.",
+    "cohort": "sha256:b17f95ef1178a45266e7902d4a87146498c177d26f4b5cf0636de1c936a28598",
+    "reproducibleCoreArchiveSha256": "18e1265626120d979f1402cc38c820f4b4c50b8711ee8d8b631c860688cd8bcb",
+    "bundleSha256": {
+      "html": "c2b39b08a20303eb142f088f88d90bf7348f9b8fafe189a17c742d0b253e8869",
+      "script": "eff7f3d26aa046a3276c2b5a72b0b970fd188341764174cc10a23ef430db9a91",
+      "style": "974b82938835c8453e313561f6fa5536608bdadc4f65801941a61e83a4c26a7a"
+    },
+    "upstream": {
+      "heading": {
+        "url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/lovelace/cards/hui-heading-card.ts",
+        "sha256": "329fc0886b55d4b5307a75152a1bb5b97c125bf301eea0669ac1f9b39a9cb583"
+      },
+      "statusBadge": {
+        "url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-heading-badge.ts",
+        "sha256": "f03b85e6f1a573f484de494cf543ddaa708739c78358465c045899f583752181"
+      }
+    },
+    "matrix": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1, browser locale en-US",
+      "widthsCssPixels": [320, 360, 768, 1280],
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "variants": ["title", "subtitle", "inline state badges", "command badges", "long title and eight badges"],
+      "pairs": 240,
+      "matchingHeadingTitleAndBadgeRailBoundsWithinPointElevenCssPixels": 240,
+      "exactCompleteHeadingCrops": {"Chromium": 80, "Firefox": 80, "WebKit": 48},
+      "maximumChangedPixelsInAHeadingCrop": {"Chromium": 0, "Firefox": 0, "WebKit": 4},
+      "maximumWebKitChannelDelta": 1,
+      "candidateRuntimeErrors": 0,
+      "stockLabHostDiagnostics": {"Chromium": 0, "Firefox": 2, "WebKit": 2}
+    },
+    "interactions": {
+      "pairedDesktopDragAndKeyboardJourneys": 48,
+      "maximumDesktopDragOffsetDifferenceCssPixels": {"Chromium": 1, "Firefox": 0, "WebKit": 0},
+      "pairedChromiumEmulatedTouchJourneys": 8,
+      "chromiumEmulatedTouchWidthsCssPixels": [320, 360],
+      "maximumEmulatedTouchOffsetDifferenceCssPixels": 0,
+      "result": "Dragging or swiping the rail leaves app actions untouched. Enter activates the focused command badge once. The rail itself becomes a labeled tab stop when overflowing, including when every badge is informational."
+    },
+    "regressions": {
+      "eightBadgesAt360CssPixels": {"nativeHeightCssPixels": 26, "previousHeightCssPixels": 183.1875, "installedHeightCssPixels": 26},
+      "eightBadgesAt1280CssPixels": {"nativeHeightCssPixels": 26, "previousHeightCssPixels": 95.1875, "installedHeightCssPixels": 26},
+      "firefoxPointerDrag": "An earlier installed build dispatched a projected badge action after crossing the mouse drag threshold. The captured click is suppressed after an actual drag. Later clicks and keyboard or programmatic activation continue to work."
+    },
+    "localQualification": {
+      "sourceTestFiles": 233,
+      "sourceTests": 3074,
+      "sourceCoveragePercent": {"statements": 100, "branches": 100, "functions": 100, "lines": 100},
+      "strictCheck": "Passed",
+      "installedBindings": ["React", "Vue", "Angular", "Svelte"]
+    },
+    "remaining": "The desktop crop comparison is exact in Chromium and Firefox. WebKit command variants differ by at most four pixels at RGB delta one. The emulated touch receipt also records 40 repeated visual frames. Four of those differ by up to 23 pixels and peak RGB delta 19. Accessible-profile contrast, wider locale and zoom coverage, physical touch, Companion and matching-head remote qualification remain open.",
+    "receiptSha256": {
+      "baselineChromium": "3546398e9cb2838508e176802af8d582b1174dbffd97f5ae2d119f868cefb998",
+      "chromium": "e7da814634fcdaf4a503da119f1fb8cb1283c6a358fadf9a80b6dd9afbfb4e48",
+      "firefox": "d8372a391be9f16ed8447910b42efa34be9ecf5655f43461b84cc3d2e83fd3b5",
+      "webkit": "f4b3557c4dd6cf3405e4525f4bf5642420ac60809fc58b2105b7740b39781db6",
+      "emulatedTouchChromium": "527aa0383c7f25703ae85ecde4a414dacc99ade0cb16f8fb2addec5ff59c0456"
     }
   },
   "installedTileDashboardComparison": {

@@ -221,7 +221,7 @@ import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable
 import {dateFieldState,dateRangeFieldState,dateRangeValue,timeFieldState,numberFieldState,sliderState,toastState,type NumberFieldValue,type DateFieldValue,type TimeFieldValue,type DateRangeValue} from '@vypdev/ha-ui';
 import {registerDateField} from '@vypdev/ha-ui/date-field';
 import {registerHeading,registerStateDisplay,registerTile} from '@vypdev/ha-ui/dashboard';
-import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
+import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
 import {registerPicker} from '@vypdev/ha-ui/picker';
 import {installedPickers,acceptInstalledPicker,guardInstalledPicker} from './picker-fixture.js';
 import {registerSearchFilters} from '@vypdev/ha-ui/search-filters';
@@ -285,7 +285,7 @@ function SettingsFixture(){
   onIntent:detail=>setPickers(current=>acceptInstalledPicker(current,detail))})):null,
  visible?createElement('div',{id:'installed-dashboard-presentation',style:{width:320}},
   createElement(Heading,{state:installedDashboardHeading,onIntent:detail=>setDashboard(current=>acceptInstalledDashboard(current,detail))},
-    createElement('span',null,'Dashboard badge')),
+    createElement(Badge,{state:installedDashboardBadge,onPress:()=>setDashboard(current=>({...current,last:'badge'}))})),
   createElement(Tile,{state:dashboard.tile,onRequest:guardInstalledDashboard,onIntent:detail=>setDashboard(current=>acceptInstalledDashboard(current,detail))},
     createElement('button',{type:'button',onClick:()=>setDashboard(current=>({...current,last:'feature'}))},'Tile feature')),
   createElement(StateDisplay,{state:installedDashboardDisplay}),

@@ -21,6 +21,7 @@ export interface BadgeState {
   readonly value: string;
   readonly label: string;
   readonly kind: 'status' | 'action';
+  readonly appearance?: 'pill' | 'heading' | 'heading-button';
   readonly disabled: boolean;
   readonly iconOnly: boolean;
   readonly accessibleLabel: string;
@@ -76,14 +77,16 @@ export function chipIntent(raw: unknown): ChipIntent {
 /** A literal value and optional heading, with explicit naming for an icon-only presentation. */
 export function badgeState(raw: unknown): BadgeState {
   return guard('invalid_badge', () => {
-    const {id, value, label = '', kind = 'status', disabled = false, iconOnly = false,
+    const {id, value, label = '', kind = 'status', appearance = 'pill', disabled = false, iconOnly = false,
       accessibleLabel = '', iconPath = null} = record(raw,
-      ['id', 'value', 'label', 'kind', 'disabled', 'iconOnly', 'accessibleLabel', 'iconPath'], ['id', 'value']);
+      ['id', 'value', 'label', 'kind', 'appearance', 'disabled', 'iconOnly', 'accessibleLabel', 'iconPath'], ['id', 'value']);
     if (!presentationText(value, 256) || label !== '' && !presentationText(label, 256)
       || kind !== 'status' && kind !== 'action' || typeof disabled !== 'boolean' || typeof iconOnly !== 'boolean'
       || (iconOnly ? !presentationText(accessibleLabel, 256) || iconPath === null : accessibleLabel !== '')) throw new Error('invalid_badge');
+    if (appearance !== 'pill' && appearance !== 'heading' && appearance !== 'heading-button'
+      || appearance === 'heading-button' && kind !== 'action') throw new Error('invalid_badge');
     const row = interactiveRowState({id, label: value, iconPath});
-    return Object.freeze({id: row.id, value, label: label as string, kind, disabled, iconOnly,
+    return Object.freeze({id: row.id, value, label: label as string, kind, appearance, disabled, iconOnly,
       accessibleLabel: accessibleLabel as string, iconPath: row.iconPath});
   });
 }

@@ -262,7 +262,7 @@ import {registerDateField,type DateFieldEvent} from '@vypdev/ha-ui/date-field';
 import type {PickerIntent} from '@vypdev/ha-ui/picker-contracts';
 import type {DashboardIntent} from '@vypdev/ha-ui/dashboard-contracts';
 import {registerHeading,registerStateDisplay,registerTile} from '@vypdev/ha-ui/dashboard';
-import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
+import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
 import {registerPicker} from '@vypdev/ha-ui/picker';
 import {installedPickers,acceptInstalledPicker,guardInstalledPicker} from './picker-fixture.js';
 import {registerSearchFilters,type SearchFilterEvent} from '@vypdev/ha-ui/search-filters';
@@ -277,7 +277,7 @@ import {registerNumberField,type NumberFieldEvent} from '@vypdev/ha-ui/number-fi
 import {registerSlider,type SliderEvent} from '@vypdev/ha-ui/slider';
 import {registerToast} from '@vypdev/ha-ui/toast';
 registerDateField();registerDateRangeField();registerDataTable();registerSearchFilters();registerPicker();registerHeading();registerStateDisplay();registerTile();registerTimeField();registerNumberField();registerSlider();registerToast();
-@Component({selector:'settings-fixture',standalone:true,imports:[SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,SearchFilters,Picker,Heading,StateDisplay,Tile,DateField,DateRangeField,TimeField,NumberField,Slider,Toast,ReactiveFormsModule],template:`
+@Component({selector:'settings-fixture',standalone:true,imports:[SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,SearchFilters,Picker,Heading,StateDisplay,Tile,Badge,DateField,DateRangeField,TimeField,NumberField,Slider,Toast,ReactiveFormsModule],template:`
 <section><button type="button" (click)="spanish.set(!spanish())">Settings Spanish</button><button type="button" (click)="visible.set(!visible())">Toggle settings components</button><output aria-label="Settings saved">{{saved()}}</output><output aria-label="Settings submits">{{submits()}}</output>
 @if(visible()){<vyp-ha-app-shell id="bound-shell" style="width:320px" [state]="shell()" (intent)="drawerOpen.set($event.open)">
  <a slot="sidebar" href="#settings-pane">Settings page</a>
@@ -300,7 +300,7 @@ registerDateField();registerDateRangeField();registerDataTable();registerSearchF
   <vyp-ha-picker [state]="item" style="width:320px" (request)="checkPicker($event)" (intent)="acceptPicker($event)" />
 }
 <div id="installed-dashboard-presentation" style="width:320px">
- <vyp-ha-heading [state]="dashboardHeading" (intent)="acceptDashboard($event)"><span>Dashboard badge</span></vyp-ha-heading>
+ <vyp-ha-heading [state]="dashboardHeading" (intent)="acceptDashboard($event)"><vyp-ha-badge [state]="dashboardBadge" (press)="acceptDashboardBadge()" /></vyp-ha-heading>
  <vyp-ha-tile [state]="presentation().tile" (request)="checkDashboard($event)" (intent)="acceptDashboard($event)">
   <button type="button" (click)="dashboardFeature()">Tile feature</button>
  </vyp-ha-tile>
@@ -320,9 +320,11 @@ class SettingsFixture{
  readonly numeric=new FormGroup({setpoint:new FormControl(2.5,{nonNullable:true}),start:new FormControl<DateFieldValue>('2024-02-28',{nonNullable:true}),time:new FormControl<TimeFieldValue>('08:05:07.04',{nonNullable:true}),window:new FormControl<DateRangeValue>(this.defaultRange,{nonNullable:true}),brightness:new FormControl(35,{nonNullable:true})});
  readonly presentation=signal(installedDashboard);
  readonly dashboardHeading=installedDashboardHeading;
+ readonly dashboardBadge=installedDashboardBadge;
  readonly dashboardDisplay=installedDashboardDisplay;
  readonly checkDashboard=guardInstalledDashboard;
  acceptDashboard(detail:DashboardIntent){this.presentation.update(current=>acceptInstalledDashboard(current,detail));}
+ acceptDashboardBadge(){this.presentation.update(current=>({...current,last:'badge'}));}
  dashboardFeature(){this.presentation.update(current=>({...current,last:'feature'}));}
  readonly pickers=signal(installedPickers);
  readonly checkPicker=guardInstalledPicker;

@@ -46,7 +46,7 @@ export function renderExample(controls: DashboardArgs, context: {globals: Record
     return html`<div dir=${args.rtl ? 'rtl' : nothing} style="display:grid;gap:8px;inline-size:min(100%,360px)">
       ${args.variant === 'units' ? html`<vyp-ha-state-display .state=${state}></vyp-ha-state-display>` : html`
         <vyp-ha-heading .state=${heading} @ha-heading-request=${(event: HeadingEvent) => handle(event.detail)}>
-          <vyp-ha-badge .state=${badgeState({id: 'zones', value: '2', label: t.zones})}></vyp-ha-badge>
+          <vyp-ha-badge .state=${badgeState({id: 'zones', value: '2', label: t.zones, appearance: 'heading'})}></vyp-ha-badge>
         </vyp-ha-heading>
         ${args.variant === 'heading' ? nothing : html`<vyp-ha-tile .state=${tile} @ha-tile-request=${(event: TileEvent) => handle(event.detail)}>
           ${interactive ? html`<vyp-ha-button .state=${buttonState({label: t.options, variant: 'plain'})}

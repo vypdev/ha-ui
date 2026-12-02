@@ -16,7 +16,7 @@
  import type {PickerIntent} from '@vypdev/ha-ui/picker-contracts';
  import {installedPickers,acceptInstalledPicker,guardInstalledPicker} from './picker-fixture.js';
  import type {DashboardIntent} from '@vypdev/ha-ui/dashboard-contracts';
- import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
+ import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
  let presentation=$state.raw(installedDashboard);
  function acceptDashboard(detail:DashboardIntent){presentation=acceptInstalledDashboard(presentation,detail);}
  let pickers=$state.raw(installedPickers);
@@ -274,7 +274,9 @@ import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
  <Picker state={item} style="width:320px" onRequest={guardInstalledPicker} onIntent={acceptPicker}/>
  {/each}
  <div id="installed-dashboard-presentation" style="width:320px">
-  <Heading state={installedDashboardHeading} onIntent={acceptDashboard}><span>Dashboard badge</span></Heading>
+  <Heading state={installedDashboardHeading} onIntent={acceptDashboard}>
+   <Badge state={installedDashboardBadge} onPress={()=>{presentation={...presentation,last:'badge'};}} />
+  </Heading>
   <Tile state={presentation.tile} onRequest={guardInstalledDashboard} onIntent={acceptDashboard}>
    <button type="button" onclick={()=>{presentation={...presentation,last:'feature'};}}>Tile feature</button>
   </Tile>

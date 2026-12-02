@@ -49,15 +49,18 @@ test('chip intents are closed discriminated records and cannot carry application
 });
 test('badges snapshot literal values and optional headings without interpreting units or HA entities', () => {
   const raw = badge(), state = badgeState(raw); raw.value = 'Changed';
-  expect(state).toEqual({id: 'climate', value: '21 °C', label: '', kind: 'status', disabled: false,
+  expect(state).toEqual({id: 'climate', value: '21 °C', label: '', kind: 'status', appearance: 'pill', disabled: false,
     iconOnly: false, accessibleLabel: '', iconPath: null}); expect(Object.isFrozen(state)).toBe(true);
   expect(badgeState(badge({kind: 'action', label: 'Clima', disabled: true, iconPath: icon}))).toMatchObject({kind: 'action', label: 'Clima', disabled: true, iconPath: icon});
   for (const kind of ['status', 'action']) expect(badgeState(badge({kind, iconOnly: true, accessibleLabel: 'Estado del clima', iconPath: icon}))).toMatchObject({kind, iconOnly: true, accessibleLabel: 'Estado del clima'});
+  expect(badgeState(badge({appearance: 'heading'})).appearance).toBe('heading');
+  expect(badgeState(badge({appearance: 'heading-button', kind: 'action'})).appearance).toBe('heading-button');
 });
 test('badges reject malformed values and unnamed icon-only content without hiding visible labels', () => {
   for (const raw of [null, [], 7, {}, Object.create(badge()), badge({id: ''}), badge({value: ''}),
     badge({value: 'x'.repeat(257)}), badge({value: 'private\nvalue'}), badge({value: '\ud800'}),
-    badge({label: 'x'.repeat(257)}), badge({label: 7}), badge({kind: 'custom'}),
+    badge({label: 'x'.repeat(257)}), badge({label: 7}), badge({kind: 'custom'}), badge({appearance: 'compact'}),
+    badge({appearance: 'heading-button'}),
     badge({disabled: 1}), badge({iconOnly: 'true'}), badge({accessibleLabel: 'Hidden replacement'}),
     badge({iconOnly: true}), badge({iconOnly: true, accessibleLabel: 'Climate'}),
     badge({iconOnly: true, iconPath: icon}), badge({iconPath: '<svg/>'}),

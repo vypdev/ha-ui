@@ -65,6 +65,12 @@ validated detail before observation, rejects descendant intents and releases
 its own subscriptions on unmount. These source-level journeys remain distinct
 from clean installed-package and production SSR qualification.
 
+Dashboard headings use `appearance: 'heading'` for inline status and
+`appearance: 'heading-button'` for a 26 px command. Both use a 16 px icon.
+The command appearance requires `kind: 'action'`. Set `--badge-color` to
+color the icon or the command. The default `appearance: 'pill'` supplies
+the 36 px dashboard badge.
+
 Soft-disabled/elevated/filled chips, arbitrary nested content, chip-set toolbar
 coordination, picture badges and HA entity presentation are outside this baseline.
 Native 200% zoom, human VoiceOver, hardware touch, virtual keyboard and Companion

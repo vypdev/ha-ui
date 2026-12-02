@@ -30,6 +30,25 @@ test('icon-only status and commands retain explicit accessible names and decorat
   const {badge} = await mount({...props, kind: 'action'}); await expect.element(button(badge)).toHaveAccessibleName('Estado del clima'); expect(badge.shadowRoot!.querySelector('.icon')!.getAttribute('aria-hidden')).toBe('true');
   const plain = await mount({label: ''}); expect(plain.badge.shadowRoot!.querySelector('.label')).toBeNull();
 });
+test('heading badges keep inline status and independently named compact commands', async () => {
+  const {badge} = await mount({appearance: 'heading', iconPath: 'M3 3H21V21H3Z'});
+  const surface = badge.shadowRoot!.querySelector<HTMLElement>('.badge')!;
+  expect(surface.getBoundingClientRect().height).toBe(20);
+  expect(getComputedStyle(surface).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+  expect(getComputedStyle(badge.shadowRoot!.querySelector('.info')!).flexDirection).toBe('row');
+  const inlineAction = await mount({appearance: 'heading', kind: 'action'});
+  expect(inlineAction.badge.shadowRoot!.querySelector('.ripple')).toBeNull();
+  inlineAction.badge.click();
+  expect(inlineAction.requests).toHaveLength(1);
+  const command = await mount({appearance: 'heading-button', kind: 'action', iconOnly: true,
+    accessibleLabel: 'Turn off', iconPath: 'M3 3H21V21H3Z'});
+  expect(button(command.badge).getBoundingClientRect().width).toBe(26);
+  expect(button(command.badge).getBoundingClientRect().height).toBe(26);
+  await expect.element(button(command.badge)).toHaveAccessibleName('Turn off');
+  command.badge.focus();
+  await userEvent.keyboard('{Enter}');
+  expect(command.requests).toHaveLength(1);
+});
 test('cancellation and nonprimary or already-prevented clicks never trigger an implicit operation', async () => {
   const {badge, requests} = await mount({kind: 'action'}), native = button(badge);
   badge.addEventListener('ha-badge-request', event => event.preventDefault(), {once: true, capture: true});

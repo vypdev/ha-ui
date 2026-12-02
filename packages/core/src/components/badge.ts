@@ -21,11 +21,54 @@ export class HaBadge extends LitElement {
     .icon svg{display:block;width:100%;height:100%;fill:currentColor;}
     .icon-only{padding:0;}.icon-only .icon{margin-inline:0;}
     .disabled{cursor:not-allowed;}.disabled .info,.disabled .icon{opacity:.38;}
+    .badge:is([data-appearance=heading],[data-appearance=heading-button]) {
+      border: 0; background: none; box-shadow: none; backdrop-filter: none;
+    }
+    .badge[data-appearance=heading] {
+      height: auto; min-width: 0; padding: 0; gap: 3px; border-radius: 0;
+      color: var(--ha-heading-badge-text-color, var(--secondary-text-color, #595959));
+      font-size: var(--ha-heading-badge-font-size, var(--ha-font-size-m, 14px));
+      font-weight: var(--ha-heading-badge-font-weight, 400);
+      line-height: var(--ha-heading-badge-line-height, 20px);
+      letter-spacing: .1px;
+    }
+    .badge[data-appearance=heading] .icon {color: var(--badge-color, inherit);}
+    .badge:is([data-appearance=heading],[data-appearance=heading-button]) .icon {
+      width: var(--ha-heading-badge-icon-size, 16px);
+      height: var(--ha-heading-badge-icon-size, 16px);
+      margin-inline: 0;
+    }
+    .badge:is([data-appearance=heading],[data-appearance=heading-button]) .info {flex-direction: row; gap: 3px;}
+    .badge:is([data-appearance=heading],[data-appearance=heading-button]) :is(.label,.value) {
+      color: inherit; font: inherit; letter-spacing: inherit;
+    }
+    .badge[data-appearance=heading-button] {
+      isolation: isolate; overflow: hidden; gap: 0;
+      --ha-ripple-hover-opacity: .08;
+      height: var(--ha-heading-badge-size, 26px); min-width: var(--ha-heading-badge-size, 26px);
+      padding: 0 var(--ha-space-2, 8px); border-radius: var(--ha-heading-badge-border-radius, var(--ha-border-radius-pill, 99px));
+      color: var(--badge-color, var(--primary-text-color, #141414)); font-size: var(--ha-heading-badge-font-size, var(--ha-font-size-s, 12px));
+      font-weight: var(--ha-font-weight-medium, 500); line-height: 1;
+    }
+    .badge[data-appearance=heading-button].icon-only {padding: 0;}
+    .badge[data-appearance=heading-button]::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: var(--badge-color, var(--disabled-color, #bdbdbd)); opacity: .2;
+    }
+    .badge[data-appearance=heading-button] .icon {color: inherit;}
+    .badge[data-appearance=heading-button] .info {padding-inline: var(--ha-space-1, 4px);}
+    .badge[data-appearance=heading-button]:not(:disabled) :is(.icon,.info) {opacity: .95;}
+    button.badge:is([data-appearance=heading],[data-appearance=heading-button]):focus-visible {
+      outline: 2px solid var(--badge-color, var(--ha-color-focus, #989898)); outline-offset: -2px;
+    }
     @media(forced-colors:active){.badge{border-color:ButtonText;}.badge:focus-visible{outline:2px solid Highlight;outline-offset:2px;}.disabled{color:GrayText;}}
   `, rippleStyles];
   #state: BadgeState | undefined;
   #rendered: BadgeState | undefined;
-  readonly #ripple = new RippleController(this, {control: () => this.focusTarget, disabled: () => this.#state?.kind !== 'action' || this.#state.disabled});
+  readonly #ripple = new RippleController(this, {
+    control: () => this.#state?.appearance === 'heading' ? null : this.focusTarget,
+    disabled: () => this.#state?.kind !== 'action' || this.#state.disabled,
+  });
   get state(): BadgeState | undefined {return this.#state;}
   set state(raw: BadgeState) {
     const next = badgeState(raw), previous = this.#state; this.#state = next;
@@ -48,10 +91,10 @@ export class HaBadge extends LitElement {
   protected render() {
     const state = this.#state; if (!state) return nothing;
     const classes = 'badge ' + (state.iconOnly ? 'icon-only ' : '') + (state.disabled ? 'disabled' : '');
-    const content = html`${state.kind === 'action' ? rippleTemplate() : nothing}${state.iconPath === null ? nothing : html`<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d=${state.iconPath}></path></svg></span>`}${state.iconOnly ? nothing : html`<span class="info">${state.label ? html`<span class="label" part="label">${state.label}</span>` : nothing}<span class="value" part="value">${state.value}</span></span>`}`;
+    const content = html`${state.kind === 'action' && state.appearance !== 'heading' ? rippleTemplate() : nothing}${state.iconPath === null ? nothing : html`<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d=${state.iconPath}></path></svg></span>`}${state.iconOnly ? nothing : html`<span class="info">${state.label ? html`<span class="label" part="label">${state.label}</span>` : nothing}<span class="value" part="value">${state.value}</span></span>`}`;
     return state.kind === 'action'
-      ? html`<button class=${classes} part="surface" type="button" ?disabled=${state.disabled} aria-label=${state.iconOnly ? state.accessibleLabel : nothing} @click=${(event: MouseEvent) => this.#request(event, state)}>${content}</button>`
-      : html`<span class=${classes} part="surface" role=${state.iconOnly ? 'img' : nothing} aria-label=${state.iconOnly ? state.accessibleLabel : nothing}>${content}</span>`;
+      ? html`<button class=${classes} part="surface" data-appearance=${state.appearance} type="button" ?disabled=${state.disabled} aria-label=${state.iconOnly ? state.accessibleLabel : nothing} @click=${(event: MouseEvent) => this.#request(event, state)}>${content}</button>`
+      : html`<span class=${classes} part="surface" data-appearance=${state.appearance} role=${state.iconOnly ? 'img' : nothing} aria-label=${state.iconOnly ? state.accessibleLabel : nothing}>${content}</span>`;
   }
 }
 markComponent(HaBadge, 'vyp-ha-badge');

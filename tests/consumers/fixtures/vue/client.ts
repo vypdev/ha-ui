@@ -220,7 +220,7 @@ import {registerDateField,type DateFieldEvent} from '@vypdev/ha-ui/date-field';
 import type {PickerIntent} from '@vypdev/ha-ui/picker-contracts';
 import type {DashboardIntent} from '@vypdev/ha-ui/dashboard-contracts';
 import {registerHeading,registerStateDisplay,registerTile} from '@vypdev/ha-ui/dashboard';
-import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
+import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
 import {registerPicker} from '@vypdev/ha-ui/picker';
 import {installedPickers,acceptInstalledPicker,guardInstalledPicker} from './picker-fixture.js';
 import {registerSearchFilters,type SearchFilterEvent} from '@vypdev/ha-ui/search-filters';
@@ -284,7 +284,7 @@ createApp(defineComponent({setup(){const drawerOpen=ref(false),spanish=ref(false
  visible.value?pickers.value.map(state=>h(Picker,{key:state.kind,state,style:{width:'320px'},onRequest:guardInstalledPicker,
   onIntent:(detail:PickerIntent)=>{pickers.value=acceptInstalledPicker(pickers.value,detail);}})):null,
  visible.value?h('div',{id:'installed-dashboard-presentation',style:{width:'320px'}},[
-  h(Heading,{state:installedDashboardHeading,onIntent:acceptDashboard},{default:()=>h('span',null,'Dashboard badge')}),
+  h(Heading,{state:installedDashboardHeading,onIntent:acceptDashboard},{default:()=>h(Badge,{state:installedDashboardBadge,onPress:()=>{dashboard.value={...dashboard.value,last:'badge'};}})}),
   h(Tile,{state:dashboard.value.tile,onRequest:guardInstalledDashboard,onIntent:acceptDashboard},
    {default:()=>h('button',{type:'button',onClick:()=>{dashboard.value={...dashboard.value,last:'feature'};}},'Tile feature')}),
   h(StateDisplay,{state:installedDashboardDisplay}),h('output',{'aria-label':'Dashboard action'},dashboard.value.last)]):null,

@@ -28,7 +28,7 @@ const foundation = css`
   svg {display: block; flex: none; inline-size: 24px; block-size: 24px; fill: currentColor;}
 `;
 const levels = {2: literal`h2`, 3: literal`h3`, 4: literal`h4`, 5: literal`h5`, 6: literal`h6`};
-const nextPath = 'M9 5 16 12 9 19 7.6 17.6 13.2 12 7.6 6.4Z';
+const nextPath = 'M8.59 16.59 13.17 12 8.59 7.41 10 6 16 12 10 18Z';
 const unavailablePath = 'M10 3H14V14H10V3M10 21V17H14V21H10Z';
 
 function icon(path: string) {
@@ -200,16 +200,21 @@ export class HaTile extends LitElement {
 export class HaHeading extends LitElement {
   static properties = {state: {attribute: false, noAccessor: true}};
   static styles = [foundation, css`
+    :host {display: flex; flex-direction: column; justify-content: flex-end; min-block-size: 24px;}
     .row {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
-      min-block-size: 24px; gap: var(--ha-space-2, 8px); padding-inline: var(--ha-space-1, 4px);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: var(--ha-space-2, 8px); padding-inline: var(--ha-space-1, 4px);
     }
     .heading {
-      margin: 0; min-inline-size: 0; flex: 1 1 150px;
+      margin: 0; min-inline-size: 0; flex: 0 1 max-content;
       color: var(--ha-heading-card-title-color, var(--primary-text-color, #141414));
       font-size: var(--ha-heading-card-title-font-size, var(--ha-font-size-l, 16px));
       font-weight: var(--ha-heading-card-title-font-weight, var(--ha-font-weight-normal, 400));
       line-height: var(--ha-heading-card-title-line-height, var(--ha-line-height-normal, 1.6));
+      letter-spacing: .1px;
+    }
+    .row:has(.badges:not([hidden])) .heading {
+      flex: 1 0 min(var(--ha-heading-card-title-min-width, 150px), 60%); max-inline-size: max-content;
     }
     [data-subtitle] .heading {
       color: var(--ha-heading-card-subtitle-color, var(--_secondary));
@@ -219,14 +224,119 @@ export class HaHeading extends LitElement {
     }
     .label, .action {
       display: flex; gap: var(--ha-space-2, 8px); align-items: center;
-      text-align: start; overflow-wrap: anywhere; min-inline-size: 0; max-inline-size: 100%;
+      text-align: start; min-inline-size: 0; max-inline-size: 100%; letter-spacing: inherit;
     }
-    .action {min-block-size: 44px; border-radius: var(--ha-border-radius-md, 8px);}
+    .text {min-inline-size: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+    .action {border-radius: var(--ha-border-radius-md, 8px);}
     .heading svg {inline-size: 18px; block-size: 18px;}
-    :host(:dir(rtl)) .chevron {transform: scaleX(-1);}
-    slot::slotted(*) {flex: none; max-inline-size: 100%;}
+    .chevron {flex: none; transition: translate var(--vyp-ha-motion-duration, 180ms) ease-in-out;}
+    :host(:dir(rtl)) .chevron svg {transform: scaleX(-1);}
+    @media (hover: hover) {
+      .action:hover:not(:disabled) .chevron {translate: 4px;}
+      :host(:dir(rtl)) .action:hover:not(:disabled) .chevron {translate: -4px;}
+    }
+    @media (prefers-reduced-motion: reduce) {.chevron {transition: none;}}
+    .badges {
+      display: flex; flex: 0 1 auto; min-inline-size: 0; max-inline-size: 100%;
+      overflow: auto; scrollbar-width: none; line-height: normal;
+      --_fade-direction: to right; --_fade-start: 0px; --_fade-end: 0px;
+    }
+    .badges[hidden] {display: none;}
+    .badges:focus-visible {outline: 2px solid var(--_focus); outline-offset: -2px;}
+    .badges:dir(rtl) {--_fade-direction: to left;}
+    .badges[data-fade-start] {--_fade-start: var(--ha-space-4, 16px);}
+    .badges[data-fade-end] {--_fade-end: var(--ha-space-4, 16px);}
+    .badges:is([data-fade-start],[data-fade-end]) {
+      cursor: grab; mask-image: linear-gradient(var(--_fade-direction), transparent, black var(--_fade-start),
+        black calc(100% - var(--_fade-end)), transparent);
+    }
+    .badges[data-dragging] {cursor: grabbing; user-select: none;}
+    .badge-list {display: flex; flex: none; align-items: center; gap: var(--ha-space-2, 8px);}
+    slot::slotted(*) {flex: none; min-inline-size: fit-content;}
   `];
   #state?: HeadingState;
+  #drag?: {pointer: number; x: number; offset: number};
+  #draggedBadge = false;
+  readonly #badgeResize = new ResizeObserver(() => this.#updateFades(this.#badgeTrack));
+  readonly #badgeClicks = {
+    capture: true,
+    handleEvent: (event: MouseEvent): void => {
+      if (!this.#draggedBadge || event.detail === 0) return;
+      this.#draggedBadge = false;
+      event.preventDefault();
+      event.stopPropagation();
+    },
+  };
+
+  get #badgeTrack(): HTMLDivElement {
+    return this.renderRoot.querySelector<HTMLDivElement>('.badges')!;
+  }
+
+  connectedCallback(): void {
+    super.connectedCallback();
+    this.requestUpdate();
+  }
+
+  disconnectedCallback(): void {
+    this.#badgeResize.disconnect();
+    this.#drag = undefined;
+    this.#draggedBadge = false;
+    this.renderRoot.querySelector('.badges')?.removeAttribute('data-dragging');
+    super.disconnectedCallback();
+  }
+
+  protected updated(): void {
+    if (!this.state) return;
+    const track = this.#badgeTrack;
+    this.#badgeResize.observe(track);
+    this.#badgeResize.observe(track.firstElementChild!);
+    this.#updateFades(track);
+  }
+
+  #syncBadges(event: Event): void {
+    const slot = event.currentTarget as HTMLSlotElement;
+    this.#badgeTrack.hidden = slot.assignedElements().length === 0;
+  }
+
+  #scroll(event: Event): void {
+    this.#updateFades(event.currentTarget as HTMLElement);
+  }
+
+  #updateFades(track: HTMLElement): void {
+    const offset = Math.abs(track.scrollLeft);
+    const available = track.scrollWidth - track.clientWidth;
+    track.toggleAttribute('data-fade-start', offset > 1);
+    track.toggleAttribute('data-fade-end', available - offset > 1);
+    track.tabIndex = available > 1 ? 0 : -1;
+  }
+
+  #startBadgeDrag(event: PointerEvent): void {
+    this.#draggedBadge = false;
+    const track = event.currentTarget as HTMLElement;
+    if (event.pointerType !== 'mouse' || event.button !== 0 || track.scrollWidth <= track.clientWidth) return;
+    this.#drag = {pointer: event.pointerId, x: event.clientX, offset: track.scrollLeft};
+  }
+
+  #moveBadges(event: PointerEvent): void {
+    const track = event.currentTarget as HTMLElement;
+    const drag = this.#drag;
+    if (!drag || drag.pointer !== event.pointerId) return;
+    const delta = event.clientX - drag.x;
+    if (!track.hasPointerCapture(event.pointerId)) {
+      if (Math.abs(delta) < 4) return;
+      track.setPointerCapture(event.pointerId);
+      track.toggleAttribute('data-dragging', true);
+      this.#draggedBadge = true;
+    }
+    event.preventDefault();
+    track.scrollLeft = drag.offset - delta;
+  }
+
+  #finishBadgeDrag(event: PointerEvent): void {
+    if (this.#drag?.pointer !== event.pointerId) return;
+    this.#drag = undefined;
+    (event.currentTarget as HTMLElement).removeAttribute('data-dragging');
+  }
   get state(): HeadingState | undefined {return this.#state;}
   set state(raw: HeadingState) {
     const previous = this.#state;
@@ -247,13 +357,18 @@ export class HaHeading extends LitElement {
     if (!state) return nothing;
     const {label, level, size, iconPath, actionable, disabled} = state;
     const tag = levels[level];
-    const content = html`${iconPath ? icon(iconPath) : nothing}<span>${label}</span>`;
-    return staticHtml`<div class="row" part="row" ?data-subtitle=${size === 'subtitle'}>
-      <${tag} class="heading" part="heading">${actionable
+    const content = html`${iconPath ? icon(iconPath) : nothing}<span class="text">${label}</span>`;
+    const title = staticHtml`<${tag} id="heading" class="heading" part="heading">${actionable
         ? html`<button type="button" class="action" part="action" ?disabled=${disabled} @click=${this.#request}>
           ${content}<span class="chevron">${icon(nextPath)}</span></button>`
-        : html`<span class="label">${content}</span>`}</${tag}>
-      <slot></slot>
+        : html`<span class="label">${content}</span>`}</${tag}>`;
+    return html`<div class="row" part="row" ?data-subtitle=${size === 'subtitle'}>
+      ${title}
+      <div class="badges" part="badges" role="group" aria-labelledby="heading" hidden @scroll=${this.#scroll} @click=${this.#badgeClicks}
+          @pointerdown=${this.#startBadgeDrag} @pointermove=${this.#moveBadges} @pointerup=${this.#finishBadgeDrag}
+          @pointercancel=${this.#finishBadgeDrag} @pointerleave=${this.#finishBadgeDrag} @lostpointercapture=${this.#finishBadgeDrag}>
+        <div class="badge-list"><slot @slotchange=${this.#syncBadges}></slot></div>
+      </div>
     </div>`;
   }
 }

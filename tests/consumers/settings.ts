@@ -200,7 +200,8 @@ export async function exerciseFrameworkSettings(page:Page){
  const presentation=page.locator('#installed-dashboard-presentation');
  const dashboardAction=presentation.locator('output[aria-label="Dashboard action"]');
  await presentation.getByRole('heading',{name:'Installed climate section',level:3}).waitFor();
- await presentation.getByText('Dashboard badge',{exact:true}).waitFor();
+ await presentation.getByRole('button',{name:'Dashboard badge',exact:true}).press('Enter');
+ await dashboardAction.filter({hasText:'badge'}).waitFor();
  const mainTile=presentation.getByRole('button',{name:/^Installed temperature /});
  assert.equal(await mainTile.getAttribute('aria-pressed'),'false');
  await mainTile.press('Enter');
