@@ -60,6 +60,32 @@ route, narrow layout and safe-area insets. Forward theme, language and text
 direction from a host that can supply those values through the configured
 appearance message. [Home Assistant frontend 20261028.8 app panel](https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/app/ha-panel-app.ts)
 
+### Build the example as a local Home Assistant app
+
+From the repository root, build the local app directory with the reference
+pages as static assets.
+
+```bash
+pnpm --filter @vypdev/ha-ui build
+reference_app="$(mktemp -d)/ha_ui_reference"
+mkdir "$reference_app"
+cp examples/consumers/native-ui-kit/ingress/{config.yaml,Dockerfile,nginx.conf} "$reference_app/"
+pnpm exec vite build examples/consumers/native-ui-kit --base ./ --outDir "$reference_app/dist"
+```
+
+Place the generated `ha_ui_reference` directory in the lab installation's
+local app directory, reload the app store, then install and start **HA UI
+Reference** and open its web UI. The web server accepts requests from
+Supervisor's Ingress address and the browser loads assets relative to the
+Supervisor-provided URL. [Home Assistant local app guide](https://developers.home-assistant.io/docs/apps/tutorial/) · [Ingress requirements](https://developers.home-assistant.io/docs/apps/presentation/#ingress)
+
+The reference was built and run on Home Assistant OS 18.4, Core 2026.11.3
+and Supervisor 2026.11.0. The native panel loads all three views and owns
+the surrounding HA navigation. The verified lab matrix is recorded in
+[the evidence ledger](../../docs/evidence/native-ui-kit.json).
+
+### Mount the example in the same document
+
 For a panel within the same document, import `mountConfiguration` from the
 example, pass `context: 'embedded'` and provide an app-owned save callback.
 Call `updateAppearance` when the host accepts an appearance change. Call

@@ -74,8 +74,8 @@
       "id": "contexts",
       "status": "partial",
       "scope": "Explicit same-document, iframe/Ingress and standalone installed consumers",
-      "completed": "Installed same-document and separate-origin iframe fixtures verify scoped, revisioned appearance changes with locale, direction and teardown. The reference app has three routes and runs standalone or embedded from the same source.",
-      "remaining": "Actual Home Assistant Ingress and Companion, plus the full viewport and zoom matrix."
+      "completed": "Installed same-document and separate-origin iframe fixtures verify scoped, revisioned appearance changes with locale, direction and teardown. The same three-route app passed through Supervisor Ingress on Home Assistant OS in Chromium, Firefox and WebKit.",
+      "remaining": "Companion, physical touch and virtual keyboard, and the remaining real-zoom cases. Stock Ingress appearance still needs an app-owned host that supplies the explicit snapshot."
     },
     {
       "id": "qualification",
@@ -1087,8 +1087,8 @@
         "HAUI-I46-R9"
       ],
       "scenario": "Installed iframe/Ingress consumer accepts an app-validated allowlisted appearance snapshot without parent credentials/state access.",
-      "status": "partial",
-      "evidence": "Installed separate-origin iframe receives only app-validated snapshots. Same-origin sibling sender with wrong source is ignored. The production reference app preserves a draft during a palette, locale and direction update in a separate-origin frame under a nested path. Real HA Ingress and Companion are pending."
+      "status": "passed for current native Ingress increment",
+      "evidence": "The separate-origin fixture rejects a sibling at the allowlisted origin. A local app deployed to a disposable HAOS Supervisor loads from its genuine same-origin Ingress URL. Chromium, Firefox and WebKit exercised the stock panel, then sent explicit host snapshots through the app transport in that same native frame while an editor draft was open. Anonymous requests returned HTTP 401. Companion is tracked separately in C058."
     },
     {
       "id": "HAUI-NativeKit-I46-C051",
@@ -1133,7 +1133,7 @@
       ],
       "scenario": "Packed core and all four bindings exercise each new public family, theme assets and three pages through actual installed artifacts.",
       "status": "partial",
-      "evidence": "Current fifteen registered tags, shipped theme/fonts and all four actual bindings pass, including Switch, IconButton, Radio and RadioGroup. Remaining families and three full pages remain pending."
+      "evidence": "The four installed bindings exercise the new families and the native reference app runs all three pages against its installed core archive. The same packed core built the Supervisor app used in the native Ingress matrix. The retained exact Chip frame and matching-head remote acceptance remain open."
     },
     {
       "id": "HAUI-NativeKit-I46-C055",
@@ -1156,7 +1156,7 @@
       ],
       "scenario": "Chromium, Firefox and WebKit check 320/360/768/1280px, light/dark, EN/ES, RTL, 200% zoom, focus and scroll; report distinct cases separately from repeated matrix runs.",
       "status": "partial",
-      "evidence": "Installed current foundation at 320/360/768/1280 in all three engines, light/dark profiles, Spanish/RTL/system updates and keyboard. Real Chrome desktop 200% zoom independently verified on three stories in a 360px container; remaining real-zoom matrix and full pages pending."
+      "evidence": "Installed foundation at 320/360/768/1280 in all three engines. All three native Ingress pages passed 96 combinations of engine, host width, theme, locale and direction at 100% zoom. Chromium's actual tab zoom was set to 200% and all three pages passed at 640 CSS px with zero horizontal overflow, working form validation, internal dialog scroll and focus restoration. Real zoom in Firefox and WebKit and the remaining standalone and same-document zoom scenarios remain open."
     },
     {
       "id": "HAUI-NativeKit-I46-C057",
@@ -13028,11 +13028,40 @@
       "properties": ["narrow", "route", "safeAreaInsets"],
       "appearance": "Application-owned host supplies the separate appearance message."
     },
+    "nativeIngressLab": {
+      "scope": "Disposable HAOS VM with a local app built from the reference sources and exact packed core archive. Read-only observation of the household installation provided separate native frame context.",
+      "versions": {"os": "18.4", "core": "2026.11.3", "frontend": "20261028.8", "supervisor": "2026.11.0", "architecture": "aarch64"},
+      "bundle": {"coreArchiveSha256": "b05e5cb9c1812d080f36f80326bfd001d986217544560e53ba2b5417df08e6ff", "indexHtmlSha256": "c13c373f0d4a00575c63336140d9bab09fcf59d0af772ccbe83b9d80b778f06f", "javascriptSha256": "04f683a6fb6b749ab480b9df6d288dc82015d82a84efca99e2fb171e886663e4", "stylesheetSha256": "e09fabad07fff0ef3a224ce760d94a0dc0302edb56c03359691b9bc22ae7770f"},
+      "nativeSameOriginFrame": true, "anonymousStatus": 401, "directWebserverStatus": 403, "stockPanelJourneyVerified": true,
+      "appearance": "A test-controlled sender in the native HA parent sent app snapshots from the allowlisted origin after configuring the app. Updates preserved the form draft and validation, rejected stale and malformed payloads, and worked through retry and focus restoration.",
+      "matrix": {
+        "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+        "hostWidthsCssPixels": [320, 360, 768, 1280], "iframeWidthsCssPixels": [320, 360, 768, 1024],
+        "themes": ["light", "dark"], "locales": ["en", "es"], "directions": ["ltr", "rtl"],
+        "distinctReferencePages": 3, "browserAppearanceWidthCombinations": 96, "pageVisitsAcrossMatrix": 288,
+        "ingressAssetFailures": 0, "childRuntimeErrors": 0,
+        "webkitHostDiagnostics": "A loopback TCP relay forwarded traffic to the same VM. HA's parent frontend emitted two import diagnostics. The app's native panel journey and all page assertions passed."
+      },
+      "browserZoom": {"browser": "Chromium", "factor": 2, "windowBeforeCssPixels": 1280, "windowAfterCssPixels": 640, "devicePixelRatioBefore": 1, "devicePixelRatioAfter": 2, "pageHorizontalOverflowCssPixels": [0, 0, 0], "dialogScrollAndFocusVerified": true},
+      "listComparison": {
+        "original": "Settings > Devices & services > Entities in the lab frontend build.",
+        "candidate": "Reference device list in genuine native Ingress. Lab test data differs between the two pages.",
+        "viewportCssPixels": [1280, 900], "devicePixelRatio": 1, "fontStack": "Roboto, Noto, sans-serif",
+        "originalCssPixels": {"contentWidth": 1024, "tableHeadingTop": 112, "tableHeadingHeight": 57, "filterTargetHeight": 32, "groupTargetHeight": 32, "sortTargetHeight": 32, "searchInputHeight": 30, "rowLabelFontSize": 12.25},
+        "candidateCssPixels": {"contentWidth": 1024, "tableHeadingTop": 200, "tableHeadingHeight": 57, "filterTargetHeight": 44, "groupTargetHeight": 44, "sortTargetHeight": 44, "searchInputHeight": 42, "rowLabelFontSize": 14},
+        "remaining": "Native places filters, selection, search, grouping, sorting and table customization in one desktop toolbar. The reference splits search and table controls and adds a result-count row. The measurements compare layout with different page content. Raster equivalence remains open."
+      }
+    },
+    "matchingHeadCI": {
+      "head": "eb093bc07c23201b923872ffd779be5470b29111", "run": "https://github.com/vypdev/ha-ui/actions/runs/46785345813",
+      "installedPhasesPassed": 15, "installedPhasesFailed": 1,
+      "failure": "Exact first Assist Chip focus frame, Chromium/Linux, light theme."
+    },
     "androidEmulatorProbe": {
       "browser": "Chrome 158", "viewportCssPixels": [411, 810],
       "evidence": "The editor's dialog and accessible field rendered in the browser document. Android reported its native keyboard open in one probe. The emulator showed a black web surface for both the application and a static HTML control, so keyboard interaction and viewport acceptance remain open. Companion remains pending."
     },
-    "pending": ["full retained installed chain and matching-head remote acceptance", "complete reference-page viewport, locale, theme and zoom matrix", "independent full-page HA captures", "actual Home Assistant Ingress", "physical touch and virtual keyboard", "Companion"]
+    "pending": ["full retained installed chain and matching-head remote acceptance", "remaining real-zoom and context matrix", "independent full-page HA comparison", "physical touch and virtual keyboard", "Companion"]
   },
   "dataTableLiveReference": {
     "context": "Home Assistant Settings, Entities, Spanish dark. Closed the filter drawer and exited selection mode after inspection.",
