@@ -61,7 +61,7 @@
       "status": "partial",
       "scope": "Shell, configuration/list/detail/dialog patterns and separate Sections layout",
       "completed": "Settings sections, form rows, action bars, shell, 12- and 24-column Sections with masonry and an application-owned list/detail/editor journey are implemented. The 35c installed campaign passed native checks with all four bindings and 54 exact original settings-row images.",
-      "remaining": "Installed acceptance for the reference app and double-width Sections, independent whole-page originals, and physical devices."
+      "remaining": "Independent whole-page originals, complete reference-page qualification across contexts, and physical devices."
     },
     {
       "id": "ha-presentation",
@@ -75,7 +75,7 @@
       "status": "partial",
       "scope": "Explicit same-document, iframe/Ingress and standalone installed consumers",
       "completed": "Installed same-document and separate-origin iframe fixtures verify scoped, revisioned appearance changes with locale, direction and teardown. The reference app has three routes and runs standalone or embedded from the same source.",
-      "remaining": "Exact installed reference-app validation, actual Home Assistant Ingress and Companion."
+      "remaining": "Actual Home Assistant Ingress and Companion, plus the full viewport and zoom matrix."
     },
     {
       "id": "qualification",
@@ -997,7 +997,7 @@
       ],
       "scenario": "Sections placement supports 12-column spans and reviewed masonry with stable DOM reading order; original plain Grid stays compatible.",
       "status": "partial",
-      "evidence": "Sections defaults to 12 tracks and accepts the 24-track double width observed in HA. The browser source suite exercises grid and masonry at 600px and reflows to 12 compact tracks at 320px, in RTL, with the same nodes, reading order and focus. Packed and independent full-page validation remain pending."
+      "evidence": "Sections defaults to 12 tracks and accepts the 24-track double width observed in HA. The browser source suite exercises grid and masonry at 600px and reflows to 12 compact tracks at 320px, in RTL, with the same nodes, reading order and focus. All four clean installed bindings passed the 24-to-12 track reflow. Independent full-page validation remains pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C042",
@@ -1007,7 +1007,7 @@
       ],
       "scenario": "Configuration list filters and actions navigate to a detail form with sections and back through app-owned routing using shipped components.",
       "status": "partial",
-      "evidence": "The production reference app exercises the configuration list, text and area filters, row actions, detail sections and app-owned return routing with retained filters. Packed, original full-page and real-device validation remain pending."
+      "evidence": "The production reference app exercises the configuration list, text and area filters, row actions, detail sections and app-owned return routing with retained filters. This journey passed on Linux Chromium against the cleanly installed core archive. Original full-page and real-device validation remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C043",
@@ -1017,7 +1017,7 @@
       ],
       "scenario": "Edit/confirmation reference dialog handles validation, pending/error/retry, long content, focus trap and return in standalone and embedded layouts.",
       "status": "partial",
-      "evidence": "The production editor handles required-field feedback, guarded pending state, retry, retaining the draft on error, app-owned acceptance, cancellation and restoring the opener. The narrow frame exercises scrolling and an appearance change during editing. Packed, original full-page and real-device validation remain pending."
+      "evidence": "The production editor handles required-field feedback, guarded pending state, retry, retaining the draft on error, app-owned acceptance, cancellation and restoring the opener. The narrow frame exercises scrolling and an appearance change during editing. Both contexts passed on Linux Chromium against the cleanly installed core archive. Original full-page and real-device validation remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C044",
@@ -1078,7 +1078,7 @@
       ],
       "scenario": "Installed same-document consumer receives explicit appearance/locale/direction changes and unmounts without leftover listeners or observers.",
       "status": "partial",
-      "evidence": "Installed same-document appearance inherits the host palette and applies explicit, isolated locale and direction updates. The production reference app independently mounts two instances, navigates one, changes its appearance and disposes it while leaving the second mounted. Exact packed reference and device checks remain."
+      "evidence": "Installed same-document appearance inherits the host palette and applies explicit, isolated locale and direction updates. The installed reference app independently mounts two instances, navigates one, changes its appearance and disposes it while leaving the second mounted. Device checks remain."
     },
     {
       "id": "HAUI-NativeKit-I46-C050",
@@ -1098,7 +1098,7 @@
       ],
       "scenario": "Standalone installed consumer runs its three reference pages with versioned default theme and no HA runtime/server dependency.",
       "status": "partial",
-      "evidence": "One production app delivers list, detail and editor as hash routes, using local sample device data, the shipped versioned theme and an injectable save operation. Installed archive verification of the full journey remains pending."
+      "evidence": "One production app delivers list, detail and editor as hash routes, using local sample device data, the shipped versioned theme and an injectable save operation. The full standalone journey passed on Linux Chromium with the cleanly installed core archive and zero application data requests."
     },
     {
       "id": "HAUI-NativeKit-I46-C052",
@@ -13013,7 +13013,26 @@
       "cases": ["text and area filtering", "retained filters on return", "row action", "controlled area selection and cancellation", "required error", "pending Escape guard", "retry with retained draft", "app-owned save", "modal focus and restoration", "body scrolling", "breakpoint changes while mounted", "live Spanish dark RTL and invalid/stale rejection", "same-document isolation and teardown"],
       "browserErrors": 0, "externalRequests": 0, "applicationDataRequests": 0
     },
-    "pending": ["exact installed archive campaign", "complete reference-page viewport, locale, theme and zoom matrix", "independent full-page HA captures", "actual Home Assistant Ingress", "physical touch and virtual keyboard", "Companion"]
+    "packedReferenceApp": {
+      "sourceCommit": "c1955ca3113edad29c68f80ebec8b6bbe5f42312",
+      "coreArchiveSha256": "b05e5cb9c1812d080f36f80326bfd001d986217544560e53ba2b5417df08e6ff",
+      "cleanOfflineInstall": true, "frozenRuntimeLock": true, "engine": "Chromium/Linux",
+      "contexts": ["standalone", "separate-origin iframe at nested path", "same-document"]
+    },
+    "packedDoubleSections": {"frameworks": ["React", "Vue", "Angular", "Svelte"], "wideTracks": 24, "compactTracks": 12, "retainedProjectedFocus": true, "totalBasePhaseDurationMs": 144122.534105},
+    "productionSSR": {"frameworks": ["Next.js", "Nuxt", "SvelteKit"], "durationMs": 25988.902324},
+    "productionEngines": {"engines": ["Chromium", "Firefox", "WebKit"], "durationMs": 96621.994959, "doubleWidthDesktopAndCompactRtl": true},
+    "catalogAccessibility": {"stories": 291, "docs": 36, "combinations": 968, "staticPhasesPassed": 16, "violations": 0, "errors": 0, "externalRequests": 0, "badAssets": 0},
+    "nativeIngressTransport": {
+      "upstream": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/app/ha-panel-app.ts",
+      "properties": ["narrow", "route", "safeAreaInsets"],
+      "appearance": "Application-owned host supplies the separate appearance message."
+    },
+    "androidEmulatorProbe": {
+      "browser": "Chrome 158", "viewportCssPixels": [411, 810],
+      "evidence": "The editor's dialog and accessible field rendered in the browser document. Android reported its native keyboard open in one probe. The emulator showed a black web surface for both the application and a static HTML control, so keyboard interaction and viewport acceptance remain open. Companion remains pending."
+    },
+    "pending": ["full retained installed chain and matching-head remote acceptance", "complete reference-page viewport, locale, theme and zoom matrix", "independent full-page HA captures", "actual Home Assistant Ingress", "physical touch and virtual keyboard", "Companion"]
   },
   "dataTableLiveReference": {
     "context": "Home Assistant Settings, Entities, Spanish dark. Closed the filter drawer and exited selection mode after inspection.",

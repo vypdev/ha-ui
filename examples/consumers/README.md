@@ -55,6 +55,11 @@ See the [appearance contract](../../docs/appearance-contract.md) for snapshot
 fields and revision rules and the [Home Assistant app developer guide](https://developers.home-assistant.io/docs/apps/presentation/#ingress)
 for the Supervisor Ingress setup.
 
+The native Ingress subscription in the reference HA frontend reports the
+route, narrow layout and safe-area insets. Forward theme, language and text
+direction from a host that can supply those values through the configured
+appearance message. [Home Assistant frontend 20261028.8 app panel](https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/app/ha-panel-app.ts)
+
 For a panel within the same document, import `mountConfiguration` from the
 example, pass `context: 'embedded'` and provide an app-owned save callback.
 Call `updateAppearance` when the host accepts an appearance change. Call
