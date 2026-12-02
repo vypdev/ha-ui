@@ -92,6 +92,7 @@ export class HaDateRangeField extends LitElement {
     .month-body .day[data-outside]:not([aria-pressed=true]) { color: var(--vyp-ha-text-secondary, var(--secondary-text-color, #595959)); }
     td[data-band] .day { inline-size: 100%; block-size: 40px; border-radius: 0; }
     td[data-band] .day[aria-pressed=true]:hover { background: var(--primary-color, #00639c); }
+    .surface[data-toolbar] td[data-band] .day[aria-pressed=true]:hover { color: var(--primary-text-color, #141414); }
     td[data-band=start] .day { border-start-start-radius: 50%; border-end-start-radius: 50%; }
     td[data-band=end] .day { border-start-end-radius: 50%; border-end-end-radius: 50%; }
     .times { display: flex; flex-direction: column; align-self: center; gap: var(--ha-space-2, 8px); max-inline-size: 100%; }

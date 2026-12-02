@@ -916,7 +916,7 @@
       ],
       "scenario": "Date range preserves start/end ordering, partial edits, bounds, localization and invalid-value recovery.",
       "status": "partial",
-      "evidence": "The adaptive calendar shares focus and navigation with Date Field. The four installed bindings preserve partial drafts, accept reverse-order leap-day selection, honor app veto and retain native form submission and reset. The History toolbar appearance was independently compared with the original at 360, 768 and 1280 CSS pixels in Chromium, Firefox and WebKit. 68 of 72 open panel bounds matched, and all 27 paired journeys accepted or preserved the same range. Complete open-panel raster parity and physical-device acceptance remain partial."
+      "evidence": "The adaptive calendar shares focus and navigation with Date Field. The four installed bindings preserve partial drafts, accept reverse-order leap-day selection, honor app veto and retain native form submission and reset. The History toolbar appearance was independently compared with the original at 360, 768 and 1280 CSS pixels in Chromium, Firefox and WebKit. 68 of 72 open panel bounds matched, and all 27 paired journeys accepted or preserved the same range. All 144 selected-day pairs matched at rest and on hover in the dateRangeHistoryHoverComparison. Complete open-panel raster parity and physical-device acceptance remain partial."
     },
     {
       "id": "HAUI-NativeKit-I46-C034",
@@ -12929,6 +12929,26 @@
       "firefox": "ea41db610e892cd9b771b1e9c2c25480ee9581c1881617c315aedc2383f6f36f",
       "webkit": "b099addf740bbbb0c406813a419ac656b896b8ac7a2f1e6b4663a057b140d61a"
     }
+  },
+  "dateRangeHistoryHoverComparison": {
+    "reference": "Home Assistant Core 2026.11.3 and frontend 20261028.8. The harness mounted a second original ha-date-range-nav in the History panel to hold the synthetic selection independently of the active History navigation. Both controls used en-US and UTC with the clock fixed to 2026-12-02 and presets omitted. Each calendar received the corresponding layout direction.",
+    "upstreamStyle": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/date-picker/styles.ts#L117-L121",
+    "upstreamStyleSha256": "63581100ced97e883686d093bb4e8532ce0747f01861bdb861ad286ca5442cb7",
+    "candidate": {"archiveSha256": "31dead28e7862011d7858056563933870f3c93d35853d41220089dc4c441006a", "cohort": "sha256:4547b21bf358911f0f18e078f69a03cf9585fd580b95d8c79cd1641db5eee4e0", "fixture": "Standalone production Vite build from the installed core archive and the reference theme."},
+    "baseline": {"archiveSha256": "cbef8a93a2be20c1dad22267e7ace5a85e0d6feba5148487ca7f7d5237648d7a", "observation": "In Chromium light LTR at 1280 CSS pixels, the original changed the range start, interior and end foreground from rgb(255, 255, 255) to rgb(20, 20, 20) on hover. The baseline candidate left all three white. The original and candidate fill remained rgb(0, 154, 199)."},
+    "matrix": {
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "viewportWidthsCssPixels": [320, 360, 768, 1280],
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "pairedPanels": 48,
+      "matchingSelectedDayColorPairsAtRestAndOnHover": 144,
+      "observedHoverForeground": {"light": "rgb(20, 20, 20)", "dark": "rgb(225, 225, 225)"},
+      "assertions": "Trusted pointer hover exercised each start, interior and end day. Computed foreground and background colors matched for each day at rest and on hover. A browser regression test also checks the foreground of a single selected day and of the normal form-field appearance."
+    },
+    "remaining": "This comparison measures day colors. Open-panel raster agreement, time field and preset edges, physical devices, Companion and matching-revision remote CI remain open.",
+    "receiptSha256": {"baseline": "c42e2a032ede896813c92c16a429366ea9bec4f738ff3b830c304bcfb9efcdee", "chromium": "75ede1d7639327347d7fa7ff4a4b5c8084dfe3b9c20cda2dfb557902023f0d82", "firefox": "91632f836ac3d692a663e8ef6c6c13ed21c0142b02a0076ea7a86bbbbf7f21f2", "webkit": "b4a85e2548341ac2a6792456bba806e6b602e1af7b3935d1eb3361d9e6a5ae69"}
   },
   "installedNumberFieldComparison": {
     "reference": "Unmodified ha-selector-number in box mode from Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The read-only case uses the original ha-input with type number, since the selector itself exposes disabled but has no read-only setting.",

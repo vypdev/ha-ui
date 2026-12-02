@@ -131,6 +131,35 @@ test('uses the History toolbar order, logical anchoring and a tablet preset colu
   expect(getComputedStyle(shadow(field).querySelector('.picker')!).paddingBlockStart).toBe('0px');
 });
 
+test('uses the History hover foreground across the selected band while preserving single-day and field colors', async () => {
+  const {field} = await mount({appearance: 'toolbar'});
+  field.style.setProperty('--primary-text-color', '#141414');
+  field.style.setProperty('--text-primary-color', '#ffffff');
+  await click(field, '#trigger');
+
+  for (const band of ['start', 'interior', 'end']) {
+    const day = button(field, `td[data-band=${band}] .day`);
+    await userEvent.hover(day);
+    expect(getComputedStyle(day).color).toBe('rgb(20, 20, 20)');
+  }
+
+  await click(field, 'footer .cancel');
+  field.value = dates('2024-02-29', '2024-02-29');
+  await click(field, '#trigger');
+  const singleDay = button(field, '[data-date="2024-02-29"]');
+  await userEvent.hover(singleDay);
+  expect(getComputedStyle(singleDay).color).toBe('rgb(255, 255, 255)');
+
+  await click(field, 'footer .cancel');
+  field.state = config();
+  field.value = seed;
+  await field.updateComplete;
+  await click(field, '#trigger');
+  const ordinaryBand = button(field, 'td[data-band=interior] .day');
+  await userEvent.hover(ordinaryBand);
+  expect(getComputedStyle(ordinaryBand).color).toBe('rgb(255, 255, 255)');
+});
+
 test('corrects malformed and reversed time drafts and preserves minutes and fractional precision on submit', async () => {
   const timed = dateRangeValue({start: {date: '2024-02-29', time: '08:05:12.07'}, end: {date: '2024-02-29', time: '09:00'}})!;
   const {field, form} = await mount({timePicker: true}, timed);
