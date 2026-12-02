@@ -25,6 +25,7 @@ function acceptView(state: DataTableState, intent: DataTableIntent): DataTableSt
   switch (intent.kind) {
     case 'sort': return {...state, sort: {column: intent.column, direction: intent.direction}};
     case 'group': return {...state, groupBy: intent.column, collapsed: []};
+    case 'column-layout': return {...state, columnLayout: intent.layout};
     case 'group-toggle': return {...state, collapsed: intent.expanded ? state.collapsed.filter(key => key !== intent.group) : [...state.collapsed, intent.group]};
     case 'page': return {...state, page: intent.page};
     case 'selection-mode': return {...state, selectionMode: intent.enabled};
@@ -195,6 +196,120 @@ test('aligns a fixed-width status column with flexible table tracks on desktop a
   expect(compact[3]).not.toBe(80);
   expect(widths('.data-row:first-child')).toEqual(compact);
   expect(root.querySelector('.scroller')!.scrollWidth).toBe(root.querySelector('.scroller')!.clientWidth);
+});
+
+test('customizes visible columns, moves them by keyboard or drag, and restores defaults on request', async () => {
+  const search = searchFiltersState({label: 'Entity filters', searchLabel: 'Search entities'});
+  const options = columns.map(column => ({...column, defaultHidden: column.id === 'power'}));
+  const table = await mount({search, columns: options, columnLayout: {}}, 1024);
+  const root = table.shadowRoot!;
+  const requests = vi.fn();
+  let veto = false;
+  table.addEventListener('ha-data-table-request', event => {
+    requests(event.detail);
+    if (veto) event.preventDefault();
+    else table.state = acceptView(table.state!, event.detail);
+  });
+  const opener = button('Customize table');
+  const dialog = page.getByRole('dialog', {name: 'Customize'});
+  const headerLabels = () => [...root.querySelectorAll('.header .cell')].map(cell => cell.textContent!.trim()).filter(Boolean);
+  await expect.element(opener).toBeVisible();
+  expect(root.querySelector('.column-settings-trigger')!.getBoundingClientRect().width).toBe(34);
+  await click('Customize table');
+  await expect.element(dialog).toBeVisible();
+  await expect.element(button('Hide column Entity')).toBeDisabled();
+  await expect.element(button('Show column Power')).toBeVisible();
+  expect(headerLabels()).toEqual(['Icon', 'Entity', 'Area', 'Active', 'Actions']);
+
+  const area = button('Move column Area');
+  await userEvent.click(area);
+  await userEvent.keyboard('{ArrowUp} ');
+  expect(requests).not.toHaveBeenCalled();
+  await userEvent.keyboard('{ArrowDown}');
+  await expect.poll(headerLabels).toEqual(['Icon', 'Entity', 'Active', 'Area', 'Actions']);
+  await expect.poll(() => root.activeElement?.getAttribute('aria-label')).toBe('Move column Area');
+
+  const handle = root.querySelector<HTMLButtonElement>('[data-column="area"] .column-handle')!;
+  const target = root.querySelector('[data-column="status"]')!;
+  const drag = new DataTransfer();
+  handle.dispatchEvent(new DragEvent('dragstart'));
+  expect(target.dispatchEvent(new DragEvent('dragover', {cancelable: true}))).toBe(true);
+  target.dispatchEvent(new DragEvent('drop', {cancelable: true}));
+  handle.dispatchEvent(new DragEvent('dragstart', {dataTransfer: drag}));
+  expect(target.dispatchEvent(new DragEvent('dragover', {dataTransfer: drag, cancelable: true}))).toBe(false);
+  handle.parentElement!.dispatchEvent(new DragEvent('drop', {dataTransfer: drag, cancelable: true}));
+  expect(requests).toHaveBeenCalledTimes(1);
+  handle.dispatchEvent(new DragEvent('dragstart', {dataTransfer: drag}));
+  target.dispatchEvent(new DragEvent('drop', {dataTransfer: drag, cancelable: true}));
+  handle.dispatchEvent(new DragEvent('dragend', {dataTransfer: drag}));
+  await expect.poll(headerLabels).toEqual(['Icon', 'Entity', 'Area', 'Active', 'Actions']);
+
+  await click('Hide column Icon');
+  await expect.element(button('Show column Icon')).toBeVisible();
+  expect(headerLabels()).not.toContain('Icon');
+  await click('Show column Icon');
+  await expect.element(button('Hide column Icon')).toBeVisible();
+  await click('Hide column Area');
+  await expect.element(button('Show column Area')).toBeVisible();
+  expect(headerLabels()).not.toContain('Area');
+  await click('Show column Power');
+  await expect.poll(headerLabels).toContain('Power');
+  veto = true;
+  await click('Restore defaults');
+  await expect.element(dialog).toBeVisible();
+  expect(headerLabels()).toContain('Power');
+  veto = false;
+  await click('Restore defaults');
+  await expect.element(dialog).not.toBeInTheDocument();
+  await expect.poll(() => root.activeElement?.getAttribute('aria-label')).toBe('Customize table');
+  expect(headerLabels()).toEqual(['Icon', 'Entity', 'Area', 'Active', 'Actions']);
+  root.querySelector<HTMLButtonElement>('[data-column="area"] button:not(.column-handle)')!.click();
+  expect(headerLabels()).toContain('Area');
+  await click('Customize table');
+  await click('Done');
+  await expect.element(dialog).not.toBeInTheDocument();
+  await expect.poll(() => root.activeElement?.getAttribute('aria-label')).toBe('Customize table');
+});
+
+test('ignores stale column controls and closes customization when the app disables it', async () => {
+  const table = await mount({rows: [], locale: 'es-ES', columnLayout: {showIcons: false}}, 360);
+  const root = table.shadowRoot!;
+  const requests = vi.fn();
+  table.addEventListener('ha-data-table-request', event => {
+    requests(event.detail);
+    table.state = acceptView(table.state!, event.detail);
+  });
+  const opener = button('Personalizar tabla');
+  const sheet = page.getByRole('dialog', {name: 'Personalizar'});
+  await click('Personalizar tabla');
+  await expect.element(sheet).toBeVisible();
+  await click('Mostrar columna Icono');
+  await expect.element(button('Mostrar columna Icono')).not.toBeInTheDocument();
+  const handle = root.querySelector<HTMLButtonElement>('[data-column="area"] .column-handle')!;
+  const target = root.querySelector('[data-column="status"]')!;
+  const transfer = new DataTransfer();
+  handle.dispatchEvent(new DragEvent('dragstart', {dataTransfer: transfer}));
+  const oldVisibility = root.querySelector<HTMLButtonElement>('[data-column="area"] button:not(.column-handle)')!;
+  table.state = {...table.state!, columnLayout: {...table.state!.columnLayout!, hidden: ['area']}};
+  oldVisibility.click();
+  target.dispatchEvent(new DragEvent('drop', {dataTransfer: transfer, cancelable: true}));
+  const statusHandle = target.querySelector<HTMLButtonElement>('.column-handle')!;
+  statusHandle.dispatchEvent(new DragEvent('dragstart', {dataTransfer: transfer}));
+  handle.parentElement!.dispatchEvent(new DragEvent('drop', {dataTransfer: transfer, cancelable: true}));
+  expect(requests).toHaveBeenCalledTimes(1);
+  await userEvent.keyboard('{Escape}');
+  await expect.element(sheet).not.toBeInTheDocument();
+  await expect.poll(() => root.activeElement?.getAttribute('aria-label')).toBe('Personalizar tabla');
+
+  await click('Personalizar tabla');
+  const oldHandle = root.querySelector<HTMLButtonElement>('[data-column="status"] .column-handle')!;
+  table.state = {...table.state!, columnLayout: undefined};
+  oldHandle.dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowDown'}));
+  root.querySelector<HTMLButtonElement>('.column-settings-trigger')!.click();
+  await expect.element(sheet).not.toBeInTheDocument();
+  expect(requests).toHaveBeenCalledTimes(1);
+  table.state = {...table.state!, disabled: true, columnLayout: {order: ['name', 'area', 'status', 'power'], hidden: [], showIcons: true}};
+  await expect.element(opener).toBeDisabled();
 });
 
 test('forwards a single cancelable search request from the table and honors current state', async () => {

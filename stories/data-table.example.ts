@@ -42,7 +42,7 @@ function initialState(args: DataTableArgs, locale: keyof typeof labels): DataTab
   ].map(item => ({...item, openable: true, iconPath: devicePath, selectable: item.id !== 'motion', actions: [
     {id: 'details', label: t.details}, {id: 'edit', label: t.edit, disabled: item.id === 'motion'},
   ]}));
-  return dataTableState({label: t.entities, locale, columns, rows: args.empty ? [] : rows, pageSize: 4, selectable: true,
+  return dataTableState({label: t.entities, locale, columns, rows: args.empty ? [] : rows, pageSize: 4, selectable: true, columnLayout: {},
     selectionMode: args.selection, selected: args.selection ? ['light-2'] : [], groupBy: args.grouped ? 'area' : null, disabled: args.disabled});
 }
 
@@ -50,6 +50,7 @@ function accept(state: DataTableState, intent: Exclude<DataTableIntent, {kind: '
   switch (intent.kind) {
     case 'sort': return {sort: {column: intent.column, direction: intent.direction}, page: 0};
     case 'group': return {groupBy: intent.column, collapsed: [], page: 0};
+    case 'column-layout': return {columnLayout: intent.layout};
     case 'group-toggle': return {collapsed: intent.expanded ? state.collapsed.filter(key => key !== intent.group) : [...state.collapsed, intent.group]};
     case 'selection-mode': return {selectionMode: intent.enabled};
     case 'selection': return {selected: intent.checked ? [...new Set([...state.selected, ...intent.rows])] : state.selected.filter(id => !intent.rows.includes(id))};

@@ -119,6 +119,16 @@ export async function exerciseFrameworkSettings(page:Page){
    return data.get('setpoint')==='2.5'&&data.get('brightness')==='35'&&data.get('start')==='2024-02-28'&&data.get('time')==='08:05:07.04'&&data.get('window')===originalWindow;
  },originalWindow);
  const table=page.locator('#bound-data-table');
+ const customize=table.getByRole('button',{name:'Customize table',exact:true});
+ await customize.press('Enter');
+ const columnSettings=table.locator('vyp-ha-dialog.column-settings');
+ const columnsDialog=columnSettings.getByRole('dialog',{name:'Customize',exact:true});
+ await columnsDialog.waitFor();
+ await columnSettings.getByRole('button',{name:'Hide column Area',exact:true}).click();
+ await columnSettings.getByRole('button',{name:'Show column Area',exact:true}).waitFor();
+ await columnSettings.getByRole('button',{name:'Restore defaults',exact:true}).click();
+ await columnsDialog.waitFor({state:'hidden'});
+ assert.equal(await customize.evaluate(button=>button.matches(':focus')),true);
  const tableHeader=table.getByRole('columnheader',{name:'Entity',exact:true});
  await tableHeader.getByRole('button',{name:'Entity',exact:true}).press('Enter');
  await table.locator('[aria-sort=ascending]').waitFor();

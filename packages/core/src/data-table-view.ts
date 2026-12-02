@@ -23,7 +23,9 @@ function compareCells(a: DataTableCell, b: DataTableCell, collator: Intl.Collato
 
 /** Derive display order from accepted state without mutating data or issuing requests. */
 export function dataTableView(state: DataTableState) {
-  const {rows, sort, groupBy, pageSize, locale} = state;
+  const {rows, sort, groupBy, pageSize, locale, columns, columnLayout} = state;
+  const visibleColumns = columnLayout === undefined ? columns
+    : columnLayout.order.filter(id => !columnLayout.hidden.includes(id)).map(id => columns.find(column => column.id === id)!);
   const collator = new Intl.Collator(locale, {numeric: true, sensitivity: 'base'});
   const ordered = sort === null ? rows : [...rows].sort((a, b) =>
     compareCells(a.cells[sort.column] ?? null, b.cells[sort.column] ?? null, collator, sort.direction === 'descending'));
@@ -55,8 +57,9 @@ export function dataTableView(state: DataTableState) {
   const selectable = visibleRows.filter(row => row.selectable).map(row => row.id);
   const selected = new Set(state.selected);
   const selectionCount = selectable.filter(id => selected.has(id)).length;
-  return {groups: visible, visibleRows, page, pageCount, resultCount: rows.length, selectable, selected,
-    hasActions: rows.some(row => row.actions.length > 0), hasIcons: rows.some(row => row.iconPath !== null),
+  const hasRowIcons = rows.some(row => row.iconPath !== null);
+  return {groups: visible, visibleRows, visibleColumns, page, pageCount, resultCount: rows.length, selectable, selected,
+    hasActions: rows.some(row => row.actions.length > 0), hasRowIcons, hasIcons: hasRowIcons && (columnLayout?.showIcons ?? true),
     allSelected: selectable.length > 0 && selectionCount === selectable.length,
     someSelected: selectionCount > 0 && selectionCount < selectable.length};
 }

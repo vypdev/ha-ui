@@ -35,6 +35,14 @@ export const Interactive: Story = {
     await waitFor(() => expect(table.state?.page).toBe(1));
     propose({kind: 'row-action', rowId: 'meter', actionId: 'edit'});
     await waitFor(() => expect(canvasElement.querySelector('output')).toHaveTextContent('meter · edit'));
+    table.shadowRoot!.querySelector<HTMLButtonElement>('.column-settings-trigger')!.click();
+    const settings = table.shadowRoot!.querySelector<HTMLElementTagNameMap['vyp-ha-dialog']>('.column-settings')!;
+    await waitFor(() => expect(settings.open).toBe(true));
+    settings.querySelector<HTMLButtonElement>('[data-column="area"] button:not(.column-handle)')!.click();
+    await waitFor(() => expect(table.state?.columnLayout?.hidden).toEqual(['area']));
+    settings.querySelector<HTMLElementTagNameMap['vyp-ha-button']>('[slot="footer"] vyp-ha-button')!.click();
+    await waitFor(() => expect(table.state?.columnLayout?.hidden).toEqual([]));
+    await waitFor(() => expect(settings.open).toBe(false));
   },
 };
 export const Grouped: Story = {args: {grouped: true}};

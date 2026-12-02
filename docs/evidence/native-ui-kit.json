@@ -946,7 +946,7 @@
       ],
       "scenario": "Data table exposes sort, selection, groups, pagination, row actions and narrow presentation with stable keyboard semantics.",
       "status": "partial",
-      "evidence": "The shared table implements sorting, grouping, app-controlled selection, pagination and row actions. All four installed bindings exercise these controls and honor a row-action veto. The desktop table matches the native column offsets and widths, 57 px header and five 60 px rows at two widths in Chromium, Firefox and WebKit. The optional fixed column width preserves compact reflow. See dataTableMatchedRows for the independent captures and remaining visual differences. Physical-device validation remains pending."
+      "evidence": "The shared table implements sorting, grouping, app-controlled selection, pagination and row actions. All four installed bindings exercise these controls and honor a row-action veto. The desktop table matches the native column offsets and widths, 57 px header and five 60 px rows. The optional column customization adds visibility, defaults, icon display and reorder requests. The installed app verified keyboard and trusted desktop drag in native Ingress. See dataTableMatchedRows and dataTableColumnCustomization. Physical-device validation remains pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C037",
@@ -13192,6 +13192,38 @@
         "receiptSha256": {"Chromium": "b3f104a4d1664c7cde177f15424fce29b319754ab5bdd3248d110f52ed3cb0b5", "Firefox": "259c531fdeaf8cf9319f16d2a1c2cabdc78a024e04aa845f723b917f3d704556", "WebKit": "2a110d82b76e9bd96239e150348d12a14bbf5256487147013e2fc09dfd43f003"}
       }
     }
+  },
+  "dataTableColumnCustomization": {
+    "referenceFrontend": "20261028.8",
+    "referenceSource": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/data-table/dialog-data-table-settings.ts",
+    "coreCohort": "sha256:04d72fa26060aac2e1e1252a47aab09ed709300cdf47e1ffda3149957b5a0f97",
+    "archiveSha256": "36ef0845d213d9398fffe2338ac2aaa3c866c5036b24ebbed6e065b6e7c2fd7a",
+    "bundleIndexSha256": "c9f3c68edbfb4b0f6b8d8aa5bb9404260ed271458adcfdfcfc53c1545a92b36b",
+    "comparison": "Stock Entities in the disposable HAOS 18.4/Core 2026.11.3 lab and the installed production reference app in a separate fixture iframe. The toolbar comparison used five corresponding sandbox rows, one active filter group and the same sort. The modal comparison supplied ten corresponding visible and hidden options.",
+    "desktop": {
+      "hostWidthsCssPixels": [1280, 1600], "themes": ["light", "dark"], "browsers": ["Chromium 156.0.8078.4", "Firefox 157.0", "WebKit 27.2"],
+      "combinations": 12, "toolbarControlGeometry": "All six controls match their native widths and positions within each engine. The Customize table button measures 34 by 32 CSS pixels. The search width falls by exactly 50 CSS pixels and matches the original at both widths.",
+      "nativeAndInstalledDialogCssPixels": [580, 632], "rows": {"count": 10, "width": 564, "height": 48, "inlineInset": 8, "firstBlockOffset": 76}
+    },
+    "narrow": {
+      "viewportCssPixels": [360, 840], "chromiumAndFirefoxNativeAndInstalledDialogCssPixels": [360, 840],
+      "webkitNativeDialogCssPixels": [342, 632], "webkitInstalledDialogCssPixels": [360, 840],
+      "webkitNativeAndInstalledRowWidthsCssPixels": [326, 344], "sharedRowHeightsCssPixels": 48,
+      "decision": "WebKit's unmodified HA viewport reported 360 by 840 and matched the narrow media query. Four samples continued to show the narrower centered native surface. The SDK keeps the shared standard dialog full-screen behavior at this width.",
+      "diagnosticSha256": "faabc38eab2bae4c1d8c2a2a6233691c7998d7c6af9ceba930068bb05401e31b"
+    },
+    "matchedReferenceReceiptSha256": {"ChromiumLight": "bbf4e6fce8e372efa5467d6c5354f799ea241c645aa45bfe49bd79711ee1493c", "ChromiumDark": "94d18868be121675ff01791fb5b78c1e29f31cb9ef001697ea5334e8085aee39", "FirefoxLight": "52738f659092279b29dd89c80e712417fc21be72f83ba45613068706752827e1", "FirefoxDark": "250fc26effed99a8d44a4f8f852f82199af2e84856e617acfd62edad105a55dc", "WebKitLight": "6ae7a754e547c08bffcbdc3a59771f5fedd573cded0f99f99e15961998d5d8bc", "WebKitDark": "7bf6617a1e7a000ffa0d30f5c712357ac8421f43b5dd1b9b9ab8153f4655802d"},
+    "rasterExample": {"engine": "Chromium", "theme": "light", "hostWidthCssPixels": 1280, "comparedStripPixels": 422912, "changedPixelsBefore": 31784, "changedPixelsAfter": 27568},
+    "nativeIngress": {
+      "assertions": "All three engines passed primary column lock, show/hide, icon toggle, keyboard reorder, trusted desktop drag, retained order during search and list/detail navigation, restoration of defaults, and focus return after Done, Escape and Restore defaults. The real app passed at host widths 1280 and 360 without application or asset errors.",
+      "receiptSha256": {"Chromium": "57ac645e6da81ac105038dccfe0207e7c880cbbb04b61e1a936a1adae9427435", "Firefox": "3a091c20db84306715a0748463cb7da3c06f44d78a88aee22bd416c84c80eb0e", "WebKit": "0e615916d78adce4ec6c3cf2622ff399695e69bea5fcafbac8330924d952cab0"},
+      "layoutMatrix": {
+        "hostWidthsCssPixels": [320, 360, 768, 1280], "themes": ["light", "dark"], "languages": ["en", "es"], "directions": ["ltr", "rtl"],
+        "combinations": 96, "routeVisits": 288, "applicationErrors": 0, "assetFailures": 0,
+        "receiptSha256": {"Chromium": "b3f104a4d1664c7cde177f15424fce29b319754ab5bdd3248d110f52ed3cb0b5", "Firefox": "7fdd6159fa832e9500d9a16e15a5bf63b40802d59e7ab7dcfbcfc82c738d57e1", "WebKit": "0f40aee6ab30ae005eff0140518ed82f899b7df3b10deef9499a7344d6682c56"}
+      }
+    },
+    "remaining": "Full-page and modal raster parity, compact toolbar parity, touch reorder on physical devices, Companion and final remote acceptance remain open. The example stores the accepted settings in memory for the session."
   },
   "dataTableLiveReference": {
     "context": "Home Assistant Settings, Entities, Spanish dark. Closed the filter drawer and exited selection mode after inspection.",

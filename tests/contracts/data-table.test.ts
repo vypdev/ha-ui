@@ -56,6 +56,24 @@ test('accepts bounded integer widths on individual wide columns', () => {
   }
 });
 
+test('reconciles an accepted column layout and keeps the primary column pinned', () => {
+  const configurable = columns.map(column => ({...column, defaultHidden: column.id === 'power'}));
+  const defaults = dataTableState({label, columns: configurable, rows: [row], columnLayout: {}});
+  expect(defaults.columnLayout).toEqual({order: ['name', 'area', 'power'], hidden: ['power'], showIcons: true});
+  expect(dataTableView(defaults).visibleColumns.map(column => column.id)).toEqual(['name', 'area']);
+  expect(dataTableState(defaults).columnLayout).toEqual(defaults.columnLayout);
+  const saved = {order: ['retired', 'area'], hidden: ['name', 'retired'], showIcons: false};
+  const restored = dataTableState({...defaults, columnLayout: saved});
+  expect(restored.columnLayout).toEqual({order: ['name', 'area', 'power'], hidden: ['power'], showIcons: false});
+  expect(dataTableView(restored)).toMatchObject({hasRowIcons: true, hasIcons: false});
+  expect(dataTableState({...defaults, columnLayout: {order: ['power', 'area'], hidden: []}}).columnLayout)
+    .toEqual({order: ['name', 'power', 'area'], hidden: [], showIcons: true});
+  for (const columnLayout of [null, {order: ['area', 'area']}, {hidden: ['a b']}, {showIcons: 'yes'}]) {
+    expect(() => dataTableState({label, columns, columnLayout})).toThrow('invalid_data_table');
+  }
+  expect(() => dataTableState({label, columns: [{...columns[0], defaultHidden: 1}]})).toThrow('invalid_data_table');
+});
+
 test('projects stable natural sort, grouped pagination, collapsed groups and visible selection', () => {
   const rows = [row, {id: 'door', cells: {name: 'Door 10', area: 'Garage', power: 10}, selectable: false},
     {id: 'door2', cells: {name: 'Door 2', area: 'Garage', power: false}},
@@ -77,6 +95,7 @@ test('projects stable natural sort, grouped pagination, collapsed groups and vis
 
 test('checks every typed request and rejects unrecognized keys and mass selections', () => {
   const intents = [{kind: 'sort', column: 'name', direction: 'descending'}, {kind: 'group', column: 'area'}, {kind: 'group', column: null},
+    {kind: 'column-layout', layout: {order: ['name', 'area'], hidden: ['area'], showIcons: true}},
     {kind: 'group-toggle', group: false, expanded: true}, {kind: 'selection', scope: 'row', rows: ['light'], checked: true},
     {kind: 'selection', scope: 'page', rows: ['light', 'door'], checked: false}, {kind: 'selection-mode', enabled: false},
     {kind: 'page', page: 1}, {kind: 'open-row', rowId: 'light'}, {kind: 'row-action', rowId: 'light', actionId: 'edit'}];
@@ -85,4 +104,7 @@ test('checks every typed request and rejects unrecognized keys and mass selectio
   for (const raw of [{kind: 'unknown'}, {...selection, scope: 'all'}, {...selection, rows: []}, {...selection, rows: ['a', 'b']},
     {...selection, scope: 'page', rows: ['a', 'a']}, {...selection, checked: 'false'}, {kind: 'sort', column: 'name', direction: 'up'},
     {kind: 'page', page: 2, rowId: 'other'}]) expect(() => dataTableIntent(raw)).toThrow('invalid_data_table');
+  for (const layout of [{order: [], hidden: []}, {order: ['name'], hidden: ['name']}, {order: ['name'], hidden: ['area']}]) {
+    expect(() => dataTableIntent({kind: 'column-layout', layout: {...layout, showIcons: true}})).toThrow('invalid_data_table');
+  }
 });

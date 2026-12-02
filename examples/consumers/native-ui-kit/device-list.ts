@@ -1,4 +1,4 @@
-import {dataTableState, type DataTableCell, type DataTableSort} from '@vypdev/ha-ui/data-table-contracts';
+import {dataTableState, type DataTableCell, type DataTableColumnLayout, type DataTableSort} from '@vypdev/ha-ui/data-table-contracts';
 import {formatStateDisplay, stateDisplayState} from '@vypdev/ha-ui/dashboard-contracts';
 import {searchFiltersState} from '@vypdev/ha-ui/search-filters-contracts';
 import {areaName, areas, temperaturePath, type Copy, type Device, type Route} from './model.js';
@@ -11,6 +11,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
   let selectedAreas: readonly string[] = [];
   let sort: DataTableSort | null = null;
   let groupBy: string | null = null;
+  let columnLayout: DataTableColumnLayout | undefined;
   let collapsed: readonly DataTableCell[] = [];
   let page = 0;
   let selectionMode = false;
@@ -33,7 +34,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
       results: filtered.length ? {phase: 'ready', count: filtered.length} : {phase: 'empty', message: copy.noResults},
     });
     element.state = dataTableState({
-      label: copy.devices, locale, primary: 'name', sort, groupBy, collapsed, page, search,
+      label: copy.devices, locale, primary: 'name', sort, groupBy, collapsed, page, search, columnLayout: columnLayout ?? {},
       selectable: true, selectionMode, selected: [...selected],
       columns: [{id: 'name', label: copy.name, sortable: true},
         {id: 'area', label: copy.area, sortable: true, groupable: true},
@@ -74,6 +75,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
         return;
       case 'sort': sort = {column: intent.column, direction: intent.direction}; page = 0; break;
       case 'group': groupBy = intent.column; collapsed = []; page = 0; break;
+      case 'column-layout': columnLayout = intent.layout; break;
       case 'group-toggle':
         collapsed = intent.expanded ? collapsed.filter(group => group !== intent.group) : [...collapsed, intent.group];
         page = 0;

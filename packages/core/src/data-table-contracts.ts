@@ -14,6 +14,12 @@ export interface DataTableColumn {
   readonly numeric: boolean;
   readonly showNarrow: boolean;
   readonly width?: number;
+  readonly defaultHidden?: boolean;
+}
+export interface DataTableColumnLayout {
+  readonly order: readonly string[];
+  readonly hidden: readonly string[];
+  readonly showIcons: boolean;
 }
 export type DataTableAction = Omit<MenuItem, 'href' | 'current'>;
 export interface DataTableRow {
@@ -64,11 +70,13 @@ export interface DataTableState {
   readonly disabled: boolean;
   readonly labels: DataTableLabels;
   readonly search?: SearchFiltersState;
+  readonly columnLayout?: DataTableColumnLayout;
 }
 
 export type DataTableIntent =
   | Readonly<{kind: 'sort'; column: string; direction: DataTableDirection}>
   | Readonly<{kind: 'group'; column: string | null}>
+  | Readonly<{kind: 'column-layout'; layout: DataTableColumnLayout}>
   | Readonly<{kind: 'group-toggle'; group: DataTableCell; expanded: boolean}>
   | Readonly<{kind: 'selection'; rows: readonly string[]; checked: boolean; scope: 'row' | 'page'}>
   | Readonly<{kind: 'selection-mode'; enabled: boolean}>
@@ -123,6 +131,21 @@ function unique<T>(items: readonly T[]): readonly T[] {
   if (new Set(items).size !== items.length) throw new DataTableInputError();
   return items;
 }
+function layoutIds(raw: unknown) {
+  return unique(list(raw, 24, identifier));
+}
+
+/** Restore or reconcile an application-owned column layout against the current columns. */
+export function dataTableColumnLayout(raw: unknown, {columns, primary}: Pick<DataTableState, 'columns' | 'primary'>): DataTableColumnLayout {
+  const {order, hidden, showIcons = true} = record(raw, ['order', 'hidden', 'showIcons']);
+  const secondary = columns.filter(column => column.id !== primary);
+  const available = secondary.map(column => column.id);
+  const requested = order === undefined ? available : layoutIds(order);
+  const defaultHidden = secondary.filter(column => column.defaultHidden).map(column => column.id);
+  const concealed = hidden === undefined ? defaultHidden : [...layoutIds(hidden), ...defaultHidden.filter(id => !requested.includes(id))];
+  return Object.freeze({order: Object.freeze([primary, ...new Set([...requested.filter(id => available.includes(id)), ...available])]),
+    hidden: Object.freeze([...new Set(concealed.filter(id => available.includes(id)))]), showIcons: flag(showIcons)});
+}
 function flag(raw: unknown): boolean {
   if (typeof raw !== 'boolean') throw new DataTableInputError();
   return raw;
@@ -155,16 +178,17 @@ function actions(raw: unknown): readonly DataTableAction[] {
 const maxRows = 20_000;
 
 export function dataTableState(raw: unknown): DataTableState {
-  const data = record(raw, ['label', 'locale', 'columns', 'primary', 'rows', 'sort', 'groupBy', 'collapsed', 'page', 'pageSize', 'selected', 'selectionMode', 'selectable', 'disabled', 'labels', 'search']);
+  const data = record(raw, ['label', 'locale', 'columns', 'primary', 'rows', 'sort', 'groupBy', 'collapsed', 'page', 'pageSize', 'selected', 'selectionMode', 'selectable', 'disabled', 'labels', 'search', 'columnLayout']);
   const {locale = 'en-US', columns: source, rows = [], sort = null, groupBy = null, collapsed = [], selected = [],
     page = 0, pageSize = 25, selectionMode = false, selectable = false, disabled = false, labels = {}} = data;
   let local: Intl.Locale;
   try {local = new Intl.Locale(string(locale, 48));} catch {throw new DataTableInputError();}
   const columns = list(source, 24, rawColumn => {
-    const {id, label, sortable = false, groupable = false, numeric = false, showNarrow = false, width} =
-      record(rawColumn, ['id', 'label', 'sortable', 'groupable', 'numeric', 'showNarrow', 'width']);
+    const {id, label, sortable = false, groupable = false, numeric = false, showNarrow = false, width, defaultHidden} =
+      record(rawColumn, ['id', 'label', 'sortable', 'groupable', 'numeric', 'showNarrow', 'width', 'defaultHidden']);
     return Object.freeze({id: identifier(id), label: string(label, 128), sortable: flag(sortable), groupable: flag(groupable),
-      numeric: flag(numeric), showNarrow: flag(showNarrow), ...(width === undefined ? {} : {width: integer(width, 48, 640)})});
+      numeric: flag(numeric), showNarrow: flag(showNarrow), ...(width === undefined ? {} : {width: integer(width, 48, 640)}),
+      ...(defaultHidden === undefined ? {} : {defaultHidden: flag(defaultHidden)})});
   });
   const ids = unique(columns.map(column => column.id));
   const {primary: primaryColumn = ids[0]} = data;
@@ -203,11 +227,12 @@ export function dataTableState(raw: unknown): DataTableState {
   return Object.freeze({label: string(data.label), locale: local.toString(), columns, primary, rows: rowList, sort: sortState, groupBy: group,
     collapsed: unique(list(collapsed, maxRows, cell)), selected: unique(list(selected, maxRows, identifier)),
     page: integer(page, 0, maxRows), pageSize: integer(pageSize, 1, 200), selectionMode: flag(selectionMode), selectable: flag(selectable),
-    disabled: flag(disabled), labels: Object.freeze(translated), ...(search === undefined ? {} : {search})});
+    disabled: flag(disabled), labels: Object.freeze(translated), ...(search === undefined ? {} : {search}),
+    ...(data.columnLayout === undefined ? {} : {columnLayout: dataTableColumnLayout(data.columnLayout, {columns, primary})})});
 }
 
 export function dataTableIntent(raw: unknown): DataTableIntent {
-  const kind = record(raw, ['kind', 'column', 'direction', 'group', 'expanded', 'rows', 'checked', 'scope', 'rowId', 'enabled', 'page', 'actionId']).kind;
+  const kind = record(raw, ['kind', 'column', 'direction', 'group', 'expanded', 'rows', 'checked', 'scope', 'rowId', 'enabled', 'page', 'actionId', 'layout']).kind;
   switch (kind) {
     case 'sort': {
       const {column, direction: order} = record(raw, ['kind', 'column', 'direction']);
@@ -216,6 +241,13 @@ export function dataTableIntent(raw: unknown): DataTableIntent {
     case 'group': {
       const {column} = record(raw, ['kind', 'column']);
       return Object.freeze({kind, column: column === null ? null : identifier(column)});
+    }
+    case 'column-layout': {
+      const {layout} = record(raw, ['kind', 'layout']);
+      const data = record(layout, ['order', 'hidden', 'showIcons']);
+      const order = layoutIds(data.order), hidden = layoutIds(data.hidden);
+      if (order.length === 0 || hidden.includes(order[0]) || hidden.some(id => !order.includes(id))) throw new DataTableInputError();
+      return Object.freeze({kind, layout: Object.freeze({order, hidden, showIcons: flag(data.showIcons)})});
     }
     case 'group-toggle': {
       const {group, expanded} = record(raw, ['kind', 'group', 'expanded']);

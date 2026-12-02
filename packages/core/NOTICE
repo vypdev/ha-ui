@@ -115,7 +115,7 @@ requests, ElementInternals validation/form ownership, authored popup positioning
 44px clear-button target, inert local labels, theme overrides and reduced motion. Recorded
 original public HA modules establish visual references independently of this renderer; the
 reviewed source revision is not claimed as the installed application revision.
-The embedded menu-down, close, search, filter-variant and list-checks SVG paths are
+The embedded menu-down, close, search, filter-variant, list-checks, table-cog, drag-horizontal-variant, eye and eye-off SVG paths are
 unmodified Material Design Icons7.4.47,
 by the Pictogrammers icon group, Apache License2.0:
 https://github.com/Templarian/MaterialDesign-JS/tree/v7.4.47

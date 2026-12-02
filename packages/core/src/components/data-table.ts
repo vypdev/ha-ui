@@ -1,12 +1,15 @@
 import {LitElement, css, html, nothing} from 'lit';
 import {repeat} from 'lit/directives/repeat.js';
 import {styleMap} from 'lit/directives/style-map.js';
+import {buttonState} from '../button-contracts.js';
 import {checkboxState} from '../checkbox-contracts.js';
-import {dataTableIntent, dataTableState, type DataTableCell, type DataTableColumn, type DataTableIntent,
+import {dataTableColumnLayout, dataTableIntent, dataTableState, type DataTableCell, type DataTableColumn, type DataTableColumnLayout, type DataTableIntent,
   type DataTableRow, type DataTableState} from '../data-table-contracts.js';
 import {dataTableView, type DataTableGroup} from '../data-table-view.js';
+import {dialogState} from '../dialog-contracts.js';
 import {menuState, type MenuItem} from '../menu-contracts.js';
 import {registerCheckbox, type CheckboxChangeEvent} from './checkbox.js';
+import {registerDialog} from './dialog.js';
 import {registerMenu, type MenuRequestEvent, type MenuSelectEvent} from './menu.js';
 import {registerSearchFilters, type SearchFilterEvent} from './search-filters.js';
 import {markComponent, registerComponent} from './registration.js';
@@ -23,6 +26,17 @@ const paths = {
   check: 'M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3M10 17 5 12 6.41 10.59 10 14.17 17.59 6.58 19 8Z',
   listChecks: 'M3,5H9V11H3V5M5,7V9H7V7H5M11,7H21V9H11V7M11,15H21V17H11V15M5,20L1.5,16.5L2.91,15.09L5,17.17L9.59,12.59L11,14L5,20Z',
   menuDown: 'M7,10L12,15L17,10H7Z',
+  tableCog: 'M3 3H17C18.11 3 19 3.9 19 5V12.08C17.45 11.82 15.92 12.18 14.68 13H11V17H12.08C11.97 17.68 11.97 18.35 12.08 19H3C1.9 19 1 18.11 1 17V5C1 3.9 1.9 3 3 3M3 7V11H9V7H3M11 7V11H17V7H11M3 13V17H9V13H3M22.78 19.32L21.71 18.5C21.73 18.33 21.75 18.17 21.75 18S21.74 17.67 21.71 17.5L22.77 16.68C22.86 16.6 22.89 16.47 22.83 16.36L21.83 14.63C21.77 14.5 21.64 14.5 21.5 14.5L20.28 15C20 14.82 19.74 14.65 19.43 14.53L19.24 13.21C19.23 13.09 19.12 13 19 13H17C16.88 13 16.77 13.09 16.75 13.21L16.56 14.53C16.26 14.66 15.97 14.82 15.71 15L14.47 14.5C14.36 14.5 14.23 14.5 14.16 14.63L13.16 16.36C13.1 16.47 13.12 16.6 13.22 16.68L14.28 17.5C14.26 17.67 14.25 17.83 14.25 18S14.26 18.33 14.28 18.5L13.22 19.32C13.13 19.4 13.1 19.53 13.16 19.64L14.16 21.37C14.22 21.5 14.35 21.5 14.47 21.5L15.71 21C15.97 21.18 16.25 21.35 16.56 21.47L16.75 22.79C16.77 22.91 16.87 23 17 23H19C19.12 23 19.23 22.91 19.25 22.79L19.44 21.47C19.74 21.34 20 21.18 20.28 21L21.5 21.5C21.64 21.5 21.77 21.5 21.84 21.37L22.84 19.64C22.9 19.53 22.87 19.4 22.78 19.32M18 19.5C17.17 19.5 16.5 18.83 16.5 18S17.18 16.5 18 16.5 19.5 17.17 19.5 18 18.84 19.5 18 19.5Z',
+  drag: 'M21 11H3V9H21V11M21 13H3V15H21V13Z',
+  eye: 'M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17M12,4.5C7,4.5 2.73,7.61 1,12C2.73,16.39 7,19.5 12,19.5C17,19.5 21.27,16.39 23,12C21.27,7.61 17,4.5 12,4.5Z',
+  eyeOff: 'M11.83,9L15,12.16C15,12.11 15,12.05 15,12A3,3 0 0,0 12,9C11.94,9 11.89,9 11.83,9M7.53,9.8L9.08,11.35C9.03,11.56 9,11.77 9,12A3,3 0 0,0 12,15C12.22,15 12.44,14.97 12.65,14.92L14.2,16.47C13.53,16.8 12.79,17 12,17A5,5 0 0,1 7,12C7,11.21 7.2,10.47 7.53,9.8M2,4.27L4.28,6.55L4.73,7C3.08,8.3 1.78,10 1,12C2.73,16.39 7,19.5 12,19.5C13.55,19.5 15.03,19.2 16.38,18.66L16.81,19.08L19.73,22L21,20.73L3.27,3M12,7A5,5 0 0,1 17,12C17,12.64 16.87,13.26 16.64,13.82L19.57,16.75C21.07,15.5 22.27,13.86 23,12C21.27,7.61 17,4.5 12,4.5C10.6,4.5 9.26,4.75 8,5.2L10.17,7.35C10.74,7.13 11.35,7 12,7Z',
+};
+
+const columnSettingsCopy = {
+  en: {open: 'Customize table', title: 'Customize', restore: 'Restore defaults', done: 'Done', close: 'Close',
+    hide: 'Hide column', show: 'Show column', move: 'Move column', shortcut: 'Use Up or Down to move this column.'},
+  es: {open: 'Personalizar tabla', title: 'Personalizar', restore: 'Restaurar valores predeterminados', done: 'Hecho', close: 'Cerrar',
+    hide: 'Ocultar columna', show: 'Mostrar columna', move: 'Mover columna', shortcut: 'Usa Arriba o Abajo para mover esta columna.'},
 };
 
 function icon(path: string) {
@@ -45,28 +59,41 @@ export class HaDataTable extends LitElement {
     .toolbar { padding: 6px 8px; border-block-end: 1px solid var(--_table-border); }
     .toolbar:empty { display: none; }
     .table-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ha-space-2, 8px); }
-    .table-tools:not(:has(vyp-ha-menu)) { display: none; }
+    .table-tools:not(:has(vyp-ha-menu, .column-settings-trigger)) { display: none; }
     .table-tools vyp-ha-menu {
       --vyp-ha-button-height: 32px; --vyp-ha-button-radius: var(--ha-border-radius-lg, 10px);
       --vyp-ha-button-padding: 15px; --vyp-ha-button-trailing-padding: 7px;
       --vyp-ha-button-trailing-gap: var(--ha-space-2, 8px); --vyp-ha-button-icon-size: 18px;
+      --_trigger-text: var(--vyp-ha-text, var(--primary-text-color, #141414));
+      --_trigger-surface: var(--vyp-ha-surface, var(--card-background-color, #fff));
+      --_trigger-border: var(--vyp-ha-border, var(--outline-color, #d5d5d5));
     }
     .table-tools vyp-ha-menu::part(trigger) {
-      --vyp-ha-text: var(--primary-text-color, #141414); --vyp-ha-surface: var(--card-background-color, #fff);
-      --vyp-ha-border: var(--outline-color, #d5d5d5);
+      --vyp-ha-text: var(--_trigger-text); --vyp-ha-surface: var(--_trigger-surface); --vyp-ha-border: var(--_trigger-border);
       font-size: var(--ha-chip-label-size, 12.25px); font-weight: var(--ha-font-weight-normal, 400);
     }
     .table-tools svg { inline-size: 18px; block-size: 18px; }
-    .icon-control.table-selection {
+    .icon-control.table-toolbar-icon {
       position: relative; box-sizing: border-box; border: 1px solid var(--outline-color, #d5d5d5);
       border-radius: var(--ha-border-radius-lg, 10px); background: var(--card-background-color, #fff);
     }
-    .table-selection svg { inline-size: 18px; block-size: 18px; }
+    .table-toolbar-icon svg { inline-size: 18px; block-size: 18px; }
     @media (pointer: fine) {
-      .icon-control.table-selection { inline-size: 34px; block-size: 32px; }
-      .table-selection::after { content: ''; position: absolute; inset: -7px -6px; }
+      .icon-control.table-toolbar-icon { inline-size: 34px; block-size: 32px; }
+      .table-toolbar-icon::after { content: ''; position: absolute; inset: -7px -6px; }
     }
     @container (min-width: 601px) { .table-tools { gap: var(--ha-space-4, 16px); } }
+    .column-settings { --dialog-content-padding: var(--ha-space-2, 8px); }
+    .column-options { list-style: none; margin: 0; padding: 0; }
+    .column-option {
+      display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center;
+      min-block-size: 48px; column-gap: var(--ha-space-2, 8px); overflow-wrap: anywhere;
+    }
+    .column-option[data-hidden] > span { color: var(--disabled-text-color, #b3b3b3); }
+    .column-option > span { grid-column: 2; }
+    .column-option .icon-control { grid-column: 3; inline-size: 48px; block-size: 48px; color: var(--_table-secondary); }
+    .column-option .column-handle { grid-column: 1; cursor: grab; }
+    .column-handle svg { pointer-events: none; }
     .frame { background: var(--_table-surface); border: 1px solid var(--_table-border); border-radius: var(--ha-border-radius-sm, 4px); }
     .frame[data-integrated] { border-radius: 0; border-inline: 0; border-block-start: 0; container-type: inline-size; }
     .frame[data-integrated] .data-row { font-size: var(--ha-data-table-compact-font-size, .875em); }
@@ -122,6 +149,8 @@ export class HaDataTable extends LitElement {
   #state?: DataTableState;
   #view?: ReturnType<typeof dataTableView>;
   #openMenu: string | null = null;
+  #columnsOpen = false;
+  #dragColumn: string | null = null;
   #focused?: HTMLElement;
 
   get state(): DataTableState | undefined {return this.#state;}
@@ -131,6 +160,10 @@ export class HaDataTable extends LitElement {
     if (focus instanceof HTMLElement) this.#focused = focus;
     this.#state = next;
     this.#view = dataTableView(next);
+    if (next.disabled || next.columnLayout === undefined) {
+      this.#columnsOpen = false;
+      this.#dragColumn = null;
+    }
     if (next.disabled || (this.#openMenu?.startsWith('row:') && !this.#view.visibleRows.some(row => `row:${row.id}` === this.#openMenu && row.actions.length))) {
       this.#openMenu = null;
     }
@@ -142,6 +175,8 @@ export class HaDataTable extends LitElement {
   disconnectedCallback(): void {
     super.disconnectedCallback();
     this.#openMenu = null;
+    this.#columnsOpen = false;
+    this.#dragColumn = null;
     this.#focused = undefined;
     this.requestUpdate();
   }
@@ -175,6 +210,56 @@ export class HaDataTable extends LitElement {
   #selectionMode(): void {
     const state = this.#state!;
     if (state.selectable) this.#request({kind: 'selection-mode', enabled: !state.selectionMode});
+  }
+  #openColumns(event: MouseEvent): void {
+    if (this.#state!.disabled || this.#state!.columnLayout === undefined) return;
+    (event.currentTarget as HTMLButtonElement).focus({preventScroll: true});
+    this.#columnsOpen = true;
+    this.requestUpdate();
+  }
+  #closeColumns(): void {
+    this.#columnsOpen = false;
+    this.#dragColumn = null;
+    this.requestUpdate();
+  }
+  #changeLayout(previous: DataTableColumnLayout, layout: DataTableColumnLayout): boolean {
+    return this.#columnsOpen && this.#state!.columnLayout === previous && this.#request({kind: 'column-layout', layout});
+  }
+  #movableColumns() {
+    const layout = this.#state!.columnLayout;
+    return layout === undefined ? [] : layout.order.slice(1).filter(id => !layout.hidden.includes(id));
+  }
+  #moveColumn(column: string, destination: string): void {
+    const movable = this.#movableColumns();
+    if (column === destination || !movable.includes(column) || !movable.includes(destination)) return;
+    const layout = this.#state!.columnLayout!, order = [...layout.order];
+    const from = order.indexOf(column), to = order.indexOf(destination);
+    order.splice(from, 1);
+    order.splice(to, 0, column);
+    this.#changeLayout(layout, {...layout, order});
+  }
+  #moveKey(event: KeyboardEvent, column: string): void {
+    if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+    event.preventDefault();
+    const movable = this.#movableColumns();
+    const destination = movable[movable.indexOf(column) + (event.key === 'ArrowUp' ? -1 : 1)];
+    if (destination !== undefined) this.#moveColumn(column, destination);
+  }
+  #startColumnDrag(event: DragEvent, column: string): void {
+    if (!event.dataTransfer) return;
+    this.#dragColumn = column;
+    event.dataTransfer.effectAllowed = 'move';
+    event.dataTransfer.setData('text/plain', column);
+  }
+  #allowColumnDrag(event: DragEvent): void {
+    if (this.#dragColumn !== null) event.preventDefault();
+  }
+  #dropColumn(event: DragEvent, destination: string): void {
+    if (this.#dragColumn === null) return;
+    event.preventDefault();
+    const column = this.#dragColumn;
+    this.#dragColumn = null;
+    this.#moveColumn(column, destination);
   }
   #searchRequest(event: SearchFilterEvent): void {
     event.stopPropagation();
@@ -237,8 +322,47 @@ export class HaDataTable extends LitElement {
   }
   #selectionTool(state: DataTableState, inSearch = false) {
     const {labels, selectable, selectionMode, disabled} = state;
-    return selectable ? html`<button class=${inSearch ? 'icon-control table-selection' : 'icon-control'} slot=${inSearch ? 'before-search' : nothing} type="button" aria-label=${selectionMode ? labels.closeSelection : labels.openSelection}
+    return selectable ? html`<button class=${inSearch ? 'icon-control table-toolbar-icon' : 'icon-control'} slot=${inSearch ? 'before-search' : nothing} type="button" aria-label=${selectionMode ? labels.closeSelection : labels.openSelection}
       aria-pressed=${String(selectionMode)} ?disabled=${disabled} @click=${this.#selectionMode}>${icon(inSearch ? paths.listChecks : paths.check)}</button>` : nothing;
+  }
+  #columnToggle(state: DataTableState, copy: typeof columnSettingsCopy.en) {
+    return state.columnLayout === undefined ? nothing : html`<button class="icon-control table-toolbar-icon column-settings-trigger"
+      type="button" title=${copy.open} aria-label=${copy.open} aria-haspopup="dialog" aria-expanded=${String(this.#columnsOpen)}
+      ?disabled=${state.disabled} @click=${this.#openColumns}>${icon(paths.tableCog)}</button>`;
+  }
+  #columnDialog(state: DataTableState, layout: DataTableColumnLayout, copy: typeof columnSettingsCopy.en) {
+    const {order, hidden, showIcons} = layout;
+    const options = [...order.filter(id => !hidden.includes(id)), ...order.filter(id => hidden.includes(id))];
+    const visibleButton = (label: string, isVisible: boolean, update: () => void, disabled = false) => html`
+      <button class="icon-control" type="button" title=${`${isVisible ? copy.hide : copy.show} ${label}`} aria-label=${`${isVisible ? copy.hide : copy.show} ${label}`}
+        ?disabled=${disabled} @click=${update}>${icon(isVisible ? paths.eye : paths.eyeOff)}</button>`;
+    return html`<vyp-ha-dialog class="column-settings" lang=${state.locale} .open=${this.#columnsOpen}
+      .state=${dialogState({title: copy.title, cancelLabel: '', closeLabel: copy.close})}
+      @ha-dialog-request=${(event: Event) => {event.stopPropagation(); this.#closeColumns();}}>
+      <ul class="column-options">
+        ${this.#view!.hasRowIcons || !showIcons ? html`<li class="column-option" ?data-hidden=${!showIcons}>
+          <span>${state.labels.icon}</span>${visibleButton(state.labels.icon, showIcons, () => this.#changeLayout(layout, {...layout, showIcons: !showIcons}))}
+        </li>` : nothing}
+        ${repeat(options, id => id, id => {
+          const label = state.columns.find(column => column.id === id)!.label;
+          const isVisible = !hidden.includes(id), locked = id === state.primary, movable = isVisible && !locked;
+          return html`<li class="column-option" data-column=${id} ?data-hidden=${!isVisible}
+            @dragover=${movable ? this.#allowColumnDrag : nothing} @drop=${movable ? (event: DragEvent) => this.#dropColumn(event, id) : nothing}>
+            ${movable ? html`<button class="icon-control column-handle" type="button" draggable="true" aria-label=${`${copy.move} ${label}`}
+              aria-description=${copy.shortcut} aria-keyshortcuts="ArrowUp ArrowDown"
+              @keydown=${(event: KeyboardEvent) => this.#moveKey(event, id)}
+              @dragstart=${(event: DragEvent) => this.#startColumnDrag(event, id)} @dragend=${() => {this.#dragColumn = null;}}>${icon(paths.drag)}</button>` : nothing}
+            <span>${label}</span>${visibleButton(label, isVisible, () => this.#changeLayout(layout, {...layout, hidden: isVisible ? [...hidden, id] : hidden.filter(key => key !== id)}), locked)}
+          </li>`;
+        })}
+      </ul>
+      <div slot="footer">
+        <vyp-ha-button .state=${buttonState({label: copy.restore, variant: 'plain'})} @ha-press-request=${() => {
+          if (this.#changeLayout(layout, dataTableColumnLayout({}, state))) this.#closeColumns();
+        }}></vyp-ha-button>
+        <vyp-ha-button .state=${buttonState({label: copy.done, variant: 'primary'})} @ha-press-request=${this.#closeColumns}></vyp-ha-button>
+      </div>
+    </vyp-ha-dialog>`;
   }
   #columnTools(state: DataTableState) {
     const {labels, columns, groupBy, sort} = state;
@@ -258,7 +382,8 @@ export class HaDataTable extends LitElement {
     `;
   }
   #header(state: DataTableState, selection: boolean) {
-    const {columns, primary, sort, labels, disabled} = state, view = this.#view!;
+    const {primary, sort, labels, disabled} = state, view = this.#view!;
+    const columns = view.visibleColumns;
     return html`<div class="row header" role="row" part="header">
       ${selection ? html`<div class="cell selection" role="columnheader" aria-label=${labels.selectPage}>
         ${this.#checkbox(labels.selectPage, view.allSelected, view.someSelected, disabled || view.selectable.length === 0, null)}</div>` : nothing}
@@ -274,7 +399,8 @@ export class HaDataTable extends LitElement {
     </div>`;
   }
   #row(row: DataTableRow, selection: boolean, numbers: Intl.NumberFormat) {
-    const {columns, primary, labels, disabled} = this.#state!, view = this.#view!;
+    const {primary, labels, disabled} = this.#state!, view = this.#view!;
+    const columns = view.visibleColumns;
     const accepted = view.selected.has(row.id);
     const primaryValue = this.#text(row.cells[primary] ?? null, numbers);
     const name = Array.from(primaryValue === '—' ? row.id : primaryValue).slice(0, 144).join('');
@@ -308,7 +434,9 @@ export class HaDataTable extends LitElement {
   protected render() {
     const state = this.#state, view = this.#view;
     if (state === undefined || view === undefined) return nothing;
-    const {labels, columns, locale, primary, groupBy, disabled, search} = state;
+    const {labels, locale, primary, groupBy, disabled, search, columnLayout} = state;
+    const columns = view.visibleColumns;
+    const copy = columnSettingsCopy[locale.split('-')[0] === 'es' ? 'es' : 'en'];
     const selection = state.selectable && state.selectionMode;
     const numbers = new Intl.NumberFormat(locale);
     const narrow = columns.filter(column => column.id === primary || column.showNarrow);
@@ -323,7 +451,7 @@ export class HaDataTable extends LitElement {
       '--_table-min': `${wideMinimum + (selection ? 60 : 0) + (view.hasIcons ? 64 : 0) + (view.hasActions ? 48 : 0)}px`,
       '--_table-narrow-min': `${96 + (narrow.length - 1) * 56 + (selection ? 48 : 0) + (view.hasIcons ? 40 : 0) + (view.hasActions ? 48 : 0)}px`});
     const surface = html`<div class="frame" part="frame" lang=${locale} ?data-integrated=${search !== undefined}>
-      ${search === undefined ? html`<div class="toolbar" part="tools">${this.#selectionTool(state)}${this.#columnTools(state)}</div>` : nothing}
+      ${search === undefined ? html`<div class="toolbar" part="tools">${this.#selectionTool(state)}${this.#columnTools(state)}${this.#columnToggle(state, copy)}</div>` : nothing}
       <div class="scroller" part="scroll" tabindex="0" role="region" aria-label=${state.label} style=${styles}>
         <div role="table" aria-label=${state.label}>
           <div role="rowgroup" class="header-group">${this.#header(state, selection)}</div>
@@ -340,19 +468,20 @@ export class HaDataTable extends LitElement {
         <button type="button" class="icon-control directional" aria-label=${labels.nextPage} ?disabled=${disabled || view.page + 1 >= view.pageCount} @click=${() => this.#page(1)}>${icon(paths.next)}</button>
       </div>` : nothing}
     </div>`;
-    return search === undefined ? surface : html`<vyp-ha-search-filters data-vyp-ha-table-toolbar
+    const table = search === undefined ? surface : html`<vyp-ha-search-filters data-vyp-ha-table-toolbar
       .state=${{...search, disabled: disabled || search.disabled}} @ha-search-filters-request=${this.#searchRequest}>
       ${this.#selectionTool(state, true)}
-      <div class="table-tools" slot="table-tools" part="tools">${this.#columnTools(state)}</div>
+      <div class="table-tools" slot="table-tools" part="tools">${this.#columnTools(state)}${this.#columnToggle(state, copy)}</div>
       ${surface}
     </vyp-ha-search-filters>`;
+    return html`${table}${columnLayout === undefined ? nothing : this.#columnDialog(state, columnLayout, copy)}`;
   }
 }
 
 markComponent(HaDataTable, 'vyp-ha-data-table');
 export function registerDataTable(registry: CustomElementRegistry | undefined = globalThis.customElements): typeof HaDataTable {
   return registerComponent(registry, 'vyp-ha-data-table', HaDataTable, 'registerDataTable requires a browser CustomElementRegistry',
-    () => {registerCheckbox(registry); registerMenu(registry); registerSearchFilters(registry);});
+    () => {registerCheckbox(registry); registerDialog(registry); registerMenu(registry); registerSearchFilters(registry);});
 }
 
 declare global {

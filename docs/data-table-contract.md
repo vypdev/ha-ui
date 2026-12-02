@@ -35,3 +35,17 @@ The `ha-data-table-request` event is cancelable. It carries a sort or group choi
 Supply the optional `search` state using `searchFiltersState()` from `@vypdev/ha-ui/search-filters-contracts` to place filters, selection, search, grouping, sorting and application actions in one toolbar. The filter badge counts groups with an active selection. The toolbar wraps at narrow widths, where filters open in a modal. When the desktop filter pane is docked, the table adapts to the remaining results width. The ready count is announced through the status region. Loading, empty and error messages remain visible.
 
 The table sends the cancelable `ha-search-filters-request` event from its host. React and Svelte expose `onSearchRequest` and `onSearchIntent` callbacks. Vue and Angular expose `searchRequest` and `searchIntent` events. Call `preventDefault()` in the request handler to veto a request before the intent callback runs. Update the search state and the rows together when accepting a query or filter change. [Search and filters contract](search-filters-contract.md)
+
+## Column customization
+
+Pass `columnLayout: {}` to enable the Customize table action with the declared column order and default visibility. The dialog keeps the primary column visible at the start, supports the row icon column, and lets users hide, show or reorder secondary columns. Drag a visible column by its handle or focus the handle and use Arrow Up and Arrow Down. A column with `defaultHidden: true` starts hidden. Restore defaults requests the declared initial layout and closes the dialog when the request is accepted.
+
+The cancelable `column-layout` intent carries `layout.order`, `layout.hidden` and `layout.showIcons`. Apply the layout to `state` to accept the change. The application owns storage. When a saved layout is passed back to `dataTableState()`, removed columns are discarded and new columns use their declared default visibility. Sorting and grouping can still refer to hidden columns. The toolbar and column order apply in the wide and compact views.
+
+```ts
+table.addEventListener('ha-data-table-request', event => {
+  if (!event.defaultPrevented && event.detail.kind === 'column-layout') {
+    table.state = {...table.state!, columnLayout: event.detail.layout};
+  }
+});
+```

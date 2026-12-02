@@ -230,7 +230,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     await visit(page,origin,'tables-data-table--compact','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
     const table=page.getByRole('table',{name:'Dispositivos de la integración',exact:true});
     assert.equal(await table.getByRole('columnheader',{name:'Área',exact:true}).count(),0);
-    assert.equal(await table.locator('.header').evaluate(row=>row.getBoundingClientRect().height),57);
+    assert.equal(await table.locator('.row.header').evaluate(row=>row.getBoundingClientRect().height),57);
     assert.equal(await table.locator('.data-row').first().evaluate(row=>row.getBoundingClientRect().height),72);
     await page.getByRole('button',{name:'Ordenar por',exact:true}).press('Enter');
     await page.getByRole('menuitem',{name:'Entidad',exact:true}).click();
