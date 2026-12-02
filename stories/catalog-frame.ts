@@ -19,6 +19,8 @@ export const catalogFrame:Decorator=(Story,context)=>{
     /* Explicit accessible demo accents; original HA palettes are measured independently. */
     .catalog-frame vyp-ha-button {--vyp-ha-primary:var(--primary-color);--vyp-ha-on-accent:var(--text-primary-color);--vyp-ha-danger:var(--error-color);--vyp-ha-success:var(--success-color);--vyp-ha-warning:var(--warning-color,#ffcc80);--vyp-ha-on-warning:#241b0c;}
     .catalog-frame[data-theme=light] vyp-ha-button {--vyp-ha-primary:#006fae;}
+    .catalog-frame[data-theme=light] :is(vyp-ha-date-field,vyp-ha-date-range-field) {--ha-color-fill-primary-loud-resting:#006fae;--ha-color-fill-primary-loud-hover:#005887;--ha-color-fill-primary-loud-active:#00639c;--ha-color-on-primary-loud:#fff;}
+    .catalog-frame[data-theme=dark] :is(vyp-ha-date-field,vyp-ha-date-range-field) {--ha-color-fill-primary-loud-resting:#90caf9;--ha-color-fill-primary-loud-hover:#b9e6fc;--ha-color-fill-primary-loud-active:#7bd4fb;--ha-color-on-primary-loud:#141414;}
     .catalog-frame :is(vyp-ha-field,vyp-ha-textarea) {--vyp-ha-primary:var(--primary-color);--vyp-ha-danger:var(--error-color);--vyp-ha-placeholder:var(--secondary-text-color);}
     .catalog-frame[data-theme=light] :is(vyp-ha-field,vyp-ha-textarea) {--vyp-ha-primary:#00639c;--ha-color-form-background:#f3f3f3;--ha-color-form-background-disabled:#ccc;}
     .catalog-frame[data-theme=dark] :is(vyp-ha-field,vyp-ha-textarea) {--vyp-ha-primary:#90caf9;--vyp-ha-danger:#ffb4ab;--ha-color-form-background:#363636;--ha-color-form-background-disabled:#363636;}

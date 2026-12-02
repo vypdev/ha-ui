@@ -118,6 +118,23 @@ test('chooses a localized time period before a blank hour and recovers after vet
   expect(field.shadowRoot?.activeElement).toBe(input(field, 'hour'));
 });
 
+test('keeps both numeric segments editable beside the time period in a compact form', async () => {
+  const {field, form} = await mount('21:35', timeFieldState({...state, clock: 12, hideLabel: true}));
+  form.style.inlineSize = '220px';
+  accept(field);
+  const hour = input(field, 'hour').getBoundingClientRect();
+  const minute = input(field, 'minute').getBoundingClientRect();
+  const period = field.shadowRoot!.querySelector('vyp-ha-select')!.getBoundingClientRect();
+  expect(hour.width).toBeGreaterThan(32);
+  expect(minute.width).toBeGreaterThan(32);
+  expect(minute.right).toBeLessThanOrEqual(period.left);
+  expect(period.right).toBeLessThanOrEqual(form.getBoundingClientRect().right);
+
+  await userEvent.click(page.getByRole('spinbutton', {name: 'Hours'}));
+  await userEvent.keyboard('{ControlOrMeta>}a{/ControlOrMeta}10{Enter}');
+  expect(new FormData(form).get('start')).toBe('22:35');
+});
+
 test('restores, resets, handles inherited disabled and read-only state, and submits accepted values', async () => {
   const {field, form} = await mount('07:05');
   accept(field);

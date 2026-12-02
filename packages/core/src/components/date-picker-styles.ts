@@ -63,6 +63,8 @@ export const datePickerStyles = css`
   footer button { min-block-size: 40px; min-inline-size: 52px; max-inline-size: 60%; padding: 4px 16px; border-radius: var(--ha-border-radius-pill, 9999px); font-weight: var(--ha-font-weight-medium, 500); overflow-wrap: anywhere; }
   .cancel { color: var(--primary-color, #03a9f4); }
   .cancel:hover { background: var(--ha-color-fill-primary-quiet-hover, #03a9f41a); }
-  .confirm { background: var(--ha-color-fill-primary-normal-resting, var(--primary-color, #03a9f4)); color: var(--ha-color-on-primary-normal, var(--text-primary-color, #fff)); }
-  .confirm:hover { background: var(--ha-color-fill-primary-normal-hover, var(--primary-color, #03a9f4)); }
+  .confirm { background: var(--ha-color-fill-primary-loud-resting, var(--primary-color, #03a9f4)); color: var(--ha-color-on-primary-loud, var(--text-primary-color, #fff)); }
+  .confirm:not(:disabled):hover { background: var(--ha-color-fill-primary-loud-hover, var(--primary-color, #03a9f4)); }
+  .confirm:not(:disabled):active { background: var(--ha-color-fill-primary-loud-active, var(--primary-color, #03a9f4)); }
+  .confirm:disabled { background: var(--ha-color-fill-disabled-normal-resting, #f3f3f3); color: var(--ha-color-on-disabled-normal, #adadad); }
 `;

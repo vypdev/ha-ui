@@ -55,10 +55,16 @@ test('requires explicit registration and preserves state applied before upgrade'
 test('desktop popover keeps a tentative leap date until OK and returns focus', async () => {
   await page.viewport(1280, 900);
   const {field, form, trigger} = await mount({min: '2024-02-28', max: '2024-03-03', clearable: true});
+  field.style.setProperty('--ha-color-fill-primary-loud-resting', '#006fae');
+  field.style.setProperty('--ha-color-on-primary-loud', '#ffffff');
+  field.style.setProperty('--ha-color-fill-primary-normal-resting', '#dff3fc');
   const requests = vi.fn();
   field.addEventListener('ha-date-value-request', requests);
   accept(field);
   await open(field);
+  const confirmStyle = getComputedStyle(root(field).querySelector('.confirm')!);
+  expect(confirmStyle.backgroundColor).toBe('rgb(0, 111, 174)');
+  expect(confirmStyle.color).toBe('rgb(255, 255, 255)');
   expect(trigger.getAttribute('aria-controls')).toBe('picker');
   expect(active(field)).toBe('2024-02-28');
   expect(root(field).querySelector('dialog')?.getAttribute('data-mode')).toBe('anchored');

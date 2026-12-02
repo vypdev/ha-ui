@@ -896,7 +896,7 @@
       ],
       "scenario": "Date input handles valid/invalid leap dates, bounds and locale without unrequested timezone conversion.",
       "status": "partial",
-      "evidence": "The shared date field and all four installed adapters pass civil leap days, app-owned acceptance and veto, bounds, native form reset/restore and ISO submission. The installed control works after hydration in Next.js, Nuxt and SvelteKit. A local Home Assistant comparison measured the nested date dialog and narrow bottom sheet. Whole-frame original parity and physical-device evidence remain open."
+      "evidence": "The shared date field and all four installed adapters pass civil leap days, app-owned acceptance and veto, bounds, native form reset/restore and ISO submission. The installed control works after hydration in Next.js, Nuxt and SvelteKit. Eight Chromium and Firefox comparisons against the official Calendar editor matched picker and grid geometry. The corrected confirm action uses the original primary accent. Pixel differences and independent WebKit and physical-device comparisons remain open."
     },
     {
       "id": "HAUI-NativeKit-I46-C032",
@@ -906,7 +906,7 @@
       ],
       "scenario": "Time input handles supported precision/step, limits, localized display and correction without changing literal accepted value.",
       "status": "partial",
-      "evidence": "The shared time field uses localized 12/24-hour numeric segments. Source tests cover exact precision, overnight limits and step. All four installed bindings preserve fraction precision, correct invalid drafts, honor app veto and reset through a native form. Next.js, Nuxt and SvelteKit exercise the installed control after hydration. The local Home Assistant Calendar reference supplies geometry. Independent original raster parity and physical-device evidence remain open."
+      "evidence": "The shared time field uses localized 12/24-hour numeric segments. Source tests cover exact precision, overnight limits and step. All four installed bindings preserve fraction precision, correct invalid drafts, honor app veto and reset through a native form. Next.js, Nuxt and SvelteKit exercise the installed control after hydration. Sixteen comparisons against the official Calendar editor verified both numeric segments and the corrected AM/PM control in Chromium and Firefox. Whole-frame differences and physical-device evidence remain open."
     },
     {
       "id": "HAUI-NativeKit-I46-C033",
@@ -13254,6 +13254,29 @@
     "narrow": {"viewportCssPixels": [360, 760], "devicePixelRatio": 1, "tableWidth": 360, "headerHeight": 57, "rowHeight": 72, "groupHeaderHeight": 72, "columns": 6},
     "behavior": ["virtualized row scroller", "separate sort and group controls", "compact filter drawer", "one header checkbox column in selection mode"],
     "limits": "Desktop browser and desktop viewport emulation. Household data and row contents are omitted."
+  },
+  "calendarControlsOriginalComparison": {
+    "reference": "Home Assistant Core 2026.11.3 in the disposable HAOS 18.4 lab with the 20261028.8 frontend. A blank local calendar supplied the official Add event editor. Captures used an unsaved draft and the browser UI closed the editor after each width.",
+    "upstreamSources": {"dateInput": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-date-input.ts", "datePicker": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/date-picker/ha-dialog-date-picker.ts", "timeInput": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-time-input.ts", "baseTimeInput": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-base-time-input.ts"},
+    "coreCohort": "sha256:92a88e5d88794af95cfba99a720cbb501e77ae01b2fcf5a17eb99351e82e3166",
+    "archiveSha256": "494342d79828f5eb441844c18d30cca191bc9aa964d95cbdebaff0532f8b7418",
+    "bundleIndexSha256": "e45bc8892023632b7e54b176befa81fc926bd69f93dea2ae5798a7c71c10459b",
+    "matrix": {"browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0"}, "widthsCssPixels": [1280, 360], "themes": ["light", "dark"], "locale": "en-US", "dir": "ltr", "devicePixelRatio": 1, "dateCases": 8, "timeCases": 16},
+    "date": {
+      "geometry": {"centeredCssPixels": [320, 525], "bottomSheetCssPixels": [360, 525], "monthTableCssPixels": [280, 241.5], "stockAndInstalledMatched": true},
+      "raster": {"openCases": 8, "openChangedPixelsRange": [2899, 4754], "openChangedPercentRange": [1.53, 2.82], "equalSizeClosedCases": 6, "closedChangedPixelsRange": [25, 37], "firefoxDesktopClosedCropHeightPixels": [65, 64]},
+      "behavior": "Keyboard changes stayed in the draft until confirmation. Escape closed the installed picker and returned focus to the date field. Cancel preserved the stock value. Both fields displayed the same civil date.",
+      "correction": "Date and date-range pickers use the official loud primary fill and foreground on the confirm action. Storybook uses explicit accessible colors and retains its unchanged contrast checks."
+    },
+    "time": {
+      "stockAndInstalledGroupWidthCssPixels": {"Chromium24Hour": [127, 127], "Chromium12Hour": [204.06, 204], "Firefox24Hour": [127, 126.38], "Firefox12Hour": [204.05, 203.38]},
+      "raster": {"equalSizeCases": 12, "changedPixelsRange": [118, 425], "firefoxDesktopCropHeightPixels": [65, 64]},
+      "periodMenu": {"pointerOpenedCases": 8, "matchingSizeCssPixels": [86, 90], "equalSizeCases": 6, "firefoxDesktopStockAndInstalledHeightPixels": [91, 90], "changedPixelsByEngine": {"Chromium": [173, 206], "Firefox": [624, 626]}, "receiptSha256": {"Chromium": "52fa04c74b6b8c32592d08e78e090ba85372c93566fb40f8bda8d70893823d4a", "Firefox": "324a9e861c51b684363c0c0496cce71296e995fd464b7b88f39d67673e99cc10"}},
+      "correction": "The generic select previously forced a 160 CSS pixel minimum that collapsed both numeric inputs at 12 hours. The time field supplies its compact minimum, sizes and spaces the period control like the original, and aligns the hour caption and dropdown label separately. Both implementations accepted PM to AM and preserved minutes. Stock serializes seconds. The installed control retains its documented minute precision."
+    },
+    "receiptSha256": {"Chromium": "faf1138d55e135225b1c77c0ff6470188e37492f3ea7e277b80b1de0a7ab7b0e", "Firefox": "3fc12ae472c1ae8be7cae9299d42b9c49b9a0159ca5c6846c9262d3457a0c030"},
+    "webkitInstalled": {"version": "27.2", "journeys": 16, "languages": ["en-US", "es-ES"], "directions": ["ltr", "rtl"], "assertions": "Real input editing of both numeric segments, AM/PM selection, calendar draft and confirm, centered and bottom-sheet layouts, directional date navigation, and restored focus. No page errors or failed asset requests.", "receiptSha256": "2563b837906d5a016f7d8323b8d53998d6e2a5a3447dc9de4c8ed934fb916fdd"},
+    "remaining": "Independent WebKit originals remain open. The official editor failed to load a frontend module through the local relay and the direct VM URL was unreachable from WebKit. Full raster parity, other locale originals, standalone anchored originals, physical touch, virtual keyboard and Companion remain open."
   },
   "timeFieldIncrement": {
     "cohort": "sha256:496c8b7e676425893f1eb7953c4ba8a0c8b2e7637e62556ae60dda299d73084c",

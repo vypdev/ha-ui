@@ -43,6 +43,7 @@ export class HaTimeField extends LitElement {
     .segments .control:first-child { border-start-start-radius: var(--ha-border-radius-sm, 4px); padding-inline-start: var(--ha-space-4, 16px); }
     .segments .control:last-child { border-start-end-radius: var(--ha-border-radius-sm, 4px); padding-inline-end: var(--ha-space-4, 16px); }
     .segments .label { inset-inline: 0; padding-inline: inherit; text-align: center; }
+    .segments .control:first-child .label { text-align: start; }
     .segments .control:not(:focus-within) .label { color: var(--vyp-ha-text-secondary, var(--secondary-text-color, #5e5e5e)); }
     .segments .control:not(:focus-within)::after { height: 1px; background: var(--vyp-ha-border, var(--ha-color-border-neutral-loud, #5e5e5e)); }
     .segments .label { padding-top: var(--ha-space-5, 20px); font-size: var(--ha-font-size-m, 14px); }
@@ -51,10 +52,14 @@ export class HaTimeField extends LitElement {
     .segments input::-webkit-inner-spin-button, .segments input::-webkit-outer-spin-button { appearance: none; margin: 0; }
     .separator, .clear { background: var(--_time-field-surface); border-block-end: 1px solid var(--vyp-ha-border, var(--ha-color-border-neutral-loud, #5e5e5e)); color: var(--vyp-ha-text-secondary, var(--secondary-text-color, #5e5e5e)); }
     .separator { display: grid; place-items: center; flex: 0 0 4px; }
-    vyp-ha-select { flex: 0 1 68px; inline-size: 68px; min-inline-size: 3em; padding: 0; --vyp-ha-surface: var(--_time-field-surface); }
+    vyp-ha-select {
+      flex: 0 1 85px; inline-size: 85px; margin-inline: calc(-1 * var(--ha-space-1, 4px)); padding: 0;
+      --vyp-ha-select-min-inline-size: 3em;
+      --vyp-ha-surface: var(--_time-field-surface);
+    }
     vyp-ha-select::part(label) { display: none; }
     vyp-ha-select::part(control) { border-radius: 0; }
-    vyp-ha-select::part(select) { padding-inline: var(--ha-space-1, 4px); }
+    vyp-ha-select::part(select) { padding-inline: var(--ha-space-4, 16px) var(--ha-space-2, 8px); }
     .clear { display: grid; place-items: center; flex: 0 0 36px; border: 0; border-block-end: 1px solid var(--vyp-ha-border, var(--ha-color-border-neutral-loud, #5e5e5e)); border-start-end-radius: var(--ha-border-radius-sm, 4px); cursor: pointer; }
     .clear:focus-visible { outline: 2px solid var(--vyp-ha-primary, var(--primary-color, #00639c)); outline-offset: -2px; }
     .clear svg { width: 20px; height: 20px; fill: currentColor; }
