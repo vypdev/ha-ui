@@ -67,7 +67,7 @@
       "id": "ha-presentation",
       "status": "partial",
       "scope": "Optional inert-data pickers, tiles, headings and domain presentation",
-      "completed": "Entity, area and icon pickers, tile, heading and localized state display passed all four installed bindings and three production browser engines in their recorded cohorts. A native dashboard comparison covered 336 installed tile pairs, including unavailable indicators and bidirectional value and unit rendering.",
+      "completed": "Entity, area and icon pickers, tile, heading and localized state display passed all four installed bindings and three production browser engines in their recorded cohorts. Native comparisons covered 336 installed tile pairs and 108 picker journeys across three engines.",
       "remaining": "Independent whole-frame comparison, full reference journeys and device acceptance on the final revision."
     },
     {
@@ -1027,7 +1027,7 @@
       ],
       "scenario": "Entity picker renders app-supplied grouped/searchable entity data and disabled/unavailable states; selection is only an intent.",
       "status": "partial",
-      "evidence": "The shared renderer groups literal supplied metadata and searches localized names, exact entity IDs, supporting text and keywords. Disabled choices are skipped and unavailable status is explicit. All four installed bindings exercise searching, veto and accepted selection. Independent original frames and matching-head remote qualification remain pending."
+      "evidence": "The shared renderer groups literal supplied metadata and searches localized names, exact entity IDs, supporting text and keywords. Disabled choices are skipped and unavailable status is explicit. All four installed bindings exercise searching, veto and accepted selection. In 36 independent native comparisons, the field, search and first filtered row matched geometry and the keyboard accepted the same entity. Complete raster comparisons and physical-device acceptance remain open."
     },
     {
       "id": "HAUI-NativeKit-I46-C045",
@@ -1037,7 +1037,7 @@
       ],
       "scenario": "Area picker renders inert area metadata, empty/missing data and controlled selection with bounded labels.",
       "status": "partial",
-      "evidence": "The shared renderer accepts bounded area IDs and literal metadata, reports missing and empty entries with localized copy, and preserves the query while changing between the modal and anchored modes. All four installed adapters select supplied areas. Next.js, Nuxt and SvelteKit pass area search and selection after hydration. Independent original frames and matching-head remote qualification remain pending."
+      "evidence": "The shared renderer accepts bounded area IDs and literal metadata, reports missing and empty entries with localized copy, and preserves the query while changing between the modal and anchored modes. All four installed adapters select supplied areas. Next.js, Nuxt and SvelteKit pass area search and selection after hydration. In 36 independent native comparisons, the panel and search matched geometry in the anchored and sheet modes and the keyboard accepted the same area. Complete raster comparisons and physical-device acceptance remain open."
     },
     {
       "id": "HAUI-NativeKit-I46-C046",
@@ -1047,7 +1047,7 @@
       ],
       "scenario": "Icon picker uses the documented safe icon/path projection and search contract; arbitrary data does not become executable markup.",
       "status": "partial",
-      "evidence": "The pure state accepts prefixed icon IDs and the existing bounded path grammar. Browser source tests verify decorative paths, actual Arrow/Enter selection and a small rendered scroll window over 5,000 supplied icons. Pure viewport tests cover 8,000 entries. All four installed bindings search and select a supplied icon. Independent original frames and matching-head remote qualification remain pending."
+      "evidence": "The pure state accepts prefixed icon IDs and the existing bounded path grammar. Browser source tests verify decorative paths, actual Arrow/Enter selection and a small rendered scroll window over 5,000 supplied icons. Pure viewport tests cover 8,000 entries. All four installed bindings search and select a supplied icon. The installed control matched native field and panel geometry and accepted the same icon in 36 independent comparisons. Full catalog raster and physical-device acceptance remain open."
     },
     {
       "id": "HAUI-NativeKit-I46-C047",
@@ -12677,6 +12677,49 @@
     "correction": "The parent and iframe each serve the built appearance fixture from an independent static origin. Verification still exercises isolated state, rejects another window, rejects stale or malformed revisions and disposes the appearance scope.",
     "chromiumSuccessfulReplays": 4,
     "receiptSha256": "09057f166f6d632ff8011bc941d805ae255d87320792adb99a3679e3c613d6a9"
+  },
+  "installedPickerComparison": {
+    "reference": "Unmodified ha-entity-picker, ha-area-picker and ha-icon-picker in Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The disposable lab supplies four inert entity states and three temporary areas. The native icon picker uses its own MDI list.",
+    "candidate": "Standalone fixture imports the installed core archive, reproduced byte for byte in a second pack. The app supplies entity IDs as supporting text, local MDI paths and area data. The icon fixture includes enough supplied entries to exercise the capped desktop list. Native and installed captures use matching CSS viewports and browser appearances.",
+    "cohort": "sha256:4ac1482d017f121a46b23e87f41f177127a2c605b690d150f90e0c0fdd0e158a",
+    "reproducibleCoreArchiveSha256": "d1eb6dd75995b07440c60deed006d82d53fa8228102d4773b19008e6b9d4d6ab",
+    "bundleSha256": {
+      "html": "bba4664f5222187d63136a93b7be895cdd51550f9747892ebee81d7fb959176f",
+      "script": "6cb3f0baa725e5672578b139f297de2f7c4f83896f8d7027b59e2d2be5e80674",
+      "style": "5494740041a1726f68fb99e25d753d1862c761f01bf92b28a07378ea142a29c1"
+    },
+    "matrix": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "viewportsCssPixels": [[1280, 900], [360, 800], [1280, 480]],
+      "themes": ["light", "dark"],
+      "directionsAndNativeLocales": {"ltr": "en-US", "rtl": "ar"},
+      "activation": {"Chromium": "Pointer", "Firefox": "Enter", "WebKit": "Pointer"},
+      "journeys": 108,
+      "journeysPerKind": 36,
+      "matchingAcceptedValuesAfterEnter": 108,
+      "matchingFieldPanelSearchAndFilteredFirstRowBoundsWithinPointOneCssPixels": 108,
+      "matchingFilteredSearchBackgroundRadiusAndFocusBorder": 108,
+      "installedFocusReturnsToTrigger": 108,
+      "stockFocusReturnsToTrigger": 72,
+      "exactEmptyFieldCrops": {"Chromium": 2, "Firefox": 0, "WebKit": 2},
+      "candidateRuntimeErrors": 0,
+      "stockLabHostDiagnostics": {"Chromium": 0, "Firefox": 4, "WebKit": 6}
+    },
+    "regressions": {
+      "closedFieldHeightCssPixels": {"native": 56, "before": 58, "after": 56},
+      "entitySheetHeightAt360CssPixels": {"native": 752, "before": 333, "after": 752},
+      "shortWideSheetBoundsCssPixels": [340, 48, 600, 432],
+      "entityAndAreaFirstFilteredRowHeightsCssPixels": {"entityWithSupportingText": 64, "areaWithoutSupportingText": 48}
+    },
+    "remaining": "Complete field and open-panel raster parity remains partial. Catalog content and the surrounding settings page differ. The native icon picker offers a custom-value row, while the app-owned kit contract selects supplied entries. Source tests cover clear search, Home and End and hide or resize handling. Native swipe dismissal, physical touch, virtual keyboards, Companion and matching-head remote qualification remain open.",
+    "receiptSha256": {
+      "baselineChromium": "95e1e5a0ae8659838026a89ce8373c283a08160bc24b4914a955cb12752e55d1",
+      "chromium": "75347ad496382b9466d40e846a89f92b56d18ee3129d4df7b6978e711b8197df",
+      "firefox": "8033d551314cd228ea9af8f421ad885478b4fcf804f579438ec91c5aefd71c7e",
+      "webkit": "6b90c431c503ca1cdf5014a54a9648efa752af8ba69bd92d05be33daf8080dd1",
+      "measurementSummary": "0c6fcac9afcfdabbed5ef7c3df47d3b12fdcb3f7f2147955647a814bde34491c"
+    }
   },
   "installedShellSectionsIncrement": {
     "cohort": "sha256:35c05df100dff689730b0daae25bea797822e6be1b70ea75e1b29747f65f2f15",

@@ -28,9 +28,11 @@ export class SelectionPopup implements ReactiveController {
   const box=anchor.getBoundingClientRect(),width=window.innerWidth,height=window.innerHeight;
   surface.style.minWidth=Math.min(box.width,width-16)+'px';surface.style.maxWidth=width-16+'px';
   surface.style.maxHeight=Math.max(40,height-16)+'px';
+  surface.style.setProperty('--_selection-popup-available-height',surface.style.maxHeight);
   const rectangle=surface.getBoundingClientRect(),below=height-box.bottom-8,above=box.top-8;
   const top=below>=rectangle.height||below>=above;
   surface.style.maxHeight=Math.max(40,top?below:above)+'px';
+  surface.style.setProperty('--_selection-popup-available-height',surface.style.maxHeight);
   surface.style.left=Math.max(8,Math.min(width-rectangle.width-8,box.left+(box.width-rectangle.width)/2))+'px';
   surface.style.top=(top?box.bottom:Math.max(8,box.top-Math.min(rectangle.height,above)))+'px';surface.dataset.placement=top?'bottom':'top';
   // The unconstrained measurement can clamp scrollTop; only the final viewport should do so.

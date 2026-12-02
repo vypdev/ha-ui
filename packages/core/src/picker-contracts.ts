@@ -17,6 +17,7 @@ export interface PickerOption {
 export interface PickerLabels {
   readonly placeholder: string;
   readonly search: string;
+  readonly clearSearch?: string;
   readonly clear: string;
   readonly close: string;
   readonly empty: string;
@@ -49,12 +50,12 @@ export class PickerInputError extends Error {
   }
 }
 
-const english: PickerLabels = {
-  placeholder: 'Choose an option', search: 'Search', clear: 'Clear selection', close: 'Close',
+const english: Required<PickerLabels> = {
+  placeholder: 'Choose an option', search: 'Search', clearSearch: 'Clear search', clear: 'Clear selection', close: 'Close',
   empty: 'No options available', noMatches: 'No matching options', unavailable: 'Unavailable', missing: 'Missing from the list',
 };
-const spanish: PickerLabels = {
-  placeholder: 'Seleccionar una opción', search: 'Buscar', clear: 'Borrar selección', close: 'Cerrar',
+const spanish: Required<PickerLabels> = {
+  placeholder: 'Seleccionar una opción', search: 'Buscar', clearSearch: 'Borrar búsqueda', clear: 'Borrar selección', close: 'Cerrar',
   empty: 'No hay opciones disponibles', noMatches: 'No hay coincidencias', unavailable: 'No disponible', missing: 'No está en la lista',
 };
 const identifiers: Record<PickerKind, RegExp> = {
@@ -105,11 +106,11 @@ function flag(raw: unknown): boolean {
   return raw;
 }
 
-function pickerLabels(raw: unknown, defaults: PickerLabels): PickerLabels {
+function pickerLabels(raw: unknown, defaults: Required<PickerLabels>): PickerLabels {
   const values = record(raw, Object.keys(defaults));
   const read = (key: keyof PickerLabels) => label(Object.hasOwn(values, key) ? values[key] : defaults[key], 192);
   return Object.freeze({
-    placeholder: read('placeholder'), search: read('search'), clear: read('clear'), close: read('close'),
+    placeholder: read('placeholder'), search: read('search'), clearSearch: read('clearSearch'), clear: read('clear'), close: read('close'),
     empty: read('empty'), noMatches: read('noMatches'), unavailable: read('unavailable'), missing: read('missing'),
   });
 }

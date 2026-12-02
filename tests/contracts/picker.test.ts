@@ -77,10 +77,10 @@ test('matches IDs, names, context and aliases with locale folding and stable gro
   const index = pickerIndex(entityPickerState({label: 'Entidad', locale: 'es', options}));
   const view = pickerView(index, '');
   expect(view).toMatchObject({count: 4, height: 288, rows: [
-    {group: 'Cocina', offset: 0}, {option: {id: 'sensor.energy'}, position: 1, offset: 32},
-    {option: {id: 'light.cabinet'}, position: 2, offset: 88},
-    {group: 'Despacho', offset: 144}, {option: {id: 'sensor.office'}, position: 3, offset: 176},
-    {option: {id: 'sensor.other'}, position: 4, offset: 232},
+    {group: 'Cocina', offset: 0}, {option: {id: 'sensor.energy'}, position: 1, offset: 32, height: 64},
+    {option: {id: 'light.cabinet'}, position: 2, offset: 96, height: 48},
+    {group: 'Despacho', offset: 144}, {option: {id: 'sensor.office'}, position: 3, offset: 176, height: 64},
+    {option: {id: 'sensor.other'}, position: 4, offset: 240, height: 48},
   ]});
   expect(view.selectable.map(row => row.position)).toEqual([1, 3, 4]);
   expect(optionRows(index, '  ENERGIA  ').map(row => row.option.id)).toEqual(['sensor.office']);
@@ -106,9 +106,9 @@ test('uses a bounded window even for an installed icon registry with thousands o
   const state = iconPickerState({label: 'Icon', options: Array.from({length: 8_000}, (_, i) => ({id: `mdi:icon-${i}`, label: `Icon ${i}`}))});
   const view = pickerView(pickerIndex(state), '');
   expect(view.count).toBe(8_000);
-  expect(pickerWindow(view, 0, 336)).toHaveLength(9);
-  const middle = pickerWindow(view, 4_000 * 56, 336);
-  expect(middle).toHaveLength(12);
+  expect(pickerWindow(view, 0, 336)).toHaveLength(10);
+  const middle = pickerWindow(view, 4_000 * 48, 336);
+  expect(middle).toHaveLength(13);
   expect(middle[0]).toMatchObject({position: 3998});
   expect(pickerWindow(view, view.height * 2, 336)).toEqual([]);
 });

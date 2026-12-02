@@ -80,7 +80,7 @@ export function pickerView(index: PickerIndex, value: string): PickerView {
       offset += 32;
     }
     for (const option of options) {
-      const row = {option, offset, height: 56, position: ++position};
+      const row = {option, offset, height: option.description || option.unavailable ? 64 : 48, position: ++position};
       rows.push(row);
       if (!option.disabled) selectable.push(row);
       offset += row.height;
@@ -89,9 +89,9 @@ export function pickerView(index: PickerIndex, value: string): PickerView {
   return {rows, selectable, count: matches.length, height: offset};
 }
 
-/** Render the list viewport and up to three spare rows above and below it. */
+/** Render the list viewport with a buffer on either side. */
 export function pickerWindow(view: PickerView, scrollTop: number, height: number): readonly PickerRow[] {
-  const start = scrollTop - 168, end = scrollTop + height + 168;
+  const start = scrollTop - 144, end = scrollTop + height + 144;
   let lower = 0, upper = view.rows.length;
   while (lower < upper) {
     const median = Math.floor((lower + upper) / 2);

@@ -53,6 +53,46 @@ test('requires explicit registration, presents safe values and preserves accepte
   new HaPicker().focus();
 });
 
+test('uses the HA field, search and row sizes in the compact sheet and desktop popup', async () => {
+  const element = await mount(areaPickerState({
+    label: 'Area',
+    options: [{id: 'attic', label: 'Attic'}, {id: 'porch', label: 'Porch', description: 'Ground floor'}],
+  }), 360, 800);
+  const root = element.shadowRoot!;
+  element.style.setProperty('--primary-color', '#009ac7');
+  element.style.setProperty('--ha-color-focus', '#989898');
+  const field = root.querySelector('.field')!;
+  expect(field.getBoundingClientRect().height).toBe(56);
+  expect(getComputedStyle(field).borderRadius).toBe('4px 4px 0px 0px');
+
+  await trigger('Area').click();
+  const sheet = root.querySelector('dialog')!;
+  const surface = sheet.getBoundingClientRect();
+  expect([surface.x, surface.y, surface.width, surface.height]).toEqual([0, 48, 360, 752]);
+  const box = root.querySelector('.search')!.getBoundingClientRect();
+  expect([box.x, box.y, box.width, box.height]).toEqual([16, 64, 328, 40]);
+  expect(getComputedStyle(root.querySelector('.search')!).borderBlockStartColor).toBe('rgb(0, 154, 199)');
+  expect([...root.querySelectorAll('.option')].map(row => row.getBoundingClientRect().height)).toEqual([48, 64]);
+  await button('Close').click();
+
+  await page.viewport(1280, 900);
+  element.style.inlineSize = '312px';
+  element.style.marginInlineStart = '24px';
+  await trigger('Area').click();
+  const popup = root.querySelector('.popup')!.getBoundingClientRect();
+  const anchor = field.getBoundingClientRect();
+  expect([popup.x, popup.y, popup.width]).toEqual([anchor.x, anchor.bottom, 312]);
+  await userEvent.fill(search('Search'), 'Porch');
+  expect(root.querySelector('.popup')!.getBoundingClientRect().height).toBe(popup.height);
+  await button('Clear search').click();
+  await expect.element(search('Search')).toHaveValue('');
+  await expect.element(match('Attic')).toBeVisible();
+  expect(root.activeElement).toBe(root.querySelector('input'));
+  await userEvent.keyboard('{Escape}');
+  element.state = {...element.state!, labels: {...element.state!.labels, placeholder: 'Area'}};
+  await expect.element(button('Area')).toBeVisible();
+});
+
 test('matches name, description, alias or ID, skips disabled rows and retains state on veto', async () => {
   const element = await mount(entity({value: 'sensor.meter'}));
   const observed = vi.fn();
@@ -62,6 +102,10 @@ test('matches name, description, alias or ID, skips disabled rows and retains st
   await expect.element(popup('Entidad')).toBeVisible();
   expect(element.shadowRoot!.querySelector('.panel')?.matches(':popover-open')).toBe(true);
   expect(element.shadowRoot!.activeElement?.getAttribute('role')).toBe('combobox');
+  expect(element.shadowRoot!.querySelector('input')?.getAttribute('aria-activedescendant')).toBe('option-1');
+  await userEvent.keyboard('{End}');
+  expect(element.shadowRoot!.querySelector('input')?.getAttribute('aria-activedescendant')).toBe('option-3');
+  await userEvent.keyboard('{Home}');
   expect(element.shadowRoot!.querySelector('input')?.getAttribute('aria-activedescendant')).toBe('option-1');
   await expect.element(match('Deshabilitada')).toHaveAttribute('aria-disabled', 'true');
   element.shadowRoot!.querySelector<HTMLElement>('[aria-disabled=true]')!.click();
@@ -147,7 +191,7 @@ test('virtualizes large icon catalogs and keeps the ARIA active row mounted duri
   list.scrollTop = 5000;
   list.dispatchEvent(new Event('scroll'));
   await element.updateComplete;
-  expect(root.querySelector('[aria-posinset="96"]')).not.toBeNull();
+  expect(root.querySelector('[aria-posinset="105"]')).not.toBeNull();
   const searchInput = root.querySelector('input')!;
   searchInput.dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowDown', cancelable: true}));
   list.dispatchEvent(new Event('scroll'));

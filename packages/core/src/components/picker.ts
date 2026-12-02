@@ -12,9 +12,9 @@ const paths = {
   entity: 'M4 5H20V19H4ZM6 7V17H18V7ZM8 10H16V12H8ZM8 14H13V16H8Z',
   area: 'M12 2A7 7 0 0 1 19 9C19 14 12 22 12 22S5 14 5 9A7 7 0 0 1 12 2M12 7A2 2 0 1 0 12 11 2 2 0 0 0 12 7Z',
   icon: 'M12 3 21 12 12 21 3 12ZM12 6 6 12 12 18 18 12Z',
-  search: 'M9.5 3A6.5 6.5 0 0 1 14.74 13.35L20 18.59 18.59 20 13.35 14.74A6.5 6.5 0 1 1 9.5 3M9.5 5A4.5 4.5 0 1 0 9.5 14 4.5 4.5 0 0 0 9.5 5Z',
-  close: 'M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4Z',
-  expand: 'M7.4 8.6 12 13.2 16.6 8.6 18 10 12 16 6 10Z',
+  search: 'M9.5 3A6.5 6.5 0 0 1 16 9.5C16 11.11 15.41 12.59 14.44 13.73L14.71 14H15.5L20.5 19L19 20.5L14 15.5V14.71L13.73 14.44C12.59 15.41 11.11 16 9.5 16A6.5 6.5 0 0 1 3 9.5A6.5 6.5 0 0 1 9.5 3M9.5 5C7 5 5 7 5 9.5C5 12 7 14 9.5 14C12 14 14 12 14 9.5C14 7 12 5 9.5 5Z',
+  close: 'M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z',
+  expand: 'M7 10L12 15L17 10H7Z',
   check: 'M4 12 9 17 20 6 21.4 7.4 9 19.8 2.6 13.4Z',
 };
 const defaultViewportHeight = 336;
@@ -35,87 +35,128 @@ export class HaPicker extends LitElement {
       --_surface: var(--vyp-ha-surface-raised, var(--card-background-color, #fff));
       --_divider: var(--vyp-ha-border, var(--divider-color, #d5d5d5));
       --_context: var(--vyp-ha-text-secondary, var(--secondary-text-color, #595959));
-      --_focus: var(--ha-color-focus, var(--primary-color, #00639c));
+      --_focus: var(--mdc-theme-primary, var(--primary-color, #00639c));
       --_hover: var(--ha-color-fill-neutral-quiet-hover, color-mix(in srgb, currentColor 8%, transparent));
+      --_row-highlight: var(--_hover);
       --_active: var(--ha-color-fill-primary-quiet-resting, color-mix(in srgb, var(--primary-color, #0377af) 13%, transparent));
     }
     :host([hidden]) {display: none;}
     .field {
-      display: flex; align-items: stretch; position: relative; min-block-size: 56px;
-      border-radius: var(--ha-border-radius-md, 8px);
-      border: 1px solid var(--_divider); background: var(--_surface);
+      box-sizing: border-box; display: flex; align-items: center; position: relative; min-block-size: 56px;
+      gap: var(--ha-space-2, 8px); padding-inline-end: var(--ha-space-2, 8px);
+      border-radius: var(--ha-border-radius-sm, 4px) var(--ha-border-radius-sm, 4px) 0 0;
+      background: var(--ha-color-form-background, var(--_surface)); cursor: pointer;
     }
+    .field[data-missing] {background: var(--ha-color-fill-warning-quiet-resting, var(--_surface));}
+    .field[data-disabled] {background: var(--ha-color-form-background-disabled, var(--_surface)); opacity: .5; cursor: not-allowed;}
+    .field::after {
+      content: ""; pointer-events: none; position: absolute; inset: auto 0 0;
+      block-size: 1px; background: var(--ha-color-border-neutral-loud, var(--_divider));
+    }
+    .field:focus-within::after {block-size: 2px; background: var(--_focus);}
     .label {
-      display: block; color: var(--_context); margin: 0 0 4px;
-      font-weight: var(--ha-font-weight-medium, 500); overflow-wrap: anywhere;
+      display: block; margin: 0 0 var(--ha-space-2, 8px);
+      line-height: normal; overflow-wrap: anywhere;
     }
-    .helper {color: var(--_context); margin: 6px 0 0; overflow-wrap: anywhere;}
+    .overline {font-size: .75em; line-height: 1.15rem; color: var(--mdc-select-label-ink-color, var(--_context));}
+    .helper {color: var(--_context); margin: var(--ha-space-2, 8px) 0 0; overflow-wrap: anywhere;}
     button {
       border: 0; color: inherit; background: transparent; padding: 0; font: inherit; cursor: pointer;
     }
     button:disabled {opacity: .52; cursor: not-allowed;}
     button:focus-visible, input:focus-visible {outline: 2px solid var(--_focus); outline-offset: -2px;}
     .trigger {
-      display: flex; gap: 12px; align-items: center; flex: 1 1 auto; min-inline-size: 0;
-      padding-inline: 12px; border-radius: inherit; text-align: start;
+      display: flex; gap: var(--ha-space-2, 8px); align-items: center; align-self: stretch; flex: 1 1 auto;
+      min-inline-size: 0; padding-inline-start: var(--ha-space-4, 16px); text-align: start;
     }
-    .trigger:hover:not(:disabled), .icon-button:hover:not(:disabled), .option:hover:not([aria-disabled=true]) {background: var(--_hover);}
+    .trigger:focus-visible {outline: none;}
+    .trigger:disabled {opacity: 1;}
+    .field:not([data-disabled]):hover {background: var(--ha-color-form-background-hover, var(--_surface));}
+    .icon-button:hover:not(:disabled), .option:hover:not([aria-disabled=true]) {background: var(--_hover);}
     svg {display: block; inline-size: 24px; block-size: 24px; flex: none; fill: currentColor;}
-    .icon-button {display: grid; place-items: center; inline-size: 44px; block-size: 44px; flex: none; border-radius: 50%; align-self: center;}
-    .copy {display: grid; gap: 3px; flex: 1; min-inline-size: 0;}
+    .trigger > svg, .option > svg, .arrow, .icon-button {color: var(--_context);}
+    .arrow {display: grid; place-items: center; inline-size: 32px; flex: none; pointer-events: none;}
+    .arrow svg {inline-size: 20px; block-size: 20px;}
+    .icon-button {display: grid; place-items: center; inline-size: 32px; block-size: 44px; flex: none; border-radius: 50%; align-self: center;}
+    .copy {display: grid; flex: 1; min-inline-size: 0; line-height: var(--ha-line-height-normal, 1.6);}
     .copy > * {overflow: hidden; white-space: nowrap; text-overflow: ellipsis;}
     .detail, .placeholder {color: var(--_context);}
     .detail {font-size: var(--ha-font-size-s, 12px);}
     .required {color: var(--vyp-ha-danger, var(--error-color, #b3261e));}
     .panel {
       box-sizing: border-box; padding: 0; border: 0; color: inherit; background: var(--_surface);
-      box-shadow: var(--ha-card-box-shadow, 0 3px 16px rgb(0 0 0 / .24));
     }
     .panel:is(:popover-open,[open]) {display: flex; flex-direction: column;}
     .popup {
-      position: fixed; inset: auto; margin: 0; width: min(398px, calc(100vw - 16px)); max-width: calc(100vw - 16px);
-      border-radius: var(--ha-border-radius-lg, 12px);
+      position: fixed; inset: auto; margin: 0; width: min(250px, calc(100vw - 16px));
+      min-height: min(var(--_picker-open-height, 0px), var(--_selection-popup-available-height, 100dvh));
+      border: 1px solid var(--_divider);
+      border-radius: var(--ha-border-radius-md, 8px);
+      box-shadow: var(--ha-box-shadow-m, 0 3px 16px rgb(0 0 0 / .24));
+      overflow: hidden;
     }
     dialog.panel {
       position: fixed; inset: auto 0 0; margin: 0 auto; max-inline-size: none;
-      inline-size: min(100%, 600px); max-block-size: calc(100dvh - 32px); border-radius: 20px 20px 0 0;
+      --_sheet-top: max(var(--ha-space-12, 48px), var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
+      inline-size: min(100%, 600px); block-size: calc(100dvh - var(--_sheet-top));
+      max-block-size: calc(100dvh - var(--_sheet-top));
+      border-radius: var(--ha-border-radius-2xl, 20px) var(--ha-border-radius-2xl, 20px) 0 0;
+      overflow: visible;
     }
     dialog::backdrop {background: var(--ha-dialog-scrim-color, rgb(0 0 0 / .32));}
     .search {
-      box-sizing: border-box; align-items: center; display: flex; gap: 4px; min-block-size: 40px;
-      margin: 6px 12px; padding-inline-start: 10px;
+      box-sizing: border-box; align-items: center; display: flex; gap: 4px; block-size: 40px;
+      margin: 16px 12px 12px; padding-inline-start: 8px;
       border: 1px solid var(--_divider); border-radius: var(--ha-border-radius-md, 8px);
-      color: var(--_context); flex: none;
+      background: var(--_surface);
+      flex: none;
     }
+    dialog .search {margin-inline: 16px;}
+    .search svg {inline-size: 18px; block-size: 18px;}
+    .search-clear {display: grid; place-items: center; inline-size: 36px; block-size: 36px; flex: none; border-radius: 50%;}
     .search:focus-within {border-color: var(--_focus);}
     .search input {
       appearance: none; background: transparent; color: var(--vyp-ha-text, var(--primary-text-color, #141414));
-      border: 0; outline: 0; padding: 0 6px; min-inline-size: 0; flex: 1; align-self: stretch; font: inherit;
+      border: 0; outline: 0; padding: 0; padding-inline-end: 8px; min-inline-size: 0; flex: 1; align-self: stretch; font: inherit;
     }
     .search input::placeholder {color: var(--_context); opacity: 1;}
     .search input::-webkit-search-cancel-button {appearance: none;}
-    .list {min-block-size: 0; max-block-size: 336px; overflow: auto; overscroll-behavior: contain;}
+    .list {min-block-size: 0; overflow: auto; overscroll-behavior: contain;}
+    .popup .list {max-block-size: calc(min(70vh, 500px) - 70px);}
+    @media (max-height: 1000px) {.popup .list {max-block-size: calc(min(70vh, 400px) - 70px);}}
+    dialog .list {flex: 1; padding-block-end: env(safe-area-inset-bottom, 0px);}
     .group-title {
       box-sizing: border-box; display: flex; align-items: center; padding-inline: 16px; height: 32px;
       color: var(--_context); font-weight: var(--ha-font-weight-medium, 500);
       overflow: hidden;
     }
     .option {
-      box-sizing: border-box; height: 56px; padding-inline: 14px;
-      display: flex; align-items: center; gap: 12px; border-block-end: 1px solid var(--_divider);
+      box-sizing: border-box; padding-inline: var(--ha-space-4, 16px);
+      display: flex; align-items: center; gap: var(--ha-space-4, 16px);
       cursor: pointer;
     }
-    .option[aria-disabled=true] {opacity: .55; cursor: not-allowed;}
-    .option[data-active], .option[aria-selected=true] {background: var(--_active);}
-    .option[data-active] {outline: 2px solid var(--_focus); outline-offset: -2px;}
-    .empty {margin: 0; padding: 20px 16px; color: var(--_context); overflow-wrap: anywhere;}
-    .footer {
-      display: flex; justify-content: flex-end; padding: 6px 12px max(6px, env(safe-area-inset-bottom));
-      border-block-start: 1px solid var(--_divider);
+    [data-kind=entity] .option > svg:first-child {margin-inline: 4px;}
+    [data-kind=entity] .option + .option {box-shadow: inset 0 1px var(--_divider);}
+    [data-kind=entity] .detail[data-identifier] {
+      font: var(--ha-font-size-xs, 10px)/var(--ha-line-height-normal, 1.6) var(--ha-font-family-code, monospace);
     }
-    .footer button {min-block-size: 44px; padding-inline: 16px; border-radius: 22px; overflow-wrap: anywhere;}
-    .footer button:hover {background: var(--_hover);}
-    @media (forced-colors: active) {.option[data-active], button:focus-visible {outline-color: Highlight;}}
+    .option[aria-disabled=true] {opacity: .55; cursor: not-allowed;}
+    .option[aria-selected=true] {background: var(--_active);}
+    .option[data-active]:not([aria-selected=true]) {
+      background: var(--_row-highlight); border-radius: var(--ha-border-radius-sm, 4px);
+    }
+    @media (prefers-color-scheme: dark) {
+      :host {--_row-highlight: var(--ha-color-fill-neutral-normal-hover, var(--_hover));}
+    }
+    .empty {margin: 0; padding: 20px 16px; color: var(--_context); overflow-wrap: anywhere;}
+    .sheet-close {
+      position: absolute; inset-block-start: -28px; left: 50%; translate: -50% 0;
+      inline-size: 56px; block-size: 44px; display: grid; place-items: end center; padding-block-end: 6px;
+    }
+    .sheet-close::before {content: ""; inline-size: 40px; block-size: 4px; border-radius: 2px; background: var(--_divider);}
+    @media (forced-colors: active) {
+      .option[data-active], button:focus-visible {outline: 2px solid Highlight; outline-offset: -2px;}
+    }
   `;
 
   #state?: PickerState;
@@ -223,7 +264,8 @@ export class HaPicker extends LitElement {
         this.#input.focus({preventScroll: true});
       }
     } else if (!this.#popup.opened) {
-      this.#popup.show(this.#trigger!, panel);
+      this.#popup.show(this.shadowRoot!.querySelector<HTMLElement>('.field')!, panel);
+      panel.style.setProperty('--_picker-open-height', `${panel.getBoundingClientRect().height}px`);
       this.#input.focus({preventScroll: true});
     } else {
       this.#popup.position();
@@ -257,6 +299,12 @@ export class HaPicker extends LitElement {
     if (value !== this.#query) this.#filter(value);
   }
 
+  #resetSearch(): void {
+    this.#input.value = '';
+    this.#filter('');
+    this.#input.focus({preventScroll: true});
+  }
+
   #move(index: number): void {
     const rows = this.#view!.selectable;
     if (!rows.length) return;
@@ -282,6 +330,8 @@ export class HaPicker extends LitElement {
       event.preventDefault();
       const step = key === 'ArrowDown' ? 1 : -1;
       this.#move(this.#active < 0 && step < 0 ? this.#view!.selectable.length - 1 : this.#active + step);
+    } else if (key === 'Home' || key === 'End') {
+      this.#move(key === 'Home' ? 0 : this.#view!.selectable.length - 1);
     } else if (key === 'Enter' && this.#active >= 0) {
       event.preventDefault();
       this.#choose(this.#view!.selectable[this.#active].option.id);
@@ -301,10 +351,14 @@ export class HaPicker extends LitElement {
     if (state.value === id || this.#request({kind: state.kind, value: id, reason: 'select'})) this.#close();
   }
 
-  #clear(): void {
+  #clear(event: Event): void {
+    event.stopPropagation();
     const state = this.#state!;
     if (state.disabled || state.required || state.value === null) return;
-    if (this.#request({kind: state.kind, value: null, reason: 'clear'})) this.focus({preventScroll: true});
+    if (this.#request({kind: state.kind, value: null, reason: 'clear'})) {
+      this.#close(false);
+      this.focus({preventScroll: true});
+    }
   }
 
   #cancel(event: Event): void {
@@ -333,10 +387,11 @@ export class HaPicker extends LitElement {
     const {option, position} = row;
     const detail = this.#detail(option);
     return html`<div class="option" part="option" role="option" id=${`option-${position}`} aria-posinset=${position} aria-setsize=${count}
-      aria-selected=${option.id === selected} aria-disabled=${option.disabled} aria-description=${option.group || nothing} ?data-active=${row === active}
+      aria-selected=${option.id === selected} aria-disabled=${option.disabled} aria-description=${option.group || nothing}
+      ?data-active=${row === active} style=${styleMap({blockSize: `${row.height}px`})}
       @mousedown=${(event: MouseEvent) => event.preventDefault()} @click=${() => this.#choose(option.id)}>
       ${glyph(option.iconPath ?? paths[this.#state!.kind])}
-      <span class="copy"><span>${option.label}</span>${detail ? html`<span class="detail">${detail}</span>` : nothing}</span>
+      <span class="copy"><span>${option.label}</span>${detail ? html`<span class="detail" ?data-identifier=${detail === option.id}>${detail}</span>` : nothing}</span>
       ${option.id === selected ? glyph(paths.check) : nothing}
     </div>`;
   }
@@ -347,6 +402,7 @@ export class HaPicker extends LitElement {
     const active = view.selectable[this.#active];
     const first = shown[0], last = shown[shown.length - 1];
     return html`
+      ${this.#compact ? html`<button class="sheet-close" type="button" aria-label=${state.labels.close} @click=${() => this.#close()}></button>` : nothing}
       <div class="search" part="search">
         ${glyph(paths.search)}
         <input type="search" role="combobox" autocomplete="off" spellcheck="false" maxlength="192" aria-expanded=${view.count > 0}
@@ -354,6 +410,8 @@ export class HaPicker extends LitElement {
           aria-activedescendant=${active && shown.includes(active) ? `option-${active.position}` : nothing}
           aria-label=${state.labels.search} placeholder=${state.labels.search} @input=${this.#search}
           @compositionend=${this.#search} @keydown=${this.#key}>
+        ${this.#query ? html`<button class="search-clear" type="button" aria-label=${state.labels.clearSearch}
+          @click=${this.#resetSearch}>${glyph(paths.close)}</button>` : nothing}
       </div>
       ${first ? html`<div class="list" part="list" id="picker-options" role="listbox" aria-label=${state.label} @scroll=${this.#onScroll}>
         <div aria-hidden="true" style=${styleMap({blockSize: `${first.offset}px`})}></div>
@@ -361,7 +419,6 @@ export class HaPicker extends LitElement {
           row => this.#paint(row, state.value, active, view.count))}
         <div aria-hidden="true" style=${styleMap({blockSize: `${Math.max(0, view.height - last.offset - last.height)}px`})}></div>
       </div>` : html`<p class="empty" role="status">${state.options.length ? state.labels.noMatches : state.labels.empty}</p>`}
-      ${this.#compact ? html`<div class="footer"><button type="button" @click=${() => this.#close()}>${state.labels.close}</button></div>` : nothing}
     `;
   }
 
@@ -371,22 +428,30 @@ export class HaPicker extends LitElement {
     const {label, description, value, options, kind, labels, disabled, required, locale} = state;
     const selection = value === null ? undefined : options.find(option => option.id === value);
     const detail = selection ? this.#detail(selection) : value === null ? '' : labels.missing;
-    return html`<div lang=${locale}>
-      <span id="picker-label" class="label">${label}${required ? html` <span aria-hidden="true" class="required">*</span>` : nothing}</span>
-      <div class="field" part="field">
+    const topLabel = kind === 'entity';
+    const missing = value !== null && !selection;
+    const requiredMark = required ? html` <span aria-hidden="true" class="required">*</span>` : nothing;
+    const fieldLabel = html`${label}${requiredMark}`;
+    const nameRefs = value === null && labels.placeholder === label ? 'picker-label' : 'picker-label picker-value';
+    return html`<div lang=${locale} data-kind=${kind}>
+      ${topLabel ? html`<span id="picker-label" class="label">${fieldLabel}</span>` : nothing}
+      <div class="field" part="field" ?data-missing=${missing} ?data-disabled=${disabled} @click=${this.#start}>
         <button type="button" class="trigger" part="trigger" aria-haspopup="dialog" aria-expanded=${this.#open}
-          aria-controls=${this.#open ? 'picker-panel' : nothing} aria-labelledby="picker-label picker-value"
+          aria-controls=${this.#open ? 'picker-panel' : nothing} aria-labelledby=${nameRefs}
           aria-describedby=${description ? 'picker-description' : nothing}
-          ?disabled=${disabled} @click=${this.#start}>
-          ${glyph(selection?.iconPath ?? paths[kind])}
-          <span class="copy" id="picker-value">
-            <span class=${value === null ? 'placeholder' : ''}>${selection?.label ?? value ?? labels.placeholder}</span>
-            ${detail ? html`<span class="detail">${detail}</span>` : nothing}
+          ?disabled=${disabled}>
+          ${value === null ? nothing : glyph(selection?.iconPath ?? paths[kind])}
+          <span class="copy">
+            ${topLabel ? nothing : html`<span id="picker-label" class="overline" ?hidden=${value === null}>${fieldLabel}</span>`}
+            <span class="copy" id="picker-value">
+              <span class=${value === null ? 'placeholder' : ''}>${selection?.label ?? value ?? labels.placeholder}${value === null && !topLabel ? requiredMark : nothing}</span>
+              ${detail ? html`<span class="detail">${detail}</span>` : nothing}
+            </span>
           </span>
-          ${glyph(paths.expand)}
         </button>
-        ${value !== null && !required ? html`<button type="button" class="icon-button" aria-label=${labels.clear}
-          ?disabled=${disabled} @click=${this.#clear}>${glyph(paths.close)}</button>` : nothing}
+        ${value !== null && !required && !disabled ? html`<button type="button" class="icon-button" aria-label=${labels.clear}
+          @click=${this.#clear}>${glyph(paths.close)}</button>` : nothing}
+        <span class="arrow">${glyph(paths.expand)}</span>
       </div>
       ${description ? html`<p class="helper" id="picker-description">${description}</p>` : nothing}
       ${this.#open ? (this.#compact

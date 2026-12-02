@@ -24,7 +24,8 @@ for prefixed names such as `mdi:lightbulb`. `pickerState` accepts a `kind`
 discriminant and the same fields. Entity IDs use the `domain.object_id` form.
 Each entry must have a unique ID. Supply translated labels and descriptions
 with the current `locale`. Stock interface messages are provided in English
-and Spanish and can be overridden with `labels`.
+and Spanish and can be overridden with `labels`. Use `labels.clearSearch`
+for the accessible name of the search reset button.
 
 The value is an ID or `null`. If an accepted ID is missing from the current
 data, its literal identifier and a localized missing message stay visible.
@@ -48,10 +49,19 @@ All labels are literal text.
 
 The picker accepts up to 15,000 supplied entries, renders a scroll window,
 and connects the active option to the search input. Arrow keys move between
-available options. Enter selects and Escape closes. Wide viewports use an
-anchored surface. At 870 CSS px or less, or below 501 CSS px of height, the
-picker uses a native bottom-sheet dialog. The application supplies the
-registry data and owns any Home Assistant operations.
+available options. Home and End reach the first and last available options.
+Enter selects and Escape closes. Clearing the search leaves the accepted
+selection in place and returns focus to the search input.
+
+The field uses a 56 px minimum height. Entity fields show the label above
+the field, while area and icon fields show the label inside the field.
+Options with supporting text are 64 px high, and other options are 48 px.
+Wide viewports use an anchored surface that keeps its opening height
+when the list is filtered. At 870 CSS px or less, or below 501 CSS px of
+height, the picker uses a bottom-sheet dialog with a 600 px width cap and
+at least 48 px above the sheet. The sheet handle, Escape and backdrop
+dismiss the dialog. The application supplies the registry data and owns
+any Home Assistant operations.
 
 The interaction and layout reference is Home Assistant frontend 20261028.8.
 [Shared picker](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-generic-picker.ts),
