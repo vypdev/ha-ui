@@ -13763,6 +13763,66 @@
     "remaining": "Colored and icon-bearing registry labels, the native chip detail action, open-picker raster and real-device validation are outside this comparison. The previous cohort covers genuine Ingress. This increment compared the new layout in a standalone consumer.",
     "matrixReceiptSha256": "2410bc63ccf588282a2012eb59e8b11b05e29be820bf2a205984981c1b4c707e"
   },
+  "installedDecoratedRegistryLabels": {
+    "baselineRevision": "6660f70035c1909e0e76c4e393f4c738547fa931",
+    "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8 in a disposable loopback Demo instance. Two labels were created through the lab registry. Priority uses a star icon and #005a64 and is initially assigned to AC. Guest uses #ffc107. The editor adds Guest to the draft, removes Priority, opens the search again and closes with Cancel. The RTL runs set direction on the existing native editor and dialog hosts.",
+    "candidate": "The standalone production example uses the packaged multiple Select with the same option names, colors and SVG data. Inline mode anchors the popover to the complete field. The shared renderer computes the more contrasting black or white foreground from the supplied hex color and renders a decorative 20 px swatch in each colored option.",
+    "referenceSources": {
+      "assignedLabels": {"path": "src/components/ha-labels-picker.ts", "sha256": "cee3584a454b6c6c821dbe12eef6fdf4a5d0c53d0402190e83bce245b49ea3cc"},
+      "searchableOptions": {"path": "src/components/ha-label-picker.ts", "sha256": "7c51ba7e6f7798a23c0a01d81b4e352ba3045c9007e01df361c05d21704a2fc4"},
+      "colorContrast": {"path": "src/common/color/rgb.ts", "sha256": "dedb08c264a00c78c5def087b1a85fc52bf40ee21688c982dc15ca7aed23c64"}
+    },
+    "coreCohort": "sha256:e7ad2e4299062d2a083493a1dde23df180e757faa3d58c0b95995fe322af4f0e",
+    "coreArchiveSha256": "e87ea5de851c28c4c23e6f2a7d70db576f3c00ded448da385c1675c8a0216930",
+    "candidateBundleSha256": {
+      "html": "137df5cd775c79d89d204febd591cbbfdbca7430dae2229aba91decb9d17cb7c",
+      "script": "c3af3b63725340f603943a304d251cc235d10a54c43516504350ab086562d4e1",
+      "style": "808e2c3457df649bcbb282e407e3532ef318054e9444edfc41e38dbfc8fef560"
+    },
+    "matrix": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1, browser locale en-US",
+      "widthsCssPixels": [320, 360, 768, 1280],
+      "heightCssPixels": 840,
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "pairedJourneys": 48,
+      "exactSelectedChipAndTextBounds": 48,
+      "exactLabelFieldAndRemovePaintBounds": 48,
+      "exactSelectedColorsAnd18PixelSvg": 48,
+      "matchingSwatchPaintAndSize": 48,
+      "exactDesktopOptionRowAndSwatchPositions": 24,
+      "exactSelectedChipRasters": {"compared": 96, "Chromium": 0, "Firefox": 32, "WebKit": 32},
+      "exactClosedFieldRasters": {"compared": 48, "Chromium": 0, "Firefox": 16, "WebKit": 0},
+      "maximumShareOfChipPixelsDifferingByMoreThanOneChannelLevelPercent": 1.18256,
+      "clearReturnToAddAfterKeyboardRemoval": 48,
+      "applicationRuntimeErrors": 0
+    },
+    "desktopOptionWidthCssPixels": {"reference": 530, "triggerAnchor": 248, "fullFieldAnchor": 530},
+    "compactOpenPicker": {
+      "viewportWidthCssPixels": 320,
+      "referenceFirstOptionRectCssPixels": [0, 116, 320, 48],
+      "installedFirstOptionRectCssPixels": [25, 689.046875, 270, 48],
+      "remaining": "The original opens a full-width bottom sheet. The inline variant keeps the existing anchored popover on compact screens."
+    },
+    "remaining": "The native label-detail and new-label actions, the whole open-picker raster and real touch, virtual keyboard and Companion remain open. The example uses app-supplied hex colors for the two decorated options.",
+    "localVerification": {
+      "strictCheck": true,
+      "sourceTests": 3084,
+      "testFiles": 233,
+      "coveragePercentAllFourMetrics": 100,
+      "packedBindings": ["React", "Vue", "Angular", "Svelte"],
+      "packedReferencePages": ["list", "detail", "edit"],
+      "productionSsr": ["Next.js", "Nuxt", "SvelteKit"]
+    },
+    "receiptSha256": {
+      "comparison": "e91b0b630973bde575c204ff8f86f0ab00c931105ec404355e7b8995a090e22e",
+      "summary": "5f80bc64f14c1c328ae40d0e5d01b63c098f8efe94da508bcc915132df054ef5",
+      "packedReferencePages": "4f0e09b840e1592e55e87eb66b1884eaffefa8c48b31ac25f7b7145f66ac0e53",
+      "packedFrameworks": "74df41ea24f826ca95d42117bae154b671904ce607f80c292dca8b8ddce623cb",
+      "packedSsr": "628d5b366526028c6691faf13d5faeba1c989f0583a64c64bf59768ae50d93d7"
+    }
+  },
   "installedRegistryServiceDetail": {
     "reference": "Stock Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The disposable HA UI Reference Supervisor service supplies the registry identity, one disabled control, five disabled sensors, an up-to-date update entity, and empty Related and Activity cards.",
     "candidate": "The production reference app composes the same six cards with shipped Card, Button, Menu, InteractiveRow, List, Dialog and the theme. The fixture supplies app-owned destinations and a text brand. The same distribution was loaded in a standalone document and in genuine Supervisor Ingress.",

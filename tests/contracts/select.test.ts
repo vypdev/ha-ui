@@ -71,3 +71,17 @@ test('multiple dropdown chip layout supports an explicit wrapping row',()=>{
  for(const chipLayout of [null,1,true,'grid',''])invalid(()=>state({chipLayout}));
  expect(state({multiple:true,mode:'dropdown'}).chipLayout).toBeUndefined();
 });
+
+test('multiple dropdown decorations are bounded inert option data',()=>{
+ const [decorated,plain]=state({options:[
+  {value:1,label:'One',color:'#005A64',iconPath:'M2 2H22V22Z'},
+  {value:'1',label:'Other',color:null,iconPath:null},
+ ]}).options;
+ expect(decorated).toEqual({value:1,label:'One',disabled:false,color:'#005A64',iconPath:'M2 2H22V22Z'});
+ expect(Object.isFrozen(decorated)).toBe(true);
+ expect(plain).toEqual({value:'1',label:'Other',disabled:false});
+ for(const color of ['red','#FFF','#005a64\n','#005a64;display:none','url(https://example.test)','#12345z',42]){
+  invalid(()=>state({options:[{value:1,label:'One',color}]}));
+ }
+ invalid(()=>state({options:[{value:1,label:'One',iconPath:'<svg onload=alert(1)>'}]}));
+});

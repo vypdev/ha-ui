@@ -465,9 +465,15 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   assert.equal(await switchLabelGap(), 23);
   const addLabel = dialog.getByRole('button', {name: 'Add label', exact: true});
   await addLabel.click();
-  await dialog.getByRole('option', {name: 'Priority', exact: true}).click();
+  const priorityOption = dialog.getByRole('option', {name: 'Priority', exact: true});
+  await priorityOption.locator('[part=option-icon]').waitFor();
+  assert.equal(await priorityOption.locator('[part=option-color]').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(0, 90, 100)');
+  await priorityOption.click();
   const priority = dialog.getByRole('button', {name: 'Remove Priority', exact: true});
   await priority.waitFor();
+  const priorityChip = priority.locator('..');
+  await priorityChip.locator('[part=chip-icon]').waitFor();
+  assert.equal(await priorityChip.evaluate(el => getComputedStyle(el, '::before').backgroundColor), 'rgb(0, 90, 100)');
   await addLabel.click();
   await dialog.getByRole('option', {name: 'Guest', exact: true}).click();
   const guest = dialog.getByRole('button', {name: 'Remove Guest', exact: true});
@@ -706,7 +712,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
         onePageWithoutPager: true, fixedSearchAndNavigation: true, lastRowOpens: true},
       registryColumns: {wideProportionalSizing: true, compactFixedBatteryWidth: 101, retainedHiddenColumn: true, metadataSearch: true},
       registryEditor: {optionalAlias: true, labels: true, wrappedLabelsAt320: true, keyboardLabelRemoval: true,
-        initialFocus: 'surface', switchLabelGapCssPixels: 23, enabled: true, discardDraft: true},
+        initialFocus: 'surface', switchLabelGapCssPixels: 23, decoratedLabelChipsAndOptions: true, enabled: true, discardDraft: true},
       registryDetail: {columnCounts: [3, 2, 1], sourceOrder: true, focusOnResize: true, links: true, menu: true,
         relatedDialog: true, disabledEntities: true, activeToggle: true, vetoedToggle: true,
         entityDialogAndFocusReturn: true, groupedRelatedLinks: true},

@@ -1,5 +1,6 @@
 import {css,html,svg,nothing,type ReactiveController,type ReactiveControllerHost} from 'lit';
 import {repeat} from 'lit/directives/repeat.js';
+import {styleMap} from 'lit/directives/style-map.js';
 import type {SelectSelection,SelectState,SelectValue} from '../select-contracts.js';
 import {changeMultipleSelection,multipleSelectOptions} from '../select-multiple.js';
 import {moveSelectOption} from '../select-navigation.js';
@@ -10,13 +11,24 @@ const closePath='M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,1
 const addPath='M3 16H10V14H3M18 14V10H16V14H12V16H16V20H18V16H22V14M14 6H3V8H14M14 10H3V12H14V10Z';
 const searchPath='M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z';
 const icon=(path:string)=>html`<span class="multi-icon">${svg`<svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" focusable="false" role="img" aria-hidden="true"><g><path class="primary-path" d=${path}></path></g></svg>`}</span>`;
+function chipTextColor(color:string):string{
+ const channel=(start:number)=>{
+  const value=Number.parseInt(color.slice(start,start+2),16)/255;
+  return value<=.04045?value/12.92:((value+.055)/1.055)**2.4;
+ };
+ const luminance=.2126*channel(1)+.7152*channel(3)+.0722*channel(5);
+ return luminance>=Math.sqrt(.05*1.05)-.05?'#000000':'#ffffff';
+}
 export const selectChipsStyles=css`
  .multiple-field{min-width:0;padding-block-end:var(--ha-select-multiple-padding-bottom,12px);font:var(--ha-font-weight-normal,400) var(--ha-font-size-m,14px)/1.6 var(--vyp-ha-font-family,var(--ha-font-family-body,var(--primary-font-family,Roboto,Noto,sans-serif)));}
  .multiple-paint{min-width:0;}
  .multi-icon{display:inline-flex;vertical-align:middle;fill:currentColor;justify-content:center;align-items:center;position:relative;flex:none;width:24px;height:24px;}.multi-icon svg{pointer-events:none;display:block;width:100%;height:100%;}.multi-icon path{opacity:1;}
  .multi{min-width:0;}.multi-chips{display:flex;flex-wrap:wrap;gap:8px;padding-block:8px;}
- .multi-chip{position:relative;display:flex;align-items:center;box-sizing:border-box;min-width:0;max-width:100%;height:32px;padding-inline:16px 34px;border-radius:16px;color:var(--vyp-ha-text,var(--primary-text-color,#141414));}
- .multi-chip::before{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--md-input-chip-selected-container-color,rgba(var(--rgb-primary-text-color,33,33,33),.15));opacity:var(--ha-input-chip-selected-container-opacity,1);pointer-events:none;}
+ .multi-chip{position:relative;display:flex;align-items:center;box-sizing:border-box;min-width:0;max-width:100%;height:32px;padding-inline:16px 34px;border-radius:16px;color:var(--_select-chip-text,var(--vyp-ha-text,var(--primary-text-color,#141414)));}
+ .multi-chip::before{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--_select-option-color,var(--md-input-chip-selected-container-color,rgba(var(--rgb-primary-text-color,33,33,33),.15)));opacity:var(--ha-input-chip-selected-container-opacity,1);pointer-events:none;}
+ .multi-chip:has(.multi-chip-leading){padding-inline-start:var(--ha-space-2,8px);}
+ .multi-chip-leading{position:relative;display:flex;flex:none;margin-inline-end:var(--ha-space-2,8px);}
+ .multi-chip-leading .multi-icon{width:var(--ha-input-chip-icon-size,18px);height:var(--ha-input-chip-icon-size,18px);}
  .multi-chip-label{position:relative;display:block;min-width:0;padding-block:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:var(--ha-font-weight-normal,400) var(--ha-font-size-m,14px)/20px var(--vyp-ha-font-family,var(--ha-font-family-body,var(--primary-font-family,Roboto,Noto,sans-serif)));}
  .multi-remove{position:absolute;display:flex;align-items:center;justify-content:flex-end;inset-inline-end:0;top:-6px;box-sizing:border-box;width:44px;height:44px;padding:0;padding-inline-end:8px;border:0;background:transparent;color:inherit;cursor:pointer;outline:0;}
  .multi-remove .multi-icon{width:18px;height:18px;}
@@ -33,7 +45,7 @@ export const selectChipsStyles=css`
  .multi-add:focus-visible .multi-add-paint{outline:var(--vyp-ha-focus-ring,var(--wa-focus-ring,solid 2px #989898));outline-offset:2px;}
  .multi-add:disabled{cursor:not-allowed;}.multi-add:disabled .multi-add-paint{background:var(--ha-color-fill-disabled-normal-resting,#f3f3f3);color:var(--ha-color-on-disabled-normal,#b1b1b1);opacity:.5;}
  .multi[data-inline]{display:flex;flex-wrap:wrap;gap:var(--ha-space-2,8px);}
- .multi[data-inline] .multi-chip::before{background:var(--ha-input-chip-selected-container-color,light-dark(rgba(var(--rgb-primary-text-color,33,33,33),.15),color-mix(in srgb,var(--vyp-ha-text,var(--primary-text-color,#e1e1e1)) 15%,transparent)));}
+ .multi[data-inline] .multi-chip::before{background:var(--_select-option-color,var(--ha-input-chip-selected-container-color,light-dark(rgba(var(--rgb-primary-text-color,33,33,33),.15),color-mix(in srgb,var(--vyp-ha-text,var(--primary-text-color,#e1e1e1)) 15%,transparent))));}
  .multi[data-inline] .multi-chip[data-disabled]::before{background:var(--primary-text-color,#141414);}
  .multi[data-inline] .multi-chip::after{content:'';position:absolute;inset:0;border:1px solid var(--outline-color,#d5d5d5);border-radius:inherit;pointer-events:none;}
  .multi[data-inline] .multi-chip-label{font-size:var(--ha-chip-label-size,12.25px);line-height:var(--ha-chip-label-line-height,17.5px);}
@@ -50,6 +62,9 @@ export const selectChipsStyles=css`
  .multi-search-input::placeholder{color:var(--vyp-ha-search-placeholder,var(--ha-color-text-disabled,#989898));opacity:1;}
  .multi-search-clear-space{flex:none;width:24px;}.multi-search-clear{position:absolute;inset-inline-end:-2px;top:-3px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:var(--vyp-ha-search-placeholder,var(--wa-form-control-placeholder-color,#5e5e5e));cursor:pointer;}.multi-search-clear:focus-visible{outline:var(--vyp-ha-focus-ring,var(--wa-focus-ring,solid 2px #989898));outline-offset:-4px;}
  .multi-option{box-sizing:border-box;display:flex;align-items:center;min-height:48px;padding-inline:16px;cursor:pointer;overflow:hidden;}.multi-option-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+ .multi-option:has(.multi-option-color),.multi-option:has(.multi-option-leading){gap:var(--ha-space-4,16px);}
+ .multi-option-leading{display:flex;flex:none;color:var(--vyp-ha-text-secondary,var(--secondary-text-color,#5e5e5e));}
+ .multi-option-color{box-sizing:border-box;flex:none;inline-size:var(--ha-space-5,20px);block-size:var(--ha-space-5,20px);border:1px solid var(--outline-color,#d5d5d5);border-radius:var(--ha-border-radius-md,8px);background:var(--_select-option-color);}
  .multi-option[data-active],.multi-option:hover:not([aria-disabled=true]){background:var(--ha-color-fill-neutral-normal-resting,#e6e6e6);}.multi-option[aria-disabled=true]{opacity:.38;cursor:not-allowed;}
  .multi-empty{box-sizing:border-box;display:flex;align-items:center;gap:16px;min-height:48px;padding:12px 16px;line-height:24px;}.multi-empty .multi-icon{width:24px;height:24px;color:var(--vyp-ha-text-secondary,var(--secondary-text-color,#5e5e5e));}.multi-empty-label{flex:1;min-width:0;line-height:22.4px;}
 `;
@@ -98,7 +113,10 @@ export class SelectChips implements ReactiveController {
  }
  hostUpdated():void{
   this.#rendered=this.#frame;if(!this.#opened)return;
-  if(!this.#dialog.opened)this.#dialog.show(this.#root.querySelector('.multi-add-wrap')!,this.#root.querySelector('#multi-dialog')!,this.#root.querySelector('.multi-popup')!);else this.#dialog.position();
+  if(!this.#dialog.opened){
+   const anchor=this.host.state.chipLayout==='inline'?'.multi':'.multi-add-wrap';
+   this.#dialog.show(this.#root.querySelector(anchor)!,this.#root.querySelector('#multi-dialog')!,this.#root.querySelector('.multi-popup')!);
+  }else this.#dialog.position();
   this.#root.getElementById('multi-option-'+this.#active)?.scrollIntoView({block:'nearest'});
  }
  hostConnected():void{this.host.requestUpdate();}
@@ -107,12 +125,18 @@ export class SelectChips implements ReactiveController {
   const frame:Frame={state,value,disabled};this.#frame=frame;const values=this.#values(frame),choices=this.#choices(frame);
   described=[described,state.required?'multi-required':''].filter(Boolean).join(' ');
   const inline=state.chipLayout==='inline';
-  const chips=values.map((item,index)=>({item,index,label:state.options.find(option=>option.value===item)?.label??state.unavailableMessage}));
-  const renderChip=({index,label}:typeof chips[number])=>html`
-   <div class="multi-chip" part="chip" role=${inline?nothing:'listitem'} ?data-disabled=${disabled}>
-    <span class="multi-chip-label">${label}</span>
-    <button class="multi-remove" part="remove" id=${'multi-remove-'+index} type="button" ?disabled=${disabled} aria-label=${state.removeLabel+' '+label} @click=${(event:MouseEvent)=>this.#remove(frame,index,event.currentTarget)}><span class="multi-remove-paint" part="remove-surface">${icon(closePath)}</span></button>
-   </div>`;
+  const chips=values.map((item,index)=>({item,index,option:state.options.find(option=>option.value===item)}));
+  const renderChip=({index,option}:typeof chips[number])=>{
+   const label=option?.label??state.unavailableMessage;
+   const color=option?.color;
+   return html`
+    <div class="multi-chip" part="chip" role=${inline?nothing:'listitem'} ?data-disabled=${disabled}
+      style=${color===undefined?nothing:styleMap({'--_select-option-color':color,'--_select-chip-text':chipTextColor(color)})}>
+     ${option?.iconPath===undefined?nothing:html`<span class="multi-chip-leading" part="chip-icon" aria-hidden="true">${icon(option.iconPath)}</span>`}
+     <span class="multi-chip-label">${label}</span>
+     <button class="multi-remove" part="remove" id=${'multi-remove-'+index} type="button" ?disabled=${disabled} aria-label=${state.removeLabel+' '+label} @click=${(event:MouseEvent)=>this.#remove(frame,index,event.currentTarget)}><span class="multi-remove-paint" part="remove-surface">${icon(closePath)}</span></button>
+    </div>`;
+  };
   if(inline){
    const order=new Map(state.options.map((option,index)=>[option.value,index]));
    chips.sort((a,b)=>(order.get(a.item)??order.size)-(order.get(b.item)??order.size));
@@ -124,7 +148,14 @@ export class SelectChips implements ReactiveController {
    <div class="multi-add-wrap"><button class="multi-add" id="control" part="select" type="button" ?disabled=${disabled} aria-label=${state.label} aria-haspopup="dialog" aria-expanded=${String(this.#opened)} aria-controls="multi-dialog" aria-invalid=${String(invalid)} aria-describedby=${described||nothing} @click=${(event:MouseEvent)=>this.#show(frame,event.currentTarget)}><span class="multi-add-paint" part="action">${icon(addPath)}<span class="multi-add-label">${state.label}</span></span></button></div>
    <dialog class="multi-dialog" id="multi-dialog" aria-label=${state.label} aria-modal="true"><div class="multi-popup" part="popup">
     <div class="multi-search-wrap"><div class="multi-search-box">${icon(searchPath)}<input class="multi-search-input" id="multi-search" part="search" type="text" role="combobox" aria-label=${state.searchLabel} aria-describedby=${described||nothing} aria-required=${String(state.required&&values.length===0)} placeholder=${state.searchPlaceholder} maxlength="256" autocomplete="off" autofocus aria-autocomplete="list" aria-expanded=${String(this.#opened)} aria-controls="multi-options" aria-activedescendant=${this.#active>=0?'multi-option-'+this.#active:nothing} .value=${this.#query} @input=${(event:Event)=>this.#input(frame,event)} @keydown=${(event:KeyboardEvent)=>this.#key(frame,event)}>${this.#query?html`<span class="multi-search-clear-space"></span><button class="multi-search-clear" type="button" aria-label=${state.clearLabel} @click=${(event:MouseEvent)=>this.#clear(frame,event.currentTarget)}>${icon(closePath)}</button>`:nothing}</div></div>
-    <div id="multi-options" role="listbox" aria-label=${state.label}>${choices.map(index=>html`<div class="multi-option" part="option" id=${'multi-option-'+index} role="option" aria-selected="false" aria-disabled=${String(this.#unavailable(frame,index))} ?data-active=${this.#active===index} @pointerdown=${(event:PointerEvent)=>event.preventDefault()} @click=${(event:MouseEvent)=>this.#choose(frame,index,event.currentTarget)}><span class="multi-option-label">${state.options[index].label}</span></div>`)}</div>
+    <div id="multi-options" role="listbox" aria-label=${state.label}>${choices.map(index=>{
+     const option=state.options[index];
+     return html`<div class="multi-option" part="option" id=${'multi-option-'+index} role="option" aria-selected="false" aria-disabled=${String(this.#unavailable(frame,index))} ?data-active=${this.#active===index} @pointerdown=${(event:PointerEvent)=>event.preventDefault()} @click=${(event:MouseEvent)=>this.#choose(frame,index,event.currentTarget)}>
+      ${option.iconPath===undefined?nothing:html`<span class="multi-option-leading" part="option-icon" aria-hidden="true">${icon(option.iconPath)}</span>`}
+      <span class="multi-option-label">${option.label}</span>
+      ${option.color===undefined?nothing:html`<span class="multi-option-color" part="option-color" aria-hidden="true" style=${styleMap({'--_select-option-color':option.color})}></span>`}
+     </div>`;
+    })}</div>
     ${choices.length===0?html`<div class="multi-empty" role="status">${icon(searchPath)}<span class="multi-empty-label">${this.#query?state.notFoundMessage:state.emptyMessage}</span></div>`:nothing}
    </div></dialog>
   </div>`;

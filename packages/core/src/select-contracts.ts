@@ -1,9 +1,12 @@
-import {presentationText} from './presentation-text.js';
+import {presentationIconPath,presentationText} from './presentation-text.js';
 export type SelectValue=string|number|boolean;
 export type SelectSelection=SelectValue|null|readonly SelectValue[];
 export type SelectMode='auto'|'dropdown'|'list';
 export type SelectChipLayout='stacked'|'inline';
-export interface SelectOption {readonly value:SelectValue;readonly label:string;readonly disabled:boolean;}
+export interface SelectOption {
+ readonly value:SelectValue;readonly label:string;readonly disabled:boolean;
+ readonly iconPath?:string;readonly color?:string;
+}
 export interface SelectState {
  readonly label:string;readonly options:readonly SelectOption[];readonly description:string;readonly placeholder:string;
  readonly emptyMessage:string;readonly error:string;readonly required:boolean;readonly multiple:boolean;readonly size:number;
@@ -33,8 +36,13 @@ export function selectState(raw:unknown):SelectState{
  const source=object(raw,['label','options','description','placeholder','emptyMessage','error','required','multiple','size','requiredMessage','unavailableMessage','clearable','clearLabel','mode','searchLabel','searchPlaceholder','notFoundMessage','removeLabel','chipLayout'],['label','options']);
  const seen=new Set<SelectValue>(),options:SelectOption[]=[];
  for(const item of array(source.options)){
-  const option=object(item,['value','label','disabled'],['value','label']),value=primitive(option.value);
-  if(seen.has(value))invalid();seen.add(value);options.push(Object.freeze({value,label:text(option.label,256,false,''),disabled:boolean(option.disabled)}));
+  const option=object(item,['value','label','disabled','iconPath','color'],['value','label']),value=primitive(option.value);
+  if(seen.has(value))invalid();seen.add(value);
+  const {color,iconPath}=option;
+  if(color!=null&&(typeof color!=='string'||color.length!==7||!/^#[0-9a-f]{6}$/iu.test(color)))invalid();
+  if(iconPath!=null&&!presentationIconPath(iconPath))invalid();
+  options.push(Object.freeze({value,label:text(option.label,256,false,''),disabled:boolean(option.disabled),
+   ...(iconPath==null?{}:{iconPath}),...(color==null?{}:{color})}));
  }
  const multiple=boolean(source.multiple),size=source.size===undefined?(multiple?4:1):source.size;
  if(typeof size!=='number'||!Number.isSafeInteger(size)||size<1||size>20)invalid();

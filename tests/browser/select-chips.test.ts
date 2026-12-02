@@ -55,6 +55,41 @@ test('inline chips wrap in option order without changing controlled selection or
  expect(labels()).toEqual(['Other']);
  expect(host.shadowRoot!.activeElement).toBe(trigger);
 });
+test('decorated choices keep native-style paint and accessible controlled values',async()=>{
+ const iconPath='M2 2H22V22Z';
+ const {host,form,seen}=await mount({chipLayout:'inline',options:[
+  {value:1,label:'Maintenance',color:'#005a64',iconPath},
+  {value:false,label:'Other',color:'#ffc107'},
+  {value:'1',label:'Shopping',color:'#005a64',iconPath},
+  {value:'archived',label:'Archived',iconPath,disabled:true},
+ ]});
+ const [dark,light]=host.shadowRoot!.querySelectorAll('[part=chip]');
+ expect(getComputedStyle(dark,'::before').backgroundColor).toBe('rgb(0, 90, 100)');
+ expect(getComputedStyle(dark).color).toBe('rgb(255, 255, 255)');
+ expect(getComputedStyle(light).color).toBe('rgb(0, 0, 0)');
+ expect(dark.querySelector('[part=chip-icon] svg')?.getAttribute('aria-hidden')).toBe('true');
+ expect(dark.querySelector('[part=chip-icon]')?.getBoundingClientRect().width).toBe(18);
+ expect(light.querySelector('[part=chip-icon]')).toBeNull();
+ expect([...new FormData(form)]).toEqual([['category','1'],['category','false']]);
+ await add(host).click();
+ const field=host.shadowRoot!.querySelector('[part=multiple]')!.getBoundingClientRect();
+ const popup=host.shadowRoot!.querySelector('[part=popup]')!.getBoundingClientRect();
+ expect(popup.width).toBe(field.width);
+ expect(popup.top).toBe(field.bottom);
+ const scope=page.elementLocator(host);
+ const choice=scope.getByRole('option',{name:'Shopping',exact:true});
+ const swatch=choice.element().querySelector('[part=option-color]')!;
+ expect(swatch.getBoundingClientRect().width).toBe(20);
+ expect(getComputedStyle(swatch).backgroundColor).toBe('rgb(0, 90, 100)');
+ expect(choice.element().querySelector('[part=option-icon] path')?.getAttribute('d')).toBe(iconPath);
+ await expect.element(scope.getByRole('option',{name:'Archived',exact:true})).toBeDisabled();
+ await search(host).fill('shop');
+ await userEvent.keyboard('{ArrowDown}{Enter}');
+ expect(seen).toHaveLength(1);
+ expect(seen[0].detail.value).toEqual([1,false,'1']);
+ expect(host.value).toEqual([1,false]);
+ expect(host.shadowRoot!.activeElement).toBe(add(host).element());
+});
 test('disabled fieldsets block every action and omit successful entries',async()=>{
  const{host,seen,form}=await mount();const fieldset=document.createElement('fieldset');fieldset.disabled=true;form.append(fieldset);fieldset.append(host);await host.updateComplete;
  expect((add(host).element() as HTMLButtonElement).disabled).toBe(true);const remove=page.elementLocator(host).getByRole('button',{name:'Remove Maintenance',exact:true});expect((remove.element() as HTMLButtonElement).disabled).toBe(true);add(host).element().dispatchEvent(new MouseEvent('click',{bubbles:true}));remove.element().dispatchEvent(new MouseEvent('click',{bubbles:true}));await expect.element(dialog(host)).not.toBeVisible();expect(seen).toHaveLength(0);expect([...new FormData(form)]).toEqual([]);

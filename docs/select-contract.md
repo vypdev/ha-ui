@@ -41,7 +41,14 @@ The shared clearLabel names the temporary search-clear action as well as the sin
 Set `chipLayout: 'inline'` in a multiple dropdown to place the selected chips and add
 action in one wrapping row, as in the Home Assistant registry editor. Inline chips
 use option order on screen. Applications can sort the options for the current locale.
+The inline picker anchors to the full field and fits the available viewport space.
 The default layout places the chips above the add action.
+Options may supply `iconPath` as a decorative 24 by 24 SVG path and `color` as an
+opaque six-digit hex color. The multiple dropdown shows the icon on the chip and in
+the picker. The picker shows a color swatch and the selected chip uses that color
+with whichever of black or white gives greater contrast. The visible label and
+accessible names still come from the localized strings. These properties affect
+presentation and keep the same primitive values, requests and form entries.
 
 Configuration and model updates may arrive in either order. A well-typed current/default model
 value missing from the current options, selecting a disabled option, or using the wrong mode is
