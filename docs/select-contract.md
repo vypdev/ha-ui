@@ -56,6 +56,8 @@ listbox in a browser popover. The multiple dropdown renders selected chips and a
 opening a native modal search dialog. A single list uses a named native radio group, and a
 multiple list uses a named group of native checkboxes. There is no routing, HA API, application authorization or
 duplicate framework renderer. The form bridge and typed request protocol are shared across modes.
+Use `--ha-select-multiple-padding-bottom` to adjust the 12 px of outer space
+if the surrounding form already supplies its own gap.
 
 Arrow keys and Home/End preview enabled options while DOM focus stays on the single combobox.
 Typeahead searches labels without coercing their values. Enter and Space commit the active option.

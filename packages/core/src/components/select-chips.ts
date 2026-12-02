@@ -10,7 +10,7 @@ const addPath='M3 16H10V14H3M18 14V10H16V14H12V16H16V20H18V16H22V14M14 6H3V8H14M
 const searchPath='M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z';
 const icon=(path:string)=>html`<span class="multi-icon">${svg`<svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" focusable="false" role="img" aria-hidden="true"><g><path class="primary-path" d=${path}></path></g></svg>`}</span>`;
 export const selectChipsStyles=css`
- .multiple-field{min-width:0;padding-block-end:12px;font:var(--ha-font-weight-normal,400) var(--ha-font-size-m,14px)/1.6 var(--vyp-ha-font-family,var(--ha-font-family-body,var(--primary-font-family,Roboto,Noto,sans-serif)));}
+ .multiple-field{min-width:0;padding-block-end:var(--ha-select-multiple-padding-bottom,12px);font:var(--ha-font-weight-normal,400) var(--ha-font-size-m,14px)/1.6 var(--vyp-ha-font-family,var(--ha-font-family-body,var(--primary-font-family,Roboto,Noto,sans-serif)));}
  .multiple-paint{min-width:0;}
  .multi-icon{display:inline-flex;vertical-align:middle;fill:currentColor;justify-content:center;align-items:center;position:relative;flex:none;width:24px;height:24px;}.multi-icon svg{pointer-events:none;display:block;width:100%;height:100%;}.multi-icon path{opacity:1;}
  .multi{min-width:0;}.multi-chips{display:flex;flex-wrap:wrap;gap:8px;padding-block:8px;}

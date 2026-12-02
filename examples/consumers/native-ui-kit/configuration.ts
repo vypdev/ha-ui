@@ -14,8 +14,10 @@ import {listState} from '@vypdev/ha-ui/interactive-row-contracts';
 import {registerList} from '@vypdev/ha-ui/list';
 import {registerGrid} from '@vypdev/ha-ui/layout';
 import {registerPicker} from '@vypdev/ha-ui/picker';
+import {registerSelect} from '@vypdev/ha-ui/select';
 import {shellState} from '@vypdev/ha-ui/shell-contracts';
 import {registerAppShell} from '@vypdev/ha-ui/shell';
+import {registerSwitch} from '@vypdev/ha-ui/switch';
 import {registerTextArea} from '@vypdev/ha-ui/textarea';
 import {toastState} from '@vypdev/ha-ui/toast-contracts';
 import {registerToast} from '@vypdev/ha-ui/toast';
@@ -27,6 +29,7 @@ interface ConfigurationOptions {
   context: AppearanceContext;
   appearance: unknown;
   route?: Route;
+  devices?: readonly Device[];
   onNavigate?: (route: Route, replace: boolean) => void;
   save: (next: Device, signal: AbortSignal) => Promise<void>;
 }
@@ -57,6 +60,8 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   registerField(registry);
   registerTextArea(registry);
   registerPicker(registry);
+  registerSelect(registry);
+  registerSwitch(registry);
   registerDialog(registry);
   registerFeedback(registry);
   registerToast(registry);
@@ -82,7 +87,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   edit.append(editIcon);
   shell.append(sidebar, back, edit, content, toast);
 
-  let devices = [...initialDevices];
+  let devices = [...(options.devices ?? initialDevices)];
   let route: Route = {kind: 'list'};
   let drawerOpen = false;
   let showSaved = false;

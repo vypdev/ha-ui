@@ -37,6 +37,7 @@ export class HaTextField extends LitElement {
     .field[data-invalid]:not([data-disabled]) .control::after{background:var(--vyp-ha-danger,var(--ha-color-border-danger-normal,var(--error-color,#b3261e)));}
     .hint{display:flex;flex-direction:column;justify-content:center;align-items:stretch;min-width:0;height:0;min-height:0;margin:0 0 0 var(--ha-space-3,12px);font-size:var(--ha-font-size-s,12px);line-height:var(--ha-line-height-normal,1.6);color:var(--vyp-ha-text-secondary,var(--ha-color-text-secondary,var(--secondary-text-color,#5e5e5e)));}
     .hint[data-visible]{height:auto;min-height:var(--ha-space-5,20px);}
+    .hint[data-visible]:not(:has(.help,.error)){min-height:var(--ha-input-empty-hint-height,var(--ha-space-5,20px));}
     .help,.error{font:inherit;overflow-wrap:anywhere;}.error{color:var(--vyp-ha-danger,var(--ha-color-on-danger-quiet,var(--error-color,#b3261e)));}
     @media(prefers-reduced-motion:reduce){.control,.control::after,.label{transition-duration:min(var(--vyp-ha-motion-duration,1ms),1ms);}}
   `;

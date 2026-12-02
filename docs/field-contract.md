@@ -11,6 +11,8 @@ the label. The underline grows from 1px to 2px on focus. Required fields show on
 keeping the accessible name stable. The 20px hint row is reserved for required fields, help or
 errors; simultaneous help and error remain separate, associated text. The default outer bottom
 padding is 8px. A `hidden` host has no painted box and retains its controlled form value.
+Dense forms can set `--ha-input-empty-hint-height: 0px` to collapse the empty
+required hint. Help and error text still occupy their own visible row.
 
 Public HA typography, form surface, border, error and spacing variables are inherited. Local
 overrides include `--vyp-ha-field-radius`, `--vyp-ha-surface`, `--vyp-ha-surface-hover`,

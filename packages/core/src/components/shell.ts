@@ -204,7 +204,7 @@ export class HaAppShell extends LitElement {
         <div class="main" ?data-compact-toolbar=${this.#compact && state.compactToolbar}>
           <header part="header">
             ${standalone && this.#compact ? html`
-              <button type="button" class="toggle" aria-label=${state.openLabel}
+              <button type="button" class="toggle" part="drawer-trigger" aria-label=${state.openLabel}
                 aria-controls="drawer" aria-expanded=${String(state.drawerOpen)} @click=${() => this.#request('toggle')}>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6H21V8H3ZM3 11H21V13H3ZM3 16H21V18H3Z"></path></svg>
               </button>` : nothing}

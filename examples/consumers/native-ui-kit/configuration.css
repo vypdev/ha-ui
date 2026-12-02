@@ -2,10 +2,14 @@ vyp-ha-app-shell[data-reference-device-detail]::part(header) {
   padding-inline: var(--ha-space-3, 12px);
 }
 
+vyp-ha-app-shell[data-reference-device-detail]::part(drawer-trigger) { display: none; }
+
 vyp-ha-app-shell[data-reference-device-detail]::part(title) {
+  margin-inline-start: var(--ha-space-4, 16px);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-weight: var(--ha-font-weight-normal, 400);
 }
 
 .reference-device-toolbar-button {
@@ -43,8 +47,49 @@ vyp-ha-app-shell[data-reference-device-detail]::part(title) {
   min-inline-size: 0;
 }
 
+.reference-editor-fields > vyp-ha-field {
+  --ha-input-padding-bottom: 0px;
+  --ha-input-empty-hint-height: 0px;
+}
+
+.reference-registry-labels {
+  --ha-select-multiple-padding-bottom: 0px;
+}
+
+.reference-registry-labels::part(multiple) {
+  padding: var(--ha-space-3, 12px);
+  border-start-start-radius: var(--ha-border-radius-sm, 4px);
+  border-start-end-radius: var(--ha-border-radius-sm, 4px);
+  border-block-end: 1px solid var(--ha-color-border-neutral-normal, #989898);
+  background: var(--mdc-text-field-fill-color, var(--ha-color-form-background, #f5f5f5));
+}
+
+.reference-registry-switch {
+  display: flex;
+  align-items: center;
+  column-gap: var(--ha-space-6, 24px);
+}
+
+.reference-registry-switch vyp-ha-switch { flex: none; }
+
+.reference-registry-switch vyp-ha-switch::part(hint) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.reference-device-secondary {
+  color: var(--vyp-ha-text-secondary, var(--secondary-text-color, #5e5e5e));
+}
+
+.reference-device-version { margin-block-start: var(--ha-space-2, 8px); }
+
 @media (max-width: 870px) {
   .reference-device-detail {
     margin-block-start: 0;
   }
+
+  vyp-ha-app-shell[data-reference-device-detail]::part(title) { margin-inline-start: 0; }
 }

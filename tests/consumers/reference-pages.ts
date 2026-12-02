@@ -155,14 +155,15 @@ async function exerciseStandalone(page: Page, url: string) {
   await page.waitForURL(hallRoute);
   assert.equal(await page.getByRole('textbox', {name: 'Area'}).inputValue(), 'Hall');
   await page.setViewportSize({width: 360, height: 540});
-  await page.getByRole('button', {name: 'Open navigation'}).waitFor();
+  await page.locator('vyp-ha-app-shell [part=drawer-trigger]').waitFor({state: 'hidden'});
+  assert.equal(await page.getByRole('button', {name: 'Back to devices'}).isVisible(), true);
   await page.getByRole('heading', {name: renamed, level: 1}).waitFor();
   const narrowCards = await cards.evaluateAll(elements => elements.map(element => element.getBoundingClientRect().top));
   assert.ok(narrowCards[0] < narrowCards[1] && narrowCards[1] < narrowCards[2]);
 }
 
 async function exerciseFrame(page: Page, parent: string, url: string) {
-  await page.setViewportSize({width: 360, height: 540});
+  await page.setViewportSize({width: 360, height: 440});
   await page.goto(parent + '/reference-pages-host.html');
   const address = new URL(url);
   const origin = address.origin;
@@ -224,6 +225,44 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   await frame.getByRole('heading', {name: device, level: 1}).waitFor();
   assert.equal(await frame.getByRole('button', {name: 'Editar dispositivo'}).evaluate(element => element.matches(':focus')), true);
   assert.notEqual(new URL(page.url()).origin, origin);
+}
+
+async function exerciseRegistryEditor(page: Page, url: string) {
+  await page.setViewportSize({width: 1280, height: 900});
+  await page.goto(url + '#/devices/workshop-sensor');
+  await page.getByRole('heading', {name: 'Device info', exact: true}).waitFor();
+  await page.getByText('by Example integration', {exact: true}).waitFor();
+  await page.getByText('Version 1.0.0', {exact: true}).waitFor();
+  const opener = page.getByRole('button', {name: 'Edit device', exact: true});
+  await opener.click();
+  const dialog = page.locator('vyp-ha-dialog');
+  const name = dialog.getByRole('textbox', {name: 'Name', exact: true});
+  const update = dialog.getByRole('button', {name: 'Update', exact: true});
+  const enabled = dialog.getByRole('switch', {name: 'Enable device', exact: true});
+  await name.waitFor();
+  assert.equal(await name.inputValue(), '');
+  assert.equal(await name.getAttribute('placeholder'), 'Workshop temperature sensor');
+  assert.equal(await enabled.isChecked(), true);
+  assert.equal(await update.isDisabled(), true);
+  await dialog.getByRole('button', {name: 'Add label', exact: true}).click();
+  await dialog.getByRole('option', {name: 'Priority', exact: true}).click();
+  await dialog.getByRole('button', {name: 'Remove Priority'}).waitFor();
+  await enabled.press('Space');
+  assert.equal(await enabled.isChecked(), false);
+  await update.click();
+  await page.getByText('Disabled device', {exact: true}).waitFor();
+  assert.equal(await page.getByRole('heading', {name: 'Current reading', exact: true}).count(), 0);
+  await opener.click();
+  await dialog.getByRole('button', {name: 'Remove Priority'}).waitFor();
+  assert.equal(await enabled.isChecked(), false);
+  assert.equal(await name.inputValue(), '');
+  await dialog.getByRole('button', {name: 'Remove Priority'}).click();
+  await dialog.getByRole('button', {name: 'Cancel', exact: true}).click();
+  await dialog.waitFor({state: 'hidden'});
+  await opener.click();
+  await dialog.getByRole('button', {name: 'Remove Priority'}).waitFor();
+  await dialog.getByRole('button', {name: 'Cancel', exact: true}).click();
+  await dialog.waitFor({state: 'hidden'});
 }
 
 async function exerciseSameDocument(page: Page, url: string) {
@@ -292,6 +331,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
   });
   try {
     await exerciseStandalone(page, url);
+    await exerciseRegistryEditor(page, url);
     await exerciseFrame(page, parent, url);
     await exerciseSameDocument(page, url);
     assert.deepEqual(errors, []);
@@ -299,6 +339,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     assert.deepEqual([...requestOrigins].sort(), [parent, new URL(url).origin].sort());
     const receipt = {production: true, engine: browser.browserType().name(), pages: ['list', 'detail', 'edit'], standalone: true, separatelyServedFrame: true, sameDocument: true,
       ingressStyleSubpath: base, integratedTableToolbar: true, compactHeaderSearch: true, searchFocusAndSelectionOnResize: true,
+      registryEditor: {optionalAlias: true, labels: true, enabled: true, discardDraft: true},
       selection: true, filterRetention: true, validation: true, pendingAndRetry: true, restoredFocus: true,
       narrowScrollingDialog: true, dynamicAppearance: true, isolatedDocument: true, externalRequests: 0};
     await writeFile(join(root, 'test-results/packed-reference-pages.json'), JSON.stringify(receipt, null, 2) + '\n');

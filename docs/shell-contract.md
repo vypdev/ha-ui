@@ -36,6 +36,8 @@ Changing the layout preserves the projected nodes. The application accepts
 backdrop requests carry their reason and the proposed open state. The modal
 keeps focus inside and returns it to the toggle on dismissal initiated from
 the drawer. Hidden or detached shells release the modal.
+The `drawer-trigger` part exposes the native toggle for page-level styling.
+The device detail example uses its existing back action as the leading control.
 
 Supply localized labels for the navigation landmark and open/close buttons.
 Host appearance follows the surrounding theme variables, including

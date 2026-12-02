@@ -5,8 +5,10 @@ import {feedbackState} from '@vypdev/ha-ui/feedback-contracts';
 import {textFieldState, textFieldValidity} from '@vypdev/ha-ui/field-contracts';
 import {gridState} from '@vypdev/ha-ui/layout-contracts';
 import {areaPickerState} from '@vypdev/ha-ui/picker-contracts';
+import {selectState} from '@vypdev/ha-ui/select-contracts';
+import {switchState} from '@vypdev/ha-ui/switch-contracts';
 import {textAreaState} from '@vypdev/ha-ui/textarea-contracts';
-import {areaName, areas, temperaturePath, type Copy, type Device} from './model.js';
+import {areaName, areas, deviceLabels, temperaturePath, type Copy, type Device, type DeviceRegistration} from './model.js';
 
 type Save = (next: Device, signal: AbortSignal) => Promise<void>;
 
@@ -19,8 +21,10 @@ function createFields(document: Document, editable: boolean) {
   area.name = 'area';
   notes.name = 'notes';
   function refresh(device: Device, copy: Copy, locale: string, pending = false, didValidate = false) {
+    const originalName = device.registration?.originalName;
     const policy = textFieldState({
-      label: copy.name, required: editable, readOnly: !editable, maxLength: 80,
+      label: originalName ? copy.registryName : copy.name, placeholder: originalName ?? '',
+      required: editable && !originalName, readOnly: !editable, maxLength: 80,
       requiredMessage: copy.requiredName, tooLongMessage: copy.longName,
     });
     const error = didValidate ? textFieldValidity(device.name.trim(), policy).message : '';
@@ -29,18 +33,66 @@ function createFields(document: Document, editable: boolean) {
     name.disabled = pending;
     if (editable) {
       picker.state = areaPickerState({label: copy.area, value: device.area, locale, disabled: pending,
+        labels: {placeholder: copy.area},
         options: areas.map(id => ({id, label: copy[id]}))});
     } else {
       area.state = textFieldState({label: copy.area, readOnly: true});
       area.value = areaName(copy, device.area);
     }
     notes.state = textAreaState({label: copy.notes, rows: editable ? 5 : 2, readOnly: !editable});
-    if (notes.value !== device.notes) notes.value = device.notes;
+    if (notes.value !== (device.notes ?? '')) notes.value = device.notes ?? '';
     notes.disabled = pending;
     return error;
   }
 
   return {name, area, notes, picker, refresh};
+}
+
+function createRegistrationFields(document: Document, change: (value: Partial<Pick<DeviceRegistration, 'labels' | 'enabled'>>) => void) {
+  const labels = document.createElement('vyp-ha-select');
+  labels.className = 'reference-registry-labels';
+  labels.name = 'labels';
+  const availability = document.createElement('div');
+  availability.className = 'reference-registry-switch';
+  const enable = document.createElement('vyp-ha-switch');
+  enable.name = 'enabled';
+  const summary = document.createElement('div');
+  summary.setAttribute('aria-hidden', 'true');
+  const name = document.createElement('div');
+  const description = document.createElement('div');
+  description.className = 'reference-device-secondary';
+  summary.append(name, description);
+  availability.append(enable, summary);
+
+  labels.addEventListener('ha-select-request', event => {
+    if (event.defaultPrevented || labels.disabled || !Array.isArray(event.detail.value)) return;
+    change({labels: event.detail.value.filter((value): value is string => typeof value === 'string')});
+  });
+  enable.addEventListener('ha-switch-request', event => {
+    if (!event.defaultPrevented && !enable.disabled) change({enabled: event.detail.checked});
+  });
+
+  let previousCopy: Copy | undefined;
+  let previousLabels: readonly string[] | undefined;
+  function refresh(registration: DeviceRegistration, copy: Copy, pending: boolean) {
+    if (copy !== previousCopy) {
+      labels.state = selectState({label: copy.addLabel, multiple: true, mode: 'dropdown',
+        searchLabel: copy.searchLabels, emptyMessage: copy.noLabels, removeLabel: copy.removeLabel,
+        options: deviceLabels.map(value => ({value, label: copy[value]}))});
+      previousCopy = copy;
+    }
+    if (registration.labels !== previousLabels) {
+      labels.value = registration.labels;
+      previousLabels = registration.labels;
+    }
+    labels.disabled = pending;
+    name.textContent = registration.kind === 'service' ? copy.enableService : copy.enableDevice;
+    description.textContent = copy.enableDescription;
+    enable.state = switchState({label: name.textContent, description: copy.enableDescription, labelHidden: true});
+    enable.checked = registration.enabled;
+    enable.disabled = pending;
+  }
+  return {labels, availability, refresh};
 }
 
 export function createDeviceDetail(document: Document) {
@@ -59,6 +111,14 @@ export function createDeviceDetail(document: Document) {
   const fieldGroup = document.createElement('div');
   fieldGroup.className = 'reference-device-fields';
   fieldGroup.append(fields.name, fields.area);
+  const registrationInfo = document.createElement('div');
+  const model = document.createElement('div');
+  const manufacturer = document.createElement('div');
+  const version = document.createElement('div');
+  const status = document.createElement('div');
+  model.className = manufacturer.className = 'reference-device-secondary';
+  version.className = 'reference-device-version';
+  registrationInfo.append(model, manufacturer, version, status);
   identity.append(fieldGroup);
   current.append(currentReading);
   maintenance.append(fields.notes);
@@ -67,10 +127,22 @@ export function createDeviceDetail(document: Document) {
 
   function refresh(device: Device, copy: Copy, locale: string) {
     entity.textContent = device.entityId;
-    identity.state = cardState({title: copy.identity});
+    const registration = device.registration;
+    const info = registration?.kind === 'service' ? copy.serviceInfo : copy.deviceInfo;
+    identity.state = cardState({title: registration ? info : copy.identity});
+    const identityBody = registration ? registrationInfo : fieldGroup;
+    if (identity.firstElementChild !== identityBody) identity.replaceChildren(identityBody);
+    if (registration) {
+      model.textContent = registration.model;
+      manufacturer.textContent = `${copy.by} ${registration.manufacturer}`;
+      version.textContent = `${copy.version} ${registration.version}`;
+      status.textContent = registration.enabled ? '' : registration.kind === 'service' ? copy.disabledService : copy.disabledDevice;
+    }
     current.state = cardState({title: copy.review});
+    current.hidden = !device.entityId || registration?.enabled === false;
     maintenance.state = cardState({title: copy.maintenance});
-    currentReading.state = reading(device, copy, locale);
+    maintenance.hidden = device.notes === undefined;
+    if (device.entityId) currentReading.state = reading(device, copy, locale);
     fields.refresh(device, copy, locale);
   }
 
@@ -80,41 +152,52 @@ export function createDeviceDetail(document: Document) {
 export function createDeviceEditor(document: Document, original: Device, save: Save, accept: (next: Device) => void, close: () => void) {
   const element = document.createElement('vyp-ha-dialog');
   const form = document.createElement('form');
-  form.className = 'reference-device-fields';
+  form.className = 'reference-device-fields reference-editor-fields';
   const {name, notes, picker, refresh: refreshFields} = createFields(document, true);
   const failure = document.createElement('vyp-ha-feedback');
-  const currentReading = document.createElement('vyp-ha-tile');
   const submit = document.createElement('button');
   submit.type = 'submit';
   submit.hidden = true;
   form.noValidate = true;
-  form.append(failure, name, picker, notes, currentReading, submit);
+  form.append(failure, name, picker);
   name.setAttribute('autofocus', '');
   element.append(form);
 
-  let draft = {...original};
+  const initialName = original.name === original.registration?.originalName ? '' : original.name;
+  let draft = {...original, name: initialName};
   let pending: AbortController | undefined;
   let didValidate = false;
   let didFail = false;
   let copy: Copy;
   let locale: string;
+  const registryFields = original.registration ? createRegistrationFields(document, change => {
+    draft = {...draft, registration: {...draft.registration!, ...change}};
+    refresh(copy, locale);
+  }) : undefined;
+  if (registryFields) form.append(registryFields.labels, registryFields.availability);
+  if (original.notes !== undefined) form.append(notes);
+  form.append(submit);
 
   function refresh(nextCopy: Copy, nextLocale: string) {
     copy = nextCopy;
     locale = nextLocale;
     refreshFields(draft, copy, locale, !!pending, didValidate);
-    currentReading.state = reading(original, copy, locale);
+    if (registryFields) registryFields.refresh(draft.registration!, copy, !!pending);
     failure.state = feedbackState({kind: 'notice', tone: 'error', message: copy.failure});
     failure.hidden = !didFail;
     element.state = dialogState({
       title: original.name, presentation: 'adaptive',
-      closeLabel: copy.close, cancelLabel: copy.cancel, confirmLabel: didFail ? copy.retry : copy.save,
+      closeLabel: copy.close, cancelLabel: copy.cancel, confirmLabel: didFail ? copy.retry : original.registration ? copy.update : copy.save,
       pending: !!pending, pendingLabel: copy.saving, guardDismiss: !!pending, confirmDisabled: !changed(),
     });
   }
 
   function changed() {
-    return draft.name.trim() !== original.name || draft.area !== original.area || draft.notes !== original.notes;
+    const {registration} = draft;
+    const previous = original.registration;
+    return draft.name.trim() !== initialName || draft.area !== original.area || draft.notes !== original.notes
+      || !!(registration && previous && (registration.enabled !== previous.enabled
+        || registration.labels.length !== previous.labels.length || registration.labels.some((label, index) => label !== previous.labels[index])));
   }
 
   name.addEventListener('ha-value-request', event => {
@@ -148,7 +231,7 @@ export function createDeviceEditor(document: Document, original: Device, save: S
     didValidate = true;
     const error = refreshFields(draft, copy, locale, false, didValidate);
     if (error) {name.focus(); return;}
-    const next = Object.freeze({...draft, name: draft.name.trim()});
+    const next = Object.freeze({...draft, name: draft.name.trim() || draft.registration?.originalName || original.name});
     const operation = new AbortController();
     pending = operation;
     didFail = false;

@@ -1,19 +1,33 @@
+export interface DeviceRegistration {
+  readonly kind: 'device' | 'service';
+  readonly originalName: string;
+  readonly model: string;
+  readonly manufacturer: string;
+  readonly version: string;
+  readonly enabled: boolean;
+  readonly labels: readonly string[];
+}
+
 export interface Device {
   readonly id: string;
   readonly entityId: string;
   readonly name: string;
   readonly area: string | null;
-  readonly notes: string;
+  readonly notes?: string;
   readonly temperature: number | null;
+  readonly registration?: DeviceRegistration;
 }
 
 export const initialDevices: readonly Device[] = [
   {id: 'hall-sensor', entityId: 'sensor.hall_temperature', name: 'Hall temperature sensor', area: 'hall', notes: '', temperature: 21.5},
   {id: 'patio-sensor', entityId: 'sensor.patio_temperature', name: 'Patio temperature sensor', area: 'patio', notes: '', temperature: null},
-  {id: 'workshop-sensor', entityId: 'sensor.workshop_temperature', name: 'Workshop temperature sensor', area: 'workshop', notes: '', temperature: 19.2},
+  {id: 'workshop-sensor', entityId: 'sensor.workshop_temperature', name: 'Workshop temperature sensor', area: 'workshop', temperature: 19.2,
+    registration: {kind: 'device', originalName: 'Workshop temperature sensor', model: 'Temperature sensor',
+      manufacturer: 'Example integration', version: '1.0.0', enabled: true, labels: []}},
 ];
 
 export const areas = ['hall', 'patio', 'workshop'] as const;
+export const deviceLabels = ['priority', 'guest'] as const;
 export const temperaturePath = 'M15 13V5A3 3 0 0 0 9 5V13A5 5 0 1 0 15 13M12 20A3 3 0 0 1 11 14V5A1 1 0 0 1 13 5V14A3 3 0 0 1 12 20Z';
 
 const english = {
@@ -25,6 +39,11 @@ const english = {
   edit: 'Edit device',
   identity: 'Identification', maintenance: 'Maintenance', notes: 'Maintenance notes',
   review: 'Current reading',
+  registryName: 'Name', deviceInfo: 'Device info', serviceInfo: 'Service info', by: 'by', version: 'Version',
+  addLabel: 'Add label', searchLabels: 'Search labels', noLabels: 'No labels', removeLabel: 'Remove',
+  priority: 'Priority', guest: 'Guest', enableDevice: 'Enable device', enableService: 'Enable service',
+  enableDescription: 'Disabled devices and services will not be shown and entities belonging to them will be disabled, too.',
+  disabledDevice: 'Disabled device', disabledService: 'Disabled service', update: 'Update',
   cancel: 'Cancel', close: 'Close', save: 'Save changes', saving: 'Saving changes…', retry: 'Retry save',
   requiredName: 'Enter a display name.', longName: 'Use 80 characters or fewer.',
   failure: 'The changes could not be saved. Check your connection and try again.',
@@ -42,6 +61,11 @@ const spanish: Copy = {
   edit: 'Editar dispositivo',
   identity: 'Identificación', maintenance: 'Mantenimiento', notes: 'Notas de mantenimiento',
   review: 'Lectura actual',
+  registryName: 'Nombre', deviceInfo: 'Información del dispositivo', serviceInfo: 'Información del servicio', by: 'por', version: 'Versión',
+  addLabel: 'Añadir etiqueta', searchLabels: 'Buscar etiquetas', noLabels: 'No hay etiquetas', removeLabel: 'Quitar',
+  priority: 'Prioridad', guest: 'Invitados', enableDevice: 'Activar dispositivo', enableService: 'Activar servicio',
+  enableDescription: 'Los dispositivos y servicios desactivados no se mostrarán y las entidades asociadas también se desactivarán.',
+  disabledDevice: 'Dispositivo desactivado', disabledService: 'Servicio desactivado', update: 'Actualizar',
   cancel: 'Cancelar', close: 'Cerrar', save: 'Guardar cambios', saving: 'Guardando cambios…', retry: 'Reintentar guardado',
   requiredName: 'Introduce un nombre visible.', longName: 'Utiliza 80 caracteres como máximo.',
   failure: 'No se pudieron guardar los cambios. Comprueba la conexión e inténtalo de nuevo.',
