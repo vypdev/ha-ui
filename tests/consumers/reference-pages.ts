@@ -372,6 +372,23 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   await registry.getByRole('heading', {name: 'Información del dispositivo', exact: true}).waitFor();
   await registry.getByText('No se encontró actividad.', {exact: true}).waitFor();
   assert.equal(await registry.locator(':scope > div:visible').count(), 1);
+  await frame.getByRole('button', {name: 'Editar dispositivo', exact: true}).click();
+  const addLabel = frame.getByRole('button', {name: 'Añadir etiqueta', exact: true});
+  await addLabel.click();
+  const labelPicker = frame.getByRole('dialog', {name: 'Añadir etiqueta', exact: true});
+  const labelPopup = labelPicker.locator('[part=popup]');
+  assert.equal(await labelPopup.evaluate(element => {
+    const box = element.getBoundingClientRect();
+    const view = element.ownerDocument.defaultView!;
+    return box.x === 0 && box.y === 48 && box.width === view.innerWidth &&
+      box.bottom === view.innerHeight && getComputedStyle(element).direction === 'rtl';
+  }), true);
+  await labelPicker.getByRole('combobox', {name: 'Buscar etiquetas'}).fill('prio');
+  await labelPicker.getByRole('option', {name: 'Prioridad'}).waitFor();
+  await labelPicker.getByRole('button', {name: 'Cerrar', exact: true}).click();
+  await labelPicker.waitFor({state: 'hidden'});
+  assert.equal(await addLabel.evaluate(button => button.matches(':focus')), true);
+  await frame.getByRole('button', {name: 'Cancelar', exact: true}).click();
   assert.notEqual(new URL(page.url()).origin, origin);
 }
 
@@ -492,6 +509,18 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   assert.equal(await switchLabelGap(), 23);
   await guest.press('Enter');
   await guest.waitFor({state: 'detached'});
+  assert.equal(await addLabel.evaluate(button => button.matches(':focus')), true);
+  await addLabel.click();
+  const compactPicker = dialog.getByRole('dialog', {name: 'Add label', exact: true});
+  const compactPopup = compactPicker.locator('[part=popup]');
+  assert.deepEqual(await compactPopup.evaluate(popup => {
+    const box = popup.getBoundingClientRect();
+    return [box.x, box.y, box.width, box.bottom];
+  }), [0, 48, 320, 760]);
+  await compactPicker.getByRole('combobox', {name: 'Search labels'}).fill('Guest');
+  await compactPicker.getByRole('option', {name: 'Guest'}).waitFor();
+  await compactPicker.getByRole('button', {name: 'Close', exact: true}).click();
+  await compactPicker.waitFor({state: 'hidden'});
   assert.equal(await addLabel.evaluate(button => button.matches(':focus')), true);
   await page.setViewportSize({width: 1280, height: 900});
   await enabled.press('Space');
@@ -712,7 +741,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
         onePageWithoutPager: true, fixedSearchAndNavigation: true, lastRowOpens: true},
       registryColumns: {wideProportionalSizing: true, compactFixedBatteryWidth: 101, retainedHiddenColumn: true, metadataSearch: true},
       registryEditor: {optionalAlias: true, labels: true, wrappedLabelsAt320: true, keyboardLabelRemoval: true,
-        initialFocus: 'surface', switchLabelGapCssPixels: 23, decoratedLabelChipsAndOptions: true, enabled: true, discardDraft: true},
+        initialFocus: 'surface', switchLabelGapCssPixels: 23, decoratedLabelChipsAndOptions: true, compactLabelSheet: true,
+        localizedRtlSheetInIframe: true, enabled: true, discardDraft: true},
       registryDetail: {columnCounts: [3, 2, 1], sourceOrder: true, focusOnResize: true, links: true, menu: true,
         relatedDialog: true, disabledEntities: true, activeToggle: true, vetoedToggle: true,
         entityDialogAndFocusReturn: true, groupedRelatedLinks: true},

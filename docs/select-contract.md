@@ -41,7 +41,13 @@ The shared clearLabel names the temporary search-clear action as well as the sin
 Set `chipLayout: 'inline'` in a multiple dropdown to place the selected chips and add
 action in one wrapping row, as in the Home Assistant registry editor. Inline chips
 use option order on screen. Applications can sort the options for the current locale.
-The inline picker anchors to the full field and fits the available viewport space.
+The inline picker anchors to the full field in the wide layout. At widths of
+870 px or less, or heights of 500 px or less, it uses a bottom sheet up to 600 px
+wide. The sheet follows the visible viewport and safe-area insets. The same
+search and active result stay in place when the viewport changes layout. Escape,
+the close handle and a downward swipe from the top of the options dismiss the
+sheet and return focus to Add. Use `closeLabel` to localize the close handle
+(default Close, 1..256 Unicode points).
 The default layout places the chips above the add action.
 Options may supply `iconPath` as a decorative 24 by 24 SVG path and `color` as an
 opaque six-digit hex color. The multiple dropdown shows the icon on the chip and in

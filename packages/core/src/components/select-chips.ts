@@ -5,6 +5,7 @@ import type {SelectSelection,SelectState,SelectValue} from '../select-contracts.
 import {changeMultipleSelection,multipleSelectOptions} from '../select-multiple.js';
 import {moveSelectOption} from '../select-navigation.js';
 import {SelectionDialog} from './selection-dialog.js';
+import {SelectionSheetSwipe} from './selection-sheet.js';
 type Host=ReactiveControllerHost&HTMLElement&{readonly state:SelectState;readonly value:SelectSelection;readonly disabled:boolean};
 type Frame={state:SelectState;value:SelectSelection;disabled:boolean};
 const closePath='M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z';
@@ -56,7 +57,37 @@ export const selectChipsStyles=css`
  /* Keep the open painted surface in a separate compositor layer, like HA's popover. */
  .multi-dialog[open] .multi-popup{will-change:transform;}
  .multi-popup{position:fixed;display:flex;flex-direction:column;isolation:isolate;box-sizing:border-box;width:320px;min-width:0;padding:0;border:1px solid var(--vyp-ha-border,var(--wa-color-surface-border,#e6e6e6));border-radius:8px;background:var(--vyp-ha-surface-raised,var(--card-background-color,#fff));color:var(--vyp-ha-text,var(--primary-text-color,#141414));box-shadow:var(--wa-shadow-m,0 3px 6px -1px #0000001a,0 8px 16px -2px #00000026);overflow:hidden;overscroll-behavior:contain;font:var(--ha-font-weight-normal,400) var(--ha-font-size-m,14px)/1.6 var(--vyp-ha-font-family,var(--ha-font-family-body,var(--primary-font-family,Roboto,Noto,sans-serif)));}
+ .multi-popup[data-placement=sheet]{
+  --_sheet-top:max(var(--ha-space-12,48px),var(--safe-area-inset-top,env(safe-area-inset-top,0px)));
+  inset:auto 0 var(--_selection-viewport-bottom,0px);margin-inline:auto;
+  inline-size:min(100%,var(--ha-bottom-sheet-max-width,600px));
+  block-size:max(0px,calc(var(--_selection-viewport-height,100dvh) - var(--_sheet-top)));
+  padding:0 var(--safe-area-inset-right,env(safe-area-inset-right,0px))
+   var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)) var(--safe-area-inset-left,env(safe-area-inset-left,0px));
+  border:0;border-radius:var(--ha-bottom-sheet-border-radius,var(--ha-border-radius-2xl,20px))
+   var(--ha-bottom-sheet-border-radius,var(--ha-border-radius-2xl,20px)) 0 0;
+  background:var(--ha-bottom-sheet-surface-background,var(--vyp-ha-surface-raised,var(--card-background-color,#fff)));
+  overflow:visible;translate:0 var(--_sheet-offset,0px);
+  transition:translate var(--vyp-ha-motion-duration,300ms) ease-out;
+ }
+ .multi-popup[data-placement=sheet][data-dragging]{transition:none;}
+ @media(prefers-reduced-motion:reduce){.multi-popup[data-placement=sheet]{transition:none;}}
+ .multi-dialog:has(.multi-popup[data-placement=sheet])::backdrop{
+  background:var(--ha-bottom-sheet-scrim-color,var(--mdc-dialog-scrim-color,transparent));
+  backdrop-filter:var(--ha-bottom-sheet-scrim-backdrop-filter,var(--ha-dialog-scrim-backdrop-filter,var(--dialog-backdrop-filter,brightness(68%))));
+ }
+ .multi-sheet-close{display:none;}
+ .multi-popup[data-placement=sheet] .multi-sheet-close{
+  position:absolute;inset-block-start:-28px;left:50%;translate:-50% 0;
+  box-sizing:border-box;inline-size:56px;block-size:44px;display:grid;place-items:end center;
+  padding:0 0 6px;border:0;border-radius:var(--ha-border-radius-md,8px);
+  background:transparent;color:inherit;cursor:pointer;touch-action:none;
+ }
+ .multi-sheet-close::before{content:'';inline-size:40px;block-size:4px;border-radius:var(--ha-border-radius-md,8px);background:var(--ha-bottom-sheet-handle-color,var(--divider-color,#d5d5d5));}
+ .multi-sheet-close:focus-visible{outline:var(--vyp-ha-focus-ring,var(--wa-focus-ring,solid 2px #989898));outline-offset:-2px;}
  #multi-options{min-height:0;overflow:auto;overscroll-behavior:contain;}
+ .multi-popup[data-placement=sheet] #multi-options:not(:empty){flex:1;}
+ .multi-popup[data-placement=sheet] .multi-search-wrap{padding-inline:var(--ha-space-4,16px);}
  .multi-search-wrap{flex:none;padding:16px 12px 12px;}.multi-search-box{position:relative;display:flex;align-items:center;box-sizing:border-box;width:100%;height:40px;padding-inline:8px;border:1px solid var(--vyp-ha-primary,var(--primary-color,#00639c));border-radius:8px;background:var(--vyp-ha-surface-raised,var(--card-background-color,#fff));font:var(--ha-font-weight-normal,400) var(--ha-font-size-m,14px)/1.2 var(--vyp-ha-font-family,var(--ha-font-family-body,var(--primary-font-family,Roboto,Noto,sans-serif)));}
  .multi-search-box .multi-icon{width:18px;height:18px;}.multi-search-input{box-sizing:border-box;flex:1;min-width:0;width:100%;height:38px;padding:0;padding-inline-start:4px;border:0;outline:0;background:transparent;color:inherit;font:var(--ha-font-weight-normal,400) var(--ha-font-size-m,14px)/1.2 var(--vyp-ha-font-family,var(--ha-font-family-body,var(--primary-font-family,Roboto,Noto,sans-serif)));}
  .multi-search-input::placeholder{color:var(--vyp-ha-search-placeholder,var(--ha-color-text-disabled,#989898));opacity:1;}
@@ -71,13 +102,19 @@ export const selectChipsStyles=css`
 /** Core-owned chip/search presentation. The owner remains the sole native-form and controlled-value bridge. */
 export class SelectChips implements ReactiveController {
  #frame:Frame|null=null;#rendered:Frame|null=null;#opened=false;#query='';#active=-1;#dialog:SelectionDialog;
- constructor(private readonly host:Host,private readonly propose:(value:readonly SelectValue[])=>void,private readonly enabled:()=>boolean){host.addController(this);this.#dialog=new SelectionDialog(host,()=>this.close());}
+ #sheetSwipe=new SelectionSheetSwipe(()=>this.#dismiss());
+ constructor(private readonly host:Host,private readonly propose:(value:readonly SelectValue[])=>void,private readonly enabled:()=>boolean){host.addController(this);this.#dialog=new SelectionDialog(host,()=>this.#dismiss());}
  get #root():ShadowRoot{return this.host.shadowRoot!;}
  #valid(frame:Frame):boolean{return this.host.isConnected&&this.#frame===frame&&this.#rendered===frame&&frame.state===this.host.state&&frame.value===this.host.value&&!frame.disabled&&this.enabled();}
  #values(frame:Frame):readonly SelectValue[]{return typeof frame.value==='object'?frame.value??[]:[];}
  #choices(frame:Frame):readonly number[]{return multipleSelectOptions(frame.state.options,frame.value,this.#query);}
  #unavailable(frame:Frame,index:number):boolean{return frame.state.options[index].disabled||this.#values(frame).length>=256;}
  close():void{this.#dialog.close();if(this.#opened||this.#query){this.#opened=false;this.#query='';this.#active=-1;this.host.requestUpdate();}}
+ #dismiss=():void=>{
+  const restore=this.host.state.chipLayout==='inline'&&this.#root.querySelector('#multi-dialog')?.contains(this.#root.activeElement);
+  this.close();
+  if(restore&&this.host.isConnected&&this.enabled())this.#root.querySelector<HTMLButtonElement>('#control')?.focus({preventScroll:true});
+ };
  focus(options?:FocusOptions):boolean{if(!this.#opened)return false;this.#root.querySelector<HTMLInputElement>('#multi-search')?.focus(options);return true;}
  #show(frame:Frame,origin:EventTarget|null):void{
   if(!this.#valid(frame)||origin!==this.#root.querySelector('#control'))return;
@@ -102,7 +139,7 @@ export class SelectChips implements ReactiveController {
   if(!this.#valid(frame)||!this.#opened||!this.#dialog.opened||!this.#choices(frame).includes(index)||frame.state.options[index].disabled)return;
   if(origin!==undefined&&origin!==this.#root.getElementById('multi-option-'+index))return;
   const next=changeMultipleSelection(frame.value,frame.state.options[index].value,'add');if(next===null)return;
-  this.close();if(this.#valid(frame))this.propose(next);
+  this.#dismiss();if(this.#valid(frame))this.propose(next);
  }
  #key(frame:Frame,event:KeyboardEvent):void{
   if(!this.#valid(frame)||!this.#opened||event.currentTarget!==this.#root.querySelector('#multi-search')||event.altKey||event.ctrlKey||event.metaKey)return;
@@ -114,8 +151,8 @@ export class SelectChips implements ReactiveController {
  hostUpdated():void{
   this.#rendered=this.#frame;if(!this.#opened)return;
   if(!this.#dialog.opened){
-   const anchor=this.host.state.chipLayout==='inline'?'.multi':'.multi-add-wrap';
-   this.#dialog.show(this.#root.querySelector(anchor)!,this.#root.querySelector('#multi-dialog')!,this.#root.querySelector('.multi-popup')!);
+   const inline=this.host.state.chipLayout==='inline',anchor=inline?'.multi':'.multi-add-wrap';
+   this.#dialog.show(this.#root.querySelector(anchor)!,this.#root.querySelector('#multi-dialog')!,this.#root.querySelector('.multi-popup')!,inline?this.#sheetSwipe:undefined);
   }else this.#dialog.position();
   this.#root.getElementById('multi-option-'+this.#active)?.scrollIntoView({block:'nearest'});
  }
@@ -146,7 +183,12 @@ export class SelectChips implements ReactiveController {
    ${state.required?html`<span class="accessible-label" id="multi-required">${state.requiredMessage}</span>`:nothing}
    ${inline?repeat(chips,chip=>chip.item,renderChip):values.length?html`<div class="multi-chips" part="chips" role="list" aria-label=${state.label}>${chips.map(renderChip)}</div>`:nothing}
    <div class="multi-add-wrap"><button class="multi-add" id="control" part="select" type="button" ?disabled=${disabled} aria-label=${state.label} aria-haspopup="dialog" aria-expanded=${String(this.#opened)} aria-controls="multi-dialog" aria-invalid=${String(invalid)} aria-describedby=${described||nothing} @click=${(event:MouseEvent)=>this.#show(frame,event.currentTarget)}><span class="multi-add-paint" part="action">${icon(addPath)}<span class="multi-add-label">${state.label}</span></span></button></div>
-   <dialog class="multi-dialog" id="multi-dialog" aria-label=${state.label} aria-modal="true"><div class="multi-popup" part="popup">
+   <dialog class="multi-dialog" id="multi-dialog" aria-label=${state.label} aria-modal="true"><div class="multi-popup" part="popup"
+    @touchstart=${inline?(event:TouchEvent)=>{
+     if((event.currentTarget as HTMLElement).dataset.placement==='sheet')this.#sheetSwipe.start(event,this.#root.getElementById('multi-options'));
+    }:nothing} @touchmove=${inline?this.#sheetSwipe.move:nothing} @touchend=${inline?this.#sheetSwipe.finish:nothing}
+    @touchcancel=${inline?this.#sheetSwipe.reset:nothing}>
+    ${inline?html`<button class="multi-sheet-close" part="sheet-close" type="button" aria-label=${state.closeLabel??'Close'} @click=${this.#dismiss}></button>`:nothing}
     <div class="multi-search-wrap"><div class="multi-search-box">${icon(searchPath)}<input class="multi-search-input" id="multi-search" part="search" type="text" role="combobox" aria-label=${state.searchLabel} aria-describedby=${described||nothing} aria-required=${String(state.required&&values.length===0)} placeholder=${state.searchPlaceholder} maxlength="256" autocomplete="off" autofocus aria-autocomplete="list" aria-expanded=${String(this.#opened)} aria-controls="multi-options" aria-activedescendant=${this.#active>=0?'multi-option-'+this.#active:nothing} .value=${this.#query} @input=${(event:Event)=>this.#input(frame,event)} @keydown=${(event:KeyboardEvent)=>this.#key(frame,event)}>${this.#query?html`<span class="multi-search-clear-space"></span><button class="multi-search-clear" type="button" aria-label=${state.clearLabel} @click=${(event:MouseEvent)=>this.#clear(frame,event.currentTarget)}>${icon(closePath)}</button>`:nothing}</div></div>
     <div id="multi-options" role="listbox" aria-label=${state.label}>${choices.map(index=>{
      const option=state.options[index];

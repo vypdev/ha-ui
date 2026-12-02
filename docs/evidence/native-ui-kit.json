@@ -1017,7 +1017,7 @@
       ],
       "scenario": "Edit/confirmation reference dialog handles validation, pending/error/retry, long content, focus trap and return in standalone and embedded layouts.",
       "status": "partial",
-      "evidence": "The production editor handles required-field feedback, guarded pending state, retry, draft retention, cancellation and restoring the opener. With the same service name, area, empty labels and enabled state, all 48 original and installed dialog pairs matched the dimensions and the offsets and dimensions of the four rows exactly. The later inline-label layout matched all 144 geometric comparisons and 48 of 72 label field crops pixel for pixel. Three genuine Ingress journeys in the prior cohort tested assigning a label, retaining a selected range across a locale, theme and direction update, retrying a failed app-owned save and reopening with the accepted state. Full-page raster parity and real-device validation remain pending. See installedMatchedRegistryEditor and installedRegistryLabels."
+      "evidence": "The production editor handles required-field feedback, guarded pending state, retry, draft retention, cancellation and restoring the opener. All 48 original and installed dialog pairs matched the dimensions and the offsets and dimensions of the four rows with the same draft. The inline-label layout matched all 144 geometric comparisons and 48 of 72 label field crops pixel for pixel. The adaptive label picker matched the sheet, search and option geometry in 60 compact comparisons and the option geometry in 24 desktop comparisons. Three genuine Ingress journeys in a prior cohort covered label assignment, appearance updates during a draft, save retry and reopening with the accepted state. Full-page raster parity and physical-device validation remain pending. See installedMatchedRegistryEditor, installedRegistryLabels and installedCompactRegistryLabelSheet."
     },
     {
       "id": "HAUI-NativeKit-I46-C044",
@@ -13821,6 +13821,72 @@
       "packedReferencePages": "4f0e09b840e1592e55e87eb66b1884eaffefa8c48b31ac25f7b7145f66ac0e53",
       "packedFrameworks": "74df41ea24f826ca95d42117bae154b671904ce607f80c292dca8b8ddce623cb",
       "packedSsr": "628d5b366526028c6691faf13d5faeba1c989f0583a64c64bf59768ae50d93d7"
+    }
+  },
+  "installedCompactRegistryLabelSheet": {
+    "baselineRevision": "6970a74aebbae84f1915ee0629359f45a2e69c86",
+    "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8 in a disposable loopback Demo instance. The editor uses the same two lab labels as the decorated-label comparison. Each journey opens the picker and verifies focus after keyboard removal. RTL runs set direction on the existing native editor and dialog hosts.",
+    "candidate": "The standalone production example consumes the packaged multiple Select. At widths up to 870 CSS pixels or heights up to 500 CSS pixels, the inline picker presents its search and options in a bottom sheet. Wider and taller layouts use the field-anchored popover.",
+    "referenceSources": {
+      "bottomSheet": {"path": "src/components/ha-bottom-sheet.ts", "sha256": "8a2d5cafacb71161eb620da1b342213f1ff3c95fc6627b49d4481375bd0bf79a"},
+      "searchablePicker": {"path": "src/components/ha-picker-combo-box.ts", "sha256": "b455a1d12ac721a6cce0a322e24df293698d5acd5b43aa643c7f0cbcdfa3c407"}
+    },
+    "coreCohort": "sha256:f2645977d603582ce65a409b98d681f192903d9260893b7d5dceef261359b301",
+    "coreArchiveSha256": "6a629621d4beb094dfb1e11ec004ca5b0e511b7739b9fd9ca2c0699249680622",
+    "candidateBundleSha256": {
+      "html": "0ba37b911cc4e210d702a08d01a738033ac1bf0513c2a3b5313fe46c5aac5927",
+      "script": "426131337ad7d02c6241b29adafbe80a6b61942eb0e32c541247dfc16cedfa44",
+      "style": "808e2c3457df649bcbb282e407e3532ef318054e9444edfc41e38dbfc8fef560"
+    },
+    "matrix": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1, browser locale en-US",
+      "viewportsCssPixels": [[320, 840], [360, 840], [768, 840], [870, 840], [871, 840], [1280, 840], [1280, 480]],
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "pairedJourneys": 84,
+      "exactSheetBoundsSurfaceSearchOptionsAndSwatches": 60,
+      "exactAnchoredOptionAndSwatchBounds": 24,
+      "searchFocusedOnOpen": 84,
+      "focusRestoredAfterKeyboardRemoval": 84,
+      "exactOpenSheetRasters": 0,
+      "changedOpenSheetPixelsPercentRange": [0.25463, 0.55871],
+      "referenceAndCandidatePageDiagnostics": 0
+    },
+    "localVerification": {
+      "strictCheck": true,
+      "sourceTests": 3086,
+      "testFiles": 233,
+      "coveragePercentAllFourMetrics": 100,
+      "simulatedTouchAndVisualViewport": true,
+      "packedBindings": ["React", "Vue", "Angular", "Svelte"],
+      "packedReferencePages": ["list", "detail", "edit"],
+      "packed320pxLabelSheetInSpanishDarkRtlCrossOriginIframe": true,
+      "productionSsr": ["Next.js", "Nuxt", "SvelteKit"]
+    },
+    "androidEmulator": {
+      "android": "17",
+      "chrome": "158.0.8127.44",
+      "visualViewportHeightCssPixels": 866.2857055664062,
+      "layoutViewportHeightCssPixels": 810.2857055664062,
+      "initialSheetTopCssPixels": -8,
+      "correctedSheetTopCssPixels": 48,
+      "sheetBottomMatchesLayoutViewport": true,
+      "searchFocusedOnScriptedOpen": true,
+      "keyboardVisualViewportHeightCssPixels": 489.9047546386719,
+      "nativeVisualResizeEventsWithKeyboard": 0,
+      "animationFramesInKeyboardProbe": 0,
+      "sheetBottomAfterDispatchedResizeCssPixels": 489.90478515625
+    },
+    "remaining": "The original sheet contains a New label action. The open crops retain that difference along with other paint and content differences. The emulator opened the Android keyboard and exposed its reduced visual viewport. The probe received no browser resize events or animation frames and applied a manual resize event to measure the corrected sheet. The native chip detail and new-label flows, genuine Supervisor Ingress on this archive, automatic keyboard reflow, physical touch and Companion remain open.",
+    "receiptSha256": {
+      "comparison": "65cbc3847e761fcb7d20e867a7ec0c2fe9594a01914be3eecf39b7f0bc46f6cb",
+      "summary": "b349655dfaf33bb40ac75cf9fc556fca19533b33de51c05133b3d0a5380e1686",
+      "androidEmulatorGeometry": "5625152ce4492a8c61691f08ab64fb38b11f7c0f50da79c973d9a5a959278b2e",
+      "androidEmulatorKeyboardProbe": "525121ac965f9f3c13a070742e4e2d61be42b2f135d1a8dd5fdcbf076ab9afff",
+      "packedReferencePages": "3922de69e637ac060f809c08cd8be01053ae0f64f760305b722dfb203f020bba",
+      "packedFrameworks": "684bdb05b35cf4a2b0bb0e98e518692517cbb04ff3ce9687e95609da49aa831a",
+      "packedSsr": "3d96a115ce8883d5a1831e2c5b21f576e238239a80ab23c1d860ec2f36a6f9bf"
     }
   },
   "installedRegistryServiceDetail": {

@@ -5,6 +5,7 @@ import {pickerIntent, pickerState, type PickerIntent, type PickerOption, type Pi
 import {pickerIndex, pickerView, pickerWindow, type PickerIndex, type PickerOptionRow, type PickerRow, type PickerView} from '../picker-view.js';
 import {markComponent, registerComponent} from './registration.js';
 import {SelectionPopup} from './selection-popup.js';
+import {SelectionSheetSwipe, selectionSheetViewport} from './selection-sheet.js';
 
 export type PickerEvent = CustomEvent<PickerIntent>;
 
@@ -18,19 +19,6 @@ const paths = {
   check: 'M4 12 9 17 20 6 21.4 7.4 9 19.8 2.6 13.4Z',
 };
 const defaultViewportHeight = 336;
-const compactViewport = '(max-width: 870px), (max-height: 500px)';
-const sheetDirectionThreshold = 6;
-const sheetSwipeSpeed = .5;
-const sheetReleaseWindow = 100;
-
-interface SheetDrag {
-  readonly sheet: HTMLDialogElement;
-  readonly startX: number;
-  readonly startY: number;
-  readonly startedAt: number;
-  movedAt?: number;
-  offset: number;
-}
 
 function glyph(path: string) {
   return html`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d=${path}></path></svg>`;
@@ -189,7 +177,7 @@ export class HaPicker extends LitElement {
   #scroll = 0;
   #height = defaultViewportHeight;
   #syncScroll = false;
-  #sheetDrag?: SheetDrag;
+  #sheetSwipe = new SelectionSheetSwipe(() => this.#close());
 
   get state(): PickerState | undefined {return this.#state;}
 
@@ -236,7 +224,7 @@ export class HaPicker extends LitElement {
     }
     this.#open = true;
     this.#height = defaultViewportHeight;
-    const media = window.matchMedia(compactViewport);
+    const media = window.matchMedia(selectionSheetViewport);
     this.#compact = media.matches;
     this.#layout = new AbortController();
     this.#visibility = new ResizeObserver(entries => {
@@ -256,7 +244,7 @@ export class HaPicker extends LitElement {
   }
 
   #closeSurface(): void {
-    this.#resetSheetDrag();
+    this.#sheetSwipe.reset();
     this.#popup.close();
     const panel = this.#panel;
     if (panel instanceof HTMLDialogElement && panel.open) panel.close();
@@ -385,64 +373,6 @@ export class HaPicker extends LitElement {
     this.#close();
   }
 
-  #startSheetDrag(event: TouchEvent): void {
-    if (event.touches.length !== 1) {
-      this.#resetSheetDrag();
-      return;
-    }
-    const list = this.#list;
-    if (list && list.scrollTop > 0 && event.composedPath().includes(list)) return;
-    const {clientX, clientY} = event.touches[0];
-    event.stopPropagation();
-    this.#sheetDrag = {
-      sheet: event.currentTarget as HTMLDialogElement,
-      startX: clientX, startY: clientY, startedAt: event.timeStamp, offset: 0,
-    };
-  }
-
-  #moveSheetDrag(event: TouchEvent): void {
-    const drag = this.#sheetDrag;
-    if (!drag) return;
-    if (!event.cancelable || event.touches.length !== 1) {
-      this.#resetSheetDrag();
-      return;
-    }
-
-    const {clientX, clientY} = event.touches[0];
-    const horizontal = Math.abs(clientX - drag.startX);
-    const vertical = clientY - drag.startY;
-    if (drag.movedAt === undefined) {
-      if (Math.max(horizontal, Math.abs(vertical)) < sheetDirectionThreshold) return;
-      if (vertical <= horizontal) {
-        this.#resetSheetDrag();
-        return;
-      }
-      drag.sheet.toggleAttribute('data-dragging', true);
-    }
-    event.preventDefault();
-    drag.movedAt = event.timeStamp;
-    drag.offset = Math.max(0, vertical);
-    drag.sheet.style.setProperty('--_sheet-offset', `${drag.offset}px`);
-  }
-
-  #finishSheetDrag(event: TouchEvent): void {
-    const drag = this.#resetSheetDrag();
-    if (!drag || drag.movedAt === undefined) return;
-    const recent = event.timeStamp - drag.movedAt < sheetReleaseWindow;
-    const speed = drag.offset / Math.max(1, drag.movedAt - drag.startedAt);
-    if ((recent && speed > sheetSwipeSpeed) || drag.offset > drag.sheet.offsetHeight / 2) this.#close();
-  }
-
-  #resetSheetDrag(): SheetDrag | undefined {
-    const drag = this.#sheetDrag;
-    this.#sheetDrag = undefined;
-    if (drag) {
-      drag.sheet.removeAttribute('data-dragging');
-      drag.sheet.style.removeProperty('--_sheet-offset');
-    }
-    return drag;
-  }
-
   #leave(event: FocusEvent): void {
     const next = event.relatedTarget;
     if (next instanceof Node && next !== this.#trigger && !(event.currentTarget as HTMLElement).contains(next)) this.#close(false);
@@ -534,8 +464,8 @@ export class HaPicker extends LitElement {
       ${this.#open ? (this.#compact
         ? html`<dialog class="panel" part="panel" id="picker-panel" aria-labelledby="picker-label"
           @cancel=${this.#cancel} @click=${this.#outside}
-          @touchstart=${this.#startSheetDrag} @touchmove=${this.#moveSheetDrag}
-          @touchend=${this.#finishSheetDrag} @touchcancel=${this.#resetSheetDrag}>${this.#body(state)}</dialog>`
+          @touchstart=${(event: TouchEvent) => this.#sheetSwipe.start(event, this.#list)} @touchmove=${this.#sheetSwipe.move}
+          @touchend=${this.#sheetSwipe.finish} @touchcancel=${this.#sheetSwipe.reset}>${this.#body(state)}</dialog>`
         : html`<div popover="manual" class="panel popup" part="panel" id="picker-panel" role="dialog"
           aria-labelledby="picker-label" @focusout=${this.#leave}>${this.#body(state)}</div>`) : nothing}
     </div>`;

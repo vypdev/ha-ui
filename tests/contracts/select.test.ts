@@ -70,6 +70,8 @@ test('multiple dropdown chip layout supports an explicit wrapping row',()=>{
  for(const chipLayout of ['stacked','inline'])expect(state({multiple:true,mode:'dropdown',chipLayout}).chipLayout).toBe(chipLayout);
  for(const chipLayout of [null,1,true,'grid',''])invalid(()=>state({chipLayout}));
  expect(state({multiple:true,mode:'dropdown'}).chipLayout).toBeUndefined();
+ expect(state({chipLayout:'inline',closeLabel:'Cerrar'}).closeLabel).toBe('Cerrar');
+ for(const closeLabel of ['',null,'Close\nnow'])invalid(()=>state({closeLabel}));
 });
 
 test('multiple dropdown decorations are bounded inert option data',()=>{

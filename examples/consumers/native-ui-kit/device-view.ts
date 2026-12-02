@@ -79,7 +79,7 @@ function createRegistrationFields(document: Document, change: (value: Partial<Pi
     if (locale !== previousLocale) {
       const collator = new Intl.Collator(locale);
       labels.state = selectState({label: copy.addLabel, multiple: true, mode: 'dropdown', chipLayout: 'inline',
-        searchLabel: copy.searchLabels, emptyMessage: copy.noLabels, removeLabel: copy.removeLabel,
+        searchLabel: copy.searchLabels, emptyMessage: copy.noLabels, removeLabel: copy.removeLabel, closeLabel: copy.close,
         options: deviceLabels.map(option => ({...option, label: copy[option.value]})).sort((a, b) => collator.compare(a.label, b.label))});
       previousLocale = locale;
     }
