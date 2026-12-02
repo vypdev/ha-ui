@@ -1156,7 +1156,7 @@
       ],
       "scenario": "Chromium, Firefox and WebKit check 320/360/768/1280px, light/dark, EN/ES, RTL, 200% zoom, focus and scroll; report distinct cases separately from repeated matrix runs.",
       "status": "partial",
-      "evidence": "The color-picker revision passed 96 combinations through native Ingress at 100% zoom in Chromium, Firefox and WebKit. It also passed 32 combinations each in Chromium Ingress and standalone at actual 200% tab zoom. Both matrices include 320/360/768/1280 CSS pixel host widths, English/Spanish, light/dark and LTR/RTL. Each journey opened list, detail and editor with zero document horizontal overflow and retained the search and opener focus. The standalone 200% journeys also verified required-field validation focus and internal wheel scroll. Prior receipts cover Chromium and Firefox same-document/standalone and Firefox Ingress and Safari standalone zoom. Safari same-document and Ingress and additional Firefox zoom combinations remain open. See installedNativeIngressAndTabZoom."
+      "evidence": "The color-picker revision passed 96 combinations through native Ingress at 100% zoom in Chromium, Firefox and WebKit. It also passed 32 combinations each in Chromium Ingress and standalone at actual 200% tab zoom. Both matrices include 320/360/768/1280 CSS pixel host widths, English/Spanish, light/dark and LTR/RTL. Each journey opened list, detail and editor with zero document horizontal overflow and retained the search and opener focus. The standalone 200% journeys also verified required-field validation focus and internal wheel scroll. Prior receipts cover Chromium and Firefox same-document/standalone and Firefox Ingress and Safari standalone zoom. The compact-reading revision adds Safari 200% evidence at 400 CSS pixels for native Ingress and same-document mounting. Additional Safari and Firefox real-zoom cases and physical devices remain open. See installedNativeIngressAndTabZoom and safariCurrentPageZoom."
     },
     {
       "id": "HAUI-NativeKit-I46-C057",
@@ -14435,6 +14435,24 @@
     "editor": {"sheetSizeCssPixels": [400, 252], "bodyViewportAndContentCssPixels": [116, 435], "initialAndNotesFocusScrollTopCssPixels": [0, 217]},
     "journey": "Typed Hall in the search field and observed one result. Trusted clicks opened the device and editor. Clearing the name and saving displayed the required message and restored input focus. Focusing maintenance notes scrolled the body and left the actions visible. Escape restored focus to Editar dispositivo. The wheel action was not verified.",
     "receiptSha256": "fa863f44ba62d64bc47353cb416c374d8b93cbc890fa89ffc721d1d2cb414e03"
+  },
+  "safariCurrentPageZoom": {
+    "sourceRevision": "9875b50dadb79de3955cc618a72925e33d56ed65",
+    "coreCohort": "sha256:0c65f5f8ef15d94b1a1fcbe4c583d228a7331f58061c4766268de6bc031876ea",
+    "coreArchiveSha256": "b5378018f3f3e3912080bec08cc6ea5536272f76f68a16536e8242a127da0f59",
+    "browser": "Desktop Safari 27.2 (22625.2.8.11.9) on macOS ARM64",
+    "zoomMethod": "Safari's View menu applied Actual Size and five Zoom In steps in a private window. The reported width changed from 800 to 400 CSS pixels, device pixel ratio from 2 to 4, and visualViewport scale stayed at 1. The single-tab Ingress check had a 300 CSS pixel viewport height at 200 percent. The two-tab checks had a 281 CSS pixel viewport height.",
+    "ingress": {
+      "target": "Stock Home Assistant OS 18.4/Core 2026.11.3/Supervisor 2026.11.0 and the rebuilt HA UI Reference local app. A loopback proxy added an observer to the stock outer document. The protected HTML, JavaScript and CSS matched compactReferenceReadings byte for byte.",
+      "anonymousStatus": 401,
+      "completeAutomatedValidationJourneys": 1,
+      "testedAppearance": {"locale": "en", "theme": "light", "direction": "ltr"},
+      "assertions": "List, detail and editor opened without horizontal overflow. The editor showed required-name validation, restored focus to the name and allowed its body to scroll by 275 CSS pixels. Cancel restored opener focus and the list retained Hall.",
+      "directSafariInputs": "Native Safari inputs cleared the name and invoked Save changes. The error Enter a display name appeared. Escape returned to the detail and Back to devices showed Hall in the search field with one result. In an additional light English RTL probe, the native editor and the filtered Hall row were visible even when the automated observer timed out."
+    },
+    "sameDocument": {"completeAppearanceJourneys": 4, "locale": "en", "themes": ["light", "dark"], "directions": ["ltr", "rtl"], "completeValidationJourneys": 2, "assertions": "List, detail and editor remained horizontally contained. The list filter and editor opener focus were preserved. The two additional validation walks in the light theme checked required-field focus in both directions."},
+    "receiptSha256": {"ingressValidation": "7f8de818fe32f2168fbaec484af990e7ff5346b2e0d574cef765195e1ee80cc8", "ingressAssetAndGeometry": "3b739e5d6f56b427d3d2ed77b8a64ca99c5f6cdbb991b7005fe4967bdf3c758c", "sameDocumentGeometry": "f140e53a8ce9aed9bc218853b0f29241ba21e5beaa084d3c0866884a15a06a1a", "sameDocumentValidation": "2c1ecfc4acad3590ed4e2315540d326376092269c564ae769cdc938679732411"},
+    "remaining": "The observer stopped outside the completed cases. Safari still needs additional appearance and width combinations, a completed two-mount isolation run and physical-device acceptance."
   },
   "embeddedAndStandaloneTabZoom": {
     "candidate": "Two byte-identical packs of the core with the toast live-region containment fix. The standalone app was built from the production reference entry point. The same-document fixture mounted the same compiled components twice and supplied explicit, independent appearance snapshots and palettes.",
