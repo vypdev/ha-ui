@@ -167,9 +167,10 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
     }
     const needle = query.trim().toLocaleLowerCase(locale);
     const integrationName = (device: Device) => device.integration ?? device.registration?.detail?.integration.label ?? copy.exampleIntegration;
-    const filtered = devices.filter(device =>
-      (selectedAreas.length === 0 || selectedAreas.includes(device.area ?? 'unassigned'))
-      && [device.name, device.entityId, areaName(copy, device.area), ...(registry
+    const available = selectedAreas.length === 0 ? devices
+      : devices.filter(device => selectedAreas.includes(device.area ?? 'unassigned'));
+    const filtered = available.filter(device =>
+      [device.name, device.entityId, areaName(copy, device.area), ...(registry
         ? [integrationName(device), device.registration?.model ?? '', device.registration?.manufacturer ?? ''] : [])]
         .some(value => value.toLocaleLowerCase(locale).includes(needle)),
     );
@@ -177,8 +178,11 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
       updateIcons(filtered, dark);
       updateBatteries(filtered, copy, locale);
     }
+    const searchTemplate = available.length === 1 ? copy.registrySearchOne : copy.registrySearchMany;
+    const placeholder = registry ? searchTemplate.replace('{count}', new Intl.NumberFormat(locale).format(available.length)) : undefined;
     const search = searchFiltersState({
       label: copy.devices, searchLabel: copy.search, locale, query, filtersOpen: panelOpen,
+      placeholder,
       groups: [{id: 'area', label: copy.area, mode: 'multiple', selected: selectedAreas,
         options: [...areas, 'unassigned'].map(id => ({id, label: areaName(copy, id === 'unassigned' ? null : id)}))}],
       actions: [{id: 'reset', label: copy.reset}],

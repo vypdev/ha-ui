@@ -9,6 +9,7 @@ around the same element.
 const state = searchFiltersState({
   label: 'Integration devices',
   searchLabel: 'Search devices',
+  placeholder: 'Search 12 devices',
   groups: [{
     id: 'area',
     label: 'Area',
@@ -22,6 +23,9 @@ const state = searchFiltersState({
 ```
 
 Set `state` on `<vyp-ha-search-filters>` or pass it to the framework binding.
+`searchLabel` gives the field its accessible name and supplies the default
+placeholder. Use `placeholder` for visible guidance such as the number of
+devices in a filtered collection. An empty string hides the guidance.
 For a combined table toolbar, pass the same state through `DataTableState.search`. The table takes care of control order and exposes the same search request from its host. [Data table contract](data-table-contract.md)
 Project the results through the default slot. Use the `actions` slot for
 additional app-rendered controls. React takes an `actions` node, Vue uses

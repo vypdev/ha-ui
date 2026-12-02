@@ -57,6 +57,7 @@ export function requestFilter(group: FilterGroup, optionId: string, checked: boo
 export interface SearchFiltersState {
   readonly label: string;
   readonly searchLabel: string;
+  readonly placeholder?: string;
   readonly locale: string;
   readonly labels: SearchFiltersLabels;
   readonly query: string;
@@ -161,12 +162,13 @@ function labels(raw: unknown, fallback: SearchFiltersLabels): SearchFiltersLabel
 }
 
 export function searchFiltersState(raw: unknown): SearchFiltersState {
-  const {label, searchLabel, query = '', locale = 'en-US', labels: overrides = {}, filtersOpen = false,
+  const {label, searchLabel, placeholder, query = '', locale = 'en-US', labels: overrides = {}, filtersOpen = false,
     groups = [], actions = [], results = {phase: 'ready'}, disabled = false} =
-    record(raw, ['label', 'searchLabel', 'query', 'locale', 'labels', 'filtersOpen', 'groups', 'actions', 'results', 'disabled']);
+    record(raw, ['label', 'searchLabel', 'placeholder', 'query', 'locale', 'labels', 'filtersOpen', 'groups', 'actions', 'results', 'disabled']);
   let language: Intl.Locale;
   try {language = new Intl.Locale(title(locale, 48));} catch {throw new SearchFiltersInputError();}
   return Object.freeze({label: title(label), searchLabel: title(searchLabel), query: searchQuery(query), locale: language.toString(),
+    ...(placeholder === undefined ? {} : {placeholder: placeholder === '' ? '' : title(placeholder, 256)}),
     labels: labels(overrides, language.language === 'es' ? spanish : english),
     filtersOpen: bool(filtersOpen), groups: unique(list(groups, 32, group), item => item.id),
     actions: unique(list(actions, 24, option), item => item.id), results: result(results), disabled: bool(disabled)});

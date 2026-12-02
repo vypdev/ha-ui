@@ -815,9 +815,24 @@ async function exerciseRegistryColumns(page: Page, url: string) {
   const visible = await row.locator('.cell').evaluateAll(cells => cells.map(cell => cell.getBoundingClientRect().width).filter(width => width > 0));
   assert.deepEqual(visible, [64, 155, 101]);
   assert.equal(await table.getByRole('columnheader', {name: 'Model', exact: true}).count(), 0);
-  await page.getByRole('searchbox', {name: 'Search devices', exact: true}).fill('Example integration');
+  const search = table.getByRole('searchbox', {name: 'Search devices', exact: true});
+  assert.equal(await search.getAttribute('placeholder'), 'Search 3 devices');
+  await search.fill('Example integration');
   await row.waitFor();
   assert.equal(await table.locator('.data-row').count(), 3);
+  await search.fill('Hall');
+  await row.waitFor({state: 'hidden'});
+  assert.equal(await search.getAttribute('placeholder'), 'Search 3 devices');
+  await search.fill('');
+  await table.getByRole('button', {name: 'Filters', exact: true}).click();
+  const filters = page.getByRole('dialog', {name: 'Filters', exact: true});
+  await filters.getByRole('checkbox', {name: 'Hall', exact: true}).check();
+  await filters.getByRole('button', {name: 'Show results (1)', exact: true}).click();
+  assert.equal(await search.getAttribute('placeholder'), 'Search 1 device');
+
+  await page.goto(url + '?list=registry&locale=es');
+  const translatedSearch = table.getByRole('searchbox', {name: 'Buscar dispositivos', exact: true});
+  assert.equal(await translatedSearch.getAttribute('placeholder'), 'Buscar 3 dispositivos');
 }
 
 export async function exerciseReferencePages(root: string, consumer: string, browser: Browser, parent: string) {
@@ -898,7 +913,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
         localizedIframe: true, isolatedSameDocumentRoutes: true},
       registryScroll: {rows: 62, widths: [320, 1280], separateOriginIframe: true,
         onePageWithoutPager: true, fixedSearchAndNavigation: true, lastRowOpens: true},
-      registryColumns: {wideProportionalSizing: true, compactFixedBatteryWidth: 101, retainedHiddenColumn: true, metadataSearch: true},
+      registryColumns: {wideProportionalSizing: true, compactFixedBatteryWidth: 101, retainedHiddenColumn: true,
+        metadataSearch: true, searchPlaceholderUsesFilterCount: true, localizedSearchPlaceholder: true},
       compactReadings: {widths: [320, 360, 411, 768], localizedSingleLineStatus: true, longRowName: true, containedSelection: true},
       registryEditor: {optionalAlias: true, labels: true, wrappedLabelsAt320: true, keyboardLabelRemoval: true,
         initialFocus: 'surface', switchLabelGapCssPixels: 23, decoratedLabelChipsAndOptions: true, compactLabelSheet: true,

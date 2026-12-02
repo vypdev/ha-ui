@@ -35,6 +35,14 @@ test('supplies immutable locale defaults and accepts exact Unicode searches', ()
   expect(searchQuery('🧑'.repeat(256))).toHaveLength(512);
 });
 
+test('keeps the optional placeholder independent of the search label', () => {
+  expect(searchFiltersState(config)).not.toHaveProperty('placeholder');
+  const state = searchFiltersState({...config, placeholder: 'Buscar 2 dispositivos'});
+  expect(state).toMatchObject({searchLabel: 'Search devices', placeholder: 'Buscar 2 dispositivos'});
+  expect(searchFiltersState(state)).toEqual(state);
+  expect(searchFiltersState({...state, placeholder: ''}).placeholder).toBe('');
+});
+
 test('proposes bounded group changes and retains accepted values for disabled and unknown options', () => {
   const {groups: [multiple, single]} = searchFiltersState({...config, groups: [group, {...group, id: 'one', mode: 'single'}]});
   expect(requestFilter(multiple, 'missing', true)).toBeNull();
@@ -82,6 +90,7 @@ test.each([
   null, ['invalid'], 7, {...config, [Symbol('hidden')]: true}, {...config, unexpected: false},
   {...config, get query() {throw new Error('unread');}},
   {...config, query: false}, {...config, query: '🧑'.repeat(257)}, {...config, query: '\n'}, {...config, query: '\ud800'},
+  {...config, placeholder: false}, {...config, placeholder: '\n'}, {...config, placeholder: 'x'.repeat(257)},
   {...config, label: ''}, {...config, locale: 'en_US'}, {...config, labels: {unknown: 'Option'}},
   {...config, disabled: 1}, {...config, groups: null}, {...config, groups: Array(33).fill(group)},
   {...config, groups: Array(1)}, {...config, groups: Object.defineProperty([group], '0', {get() {throw new Error('unread');}})},

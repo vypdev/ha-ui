@@ -416,7 +416,7 @@ export class HaSearchFilters extends LitElement {
   protected render() {
     const state = this.#state;
     if (!state) return nothing;
-    const {label, searchLabel, query, locale, labels, groups, results, actions, disabled} = state;
+    const {label, searchLabel, placeholder = searchLabel, query, locale, labels, groups, results, actions, disabled} = state;
     const tableToolbar = this.hasAttribute('data-vyp-ha-table-toolbar');
     const compact = this.#compact, docked = !compact && this.#paneOpen;
     const active = groups.reduce((count, group) => count + group.selected.length, 0);
@@ -429,7 +429,7 @@ export class HaSearchFilters extends LitElement {
       : results.message;
     const search = html`<div class="search" part="search" role="search" aria-label=${searchLabel}>
       ${icon(tableToolbar ? paths.tableSearch : paths.search)}
-      <input type="search" aria-label=${searchLabel} placeholder=${searchLabel} ?disabled=${disabled}
+      <input type="search" aria-label=${searchLabel} placeholder=${placeholder} ?disabled=${disabled}
         @input=${this.#commitQuery} @keydown=${this.#searchKey}
         @compositionstart=${() => {this.#composing = true;}}
         @compositionend=${() => {this.#composing = false; this.#sendQuery();}}>

@@ -133,6 +133,22 @@ test('preserves the caret when the framework accepts an edit after the event', a
   expect(input.selectionEnd).toBe(3);
 });
 
+test('updates visible search guidance while preserving the name, focus and caret', async () => {
+  const element = await mount({query: 'Lamp'});
+  const log = listen(element);
+  const input = element.shadowRoot!.querySelector<HTMLInputElement>('input[type=search]')!;
+  await expect.element(search()).toHaveAttribute('placeholder', 'Search devices');
+  input.focus();
+  input.setSelectionRange(1, 3);
+  element.state = {...element.state!, placeholder: 'Search 2 devices'};
+  await expect.element(search()).toHaveAttribute('placeholder', 'Search 2 devices');
+  expect(element.shadowRoot?.activeElement).toBe(input);
+  expect([input.value, input.selectionStart, input.selectionEnd]).toEqual(['Lamp', 1, 3]);
+  element.state = {...element.state!, placeholder: ''};
+  await expect.element(search()).toHaveAttribute('placeholder', '');
+  expect(log).not.toHaveBeenCalled();
+});
+
 test('docks filters, preserves controlled checkbox and radio states, and restores focus', async () => {
   const element = await mount();
   let veto = true;

@@ -168,6 +168,7 @@ export async function exerciseFrameworkSettings(page:Page){
  assert.equal(await row.isChecked(),true);
  const search=page.locator('#bound-search');
  const query=search.getByRole('searchbox',{name:'Installed search',exact:true});
+ assert.equal(await query.getAttribute('placeholder'),'Search 2 installed devices');
  await query.fill('blocked');
  assert.equal(await query.inputValue(),'');
  await search.getByText('Installed device results',{exact:true}).waitFor();
@@ -183,6 +184,7 @@ export async function exerciseFrameworkSettings(page:Page){
  await filterDialog.waitFor({state:'hidden'});
  const filterToggle=search.getByRole('button',{name:'Filters (1)',exact:true});
  assert.equal(await filterToggle.evaluate(button=>button.matches(':focus')),true);
+ assert.equal(await query.getAttribute('placeholder'),'Search 1 installed device');
  await search.getByRole('button',{name:'Add installed device',exact:true}).click();
  await search.getByRole('button',{name:'Retry addition',exact:true}).click();
  await search.getByText('Installed device results',{exact:true}).waitFor();
