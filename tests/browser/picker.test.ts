@@ -93,6 +93,106 @@ test('uses the HA field, search and row sizes in the compact sheet and desktop p
   await expect.element(button('Area')).toBeVisible();
 });
 
+function touch(target: Element, type: string, time: number, x: number, y: number, contacts = 1, cancelable = true) {
+  const points = Array.from({length: contacts}, (_, index) =>
+    new Touch({identifier: index, target, clientX: x + index * 10, clientY: y}));
+  const ending = type === 'touchend' || type === 'touchcancel';
+  const event = new TouchEvent(type, {bubbles: true, composed: true, cancelable, touches: ending ? [] : points, changedTouches: points});
+  Object.defineProperty(event, 'timeStamp', {value: time});
+  target.dispatchEvent(event);
+  return event;
+}
+
+test('tracks a downward sheet gesture, restores its position on cancellation and keeps list scrolling independent', async () => {
+  const element = await mount(areaPickerState({
+    label: 'Area', value: 'area-0',
+    options: Array.from({length: 40}, (_, index) => ({id: `area-${index}`, label: `Area ${index}`})),
+  }), 360, 800);
+  element.style.setProperty('--vyp-ha-motion-duration', '0ms');
+  const requests = vi.fn();
+  element.addEventListener('ha-picker-request', requests);
+  await trigger('Area').click();
+  const root = element.shadowRoot!;
+  const sheet = root.querySelector('dialog')!;
+  const handle = root.querySelector('.sheet-close')!;
+  const list = root.querySelector<HTMLElement>('.list')!;
+  const top = () => sheet.getBoundingClientRect().top;
+  expect(top()).toBe(48);
+
+  touch(handle, 'touchstart', 100, 180, 56);
+  expect(touch(handle, 'touchmove', 120, 181, 59).defaultPrevented).toBe(false);
+  expect(touch(handle, 'touchmove', 150, 182, 136).defaultPrevented).toBe(true);
+  expect(top()).toBe(128);
+  touch(handle, 'touchmove', 152, 182, 50);
+  expect(top()).toBe(48);
+  touch(handle, 'touchcancel', 155, 182, 136);
+  expect(top()).toBe(48);
+  expect(sheet.open).toBe(true);
+
+  for (const [x, y] of [[225, 61], [180, 36]]) {
+    touch(handle, 'touchstart', 200, 180, 56);
+    expect(touch(handle, 'touchmove', 230, x, y).defaultPrevented).toBe(false);
+    touch(handle, 'touchend', 240, x, y);
+    expect(top()).toBe(48);
+  }
+
+  touch(handle, 'touchstart', 300, 180, 56);
+  touch(handle, 'touchmove', 355, 180, 122);
+  touch(handle, 'touchend', 480, 180, 122);
+  expect(top()).toBe(48);
+  expect(sheet.open).toBe(true);
+
+  list.scrollTop = 192;
+  touch(list, 'touchstart', 500, 140, 180);
+  expect(touch(list, 'touchmove', 540, 140, 300).defaultPrevented).toBe(false);
+  touch(list, 'touchend', 550, 140, 300);
+  expect(top()).toBe(48);
+  expect(list.scrollTop).toBe(192);
+
+  list.scrollTop = 0;
+  touch(list, 'touchstart', 600, 140, 180);
+  expect(touch(list, 'touchmove', 640, 140, 270, 1, false).defaultPrevented).toBe(false);
+  touch(list, 'touchend', 650, 140, 270);
+  expect(sheet.open).toBe(true);
+
+  touch(handle, 'touchstart', 700, 180, 56);
+  touch(handle, 'touchmove', 730, 180, 135);
+  touch(handle, 'touchstart', 740, 180, 135, 2);
+  expect(top()).toBe(48);
+  touch(handle, 'touchstart', 750, 180, 56);
+  touch(handle, 'touchmove', 760, 180, 90, 2);
+  touch(handle, 'touchend', 770, 180, 90);
+  touch(handle, 'touchstart', 780, 180, 56);
+  touch(handle, 'touchend', 790, 180, 56);
+  expect(sheet.open).toBe(true);
+
+  touch(list, 'touchstart', 800, 140, 180);
+  expect(touch(list, 'touchmove', 840, 140, 280).defaultPrevented).toBe(true);
+  touch(list, 'touchend', 855, 140, 280);
+  await expect.element(popup('Area')).not.toBeInTheDocument();
+  expect(root.activeElement?.className).toBe('trigger');
+  expect(element.state!.value).toBe('area-0');
+  expect(requests).not.toHaveBeenCalled();
+
+  await trigger('Area').click();
+  const laterHandle = root.querySelector('.sheet-close')!;
+  touch(laterHandle, 'touchstart', 1000, 180, 56);
+  touch(laterHandle, 'touchmove', 1850, 180, 466);
+  touch(laterHandle, 'touchend', 2010, 180, 466);
+  await expect.element(popup('Area')).not.toBeInTheDocument();
+
+  element.state = areaPickerState({...element.state!, options: []});
+  await trigger('Area').click();
+  const emptySheet = root.querySelector('dialog')!;
+  const emptyHandle = root.querySelector('.sheet-close')!;
+  touch(emptyHandle, 'touchstart', 2100, 180, 56);
+  touch(emptyHandle, 'touchmove', 2160, 180, 156);
+  expect(emptySheet.getBoundingClientRect().top).toBe(148);
+  await page.viewport(1280, 900);
+  await expect.poll(() => root.querySelector('.popup')?.matches(':popover-open')).toBe(true);
+  expect(emptySheet.style.getPropertyValue('--_sheet-offset')).toBe('');
+});
+
 test('matches name, description, alias or ID, skips disabled rows and retains state on veto', async () => {
   const element = await mount(entity({value: 'sensor.meter'}));
   const observed = vi.fn();

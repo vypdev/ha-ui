@@ -1037,7 +1037,7 @@
       ],
       "scenario": "Area picker renders inert area metadata, empty/missing data and controlled selection with bounded labels.",
       "status": "partial",
-      "evidence": "The shared renderer accepts bounded area IDs and literal metadata, reports missing and empty entries with localized copy, and preserves the query while changing between the modal and anchored modes. All four installed adapters select supplied areas. Next.js, Nuxt and SvelteKit pass area search and selection after hydration. In 36 independent native comparisons, the panel and search matched geometry in the anchored and sheet modes and the keyboard accepted the same area. Complete raster comparisons and physical-device acceptance remain open."
+      "evidence": "The shared renderer accepts bounded area IDs and literal metadata, reports missing and empty entries with localized copy, and preserves the query while changing between the modal and anchored modes. All four installed adapters select supplied areas. Next.js, Nuxt and SvelteKit pass area search and selection after hydration. In 36 independent native comparisons, the panel and search matched geometry in the anchored and sheet modes and the keyboard accepted the same area. The installed picker sheet and original HA agreed on dismissal across 44 emulated Chromium touch journeys spanning entity, area and icon pickers. Complete raster comparisons and physical-device acceptance remain open."
     },
     {
       "id": "HAUI-NativeKit-I46-C046",
@@ -12712,13 +12712,58 @@
       "shortWideSheetBoundsCssPixels": [340, 48, 600, 432],
       "entityAndAreaFirstFilteredRowHeightsCssPixels": {"entityWithSupportingText": 64, "areaWithoutSupportingText": 48}
     },
-    "remaining": "Complete field and open-panel raster parity remains partial. Catalog content and the surrounding settings page differ. The native icon picker offers a custom-value row, while the app-owned kit contract selects supplied entries. Source tests cover clear search, Home and End and hide or resize handling. Native swipe dismissal, physical touch, virtual keyboards, Companion and matching-head remote qualification remain open.",
+    "remaining": "Complete field and open-panel raster parity remains partial. Catalog content and the surrounding settings page differ. The native icon picker offers a custom-value row, while the app-owned kit contract selects supplied entries. Source tests cover clear search, Home and End and hide or resize handling. The subsequent sheet gesture comparison is recorded in installedPickerSwipe. Physical touch, virtual keyboards, Companion and matching-head remote qualification remain open.",
     "receiptSha256": {
       "baselineChromium": "95e1e5a0ae8659838026a89ce8373c283a08160bc24b4914a955cb12752e55d1",
       "chromium": "75347ad496382b9466d40e846a89f92b56d18ee3129d4df7b6978e711b8197df",
       "firefox": "8033d551314cd228ea9af8f421ad885478b4fcf804f579438ec91c5aefd71c7e",
       "webkit": "6b90c431c503ca1cdf5014a54a9648efa752af8ba69bd92d05be33daf8080dd1",
       "measurementSummary": "0c6fcac9afcfdabbed5ef7c3df47d3b12fdcb3f7f2147955647a814bde34491c"
+    }
+  },
+  "installedPickerSwipe": {
+    "reference": "Unmodified entity, area and icon pickers served by Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The original picker opens the stock ha-bottom-sheet.",
+    "candidate": "A production standalone fixture imports the installed core archive. A second pack reproduced that archive byte for byte.",
+    "cohort": "sha256:96a1b271488445787137ccb14b57a7aad0572337f9753f4c3fe168564d2fca69",
+    "reproducibleCoreArchiveSha256": "a7ff49a07834a4792d86c20e9819d193dc2278286d19c08705def816a47a2f9f",
+    "bundleSha256": {
+      "html": "531ef83328634d8053453d8d949ff5f88c4ae0ed6ce7aa0c54f8d183a00e3040",
+      "script": "33878a5d68acd80772cf4bf9bc0ab581d03cd253440b60c7246e41e201530acd",
+      "style": "5494740041a1726f68fb99e25d753d1862c761f01bf92b28a07378ea142a29c1"
+    },
+    "nativeComparison": {
+      "browser": "Chromium 156.0.8078.4 with emulated touch on macOS ARM64",
+      "viewportsCssPixels": [[360, 800], [1280, 480]],
+      "sheetHeightsCssPixels": [752, 432],
+      "baseline": "The installed sheet stayed stationary in five spot checks and missed two native dismissals.",
+      "pairedJourneys": 44,
+      "matchingDismissalOrRetention": 44,
+      "matchingDisplacementWhileHeld": 38,
+      "dismissalsWithInstalledFocusRestored": 18,
+      "dismissals": 18,
+      "matchingLongIconListScrollWithSheetRetained": 2,
+      "runtimeErrors": 0,
+      "observedDifference": "In the six predominantly horizontal journeys both sheets stayed open. HA tracked 12 CSS pixels of vertical drift and the kit kept the sheet at rest."
+    },
+    "installedSyntheticGestures": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "verified": "Accepted icon retained, higher list scroll retained, canceled drag reset, and dismissal restored focus."
+    },
+    "androidEmulator": {
+      "android": "17",
+      "chrome": "158.0.8127.44",
+      "observed": "The installed picker mounted in the browser DOM at 411 by 810 CSS pixels. Chrome showed its system unresponsive dialog during the first emulated touch. The run did not reach keyboard input or dismissal.",
+      "staticControl": "A separate page with only native HTML loaded in DevTools. Its web surface stayed black before and after the tap, with identical screenshot bytes, and the keyboard did not open.",
+      "unresponsiveScreenshotSha256": "4c554fe36df07dd0da106458f72253a9f7dee48023bfa704f5d101d60848368c",
+      "staticControlScreenshotSha256": "1cbeec1e2b0637bbeb10c5c538c3ffa6cba132f3d32efef80eb5de7f2a051b5f",
+      "staticControlReceiptSha256": "43a2ef23d4c3cfdbc478fbe8bef568abe98b9ce8f320c37a7a5738e81922dbf3"
+    },
+    "localQualification": "All 3067 source tests in 233 files pass with full global and per-file coverage. Strict typing and the clean package lifecycle tests in React, Vue, Angular and Svelte pass.",
+    "remaining": "Physical touch, virtual keyboards, Companion, complete raster comparison and matching-head remote qualification remain open.",
+    "receiptSha256": {
+      "baselineChromium": "cb45bff8d04cfe923da97bc84d44c6441837b58d65f92fe189b9f1c8eb4206d5",
+      "nativeChromium": "05d02dc268234cbc4a24d18e10a3674d7d2310400b47f194fc4e0ceda5fd587b",
+      "installedSyntheticGestures": "a38c9acee634094fb98fd5ca47d5bfdc2b8e700b289c33f1a7447d003881393e"
     }
   },
   "installedShellSectionsIncrement": {

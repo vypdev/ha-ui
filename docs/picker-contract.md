@@ -60,8 +60,12 @@ Wide viewports use an anchored surface that keeps its opening height
 when the list is filtered. At 870 CSS px or less, or below 501 CSS px of
 height, the picker uses a bottom-sheet dialog with a 600 px width cap and
 at least 48 px above the sheet. The sheet handle, Escape and backdrop
-dismiss the dialog. The application supplies the registry data and owns
-any Home Assistant operations.
+dismiss the dialog. A downward swipe from the handle or from the list at
+its top also closes the sheet. Short or canceled drags return the sheet
+to its resting position. A touch that starts in a scrolled list scrolls
+the list, and dismissing the sheet preserves the accepted selection.
+The application supplies the registry data and owns any Home Assistant
+operations.
 
 The interaction and layout reference is Home Assistant frontend 20261028.8.
 [Shared picker](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-generic-picker.ts),
