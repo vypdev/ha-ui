@@ -9,6 +9,8 @@ describe('shell presentation state', () => {
       navigationLabel: 'Secciones', openLabel: 'Abrir menú', closeLabel: 'Cerrar menú'});
     expect(state.drawerOpen).toBe(true);
     expect(Object.isFrozen(state)).toBe(true);
+    expect(shellState({title: 'Devices', compactToolbar: true}).compactToolbar).toBe(true);
+    expect(shellState({title: 'Devices', compactToolbar: false})).toEqual(shellState({title: 'Devices'}));
     for (const reason of ['toggle', 'dismiss', 'escape', 'backdrop']) {
       const intent = shellIntent({open: false, reason});
       expect(intent.reason).toBe(reason);
@@ -20,7 +22,7 @@ describe('shell presentation state', () => {
   it('rejects invalid labels and requests or opening a second drawer inside a host page', () => {
     for (const raw of [null, [], 4, {title: 'Home', [Symbol()]: 'unknown'}, {title: 'Home', extra: true},
       {title: ''}, {title: 'Home', context: 'outside'}, {title: 'Home', drawerOpen: true},
-      {title: 'Home', drawerOpen: 'true'}, {title: 'Home', navigationLabel: ''},
+      {title: 'Home', drawerOpen: 'true'}, {title: 'Home', compactToolbar: 'true'}, {title: 'Home', navigationLabel: ''},
       {title: 'Home', openLabel: ''}, {title: 'Home', closeLabel: ''}]) {
       expect(() => shellState(raw)).toThrow('invalid_shell');
     }

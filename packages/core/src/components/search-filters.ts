@@ -166,11 +166,15 @@ export class HaSearchFilters extends LitElement {
     }
     @container (max-width: 870px) {
       :host([data-vyp-ha-table-toolbar]) .toolbar {
+        position: var(--ha-compact-toolbar-position, static); inset-block-start: 0; z-index: 3;
         display: grid; grid-template-columns: minmax(0, 1fr); gap: 0;
-        min-block-size: 0; padding: 0; border: 0; background: var(--_surface);
+        min-block-size: 0; padding: 0; border: 0; background: var(--ha-compact-toolbar-background, var(--_surface));
       }
       :host([data-vyp-ha-table-toolbar]) .search {
-        margin: 8px 16px 7px; min-block-size: 40px;
+        margin-block: 8px;
+        margin-inline: var(--ha-compact-toolbar-leading-space, 16px) 16px;
+        block-size: 40px;
+        min-block-size: 40px;
       }
       .table-commands {
         box-sizing: border-box; display: flex; flex-wrap: nowrap; align-items: center;

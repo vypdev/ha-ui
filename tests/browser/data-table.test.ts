@@ -160,7 +160,7 @@ test('combines the toolbar at desktop width and adapts to both a docked pane and
   table.style.width = '780px';
   const searchFrame = searchRoot.querySelector('.search')!;
   expect(searchFrame.getBoundingClientRect().height).toBe(40);
-  expect(searchRoot.querySelector('.toolbar')!.getBoundingClientRect().height).toBe(112);
+  expect(searchRoot.querySelector('.toolbar')!.getBoundingClientRect().height).toBe(113);
   await click('Filters');
   await expect.element(page.getByRole('complementary', {name: 'Filters'})).toBeVisible();
   expect(root.querySelector('.data-row')!.getBoundingClientRect().height).toBe(72);
@@ -203,6 +203,11 @@ test('combines the toolbar at desktop width and adapts to both a docked pane and
   expect(secondary.getBoundingClientRect().top - primary.getBoundingClientRect().bottom).toBe(2);
   await expect.element(page.getByRole('columnheader', {name: 'Entity'})).toBeInTheDocument();
   await expect.element(button('Entity')).not.toBeInTheDocument();
+
+  table.state = {...table.state!, search: {...search, query: 'Lamp'}};
+  await expect.element(button('Clear search')).toBeVisible();
+  expect(narrowSearch.getBoundingClientRect().height).toBe(40);
+  expect(firstRow.getBoundingClientRect().top).toBe(rail.getBoundingClientRect().bottom);
 
   table.state = {...table.state!, search: {...search, results: {phase: 'empty', message: 'No matches'}}};
   await expect.poll(() => status.textContent).toBe('No matches');

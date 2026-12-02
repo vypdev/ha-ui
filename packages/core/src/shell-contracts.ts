@@ -7,6 +7,7 @@ export interface ShellState {
   readonly openLabel: string;
   readonly closeLabel: string;
   readonly drawerOpen: boolean;
+  readonly compactToolbar?: boolean;
 }
 
 export type ShellIntent = Readonly<{
@@ -33,14 +34,16 @@ function record(raw: unknown, keys: readonly string[]): Record<string, unknown> 
 
 export function shellState(raw: unknown): ShellState {
   const {
-    title, context = 'embedded', drawerOpen = false,
+    title, context = 'embedded', drawerOpen = false, compactToolbar = false,
     navigationLabel = 'Application navigation', openLabel = 'Open navigation', closeLabel = 'Close navigation',
-  } = record(raw, ['title', 'context', 'drawerOpen', 'navigationLabel', 'openLabel', 'closeLabel']);
+  } = record(raw, ['title', 'context', 'drawerOpen', 'compactToolbar', 'navigationLabel', 'openLabel', 'closeLabel']);
   if (!presentationText(title, 256)
     || !presentationText(navigationLabel, 256) || !presentationText(openLabel, 256) || !presentationText(closeLabel, 256)
     || (context !== 'embedded' && context !== 'standalone')
+    || typeof compactToolbar !== 'boolean'
     || typeof drawerOpen !== 'boolean' || (drawerOpen && context === 'embedded')) throw new ShellInputError();
-  return Object.freeze({title, context, navigationLabel, openLabel, closeLabel, drawerOpen});
+  return Object.freeze({title, context, navigationLabel, openLabel, closeLabel, drawerOpen,
+    ...(compactToolbar ? {compactToolbar} : {})});
 }
 
 export function shellIntent(raw: unknown): ShellIntent {

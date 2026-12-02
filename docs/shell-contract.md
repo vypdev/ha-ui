@@ -19,6 +19,14 @@ Links and route selection belong to the application.
 Project a `vyp-ha-list` of links for theme-aware navigation rows and current
 page styling in the docked sidebar and drawer.
 
+Set `compactToolbar: true` on a page that starts with a `DataTable` using
+integrated search. At 870 px or less, the search field and the standalone
+drawer toggle share the header row. The page title stays available to
+assistive technology. Project compact commands through the table toolbar.
+The shell's `leading` and `actions` slots appear in the wide layout for
+this mode. Leave `compactToolbar` unset for pages with a standard title and
+toolbar at every width, including device detail pages. [Data table contract](data-table-contract.md)
+
 Standalone mode docks the sidebar above 870 px of available container width.
 At 870 px or less, it moves the same navigation into a native modal dialog.
 The threshold matches Home Assistant's

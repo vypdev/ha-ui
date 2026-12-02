@@ -169,7 +169,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
     const activeId = route.kind === 'list' ? null : route.id;
     const device = devices.find(item => item.id === activeId);
     shell.state = shellState({title: device?.name ?? copy.devices,
-      context: options.context === 'standalone' ? 'standalone' : 'embedded', drawerOpen,
+      context: options.context === 'standalone' ? 'standalone' : 'embedded', drawerOpen, compactToolbar: !device,
       navigationLabel: copy.navigation, openLabel: copy.openNavigation, closeLabel: copy.closeNavigation});
     sidebar.state = listState({label: copy.navigation, items: [{id: 'devices', label: copy.devices, href: routeHref({kind: 'list'}), current: route.kind === 'list'}]});
     back.hidden = !device;

@@ -34,6 +34,8 @@ The `ha-data-table-request` event is cancelable. It carries a sort or group choi
 
 Supply the optional `search` state using `searchFiltersState()` from `@vypdev/ha-ui/search-filters-contracts` to combine filters, selection, search, grouping, sorting and application actions. At 870 px or less, the search field occupies the first row and the commands share a horizontally scrollable second row. Moving keyboard focus reveals the focused command, including controls projected from a nested shadow root. The filter badge counts groups with an active selection. The filter pane opens in a modal at 600 px or less. When it docks beside the table, the table adapts to the remaining results width. The ready count is announced through the status region. Loading, empty and error messages remain visible.
 
+The compact search field stays 40 px high while typing and clearing. When the table starts an application shell page, enable `compactToolbar` on the shell to use the same search field in the compact page header. The input, its selection and focus persist while the container changes width. [Application shell contract](shell-contract.md)
+
 The table sends the cancelable `ha-search-filters-request` event from its host. React and Svelte expose `onSearchRequest` and `onSearchIntent` callbacks. Vue and Angular expose `searchRequest` and `searchIntent` events. Call `preventDefault()` in the request handler to veto a request before the intent callback runs. Update the search state and the rows together when accepting a query or filter change. [Search and filters contract](search-filters-contract.md)
 
 ## Column customization

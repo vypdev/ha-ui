@@ -40,6 +40,37 @@ export class HaAppShell extends LitElement {
       font: inherit; font-size: var(--ha-font-size-xl, 20px); font-weight: var(--ha-font-weight-medium, 500);}
     .actions {display: flex; flex: 0 1 auto; min-inline-size: 0; flex-wrap: wrap; justify-content: flex-end;}
     .content {min-inline-size: 0;}
+    .main[data-compact-toolbar] {display: grid; grid-template: "page" auto / minmax(0, 1fr);}
+    .main[data-compact-toolbar] > :is(header, .content) {grid-area: page;}
+    .main[data-compact-toolbar] > header {
+      align-self: start;
+      padding-inline: var(--ha-space-1, 4px);
+      border: 0;
+      background: transparent;
+      pointer-events: none;
+    }
+    .main[data-compact-toolbar] > header > :is(slot, .actions) {display: none;}
+    .main[data-compact-toolbar] h1 {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .main[data-compact-toolbar] .toggle {
+      inline-size: 48px;
+      block-size: 48px;
+      color: var(--secondary-text-color, #595959);
+      pointer-events: auto;
+    }
+    .main[data-compact-toolbar] > .content {
+      --ha-compact-toolbar-position: sticky;
+      --ha-compact-toolbar-background: var(--app-header-background-color, var(--card-background-color, #fff));
+    }
+    .shell[data-standalone] .main[data-compact-toolbar] > .content {
+      --ha-compact-toolbar-leading-space: 52px;
+    }
     .sidebar {
       box-sizing: border-box;
       border: 0;
@@ -170,7 +201,7 @@ export class HaAppShell extends LitElement {
           <dialog id="drawer" class="sidebar" part="sidebar" aria-labelledby="drawer-heading"
             @cancel=${this.#cancel} @click=${this.#backdrop}>${navigation}</dialog>
           ` : html`<aside class="sidebar" part="sidebar">${navigation}</aside>` : nothing}
-        <div class="main">
+        <div class="main" ?data-compact-toolbar=${this.#compact && state.compactToolbar}>
           <header part="header">
             ${standalone && this.#compact ? html`
               <button type="button" class="toggle" aria-label=${state.openLabel}

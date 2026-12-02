@@ -1,13 +1,26 @@
 import assert from 'node:assert/strict';
 import {cp, mkdir, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
-import type {Browser, Page} from 'playwright';
+import type {Browser, FrameLocator, Locator, Page} from 'playwright';
 import {build, preview} from 'vite';
 
 const device = 'Hall temperature sensor';
 const renamed = 'Entrance temperature sensor';
 const hallRoute = /#\/devices\/hall-sensor$/u;
 const editRoute = /#\/devices\/hall-sensor\/edit$/u;
+
+async function assertCompactList(scope: Page | FrameLocator | Locator, leadingSpace: number) {
+  const shell = scope.locator('vyp-ha-app-shell');
+  await shell.locator('[data-compact-toolbar]').waitFor();
+  const header = (await shell.locator('.main > header[part=header]').boundingBox())!;
+  const search = (await scope.locator('vyp-ha-search-filters .search').boundingBox())!;
+  const firstRow = (await scope.locator('vyp-ha-data-table .data-row').first().boundingBox())!;
+  assert.equal(header.height, 56);
+  assert.equal(search.y - header.y, 8);
+  assert.equal(search.x - header.x, leadingSpace);
+  assert.equal(search.height, 40);
+  assert.equal(firstRow.y - header.y, 113);
+}
 
 async function exerciseStandalone(page: Page, url: string) {
   await page.setViewportSize({width: 1280, height: 900});
@@ -20,6 +33,29 @@ async function exerciseStandalone(page: Page, url: string) {
   const search = page.getByRole('searchbox', {name: 'Search devices'});
   const table = page.getByRole('table');
   const hall = table.getByRole('button', {name: device, exact: true});
+  await search.fill('Hall');
+  const sameInput = (await search.elementHandle())!;
+  await search.evaluate(element => (element as HTMLInputElement).setSelectionRange(1, 3));
+  await page.setViewportSize({width: 320, height: 760});
+  await assertCompactList(page, 52);
+  assert.equal(await search.evaluate((element, input) => element === input && element.matches(':focus'), sameInput), true);
+  assert.deepEqual(await search.evaluate(element => {
+    const input = element as HTMLInputElement;
+    return [input.value, input.selectionStart, input.selectionEnd];
+  }), ['Hall', 1, 3]);
+  const drawer = page.getByRole('button', {name: 'Open navigation'});
+  await drawer.click();
+  await page.getByRole('dialog', {name: 'Integration settings'}).waitFor();
+  await page.keyboard.press('Escape');
+  assert.equal(await drawer.evaluate(element => element.matches(':focus')), true);
+  await page.getByRole('button', {name: 'Clear search'}).click();
+  assert.equal(await search.inputValue(), '');
+  await assertCompactList(page, 52);
+  await page.setViewportSize({width: 1280, height: 900});
+  await page.locator('vyp-ha-app-shell [data-compact-toolbar]').waitFor({state: 'detached'});
+  assert.equal(await search.evaluate((element, input) => element === input && element.matches(':focus'), sameInput), true);
+  await sameInput.dispose();
+
   const temperature = table.getByRole('columnheader', {name: 'Temperature', exact: true});
   await temperature.waitFor();
   assert.equal((await temperature.boundingBox())?.width, 112);
@@ -143,6 +179,7 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   await frame.getByRole('table').waitFor();
   assert.equal(await frame.getByRole('main').count(), 1);
   assert.equal(await frame.getByRole('navigation').count(), 0);
+  await assertCompactList(frame, 16);
   const send = (snapshot: unknown) => page.locator('#example').evaluate((element, payload) => {
     (element as HTMLIFrameElement).contentWindow!.postMessage({type: 'ha-ui:appearance', snapshot: payload.snapshot}, payload.origin);
   }, {origin, snapshot});
@@ -199,6 +236,9 @@ async function exerciseSameDocument(page: Page, url: string) {
   assert.equal(await page.getByRole('main').count(), 1);
   assert.equal(await page.getByRole('navigation').count(), 0);
   assert.equal(await first.evaluate(element => getComputedStyle(element).getPropertyValue('--primary-text-color').trim()), '#435566');
+  await first.evaluate(element => {element.style.width = '320px';});
+  await assertCompactList(first, 16);
+  assert.equal(await second.locator('[data-compact-toolbar]').count(), 0);
   await first.getByRole('button', {name: device, exact: true}).click();
   await page.getByRole('button', {name: 'Change appearance'}).click();
   await first.getByRole('heading', {name: 'Identificación'}).waitFor();
@@ -258,7 +298,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     assert.deepEqual(dataRequests, []);
     assert.deepEqual([...requestOrigins].sort(), [parent, new URL(url).origin].sort());
     const receipt = {production: true, engine: browser.browserType().name(), pages: ['list', 'detail', 'edit'], standalone: true, separatelyServedFrame: true, sameDocument: true,
-      ingressStyleSubpath: base, integratedTableToolbar: true, selection: true, filterRetention: true, validation: true, pendingAndRetry: true, restoredFocus: true,
+      ingressStyleSubpath: base, integratedTableToolbar: true, compactHeaderSearch: true, searchFocusAndSelectionOnResize: true,
+      selection: true, filterRetention: true, validation: true, pendingAndRetry: true, restoredFocus: true,
       narrowScrollingDialog: true, dynamicAppearance: true, isolatedDocument: true, externalRequests: 0};
     await writeFile(join(root, 'test-results/packed-reference-pages.json'), JSON.stringify(receipt, null, 2) + '\n');
   } finally {

@@ -56,6 +56,13 @@ describe('application shell', () => {
     host.style.width = '800px';
     await expect.element(page.getByRole('button', {name: 'Open navigation'})).toBeVisible();
     expect(root.querySelector<HTMLSlotElement>('dialog slot')?.assignedElements()[0]).toBe(sidebar);
+    host.state = {...host.state!, compactToolbar: true};
+    await host.updateComplete;
+    expect(root.querySelector('header')!.getBoundingClientRect().top).toBe(root.querySelector('.content')!.getBoundingClientRect().top);
+    await expect.element(page.getByRole('heading', {name: 'Integration settings'})).toBeInTheDocument();
+    await expect.element(page.getByRole('button', {name: 'Save settings'})).not.toBeInTheDocument();
+    host.style.width = '1000px';
+    await expect.element(page.getByRole('button', {name: 'Save settings'})).toBeVisible();
   });
 
   it('controls modal requests, restores focus, and preserves projection across desktop and phone layouts', async () => {

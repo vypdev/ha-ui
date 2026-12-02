@@ -956,7 +956,7 @@
       ],
       "scenario": "Search/filter/action pattern exposes query, clear, active filters, result count, loading/empty/error and typed intents without owning data fetch.",
       "status": "partial",
-      "evidence": "The shared renderer and all four installed bindings implement controlled search, filter groups, counts, result states and commands. The filter mode changes from dock to modal at the component's available width. Chromium source tests cover caret, IME, veto, focus, retry and resize. Native Ingress and equivalent-row comparisons verify the active-group badge, toolbar controls and local Roboto. At 320, 360 and 768 px, integrated search has a 40 px field and a single scrollable command row. The focused sort command was revealed in all 36 installed keyboard journeys, and eight emulated touch swipes dispatched no unintended command. Full-page raster, final remote CI and physical-device acceptance remain pending."
+      "evidence": "The shared renderer and all four installed bindings implement controlled search, filter groups, counts, result states and commands. The filter mode changes from dock to modal at the component's available width. Chromium source tests cover caret, IME, veto, focus, retry and resize. Native Ingress and equivalent-row comparisons verify the active-group badge, toolbar controls and local Roboto. At 320, 360 and 768 px, integrated search stays 40 px high with an empty or active query and has a single scrollable command row. The focused sort command was revealed in all 36 prior installed keyboard journeys, and eight emulated touch swipes dispatched no unintended command. Full-page raster, final remote CI and physical-device acceptance remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C038",
@@ -966,7 +966,7 @@
       ],
       "scenario": "Standalone shell/header/sidebar/drawer works at desktop/tablet/phone widths, including keyboard overlay dismissal, scroll and focus return.",
       "status": "partial",
-      "evidence": "The standalone shell now docks its sidebar above 870 px of container width and uses a modal drawer at 870 px or less. Home Assistant uses the same breakpoint for viewport width. Native and installed content matched the sidebar width and the 56 px header at 871, 870 and 800 px in three engines. Source and installed tests cover keyboard dismissal, cancellation, focus return and teardown."
+      "evidence": "The standalone shell docks its sidebar above 870 px of container width and uses a modal drawer at 870 px or less. Home Assistant uses the same breakpoint for viewport width. Native and installed content matched the sidebar width and app header sizing in three engines. The compact registry shell shares the header row with the search field and retains the same focused input across width changes. Installed tests cover keyboard dismissal, cancellation, focus return and teardown. See installedCompactRegistryHeader."
     },
     {
       "id": "HAUI-NativeKit-I46-C039",
@@ -977,7 +977,7 @@
       ],
       "scenario": "Embedded page renders content/header/actions without a second HA sidebar or navigation shell.",
       "status": "partial",
-      "evidence": "Embedded shell projects content and header actions without a second navigation surface. Source and current installed verification are tracked separately."
+      "evidence": "The installed reference page uses a compact search header in a same-document container and in a separate-origin iframe. The iframe has one app main landmark, and a second same-document instance stays wide. Genuine Ingress verified the compact or wide header and no nested navigation in the 96 browser, width and appearance combinations recorded in installedCompactRegistryHeader."
     },
     {
       "id": "HAUI-NativeKit-I46-C040",
@@ -13573,6 +13573,77 @@
       "summary": "b8c3b7c99261990250a19865aed36b162320942d410b1312dd8615e8c9275129",
       "baselineChromiumLight": "2091ca2596b97a9adabdd5455d5b1e25191b0c68ea9a945109b0da1377f2faff",
       "emulatedTouchChromium": "f74d7b7d84fa44b5cd848fbba50796ee55f50d974d431897b261cb7ea81d0484"
+    }
+  },
+  "installedCompactRegistryHeader": {
+    "reference": "The stock Devices list in Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The comparison uses the unmodified stock controls. The harness mirrors the existing list wrapper for RTL runs with English strings.",
+    "candidate": "The standalone and genuine Ingress reference pages consume the same reproducible core archive. The reference app uses its own device data. The local Supervisor app served the matching built index on the actual HA Ingress path. A separate packed fixture exercises the same content in the host document and in a different-origin iframe.",
+    "coreCohort": "sha256:9e4d5328c28bf6080f99bac58a6701a7e722529ce19e68a04949a7c090439ba2",
+    "reproducibleCoreArchiveSha256": "6e0b4d38e21b8a33df0eae056842fc99ce22ef8295a8cf80391c729a17b0c502",
+    "bundleSha256": {
+      "html": "0a0136a2eecc91ee582094718649aa6554e98ee31cfb6c543d61314cdc24044a",
+      "script": "9b2d2fdc7561be35c9bd844b68912e4dcfeb5719ebf886a549203cffd2cc9dc5",
+      "style": "27f50cacccadc1bc54a0295902686f5eb9d1ff6001786d7d72f24b1d7595f6e3"
+    },
+    "matrix": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "viewportWidthsCssPixels": [320, 360, 768, 1280],
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "standaloneComparisons": 48,
+      "emptyAndActiveStatesPerComparison": 2,
+      "matchingFirstRowYAndSearchHeightComparisons": {"empty": 48, "active": 48},
+      "compactComparisonCount": 36,
+      "resizeChecksPreservingInputFocusValueAndSelection": 48,
+      "stickyHeaderAndDrawerReturnJourneys": 12,
+      "checkedResizeWidthsCssPixels": [870, 871, 320, 1280],
+      "scrollCheckedCssPixels": 65
+    },
+    "geometry": {
+      "standaloneCompactFirstRowY": {"native": 113, "previousInstalled": 168, "installed": 113},
+      "standaloneWideFirstRowY": {"native": 169, "installed": 169},
+      "compactSearchFieldHeight": {"nativeEmptyAndActive": 40, "previousInstalledActive": 46, "installedEmptyAndActive": 40},
+      "standaloneCompactSearchInlineStart": {"native": 52, "installed": 52},
+      "standaloneCompactSearchTop": {"native": 7.5, "installed": 8},
+      "standaloneCompactInstalledFieldWidthIncrease": 36
+    },
+    "nativeIngress": {
+      "locales": ["en", "es"],
+      "appearanceAndWidthCombinations": 96,
+      "preservedInputFocusValueAndSelection": 96,
+      "compactFirstRowYRelativeToHeader": 113,
+      "wideFirstRowYRelativeToHeader": 169,
+      "compactSearchFieldHeightWithActiveQuery": 40,
+      "anonymousStatus": 401,
+      "applicationRuntimeErrors": 0,
+      "applicationAssetFailures": 0
+    },
+    "standaloneChromiumTabZoom": {
+      "method": "The browser tabs API applied and reported 200 percent before returning to 100 percent.",
+      "hostWidthsCssPixels": {"100 percent": 1280, "200 percent": 640},
+      "devicePixelRatios": {"100 percent": 1, "200 percent": 2},
+      "appearances": ["English dark LTR", "Spanish dark RTL"],
+      "transitionsPreservingInputFocusValueAndSelection": 4,
+      "horizontalOverflowCssPixels": 0
+    },
+    "nativeIngressChromiumTabZoom": {
+      "hostWidthsCssPixels": {"100 percent": 1280, "200 percent": 640},
+      "frameWidthsCssPixels": {"100 percent": 1024, "200 percent": 640},
+      "appearances": ["English dark LTR", "Spanish dark RTL"],
+      "transitionsPreservingInputFocusValueAndSelection": 4,
+      "frameHorizontalOverflowCssPixels": 0
+    },
+    "remaining": "The original compact header has a trailing overflow command, leaving its search field 36 px narrower. The example uses its existing command rail and no trailing header command. Full-page image agreement, matched detail and editor content, physical touch, virtual keyboard, Companion and matching-head remote qualification remain open.",
+    "receiptSha256": {
+      "summary": "3dee74d755649b4f2512c175cfaa9fa25fecc07d204037cdcca9aedd71464551",
+      "standaloneChromiumTabZoom": "8868d43c98498d117685bc57f57fe777922bb7534b7ccbf6d6486f5210b349a4",
+      "nativeIngressChromiumTabZoom": "791b5669b6a261f5e19073ae414b6f70f0e03b63201c2dd3a1ef7dd986eb755c",
+      "nativeIngress": {
+        "Chromium": "a81c0ff7b06b00405a7d7cd3e126029fc023c3fc80ba48f93b7de4d64f4b939e",
+        "Firefox": "095da4709d533589fdb9030ba843453ca5d9c78c6d754535c511c8f4639e9d92",
+        "WebKit": "153ffa1f06b43e213ccd6ac04983e5f29a5eb6031f976deaf3ede5162915c713"
+      }
     }
   },
   "safariStandalonePageZoom": {
