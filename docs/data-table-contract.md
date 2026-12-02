@@ -36,6 +36,8 @@ Supply the optional `search` state using `searchFiltersState()` from `@vypdev/ha
 
 The compact search field stays 40 px high while typing and clearing. When the table starts an application shell page, enable `compactToolbar` on the shell to use the same search field in the compact page header. The input, its selection and focus persist while the container changes width. [Application shell contract](shell-contract.md)
 
+Project one default-size IconButton or Menu into `search-action` to add a command beside the compact search field. The command comes after the search input and its clear button in keyboard order, before the table filters. In wide layouts use the page header for page-level actions. React accepts a `searchAction` prop, Vue a `searchAction` slot, Svelte a `searchAction` snippet, and Angular the native `slot="search-action"` attribute.
+
 The table sends the cancelable `ha-search-filters-request` event from its host. React and Svelte expose `onSearchRequest` and `onSearchIntent` callbacks. Vue and Angular expose `searchRequest` and `searchIntent` events. Call `preventDefault()` in the request handler to veto a request before the intent callback runs. Update the search state and the rows together when accepting a query or filter change. [Search and filters contract](search-filters-contract.md)
 
 ## Column customization

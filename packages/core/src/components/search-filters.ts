@@ -116,6 +116,8 @@ export class HaSearchFilters extends LitElement {
     .status.has-text {padding: 4px 8px;}
     .status[data-error] {color: var(--vyp-ha-danger, var(--error-color, #b3261e));}
     :host([data-vyp-ha-table-toolbar]) {container-type: inline-size;}
+    .table-search {display: contents;}
+    .table-search > slot {display: none;}
     .table-commands {display: contents;}
     .table-commands > .toggle, ::slotted([slot=before-search]) {order: -2;}
     :host([data-vyp-ha-table-toolbar]) .search {order: -1;}
@@ -170,9 +172,14 @@ export class HaSearchFilters extends LitElement {
         display: grid; grid-template-columns: minmax(0, 1fr); gap: 0;
         min-block-size: 0; padding: 0; border: 0; background: var(--ha-compact-toolbar-background, var(--_surface));
       }
-      :host([data-vyp-ha-table-toolbar]) .search {
+      .table-search {
+        display: flex; align-items: center; min-inline-size: 0;
+        margin-inline: var(--ha-compact-toolbar-leading-space, 16px) 4px;
+      }
+      .table-search > slot {display: contents;}
+      .table-search .search {
+        flex: 1 1 0;
         margin-block: 8px;
-        margin-inline: var(--ha-compact-toolbar-leading-space, 16px) 16px;
         block-size: 40px;
         min-block-size: 40px;
       }
@@ -435,10 +442,11 @@ export class HaSearchFilters extends LitElement {
             @click=${() => this.#request({kind: 'action', actionId: action.id})}>${action.label}</button>`)}
           <slot name="actions"></slot>
         </div>`;
+    // Keep the focus stops on the controls when a browser makes the rail scrollable.
     return html`<div role="group" aria-label=${label} lang=${locale} ?data-compact=${compact}>
       <div class="toolbar" part="toolbar">
-        ${search}
-        ${tableToolbar ? html`<div class="table-commands" part="table-commands" @focusin=${this.#revealTableCommand}>
+        ${tableToolbar ? html`<div class="table-search">${search}<slot name="search-action"></slot></div>` : search}
+        ${tableToolbar ? html`<div class="table-commands" part="table-commands" tabindex="-1" @focusin=${this.#revealTableCommand}>
           ${filter}<slot name="before-search"></slot>${commands}
         </div>` : [filter, commands]}
       </div>

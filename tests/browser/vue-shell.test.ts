@@ -28,7 +28,10 @@ toastAdapterCases(async (target,initial)=>{
 
 dataTableAdapterCases(async (target,initial)=>{
   const options=shallowRef(initial);
-  const app=createApp({render:()=>h(DataTable,options.value)});
+  const app = createApp({render: () => {
+    const {projectSearchAction, ...props} = options.value;
+    return h(DataTable, props, projectSearchAction ? {searchAction: () => h('button', null, 'More')} : undefined);
+  }});
   app.mount(target);
   return {update:async patch=>{options.value={...options.value,...patch};await nextTick();},unmount:async()=>{app.unmount();}};
 });

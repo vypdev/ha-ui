@@ -47,6 +47,7 @@ function icon(path: string) {
 export class HaDataTable extends LitElement {
   static properties = {state: {attribute: false, noAccessor: true}};
   static styles = css`
+    .search-edge {display: block; flex: none; inline-size: 12px;}
     :host {
       display: block; min-inline-size: 0; container-type: inline-size;
       font: var(--ha-font-weight-normal, 400) var(--ha-font-size-m, 14px)/var(--ha-line-height-condensed, 1.2) var(--vyp-ha-font-family, var(--ha-font-family-body, Roboto, sans-serif));
@@ -495,6 +496,7 @@ export class HaDataTable extends LitElement {
     const table = search === undefined ? surface : html`<vyp-ha-search-filters data-vyp-ha-table-toolbar
       .state=${{...search, disabled: disabled || search.disabled}} @ha-search-filters-request=${this.#searchRequest}>
       ${this.#selectionTool(state, true)}
+      <slot name="search-action" slot="search-action"><span class="search-edge" aria-hidden="true"></span></slot>
       <div class="table-tools" slot="table-tools" part="tools">${this.#columnTools(state)}${this.#columnToggle(state, copy)}</div>
       ${surface}
     </vyp-ha-search-filters>`;

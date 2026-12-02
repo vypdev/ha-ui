@@ -7,7 +7,9 @@ import {promisify} from 'node:util';
 /** Firefox 157 on macOS 27 needs a separate app-data root (Playwright #42768). */
 export async function isolatedMacFirefoxHome(){
  const ownedHome=await mkdtemp(join(tmpdir(),'ha-ui-firefox-home-'));
- return{env:{...process.env,CFFIXED_USER_HOME:ownedHome},dispose:async()=>{
+ const options={env:{...process.env,CFFIXED_USER_HOME:ownedHome},firefoxUserPrefs:{'network.proxy.type':0}};
+ // Loopback fixtures must reach their own server even when macOS has a system proxy.
+ return{options,dispose:async()=>{
   // Only our disposable tree: macOS adds deny-delete ACLs to synthetic standard folders.
   // Directory entries are inspected without following links to any personal profile.
   const directories=[ownedHome];

@@ -4,7 +4,7 @@ import type {HaDataTable, DataTableEvent} from '@vypdev/ha-ui/data-table';
 import {searchFilterIntent, type SearchFilterIntent} from '@vypdev/ha-ui/search-filters-contracts';
 import type {SearchFilterEvent} from '@vypdev/ha-ui/search-filters';
 
-@Component({selector: 'vyp-ha-data-table', standalone: true, template: ''})
+@Component({selector: 'vyp-ha-data-table', standalone: true, template: '<ng-content select="[slot=search-action]" />'})
 export class DataTable implements OnChanges, OnDestroy {
   @Input({required: true}) state!: DataTableState;
   @Output() readonly request = new EventEmitter<DataTableEvent>(false);

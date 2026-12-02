@@ -94,6 +94,7 @@ export function shellAdapterCases(mount: (target: HTMLElement, options: ShellOpt
 
 export interface DataTableOptions {
   state: DataTableState;
+  projectSearchAction?: boolean;
   onRequest?: (event: DataTableEvent) => void;
   onIntent?: (intent: DataTableIntent) => void;
   onSearchRequest?: (event: SearchFilterEvent) => void;
@@ -158,6 +159,13 @@ export function dataTableAdapterCases(mount: (target: HTMLElement, options: Data
       expect(rowAction).not.toHaveBeenCalled();
       await app.update({state: dataTableState({...state, search: {...search, query: 'Lamp'}})});
       await expect.element(field).toHaveValue('Lamp');
+      target.style.width = '360px';
+      const compactAction = page.getByRole('button', {name: 'More', exact: true});
+      await expect.element(compactAction).not.toBeInTheDocument();
+      await app.update({projectSearchAction: true});
+      await expect.element(compactAction).toBeVisible();
+      target.style.width = '960px';
+      await expect.element(compactAction).not.toBeInTheDocument();
     } finally {await app.unmount();}
     host.dispatchEvent(new CustomEvent('ha-search-filters-request', {detail: query, cancelable: true}));
     expect(observed).toHaveBeenCalledTimes(2);

@@ -68,7 +68,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
    const isolated=engine==='firefox'&&process.platform==='darwin'?await isolatedMacFirefoxHome():null;
    let browser:Awaited<ReturnType<typeof launcher.launch>>|undefined;
    try{
-    browser=await launcher.launch(isolated===null?{}:{env:isolated.env});
+    browser=await launcher.launch(isolated===null?{}:isolated.options);
     const page=await browser.newPage({viewport:{width:360,height:760},reducedMotion:'reduce'});
     const errors:string[]=[],external:string[]=[],badAssets:string[]=[];
     page.on('pageerror',error=>errors.push(error.message));

@@ -72,7 +72,7 @@ export async function exerciseInstalledRadio(root:string,consumer:string,chromiu
  try{
   const referenceBuild=await buildOriginalControls(root,relative(root,referenceOutput)),provenance=JSON.parse(await readFile(join(referenceOutput,'source-provenance.json'),'utf8'));
   referenceServer=await preview({configFile:false,base:'/',build:{outDir:referenceOutput},preview:{host:'127.0.0.1',port:0},logLevel:'error'});const address=referenceServer.httpServer.address();assert.ok(address&&typeof address==='object');const referenceOrigin='http://127.0.0.1:'+address.port;
-  const engines=[{name:'chromium',browser:chromium}];for(const [name,type]of [['firefox',firefox],['webkit',webkit]] as const){const browser=await type.launch(name==='firefox'&&isolated!==null?{env:isolated.env}:{});owned.push(browser);engines.push({name,browser});}
+  const engines=[{name:'chromium',browser:chromium}];for(const [name,type]of [['firefox',firefox],['webkit',webkit]] as const){const browser=await type.launch(name==='firefox'&&isolated!==null?isolated.options:{});owned.push(browser);engines.push({name,browser});}
   for(const {name,browser}of engines){
    const original=await browser.newPage({viewport:{width:360,height:800},reducedMotion:'reduce'}),candidate=await browser.newPage({viewport:{width:360,height:800},reducedMotion:'reduce'}),errors:string[]=[],external:string[]=[];
    try{

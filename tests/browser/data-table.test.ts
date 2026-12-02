@@ -171,6 +171,7 @@ test('combines the toolbar at desktop width and adapts to both a docked pane and
   const narrowSearch = searchRoot.querySelector('.search')!;
   const rail = searchRoot.querySelector('.table-commands')!;
   expect(narrowSearch.getBoundingClientRect().height).toBe(40);
+  expect(narrowSearch.getBoundingClientRect().width).toBe(288);
   expect(narrowSearch.getBoundingClientRect().bottom).toBeLessThan(rail.getBoundingClientRect().top);
   expect(rail.getBoundingClientRect().height).toBe(57);
   expect(rail.scrollWidth).toBeGreaterThan(rail.clientWidth);

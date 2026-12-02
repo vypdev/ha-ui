@@ -14,11 +14,18 @@ async function assertCompactList(scope: Page | FrameLocator | Locator, leadingSp
   await shell.locator('[data-compact-toolbar]').waitFor();
   const header = (await shell.locator('.main > header[part=header]').boundingBox())!;
   const search = (await scope.locator('vyp-ha-search-filters .search').boundingBox())!;
+  const action = (await scope.locator('vyp-ha-menu[slot=search-action]').getByRole('button').boundingBox())!;
   const firstRow = (await scope.locator('vyp-ha-data-table .data-row').first().boundingBox())!;
+  const rtl = await shell.evaluate(element => getComputedStyle(element).direction === 'rtl');
   assert.equal(header.height, 56);
   assert.equal(search.y - header.y, 8);
-  assert.equal(search.x - header.x, leadingSpace);
+  assert.equal(rtl ? header.x + header.width - search.x - search.width : search.x - header.x, leadingSpace);
   assert.equal(search.height, 40);
+  assert.equal(search.width, header.width - leadingSpace - 52);
+  assert.equal(action.width, 48);
+  assert.equal(action.height, 48);
+  assert.equal(action.y - header.y, 4);
+  assert.equal(rtl ? action.x - header.x : header.x + header.width - action.x - action.width, 4);
   assert.equal(firstRow.y - header.y, 113);
 }
 
@@ -48,6 +55,25 @@ async function exerciseStandalone(page: Page, url: string) {
   await page.getByRole('dialog', {name: 'Integration settings'}).waitFor();
   await page.keyboard.press('Escape');
   assert.equal(await drawer.evaluate(element => element.matches(':focus')), true);
+  const overflow = page.getByRole('button', {name: 'Menu', exact: true});
+  await search.press('Tab');
+  assert.equal(await page.getByRole('button', {name: 'Clear search'}).evaluate(element => element.matches(':focus')), true);
+  await page.keyboard.press('Tab');
+  assert.equal(await overflow.evaluate(element => element.matches(':focus')), true);
+  await page.keyboard.press('Enter');
+  const reset = page.getByRole('menuitem', {name: 'Reset view', exact: true});
+  await reset.waitFor();
+  await page.keyboard.press('Escape');
+  await reset.waitFor({state: 'hidden'});
+  assert.equal(await overflow.evaluate(element => element.matches(':focus')), true);
+  assert.equal(await search.inputValue(), 'Hall');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.getByRole('button', {name: 'Filters', exact: true}).evaluate(element => element.matches(':focus')), true);
+  await overflow.press('Enter');
+  await reset.press('Enter');
+  await reset.waitFor({state: 'hidden'});
+  assert.equal(await search.inputValue(), '');
+  await search.fill('Hall');
   await page.getByRole('button', {name: 'Clear search'}).click();
   assert.equal(await search.inputValue(), '');
   await assertCompactList(page, 52);
@@ -225,6 +251,7 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   await frame.getByRole('heading', {name: device, level: 1}).waitFor();
   assert.equal(await frame.getByRole('button', {name: 'Editar dispositivo'}).evaluate(element => element.matches(':focus')), true);
   await frame.getByRole('button', {name: 'Volver a los dispositivos', exact: true}).click();
+  await assertCompactList(frame, 16);
   await frame.getByRole('button', {name: 'Workshop temperature sensor', exact: true}).click();
   const registry = frame.locator('.reference-registry-columns');
   await registry.getByRole('heading', {name: 'Información del dispositivo', exact: true}).waitFor();
@@ -412,6 +439,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     assert.deepEqual([...requestOrigins].sort(), [parent, new URL(url).origin].sort());
     const receipt = {production: true, engine: browser.browserType().name(), pages: ['list', 'detail', 'edit'], standalone: true, separatelyServedFrame: true, sameDocument: true,
       ingressStyleSubpath: base, integratedTableToolbar: true, compactHeaderSearch: true, searchFocusAndSelectionOnResize: true,
+      compactHeaderOverflow: {trailingSpace: 52, nativeTarget: 48, ltrAndRtl: true, tabOrder: true, keyboardClosureAndFocusReturn: true, appCommand: true},
       registryEditor: {optionalAlias: true, labels: true, wrappedLabelsAt320: true, keyboardLabelRemoval: true, enabled: true, discardDraft: true},
       registryDetail: {columnCounts: [3, 2, 1], sourceOrder: true, focusOnResize: true, links: true, menu: true, relatedDialog: true, disabledEntities: true},
       selection: true, filterRetention: true, validation: true, pendingAndRetry: true, restoredFocus: true,

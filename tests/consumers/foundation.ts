@@ -29,7 +29,7 @@ export async function exerciseInstalledFoundation(root:string,consumer:string,ch
  const owned:Browser[]=[];const isolated=process.platform==='darwin'?await isolatedMacFirefoxHome():null;
  const engines=[{name:'chromium',browser:chromium}],receipts=[],fallbackReceipts=[];
  try{
-  for(const [name,type] of [['firefox',firefox],['webkit',webkit]] as const){const browser=await type.launch(name==='firefox'&&isolated!==null?{env:isolated.env}:{});owned.push(browser);engines.push({name,browser});}
+  for(const [name,type] of [['firefox',firefox],['webkit',webkit]] as const){const browser=await type.launch(name==='firefox'&&isolated!==null?isolated.options:{});owned.push(browser);engines.push({name,browser});}
   for(const engine of engines){
    const page=await engine.browser.newPage({viewport:{width:360,height:900},reducedMotion:'reduce'}),errors:string[]=[],external:string[]=[];
    page.on('pageerror',error=>errors.push(error.message));

@@ -50,7 +50,9 @@ toastAdapterCases(async(target,initial)=>{
 
 @Component({standalone:true,imports:[DataTable],template:`
  <vyp-ha-data-table [state]="options().state" (request)="options().onRequest?.($event)" (intent)="options().onIntent?.($event)"
-    (searchRequest)="options().onSearchRequest?.($event)" (searchIntent)="options().onSearchIntent?.($event)" />
+    (searchRequest)="options().onSearchRequest?.($event)" (searchIntent)="options().onSearchIntent?.($event)">
+    <div slot="search-action">@if (options().projectSearchAction) {<button type="button">More</button>}</div>
+ </vyp-ha-data-table>
 `})
 class DataTableConsumer {options=signal<DataTableOptions>({state:initialDataTable});}
 dataTableAdapterCases(async(target,initial)=>{

@@ -33,7 +33,7 @@ export async function exerciseInstalledCoexistence(root:string,consumer:string,c
  const engines=[{name:'chromium',browser:chromium}];
  const receipts=[];
  try{
-  for(const [name,type] of [['firefox',firefox],['webkit',webkit]] as const){const browser=await type.launch(name==='firefox'&&isolated!==null?{env:isolated.env}:{});owned.push(browser);engines.push({name,browser});}
+  for(const [name,type] of [['firefox',firefox],['webkit',webkit]] as const){const browser=await type.launch(name==='firefox'&&isolated!==null?isolated.options:{});owned.push(browser);engines.push({name,browser});}
   for(const engine of engines)for(const order of ['ab','ba']){
    const page=await engine.browser.newPage({viewport:{width:360,height:800},reducedMotion:'reduce'});
    const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));

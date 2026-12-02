@@ -1,10 +1,14 @@
 import {dataTableState, type DataTableCell, type DataTableColumnLayout, type DataTableSort} from '@vypdev/ha-ui/data-table-contracts';
 import {formatStateDisplay, stateDisplayState} from '@vypdev/ha-ui/dashboard-contracts';
+import {menuState} from '@vypdev/ha-ui/menu-contracts';
 import {searchFiltersState} from '@vypdev/ha-ui/search-filters-contracts';
 import {areaName, areas, temperaturePath, type Copy, type Device, type Route} from './model.js';
 
 export function createDeviceList(document: Document, navigate: (route: Route) => void) {
   const element = document.createElement('vyp-ha-data-table');
+  const menu = document.createElement('vyp-ha-menu');
+  menu.slot = 'search-action';
+  element.append(menu);
 
   let query = '';
   let panelOpen = false;
@@ -21,6 +25,8 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
   function refresh(devices: readonly Device[], copy: Copy, locale: string) {
     if (current && current.locale !== locale) collapsed = [];
     current = {devices, copy, locale};
+    menu.state = menuState({label: copy.registryMenu, placement: 'bottom-end',
+      open: menu.state?.open ?? false, items: [{id: 'reset', label: copy.reset}]});
     const needle = query.trim().toLocaleLowerCase(locale);
     const filtered = devices.filter(device =>
       (selectedAreas.length === 0 || selectedAreas.includes(device.area ?? 'unassigned'))
@@ -48,6 +54,19 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
     });
   }
 
+  function reset() {
+    query = ''; selectedAreas = []; sort = null; groupBy = null; collapsed = []; page = 0;
+    selectionMode = false; selected.clear();
+    refresh(current.devices, current.copy, current.locale);
+  }
+
+  menu.addEventListener('ha-menu-request', event => {
+    if (!event.defaultPrevented) menu.state = menuState({...menu.state, open: event.detail.open});
+  });
+  menu.addEventListener('ha-menu-select', event => {
+    if (!event.defaultPrevented && event.detail.id === 'reset') reset();
+  });
+
   element.addEventListener('ha-search-filters-request', event => {
     if (event.defaultPrevented) return;
     const intent = event.detail;
@@ -57,9 +76,8 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
       case 'filter': selectedAreas = intent.selected; page = 0; break;
       case 'clear-filters': selectedAreas = []; page = 0; break;
       case 'action':
-        if (intent.actionId !== 'reset') return;
-        query = ''; selectedAreas = []; sort = null; groupBy = null; collapsed = []; page = 0;
-        selectionMode = false; selected.clear(); break;
+        if (intent.actionId === 'reset') reset();
+        return;
       case 'retry': return;
     }
     refresh(current.devices, current.copy, current.locale);

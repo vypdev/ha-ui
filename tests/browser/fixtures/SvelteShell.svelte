@@ -33,7 +33,8 @@
   <Toast state={notification.state} onRequest={notification.onRequest} onIntent={notification.onIntent}/>
 {:else if table}
   <DataTable state={table.state} onRequest={table.onRequest} onIntent={table.onIntent}
-    onSearchRequest={table.onSearchRequest} onSearchIntent={table.onSearchIntent}/>
+    onSearchRequest={table.onSearchRequest} onSearchIntent={table.onSearchIntent}
+    searchAction={table.projectSearchAction ? more : undefined}/>
 {:else}
 <AppShell state={current.state} sidebar={current.project ? sidebar : undefined}
   leading={current.project ? leading : undefined} actions={current.project ? actions : undefined}

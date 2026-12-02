@@ -11,7 +11,7 @@ export const DataTable = defineComponent({
   props: {state: {type: Object as PropType<DataTableState>, required: true}},
   emits: {request: (_event: DataTableEvent) => true, intent: (_detail: DataTableIntent) => true,
     searchRequest: (_event: SearchFilterEvent) => true, searchIntent: (_detail: SearchFilterIntent) => true},
-  setup(props, {attrs, emit}) {
+  setup(props, {attrs, emit, slots}) {
     const ref = shallowRef<HaDataTable | null>(null);
     const apply = () => {ref.value!.state = props.state;};
     const handle = (event: DataTableEvent) => {
@@ -36,6 +36,7 @@ export const DataTable = defineComponent({
       ref.value!.removeEventListener('ha-data-table-request', handle);
       ref.value!.removeEventListener('ha-search-filters-request', handleSearch);
     });
-    return () => h('vyp-ha-data-table', {...nativeHostAttributes(attrs), ref});
+    return () => h('vyp-ha-data-table', {...nativeHostAttributes(attrs), ref},
+      slots.searchAction ? [h('div', {slot: 'search-action'}, slots.searchAction())] : []);
   },
 });
