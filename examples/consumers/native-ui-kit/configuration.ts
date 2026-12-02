@@ -92,6 +92,8 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   const systemTheme = document.defaultView!.matchMedia('(prefers-color-scheme: dark)');
   const shell = document.createElement('vyp-ha-app-shell');
   const sidebar = document.createElement('vyp-ha-list');
+  const sidebarControl = document.createElement('vyp-ha-icon-button');
+  const sidebarFooter = document.createElement('vyp-ha-list');
   const sections = document.createElement('vyp-ha-tabs');
   const back = document.createElement('vyp-ha-icon-button');
   const registryBack = document.createElement('a');
@@ -104,9 +106,15 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   const backIcon = toolbarIcon(document, 'M20 11H7.83L13.42 5.41 12 4 4 12l8 8 1.42-1.41L7.83 13H20v-2Z');
   backIcon.style.transform = 'scaleX(var(--scale-direction, 1))';
   const editIcon = toolbarIcon(document, 'M3 17.25V21h3.75l11.06-11.06-3.75-3.75L3 17.25Zm17.71-10.1a1 1 0 0 0 0-1.42l-2.34-2.34a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82Z');
+  const sidebarIcon = toolbarIcon(document, '');
+  sidebarIcon.style.transform = 'scaleX(var(--scale-direction, 1))';
   content.tabIndex = -1;
   if (options.context === 'ingress') content.setAttribute('role', 'main');
   sidebar.slot = 'sidebar';
+  sidebarControl.slot = 'sidebar-control';
+  sidebarControl.className = 'reference-sidebar-control';
+  sidebarControl.append(sidebarIcon);
+  sidebarFooter.slot = 'sidebar-footer';
   sections.slot = 'section-navigation';
   sections.setAttribute('appearance', 'settings');
   back.slot = 'leading';
@@ -124,12 +132,13 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   back.append(backIcon);
   edit.append(editIcon);
   add.append(toolbarIcon(document, 'M19 13H13V19H11V13H5V11H11V5H13V11H19V13Z'));
-  shell.append(sidebar, back, registryBack, deviceActions, sections, content, toast, add);
+  shell.append(sidebar, sidebarControl, sidebarFooter, back, registryBack, deviceActions, sections, content, toast, add);
 
   let devices = [...(options.devices ?? initialDevices)];
   const labelRegistry = createLabelRegistry(options.registryLabels);
   let route: Route = {kind: 'list'};
   let drawerOpen = false;
+  let sidebarCollapsed = false;
   let showSaved = false;
   let disposed = false;
   let editor: ReturnType<typeof createDeviceEditor> | undefined;
@@ -172,6 +181,11 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
     if (event.defaultPrevented || event.detail.id !== 'devices') return;
     event.preventDefault();
     navigate({kind: 'list'});
+  });
+  sidebarControl.addEventListener('ha-press-request', event => {
+    if (event.defaultPrevented) return;
+    sidebarCollapsed = !sidebarCollapsed;
+    refresh();
   });
   sections.addEventListener('ha-selection-request', event => {
     const section = registrySections.find(id => id === event.detail.id);
@@ -366,6 +380,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
     const registryList = options.deviceList === 'registry' && route.kind === 'list';
     shell.state = shellState({title,
       context: options.context === 'standalone' ? 'standalone' : 'embedded', drawerOpen,
+      ...(options.context === 'standalone' ? {sidebarTitle: copy.navigation, sidebarCollapsed} : {}),
       compactToolbar: route.kind === 'list', compactToolbarLeading: registryList, subpageNavigation: !device,
       navigationLabel: copy.navigation, openLabel: copy.openNavigation, closeLabel: copy.closeNavigation});
     if (!device) {
@@ -377,7 +392,17 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
         })),
       });
     }
-    sidebar.state = listState({label: copy.navigation, items: [{id: 'devices', label: copy.devices, href: routeHref({kind: 'list'}), current: route.kind === 'list'}]});
+    sidebar.state = listState({label: copy.navigation, appearance: 'sidebar', items: [{
+      id: 'devices', label: copy.devices, href: routeHref({kind: 'list'}), current: section === 'devices', iconPath: registrySectionIcons.devices,
+    }]});
+    sidebarFooter.state = listState({kind: 'navigation', label: copy.resources, appearance: 'sidebar', items: [{
+      id: 'documentation', label: copy.documentation, href: 'https://developers.home-assistant.io/',
+      iconPath: 'M18 2H6C4.9 2 4 2.9 4 4V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V4C20 2.9 19.1 2 18 2M18 20H6V4H18V20M8 6H16V8H8V6M8 10H16V12H8V10M8 14H13V16H8V14Z',
+    }]});
+    sidebarControl.state = iconButtonState({label: sidebarCollapsed ? copy.expandSidebar : copy.collapseSidebar});
+    sidebarIcon.firstElementChild!.setAttribute('d', sidebarCollapsed
+      ? 'M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z'
+      : 'M21,15.61L19.59,17L14.58,12L19.59,7L21,8.39L17.44,12L21,15.61M3,6H16V8H3V6M3,13V11H13V13H3M3,18V16H16V18H3Z');
     back.hidden = !device;
     registryBack.hidden = !registryList;
     registryBack.setAttribute('aria-label', copy.registryBack);

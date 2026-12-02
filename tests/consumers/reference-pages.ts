@@ -887,6 +887,42 @@ async function exerciseDeviceRelationships(page: Page, url: string) {
   assert.equal(await links.count(), 0);
 }
 
+async function exerciseStandaloneSidebar(page: Page, url: string) {
+  await page.setViewportSize({width: 1280, height: 840});
+  await page.goto(`${url}?list=registry`);
+  const shell = page.locator('vyp-ha-app-shell');
+  const sidebar = shell.locator('aside[part=sidebar]');
+  const collapse = shell.getByRole('button', {name: 'Collapse sidebar', exact: true});
+  await collapse.waitFor();
+  assert.equal((await sidebar.boundingBox())?.width, 256);
+  await collapse.press('Enter');
+  const expand = shell.getByRole('button', {name: 'Expand sidebar', exact: true});
+  await expand.waitFor();
+  assert.equal((await sidebar.boundingBox())?.width, 56);
+  assert.equal(await expand.evaluate(element => element.matches(':focus')), true);
+  assert.equal(await shell.getByRole('link', {name: 'Integration devices', exact: true}).getAttribute('aria-current'), 'page');
+  assert.equal(await shell.getByRole('link', {name: 'Documentation', exact: true}).getAttribute('href'), 'https://developers.home-assistant.io/');
+  await expand.press('Enter');
+  await collapse.waitFor();
+  assert.equal((await sidebar.boundingBox())?.width, 256);
+
+  await page.setViewportSize({width: 320, height: 680});
+  await page.goto(`${url}?locale=es&dir=rtl`);
+  const open = shell.getByRole('button', {name: 'Abrir navegación', exact: true});
+  await open.press('Enter');
+  const drawer = shell.getByRole('dialog', {name: 'Ajustes de la integración', exact: true});
+  await drawer.waitFor();
+  const rect = await drawer.boundingBox();
+  assert.ok(rect);
+  assert.equal(rect.width, 256);
+  assert.equal(rect.x + rect.width, 320);
+  await shell.getByRole('link', {name: 'Documentación', exact: true}).waitFor();
+  assert.equal(await shell.locator('vyp-ha-list[slot=sidebar-footer]').evaluate(element => element.assignedSlot?.closest('dialog')?.open), true);
+  await drawer.getByRole('button', {name: 'Cerrar navegación', exact: true}).press('Escape');
+  await drawer.waitFor({state: 'hidden'});
+  assert.equal(await open.evaluate(element => element.matches(':focus')), true);
+}
+
 async function assertRegistrySurface(scope: Page | FrameLocator) {
   const surface = scope.locator('vyp-ha-app-shell').locator('[part=main]');
   const frame = scope.locator('vyp-ha-data-table').locator('[part=frame]');
@@ -1368,6 +1404,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
   });
   try {
     await exerciseStandalone(page, url);
+    await exerciseStandaloneSidebar(page, url);
     await exerciseCompactReadings(page, url);
     await exerciseRegistryEditor(page, url);
     await exerciseFrame(page, parent, url);
@@ -1383,6 +1420,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     assert.deepEqual(dataRequests, []);
     assert.deepEqual([...requestOrigins].sort(), [parent, new URL(url).origin].sort());
     const receipt = {production: true, engine: browser.browserType().name(), pages: ['list', 'detail', 'edit'], standalone: true, separatelyServedFrame: true, sameDocument: true,
+      standaloneSidebar: {desktopWidths: [256, 56], keyboardCollapseAndExpand: true, stableFocus: true, accessibleLinkNames: true, fixedFooter: true, compactRtlDrawer: true},
       ingressStyleSubpath: base, integratedTableToolbar: true, compactHeaderSearch: true, searchFocusAndSelectionOnResize: true,
       compactHeaderOverflow: {trailingSpace: 52, nativeTarget: 48, ltrAndRtl: true, tabOrder: true, keyboardClosureAndFocusReturn: true, appCommand: true},
       wideHeaderOverflow: {nativeTarget: 48, inlineEndInset: 12, breakpoint: [870, 871], singleVisibleCommand: true, closedOnBreakpointChange: true, wideSearchHeight: 32, wideRowHeight: 60, scrollableToolbar: true, appCommand: true},

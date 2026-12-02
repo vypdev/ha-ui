@@ -7,6 +7,8 @@ export interface ShellState {
   readonly openLabel: string;
   readonly closeLabel: string;
   readonly drawerOpen: boolean;
+  readonly sidebarTitle?: string;
+  readonly sidebarCollapsed?: boolean;
   readonly compactToolbar?: boolean;
   readonly compactToolbarLeading?: boolean;
   readonly subpageNavigation?: boolean;
@@ -36,17 +38,22 @@ function record(raw: unknown, keys: readonly string[]): Record<string, unknown> 
 
 export function shellState(raw: unknown): ShellState {
   const {
-    title, context = 'embedded', drawerOpen = false, compactToolbar = false, compactToolbarLeading = false, subpageNavigation = false,
+    title, context = 'embedded', drawerOpen = false, sidebarTitle, sidebarCollapsed = false,
+    compactToolbar = false, compactToolbarLeading = false, subpageNavigation = false,
     navigationLabel = 'Application navigation', openLabel = 'Open navigation', closeLabel = 'Close navigation',
-  } = record(raw, ['title', 'context', 'drawerOpen', 'compactToolbar', 'compactToolbarLeading', 'subpageNavigation', 'navigationLabel', 'openLabel', 'closeLabel']);
+  } = record(raw, ['title', 'context', 'drawerOpen', 'sidebarTitle', 'sidebarCollapsed',
+    'compactToolbar', 'compactToolbarLeading', 'subpageNavigation', 'navigationLabel', 'openLabel', 'closeLabel']);
   if (!presentationText(title, 256)
     || !presentationText(navigationLabel, 256) || !presentationText(openLabel, 256) || !presentationText(closeLabel, 256)
     || (context !== 'embedded' && context !== 'standalone')
     || typeof compactToolbar !== 'boolean'
     || typeof compactToolbarLeading !== 'boolean'
     || typeof subpageNavigation !== 'boolean'
+    || sidebarTitle !== undefined && !presentationText(sidebarTitle, 256)
+    || typeof sidebarCollapsed !== 'boolean' || sidebarCollapsed && (context !== 'standalone' || sidebarTitle === undefined)
     || typeof drawerOpen !== 'boolean' || (drawerOpen && context === 'embedded')) throw new ShellInputError();
   return Object.freeze({title, context, navigationLabel, openLabel, closeLabel, drawerOpen,
+    ...(sidebarTitle === undefined ? {} : {sidebarTitle}), ...(sidebarCollapsed ? {sidebarCollapsed} : {}),
     ...(compactToolbar ? {compactToolbar} : {}), ...(compactToolbarLeading ? {compactToolbarLeading} : {}),
     ...(subpageNavigation ? {subpageNavigation} : {})});
 }

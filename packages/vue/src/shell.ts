@@ -20,8 +20,9 @@ export const AppShell = defineComponent({
     onMounted(() => {apply(); ref.value!.addEventListener('ha-shell-request', handle);});
     watch(() => props.state, apply, {flush: 'post'});
     onBeforeUnmount(() => ref.value!.removeEventListener('ha-shell-request', handle));
-    const slot = (name: 'sidebar' | 'leading' | 'section-navigation' | 'actions' | 'floating-actions') => slots[name] ? h('div', {slot: name}, slots[name]()) : null;
+    const slot = (name: 'sidebar' | 'sidebar-control' | 'sidebar-footer' | 'leading' | 'section-navigation' | 'actions' | 'floating-actions') => slots[name] ? h('div', {slot: name}, slots[name]()) : null;
     return () => h('vyp-ha-app-shell', {...nativeHostAttributes(attrs), ref},
-      [slot('sidebar'), slot('leading'), slot('section-navigation'), slot('actions'), slot('floating-actions'), slots.default?.()]);
+      [slot('sidebar'), slot('sidebar-control'), slot('sidebar-footer'), slot('leading'), slot('section-navigation'), slot('actions'),
+        slot('floating-actions'), slots.default?.()]);
   },
 });

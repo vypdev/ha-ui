@@ -3,6 +3,13 @@ import {interactiveRowState,listState,rowPressDetail,moveListFocus,RowListInputE
 
 const row=(patch:Record<string,unknown>={})=>({id:'general',label:'General',...patch});
 const list=(patch:Record<string,unknown>={})=>listState({label:'Configuration',items:[row(),row({id:'disabled',disabled:true}),row({id:'areas',href:'#areas'})],...patch});
+test('sidebar appearance preserves the accepted list contract',()=>{
+ expect(list()).not.toHaveProperty('appearance');
+ const state=list({appearance:'sidebar'});
+ expect(listState(state).appearance).toBe('sidebar');
+ expect(moveListFocus(state,null,'last')).toBe('areas');
+ expect(()=>list({appearance:'unknown'})).toThrow('invalid_list');
+});
 const invalid=(read:()=>unknown,code='invalid_interactive_row')=>{expect(read).toThrow(RowListInputError);try{read();}catch(error){expect((error as RowListInputError).code).toBe(code);expect((error as Error).message).toBe(code);}};
 
 test('independent actions normalize immutable literal text without changing the passive Row contract',()=>{

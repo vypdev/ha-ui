@@ -7,6 +7,8 @@ export interface AppShellProps extends Pick<HTMLAttributes<HaAppShell>, 'id' | '
   state: ShellState;
   children?: ReactNode;
   sidebar?: ReactNode;
+  sidebarControl?: ReactNode;
+  sidebarFooter?: ReactNode;
   leading?: ReactNode;
   sectionNavigation?: ReactNode;
   actions?: ReactNode;
@@ -15,7 +17,7 @@ export interface AppShellProps extends Pick<HTMLAttributes<HaAppShell>, 'id' | '
   onIntent?: (intent: ShellIntent) => void;
 }
 
-export function AppShell({state, children, sidebar, leading, sectionNavigation, actions, floatingActions, onRequest, onIntent, ...attributes}: AppShellProps) {
+export function AppShell({state, children, sidebar, sidebarControl, sidebarFooter, leading, sectionNavigation, actions, floatingActions, onRequest, onIntent, ...attributes}: AppShellProps) {
   const ref = useRef<HaAppShell>(null);
   useLayoutEffect(() => {ref.current!.state = state;}, [state]);
   useLayoutEffect(() => {
@@ -31,6 +33,7 @@ export function AppShell({state, children, sidebar, leading, sectionNavigation, 
   }, [onRequest, onIntent]);
   const slot = (name: string, value: ReactNode) => value === undefined ? null : createElement('div', {slot: name}, value);
   return createElement('vyp-ha-app-shell', {...attributes, ref},
-    slot('sidebar', sidebar), slot('leading', leading), slot('section-navigation', sectionNavigation), slot('actions', actions),
+    slot('sidebar', sidebar), slot('sidebar-control', sidebarControl), slot('sidebar-footer', sidebarFooter),
+    slot('leading', leading), slot('section-navigation', sectionNavigation), slot('actions', actions),
     slot('floating-actions', floatingActions), children);
 }

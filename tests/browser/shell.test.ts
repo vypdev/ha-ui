@@ -2,6 +2,8 @@ import {afterEach, describe, expect, it} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
 import {registerAppShell} from '../../packages/core/src/components/shell.js';
 import {registerTabs} from '../../packages/core/src/components/tabs.js';
+import {registerList} from '../../packages/core/src/components/list.js';
+import {listState} from '../../packages/core/src/interactive-row-contracts.js';
 import {navigationState} from '../../packages/core/src/contracts.js';
 import {shellState, type ShellIntent} from '../../packages/core/src/shell-contracts.js';
 
@@ -44,6 +46,70 @@ describe('application shell', () => {
     expect(host.state).toEqual(base);
     expect(registerAppShell()).toBe(customElements.get('vyp-ha-app-shell'));
     expect(() => registerAppShell({get: () => class extends HTMLElement {}} as unknown as CustomElementRegistry)).toThrow();
+  });
+
+  it('keeps named sidebar links, a fixed footer and the caller-owned control in the rail and drawer', async () => {
+    registerList();
+    const {host, base, sidebar} = await shell('standalone', 1080);
+    sidebar.remove();
+    const list = document.createElement('vyp-ha-list');
+    list.slot = 'sidebar';
+    list.state = listState({appearance: 'sidebar', kind: 'navigation', label: 'Destinations', items: Array.from({length: 30}, (_, i) => ({
+      id: `page-${i}`, label: `Page ${i}`, href: `#page-${i}`, current: i === 0, iconPath: 'M2 2H22V22H2Z',
+    }))});
+    const control = document.createElement('button');
+    control.textContent = 'Change sidebar density';
+    control.slot = 'sidebar-control';
+    const footer = document.createElement('a');
+    footer.href = '#documentation';
+    footer.slot = 'sidebar-footer';
+    footer.textContent = 'Documentation';
+    const contentList = document.createElement('vyp-ha-list');
+    contentList.state = listState({appearance: 'sidebar', label: 'Related pages', items: [{id: 'archive', label: 'Archive', href: '#archive'}]});
+    host.append(list, control, footer, contentList);
+    host.state = {...base, sidebarTitle: 'Workspace'};
+    control.onclick = () => {host.state = {...host.state!, sidebarCollapsed: !host.state!.sidebarCollapsed};};
+    await expect.element(page.getByRole('link', {name: 'Page 0', exact: true})).toBeVisible();
+    const root = host.shadowRoot!;
+    const aside = root.querySelector('aside')!;
+    const scroll = root.querySelector<HTMLElement>('[part=sidebar-navigation]')!;
+    const footerY = footer.getBoundingClientRect().top;
+    expect(aside.getBoundingClientRect().width).toBe(256);
+    expect(scroll.scrollHeight).toBeGreaterThan(scroll.clientHeight);
+    scroll.scrollTop = 100;
+    expect(footer.getBoundingClientRect().top).toBe(footerY);
+    scroll.scrollTop = 0;
+    const row = list.shadowRoot!.querySelector('vyp-ha-interactive-row')!;
+    const paint = row.shadowRoot!.querySelector('[part=surface]')!;
+    const headline = row.shadowRoot!.querySelector('[part=headline]')!;
+    expect(paint.getBoundingClientRect().height).toBe(40);
+    expect(row.focusTarget!.getBoundingClientRect().height).toBe(44);
+    expect(getComputedStyle(headline).clipPath).toBe('none');
+    await page.getByRole('button', {name: 'Change sidebar density'}).click();
+    await expect.poll(() => aside.getBoundingClientRect().width).toBe(56);
+    expect(getComputedStyle(headline).clipPath).toBe('inset(50%)');
+    const contentRow = contentList.shadowRoot!.querySelector('vyp-ha-interactive-row')!;
+    expect(getComputedStyle(contentRow.shadowRoot!.querySelector('[part=headline]')!).clipPath).toBe('none');
+    await expect.element(page.getByRole('link', {name: 'Page 0', exact: true})).toHaveAttribute('aria-current', 'page');
+    expect(document.activeElement).toBe(control);
+    host.dir = 'rtl';
+    expect(aside.getBoundingClientRect().right).toBe(host.getBoundingClientRect().right);
+
+    host.addEventListener('ha-shell-request', event => {host.state = {...host.state!, drawerOpen: event.detail.open};});
+    host.style.width = '320px';
+    await page.getByRole('button', {name: 'Open navigation'}).click();
+    const drawer = root.querySelector('dialog')!;
+    await expect.poll(() => drawer.matches(':modal')).toBe(true);
+    expect(drawer.getBoundingClientRect().width).toBe(256);
+    expect(drawer.getBoundingClientRect().right).toBe(window.innerWidth);
+    expect(getComputedStyle(headline).clipPath).toBe('none');
+    await expect.element(page.getByRole('link', {name: 'Documentation'})).toBeVisible();
+    await userEvent.keyboard('{Escape}');
+    await expect.poll(() => drawer.open).toBe(false);
+    expect(root.activeElement?.getAttribute('aria-label')).toBe('Open navigation');
+    await page.getByRole('button', {name: 'Open navigation'}).click();
+    await page.getByRole('button', {name: 'Close navigation'}).click();
+    await expect.poll(() => drawer.open).toBe(false);
   });
 
   it('projects the compact leading action in both contexts and keeps its focus through resize', async () => {

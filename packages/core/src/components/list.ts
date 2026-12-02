@@ -10,7 +10,28 @@ function deepActive(document:Document):HTMLElement|null{let active:Element|null=
 /** A named native list reuses the shared row; primary keyboard focus and secondary controls remain distinct. */
 export class HaList extends LitElement{
  static properties={state:{attribute:false,noAccessor:true}};
- static styles=css`:host{display:block;min-inline-size:0;max-inline-size:100%;}:host([hidden]){display:none;}.base{display:flex;flex-direction:column;gap:var(--ha-list-gap,0);padding:var(--ha-list-padding,0);margin:0;list-style:none;overflow-x:hidden;min-inline-size:0;}li{display:block;min-inline-size:0;margin:0;padding:0;}[data-vyp-ha-row-projection],::slotted([data-vyp-ha-row-projection]){display:contents;}`;
+ static styles=css`
+  :host{display:block;min-inline-size:0;max-inline-size:100%;}:host([hidden]){display:none;}
+  .base{display:flex;flex-direction:column;gap:var(--ha-list-gap,0);padding:var(--ha-list-padding,0);margin:0;list-style:none;overflow-x:hidden;min-inline-size:0;}
+  li{display:block;min-inline-size:0;margin:0;padding:0;}
+  [data-vyp-ha-row-projection],::slotted([data-vyp-ha-row-projection]){display:contents;}
+  .sidebar{
+   gap:0;padding-block:var(--ha-space-2,8px);
+   padding-inline:var(--ha-space-1,4px) var(--vyp-ha-sidebar-list-end-inset,var(--ha-space-1,4px));
+  }
+  .sidebar vyp-ha-interactive-row{
+   color:var(--sidebar-text-color,var(--primary-text-color,#141414));
+   --vyp-ha-row-icon-color:var(--sidebar-icon-color,var(--secondary-text-color,#595959));
+   --vyp-ha-row-current-layer:opacity;
+   --vyp-ha-row-min-height:var(--ha-space-10,40px);
+   --vyp-ha-row-padding-block:0;
+   --vyp-ha-row-padding-inline:var(--ha-space-3,12px);
+  }
+  .sidebar vyp-ha-interactive-row::part(headline){
+   font-weight:var(--ha-font-weight-medium,500);
+   clip-path:var(--vyp-ha-sidebar-label-clip,none);
+  }
+ `;
  #state:ListState|undefined;#renderedState:ListState|undefined;#activeId:string|null=null;#generation=0;
  readonly #rowStates=new Map<HaInteractiveRow,NonNullable<HaInteractiveRow['state']>>();
  readonly #refs=new Map<string,Ref<HaInteractiveRow>>();
@@ -74,7 +95,7 @@ export class HaList extends LitElement{
    <span slot="trailing" data-vyp-ha-row-projection><slot name=${'trailing-'+item.id}></slot></span>
    <span slot="secondary" data-vyp-ha-row-projection><slot name=${'secondary-'+item.id}></slot></span>
   </vyp-ha-interactive-row></li>`);
-  const body=html`<ul class="base" part="list" role="list" aria-label=${state.kind==='navigation'?nothing:state.label} @focusin=${this.#focusIn} @ha-row-request=${(event:RowPressEvent)=>this.#press(event,state)} @keydown=${(event:KeyboardEvent)=>this.#key(event,state)} @slotchange=${()=>this.#refreshProjection()}>${items}</ul>`;
+  const body=html`<ul class=${state.appearance==='sidebar'?'base sidebar':'base'} part="list" role="list" aria-label=${state.kind==='navigation'?nothing:state.label} @focusin=${this.#focusIn} @ha-row-request=${(event:RowPressEvent)=>this.#press(event,state)} @keydown=${(event:KeyboardEvent)=>this.#key(event,state)} @slotchange=${()=>this.#refreshProjection()}>${items}</ul>`;
   return state.kind==='navigation'?html`<nav part="nav" aria-label=${state.label}>${body}</nav>`:body;
  }
 }

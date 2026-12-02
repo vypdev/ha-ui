@@ -15237,6 +15237,39 @@
     },
     "remaining": "Whole-screen differences remain in the shell, list and editor. The paired detail covers one synthetic parent and two integration entries. Compound device lists, stock RTL renders, physical phones and tablets, and matching-revision remote CI remain open."
   },
+  "installedSidebarAndAreaLink": {
+    "baselineRevision": "5f6f378cbc2412935c0912331604fb77cfa3f656",
+    "coreCohort": "sha256:de4bcefe8b1edc10f78ad370fd53e0592d56f0c852543d8575f437d66c8cbc58",
+    "coreArchiveSha256": "7d57ff4ea5fe295bcd125d68fb318fb44247f638a145a133cd47f100b26c6820",
+    "reference": "Home Assistant Core 2026.11.3 / frontend 20261028.8. The sidebar fixture supplies the original layout title, navigation labels, icons and current page to the independent installed shell. Sidebar collapse and the observed original drawer used only transient browser state. The reference renderer and styles were unmodified. The comparison covers the original main group and fixed navigation rows. The synthetic user avatar and live badge counts are outside the matched projection.",
+    "upstream": {
+      "sidebar": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-sidebar.ts",
+      "drawer": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-drawer.ts",
+      "deviceArea": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/config/devices/ha-config-device-page.ts"
+    },
+    "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+    "desktop": {
+      "pairedJourneys": 24, "viewportsCssPixels": [[1024, 840], [1280, 840]], "themes": ["light", "dark"],
+      "sidebarWidthsCssPixels": [256, 56], "matchedHeaders": 24, "matchedToggleRects": 24,
+      "matchedPrimaryRowRects": 192, "matchedFooterRowRects": 72, "paintedRowHeightCssPixels": 40, "installedRowHitHeightCssPixels": 44,
+      "exactHeaderCrops": 16, "exactPrimaryGroupCrops": 20,
+      "cropChangedPixelsPercent": {"expandedBefore": [16.7040, 16.8553], "expandedAfter": [0.3364, 0.9341], "railAfter": [1.1814, 1.4675]},
+      "cropScope": "The first 788 CSS pixels of the sidebar, through its two fixed action rows and before the user avatar. The unmatched visual detail includes the native badge counts."
+    },
+    "drawer": {"stockJourneys": 6, "viewportsCssPixels": [320, 360], "stockWidthCssPixels": 256, "stockHeaderSizeCssPixels": [256, 56], "installedRtlWidthCssPixels": 256, "installedRtlJourneys": 3, "assertions": "Keyboard collapse and expand retain focus and accessible link names. The compact RTL drawer reuses the full labels and fixed footer. Escape restores its opener. The rail clips only navigation in its own sidebar."},
+    "areaLink": {"pairedJourneys": 24, "viewportsCssPixels": [320, 360, 768, 1280], "themes": ["light", "dark"], "matchedRects": 24, "heightCssPixels": 32,
+      "cropChangedPixelsPercentBeforeAndAfter": [[22.5395, 24.1918], [0.0361, 6.5733]], "afterByEngine": {"Chromium": [2.1013, 6.5733], "Firefox": [0.0361, 0.0361], "WebKit": [0.0539, 0.0539]}},
+    "ingress": {"journeys": 3, "matchingProtectedAssetsPerEngine": 15, "anonymousStatus": 401, "assertions": "After switching to Spanish, dark theme and RTL, the app retains the inherited area with the calibrated link geometry, leaves the sidebar and footer to the host, cancels the editor and follows the parent link."},
+    "receiptSha256": {
+      "desktop": "746e719c1fcc4a0d0b2861d4e340bb7d0b03890c7346d8ce52d6ee0dc7253f57",
+      "area": "0b40b533bb4c04067482728ca63902b836ce9bca2fe27ca9f2288eb1b9e76cf1",
+      "metrics": "552499efb673dfa1bf9d0b52e3a895f4d79bc96fe7fc2deca14bc5007e861a17",
+      "nativeDrawer": "f81bb39867902165e82ee3cb45bdbad9890d0995714f7d5f6c3cefd30e496803",
+      "ingress": "cda6665a0eddd31f88cb249785cb15d422dd546a5feb5a888c4547779f031757",
+      "ingressBundle": "98a6ea18e37b0fd8c8814480e38f8fb692961b0b531b1ed25a3b6593a8a00cf4"
+    },
+    "remaining": "Stock sidebar screenshots use English LTR. Native drawer raster, live count badges, the user avatar, Chromium area-link paint, whole-page parity, physical phones and tablets, and matching-revision remote CI remain open."
+  },
   "packedCohortRoundTrip": {
     "candidate": "Two standalone production builds of the registry reference app served at the same origin. The test supplies an app-owned localStorage callback for synthetic device names and reads the accepted names when mounting either build.",
     "previous": {"sourceRevision": "4e9ea4ab9db9744c8842c42355c98079f2736200",

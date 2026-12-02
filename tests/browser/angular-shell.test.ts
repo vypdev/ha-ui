@@ -14,6 +14,7 @@ TestBed.initTestEnvironment(BrowserTestingModule, platformBrowserTesting());
     @if (options().project) {
       <span slot="leading">Before</span><button slot="actions">Save</button>
       <a slot="sidebar" href="#overview">Overview</a>
+      <button slot="sidebar-control">Toggle density</button><a slot="sidebar-footer" href="#docs">Help</a>
       <a slot="section-navigation" href="#registry">Registry</a>
     }
     <p>Settings content</p>

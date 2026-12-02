@@ -91,6 +91,11 @@ export function shellAdapterCases(mount: (target: HTMLElement, options: ShellOpt
       await expect.element(page.getByRole('link', {name: 'Registry'})).toBeVisible();
       expect(host.shadowRoot!.querySelector('slot[name=section-navigation]')?.parentElement?.className).toBe('bottom-navigation');
       expect(host.shadowRoot!.querySelector('dialog')).toBeNull();
+      target.style.width = '1024px';
+      await app.update({state: shellState({...initialShell, sidebarTitle: 'Registry', sidebarCollapsed: true})});
+      await expect.element(page.getByRole('button', {name: 'Toggle density'})).toBeVisible();
+      await expect.element(page.getByRole('link', {name: 'Help', exact: true})).toBeVisible();
+      expect(host.shadowRoot!.querySelector('[part=sidebar]')!.getBoundingClientRect().width).toBe(56);
     } finally {await app.unmount();}
     expect(target.querySelector('vyp-ha-app-shell')).toBeNull();
   });

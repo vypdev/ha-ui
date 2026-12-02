@@ -78,6 +78,19 @@ backdrop requests carry their reason and the proposed open state. The modal
 keeps focus inside and returns it to the toggle on dismissal initiated from
 the drawer. Hidden or detached shells release the modal.
 The `drawer-trigger` part exposes the native toggle for page-level styling.
+
+Supply `sidebarTitle` to give the standalone navigation a visible title and a
+scrolling body. The optional `sidebar-footer` slot holds a fixed group of links
+or commands. The app can place a toggle in `sidebar-control` and update
+`sidebarCollapsed` to switch the docked navigation between 256 px and 56 px.
+The compact modal drawer always displays the title and full labels. React and
+Svelte accept `sidebarControl` and `sidebarFooter`. Vue and Angular use the
+named slots.
+
+Use `listState({appearance: 'sidebar', ...})` to display Home Assistant's 40 px
+navigation rows with 44 px interaction targets and an accepted current page.
+In the collapsed shell the captions are visually clipped while the native links
+retain their accessible names and navigation behavior.
 The device detail example uses its existing back action as the leading control.
 
 Supply localized labels for the navigation landmark and open/close buttons.

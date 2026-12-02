@@ -16,6 +16,7 @@ export interface ListState {
  readonly label:string;
  readonly items:readonly InteractiveRowState[];
  readonly wrapFocus:boolean;
+ readonly appearance?:'sidebar';
 }
 export interface RowPressDetail {readonly id:string;readonly kind:'action'|'navigation';}
 export type ListMovement='next'|'previous'|'first'|'last'|'next-page'|'previous-page';
@@ -44,13 +45,14 @@ export function interactiveRowState(raw:unknown):InteractiveRowState{
 /** A bounded list snapshots row data; routing, accepted current/pressed state and operations stay app-owned. */
 export function listState(raw:unknown):ListState{
  return guard(()=>{
-  const {kind='list',label:rawLabel,items:rawItems,wrapFocus=false}=source(raw,['kind','label','items','wrapFocus'],['label','items']);
+  const {kind='list',label:rawLabel,items:rawItems,wrapFocus=false,appearance}=source(raw,['kind','label','items','wrapFocus','appearance'],['label','items']);
   if(kind!=='list'&&kind!=='navigation'||typeof wrapFocus!=='boolean'||!Array.isArray(rawItems))throw new RowListInputError('invalid_list');
+  if(appearance!==undefined&&appearance!=='sidebar')throw new RowListInputError('invalid_list');
   const length=rawItems.length;if(!Number.isSafeInteger(length)||length<0||length>256)throw new RowListInputError('invalid_list');
   const label=rowState({label:rawLabel}).label,items:InteractiveRowState[]=[];
   for(let index=0;index<length;index++){if(!Object.hasOwn(rawItems,index))throw new RowListInputError('invalid_list');items.push(interactiveRowState(rawItems[index]));}
   if(new Set(items.map(item=>item.id)).size!==items.length||items.filter(item=>item.current).length>1||kind==='navigation'&&items.some(item=>item.href===null))throw new RowListInputError('invalid_list');
-  return Object.freeze({kind,label,items:Object.freeze(items),wrapFocus});
+  return Object.freeze({kind,label,items:Object.freeze(items),wrapFocus,...(appearance===undefined?{}:{appearance})});
  },'invalid_list');
 }
 export function rowPressDetail(raw:unknown):RowPressDetail{

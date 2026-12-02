@@ -212,6 +212,8 @@ export interface AppShellProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 
   state: ShellState;
   children?: Snippet;
   sidebar?: Snippet;
+  sidebarControl?: Snippet;
+  sidebarFooter?: Snippet;
   leading?: Snippet;
   sectionNavigation?: Snippet;
   actions?: Snippet;

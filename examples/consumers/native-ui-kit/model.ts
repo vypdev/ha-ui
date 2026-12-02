@@ -234,6 +234,7 @@ export const registrySectionIcons: Readonly<Record<RegistrySection, string>> = {
 
 const english = {
   devices: 'Integration devices', navigation: 'Integration settings', openNavigation: 'Open navigation',
+  collapseSidebar: 'Collapse sidebar', expandSidebar: 'Expand sidebar', resources: 'Resources', documentation: 'Documentation',
   registrySections: 'Devices and services', sectionDevices: 'Devices', integrations: 'Integrations', entities: 'Entities', helpers: 'Helpers',
   integrationColumn: 'Integration', entityColumn: 'Entity', deviceColumn: 'Device', exampleIntegration: 'Example integration',
   registryManufacturer: 'Manufacturer', registryModel: 'Model', registryBattery: 'Battery', registryUnknown: '<unknown>',
@@ -281,6 +282,7 @@ export type Copy = typeof english;
 
 const spanish: Copy = {
   devices: 'Dispositivos de la integración', navigation: 'Ajustes de la integración', openNavigation: 'Abrir navegación',
+  collapseSidebar: 'Contraer barra lateral', expandSidebar: 'Expandir barra lateral', resources: 'Recursos', documentation: 'Documentación',
   registrySections: 'Dispositivos y servicios', sectionDevices: 'Dispositivos', integrations: 'Integraciones', entities: 'Entidades', helpers: 'Ayudantes',
   integrationColumn: 'Integración', entityColumn: 'Entidad', deviceColumn: 'Dispositivo', exampleIntegration: 'Integración de ejemplo',
   registryManufacturer: 'Fabricante', registryModel: 'Modelo', registryBattery: 'Batería', registryUnknown: '<desconocido>',

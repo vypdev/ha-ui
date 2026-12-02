@@ -136,7 +136,7 @@ vyp-ha-app-shell[data-reference-device-detail]::part(title) {
   font-weight: var(--ha-font-weight-normal, 400);
 }
 
-.reference-device-back, .reference-device-actions {
+.reference-device-back, .reference-device-actions, .reference-sidebar-control {
   color: var(--sidebar-icon-color, var(--secondary-text-color, #595959));
 }
 
@@ -280,13 +280,16 @@ vyp-ha-app-shell[data-reference-device-detail]::part(title) {
 .reference-device-area {
   display: inline-flex;
   align-items: center;
-  gap: var(--ha-space-2, 8px);
+  box-sizing: border-box;
+  gap: var(--ha-space-1, 4px);
   min-inline-size: 0;
   min-block-size: 32px;
-  padding-inline: var(--ha-space-2, 8px);
+  padding-inline: var(--ha-space-2, 8px) var(--ha-space-3, 12px);
+  border: 1px solid transparent;
   border-radius: var(--ha-border-radius-pill, 9999px);
-  color: var(--primary-color, #009ac7);
+  color: var(--ha-color-on-primary-normal, var(--primary-color, #009ac7));
   font-weight: var(--ha-font-weight-medium, 500);
+  line-height: 1;
   text-decoration: none;
 }
 

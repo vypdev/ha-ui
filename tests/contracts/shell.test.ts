@@ -14,6 +14,10 @@ describe('shell presentation state', () => {
     expect(shellState({title: 'Devices', compactToolbar: false})).toEqual(shellState({title: 'Devices'}));
     expect(shellState({title: 'Devices', subpageNavigation: true}).subpageNavigation).toBe(true);
     expect(shellState({title: 'Devices', subpageNavigation: false})).toEqual(shellState({title: 'Devices'}));
+    expect(shellState({title: 'Devices', context: 'standalone', sidebarTitle: 'Registry', sidebarCollapsed: true}))
+      .toMatchObject({sidebarTitle: 'Registry', sidebarCollapsed: true});
+    expect(shellState({title: 'Devices', context: 'standalone', sidebarTitle: 'Registry', sidebarCollapsed: false}))
+      .not.toHaveProperty('sidebarCollapsed');
     for (const reason of ['toggle', 'dismiss', 'escape', 'backdrop']) {
       const intent = shellIntent({open: false, reason});
       expect(intent.reason).toBe(reason);
@@ -27,6 +31,9 @@ describe('shell presentation state', () => {
       {title: ''}, {title: 'Home', context: 'outside'}, {title: 'Home', drawerOpen: true},
       {title: 'Home', drawerOpen: 'true'}, {title: 'Home', compactToolbar: 'true'}, {title: 'Home', compactToolbarLeading: 'true'},
       {title: 'Home', subpageNavigation: 'true'}, {title: 'Home', navigationLabel: ''},
+      {title: 'Home', sidebarCollapsed: true}, {title: 'Home', context: 'standalone', sidebarCollapsed: true},
+      {title: 'Home', sidebarTitle: 'Registry', sidebarCollapsed: true}, {title: 'Home', sidebarTitle: ''},
+      {title: 'Home', context: 'standalone', sidebarTitle: 'Registry', sidebarCollapsed: 'false'},
       {title: 'Home', openLabel: ''}, {title: 'Home', closeLabel: ''}]) {
       expect(() => shellState(raw)).toThrow('invalid_shell');
     }

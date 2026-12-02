@@ -17,10 +17,16 @@ export class HaAppShell extends LitElement {
       color: var(--vyp-ha-text, var(--primary-text-color, #141414));
       font: var(--ha-font-weight-normal, 400) var(--ha-font-size-m, 14px)/var(--ha-line-height-normal, 1.6)
         var(--vyp-ha-font-family, var(--ha-font-family-body, Roboto, sans-serif));
-      --_sidebar: var(--ha-sidebar-width, 256px);
+      --_sidebar: var(--ha-sidebar-width, var(--ha-sidebar-expanded-width, 256px));
     }
     :host([hidden]) {display: none;}
     .shell[data-docked] {display: grid; grid-template-columns: minmax(0, var(--_sidebar)) minmax(0, 1fr);}
+    .shell[data-sidebar-collapsed] {
+      --_sidebar: var(--ha-sidebar-collapsed-width, 56px);
+    }
+    .shell[data-sidebar-collapsed] > .sidebar {
+      --vyp-ha-sidebar-label-clip: inset(50%);
+    }
     .main {position: relative; min-inline-size: 0; min-block-size: var(--ha-shell-min-block-size, 0px);}
     header, .drawer-title {
       display: flex;
@@ -160,6 +166,28 @@ export class HaAppShell extends LitElement {
     dialog::backdrop {background: var(--ha-dialog-scrim-color, rgb(0 0 0 / .32));}
     .drawer-title {border-block-end: 1px solid var(--divider-color, #e0e0e0); font-size: var(--ha-font-size-xl, 20px);}
     .drawer-title span {min-inline-size: 0; flex: 1; overflow-wrap: anywhere;}
+    .sidebar-layout {
+      display: flex; flex-direction: column; block-size: 100%; min-block-size: 0;
+      padding-block-end: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)); box-sizing: border-box;
+      --vyp-ha-sidebar-list-end-inset: max(0px, calc(var(--ha-space-1, 4px) - 1px));
+    }
+    .sidebar-layout .drawer-title {
+      flex: none; min-block-size: calc(var(--header-height, 56px) + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
+      padding-block-start: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+      padding-inline: var(--ha-space-1, 4px) 0; gap: 3px; margin-inline-end: -1px;
+      color: var(--sidebar-menu-button-text-color, var(--primary-text-color, #141414));
+      background: var(--sidebar-menu-button-background-color, transparent);
+    }
+    .sidebar-layout .drawer-title span {
+      clip-path: var(--vyp-ha-sidebar-label-clip, none);
+      overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+      font-weight: var(--ha-font-weight-normal, 400);
+      line-height: var(--ha-line-height-condensed, 1.2);
+    }
+    .sidebar-layout nav {min-block-size: 0; flex: 1; overflow: auto; overscroll-behavior: contain;}
+    .sidebar-footer {flex: none; max-block-size: 50%; overflow: auto; overscroll-behavior: contain;}
+    .sidebar-layout .dismiss {color: var(--sidebar-icon-color, var(--secondary-text-color, #595959));}
+    dialog .sidebar-layout .drawer-title {padding-inline: var(--ha-space-4, 16px) var(--ha-space-1, 4px);}
     button {
       flex: none; inline-size: 44px; block-size: 44px; border: 0; border-radius: 50%;
       color: inherit; background: transparent; cursor: pointer; display: grid; place-items: center;
@@ -257,7 +285,8 @@ export class HaAppShell extends LitElement {
     const compactToolbar = this.#compact && state.compactToolbar;
     const compactLeading = compactToolbar && state.compactToolbarLeading;
     const showDrawer = standalone && this.#compact && !compactLeading;
-    const navigation = html`
+    const collapsed = standalone && !this.#compact && state.sidebarCollapsed === true;
+    const navigation = state.sidebarTitle === undefined ? html`
       <div class="drawer-title" part="sidebar-heading">
         <span id="drawer-heading">${state.navigationLabel}</span>
         ${this.#compact ? html`
@@ -266,9 +295,22 @@ export class HaAppShell extends LitElement {
           </button>` : nothing}
       </div>
       <nav aria-label=${state.navigationLabel}><slot name="sidebar"></slot></nav>
+    ` : html`
+      <div class="sidebar-layout">
+        <div class="drawer-title" part="sidebar-heading">
+          ${this.#compact ? nothing : html`<slot name="sidebar-control"></slot>`}
+          <span id="drawer-heading" part="sidebar-title">${state.sidebarTitle}</span>
+          ${this.#compact ? html`
+            <button type="button" class="dismiss" part="sidebar-dismiss" autofocus aria-label=${state.closeLabel} @click=${() => this.#request('dismiss')}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.6 12 10.6 18 4.6 19.4 6 13.4 12 19.4 18 18 19.4 12 13.4 6 19.4 4.6 18 10.6 12 4.6 6Z"></path></svg>
+            </button>` : nothing}
+        </div>
+        <nav part="sidebar-navigation" aria-label=${state.navigationLabel}><slot name="sidebar"></slot></nav>
+        <div class="sidebar-footer" part="sidebar-footer"><slot name="sidebar-footer"></slot></div>
+      </div>
     `;
     return html`
-      <div class="shell" ?data-standalone=${standalone} ?data-docked=${standalone && !this.#compact}>
+      <div class="shell" ?data-standalone=${standalone} ?data-docked=${standalone && !this.#compact} ?data-sidebar-collapsed=${collapsed}>
         ${showDrawer ? html`
           <dialog id="drawer" class="sidebar" part="sidebar" aria-labelledby="drawer-heading"
             @cancel=${this.#cancel} @click=${this.#backdrop}>${navigation}</dialog>

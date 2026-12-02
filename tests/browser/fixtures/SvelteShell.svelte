@@ -23,6 +23,8 @@
 {#snippet actions()}<button type="button">Save</button>{/snippet}
 {#snippet floatingActions()}<button type="button">Add device</button>{/snippet}
 {#snippet sidebar()}<a href="#overview">Overview</a>{/snippet}
+{#snippet sidebarControl()}<button type="button">Toggle density</button>{/snippet}
+{#snippet sidebarFooter()}<a href="#docs">Help</a>{/snippet}
 {#snippet sectionNavigation()}<a href="#registry">Registry</a>{/snippet}
 {#snippet more()}<button type="button">More</button>{/snippet}
 {#snippet projectedDevice()}<p>Projected device</p>{/snippet}
@@ -39,6 +41,7 @@
     searchAction={table.projectSearchAction ? more : undefined}/>
 {:else}
 <AppShell state={current.state} sidebar={current.project ? sidebar : undefined}
+  sidebarControl={current.project ? sidebarControl : undefined} sidebarFooter={current.project ? sidebarFooter : undefined}
   leading={current.project ? leading : undefined} actions={current.project ? actions : undefined}
   sectionNavigation={current.project ? sectionNavigation : undefined} floatingActions={current.project ? floatingActions : undefined}
   onRequest={current.onRequest} onIntent={current.onIntent}>
