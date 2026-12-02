@@ -1,9 +1,9 @@
 # Shared component catalog
 
-The current catalog displays the implemented upper navigation, local panels and single-line text
-field, button, boolean checkbox, typed single/multiple select, native dialog, card, layout and feedback using the real
-package entrypoints. Ninety-two CSF stories have automatic documentation,
-controls, interaction tests and accessibility checks. This is an incremental preview; public hosting and application adoption are still required.
+The native-kit branch catalog contains 292 stories and 36 documentation pages using the real
+package entrypoints. It covers shared controls, configuration layouts, dashboard Sections and Home
+Assistant pickers and presentation. The [public Storybook](https://vypdev.github.io/ha-ui/) serves
+the earlier published preview with 102 stories and 12 documentation pages.
 
 ```bash
 pnpm install --frozen-lockfile --ignore-scripts
@@ -20,7 +20,7 @@ The last command serves the complete static catalog at `http://localhost:6006/ha
 uses household records or requires a token. All household content is fictional. Fonts and assets
 are local to the static build; the browser gate rejects external requests and failed asset loads.
 
-## What to inspect
+## Foundation examples
 
 | Catalog section | Production API | Significant states |
 |---|---|---|
@@ -78,7 +78,7 @@ and the renderer's declared Lit dependency, including CommonJS and TypeScript im
 nonliteral loaders, bare Node builtins and undeclared server dependencies are rejected.
 
 The static gate builds the manager, autodocs and previews, then serves only the repository base
-`/ha-ui/`. It checks 192 locale/theme/width combinations with axe, real focus/overflow and manual
+`/ha-ui/`. It checks 976 locale/theme/width combinations with axe, real focus/overflow and manual
 panel activation, native form editing/validation/submit/reset, dialog confirmation and focus, card projection, native command submission, responsive reflow with retained focus and controls-driven value changes and
 all four manager toolbar settings. It records original screenshots and `test-results/storybook/evidence.json`.
 The contrast and partial-focus regressions fail against the earlier renderer and pass after the
@@ -114,10 +114,10 @@ their system libraries. Each job still installs the project's exact Node and pnp
 uses the frozen dependency lock. The workspace and offline package fixtures share a
 container-local pnpm store even when their directories are on different mounts.
 
-The intended public destination is the repository Pages subpath `/ha-ui/`. Public hosting is pending
-until the complete feature can merge and Pages is enabled for Actions. The existence of a workflow
-or a passing local build does not establish a deployed site. Do not merge an incomplete feature to
-publish a preview, and do not treat Storybook delivery as package publication or app adoption.
+The public catalog at `/ha-ui/` was verified against the successful
+[Pages workflow for the earlier preview](https://github.com/vypdev/ha-ui/actions/runs/44951065612).
+Review the native-kit candidate from its own CI artifact. Package publication and app adoption have
+their own acceptance records.
 
 ## Pinned declaration compatibility patch
 
@@ -134,7 +134,7 @@ Storybook release passes those same checks without it. See [provenance](provenan
 The [visual-equivalence gate](visual-parity.md) compares actual HA states against the built shared
 component. The catalog now bundles the same Roboto Regular/Medium font bytes as the measured HA
 frontend, with local license notices. The static browser gate explicitly waits for both font
-faces to load and exercises 216 locale/theme/width combinations. Its visual phases compare
+faces to load for the locale/theme/width matrix. Its visual phases compare
 original navigation, checkbox, button, text-field, select, dialog, card, layout and feedback states. A passing functional
 or accessibility test alone does not establish visual equivalence.
 

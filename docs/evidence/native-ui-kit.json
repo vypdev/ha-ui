@@ -30,10 +30,10 @@
     },
     {
       "id": "coexistence",
-      "status": "partial for the current number-field cohort",
+      "status": "partial",
       "scope": "Compatible independently built bundles in both load orders and bounded incompatible-cohort preservation",
-      "completed": "The installed 3122 cohort verified 31 component tags in both independent build orders across Chromium, Firefox and WebKit.",
-      "remaining": "Repeat installed coexistence for the subsequent control families and the final candidate."
+      "completed": "The current calendar-control cohort verified 40 component tags in both independent build orders across Chromium, Firefox and WebKit. All six walks preserved the first registration and its focus.",
+      "remaining": "Repeat installed coexistence for the final candidate."
     },
     {
       "id": "existing-control-corrections",
@@ -81,7 +81,7 @@
       "id": "qualification",
       "status": "partial",
       "scope": "Independent reference matrix, all retained gates, docs and actual acceptance",
-      "remaining": "Full future controls/pages/contexts; unperformed human/device, publication and adoption evidence"
+      "remaining": "Final-revision retained gates, whole-page and outstanding component comparisons, physical-device and Companion acceptance, and current-candidate publication and adoption evidence"
     }
   ],
   "observations": [
@@ -866,7 +866,7 @@
       ],
       "scenario": "Public chips and badges support inert status, selection and remove intents with accessible labels; not private select-only markup.",
       "status": "partial",
-      "evidence": "The installed renderer matches 156 Chip and 60 Badge whole frames across Chromium, Firefox and WebKit in the pinned Linux image. The expanded matrix includes keyboard focus on a long Assist Chip at 320 pixels and an icon Assist Chip in RTL. The stock and installed Assist Chip send identical rounded focus strokes to Chromium. The stock first-Tab and pointer-exit images still differ even when their final paint command lists are identical. The CI comparison accepts only an exact unmodified native frame. Final-revision CI, physical mobile and Companion qualification remain pending. VoiceOver is deferred by the user."
+      "evidence": "The current calendar-control archive matches 156 Chip and 60 Badge whole frames across Chromium, Firefox and WebKit in the pinned Linux image. It includes keyboard focus on a long Assist Chip at 320 pixels and an icon Assist Chip in RTL. The first-Tab difference remains one pixel in seven Chromium cases and two in light RTL; all eight match the unmodified stock pointer-exit frame exactly. See qualificationExecutionReliability for the current receipts and chipBadgeFirstTabQualification for the original paint diagnosis. Final-revision CI, physical mobile and Companion qualification remain pending. VoiceOver is deferred by the user."
     },
     {
       "id": "HAUI-NativeKit-I46-C029",
@@ -13933,6 +13933,36 @@
     "remainingSteps": "Specification validation and evidence upload both succeeded. The job-level deadline was crossed during completion.",
     "jobTimeoutMinutes": 45,
     "policy": "The workflow has additional time for the complete job. Individual phases retain their existing deadlines and requirements. Final-revision remote acceptance remains pending."
+  },
+  "qualificationExecutionReliability": {
+    "productRevision": "f10d5024617e21539a55df75dd718e6facd35dd1",
+    "previousRemote": [
+      {"run": "https://github.com/vypdev/ha-ui/actions/runs/46840484848", "result": "Static matrix exceeded its 300-second limit after 605 of 976 cases."},
+      {"run": "https://github.com/vypdev/ha-ui/actions/runs/46843889992", "result": "The combined package and adapter phase exceeded its 180-second limit."},
+      {"run": "https://github.com/vypdev/ha-ui/actions/runs/46847045366", "result": "The base package passed in 138.121 seconds and the installed checks passed through Expansion. Docker returned unexpected EOF and exited 125 during the subsequent package campaign."}
+    ],
+    "packageExecution": "Both complete builds still reproduce all five archives byte for byte. Archive packing runs concurrently within each build. Reproducible archives and installed core consumers, followed by installed framework consumers and final archive identity, each have a 180-second limit. Both must pass before any installed family can use the qualified cohort. Two independent Chromium processes exercise at most two framework fixtures concurrently, with each fixture retaining its sequential keyboard and focus checks.",
+    "catalogExecution": "The preview serves immutable local test assets with cache headers. Chromium uses a rejecting proxy outside the exact preview origin. A dedicated probe used two pages and observed one hit for their shared cached asset, zero hits at a second origin, and one rejection each for external HTTP and HTTPS CONNECT. Storybook automatic accessibility and the independent axe scan of the component surface both run in every case.",
+    "localCatalog": {"platform": "macOS ARM64", "stories": 292, "docs": 36, "matrixCases": 976, "matrixElapsedMs": 114111.3475, "phasesPassed": 16, "elapsedMs": 387860.651292, "externalRequests": 0, "failedAssets": 0, "pageErrors": 0},
+    "linuxPackage": {
+      "architecture": "ARM64", "playwrightImageSha256": "f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197", "node": "24.20.0", "pnpm": "10.34.0",
+      "coreArchiveSha256": "e73f773a1bf7fe7b5e209908a93ceb3e71d836841267c65b82252e9e43b0cab1", "cohortFingerprint": "sha256:dbe7e97311ee8f2a2d3854eafd21ff50eabd340064620f5366330965f7a64fdf",
+      "coreElapsedMs": 75764.080696, "adaptersElapsedMs": 48942.578573, "combinedElapsedMs": 124983.506451, "adapters": ["React", "Vue", "Angular", "Svelte"],
+      "coexistence": {"tags": 40, "independentLoadOrders": 2, "engines": 3, "focusAndDefinitionsPreserved": true, "errors": 0},
+      "chipAndBadge": {
+        "engines": {"Chromium": "156.0.8078.80", "Firefox": "157.0", "WebKit": "27.2"},
+        "exactWholeFrames": {"chip": 156, "badge": 60}, "chipElapsedMs": 124444.47936, "badgeElapsedMs": 67686.765786,
+        "chromiumAssistFocus": {"cases": 8, "firstTabCasesWithOneChangedPixel": 7, "firstTabLightRtlChangedPixels": 2, "peakChannelDelta": 3, "alphaChanges": 0, "exactAfterStockPointerExit": 8},
+        "externalRequests": 0, "pageErrors": 0
+      },
+      "provenance": "Five archives reproduced in two Linux builds and matched all five macOS archive digests. The disposable VM used a product source snapshot. Git-bound candidate identity is exercised separately in remote CI."
+    },
+    "priorPublication": {"pagesRun": "https://github.com/vypdev/ha-ui/actions/runs/44951065612", "pages": "https://vypdev.github.io/ha-ui/", "stories": 102, "docs": 12, "npmNext": "0.1.0-next.5", "npmCoordinates": ["@vypdev/ha-ui", "@vypdev/ha-ui-react", "@vypdev/ha-ui-vue", "@vypdev/ha-ui-angular", "@vypdev/ha-ui-svelte"], "observedDate": "2026-12-02"},
+    "receiptSha256": {
+      "localCatalog": "33447a503dbe64d560aab02b8484cab922b1845336c34f64f0365c32bf6d8140", "proxyAndCacheProbe": "319e930bf7a3c28ddc7d779750bb8d3478c6fa5fa174fc4aba993da2367f75e4",
+      "linuxPackages": "7802866527e5ac252b76398f4e56daca3d594f8b198a79e0eccf251db4f0bab3", "linuxAdapters": "ecf03658e378df6f06bf5cac3feaf219ff8657a269f6992c1b02d4682cab34ab", "linuxCoexistence": "0543adf0ed1526dea94b062b1075a1b9025331a7378c042808515853db771319",
+      "linuxChip": "68a770f9a5a5ee20091b26283bebf1ac45addbb688eed3b56ff94675b9eb1b22", "linuxBadge": "532851ae45d0fa37f366d478bbb458886e582814723b98ee091eacce9337830e"
+    }
   },
   "dataTableLiveReference": {
     "context": "Home Assistant Settings, Entities, Spanish dark. Closed the filter drawer and exited selection mode after inspection.",

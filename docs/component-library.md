@@ -1,25 +1,25 @@
 # Shared component library
 
-The current source implements controlled navigation, text fields and textareas,
-native-form buttons, selects, checkboxes, dialogs, cards, layout and feedback,
-plus Switch, IconButton, Radio/RadioGroup, interactive rows/lists, Tooltip, Menu
-and Expansion.
-The qualified cohort passes actual installed consumers and compiled React, Vue,
-Angular and Svelte bindings. Production Next.js, Nuxt and SvelteKit shells verify
-the server/client boundary. Menu and Expansion pass the complete local source,
-installed and independent-reference campaign; matching-head remote and human/device
-qualification remain separate.
-Public Storybook hosting, publication and application migrations remain open.
+The current source implements controlled forms, commands, navigation, feedback and layouts,
+including Settings sections, an application shell and dashboard Sections. The optional Home
+Assistant presentation components add entity, area and icon pickers, tiles and state displays.
+Installed consumers exercise React, Vue, Angular and Svelte bindings. Production Next.js, Nuxt
+and SvelteKit shells verify the server/client boundary. The
+[native-kit evidence](evidence/native-ui-kit.json) records the verified states, candidate revisions,
+remaining visual differences and device checks.
+
+The [public Storybook](https://vypdev.github.io/ha-ui/) and npm preview `0.1.0-next.5` cover the
+earlier baseline. The native-kit candidate and application migrations remain open.
 The [primary Draft](../specs/shared-ui-foundation.md),
 [capability catalog](../specs/CATALOG.md) and [feature issue #7](https://github.com/vypdev/ha-ui/issues/7)
 hold the proposed contract and pending acceptance gates.
 
 ## Intended use
 
-One Lit implementation exposes DOM components. Apps choose direct Lit/HTML use or a real React,
-Vue, Angular or Svelte adapter. Proposed package names are @vypdev/ha-ui and the corresponding
--react, -vue, -angular and -svelte packages. Navigation exports and exact preview evidence are in
-the [framework guide](framework-adapters.md); registry publication rights remain unverified.
+One Lit implementation exposes DOM components. Apps choose direct Lit/HTML use or a React,
+Vue, Angular or Svelte adapter. The package names are `@vypdev/ha-ui` and the corresponding
+`-react`, `-vue`, `-angular` and `-svelte` packages. Navigation exports and exact preview evidence
+are in the [framework guide](framework-adapters.md).
 A consumer installs only its own framework binding. Framework-native forms, events, complex values,
 content projection and teardown require compiled tests, not just custom-element declarations.
 
@@ -35,10 +35,8 @@ sections such as Overview, Tasks, Calendar, Shopping, Inventory, Family and Sett
 
 ## Components and catalog
 
-The proposed families are tokens, typography, spacing, upper navigation, buttons, fields, selects,
-checkboxes, cards, rows/grids, dialogs and feedback states. The [shared Storybook](storybook.md) uses production
-components with EN/ES, light/dark, narrow/wide, keyboard and reduced-motion examples. CI retains
-reviewable PR artifacts; public GitHub Pages hosting remains pending.
+The [shared Storybook](storybook.md) uses production components with EN/ES, light/dark,
+narrow/wide, keyboard and reduced-motion examples. CI retains reviewable PR artifacts.
 No private HA bundles, parent-frame DOM, storage, credentials or API access belong in this package.
 
 ## Compatibility and adoption

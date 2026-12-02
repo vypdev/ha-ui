@@ -21,7 +21,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
+import {once} from 'node:events';
 import {mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
+import {createServer} from 'node:http';
 import {resolve} from 'node:path';
 import {preview} from 'vite';
 import {chromium,type Page} from 'playwright';
@@ -41,13 +43,19 @@ test('the complete static catalog works at the repository subpath with local ass
   assert.equal(fontFiles.length,1,'One local Arabic fallback is required');
   const font=JSON.parse(await readFile(resolve('docs/evidence/ha-card-reference.json'),'utf8')).arabicFont;
   assert.equal(createHash('sha256').update(await readFile(resolve(root,'assets',fontFiles[0]))).digest('hex'),font.sha256);
-  const server=await preview({configFile:false,base:'/ha-ui/',appType:'mpa',build:{outDir:root},preview:{host:'127.0.0.1',port:0},logLevel:'error'});
+  const server=await preview({configFile:false,base:'/ha-ui/',appType:'mpa',build:{outDir:root},preview:{host:'127.0.0.1',port:0,headers:{'Cache-Control':'max-age=3600'}},logLevel:'error'});
+  const denyExternal=createServer((_request,response)=>response.writeHead(403).end());
+  denyExternal.on('connect',(_request,socket)=>socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\nContent-Length: 0\r\n\r\n'));
   let browser:Awaited<ReturnType<typeof chromium.launch>>|undefined;
   try {
-  browser=await chromium.launch();const errors:string[]=[],external:string[]=[],badAssets:string[]=[];
   const address=server.httpServer.address();assert.ok(address&&typeof address==='object');const origin='http://127.0.0.1:'+address.port;
+  await once(denyExternal.listen(0,'127.0.0.1'),'listening');
+  const proxyAddress=denyExternal.address();assert.ok(proxyAddress&&typeof proxyAddress==='object');
+  // Keep the HTTP cache enabled while denying network traffic outside this exact preview origin.
+  browser=await chromium.launch({proxy:{server:'http://127.0.0.1:'+proxyAddress.port,bypass:'<-loopback>,'+origin}});
+  const errors:string[]=[],external:string[]=[],badAssets:string[]=[];
   const createContext=async()=>{const context=await browser!.newContext({viewport:{width:1280,height:900},reducedMotion:'reduce'});
-  await context.route('**/*',async route=>{const url=new URL(route.request().url());if(url.origin!==origin){external.push(url.origin+url.pathname);await route.abort();}else await route.continue();});
+  context.on('request',request=>{const url=new URL(request.url());if(url.origin!==origin)external.push(url.origin+url.pathname);});
   context.on('page',page=>{page.on('pageerror',error=>errors.push(error.message));page.on('response',response=>{if(response.status()>=400)badAssets.push(response.status()+' '+new URL(response.url()).pathname);});});
   return context;};
   const context=await createContext();
@@ -62,11 +70,12 @@ test('the complete static catalog works at the repository subpath with local ass
   let feedbackVisual:Awaited<ReturnType<typeof exerciseFeedbackVisual>>|undefined;
   let layoutVisual:Awaited<ReturnType<typeof exerciseLayoutVisual>>|undefined;
     await t.test('all locale/theme/width accessibility combinations',{timeout:300_000},async()=>{
-    // The full 768-case matrix exceeded 180s on pinned Linux under concurrent builds.
     // Two isolated contexts retain actual focus while bounding total matrix time.
     const dimensions:{locale:string;theme:string;width:number}[]=[];for(const locale of ['en','es'])for(const theme of ['light','dark'])for(const width of [360,960])dimensions.push({locale,theme,width});
     let next=0;
-    const worker=async()=>{const matrixContext=await createContext(),page=await matrixContext.newPage();try{
+    const worker=async()=>{const matrixContext=await createContext();try{
+    await matrixContext.addInitScript({path:require.resolve('axe-core/axe.min.js')});
+    const page=await matrixContext.newPage();
     for(let job=next++;job<dimensions.length;job=next++){const {locale,theme,width}=dimensions[job];
     await page.setViewportSize({width,height:900});
     for(const story of ['navigation-household-sections--long-labels','tabs-local-panels--unselected','forms-text-field--read-only','forms-text-field--error','forms-text-field--empty-optional','forms-text-field--focused-optional','home-assistant-dashboard-presentation--horizontal','home-assistant-dashboard-presentation--vertical','home-assistant-dashboard-presentation--unavailable','home-assistant-dashboard-presentation--heading-with-badge','home-assistant-dashboard-presentation--units','home-assistant-dashboard-presentation--right-to-left','home-assistant-pickers--entity','home-assistant-pickers--area','home-assistant-pickers--icon','home-assistant-pickers--missing-area','tables-search-and-filters--default','tables-search-and-filters--active','tables-search-and-filters--open','tables-search-and-filters--loading','tables-search-and-filters--empty','tables-search-and-filters--error','tables-data-table--grouped','tables-data-table--selection','tables-data-table--compact','tables-data-table--empty','forms-date-range--empty','forms-date-range--open-calendar','forms-date-range--timed-range','forms-date-range--history-toolbar','forms-date-range--validation-error','forms-time-field--default','forms-time-field--empty','forms-time-field--milliseconds','forms-time-field--read-only','forms-time-field--error','forms-date-field--default','forms-date-field--empty','forms-date-field--open-calendar','forms-date-field--right-to-left','forms-date-field--error','forms-number-field--default','forms-number-field--error','forms-number-field--read-only','forms-slider--default','forms-slider--disabled','forms-slider--right-to-left','buttons-actions--variants','buttons-actions--loading','buttons-actions--disclosure','forms-select--default','forms-select--multiple','forms-select--single-list','forms-select--multiple-list','forms-checkbox--partial','forms-checkbox--long-label','forms-radio--default','forms-radio--independent','forms-radio--horizontal','lists-interactive-row--default','lists-interactive-row--with-secondary','lists-interactive-row--long-label','lists-list--default','lists-list--with-secondary','lists-list--long-label','forms-switch--default','forms-switch--long-label','forms-switch--hidden-label','buttons-icon-button--default','buttons-icon-button--toggle','buttons-icon-button--compact','navigation-household-sections--mixed','tabs-local-panels--icon-only','navigation-household-sections--overflow','tabs-local-panels--overflow','overlays-tooltip--default','overlays-tooltip--open','overlays-tooltip--long-help','overlays-menu--default','overlays-menu--open','overlays-menu--long-label','surfaces-expansion--default','surfaces-expansion--expanded','surfaces-expansion--with-actions','primitives-chip--status','primitives-chip--default','primitives-chip--input','primitives-badge--default','primitives-badge--command','primitives-badge--icon-only','overlays-dialog--alert','overlays-dialog--busy','surfaces-card--default','surfaces-card--with-actions','layout-row--with-action','layout-grid--default','feedback-status--error-notice','feedback-status--empty','feedback-status--loading','feedback-toast--inline','feedback-toast--viewport','feedback-toast--recovery','composition-settings--default','composition-settings--narrow','composition-settings--right-to-left','composition-settings--validation-error','composition-settings--pending','composition-settings--slim','feedback-progress--default','feedback-progress--empty','feedback-progress--complete','feedback-progress--indeterminate','feedback-progress--loading','feedback-progress--reduced-motion','composition-sections--default','composition-sections--masonry','composition-sections--double-width','composition-sections--narrow','composition-sections--rtl','composition-application-shell--standalone','composition-application-shell--embedded','composition-application-shell--narrow']) {
@@ -100,7 +109,6 @@ test('the complete static catalog works at the repository subpath with local ass
       const radioMotion=await page.locator('vyp-ha-radio').evaluateAll(elements=>elements.map(host=>getComputedStyle(host.shadowRoot!.querySelector('.control')!).transitionDuration));for(const duration of radioMotion)assert.ok(duration.split(',').every(value=>value.trim()==='0s'||value.trim()==='0ms'));
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'No document-level horizontal clipping');
       await page.evaluate(()=>Promise.all([document.fonts.load('400 14px Roboto'),document.fonts.load('500 14px Roboto')]));assert.equal(await page.evaluate(()=>document.fonts.check('14px Roboto')),true);
-      await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
       const accessibility=await page.evaluate(async()=>{const axe=(window as unknown as {axe:{reset:()=>void;run:(element:Element)=>Promise<AxeResults>}}).axe;axe.reset();const result=await axe.run(document.querySelector('.catalog-frame')!);return{violations:result.violations.map(({id,help,nodes})=>({id,help,targets:nodes.map(node=>node.target)})),incomplete:result.incomplete.map(({id,nodes})=>({id,nodes:nodes.length}))};});const violations=accessibility.violations;
       assert.deepEqual(violations,[],story+' '+locale+' '+theme+' '+width);
       if(story==='navigation-household-sections--long-labels') {
@@ -219,6 +227,9 @@ test('the complete static catalog works at the repository subpath with local ass
     await writeFile(resolve(output,'evidence.json'),JSON.stringify({subpath:'/ha-ui/',storyCount:entries.filter(entry=>entry.type==='story').length,docsCount:entries.filter(entry=>entry.type==='docs').length,matrix:results,keyboard:true,nativeForm:true,selectForms:{typedDropdownTypeahead:true,multipleRepeatedEntries:true},checkboxForms:{nativeSpace:true,labelClick:true,requiredValidation:true,controlledReset:true},localRoboto:true,...interactionEvidence,...visualEvidence,selectMultipleVisual,selectListVisual,dialogVisual,cardVisual,layoutVisual,feedbackVisual,managerDocs:true,managerControls:true,buttonReducedMotionVerified:true,external,badAssets,errors},null,2)+'\n');
   }finally {
     try{await browser?.close();}
-    finally{await new Promise<void>((done,reject)=>server.httpServer.close(error=>error?reject(error):done()));}
+    finally{
+      await Promise.all([server.httpServer,denyExternal].filter(listener=>listener.listening).map(listener=>
+        new Promise<void>((done,reject)=>listener.close(error=>error?reject(error):done()))));
+    }
   }
 });

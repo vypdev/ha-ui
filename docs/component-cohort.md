@@ -56,10 +56,10 @@ on stale output without silently rewriting it. The generated file is excluded fr
 its own fingerprint. Symlinks cannot contribute external source bytes.
 
 The installed-consumer test builds two complete applications separately from the
-actual package tarball. It checks both load orders, all eleven current registration
-functions, canonical construction, native forms, singular events, focus and remount
-isolation. A third, explicitly incompatible fixture tests preservation of existing
-definitions. Chromium, Firefox and WebKit receipts are written to
+actual package tarball. The calendar-control cohort checks 40 tags in both load orders
+across Chromium, Firefox and WebKit. It covers canonical construction, native forms,
+singular events, focus and remount isolation. A third, explicitly incompatible fixture
+tests preservation of existing definitions. Browser receipts are written to
 `test-results/packed-coexistence.json` when the test actually passes; planned tests
 and a local source build are not publication or application-adoption evidence.
 

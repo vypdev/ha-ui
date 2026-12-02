@@ -37,7 +37,6 @@ import type {HaTabs} from '@vypdev/ha-ui/tabs';
 const execute=promisify(execFile);
 export async function exerciseFrameworks(root:string,scratch:string,browser:Browser) {
   const sourceLock=parse(await readFile(join(root,'pnpm-lock.yaml'),'utf8'));
-  const results=[];
   const frameworks=['react','vue','angular','svelte'];
   const prepare=async(framework:string)=>{
     const started=performance.now();
@@ -83,7 +82,6 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
     return{framework,folder,candidateArchives};
   };
   // Frozen offline inputs and compiler outputs are independent per consumer.
-  // Bound preparation to two; browser interaction and every assertion stay sequential.
   const prepared:Awaited<ReturnType<typeof prepare>>[]=[];
   for(let offset=0;offset<frameworks.length;offset+=2){
     const batch=await Promise.allSettled(frameworks.slice(offset,offset+2).map(prepare));
@@ -91,7 +89,7 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
     if(failed?.status==='rejected')throw failed.reason;
     for(const result of batch)if(result.status==='fulfilled')prepared.push(result.value);
   }
-  for(const{framework,folder,candidateArchives}of prepared){
+  const exercise=async({framework,folder,candidateArchives}:typeof prepared[number],browser:Browser)=>{
     const started=performance.now();
     const timingsMs:Record<string,number>={};
     const measure=async<T>(name:string,run:()=>Promise<T>):Promise<T>=>{const before=performance.now();try{return await run();}finally{timingsMs[name]=performance.now()-before;}};
@@ -208,9 +206,23 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
         await notePage.locator('vyp-ha-textarea').screenshot({path:join(root,'test-results','packed-'+framework+'-textarea-dark-es-390.png')});
       }finally{await notePage.close();}
       assert.deepEqual(errors,[]);
-      results.push({framework,timingsMs,compiled:true,frozenOfflineInstall:true,noForeignFramework:true,candidateArchives,props:true,events:true,slots:true,disabled:true,runtimeSpanishAndTheme:true,keyboard:true,teardownAndRemount:true,nativeHostAttributes,navigationIcons,nestedSelectionIsolated:true,textArea,textField,button,disclosure,select,checkbox,binarySwitch,iconButton,radio,interactiveList,tooltip,transients,compact,settings,dialog,card,layout,feedback,browser:browser.version(),errors});
-      console.log('Packed '+framework+' compiler, bindings and real Chromium lifecycle passed; sequential browser assertions '+Math.round(performance.now()-started)+'ms');
+      console.log('Packed '+framework+' compiler, bindings and real Chromium lifecycle passed in '+Math.round(performance.now()-started)+'ms');
+      return {framework,timingsMs,compiled:true,frozenOfflineInstall:true,noForeignFramework:true,candidateArchives,props:true,events:true,slots:true,disabled:true,runtimeSpanishAndTheme:true,keyboard:true,teardownAndRemount:true,nativeHostAttributes,navigationIcons,nestedSelectionIsolated:true,textArea,textField,button,disclosure,select,checkbox,binarySwitch,iconButton,radio,interactiveList,tooltip,transients,compact,settings,dialog,card,layout,feedback,browser:browser.version(),errors};
     } finally {await page.close();await server.close();}
+  };
+  // Separate browser processes keep the two real keyboard and focus journeys isolated.
+  const second=await browser.browserType().launch();
+  try{
+    const results=[];
+    for(let offset=0;offset<prepared.length;offset+=2){
+      const batch=await Promise.allSettled(prepared.slice(offset,offset+2).map((fixture,index)=>
+        exercise(fixture,index===0?browser:second)));
+      const failed=batch.find(result=>result.status==='rejected');
+      if(failed?.status==='rejected')throw failed.reason;
+      for(const result of batch)if(result.status==='fulfilled')results.push(result.value);
+    }
+    return results;
+  }finally{
+    await second.close();
   }
-  return results;
 }

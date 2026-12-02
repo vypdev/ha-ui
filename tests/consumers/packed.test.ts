@@ -71,26 +71,28 @@ async function pristineRevision() {
   }
 }
 
-test('the actual packed package is reproducible and passes clean DOM-free and real-browser consumers', {timeout: 180_000}, async () => {
-  const sourceRevision=await pristineRevision();
-  const sourceLockBytes=await readFile(resolve(root,'pnpm-lock.yaml'));
-  const sourceLock=parse(sourceLockBytes.toString('utf8'));
-  const workspace=JSON.parse(await readFile(resolve(root,'package.json'),'utf8'));
-  const {stdout:pnpmVersion}=await execute('pnpm',['--version'],{cwd:root});
-  const toolchain=inspectToolchain({node:process.versions.node,pnpm:pnpmVersion.trim(),manifest:workspace,lock:sourceLock});
+test('the actual packed package is reproducible and passes clean DOM-free and real-browser consumers', async t => {
   const scratch = await mkdtemp(join(tmpdir(), 'ha-ui-packed-contract-'));
   let passed = false;
   let server: Awaited<ReturnType<typeof createServer>> | undefined;
   let browser: Awaited<ReturnType<typeof chromium.launch>> | undefined;
-  try {
+  const qualifyCore=async(signal:AbortSignal)=>{
+    const sourceRevision=await pristineRevision();
+    const sourceLockBytes=await readFile(resolve(root,'pnpm-lock.yaml'));
+    const sourceLock=parse(sourceLockBytes.toString('utf8'));
+    const workspace=JSON.parse(await readFile(resolve(root,'package.json'),'utf8'));
+    const {stdout:pnpmVersion}=await execute('pnpm',['--version'],{cwd:root});
+    const toolchain=inspectToolchain({node:process.versions.node,pnpm:pnpmVersion.trim(),manifest:workspace,lock:sourceLock});
     const archives = [];
     for (const index of [1, 2]) {
       const destination = join(scratch, 'pack-' + index); await mkdir(destination);
       await execute('pnpm', ['build'], {cwd: root});
-      for (const framework of ['core','react','vue','angular','svelte']) {
+      const packResults=await Promise.allSettled(['core','react','vue','angular','svelte'].map(framework=>{
         const directory=framework==='angular'?'packages/angular/dist':'packages/'+framework;
-        await execute('pnpm',['--dir',directory,'pack','--pack-destination',destination],{cwd:root});
-      }
+        return execute('pnpm',['--dir',directory,'pack','--pack-destination',destination],{cwd:root});
+      }));
+      const failedPack=packResults.find(result=>result.status==='rejected');
+      if(failedPack?.status==='rejected')throw failedPack.reason;
       const names = (await readdir(destination)).filter(name => name.endsWith('.tgz'));
       assert.equal(names.length, 5);
       for(const name of names){
@@ -274,6 +276,7 @@ document.querySelector('main')!.append(form);`);
     await writeFile(join(consumer,'lit-textarea.html'),'<html lang="en"><head><meta charset="utf-8"><title>Installed Lit textarea</title></head><body><main></main><script type="module" src="/lit-textarea-client.ts"></script></body></html>');
     await writeFile(join(consumer,'client.tsconfig.json'),JSON.stringify({compilerOptions:{target:'ES2024',module:'NodeNext',moduleResolution:'NodeNext',strict:true,noEmit:true,lib:['ES2024','DOM'],types:[]},include:['client.ts','lit-textarea-client.ts']}));
     await execute(process.execPath,[resolve(root,'node_modules/typescript/bin/tsc'),'-p','client.tsconfig.json'],{cwd:consumer});
+    signal.throwIfAborted();
     server=await createServer({configFile:false,root:consumer,logLevel:'error',server:{host:'127.0.0.1',port:0}});
     await server.listen(); const address=server.httpServer!.address(); assert.ok(address && typeof address==='object');
     browser=await chromium.launch(); const browserPage=await browser.newPage({viewport:{width:360,height:640},reducedMotion:'reduce'});
@@ -365,15 +368,29 @@ document.querySelector('main')!.append(form);`);
     const coexistence=await exerciseInstalledCoexistence(root,consumer,browser,'http://127.0.0.1:'+address.port);
     await writeFile(resolve(root,'test-results/packed-coexistence.json'),JSON.stringify(coexistence,null,2)+'\n');
     await browserPage.close();await server.close();server=undefined;
-    const frameworks=await exerciseFrameworks(root,scratch,browser);
-    await writeFile(resolve(root,'test-results/packed-frameworks.json'),JSON.stringify({scope:'Navigation, single-line fields, multiline textarea, buttons, checkboxes, typed selects, native dialogs, cards, layout and feedback with four framework bindings; SSR is recorded separately and application adoption remains required',frameworks},null,2)+'\n');
-    const sourceLockSha256=digest(sourceLockBytes);
-    const candidate=sourceRevision!==null&&sourceRevision===await pristineRevision()?captureCandidate({sourceRevision,lockSha256:sourceLockSha256,artifacts}):null;
-    if(candidate)verifyCandidate(candidate,{sourceRevision:candidate.sourceRevision,lockSha256:sourceLockSha256},coordinate=>artifacts.find(artifact=>artifact.coordinate===coordinate)?.bytes);
-    await writeFile(resolve(root,'test-results/packed-cohort.json'),JSON.stringify({scope:'Unpublished navigation, fields, multiline textarea, buttons, checkboxes, binary Switch, typed selects, dialogs, cards, layout and feedback with four framework bindings; no registry publication or full capability acceptance',cohort,reproducible:true,toolchain,sourceLockSha256,candidate},null,2)+'\n');
-    await mkdir(resolve(root,'test-results/packages'),{recursive:true});
-    for(const file of (await readdir(join(scratch,'pack-1'))).filter(name=>name.endsWith('.tgz')))await writeFile(resolve(root,'test-results/packages',file),await readFile(join(scratch,'pack-1',file)));
-    passed = true;installedCohortQualified=true;
+    return {sourceRevision,sourceLockSha256:digest(sourceLockBytes),cohort,artifacts,toolchain,browser};
+  };
+  try {
+    let verifiedCore:Awaited<ReturnType<typeof qualifyCore>>|undefined;
+    await t.test('reproducible archives and installed core consumers',{timeout:180_000},async phase=>{
+      const core=await qualifyCore(phase.signal);
+      phase.signal.throwIfAborted();
+      verifiedCore=core;
+    });
+    if(!verifiedCore)return;
+    const {sourceRevision,sourceLockSha256,cohort,artifacts,toolchain,browser:coreBrowser}=verifiedCore;
+    await t.test('installed framework consumers and final archive identity',{timeout:180_000},async phase=>{
+      const frameworks=await exerciseFrameworks(root,scratch,coreBrowser);
+      phase.signal.throwIfAborted();
+      await writeFile(resolve(root,'test-results/packed-frameworks.json'),JSON.stringify({scope:'Navigation, single-line fields, multiline textarea, buttons, checkboxes, typed selects, native dialogs, cards, layout and feedback with four framework bindings; SSR is recorded separately and application adoption remains required',frameworks},null,2)+'\n');
+      const candidate=sourceRevision!==null&&sourceRevision===await pristineRevision()?captureCandidate({sourceRevision,lockSha256:sourceLockSha256,artifacts}):null;
+      if(candidate)verifyCandidate(candidate,{sourceRevision:candidate.sourceRevision,lockSha256:sourceLockSha256},coordinate=>artifacts.find(artifact=>artifact.coordinate===coordinate)?.bytes);
+      await writeFile(resolve(root,'test-results/packed-cohort.json'),JSON.stringify({scope:'Unpublished navigation, fields, multiline textarea, buttons, checkboxes, binary Switch, typed selects, dialogs, cards, layout and feedback with four framework bindings; no registry publication or full capability acceptance',cohort,reproducible:true,toolchain,sourceLockSha256,candidate},null,2)+'\n');
+      await mkdir(resolve(root,'test-results/packages'),{recursive:true});
+      for(const file of (await readdir(join(scratch,'pack-1'))).filter(name=>name.endsWith('.tgz')))await writeFile(resolve(root,'test-results/packages',file),await readFile(join(scratch,'pack-1',file)));
+      phase.signal.throwIfAborted();
+      passed=true;installedCohortQualified=true;
+    });
   } finally {
     await browser?.close(); await server?.close();
     if (passed) await rm(scratch, {recursive:true});

@@ -2,15 +2,20 @@
 
 Shared presentation components for Home Assistant applications, including Gateway and Domus.
 
-The current preview implements upper navigation/local panels, controlled text fields and multiline textareas, native-form
-buttons, typed single/multiple selects, boolean checkboxes, native dialogs, card surfaces, passive rows, responsive grids and feedback states. React, Vue, Angular and Svelte
-bindings pass source and compiled installed-package consumers. The pinned build/coverage foundation
-and production-backed [Storybook](docs/storybook.md) verify the implemented scope.
+The native-kit preview includes shared controls, settings and dashboard layouts, and Home Assistant
+pickers, tiles and state displays. React, Vue, Angular and Svelte bindings use the same renderers.
+The [reference application](examples/consumers/native-ui-kit) composes a registry list, device
+detail and editor using the public library.
 
-[Visual equivalence with HA](docs/visual-parity.md) is verified against recorded originals for
-the implemented states. Chromium, Firefox and WebKit exercise the compiled catalog. Production
-Next.js, Nuxt and SvelteKit fixtures verify the server and client boundary. Public catalog
-hosting, package publication and Gateway/Domus adoption remain open.
+[Visual comparisons](docs/visual-parity.md) cover the recorded states against Home Assistant
+frontend `20261028.8`. Chromium, Firefox and WebKit exercise compiled consumers. Production
+Next.js, Nuxt and SvelteKit fixtures verify the server and client boundary. Whole-page visual
+comparison, physical-device and Companion tests, and final candidate qualification remain open.
+
+The [public Storybook](https://vypdev.github.io/ha-ui/) and
+[npm preview `0.1.0-next.5`](https://www.npmjs.com/package/@vypdev/ha-ui/v/0.1.0-next.5) show the
+earlier published baseline. The native-kit branch and Gateway/Domus adoption have separate
+acceptance records.
 
 Use Node 24.20.0 and the package manager pinned in package.json:
 
@@ -42,7 +47,7 @@ CSS exports; embedded roots inherit the host palette. Exact HA and accessible
 profiles are distinct. [Independent compatible bundles](docs/component-cohort.md)
 reuse canonical registrations. Review the [selector/textarea migration](docs/native-controls.md)
 when moving to the new cohort. The [61-case evidence record](docs/evidence/native-ui-kit.json)
-keeps unimplemented controls, pages and unperformed qualification visible.
+records independent comparisons, installed consumers and pending qualification.
 
 The binary [Switch primitive](docs/switch-contract.md) adds controlled switch semantics,
 all four bindings and an owned native target row. The current increment passes
@@ -84,21 +89,19 @@ checks pass locally. Matching-head remote and human/device qualification remain
 separate. Actual desktop Spanish/dark320px and native Chrome200% checks pass
 for these two examples; the complete device/zoom matrix remains open.
 
-[Chip and Badge](docs/chip-badge-contract.md) are the next additive family under
-qualification. Public inert status, controlled filter selection, independent
-localized removal and native badge commands share one renderer through all four
-bindings. Source checks and clean compiled binding journeys pass; complete
-installed-original, SSR, catalog and device acceptance remain in progress.
+[Chip and Badge](docs/chip-badge-contract.md) provide inert status, controlled filter
+selection, independent localized removal and native badge commands through all four
+bindings. The evidence records the exact native-frame comparisons and the remaining
+first-Tab Assist Chip raster difference in Chromium on Linux.
 
 [Settings composition](docs/settings-contract.md) adds shared settings sections,
-responsive form rows and native form action groups in all four bindings. Source
-validation passes; independent native, installed and full-page acceptance remain
-separately tracked in the native-kit evidence.
+responsive form rows and native form action groups in all four bindings. Installed
+comparisons match the retained native settings-row captures. Whole-page comparison
+and device checks remain open.
 
-[Progress](docs/progress-contract.md) is the next common primitive in development:
-passive known/unknown values, localized accessible text and static reduced-motion
-presentation through all four shared bindings. Its native and installed
-qualification remains separate from the settings increment.
+[Progress](docs/progress-contract.md) provides passive known and unknown values,
+localized accessible text and static reduced-motion presentation through all four
+bindings.
 
 The composition layer includes a responsive application shell and a
 12-track Sections layout. The appearance controller applies an explicit
