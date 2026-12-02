@@ -1,6 +1,7 @@
 import {LitElement, css, html, nothing} from 'lit';
 import {live} from 'lit/directives/live.js';
 import {repeat} from 'lit/directives/repeat.js';
+import {checkboxCheckPath} from '../checkbox-mark.js';
 import {
   requestFilter, searchFilterIntent, searchFiltersState, searchQuery,
   type FilterGroup, type SearchFilterIntent, type SearchFiltersState,
@@ -24,7 +25,6 @@ const paths = {
   tableFilter: 'M6,13H18V11H6M3,6V8H21V6M10,18H14V16H10V18Z',
   close: 'M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4Z',
   expand: 'M7.41 8.59 12 13.17 16.59 8.59 18 10 12 16 6 10Z',
-  check: 'M21 7L9 19L3.5 13.5L4.91 12.09L9 16.17L19.59 5.59L21 7Z',
   clearFilters: 'M21 8H3V6H21V8M13.81 16H10V18H13.09C13.21 17.28 13.46 16.61 13.81 16M18 11H6V13H18V11M21.12 15.46L19 17.59L16.88 15.46L15.47 16.88L17.59 19L15.47 21.12L16.88 22.54L19 20.41L21.12 22.54L22.54 21.12L20.41 19L22.54 16.88L21.12 15.46Z',
 };
 
@@ -189,18 +189,35 @@ export class HaSearchFilters extends LitElement {
     .filter-group .option {
       display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
       position: relative; gap: var(--ha-space-4, 16px); min-block-size: 48px;
-      padding-inline: var(--ha-space-4, 16px); border-radius: 0;
+      padding-inline: var(--ha-space-4, 16px); border-radius: var(--ha-border-radius-sm, 4px);
+      isolation: isolate; -webkit-tap-highlight-color: transparent;
+    }
+    .filter-group .option:hover {background: transparent;}
+    .filter-group .option:has(input:focus-visible) {background: var(--_hover);}
+    @media (hover: hover) {
+      .filter-group .option:hover:has(input:enabled)::before {
+        content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+        background: var(--ha-ripple-hover-color, var(--primary-text-color, currentColor));
+        opacity: var(--ha-ripple-hover-opacity, .08);
+      }
     }
     .filter-group .option-label {grid-row: 1; grid-column: 2;}
     .filter-group .option:not([data-icon]) .option-label {grid-column: 1 / 3;}
     .filter-group .option :is(input, .option-check) {grid-row: 1; grid-column: 3;}
-    .filter-group .option input[type=checkbox] {inline-size: 20px; block-size: 20px; opacity: 0;}
+    .filter-group .option input[type=checkbox] {
+      inline-size: var(--ha-checkbox-size, 20px); block-size: var(--ha-checkbox-size, 20px); opacity: 0;
+    }
     .option-check {
-      display: grid; place-items: center; box-sizing: border-box; inline-size: 20px; block-size: 20px; pointer-events: none;
+      display: flex; align-items: center; justify-content: center; box-sizing: border-box; pointer-events: none;
+      inline-size: var(--ha-checkbox-size, 20px); block-size: var(--ha-checkbox-size, 20px);
       border: var(--ha-checkbox-border-width, var(--ha-border-width-md, 2px)) solid var(--ha-checkbox-border-color, var(--ha-color-border-neutral-normal, #989898));
       border-radius: var(--ha-checkbox-border-radius, var(--ha-border-radius-sm, 4px));
+      background: var(--ha-checkbox-background-color, var(--wa-form-control-background-color, transparent));
     }
-    .option-check svg {inline-size: 14px; block-size: 14px; fill: currentColor; visibility: hidden;}
+    .option-check svg {
+      flex: none; inline-size: 1.25em; block-size: 1em; scale: var(--ha-checkbox-checked-icon-scale, .9);
+      fill: currentColor; visibility: hidden;
+    }
     input:checked + .option-check {
       background: var(--ha-checkbox-checked-background-color, var(--ha-color-fill-primary-loud-resting, var(--primary-color, #009ac7)));
       border-color: transparent; color: var(--ha-checkbox-checked-icon-color, var(--ha-color-on-primary-loud, #fff));
@@ -213,20 +230,16 @@ export class HaSearchFilters extends LitElement {
     .option-icon {grid-row: 1; grid-column: 1; inline-size: 24px; block-size: 24px; fill: currentColor;}
     .option-icon svg {display: block; inline-size: 100%; block-size: 100%;}
     .filter-group .option[data-child] {padding-inline-start: calc(var(--ha-space-4, 16px) + 32px);}
-    .filter-group .option[data-child]::before {
-      content: ''; position: absolute; inset-block: 0;
-      inset-inline-start: calc(var(--ha-space-4, 16px) + 11px);
-      border-inline-start: 1px solid var(--_divider);
+    .option-branch {
+      position: absolute; inset-block-start: 0; inset-inline-start: 0;
+      inline-size: 56px; block-size: 100%; pointer-events: none;
+      stroke: var(--divider-color, var(--_divider)); stroke-width: 2; stroke-dasharray: 2;
     }
-    .filter-group .option[data-last-child]::before {inset-block-end: 50%;}
-    .filter-group .option[data-child]::after {
-      content: ''; position: absolute; inset-block-start: 50%;
-      inset-inline-start: calc(var(--ha-space-4, 16px) + 11px);
-      inline-size: 16px; border-block-start: 1px solid var(--_divider);
-    }
+    .option-branch:dir(rtl) {transform: scaleX(-1);}
     .group-count {
-      border-radius: 9999px; min-inline-size: 16px; padding-inline: 3px; text-align: center;
-      font-size: var(--ha-font-size-xs, 10px);
+      box-sizing: border-box; border-radius: 9999px; min-inline-size: 16px; padding-inline: 2px; text-align: center;
+      font-size: var(--ha-font-size-xs, 10px); font-weight: var(--ha-font-weight-normal, 400);
+      line-height: var(--ha-line-height-normal, 1.6);
       background: var(--primary-color, #009ac7); color: var(--text-primary-color, #fff);
     }
     .pane-icon {flex: none; inline-size: 48px; min-block-size: 48px; padding: 0;}
@@ -580,12 +593,17 @@ export class HaSearchFilters extends LitElement {
     const fields = html`<fieldset @change=${(event: Event) => this.#optionChange(event, group.id)}>
       <legend class=${collapsible ? 'visually-hidden' : ''}>${group.label}</legend>
       ${repeat(group.options, option => option.id, (option, index) => html`<label class="option"
-        ?data-icon=${option.iconPath !== undefined} ?data-child=${option.parentId !== undefined}
-        ?data-last-child=${option.parentId !== undefined && group.options[index + 1]?.parentId !== option.parentId}>
+        ?data-icon=${option.iconPath !== undefined} ?data-child=${option.parentId !== undefined}>
         <input type=${group.mode === 'single' ? 'radio' : 'checkbox'} name=${group.id} .value=${option.id}
           aria-describedby=${option.parentId === undefined ? nothing : nameId(option.parentId)}
           .checked=${live(group.selected.includes(option.id))} ?disabled=${option.disabled}>
-        ${collapsible && group.mode === 'multiple' ? html`<span class="option-check" aria-hidden="true">${icon(paths.check)}</span>` : nothing}
+        ${collapsible && group.mode === 'multiple' ? html`<span class="option-check" aria-hidden="true">
+          <svg viewBox="0 0 448 512" focusable="false"><path d=${checkboxCheckPath}></path></svg></span>` : nothing}
+        ${collapsible && option.parentId !== undefined ? html`
+          <svg class="option-branch" viewBox="0 0 48 48" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <line x1="24" y1="0" x2="24" y2=${group.options[index + 1]?.parentId === option.parentId ? 48 : 24} vector-effect="non-scaling-stroke"></line>
+            <line x1="24" y1="24" x2="36" y2="24" vector-effect="non-scaling-stroke"></line>
+          </svg>` : nothing}
         ${option.iconPath ? html`<span class="option-icon" aria-hidden="true">${icon(option.iconPath)}</span>` : nothing}
         <span class="option-label" id=${nameId(option.id)}>${option.label}</span>
       </label>`)}

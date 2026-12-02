@@ -15070,6 +15070,30 @@
       "ingressReceiptSha256": "29c63be8327dda7b4e27fff313ffd2590571b3d5b584eedaab77f6a8e9d0a2a1",
       "assertions": "Live Spanish, dark theme and RTL retain checked selections and focus across the 750/751 px transition. The apply button returns focus to Filters after pointer activation in Chromium, Firefox and WebKit. All three installed reference pages also pass in each browser."
     },
+    "areaOptionsPresentation": {
+      "baselineRevision": "3957a9c8741e70b8528b1d4b2d7d127fa78b4b11",
+      "coreCohort": "sha256:6787e3319ad93955b691a4a9d6ce9935df10d9ccbc81875e2cbb1705435091f9",
+      "coreArchiveSha256": "104d106bfe601458ba85eb704723f9207884251c6063db1c93a7e66d52c3f88c",
+      "upstream": [
+        "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/item/ha-row-item.ts",
+        "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/item/ha-list-item-option.ts",
+        "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-tree-indicator.ts"
+      ],
+      "capture": "The baseline and refined archives each ran against the stock registry with the same Demo fixture, two sibling areas on one floor, a separate area, and a selected floor. Snapshots wait for the stock press effect to clear, then measure the settled pointer hover separately. Each group crop is 360 by 473 CSS pixels in a 360 by 840 viewport, light, English, LTR and DPR 1. No image masks.",
+      "equalFilterJourneys": 3,
+      "equalCheckedGlyphInlineGeometry": 3,
+      "equalRestAndHoverFillSamples": 3,
+      "restChangedPixelsPercent": {"Chromium": [2.6480, 1.9403], "Firefox": [0.7558, 0.0470], "WebKit": [2.4824, 1.7806]},
+      "hoverChangedPixelsPercent": {"Chromium": [12.4248, 2.0337], "Firefox": [10.5250, 0.2003], "WebKit": [12.2751, 1.8716]},
+      "residual": "Leading native icon wrappers raise four of the eight rows by 0.296875 CSS px in Chromium and 0.28125 CSS px in WebKit. The installed rows remain 48 CSS px for this fixture. Firefox matches all row heights. Checked row paint still has small differences.",
+      "ingress": {
+        "deploymentSha256": "63ba7d01a76cf172fa0f9f422b3fb0443e0b1b8e1ef02baacf6bbb57c28661a5",
+        "receiptSha256": "6d39f1a1792ea4d831b52d44f86fafa9e9f8dd454a3dd0ef0c41ab2bcc07c14f",
+        "journeys": 3,
+        "assertions": "All three engines retain selected filters and focus through live Spanish, dark theme and RTL, and across the 750/751 px transition. Under RTL both connectors mirror into inline start, with a continuous first branch and a terminating last branch. Checkboxes remain at inline end. The same three devices appear and applying filters restores trigger focus. Nine protected assets per engine match and anonymous ingress returned 401."
+      },
+      "receiptSha256": {"raster": "86f71f98d3b34898488631d5616cbaaaae8bc28cd419f118d6e4709e8646dce6", "nativeFacets": "7fd0eb379cb969cad3ed91f80aae72395128dc52d201b3850fd1509bc0ffb085"}
+    },
     "receiptSha256": {
       "nativeFacets": "caa92e59a9b42a5592e60d3e5057d157163c174cf022f1f814598a0f83a9e7dc",
       "raster": "57c6a6cce1351a30924d23111a24da9a1851e4da6909a8199e59f195e064150b",

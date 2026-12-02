@@ -843,6 +843,8 @@ async function exerciseRegistryFacetFilters(page: Page, url: string) {
   await table.getByRole('button', {name: 'Filters', exact: true}).click();
   for (const name of ['Areas', 'Integrations', 'Status', 'Labels']) await command(name).waitFor();
   await command('Areas').click();
+  await option('Workshop').waitFor();
+  assert.equal(await option('Unassigned').count(), 0);
   await option('Ground floor').check();
   assert.equal(await option('Hall').isChecked(), false);
   assert.equal(await option('Hall').getAttribute('aria-describedby'),

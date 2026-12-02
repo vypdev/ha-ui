@@ -50,7 +50,6 @@ export function createRegistryFilters(catalog: RegistryFilterCatalog | undefined
       for (const area of locations.values()) if (area.floorId === floor.id) items.push(areaOption(area));
     }
     for (const area of locations.values()) if (!area.floorId || !floorIds.has(area.floorId)) items.push(areaOption(area));
-    items.push({id: 'unassigned', label: copy.unassigned, iconPath: paths.area});
     return {locations, items};
   }
 
@@ -77,7 +76,7 @@ export function createRegistryFilters(catalog: RegistryFilterCatalog | undefined
         if (!labels.has(id)) labels.set(id, {label: key, iconPath: paths.label});
         return id;
       });
-      return {device, area: location.length ? location : ['unassigned'], integration, label};
+      return {device, area: location, integration, label};
     });
     const sorted = new Intl.Collator(locale);
     const options = (values: ReadonlyMap<string, {label: string; iconPath: string}>) => [...values]

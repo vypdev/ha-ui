@@ -213,10 +213,19 @@ test('preserves the open filter group, checked option and its focus across the n
   const parent = searchRoot.getElementById('filter-option-area:ground')!;
   expect(parent.textContent).toBe('Ground floor');
   expect(parent.parentElement?.querySelector('.option-icon svg path')?.getAttribute('d')).toBe('M1 1H4Z');
-  expect(hall.element().parentElement?.hasAttribute('data-last-child')).toBe(false);
-  expect(page.getByRole('checkbox', {name: 'Garage'}).element().parentElement?.hasAttribute('data-last-child')).toBe(true);
+  const hallBranch = hall.element().parentElement!.querySelector('.option-branch')!;
+  const garageBranch = page.getByRole('checkbox', {name: 'Garage'}).element().parentElement!.querySelector('.option-branch')!;
+  expect(hallBranch.querySelector('line')?.getAttribute('y2')).toBe('48');
+  expect(garageBranch.querySelector('line')?.getAttribute('y2')).toBe('24');
+  table.dir = 'rtl';
+  expect(getComputedStyle(hallBranch).transform).toBe('matrix(-1, 0, 0, 1, 0, 0)');
+  table.dir = 'ltr';
   await userEvent.click(hall);
   expect(searchRoot.activeElement).toBe(hall.element());
+  const marker = hall.element().parentElement!.querySelector('.option-check')!;
+  const mark = marker.querySelector('svg')!.getBoundingClientRect();
+  const box = marker.getBoundingClientRect();
+  expect(mark.x + mark.width / 2).toBeCloseTo(box.x + box.width / 2, 1);
 
   table.style.width = '750px';
   await expect.element(dialog).toBeVisible();
