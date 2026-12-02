@@ -270,7 +270,7 @@ import type {SearchFilterIntent} from '@vypdev/ha-ui/search-filters-contracts';
 import {installedSearch,acceptInstalledSearch} from './search-filters-fixture.js';
 import {registerDataTable,type DataTableEvent} from '@vypdev/ha-ui/data-table';
 import type {DataTableIntent} from '@vypdev/ha-ui/data-table-contracts';
-import {installedTable,applyInstalledTable} from './data-table-fixture.js';
+import {installedTable,installedTableIcon,applyInstalledTable} from './data-table-fixture.js';
 import {registerDateRangeField,type DateRangeEvent} from '@vypdev/ha-ui/date-range-field';
 import {registerTimeField,type TimeFieldEvent} from '@vypdev/ha-ui/time-field';
 import {registerNumberField,type NumberFieldEvent} from '@vypdev/ha-ui/number-field';
@@ -293,7 +293,8 @@ registerDateField();registerDateRangeField();registerDataTable();registerSearchF
  <vyp-ha-time-field [state]="startTimeState" defaultValue="08:05:07.04" name="time" formControlName="time" (valueRequest)="checkTime($event)" />
  <vyp-ha-date-range-field [state]="rangeState" [defaultValue]="defaultRange" name="window" formControlName="window" (valueRequest)="checkRange($event)" />
  <vyp-ha-slider [state]="brightnessState" [defaultValue]="35" name="brightness" formControlName="brightness" (valueRequest)="checkBrightness($event)" />
-</form><vyp-ha-data-table id="bound-data-table" [state]="table()" (request)="checkTable($event)" (intent)="acceptTable($event)" />
+</form><vyp-ha-data-table id="bound-data-table" [state]="table()" (request)="checkTable($event)" (intent)="acceptTable($event)">
+<img slot="icon-light-10" alt="" [src]="tableIcon" /></vyp-ha-data-table>
 <output aria-label="Installed table action">{{tableAction()}}</output><vyp-ha-search-filters id="bound-search" style="width:320px" [state]="search()"
   (request)="checkSearch($event)" (intent)="acceptSearch($event)"><p>Installed device results</p></vyp-ha-search-filters>
 @for (item of pickers(); track item.kind) {
@@ -333,6 +334,7 @@ class SettingsFixture{
  checkSearch(event:SearchFilterEvent){if(event.detail.kind==='query'&&event.detail.value==='blocked')event.preventDefault();}
  acceptSearch(detail:SearchFilterIntent){this.search.update(current=>acceptInstalledSearch(current,detail));}
  readonly table=signal(installedTable);
+ readonly tableIcon=installedTableIcon;
  readonly tableAction=signal('');
  checkTable(event:DataTableEvent){if(event.detail.kind==='row-action'&&event.detail.actionId==='edit')event.preventDefault();}
  acceptTable(detail:DataTableIntent){

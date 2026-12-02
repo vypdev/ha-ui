@@ -37,6 +37,6 @@ export const DataTable = defineComponent({
       ref.value!.removeEventListener('ha-search-filters-request', handleSearch);
     });
     return () => h('vyp-ha-data-table', {...nativeHostAttributes(attrs), ref},
-      slots.searchAction ? [h('div', {slot: 'search-action'}, slots.searchAction())] : []);
+      [slots.searchAction ? h('div', {slot: 'search-action'}, slots.searchAction()) : null, ...(slots.default?.() ?? [])]);
   },
 });

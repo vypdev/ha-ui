@@ -4,6 +4,16 @@ import {menuState} from '@vypdev/ha-ui/menu-contracts';
 import {searchFiltersState} from '@vypdev/ha-ui/search-filters-contracts';
 import {areaName, areas, temperaturePath, type Copy, type Device, type Route} from './model.js';
 
+function localImage(document: Document, source: string | undefined) {
+  if (!source) return null;
+  try {
+    const url = new URL(source, document.baseURI);
+    return url.origin === document.location.origin && (url.protocol === 'https:' || url.protocol === 'http:') ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
 export function createDeviceList(document: Document, navigate: (route: Route) => void, appearance: 'registry' | undefined) {
   const element = document.createElement('vyp-ha-data-table');
   element.className = 'reference-device-list';
@@ -27,11 +37,43 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
   let page = 0;
   let selectionMode = false;
   const selected = new Set<string>();
-  let current: {devices: readonly Device[]; copy: Copy; locale: string};
+  const images = new Map<string, {source: string; fallback: string | null; image: HTMLImageElement}>();
+  let current: {devices: readonly Device[]; copy: Copy; locale: string; dark: boolean};
 
-  function refresh(devices: readonly Device[], copy: Copy, locale: string) {
+  function updateIcons(devices: readonly Device[], dark: boolean) {
+    const active = new Set<string>();
+    for (const {id, integrationIcon} of devices) {
+      if (!integrationIcon) continue;
+      const light = localImage(document, integrationIcon.light);
+      const source = dark ? localImage(document, integrationIcon.dark) ?? light : light;
+      if (!source) continue;
+      active.add(id);
+      const fallback = source === light ? null : light;
+      const previous = images.get(id);
+      if (previous?.source === source && previous.fallback === fallback) continue;
+      previous?.image.remove();
+      const image = document.createElement('img');
+      image.slot = `icon-${id}`;
+      image.alt = '';
+      image.loading = 'lazy';
+      image.referrerPolicy = 'no-referrer';
+      image.addEventListener('error', () => {
+        if (fallback && image.src !== fallback) image.src = fallback;
+        else image.remove();
+      });
+      image.src = source;
+      images.set(id, {source, fallback, image});
+      element.append(image);
+    }
+    for (const [id, {image}] of images) if (!active.has(id)) {
+      image.remove();
+      images.delete(id);
+    }
+  }
+
+  function refresh(devices: readonly Device[], copy: Copy, locale: string, dark: boolean) {
     if (current && current.locale !== locale) collapsed = [];
-    current = {devices, copy, locale};
+    current = {devices, copy, locale, dark};
     headerActions.hidden = false;
     for (const menu of [searchMenu, headerMenu]) {
       menu.state = menuState({label: copy.registryMenu, placement: 'bottom-end',
@@ -45,6 +87,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
         ? [integrationName(device), device.registration?.model ?? '', device.registration?.manufacturer ?? ''] : [])]
         .some(value => value.toLocaleLowerCase(locale).includes(needle)),
     );
+    if (registry) updateIcons(filtered, dark);
     const search = searchFiltersState({
       label: copy.devices, searchLabel: copy.search, locale, query, filtersOpen: panelOpen,
       groups: [{id: 'area', label: copy.area, mode: 'multiple', selected: selectedAreas,
@@ -85,7 +128,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
   function reset() {
     query = ''; selectedAreas = []; sort = defaultSort; groupBy = null; collapsed = []; page = 0;
     selectionMode = false; selected.clear();
-    refresh(current.devices, current.copy, current.locale);
+    refresh(current.devices, current.copy, current.locale, current.dark);
   }
 
   function createMenu() {
@@ -112,7 +155,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
         return;
       case 'retry': return;
     }
-    refresh(current.devices, current.copy, current.locale);
+    refresh(current.devices, current.copy, current.locale, current.dark);
   });
 
   element.addEventListener('ha-data-table-request', event => {
@@ -139,7 +182,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
         break;
       case 'selection-mode': selectionMode = intent.enabled; break;
     }
-    refresh(current.devices, current.copy, current.locale);
+    refresh(current.devices, current.copy, current.locale, current.dark);
   });
 
   return {element, headerActions, refresh, deactivate() {

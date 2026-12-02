@@ -1,5 +1,5 @@
 <script lang="ts">
- import {installedTable,applyInstalledTable} from './data-table-fixture.js';
+ import {installedTable,installedTableIcon,applyInstalledTable} from './data-table-fixture.js';
  import type {DataTableIntent} from '@vypdev/ha-ui/data-table-contracts';
  import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,SearchFilters,Picker,Heading,StateDisplay,Tile,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-svelte';
  import {shellState} from '@vypdev/ha-ui/shell-contracts';
@@ -267,7 +267,9 @@ import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
    onValueChange={value=>brightness=value} onValueRequest={event=>{if(event.detail.value===25)event.preventDefault();}} />
  </form>
  <DataTable id="bound-data-table" state={table} onIntent={acceptTable}
-  onRequest={event=>{if(event.detail.kind==='row-action'&&event.detail.actionId==='edit')event.preventDefault();}} />
+  onRequest={event=>{if(event.detail.kind==='row-action'&&event.detail.actionId==='edit')event.preventDefault();}}>
+  <img {...{slot: 'icon-light-10'}} alt="" src={installedTableIcon} />
+ </DataTable>
  <output aria-label="Installed table action">{tableAction}</output>
  <SearchFilters id="bound-search" style="width:320px" state={search} onRequest={checkSearch} onIntent={acceptSearch}><p>Installed device results</p></SearchFilters>
  {#each pickers as item (item.kind)}

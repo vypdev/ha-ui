@@ -164,6 +164,9 @@ export class HaDataTable extends LitElement {
     }
     .icon-cell, .action-cell { display: grid; place-items: center; padding: 0; color: var(--_table-secondary); }
     svg { display: block; inline-size: 24px; block-size: 24px; fill: currentColor; }
+    .row-icon { line-height: var(--ha-line-height-condensed, 1.2); }
+    .row-icon ::slotted(img) { inline-size: 24px; block-size: 24px; object-fit: contain; }
+    .frame[data-flex-columns] .icon-cell:first-child ::slotted(img) { margin-inline-start: 8px; }
     button { appearance: none; border: 0; outline: 0; padding: 0; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; text-align: start; cursor: pointer; }
     button:disabled { opacity: .5; cursor: not-allowed; }
     button:focus-visible, .scroller:focus-visible { outline: 2px solid var(--ha-color-focus, var(--primary-color, #00639c)); outline-offset: -2px; }
@@ -491,7 +494,8 @@ export class HaDataTable extends LitElement {
     const name = Array.from(primaryValue === '—' ? row.id : primaryValue).slice(0, 144).join('');
     return html`<div role="row" class="row data-row" part="row" ?data-selected=${accepted}>
       ${selection ? html`<div class="cell selection" role="cell">${this.#checkbox(`${labels.selectRow} ${name}`, accepted, false, disabled || !row.selectable, row.id)}</div>` : nothing}
-      ${view.hasIcons ? html`<div class="cell icon-cell" role="cell">${row.iconPath ? icon(row.iconPath) : nothing}</div>` : nothing}
+      ${view.hasIcons ? html`<div class="cell icon-cell" role="cell">${row.iconPath ? html`
+        <span class="row-icon" aria-hidden="true" inert><slot name=${`icon-${row.id}`}>${icon(row.iconPath)}</slot></span>` : nothing}</div>` : nothing}
       ${repeat(columns, column => column.id, column => {
         const width = sizing.get(column.id) ?? nothing;
         if (column.id !== primary) {

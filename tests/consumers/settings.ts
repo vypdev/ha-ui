@@ -120,6 +120,14 @@ export async function exerciseFrameworkSettings(page:Page){
    return data.get('setpoint')==='2.5'&&data.get('brightness')==='35'&&data.get('start')==='2024-02-28'&&data.get('time')==='08:05:07.04'&&data.get('window')===originalWindow;
  },originalWindow);
  const table=page.locator('#bound-data-table');
+ const brand=table.locator('img[slot=icon-light-10]');
+ await brand.waitFor();
+ const rowBrand=async()=>brand.evaluate((element: HTMLImageElement)=>{
+   const slot=element.assignedSlot, box=element.getBoundingClientRect();
+   return [slot?.closest('[role=row]')?.querySelector('.row-command')?.textContent,
+     slot?.parentElement?.inert, box.width, box.height];
+ });
+ assert.deepEqual(await rowBrand(),['Lamp 10',true,24,24]);
  const customize=table.getByRole('button',{name:'Customize table',exact:true});
  await customize.press('Enter');
  const columnSettings=table.locator('vyp-ha-dialog.column-settings');
@@ -136,6 +144,7 @@ export async function exerciseFrameworkSettings(page:Page){
  await table.getByRole('rowheader').first().getByRole('button',{name:'Door sensor',exact:true}).waitFor();
  await table.getByRole('button',{name:'Next page',exact:true}).click();
  await table.getByText('Page 2 of 2',{exact:true}).waitFor();
+ assert.deepEqual(await rowBrand(),['Lamp 10',true,24,24]);
  const menu=table.getByRole('menu');
  await table.getByRole('button',{name:'Actions · Lamp 10',exact:true}).click();
  await menu.getByRole('menuitem',{name:'Edit row',exact:true}).click();

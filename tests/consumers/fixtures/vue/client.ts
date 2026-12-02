@@ -228,7 +228,7 @@ import type {SearchFilterIntent} from '@vypdev/ha-ui/search-filters-contracts';
 import {installedSearch,acceptInstalledSearch} from './search-filters-fixture.js';
 import {registerDataTable,type DataTableEvent} from '@vypdev/ha-ui/data-table';
 import type {DataTableIntent} from '@vypdev/ha-ui/data-table-contracts';
-import {installedTable,applyInstalledTable} from './data-table-fixture.js';
+import {installedTable,installedTableIcon,applyInstalledTable} from './data-table-fixture.js';
 import {registerDateRangeField,type DateRangeEvent} from '@vypdev/ha-ui/date-range-field';
 import {registerTimeField,type TimeFieldEvent} from '@vypdev/ha-ui/time-field';
 import {registerNumberField,type NumberFieldEvent} from '@vypdev/ha-ui/number-field';
@@ -275,7 +275,8 @@ createApp(defineComponent({setup(){const drawerOpen=ref(false),spanish=ref(false
     'onUpdate:modelValue':(value:number)=>{brightness.value=value;},onValueRequest:(event:SliderEvent)=>{if(event.detail.value===25)event.preventDefault();}}),
  ]):null,
  visible.value?h(DataTable,{id:'bound-data-table',state:table.value,onIntent:acceptTable,
-  onRequest:(event:DataTableEvent)=>{if(event.detail.kind==='row-action'&&event.detail.actionId==='edit')event.preventDefault();}}):null,
+  onRequest:(event:DataTableEvent)=>{if(event.detail.kind==='row-action'&&event.detail.actionId==='edit')event.preventDefault();}},
+  {default:()=>h('img',{slot:'icon-light-10',alt:'',src:installedTableIcon})}):null,
  h('output',{'aria-label':'Installed table action'},tableAction.value),
  visible.value?h(SearchFilters,{id:'bound-search',style:{width:'320px'},state:search.value,
   onRequest:(event:SearchFilterEvent)=>{if(event.detail.kind==='query'&&event.detail.value==='blocked')event.preventDefault();},

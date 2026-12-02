@@ -75,6 +75,34 @@ test('explicit registration, desktop sorting, grouped keyboard controls and pagi
   expect(table.state?.sort?.column).toBe('area');
 });
 
+test('associates a decorative image with its stable row and restores the path when it is removed', async () => {
+  const table = await mount({columnLayout: {}});
+  const root = table.shadowRoot!;
+  const image = document.createElement('img');
+  image.slot = 'icon-light';
+  image.alt = '';
+  image.setAttribute('tabindex', '0');
+  table.append(image);
+  const slot = root.querySelector<HTMLSlotElement>('slot[name=icon-light]')!;
+  expect(slot.assignedElements()).toEqual([image]);
+  expect(slot.parentElement?.inert).toBe(true);
+  expect(slot.parentElement?.getAttribute('aria-hidden')).toBe('true');
+  expect(image.getBoundingClientRect().width).toBe(24);
+  expect(image.getBoundingClientRect().height).toBe(24);
+  image.focus();
+  expect(document.activeElement).not.toBe(image);
+  table.state = {...table.state!, sort: {column: 'name', direction: 'descending'}};
+  await table.updateComplete;
+  expect(slot.closest('[role=row]')?.querySelector('.row-command')?.textContent).toBe('Lamp 2');
+  expect(slot.assignedElements()).toEqual([image]);
+  image.remove();
+  expect(slot.assignedElements()).toEqual([]);
+  expect(slot.querySelector('path')?.getAttribute('d')).toBe(rows[0].iconPath);
+  table.state = {...table.state!, columnLayout: {...table.state!.columnLayout!, showIcons: false}};
+  await table.updateComplete;
+  expect(root.querySelector('slot[name=icon-light]')).toBeNull();
+});
+
 test('uses controlled checkboxes, ignores veto and keeps selection outside the visible page', async () => {
   const table = await mount({selectionMode: false, selectable: true, selected: ['door', 'offscreen'], pageSize: 2});
   const veto = (event: CustomEvent<DataTableIntent>) => {

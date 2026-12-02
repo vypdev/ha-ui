@@ -33,6 +33,7 @@ export interface ToastProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'cl
 
 export interface DataTableProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'class' | 'style' | 'dir' | 'lang'> {
   state: DataTableState;
+  children?: Snippet;
   searchAction?: Snippet;
   onRequest?: (event: DataTableEvent) => void;
   onIntent?: (intent: DataTableIntent) => void;

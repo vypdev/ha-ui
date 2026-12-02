@@ -228,7 +228,7 @@ import {registerSearchFilters} from '@vypdev/ha-ui/search-filters';
 import {installedSearch,acceptInstalledSearch} from './search-filters-fixture.js';
 import {registerDataTable} from '@vypdev/ha-ui/data-table';
 import type {DataTableIntent} from '@vypdev/ha-ui/data-table-contracts';
-import {installedTable,applyInstalledTable} from './data-table-fixture.js';
+import {installedTable,installedTableIcon,applyInstalledTable} from './data-table-fixture.js';
 import {registerDateRangeField} from '@vypdev/ha-ui/date-range-field';
 import {registerTimeField} from '@vypdev/ha-ui/time-field';
 import {registerNumberField} from '@vypdev/ha-ui/number-field';
@@ -275,7 +275,8 @@ function SettingsFixture(){
    createElement(Slider,{state:brightnessState,value:brightness,defaultValue:35,name:'brightness',onValueChange:setBrightness,
     onValueRequest:event=>{if(event.detail.value===25)event.preventDefault();}})):null,
  visible?createElement(DataTable,{id:'bound-data-table',state:table,onIntent:acceptTable,
-  onRequest:event=>{if(event.detail.kind==='row-action'&&event.detail.actionId==='edit')event.preventDefault();}}):null,
+  onRequest:event=>{if(event.detail.kind==='row-action'&&event.detail.actionId==='edit')event.preventDefault();}},
+  createElement('img',{slot:'icon-light-10',alt:'',src:installedTableIcon})):null,
  createElement('output',{'aria-label':'Installed table action'},tableAction),
  visible?createElement(SearchFilters,{id:'bound-search',style:{width:320},state:search,
   onRequest:event=>{if(event.detail.kind==='query'&&event.detail.value==='blocked')event.preventDefault();},

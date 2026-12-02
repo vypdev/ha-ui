@@ -79,6 +79,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   registerToast(registry);
 
   const appearance = mountAppearance(root, options.context, options.appearance);
+  const systemTheme = document.defaultView!.matchMedia('(prefers-color-scheme: dark)');
   const shell = document.createElement('vyp-ha-app-shell');
   const sidebar = document.createElement('vyp-ha-list');
   const sections = document.createElement('vyp-ha-tabs');
@@ -254,7 +255,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   }
 
   function refresh() {
-    const {locale} = appearance.current;
+    const {locale, theme} = appearance.current;
     const copy = copyFor(locale);
     const activeId = route.kind === 'detail' || route.kind === 'edit' ? route.id : null;
     const device = devices.find(item => item.id === activeId);
@@ -288,12 +289,14 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
       refreshSection(route.section, copy, locale);
     } else {
       detail.deactivate();
-      list.refresh(devices, copy, locale);
+      list.refresh(devices, copy, locale, theme === 'dark' || (theme === 'system' && systemTheme.matches));
     }
     editor?.refresh(copy, locale);
     refreshToast();
   }
 
+  const followSystemTheme = () => {if (appearance.current.theme === 'system' && route.kind === 'list') refresh();};
+  systemTheme.addEventListener('change', followSystemTheme);
   show(options.route ?? {kind: 'list'});
   root.append(shell);
   return {
@@ -306,6 +309,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
     dispose() {
       if (disposed) return;
       disposed = true;
+      systemTheme.removeEventListener('change', followSystemTheme);
       editor?.dispose();
       detail.dispose();
       shell.remove();

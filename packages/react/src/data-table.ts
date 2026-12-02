@@ -7,6 +7,7 @@ import type {SearchFilterEvent} from '@vypdev/ha-ui/search-filters';
 
 export interface DataTableProps extends Pick<HTMLAttributes<HaDataTable>, 'id' | 'className' | 'style' | 'dir' | 'lang'> {
   state: DataTableState;
+  children?: ReactNode;
   searchAction?: ReactNode;
   onRequest?: (event: DataTableEvent) => void;
   onIntent?: (intent: DataTableIntent) => void;
@@ -14,7 +15,7 @@ export interface DataTableProps extends Pick<HTMLAttributes<HaDataTable>, 'id' |
   onSearchIntent?: (intent: SearchFilterIntent) => void;
 }
 
-export function DataTable({state, searchAction, onRequest, onIntent, onSearchRequest, onSearchIntent, ...attributes}: DataTableProps) {
+export function DataTable({state, children, searchAction, onRequest, onIntent, onSearchRequest, onSearchIntent, ...attributes}: DataTableProps) {
   const ref = useRef<HaDataTable>(null);
   useLayoutEffect(() => {ref.current!.state = state;}, [state]);
   useLayoutEffect(() => {
@@ -39,5 +40,5 @@ export function DataTable({state, searchAction, onRequest, onIntent, onSearchReq
     };
   }, [onRequest, onIntent, onSearchRequest, onSearchIntent]);
   return createElement('vyp-ha-data-table', {...attributes, ref},
-    searchAction ? createElement('div', {slot: 'search-action'}, searchAction) : null);
+    searchAction ? createElement('div', {slot: 'search-action'}, searchAction) : null, children);
 }

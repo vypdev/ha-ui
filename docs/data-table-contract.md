@@ -28,6 +28,21 @@ table.addEventListener('ha-data-table-request', event => {
 
 Columns and row IDs are stable and unique. Cell values are literal text, finite numbers, booleans or null. Row and action icons are validated SVG paths. Rows and action labels can contain literal text such as markup. The renderer displays it as text. Sorting is stable, uses the supplied locale, and keeps missing values at the end. Groups are ordered by their values, with the current direction when sorted by the grouping column. A collapsed group keeps its header visible. Page numbers are zero-based in the model and one-based in the UI.
 
+For a row with an `iconPath`, project an application-owned `<img alt="">` with
+`slot="icon-ROW_ID"` to show a 24 × 24 px integration mark. The path is the
+fallback when the image is absent. The slot is decorative and excluded from
+keyboard navigation. It follows the row ID through sorting, grouping and
+pagination. React, Vue, Angular and Svelte forward the slotted image as a
+child of `DataTable`. The app supplies and loads the image source.
+
+In Svelte, pass `slot` through a spread on the image to forward it as a native
+attribute, for example `<img {...{slot: 'icon-lamp'}} alt="" src={source} />`.
+
+The device registry reference accepts a same-origin light icon and an optional
+dark icon through `integrationIcon`. It selects the image from the current
+appearance, retries the light asset when the dark asset fails, and keeps the
+path fallback available.
+
 Set `pagination: 'auto'` to show the pager only when the current results span
 more than one page. Leave it unset to show the pager whenever results exist.
 Set `--ha-data-table-frame-max-height` to fit the table body and pager inside a

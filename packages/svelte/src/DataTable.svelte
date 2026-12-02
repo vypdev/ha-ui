@@ -6,7 +6,7 @@
   import type {SearchFilterEvent} from '@vypdev/ha-ui/search-filters';
   import type {DataTableProps} from './types.js';
 
-  let {state, searchAction, onRequest, onIntent, onSearchRequest, onSearchIntent, id, class: className, style, dir, lang}: DataTableProps = $props();
+  let {state, children, searchAction, onRequest, onIntent, onSearchRequest, onSearchIntent, id, class: className, style, dir, lang}: DataTableProps = $props();
   let host: HaDataTable;
   $effect(() => {host.state = state;});
   onMount(() => {
@@ -32,4 +32,5 @@
 </script>
 <vyp-ha-data-table bind:this={host} {id} class={className} {style} {dir} {lang}>
   {#if searchAction}<div slot="search-action">{@render searchAction()}</div>{/if}
+  {@render children?.()}
 </vyp-ha-data-table>

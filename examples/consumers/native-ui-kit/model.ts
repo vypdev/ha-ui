@@ -75,6 +75,7 @@ export interface Device {
   readonly notes?: string;
   readonly temperature: number | null;
   readonly integration?: string;
+  readonly integrationIcon?: {readonly light: string; readonly dark?: string};
   readonly battery?: number;
   readonly registration?: DeviceRegistration;
 }
