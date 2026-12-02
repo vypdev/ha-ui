@@ -5,6 +5,7 @@ import {mountAppearance, type AppearanceContext} from '@vypdev/ha-ui/appearance'
 import {buttonState} from '@vypdev/ha-ui/button-contracts';
 import {registerButton} from '@vypdev/ha-ui/button';
 import {registerCard} from '@vypdev/ha-ui/card';
+import {registerChip} from '@vypdev/ha-ui/chip';
 import {navigationState} from '@vypdev/ha-ui/contracts';
 import {registerTile} from '@vypdev/ha-ui/dashboard';
 import {dataTableState} from '@vypdev/ha-ui/data-table-contracts';
@@ -69,6 +70,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   registerList(registry);
   registerButton(registry);
   registerCard(registry);
+  if (options.deviceList === 'registry') registerChip(registry);
   registerDataTable(registry);
   registerGrid(registry);
   registerMenu(registry);
@@ -404,6 +406,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
       editor?.dispose();
       closeAddDevice();
       detail.dispose();
+      list.dispose();
       shell.remove();
       appearance.dispose();
     },

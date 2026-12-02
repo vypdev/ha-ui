@@ -516,6 +516,7 @@ export class HaDataTable extends LitElement {
           ${(selection ? row.selectable : row.openable) ? html`<button class="row-command" type="button" ?disabled=${disabled}
             @click=${() => this.#activate(row.id)}>${primaryValue}</button>` : primaryValue}
           ${summary.length ? html`<div class="summary">${summary.map((item, index) => html`${index ? html`<span aria-hidden="true"> · </span>` : nothing}<span><span class="sr-only">${item.label} </span>${this.#text(row.cells[item.id], numbers)}</span>`)}</div>` : nothing}
+          <slot name=${`row-extra-${row.id}`}></slot>
         </div>`;
       })}
       ${view.hasActions ? html`<div class="cell action-cell" role="cell">

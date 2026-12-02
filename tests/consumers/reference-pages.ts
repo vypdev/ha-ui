@@ -866,6 +866,17 @@ async function exerciseRegistryFacetFilters(page: Page, url: string) {
   const row = table.getByRole('button', {name: /^Fixture device (1|3|63)$/u});
   assert.deepEqual(await row.evaluateAll(nodes => nodes.map(node => node.textContent?.trim())),
     ['Fixture device 1', 'Fixture device 3', 'Fixture device 63']);
+  const badge = table.locator('[slot="row-extra-device-3"] > vyp-ha-chip:not([hidden])');
+  await badge.waitFor();
+  assert.equal((await badge.boundingBox())?.height, 20);
+  const crowded = table.locator('[slot="row-extra-device-1"]');
+  const moreLabels = crowded.getByRole('button', {name: /^Labels \(\d+\)$/u});
+  await moreLabels.press('Enter');
+  const hiddenLabels = crowded.getByRole('list', {name: 'Labels', exact: true});
+  await hiddenLabels.getByText('Priority', {exact: true}).waitFor();
+  await page.keyboard.press('Escape');
+  await hiddenLabels.waitFor({state: 'hidden'});
+  assert.equal(await moreLabels.evaluate(button => button.matches(':focus')), true);
   await query.fill('Fixture device 3');
   await table.getByRole('button', {name: 'Fixture device 3', exact: true}).waitFor();
   assert.equal(await query.getAttribute('placeholder'), 'Search 3 devices');
@@ -1064,7 +1075,7 @@ async function exerciseRegistryAdd(page: Page, url: string) {
 export async function exerciseReferencePages(root: string, consumer: string, browser: Browser, parent: string) {
   const source = join(consumer, 'reference-pages');
   await mkdir(source);
-  for (const name of ['index.html', 'main.ts', 'configuration.ts', 'configuration.css', 'model.ts', 'device-list.ts', 'device-view.ts', 'label-view.ts', 'registry-view.ts', 'registry-filters.ts']) {
+  for (const name of ['index.html', 'main.ts', 'configuration.ts', 'configuration.css', 'model.ts', 'device-list.ts', 'device-view.ts', 'label-view.ts', 'registry-view.ts', 'registry-filters.ts', 'registry-label-rows.ts']) {
     await cp(join(root, 'examples/consumers/native-ui-kit', name), join(source, name));
   }
   await writeFile(join(consumer, 'reference-pages-host.html'), '<!doctype html><meta charset="utf-8"><title>Host</title><style>body{margin:0}</style>');
@@ -1099,11 +1110,16 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
           ...(n === 63 ? {relatedAreas: ['hall']} : {}),
           integrationIds: n === 3 ? ['mqtt', 'zigbee'] : n === 2 || n === 4 ? ['zigbee'] : ['mqtt'],
           ...([1, 3, 4, 63].includes(n) ? {registration: {kind: 'device', originalName: name, model: '',
-            manufacturer: '', version: '', enabled: n !== 63, labels: [n === 4 ? 'guest' : 'priority']}} : {})};
+            manufacturer: '', version: '', enabled: n !== 63,
+            labels: n === 1 ? ['priority', 'assembly', 'calibration'] : [n === 4 ? 'guest' : 'priority']}} : {})};
       });
       mountConfiguration(document.querySelector('#registry'), {
         context: window.parent === window ? 'standalone' : 'ingress',
         appearance: {version: 1, revision: 0, locale: 'en'}, deviceList: 'registry', devices, save: async () => {},
+        registryLabels: [{id: 'priority', name: 'Priority', color: '#005a64', icon: 'mdi:star', description: ''},
+          {id: 'guest', name: 'Guest', color: '#ffc107', icon: null, description: ''},
+          {id: 'assembly', name: 'Assembly jobs', color: null, icon: null, description: ''},
+          {id: 'calibration', name: 'Calibration logs', color: null, icon: null, description: ''}],
         registryCatalog: {floors: [{id: 'ground', label: 'Ground floor'}],
           areas: [{id: 'hall', label: 'Hall', floorId: 'ground'}, {id: 'workshop', label: 'Workshop'}],
           integrations: [{id: 'mqtt', label: 'MQTT'}, {id: 'zigbee', label: 'Zigbee Home Automation'}]},

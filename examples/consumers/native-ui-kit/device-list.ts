@@ -6,6 +6,7 @@ import {menuState} from '@vypdev/ha-ui/menu-contracts';
 import {searchFiltersState} from '@vypdev/ha-ui/search-filters-contracts';
 import {areaName, areas, temperaturePath, type Copy, type Device, type DeviceBrand, type RegistryFilterCatalog, type RegistryLabel, type Route} from './model.js';
 import {createRegistryFilters} from './registry-filters.js';
+import {createRegistryLabelRows} from './registry-label-rows.js';
 
 // Material Design Icons 7.4.47 from Pictogrammers, Apache 2.0.
 const batteryPaths = {
@@ -163,6 +164,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
   let selectedAreas: readonly string[] = [];
   const registry = appearance === 'registry';
   const registryFilters = registry ? createRegistryFilters(catalog, getLabels) : undefined;
+  const labelRows = registry ? createRegistryLabelRows(document, element) : undefined;
   element.toggleAttribute('data-reference-registry-list', registry);
   const defaultSort: DataTableSort | null = registry ? {column: 'name', direction: 'ascending'} : null;
   let sort = defaultSort;
@@ -271,6 +273,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
     if (registry) {
       updateIcons(filtered, dark);
       updateBatteries(filtered, copy, locale);
+      labelRows?.update(filtered, getLabels(copy), copy.registryLabels, locale);
     }
     const searchTemplate = available.length === 1 ? copy.registrySearchOne : copy.registrySearchMany;
     const placeholder = registry ? searchTemplate.replace('{count}', new Intl.NumberFormat(locale).format(available.length)) : undefined;
@@ -379,8 +382,9 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
 
   return {element, headerActions, refresh, deactivate() {
     headerActions.hidden = true;
+    labelRows?.close();
     for (const menu of [searchMenu, headerMenu]) {
       if (menu.state?.open) menu.state = menuState({...menu.state, open: false});
     }
-  }};
+  }, dispose() {labelRows?.dispose();}};
 }

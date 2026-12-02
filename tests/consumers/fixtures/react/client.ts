@@ -280,6 +280,7 @@ function SettingsFixture(){
  visible?createElement(DataTable,{id:'bound-data-table',state:table,onIntent:acceptTable,
   onRequest:event=>{if(event.detail.kind==='row-action'&&event.detail.actionId==='edit')event.preventDefault();}},
   createElement('img',{slot:'icon-light-10',alt:'',src:installedTableIcon}),
+  createElement('span',{slot:'row-extra-light-10'},'Calibration'),
   createElement('span',{slot:'cell-power:light-10'},'12.5 watts')):null,
  createElement('output',{'aria-label':'Installed table action'},tableAction),
  visible?createElement(SearchFilters,{id:'bound-search',style:{width:320},state:search,

@@ -52,6 +52,13 @@ percentages, charging and binary low-battery indicators. The reference app
 accepts a percentage from 0 to 100 or a boolean low-battery reading. It uses
 `batteryCharging` with a percentage and shows a dash for a missing reading.
 
+Project extra information for a device in a direct table child with
+`slot="row-extra-ROW_ID"`. It follows that row through sorting, grouping and
+pagination. It appears after the row name and the compact summary, outside
+the row command. The device registry uses this slot for dense status Chips
+and a keyboard-accessible disclosure for labels that exceed the available
+width. The label catalog, assignment and ordering belong to the application.
+
 Set `pagination: 'auto'` to show the pager only when the current results span
 more than one page. Leave it unset to show the pager whenever results exist.
 Set `--ha-data-table-frame-max-height` to fit the table body and pager inside a

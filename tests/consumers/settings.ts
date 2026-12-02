@@ -143,6 +143,10 @@ export async function exerciseFrameworkSettings(page:Page){
      slot?.parentElement?.inert, box.width, box.height];
  });
  assert.deepEqual(await rowBrand(),['Lamp 10',true,24,24]);
+ const rowExtra=table.locator('[slot=row-extra-light-10]');
+ const extraName=()=>rowExtra.evaluate((element: HTMLElement)=>element.assignedSlot?.parentElement?.querySelector('.row-command')?.textContent);
+ await rowExtra.waitFor();
+ assert.equal(await extraName(),'Lamp 10');
  await table.getByRole('row').filter({has:page.getByRole('button',{name:'Lamp 10',exact:true})})
    .getByRole('cell',{name:'12.5 watts',exact:true}).waitFor();
  const customize=table.getByRole('button',{name:'Customize table',exact:true});
@@ -162,6 +166,7 @@ export async function exerciseFrameworkSettings(page:Page){
  await table.getByRole('button',{name:'Next page',exact:true}).click();
  await table.getByText('Page 2 of 2',{exact:true}).waitFor();
  assert.deepEqual(await rowBrand(),['Lamp 10',true,24,24]);
+ assert.equal(await extraName(),'Lamp 10');
  await table.getByRole('cell',{name:'12.5 watts',exact:true}).waitFor();
  const menu=table.getByRole('menu');
  await table.getByRole('button',{name:'Actions · Lamp 10',exact:true}).click();

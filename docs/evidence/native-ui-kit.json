@@ -15101,6 +15101,33 @@
     },
     "remaining": "Expanded-row and whole-page raster parity, a paired RTL campaign, physical Android and iOS, and matching-revision remote qualification remain open."
   },
+  "installedRegistryRowLabelPresentation": {
+    "baselineRevision": "8126c3b57f7cc30eb5ae0b168d76186317e72671",
+    "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8. The loopback lab assigns one, two or three labels to the same three Demo devices and restores all eleven registry edits and created records after each comparison.",
+    "upstream": [
+      "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/config/devices/ha-config-devices-dashboard.ts",
+      "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/data-table/ha-data-table-labels.ts",
+      "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-label.ts"
+    ],
+    "coreCohort": "sha256:1d809ae6dd4eedb700d21840673e2db75f1c0cd73474682dbec1301b66265fca",
+    "coreArchiveSha256": "a1696b989e56249e7e53ae1014200c46b45a9977026eb18969820f0e14b375c1",
+    "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+    "viewportCssPixels": [360, 840],
+    "capture": "English, light theme, LTR, DPR 1. Both apps show three matching 72 CSS pixel rows, a teal star label, and the same +2 and +3 triggers. The star label matches position, width, height, background and foreground in all three engines. Row-name position matches on the first row and stays within 0.5 CSS px on the overflow rows. Both overflow triggers match inline bounds and height.",
+    "raster": {
+      "labelCropCssPixels": [72, 155, 142, 21], "labelChangedPixels": {"Chromium": 536, "Firefox": 0, "WebKit": 0},
+      "rowCropCssPixels": [0, 113, 360, 216], "rowCropChangedPixelsPercent": {"Chromium": 8.2510, "Firefox": 5.7909, "WebKit": 3.8349},
+      "wholePageChangedPixelsPercent": {"Chromium": 43.1276, "Firefox": 41.9854, "WebKit": 41.5245},
+      "remaining": "Chromium label text raster, the compact search input width, the reference fixture's fallback integration icons, and the empty viewport background still differ. The popup's full image and further matched device detail and editor journeys remain open."
+    },
+    "ingress": {
+      "deploymentSha256": "665c59f46323214867ee8dba038072591a445c7d6f90a29552cfb54026ff1d08",
+      "journeys": 3, "matchingProtectedAssetsPerEngine": 9, "anonymousStatus": 401,
+      "assertions": "After changing to Spanish, dark theme and RTL, Enter opens the three hidden labels in a popup inside the viewport. Escape closes it and keeps focus on its trigger. The filter selection, retained focus, and final three devices also match in all three engines."
+    },
+    "sourceVerification": {"tests": 3134, "testFiles": 233, "fullyCoveredAuthoredFiles": 286, "coverageAllMetricsPercent": 100},
+    "receiptSha256": {"native": "ea0de316b9818f37f102b466eb54212e0d7149a8cbaef7b1baaa91c123f0a422", "raster": "dd1a4c0ef571e28ec61aaf15dfea73948018f4b208a708ea3d003f004eb644be", "ingress": "1c20c331c3f84bd68b686a7420f67f6d1b961c97c570acc9fb4ba30600a4fce5"}
+  },
   "packedCohortRoundTrip": {
     "candidate": "Two standalone production builds of the registry reference app served at the same origin. The test supplies an app-owned localStorage callback for synthetic device names and reads the accepted names when mounting either build.",
     "previous": {"sourceRevision": "4e9ea4ab9db9744c8842c42355c98079f2736200",

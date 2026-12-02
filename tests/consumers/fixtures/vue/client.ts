@@ -279,6 +279,7 @@ createApp(defineComponent({setup(){const drawerOpen=ref(false),spanish=ref(false
  visible.value?h(DataTable,{id:'bound-data-table',state:table.value,onIntent:acceptTable,
   onRequest:(event:DataTableEvent)=>{if(event.detail.kind==='row-action'&&event.detail.actionId==='edit')event.preventDefault();}},
   {default:()=>[h('img',{slot:'icon-light-10',alt:'',src:installedTableIcon}),
+    h('span',{slot:'row-extra-light-10'},'Calibration'),
     h('span',{slot:'cell-power:light-10'},'12.5 watts')]}):null,
  h('output',{'aria-label':'Installed table action'},tableAction.value),
  visible.value?h(SearchFilters,{id:'bound-search',style:{width:'320px'},state:search.value,

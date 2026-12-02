@@ -666,11 +666,17 @@ test('forwards a single cancelable search request from the table and honors curr
 test('keeps projected compact data and a separate row command menu with focus recovery', async () => {
   const table = await mount({locale: 'es-ES', groupBy: 'area'}, 360);
   const root = table.shadowRoot!;
+  const extra = document.createElement('span');
+  extra.slot = 'row-extra-light';
+  extra.textContent = 'Guest area';
+  table.append(extra);
   const command = vi.fn((event: CustomEvent<DataTableIntent>) => {if (event.detail.kind === 'row-action') event.preventDefault();});
   table.addEventListener('ha-data-table-request', command);
   expect(root.querySelector('.data-row')?.getBoundingClientRect().height).toBe(72);
   expect(root.querySelector('.group')?.getBoundingClientRect().height).toBe(72);
   await expect.element(page.getByRole('columnheader', {name: 'Area', exact: true})).not.toBeInTheDocument();
+  expect(extra.assignedSlot?.parentElement?.querySelector('.row-command')?.textContent).toBe('Lamp 2');
+  await expect.element(page.getByText('Guest area', {exact: true})).toBeVisible();
   const summary = [...root.querySelectorAll('.summary')].find(element => element.textContent?.includes('7,5'))!;
   expect(getComputedStyle(summary).display).toBe('block');
   await expect.element(page.getByText('Sin grupo', {exact: true})).toBeVisible();

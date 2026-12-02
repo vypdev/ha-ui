@@ -656,3 +656,55 @@ vyp-ha-app-shell[data-reference-device-detail]::part(title) {
 @media (max-width: 870px) {
   vyp-ha-app-shell[data-reference-device-detail]::part(title) { margin-inline-start: 0; }
 }
+.reference-row-labels {
+  position: relative; display: flex; align-items: flex-start; gap: var(--ha-space-2, 8px);
+  min-inline-size: 0; block-size: 22px; margin-block-start: var(--ha-space-1, 4px);
+}
+.reference-row-labels vyp-ha-chip {
+  flex: none;
+  --ha-button-height: 20px;
+  --ha-assist-chip-container-shape: var(--ha-border-radius-md, 8px);
+  --ha-assist-chip-container-color: var(--registry-label-color, rgba(var(--rgb-primary-text-color, 20, 20, 20), .15));
+  --ha-assist-chip-leading-space: 12px;
+  --ha-assist-chip-trailing-space: 12px;
+  --ha-assist-chip-icon-label-space: 4px;
+  --ha-chip-label-size: var(--ha-font-size-s, 12px);
+  --ha-chip-label-line-height: var(--ha-line-height-condensed, 1.2);
+  --ha-chip-label-weight: var(--ha-font-weight-medium, 500);
+  --ha-chip-icon-size: 12px;
+}
+.reference-row-labels vyp-ha-chip::part(surface) {
+  border: 1px solid var(--outline-color, var(--divider-color));
+  --ha-chip-outline-width: 0px;
+}
+.reference-row-labels vyp-ha-chip::part(surface)::before {border-radius: calc(var(--ha-border-radius-md, 8px) - 1px);}
+.reference-row-labels vyp-ha-chip::part(label) {letter-spacing: .1px;}
+@supports (color: contrast-color(red)) {
+  .reference-row-labels vyp-ha-chip[data-colored] {--ha-assist-chip-label-text-color: contrast-color(var(--registry-label-color));}
+}
+.reference-label-measure {
+  position: absolute; inset-block-start: 0; inset-inline-start: 0; display: flex;
+  inline-size: max-content; visibility: hidden; pointer-events: none;
+}
+.reference-label-more {
+  flex: none; box-sizing: border-box; display: inline-flex; align-items: center;
+  block-size: 20px; padding: 0 12px; border: 1px solid var(--divider-color);
+  border-radius: var(--ha-border-radius-md, 8px); background: transparent; color: inherit;
+  font-family: inherit; font-size: var(--ha-font-size-s, 12px);
+  font-weight: var(--ha-font-weight-medium, 500); line-height: var(--ha-line-height-condensed, 1.2);
+  white-space: nowrap; letter-spacing: .1px;
+}
+.reference-label-more[hidden] {display: none;}
+button.reference-label-more {cursor: pointer;}
+button.reference-label-more:focus-visible {outline: 2px solid var(--ha-color-focus, var(--primary-color)); outline-offset: -2px;}
+.reference-label-popover {
+  position: fixed; inset: auto; position-area: block-end span-inline-end;
+  position-try-fallbacks: flip-block, flip-inline;
+  box-sizing: border-box; inline-size: max-content; max-inline-size: min(320px, 90vw); max-block-size: min(360px, 70dvh);
+  overflow: auto; margin: var(--ha-space-1, 4px) 0 0; padding: var(--ha-space-2, 8px);
+  list-style: none; border: 0; border-radius: var(--ha-border-radius-lg, 12px);
+  color: var(--primary-text-color); background: var(--card-background-color);
+  box-shadow: var(--wa-shadow-l, 0 6px 12px -3px #0000001f, 0 16px 32px -6px #0003);
+}
+.reference-label-popover li {display: flex; padding: var(--ha-space-1, 4px);}
+.reference-label-popover vyp-ha-chip {min-inline-size: 0;}
