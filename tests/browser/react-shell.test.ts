@@ -1,8 +1,8 @@
 import {vi} from 'vitest';
 import {act, createElement as h, StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
-import {AppShell, Toast, DataTable, SearchFilters} from '../../packages/react/src/index.js';
-import {shellAdapterCases,toastAdapterCases,dataTableAdapterCases,searchFiltersAdapterCases} from './shell-framework-fixture.js';
+import {AppShell, Toast, DataTable, SearchFilters, Picker} from '../../packages/react/src/index.js';
+import {shellAdapterCases,toastAdapterCases,dataTableAdapterCases,searchFiltersAdapterCases,pickerAdapterCases} from './shell-framework-fixture.js';
 
 vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
 shellAdapterCases(async (target, initial) => {
@@ -44,6 +44,15 @@ searchFiltersAdapterCases(async (target, initial) => {
       ...props, actions: project ? h('button', null, 'More') : undefined,
     }, project ? h('p', null, 'Projected device') : undefined)));
   };
+  await render();
+  return {update: async patch => {options = {...options, ...patch}; await render();},
+    unmount: async () => {await act(() => root.unmount());}};
+});
+
+pickerAdapterCases(async (target, initial) => {
+  const root = createRoot(target);
+  let options = initial;
+  const render = () => act(() => root.render(h(Picker, options)));
   await render();
   return {update: async patch => {options = {...options, ...patch}; await render();},
     unmount: async () => {await act(() => root.unmount());}};

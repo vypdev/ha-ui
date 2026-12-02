@@ -8,6 +8,8 @@ import {registerToast, type ToastRequestEvent} from '../../packages/core/src/com
 import {toastState, type ToastIntent, type ToastState} from '../../packages/core/src/toast-contracts.js';
 import {registerSearchFilters, type SearchFilterEvent} from '../../packages/core/src/components/search-filters.js';
 import {searchFiltersState, type SearchFilterIntent, type SearchFiltersState} from '../../packages/core/src/search-filters-contracts.js';
+import {registerPicker, type PickerEvent} from '../../packages/core/src/components/picker.js';
+import {areaPickerState, type PickerIntent, type PickerState} from '../../packages/core/src/picker-contracts.js';
 
 export const initialShell = shellState({title: 'Preferences', context: 'standalone'});
 export interface ShellOptions {
@@ -168,6 +170,48 @@ export function searchFiltersAdapterCases(mount: (target: HTMLElement, options: 
       expect(accepted).toHaveBeenCalledExactlyOnceWith(detail);
     } finally {await app.unmount();}
     host.dispatchEvent(new CustomEvent('ha-search-filters-request', {detail, cancelable: true}));
+    expect(observed).toHaveBeenCalledTimes(2);
+    expect(accepted).toHaveBeenCalledTimes(1);
+  });
+}
+
+export interface PickerOptions {
+  state: PickerState;
+  onRequest?: (event: PickerEvent) => void;
+  onIntent?: (intent: PickerIntent) => void;
+}
+
+export const initialPicker = areaPickerState({label: 'Area for this device', value: 'study', options: [{id: 'study', label: 'Study'}]});
+
+export function pickerAdapterCases(mount: (target: HTMLElement, options: PickerOptions) => Promise<{
+  update(patch: Partial<PickerOptions>): Promise<void>;
+  unmount(): Promise<void>;
+}>) {
+  test('applies accepted picker values and honors synchronous veto and teardown', async () => {
+    registerPicker();
+    const target = document.createElement('div');
+    document.body.append(target);
+    const observed = vi.fn(), accepted = vi.fn();
+    const app = await mount(target, {state: initialPicker});
+    const host = target.querySelector('vyp-ha-picker')!;
+    const clear = page.getByRole('button', {name: 'Clear selection', exact: true});
+    const detail = {kind: 'area', reason: 'clear', value: null};
+    try {
+      await clear.click();
+      await app.update({onRequest: event => {observed(event.detail); event.preventDefault();}, onIntent: accepted});
+      const nested = document.createElement('span');
+      host.append(nested);
+      nested.dispatchEvent(new CustomEvent('ha-picker-request', {detail, bubbles: true, composed: true}));
+      await clear.click();
+      expect(observed).toHaveBeenCalledExactlyOnceWith(detail);
+      expect(accepted).not.toHaveBeenCalled();
+      await app.update({onRequest: event => observed(event.detail)});
+      await clear.click();
+      expect(accepted).toHaveBeenCalledExactlyOnceWith(detail);
+      await app.update({state: areaPickerState({...initialPicker, value: null})});
+      await expect.element(clear).not.toBeInTheDocument();
+    } finally {await app.unmount();}
+    host.dispatchEvent(new CustomEvent('ha-picker-request', {detail, cancelable: true}));
     expect(observed).toHaveBeenCalledTimes(2);
     expect(accepted).toHaveBeenCalledTimes(1);
   });

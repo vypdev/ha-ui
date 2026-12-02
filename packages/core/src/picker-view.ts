@@ -1,0 +1,105 @@
+import type {PickerKind, PickerOption, PickerState} from './picker-contracts.js';
+
+interface IndexedOption {
+  readonly option: PickerOption;
+  readonly id: string;
+  readonly name: string;
+  readonly fields: readonly string[];
+}
+
+export interface PickerIndex {
+  readonly kind: PickerKind;
+  readonly locale: string;
+  readonly entries: readonly IndexedOption[];
+}
+
+interface PickerGroupRow {
+  readonly group: string;
+  readonly offset: number;
+  readonly height: number;
+}
+
+export interface PickerOptionRow {
+  readonly option: PickerOption;
+  readonly offset: number;
+  readonly height: number;
+  readonly position: number;
+}
+
+export type PickerRow = PickerGroupRow | PickerOptionRow;
+
+export interface PickerView {
+  readonly rows: readonly PickerRow[];
+  readonly selectable: readonly PickerOptionRow[];
+  readonly count: number;
+  readonly height: number;
+}
+
+function fold(value: string, locale: string): string {
+  return value.toLocaleLowerCase(locale).normalize('NFD').replace(/\p{M}/gu, '').trim().replace(/\s+/gu, ' ');
+}
+
+export function pickerIndex(state: PickerState): PickerIndex {
+  const {kind, locale, options} = state;
+  return {
+    kind, locale, entries: options.map(option => {
+      const id = fold(option.id, locale);
+      const name = fold(option.label, locale);
+      return {option, id, name, fields: [id, name, ...[option.group, option.description, ...option.keywords].map(field => fold(field, locale))]};
+    }),
+  };
+}
+
+function match(item: IndexedOption, query: string, tokens: readonly string[], kind: PickerKind): number {
+  const identifier = kind === 'icon' ? query.replaceAll(' ', '-') : query;
+  if (item.id === identifier || item.name === query) return 0;
+  if (kind === 'icon' && item.id.split(':')[1] === identifier) return 1;
+  if (item.id.startsWith(identifier) || item.name.startsWith(query)) return 2;
+  if (item.id.includes(identifier) || item.name.includes(query)) return 3;
+  return tokens.every(token => item.fields.some(field => field.includes(token))) ? 4 : -1;
+}
+
+export function pickerView(index: PickerIndex, value: string): PickerView {
+  const query = fold(value, index.locale);
+  const tokens = query.split(' ');
+  const matches = query
+    ? index.entries.map(entry => ({entry, rank: match(entry, query, tokens, index.kind)}))
+      .filter(match => match.rank >= 0).sort((a, b) => a.rank - b.rank).map(match => match.entry)
+    : index.entries;
+  const groups = new Map<string, PickerOption[]>();
+  for (const {option} of matches) {
+    const bucket = groups.get(option.group);
+    if (bucket) bucket.push(option);
+    else groups.set(option.group, [option]);
+  }
+  const rows: PickerRow[] = [], selectable: PickerOptionRow[] = [];
+  let offset = 0, position = 0;
+  for (const [group, options] of groups) {
+    if (group) {
+      rows.push({group, offset, height: 32});
+      offset += 32;
+    }
+    for (const option of options) {
+      const row = {option, offset, height: 56, position: ++position};
+      rows.push(row);
+      if (!option.disabled) selectable.push(row);
+      offset += row.height;
+    }
+  }
+  return {rows, selectable, count: matches.length, height: offset};
+}
+
+/** Render the list viewport and up to three spare rows above and below it. */
+export function pickerWindow(view: PickerView, scrollTop: number, height: number): readonly PickerRow[] {
+  const start = scrollTop - 168, end = scrollTop + height + 168;
+  let lower = 0, upper = view.rows.length;
+  while (lower < upper) {
+    const median = Math.floor((lower + upper) / 2);
+    const row = view.rows[median];
+    if (row.offset + row.height <= start) lower = median + 1;
+    else upper = median;
+  }
+  let last = lower;
+  while (last < view.rows.length && view.rows[last].offset < end) last++;
+  return view.rows.slice(lower, last);
+}

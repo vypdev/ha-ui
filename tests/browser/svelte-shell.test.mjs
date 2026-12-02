@@ -1,6 +1,6 @@
 import {flushSync, mount, unmount} from 'svelte';
 import Consumer from './fixtures/SvelteShell.svelte';
-import {shellAdapterCases,toastAdapterCases,dataTableAdapterCases,searchFiltersAdapterCases} from './shell-framework-fixture.js';
+import {shellAdapterCases,toastAdapterCases,dataTableAdapterCases,searchFiltersAdapterCases,pickerAdapterCases} from './shell-framework-fixture.js';
 
 shellAdapterCases(async (target, options) => {
   const instance = mount(Consumer, {target, props: {options}});
@@ -24,5 +24,12 @@ searchFiltersAdapterCases(async (target, searchOptions) => {
   const instance = mount(Consumer, {target, props: {searchOptions}});
   flushSync();
   return {update: async patch => {flushSync(() => instance.updateSearch(patch));},
+    unmount: async () => {await unmount(instance);}};
+});
+
+pickerAdapterCases(async (target, pickerOptions) => {
+  const instance = mount(Consumer, {target, props: {pickerOptions}});
+  flushSync();
+  return {update: async patch => {flushSync(() => instance.updatePicker(patch));},
     unmount: async () => {await unmount(instance);}};
 });

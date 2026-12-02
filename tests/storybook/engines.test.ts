@@ -272,7 +272,36 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     assert.equal(await filterDialog.count(),0);
     const searchFilters={spanishDarkAndRtl:true,narrowModalAndFocusReturn:true,dockedPanel:true,searchAndClear:true,filterAndResult:true,actions:true};
 
+    await visit(page,origin,'home-assistant-pickers--entity','&globals=locale:es;theme:dark;width:wide;motion:reduced');
+    const entityTrigger=page.getByRole('button',{name:/^Entidad /});
+    await entityTrigger.click();
+    const entityPanel=page.getByRole('dialog',{name:'Entidad',exact:true});
+    assert.equal(await entityPanel.evaluate(panel=>panel.matches(':popover-open')),true);
+    const entitySearch=entityPanel.getByRole('combobox',{name:'Buscar',exact:true});
+    await entitySearch.fill('persiana');
+    await entityPanel.getByRole('option',{name:/Persiana.*No disponible/}).waitFor();
+    await entitySearch.press('Enter');
+    await entityPanel.waitFor({state:'hidden'});
+    await page.getByRole('button',{name:/^Entidad Persiana/}).waitFor();
+    assert.equal(await entityTrigger.evaluate(button=>button.matches(':focus')),true);
     await page.setViewportSize({width:360,height:760});
+    await visit(page,origin,'home-assistant-pickers--area','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
+    await page.getByRole('button',{name:/^Área Cocina/}).click();
+    const areaPanel=page.getByRole('dialog',{name:'Área',exact:true});
+    assert.equal(await areaPanel.evaluate(panel=>panel.matches(':modal')&&getComputedStyle(panel).direction==='rtl'),true);
+    assert.equal(await areaPanel.getByRole('option',{name:'Despacho',exact:true}).getAttribute('aria-disabled'),'true');
+    await areaPanel.getByRole('combobox',{name:'Buscar',exact:true}).press('Escape');
+    await areaPanel.waitFor({state:'hidden'});
+    await visit(page,origin,'home-assistant-pickers--icon','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
+    await page.getByRole('button',{name:/^Icono Bombilla/}).click();
+    const iconPanel=page.getByRole('dialog',{name:'Icono',exact:true});
+    const iconSearch=iconPanel.getByRole('combobox',{name:'Buscar',exact:true});
+    await iconSearch.fill('weather');
+    assert.match(await iconPanel.getByRole('option',{name:'Sol',exact:true}).locator('path').getAttribute('d')??'',/^M/u);
+    await iconSearch.press('Enter');
+    await page.getByRole('button',{name:/^Icono Sol/}).waitFor();
+    const pickers={localizedEntity:true,unavailableStatus:true,rtlAreaSheet:true,disabledArea:true,iconAliasAndSafePath:true};
+
     await visit(page,origin,'forms-slider--right-to-left','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
     const slider=page.getByRole('slider',{name:'Brillo',exact:true});
     assert.equal(await slider.inputValue(),'65');
@@ -298,7 +327,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     const toastNotice={nativeTopLayer:true,spanish:true,keyboardCloseAndReopen:true};
 
     assert.deepEqual({errors,external,badAssets},{errors:[],external:[],badAssets:[]});
-    evidence.push({engine,version:browser.version(),panels,overflow,forms,implicitSubmit,decimalField,textArea,checkbox,select,dialog,card,layout,feedback,compact,settings,nativeDashboard,numberField,dateField,dateRangeField,dataTable,searchFilters,timeField,sliderField,toastNotice,errors,external,badAssets});
+    evidence.push({engine,version:browser.version(),panels,overflow,forms,implicitSubmit,decimalField,textArea,checkbox,select,dialog,card,layout,feedback,compact,settings,nativeDashboard,numberField,dateField,dateRangeField,dataTable,searchFilters,pickers,timeField,sliderField,toastNotice,errors,external,badAssets});
    }finally{await browser?.close();await isolated?.dispose();}
   });
   assert.equal(evidence.length,3,'Every supported browser family must pass');

@@ -1022,7 +1022,8 @@
         "HAUI-I46-R8"
       ],
       "scenario": "Entity picker renders app-supplied grouped/searchable entity data and disabled/unavailable states; selection is only an intent.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "The shared renderer groups literal supplied metadata and searches localized names, exact entity IDs, supporting text and keywords. Disabled choices are skipped and unavailable status is explicit. Source tests cover IME, controlled veto, focus and scope. Installed and original frame qualification are pending for this candidate."
     },
     {
       "id": "HAUI-NativeKit-I46-C045",
@@ -1031,7 +1032,8 @@
         "HAUI-I46-R8"
       ],
       "scenario": "Area picker renders inert area metadata, empty/missing data and controlled selection with bounded labels.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "The shared renderer accepts bounded area IDs and literal metadata, reports missing and empty entries with localized copy, and preserves the query while changing between the modal and anchored modes. All four source adapters pass controlled clear, veto and cleanup. Installed and original frame qualification are pending for this candidate."
     },
     {
       "id": "HAUI-NativeKit-I46-C046",
@@ -1040,7 +1042,8 @@
         "HAUI-I46-R8"
       ],
       "scenario": "Icon picker uses the documented safe icon/path projection and search contract; arbitrary data does not become executable markup.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "The pure state accepts prefixed icon IDs and the existing bounded path grammar. Browser source tests verify decorative paths, actual Arrow/Enter selection and a small rendered scroll window over 5,000 supplied icons. Pure viewport tests cover 8,000 entries. Installed and original frame qualification are pending for this candidate."
     },
     {
       "id": "HAUI-NativeKit-I46-C047",
@@ -1059,7 +1062,8 @@
         "HAUI-I46-R11"
       ],
       "scenario": "Domain presentation emits bounded intents; test instrumentation proves no authentication, household API, device operation or persistence is performed by the core.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "Picker contracts and source adapter requests are bounded and cancelable. The large icon picker exercise observes no fetch or browser storage writes. Tile, heading and state/unit presentation and the combined installed isolation exercise remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C049",
@@ -12905,7 +12909,7 @@
     },
     "productionSSR": ["Next.js", "Nuxt", "SvelteKit"],
     "productionBrowsers": ["Chromium", "Firefox", "WebKit"],
-    "catalogAccessibility": {"stories": 277, "docs": 34, "combinations": 880, "durationMs": 199400.833132},
+    "catalogAccessibility": {"stories": 277, "docs": 34, "combinations": 880, "durationMs": 199400.833132, "staticPhasesPassed": 16, "errors": 0, "externalRequests": 0, "badAssets": 0},
     "previousCandidate": {
       "cohort": "sha256:a30bfe5d8093f3862ef54641e0299ab3f34d85ab42d40c620e89349aa03ccac7",
       "installedConsumers": ["React", "Vue", "Angular", "Svelte"],
@@ -12914,6 +12918,24 @@
       "staticFailure": "The unassigned projected table lost resolved theme properties during loading. The current candidate keeps its slot assigned inside a hidden wrapper."
     },
     "pending": ["matching-head remote qualification", "independent whole-frame original comparison", "physical mobile and virtual keyboard", "Companion"]
+  },
+  "pickerIncrement": {
+    "cohort": "sha256:3f375d07a543071ea059dafd8e34a9cd4d9f04c3052196e6756a1a44bd2f8f6e",
+    "source": {"testsPassed": 2988, "filesPassed": 230, "fullyCoveredAuthoredFiles": 273, "allFourCoverageMetricsPercent": 100},
+    "sourceBindings": ["React", "Vue", "Angular", "Svelte"],
+    "referenceFrontendSource": "20261028.8",
+    "liveReference": {
+      "context": "Local HA History, Add target, shared generic picker. Only geometry and structure recorded. Dismissed with Escape.",
+      "locale": "es",
+      "theme": "dark",
+      "viewport": [1728, 940],
+      "deviceScale": 2,
+      "comboDimensions": [398, 398],
+      "searchControlDimensions": [374, 40],
+      "searchControlRadius": 8
+    },
+    "virtualizedKeyboardSource": {"entries": 5000, "positionsAndActiveDescendantChecked": true, "fetchAndStorageWrites": 0},
+    "pending": ["matching-artifact installed consumers and SSR", "production engines and catalog matrix", "independent original frames for all three specializations", "physical mobile and virtual keyboard", "Companion"]
   },
   "dataTableLiveReference": {
     "context": "Home Assistant Settings, Entities, Spanish dark. Closed the filter drawer and exited selection mode after inspection.",

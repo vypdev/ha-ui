@@ -256,9 +256,12 @@ registerSections();registerProgress();
 import {shellState} from '@vypdev/ha-ui/shell-contracts';
 import {registerAppShell} from '@vypdev/ha-ui/shell';
 registerAppShell();
-import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,SearchFilters,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-angular';
+import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,SearchFilters,Picker,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-angular';
 import {dateFieldState,dateRangeFieldState,dateRangeValue,timeFieldState,numberFieldState,sliderState,toastState,type DateFieldValue,type TimeFieldValue,type DateRangeValue} from '@vypdev/ha-ui';
 import {registerDateField,type DateFieldEvent} from '@vypdev/ha-ui/date-field';
+import type {PickerIntent} from '@vypdev/ha-ui/picker-contracts';
+import {registerPicker} from '@vypdev/ha-ui/picker';
+import {installedPickers,acceptInstalledPicker,guardInstalledPicker} from './picker-fixture.js';
 import {registerSearchFilters,type SearchFilterEvent} from '@vypdev/ha-ui/search-filters';
 import type {SearchFilterIntent} from '@vypdev/ha-ui/search-filters-contracts';
 import {installedSearch,acceptInstalledSearch} from './search-filters-fixture.js';
@@ -270,8 +273,8 @@ import {registerTimeField,type TimeFieldEvent} from '@vypdev/ha-ui/time-field';
 import {registerNumberField,type NumberFieldEvent} from '@vypdev/ha-ui/number-field';
 import {registerSlider,type SliderEvent} from '@vypdev/ha-ui/slider';
 import {registerToast} from '@vypdev/ha-ui/toast';
-registerDateField();registerDateRangeField();registerDataTable();registerSearchFilters();registerTimeField();registerNumberField();registerSlider();registerToast();
-@Component({selector:'settings-fixture',standalone:true,imports:[SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,SearchFilters,DateField,DateRangeField,TimeField,NumberField,Slider,Toast,ReactiveFormsModule],template:`
+registerDateField();registerDateRangeField();registerDataTable();registerSearchFilters();registerPicker();registerTimeField();registerNumberField();registerSlider();registerToast();
+@Component({selector:'settings-fixture',standalone:true,imports:[SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,SearchFilters,Picker,DateField,DateRangeField,TimeField,NumberField,Slider,Toast,ReactiveFormsModule],template:`
 <section><button type="button" (click)="spanish.set(!spanish())">Settings Spanish</button><button type="button" (click)="visible.set(!visible())">Toggle settings components</button><output aria-label="Settings saved">{{saved()}}</output><output aria-label="Settings submits">{{submits()}}</output>
 @if(visible()){<vyp-ha-app-shell id="bound-shell" style="width:320px" [state]="shell()" (intent)="drawerOpen.set($event.open)">
  <a slot="sidebar" href="#settings-pane">Settings page</a>
@@ -290,6 +293,9 @@ registerDateField();registerDateRangeField();registerDataTable();registerSearchF
 </form><vyp-ha-data-table id="bound-data-table" [state]="table()" (request)="checkTable($event)" (intent)="acceptTable($event)" />
 <output aria-label="Installed table action">{{tableAction()}}</output><vyp-ha-search-filters id="bound-search" style="width:320px" [state]="search()"
   (request)="checkSearch($event)" (intent)="acceptSearch($event)"><p>Installed device results</p></vyp-ha-search-filters>
+@for (item of pickers(); track item.kind) {
+  <vyp-ha-picker [state]="item" style="width:320px" (request)="checkPicker($event)" (intent)="acceptPicker($event)" />
+}
 <vyp-ha-toast id="bound-toast" [state]="toast()" (intent)="notice.set($event.reason==='action'?'status':'closed')" />}</section>`})
 class SettingsFixture{
  readonly spanish=signal(false);readonly visible=signal(true);readonly name=signal('Kitchen');readonly saved=signal('');readonly submits=signal(0);
@@ -301,6 +307,9 @@ class SettingsFixture{
  readonly rangeState=dateRangeFieldState({label:'Installed history range',today:'2024-02-28'});
  readonly brightnessState=sliderState({label:'Installed brightness',step:5});
  readonly numeric=new FormGroup({setpoint:new FormControl(2.5,{nonNullable:true}),start:new FormControl<DateFieldValue>('2024-02-28',{nonNullable:true}),time:new FormControl<TimeFieldValue>('08:05:07.04',{nonNullable:true}),window:new FormControl<DateRangeValue>(this.defaultRange,{nonNullable:true}),brightness:new FormControl(35,{nonNullable:true})});
+ readonly pickers=signal(installedPickers);
+ readonly checkPicker=guardInstalledPicker;
+ acceptPicker(detail:PickerIntent){this.pickers.update(current=>acceptInstalledPicker(current,detail));}
  readonly search=signal(installedSearch);
  checkSearch(event:SearchFilterEvent){if(event.detail.kind==='query'&&event.detail.value==='blocked')event.preventDefault();}
  acceptSearch(detail:SearchFilterIntent){this.search.update(current=>acceptInstalledSearch(current,detail));}

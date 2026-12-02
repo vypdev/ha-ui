@@ -1,7 +1,7 @@
 <script lang="ts">
  import {installedTable,applyInstalledTable} from './data-table-fixture.js';
  import type {DataTableIntent} from '@vypdev/ha-ui/data-table-contracts';
- import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,SearchFilters,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-svelte';
+ import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,SearchFilters,Picker,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-svelte';
  import {shellState} from '@vypdev/ha-ui/shell-contracts';
  let settingsDrawer=$state(false);
  import {sectionsState,progressState,dateFieldState,dateRangeFieldState,dateRangeValue,timeFieldState,numberFieldState,sliderState,toastState,type NumberFieldValue,type DateFieldValue,type TimeFieldValue,type DateRangeValue} from '@vypdev/ha-ui';
@@ -13,6 +13,10 @@
  import type {SearchFilterEvent} from '@vypdev/ha-ui/search-filters';
  import type {SearchFilterIntent} from '@vypdev/ha-ui/search-filters-contracts';
  import {installedSearch,acceptInstalledSearch} from './search-filters-fixture.js';
+ import type {PickerIntent} from '@vypdev/ha-ui/picker-contracts';
+ import {installedPickers,acceptInstalledPicker,guardInstalledPicker} from './picker-fixture.js';
+ let pickers=$state.raw(installedPickers);
+ function acceptPicker(detail:PickerIntent){pickers=acceptInstalledPicker(pickers,detail);}
  let search=$state.raw(installedSearch);
  function checkSearch(event:SearchFilterEvent){if(event.detail.kind==='query'&&event.detail.value==='blocked')event.preventDefault();}
  function acceptSearch(detail:SearchFilterIntent){search=acceptInstalledSearch(search,detail);}
@@ -262,6 +266,9 @@ import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
   onRequest={event=>{if(event.detail.kind==='row-action'&&event.detail.actionId==='edit')event.preventDefault();}} />
  <output aria-label="Installed table action">{tableAction}</output>
  <SearchFilters id="bound-search" style="width:320px" state={search} onRequest={checkSearch} onIntent={acceptSearch}><p>Installed device results</p></SearchFilters>
+ {#each pickers as item (item.kind)}
+ <Picker state={item} style="width:320px" onRequest={guardInstalledPicker} onIntent={acceptPicker}/>
+ {/each}
  <Toast id="bound-toast" state={toastState({placement:'inline',open:notice!=='closed',tone:notice==='alert'?'alert':'status',
   message:notice==='alert'?'Settings sync paused.':'Settings synced.',actionLabel:notice==='alert'?'Retry settings':'',dismissLabel:'Close settings notice'})}
   onIntent={detail=>notice=detail.reason==='action'?'status':'closed'} />

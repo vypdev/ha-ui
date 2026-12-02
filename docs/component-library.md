@@ -1211,3 +1211,29 @@ on compact layouts. The application supplies the accepted state and data.
 | stories/search-filters.example.ts | create |
 | stories/search-filters.stories.ts | create |
 | docs/search-filters-contract.md | create |
+
+### Entity, area and icon pickers (C044–C046)
+
+The three picker states use a shared registry renderer, grouped search,
+keyboard selection, and a scroll window for large registries. Applications
+provide identifiers, labels, supporting text and optional path data. Each
+selection or clear request goes to the application. During the local HA
+comparison, the shared Historial selector displayed a 40 px search control
+inside a 398 px wide picker. The stock picker switches from an anchored
+panel to a sheet on narrow or short viewports.
+
+| Path | Change |
+| --- | --- |
+| packages/core/src/picker-contracts.ts | create |
+| packages/core/src/picker-view.ts | create |
+| packages/core/src/components/picker.ts | create |
+| packages/react/src/picker.ts | create |
+| packages/vue/src/picker.ts | create |
+| packages/angular/src/picker.ts | create |
+| packages/svelte/src/Picker.svelte | create |
+| tests/contracts/picker.test.ts | create |
+| tests/browser/picker.test.ts | create |
+| tests/consumers/picker-fixture.ts | create |
+| stories/picker.example.ts | create |
+| stories/picker.stories.ts | create |
+| docs/picker-contract.md | create |

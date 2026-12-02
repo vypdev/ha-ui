@@ -1,6 +1,6 @@
 import {createApp, h, nextTick, shallowRef} from 'vue';
-import {AppShell, Toast, DataTable, SearchFilters} from '../../packages/vue/src/index.js';
-import {shellAdapterCases,toastAdapterCases,dataTableAdapterCases,searchFiltersAdapterCases} from './shell-framework-fixture.js';
+import {AppShell, Toast, DataTable, SearchFilters, Picker} from '../../packages/vue/src/index.js';
+import {shellAdapterCases,toastAdapterCases,dataTableAdapterCases,searchFiltersAdapterCases,pickerAdapterCases} from './shell-framework-fixture.js';
 
 shellAdapterCases(async (target, initial) => {
   const options = shallowRef(initial);
@@ -40,6 +40,14 @@ searchFiltersAdapterCases(async (target, initial) => {
       actions: () => h('button', null, 'More'), default: () => h('p', null, 'Projected device'),
     } : undefined);
   }});
+  app.mount(target);
+  return {update: async patch => {options.value = {...options.value, ...patch}; await nextTick();},
+    unmount: async () => {app.unmount();}};
+});
+
+pickerAdapterCases(async (target, initial) => {
+  const options = shallowRef(initial);
+  const app = createApp({render: () => h(Picker, options.value)});
   app.mount(target);
   return {update: async patch => {options.value = {...options.value, ...patch}; await nextTick();},
     unmount: async () => {app.unmount();}};

@@ -1,0 +1,60 @@
+# Entity, area and icon pickers
+
+Import the theme and call `registerPicker()` from `@vypdev/ha-ui/picker` in the
+browser. React, Vue, Angular and Svelte expose `Picker` around
+`<vyp-ha-picker>`. Use the pure package root or `@vypdev/ha-ui/picker-contracts`
+to prepare this state on the server.
+
+```ts
+const state = entityPickerState({
+  label: 'Entity',
+  value: 'sensor.energy',
+  options: [{
+    id: 'sensor.energy',
+    label: 'Energy meter',
+    description: 'Utility room',
+    group: 'Meters',
+    keywords: ['consumption'],
+  }],
+});
+```
+
+Use `areaPickerState` for area IDs such as `utility_room` and `iconPickerState`
+for prefixed names such as `mdi:lightbulb`. `pickerState` accepts a `kind`
+discriminant and the same fields. Entity IDs use the `domain.object_id` form.
+Each entry must have a unique ID. Supply translated labels and descriptions
+with the current `locale`. Stock interface messages are provided in English
+and Spanish and can be overridden with `labels`.
+
+The value is an ID or `null`. If an accepted ID is missing from the current
+data, its literal identifier and a localized missing message stay visible.
+Unavailable options show their status and can still be selected. To prevent
+selection, set the option's `disabled` flag. Set `required` to hide the clear
+control, and `disabled` to disable the picker. Application forms can use the
+accepted state to decide whether to save.
+
+The UI emits a cancelable `ha-picker-request` with `kind`, `value` and
+`reason` (`select` or `clear`). React and Svelte call `onRequest` followed
+by `onIntent` if the event was accepted. Vue and Angular expose `request`
+and `intent`. A canceled selection keeps the picker open. Update state
+after accepting a request.
+
+The search compares identifiers, labels, descriptions, groups and keywords.
+It ignores case and diacritics and prefers exact matches. Icon search also
+matches a name without its namespace. Supply a local 24-unit `iconPath`
+if you want a preview. This accepts the kit's bounded SVG path grammar.
+The renderer places that string in the `d` attribute of a decorative path.
+All labels are literal text.
+
+The picker accepts up to 15,000 supplied entries, renders a scroll window,
+and connects the active option to the search input. Arrow keys move between
+available options. Enter selects and Escape closes. Wide viewports use an
+anchored surface. At 870 CSS px or less, or below 501 CSS px of height, the
+picker uses a native bottom-sheet dialog. The application supplies the
+registry data and owns any Home Assistant operations.
+
+The interaction and layout reference is Home Assistant frontend 20261028.8.
+[Shared picker](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-generic-picker.ts),
+[entity picker](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/entity/ha-entity-picker.ts),
+[area picker](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-area-picker.ts) and
+[icon picker](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-icon-picker.ts).

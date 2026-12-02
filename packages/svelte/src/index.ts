@@ -74,3 +74,5 @@ export {default as AppShell} from './AppShell.svelte';
 export type {AppShellProps} from './types.js';
 export {default as SearchFilters} from './SearchFilters.svelte';
 export type {SearchFiltersProps} from './types.js';
+export {default as Picker} from './Picker.svelte';
+export type {PickerProps} from './types.js';

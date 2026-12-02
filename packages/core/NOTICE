@@ -313,3 +313,10 @@ https://github.com/home-assistant/frontend/blob/20261028.8/src/layouts/hass-tabs
 https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-filter-pane.ts
 The kit uses native search, filter and dialog controls, app-owned result state
 and controlled commands. The local search, filter and close glyphs are authored.
+
+Registry picker layout and behavior reference Home Assistant frontend
+20261028.8 (Apache License, Version 2.0), specifically ha-generic-picker,
+ha-picker-combo-box and the entity, area and icon picker specializations at
+https://github.com/home-assistant/frontend/tree/20261028.8/src/components.
+The kit uses native dialogs, a local scroll window, caller-supplied path data
+and controlled selection requests. Fallback glyphs are authored locally.

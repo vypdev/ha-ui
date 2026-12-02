@@ -1,0 +1,27 @@
+'use client';
+import {createElement, useLayoutEffect, useRef, type HTMLAttributes} from 'react';
+import {pickerIntent, type PickerIntent, type PickerState} from '@vypdev/ha-ui/picker-contracts';
+import type {HaPicker, PickerEvent} from '@vypdev/ha-ui/picker';
+
+export interface PickerProps extends Pick<HTMLAttributes<HaPicker>, 'id' | 'className' | 'style' | 'dir' | 'lang'> {
+  state: PickerState;
+  onRequest?: (event: PickerEvent) => void;
+  onIntent?: (intent: PickerIntent) => void;
+}
+
+export function Picker({state, onRequest, onIntent, ...attributes}: PickerProps) {
+  const ref = useRef<HaPicker>(null);
+  useLayoutEffect(() => {ref.current!.state = state;}, [state]);
+  useLayoutEffect(() => {
+    const host = ref.current!;
+    const handle = (event: PickerEvent) => {
+      if (event.composedPath()[0] !== host) return;
+      const intent = pickerIntent(event.detail);
+      onRequest?.(event);
+      if (!event.defaultPrevented) onIntent?.(intent);
+    };
+    host.addEventListener('ha-picker-request', handle);
+    return () => host.removeEventListener('ha-picker-request', handle);
+  }, [onRequest, onIntent]);
+  return createElement('vyp-ha-picker', {...attributes, ref});
+}

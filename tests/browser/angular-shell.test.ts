@@ -3,8 +3,8 @@ import {afterEach} from 'vitest';
 import {Component, signal} from '@angular/core';
 import {TestBed} from '@angular/core/testing';
 import {BrowserTestingModule, platformBrowserTesting} from '@angular/platform-browser/testing';
-import {AppShell, Toast, DataTable, SearchFilters} from '../../packages/angular/src/index.js';
-import {initialShell, shellAdapterCases, initialToast,initialDataTable,initialSearchFilters,searchFiltersAdapterCases,toastAdapterCases,dataTableAdapterCases,type ShellOptions,type ToastOptions,type DataTableOptions,type SearchFiltersOptions} from './shell-framework-fixture.js';
+import {AppShell, Toast, DataTable, SearchFilters, Picker} from '../../packages/angular/src/index.js';
+import {initialShell, shellAdapterCases, initialToast,initialDataTable,initialSearchFilters,initialPicker,pickerAdapterCases,searchFiltersAdapterCases,toastAdapterCases,dataTableAdapterCases,type ShellOptions,type ToastOptions,type DataTableOptions,type SearchFiltersOptions,type PickerOptions} from './shell-framework-fixture.js';
 
 TestBed.initTestEnvironment(BrowserTestingModule, platformBrowserTesting());
 @Component({standalone: true, imports: [AppShell], template: `
@@ -73,6 +73,26 @@ class SearchFiltersConsumer {
 }
 searchFiltersAdapterCases(async (target, initial) => {
   const fixture = TestBed.createComponent(SearchFiltersConsumer);
+  target.append(fixture.nativeElement);
+  fixture.componentInstance.options.set(initial);
+  fixture.detectChanges();
+  await fixture.whenStable();
+  return {update: async patch => {
+    fixture.componentInstance.options.update(value => ({...value, ...patch}));
+    fixture.detectChanges();
+    await fixture.whenStable();
+  }, unmount: async () => {fixture.destroy(); fixture.nativeElement.remove();}};
+});
+
+@Component({standalone: true, imports: [Picker], template: `
+  <vyp-ha-picker [state]="options().state"
+    (request)="options().onRequest?.($event)" (intent)="options().onIntent?.($event)" />
+`})
+class PickerConsumer {
+  options = signal<PickerOptions>({state: initialPicker});
+}
+pickerAdapterCases(async (target, initial) => {
+  const fixture = TestBed.createComponent(PickerConsumer);
   target.append(fixture.nativeElement);
   fixture.componentInstance.options.set(initial);
   fixture.detectChanges();

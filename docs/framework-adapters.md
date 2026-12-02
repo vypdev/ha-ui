@@ -546,6 +546,14 @@ result view into the default slot. The application receives query, filter,
 panel, retry and action requests, then supplies the accepted state and
 result phase. See the [search and filters contract](search-filters-contract.md).
 
+## Entity, area and icon pickers
+
+Each adapter exposes `Picker` with a state prepared by `entityPickerState`,
+`areaPickerState` or `iconPickerState`. Register the shared element from
+`@vypdev/ha-ui/picker` in the browser. The picker sends a selection or
+clear request and the application supplies the new accepted value.
+See the [picker contract](picker-contract.md).
+
 ## Number field bindings
 
 The four adapters export `NumberField`. Register the shared element from

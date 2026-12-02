@@ -160,11 +160,34 @@ export async function exerciseFrameworkSettings(page:Page){
  await search.getByRole('button',{name:'Add installed device',exact:true}).click();
  await search.getByRole('button',{name:'Retry addition',exact:true}).click();
  await search.getByText('Installed device results',{exact:true}).waitFor();
+ const entityPicker=page.getByRole('button',{name:/^Installed entity picker /});
+ await entityPicker.click();
+ const entities=page.getByRole('dialog',{name:'Installed entity picker',exact:true});
+ const entitySearch=entities.getByRole('combobox',{name:'Search',exact:true});
+ await entitySearch.fill('sensor.rejected');
+ await entitySearch.press('Enter');
+ assert.equal(await entities.isVisible(),true);
+ assert.match(await entityPicker.textContent()??'',/Choose an option/u);
+ await entitySearch.fill('watts');
+ await entities.getByRole('option',{name:/Power meter.*Unavailable/}).waitFor();
+ await entitySearch.press('Enter');
+ await entities.waitFor({state:'hidden'});
+ await page.getByRole('button',{name:/^Installed entity picker Power meter/}).waitFor();
+ for(const {type,query,option} of [{type:'area',query:'ground',option:'Hall'},{type:'icon',query:'mdi:lamp',option:'Lamp'}]){
+  const label='Installed '+type+' picker';
+  await page.getByRole('button',{name:new RegExp('^'+label+' ','u')}).click();
+  const dialog=page.getByRole('dialog',{name:label,exact:true});
+  await dialog.getByRole('combobox',{name:'Search',exact:true}).fill(query);
+  const row=dialog.getByRole('option',{name:new RegExp('^'+option,'u')});
+  await row.click();
+  await dialog.waitFor({state:'hidden'});
+  await page.getByRole('button',{name:new RegExp('^'+label+' '+option,'u')}).waitFor();
+ }
  const toast=page.locator('#bound-toast');
  await toast.getByRole('alert').getByText('Settings sync paused.',{exact:true}).waitFor();
  await toast.getByRole('button',{name:'Retry settings',exact:true}).press('Enter');
  await toast.getByRole('status').getByText('Settings synced.',{exact:true}).waitFor();
  await toast.getByRole('button',{name:'Close settings notice',exact:true}).press('Space');
  await toast.locator('[part=toast]').waitFor({state:'hidden'});
- return{shellDrawerAndFocus:true,progressUnknownToKnown:true,sectionsResizeAndFocus:true,actualCompiledBinding:true,nativeForm:true,nativeKeyboard:true,acceptedValueAndFocusPreserved:true,runtimeSpanish:true,narrow320:true,teardownAndSingularRemount:true,numericControls:{nativeForm:true,negativeDecimal:true,sliderRtlAndEnd:true,controlledVeto:true,reset:true},dateField:{leapDay:true,draftAndVeto:true,nativeFormAndReset:true},dataTable:{sort:true,groups:true,pagination:true,selection:true,rowActionsAndVeto:true},searchFilters:{queryAndVeto:true,modalAndFocusReturn:true,checkedFilter:true,actionRecovery:true},dateRangeField:{partialDraft:true,controlledVeto:true,leapBoundary:true,nativeFormAndReset:true},timeField:{literalPrecision:true,invalidCorrection:true,controlledVeto:true,nativeReset:true},toastRecovery:true};
+ return{shellDrawerAndFocus:true,progressUnknownToKnown:true,sectionsResizeAndFocus:true,actualCompiledBinding:true,nativeForm:true,nativeKeyboard:true,acceptedValueAndFocusPreserved:true,runtimeSpanish:true,narrow320:true,teardownAndSingularRemount:true,numericControls:{nativeForm:true,negativeDecimal:true,sliderRtlAndEnd:true,controlledVeto:true,reset:true},dateField:{leapDay:true,draftAndVeto:true,nativeFormAndReset:true},dataTable:{sort:true,groups:true,pagination:true,selection:true,rowActionsAndVeto:true},searchFilters:{queryAndVeto:true,modalAndFocusReturn:true,checkedFilter:true,actionRecovery:true},pickers:{entity:true,area:true,icon:true,searchAndVeto:true,unavailable:true},dateRangeField:{partialDraft:true,controlledVeto:true,leapBoundary:true,nativeFormAndReset:true},timeField:{literalPrecision:true,invalidCorrection:true,controlledVeto:true,nativeReset:true},toastRecovery:true};
 }
