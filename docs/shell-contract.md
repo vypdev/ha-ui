@@ -114,6 +114,24 @@ The registry list also displays `integrationIcon` in the device row. Each image
 uses a same-origin `light` image and accepts an optional `dark` image. The
 light image serves as the fallback when the dark asset fails.
 
+A device can supply `parentDeviceId` and `viaDeviceId` for records in the same
+app-provided device list. The header and area filters use the device's direct
+`area`, or the direct area of its parent when the device has no assignment.
+The editor always loads and saves the direct `area`. Clearing it restores the
+inherited area. The Info card links to the parent or bridge when its record is
+present. A bridge can provide location context in the list without assigning
+its area to the device header.
+
+For multiple integrations, supply `Device.integrations` with an entry `id`,
+filter `domain`, `label` and `href`, plus optional `icon` and `logo` artwork.
+`primaryIntegrationId` moves the matching entry to the front and selects the
+header logo and registry-row icon. The remaining entries keep their input
+order. The list shows every entry's label and filters by all their domains.
+Each integration gets a separate link inside the Info card. An empty array
+represents a device without integrations. Single-integration consumers can
+continue to pass `registration.detail.integration`, `integrationLogo` and
+`integrationIcon`.
+
 `Device.toolbarActions` populates the device header's overflow menu with
 application-supplied labels, optional icons and destinations. The application
 can group actions with `separatorBefore` and show a link's directional

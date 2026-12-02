@@ -10,8 +10,8 @@ import {opaquePickerColor} from '@vypdev/ha-ui/picker';
 import {selectState, type SelectActionDetail} from '@vypdev/ha-ui/select-contracts';
 import {switchState} from '@vypdev/ha-ui/switch-contracts';
 import {textAreaState} from '@vypdev/ha-ui/textarea-contracts';
-import {areaName, registryAreaPath, registryAreas, registryLabelIcons, temperaturePath, type Copy, type Device,
-  type DeviceRegistration, type RegistryFilterCatalog, type RegistryLabel, type createLabelRegistry} from './model.js';
+import {areaName, effectiveDeviceArea, orderedDeviceIntegrations, registryAreaPath, registryAreas, registryLabelIcons, routeHref, temperaturePath, type Copy, type Device,
+  type DeviceRegistration, type RegistryFilterCatalog, type RegistryLabel, type Route, type createLabelRegistry} from './model.js';
 import {createLabelEditor} from './label-view.js';
 import {createRegistryArtwork, createRegistryView, icon} from './registry-view.js';
 
@@ -119,7 +119,8 @@ function createRegistrationFields(document: Document, change: (value: Partial<Pi
   return {labels, availability, refresh};
 }
 
-export function createDeviceDetail(document: Document, toggle: (id: string, checked: boolean) => void, catalog?: RegistryFilterCatalog) {
+export function createDeviceDetail(document: Document, toggle: (id: string, checked: boolean) => void,
+  navigate: (route: Route) => void, catalog?: RegistryFilterCatalog) {
   const element = document.createElement('div');
   element.className = 'reference-device-detail';
   const entity = document.createElement('div');
@@ -152,21 +153,49 @@ export function createDeviceDetail(document: Document, toggle: (id: string, chec
   const manufacturer = document.createElement('div');
   const version = document.createElement('div');
   const status = document.createElement('div');
+  const parent = createRelationship();
+  const via = createRelationship();
   model.className = manufacturer.className = 'reference-device-secondary';
   version.className = 'reference-device-version';
-  registrationInfo.append(model, manufacturer, version, status);
+  registrationInfo.append(model, manufacturer, parent.row, via.row, version, status);
   identity.append(fieldGroup);
   current.append(currentReading);
   maintenance.append(fields.notes);
   grid.append(identity, current, maintenance);
   element.append(entity, grid, registryView.element);
 
-  function refresh(device: Device, copy: Copy, locale: string, dark: boolean) {
+  function createRelationship() {
+    const row = document.createElement('div');
+    const label = document.createElement('span');
+    const link = document.createElement('a');
+    row.className = 'reference-device-relationship';
+    row.append(label, link);
+    let destination: Route | undefined;
+    link.addEventListener('click', event => {
+      if (!destination || event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      navigate(destination);
+    });
+    return {row, refresh(related: Device | undefined, prefix: string) {
+      destination = related ? {kind: 'detail', id: related.id} : undefined;
+      row.hidden = !destination;
+      label.textContent = `${prefix} `;
+      link.textContent = related?.name ?? '';
+      if (destination) link.href = routeHref(destination);
+      else link.removeAttribute('href');
+    }};
+  }
+
+  function refresh(device: Device, copy: Copy, locale: string, dark: boolean, devices: ReadonlyMap<string, Device>) {
     const registration = device.registration;
     const registryDetail = registration?.detail;
-    entityText.textContent = registryDetail?.brand ?? device.entityId;
+    const entries = orderedDeviceIntegrations(device);
+    const brandName = device.integrations ? entries[0]?.label : registryDetail?.brand;
+    entityText.textContent = registryDetail ? brandName ?? '' : device.entityId;
+    brand.hidden = !!registryDetail && !brandName;
     entity.toggleAttribute('data-registration-brand', !!registryDetail);
-    const area = registryAreas(copy, catalog).find(item => item.id === device.area);
+    const areaId = effectiveDeviceArea(device, devices);
+    const area = registryAreas(copy, catalog).find(item => item.id === areaId);
     areaLink.hidden = !registryDetail || !area;
     if (registryDetail && area) {
       areaLabel.textContent = copy.registryInArea.replace('{area}', () => area.label);
@@ -175,7 +204,7 @@ export function createDeviceDetail(document: Document, toggle: (id: string, chec
       if (href) areaLink.href = href;
       else areaLink.removeAttribute('href');
     }
-    logo(registryDetail ? device.integrationLogo : undefined, dark, registryDetail?.brand);
+    logo(registryDetail ? device.integrations ? entries[0]?.logo : device.integrationLogo : undefined, dark, brandName);
     const info = registration?.kind === 'service' ? copy.serviceInfo : copy.deviceInfo;
     identity.state = cardState({title: registration ? info : copy.identity});
     identity.classList.toggle('reference-registry-identity', !!registryDetail);
@@ -187,6 +216,8 @@ export function createDeviceDetail(document: Document, toggle: (id: string, chec
       version.hidden = !registration.version;
       model.textContent = registration.model;
       manufacturer.textContent = registration.manufacturer ? `${copy.by} ${registration.manufacturer}` : '';
+      parent.refresh(device.parentDeviceId ? devices.get(device.parentDeviceId) : undefined, copy.registryPartOf);
+      via.refresh(device.viaDeviceId ? devices.get(device.viaDeviceId) : undefined, copy.registryVia);
       version.textContent = registration.version ? `${copy.version} ${registration.version}` : '';
       status.textContent = registration.enabled ? '' : registration.kind === 'service' ? copy.disabledService : copy.disabledDevice;
     }
@@ -195,9 +226,9 @@ export function createDeviceDetail(document: Document, toggle: (id: string, chec
     maintenance.state = cardState({title: copy.maintenance});
     maintenance.hidden = device.notes === undefined;
     if (device.entityId) currentReading.state = reading(device, copy, locale);
-    fields.refresh(device, copy, locale);
+    fields.refresh(areaId === device.area ? device : {...device, area: areaId}, copy, locale);
     grid.hidden = !!registryDetail;
-    if (registration && registryDetail) registryView.refresh(device.id, registryDetail, registration, copy, locale, device.integrationIcon, dark);
+    if (registration && registryDetail) registryView.refresh(device.id, registryDetail, registration, copy, locale, entries, dark);
     else {
       registryView.deactivate();
       if (identity.parentElement !== grid) grid.prepend(identity);

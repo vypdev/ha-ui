@@ -33,7 +33,7 @@ import {registerToast} from '@vypdev/ha-ui/toast';
 import {createDeviceBrandSelector, createDeviceList} from './device-list.js';
 import {createDeviceDetail, createDeviceEditor} from './device-view.js';
 import {
-  copyFor, createLabelRegistry, initialDeviceBrands, initialDevices, registrySectionIcons, registrySections, routeHref, sectionRoute,
+  copyFor, createLabelRegistry, displayedDeviceIntegrations, initialDeviceBrands, initialDevices, registrySectionIcons, registrySections, routeHref, sectionRoute,
   type Copy, type Device, type DeviceBrand, type RegistryFilterCatalog, type RegistryLabel, type Route,
 } from './model.js';
 
@@ -142,7 +142,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   const list = createDeviceList(document, navigate, options.deviceList, options.registryCatalog, labelRegistry.get);
   let listScroll: typeof list.element.scrollPosition | undefined;
   shell.append(list.headerActions);
-  const detail = createDeviceDetail(document, toggleEntity, options.registryCatalog);
+  const detail = createDeviceDetail(document, toggleEntity, navigate, options.registryCatalog);
   const overview = document.createElement('vyp-ha-data-table');
   const helpers = document.createElement('vyp-ha-feedback');
 
@@ -345,8 +345,9 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
     }
     const integrations = new Map<string, number>();
     for (const device of devices) {
-      const label = device.registration?.detail?.integration.label ?? copy.exampleIntegration;
-      integrations.set(label, (integrations.get(label) ?? 0) + 1);
+      for (const label of new Set(displayedDeviceIntegrations(device, copy))) {
+        integrations.set(label, (integrations.get(label) ?? 0) + 1);
+      }
     }
     overview.state = dataTableState({
       label: copy.integrations, locale, page: sectionPage, pageSize: 100, pagination: 'auto',
@@ -356,7 +357,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   }
 
   function refresh() {
-    const {locale, theme} = appearance.current;
+    const {direction, locale, theme} = appearance.current;
     const copy = copyFor(locale);
     const activeId = route.kind === 'detail' || route.kind === 'edit' ? route.id : null;
     const device = devices.find(item => item.id === activeId);
@@ -398,14 +399,14 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
     const dark = theme === 'dark' || (theme === 'system' && systemTheme.matches);
     if (device) {
       list.deactivate();
-      detail.refresh(device, copy, locale, dark);
+      detail.refresh(device, copy, locale, dark, new Map(devices.map(item => [item.id, item])));
     } else if (route.kind === 'section') {
       list.deactivate();
       detail.deactivate();
       refreshSection(route.section, copy, locale);
     } else {
       detail.deactivate();
-      list.refresh(devices, copy, locale, dark);
+      list.refresh(devices, copy, locale, dark, direction);
     }
     editor?.refresh(copy, locale);
     brandSelector?.refresh(copy, locale);

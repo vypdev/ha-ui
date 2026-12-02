@@ -6,7 +6,7 @@ import {interactiveRowState, listState} from '@vypdev/ha-ui/interactive-row-cont
 import {menuState} from '@vypdev/ha-ui/menu-contracts';
 import {switchState} from '@vypdev/ha-ui/switch-contracts';
 import {localImage, type Copy, type DeviceRegistration, type RegistryActivityEntry, type RegistryArtwork, type RegistryDestination,
-  type RegistryDetail, type RegistryEntity, type RegistryRelation} from './model.js';
+  type RegistryDetail, type RegistryEntity, type RegistryIntegration, type RegistryRelation} from './model.js';
 
 const nextPath = 'M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z';
 const externalPath = 'M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3m-2 16H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2z';
@@ -325,8 +325,7 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
   element.append(...columns);
 
   const links = document.createElement('div');
-  const integration = document.createElement('vyp-ha-interactive-row');
-  const integrationArtwork = createRegistryArtwork(document, integration, 'leading');
+  const integrations = new Map<string, {row: HTMLElementTagNameMap['vyp-ha-interactive-row']; paint: ReturnType<typeof createRegistryArtwork>}>();
   const commands = document.createElement('div');
   const visit = document.createElement('a');
   const visitLabel = document.createElement('span');
@@ -335,12 +334,34 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
   links.className = 'reference-registry-links';
   commands.className = 'reference-registry-commands';
   visit.append(icon(document, settingsPath), visitLabel, icon(document, externalPath));
-  integration.append(icon(document, nextPath, 'trailing'));
   commands.append(visit, menu);
-  links.append(integration, commands);
+  links.append(commands);
   menu.addEventListener('ha-menu-request', event => {
     if (!event.defaultPrevented && menu.state) menu.state = menuState({...menu.state, open: event.detail.open});
   });
+
+  function refreshIntegrations(entries: readonly RegistryIntegration[], dark: boolean) {
+    const active = new Set(entries.map(entry => entry.id));
+    for (const [id, {row}] of integrations) if (!active.has(id)) {
+      row.remove();
+      integrations.delete(id);
+    }
+    let position = links.firstElementChild;
+    for (const {id, label, href, iconPath, icon: artwork} of entries) {
+      let entry = integrations.get(id);
+      if (!entry) {
+        const row = document.createElement('vyp-ha-interactive-row');
+        row.append(icon(document, nextPath, 'trailing'));
+        entry = {row, paint: createRegistryArtwork(document, row, 'leading')};
+        integrations.set(id, entry);
+      }
+      const {row, paint} = entry;
+      row.state = interactiveRowState({id, label, href, iconPath: iconPath ?? packagePath});
+      paint(artwork, dark);
+      if (row !== position) links.insertBefore(row, position);
+      position = row.nextElementSibling;
+    }
+  }
 
   const entityDialog = document.createElement('vyp-ha-dialog');
   const entitySummary = document.createElement('div');
@@ -456,14 +477,13 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
   return {
     element,
     refresh(id: string, data: RegistryDetail, registration: DeviceRegistration, copy: Copy, locale: string,
-      artwork: RegistryArtwork | undefined, dark: boolean) {
+      entries: readonly RegistryIntegration[], dark: boolean) {
       if (accepted?.id !== id) reset();
       accepted = {id, data, copy, locale};
       element.hidden = false;
       if (!count) place(1);
       if (links.parentElement !== identity) identity.append(links);
-      integration.state = interactiveRowState({id: 'integration', ...data.integration, iconPath: data.integration.iconPath ?? packagePath});
-      integrationArtwork(artwork, dark);
+      refreshIntegrations(entries, dark);
       visit.hidden = !data.visitHref;
       if (data.visitHref) setLink(visit, copy.registryVisit, data.visitHref);
       visitLabel.textContent = copy.registryVisit;

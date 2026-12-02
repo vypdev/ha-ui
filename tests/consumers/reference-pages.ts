@@ -807,6 +807,86 @@ async function exerciseDeviceContext(page: Page, url: string) {
   assert.equal(await page.getByRole('link', {name: 'En Service bay', exact: true}).getAttribute('href'), '#service-bay');
 }
 
+async function exerciseDeviceRelationships(page: Page, url: string) {
+  await page.setViewportSize({width: 1280, height: 900});
+  await page.goto(url + 'registry-device-relationships.html');
+  const table = page.locator('.reference-device-list');
+  const child = table.getByRole('button', {name: 'Child sensor', exact: true});
+  await child.waitFor();
+  const childRow = table.getByRole('row').filter({has: page.getByRole('button', {name: 'Child sensor', exact: true})});
+  await childRow.getByRole('cell', {name: 'Machine room', exact: true}).waitFor();
+  await childRow.getByRole('cell', {name: 'Main integration, Diagnostics', exact: true}).waitFor();
+  const parentNote = table.getByText('Part of Main hub', {exact: true});
+  await parentNote.waitFor();
+  assert.equal(await parentNote.evaluate(element => element.assignedSlot?.name), 'row-extra-child');
+  const bridgeRow = table.getByRole('row').filter({has: page.getByRole('button', {name: 'Via bridge', exact: true})});
+  await bridgeRow.getByRole('cell', {name: 'Machine room ▸ Main hub', exact: true}).waitFor();
+  await bridgeRow.getByRole('cell', {name: 'No integration', exact: true}).waitFor();
+  const thumbnail = table.locator('img[slot=icon-child]');
+  await thumbnail.evaluate(image => (image as HTMLImageElement).decode());
+  assert.match((await thumbnail.getAttribute('src'))!, /context-light\.svg$/u);
+  const query = table.getByRole('searchbox', {name: 'Search devices'});
+  await query.fill('Diagnostics');
+  await child.waitFor();
+  assert.equal(await table.getByRole('row').count(), 2);
+  await query.fill('');
+
+  await table.getByRole('button', {name: 'Filters', exact: true}).click();
+  const filters = page.getByRole('complementary', {name: 'Filters', exact: true});
+  await filters.getByRole('button', {name: 'Areas', exact: true}).click();
+  await filters.getByRole('checkbox', {name: 'Machine room', exact: true}).check();
+  await filters.getByRole('button', {name: 'Integrations', exact: true}).click();
+  await filters.getByRole('checkbox', {name: 'Diagnostics', exact: true}).check();
+  assert.equal(await table.locator('.data-row').count(), 1);
+  await child.press('Enter');
+
+  const area = page.getByRole('link', {name: 'In Machine room', exact: true});
+  await area.waitFor();
+  assert.equal(await area.getAttribute('href'), '#machine-room');
+  const links = page.locator('.reference-registry-links > vyp-ha-interactive-row');
+  const destinations = () => links.evaluateAll(rows => rows.map(row => {
+    const item = (row as HTMLElementTagNameMap['vyp-ha-interactive-row']).state;
+    return [item?.label, item?.href];
+  }));
+  await links.last().waitFor();
+  assert.deepEqual(await destinations(), [['Main integration', '#main-entry'], ['Diagnostics', '#diagnostics-entry']]);
+  const logo = page.getByRole('img', {name: 'Main integration', exact: true});
+  await logo.evaluate(image => (image as HTMLImageElement).decode());
+  assert.match((await logo.getAttribute('src'))!, /context-light\.svg$/u);
+  const edit = page.getByRole('button', {name: 'Edit device', exact: true});
+  const editor = page.locator('vyp-ha-dialog').filter({has: page.locator('form.reference-editor-fields')});
+  const picker = editor.locator('form.reference-editor-fields > vyp-ha-picker');
+  const assignedArea = () => picker.evaluate(el => (el as HTMLElementTagNameMap['vyp-ha-picker']).state?.value);
+  await edit.press('Enter');
+  const target = editor.getByRole('button', {name: 'Area', exact: true});
+  await target.waitFor();
+  assert.equal(await assignedArea(), null);
+  await target.press('Enter');
+  await page.getByRole('option', {name: 'Service bay', exact: true}).click();
+  await editor.getByRole('button', {name: 'Area Service bay', exact: true}).waitFor();
+  await editor.getByRole('button', {name: 'Update', exact: true}).click();
+  await page.getByRole('link', {name: 'In Service bay', exact: true}).waitFor();
+  await edit.press('Enter');
+  await editor.getByRole('button', {name: 'Area Service bay', exact: true}).waitFor();
+  assert.equal(await assignedArea(), 'bay');
+  await editor.getByRole('button', {name: 'Clear selection', exact: true}).click();
+  await editor.getByRole('button', {name: 'Update', exact: true}).click();
+  await area.waitFor();
+
+  await page.getByRole('button', {name: 'Change appearance', exact: true}).click();
+  await page.getByRole('link', {name: 'En Machine room', exact: true}).waitFor();
+  await page.waitForFunction(() => {
+    const logo = document.querySelector<HTMLImageElement>('.reference-device-brand img');
+    const icons = Array.from(document.querySelectorAll<HTMLImageElement>('.reference-registry-links img[slot=leading]'));
+    return logo?.src.endsWith('context-dark.svg') && logo.naturalWidth > 0 && icons.length === 2 &&
+      icons.every(img => img.naturalWidth > 0) && icons[0].src.endsWith('context-dark.svg') && icons[1].src.endsWith('context-light.svg');
+  });
+  assert.deepEqual(await destinations(), [['Main integration', '#main-entry'], ['Diagnostics', '#diagnostics-entry']]);
+  await page.getByRole('link', {name: 'Main hub', exact: true}).click();
+  await page.getByRole('heading', {name: 'Main hub', level: 1, exact: true}).waitFor();
+  assert.equal(await links.count(), 0);
+}
+
 async function assertRegistrySurface(scope: Page | FrameLocator) {
   const surface = scope.locator('vyp-ha-app-shell').locator('[part=main]');
   const frame = scope.locator('vyp-ha-data-table').locator('[part=frame]');
@@ -1243,10 +1323,34 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
           {id:'bay', label:'Service bay', href:'#service-bay'}]}});
       document.querySelector('#appearance').addEventListener('click',()=>app.updateAppearance({version:1, revision:1, locale:'es', direction:'rtl', theme:'dark'}));
     </script></html>`);
+  const registryDeviceRelationshipsHtml = join(source, 'registry-device-relationships.html');
+  await writeFile(registryDeviceRelationshipsHtml, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Device relationships</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0}</style>
+    <button id="appearance">Change appearance</button><div id="device-context"></div><script type="module">
+      import '@vypdev/ha-ui/fonts.css';
+      import {mountConfiguration} from './configuration.ts';
+      const primary = {id:'main-entry', domain:'main', label:'Main integration', href:'#main-entry',
+        icon:{light:'./context-light.svg', dark:'./context-dark.svg'}, logo:{light:'./context-light.svg', dark:'./context-dark.svg'}};
+      const secondary = {id:'diagnostics-entry', domain:'diagnostics', label:'Diagnostics', href:'#diagnostics-entry',
+        icon:{light:'./context-dark.svg', dark:'./context-light.svg'}};
+      const devices = [
+        {id:'hub', name:'Main hub', entityId:'sensor.hub', area:'room', temperature:null, integrations:[]},
+        {id:'bridge', name:'Via bridge', entityId:'sensor.bridge', area:null, viaDeviceId:'hub', temperature:null, integrations:[]},
+        {id:'child', name:'Child sensor', entityId:'sensor.child', area:null, parentDeviceId:'hub', temperature:null,
+          integrations:[secondary, primary], primaryIntegrationId:primary.id,
+          registration:{kind:'device', originalName:'Child sensor', model:'', manufacturer:'', version:'', enabled:true, labels:[],
+            detail:{menu:[], related:[], disabledControls:[], disabledSensors:[]}}},
+      ];
+      const app = mountConfiguration(document.querySelector('#device-context'), {context:'embedded', deviceList:'registry',
+        appearance:{version:1, revision:0, locale:'en', theme:'light'}, devices, save:async()=>{},
+        registryCatalog:{floors:[], integrations:[], areas:[{id:'room', label:'Machine room', href:'#machine-room'},
+          {id:'bay', label:'Service bay', href:'#service-bay'}]}});
+      document.querySelector('#appearance').addEventListener('click',()=>app.updateAppearance({version:1, revision:1, locale:'es', direction:'rtl', theme:'dark'}));
+    </script></html>`);
   const outDir = join(source, 'dist');
   const base = '/api/hassio_ingress/reference-pages/';
   await build({root: source, configFile: false, base: './', logLevel: 'error', build: {
-    outDir, rolldownOptions: {input: [join(source, 'index.html'), sameDocumentHtml, registryScrollHtml, registryDeviceContextHtml]},
+    outDir, rolldownOptions: {input: [join(source, 'index.html'), sameDocumentHtml, registryScrollHtml, registryDeviceContextHtml, registryDeviceRelationshipsHtml]},
   }});
   const server = await preview({root: source, configFile: false, base, build: {outDir}, logLevel: 'error', preview: {host: '127.0.0.1', port: 0}});
   const address = server.httpServer.address();
@@ -1269,6 +1373,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     await exerciseFrame(page, parent, url);
     await exerciseSameDocument(page, url);
     await exerciseDeviceContext(page, url);
+    await exerciseDeviceRelationships(page, url);
     await exerciseRegistryScroll(page, parent, url);
     await exerciseRegistryFacetFilters(page, url);
     await exerciseRegistryColumns(page, url);
@@ -1302,6 +1407,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
         searchableLabelColor: true, localizedLabelColor: true, updatedLabelPaletteInIframe: true},
       registryDetail: {columnCounts: [3, 2, 1], sourceOrder: true, focusOnResize: true, links: true, menu: true,
         customAreaCatalogInDetailAndEditor: true, sameOriginArtworkAndDarkFallback: true,
+        deviceRelationships: {inheritedArea: true, directAssignmentAndRestore: true, parentLink: true, primaryIntegrationOrderAndLogo: true,
+          secondaryIntegrationSearchAndFilter: true, liveArtworkAndDirection: true},
         toolbar: {adjacentIconTargets: 48, localizedRtl: true, groups: true, navigationChevron: true, commandVeto: true, restoresTriggerFocus: true},
         relatedDialog: true, disabledEntities: true, activeToggle: true, vetoedToggle: true,
         entityDialogAndFocusReturn: true, groupedRelatedLinks: true,

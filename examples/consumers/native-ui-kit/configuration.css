@@ -247,7 +247,12 @@ vyp-ha-app-shell[data-reference-device-detail]::part(title) {
   color: var(--vyp-ha-text-secondary, var(--secondary-text-color, #5e5e5e));
 }
 
-.reference-device-version { margin-block-start: var(--ha-space-2, 8px); }
+.reference-device-version,
+.reference-device-relationship { margin-block-start: var(--ha-space-2, 8px); overflow-wrap: anywhere; }
+
+.reference-device-relationship a {color: var(--primary-color, #009ac7);}
+
+.reference-device-parent-name {color: var(--secondary-text-color, #5e5e5e); overflow-wrap: anywhere;}
 
 .reference-device-entity[data-registration-brand] {
   gap: var(--ha-space-2, 8px);

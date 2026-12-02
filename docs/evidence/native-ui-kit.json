@@ -15197,6 +15197,7 @@
     "fullDetailChangedPixelsPercentBeforeAndAfter": {"compact": [[1.0721, 1.8274], [0.9673, 1.7128]], "desktop": [[2.3198, 2.6865], [2.2904, 2.6803]]},
     "installedReferencePages": "Production standalone, embedded, and separately served frame fixtures passed in three engines. The embedded fixture checks grouped keyboard focus, native link semantics and focus recovery after both a rejected command and an accepted command, including after switching to Spanish and dark RTL.",
     "ingress": {"journeys": 3, "matchingProtectedAssetsPerEngine": 13, "anonymousStatus": 401, "assertions": "The grouped menu keeps its keyboard order, mirrors the chevron and restores trigger focus after an app-vetoed command and Escape. The same Ingress session opens and cancels the device editor and retains the selected area after applying a live Spanish, dark and RTL appearance."},
+    "companionEmulator": {"sourceRevision": "d1bc0b14f0cbbbf4edfe023803a3e45cd9a1bad3", "app": "Official Home Assistant Companion 2026.11.1-minimal in an Android 17 emulator", "assertions": "Touch opens the grouped menu. A vetoed command leaves it open and an outside touch closes it. A touch opens the editor and focuses the name field, showing the Android virtual keyboard. After dismissing the keyboard, Cancel returns to the device.", "receiptSha256": "d9c0718e5bb102dded76eb3c2bd62598c35a6dd8f8c259b0b0a421b854eacc07"},
     "editorDarkPaint": {"sampledStockAndCandidateGrayLevels": {"Chromium": [39, 40], "Firefox": [39, 39], "WebKit": [40, 40]}, "observation": "An opaque sRGB mix corrected Chromium and changed the native-matching WebKit shade. The existing editor keeps the Home Assistant form fill token."},
     "receiptSha256": {
       "paired": "16f301255b6784e6f55a6d8d240520b643d49b8f6fe658d86e5f22dd3cdd86f1",
@@ -15206,6 +15207,35 @@
       "ingressDeployment": "d46f106377917ec54a334c86eccab7a51eb7d8b8ecf291c6835d195e2433d810"
     },
     "remaining": "Whole-detail and editor paint still differ. Paired menu rasters use one device and English LTR. Further device data, multiple integrations, mirrored stock menu captures, physical mobile and Companion and matching-revision remote verification remain open."
+  },
+  "installedRegistryDeviceRelationships": {
+    "baselineRevision": "d1bc0b14f0cbbbf4edfe023803a3e45cd9a1bad3",
+    "coreCohort": "sha256:80511c24f9037f7c7ac8a9339f81e5e6f67aab7fc94cc8e8d980e4a1c2c1b82d",
+    "coreArchiveSha256": "bba5b288e2d9531b6adedfeabe0f8620562ea072c3a870be643a0c1ec7ed2de4",
+    "reference": "Home Assistant Core 2026.11.3 / frontend 20261028.8. The device dashboard and detail received transient presentation data through their public hass input in isolated lab tabs. The Demo AC test device had a synthetic parent with a known area, no direct area and two available integration entries supplied in Sun, Demo order. The primary entry was Demo. The original component code, style and artwork rendered the reference cases. No registry update was sent. The baseline and candidate used the same view data and packaged core bytes.",
+    "upstream": {
+      "effectiveArea": "https://github.com/home-assistant/frontend/blob/20261028.8/src/common/entity/context/get_device_context.ts",
+      "listAreaLabel": "https://github.com/home-assistant/frontend/blob/20261028.8/src/data/device/device_picker.ts",
+      "integrationOrder": "https://github.com/home-assistant/frontend/blob/20261028.8/src/data/config_entries.ts"
+    },
+    "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+    "pairedJourneys": 24,
+    "viewportsCssPixels": [[320, 840], [360, 840], [768, 840], [1280, 840]],
+    "themes": ["light", "dark"],
+    "appearance": {"locale": "en-US", "direction": "ltr", "devicePixelRatio": 1},
+    "matchedGeometry": {"integrationRows": 48, "logos": 24, "parentInfoRows": 24, "editorRectangles": 24},
+    "fullDetailChangedPixelsPercentBeforeAndAfter": {"compact": [[22.3115, 23.1923], [1.0522, 1.3737]], "medium": [[13.8122, 13.8596], [0.7520, 1.0875]], "desktop": [[8.6609, 8.8082], [2.3156, 2.6853]]},
+    "nativeList": "Each engine rendered three cases using the original dashboard: inherited area and both integration names in primary order, direct area overriding its parent, and a bridge-only area label with an empty integration list.",
+    "installedReferencePages": "Each engine verified the parent's name in the list, matching the secondary integration through search and a domain filter, the direct-area editor starting empty, save and clear returning to the inherited area, primary and secondary themed artwork, and parent navigation.",
+    "ingress": {"journeys": 3, "matchingProtectedAssetsPerEngine": 15, "anonymousStatus": 401, "assertions": "Both integration icons and the primary logo update on the live Spanish, dark and RTL appearance. The editor keeps the direct-area value empty, and Cancel restores the inherited area before navigation to the parent."},
+    "receiptSha256": {
+      "pairedDetail": "60297e6a1f654aeb5e60a0bcb6e91667d5c35bd82add7415935f9e8d696f4065",
+      "metrics": "604cf7501db83f135c963ae3c6924d7ee39105d6f7170a9c7559b78116ed1e73",
+      "nativeList": "8f88e96eda57aee216eeb8adc5bea3fe6abb360bb93ece518e67b0c49a909f41",
+      "ingress": "c785982adca5f2cc9b208a67832b891af0980f5656db1ef4c15fb162036b6449",
+      "ingressBundle": "8f3dfdce233a197053bf61122a4cd050cb3f9a88c74262e716a00d4239c33d75"
+    },
+    "remaining": "Whole-screen differences remain in the shell, list and editor. The paired detail covers one synthetic parent and two integration entries. Compound device lists, stock RTL renders, physical phones and tablets, and matching-revision remote CI remain open."
   },
   "packedCohortRoundTrip": {
     "candidate": "Two standalone production builds of the registry reference app served at the same origin. The test supplies an app-owned localStorage callback for synthetic device names and reads the accepted names when mounting either build.",

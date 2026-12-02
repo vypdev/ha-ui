@@ -4,7 +4,7 @@ import {dialogState} from '@vypdev/ha-ui/dialog-contracts';
 import {listState} from '@vypdev/ha-ui/interactive-row-contracts';
 import {menuState} from '@vypdev/ha-ui/menu-contracts';
 import {searchFiltersState} from '@vypdev/ha-ui/search-filters-contracts';
-import {areaName, areas, localImage, temperaturePath, type Copy, type Device, type DeviceBrand, type RegistryFilterCatalog, type RegistryLabel, type Route} from './model.js';
+import {areaName, areas, displayedDeviceIntegrations, localImage, orderedDeviceIntegrations, temperaturePath, type Copy, type Device, type DeviceBrand, type RegistryFilterCatalog, type RegistryLabel, type Route} from './model.js';
 import {createRegistryFilters} from './registry-filters.js';
 import {createRegistryLabelRows} from './registry-label-rows.js';
 
@@ -166,11 +166,14 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
   const selected = new Set<string>();
   const images = new Map<string, {source: string; fallback: string | null; image: HTMLImageElement}>();
   const batteries = new Map<string, {element: HTMLSpanElement; signature: string}>();
-  let current: {devices: readonly Device[]; copy: Copy; locale: string; dark: boolean};
+  const parents = new Map<string, HTMLDivElement>();
+  let current: {devices: readonly Device[]; copy: Copy; locale: string; dark: boolean; direction: 'ltr' | 'rtl'};
 
   function updateIcons(devices: readonly Device[], dark: boolean) {
     const active = new Set<string>();
-    for (const {id, integrationIcon} of devices) {
+    for (const device of devices) {
+      const {id} = device;
+      const integrationIcon = device.integrations ? orderedDeviceIntegrations(device)[0]?.icon : device.integrationIcon;
       if (!integrationIcon) continue;
       const light = localImage(document, integrationIcon.light);
       const source = dark ? localImage(document, integrationIcon.dark) ?? light : light;
@@ -241,28 +244,53 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
     }
   }
 
-  function refresh(devices: readonly Device[], copy: Copy, locale: string, dark: boolean) {
+  function updateParents(matches: readonly {device: Device; parentName?: string}[], copy: Copy) {
+    const active = new Set<string>();
+    for (const {device: {id}, parentName} of matches) {
+      if (!parentName) continue;
+      active.add(id);
+      let note = parents.get(id);
+      if (!note) {
+        note = document.createElement('div');
+        note.className = 'reference-device-parent-name';
+        note.slot = `row-extra-${id}`;
+        element.prepend(note);
+        parents.set(id, note);
+      }
+      note.textContent = `${copy.registryPartOf} ${parentName}`;
+    }
+    for (const [id, note] of parents) if (!active.has(id)) {
+      note.remove();
+      parents.delete(id);
+    }
+  }
+
+  function refresh(devices: readonly Device[], copy: Copy, locale: string, dark: boolean, direction: 'ltr' | 'rtl') {
     if (current && current.locale !== locale) collapsed = [];
-    current = {devices, copy, locale, dark};
+    current = {devices, copy, locale, dark, direction};
     headerActions.hidden = false;
     for (const menu of [searchMenu, headerMenu]) {
       menu.state = menuState({label: copy.registryMenu, placement: 'bottom-end',
         open: menu.state?.open ?? false, items: [{id: 'reset', label: copy.reset}]});
     }
     const needle = query.trim().toLocaleLowerCase(locale);
-    const integrationName = (device: Device) => device.integration ?? device.registration?.detail?.integration.label ?? copy.exampleIntegration;
-    const projection = registryFilters?.resolve(devices, copy, locale);
-    const displayArea = projection?.areaLabel ?? ((id: string | null) => areaName(copy, id));
+    const projection = registryFilters?.resolve(devices, copy, locale, direction);
     const available = projection?.available ?? (selectedAreas.length === 0 ? devices
       : devices.filter(device => selectedAreas.includes(device.area ?? 'unassigned')));
-    const filtered = available.filter(device =>
-      [device.name, device.entityId, displayArea(device.area), ...(registry
-        ? [integrationName(device), device.registration?.model ?? '', device.registration?.manufacturer ?? ''] : [])]
-        .some(value => value.toLocaleLowerCase(locale).includes(needle)),
-    );
+    const matches = available.flatMap(device => {
+      const location = projection?.location(device);
+      const displayArea = location ? location.label : areaName(copy, device.area);
+      const integration = registry ? displayedDeviceIntegrations(device, copy).join(', ') || copy.registryNoIntegration : '';
+      const searchTerms = [device.name, device.entityId, displayArea ?? copy.unassigned];
+      if (registry) searchTerms.push(integration, location?.parentName ?? '', device.registration?.model ?? '', device.registration?.manufacturer ?? '');
+      return searchTerms.some(value => value.toLocaleLowerCase(locale).includes(needle))
+        ? [{device, displayArea, integration, parentName: location?.parentName}] : [];
+    });
+    const filtered = matches.map(({device}) => device);
     if (registry) {
       updateIcons(filtered, dark);
       updateBatteries(filtered, copy, locale);
+      updateParents(matches, copy);
       labelRows?.update(filtered, getLabels(copy), copy.registryLabels, locale);
     }
     const searchTemplate = available.length === 1 ? copy.registrySearchOne : copy.registrySearchMany;
@@ -292,13 +320,13 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
         {id: 'area', label: copy.area, sortable: true, groupable: true},
         {id: 'temperature', label: copy.temperature, numeric: true, showNarrow: true, width: 112,
           ...(selectionMode ? {} : {narrowWidth: 96})}],
-      rows: filtered.map(device => ({
+      rows: matches.map(({device, displayArea, integration}) => ({
         id: device.id, iconPath: temperaturePath, openable: true, actions: registry ? [] : [{id: 'edit', label: copy.edit}],
         cells: registry ? {
-          name: device.name, area: device.area === null ? null : displayArea(device.area), integration: integrationName(device),
+          name: device.name, area: displayArea, integration,
           manufacturer: device.registration?.manufacturer || copy.registryUnknown, model: device.registration?.model || copy.registryUnknown,
           battery: batteryValue(device.battery),
-        } : {name: device.name, area: areaName(copy, device.area), temperature: formatStateDisplay(stateDisplayState({
+        } : {name: device.name, area: displayArea, temperature: formatStateDisplay(stateDisplayState({
           locale, state: device.temperature === null ? {kind: 'unavailable'} : {kind: 'number', value: device.temperature, unit: '°C'},
         }))},
       })),
@@ -309,7 +337,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
     query = ''; selectedAreas = []; sort = defaultSort; groupBy = null; collapsed = []; page = 0;
     registryFilters?.clear();
     selectionMode = false; selected.clear();
-    refresh(current.devices, current.copy, current.locale, current.dark);
+    refresh(current.devices, current.copy, current.locale, current.dark, current.direction);
   }
 
   function createMenu() {
@@ -340,7 +368,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
         return;
       case 'retry': return;
     }
-    refresh(current.devices, current.copy, current.locale, current.dark);
+    refresh(current.devices, current.copy, current.locale, current.dark, current.direction);
   });
 
   element.addEventListener('ha-data-table-request', event => {
@@ -367,7 +395,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
         break;
       case 'selection-mode': selectionMode = intent.enabled; break;
     }
-    refresh(current.devices, current.copy, current.locale, current.dark);
+    refresh(current.devices, current.copy, current.locale, current.dark, current.direction);
   });
 
   return {element, headerActions, refresh, deactivate() {

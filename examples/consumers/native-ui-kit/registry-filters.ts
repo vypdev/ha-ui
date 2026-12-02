@@ -1,4 +1,4 @@
-import {areaName, registryAreaPath, registryAreas, registryLabelIcons, type Copy, type Device, type RegistryFilterCatalog, type RegistryLabel} from './model.js';
+import {areaName, effectiveDeviceArea, registryAreaPath, registryAreas, registryLabelIcons, type Copy, type Device, type RegistryFilterCatalog, type RegistryLabel} from './model.js';
 
 // Material Design Icons from Pictogrammers. See packages/core/NOTICE.
 const paths = {
@@ -27,12 +27,12 @@ export function createRegistryFilters(catalog: RegistryFilterCatalog | undefined
     return id;
   }
 
-  function locationOptions(devices: readonly Device[], copy: Copy) {
+  function locationOptions(devices: ReadonlyMap<string, Device>, copy: Copy) {
     const floors: RegistryFilterCatalog['floors'] = catalog?.floors ?? [{id: 'ground', label: copy.registryGroundFloor}];
     const knownAreas = registryAreas(copy, catalog);
     const locations = new Map(knownAreas.map(area => [area.id, area]));
-    for (const device of devices) {
-      for (const id of deviceAreas(device)) {
+    for (const device of devices.values()) {
+      for (const id of deviceAreas(device, devices)) {
         if (!locations.has(id)) locations.set(id, {id, label: areaName(copy, id)});
       }
     }
@@ -50,24 +50,29 @@ export function createRegistryFilters(catalog: RegistryFilterCatalog | undefined
     return {locations, items};
   }
 
-  function resolve(devices: readonly Device[], copy: Copy, locale: string) {
-    const {locations, items} = locationOptions(devices, copy);
+  function resolve(devices: readonly Device[], copy: Copy, locale: string, direction: 'ltr' | 'rtl') {
+    const lookup = new Map(devices.map(device => [device.id, device]));
+    const {locations, items} = locationOptions(lookup, copy);
     const integrations = new Map(catalog?.integrations.map(item => [optionId('integration', item.id),
       {label: item.label, iconPath: item.iconPath ?? paths.integration}]));
     const labels = new Map(getLabels(copy).map(item => [optionId('label', item.id),
       {label: item.name, iconPath: registryLabelIcons.find(icon => icon.id === item.icon)?.iconPath ?? paths.label}]));
     const memberships = devices.map(device => {
-      const location = deviceAreas(device).flatMap(areaId => {
+      const location = deviceAreas(device, lookup).flatMap(areaId => {
         const floorId = locations.get(areaId)?.floorId;
         return floorId ? [optionId('area', areaId), optionId('floor', floorId)] : [optionId('area', areaId)];
       });
-      const integrationName = device.integration ?? device.registration?.detail?.integration.label;
-      const integration = device.integrationIds?.map(key => {
+      const integrationName = device.integration ?? device.registration?.detail?.integration?.label;
+      const domains = device.integrations?.map(entry => entry.domain) ?? device.integrationIds;
+      const integration = domains?.map(key => {
         const id = optionId('integration', key);
-        if (!integrations.has(id)) integrations.set(id, {label: key, iconPath: paths.integration});
+        if (!integrations.has(id)) {
+          const entry = device.integrations?.find(item => item.domain === key);
+          integrations.set(id, {label: entry?.label ?? key, iconPath: entry?.iconPath ?? paths.integration});
+        }
         return id;
       }) ?? [optionId('integration-name', integrationName ?? '')];
-      if (!device.integrationIds) integrations.set(integration[0], {label: integrationName || copy.exampleIntegration, iconPath: paths.integration});
+      if (!domains) integrations.set(integration[0], {label: integrationName || copy.exampleIntegration, iconPath: paths.integration});
       const label = (device.registration?.labels ?? []).map(key => {
         const id = optionId('label', key);
         if (!labels.has(id)) labels.set(id, {label: key, iconPath: paths.label});
@@ -97,12 +102,23 @@ export function createRegistryFilters(catalog: RegistryFilterCatalog | undefined
     const available = memberships.filter(({device, area, integration, label}) =>
       (showDisabled || device.registration?.enabled !== false) &&
       matches('area', area) && matches('integration', integration) && matches('label', label)).map(({device}) => device);
-    return {groups, available, areaLabel: (id: string | null) => id === null ? copy.unassigned : locations.get(id)?.label ?? id};
+    function location(device: Device) {
+      const parent = device.parentDeviceId ? lookup.get(device.parentDeviceId) : undefined;
+      const via = device.viaDeviceId ? lookup.get(device.viaDeviceId) : undefined;
+      const effectiveArea = effectiveDeviceArea(device, lookup);
+      if (effectiveArea !== null) return {label: locations.get(effectiveArea)?.label ?? effectiveArea, parentName: parent?.name};
+      const viaArea = via && effectiveDeviceArea(via, lookup);
+      const separator = direction === 'rtl' ? ' ◂ ' : ' ▸ ';
+      const label = via && viaArea ? `${locations.get(viaArea)?.label ?? viaArea}${separator}${via.name}` : via?.name;
+      return {label: label ?? null, parentName: parent?.name};
+    }
+    return {groups, available, location};
   }
 
   return {resolve, set(group: string, ids: readonly string[]) {selected.set(group, ids);}, clear() {selected.clear();}};
 }
 
-function deviceAreas(device: Device): readonly string[] {
-  return device.area === null ? device.relatedAreas ?? [] : [device.area, ...(device.relatedAreas ?? [])];
+function deviceAreas(device: Device, devices: ReadonlyMap<string, Device>): readonly string[] {
+  const area = effectiveDeviceArea(device, devices);
+  return area === null ? device.relatedAreas ?? [] : [area, ...(device.relatedAreas ?? [])];
 }

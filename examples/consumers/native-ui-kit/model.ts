@@ -11,6 +11,14 @@ export interface RegistryArtwork {
   readonly dark?: string;
 }
 
+export interface RegistryIntegration extends RegistryDestination {
+  readonly id: string;
+  readonly domain: string;
+  readonly iconPath?: string;
+  readonly icon?: RegistryArtwork;
+  readonly logo?: RegistryArtwork;
+}
+
 export type RegistryToolbarItem = Pick<MenuItem, 'id' | 'label'> &
   Partial<Pick<MenuItem, 'href' | 'iconPath' | 'disabled' | 'danger' | 'separatorBefore' | 'navigationChevron'>>;
 
@@ -39,8 +47,8 @@ export interface RegistryActivityEntry {
 }
 
 export interface RegistryDetail {
-  readonly brand: string;
-  readonly integration: RegistryDestination & {readonly iconPath?: string};
+  readonly brand?: string;
+  readonly integration?: RegistryDestination & {readonly iconPath?: string};
   readonly visitHref?: string;
   readonly menu: readonly RegistryDestination[];
   readonly related: readonly RegistryDestination[];
@@ -81,10 +89,14 @@ export interface Device {
   readonly entityId: string;
   readonly name: string;
   readonly area: string | null;
+  readonly parentDeviceId?: string;
+  readonly viaDeviceId?: string;
   readonly notes?: string;
   readonly temperature: number | null;
   readonly integration?: string;
   readonly integrationIds?: readonly string[];
+  readonly integrations?: readonly RegistryIntegration[];
+  readonly primaryIntegrationId?: string;
   readonly relatedAreas?: readonly string[];
   readonly integrationIcon?: RegistryArtwork;
   readonly integrationLogo?: RegistryArtwork;
@@ -225,6 +237,7 @@ const english = {
   registrySections: 'Devices and services', sectionDevices: 'Devices', integrations: 'Integrations', entities: 'Entities', helpers: 'Helpers',
   integrationColumn: 'Integration', entityColumn: 'Entity', deviceColumn: 'Device', exampleIntegration: 'Example integration',
   registryManufacturer: 'Manufacturer', registryModel: 'Model', registryBattery: 'Battery', registryUnknown: '<unknown>',
+  registryNoIntegration: 'No integration', registryPartOf: 'Part of', registryVia: 'Via',
   batteryLow: 'Battery low', batteryNormal: 'Battery normal', batteryCharging: 'Charging',
   emptyHelpers: 'No helpers configured',
   scrollSectionsStart: 'Scroll to first section', scrollSectionsEnd: 'Scroll to last section',
@@ -271,6 +284,7 @@ const spanish: Copy = {
   registrySections: 'Dispositivos y servicios', sectionDevices: 'Dispositivos', integrations: 'Integraciones', entities: 'Entidades', helpers: 'Ayudantes',
   integrationColumn: 'Integración', entityColumn: 'Entidad', deviceColumn: 'Dispositivo', exampleIntegration: 'Integración de ejemplo',
   registryManufacturer: 'Fabricante', registryModel: 'Modelo', registryBattery: 'Batería', registryUnknown: '<desconocido>',
+  registryNoIntegration: 'Sin integración', registryPartOf: 'Parte de', registryVia: 'A través de',
   batteryLow: 'Batería baja', batteryNormal: 'Batería normal', batteryCharging: 'Cargando',
   emptyHelpers: 'No hay ayudantes configurados',
   scrollSectionsStart: 'Desplazar a la primera sección', scrollSectionsEnd: 'Desplazar a la última sección',
@@ -321,6 +335,25 @@ export function areaName(copy: Copy, area: string | null): string {
 
 export function registryAreas(copy: Copy, catalog?: RegistryFilterCatalog): readonly RegistryArea[] {
   return catalog?.areas ?? areas.map(id => ({id, label: copy[id], floorId: id === 'workshop' ? undefined : 'ground'}));
+}
+
+export function effectiveDeviceArea(device: Device, devices: ReadonlyMap<string, Device>): string | null {
+  return device.area ?? (device.parentDeviceId ? devices.get(device.parentDeviceId)?.area : null) ?? null;
+}
+
+export function orderedDeviceIntegrations(device: Device): readonly RegistryIntegration[] {
+  if (!device.integrations) {
+    const legacy = device.registration?.detail?.integration;
+    return legacy ? [{...legacy, id: 'integration', domain: '', icon: device.integrationIcon, logo: device.integrationLogo}] : [];
+  }
+  const index = device.integrations.findIndex(entry => entry.id === device.primaryIntegrationId);
+  if (index <= 0) return device.integrations;
+  return [device.integrations[index], ...device.integrations.slice(0, index), ...device.integrations.slice(index + 1)];
+}
+
+export function displayedDeviceIntegrations(device: Device, copy: Copy): readonly string[] {
+  if (device.integrations) return orderedDeviceIntegrations(device).map(entry => entry.label);
+  return [device.integration ?? device.registration?.detail?.integration?.label ?? copy.exampleIntegration];
 }
 
 export function localImage(document: Document, source: string | undefined) {
