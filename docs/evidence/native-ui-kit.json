@@ -53,8 +53,8 @@
       "id": "primitives",
       "status": "partial",
       "scope": "All approved common public controls and four bindings",
-      "completed": "Installed original comparisons cover Switch, IconButton, Radio/RadioGroup, InteractiveRow/List, Tooltip, Menu, Expansion, Badge, Progress, Slider and Toast. Number, Slider, Date, Time, Date range, Toast, Progress, Data table and Search/filters/actions are implemented in the four bindings.",
-      "remaining": "Exact Assist Chip focus, the outstanding independent control captures and the full retained installed gate on the final revision."
+      "completed": "Installed original comparisons cover Switch, IconButton, Radio/RadioGroup, InteractiveRow/List, Tooltip, Menu, Expansion, Chip, Badge, Progress, Slider and Toast. Number, Slider, Date, Time, Date range, Toast, Progress, Data table and Search/filters/actions are implemented in the four bindings.",
+      "remaining": "Outstanding independent control captures and the retained installed gate on the final revision. The first-Tab Assist Chip raster difference is recorded under chipBadgeFocusHistory."
     },
     {
       "id": "composition",
@@ -846,7 +846,7 @@
       ],
       "scenario": "Menu supports command/link items, disabled entries, arrows/Home/End/typeahead, outside dismissal and focus return.",
       "status": "passed for current automated Menu increment",
-      "evidence": "Native command/link targets, actual trigger relation, arrows/Home/End/typeahead, cancellation, outside/Tab and focus return; all4installedbindings;96exact wholeframes3eng; real document/ShadowRoot20pxscroll and resize. See docs/evidence/ha-menu-reference.json. Human/device gates pending."
+      "evidence": "Native command/link targets, trigger relation, arrow keys, Home, End, typeahead, cancellation, outside dismissal, Tab and focus return. All four installed bindings and 96 exact whole frames across Chromium, Firefox and WebKit. Includes document and ShadowRoot scroll and resize. The native Chromium End/Home focus history reproduces the one-pixel difference seen in remote CI. See menuFocusHistory. Requalification on GitHub and physical device gates remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C027",
@@ -866,7 +866,7 @@
       ],
       "scenario": "Public chips and badges support inert status, selection and remove intents with accessible labels; not private select-only markup.",
       "status": "partial",
-      "evidence": "The unchanged installed renderer matches 144 Chip and 60 Badge whole frames across Chromium, Firefox and WebKit in the pinned Linux image. In Chromium, the native Assist Chip changes one pixel after a pointer enters and leaves while keyboard focus stays visible. The installed frame matches that unmodified native frame in both themes, with and without an icon. The first-Tab difference remains visible in the receipt. Matching-head remote, physical mobile and Companion qualification remain pending. VoiceOver is deferred by the user."
+      "evidence": "The installed renderer matches 144 Chip and 60 Badge whole frames across Chromium, Firefox and WebKit in the pinned Linux image. In Chromium, the native Assist Chip changes one pixel after a pointer enters and leaves while keyboard focus stays visible. The installed frame matches that unmodified native frame in both themes, with and without an icon. The first-Tab difference remains in the receipt. Both families passed the installed visual phase in GitHub run 46793035046. Final-revision CI, physical mobile and Companion qualification remain pending. VoiceOver is deferred by the user."
     },
     {
       "id": "HAUI-NativeKit-I46-C029",
@@ -1133,7 +1133,7 @@
       ],
       "scenario": "Packed core and all four bindings exercise each new public family, theme assets and three pages through actual installed artifacts.",
       "status": "partial",
-      "evidence": "The four installed bindings exercise the new families and the native reference app runs all three pages against its installed core archive. The same packed core built the Supervisor app used in the native Ingress matrix. The retained exact Chip frame and matching-head remote acceptance remain open."
+      "evidence": "The four installed bindings exercise the new families and the native reference app runs all three pages against its installed core archive. The same packed core built the Supervisor app used in the native Ingress matrix. Chip and Badge passed their installed phase in GitHub run 46793035046. The full retained suite still requires a green run on the final revision."
     },
     {
       "id": "HAUI-NativeKit-I46-C055",
@@ -13093,6 +13093,19 @@
     "precision": "Exact whole-frame match against a fixed set of unmodified native captures. The renderer, first-Tab reference, comparison algorithm and tolerances are unchanged.",
     "priorRemote": {"run": "https://github.com/vypdev/ha-ui/actions/runs/46790609890", "installedPhasesPassed": 15, "installedPhasesFailed": 1, "failure": "Exact first Assist Chip focus frame, Chromium/Linux, dark theme."},
     "receiptSha256": {"chip": "96564d2e2be3a3adbfc9d684a7f77f2287eddf8d3c4fc7ec6e4d1fb93648a9ca", "badge": "f8d4d577025ef964c5a1022e26e565d503f7891e43e6961b1cfe098a1ca6a5af"}
+  },
+  "menuFocusHistory": {
+    "referenceFrontend": "20261028.8",
+    "packedSource": "8531738b7366005fc14bd0a27a05a56a83ed176e",
+    "coreArchiveSha256": "ec0f1c032b3c2fca329689cacadd1fa8343e3391a056cdb2cd2e410ea8044b04",
+    "playwrightImageSha256": "f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+    "versions": {"Chromium": "156.0.8078.80", "Firefox": "157.0", "WebKit": "27.2"},
+    "exactWholeFrames": 96,
+    "priorRemote": {"run": "https://github.com/vypdev/ha-ui/actions/runs/46793035046", "installedPhasesPassed": 15, "installedPhasesFailed": 1, "failedState": "chromium/light/focus-first", "differingCoordinate": [35, 88], "originalRgb": [158, 158, 158], "installedRgb": [161, 161, 161], "alphaChanges": 0},
+    "nativeKeyboardHistory": "Three fresh original-only runs each reproduced the remote candidate frame in full after End followed by Home. The first item was keyboard-focused and clear of hover. A separate set of three pointer-enter/exit sequences retained the initial native frame.",
+    "policy": "The first Home state and two End then Home repetitions form a fixed reference set for Chromium focus-first in each theme. The candidate must match one full raw original frame exactly. The renderer and exact comparator are unchanged.",
+    "remoteCandidateAndLocalFocusVariantSha256": "34d1f59ffbec339a16b5fafc6cda70843de21c147e8212609ab859bfa2582fe2",
+    "receiptSha256": {"originalOnly": "e737984ae0471e84a612b2ef11d358c1119ebdfa762a3610709278bb67bf2ce9", "installedMenu": "53a63b0237ae5fc5e1877b62548308c12f0f99a39d1e0089268d5c0ebaf7b441"}
   },
   "deviceDetailComposition": {
     "referenceFrontend": "20261028.8",
