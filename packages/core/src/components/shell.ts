@@ -5,6 +5,22 @@ import {shellIntent, shellState, type ShellIntent, type ShellState} from '../she
 export type ShellRequestEvent = CustomEvent<ShellIntent>;
 
 const NARROW_SHELL_WIDTH = 870;
+const DRAWER_SWIPE_AXIS_TOLERANCE = 32;
+const DRAWER_SWIPE_SPEED = 0.35;
+const DRAWER_SWIPE_RECENCY = 100;
+
+interface DrawerTouch {
+  readonly x: number;
+  readonly y: number;
+  readonly time: number;
+}
+
+function outsideDrawer(drawer: HTMLDialogElement, point: Pick<Touch, 'clientX' | 'clientY'>): boolean {
+  const {x, y, width, height} = drawer.getBoundingClientRect();
+  const outsideInline = Math.abs(point.clientX - x - width / 2) > width / 2;
+  const outsideBlock = Math.abs(point.clientY - y - height / 2) > height / 2;
+  return outsideInline || outsideBlock;
+}
 
 /** A responsive application shell with projected sidebar and section navigation. */
 export class HaAppShell extends LitElement {
@@ -164,7 +180,7 @@ export class HaAppShell extends LitElement {
     .sidebar {block-size: 100dvh;}
     aside.sidebar {position: sticky; inset-block-start: 0; min-inline-size: 0;}
     dialog[open] {inline-size: min(var(--_sidebar), 90vw);}
-    dialog:modal {position: fixed; inset-block: 0; inset-inline: 0 auto;}
+    dialog:modal {position: fixed; inset-block: 0; inset-inline: 0 auto; touch-action: pan-y pinch-zoom;}
     dialog::backdrop {background: var(--ha-dialog-scrim-color, rgb(0 0 0 / .32));}
     .drawer-title {border-block-end: 1px solid var(--divider-color, #e0e0e0); font-size: var(--ha-font-size-xl, 20px);}
     .drawer-title span {min-inline-size: 0; flex: 1; overflow-wrap: anywhere;}
@@ -189,7 +205,18 @@ export class HaAppShell extends LitElement {
     .sidebar-layout nav {min-block-size: 0; flex: 1; overflow: auto; overscroll-behavior: contain;}
     .sidebar-footer {flex: none; max-block-size: 50%; overflow: auto; overscroll-behavior: contain;}
     .sidebar-layout .dismiss {color: var(--sidebar-icon-color, var(--secondary-text-color, #595959));}
-    dialog .sidebar-layout .drawer-title {padding-inline: var(--ha-space-4, 16px) var(--ha-space-1, 4px);}
+    dialog .sidebar-layout {
+      --_drawer-safe-start: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+      --vyp-ha-sidebar-list-end-inset: max(0px, calc(var(--ha-space-3, 12px) - 1px));
+      padding-inline-start: var(--_drawer-safe-start);
+    }
+    dialog:dir(rtl) .sidebar-layout {
+      --_drawer-safe-start: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+    }
+    dialog .sidebar-layout .drawer-title {
+      margin-inline-start: calc(-1 * var(--_drawer-safe-start));
+      padding-inline: calc(var(--ha-space-1, 4px) + var(--ha-space-4, 16px) + var(--_drawer-safe-start)) var(--ha-space-1, 4px);
+    }
     button {
       flex: none; inline-size: 44px; block-size: 44px; border: 0; border-radius: 50%;
       color: inherit; background: transparent; cursor: pointer; display: grid; place-items: center;
@@ -203,6 +230,7 @@ export class HaAppShell extends LitElement {
   #resize: ResizeObserver | undefined;
   #measurement = 0;
   #compact = false;
+  #drawerSwipe?: {start: DrawerTouch; last?: DrawerTouch};
 
   get state(): ShellState | undefined {return this.#state;}
 
@@ -236,6 +264,7 @@ export class HaAppShell extends LitElement {
   disconnectedCallback(): void {
     this.#resize?.disconnect();
     cancelAnimationFrame(this.#measurement);
+    this.#cancelDrawerSwipe();
     this.#drawer?.close();
     super.disconnectedCallback();
   }
@@ -246,14 +275,19 @@ export class HaAppShell extends LitElement {
 
   protected updated(): void {
     const drawer = this.#drawer;
-    if (!drawer || !this.isConnected) return;
+    if (!drawer || !this.isConnected) {
+      this.#cancelDrawerSwipe();
+      return;
+    }
     if (this.state!.drawerOpen && !this.hidden) {
       if (!drawer.open) drawer.showModal();
-    } else if (drawer.open) {
-      const restore = drawer.contains(this.shadowRoot!.activeElement);
-      drawer.close();
-      if (restore) this.shadowRoot!.querySelector<HTMLButtonElement>('.toggle')?.focus({preventScroll: true});
+      return;
     }
+    this.#cancelDrawerSwipe();
+    if (!drawer.open) return;
+    const restore = drawer.matches(':focus-within');
+    drawer.close();
+    if (restore) this.shadowRoot!.querySelector<HTMLButtonElement>('.toggle')?.focus({preventScroll: true});
   }
 
   #request(reason: ShellIntent['reason']) {
@@ -274,10 +308,44 @@ export class HaAppShell extends LitElement {
   #backdrop(event: MouseEvent) {
     const drawer = event.currentTarget as HTMLDialogElement;
     if (event.target !== drawer || !drawer.matches(':modal')) return;
-    const {x, y, width, height} = drawer.getBoundingClientRect();
-    const outsideInline = Math.abs(event.clientX - x - width / 2) > width / 2;
-    const outsideBlock = Math.abs(event.clientY - y - height / 2) > height / 2;
-    if (outsideInline || outsideBlock) this.#request('backdrop');
+    if (outsideDrawer(drawer, event)) this.#request('backdrop');
+  }
+
+  #startDrawerSwipe(event: TouchEvent) {
+    this.#cancelDrawerSwipe();
+    const drawer = event.currentTarget as HTMLDialogElement;
+    if (event.touches.length !== 1 || !drawer.matches(':modal')) return;
+    const touch = event.touches[0];
+    if (outsideDrawer(drawer, touch)) return;
+    this.#drawerSwipe = {start: {x: touch.clientX, y: touch.clientY, time: event.timeStamp}};
+  }
+
+  #moveDrawerSwipe(event: TouchEvent) {
+    if (event.touches.length !== 1) {
+      this.#cancelDrawerSwipe();
+      return;
+    }
+    if (!this.#drawerSwipe) return;
+    const {clientX, clientY} = event.touches[0];
+    this.#drawerSwipe.last = {x: clientX, y: clientY, time: event.timeStamp};
+  }
+
+  #finishDrawerSwipe(event: TouchEvent) {
+    const swipe = this.#drawerSwipe;
+    this.#cancelDrawerSwipe();
+    if (!swipe?.last) return;
+    const drawer = event.currentTarget as HTMLDialogElement;
+    const {start, last} = swipe;
+    const distance = (last.x - start.x) * (drawer.matches(':dir(rtl)') ? 1 : -1);
+    if (distance <= Math.abs(last.y - start.y) + DRAWER_SWIPE_AXIS_TOLERANCE) return;
+    const elapsed = last.time - start.time;
+    const recent = event.timeStamp - last.time < DRAWER_SWIPE_RECENCY;
+    const fast = recent && elapsed > 0 && distance / elapsed > DRAWER_SWIPE_SPEED;
+    if (fast || distance > drawer.getBoundingClientRect().width / 2) this.#request('dismiss');
+  }
+
+  #cancelDrawerSwipe() {
+    this.#drawerSwipe = undefined;
   }
 
   protected render() {
@@ -315,7 +383,8 @@ export class HaAppShell extends LitElement {
       <div class="shell" ?data-standalone=${standalone} ?data-docked=${standalone && !this.#compact} ?data-sidebar-collapsed=${collapsed}>
         ${showDrawer ? html`
           <dialog id="drawer" class="sidebar" part="sidebar" aria-labelledby="drawer-heading"
-            @cancel=${this.#cancel} @click=${this.#backdrop}>${navigation}</dialog>
+            @cancel=${this.#cancel} @click=${this.#backdrop} @touchstart=${this.#startDrawerSwipe}
+            @touchmove=${this.#moveDrawerSwipe} @touchend=${this.#finishDrawerSwipe} @touchcancel=${this.#cancelDrawerSwipe}>${navigation}</dialog>
           ` : nothing}
         ${standalone && !this.#compact ? html`<aside class="sidebar" part="sidebar">${navigation}</aside>` : nothing}
         <div class="main" part="main" ?data-compact-toolbar=${compactToolbar} ?data-compact-leading=${compactLeading}

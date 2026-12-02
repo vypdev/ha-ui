@@ -966,7 +966,7 @@
       ],
       "scenario": "Standalone shell/header/sidebar/drawer works at desktop/tablet/phone widths, including keyboard overlay dismissal, scroll and focus return.",
       "status": "partial",
-      "evidence": "The standalone shell docks its sidebar above 870 px of container width and uses a modal drawer at 870 px or less. Home Assistant uses the same breakpoint for viewport width. The registry opts to show its Back link at both sizes and puts Reset view in the wide and compact overflow menus. The Back target and search field matched native bounds in 36 comparisons, including each browser's intrinsic width at 871 px. Installed tests cover retained input across width changes, keyboard dismissal, cancellation, focus return and teardown. Six genuine Ingress journeys also preserved focus and the search query while changing appearance and navigating. The floating action slot matched the native Add device button bounds in 36 comparisons and kept the final row above the button. The fixed standalone group matched 24 desktop originals with counts and avatars. Six emulated touch journeys exercised the RTL drawer at 320 and 360 px. See installedSidebarCountsAndAvatar, registryResponsiveToolbarQualification, compactRegistryOverflowQualification, registryFloatingActionQualification and registryHeaderParity."
+      "evidence": "The standalone shell docks its sidebar above 870 px of container width and uses a modal drawer at 870 px or less. Home Assistant uses the same breakpoint for viewport width. The registry opts to show its Back link at both sizes and puts Reset view in the wide and compact overflow menus. The Back target and search field matched native bounds in 36 comparisons, including each browser's intrinsic width at 871 px. Installed tests cover retained input across width changes, keyboard dismissal, cancellation, focus return and teardown. Six genuine Ingress journeys also preserved focus and the search query while changing appearance and navigating. The floating action slot matched the native Add device button bounds in 36 comparisons and kept the final row above the button. The fixed standalone group matched 24 desktop originals with counts and avatars. In 12 compact comparisons the title, row, badge and avatar geometry matched the original. Touch and keyboard tests covered projected-link focus restoration and controlled swipe dismissal. See installedMobileDrawerGeometryAndSwipe, installedSidebarCountsAndAvatar, registryResponsiveToolbarQualification and registryFloatingActionQualification."
     },
     {
       "id": "HAUI-NativeKit-I46-C039",
@@ -15292,6 +15292,32 @@
     },
     "receiptSha256": {"desktop": "228b46f1a99ff1fa4e2dab10970eb93948aea9488c4879a96e4f0d5e34713660", "touchEmulation": "5a858dcbb00fff22635c6e759433a55c8b9e8ef8748f79e0b21ba472545b2eec"},
     "remaining": "The stock captures cover English LTR and initials. Native drawer and profile-picture raster comparison, physical Android and iOS, Companion and matching-revision remote CI remain open."
+  },
+  "installedMobileDrawerGeometryAndSwipe": {
+    "baselineRevision": "e4ec0f8bfe53fd5cccbd5127fe29c0921d4d917a",
+    "coreCohort": "sha256:97988a013693cd295c08487786ac2ec6221ae41ca0d18a9f1355ef596469d28c",
+    "coreArchiveSha256": "3a7b632e0cd94d446d2c20a2c23db3c35a9965b826b5d670cc0a4f56236f2a0f",
+    "reference": "Home Assistant Core 2026.11.3 / frontend 20261028.8. The stock and installed drawers use the same test account initials, labels, icons and counts. The stock renderer is unmodified. Its modal is opened by transient browser state.",
+    "upstream": {
+      "sidebar": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-sidebar.ts",
+      "drawer": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-drawer.ts",
+      "swipe": "https://github.com/home-assistant/frontend/blob/20261028.8/src/common/util/swipe-gesture-recognizer.ts"
+    },
+    "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+    "compactRaster": {
+      "pairedJourneys": 12, "viewportsCssPixels": [[320, 840], [360, 840]], "themes": ["light", "dark"], "locale": "en-US", "direction": "ltr",
+      "titleInsetCssPixels": 20, "fixedRowWidthCssPixels": 240, "badgeOffsetCorrectionCssPixels": 8,
+      "matchedTitleTextRects": 12, "matchedNavigationRowRects": 96, "matchedFixedRowRects": 36, "matchedBadgeRects": 24, "matchedAvatarRects": 12,
+      "exactTitleCrops": 12, "exactFixedGroupCrops": 12, "exactMainGroupCrops": 10,
+      "changedPixelsPercentBeforeAndAfter": {"fullDrawer": [[1.489, 2.0468], [0.2409, 0.8047]], "fullHeading": [[13.9483, 14.1732], [3.6136, 3.7542]]},
+      "cropScope": "The title crop uses x=0 through 199 at y=0 through 55. The full drawer crop uses x=0 through 253 at y=0 through 839 and excludes the outer edge. The installed header keeps a visible Close navigation button. The main group in dark Chromium accounts for the other residual paint difference."
+    },
+    "desktopRegression": {"pairedJourneys": 24, "viewportsCssPixels": [[1024, 840], [1280, 840]], "exactFixedGroupCrops": 24, "assertions": "Expanded and collapsed docked results repeat the preceding revision's measurements and crops."},
+    "touchAndFocus": {"journeys": 6, "viewportsCssPixels": [[320, 720], [360, 720]], "direction": "rtl", "assertions": "Touch opens and dismisses by button or backdrop. Escape from a projected link and the two touch dismissal paths restore trigger focus. The same-origin portrait and localized count remain usable."},
+    "trustedChromiumSwipes": {"journeys": 4, "viewportsCssPixels": [[320, 720], [360, 720]], "directions": ["ltr", "rtl"], "assertions": "Trusted touch input preserves vertical scrolling and ignores a swipe away from the dock edge. A rejected dismissal leaves the dialog open. A long swipe toward the dock edge closes it and restores the opener."},
+    "androidSwipes": {"journeys": 2, "environment": "Android 17 emulator, Chrome 145.0.7632.218, 411 CSS pixels, DPR 2.625", "directions": ["ltr", "rtl"], "assertions": "Chrome repeats the trusted Chromium swipe, vertical scroll, veto and focus restoration assertions."},
+    "receiptSha256": {"compactRaster": "e9c209406dff10008fdc565c02e6a8a89595ffea06d9c02afb772bcd58063d3b", "desktopRegression": "228b46f1a99ff1fa4e2dab10970eb93948aea9488c4879a96e4f0d5e34713660", "touchAndFocus": "cb751564983314006f323c68bbea30ca06c0026752d7777ddc4bb75972eeb128", "trustedChromiumSwipes": "2a519d270f7051ce03cb2afda1b6ff42bcffbead9b6f264c8c8aacc2bb0c2dfa", "androidSwipes": "87eeda6aba2122dc60617ffabdb3cbf196a301188c7f0d67d4aecc39128827ef"},
+    "remaining": "Stock compact raster evidence covers English LTR. Native profile pictures, real hardware with safe-area insets, browser-specific mobile swipe paths, Companion and matching-revision remote CI remain open."
   },
   "packedCohortRoundTrip": {
     "candidate": "Two standalone production builds of the registry reference app served at the same origin. The test supplies an app-owned localStorage callback for synthetic device names and reads the accepted names when mounting either build.",

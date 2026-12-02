@@ -73,19 +73,23 @@ At 870 px or less, it moves the same navigation into a native modal dialog.
 The threshold matches Home Assistant's
 [narrow viewport](https://github.com/home-assistant/frontend/blob/20261028.8/src/layouts/home-assistant-main.ts#L52-L54).
 Changing the layout preserves the projected nodes. The application accepts
-`ha-shell-request` by updating `drawerOpen`. Toggle, close, Escape, and
-backdrop requests carry their reason and the proposed open state. The modal
-keeps focus inside and returns it to the toggle on dismissal initiated from
-the drawer. Hidden or detached shells release the modal.
+`ha-shell-request` by updating `drawerOpen`. The close button and a horizontal
+swipe toward the dock edge request `dismiss`. The swipe respects the reading
+direction and preserves vertical scrolling. Toggle, Escape, and backdrop taps
+carry their own reason. On dismissal the modal returns focus from the drawer
+to the toggle, including when a projected navigation link has focus. Hidden
+or detached shells release the modal.
 The `drawer-trigger` part exposes the native toggle for page-level styling.
 
 Supply `sidebarTitle` to give the standalone navigation a visible title and a
 scrolling body. The optional `sidebar-footer` slot holds a fixed group of links
 or commands. The app can place a toggle in `sidebar-control` and update
 `sidebarCollapsed` to switch the docked navigation between 256 px and 56 px.
-The compact modal drawer always displays the title and full labels. React and
-Svelte accept `sidebarControl` and `sidebarFooter`. Vue and Angular use the
-named slots.
+The compact modal drawer displays the full labels, a title inset by 20 px, and
+the close control. Sidebar lists use 240 px rows at the full 256 px drawer
+width. The drawer adds the inline-start safe-area inset to the title and lists
+and takes it out of the available row width. React and Svelte accept
+`sidebarControl` and `sidebarFooter`. Vue and Angular use the named slots.
 
 Use `listState({appearance: 'sidebar', ...})` to display Home Assistant's 40 px
 navigation rows with 44 px interaction targets and an accepted current page.

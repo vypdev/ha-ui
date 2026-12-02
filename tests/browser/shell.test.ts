@@ -65,9 +65,12 @@ describe('application shell', () => {
     footer.href = '#documentation';
     footer.slot = 'sidebar-footer';
     footer.textContent = 'Documentation';
+    const footerList = document.createElement('vyp-ha-list');
+    footerList.slot = 'sidebar-footer';
+    footerList.state = listState({appearance: 'sidebar', label: 'Account', items: [{id: 'profile', label: 'My profile', href: '#profile'}]});
     const contentList = document.createElement('vyp-ha-list');
     contentList.state = listState({appearance: 'sidebar', label: 'Related pages', items: [{id: 'archive', label: 'Archive', href: '#archive'}]});
-    host.append(list, control, footer, contentList);
+    host.append(list, control, footerList, footer, contentList);
     host.state = {...base, sidebarTitle: 'Workspace'};
     control.onclick = () => {host.state = {...host.state!, sidebarCollapsed: !host.state!.sidebarCollapsed};};
     await expect.element(page.getByRole('link', {name: 'Page 0', exact: true})).toBeVisible();
@@ -114,18 +117,104 @@ describe('application shell', () => {
     await page.getByRole('button', {name: 'Open navigation'}).click();
     const drawer = root.querySelector('dialog')!;
     await expect.poll(() => drawer.matches(':modal')).toBe(true);
-    expect(drawer.getBoundingClientRect().width).toBe(256);
-    expect(drawer.getBoundingClientRect().right).toBe(window.innerWidth);
+    const rect = drawer.getBoundingClientRect();
+    const drawerTitle = drawer.querySelector('[part=sidebar-title]')!;
+    const footerPaint = footerList.shadowRoot!.querySelector('vyp-ha-interactive-row')!.shadowRoot!.querySelector('[part=surface]')!;
+    expect(rect.width).toBe(256);
+    expect(rect.right).toBe(window.innerWidth);
+    expect(rect.right-drawerTitle.getBoundingClientRect().right).toBe(20);
+    expect(rect.right-paint.getBoundingClientRect().right).toBe(4);
+    expect(paint.getBoundingClientRect().width).toBe(240);
+    expect(footerPaint.getBoundingClientRect().width).toBe(240);
     expect(getComputedStyle(headline).clipPath).toBe('none');
     expect(getComputedStyle(inlineCount).display).toBe('flex');
     expect(getComputedStyle(railCount).display).toBe('none');
+    expect(inlineCount.getBoundingClientRect().left-rect.left).toBe(24);
+    host.style.setProperty('--safe-area-inset-left', '5px');
+    host.style.setProperty('--safe-area-inset-right', '9px');
+    expect(rect.right-drawerTitle.getBoundingClientRect().right).toBe(29);
+    expect(rect.right-paint.getBoundingClientRect().right).toBe(13);
+    expect(paint.getBoundingClientRect().width).toBe(231);
+    host.dir = 'ltr';
+    expect(drawerTitle.getBoundingClientRect().left).toBe(25);
+    expect(paint.getBoundingClientRect().left).toBe(9);
+    expect(footerPaint.getBoundingClientRect().width).toBe(235);
     await expect.element(page.getByRole('link', {name: 'Documentation'})).toBeVisible();
+    row.focus();
+    expect(drawer.matches(':focus-within')).toBe(true);
     await userEvent.keyboard('{Escape}');
     await expect.poll(() => drawer.open).toBe(false);
     expect(root.activeElement?.getAttribute('aria-label')).toBe('Open navigation');
     await page.getByRole('button', {name: 'Open navigation'}).click();
     await page.getByRole('button', {name: 'Close navigation'}).click();
     await expect.poll(() => drawer.open).toBe(false);
+  });
+
+  it('accepts a directed drawer swipe through the same controlled dismissal request as the close button', async () => {
+    const {host, base, sidebar} = await shell('standalone', 320);
+    const intents: ShellIntent[] = [];
+    let accept = false;
+    host.addEventListener('ha-shell-request', event => {
+      intents.push(event.detail);
+      if (accept) host.state = {...host.state!, drawerOpen: event.detail.open};
+    });
+    const drawer = host.shadowRoot!.querySelector('dialog')!;
+    const send = (type: string, time: number, x: number, y: number, count = 1) => {
+      const touches = Array.from({length: count}, (_, identifier) => new Touch({target: sidebar, identifier, clientX: x, clientY: y}));
+      const event = new TouchEvent(type, {touches, bubbles: true, composed: true});
+      Object.defineProperty(event, 'timeStamp', {value: time});
+      sidebar.dispatchEvent(event);
+    };
+    const swipe = (x: number, y: number, time: number, release = time + 10) => {
+      send('touchstart', 100, 160, 140);
+      send('touchmove', time, x, y);
+      send('touchend', release, x, y, 0);
+    };
+    swipe(20, 140, 400);
+    expect(intents).toEqual([]);
+    host.state = {...base, drawerOpen: true};
+    await host.updateComplete;
+    expect(drawer.matches(':modal')).toBe(true);
+
+    swipe(80, 230, 180);
+    swipe(222, 140, 180);
+    swipe(110, 140, 310);
+    swipe(90, 140, 140, 280);
+    swipe(108, 140, 100);
+    send('touchstart', 100, 150, 140, 2);
+    send('touchmove', 150, 70, 140);
+    send('touchend', 200, 70, 140, 0);
+    send('touchstart', 100, 300, 140);
+    send('touchmove', 140, 100, 140);
+    send('touchend', 150, 100, 140, 0);
+    send('touchstart', 100, 160, 140);
+    send('touchmove', 130, 120, 140, 2);
+    send('touchend', 150, 120, 140, 0);
+    send('touchstart', 100, 160, 140);
+    send('touchmove', 140, 90, 140);
+    send('touchcancel', 150, 90, 140, 0);
+    send('touchend', 200, 90, 140, 0);
+    expect(intents).toEqual([]);
+
+    swipe(90, 140, 150);
+    expect(intents).toEqual([{open: false, reason: 'dismiss'}]);
+    expect(drawer.open).toBe(true);
+    accept = true;
+    swipe(20, 140, 600, 800);
+    await host.updateComplete;
+    expect(intents.at(-1)).toEqual({open: false, reason: 'dismiss'});
+    expect(drawer.open).toBe(false);
+
+    host.dir = 'rtl';
+    host.state = {...base, drawerOpen: true};
+    await host.updateComplete;
+    const {left} = drawer.getBoundingClientRect();
+    send('touchstart', 100, left + 66, 140);
+    send('touchmove', 150, left + 151, 140);
+    send('touchend', 175, left + 151, 140, 0);
+    await host.updateComplete;
+    expect(intents).toHaveLength(3);
+    expect(drawer.open).toBe(false);
   });
 
   it('projects the compact leading action in both contexts and keeps its focus through resize', async () => {
