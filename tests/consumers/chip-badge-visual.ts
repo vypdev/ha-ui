@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import type {Page} from 'playwright';
+import {chromium,type Browser,type Page} from 'playwright';
 import type {HaChip} from '@vypdev/ha-ui/chip';
 import type {HaBadge} from '@vypdev/ha-ui/badge';
 import {transientView,transientFrames,isolatedTransientState,type TransientView} from './transient-visual.ts';
@@ -90,7 +90,7 @@ async function revisitFocusedAssistChip(page:Page) {
  assert.equal(await button.evaluate(element=>element.matches(':focus-visible:not(:hover)')),true);
 }
 
-export async function exerciseCompactState(original:Page,candidate:Page,output:string,engine:string,theme:string,family:'chip'|'badge',state:CompactVisualState){
+async function exerciseCompactState(original:Page,candidate:Page,output:string,engine:string,theme:string,family:'chip'|'badge',state:CompactVisualState,fullRasterBrowser?:Browser){
  return isolatedTransientState(original,candidate,async(reference,installed)=>{
    await configureCompact(reference,true,family,state);await configureCompact(installed,false,family,state);
    const a=await measure(reference,family),b=await measure(installed,family),label=family+'/'+engine+'/'+theme+'/'+state.id;
@@ -103,15 +103,29 @@ export async function exerciseCompactState(original:Page,candidate:Page,output:s
    // Chromium can rasterize the same native keyboard focus differently after
    // a pointer passes over the chip. Retain the first Tab frame and two native
    // hover exits with focus intact, independent of the installed frame.
-   const renderOriginal=family==='chip'&&engine==='chromium'&&state.kind==='assist'&&state.focus
+   const renderOriginal=!fullRasterBrowser&&family==='chip'&&engine==='chromium'&&state.kind==='assist'&&state.focus
      ?()=>revisitFocusedAssistChip(reference):undefined;
-   const originalFocusHistory=renderOriginal?['tab','hover-and-exit','repeat-hover-and-exit']:undefined;
-   const frames=await transientFrames(reference,installed,output,family,engine,theme,state.id,{reference:a,actual:b,originalFocusHistory},renderOriginal);
+   const originalFocusHistory=fullRasterBrowser?['tab']:renderOriginal?['tab','hover-and-exit','repeat-hover-and-exit']:undefined;
+   const captureFamily=fullRasterBrowser?'chip-first-tab-full-raster':family;
+   const frames=await transientFrames(reference,installed,output,captureFamily,engine,theme,state.id,{reference:a,actual:b,originalFocusHistory},renderOriginal);
    return{engine,theme,state:state.id,reference:a,actual:b,...frames,originalFocusHistory,policy:'Separate immutable original and clean installed runtimes. Every pixel must match one raw whole original frame exactly.'};
- });
+ },fullRasterBrowser);
 }
 export async function exerciseCompactVisual(original:Page,candidate:Page,output:string,engine:string,theme:string,family:'chip'|'badge'){
  const receipts=[];
  for(const state of family==='chip'?chipVisualStates:badgeVisualStates)receipts.push(await exerciseCompactState(original,candidate,output,engine,theme,family,state));
  return receipts;
+}
+
+export async function exerciseChipFirstTab(original:Page,candidate:Page,output:string,engine:string,theme:string){
+ // Chromium's partial raster path can change the rounded edge after hover.
+ // Compare the first trusted Tab directly with full rasterization on both pages.
+ const args=['--disable-partial-raster'];
+ const browser=await chromium.launch({args});
+ try{
+  const states=chipVisualStates.filter(state=>state.kind==='assist'&&state.focus);
+  const frames=[];
+  for(const state of states)frames.push(await exerciseCompactState(original,candidate,output,engine,theme,'chip',state,browser));
+  return {args,frames};
+ }finally{await browser.close();}
 }

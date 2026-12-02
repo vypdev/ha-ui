@@ -54,7 +54,7 @@
       "status": "partial",
       "scope": "All approved common public controls and four bindings",
       "completed": "Installed original comparisons cover Switch, IconButton, Radio/RadioGroup, InteractiveRow/List, Tooltip, Menu, Expansion, Chip, Badge, Progress, Slider and Toast. Number, Slider, Date, Time, Date range, Toast, Progress, Data table and Search/filters/actions are implemented in the four bindings.",
-      "remaining": "Outstanding independent control captures and the retained installed gate on the final revision. The first-Tab Assist Chip raster difference is recorded under chipBadgeFocusHistory."
+      "remaining": "Outstanding independent control captures and the retained installed gate on the final revision. See chipFirstTabRasterIsolation for the strict Chromium/Linux first-Tab comparison and the observed variation with default rasterization."
     },
     {
       "id": "composition",
@@ -866,7 +866,7 @@
       ],
       "scenario": "Public chips and badges support inert status, selection and remove intents with accessible labels; not private select-only markup.",
       "status": "partial",
-      "evidence": "The current calendar-control archive matches 156 Chip and 60 Badge whole frames across Chromium, Firefox and WebKit in the pinned Linux image. It includes keyboard focus on a long Assist Chip at 320 pixels and an icon Assist Chip in RTL. The first-Tab difference remains one pixel in seven Chromium cases and two in light RTL; all eight match the unmodified stock pointer-exit frame exactly. See qualificationExecutionReliability for the current receipts and chipBadgeFirstTabQualification for the original paint diagnosis. Final-revision CI, physical mobile and Companion qualification remain pending. VoiceOver is deferred by the user."
+      "evidence": "The default packed matrix compares 156 Chip and 60 Badge frames exactly across Chromium, Firefox and WebKit in the pinned Linux image. The supplemental Linux check compares the first trusted Tab directly with partial rasterization disabled in both pages, including long and RTL Assist Chip variants. See chipFirstTabRasterIsolation for the identical whole frames and the remaining one- or two-pixel variation with default rasterization. Final-revision CI, physical mobile and Companion qualification remain open. VoiceOver is deferred."
     },
     {
       "id": "HAUI-NativeKit-I46-C029",
@@ -13475,6 +13475,50 @@
     },
     "conclusion": "The measured one-pixel difference persists in the default Linux first-Tab comparison. The stock browser itself emits both exact pixel values with identical final drawing commands. The expanded qualification applies the existing complete-frame requirement against the fixed native keyboard and pointer-exit histories.",
     "receiptSha256": {"chip": "7e14320cfaac1afe915ec8c0b47ae448b98a210fc00e62326dd1395538bd58aa", "badge": "feb1280a39abe98f450aaa326e21e7929d8f4cf38414a618a3e4e166a6098116", "defaultHeadless": "7839f1dec131b83ab705e0574aeec9e2014619c44e0d5feed13f095329a9e4fe", "softwareRasterFlag": "9ad970371af77f7774a60bd5f220cfdc4ffad7bce1afd30db9a3512a02292f89", "headedPairedPages": "6f5135f04c82d5f618bfa8c99531e97676bd6084ad33138268f93ce050d08dd8", "headedSinglePage": "d97c9e81c106c5b576bd352863ce480b1561a48a6d33aafe075d2a3a1ace307f", "chromiumDisplayListTrace": "7070940d0bffaabb621912101b15a90518e3efd65a5aef3e9720de9e94afce83"}
+  },
+  "chipFirstTabRasterIsolation": {
+    "referenceFrontend": "20261028.8",
+    "packedSource": "5e223fbbe3a1ab2b180d0d6f6bcae65745069204",
+    "coreArchiveSha256": "7873a606583c773a0603bfec86166c7ffd019695e64345e49c8ee07c39aa4719",
+    "playwrightImageSha256": "f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+    "browser": "Chromium 156.0.8078.80 on Linux ARM64",
+    "setup": "Two passes in reversed page order, four Assist Chip variants, light and dark. Fresh contexts used native unmodified reference controls, the packed candidate, a second independent native page, and a temporary copy of the package with the primary focus and blur listeners removed. Whole frames were compared in RGBA.",
+    "defaultFirstTab": {
+      "pairs": 16,
+      "packedExact": 1,
+      "packedDifferenceOfOnePixel": 13,
+      "packedDifferenceOfTwoPixels": 2,
+      "experimentalCopyExact": 1,
+      "nativeRepeatExact": 16,
+      "nativeFirstTabChangedAfterPointerExit": 16,
+      "packedAndNativeAfterPointerExitExact": 16
+    },
+    "defaultFirstTabAfterPointerExitBeforeFocus": {"pairs": 16, "exact": 16},
+    "defaultFirstTabAfterRestingScreenshot": {"pairs": 16, "exact": 1},
+    "defaultFirstTabAfterViewportHeightChangeAndRestore": {"pairs": 16, "exact": 4},
+    "fullRasterFirstTab": {
+      "launchArgsOnBothPages": ["--disable-partial-raster"],
+      "pairs": 16,
+      "packedExact": 16,
+      "experimentalCopyExact": 16,
+      "nativeRepeatExact": 16,
+      "nativeFirstTabChangedAfterPointerExit": 0,
+      "nativeFirstTabMatchesDefaultNativePointerExit": 16
+    },
+    "policy": "The default packed matrix compares full raw frames against the original first Tab and two original hover exits. The supplemental Linux check compares only the first trusted Tab directly, with partial rasterization disabled in both pages. No renderer change, pixel tolerance or screenshot modification was introduced.",
+    "packedRegression": {
+      "defaultWholeFramesExact": {"chip": 156, "badge": 60},
+      "supplementalFirstTabWholeFramesExact": 8,
+      "engines": ["Chromium", "Firefox", "WebKit"],
+      "runtime": "Node 24.20.0 in the pinned Linux ARM64 Playwright image",
+      "archive": "The fixtures unpacked the exact commit-bound core archive, compiled against the strict declarations, and used production Vite output and an independently rebuilt original runtime."
+    },
+    "receiptSha256": {
+      "defaultDiagnostic": "44fa64f6a0e1901910055df727bd923413506738f56515f0dbf2762ab9f1d607",
+      "fullRasterDiagnostic": "776f9156176dd9d9638342158fcee54c846261ad9485283bfa92f54b7c99fe13",
+      "packedChip": "32a60dbf8bc0d1849cb1e4d070c8ad0460b5b1b72dd859cfd504b10d6b676edc",
+      "packedBadge": "c52bcd041d9a0023e899354c9ff061051132ef74e30f3fa1cf94e1aeff46b627"
+    }
   },
   "menuFocusHistory": {
     "referenceFrontend": "20261028.8",

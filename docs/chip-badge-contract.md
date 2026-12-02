@@ -1,9 +1,8 @@
-# Chip and Badge design under qualification
+# Chip and Badge contract
 
-This additive `HAUI-NativeKit-I46-C028` implementation is in progress. Original
-research and the initial pure contracts do not establish installed SDK parity.
-Four bindings, independent comparisons, SSR, catalog and retained acceptance
-gates remain required. The published Menu/Expansion evidence remains separate.
+Chip and Badge are public controls for `HAUI-NativeKit-I46-C028`. All four bindings
+take the same controlled state and emit cancelable requests. The installed visual
+matrix covers the measured forms of the controls in Chromium, Firefox and WebKit.
 
 `chipState` produces a frozen literal record with `id`, `label`, `kind`,
 `selected`, `disabled`, `removeOnly`, `removeLabel` and `iconPath`. Default
@@ -41,19 +40,24 @@ resolve on the host as in the pinned originals. Explicit generic host chip and
 button tokens override those aliases, including custom height and icon size.
 Filter and Input selected aliases follow the same host precedence. The source
 exploration covers those combinations without modifying the original styles.
-Chip commands preserve the original150ms/ease-out normal transition; explicit
+Chip commands preserve the original 150ms ease-out transition. Explicit
 zero motion and system reduction remain separately checked. Badge text keeps
 visible overflow so the renderer preserves actual glyph ink at fractional
-inline edges; literal data bounds do not clip that ink. Complete installed and
-all-engine visual qualification is still pending.
+inline edges. The recorded installed matrix contains 156 Chip and 60 Badge
+comparisons, each matching a whole original frame exactly. The Chromium/Linux
+first Tab can vary by one or two pixels with default rasterization. The original
+also changes those pixels after the pointer passes over the focused Chip and
+leaves. The default matrix retains these native frames. The supplemental Linux
+check requires an exact match to the original first Tab with partial
+rasterization disabled in both pages. See the [captured evidence](evidence/native-ui-kit.json).
 
 The pinned [original chips](https://github.com/home-assistant/frontend/tree/20261028.8/src/components/chips)
 mutate filter selection before dispatch and remove their own host after an
 accepted removal. The SDK keeps those operations application-owned. The original
 [badge](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-badge.ts)
 uses a DIV with button semantics: native Enter/Space did not activate it in the
-three-engine research. The SDK uses a real button. Both differences must remain
-explicit in the future parity receipt.
+three-engine research. The SDK uses a real button. The installed behavior
+receipts record these differences.
 
 All four adapter packages expose `Chip` and `Badge` using these same core
 renderers. Explicit registration belongs at the client boundary. Chip uses
@@ -62,8 +66,8 @@ and Angular. Badge follows the shared command convention:
 `onPressRequest`/`onPress`, or `pressRequest`/`press`. The request observer runs
 before the accepted callback and may cancel it. Each binding snapshots the
 validated detail before observation, rejects descendant intents and releases
-its own subscriptions on unmount. These source-level journeys remain distinct
-from clean installed-package and production SSR qualification.
+its own subscriptions on unmount. The compiled adapters exercise these journeys
+from the packed packages.
 
 Dashboard headings use `appearance: 'heading'` for inline status and
 `appearance: 'heading-button'` for a 26 px command. Both use a 16 px icon.
@@ -73,6 +77,5 @@ the 36 px dashboard badge.
 
 Soft-disabled/elevated/filled chips, arbitrary nested content, chip-set toolbar
 coordination, picture badges and HA entity presentation are outside this baseline.
-Native 200% zoom, human VoiceOver, hardware touch, virtual keyboard and Companion
-remain unperformed for this new family. No AA, publication or adoption claim is
-made by this design increment.
+Native 200% zoom, hardware touch, virtual keyboard and Companion remain open for
+this family. Human VoiceOver is deferred.

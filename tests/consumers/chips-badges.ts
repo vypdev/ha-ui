@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import type {Browser,Page} from 'playwright';
 import type {HaChip} from '@vypdev/ha-ui/chip';
 import type {HaBadge} from '@vypdev/ha-ui/badge';
-import {configureCompact,exerciseCompactVisual} from './chip-badge-visual.ts';
+import {configureCompact,exerciseChipFirstTab,exerciseCompactVisual} from './chip-badge-visual.ts';
 import {exerciseInstalledTransient,qualifyPackedTransient} from './transients.ts';
 
 async function nativeCompactAX(page:Page,selector:string,role:string,name:string){
@@ -60,7 +60,7 @@ async function badgeBehavior(page:Page,engine:string){
  const statusAX=engine==='chromium'?await nativeCompactAX(page,'.badge','image','Climate status'):null;
  return{inertStatus:true,namedIconOnlyStatus:true,actualNativeKeyboard:true,originalDIVKeyboardGapIntentionallyFixed:true,cancelableFrozenIntent:true,nativeAX,statusAX,...ownership};
 }
-export const exerciseInstalledChip=(root:string,consumer:string,browser:Browser,origin:string)=>exerciseInstalledTransient(root,consumer,browser,origin,'chip',(a,b,c,d,e)=>exerciseCompactVisual(a,b,c,d,e,'chip'),chipBehavior);
+export const exerciseInstalledChip=(root:string,consumer:string,browser:Browser,origin:string)=>exerciseInstalledTransient(root,consumer,browser,origin,'chip',(a,b,c,d,e)=>exerciseCompactVisual(a,b,c,d,e,'chip'),chipBehavior,exerciseChipFirstTab);
 export const exerciseInstalledBadge=(root:string,consumer:string,browser:Browser,origin:string)=>exerciseInstalledTransient(root,consumer,browser,origin,'badge',(a,b,c,d,e)=>exerciseCompactVisual(a,b,c,d,e,'badge'),badgeBehavior);
 export const qualifyPackedChip=(root:string)=>qualifyPackedTransient(root,'chip',exerciseInstalledChip);
 export const qualifyPackedBadge=(root:string)=>qualifyPackedTransient(root,'badge',exerciseInstalledBadge);

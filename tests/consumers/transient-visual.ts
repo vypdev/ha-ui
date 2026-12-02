@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile,writeFile} from 'node:fs/promises';
 import {join,relative} from 'node:path';
-import type {Page} from 'playwright';
+import type {Browser,Page} from 'playwright';
 import {captureSettledElement} from '../storybook/screenshot.ts';
 import type {rasterAgreement} from '../../tooling/raster.mjs';
 export interface TransientView {narrow?:boolean;rtl?:boolean;scale?:number;anchorBottom?:boolean;}
@@ -65,8 +65,8 @@ export async function transientFrames(original:Page,candidate:Page,output:string
 /** Each state gets its own document/context; original-only probes demonstrate
  * cache-history differences in Chromium rounded-border/outline rasterization.
  * Do not turn those differences into a product pixel allowance. */
-export async function isolatedTransientState<T>(reference:Page,candidate:Page,exercise:(original:Page,installed:Page)=>Promise<T>):Promise<T>{
- const originals=reference.context().browser()!,installed=candidate.context().browser()!,pages:Page[]=[],errors:string[]=[],external:string[]=[];
+export async function isolatedTransientState<T>(reference:Page,candidate:Page,exercise:(original:Page,installed:Page)=>Promise<T>,browser?:Browser):Promise<T>{
+ const originals=browser??reference.context().browser()!,installed=browser??candidate.context().browser()!,pages:Page[]=[],errors:string[]=[],external:string[]=[];
  try{
   for(const [browser,url]of [[originals,reference.url()],[installed,candidate.url()]] as const){
    const page=await browser.newPage({viewport:{width:960,height:400},reducedMotion:'reduce'});pages.push(page);page.on('pageerror',error=>errors.push(error.message));const origin=new URL(url).origin;

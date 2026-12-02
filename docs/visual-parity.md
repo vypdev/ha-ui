@@ -540,12 +540,12 @@ intentional semantic differences remain in their separate reference receipts.
 Local package, production SSR and static checks pass for their recorded cohort;
 remote qualification remains separate from those local observations.
 
-Chip/Badge source exploration currently matches66 complete raw Chromium frames,
-including Assist-specific theme aliases and explicit generic host override
-precedence. This source exploration is not clean installed/all-engine acceptance.
-The independent original runtime uses39 unchanged sources and the same frozen
-registry inputs. Chip comparisons align the original's effective1ms reduced
-capture input on both runtimes; the shipped stronger zero-motion profile is
-checked separately on the actual inner controls in the catalog. No frame is
-masked, edited or resampled. See the [contract](chip-badge-contract.md) for
-current limits and intentional controlled-state/native-button differences.
+The installed Chip and Badge matrix recorded 156 Chip and 60 Badge frames
+matching independent originals exactly across Chromium, Firefox and WebKit.
+It covers Assist-specific theme aliases and generic host override precedence.
+Chip comparisons align the original's effective 1ms reduced-motion input in
+both runtimes. The catalog checks the shipped zero-motion profile on the inner
+controls. Chromium/Linux uses unmodified first Tab and pointer-exit originals
+in the default matrix. A supplemental check compares the unmodified first Tab
+frames directly with partial rasterization disabled on both pages. See the
+[contract](chip-badge-contract.md) for the recorded keyboard and state behavior.

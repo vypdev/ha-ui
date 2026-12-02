@@ -42,9 +42,10 @@ export async function exerciseFrameworkTransients(page:Page){
 
 export type TransientFamily='menu'|'expansion'|'chip'|'badge'|'settings-row'|'progress'|'slider'|'toast';
 type VisualExercise=(original:Page,candidate:Page,output:string,engine:string,theme:string)=>Promise<unknown[]>;
+type SupplementalVisualExercise=(original:Page,candidate:Page,output:string,engine:string,theme:string)=>Promise<unknown>;
 type BehaviorExercise=(page:Page,engine:string)=>Promise<unknown>;
 /** Shared lifecycle only; each family retains its own independent visual/behavior assertions. */
-export async function exerciseInstalledTransient(root:string,consumer:string,chromium:Browser,origin:string,family:TransientFamily,visual:VisualExercise,behavior:BehaviorExercise){
+export async function exerciseInstalledTransient(root:string,consumer:string,chromium:Browser,origin:string,family:TransientFamily,visual:VisualExercise,behavior:BehaviorExercise,supplementalVisual?:SupplementalVisualExercise){
  const fixture=join(consumer,family);await mkdir(fixture);
  for(const name of ['client.ts','index.html'])await writeFile(join(fixture,name),await readFile(resolve(root,'tests/consumers/fixtures',family,name)));
  await writeFile(join(fixture,'tsconfig.json'),JSON.stringify({compilerOptions:{target:'ES2024',module:'NodeNext',moduleResolution:'NodeNext',strict:true,skipLibCheck:false,noEmit:true,lib:['ES2024','DOM','DOM.Iterable'],types:[]},include:['client.ts']}));
@@ -55,8 +56,14 @@ export async function exerciseInstalledTransient(root:string,consumer:string,chr
   for(const[name,type]of [['firefox',firefox],['webkit',webkit]] as const){const browser=await type.launch(name==='firefox'&&isolated!==null?isolated.options:{});owned.push(browser);engines.push({name,browser});}
   for(const {name,browser}of engines){const original=await browser.newPage({viewport:{width:960,height:400},reducedMotion:'reduce'}),candidate=await browser.newPage({viewport:{width:960,height:400},reducedMotion:'reduce'}),errors:string[]=[],external:string[]=[];
    try{for(const[page,allowed]of [[original,referenceOrigin],[candidate,origin]] as const){page.on('pageerror',error=>errors.push(error.message));await page.route('**/*',async route=>{if(route.request().url().startsWith(allowed+'/'))await route.continue();else{external.push(route.request().url());await route.abort();}});}
-    const visuals=[];for(const theme of ['light','dark']){await original.goto(referenceOrigin+'/?family='+family+'&theme='+theme);await candidate.goto(origin+'/'+family+'/dist/index.html?theme='+theme);for(const page of [original,candidate])await page.waitForFunction(()=>document.body.dataset.ready==='true');visuals.push(...await visual(original,candidate,resolve(root,'test-results'),name,theme));}
-    const interactions=await behavior(candidate,name);assert.deepEqual({errors,external},{errors:[],external:[]});receipts.push({engine:name,version:browser.version(),referenceBuild,provenance,visuals,behavior:interactions,errors,external});
+    const visuals=[],supplementalVisuals=[],output=resolve(root,'test-results');
+    for(const theme of ['light','dark']){
+     await original.goto(referenceOrigin+'/?family='+family+'&theme='+theme);await candidate.goto(origin+'/'+family+'/dist/index.html?theme='+theme);
+     for(const page of [original,candidate])await page.waitForFunction(()=>document.body.dataset.ready==='true');
+     visuals.push(...await visual(original,candidate,output,name,theme));
+     if(supplementalVisual&&name==='chromium'&&process.platform==='linux')supplementalVisuals.push(await supplementalVisual(original,candidate,output,name,theme));
+    }
+    const interactions=await behavior(candidate,name);assert.deepEqual({errors,external},{errors:[],external:[]});receipts.push({engine:name,version:browser.version(),referenceBuild,provenance,visuals,...(supplementalVisuals.length?{supplementalVisuals}:{}),behavior:interactions,errors,external});
    }finally{await original.close();await candidate.close();}
   }
   assert.equal(receipts.length,3);await writeFile(resolve(root,'test-results/packed-'+family+'.json'),JSON.stringify({scope:family+': clean installed renderer versus independent unmodified originals. Whole-frame original comparison with explicit per-frame precision; native keyboard, actual Chromium AX, lifecycle and ownership. Human/device qualification remains pending.',receipts},null,2)+'\n');return receipts;
