@@ -135,7 +135,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   const list = createDeviceList(document, navigate, options.deviceList, options.registryCatalog, labelRegistry.get);
   let listScroll: typeof list.element.scrollPosition | undefined;
   shell.append(list.headerActions);
-  const detail = createDeviceDetail(document, toggleEntity);
+  const detail = createDeviceDetail(document, toggleEntity, options.registryCatalog);
   const overview = document.createElement('vyp-ha-data-table');
   const helpers = document.createElement('vyp-ha-feedback');
 
@@ -222,7 +222,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
       devices = [...devices, next];
       showSaved = true;
       navigate({kind: 'detail', id});
-    }, cancelAddDevice, labelRegistry, 'add');
+    }, cancelAddDevice, labelRegistry, options.registryCatalog, 'add');
     addEditor = activeEditor;
     const {locale} = appearance.current;
     content.append(activeEditor.element);
@@ -280,7 +280,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
         devices = devices.map(item => item.id === nextDevice.id ? nextDevice : item);
         showSaved = true;
         returnToDetail();
-      }, returnToDetail, labelRegistry);
+      }, returnToDetail, labelRegistry, options.registryCatalog);
       editor = activeEditor;
       editorId = device.id;
       const {locale} = appearance.current;
@@ -371,16 +371,17 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
     back.state = buttonState({label: copy.back, iconOnly: true, variant: 'plain'});
     edit.state = buttonState({label: copy.edit, iconOnly: true, variant: 'plain'});
     add.state = buttonState({label: copy.addDevice, variant: 'primary', size: 'large'});
+    const dark = theme === 'dark' || (theme === 'system' && systemTheme.matches);
     if (device) {
       list.deactivate();
-      detail.refresh(device, copy, locale);
+      detail.refresh(device, copy, locale, dark);
     } else if (route.kind === 'section') {
       list.deactivate();
       detail.deactivate();
       refreshSection(route.section, copy, locale);
     } else {
       detail.deactivate();
-      list.refresh(devices, copy, locale, theme === 'dark' || (theme === 'system' && systemTheme.matches));
+      list.refresh(devices, copy, locale, dark);
     }
     editor?.refresh(copy, locale);
     brandSelector?.refresh(copy, locale);
@@ -388,7 +389,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
     refreshToast();
   }
 
-  const followSystemTheme = () => {if (appearance.current.theme === 'system' && route.kind === 'list') refresh();};
+  const followSystemTheme = () => {if (appearance.current.theme === 'system') refresh();};
   systemTheme.addEventListener('change', followSystemTheme);
   show(options.route ?? {kind: 'list'});
   root.append(shell);

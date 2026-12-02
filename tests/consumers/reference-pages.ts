@@ -738,6 +738,38 @@ async function exerciseSameDocument(page: Page, url: string) {
   await second.getByText('No activity found.', {exact: true}).waitFor();
 }
 
+async function exerciseDeviceContext(page: Page, url: string) {
+  await page.setViewportSize({width: 360, height: 760});
+  await page.goto(url + 'registry-device-context.html');
+  const firstArea = page.getByRole('link', {name: 'In Machine room', exact: true});
+  await firstArea.waitFor();
+  assert.equal(await firstArea.getAttribute('href'), '#machine-room');
+  const logo = page.getByRole('img', {name: 'Example integration', exact: true});
+  await logo.evaluate(image => (image as HTMLImageElement).decode());
+  assert.equal((await logo.boundingBox())?.height, 30);
+  const integrationIcon = page.locator('.reference-registry-links img[slot=leading]');
+  await integrationIcon.evaluate(image => (image as HTMLImageElement).decode());
+  assert.equal((await integrationIcon.boundingBox())?.width, 24);
+
+  await page.getByRole('button', {name: 'Change appearance', exact: true}).click();
+  await page.getByRole('link', {name: 'En Machine room', exact: true}).waitFor();
+  await page.waitForFunction(() => {
+    const logo = document.querySelector<HTMLImageElement>('.reference-device-brand img');
+    const icon = document.querySelector<HTMLImageElement>('.reference-registry-links img[slot=leading]');
+    return logo?.src.endsWith('context-light.svg') && logo.naturalWidth > 0 &&
+      icon?.src.endsWith('context-dark.svg') && icon.naturalWidth > 0;
+  });
+  await page.getByRole('button', {name: 'Editar dispositivo', exact: true}).press('Enter');
+  const editor = page.locator('vyp-ha-dialog').filter({has: page.locator('form.reference-editor-fields')});
+  await editor.getByRole('button', {name: 'Área Machine room', exact: true}).press('Enter');
+  await page.getByRole('option', {name: 'Service bay', exact: true}).click();
+  await editor.getByRole('button', {name: 'Área Service bay', exact: true}).waitFor();
+  await editor.getByRole('button', {name: 'Actualizar', exact: true}).click();
+  await editor.waitFor({state: 'hidden'});
+  await page.getByRole('link', {name: 'En Service bay', exact: true}).waitFor();
+  assert.equal(await page.getByRole('link', {name: 'En Service bay', exact: true}).getAttribute('href'), '#service-bay');
+}
+
 async function assertRegistrySurface(scope: Page | FrameLocator) {
   const surface = scope.locator('vyp-ha-app-shell').locator('[part=main]');
   const frame = scope.locator('vyp-ha-data-table').locator('[part=frame]');
@@ -1144,10 +1176,32 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
           integrations: [{id: 'mqtt', label: 'MQTT'}, {id: 'zigbee', label: 'Zigbee Home Automation'}]},
       });
     </script></html>`);
+  const registryDeviceContextHtml = join(source, 'registry-device-context.html');
+  const publicDir = join(source, 'public');
+  await mkdir(publicDir);
+  for (const [variant, fill] of [['light', '#009ac7'], ['dark', '#7ecff1']]) {
+    await writeFile(join(publicDir, `context-${variant}.svg`),
+      `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="24" viewBox="0 0 48 24"><rect width="48" height="24" rx="4" fill="${fill}"/></svg>`);
+  }
+  await writeFile(registryDeviceContextHtml, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Device context</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0}</style>
+    <button id="appearance">Change appearance</button><div id="device-context"></div><script type="module">
+      import '@vypdev/ha-ui/fonts.css';
+      import {mountConfiguration} from './configuration.ts';
+      import {initialDevices, registryAreaPath} from './model.ts';
+      const sample = initialDevices.find(item => item.id === 'workshop-sensor');
+      const device = {...sample, area: 'room', integrationIcon: {light: './context-light.svg', dark: './context-dark.svg'},
+        integrationLogo: {light: './context-light.svg', dark: './context-missing.svg'}};
+      const app = mountConfiguration(document.querySelector('#device-context'), {context:'embedded', deviceList:'registry',
+        appearance:{version:1, revision:0, locale:'en', theme:'light'}, route:{kind:'detail', id:device.id}, devices:[device], save:async()=>{},
+        registryCatalog:{floors:[], integrations:[], areas:[{id:'room', label:'Machine room', href:'#machine-room', iconPath:registryAreaPath},
+          {id:'bay', label:'Service bay', href:'#service-bay'}]}});
+      document.querySelector('#appearance').addEventListener('click',()=>app.updateAppearance({version:1, revision:1, locale:'es', direction:'rtl', theme:'dark'}));
+    </script></html>`);
   const outDir = join(source, 'dist');
   const base = '/api/hassio_ingress/reference-pages/';
   await build({root: source, configFile: false, base: './', logLevel: 'error', build: {
-    outDir, rolldownOptions: {input: [join(source, 'index.html'), sameDocumentHtml, registryScrollHtml]},
+    outDir, rolldownOptions: {input: [join(source, 'index.html'), sameDocumentHtml, registryScrollHtml, registryDeviceContextHtml]},
   }});
   const server = await preview({root: source, configFile: false, base, build: {outDir}, logLevel: 'error', preview: {host: '127.0.0.1', port: 0}});
   const address = server.httpServer.address();
@@ -1169,6 +1223,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     await exerciseRegistryEditor(page, url);
     await exerciseFrame(page, parent, url);
     await exerciseSameDocument(page, url);
+    await exerciseDeviceContext(page, url);
     await exerciseRegistryScroll(page, parent, url);
     await exerciseRegistryFacetFilters(page, url);
     await exerciseRegistryColumns(page, url);
@@ -1201,6 +1256,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
         createAndEditLabel: true, labelRegistryIndependentOfDeviceDraft: true, labelDialogFocusRestored: true, localizedLabelEditorInIframe: true,
         searchableLabelColor: true, localizedLabelColor: true, updatedLabelPaletteInIframe: true},
       registryDetail: {columnCounts: [3, 2, 1], sourceOrder: true, focusOnResize: true, links: true, menu: true,
+        customAreaCatalogInDetailAndEditor: true, sameOriginArtworkAndDarkFallback: true,
         relatedDialog: true, disabledEntities: true, activeToggle: true, vetoedToggle: true,
         entityDialogAndFocusReturn: true, groupedRelatedLinks: true,
         activity: {datedGroups: true, narrowScroll: true, detailsAndFocusReturn: true, openOnResize: true, localizedRtl: true, empty: true}},

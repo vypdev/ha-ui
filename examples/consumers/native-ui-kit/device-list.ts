@@ -4,7 +4,7 @@ import {dialogState} from '@vypdev/ha-ui/dialog-contracts';
 import {listState} from '@vypdev/ha-ui/interactive-row-contracts';
 import {menuState} from '@vypdev/ha-ui/menu-contracts';
 import {searchFiltersState} from '@vypdev/ha-ui/search-filters-contracts';
-import {areaName, areas, temperaturePath, type Copy, type Device, type DeviceBrand, type RegistryFilterCatalog, type RegistryLabel, type Route} from './model.js';
+import {areaName, areas, localImage, temperaturePath, type Copy, type Device, type DeviceBrand, type RegistryFilterCatalog, type RegistryLabel, type Route} from './model.js';
 import {createRegistryFilters} from './registry-filters.js';
 import {createRegistryLabelRows} from './registry-label-rows.js';
 
@@ -38,16 +38,6 @@ const batteryPaths = {
   ],
   binaryLow: "M13 14H11V8H13M13 18H11V16H13M16.7 4H15V2H9V4H7.3C6.6 4 6 4.6 6 5.3V20.6C6 21.4 6.6 22 7.3 22H16.6C17.3 22 17.9 21.4 17.9 20.7V5.3C18 4.6 17.4 4 16.7 4Z",
 };
-
-function localImage(document: Document, source: string | undefined) {
-  if (!source) return null;
-  try {
-    const url = new URL(source, document.baseURI);
-    return url.origin === document.location.origin && (url.protocol === 'https:' || url.protocol === 'http:') ? url.href : null;
-  } catch {
-    return null;
-  }
-}
 
 function batteryValue(value: Device['battery']) {
   if (typeof value === 'boolean') return value;

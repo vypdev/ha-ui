@@ -5,7 +5,8 @@ import {dialogState} from '@vypdev/ha-ui/dialog-contracts';
 import {interactiveRowState, listState} from '@vypdev/ha-ui/interactive-row-contracts';
 import {menuState} from '@vypdev/ha-ui/menu-contracts';
 import {switchState} from '@vypdev/ha-ui/switch-contracts';
-import type {Copy, DeviceRegistration, RegistryActivityEntry, RegistryDestination, RegistryDetail, RegistryEntity, RegistryRelation} from './model.js';
+import {localImage, type Copy, type DeviceRegistration, type RegistryActivityEntry, type RegistryArtwork, type RegistryDestination,
+  type RegistryDetail, type RegistryEntity, type RegistryRelation} from './model.js';
 
 const nextPath = 'M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z';
 const externalPath = 'M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3m-2 16H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2z';
@@ -14,7 +15,7 @@ const packagePath = 'M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 
 const plusPath = 'M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z';
 let disclosureId = 0;
 
-function icon(document: Document, path: string, slot?: string) {
+export function icon(document: Document, path: string, slot?: string) {
   const namespace = 'http://www.w3.org/2000/svg';
   const element = document.createElementNS(namespace, 'svg');
   const shape = document.createElementNS(namespace, 'path');
@@ -26,6 +27,30 @@ function icon(document: Document, path: string, slot?: string) {
   shape.setAttribute('d', path);
   element.append(shape);
   return element;
+}
+
+export function createRegistryArtwork(document: Document, parent: HTMLElement, slot?: string) {
+  const image = document.createElement('img');
+  image.referrerPolicy = 'no-referrer';
+  if (slot) image.slot = slot;
+  let selected: string | null = null;
+  let light: string | null = null;
+  image.addEventListener('error', () => {
+    if (light && image.src !== light) image.src = light;
+    else image.remove();
+  });
+  return (artwork: RegistryArtwork | undefined, dark: boolean, alt = '') => {
+    image.alt = alt;
+    const fallback = localImage(document, artwork?.light);
+    const source = dark ? localImage(document, artwork?.dark) ?? fallback : fallback;
+    if (selected === source && light === fallback) return;
+    selected = source;
+    light = fallback;
+    if (source) {
+      image.src = source;
+      if (image.parentElement !== parent) parent.append(image);
+    } else image.remove();
+  };
 }
 
 function listItems(destinations: readonly RegistryDestination[]) {
@@ -301,6 +326,7 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
 
   const links = document.createElement('div');
   const integration = document.createElement('vyp-ha-interactive-row');
+  const integrationArtwork = createRegistryArtwork(document, integration, 'leading');
   const commands = document.createElement('div');
   const visit = document.createElement('a');
   const visitLabel = document.createElement('span');
@@ -429,13 +455,15 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
 
   return {
     element,
-    refresh(id: string, data: RegistryDetail, registration: DeviceRegistration, copy: Copy, locale: string) {
+    refresh(id: string, data: RegistryDetail, registration: DeviceRegistration, copy: Copy, locale: string,
+      artwork: RegistryArtwork | undefined, dark: boolean) {
       if (accepted?.id !== id) reset();
       accepted = {id, data, copy, locale};
       element.hidden = false;
       if (!count) place(1);
       if (links.parentElement !== identity) identity.append(links);
       integration.state = interactiveRowState({id: 'integration', ...data.integration, iconPath: data.integration.iconPath ?? packagePath});
+      integrationArtwork(artwork, dark);
       visit.hidden = !data.visitHref;
       if (data.visitHref) setLink(visit, copy.registryVisit, data.visitHref);
       visitLabel.textContent = copy.registryVisit;

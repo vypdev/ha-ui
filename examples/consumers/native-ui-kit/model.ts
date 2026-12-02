@@ -5,6 +5,11 @@ export interface RegistryDestination {
   readonly href: string;
 }
 
+export interface RegistryArtwork {
+  readonly light: string;
+  readonly dark?: string;
+}
+
 export interface RegistryEntity {
   readonly id: string;
   readonly label: string;
@@ -77,7 +82,8 @@ export interface Device {
   readonly integration?: string;
   readonly integrationIds?: readonly string[];
   readonly relatedAreas?: readonly string[];
-  readonly integrationIcon?: {readonly light: string; readonly dark?: string};
+  readonly integrationIcon?: RegistryArtwork;
+  readonly integrationLogo?: RegistryArtwork;
   /** A numeric percentage or a binary low-battery reading. */
   readonly battery?: number | boolean;
   readonly batteryCharging?: boolean;
@@ -86,8 +92,16 @@ export interface Device {
 
 export interface RegistryFilterCatalog {
   readonly floors: readonly {readonly id: string; readonly label: string; readonly iconPath?: string}[];
-  readonly areas: readonly {readonly id: string; readonly label: string; readonly floorId?: string; readonly iconPath?: string}[];
+  readonly areas: readonly RegistryArea[];
   readonly integrations: readonly {readonly id: string; readonly label: string; readonly iconPath?: string}[];
+}
+
+export interface RegistryArea {
+  readonly id: string;
+  readonly label: string;
+  readonly floorId?: string;
+  readonly iconPath?: string;
+  readonly href?: string;
 }
 
 export interface DeviceBrand {
@@ -141,6 +155,7 @@ export const initialDevices: readonly Device[] = [
 
 export const areas = ['hall', 'patio', 'workshop'] as const;
 // The priority glyph uses Material Design Icons from Pictogrammers. See packages/core/NOTICE.
+export const registryAreaPath = 'M20 2H4C2.9 2 2 2.9 2 4V20C2 21.11 2.9 22 4 22H20C21.11 22 22 21.11 22 20V4C22 2.9 21.11 2 20 2M4 6L6 4H10.9L4 10.9V6M4 13.7L13.7 4H18.6L4 18.6V13.7M20 18L18 20H13.1L20 13.1V18M20 10.3L10.3 20H5.4L20 5.4V10.3Z';
 export const deviceLabels = [
   {value: 'priority', color: '#005a64', iconPath: 'M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z'},
   {value: 'guest', color: '#ffc107'},
@@ -217,7 +232,7 @@ const english = {
   selectBrand: 'Select brand', searchBrand: 'Search for a brand name', clearBrandSearch: 'Clear',
   identity: 'Identification', maintenance: 'Maintenance', notes: 'Maintenance notes',
   review: 'Current reading',
-  registryName: 'Name', deviceInfo: 'Device info', serviceInfo: 'Service info', by: 'by', version: 'Version',
+  registryName: 'Name', registryInArea: 'In {area}', deviceInfo: 'Device info', serviceInfo: 'Service info', by: 'by', version: 'Version',
   registryControls: 'Controls', registrySensors: 'Sensors', registryConfiguration: 'Configuration',
   registryAutomations: 'Automations', registryScripts: 'Scripts', registryScenes: 'Scenes', registryNoEntities: 'No entities',
   registryVisit: 'Visit', registryMenu: 'Menu', registryRelated: 'Related', registryAddTo: 'Add to…',
@@ -263,7 +278,7 @@ const spanish: Copy = {
   selectBrand: 'Seleccionar marca', searchBrand: 'Buscar un nombre de marca', clearBrandSearch: 'Limpiar',
   identity: 'Identificación', maintenance: 'Mantenimiento', notes: 'Notas de mantenimiento',
   review: 'Lectura actual',
-  registryName: 'Nombre', deviceInfo: 'Información del dispositivo', serviceInfo: 'Información del servicio', by: 'por', version: 'Versión',
+  registryName: 'Nombre', registryInArea: 'En {area}', deviceInfo: 'Información del dispositivo', serviceInfo: 'Información del servicio', by: 'por', version: 'Versión',
   registryControls: 'Controles', registrySensors: 'Sensores', registryConfiguration: 'Configuración',
   registryAutomations: 'Automatizaciones', registryScripts: 'Scripts', registryScenes: 'Escenas', registryNoEntities: 'No hay entidades',
   registryVisit: 'Visitar', registryMenu: 'Menú', registryRelated: 'Relacionado', registryAddTo: 'Añadir a…',
@@ -294,6 +309,20 @@ export function copyFor(locale: string): Copy {
 export function areaName(copy: Copy, area: string | null): string {
   const known = areas.find(candidate => candidate === area);
   return known ? copy[known] : area ?? copy.unassigned;
+}
+
+export function registryAreas(copy: Copy, catalog?: RegistryFilterCatalog): readonly RegistryArea[] {
+  return catalog?.areas ?? areas.map(id => ({id, label: copy[id], floorId: id === 'workshop' ? undefined : 'ground'}));
+}
+
+export function localImage(document: Document, source: string | undefined) {
+  if (!source) return null;
+  try {
+    const url = new URL(source, document.baseURI);
+    return url.origin === document.location.origin && (url.protocol === 'https:' || url.protocol === 'http:') ? url.href : null;
+  } catch {
+    return null;
+  }
 }
 
 export type Route = {kind: 'list'} | {kind: 'section'; section: Exclude<RegistrySection, 'devices'>} | {kind: 'detail' | 'edit'; id: string};

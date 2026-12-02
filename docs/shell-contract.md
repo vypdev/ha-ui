@@ -105,3 +105,11 @@ Group existing links under `relatedItems.automation`, `relatedItems.script`, and
 dialog. Omitted update, activity, and Visit destinations hide their controls.
 The application supplies the data and destinations through the same view in
 standalone, framed, and embedded contexts.
+
+Supply `registryCatalog.areas` to share area IDs and labels across the registry
+filters, device detail and editor. An area can include an icon path and an
+optional `href` for the detail header. For a device with `registration.detail`,
+use `integrationLogo` in the header and `integrationIcon` in the integration link.
+The registry list also displays `integrationIcon` in the device row. Each image
+uses a same-origin `light` image and accepts an optional `dark` image. The
+light image serves as the fallback when the dark asset fails.

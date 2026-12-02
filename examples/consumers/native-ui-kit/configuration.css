@@ -248,11 +248,48 @@ vyp-ha-app-shell[data-reference-device-detail]::part(title) {
 .reference-device-version { margin-block-start: var(--ha-space-2, 8px); }
 
 .reference-device-entity[data-registration-brand] {
-  justify-content: flex-end;
+  gap: var(--ha-space-2, 8px);
+}
+
+[data-registration-brand] .reference-device-brand {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  margin-inline-start: auto;
   color: var(--vyp-ha-text, var(--primary-text-color, #141414));
   font-size: var(--ha-font-size-2xl, 24px);
   font-weight: var(--ha-font-weight-bold, 700);
   line-height: 1.25;
+}
+
+.reference-device-brand img {
+  display: block;
+  block-size: 30px;
+  max-inline-size: 100%;
+  object-fit: contain;
+}
+
+.reference-device-brand:has(img) > span {display: none;}
+
+.reference-device-area {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ha-space-2, 8px);
+  min-inline-size: 0;
+  min-block-size: 32px;
+  padding-inline: var(--ha-space-2, 8px);
+  border-radius: var(--ha-border-radius-pill, 9999px);
+  color: var(--primary-color, #009ac7);
+  font-weight: var(--ha-font-weight-medium, 500);
+  text-decoration: none;
+}
+
+.reference-device-area[hidden] {display: none;}
+.reference-device-area svg {flex: none; inline-size: 18px; block-size: 18px;}
+.reference-device-area span {overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+.reference-device-area:any-link:focus-visible {outline: var(--wa-focus-ring, 2px solid currentColor); outline-offset: -2px;}
+
+@media (hover: hover) {
+  .reference-device-area:any-link:hover {background: var(--ha-color-fill-primary-quiet-hover, #e6f6fe);}
 }
 
 .reference-registry-columns,
@@ -283,6 +320,13 @@ vyp-ha-app-shell[data-reference-device-detail]::part(title) {
 .reference-registry-links > vyp-ha-interactive-row {
   --vyp-ha-row-icon-color: var(--primary-color, #009ac7);
   --vyp-ha-row-meta-color: var(--secondary-text-color, #5e5e5e);
+}
+
+.reference-registry-links img[slot=leading] {
+  display: block;
+  inline-size: 24px;
+  block-size: 24px;
+  object-fit: contain;
 }
 
 .reference-registry-identity::part(actions) {

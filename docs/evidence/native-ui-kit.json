@@ -15156,6 +15156,31 @@
     "receiptSha256": {"native": "36e61aa5b15cc3a5f144c437d670e95b77f1e48ee614fd3ec7e40632289ea598", "raster": "c38abb2a3f2a87055f42aedd0f79471d282fc72f440c74aedfd1c8dedeb21744", "embedded": "1ba0a70a244f606d8e4548eb1e03052e3c01afc9b2be1c4d0112233b62921923", "ingress": "8ce009d485114afc9f37bed14ecd5476176d145d13e2a4f7b3f585d3285fdc44", "ingressDeployment": "8cb657173a6675b226ce1b04dae3c2f54d71dbbae9ea9fcd922527a7f89cd2d0"},
     "remaining": "Row integration artwork, compact toolbar and row paint still contribute to the remaining compact frame differences. Whole-screen detail and editor, broader locale and device comparisons, and matching-revision remote CI remain open."
   },
+  "installedRegistryDetailContextQualification": {
+    "baselineRevision": "30331df7a85dd6a1f19ad5e61192ce4a57f1ed3e",
+    "coreCohort": "sha256:dc5c726fd641d00044fe52e22354437035fe548d4f3fc191762cc39350a598ed",
+    "coreArchiveSha256": "b86294300446b67f6f542a685d58ccc5af00d8f9a705b489f3a94d0d3bbb18bd",
+    "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8. The loopback lab's Demo AC supplied its assigned area, Demo logo and integration icon, the AC switch state and five activity entries. The standalone baseline and candidate used identical input data and packaged core bytes. Registry state was read and every editor was dismissed with Cancel.",
+    "upstream": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/config/devices/ha-config-device-page.ts",
+    "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+    "detail": {
+      "pairedJourneys": 12, "viewportsCssPixels": [[360, 840], [1280, 840]], "themes": ["light", "dark"], "locale": "en-US", "direction": "ltr",
+      "equalLogoRectangles": 12, "areaHeightCssPixels": 32, "areaWidthDifferenceCssPixels": 2,
+      "fullFrameChangedPixelsPercentRangeBeforeAndAfter": {"compact": [[8.7606, 8.8932], [1.0721, 1.5542]], "wide": [[4.8266, 4.9936], [2.3198, 2.6865]]}
+    },
+    "editor": {
+      "pairedJourneys": 12, "sameSelectedArea": 12, "equalDialogRectangles": 12,
+      "fullFrameChangedPixelsPercentRange": {"compact": [1.4150, 7.2679], "wide": [5.4015, 8.5445]},
+      "dialogCropChangedPixelsPercentRange": {"chromiumDark": [10.5746, 11.9496], "allOtherPairs": [0.8315, 1.0497]}
+    },
+    "installedReferencePages": "Each engine accepts an app-supplied area link, changes the integration icon across a live appearance update, falls back to the light logo when its dark variant fails, and reflects a saved area in the detail header.",
+    "ingress": {
+      "journeys": 3, "matchingProtectedAssetsPerEngine": 13, "anonymousStatus": 401,
+      "assertions": "A live switch to Spanish, dark theme and RTL updates the area caption and decodes the dark logo and icon. The area appears selected in the editor and is retained after Cancel."
+    },
+    "receiptSha256": {"detail": "6d9e87b03a3f5bb37866237e6057de5e2950d8d8774ab33895b27e910a7bf2f6", "editor": "f032fdb8116dd3c9adf099f70d5aae26ef26f02d4b68fd06201f5ecfa3bec8e8", "editorRegions": "3c8bd5474528adb5d6444d92d0d227b7726ab1844703a3014b4858e5e1aa64a0", "ingress": "53dccca22c265db9e4397c1b05b9280e62efc712cd21e7f6ac61d82158f2a128", "ingressDeployment": "5614beed28b364c398beceae370508e1dd35c1788317d19cb172bd3bae2b4634"},
+    "remaining": "The area label paint, device toolbar overflow and editor paint still differ. The measurements cover one directly assigned device with one active control and its recorded activity. Inferred areas, multiple integrations, physical touch, Companion and matching-revision remote CI remain open."
+  },
   "packedCohortRoundTrip": {
     "candidate": "Two standalone production builds of the registry reference app served at the same origin. The test supplies an app-owned localStorage callback for synthetic device names and reads the accepted names when mounting either build.",
     "previous": {"sourceRevision": "4e9ea4ab9db9744c8842c42355c98079f2736200",
