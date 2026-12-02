@@ -866,7 +866,7 @@
       ],
       "scenario": "Public chips and badges support inert status, selection and remove intents with accessible labels; not private select-only markup.",
       "status": "partial",
-      "evidence": "The default packed matrix compares 156 Chip and 60 Badge frames exactly across Chromium, Firefox and WebKit in the pinned Linux image. The supplemental Linux check compares the first trusted Tab directly with partial rasterization disabled in both pages, including long and RTL Assist Chip variants. See chipFirstTabRasterIsolation for the identical whole frames and the remaining one- or two-pixel variation with default rasterization. Final-revision CI, physical mobile and Companion qualification remain open. VoiceOver is deferred."
+      "evidence": "The Linux ARM64 recheck of the color-picker revision matched 156 Chip and 60 Badge frames across Chromium, Firefox and WebKit. All eight supplemental first-Tab frames matched with partial rasterization disabled in both pages. With the default Chromium setting, two Assist Chip first-Tab frames matched the first native frame and six matched after native pointer exit. The first-Tab differences in those six cases were one or two pixels. See packedChipAndBadgeRecheck and chipFirstTabRasterIsolation. Final-revision CI, physical mobile and Companion qualification remain open. VoiceOver is deferred."
     },
     {
       "id": "HAUI-NativeKit-I46-C029",
@@ -9409,7 +9409,7 @@
     }
   },
   "remainingLimits": [
-    "Common primitives, application composition, optional HA presentation and context bridges remain required",
+    "Installed common primitives, application composition, HA presentation and context consumers have recorded evidence. Whole-page visual comparisons and final-revision acceptance remain open.",
     "Independent dark textarea originals and the remaining native 200% zoom matrix, including the new Menu/Expansion examples, remain pending; actual desktop Chrome320px Spanish/dark passed for both.",
     "Physical touch, virtual keyboard and Companion evidence remain pending. VoiceOver is deferred at the user's request.",
     "No package publication, deployment or application adoption is asserted"
@@ -13519,6 +13519,21 @@
       "packedChip": "32a60dbf8bc0d1849cb1e4d070c8ad0460b5b1b72dd859cfd504b10d6b676edc",
       "packedBadge": "c52bcd041d9a0023e899354c9ff061051132ef74e30f3fa1cf94e1aeff46b627"
     }
+  },
+  "packedChipAndBadgeRecheck": {
+    "testSourceRevision": "da77b6d7d7a839d1e55b0e289873725c63ac02e4",
+    "referenceFrontend": "20261028.8",
+    "coreCohort": "sha256:519053326827b69e38313e6c5d7c19dbd06ece87ddbf45a647f5a27056b69955",
+    "coreArchiveSha256": "cc89732738a0d59f236a945df8813ccee35ae9fb323e11fb17bbb5dd4f4e1595",
+    "platform": "Linux ARM64, Node 24.20.0 and pnpm 10.34.0",
+    "playwrightImageSha256": "f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+    "engines": {"Chromium": "156.0.8078.80", "Firefox": "157.0", "WebKit": "27.2"},
+    "exactWholeFrames": {"chip": 156, "badge": 60},
+    "defaultChromiumAssistFirstTab": {"pairs": 8, "matchedFirstNativeFrame": 2, "matchedAfterNativePointerExit": 6, "firstNativeFrameOnePixelDifference": 5, "firstNativeFrameTwoPixelDifference": 1, "peakChannelDifference": 3},
+    "fullRasterChromiumAssistFirstTab": {"pairs": 8, "matchedFirstNativeFrame": 8},
+    "behavior": "Both installed families verified native keyboard handling, cancellation, disabled and detached behavior, remounting and form isolation across all three engines. Chromium checked the actual accessible nodes for Chip selection and removal and for Badge action and status. No page errors or external requests were recorded.",
+    "receiptSha256": {"chip": "10356c395ef64c81e4a9603f7400020c3f606f14271f75477536ff56e0895002", "badge": "66b64d1316cce4278b98533ff559f7c607f252391fda27c98f56519f41f25c20"},
+    "remaining": "Default Chromium first-Tab raster variation, final-revision remote qualification and real-device validation stay open."
   },
   "menuFocusHistory": {
     "referenceFrontend": "20261028.8",
