@@ -1,5 +1,6 @@
 import {LitElement,css,html,nothing} from 'lit';
-import {interactiveRowState,rowPressDetail,RowListInputError,type InteractiveRowState,type RowPressDetail} from '../interactive-row-contracts.js';
+import {keyed} from 'lit/directives/keyed.js';
+import {interactiveRowState,rowPressDetail,RowListInputError,type InteractiveRowState,type RowPressDetail,type SidebarAvatar} from '../interactive-row-contracts.js';
 import {markComponent,registerComponent} from './registration.js';
 import {RippleController,rippleStyles,rippleTemplate} from './ripple.js';
 
@@ -22,6 +23,15 @@ export class HaInteractiveRow extends LitElement{
   .surface{position:relative;display:flex;align-items:center;inline-size:100%;min-inline-size:0;gap:var(--vyp-ha-row-gap,var(--ha-row-item-gap,var(--ha-space-4,16px)));padding-block:var(--vyp-ha-row-padding-block,var(--ha-row-item-padding-block,var(--ha-space-3,12px)));padding-inline:var(--vyp-ha-row-padding-inline,var(--ha-row-item-padding-inline,var(--ha-space-4,16px)));min-block-size:var(--vyp-ha-row-min-height,var(--ha-row-item-min-height,48px));box-sizing:border-box;border-radius:var(--ha-list-item-focus-radius,var(--ha-border-radius-sm,4px));outline:var(--ha-list-item-focus-width,2px) solid transparent;outline-offset:var(--vyp-ha-row-focus-offset,var(--ha-list-item-focus-offset,-2px));transition:outline-color var(--vyp-ha-motion-duration,var(--ha-animation-duration-fast,150ms)) ease-out,background-color var(--vyp-ha-motion-duration,var(--ha-animation-duration-fast,150ms)) ease-out;}
   .content{flex:1 1 auto;min-inline-size:0;display:flex;flex-direction:column;justify-content:center;}.headline,.supporting{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.supporting{color:var(--vyp-ha-text-secondary,var(--secondary-text-color,#595959));font-size:var(--ha-font-size-s,12px);}
   .leading,.trailing{display:flex;align-items:center;flex:0 0 auto;min-inline-size:0;max-inline-size:100%;}.leading{color:var(--vyp-ha-row-icon-color,inherit);}.trailing{color:var(--vyp-ha-row-meta-color,inherit);}.leading svg{display:block;inline-size:var(--mdc-icon-size,24px);block-size:var(--mdc-icon-size,24px);fill:currentColor;flex:none;}
+  .surface.profile{padding-inline:var(--ha-space-2,8px) 0;}
+  .avatar{position:relative;display:grid;place-items:center;inline-size:32px;block-size:32px;overflow:hidden;border-radius:var(--ha-picture-border-radius,var(--ha-border-radius-lg,12px));background:var(--light-primary-color,#e1f4fa);color:var(--text-light-primary-color,var(--primary-text-color,#141414));font-size:var(--ha-font-size-m,14px);}
+  .avatar.long-initials{font-size:var(--ha-font-size-s,12px);}
+  .avatar img{position:absolute;inset:0;display:block;inline-size:100%;block-size:100%;object-fit:cover;}
+  .avatar img[hidden]{display:none;}
+  .sidebar-count{flex:none;justify-content:center;align-items:center;overflow:hidden;white-space:nowrap;pointer-events:none;background:var(--accent-color,#ff9800);color:var(--text-accent-color,var(--text-primary-color,#fff));font-weight:normal;}
+  .sidebar-count-inline{display:var(--vyp-ha-sidebar-count-inline,inline-flex);min-inline-size:8px;border-radius:var(--ha-border-radius-xl,16px);line-height:normal;padding:2px 6px;}
+  .sidebar-count-rail{display:var(--vyp-ha-sidebar-count-rail,none);position:absolute;inset-block-start:4px;inset-inline-start:26px;min-inline-size:16px;max-inline-size:calc(100% - 26px);box-sizing:border-box;border-radius:var(--ha-border-radius-md,8px);font-size:.65em;line-height:var(--ha-line-height-expanded,2);padding-inline:4px;}
+  @media(forced-colors:active){.sidebar-count,.avatar{outline:1px solid CanvasText;outline-offset:-1px;}}
   slot{display:contents;}slot[hidden],.leading[hidden],.trailing[hidden],.secondary[hidden]{display:none;}::slotted(*){max-inline-size:100%;}::slotted([data-vyp-ha-row-projection]){display:contents;}
   .secondary{box-sizing:border-box;display:flex;align-items:center;flex-wrap:wrap;gap:var(--vyp-ha-row-secondary-gap,4px);max-inline-size:100%;padding-inline-end:var(--vyp-ha-row-padding-inline,var(--ha-row-item-padding-inline,var(--ha-space-4,16px)));}
   .primary[aria-disabled=true]{color:var(--disabled-text-color,#a6a6a6);cursor:default;}.primary[aria-disabled=true] .ripple{display:none;}
@@ -61,13 +71,33 @@ export class HaInteractiveRow extends LitElement{
   const detail=rowPressDetail({id:state.id,kind:state.href===null?'action':'navigation'});
   if(!this.dispatchEvent(new CustomEvent('ha-row-request',{detail,bubbles:true,composed:true,cancelable:true})))event.preventDefault();
  }
+ #avatarImage(image:SidebarAvatar['image']):string|null{
+  if(!image)return null;
+  const document=this.ownerDocument;
+  const url=URL.parse(image,document.baseURI);
+  return url&&url.origin===new URL(document.URL).origin?url.href:null;
+ }
+ #avatar(avatar:SidebarAvatar){
+  const image=this.#avatarImage(avatar.image);
+  const initialsClass=Array.from(avatar.initials).length>2?'avatar long-initials':'avatar';
+  const portrait=image===null?nothing:keyed(image,html`<img alt="" src=${image} hidden referrerpolicy="no-referrer"
+   @load=${(event:Event)=>{(event.currentTarget as HTMLImageElement).hidden=false;}}>`);
+  return html`<span class=${initialsClass} part="sidebar-avatar"><bdi>${avatar.initials}</bdi>${portrait}</span>`;
+ }
  protected render(){
   const state=this.state;if(!state)return nothing;const selected=state.current||state.pressed===true;
-  const content=html`<span class="paint"><span class="current-layer" ?hidden=${!selected}></span><span class=${selected?'surface selected':'surface'} part="surface">${rippleTemplate()}
-   <span class="leading" part="leading" ?hidden=${!this.#slots.leading&&!state.iconPath} inert aria-hidden="true"><slot name="leading" ?hidden=${!this.#slots.leading}></slot>${!this.#slots.leading&&state.iconPath?html`<svg viewBox="0 0 24 24" focusable="false"><path d=${state.iconPath}></path></svg>`:nothing}</span>
-   <span class="content"><span class="headline" part="headline">${state.label}</span>${state.description?html`<span class="supporting" part="supporting-text" id="description" aria-hidden="true">${state.description}</span>`:nothing}</span>
+  const {sidebarAvatar,sidebarCount}=state;
+  const leading=this.#slots.leading?nothing:sidebarAvatar?this.#avatar(sidebarAvatar):state.iconPath?html`<svg viewBox="0 0 24 24" focusable="false"><path d=${state.iconPath}></path></svg>`:nothing;
+  const surfaceClass='surface'+(selected?' selected':'')+(sidebarAvatar&&!this.#slots.leading?' profile':'');
+  const descriptionIds=[state.description&&'description',sidebarCount&&'sidebar-count-description'].filter(Boolean).join(' ');
+  const describedBy=descriptionIds||nothing;
+  const content=html`<span class="paint"><span class="current-layer" ?hidden=${!selected}></span><span class=${surfaceClass} part="surface">${rippleTemplate()}
+   <span class="leading" part="leading" ?hidden=${!this.#slots.leading&&leading===nothing} inert aria-hidden="true"><slot name="leading" ?hidden=${!this.#slots.leading}></slot>${leading}</span>
+   <span class="content"><span class="headline" part="headline">${state.label}</span>${state.description?html`<span class="supporting" part="supporting-text" id="description" aria-hidden="true">${state.description}</span>`:nothing}
+    ${sidebarCount?html`<span id="sidebar-count-description" hidden>${sidebarCount.description}</span>`:nothing}</span>
+   ${sidebarCount?html`<span class="sidebar-count sidebar-count-inline" part="sidebar-count" aria-hidden="true"><bdi>${sidebarCount.text}</bdi></span><span class="sidebar-count sidebar-count-rail" part="sidebar-count-rail" aria-hidden="true"><bdi>${sidebarCount.text}</bdi></span>`:nothing}
    <span class="trailing" part="trailing" ?hidden=${!this.#slots.trailing} inert aria-hidden="true"><slot name="trailing"></slot></span></span></span>`;
-  return html`<div class="row" part="row">${state.href===null?html`<button class="primary" part="primary" type="button" ?disabled=${state.disabled} aria-disabled=${String(state.disabled)} aria-describedby=${state.description?'description':nothing} aria-pressed=${state.pressed===null?nothing:String(state.pressed)} @click=${(event:MouseEvent)=>this.#press(event,state)}>${content}</button>`:html`<a class="primary" part="primary" role="link" href=${state.disabled?nothing:state.href} aria-disabled=${String(state.disabled)} aria-describedby=${state.description?'description':nothing} aria-current=${state.current?'page':nothing} @click=${(event:MouseEvent)=>this.#press(event,state)}>${content}</a>`}
+  return html`<div class="row" part="row">${state.href===null?html`<button class="primary" part="primary" type="button" ?disabled=${state.disabled} aria-disabled=${String(state.disabled)} aria-describedby=${describedBy} aria-pressed=${state.pressed===null?nothing:String(state.pressed)} @click=${(event:MouseEvent)=>this.#press(event,state)}>${content}</button>`:html`<a class="primary" part="primary" role="link" href=${state.disabled?nothing:state.href} aria-disabled=${String(state.disabled)} aria-describedby=${describedBy} aria-current=${state.current?'page':nothing} @click=${(event:MouseEvent)=>this.#press(event,state)}>${content}</a>`}
    <span class="secondary" part="secondary" ?hidden=${!this.#slots.secondary}><slot name="secondary"></slot></span></div>`;
  }
 }

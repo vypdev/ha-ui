@@ -49,6 +49,39 @@ test('empty binding wrappers collapse while SVG fallback and later projected tex
  wrapper.textContent='Custom icon';await new Promise<void>(resolve=>queueMicrotask(resolve));await settled(row);expect(row.shadowRoot!.querySelector('svg')).toBe(null);expect(row.shadowRoot!.querySelector('slot[name=leading]')!.hasAttribute('hidden')).toBe(false);
  wrapper.textContent='';await new Promise<void>(resolve=>queueMicrotask(resolve));await settled(row);expect(row.shadowRoot!.querySelector('svg')).not.toBe(null);
 });
+test('sidebar profile falls back to initials and decorates the existing link or command',async()=>{
+ const decorations={sidebarCount:{text:'2',description:'2 waiting requests'},sidebarAvatar:{initials:'AXL',image:'https://example.test/portrait.png'}};
+ const row=await mount(decorations),root=row.shadowRoot!,avatar=()=>root.querySelector('[part=sidebar-avatar]')!;
+ expect(avatar().textContent).toBe('AXL');
+ expect(avatar().getBoundingClientRect().width).toBe(32);
+ expect(avatar().getBoundingClientRect().height).toBe(32);
+ expect(getComputedStyle(avatar()).fontSize).toBe('12px');
+ expect(avatar().querySelector('img')).toBeNull();
+ await expect.element(row.focusTarget!).toHaveAccessibleName('General');
+ await expect.element(row.focusTarget!).toHaveAccessibleDescription('Configure this application 2 waiting requests');
+ const base=document.createElement('base');base.href='about:blank';document.head.append(base);
+ try{
+  row.state=state({...decorations,sidebarAvatar:{initials:'HA',image:'./portrait.png'}});await settled(row);
+  expect(avatar().textContent).toBe('HA');expect(avatar().querySelector('img')).toBeNull();
+ }finally{base.remove();}
+ expect(getComputedStyle(avatar()).fontSize).toBe('14px');
+ row.state=state({href:'#profile',sidebarAvatar:{initials:'HA',image:'/missing-avatar-a.png'}});await settled(row);
+ const first=avatar().querySelector('img')!;
+ expect(first.hidden).toBe(true);
+ first.dispatchEvent(new Event('load'));
+ expect(first.hidden).toBe(false);
+ row.state=state({href:'#profile',sidebarAvatar:{initials:'HA',image:'/missing-avatar-b.png'}});await settled(row);
+ expect(first.isConnected).toBe(false);
+ expect(avatar().querySelector('img')!.hidden).toBe(true);
+ await expect.element(row.focusTarget!).toHaveAccessibleName('General');
+ const projected=document.createElement('span');projected.slot='leading';projected.textContent='Override';row.append(projected);
+ await expect.poll(()=>root.querySelector('[part=sidebar-avatar]')).toBeNull();
+ projected.remove();
+ await expect.poll(()=>root.querySelector('[part=sidebar-avatar]')).not.toBeNull();
+ row.state=state({href:'#profile',sidebarAvatar:{initials:'US'}});await settled(row);
+ expect(avatar().textContent).toBe('US');
+ expect(avatar().querySelector('img')).toBeNull();
+});
 test('selected paint, actual target geometry and focus overrides remain effective styles',async()=>{
  const row=await mount({pressed:true});row.style.cssText='width:296px;--vyp-ha-row-selected-color:rgb(10,20,30);--vyp-ha-row-focus-background:rgb(4,5,6);--vyp-ha-focus-ring:solid 3px rgb(1,2,3);--vyp-ha-motion-duration:0ms';
  const surface=row.shadowRoot!.querySelector('.surface')!,layer=row.shadowRoot!.querySelector('.current-layer')!;expect(getComputedStyle(row.shadowRoot!.querySelector('.headline')!).color).toBe('rgb(10, 20, 30)');expect(getComputedStyle(layer).backgroundColor).toBe('rgb(10, 20, 30)');expect(getComputedStyle(layer).opacity).toBe('0.12');

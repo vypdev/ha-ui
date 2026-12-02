@@ -26,6 +26,8 @@ export class HaAppShell extends LitElement {
     }
     .shell[data-sidebar-collapsed] > .sidebar {
       --vyp-ha-sidebar-label-clip: inset(50%);
+      --vyp-ha-sidebar-count-inline: none;
+      --vyp-ha-sidebar-count-rail: inline-flex;
     }
     .main {position: relative; min-inline-size: 0; min-block-size: var(--ha-shell-min-block-size, 0px);}
     header, .drawer-title {

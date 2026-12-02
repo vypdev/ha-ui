@@ -10,6 +10,22 @@ test('sidebar appearance preserves the accepted list contract',()=>{
  expect(moveListFocus(state,null,'last')).toBe('areas');
  expect(()=>list({appearance:'unknown'})).toThrow('invalid_list');
 });
+test('sidebar counters and avatars are bounded, immutable, application-supplied data',()=>{
+ const sidebarCount={text:'٩+',description:'تسعة إشعارات جديدة'};
+ const sidebarAvatar={initials:'AXL',image:'./profile.png'};
+ const item=list({appearance:'sidebar',items:[row({sidebarCount,sidebarAvatar})]}).items[0];
+ sidebarCount.text='Updated';sidebarAvatar.initials='Updated';
+ expect(item.sidebarCount).toEqual({text:'٩+',description:'تسعة إشعارات جديدة'});
+ expect(item.sidebarAvatar).toEqual({initials:'AXL',image:'./profile.png'});
+ expect(Object.isFrozen(item.sidebarCount)&&Object.isFrozen(item.sidebarAvatar)).toBe(true);
+ expect(interactiveRowState(row({sidebarAvatar:{initials:'HA'}})).sidebarAvatar).toEqual({initials:'HA'});
+ for(const count of [false,null,{}, {text:'9+'}, {text:'123456789',description:'Queue'}, {text:'3',description:' '}, {text:'3',description:'x'.repeat(257)}, {text:'3',description:'3 messages',html:true}]){
+  expect(()=>interactiveRowState(row({sidebarCount:count}))).toThrow('invalid_interactive_row');
+ }
+ for(const avatar of [null,{}, {initials:'x'.repeat(13)}, {initials:'\n'}, {initials:'HA',image:'javascript:alert(1)'}, {initials:'HA',image:null}, {initials:'HA',extra:true}]){
+  expect(()=>interactiveRowState(row({sidebarAvatar:avatar}))).toThrow('invalid_interactive_row');
+ }
+});
 const invalid=(read:()=>unknown,code='invalid_interactive_row')=>{expect(read).toThrow(RowListInputError);try{read();}catch(error){expect((error as RowListInputError).code).toBe(code);expect((error as Error).message).toBe(code);}};
 
 test('independent actions normalize immutable literal text without changing the passive Row contract',()=>{

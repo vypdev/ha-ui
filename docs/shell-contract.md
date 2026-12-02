@@ -93,6 +93,19 @@ In the collapsed shell the captions are visually clipped while the native links
 retain their accessible names and navigation behavior.
 The device detail example uses its existing back action as the leading control.
 
+Set `sidebarCount` on a row with display `text` and a localized `description`,
+such as `7` and `7 new notifications`. The pill moves from the end of the row
+to the icon when the sidebar is collapsed. The accessible description stays
+associated with the same link or command. Update the row state when the
+application accepts a new count. Use a short display value that fits above the
+rail icon, and put the full localized count in `description`.
+
+A footer row can display its profile through `sidebarAvatar`. Supply
+`initials` and optionally an `image` URL from the app's origin. The 32 px
+avatar displays initials while the image loads and on load failure. The row
+label identifies the profile and a projected `leading` slot takes precedence
+over the avatar. The application supplies the profile data and destination.
+
 Supply localized labels for the navigation landmark and open/close buttons.
 Host appearance follows the surrounding theme variables, including
 `--header-height`, `--ha-sidebar-width`, and Home Assistant's header and sidebar

@@ -44,7 +44,7 @@ test('the pure contract does not acquire framework or application imports', () =
   expect(imports(readFileSync('packages/core/src/menu-contracts.ts','utf8'))).toEqual(['./interactive-row-contracts.js','./presentation-text.js']);
   expect(imports(readFileSync('packages/core/src/expansion-contracts.ts','utf8'))).toEqual(['./presentation-text.js']);
   expect(imports(readFileSync('packages/core/src/tooltip-contracts.ts','utf8'))).toEqual(['./presentation-text.js']);
-  expect(imports(readFileSync('packages/core/src/interactive-row-contracts.ts','utf8'))).toEqual(['./contracts.js','./layout-contracts.js']);
+  expect(imports(readFileSync('packages/core/src/interactive-row-contracts.ts','utf8'))).toEqual(['./contracts.js','./layout-contracts.js','./presentation-text.js']);
   expect(imports(readFileSync('packages/core/src/checkbox-contracts.ts','utf8'))).toEqual(['./presentation-text.js']);
   expect(imports(readFileSync('packages/core/src/select-contracts.ts','utf8'))).toEqual(['./presentation-text.js']);
   expect(imports(readFileSync('packages/core/src/field-contracts.ts','utf8'))).toEqual(['./presentation-text.js']);

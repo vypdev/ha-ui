@@ -56,6 +56,7 @@ describe('application shell', () => {
     list.slot = 'sidebar';
     list.state = listState({appearance: 'sidebar', kind: 'navigation', label: 'Destinations', items: Array.from({length: 30}, (_, i) => ({
       id: `page-${i}`, label: `Page ${i}`, href: `#page-${i}`, current: i === 0, iconPath: 'M2 2H22V22H2Z',
+      ...(i === 0 && {sidebarCount:{text:'7',description:'7 new devices'}}),
     }))});
     const control = document.createElement('button');
     control.textContent = 'Change sidebar density';
@@ -82,18 +83,31 @@ describe('application shell', () => {
     const row = list.shadowRoot!.querySelector('vyp-ha-interactive-row')!;
     const paint = row.shadowRoot!.querySelector('[part=surface]')!;
     const headline = row.shadowRoot!.querySelector('[part=headline]')!;
+    const inlineCount = row.shadowRoot!.querySelector('[part=sidebar-count]')!;
+    const railCount = row.shadowRoot!.querySelector('[part=sidebar-count-rail]')!;
     expect(paint.getBoundingClientRect().height).toBe(40);
     expect(row.focusTarget!.getBoundingClientRect().height).toBe(44);
     expect(getComputedStyle(headline).clipPath).toBe('none');
+    expect(getComputedStyle(inlineCount).display).toBe('flex');
+    expect(getComputedStyle(railCount).display).toBe('none');
+    await expect.element(page.getByRole('link', {name:'Page 0',exact:true})).toHaveAccessibleDescription('7 new devices');
     await page.getByRole('button', {name: 'Change sidebar density'}).click();
     await expect.poll(() => aside.getBoundingClientRect().width).toBe(56);
     expect(getComputedStyle(headline).clipPath).toBe('inset(50%)');
+    expect(getComputedStyle(inlineCount).display).toBe('none');
+    expect(getComputedStyle(railCount).display).toBe('flex');
+    expect(railCount.getBoundingClientRect().left-paint.getBoundingClientRect().left).toBe(26);
+    const {items,...listOptions}=list.state!;
+    list.state=listState({...listOptions,items:[{...items[0],sidebarCount:{text:'8',description:'8 new devices'}},...items.slice(1)]});
+    await expect.element(page.getByRole('link', {name:'Page 0',exact:true})).toHaveAccessibleDescription('8 new devices');
+    expect(railCount.textContent).toBe('8');
     const contentRow = contentList.shadowRoot!.querySelector('vyp-ha-interactive-row')!;
     expect(getComputedStyle(contentRow.shadowRoot!.querySelector('[part=headline]')!).clipPath).toBe('none');
     await expect.element(page.getByRole('link', {name: 'Page 0', exact: true})).toHaveAttribute('aria-current', 'page');
     expect(document.activeElement).toBe(control);
     host.dir = 'rtl';
     expect(aside.getBoundingClientRect().right).toBe(host.getBoundingClientRect().right);
+    expect(paint.getBoundingClientRect().right-railCount.getBoundingClientRect().right).toBe(26);
 
     host.addEventListener('ha-shell-request', event => {host.state = {...host.state!, drawerOpen: event.detail.open};});
     host.style.width = '320px';
@@ -103,6 +117,8 @@ describe('application shell', () => {
     expect(drawer.getBoundingClientRect().width).toBe(256);
     expect(drawer.getBoundingClientRect().right).toBe(window.innerWidth);
     expect(getComputedStyle(headline).clipPath).toBe('none');
+    expect(getComputedStyle(inlineCount).display).toBe('flex');
+    expect(getComputedStyle(railCount).display).toBe('none');
     await expect.element(page.getByRole('link', {name: 'Documentation'})).toBeVisible();
     await userEvent.keyboard('{Escape}');
     await expect.poll(() => drawer.open).toBe(false);

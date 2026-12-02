@@ -966,7 +966,7 @@
       ],
       "scenario": "Standalone shell/header/sidebar/drawer works at desktop/tablet/phone widths, including keyboard overlay dismissal, scroll and focus return.",
       "status": "partial",
-      "evidence": "The standalone shell docks its sidebar above 870 px of container width and uses a modal drawer at 870 px or less. Home Assistant uses the same breakpoint for viewport width. The registry opts to show its Back link at both sizes and puts Reset view in the wide and compact overflow menus. The Back target and search field matched native bounds in 36 comparisons, including each browser's intrinsic width at 871 px. Installed tests cover retained input across width changes, keyboard dismissal, cancellation, focus return and teardown. Six genuine Ingress journeys also preserved focus and the search query while changing appearance and navigating. The floating action slot matched the native Add device button bounds in 36 comparisons and kept the final row above the button. See registryResponsiveToolbarQualification, compactRegistryOverflowQualification, registryFloatingActionQualification and registryHeaderParity."
+      "evidence": "The standalone shell docks its sidebar above 870 px of container width and uses a modal drawer at 870 px or less. Home Assistant uses the same breakpoint for viewport width. The registry opts to show its Back link at both sizes and puts Reset view in the wide and compact overflow menus. The Back target and search field matched native bounds in 36 comparisons, including each browser's intrinsic width at 871 px. Installed tests cover retained input across width changes, keyboard dismissal, cancellation, focus return and teardown. Six genuine Ingress journeys also preserved focus and the search query while changing appearance and navigating. The floating action slot matched the native Add device button bounds in 36 comparisons and kept the final row above the button. The fixed standalone group matched 24 desktop originals with counts and avatars. Six emulated touch journeys exercised the RTL drawer at 320 and 360 px. See installedSidebarCountsAndAvatar, registryResponsiveToolbarQualification, compactRegistryOverflowQualification, registryFloatingActionQualification and registryHeaderParity."
     },
     {
       "id": "HAUI-NativeKit-I46-C039",
@@ -15269,6 +15269,29 @@
       "ingressBundle": "98a6ea18e37b0fd8c8814480e38f8fb692961b0b531b1ed25a3b6593a8a00cf4"
     },
     "remaining": "Stock sidebar screenshots use English LTR. Native drawer raster, live count badges, the user avatar, Chromium area-link paint, whole-page parity, physical phones and tablets, and matching-revision remote CI remain open."
+  },
+  "installedSidebarCountsAndAvatar": {
+    "baselineRevision": "96183e355d93edf84b26de025125e04f8148c55e",
+    "coreCohort": "sha256:7ccb21fad55b558fd4f5a5be497fbb1b62bd93d44f5df2b5903c0d424a7d783a",
+    "coreArchiveSha256": "167ae42b7061f2f642b074215714c628705aa1e60bd0454b25efe4506b25ec10",
+    "reference": "Home Assistant Core 2026.11.3 / frontend 20261028.8. The installed fixture receives the synthetic lab's two visible stock counts and profile initials. The stock renderer and styles are unmodified. Sidebar collapse uses transient browser state.",
+    "upstream": {
+      "sidebar": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-sidebar.ts",
+      "avatar": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/user/ha-user-badge.ts"
+    },
+    "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+    "desktop": {
+      "pairedJourneys": 24, "viewportsCssPixels": [[1024, 840], [1280, 840]], "themes": ["light", "dark"], "sidebarWidthsCssPixels": [256, 56],
+      "matchedBadgeRects": 48, "matchedAvatarRects": 24, "exactFixedGroupCrops": 24, "exactFullSidebarCrops": 12,
+      "fixedGroupChangedPixelsPercentBeforeAndAfter": [[7.3026, 17.7641], [0, 0]], "fullSidebarChangedPixelsPercentAfter": [0, 0.5607],
+      "cropScope": "The fixed group uses y=692 through 839 and includes the configuration command, notifications and the profile. The full-sidebar crop uses y=0 through 839. The final separator column is excluded from the two crops."
+    },
+    "touchEmulation": {
+      "journeys": 6, "viewportsCssPixels": [[320, 720], [360, 720]], "locale": "ar", "theme": "dark", "direction": "rtl",
+      "assertions": "Touch opens the 256 px drawer on the right, with full labels and a visible count. A same-origin portrait loads. Updating the image to another origin restores initials without a request to that origin. Closing by touch restores trigger focus."
+    },
+    "receiptSha256": {"desktop": "228b46f1a99ff1fa4e2dab10970eb93948aea9488c4879a96e4f0d5e34713660", "touchEmulation": "5a858dcbb00fff22635c6e759433a55c8b9e8ef8748f79e0b21ba472545b2eec"},
+    "remaining": "The stock captures cover English LTR and initials. Native drawer and profile-picture raster comparison, physical Android and iOS, Companion and matching-revision remote CI remain open."
   },
   "packedCohortRoundTrip": {
     "candidate": "Two standalone production builds of the registry reference app served at the same origin. The test supplies an app-owned localStorage callback for synthetic device names and reads the accepted names when mounting either build.",

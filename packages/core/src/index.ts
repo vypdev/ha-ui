@@ -31,7 +31,7 @@ export {RadioInputError,radioState,radioChecked,radioName,radioValue,radioChange
 export type {RadioState,RadioChangeReason,RadioChangeDetail,RadioValidity,RadioValue,RadioSelection,RadioGroupState,RadioValueDetail} from './radio-contracts.js';
 
 export {interactiveRowState,listState,rowPressDetail,moveListFocus,RowListInputError} from './interactive-row-contracts.js';
-export type {InteractiveRowState,ListState,RowPressDetail,ListMovement,RowListErrorCode} from './interactive-row-contracts.js';
+export type {InteractiveRowState,ListState,RowPressDetail,ListMovement,RowListErrorCode,SidebarAvatar,SidebarCount} from './interactive-row-contracts.js';
 
 export {tooltipState,tooltipRequestDetail,TooltipInputError} from './tooltip-contracts.js';
 export type {TooltipState,TooltipPlacement,TooltipReason,TooltipRequestDetail} from './tooltip-contracts.js';

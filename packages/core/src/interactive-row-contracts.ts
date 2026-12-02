@@ -1,5 +1,15 @@
 import {navigationState} from './contracts.js';
 import {rowState} from './layout-contracts.js';
+import {presentationText} from './presentation-text.js';
+
+export interface SidebarCount {
+ readonly text:string;
+ readonly description:string;
+}
+export interface SidebarAvatar {
+ readonly initials:string;
+ readonly image?:string;
+}
 
 export interface InteractiveRowState {
  readonly id:string;
@@ -10,6 +20,8 @@ export interface InteractiveRowState {
  readonly current:boolean;
  readonly pressed:boolean|null;
  readonly iconPath:string|null;
+ readonly sidebarCount?:SidebarCount;
+ readonly sidebarAvatar?:SidebarAvatar;
 }
 export interface ListState {
  readonly kind:'list'|'navigation';
@@ -32,14 +44,31 @@ function source(raw:unknown,keys:readonly string[],required:readonly string[]):R
 function identifier(raw:unknown):string{
  return navigationState({kind:'panels',label:'Item',selected:null,items:[{id:raw,label:'Item'}]}).items[0].id;
 }
+
+function sidebarCountState(raw:unknown):SidebarCount {
+ const {text,description}=source(raw,['text','description'],['text','description']);
+ if(!presentationText(text,8)||!presentationText(description,256))throw new RowListInputError('invalid_interactive_row');
+ return Object.freeze({text,description});
+}
+
+function sidebarAvatarState(raw:unknown):SidebarAvatar {
+ const {initials,image}=source(raw,['initials','image'],['initials']);
+ if(!presentationText(initials,12))throw new RowListInputError('invalid_interactive_row');
+ if(image===undefined)return Object.freeze({initials});
+ const resource=navigationState({kind:'navigation',label:'Avatar',selected:null,items:[{id:'avatar',label:'Avatar',href:image}]}).items[0].href!;
+ return Object.freeze({initials,image:resource});
+}
 /** Current navigation-row presentation; the retained passive Row has its own unchanged contract. */
 export function interactiveRowState(raw:unknown):InteractiveRowState{
  return guard(()=>{
-  const {id,label,description,href,disabled,iconPath,current=false,pressed=null}=source(raw,['id','label','description','href','disabled','current','pressed','iconPath'],['id','label']);
+  const {id,label,description,href,disabled,iconPath,current=false,pressed=null,sidebarCount,sidebarAvatar}=source(raw,
+   ['id','label','description','href','disabled','current','pressed','iconPath','sidebarCount','sidebarAvatar'],['id','label']);
   const text=rowState({label,description});
   const item=navigationState({kind:href==null?'panels':'navigation',label:'Item',selected:null,items:[{id,label:text.label,href,disabled,iconPath}]}).items[0];
   if(typeof current!=='boolean'||pressed!==null&&typeof pressed!=='boolean'||item.href===null&&current||item.href!==null&&pressed!==null)throw new RowListInputError('invalid_interactive_row');
-  return Object.freeze({id:item.id,label:text.label,description:text.description,href:item.href,disabled:item.disabled,current,pressed,iconPath:item.iconPath??null});
+  return Object.freeze({id:item.id,label:text.label,description:text.description,href:item.href,disabled:item.disabled,current,pressed,
+   iconPath:item.iconPath??null,...(sidebarCount===undefined?{}:{sidebarCount:sidebarCountState(sidebarCount)}),
+   ...(sidebarAvatar===undefined?{}:{sidebarAvatar:sidebarAvatarState(sidebarAvatar)})});
  },'invalid_interactive_row');
 }
 /** A bounded list snapshots row data; routing, accepted current/pressed state and operations stay app-owned. */
