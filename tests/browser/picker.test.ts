@@ -1,3 +1,4 @@
+import axe from 'axe-core';
 import {afterEach, expect, test, vi} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
 import {areaPickerState, entityPickerState, iconPickerState, type PickerState} from '../../packages/core/src/picker-contracts.js';
@@ -107,9 +108,11 @@ test('renders missing and empty area data, reuses the query across layout change
   const sheet = element.shadowRoot!.querySelector('dialog')!;
   expect(sheet.matches(':modal')).toBe(true);
   await expect.element(page.getByRole('status')).toHaveTextContent('No options available');
+  expect((await axe.run(element)).violations.map(({id}) => id)).toEqual([]);
   element.state = areaPickerState({...element.state!, options: [{id: 'porch', label: 'Porch', description: 'Ground floor'}]});
   await userEvent.fill(search('Search'), 'floor');
   await expect.element(match(/Porch/)).toBeVisible();
+  expect((await axe.run(element)).violations.map(({id}) => id)).toEqual([]);
   await page.viewport(1280, 800);
   await expect.poll(() => element.shadowRoot?.querySelector('.popup')?.matches(':popover-open')).toBe(true);
   await expect.element(search('Search')).toHaveValue('floor');

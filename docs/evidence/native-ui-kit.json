@@ -12920,7 +12920,7 @@
     "pending": ["matching-head remote qualification", "independent whole-frame original comparison", "physical mobile and virtual keyboard", "Companion"]
   },
   "pickerIncrement": {
-    "cohort": "sha256:3f375d07a543071ea059dafd8e34a9cd4d9f04c3052196e6756a1a44bd2f8f6e",
+    "cohort": "sha256:e43acc1550a3d387b464378b849cf9d3c98393839b695b8e7cafbc0023c623b3",
     "source": {"testsPassed": 2988, "filesPassed": 230, "fullyCoveredAuthoredFiles": 273, "allFourCoverageMetricsPercent": 100},
     "sourceBindings": ["React", "Vue", "Angular", "Svelte"],
     "referenceFrontendSource": "20261028.8",
@@ -12935,6 +12935,15 @@
       "searchControlRadius": 8
     },
     "virtualizedKeyboardSource": {"entries": 5000, "positionsAndActiveDescendantChecked": true, "fetchAndStorageWrites": 0},
+    "openAreaPanelAccessibility": {"empty": "axe passed", "populated": "axe passed"},
+    "previousCandidate": {
+      "cohort": "sha256:3f375d07a543071ea059dafd8e34a9cd4d9f04c3052196e6756a1a44bd2f8f6e",
+      "coreArchiveSha256": "933d8003ba1e8de544c538dd020a0b6868e4c2f9aa5134645b37b7c74620bb66",
+      "installedConsumers": ["React", "Vue", "Angular", "Svelte"],
+      "productionSSR": ["Next.js", "Nuxt", "SvelteKit"],
+      "productionEngines": ["Chromium", "Firefox", "WebKit"],
+      "qualificationChange": "The current picker marks its combobox as collapsed when the option list is empty; the containing dialog stays available and announces the empty state."
+    },
     "pending": ["matching-artifact installed consumers and SSR", "production engines and catalog matrix", "independent original frames for all three specializations", "physical mobile and virtual keyboard", "Companion"]
   },
   "dataTableLiveReference": {

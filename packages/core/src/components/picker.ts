@@ -349,7 +349,7 @@ export class HaPicker extends LitElement {
     return html`
       <div class="search" part="search">
         ${glyph(paths.search)}
-        <input type="search" role="combobox" autocomplete="off" spellcheck="false" maxlength="192" aria-expanded="true"
+        <input type="search" role="combobox" autocomplete="off" spellcheck="false" maxlength="192" aria-expanded=${view.count > 0}
           aria-autocomplete="list" aria-controls=${view.count ? 'picker-options' : nothing}
           aria-activedescendant=${active && shown.includes(active) ? `option-${active.position}` : nothing}
           aria-label=${state.labels.search} placeholder=${state.labels.search} @input=${this.#search}
