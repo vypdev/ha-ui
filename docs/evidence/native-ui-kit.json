@@ -74,8 +74,8 @@
       "id": "contexts",
       "status": "partial",
       "scope": "Explicit same-document, iframe/Ingress and standalone installed consumers",
-      "completed": "Installed same-document and separate-origin iframe fixtures verify scoped, revisioned appearance changes with locale, direction and teardown. Chromium and Firefox also ran two same-document mounts at actual 200% tab zoom. The same three-route app passed through Supervisor Ingress on Home Assistant OS in Chromium, Firefox and WebKit.",
-      "remaining": "Companion, physical touch and virtual keyboard, and the remaining real-zoom cases. Stock Ingress appearance still needs an app-owned host that supplies the explicit snapshot."
+      "completed": "Installed same-document and separate-origin iframe fixtures verify scoped, revisioned appearance changes with locale, direction and teardown. Chromium and Firefox also ran two same-document mounts at actual 200% tab zoom. The same three-route app passed through Supervisor Ingress on Home Assistant OS in Chromium, Firefox and WebKit and in the official Android Companion app on an emulator.",
+      "remaining": "Physical Android and iOS, including Companion, touch and virtual keyboards, and the remaining real-zoom cases. Stock Ingress appearance still needs an app-owned host that supplies the explicit snapshot."
     },
     {
       "id": "qualification",
@@ -1088,7 +1088,7 @@
       ],
       "scenario": "Installed iframe/Ingress consumer accepts an app-validated allowlisted appearance snapshot without parent credentials/state access.",
       "status": "passed for current native Ingress increment",
-      "evidence": "The separate-origin fixture rejects a sibling at the allowlisted origin. A local app deployed to a disposable HAOS Supervisor loads from its genuine same-origin Ingress URL. Chromium, Firefox and WebKit exercised the stock panel, then sent explicit host snapshots through the app transport in that same native frame while an editor draft was open. Anonymous requests returned HTTP 401. Companion is tracked separately in C058."
+      "evidence": "The separate-origin fixture rejects a sibling at the allowlisted origin. The color-picker revision was installed as a local app on disposable HAOS Supervisor. Chromium, Firefox and WebKit checked the authenticated same-origin bytes and ran three label-edit journeys through the stock Ingress panel. The explicit host snapshots updated theme, language, direction and palette while retaining draft selection and focus. Replaying a stale snapshot was rejected. Anonymous requests returned HTTP 401. See installedNativeIngressAndTabZoom. Companion is tracked separately in C058."
     },
     {
       "id": "HAUI-NativeKit-I46-C051",
@@ -1156,7 +1156,7 @@
       ],
       "scenario": "Chromium, Firefox and WebKit check 320/360/768/1280px, light/dark, EN/ES, RTL, 200% zoom, focus and scroll; report distinct cases separately from repeated matrix runs.",
       "status": "partial",
-      "evidence": "Installed foundation at 320/360/768/1280 in all three engines. All three native Ingress pages passed 96 combinations of engine, host width, theme, locale and direction at 100% zoom. Chromium and Firefox passed 32 journeys through list, detail and editor at actual 200% tab zoom in same-document and standalone contexts. These journeys cover both themes, languages and directions, trusted row activation, dialog validation, internal scroll and focus restoration with no horizontal overflow. Prior receipts cover actual 200% zoom in Chromium Ingress, Firefox Ingress and Safari standalone with Spanish, dark theme and RTL. Safari same-document and Ingress and remaining real-zoom appearance and host-width combinations stay open."
+      "evidence": "The color-picker revision passed 96 combinations through native Ingress at 100% zoom in Chromium, Firefox and WebKit. It also passed 32 combinations each in Chromium Ingress and standalone at actual 200% tab zoom. Both matrices include 320/360/768/1280 CSS pixel host widths, English/Spanish, light/dark and LTR/RTL. Each journey opened list, detail and editor with zero document horizontal overflow and retained the search and opener focus. The standalone 200% journeys also verified required-field validation focus and internal wheel scroll. Prior receipts cover Chromium and Firefox same-document/standalone and Firefox Ingress and Safari standalone zoom. Safari same-document and Ingress and additional Firefox zoom combinations remain open. See installedNativeIngressAndTabZoom."
     },
     {
       "id": "HAUI-NativeKit-I46-C057",
@@ -1175,7 +1175,8 @@
         "HAUI-I46-R10"
       ],
       "scenario": "Real touch/virtual keyboard and Companion contexts receive explicit device/human evidence; absent execution stays pending and blocks the corresponding claim.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "Official Android Companion opened genuine Supervisor Ingress in an Android 17 emulator. With the visible Android keyboard, the installed reference filtered to one result, opened the device and editor, showed required-name validation, canceled, saved a new name, and returned to the retained search. The keyboard obscured the footer in both the reference app and the stock Home Assistant editor in the same WebView. Physical Android and iOS Companion evidence remains pending. See androidCompanionIngressJourney."
     },
     {
       "id": "HAUI-NativeKit-I46-C059",
@@ -9411,7 +9412,7 @@
   "remainingLimits": [
     "Installed common primitives, application composition, HA presentation and context consumers have recorded evidence. Whole-page visual comparisons and final-revision acceptance remain open.",
     "Independent dark textarea originals and the remaining native 200% zoom matrix, including the new Menu/Expansion examples, remain pending; actual desktop Chrome320px Spanish/dark passed for both.",
-    "Physical touch, virtual keyboard and Companion evidence remain pending. VoiceOver is deferred at the user's request.",
+    "Physical touch, virtual keyboard and Companion evidence remain pending on Android and iOS. The Android emulator has a recorded Companion journey and a comparison with the stock editor while the keyboard is visible. VoiceOver is deferred at the user's request.",
     "No package publication, deployment or application adoption is asserted"
   ],
   "installedDisclosure": {
@@ -14021,7 +14022,7 @@
       "storybookColorStoryBuilt": true,
       "productionSsr": ["Next.js", "Nuxt", "SvelteKit"]
     },
-    "remaining": "At 1280 by 840 the installed anchored panel is 388 or 390 CSS pixels high after clamping. The original shows a 400 pixel panel. The remaining paint differences include the search and active result. Full-screen comparison, native Supervisor Ingress on this archive, physical devices and Companion remain open.",
+    "remaining": "At 1280 by 840 the installed anchored panel is 388 or 390 CSS pixels high after clamping. The original shows a 400 pixel panel. The remaining paint differences include the search and active result. The subsequent installedNativeIngressAndTabZoom uses this same core archive. Full-screen comparison, physical devices and Companion remain open for the color picker.",
     "receiptSha256": {
       "geometry": "7d591a4166c54d18f69461eb2cecf601de785c47a4044b5e20b90f906a9e44a4",
       "restingPanelCrops": "0ecc39cef965f68915e06ba37ba8b297a22b234710b403d996db9053558e3d0c",
@@ -14030,6 +14031,58 @@
       "packedFrameworks": "d3bd8e6cf10206f5c284138cb932feb935752265f296587a3600e5a5f1383b55",
       "packedSsr": "0219527725a74144ec4fce6fc6aae658bdb76df0bf4875ac6b639cd8b72afb1a"
     }
+  },
+  "installedNativeIngressAndTabZoom": {
+    "testedApplicationSource": "da77b6d7d7a839d1e55b0e289873725c63ac02e4",
+    "coreCohort": "sha256:519053326827b69e38313e6c5d7c19dbd06ece87ddbf45a647f5a27056b69955",
+    "coreArchiveSha256": "cc89732738a0d59f236a945df8813ccee35ae9fb323e11fb17bbb5dd4f4e1595",
+    "applicationBundleSha256": {
+      "html": "d09b6769a0fa64b5e5b177858d0847e453190221e560c29fe36291c3486c7d54",
+      "script": "317803d733806c86ceb297035dc023432d767df2a739341c690e631528cfb395",
+      "style": "ead8975e97981c1010bd5865a5cafc4e30837076842e4dd7f80b6a9fa25b93bf"
+    },
+    "nativeHost": {"os": "Home Assistant OS 18.4", "core": "2026.11.3", "supervisor": "2026.11.0", "architecture": "ARM64", "app": "HA UI Reference 0.1.0"},
+    "routes": ["list", "detail", "editor"],
+    "hostWidthsCssPixels": [320, 360, 768, 1280],
+    "appearances": {"locales": ["en", "es"], "themes": ["light", "dark"], "directions": ["ltr", "rtl"]},
+    "ingressAt100Percent": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "hostHeightCssPixels": 840,
+      "journeys": 96,
+      "routeVisits": 288,
+      "anonymousStatus": 401,
+      "authenticatedAssetsMatchedExactlyInAllEngines": true,
+      "draftColorEditJourneysAt320CssPixels": 3,
+      "draftAssertions": "An explicit appearance snapshot changed English to Spanish, light to dark, LTR to RTL and the primary alias while the label editor was open. The typed label and caret range survived. The accepted label repainted under a newer alias, held that color after rejecting a stale revision, then persisted in the app-owned session after a save retry and reopening.",
+      "pageErrors": 0,
+      "applicationAssetFailures": 0
+    },
+    "chromiumAt200Percent": {
+      "browser": "156.0.8078.4",
+      "zoomMethod": "Chromium tabs.getZoom returned 2. Device pixel ratio changed from 1 to 2 with visualViewport scale at 1. The browser reported the four requested CSS widths and a 420 CSS pixel viewport height at 200 percent.",
+      "ingress": {"journeys": 32, "routeVisits": 96, "anonymousStatus": 401, "pageErrors": 0, "applicationAssetFailures": 0},
+      "standalone": {"journeys": 32, "routeVisits": 96, "validationFocus": 32, "bodyWheelScrollDeltaCssPixels": 96, "pageErrorsOrAssetFailures": 0}
+    },
+    "sharedAssertions": "The native Ingress and standalone runs preserved the list search, restored focus to the editor opener and measured zero horizontal document overflow in each of the three routes. Standalone also measured zero horizontal editor-body overflow.",
+    "receiptSha256": {
+      "nativeSmoke": "06eb3112160415cd480cba295aefe96e8594e315f67d4d7403edc88127124139",
+      "nativeMatrix": "c645742296f6b87637308753bd9015daa643a1df480295a6960ed367340e8411",
+      "native200Percent": "c24987396d359a4e0c90af5c3eab76eae9b7ce9b366a8edee87264cf2c8fd06a",
+      "standalone200Percent": "117d8e4ad4dc43454c349cb605086825f40246cb9fb50be3ef5db69adfbaeed5"
+    },
+    "remaining": "Additional Firefox real-zoom combinations, Safari in same-document and Ingress contexts, physical Android and iOS including Companion, and full-screen visual comparison remain open. The Android Companion emulator journey is recorded separately."
+  },
+  "androidCompanionIngressJourney": {
+    "testedApplicationSource": "da77b6d7d7a839d1e55b0e289873725c63ac02e4",
+    "bundleEvidence": "installedNativeIngressAndTabZoom",
+    "companion": {"version": "2026.11.1-minimal", "release": "https://github.com/home-assistant/android/releases/tag/2026.11.1", "apkSha256": "28abf486cd489ae796c3b4072b2af42b3efdfd149cf82643e92f5ff7656e0215", "githubReleaseSignerVerified": true},
+    "environment": {"device": "Pixel 7 emulator", "android": "17 (API 37)", "architecture": "ARM64", "webView": "145.0.7632.218", "screenPhysicalPixels": [1080, 2400], "densityDpi": 420, "orientation": "portrait", "theme": "light", "locale": "en", "direction": "ltr"},
+    "transport": "The official app authenticated to the disposable Supervisor over an Android Debug Bridge reverse tunnel to loopback. A Companion navigation link opened the stock local app panel and the device flow remained in the app WebView.",
+    "journey": "Android taps focused the search, opened the filtered result and opened its editor. The Android input method was visible in the search and editor. Android input commands supplied the test characters. An empty name produced the required-name message and brought the keyboard back. Cancel returned to detail. A second edit saved the test name in the reference session, then the list kept the query and displayed one matching result with that name.",
+    "keyboardComparison": "With the keyboard open, the WebView ended at physical y=1517 in both the stock mobile device editor and the reference editor. Stock Cancel/Update and reference Cancel/Save changes all exposed bounds of zero height at that boundary. Dismissing the keyboard restored the actions. The stock editor used the emulator's Mobile App registry entry and was closed without saving.",
+    "listObservation": "The Unavailable reading wraps inside the word in the compact sample list. This was visible before entering the search query.",
+    "screenshotSha256": {"list": "de06e5b620f213a4e2d87a904bf4207dd12232b6badf5387c19c44422024c8f0", "searchKeyboard": "8bc73fd2df78115bbcaf3bcfa9ae114401d4dd79cc8e8d8a18947f170047c42f", "detail": "db4044f521f612b44ec5cee0318d8f6a9c5272bddf94837ac78c60f4d0777995", "editorKeyboard": "dd1e232bef3921c8992ed7107b4496252be6d1e1228bb3dd10d7145f95bebae4", "requiredName": "f326d935fdad60f81cf5a7b391839e3c9e70427bcb9adbf6b9a5b1493d6d3cfe", "retainedFilter": "56b3bb2672b73f59d412febbe9f7eb2f12b234a5c585b2ec8a3786b4b4b500c1", "stockEditor": "6697297d0a651fb6f342d6bfee8d9fa3af2b306c491e37f7438d71997bcb3189", "stockEditorKeyboard": "45febc7e90e15ed85b1bdbfa26176bcf3fe36774ffa5709cd801ac2a4ed3af89"},
+    "remaining": "Review the compact reading wrap and repeat touch, virtual keyboard and Companion qualification on physical Android and iOS devices."
   },
   "installedRegistryServiceDetail": {
     "reference": "Stock Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The disposable HA UI Reference Supervisor service supplies the registry identity, one disabled control, five disabled sensors, an up-to-date update entity, and empty Related and Activity cards.",
