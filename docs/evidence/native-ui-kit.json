@@ -1156,7 +1156,7 @@
       ],
       "scenario": "Chromium, Firefox and WebKit check 320/360/768/1280px, light/dark, EN/ES, RTL, 200% zoom, focus and scroll; report distinct cases separately from repeated matrix runs.",
       "status": "partial",
-      "evidence": "The color-picker revision passed 96 combinations through native Ingress at 100% zoom in Chromium, Firefox and WebKit. It also passed 32 combinations each in Chromium Ingress and standalone at actual 200% tab zoom. Both matrices include 320/360/768/1280 CSS pixel host widths, English/Spanish, light/dark and LTR/RTL. Each journey opened list, detail and editor with zero document horizontal overflow and retained the search and opener focus. The standalone 200% journeys also verified required-field validation focus and internal wheel scroll. Prior receipts cover Chromium and Firefox same-document/standalone and Firefox Ingress and Safari standalone zoom. The compact-reading revision adds Safari 200% evidence at 400 CSS pixels for native Ingress and same-document mounting. Additional Safari and Firefox real-zoom cases and physical devices remain open. See installedNativeIngressAndTabZoom and safariCurrentPageZoom."
+      "evidence": "The color-picker revision passed 96 combinations through native Ingress at 100% zoom in Chromium, Firefox and WebKit, plus 32 each in Chromium Ingress and standalone at actual 200% tab zoom. The compact-reading revision passed 32 Firefox Ingress combinations at 200% zoom across 320/360/768/1280 CSS pixel host widths, English/Spanish, light/dark and LTR/RTL. All 32 verified required-field focus, trusted wheel scrolling, search retention and opener focus. Earlier receipts cover Firefox standalone and Chromium and Firefox same-document zoom. The compact-reading revision also adds Safari 200% evidence at 400 CSS pixels in native Ingress and same-document mounting. Broader Safari and Firefox standalone and same-document zoom, and physical devices, remain open. See installedNativeIngressAndTabZoom, firefoxCurrentIngressPageZoom and safariCurrentPageZoom."
     },
     {
       "id": "HAUI-NativeKit-I46-C057",
@@ -1187,7 +1187,7 @@
       ],
       "scenario": "All retained baseline/delivery/field/textarea cases and strict full global/per-file coverage and architecture/typing gates remain enabled and pass.",
       "status": "passed for current increment",
-      "evidence": "165files/2499tests;100% global/per-file metrics over165runtimefiles(162full,3empty); strict,10packedphases, actual3shellSSR,3engines and all16retained static phases pass."
+      "evidence": "The compact-reading source revision passed strict checks, 3,105 tests across 233 test files and full coverage. All 18 package phases, four SSR phases, four production browser phases and 16 static catalog phases passed in the pinned Linux ARM64 image. See compactReferenceLocalQualification. GitHub CI remains a separate check."
     },
     {
       "id": "HAUI-NativeKit-I46-C060",
@@ -14070,7 +14070,39 @@
       "native200Percent": "c24987396d359a4e0c90af5c3eab76eae9b7ce9b366a8edee87264cf2c8fd06a",
       "standalone200Percent": "117d8e4ad4dc43454c349cb605086825f40246cb9fb50be3ef5db69adfbaeed5"
     },
-    "remaining": "Additional Firefox real-zoom combinations, Safari in same-document and Ingress contexts, physical Android and iOS including Companion, and full-screen visual comparison remain open. The Android Companion emulator journey is recorded separately."
+    "remaining": "The Firefox Ingress matrix and initial Safari real-zoom cases on the later compact-reading revision are recorded separately. Physical Android and iOS including Companion, and full-screen visual comparison remain open. The Android Companion emulator journey is recorded separately."
+  },
+  "firefoxCurrentIngressPageZoom": {
+    "sourceRevision": "9875b50dadb79de3955cc618a72925e33d56ed65",
+    "coreCohort": "sha256:0c65f5f8ef15d94b1a1fcbe4c583d228a7331f58061c4766268de6bc031876ea",
+    "assetIdentity": "Protected HTML, JavaScript and CSS matched compactReferenceReadings byte for byte. The anonymous URL returned HTTP 401.",
+    "nativeHost": {"os": "Home Assistant OS 18.4", "core": "2026.11.3", "supervisor": "2026.11.0", "architecture": "ARM64"},
+    "browser": "Firefox 157.0 in a disposable headless profile on macOS ARM64",
+    "zoomMethod": "The temporary Firefox WebExtension used tabs.setZoom and confirmed tabs.getZoom returned 2. Device pixel ratio changed from 1 to 2, the reported CSS width halved, and visualViewport.scale stayed at 1.",
+    "viewports": {"hostWidthsCssPixels": [320, 360, 768, 1280], "ingressWidthsCssPixels": [320, 360, 768, 1024], "hostHeightCssPixels": 408},
+    "appearances": {"locales": ["en", "es"], "themes": ["light", "dark"], "directions": ["ltr", "rtl"]},
+    "results": {
+      "distinctJourneys": 32,
+      "routeVisits": 96,
+      "horizontalOverflowRoutes": 0,
+      "requiredValidationFocus": 32,
+      "trustedWheelScrolls": 32,
+      "editorScrollDeltasCssPixels": [32, 64],
+      "dismissals": {"escape": 16, "cancel": 16},
+      "openerFocusRestored": 32,
+      "searchAndSingleResultRetained": 32,
+      "browserScriptErrorsOnConfirmedMatrix": 0
+    },
+    "interaction": "WebDriver BiDi sent trusted pointer, keyboard and wheel events to the protected iframe. In each journey the search typed Hall, the row and editor opened, an empty name surfaced the required message and restored field focus, and returning to the list retained Hall with one result.",
+    "observation": "The initial 1280 CSS pixel batch satisfied all interaction assertions and reported one JavaScript diagnostic whose message was not retained. The isolated desktop replay and a fresh full matrix recorded zero browser script errors.",
+    "remaining": "Repeat the broader zoom matrix for Firefox standalone and same-document consumers and verify on physical devices.",
+    "receiptSha256": {
+      "host320": "d856e1b51fe825f3d58f1ece2495eeca16dc9deb47ec06f50db82f2a968a42cc",
+      "host360": "79d59377dc7fa103394cb339d23a56ac2370c41db3b2c0198412b116531fdc7a",
+      "host768": "cfb6169c635b9a88875e5536ece09bda2330e29b98b8d07bad858aa97240a569",
+      "host1280": "4037e8d12774573a5663981bc0a8385b76c97e6842eb7a42232a7e48474ebc2d",
+      "isolatedDesktopReplay": "af2e2ccea7d4cdbf95a22eed55cbbfc4e658498ba1e1e0607bdec271d3d2f571"
+    }
   },
   "androidCompanionIngressJourney": {
     "testedApplicationSource": "da77b6d7d7a839d1e55b0e289873725c63ac02e4",
@@ -14107,6 +14139,32 @@
     "supervisorIngress": {"anonymousStatus": 401, "authenticatedAssetsMatchedExactly": true, "hostWidthCssPixels": 411, "readingLines": 1},
     "androidCompanion": "The rebuilt local Supervisor app displayed the full Unavailable reading and the complete Workshop temperature sensor name in the Android 17 emulator used by androidCompanionIngressJourney.",
     "receiptSha256": {"paired": "1193c8d8831c778b97b0448cb8d9fd6b2c76cd1c4e90603db8c95535ffd494e6", "packedReferencePages": "ce7fdbbc5bc47f701c6b4b43b48b2b2b3c2849644274b8c270c464663c64fa55", "nativeIngress": "4e9676bea86239d84cfa59c8a1dceb55a07650544573dfdd8fd4f09e790755ad", "androidCompanionScreenshot": "f327ee6d04facfdf1f5035ff0e590988d53bb61542036be67187216a05995b27"}
+  },
+  "compactReferenceLocalQualification": {
+    "sourceRevision": "9875b50dadb79de3955cc618a72925e33d56ed65",
+    "platform": "Pinned Linux ARM64 Playwright image",
+    "toolchain": {"node": "24.20.0", "pnpm": "10.34.0", "typescript": "6.0.3", "angularCompiler": "22.2.4"},
+    "source": {"strict": true, "tests": 3105, "testFiles": 233, "globalAndPerFileCoveragePercent": 100},
+    "packages": {
+      "phasesPassed": 18,
+      "byteReproducibleArchives": 5,
+      "packageCandidateId": "2a7e457f0f1c386cbdc596f5f134a50a29d354fe77fa546206f9970631df0e56",
+      "canonicalCoreArchiveSha256": "910448ed2ce269ea55c4415263eba4874684396a51adf1d34c4154ca3a4f9952",
+      "canonicalizedIngressArchiveMatches": true,
+      "bindings": ["React", "Vue", "Angular", "Svelte"]
+    },
+    "productionSsr": {"phasesPassed": 4, "frameworks": ["Next.js", "Nuxt", "SvelteKit"]},
+    "productionBrowsers": {"phasesPassed": 4, "engines": ["Chromium", "Firefox", "WebKit"]},
+    "staticCatalog": {"phasesPassed": 16, "stories": 293, "docs": 36, "accessibilityCombinations": 984, "runtimeErrors": 0, "externalRequests": 0, "failedAssets": 0},
+    "pinnedSpecificationCatalogValidatorPassed": true,
+    "receiptSha256": {
+      "packages": "9af3e5f424a822e002334e11914d47a625ddcbe70e410f1fad1c42b6fd4df3eb",
+      "referencePages": "ce7fdbbc5bc47f701c6b4b43b48b2b2b3c2849644274b8c270c464663c64fa55",
+      "coexistence": "0771234db7735e2785307fdadb2089da88c83a3128a2bf9bea621484fdf1576f",
+      "ssr": "755879386f3b413b0b5a899ece403da316d68f2d6f9377c40a0ecce432f06196",
+      "browserMatrix": "49c6b8f3a05f21e7d26842d72514bf2a380e5399527288febda78917354b8df4",
+      "staticCatalog": "c457e04b2efd6f171bdb9f6728d2d7863458d962c712b74ca698ca541e05d66f"
+    }
   },
   "colorPickerStaticCatalogQualification": {
     "previousLocalLinuxCiRevision": "84571a461945491da3bbf79bbb3ee552dd50a895",
