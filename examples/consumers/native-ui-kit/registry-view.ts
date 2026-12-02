@@ -1,9 +1,11 @@
 import {buttonState} from '@vypdev/ha-ui/button-contracts';
 import {cardState} from '@vypdev/ha-ui/card-contracts';
+import {formatStateDisplay, stateDisplayState} from '@vypdev/ha-ui/dashboard-contracts';
 import {dialogState} from '@vypdev/ha-ui/dialog-contracts';
 import {interactiveRowState, listState} from '@vypdev/ha-ui/interactive-row-contracts';
 import {menuState} from '@vypdev/ha-ui/menu-contracts';
-import type {Copy, DeviceRegistration, RegistryDestination, RegistryDetail} from './model.js';
+import {switchState} from '@vypdev/ha-ui/switch-contracts';
+import type {Copy, DeviceRegistration, RegistryDestination, RegistryDetail, RegistryEntity, RegistryRelation} from './model.js';
 
 const nextPath = 'M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z';
 const externalPath = 'M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3m-2 16H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2z';
@@ -35,16 +37,27 @@ function setLink(link: HTMLAnchorElement, label: string, href: string) {
   link.setAttribute('aria-label', label);
 }
 
-function createEntityGroup(document: Document) {
+function entityState(entity: RegistryEntity, locale: string) {
+  const state = entity.checked === undefined ? entity.state ?? {kind: 'unknown'} : {kind: 'binary', value: entity.checked};
+  return formatStateDisplay(stateDisplayState({locale, state}));
+}
+
+function createEntityGroup(document: Document, open: (id: string) => void, toggle: (id: string, checked: boolean) => void) {
   const card = document.createElement('vyp-ha-card');
+  const rows = document.createElement('div');
+  const divider = document.createElement('hr');
+  const empty = document.createElement('div');
   const disclosure = document.createElement('button');
   const list = document.createElement('vyp-ha-list');
+  const entries = new Map<string, {row: HTMLElementTagNameMap['vyp-ha-interactive-row']; text: HTMLSpanElement; control: HTMLElementTagNameMap['vyp-ha-switch']}>();
   card.className = 'reference-registry-entity-group';
+  rows.className = 'reference-registry-active-entities';
+  empty.className = 'reference-registry-empty-entities';
   disclosure.type = 'button';
   disclosure.id = `reference-entities-${++disclosureId}`;
   list.id = `${disclosure.id}-list`;
   disclosure.setAttribute('aria-controls', list.id);
-  card.append(list, disclosure);
+  card.append(rows, empty, list, disclosure);
   let collapsedLabel = '';
   let expandedLabel = '';
   function setExpanded(expanded: boolean) {
@@ -56,10 +69,63 @@ function createEntityGroup(document: Document) {
   return {
     card,
     reset() {setExpanded(false);},
-    refresh(title: string, destinations: readonly RegistryDestination[], copy: Copy, locale: string) {
+    refresh(title: string, active: readonly RegistryEntity[], destinations: readonly RegistryDestination[],
+      copy: Copy, locale: string, enabled: boolean, showEmpty: boolean) {
       card.state = cardState({title});
-      card.hidden = !destinations.length;
+      card.hidden = !active.length && !destinations.length && !showEmpty;
+      rows.hidden = !active.length;
+      empty.hidden = !!active.length || !!destinations.length;
+      empty.textContent = copy.registryNoEntities;
       list.state = listState({label: title, items: listItems(destinations)});
+      disclosure.hidden = !destinations.length;
+      const activeIds = new Set(active.map(entity => entity.id));
+      for (const [id, entry] of entries) {
+        if (activeIds.has(id)) continue;
+        entry.row.remove();
+        entries.delete(id);
+      }
+      const main: HTMLElement[] = [], additional: HTMLElement[] = [];
+      for (const entity of active) {
+        let entry = entries.get(entity.id);
+        if (!entry) {
+          const row = document.createElement('vyp-ha-interactive-row');
+          const text = document.createElement('span');
+          const control = document.createElement('vyp-ha-switch');
+          text.slot = 'trailing';
+          control.slot = 'secondary';
+          row.append(text);
+          row.addEventListener('ha-row-request', event => {
+            if (!event.defaultPrevented && event.detail.kind === 'action') open(event.detail.id);
+          });
+          control.addEventListener('ha-switch-request', event => {
+            if (!event.defaultPrevented && !control.disabled) toggle(entity.id, event.detail.checked);
+          });
+          entry = {row, text, control};
+          entries.set(entity.id, entry);
+        }
+        const {row, text, control} = entry;
+        const state = entityState(entity, locale);
+        const hasSwitch = entity.checked !== undefined;
+        row.state = interactiveRowState({id: entity.id, label: entity.label, href: entity.href, iconPath: entity.iconPath,
+          description: hasSwitch ? '' : state});
+        if (hasSwitch) {
+          text.remove();
+          control.state = switchState({label: entity.label, labelHidden: true});
+          control.checked = entity.checked!;
+          control.disabled = !enabled || !!entity.disabled;
+          if (control.parentElement !== row) row.append(control);
+        } else {
+          control.remove();
+          text.textContent = state;
+          if (text.parentElement !== row) row.append(text);
+        }
+        (entity.main ? main : additional).push(row);
+      }
+      const ordered = [...main, ...(main.length && additional.length ? [divider] : []), ...additional];
+      if (!ordered.includes(divider)) divider.remove();
+      ordered.forEach((row, index) => {
+        if (rows.children[index] !== row) rows.insertBefore(row, rows.children[index] ?? null);
+      });
       collapsedLabel = destinations.length === 1 ? copy.registryOneDisabled
         : `+${new Intl.NumberFormat(locale).format(destinations.length)} ${copy.registryDisabled}`;
       expandedLabel = copy.registryShowLess;
@@ -68,8 +134,8 @@ function createEntityGroup(document: Document) {
   };
 }
 
-/** Service registry composition over the shipped cards, rows, menu and modal. */
-export function createRegistryView(document: Document, identity: HTMLElement) {
+/** Device and service registry composition over the shipped cards, rows, menu and modal. */
+export function createRegistryView(document: Document, identity: HTMLElement, toggle: (id: string, checked: boolean) => void) {
   const element = document.createElement('div');
   element.className = 'reference-registry-columns';
   element.hidden = true;
@@ -93,8 +159,18 @@ export function createRegistryView(document: Document, identity: HTMLElement) {
     if (!event.defaultPrevented && menu.state) menu.state = menuState({...menu.state, open: event.detail.open});
   });
 
-  const controls = createEntityGroup(document);
-  const sensors = createEntityGroup(document);
+  const entityDialog = document.createElement('vyp-ha-dialog');
+  const entitySummary = document.createElement('div');
+  entityDialog.className = 'reference-registry-entity-dialog';
+  entityDialog.append(entitySummary);
+  let selectedEntity: string | undefined;
+  entityDialog.addEventListener('ha-dialog-request', event => {
+    if (event.defaultPrevented) return;
+    selectedEntity = undefined;
+    entityDialog.open = false;
+  });
+  const controls = createEntityGroup(document, showEntity, toggle);
+  const sensors = createEntityGroup(document, showEntity, toggle);
   const configuration = document.createElement('vyp-ha-card');
   const update = document.createElement('vyp-ha-interactive-row');
   const updateStatus = document.createElement('span');
@@ -106,6 +182,16 @@ export function createRegistryView(document: Document, identity: HTMLElement) {
   const related = document.createElement('vyp-ha-card');
   const add = document.createElement('vyp-ha-button');
   const noRelated = document.createElement('div');
+  const relatedGroups = ([
+    ['automation', 'registryAutomations'], ['script', 'registryScripts'], ['scene', 'registryScenes'],
+  ] as const satisfies readonly [RegistryRelation, keyof Copy][]).map(([kind, title]) => {
+    const section = document.createElement('section');
+    const heading = document.createElement('h3');
+    const items = document.createElement('vyp-ha-list');
+    section.className = 'reference-registry-related-group';
+    section.append(heading, items);
+    return {kind, title, section, heading, items};
+  });
   const addDialog = document.createElement('vyp-ha-dialog');
   const destinations = document.createElement('vyp-ha-list');
   related.className = 'reference-registry-related';
@@ -113,7 +199,7 @@ export function createRegistryView(document: Document, identity: HTMLElement) {
   add.append(icon(document, plusPath, 'leading'));
   addDialog.className = 'reference-registry-add-dialog';
   addDialog.append(destinations);
-  related.append(add, noRelated, addDialog);
+  related.append(add, noRelated, ...relatedGroups.map(group => group.section), addDialog);
   add.addEventListener('ha-press-request', event => {
     if (!event.defaultPrevented) addDialog.open = true;
   });
@@ -131,7 +217,22 @@ export function createRegistryView(document: Document, identity: HTMLElement) {
   activity.append(moreActivity, feed);
 
   let count = 0;
-  let accepted: RegistryDetail | undefined;
+  let accepted: {id: string; data: RegistryDetail; copy: Copy; locale: string} | undefined;
+  function showEntity(id: string) {
+    if (!accepted) return;
+    const {data, copy, locale} = accepted;
+    const entity = data.controls?.find(item => item.id === id) ?? data.sensors?.find(item => item.id === id);
+    if (!entity) {
+      selectedEntity = undefined;
+      entityDialog.open = false;
+      return;
+    }
+    selectedEntity = id;
+    entityDialog.state = dialogState({title: entity.label, closeLabel: copy.close, width: 'small'});
+    entitySummary.textContent = entityState(entity, locale);
+    if (entityDialog.parentElement !== element) element.append(entityDialog);
+    entityDialog.open = true;
+  }
   function place(next: number) {
     if (count === next) return;
     count = next;
@@ -169,32 +270,41 @@ export function createRegistryView(document: Document, identity: HTMLElement) {
   function reset() {
     if (menu.state?.open) menu.state = menuState({...menu.state, open: false});
     addDialog.open = false;
+    entityDialog.open = false;
+    selectedEntity = undefined;
     controls.reset();
     sensors.reset();
   }
 
   return {
     element,
-    refresh(data: RegistryDetail, registration: DeviceRegistration, copy: Copy, locale: string) {
-      if (accepted !== data) reset();
-      accepted = data;
+    refresh(id: string, data: RegistryDetail, registration: DeviceRegistration, copy: Copy, locale: string) {
+      if (accepted?.id !== id) reset();
+      accepted = {id, data, copy, locale};
       element.hidden = false;
       if (!count) place(1);
       if (links.parentElement !== identity) identity.append(links);
       integration.state = interactiveRowState({id: 'integration', ...data.integration, iconPath: data.integration.iconPath ?? packagePath});
-      setLink(visit, copy.registryVisit, data.visitHref);
+      visit.hidden = !data.visitHref;
+      if (data.visitHref) setLink(visit, copy.registryVisit, data.visitHref);
       visitLabel.textContent = copy.registryVisit;
       menu.hidden = !data.menu.length;
+      commands.hidden = visit.hidden && menu.hidden;
       if (data.menu.length) menu.state = menuState({label: copy.registryMenu, items: listItems(data.menu),
         open: menu.state?.open ?? false, placement: 'bottom-end'});
-      controls.refresh(copy.registryControls, data.disabledControls, copy, locale);
-      sensors.refresh(copy.registrySensors, data.disabledSensors, copy, locale);
+      controls.refresh(copy.registryControls, data.controls ?? [], data.disabledControls, copy, locale, registration.enabled,
+        !data.sensors?.length && !data.disabledSensors.length && !data.update);
+      sensors.refresh(copy.registrySensors, data.sensors ?? [], data.disabledSensors, copy, locale, registration.enabled, false);
+      if (selectedEntity) showEntity(selectedEntity);
       configuration.state = cardState({title: copy.registryConfiguration});
-      const updateState = data.update.available ? copy.registryUpdateAvailable : copy.registryUpToDate;
-      update.state = interactiveRowState({id: 'update', label: copy.registryUpdate, description: updateState,
-        href: data.update.href, iconPath: packagePath});
-      update.toggleAttribute('data-update-available', data.update.available);
-      updateStatus.textContent = updateState;
+      configuration.hidden = !data.update;
+      if (data.update) {
+        const updateState = data.update.available ? copy.registryUpdateAvailable : copy.registryUpToDate;
+        update.state = interactiveRowState({id: 'update', label: copy.registryUpdate, description: updateState,
+          href: data.update.href, iconPath: packagePath});
+        update.toggleAttribute('data-update-available', data.update.available);
+        updateStatus.textContent = updateState;
+      }
       related.state = cardState({title: copy.registryRelated});
       noRelated.textContent = !registration.enabled ? copy.registryRelatedDisabled
         : registration.kind === 'service' ? copy.registryRelatedService : copy.registryRelatedDevice;
@@ -202,8 +312,20 @@ export function createRegistryView(document: Document, identity: HTMLElement) {
       add.disabled = !registration.enabled || !data.related.length;
       addDialog.state = dialogState({title: copy.registryAddTo, closeLabel: copy.close, width: 'small'});
       destinations.state = listState({label: copy.registryAddTo, items: listItems(data.related)});
+      for (const {kind, title, section, heading, items} of relatedGroups) {
+        const links = data.relatedItems?.[kind] ?? [];
+        const rows = listItems(links);
+        section.hidden = !links.length;
+        heading.textContent = copy[title];
+        items.state = listState({kind: 'navigation', label: copy[title], items: rows});
+        if (items.childElementCount !== rows.length) {
+          items.replaceChildren(...rows.map(item => icon(document, nextPath, `trailing-${item.id}`)));
+        }
+      }
+      noRelated.hidden = relatedGroups.some(({section}) => !section.hidden);
       activity.state = cardState({title: copy.registryActivity});
-      setLink(moreActivity, copy.registryMoreActivity, data.activityHref);
+      activity.hidden = !data.activityHref;
+      if (data.activityHref) setLink(moreActivity, copy.registryMoreActivity, data.activityHref);
       feed.textContent = copy.registryEmptyActivity;
     },
     deactivate() {
@@ -212,6 +334,7 @@ export function createRegistryView(document: Document, identity: HTMLElement) {
       accepted = undefined;
       count = 0;
       links.remove();
+      entityDialog.remove();
       element.hidden = true;
     },
     dispose() {

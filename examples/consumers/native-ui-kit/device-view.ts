@@ -97,7 +97,7 @@ function createRegistrationFields(document: Document, change: (value: Partial<Pi
   return {labels, availability, refresh};
 }
 
-export function createDeviceDetail(document: Document) {
+export function createDeviceDetail(document: Document, toggle: (id: string, checked: boolean) => void) {
   const element = document.createElement('div');
   element.className = 'reference-device-detail';
   const entity = document.createElement('p');
@@ -106,7 +106,7 @@ export function createDeviceDetail(document: Document) {
   grid.className = 'reference-device-cards';
   grid.state = gridState({columns: 3, minColumnWidth: 320});
   const identity = document.createElement('vyp-ha-card');
-  const registryView = createRegistryView(document, identity);
+  const registryView = createRegistryView(document, identity, toggle);
   const current = document.createElement('vyp-ha-card');
   const maintenance = document.createElement('vyp-ha-card');
   const currentReading = document.createElement('vyp-ha-tile');
@@ -139,9 +139,12 @@ export function createDeviceDetail(document: Document) {
     const identityBody = registration ? registrationInfo : fieldGroup;
     if (identity.firstElementChild !== identityBody) identity.replaceChildren(identityBody);
     if (registration) {
+      model.hidden = !registration.model;
+      manufacturer.hidden = !registration.manufacturer;
+      version.hidden = !registration.version;
       model.textContent = registration.model;
-      manufacturer.textContent = `${copy.by} ${registration.manufacturer}`;
-      version.textContent = `${copy.version} ${registration.version}`;
+      manufacturer.textContent = registration.manufacturer ? `${copy.by} ${registration.manufacturer}` : '';
+      version.textContent = registration.version ? `${copy.version} ${registration.version}` : '';
       status.textContent = registration.enabled ? '' : registration.kind === 'service' ? copy.disabledService : copy.disabledDevice;
     }
     current.state = cardState({title: copy.review});
@@ -151,7 +154,7 @@ export function createDeviceDetail(document: Document) {
     if (device.entityId) currentReading.state = reading(device, copy, locale);
     fields.refresh(device, copy, locale);
     grid.hidden = !!registryDetail;
-    if (registration && registryDetail) registryView.refresh(registryDetail, registration, copy, locale);
+    if (registration && registryDetail) registryView.refresh(device.id, registryDetail, registration, copy, locale);
     else {
       registryView.deactivate();
       if (identity.parentElement !== grid) grid.prepend(identity);

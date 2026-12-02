@@ -406,6 +406,26 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   await addSurface.waitFor({state: 'hidden'});
   assert.equal(await addTo.evaluate(button => button.matches(':focus')), true);
   const controls = registry.locator('vyp-ha-card').filter({has: page.getByRole('heading', {name: 'Controls', exact: true})});
+  const reporting = controls.getByRole('switch', {name: 'Temperature reporting', exact: true});
+  await reporting.waitFor();
+  assert.equal(await reporting.isChecked(), true);
+  const switchNode = (await reporting.elementHandle())!;
+  await reporting.press('Space');
+  assert.equal(await reporting.isChecked(), false);
+  assert.equal(await reporting.evaluate((element, previous) => element === previous && element.matches(':focus'), switchNode), true);
+  await switchNode.dispose();
+  const interval = controls.getByRole('button', {name: 'Reporting interval', exact: true});
+  await interval.press('Enter');
+  const entityDetails = registry.getByRole('dialog', {name: 'Reporting interval', exact: true});
+  await entityDetails.waitFor();
+  await registry.locator('.reference-registry-entity-dialog').getByText(/^5\s+min$/u).waitFor();
+  await page.keyboard.press('Escape');
+  await entityDetails.waitFor({state: 'hidden'});
+  assert.equal(await interval.evaluate(element => element.matches(':focus')), true);
+  assert.equal(await registry.getByRole('link', {name: 'Workshop temperature alert'}).getAttribute('href'),
+    'https://www.home-assistant.io/docs/automation/');
+  await registry.getByRole('heading', {name: 'Automations', exact: true}).waitFor();
+  assert.equal(await controls.locator('hr').count(), 1);
   await controls.getByRole('button', {name: '+1 disabled entity', exact: true}).press('Enter');
   await controls.getByRole('link', {name: 'Reporting controls', exact: true}).waitFor();
   const collapse = controls.getByRole('button', {name: 'Show less', exact: true});
@@ -419,11 +439,14 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   assert.equal(await collapse.evaluate(button => button.matches(':focus') && button.getAttribute('aria-expanded') === 'true'), true);
   await collapse.press('Enter');
   await controls.getByRole('link', {name: 'Reporting controls', exact: true}).waitFor({state: 'hidden'});
+  await reporting.focus();
   await page.setViewportSize({width: 1280, height: 900});
   await columns.nth(2).waitFor();
+  assert.equal(await reporting.evaluate(element => element.matches(':focus')), true);
+  assert.equal(await reporting.isChecked(), false);
   const opener = page.getByRole('button', {name: 'Edit device', exact: true});
   await opener.click();
-  const dialog = page.locator('vyp-ha-dialog:not(.reference-registry-add-dialog)');
+  const dialog = page.locator('vyp-ha-dialog').filter({has: page.locator('form.reference-editor-fields')});
   const name = dialog.getByRole('textbox', {name: 'Name', exact: true});
   const update = dialog.getByRole('button', {name: 'Update', exact: true});
   const enabled = dialog.getByRole('switch', {name: 'Enable device', exact: true});
@@ -461,6 +484,8 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   await update.click();
   await page.getByText('Disabled device', {exact: true}).waitFor();
   assert.equal(await page.getByRole('heading', {name: 'Current reading', exact: true}).count(), 0);
+  assert.equal(await reporting.isDisabled(), true);
+  assert.equal(await reporting.isChecked(), false);
   await opener.click();
   await dialog.getByRole('button', {name: 'Remove Priority'}).waitFor();
   assert.equal(await enabled.isChecked(), false);
@@ -502,6 +527,10 @@ async function exerciseSameDocument(page: Page, url: string) {
   await first.getByRole('button', {name: 'Workshop temperature sensor', exact: true}).click();
   const registry = first.locator('.reference-registry-columns');
   await registry.getByRole('heading', {name: 'Actividad', exact: true}).waitFor();
+  await registry.getByRole('heading', {name: 'Automatizaciones', exact: true}).waitFor();
+  const reporting = registry.getByRole('switch', {name: 'Temperature reporting', exact: true});
+  await reporting.press('Space');
+  assert.equal(await reporting.isChecked(), true);
   assert.equal(await registry.locator(':scope > div:visible').count(), 1);
   assert.equal(await registry.locator('.reference-registry-activity-feed').evaluate(element => element.getBoundingClientRect().height), 235);
   await second.getByRole('table').waitFor();
@@ -577,7 +606,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     <script type="module">
       import {mountConfiguration} from './configuration.ts';
       const options = {context: 'embedded', appearance: {version: 1, revision: 0, locale: 'en'}, save: async () => {}};
-      const first = mountConfiguration(document.querySelector('#first'), options);
+      const first = mountConfiguration(document.querySelector('#first'), {...options, onEntityToggle: () => false});
       mountConfiguration(document.querySelector('#second'), options);
       document.querySelector('#update').addEventListener('click', () => first.updateAppearance({version: 1, revision: 1, locale: 'es', direction: 'rtl', theme: 'dark'}));
       document.querySelector('#unmount').addEventListener('click', () => first.dispose());
@@ -635,7 +664,9 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
       registryScroll: {rows: 62, widths: [320, 1280], separateOriginIframe: true,
         onePageWithoutPager: true, fixedSearchAndNavigation: true, lastRowOpens: true},
       registryEditor: {optionalAlias: true, labels: true, wrappedLabelsAt320: true, keyboardLabelRemoval: true, enabled: true, discardDraft: true},
-      registryDetail: {columnCounts: [3, 2, 1], sourceOrder: true, focusOnResize: true, links: true, menu: true, relatedDialog: true, disabledEntities: true},
+      registryDetail: {columnCounts: [3, 2, 1], sourceOrder: true, focusOnResize: true, links: true, menu: true,
+        relatedDialog: true, disabledEntities: true, activeToggle: true, vetoedToggle: true,
+        entityDialogAndFocusReturn: true, groupedRelatedLinks: true},
       selection: true, filterRetention: true, validation: true, pendingAndRetry: true, restoredFocus: true,
       narrowScrollingDialog: true, dynamicAppearance: true, isolatedDocument: true, externalRequests: 0};
     await writeFile(join(root, 'test-results/packed-reference-pages.json'), JSON.stringify(receipt, null, 2) + '\n');

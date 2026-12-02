@@ -39,6 +39,7 @@ interface ConfigurationOptions {
   route?: Route;
   devices?: readonly Device[];
   onNavigate?: (route: Route, replace: boolean) => void;
+  onEntityToggle?: (deviceId: string, entityId: string, checked: boolean) => boolean;
   save: (next: Device, signal: AbortSignal) => Promise<void>;
 }
 
@@ -110,7 +111,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   let sectionPage = 0;
   const list = createDeviceList(document, navigate);
   shell.append(list.headerActions);
-  const detail = createDeviceDetail(document);
+  const detail = createDeviceDetail(document, toggleEntity);
   const overview = document.createElement('vyp-ha-data-table');
   const helpers = document.createElement('vyp-ha-feedback');
 
@@ -155,6 +156,23 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   function navigate(next: Route, replace = false, focusPage = true) {
     options.onNavigate?.(next, replace);
     show(next, focusPage);
+  }
+
+  function toggleEntity(id: string, checked: boolean) {
+    if (disposed || route.kind !== 'detail') return;
+    const activeId = route.id;
+    const device = devices.find(item => item.id === activeId);
+    const registration = device?.registration;
+    const data = registration?.detail;
+    if (!device || !registration?.enabled || !data) return;
+    const group = data.controls?.some(entity => entity.id === id) ? 'controls' : 'sensors';
+    const entries = data[group];
+    const entity = entries?.find(item => item.id === id);
+    if (!entries || entity?.checked === undefined || entity.disabled || entity.checked === checked) return;
+    if (options.onEntityToggle?.(activeId, id, checked) === false) return;
+    const updated = {...data, [group]: entries.map(item => item.id === id ? {...item, checked} : item)};
+    devices = devices.map(item => item.id === activeId ? {...device, registration: {...registration, detail: updated}} : item);
+    refresh();
   }
 
   function show(next: Route, focusPage = false) {

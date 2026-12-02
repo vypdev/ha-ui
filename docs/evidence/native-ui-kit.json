@@ -13919,6 +13919,28 @@
     "remaining": "The comparison covers viewport, primary text geometry and a two-width editor probe. Whole-page raster equivalence, matching secondary columns and brands, live detail controls and related items for this device, genuine Supervisor Ingress on this archive, physical devices, Companion and matching-head remote acceptance remain open. The native Chromium and Firefox sessions emitted page diagnostics under loopback-only routing and returned all requested measurements.",
     "receiptSha256": {"nativeProbe": "a3a29a88e21789c2d2d086b2d1bbdf693dcae757974671cfb5a48bfb165b7d47", "comparison": "6f1a60a639c925eedf21f6b8ba187d295144bcc2902b077f79b118c8dbfaac2b", "detailAndEdit": "9fe70d844f2f9b9778830702c002f02e94bcb9f62d2a49fdee045e9cc4d65cbf", "packedReferencePages": "46a464adde7d7519524c4b40c66537be88916905d09acd995603fb8610eeea59", "packedFrameworks": "8569c436acc8b073ddf4eb53dd40efd0d649657131f37f75c3f3664041609e5a", "packedSsr": "00426b1be61384d33a28938e5bddfc3d78cca609c1b8b43df14cc1d2ecefc8c9"}
   },
+  "registryActiveDetailQualification": {
+    "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8 in a local disposable Demo container. The reference app receives the same AC device name, off switch and absent model, manufacturer and firmware information. A second lab fixture supplies the same AC schedule automation name and edit destination to both Related views.",
+    "referenceSource": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/config/devices/device-detail/ha-device-entities-card.ts",
+    "referenceSourceSha256": "230c4a6f30462fc990b6f752ad1c86d9fb044ffd6c839c19e3cd3aa96e6d3055",
+    "coreCohort": "sha256:bc8e3426727dbe6e557fe5883f76bcc6baa9a0aa642e7b853181b8b6fa8fd7a8",
+    "installedCoreArchiveSha256": "bfa67aa620ea1d8b411c2a4e420f843a4014ccb053ec3ae714ed9a2a716a4640",
+    "matrix": {
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "themes": ["light", "dark"], "heightCssPixels": 840,
+      "controlWidthsCssPixels": [320, 360, 768, 870, 871, 1280, 1600],
+      "controlPairs": 42, "exactControlCardAndHeadingBounds": 42,
+      "switchPaintSizeCssPixels": [38, 20], "switchPositionMaxDifferenceCssPixels": 0.000031,
+      "candidateSwitchTargetCssPixels": [44, 44], "originalRowHeightCssPixels": 40, "candidateRowHeightCssPixels": 44,
+      "emptyRelatedHeightMaxDifferenceCssPixels": 0.000016,
+      "populatedRelatedWidthsCssPixels": [360, 1280], "populatedRelatedPairs": 12,
+      "exactPopulatedRelatedCardLinkAndSectionTextBounds": 12, "matchedPopulatedRelatedHeadingStyleAndLinkDestination": 12
+    },
+    "installedBehavior": "The example formats sensor values, presents active controls with main entities first, preserves its disabled entity disclosure, and groups existing related destinations independently of Add to. In each engine and theme the controlled switch accepted a keyboard change with focus retained and the information dialog closed with Escape and restored focus. Packed Chromium reference cases also cover veto in an independent embedded instance, a change across the responsive columns, the disabled device guard and a populated group link.",
+    "localVerification": {"sourceTestsPassed": 3079, "testFiles": 233, "fullyCoveredAuthoredFiles": 282, "allFourCoverageMetricsPercent": 100, "strictTypes": true, "referenceContexts": ["standalone", "separate-origin iframe", "same-document"]},
+    "remaining": "The comparisons cover one toggle and one populated automation group. Whole-page raster, native brand assets, detailed domain controls and heterogeneous related groups still need broader evidence. The reference changes its in-memory model through application acceptance. Genuine Supervisor Ingress on this reference revision, physical devices, Companion and matching-head remote acceptance remain open.",
+    "receiptSha256": {"native": "602ad38420b3afc3272ccfca591a3b445acd80b98e0e56cda2c19245d6223b14", "controlsAndEmptyRelated": "c1f8da5a71a94a1957f296c4e94c14f52b074cfda837b6edd37b62dfd3e4367a", "populatedRelated": "3ea98b403ec01498a651f4562652066f4afa888251322d51744dc925117efe08", "packedReferencePages": "daa33b1513e4da44308d6b334dd196c101ca3277b17d6eb27231d73e3f7e113a"}
+  },
   "safariStandalonePageZoom": {
     "candidate": "Standalone production reference app from the deviceDetailComposition bundle, served on loopback. A test observer records trusted input and layout on the three routes.",
     "browser": "Safari 27.2 desktop",

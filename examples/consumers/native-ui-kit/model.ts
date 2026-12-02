@@ -1,18 +1,36 @@
+import type {StateDisplayValue} from '@vypdev/ha-ui/dashboard-contracts';
+
 export interface RegistryDestination {
   readonly label: string;
   readonly href: string;
 }
 
+export interface RegistryEntity {
+  readonly id: string;
+  readonly label: string;
+  readonly iconPath?: string;
+  readonly main?: boolean;
+  readonly href?: string;
+  readonly state?: StateDisplayValue;
+  readonly checked?: boolean;
+  readonly disabled?: boolean;
+}
+
+export type RegistryRelation = 'automation' | 'script' | 'scene';
+
 export interface RegistryDetail {
   readonly brand: string;
   readonly integration: RegistryDestination & {readonly iconPath?: string};
-  readonly visitHref: string;
+  readonly visitHref?: string;
   readonly menu: readonly RegistryDestination[];
   readonly related: readonly RegistryDestination[];
+  readonly relatedItems?: Readonly<Partial<Record<RegistryRelation, readonly RegistryDestination[]>>>;
+  readonly controls?: readonly RegistryEntity[];
+  readonly sensors?: readonly RegistryEntity[];
   readonly disabledControls: readonly RegistryDestination[];
   readonly disabledSensors: readonly RegistryDestination[];
-  readonly update: {readonly href: string; readonly available: boolean};
-  readonly activityHref: string;
+  readonly update?: {readonly href: string; readonly available: boolean};
+  readonly activityHref?: string;
 }
 
 export interface DeviceRegistration {
@@ -36,6 +54,8 @@ export interface Device {
   readonly registration?: DeviceRegistration;
 }
 
+export const temperaturePath = 'M15 13V5A3 3 0 0 0 9 5V13A5 5 0 1 0 15 13M12 20A3 3 0 0 1 11 14V5A1 1 0 0 1 13 5V14A3 3 0 0 1 12 20Z';
+
 export const initialDevices: readonly Device[] = [
   {id: 'hall-sensor', entityId: 'sensor.hall_temperature', name: 'Hall temperature sensor', area: 'hall', notes: '', temperature: 21.5},
   {id: 'patio-sensor', entityId: 'sensor.patio_temperature', name: 'Patio temperature sensor', area: 'patio', notes: '', temperature: null},
@@ -51,6 +71,12 @@ export const initialDevices: readonly Device[] = [
           {label: 'Automation', href: 'https://www.home-assistant.io/docs/automation/'},
           {label: 'Script', href: 'https://www.home-assistant.io/docs/scripts/'},
         ],
+        relatedItems: {automation: [{label: 'Workshop temperature alert', href: 'https://www.home-assistant.io/docs/automation/'}]},
+        controls: [{id: 'reporting', label: 'Temperature reporting', iconPath: 'M12 2A10 10 0 1 0 12 22A10 10 0 0 0 12 2ZM11 5H13V12H11Z', main: true, checked: true},
+          {id: 'reporting-interval', label: 'Reporting interval', iconPath: 'M12 2A10 10 0 1 0 12 22A10 10 0 0 0 12 2ZM13 7V11.6L16 14L14.7 15.5L11 12.5V7Z',
+            state: {kind: 'number', value: 5, unit: 'min', precision: null}}],
+        sensors: [{id: 'workshop-temperature', label: 'Temperature', iconPath: temperaturePath,
+          state: {kind: 'number', value: 19.2, unit: '°C', precision: null}}],
         disabledControls: [{label: 'Reporting controls', href: 'https://www.home-assistant.io/integrations/sensor/'}],
         disabledSensors: [{label: 'Diagnostic temperature', href: 'https://www.home-assistant.io/integrations/sensor/'}],
         update: {href: 'https://www.home-assistant.io/integrations/update/', available: false},
@@ -60,7 +86,6 @@ export const initialDevices: readonly Device[] = [
 
 export const areas = ['hall', 'patio', 'workshop'] as const;
 export const deviceLabels = ['priority', 'guest'] as const;
-export const temperaturePath = 'M15 13V5A3 3 0 0 0 9 5V13A5 5 0 1 0 15 13M12 20A3 3 0 0 1 11 14V5A1 1 0 0 1 13 5V14A3 3 0 0 1 12 20Z';
 
 export const registrySections = ['integrations', 'devices', 'entities', 'helpers'] as const;
 export type RegistrySection = typeof registrySections[number];
@@ -88,6 +113,7 @@ const english = {
   review: 'Current reading',
   registryName: 'Name', deviceInfo: 'Device info', serviceInfo: 'Service info', by: 'by', version: 'Version',
   registryControls: 'Controls', registrySensors: 'Sensors', registryConfiguration: 'Configuration',
+  registryAutomations: 'Automations', registryScripts: 'Scripts', registryScenes: 'Scenes', registryNoEntities: 'No entities',
   registryVisit: 'Visit', registryMenu: 'Menu', registryRelated: 'Related', registryAddTo: 'Add to…',
   registryActivity: 'Activity', registryMoreActivity: 'Show more activity', registryEmptyActivity: 'No activity found.',
   registryShowLess: 'Show less', registryOneDisabled: '+1 disabled entity', registryDisabled: 'disabled entities',
@@ -122,6 +148,7 @@ const spanish: Copy = {
   review: 'Lectura actual',
   registryName: 'Nombre', deviceInfo: 'Información del dispositivo', serviceInfo: 'Información del servicio', by: 'por', version: 'Versión',
   registryControls: 'Controles', registrySensors: 'Sensores', registryConfiguration: 'Configuración',
+  registryAutomations: 'Automatizaciones', registryScripts: 'Scripts', registryScenes: 'Escenas', registryNoEntities: 'No hay entidades',
   registryVisit: 'Visitar', registryMenu: 'Menú', registryRelated: 'Relacionado', registryAddTo: 'Añadir a…',
   registryActivity: 'Actividad', registryMoreActivity: 'Ver más actividad', registryEmptyActivity: 'No se encontró actividad.',
   registryShowLess: 'Mostrar menos', registryOneDisabled: '+1 entidad desactivada', registryDisabled: 'entidades desactivadas',

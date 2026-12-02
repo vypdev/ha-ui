@@ -66,3 +66,19 @@ The local Home Assistant overview measured a 56 px header token and a
 256 px expanded sidebar token. The production shell uses those defaults.
 Whole-page visual comparison, real mobile and Companion behavior remain
 part of the integration acceptance.
+
+## Device detail composition
+
+The registry detail example composes Cards, Interactive Rows, Switches, Lists,
+and Dialogs. Supply the active `controls` and `sensors` collections on
+`registration.detail`. Rows use the formatted value or an independent switch.
+Rows can link to an application destination or open the example information
+dialog. Main entities appear first. Disabled entities have a separate disclosure.
+The example accepts a switch change into its in-memory model. Pass
+`onEntityToggle(deviceId, entityId, checked)` to observe or veto that change.
+
+Group existing links under `relatedItems.automation`, `relatedItems.script`, and
+`relatedItems.scene`. The `related` collection supplies the separate Add to
+dialog. Omitted update, activity, and Visit destinations hide their controls.
+The application supplies the data and destinations through the same view in
+standalone, framed, and embedded contexts.
