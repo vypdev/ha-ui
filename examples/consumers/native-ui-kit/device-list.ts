@@ -4,7 +4,7 @@ import {menuState} from '@vypdev/ha-ui/menu-contracts';
 import {searchFiltersState} from '@vypdev/ha-ui/search-filters-contracts';
 import {areaName, areas, temperaturePath, type Copy, type Device, type Route} from './model.js';
 
-export function createDeviceList(document: Document, navigate: (route: Route) => void) {
+export function createDeviceList(document: Document, navigate: (route: Route) => void, appearance: 'registry' | undefined) {
   const element = document.createElement('vyp-ha-data-table');
   element.className = 'reference-device-list';
   const searchMenu = createMenu();
@@ -18,7 +18,9 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
   let query = '';
   let panelOpen = false;
   let selectedAreas: readonly string[] = [];
-  let sort: DataTableSort | null = null;
+  const registry = appearance === 'registry';
+  const defaultSort: DataTableSort | null = registry ? {column: 'name', direction: 'ascending'} : null;
+  let sort = defaultSort;
   let groupBy: string | null = null;
   let columnLayout: DataTableColumnLayout | undefined;
   let collapsed: readonly DataTableCell[] = [];
@@ -36,9 +38,12 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
         open: menu.state?.open ?? false, items: [{id: 'reset', label: copy.reset}]});
     }
     const needle = query.trim().toLocaleLowerCase(locale);
+    const integrationName = (device: Device) => device.integration ?? device.registration?.detail?.integration.label ?? copy.exampleIntegration;
     const filtered = devices.filter(device =>
       (selectedAreas.length === 0 || selectedAreas.includes(device.area ?? 'unassigned'))
-      && [device.name, device.entityId, areaName(copy, device.area)].some(value => value.toLocaleLowerCase(locale).includes(needle)),
+      && [device.name, device.entityId, areaName(copy, device.area), ...(registry
+        ? [integrationName(device), device.registration?.model ?? '', device.registration?.manufacturer ?? ''] : [])]
+        .some(value => value.toLocaleLowerCase(locale).includes(needle)),
     );
     const search = searchFiltersState({
       label: copy.devices, searchLabel: copy.search, locale, query, filtersOpen: panelOpen,
@@ -51,12 +56,25 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
       label: copy.devices, locale, primary: 'name', sort, groupBy, collapsed, page, pageSize: 100, pagination: 'auto',
       search, columnLayout: columnLayout ?? {},
       selectable: true, selectionMode, selected: [...selected],
-      columns: [{id: 'name', label: copy.name, sortable: true},
+      columns: registry ? [
+        {id: 'name', label: copy.deviceColumn, sortable: true, minWidth: 150, grow: 2},
+        {id: 'area', label: copy.area, sortable: true, groupable: true, minWidth: 120, empty: 'blank'},
+        {id: 'integration', label: copy.integrationColumn, sortable: true, groupable: true, minWidth: 120, empty: 'blank'},
+        {id: 'manufacturer', label: copy.registryManufacturer, sortable: true, groupable: true, minWidth: 120},
+        {id: 'model', label: copy.registryModel, sortable: true, minWidth: 120},
+        {id: 'battery', label: copy.registryBattery, sortable: true, numeric: true, showNarrow: true, width: 101, narrowWidth: 101},
+      ] : [{id: 'name', label: copy.name, sortable: true},
         {id: 'area', label: copy.area, sortable: true, groupable: true},
         {id: 'temperature', label: copy.temperature, showNarrow: true, width: 112}],
       rows: filtered.map(device => ({
-        id: device.id, iconPath: temperaturePath, openable: true, actions: [{id: 'edit', label: copy.edit}],
-        cells: {name: device.name, area: areaName(copy, device.area), temperature: formatStateDisplay(stateDisplayState({
+        id: device.id, iconPath: temperaturePath, openable: true, actions: registry ? [] : [{id: 'edit', label: copy.edit}],
+        cells: registry ? {
+          name: device.name, area: device.area === null ? null : areaName(copy, device.area), integration: integrationName(device),
+          manufacturer: device.registration?.manufacturer || copy.registryUnknown, model: device.registration?.model || copy.registryUnknown,
+          battery: device.battery === undefined ? null : formatStateDisplay(stateDisplayState({
+            locale, state: {kind: 'number', value: device.battery, unit: '%'},
+          })),
+        } : {name: device.name, area: areaName(copy, device.area), temperature: formatStateDisplay(stateDisplayState({
           locale, state: device.temperature === null ? {kind: 'unavailable'} : {kind: 'number', value: device.temperature, unit: '°C'},
         }))},
       })),
@@ -64,7 +82,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
   }
 
   function reset() {
-    query = ''; selectedAreas = []; sort = null; groupBy = null; collapsed = []; page = 0;
+    query = ''; selectedAreas = []; sort = defaultSort; groupBy = null; collapsed = []; page = 0;
     selectionMode = false; selected.clear();
     refresh(current.devices, current.copy, current.locale);
   }

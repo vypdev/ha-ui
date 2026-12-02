@@ -51,6 +51,8 @@ export interface Device {
   readonly area: string | null;
   readonly notes?: string;
   readonly temperature: number | null;
+  readonly integration?: string;
+  readonly battery?: number;
   readonly registration?: DeviceRegistration;
 }
 
@@ -59,7 +61,7 @@ export const temperaturePath = 'M15 13V5A3 3 0 0 0 9 5V13A5 5 0 1 0 15 13M12 20A
 export const initialDevices: readonly Device[] = [
   {id: 'hall-sensor', entityId: 'sensor.hall_temperature', name: 'Hall temperature sensor', area: 'hall', notes: '', temperature: 21.5},
   {id: 'patio-sensor', entityId: 'sensor.patio_temperature', name: 'Patio temperature sensor', area: 'patio', notes: '', temperature: null},
-  {id: 'workshop-sensor', entityId: 'sensor.workshop_temperature', name: 'Workshop temperature sensor', area: 'workshop', temperature: 19.2,
+  {id: 'workshop-sensor', entityId: 'sensor.workshop_temperature', name: 'Workshop temperature sensor', area: 'workshop', temperature: 19.2, battery: 92,
     registration: {kind: 'device', originalName: 'Workshop temperature sensor', model: 'Temperature sensor',
       manufacturer: 'Example integration', version: '1.0.0', enabled: true, labels: [],
       detail: {
@@ -102,6 +104,7 @@ const english = {
   devices: 'Integration devices', navigation: 'Integration settings', openNavigation: 'Open navigation',
   registrySections: 'Devices and services', sectionDevices: 'Devices', integrations: 'Integrations', entities: 'Entities', helpers: 'Helpers',
   integrationColumn: 'Integration', entityColumn: 'Entity', deviceColumn: 'Device', exampleIntegration: 'Example integration',
+  registryManufacturer: 'Manufacturer', registryModel: 'Model', registryBattery: 'Battery', registryUnknown: '<unknown>',
   emptyHelpers: 'No helpers configured',
   scrollSectionsStart: 'Scroll to first section', scrollSectionsEnd: 'Scroll to last section',
   closeNavigation: 'Close navigation', back: 'Back to devices', search: 'Search devices',
@@ -137,6 +140,7 @@ const spanish: Copy = {
   devices: 'Dispositivos de la integración', navigation: 'Ajustes de la integración', openNavigation: 'Abrir navegación',
   registrySections: 'Dispositivos y servicios', sectionDevices: 'Dispositivos', integrations: 'Integraciones', entities: 'Entidades', helpers: 'Ayudantes',
   integrationColumn: 'Integración', entityColumn: 'Entidad', deviceColumn: 'Dispositivo', exampleIntegration: 'Integración de ejemplo',
+  registryManufacturer: 'Fabricante', registryModel: 'Modelo', registryBattery: 'Batería', registryUnknown: '<desconocido>',
   emptyHelpers: 'No hay ayudantes configurados',
   scrollSectionsStart: 'Desplazar a la primera sección', scrollSectionsEnd: 'Desplazar a la última sección',
   closeNavigation: 'Cerrar navegación', back: 'Volver a los dispositivos', search: 'Buscar dispositivos',

@@ -38,6 +38,7 @@ interface ConfigurationOptions {
   appearance: unknown;
   route?: Route;
   devices?: readonly Device[];
+  deviceList?: 'registry';
   onNavigate?: (route: Route, replace: boolean) => void;
   onEntityToggle?: (deviceId: string, entityId: string, checked: boolean) => boolean;
   save: (next: Device, signal: AbortSignal) => Promise<void>;
@@ -109,7 +110,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   let editor: ReturnType<typeof createDeviceEditor> | undefined;
   let editorId: string | undefined;
   let sectionPage = 0;
-  const list = createDeviceList(document, navigate);
+  const list = createDeviceList(document, navigate, options.deviceList);
   shell.append(list.headerActions);
   const detail = createDeviceDetail(document, toggleEntity);
   const overview = document.createElement('vyp-ha-data-table');

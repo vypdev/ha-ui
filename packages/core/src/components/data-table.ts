@@ -19,6 +19,8 @@ export type DataTableEvent = CustomEvent<DataTableIntent>;
 const paths = {
   up: 'M12 4 5 11H10V20H14V11H19Z',
   down: 'M12 20 19 13H14V4H10V13H5Z',
+  registryUp: 'M13,20H11V7.83L5.41,13.41L4,12L12,4L20,12L18.59,13.41L13,7.83V20Z',
+  registryDown: 'M11,4H13V16.17L18.59,10.59L20,12L12,20L4,12L5.41,10.59L11,16.17V4Z',
   previous: 'M15.41 7.41 14 6 8 12 14 18 15.41 16.59 10.83 12Z',
   next: 'M8.59 7.41 10 6 16 12 10 18 8.59 16.59 13.17 12Z',
   expand: 'M7.41 8.59 12 13.17 16.59 8.59 18 10 12 16 6 10Z',
@@ -118,6 +120,44 @@ export class HaDataTable extends LitElement {
     .header { min-block-size: var(--ha-data-table-header-height, 57px); background: var(--_table-surface); }
     .cell { min-inline-size: 0; padding: 8px var(--ha-space-4, 16px); overflow-wrap: anywhere; }
     .cell[data-numeric] { text-align: end; font-variant-numeric: tabular-nums; }
+    .frame[data-flex-columns] :is(.header, .data-row) { display: flex; }
+    .frame[data-flex-columns] [data-column] {
+      box-sizing: border-box; flex: var(--_column-flex); min-inline-size: var(--_column-min);
+    }
+    .frame[data-flex-columns] :is([data-column], .row-command, .sort) {
+      overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    }
+    .frame[data-flex-columns] .header { padding-block-end: 1px; }
+    .frame[data-flex-columns] .header [data-column] {
+      position: relative; padding-block: 0;
+      font: var(--ha-font-weight-medium, 500) var(--ha-font-size-s, 12px)/var(--ha-line-height-normal, 1.6)
+        var(--vyp-ha-font-family, var(--ha-font-family-body, Roboto, sans-serif));
+      letter-spacing: .0071428571em;
+    }
+    .frame[data-flex-columns] .sort {
+      display: block; box-sizing: border-box;
+      inline-size: calc(100% + 16px); min-block-size: 0; margin-inline: -8px; padding: 4px 8px;
+      font: inherit; text-align: inherit;
+    }
+    .frame[data-flex-columns] .sort span { position: relative; }
+    .frame[data-flex-columns] .sort svg {
+      position: absolute; inset-block-start: 1px; inset-inline-start: -24px;
+      inline-size: 24px; block-size: 24px;
+    }
+    .frame[data-flex-columns] .header [data-numeric] .sort svg { inset-inline: auto -24px; }
+    .frame[data-flex-columns] .header [data-column]:is([aria-sort], :focus-within) .sort span { inset-inline-start: 24px; }
+    .frame[data-flex-columns] .header [data-column]:is([aria-sort], :focus-within) .sort svg { inset-inline-start: 12px; }
+    .frame[data-flex-columns] .header [data-numeric]:is([aria-sort], :focus-within) .sort span { inset-inline-start: -24px; }
+    .frame[data-flex-columns] .header [data-numeric]:is([aria-sort], :focus-within) .sort svg { inset-inline: auto 12px; }
+    @media (hover: hover) {
+      .frame[data-flex-columns] .header [data-column]:hover .sort span { inset-inline-start: 24px; }
+      .frame[data-flex-columns] .header [data-column]:hover .sort svg { inset-inline-start: 12px; }
+      .frame[data-flex-columns] .header [data-numeric]:hover .sort span { inset-inline-start: -24px; }
+      .frame[data-flex-columns] .header [data-numeric]:hover .sort svg { inset-inline: auto 12px; }
+    }
+    .frame[data-flex-columns] .selection { flex: 0 0 60px; }
+    .frame[data-flex-columns] .icon-cell { flex: 0 0 64px; }
+    .frame[data-flex-columns] .action-cell { flex: 0 0 48px; }
     .selection { display: grid; place-items: center; padding: 0; }
     .selection vyp-ha-checkbox::part(label), .sr-only {
       position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
@@ -147,6 +187,8 @@ export class HaDataTable extends LitElement {
     :host(:dir(rtl)) .directional svg { transform: scaleX(-1); }
     @container ((width <= 600px) and (not style(--ha-integrated-table-layout: wide))) {
       .row { grid-template-columns: var(--_table-narrow); min-inline-size: var(--_table-narrow-min); min-block-size: var(--ha-data-table-narrow-row-height, 72px); }
+      .frame[data-flex-columns] :is(.header, .data-row) { display: grid; }
+      .frame[data-flex-columns] [data-column] { min-inline-size: 0; }
       .header { min-block-size: var(--ha-data-table-header-height, 57px); }
       .group { grid-template-columns: 1fr; }
       .cell { padding: 4px var(--ha-space-2, 8px); }
@@ -164,6 +206,10 @@ export class HaDataTable extends LitElement {
       .frame[data-integrated]:not([data-selection]) .header .sort { display: none; }
       .frame[data-integrated] :is(.header, .data-row) {
         grid-template-columns: var(--_table-narrow-integrated); min-inline-size: var(--_table-narrow-integrated-min);
+      }
+      .frame[data-integrated][data-flex-columns] :is(.header, .data-row) { display: grid; }
+      .frame[data-integrated][data-flex-columns] [data-column] {
+        min-inline-size: 0; padding-inline: var(--ha-space-2, 8px);
       }
       .frame[data-integrated] .data-row {
         min-block-size: var(--ha-data-table-narrow-row-height, 72px);
@@ -413,7 +459,7 @@ export class HaDataTable extends LitElement {
         id => this.#sort(id.slice(7)), 'button', integrated) : nothing}
     `;
   }
-  #header(state: DataTableState, selection: boolean) {
+  #header(state: DataTableState, selection: boolean, sizing: ReadonlyMap<string, string>) {
     const {primary, sort, labels, disabled} = state, view = this.#view!;
     const columns = view.visibleColumns;
     return html`<div class="row header" role="row" part="header">
@@ -422,15 +468,19 @@ export class HaDataTable extends LitElement {
       ${view.hasIcons ? html`<div class="cell icon-cell" role="columnheader"><span class="sr-only">${labels.icon}</span></div>` : nothing}
       ${repeat(columns, column => column.id, column => {
         const direction = sort?.column === column.id ? sort.direction : null;
-        return html`<div class="cell" role="columnheader" aria-label=${column.label} aria-sort=${direction ?? nothing} ?data-fold=${column.id !== primary && !column.showNarrow} ?data-numeric=${column.numeric}>
+        const proportional = sizing.has(column.id);
+        const sortableCaption = proportional
+          ? html`${icon(direction === 'descending' ? paths.registryDown : paths.registryUp)}<span>${column.label}</span>`
+          : html`${column.label}${direction ? icon(direction === 'ascending' ? paths.up : paths.down) : nothing}`;
+        return html`<div class="cell" data-column style=${sizing.get(column.id) ?? nothing} role="columnheader" aria-label=${column.label} aria-sort=${direction ?? nothing} ?data-fold=${column.id !== primary && !column.showNarrow} ?data-numeric=${column.numeric}>
           ${column.sortable ? html`<button class="sort" type="button" ?disabled=${disabled} @click=${() => this.#sort(column.id)}>
-            ${column.label}${direction ? icon(direction === 'ascending' ? paths.up : paths.down) : nothing}</button>` : column.label}
+            ${sortableCaption}</button>` : column.label}
         </div>`;
       })}
       ${view.hasActions ? html`<div class="cell action-cell" role="columnheader"><span class="sr-only">${labels.actions}</span></div>` : nothing}
     </div>`;
   }
-  #row(row: DataTableRow, selection: boolean, numbers: Intl.NumberFormat) {
+  #row(row: DataTableRow, selection: boolean, numbers: Intl.NumberFormat, sizing: ReadonlyMap<string, string>) {
     const {primary, labels, disabled} = this.#state!, view = this.#view!;
     const columns = view.visibleColumns;
     const accepted = view.selected.has(row.id);
@@ -440,9 +490,14 @@ export class HaDataTable extends LitElement {
       ${selection ? html`<div class="cell selection" role="cell">${this.#checkbox(`${labels.selectRow} ${name}`, accepted, false, disabled || !row.selectable, row.id)}</div>` : nothing}
       ${view.hasIcons ? html`<div class="cell icon-cell" role="cell">${row.iconPath ? icon(row.iconPath) : nothing}</div>` : nothing}
       ${repeat(columns, column => column.id, column => {
-        if (column.id !== primary) return html`<div class="cell" role="cell" ?data-fold=${!column.showNarrow} ?data-numeric=${column.numeric}>${this.#text(row.cells[column.id] ?? null, numbers)}</div>`;
+        const width = sizing.get(column.id) ?? nothing;
+        if (column.id !== primary) {
+          const value = row.cells[column.id] ?? null;
+          const text = column.empty === 'blank' && (value === null || value === '') ? '' : this.#text(value, numbers);
+          return html`<div class="cell" data-column style=${width} role="cell" ?data-fold=${!column.showNarrow} ?data-numeric=${column.numeric}>${text}</div>`;
+        }
         const summary = columns.filter(item => item.id !== primary && !item.showNarrow && row.cells[item.id] != null && row.cells[item.id] !== '');
-        return html`<div class="cell" role="rowheader">
+        return html`<div class="cell" data-column style=${width} role="rowheader">
           ${(selection ? row.selectable : row.openable) ? html`<button class="row-command" type="button" ?disabled=${disabled}
             @click=${() => this.#activate(row.id)}>${primaryValue}</button>` : primaryValue}
           ${summary.length ? html`<div class="summary">${summary.map((item, index) => html`${index ? html`<span aria-hidden="true"> · </span>` : nothing}<span><span class="sr-only">${item.label} </span>${this.#text(row.cells[item.id], numbers)}</span>`)}</div>` : nothing}
@@ -476,23 +531,34 @@ export class HaDataTable extends LitElement {
       selection ? `${selectionWidth}px` : '', view.hasIcons ? `${iconWidth}px` : '', ...cells, view.hasActions ? '48px' : '',
     ].filter(Boolean).join(' ');
     const minimumFlexibleWidth = 128;
-    const wideCells = columns.map(column => column.width === undefined ? `minmax(${minimumFlexibleWidth}px, 1fr)` : `${column.width}px`);
-    const wideMinimum = columns.reduce((total, column) => total + (column.width ?? minimumFlexibleWidth), 0);
-    const narrowCells = narrow.map(column => column.id === primary ? 'minmax(96px, 3fr)' : 'minmax(56px, 1fr)');
-    const narrowIntegratedCells = narrow.map(column => column.id === primary ? 'minmax(96px, 3fr)' : 'minmax(64px, 1fr)');
-    const styles = styleMap({'--_table-wide': tracks(wideCells, 64, 60), '--_table-narrow': tracks(narrowCells, 40, 48),
+    const flexible = columns.some(column => column.minWidth !== undefined || column.grow !== undefined);
+    const minimum = (column: DataTableColumn) => column.width ?? column.minWidth ?? minimumFlexibleWidth;
+    const sizing = new Map<string, string>();
+    if (flexible) for (const column of columns) {
+      const flex = column.width === undefined ? `${column.grow ?? 1} 1 0%` : `0 0 ${column.width}px`;
+      sizing.set(column.id, `--_column-flex:${flex}; --_column-min:${minimum(column)}px`);
+    }
+    const wideCells = columns.map(column => column.width === undefined ? `minmax(${minimum(column)}px, 1fr)` : `${column.width}px`);
+    const wideMinimum = columns.reduce((total, column) => total + minimum(column), 0);
+    const compactMinimum = (column: DataTableColumn, secondary: number) => column.narrowWidth ?? (column.id === primary ? 96 : secondary);
+    const compactTracks = (secondary: number) => narrow.map(column => column.narrowWidth === undefined
+      ? `minmax(${compactMinimum(column, secondary)}px, ${column.id === primary ? 3 : 1}fr)` : `${column.narrowWidth}px`);
+    const compactWidth = (secondary: number) => narrow.reduce((total, column) => total + compactMinimum(column, secondary), 0);
+    const compactIcon = flexible ? 64 : 56;
+    const styles = styleMap({'--_table-wide': tracks(wideCells, 64, 60), '--_table-narrow': tracks(compactTracks(56), 40, 48),
       '--_table-min': `${wideMinimum + (selection ? 60 : 0) + (view.hasIcons ? 64 : 0) + (view.hasActions ? 48 : 0)}px`,
-      '--_table-narrow-min': `${96 + (narrow.length - 1) * 56 + (selection ? 48 : 0) + (view.hasIcons ? 40 : 0) + (view.hasActions ? 48 : 0)}px`,
-      '--_table-narrow-integrated': tracks(narrowIntegratedCells, 56, 48),
-      '--_table-narrow-integrated-min': `${96 + (narrow.length - 1) * 64 + (selection ? 48 : 0) + (view.hasIcons ? 56 : 0) + (view.hasActions ? 48 : 0)}px`});
-    const surface = html`<div class="frame" part="frame" lang=${locale} ?data-integrated=${search !== undefined} ?data-selection=${selection}>
+      '--_table-narrow-min': `${compactWidth(56) + (selection ? 48 : 0) + (view.hasIcons ? 40 : 0) + (view.hasActions ? 48 : 0)}px`,
+      '--_table-narrow-integrated': tracks(compactTracks(64), compactIcon, 48),
+      '--_table-narrow-integrated-min': `${compactWidth(64) + (selection ? 48 : 0) + (view.hasIcons ? compactIcon : 0) + (view.hasActions ? 48 : 0)}px`});
+    const surface = html`<div class="frame" part="frame" lang=${locale} ?data-integrated=${search !== undefined}
+      ?data-selection=${selection} ?data-flex-columns=${flexible}>
       ${search === undefined ? html`<div class="toolbar" part="tools">${this.#selectionTool(state)}${this.#columnTools(state)}${this.#columnToggle(state, copy)}</div>` : nothing}
       <div class="scroller" part="scroll" tabindex="0" role="region" aria-label=${state.label} style=${styles}>
         <div role="table" aria-label=${state.label}>
-          <div role="rowgroup" class="header-group">${this.#header(state, selection)}</div>
+          <div role="rowgroup" class="header-group">${this.#header(state, selection, sizing)}</div>
           ${repeat(view.groups, group => group.key, group => html`<div role="rowgroup">
             ${groupBy === null ? nothing : this.#groupHeader(group, numbers)}
-            ${repeat(group.rows, row => row.id, row => this.#row(row, selection, numbers))}
+            ${repeat(group.rows, row => row.id, row => this.#row(row, selection, numbers, sizing))}
           </div>`)}
         </div>
         ${view.resultCount === 0 ? html`<div class="empty" part="empty" role="status">${labels.empty}</div>` : nothing}

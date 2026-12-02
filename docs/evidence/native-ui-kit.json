@@ -13941,6 +13941,33 @@
     "remaining": "The comparisons cover one toggle and one populated automation group. Whole-page raster, native brand assets, detailed domain controls and heterogeneous related groups still need broader evidence. The reference changes its in-memory model through application acceptance. Genuine Supervisor Ingress on this reference revision, physical devices, Companion and matching-head remote acceptance remain open.",
     "receiptSha256": {"native": "602ad38420b3afc3272ccfca591a3b445acd80b98e0e56cda2c19245d6223b14", "controlsAndEmptyRelated": "c1f8da5a71a94a1957f296c4e94c14f52b074cfda837b6edd37b62dfd3e4367a", "populatedRelated": "3ea98b403ec01498a651f4562652066f4afa888251322d51744dc925117efe08", "packedReferencePages": "daa33b1513e4da44308d6b334dd196c101ca3277b17d6eb27231d73e3f7e113a"}
   },
+  "registryColumnSizingQualification": {
+    "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8, Devices in a disposable loopback-only Demo container. Each measurement starts with a fresh page at the target width and waits for integration data.",
+    "referenceSource": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/config/devices/ha-config-devices-dashboard.ts",
+    "referenceSourceSha256": "558b370c97d6c5cc5a4d9c121aabd203f1ad09323ca807356894477d1a8cb7a6",
+    "coreCohort": "sha256:dd48a4d4974fe2d5f66cd6f741e902dae3efe790629fc34223eacf2dc0871f65",
+    "installedCoreArchiveSha256": "7873a606583c773a0603bfec86166c7ffd019695e64345e49c8ee07c39aa4719",
+    "candidate": "The production reference app with the registry list composition installs the core archive and receives the same 62 names, areas, integrations, manufacturers and models.",
+    "matrix": {
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "themes": ["light", "dark"], "heightCssPixels": 840,
+      "widthsCssPixels": [320, 360, 768, 870, 871, 1024, 1280, 1600],
+      "nativeAndInstalledPagePairs": 48, "visibleRowPairs": 240, "spanishRtlCandidateCases": 12,
+      "maximumHeaderAndCellInlineBoundsDifferenceCssPixels": 0,
+      "maximumActiveSortCaptionAndArrowBoundsDifferenceCssPixels": 0,
+      "matchedDesktopCellTextAndCompactSummaries": true,
+      "candidatePageOverflows": 0, "candidateRuntimeErrors": 0, "candidateAssetFailures": 0, "candidateExternalRequests": 0,
+      "desktopColumnWidthsAt1280CssPixels": [64, 265, 148.5, 148.5, 148.5, 148.5, 101],
+      "compactColumnWidthsAt320CssPixels": [64, 155, 101], "minimumWideTableWidthCssPixels": 795
+    },
+    "installedBehavior": "The registry option uses weighted desktop columns, blank unset Area and Integration cells, and a fixed 101 px Battery column in the compact layout. The app supplies column content, permits customizing visible columns and searches device metadata. The table keeps excess wide content in its own scroller.",
+    "localVerification": {"sourceTestsPassed": 3081, "testFiles": 233, "fullyCoveredAuthoredFiles": 282, "allFourCoverageMetricsPercent": 100,
+      "strictTypes": true, "reproducibleArchives": 5, "installedBindings": ["React", "Vue", "Angular", "Svelte"], "productionSsr": ["Next.js", "Nuxt", "SvelteKit"]},
+    "remaining": "The measurements cover geometry and five visible rows per paired case. Brand image paint, the remaining table controls, complete page raster, real device and Companion behavior, genuine Supervisor Ingress on this archive and remote acceptance remain open. Native Chromium and Firefox emitted page diagnostics under isolated request routing and returned all requested measurements.",
+    "receiptSha256": {"native": "9b85d2ebd13f16ca44acf880cbb0b7ae20a9640a0b50ac68992c1e06a632ec3b", "paired": "ccd35d520eedb96e730c44b407495a07ed8981fa42ebc870e1aa206a4ebd7458",
+      "packedReferencePages": "af6a5e045370555a67bc3b43f2327f673bf23f44cdecb4a16dbec8f714188e5f", "packedFrameworks": "00024391caaf8bc5ac75a022f2f8bfb6193ec3684d3b4ad8f385587d6b970bab",
+      "packedSsr": "84279755a00f21d2577b68d163741a5b20321c0fd343eb38ce3778948c0f5f12"}
+  },
   "safariStandalonePageZoom": {
     "candidate": "Standalone production reference app from the deviceDetailComposition bundle, served on loopback. A test observer records trusted input and layout on the three routes.",
     "browser": "Safari 27.2 desktop",

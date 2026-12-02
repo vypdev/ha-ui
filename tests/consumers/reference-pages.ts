@@ -592,6 +592,37 @@ async function exerciseRegistryScroll(page: Page, parent: string, url: string) {
   }
 }
 
+async function exerciseRegistryColumns(page: Page, url: string) {
+  await page.setViewportSize({width: 1280, height: 900});
+  await page.goto(url + '?list=registry');
+  const table = page.locator('vyp-ha-data-table');
+  const header = table.getByRole('columnheader');
+  const row = table.getByRole('row').filter({has: page.getByRole('button', {name: 'Workshop temperature sensor', exact: true})});
+  const names = () => header.evaluateAll(cells => cells.map(cell => cell.getAttribute('aria-label') ?? cell.textContent!.trim()));
+  await table.getByRole('columnheader', {name: 'Battery', exact: true}).waitFor();
+  assert.deepEqual(await names(), ['Icon', 'Device', 'Area', 'Integration', 'Manufacturer', 'Model', 'Battery']);
+  await row.getByRole('cell', {name: '92%', exact: true}).waitFor();
+  assert.equal((await table.getByRole('columnheader', {name: 'Battery', exact: true}).boundingBox())?.width, 101);
+  const deviceColumn = (await table.getByRole('columnheader', {name: 'Device', exact: true}).boundingBox())!;
+  const areaColumn = (await table.getByRole('columnheader', {name: 'Area', exact: true}).boundingBox())!;
+  assert.ok(deviceColumn.width > areaColumn.width && areaColumn.width >= 120);
+  assert.equal(await table.getByRole('columnheader', {name: 'Device', exact: true}).getAttribute('aria-sort'), 'ascending');
+  await page.getByRole('button', {name: 'Customize table', exact: true}).click();
+  const settings = table.locator('.column-settings');
+  await settings.getByRole('button', {name: 'Hide column Model', exact: true}).click();
+  await settings.getByRole('button', {name: 'Show column Model', exact: true}).waitFor();
+  await settings.getByRole('button', {name: 'Done', exact: true}).click();
+  assert.deepEqual(await names(), ['Icon', 'Device', 'Area', 'Integration', 'Manufacturer', 'Battery']);
+  await page.setViewportSize({width: 320, height: 760});
+  await assertCompactList(page, 52);
+  const visible = await row.locator('.cell').evaluateAll(cells => cells.map(cell => cell.getBoundingClientRect().width).filter(width => width > 0));
+  assert.deepEqual(visible, [64, 155, 101]);
+  assert.equal(await table.getByRole('columnheader', {name: 'Model', exact: true}).count(), 0);
+  await page.getByRole('searchbox', {name: 'Search devices', exact: true}).fill('Example integration');
+  await row.waitFor();
+  assert.equal(await table.locator('.data-row').count(), 3);
+}
+
 export async function exerciseReferencePages(root: string, consumer: string, browser: Browser, parent: string) {
   const source = join(consumer, 'reference-pages');
   await mkdir(source);
@@ -651,6 +682,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     await exerciseFrame(page, parent, url);
     await exerciseSameDocument(page, url);
     await exerciseRegistryScroll(page, parent, url);
+    await exerciseRegistryColumns(page, url);
     assert.deepEqual(errors, []);
     assert.deepEqual(dataRequests, []);
     assert.deepEqual([...requestOrigins].sort(), [parent, new URL(url).origin].sort());
@@ -663,6 +695,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
         localizedIframe: true, isolatedSameDocumentRoutes: true},
       registryScroll: {rows: 62, widths: [320, 1280], separateOriginIframe: true,
         onePageWithoutPager: true, fixedSearchAndNavigation: true, lastRowOpens: true},
+      registryColumns: {wideProportionalSizing: true, compactFixedBatteryWidth: 101, retainedHiddenColumn: true, metadataSearch: true},
       registryEditor: {optionalAlias: true, labels: true, wrappedLabelsAt320: true, keyboardLabelRemoval: true, enabled: true, discardDraft: true},
       registryDetail: {columnCounts: [3, 2, 1], sourceOrder: true, focusOnResize: true, links: true, menu: true,
         relatedDialog: true, disabledEntities: true, activeToggle: true, vetoedToggle: true,

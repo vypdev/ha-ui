@@ -36,6 +36,17 @@ from the viewport, toolbars and bottom navigation.
 
 Set a column's optional `width` to an integer from 48 to 640 CSS pixels to reserve a fixed track in the wide layout. The other columns share the remaining space. At narrow widths, the table sizes visible columns using its compact layout and folds secondary values as usual.
 
+Use `minWidth` from 48 to 640 CSS pixels and `grow` from 1 to 8 to set the
+minimum and share of the available wide-table space. Choose a fixed `width`
+or a proportional size for each wide column. Fixed columns occupy their
+tracks before the flexible columns share the remainder. Proportional sizing
+uses the native registry typography and sort indicators for the headers.
+Use `narrowWidth` from 48 to 320 CSS pixels to retain a fixed compact track
+for a visible column. Set `empty: 'blank'` on a secondary column to leave
+missing values blank. These settings follow the column when it is hidden,
+shown, or reordered. The reference app shows the device registry composition
+when opened with `?list=registry`.
+
 The `ha-data-table-request` event is cancelable. It carries a sort or group choice, a group expansion change, a page, a selection-mode change, a selection change, or a row command. A selection request carries the affected IDs, the requested checked state and its scope. Selecting a page affects visible, selectable rows on that page. The consuming application owns the accepted selection, the data and any domain operation. It updates `state` to accept a request. The table keeps keyboard focus on the same control when possible and returns focus to the table when that control is removed.
 
 ## Search and filters in the table toolbar

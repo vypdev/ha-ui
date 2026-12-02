@@ -56,6 +56,20 @@ test('accepts bounded integer widths on individual wide columns', () => {
   }
 });
 
+test('validates proportional desktop sizing, fixed compact tracks and blank cells', () => {
+  const configurable = [{...columns[0], minWidth: 150, grow: 2},
+    {...columns[1], empty: 'blank'}, {...columns[2], width: 101, narrowWidth: 101}];
+  const state = dataTableState({label, columns: configurable});
+  expect(dataTableState(state).columns).toEqual(state.columns);
+  expect(state.columns[0]).toMatchObject({minWidth: 150, grow: 2});
+  expect(state.columns[1].empty).toBe('blank');
+  expect(state.columns[2]).toMatchObject({width: 101, narrowWidth: 101});
+  for (const sizing of [{width: 101, minWidth: 100}, {width: 101, grow: 1}, {minWidth: 47},
+    {grow: 0}, {grow: 9}, {grow: 1.5}, {narrowWidth: 321}, {narrowWidth: '101px'}, {empty: false}]) {
+    expect(() => dataTableState({label, columns: [{...columns[0], ...sizing}]})).toThrow('invalid_data_table');
+  }
+});
+
 test('preserves automatic pagination only when explicitly selected', () => {
   expect(dataTableState({label, columns})).not.toHaveProperty('pagination');
   const automatic = dataTableState({label, columns, pagination: 'auto'});

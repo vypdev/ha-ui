@@ -258,6 +258,41 @@ test('aligns a fixed-width status column with flexible table tracks on desktop a
   expect(root.querySelector('.scroller')!.scrollWidth).toBe(root.querySelector('.scroller')!.clientWidth);
 });
 
+test('aligns proportional registry columns and preserves a fixed compact track', async () => {
+  const search = searchFiltersState({label: 'Devices', searchLabel: 'Search devices'});
+  const sized = [{...columns[0], grow: 2}, {...columns[1], minWidth: 120, empty: 'blank'},
+    {...columns[2], width: 101, narrowWidth: 101}, {...columns[3], minWidth: 120}];
+  const devices = rows.map((row, index) => ({...row, cells: {...row.cells, area: index === 0 ? null : index === 1 ? '' : row.cells.area}}));
+  const table = await mount({search, columns: sized, rows: devices, columnLayout: {}}, 1024);
+  const root = table.shadowRoot!;
+  const widths = (selector: string) => [...root.querySelectorAll(`${selector} .cell`)].map(cell => cell.getBoundingClientRect().width);
+  const wide = widths('.header');
+  expect(wide[0]).toBe(64);
+  expect(wide[1]).toBeGreaterThan(wide[2]);
+  expect(wide[2]).toBeGreaterThanOrEqual(120);
+  expect(wide[3]).toBe(101);
+  expect(widths('.data-row:first-child')).toEqual(wide);
+  expect([...root.querySelectorAll('.data-row [data-fold]')].slice(0, 3).map(cell => cell.textContent)).toEqual(['', '7.5', '']);
+  table.state = {...table.state!, sort: {column: 'name', direction: 'descending'}};
+  await table.updateComplete;
+  const caption = root.querySelector('[aria-sort=descending] .sort span')!;
+  expect(getComputedStyle(caption).fontSize).toBe('12px');
+  expect(getComputedStyle(caption).insetInlineStart).toBe('24px');
+  const body = root.querySelector('.scroller')!;
+  table.style.width = '320px';
+  await expect.poll(() => widths('.data-row:first-child')).toEqual([64, 107, 0, 101, 0, 48]);
+  expect(body.scrollWidth).toBe(body.clientWidth);
+  table.state = {...table.state!, columnLayout: {
+    ...table.state!.columnLayout!, order: ['name', 'area', 'power', 'status'], hidden: ['area'],
+  }};
+  await table.updateComplete;
+  expect(widths('.data-row:first-child')).toEqual([64, 107, 0, 101, 48]);
+  table.style.width = '920px';
+  await expect.poll(() => getComputedStyle(root.querySelector('.header')!).display).toBe('flex');
+  expect(widths('.data-row:first-child')[3]).toBe(101);
+  expect(widths('.data-row:first-child')).toEqual(widths('.header'));
+});
+
 test('customizes visible columns, moves them by keyboard or drag, and restores defaults on request', async () => {
   const search = searchFiltersState({label: 'Entity filters', searchLabel: 'Search entities'});
   const options = columns.map(column => ({...column, defaultHidden: column.id === 'power'}));

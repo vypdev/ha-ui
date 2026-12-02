@@ -17,6 +17,7 @@ const app = mountConfiguration(root, {
     direction: query.get('dir') === 'rtl' ? 'rtl' : 'ltr',
   },
   route: parseRoute(location.hash),
+  deviceList: query.get('list') === 'registry' ? 'registry' : undefined,
   onNavigate(next, replace) {
     const destination = routeHref(next);
     if (location.hash === destination) return;
