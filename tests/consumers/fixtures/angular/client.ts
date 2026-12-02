@@ -281,6 +281,7 @@ registerDateField();registerDateRangeField();registerDataTable();registerSearchF
 <section><button type="button" (click)="spanish.set(!spanish())">Settings Spanish</button><button type="button" (click)="visible.set(!visible())">Toggle settings components</button><output aria-label="Settings saved">{{saved()}}</output><output aria-label="Settings submits">{{submits()}}</output>
 @if(visible()){<vyp-ha-app-shell id="bound-shell" style="width:320px" [state]="shell()" (intent)="drawerOpen.set($event.open)">
  <a slot="sidebar" href="#settings-pane">Settings page</a>
+ <button type="button" slot="floating-actions">Installed floating action</button>
  </vyp-ha-app-shell>}
 @if(visible()){<vyp-ha-sections id="bound-dashboard" style="width:500px" [state]="dashboard">
  <div slot="job"><vyp-ha-progress [state]="progress()"></vyp-ha-progress></div>

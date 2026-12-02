@@ -72,6 +72,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
   let panelOpen = false;
   let selectedAreas: readonly string[] = [];
   const registry = appearance === 'registry';
+  element.toggleAttribute('data-reference-registry-list', registry);
   const defaultSort: DataTableSort | null = registry ? {column: 'name', direction: 'ascending'} : null;
   let sort = defaultSort;
   let groupBy: string | null = null;

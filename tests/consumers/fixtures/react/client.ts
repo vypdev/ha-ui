@@ -256,6 +256,7 @@ function SettingsFixture(){
  const [spanish,setSpanish]=useState(false),[visible,setVisible]=useState(true),[name,setName]=useState('Kitchen'),[saved,setSaved]=useState(''),[submits,setSubmits]=useState(0);
  return createElement('section',null,createElement('button',{onClick:()=>setSpanish(!spanish)},'Settings Spanish'),createElement('button',{onClick:()=>setVisible(!visible)},'Toggle settings components'),createElement('output',{'aria-label':'Settings saved'},saved),createElement('output',{'aria-label':'Settings submits'},String(submits)),
  visible?createElement(AppShell,{id:'bound-shell',style:{width:320},state:shellState({title:'App workspace',context:'standalone',drawerOpen}),
+  floatingActions:createElement('button',{type:'button'},'Installed floating action'),
   sidebar:createElement('a',{href:'#settings-pane'},'Settings page'),onIntent:detail=>setDrawerOpen(detail.open)}):null,
  visible?createElement(Sections,{id:'bound-dashboard',style:{width:500},state:sectionsState({label:'Installed dashboard',layout:'masonry',columns:24,items:[{id:'job',columns:12,compactColumns:12},{id:'controls',columns:12,compactColumns:12}]})},
    createElement('div',{slot:'job'},createElement(Progress,{state:progressState(spanish?{label:'Importación',value:3,max:4}:{label:'Import'})})),

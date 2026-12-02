@@ -247,8 +247,9 @@ import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
 
 <section><button type="button" onclick={()=>settingsSpanish=!settingsSpanish}>Settings Spanish</button><button type="button" onclick={()=>settingsVisible=!settingsVisible}>Toggle settings components</button><output aria-label="Settings saved">{settingsSaved}</output><output aria-label="Settings submits">{settingsSubmits}</output>
  {#snippet shellSidebar()}<a href="#settings-pane">Settings page</a>{/snippet}
+ {#snippet floatingAction()}<button type="button">Installed floating action</button>{/snippet}
  {#if settingsVisible}<AppShell id="bound-shell" style="width:320px" state={shellState({title:'App workspace',context:'standalone',drawerOpen:settingsDrawer})}
-  sidebar={shellSidebar} onIntent={detail=>settingsDrawer=detail.open}/>{/if}
+  sidebar={shellSidebar} floatingActions={floatingAction} onIntent={detail=>settingsDrawer=detail.open}/>{/if}
  {#snippet job()}<Progress state={progressState(settingsSpanish?{label:'Importación',value:3,max:4}:{label:'Import'})}/>{/snippet}
  {#snippet controls()}<button type="button">Import options</button>{/snippet}
  {#if settingsVisible}<Sections id="bound-dashboard" style="width:500px" state={settingsDashboard} cards={{job,controls}}/>{/if}

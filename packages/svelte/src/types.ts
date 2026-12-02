@@ -209,6 +209,7 @@ export interface AppShellProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 
   leading?: Snippet;
   sectionNavigation?: Snippet;
   actions?: Snippet;
+  floatingActions?: Snippet;
   onRequest?: (event: ShellRequestEvent) => void;
   onIntent?: (detail: ShellIntent) => void;
 }

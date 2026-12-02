@@ -966,7 +966,7 @@
       ],
       "scenario": "Standalone shell/header/sidebar/drawer works at desktop/tablet/phone widths, including keyboard overlay dismissal, scroll and focus return.",
       "status": "partial",
-      "evidence": "The standalone shell docks its sidebar above 870 px of container width and uses a modal drawer at 870 px or less. Home Assistant uses the same breakpoint for viewport width. The registry puts the overflow menu in the wide header and beside the compact search field. At 871 px the docked sidebar leaves a narrow table, which keeps the desktop search and row heights. The compact keyboard order is search, clear, overflow and filters. Installed tests cover retained input across width changes, keyboard dismissal, cancellation, focus return and teardown. See registryResponsiveToolbarQualification and compactRegistryOverflowQualification."
+      "evidence": "The standalone shell docks its sidebar above 870 px of container width and uses a modal drawer at 870 px or less. Home Assistant uses the same breakpoint for viewport width. The registry puts the overflow menu in the wide header and beside the compact search field. At 871 px the docked sidebar leaves a narrow table, which keeps the desktop search and row heights. The compact keyboard order is search, clear, overflow and filters. Installed tests cover retained input across width changes, keyboard dismissal, cancellation, focus return and teardown. The new floating action slot matched the native Add device button bounds in 36 comparisons and kept the final row above the button. See registryResponsiveToolbarQualification, compactRegistryOverflowQualification and registryFloatingActionQualification."
     },
     {
       "id": "HAUI-NativeKit-I46-C039",
@@ -14631,6 +14631,46 @@
       "nativeIngress": "bddb8bfc39bede3e0325ba5aab0480b0bae7db694a7e0836017e6bbb448315f0"
     },
     "remaining": "This comparison verifies the placeholder text and the filter/query split. Toolbar and whole-page raster equivalence, physical devices and matching-revision remote CI remain open."
+  },
+  "registryFloatingActionQualification": {
+    "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8 in the disposable loopback Demo instance. The Devices registry shows the native Add device button. Activating it opens Home Assistant's Select brand dialog.",
+    "candidate": "The installed AppShell projects an application-owned floating action. The example uses its existing save callback and keeps successful additions in its local model. Cancel discards the draft and restores focus. A simulated save failure gives the user a retry. The reference app has 63 equivalent device records and uses the same five integration brand assets as the native comparison.",
+    "upstream": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/config/devices/ha-config-devices-dashboard.ts#L866-L876",
+    "coreCohort": "sha256:b8582aa2ceb7217d71088f955db1621aceb8d01ad4f71801f5d1903dcb809aaf",
+    "installedCoreArchiveSha256": "7c115daef6d2e5c5029492e3c093790bd28cac6a1e91942f44d343d6cf503041",
+    "baseline": {"revision": "78ae1619caedb437f4ae0a8243fa0049b9010337",
+      "installedCoreArchiveSha256": "3a7001ce7d4510ce2a68279fd0ca8b038d3b02c3230fa88d38888e06a22b58dc"},
+    "matrix": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1, en-US",
+      "widthsCssPixels": [320, 360, 768, 870, 871, 1280], "heightCssPixels": 840, "themes": ["light", "dark"],
+      "nativeAndInstalledPagePairs": 36, "identicalButtonBoundsAndMeasuredStyles": 36,
+      "matchingStyles": ["background", "foreground", "shadow", "radius", "font size", "font weight", "padding"],
+      "buttonHeightCssPixels": 48, "inlineEndOffsetCssPixels": 16, "bottomOffsetsCssPixels": {"compactWithTabs": 84, "wide": 16},
+      "lastRowFullyVisibleAboveActionAtScrollEnd": 36,
+      "buttonRectangleRgba": {"exactPairs": 16, "changedPixelsBeforeRange": [6190, 6342], "changedPixelsAfterRange": [0, 544]},
+      "wholeViewportRgba": {"fewerDifferentPixels": 36, "lowerTotalChannelDifference": 36,
+        "reductionInDifferentPixelsPerPair": [7439, 13474], "remainingDifferentPixelPercent": [3.7183, 9.4037]}
+    },
+    "localVerification": {"sourceTestsPassed": 3114, "testFiles": 233, "fullyCoveredAuthoredFiles": 284,
+      "allFourCoverageMetricsPercent": 100, "installedBindings": ["React", "Vue", "Angular", "Svelte"],
+      "packedReferencePages": ["list", "detail", "edit"], "productionSsr": ["Next.js", "Nuxt", "SvelteKit"]},
+    "nativeIngress": {
+      "host": "Home Assistant OS 18.4, Core 2026.11.3 and Supervisor 2026.11.0 on ARM64",
+      "hostWidthsCssPixels": [360, 1280], "iframeWidthsCssPixels": [360, 1024],
+      "journeysAcrossThreeEngines": 6, "matchedAssetBytesPerJourney": 14,
+      "retainedDraftOnEnglishLightLtrToSpanishDarkRtlUpdate": 6, "returnedFocusOnCancel": 6,
+      "completedLocalAdd": 6, "anonymousStatus": 401, "applicationErrors": 0, "assetFailures": 0
+    },
+    "receiptSha256": {
+      "nativeStock": "46263c54e9c53b1b3108e47bb6927a6c4f2673d8306c54dfed570c88500b178a",
+      "pairedViewports": "0a7d28f1df066d17488e429c26338a491ad6dbf822c97f5566485fb918ffd317",
+      "installedFrameworks": "7a791e6b8adabe47839d910c02689b6226f33d007d0702ccb94e20dd727b0ae8",
+      "packedReferencePages": "77aa899a3aa17e2e6b458d92205c21794de9b54086046678ee6a605b94c55fe3",
+      "packedSsr": "0219527725a74144ec4fce6fc6aae658bdb76df0bf4875ac6b639cd8b72afb1a",
+      "nativeIngress": "51b4579a2c4b654ed0e4c1b26cf39fbfbac188886ac387ce58d1921fada57c7b"
+    },
+    "remaining": "The raster comparison covers the unmodified stock and installed list views with no dialog open. The app supplies its own add form. Native brand selection and provisioning, whole-page raster equivalence, physical devices, Companion and matching-revision remote CI remain open."
   },
   "safariStandalonePageZoom": {
     "candidate": "Standalone production reference app from the deviceDetailComposition bundle, served on loopback. A test observer records trusted input and layout on the three routes.",

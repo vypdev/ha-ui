@@ -255,7 +255,8 @@ createApp(defineComponent({setup(){const drawerOpen=ref(false),spanish=ref(false
  const setpoint=ref<NumberFieldValue>(2.5),brightness=ref(35),date=ref<DateFieldValue>('2024-02-28'),time=ref<TimeFieldValue>('08:05:07.04'),range=ref<DateRangeValue>(defaultRange),notice=ref<'alert'|'status'|'closed'>('alert');return()=>h('section',[
  h('button',{onClick:()=>spanish.value=!spanish.value},'Settings Spanish'),h('button',{onClick:()=>visible.value=!visible.value},'Toggle settings components'),h('output',{'aria-label':'Settings saved'},saved.value),h('output',{'aria-label':'Settings submits'},String(submits.value)),
  visible.value?h(AppShell,{id:'bound-shell',style:{width:'320px'},state:shellState({title:'App workspace',context:'standalone',drawerOpen:drawerOpen.value}),
-  onIntent:detail=>drawerOpen.value=detail.open},{sidebar:()=>h('a',{href:'#settings-pane'},'Settings page')}):null,
+  onIntent:detail=>drawerOpen.value=detail.open},{sidebar:()=>h('a',{href:'#settings-pane'},'Settings page'),
+   'floating-actions':()=>h('button',{type:'button'},'Installed floating action')}):null,
  visible.value?h(Sections,{id:'bound-dashboard',style:{width:'500px'},state:sectionsState({label:'Installed dashboard',layout:'masonry',columns:24,items:[{id:'job',columns:12,compactColumns:12},{id:'controls',columns:12,compactColumns:12}]})},{default:()=>[
   h('div',{slot:'job'},[h(Progress,{state:progressState(spanish.value?{label:'Importación',value:3,max:4}:{label:'Import'})})]),
   h('button',{slot:'controls',type:'button'},'Import options')]}):null,

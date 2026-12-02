@@ -3,7 +3,7 @@
   import {shellIntent} from '@vypdev/ha-ui/shell-contracts';
   import type {HaAppShell, ShellRequestEvent} from '@vypdev/ha-ui/shell';
   import type {AppShellProps} from './types.js';
-  let {state, children, sidebar, leading, sectionNavigation, actions, onRequest, onIntent, id, class: className, style, dir, lang}: AppShellProps = $props();
+  let {state, children, sidebar, leading, sectionNavigation, actions, floatingActions, onRequest, onIntent, id, class: className, style, dir, lang}: AppShellProps = $props();
   let host: HaAppShell;
   $effect(() => {host.state = state;});
   onMount(() => {
@@ -23,5 +23,6 @@
   {#if leading}<div slot="leading">{@render leading()}</div>{/if}
   {#if sectionNavigation}<div slot="section-navigation">{@render sectionNavigation()}</div>{/if}
   {#if actions}<div slot="actions">{@render actions()}</div>{/if}
+  {#if floatingActions}<div slot="floating-actions">{@render floatingActions()}</div>{/if}
   {@render children?.()}
 </vyp-ha-app-shell>

@@ -185,7 +185,7 @@ export function createDeviceDetail(document: Document, toggle: (id: string, chec
 }
 
 export function createDeviceEditor(document: Document, original: Device, save: Save, accept: (next: Device) => void, close: () => void,
-  labelRegistry: ReturnType<typeof createLabelRegistry>) {
+  labelRegistry: ReturnType<typeof createLabelRegistry>, mode: 'edit' | 'add' = 'edit') {
   const element = document.createElement('vyp-ha-dialog');
   const form = document.createElement('form');
   form.className = 'reference-device-fields reference-editor-fields';
@@ -253,8 +253,9 @@ export function createDeviceEditor(document: Document, original: Device, save: S
     failure.state = feedbackState({kind: 'notice', tone: 'error', message: copy.failure});
     failure.hidden = !didFail;
     element.state = dialogState({
-      title: original.name, presentation: 'adaptive', initialFocus: focusNameOnOpen ? 'auto' : 'surface',
-      closeLabel: copy.close, cancelLabel: copy.cancel, confirmLabel: didFail ? copy.retry : original.registration ? copy.update : copy.save,
+      title: mode === 'add' ? copy.addDevice : original.name, presentation: 'adaptive', initialFocus: focusNameOnOpen ? 'auto' : 'surface',
+      closeLabel: copy.close, cancelLabel: copy.cancel,
+      confirmLabel: didFail ? copy.retry : mode === 'add' ? copy.addDevice : original.registration ? copy.update : copy.save,
       pending: !!pending, pendingLabel: copy.saving, guardDismiss: !!pending, confirmDisabled: !changed(),
     });
   }

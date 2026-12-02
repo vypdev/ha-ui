@@ -85,6 +85,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   const sections = document.createElement('vyp-ha-tabs');
   const back = document.createElement('vyp-ha-button');
   const edit = document.createElement('vyp-ha-button');
+  const add = document.createElement('vyp-ha-button');
   const content = document.createElement('div');
   const toast = document.createElement('vyp-ha-toast');
   const backIcon = toolbarIcon(document, 'M20 11H7.83L13.42 5.41 12 4 4 12l8 8 1.42-1.41L7.83 13H20v-2Z');
@@ -99,9 +100,13 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   edit.slot = 'actions';
   back.className = 'reference-device-toolbar-button';
   edit.className = 'reference-device-toolbar-button';
+  add.slot = 'floating-actions';
+  add.className = 'reference-add-device';
+  add.hidden = true;
   back.append(backIcon);
   edit.append(editIcon);
-  shell.append(sidebar, back, edit, sections, content, toast);
+  add.append(toolbarIcon(document, 'M19 13H13V19H11V13H5V11H11V5H13V11H19V13Z'));
+  shell.append(sidebar, back, edit, sections, content, toast, add);
 
   let devices = [...(options.devices ?? initialDevices)];
   const labelRegistry = createLabelRegistry();
@@ -110,6 +115,8 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   let showSaved = false;
   let disposed = false;
   let editor: ReturnType<typeof createDeviceEditor> | undefined;
+  let addEditor: ReturnType<typeof createDeviceEditor> | undefined;
+  let addedDeviceCount = 0;
   let editorId: string | undefined;
   let sectionPage = 0;
   const list = createDeviceList(document, navigate, options.deviceList);
@@ -123,6 +130,9 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   });
   edit.addEventListener('ha-press-request', event => {
     if (!event.defaultPrevented && route.kind === 'detail') navigate({kind: 'edit', id: route.id});
+  });
+  add.addEventListener('ha-press-request', event => {
+    if (!event.defaultPrevented) openAddDevice();
   });
   sidebar.addEventListener('ha-list-request', event => {
     if (event.defaultPrevented || event.detail.id !== 'devices') return;
@@ -161,6 +171,31 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
     show(next, focusPage);
   }
 
+  function closeAddDevice() {
+    addEditor?.dispose();
+    addEditor = undefined;
+  }
+
+  function openAddDevice() {
+    if (disposed || route.kind !== 'list' || add.hidden || addEditor) return;
+    let id: string;
+    do {id = `added-device-${++addedDeviceCount}`;} while (devices.some(device => device.id === id));
+    const draft: Device = {id, entityId: `device.${id.replaceAll('-', '_')}`, name: '', area: null, temperature: null};
+    const activeEditor = createDeviceEditor(document, draft, options.save, next => {
+      devices = [...devices, next];
+      showSaved = true;
+      navigate({kind: 'detail', id});
+    }, () => {
+      closeAddDevice();
+      add.focus({preventScroll: true});
+    }, labelRegistry, 'add');
+    addEditor = activeEditor;
+    const {locale} = appearance.current;
+    content.append(activeEditor.element);
+    activeEditor.refresh(copyFor(locale), locale);
+    void activeEditor.open();
+  }
+
   function toggleEntity(id: string, checked: boolean) {
     if (disposed || route.kind !== 'detail') return;
     const activeId = route.id;
@@ -183,6 +218,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
     const previous = route;
     const device = next.kind === 'detail' || next.kind === 'edit' ? devices.find(device => device.id === next.id) : undefined;
     route = device || next.kind === 'section' ? next : {kind: 'list'};
+    if (route.kind !== 'list') closeAddDevice();
     const section = route.kind === 'section' ? route.section : undefined;
     const previousSection = previous.kind === 'section' ? previous.section : undefined;
     if (section !== previousSection) sectionPage = 0;
@@ -277,9 +313,11 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
     sidebar.state = listState({label: copy.navigation, items: [{id: 'devices', label: copy.devices, href: routeHref({kind: 'list'}), current: route.kind === 'list'}]});
     back.hidden = !device;
     edit.hidden = !device;
+    add.hidden = options.deviceList !== 'registry' || route.kind !== 'list';
     shell.toggleAttribute('data-reference-device-detail', !!device);
     back.state = buttonState({label: copy.back, iconOnly: true, variant: 'plain'});
     edit.state = buttonState({label: copy.edit, iconOnly: true, variant: 'plain'});
+    add.state = buttonState({label: copy.addDevice, variant: 'primary', size: 'large'});
     if (device) {
       list.deactivate();
       detail.refresh(device, copy, locale);
@@ -292,6 +330,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
       list.refresh(devices, copy, locale, theme === 'dark' || (theme === 'system' && systemTheme.matches));
     }
     editor?.refresh(copy, locale);
+    addEditor?.refresh(copy, locale);
     refreshToast();
   }
 
@@ -311,6 +350,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
       disposed = true;
       systemTheme.removeEventListener('change', followSystemTheme);
       editor?.dispose();
+      closeAddDevice();
       detail.dispose();
       shell.remove();
       appearance.dispose();

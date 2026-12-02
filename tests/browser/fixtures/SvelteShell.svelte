@@ -21,6 +21,7 @@
 
 {#snippet leading()}<span>Before</span>{/snippet}
 {#snippet actions()}<button type="button">Save</button>{/snippet}
+{#snippet floatingActions()}<button type="button">Add device</button>{/snippet}
 {#snippet sidebar()}<a href="#overview">Overview</a>{/snippet}
 {#snippet sectionNavigation()}<a href="#registry">Registry</a>{/snippet}
 {#snippet more()}<button type="button">More</button>{/snippet}
@@ -39,7 +40,7 @@
 {:else}
 <AppShell state={current.state} sidebar={current.project ? sidebar : undefined}
   leading={current.project ? leading : undefined} actions={current.project ? actions : undefined}
-  sectionNavigation={current.project ? sectionNavigation : undefined}
+  sectionNavigation={current.project ? sectionNavigation : undefined} floatingActions={current.project ? floatingActions : undefined}
   onRequest={current.onRequest} onIntent={current.onIntent}>
   <p>Settings content</p>
 </AppShell>

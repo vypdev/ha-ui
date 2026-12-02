@@ -19,6 +19,16 @@ Links and route selection belong to the application.
 Project a `vyp-ha-list` of links for theme-aware navigation rows and current
 page styling in the docked sidebar and drawer.
 
+Use the `floating-actions` slot for page actions such as Add device. The
+shell places them at the logical bottom end and accounts for the safe-area
+insets and compact bottom navigation. Set `--ha-shell-min-block-size` to
+anchor the actions at the bottom of shorter pages. A scrollable child such
+as a data table can reserve space after its last row so the action does not
+obscure it. The shell supplies the button shadow token. React uses the
+`floatingActions` prop, Svelte the `floatingActions` snippet, Vue the
+`floating-actions` slot and Angular the native slot attribute. The reference
+registry uses its existing save callback to add a device to its local data.
+
 Set `compactToolbar: true` on a page that starts with a `DataTable` using
 integrated search. At 870 px or less, the search field and the standalone
 drawer toggle share the header row. The page title stays available to

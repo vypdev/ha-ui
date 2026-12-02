@@ -21,7 +21,7 @@ export class HaAppShell extends LitElement {
     }
     :host([hidden]) {display: none;}
     .shell[data-docked] {display: grid; grid-template-columns: minmax(0, var(--_sidebar)) minmax(0, 1fr);}
-    .main {min-inline-size: 0;}
+    .main {position: relative; min-inline-size: 0; min-block-size: var(--ha-shell-min-block-size, 0px);}
     header, .drawer-title {
       display: flex;
       align-items: center;
@@ -115,6 +115,25 @@ export class HaAppShell extends LitElement {
       padding-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
       --ha-subpage-navigation-layout: compact;
     }
+    .floating-actions {
+      position: absolute;
+      inset-inline: calc(16px + var(--_floating-safe-start)) calc(16px + var(--_floating-safe-end));
+      inset-block-end: calc(16px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+      display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--ha-space-2, 8px);
+      z-index: 3;
+      pointer-events: none;
+      --_floating-safe-start: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+      --_floating-safe-end: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+      --ha-button-box-shadow: var(--ha-box-shadow-l, 0 6px 12px -3px rgb(0 0 0 / .12), 0 16px 32px -6px rgb(0 0 0 / .2));
+    }
+    :host(:dir(rtl)) .floating-actions {
+      --_floating-safe-start: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+      --_floating-safe-end: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+    }
+    .main:has(> .bottom-navigation) > .floating-actions {
+      inset-block-end: calc(84px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+    }
+    slot[name=floating-actions]::slotted(*) {max-inline-size: 100%; pointer-events: auto;}
     .sidebar {
       box-sizing: border-box;
       border: 0;
@@ -262,6 +281,7 @@ export class HaAppShell extends LitElement {
           <div class="content" part="content" role=${standalone ? 'main' : nothing}><slot></slot></div>
           ${state.subpageNavigation && this.#compact ? html`
             <div class="bottom-navigation" part="section-navigation"><slot name="section-navigation"></slot></div>` : nothing}
+          <div class="floating-actions" part="floating-actions"><slot name="floating-actions"></slot></div>
         </div>
       </div>
     `;

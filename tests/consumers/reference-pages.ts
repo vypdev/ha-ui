@@ -835,6 +835,42 @@ async function exerciseRegistryColumns(page: Page, url: string) {
   assert.equal(await translatedSearch.getAttribute('placeholder'), 'Buscar 3 dispositivos');
 }
 
+async function exerciseRegistryAdd(page: Page, url: string) {
+  await page.setViewportSize({width: 320, height: 760});
+  await page.goto(url + '?list=registry&simulate=retry');
+  const trigger = page.locator('.reference-add-device').getByRole('button', {name: 'Add device', exact: true});
+  await trigger.waitFor();
+  const offset = () => trigger.evaluate(button => {
+    const box = button.getBoundingClientRect();
+    return [innerWidth - box.right, innerHeight - box.bottom, box.height];
+  });
+  assert.deepEqual(await offset(), [16, 84, 48]);
+  await trigger.press('Enter');
+  const surface = page.getByRole('dialog', {name: 'Add device', exact: true});
+  const dialog = page.locator('vyp-ha-dialog').filter({has: surface});
+  const name = dialog.getByRole('textbox', {name: 'Display name', exact: true});
+  await name.fill('Discarded device');
+  await dialog.getByRole('button', {name: 'Cancel', exact: true}).click();
+  await surface.waitFor({state: 'hidden'});
+  assert.equal(await trigger.evaluate(button => button.matches(':focus')), true);
+  await page.setViewportSize({width: 1280, height: 760});
+  await page.waitForFunction(() => {
+    const bounds = document.querySelector('.reference-add-device')?.getBoundingClientRect();
+    return bounds && innerHeight - bounds.bottom === 16;
+  });
+  assert.deepEqual(await offset(), [16, 16, 48]);
+  await trigger.click();
+  assert.equal(await name.inputValue(), '');
+  await name.fill('Added demo device');
+  await dialog.getByRole('button', {name: 'Add device', exact: true}).click();
+  await dialog.getByRole('button', {name: 'Retry save', exact: true}).click();
+  await page.getByRole('heading', {name: 'Added demo device', level: 1, exact: true}).waitFor();
+  await trigger.waitFor({state: 'hidden'});
+  await page.getByRole('button', {name: 'Back to devices', exact: true}).click();
+  await page.getByRole('button', {name: 'Added demo device', exact: true}).waitFor();
+  assert.equal(await page.getByRole('button', {name: 'Discarded device', exact: true}).count(), 0);
+}
+
 export async function exerciseReferencePages(root: string, consumer: string, browser: Browser, parent: string) {
   const source = join(consumer, 'reference-pages');
   await mkdir(source);
@@ -901,6 +937,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     await exerciseSameDocument(page, url);
     await exerciseRegistryScroll(page, parent, url);
     await exerciseRegistryColumns(page, url);
+    await exerciseRegistryAdd(page, url);
     assert.deepEqual(errors, []);
     assert.deepEqual(dataRequests, []);
     assert.deepEqual([...requestOrigins].sort(), [parent, new URL(url).origin].sort());
@@ -915,6 +952,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
         onePageWithoutPager: true, fixedSearchAndNavigation: true, lastRowOpens: true},
       registryColumns: {wideProportionalSizing: true, compactFixedBatteryWidth: 101, retainedHiddenColumn: true,
         metadataSearch: true, searchPlaceholderUsesFilterCount: true, localizedSearchPlaceholder: true},
+      registryAdd: {compactAndWideOffsets: true, cancelRestoresFocus: true, saveRetry: true, itemAddedToList: true},
       compactReadings: {widths: [320, 360, 411, 768], localizedSingleLineStatus: true, longRowName: true, containedSelection: true},
       registryEditor: {optionalAlias: true, labels: true, wrappedLabelsAt320: true, keyboardLabelRemoval: true,
         initialFocus: 'surface', switchLabelGapCssPixels: 23, decoratedLabelChipsAndOptions: true, compactLabelSheet: true,

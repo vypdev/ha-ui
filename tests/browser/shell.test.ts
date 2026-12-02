@@ -46,6 +46,34 @@ describe('application shell', () => {
     expect(() => registerAppShell({get: () => class extends HTMLElement {}} as unknown as CustomElementRegistry)).toThrow();
   });
 
+  it('keeps projected floating actions above the bottom navigation and mirrors safe insets', async () => {
+    const {host, base} = await shell('standalone', 320);
+    host.style.setProperty('--ha-shell-min-block-size', '350px');
+    host.style.setProperty('--safe-area-inset-bottom', '20px');
+    host.style.setProperty('--safe-area-inset-left', '5px');
+    host.style.setProperty('--safe-area-inset-right', '9px');
+    host.state = {...base, subpageNavigation: true};
+    const add = document.createElement('button');
+    add.type = 'button';
+    add.slot = 'floating-actions';
+    add.textContent = 'Add device';
+    host.append(add);
+    await host.updateComplete;
+    const offset = () => {
+      const shell = host.getBoundingClientRect();
+      const button = add.getBoundingClientRect();
+      return [shell.bottom - button.bottom, host.dir === 'rtl' ? button.left - shell.left : shell.right - button.right];
+    };
+    await expect.element(page.getByRole('button', {name: 'Add device'})).toBeVisible();
+    expect(offset()).toEqual([104, 25]);
+    add.focus();
+    host.dir = 'rtl';
+    expect(offset()).toEqual([104, 21]);
+    host.style.width = '871px';
+    await expect.poll(() => offset()).toEqual([36, 21]);
+    expect(document.activeElement).toBe(add);
+  });
+
   it('switches to a drawer when the shell is no wider than 870 pixels', async () => {
     const {host, sidebar} = await shell('standalone', 870);
     const root = host.shadowRoot!;

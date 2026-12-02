@@ -6,6 +6,10 @@ import type {HaDataTable} from '@vypdev/ha-ui/data-table';
 export async function exerciseFrameworkSettings(page:Page){
  const section=page.locator('#bound-settings'),field=section.getByRole('textbox',{name:'Settings application name'}),save=section.getByRole('button',{name:'Save settings',exact:true});
  const shell=page.locator('#bound-shell');
+ const floating=shell.getByRole('button',{name:'Installed floating action',exact:true});
+ await floating.waitFor();
+ assert.equal(await shell.evaluate(host=>host.shadowRoot!.querySelector<HTMLSlotElement>('slot[name="floating-actions"]')!
+   .assignedElements()[0].textContent!.trim()),'Installed floating action');
  const toggle=shell.getByRole('button',{name:'Open navigation',exact:true});
  await toggle.click();
  const drawer=shell.getByRole('dialog',{name:'Application navigation',exact:true});
@@ -14,6 +18,8 @@ export async function exerciseFrameworkSettings(page:Page){
  await page.keyboard.press('Escape');
  await drawer.waitFor({state:'hidden'});
  assert.equal(await toggle.evaluate(node=>node.getRootNode() instanceof ShadowRoot && (node.getRootNode() as ShadowRoot).activeElement===node),true);
+ await floating.press('Enter');
+ assert.equal(await floating.evaluate(button=>button.matches(':focus')),true);
 
  const dashboard=page.locator('#bound-dashboard');
  const progress=dashboard.getByRole('progressbar',{name:'Import',exact:true});
