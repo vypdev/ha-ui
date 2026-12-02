@@ -56,6 +56,16 @@ test('accepts bounded integer widths on individual wide columns', () => {
   }
 });
 
+test('preserves automatic pagination only when explicitly selected', () => {
+  expect(dataTableState({label, columns})).not.toHaveProperty('pagination');
+  const automatic = dataTableState({label, columns, pagination: 'auto'});
+  expect(automatic.pagination).toBe('auto');
+  expect(dataTableState(automatic)).toEqual(automatic);
+  for (const pagination of [true, null, 'hidden']) {
+    expect(() => dataTableState({label, columns, pagination})).toThrow('invalid_data_table');
+  }
+});
+
 test('reconciles an accepted column layout and keeps the primary column pinned', () => {
   const configurable = columns.map(column => ({...column, defaultHidden: column.id === 'power'}));
   const defaults = dataTableState({label, columns: configurable, rows: [row], columnLayout: {}});

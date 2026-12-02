@@ -26,6 +26,14 @@ table.addEventListener('ha-data-table-request', event => {
 
 Columns and row IDs are stable and unique. Cell values are literal text, finite numbers, booleans or null. Row and action icons are validated SVG paths. Rows and action labels can contain literal text such as markup. The renderer displays it as text. Sorting is stable, uses the supplied locale, and keeps missing values at the end. Groups are ordered by their values, with the current direction when sorted by the grouping column. A collapsed group keeps its header visible. Page numbers are zero-based in the model and one-based in the UI.
 
+Set `pagination: 'auto'` to show the pager only when the current results span
+more than one page. Leave it unset to show the pager whenever results exist.
+Set `--ha-data-table-frame-max-height` to fit the table body and pager inside a
+bounded region. The body scrolls within that region and the pager stays visible.
+The existing `--ha-data-table-max-height` sets a separate limit for the body.
+The standalone and Ingress device registry example derives the frame limit
+from the viewport, toolbars and bottom navigation.
+
 Set a column's optional `width` to an integer from 48 to 640 CSS pixels to reserve a fixed track in the wide layout. The other columns share the remaining space. At narrow widths, the table sizes visible columns using its compact layout and folds secondary values as usual.
 
 The `ha-data-table-request` event is cancelable. It carries a sort or group choice, a group expansion change, a page, a selection-mode change, a selection change, or a row command. A selection request carries the affected IDs, the requested checked state and its scope. Selecting a page affects visible, selectable rows on that page. The consuming application owns the accepted selection, the data and any domain operation. It updates `state` to accept a request. The table keeps keyboard focus on the same control when possible and returns focus to the table when that control is removed.

@@ -97,10 +97,18 @@ export class HaDataTable extends LitElement {
     .column-option .icon-control { grid-column: 3; inline-size: 48px; block-size: 48px; color: var(--_table-secondary); }
     .column-option .column-handle { grid-column: 1; cursor: grab; }
     .column-handle svg { pointer-events: none; }
-    .frame { background: var(--_table-surface); border: 1px solid var(--_table-border); border-radius: var(--ha-border-radius-sm, 4px); }
+    .frame {
+      display: flex; flex-direction: column; box-sizing: border-box;
+      max-block-size: var(--ha-data-table-frame-max-height, none);
+      background: var(--_table-surface); border: 1px solid var(--_table-border); border-radius: var(--ha-border-radius-sm, 4px);
+    }
     .frame[data-integrated] { border-radius: 0; border-inline: 0; border-block-start: 0; container-type: inline-size; }
-    .frame[data-integrated] .data-row { font-size: var(--ha-data-table-compact-font-size, .875em); }
-    .scroller { max-block-size: var(--ha-data-table-max-height, 640px); overflow: auto; overscroll-behavior: contain; }
+    .frame[data-integrated] .data-row {
+      font-size: var(--ha-data-table-compact-font-size, .875em);
+      letter-spacing: var(--ha-data-table-row-letter-spacing, .0178571429em);
+    }
+    .frame > :is(.toolbar, .pagination) { flex: none; }
+    .scroller { min-block-size: 0; max-block-size: var(--ha-data-table-max-height, 640px); overflow: auto; overscroll-behavior: contain; }
     .row {
       position: relative; box-sizing: border-box; display: grid; grid-template-columns: var(--_table-wide); min-inline-size: var(--_table-min);
       align-items: center; min-block-size: var(--data-table-row-height, 60px);
@@ -116,7 +124,7 @@ export class HaDataTable extends LitElement {
     }
     .icon-cell, .action-cell { display: grid; place-items: center; padding: 0; color: var(--_table-secondary); }
     svg { display: block; inline-size: 24px; block-size: 24px; fill: currentColor; }
-    button { appearance: none; border: 0; outline: 0; padding: 0; background: transparent; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+    button { appearance: none; border: 0; outline: 0; padding: 0; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; text-align: start; cursor: pointer; }
     button:disabled { opacity: .5; cursor: not-allowed; }
     button:focus-visible, .scroller:focus-visible { outline: 2px solid var(--ha-color-focus, var(--primary-color, #00639c)); outline-offset: -2px; }
     .sort { display: inline-flex; gap: 4px; align-items: center; min-block-size: 40px; font-weight: var(--ha-font-weight-medium, 500); }
@@ -489,7 +497,7 @@ export class HaDataTable extends LitElement {
         </div>
         ${view.resultCount === 0 ? html`<div class="empty" part="empty" role="status">${labels.empty}</div>` : nothing}
       </div>
-      ${view.resultCount > 0 ? html`<div class="pagination" part="pagination">
+      ${view.resultCount > 0 && (state.pagination === undefined || view.pageCount > 1) ? html`<div class="pagination" part="pagination">
         <span role="status">${labels.page} ${numbers.format(view.page + 1)} ${labels.pageOf} ${numbers.format(view.pageCount)}</span>
         <button type="button" class="icon-control directional" aria-label=${labels.previousPage} ?disabled=${disabled || view.page === 0} @click=${() => this.#page(-1)}>${icon(paths.previous)}</button>
         <button type="button" class="icon-control directional" aria-label=${labels.nextPage} ?disabled=${disabled || view.page + 1 >= view.pageCount} @click=${() => this.#page(1)}>${icon(paths.next)}</button>

@@ -1,5 +1,20 @@
 [data-vyp-ha-context=standalone] > vyp-ha-app-shell {
   --ha-shell-min-block-size: 100dvh;
+  container: reference-configuration / inline-size;
+}
+
+[data-vyp-ha-context=standalone] .reference-device-list {
+  --ha-data-table-max-height: none;
+  --ha-data-table-frame-max-height: max(128px, calc(100dvh - 2 * var(--header-height, 56px) - 1px));
+}
+
+[data-vyp-ha-context=standalone] .reference-device-list::part(frame) {border-block-end: 0;}
+
+@container reference-configuration (width <= 870px) {
+  [data-vyp-ha-context=standalone] .reference-device-list {
+    --ha-data-table-frame-max-height: max(128px, calc(100dvh - 3 * var(--header-height, 56px) - 2px
+      - var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))));
+  }
 }
 
 vyp-ha-app-shell[data-reference-device-detail] {

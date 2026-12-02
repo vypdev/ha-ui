@@ -64,6 +64,7 @@ export interface DataTableState {
   readonly collapsed: readonly DataTableCell[];
   readonly page: number;
   readonly pageSize: number;
+  readonly pagination?: 'auto';
   readonly selected: readonly string[];
   readonly selectionMode: boolean;
   readonly selectable: boolean;
@@ -178,9 +179,10 @@ function actions(raw: unknown): readonly DataTableAction[] {
 const maxRows = 20_000;
 
 export function dataTableState(raw: unknown): DataTableState {
-  const data = record(raw, ['label', 'locale', 'columns', 'primary', 'rows', 'sort', 'groupBy', 'collapsed', 'page', 'pageSize', 'selected', 'selectionMode', 'selectable', 'disabled', 'labels', 'search', 'columnLayout']);
+  const data = record(raw, ['label', 'locale', 'columns', 'primary', 'rows', 'sort', 'groupBy', 'collapsed', 'page', 'pageSize', 'pagination', 'selected', 'selectionMode', 'selectable', 'disabled', 'labels', 'search', 'columnLayout']);
   const {locale = 'en-US', columns: source, rows = [], sort = null, groupBy = null, collapsed = [], selected = [],
-    page = 0, pageSize = 25, selectionMode = false, selectable = false, disabled = false, labels = {}} = data;
+    page = 0, pageSize = 25, pagination, selectionMode = false, selectable = false, disabled = false, labels = {}} = data;
+  if (pagination !== undefined && pagination !== 'auto') throw new DataTableInputError();
   let local: Intl.Locale;
   try {local = new Intl.Locale(string(locale, 48));} catch {throw new DataTableInputError();}
   const columns = list(source, 24, rawColumn => {
@@ -226,7 +228,8 @@ export function dataTableState(raw: unknown): DataTableState {
   }
   return Object.freeze({label: string(data.label), locale: local.toString(), columns, primary, rows: rowList, sort: sortState, groupBy: group,
     collapsed: unique(list(collapsed, maxRows, cell)), selected: unique(list(selected, maxRows, identifier)),
-    page: integer(page, 0, maxRows), pageSize: integer(pageSize, 1, 200), selectionMode: flag(selectionMode), selectable: flag(selectable),
+    page: integer(page, 0, maxRows), pageSize: integer(pageSize, 1, 200), ...(pagination === undefined ? {} : {pagination}),
+    selectionMode: flag(selectionMode), selectable: flag(selectable),
     disabled: flag(disabled), labels: Object.freeze(translated), ...(search === undefined ? {} : {search}),
     ...(data.columnLayout === undefined ? {} : {columnLayout: dataTableColumnLayout(data.columnLayout, {columns, primary})})});
 }

@@ -6,6 +6,7 @@ import {areaName, areas, temperaturePath, type Copy, type Device, type Route} fr
 
 export function createDeviceList(document: Document, navigate: (route: Route) => void) {
   const element = document.createElement('vyp-ha-data-table');
+  element.className = 'reference-device-list';
   const searchMenu = createMenu();
   const headerMenu = createMenu();
   const headerActions = document.createElement('div');
@@ -47,7 +48,8 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
       results: filtered.length ? {phase: 'ready', count: filtered.length} : {phase: 'empty', message: copy.noResults},
     });
     element.state = dataTableState({
-      label: copy.devices, locale, primary: 'name', sort, groupBy, collapsed, page, search, columnLayout: columnLayout ?? {},
+      label: copy.devices, locale, primary: 'name', sort, groupBy, collapsed, page, pageSize: 100, pagination: 'auto',
+      search, columnLayout: columnLayout ?? {},
       selectable: true, selectionMode, selected: [...selected],
       columns: [{id: 'name', label: copy.name, sortable: true},
         {id: 'area', label: copy.area, sortable: true, groupable: true},

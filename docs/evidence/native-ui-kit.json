@@ -13889,6 +13889,36 @@
     "remaining": "The measurements cover rendered navigation geometry and style in the Devices route. The other three routes use reference application data and composition. Whole-page raster comparison with equivalent registry data, physical devices, Companion and genuine Supervisor Ingress on this archive remain open. Three native sessions reported one page error each under loopback-only request routing and returned all requested measurements.",
     "receiptSha256": {"native": "8c730e6e850daf4caefd7b6838d06b769c20f5c01de91b241e29cf5fd2bbee4e", "pairedCandidateMatrix": "060a2b952c30686fcf32079c69afc0a8b8f95fd3c2d2113aa8db79865dbd3e05", "focus": "b8caa67a5cdb154180c28bec0159d24bd38b817bb917c988bee820e1b7e2072c", "packedReferencePages": "2c1d95a08bef18dc49da4f530fcc6bf01a4048316a4893d7caa050483442d2dc", "packedFrameworks": "28b550d208e0c5e9eaa031b79b8853ac32943da75382c797229fe4b716ad3b69"}
   },
+  "registryViewportQualification": {
+    "reference": "The unmodified Devices registry in Home Assistant Core 2026.11.3 / frontend 20261028.8, running in a disposable loopback-only Home Assistant Container with Demo data.",
+    "referenceSource": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/config/devices/ha-config-devices-dashboard.ts",
+    "referenceSourceSha256": "558b370c97d6c5cc5a4d9c121aabd203f1ad09323ca807356894477d1a8cb7a6",
+    "baselineRevision": "fd6068a5da73d55d7dde0ce4ba13ba080749f619",
+    "baselineArchiveSha256": "827f1751629c5eb0db68ac3dd981e4b09d6a1c60e9a15c7b7489fb60e2605425",
+    "coreCohort": "sha256:bc8e3426727dbe6e557fe5883f76bcc6baa9a0aa642e7b853181b8b6fa8fd7a8",
+    "archiveSha256": "bfa67aa620ea1d8b411c2a4e420f843a4014ccb053ec3ae714ed9a2a716a4640",
+    "data": "The baseline and candidate standalone bundles use the same 62 names and available areas supplied by the stock Demo device registry, through the mount option. The integration reference still uses its own secondary columns and row icon. The stock page is unchanged.",
+    "matrix": {
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "viewportCssPixels": [[320, 440], [360, 760], [768, 840], [870, 840], [871, 840], [1280, 900], [1600, 1000]],
+      "themes": ["light", "dark"], "pairedCases": 42, "compactCases": 24, "wideCases": 18,
+      "baselineDocumentOverflowCases": 24, "baselineMaximumDocumentOverflowCssPixels": 427,
+      "candidateDocumentOverflowCases": 0, "candidateRuntimeErrors": 0, "lastDeviceVisibleAfterBodyScroll": 42,
+      "maxFirstRowTopHeightAndVisibleBodyEndDifferenceCssPixels": 0,
+      "maxFirstPrimaryGlyphWidthDifferenceCssPixelsBefore": 0.4375, "maxFirstPrimaryGlyphWidthDifferenceCssPixelsAfter": 0,
+      "maxFirstPrimaryGlyphTopDifferenceCssPixelsAfter": 0.453125
+    },
+    "detailAndEditProbe": {
+      "reference": "The same Demo device and original name, entity identity, area, empty labels and enabled state, Chromium light at 360 and 1280 CSS px, 840 px height. Both editors open and are dismissed through the UI without saving.",
+      "editorBoundsExactCssPixels": {"360": [0, 373.4375, 360, 466.5625], "1280": [350, 197.90625, 580, 444.171875]},
+      "editor": "Both render Name with the original placeholder, Area, Add label, Enable device, Cancel and disabled Update. Their accessible naming differs for the dialog and switch.",
+      "detail": "Both show Device info. The original renders Controls and Related for this device. The reference app has a Current reading tile and still needs the actual active controls and related-items composition."
+    },
+    "installedBehavior": "The size-limited frame keeps the table body scrollable and the pager outside that region. Opt-in automatic pagination hides the pager when results fit one page and keeps it available for multiple pages. Installed Chromium tests traverse 62 rows in standalone mobile, standalone desktop and a separate-origin mobile frame, preserve search and navigation positions, and open the last record by keyboard.",
+    "localVerification": {"sourceTestsPassed": 3079, "testFiles": 233, "fullyCoveredAuthoredFiles": 282, "allFourCoverageMetricsPercent": 100, "strictTypes": true, "reproducibleArchives": 5, "installedBindings": ["React", "Vue", "Angular", "Svelte"], "productionSsr": ["Next.js", "Nuxt", "SvelteKit"], "precedingArchiveFullMacPackageChecksPassed": 18},
+    "remaining": "The comparison covers viewport, primary text geometry and a two-width editor probe. Whole-page raster equivalence, matching secondary columns and brands, live detail controls and related items for this device, genuine Supervisor Ingress on this archive, physical devices, Companion and matching-head remote acceptance remain open. The native Chromium and Firefox sessions emitted page diagnostics under loopback-only routing and returned all requested measurements.",
+    "receiptSha256": {"nativeProbe": "a3a29a88e21789c2d2d086b2d1bbdf693dcae757974671cfb5a48bfb165b7d47", "comparison": "6f1a60a639c925eedf21f6b8ba187d295144bcc2902b077f79b118c8dbfaac2b", "detailAndEdit": "9fe70d844f2f9b9778830702c002f02e94bcb9f62d2a49fdee045e9cc4d65cbf", "packedReferencePages": "46a464adde7d7519524c4b40c66537be88916905d09acd995603fb8610eeea59", "packedFrameworks": "8569c436acc8b073ddf4eb53dd40efd0d649657131f37f75c3f3664041609e5a", "packedSsr": "00426b1be61384d33a28938e5bddfc3d78cca609c1b8b43df14cc1d2ecefc8c9"}
+  },
   "safariStandalonePageZoom": {
     "candidate": "Standalone production reference app from the deviceDetailComposition bundle, served on loopback. A test observer records trusted input and layout on the three routes.",
     "browser": "Safari 27.2 desktop",

@@ -201,6 +201,7 @@ test('combines the toolbar at desktop width and adapts to both a docked pane and
   const primary = dataRow.querySelector('.row-command')!;
   const secondary = dataRow.querySelector('.summary')!;
   expect(getComputedStyle(primary).lineHeight).toBe('14.7px');
+  expect(Math.abs(parseFloat(getComputedStyle(primary).letterSpacing) - .21875)).toBeLessThan(.001);
   expect(secondary.getBoundingClientRect().top - primary.getBoundingClientRect().bottom).toBe(2);
   await expect.element(page.getByRole('columnheader', {name: 'Entity'})).toBeInTheDocument();
   await expect.element(button('Entity')).not.toBeInTheDocument();
@@ -213,6 +214,26 @@ test('combines the toolbar at desktop width and adapts to both a docked pane and
   table.state = {...table.state!, search: {...search, results: {phase: 'empty', message: 'No matches'}}};
   await expect.poll(() => status.textContent).toBe('No matches');
   expect(getComputedStyle(status).clipPath).toBe('none');
+});
+
+test('keeps the pager available outside a bounded table body only when there are more pages', async () => {
+  const table = await mount({pagination: 'auto'}, 1000);
+  table.style.setProperty('--ha-data-table-frame-max-height', '160px');
+  const frame = table.shadowRoot!.querySelector<HTMLElement>('.frame')!;
+  const body = table.shadowRoot!.querySelector<HTMLElement>('.scroller')!;
+  expect(frame.getBoundingClientRect().height).toBe(160);
+  expect(body.scrollHeight).toBeGreaterThan(body.clientHeight);
+  expect(table.shadowRoot!.querySelector('.pagination')).toBeNull();
+  table.state = {...table.state!, pageSize: 2};
+  await table.updateComplete;
+  const pager = table.shadowRoot!.querySelector('.pagination')!;
+  expect(frame.getBoundingClientRect().height).toBe(160);
+  expect(body.getBoundingClientRect().bottom).toBe(pager.getBoundingClientRect().top);
+  await expect.element(button('Next page')).toBeEnabled();
+  expect(body.scrollHeight).toBeGreaterThan(body.clientHeight);
+  table.state = {...table.state!, rows: table.state!.rows.slice(0, 1)};
+  await table.updateComplete;
+  expect(table.shadowRoot!.querySelector('.pagination')).toBeNull();
 });
 
 test('aligns a fixed-width status column with flexible table tracks on desktop and reflows it on narrow hosts', async () => {

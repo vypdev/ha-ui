@@ -512,6 +512,57 @@ async function exerciseSameDocument(page: Page, url: string) {
   await second.getByRole('table').waitFor();
 }
 
+async function exerciseRegistryScroll(page: Page, parent: string, url: string) {
+  for (const {width, height, framed} of [
+    {width: 320, height: 440, framed: false}, {width: 1280, height: 900, framed: false},
+    {width: 320, height: 440, framed: true},
+  ]) {
+    await page.setViewportSize({width, height});
+    const source = url + 'registry-scroll.html';
+    const scope = framed ? page.frameLocator('#registry-frame') : page;
+    if (framed) {
+      await page.goto(parent + '/reference-pages-host.html');
+      await page.evaluate(address => {
+        const frame = document.createElement('iframe');
+        frame.id = 'registry-frame';
+        frame.title = 'Registry';
+        frame.src = address;
+        frame.style.cssText = 'display:block;width:100%;height:100dvh;border:0';
+        document.body.append(frame);
+      }, source);
+    } else {
+      await page.goto(source);
+    }
+    const table = scope.locator('vyp-ha-data-table');
+    const body = table.locator('.scroller');
+    const last = table.getByRole('button', {name: 'Fixture device 62', exact: true});
+    const query = scope.getByRole('searchbox', {name: 'Search devices'});
+    await body.waitFor();
+    assert.equal(await table.getByRole('button', {name: 'Next page'}).count(), 0);
+    assert.equal(await scope.locator('.data-row').count(), 62);
+    const before = (await query.boundingBox())!.y;
+    await last.scrollIntoViewIfNeeded();
+    assert.equal((await query.boundingBox())!.y, before);
+    const geometry = await body.evaluate(element => ({
+      bottom: element.getBoundingClientRect().bottom, scrollTop: element.scrollTop, requiresScroll: element.scrollHeight > element.clientHeight,
+      viewportScroll: window.scrollY, viewportHeight: document.documentElement.scrollHeight,
+    }));
+    assert.equal(geometry.requiresScroll, true);
+    assert.ok(geometry.scrollTop > 0);
+    assert.equal(geometry.viewportScroll, 0);
+    assert.equal(geometry.viewportHeight, height);
+    if (width <= 870) {
+      await assertSectionBar(scope, true, true);
+      assert.ok(geometry.bottom <= (await scope.locator('.bottom-navigation').boundingBox())!.y);
+    } else {
+      await assertSectionBar(page, false);
+      assert.ok(height - geometry.bottom <= 1);
+    }
+    await last.press('Enter');
+    await scope.getByRole('heading', {name: 'Fixture device 62', level: 1}).waitFor();
+  }
+}
+
 export async function exerciseReferencePages(root: string, consumer: string, browser: Browser, parent: string) {
   const source = join(consumer, 'reference-pages');
   await mkdir(source);
@@ -531,10 +582,25 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
       document.querySelector('#update').addEventListener('click', () => first.updateAppearance({version: 1, revision: 1, locale: 'es', direction: 'rtl', theme: 'dark'}));
       document.querySelector('#unmount').addEventListener('click', () => first.dispose());
     </script></html>`);
+  const registryScrollHtml = join(source, 'registry-scroll.html');
+  await writeFile(registryScrollHtml, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Registry scroll</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0}</style><div id="registry"></div>
+    <script type="module">
+      import '@vypdev/ha-ui/fonts.css';
+      import {mountConfiguration} from './configuration.ts';
+      const devices = Array.from({length: 62}, (_, index) => {
+        const n = index + 1;
+        return {id: 'device-' + n, entityId: 'sensor.fixture_' + n, name: 'Fixture device ' + n, area: null, temperature: null};
+      });
+      mountConfiguration(document.querySelector('#registry'), {
+        context: window.parent === window ? 'standalone' : 'ingress',
+        appearance: {version: 1, revision: 0, locale: 'en'}, devices, save: async () => {},
+      });
+    </script></html>`);
   const outDir = join(source, 'dist');
   const base = '/api/hassio_ingress/reference-pages/';
   await build({root: source, configFile: false, base: './', logLevel: 'error', build: {
-    outDir, rolldownOptions: {input: [join(source, 'index.html'), sameDocumentHtml]},
+    outDir, rolldownOptions: {input: [join(source, 'index.html'), sameDocumentHtml, registryScrollHtml]},
   }});
   const server = await preview({root: source, configFile: false, base, build: {outDir}, logLevel: 'error', preview: {host: '127.0.0.1', port: 0}});
   const address = server.httpServer.address();
@@ -555,6 +621,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     await exerciseRegistryEditor(page, url);
     await exerciseFrame(page, parent, url);
     await exerciseSameDocument(page, url);
+    await exerciseRegistryScroll(page, parent, url);
     assert.deepEqual(errors, []);
     assert.deepEqual(dataRequests, []);
     assert.deepEqual([...requestOrigins].sort(), [parent, new URL(url).origin].sort());
@@ -565,6 +632,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
       registrySectionNavigation: {routes: ['integrations', 'devices', 'entities', 'helpers'], breakpoint: [870, 871],
         reloadAndHistory: true, keyboardActivationPreservedFocus: true, stickyBottomBar: true,
         localizedIframe: true, isolatedSameDocumentRoutes: true},
+      registryScroll: {rows: 62, widths: [320, 1280], separateOriginIframe: true,
+        onePageWithoutPager: true, fixedSearchAndNavigation: true, lastRowOpens: true},
       registryEditor: {optionalAlias: true, labels: true, wrappedLabelsAt320: true, keyboardLabelRemoval: true, enabled: true, discardDraft: true},
       registryDetail: {columnCounts: [3, 2, 1], sourceOrder: true, focusOnResize: true, links: true, menu: true, relatedDialog: true, disabledEntities: true},
       selection: true, filterRetention: true, validation: true, pendingAndRetry: true, restoredFocus: true,
