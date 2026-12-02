@@ -49,6 +49,11 @@ retry. `?locale=es&theme=dark&dir=rtl` selects a Spanish, dark, right-to-left
 initial appearance. All devices and readings are sample data. Saved changes
 live in the current app instance and reset when it reloads.
 
+On the Workshop device, `Add label` can assign an existing label or open the
+creation dialog with the search text as a suggested name. Activating a selected
+label opens its name, icon, color and description. Saving that dialog updates
+the app's label catalog. The device editor saves the label assignment separately.
+
 Build with `pnpm exec vite build examples/consumers/native-ui-kit --base ./` to
 serve the same app at a subpath. The hash routes leave that subpath intact.
 When framed, the app leaves navigation to the host. The optional

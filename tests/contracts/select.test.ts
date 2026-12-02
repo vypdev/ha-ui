@@ -87,3 +87,16 @@ test('multiple dropdown decorations are bounded inert option data',()=>{
  }
  invalid(()=>state({options:[{value:1,label:'One',iconPath:'<svg onload=alert(1)>'}]}));
 });
+
+test('optional select actions accept only literal bounded copy',()=>{
+ const createOption={label:'New label',suggestion:'Create “{query}”'};
+ const configured=state({createOption,editChipLabel:'Edit'});
+ expect(configured.createOption).toEqual(createOption);
+ expect(configured.editChipLabel).toBe('Edit');
+ expect(Object.isFrozen(configured.createOption)).toBe(true);
+ expect(state({createOption:{label:'New label'}}).createOption).toEqual({label:'New label'});
+ for(const value of [null,{}, {label:''}, {label:'New',suggestion:'Broken\ncopy'}, {label:'New',other:'Unknown'}]){
+  invalid(()=>state({createOption:value}));
+ }
+ invalid(()=>state({editChipLabel:'Edit\nlabel'}));
+});

@@ -1,7 +1,7 @@
 import type {SelectOption} from './select-contracts.js';
 export type OptionMovement='next'|'previous'|'first'|'last';
 /** Navigation is a data-only preview; it never commits or coerces an application value. */
-export function moveSelectOption(options:readonly SelectOption[],current:number,movement:OptionMovement):number{
+export function moveSelectOption(options:ReadonlyArray<Pick<SelectOption,'disabled'>>,current:number,movement:OptionMovement):number{
  const available=options.flatMap((option,index)=>option.disabled?[]:[index]);
  if(available.length===0)return -1;
  if(movement==='first')return available[0];

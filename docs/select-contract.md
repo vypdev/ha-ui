@@ -100,6 +100,11 @@ controlled and cancelable. Search clearing, Escape, light dismissal and closing 
 accepted model and native entries intact. Tab cycles through the modal's visible enabled controls;
 closing returns focus to its trigger. Blur validation follows focus leaving the whole component.
 Removing a chip returns focus to the add action, including when that action moves to a different row.
+Multiple dropdowns can expose a creation row through `createOption.label` and an optional
+`createOption.suggestion` template containing `{query}`. The creation row comes after matching
+options and participates in the same keyboard navigation. A query matching an existing label
+offers the generic creation action with an empty suggested name. `editChipLabel` exposes a separate
+button for the chip's icon and text. The removal button remains a distinct action.
 Required instructions describe the group and trigger; an empty required search combobox exposes
 aria-required. Fieldsets, configuration replacement, reset, restoration, disconnect and reconnect
 retire old modal actions and their listeners. Synchronous focus observers cannot authorize a stale
@@ -140,6 +145,9 @@ restoration is claimed without browser evidence.
 
 One cancelable composed/bubbling ha-select-request carries frozen {value, reason}; reason is change,
 reset, restore or autocomplete. selectValueDetail validates the closed payload before callbacks.
+The optional creation and editing controls send a separate cancelable `ha-select-action-request`
+with frozen `{kind: 'create', query}` or `{kind: 'edit', value}`. Applications open and save their own
+editor and supply the resulting options and selection. The request itself leaves form entries intact.
 Programmatic writes emit no intent. Unaccepted/canceled changes restore the accepted visual/form
 model; synchronous app writes remain the app's decision. Disabled controls do not propose changes.
 `focus`, `blur`, labels, validity, validationMessage, willValidate, checkValidity, reportValidity
@@ -154,6 +162,7 @@ optional form ID and synchronous cancellation. React and Svelte accept value, on
 onValueChange. Vue accepts modelValue, emits valueRequest and update:modelValue, and supports v-model.
 Angular exports a standalone component on the actual core tag, valueRequest plus valueChange for
 explicit two-way value binding, and the standard ControlValueAccessor/Validator for Angular Forms.
+React and Svelte expose `onActionRequest`. Vue and Angular expose `actionRequest` with the original event.
 With a forms directive, the control owns accepted values and disabled state; valueChange is for
 standalone binding, avoiding a second model callback. Null and array models remain typed. Reset
 preserves Angular's nullable/nonnullable model default, and updateOn blur/submit remains supported.

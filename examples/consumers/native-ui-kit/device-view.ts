@@ -5,10 +5,11 @@ import {feedbackState} from '@vypdev/ha-ui/feedback-contracts';
 import {textFieldState, textFieldValidity} from '@vypdev/ha-ui/field-contracts';
 import {gridState} from '@vypdev/ha-ui/layout-contracts';
 import {areaPickerState} from '@vypdev/ha-ui/picker-contracts';
-import {selectState} from '@vypdev/ha-ui/select-contracts';
+import {selectState, type SelectActionDetail} from '@vypdev/ha-ui/select-contracts';
 import {switchState} from '@vypdev/ha-ui/switch-contracts';
 import {textAreaState} from '@vypdev/ha-ui/textarea-contracts';
-import {areaName, areas, deviceLabels, temperaturePath, type Copy, type Device, type DeviceRegistration} from './model.js';
+import {areaName, areas, registryLabelIcons, temperaturePath, type Copy, type Device, type DeviceRegistration, type RegistryLabel, type createLabelRegistry} from './model.js';
+import {createLabelEditor} from './label-view.js';
 import {createRegistryView} from './registry-view.js';
 
 type Save = (next: Device, signal: AbortSignal) => Promise<void>;
@@ -49,7 +50,8 @@ function createFields(document: Document, editable: boolean) {
   return {name, area, notes, picker, refresh};
 }
 
-function createRegistrationFields(document: Document, change: (value: Partial<Pick<DeviceRegistration, 'labels' | 'enabled'>>) => void) {
+function createRegistrationFields(document: Document, change: (value: Partial<Pick<DeviceRegistration, 'labels' | 'enabled'>>) => void,
+  openLabel: (detail: SelectActionDetail) => void) {
   const labels = document.createElement('vyp-ha-select');
   labels.className = 'reference-registry-labels';
   labels.name = 'labels';
@@ -69,19 +71,27 @@ function createRegistrationFields(document: Document, change: (value: Partial<Pi
     if (event.defaultPrevented || labels.disabled || !Array.isArray(event.detail.value)) return;
     change({labels: event.detail.value.filter((value): value is string => typeof value === 'string')});
   });
+  labels.addEventListener('ha-select-action-request', event => {
+    if (!event.defaultPrevented && !labels.disabled) openLabel(event.detail);
+  });
   enable.addEventListener('ha-switch-request', event => {
     if (!event.defaultPrevented && !enable.disabled) change({enabled: event.detail.checked});
   });
 
   let previousLocale: string | undefined;
   let previousLabels: readonly string[] | undefined;
-  function refresh(registration: DeviceRegistration, copy: Copy, locale: string, pending: boolean) {
-    if (locale !== previousLocale) {
+  let previousCatalog: readonly RegistryLabel[] | undefined;
+  function refresh(registration: DeviceRegistration, copy: Copy, locale: string, pending: boolean, catalog: readonly RegistryLabel[]) {
+    if (locale !== previousLocale || catalog !== previousCatalog) {
       const collator = new Intl.Collator(locale);
       labels.state = selectState({label: copy.addLabel, multiple: true, mode: 'dropdown', chipLayout: 'inline',
         searchLabel: copy.searchLabels, emptyMessage: copy.noLabels, removeLabel: copy.removeLabel, closeLabel: copy.close,
-        options: deviceLabels.map(option => ({...option, label: copy[option.value]})).sort((a, b) => collator.compare(a.label, b.label))});
+        editChipLabel: copy.editLabel,
+        ...(catalog.length < 256 ? {createOption: {label: copy.addNewLabel, suggestion: copy.labelSuggestion}} : {}),
+        options: catalog.map(label => ({value: label.id, label: label.name, color: label.color,
+          iconPath: registryLabelIcons.find(icon => icon.id === label.icon)?.iconPath})).sort((a, b) => collator.compare(a.label, b.label))});
       previousLocale = locale;
+      previousCatalog = catalog;
     }
     if (registration.labels !== previousLabels) {
       labels.value = registration.labels;
@@ -164,7 +174,8 @@ export function createDeviceDetail(document: Document, toggle: (id: string, chec
   return {element, refresh, deactivate: registryView.deactivate, dispose: registryView.dispose};
 }
 
-export function createDeviceEditor(document: Document, original: Device, save: Save, accept: (next: Device) => void, close: () => void) {
+export function createDeviceEditor(document: Document, original: Device, save: Save, accept: (next: Device) => void, close: () => void,
+  labelRegistry: ReturnType<typeof createLabelRegistry>) {
   const element = document.createElement('vyp-ha-dialog');
   const form = document.createElement('form');
   form.className = 'reference-device-fields reference-editor-fields';
@@ -186,19 +197,49 @@ export function createDeviceEditor(document: Document, original: Device, save: S
   let didFail = false;
   let copy: Copy;
   let locale: string;
+  let labelEditor: ReturnType<typeof createLabelEditor> | undefined;
   const registryFields = original.registration ? createRegistrationFields(document, change => {
     draft = {...draft, registration: {...draft.registration!, ...change}};
     refresh(copy, locale);
-  }) : undefined;
+  }, openLabel) : undefined;
   if (registryFields) form.append(registryFields.labels, registryFields.availability);
   if (original.notes !== undefined) form.append(notes);
   form.append(submit);
+
+  function openLabel(detail: SelectActionDetail) {
+    if (labelEditor || pending || !element.open) return;
+    const existing = detail.kind === 'edit' ? labelRegistry.get(copy).find(label => label.id === detail.value) : undefined;
+    if (detail.kind === 'edit' && !existing) return;
+    const opener = registryFields!.labels.shadowRoot?.activeElement;
+    const activeEditor = createLabelEditor(document, existing, detail.kind === 'create' ? detail.query : '', value => {
+      const id = labelRegistry.save(existing, value, copy);
+      if (id === null) return false;
+      if (detail.kind === 'create') {
+        const registration = draft.registration!;
+        draft = {...draft, registration: {...registration, labels: [...registration.labels, id]}};
+      }
+      return true;
+    }, () => {
+      if (labelEditor !== activeEditor) return;
+      labelEditor = undefined;
+      activeEditor.dispose();
+      refresh(copy, locale);
+      void registryFields!.labels.updateComplete.then(() => {
+        if (element.open && !labelEditor && opener instanceof HTMLElement && opener.isConnected) opener.focus({preventScroll: true});
+      });
+    });
+    labelEditor = activeEditor;
+    element.append(activeEditor.element);
+    activeEditor.refresh(copy, locale);
+    void activeEditor.open();
+  }
 
   function refresh(nextCopy: Copy, nextLocale: string) {
     copy = nextCopy;
     locale = nextLocale;
     refreshFields(draft, copy, locale, !!pending, didValidate);
-    if (registryFields) registryFields.refresh(draft.registration!, copy, locale, !!pending);
+    if (registryFields) registryFields.refresh(draft.registration!, copy, locale, !!pending, labelRegistry.get(copy));
+    labelEditor?.refresh(copy, locale);
     failure.state = feedbackState({kind: 'notice', tone: 'error', message: copy.failure});
     failure.hidden = !didFail;
     element.state = dialogState({
@@ -232,7 +273,7 @@ export function createDeviceEditor(document: Document, original: Device, save: S
     refresh(copy, locale);
   });
   element.addEventListener('ha-dialog-request', event => {
-    if (event.defaultPrevented) return;
+    if (event.target !== element || event.defaultPrevented) return;
     if (pending) {event.preventDefault(); return;}
     if (event.detail.action === 'confirm') form.requestSubmit();
     else close();
@@ -265,6 +306,8 @@ export function createDeviceEditor(document: Document, original: Device, save: S
 
   function dispose() {
     pending?.abort();
+    labelEditor?.dispose();
+    labelEditor = undefined;
     element.open = false;
     element.remove();
   }

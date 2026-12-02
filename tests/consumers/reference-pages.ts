@@ -388,6 +388,17 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   await labelPicker.getByRole('button', {name: 'Cerrar', exact: true}).click();
   await labelPicker.waitFor({state: 'hidden'});
   assert.equal(await addLabel.evaluate(button => button.matches(':focus')), true);
+  await addLabel.click();
+  await labelPicker.getByRole('combobox', {name: 'Buscar etiquetas'}).fill('Noche');
+  await labelPicker.getByRole('option', {name: 'Añadir etiqueta «Noche»', exact: true}).click();
+  const labelEditor = frame.locator('.reference-label-editor');
+  const labelName = labelEditor.getByRole('textbox', {name: 'Nombre', exact: true});
+  await labelName.waitFor();
+  assert.equal(await labelName.inputValue(), 'Noche');
+  assert.equal(await labelName.evaluate(input => input.matches(':focus') && getComputedStyle(input).direction === 'rtl'), true);
+  await labelEditor.getByRole('button', {name: 'Cancelar', exact: true}).click();
+  await labelEditor.waitFor({state: 'detached'});
+  assert.equal(await addLabel.evaluate(button => button.matches(':focus')), true);
   await frame.getByRole('button', {name: 'Cancelar', exact: true}).click();
   assert.notEqual(new URL(page.url()).origin, origin);
 }
@@ -541,6 +552,57 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   await dialog.getByRole('button', {name: 'Remove Priority'}).waitFor();
   await dialog.getByRole('button', {name: 'Cancel', exact: true}).click();
   await dialog.waitFor({state: 'hidden'});
+
+  await page.setViewportSize({width: 320, height: 760});
+  await opener.click();
+  await addLabel.click();
+  const searchLabels = compactPicker.getByRole('combobox', {name: 'Search labels'});
+  await searchLabels.fill('Evening');
+  await searchLabels.press('ArrowDown');
+  await searchLabels.press('Enter');
+  const nested = page.locator('vyp-ha-dialog.reference-label-editor');
+  const labelName = nested.getByRole('textbox', {name: 'Name', exact: true});
+  await labelName.waitFor();
+  assert.equal(await labelName.inputValue(), 'Evening');
+  assert.equal(await labelName.evaluate(input => input.matches(':focus')), true);
+  await nested.getByRole('button', {name: 'Icon', exact: true}).click();
+  await nested.getByRole('option', {name: 'mdi:star', exact: true}).click();
+  await nested.getByRole('button', {name: 'Icon mdi:star', exact: true}).waitFor();
+  await nested.getByRole('combobox', {name: 'Color', exact: true}).click();
+  await nested.getByRole('option', {name: 'Custom color', exact: true}).click();
+  const hex = nested.getByRole('textbox', {name: 'Custom color', exact: true});
+  await hex.fill('#223344');
+  await nested.getByRole('textbox', {name: 'Description', exact: true}).fill('Evening fixtures');
+  await nested.getByRole('button', {name: 'Create', exact: true}).click();
+  await nested.waitFor({state: 'detached'});
+  assert.equal(await addLabel.evaluate(button => button.matches(':focus')), true);
+  await dialog.getByRole('button', {name: 'Remove Evening', exact: true}).waitFor();
+  await dialog.getByRole('button', {name: 'Cancel', exact: true}).click();
+  await dialog.waitFor({state: 'hidden'});
+
+  await page.setViewportSize({width: 1280, height: 900});
+  await opener.click();
+  assert.equal(await dialog.getByRole('button', {name: 'Remove Evening', exact: true}).count(), 0);
+  await addLabel.click();
+  const evening = dialog.getByRole('option', {name: 'Evening', exact: true});
+  assert.equal(await evening.locator('[part=option-color]').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(34, 51, 68)');
+  await evening.locator('[part=option-icon]').waitFor();
+  await evening.click();
+  await update.click();
+  await dialog.waitFor({state: 'hidden'});
+  await opener.click();
+  const editLabel = dialog.getByRole('button', {name: 'Edit label Evening', exact: true});
+  await editLabel.press('Enter');
+  await nested.getByRole('dialog', {name: 'Evening', exact: true}).waitFor();
+  assert.equal(await nested.getByRole('textbox', {name: 'Description', exact: true}).inputValue(), 'Evening fixtures');
+  await labelName.fill('Evening lights');
+  await nested.getByRole('button', {name: 'Update', exact: true}).click();
+  await nested.waitFor({state: 'detached'});
+  const editedLabel = dialog.getByRole('button', {name: 'Edit label Evening lights', exact: true});
+  assert.equal(await editedLabel.evaluate(button => button.matches(':focus')), true);
+  assert.equal(await update.isDisabled(), true);
+  await dialog.getByRole('button', {name: 'Cancel', exact: true}).click();
+  await dialog.waitFor({state: 'hidden'});
 }
 
 async function exerciseSameDocument(page: Page, url: string) {
@@ -670,7 +732,7 @@ async function exerciseRegistryColumns(page: Page, url: string) {
 export async function exerciseReferencePages(root: string, consumer: string, browser: Browser, parent: string) {
   const source = join(consumer, 'reference-pages');
   await mkdir(source);
-  for (const name of ['index.html', 'main.ts', 'configuration.ts', 'configuration.css', 'model.ts', 'device-list.ts', 'device-view.ts', 'registry-view.ts']) {
+  for (const name of ['index.html', 'main.ts', 'configuration.ts', 'configuration.css', 'model.ts', 'device-list.ts', 'device-view.ts', 'label-view.ts', 'registry-view.ts']) {
     await cp(join(root, 'examples/consumers/native-ui-kit', name), join(source, name));
   }
   await writeFile(join(consumer, 'reference-pages-host.html'), '<!doctype html><meta charset="utf-8"><title>Host</title><style>body{margin:0}</style>');
@@ -742,7 +804,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
       registryColumns: {wideProportionalSizing: true, compactFixedBatteryWidth: 101, retainedHiddenColumn: true, metadataSearch: true},
       registryEditor: {optionalAlias: true, labels: true, wrappedLabelsAt320: true, keyboardLabelRemoval: true,
         initialFocus: 'surface', switchLabelGapCssPixels: 23, decoratedLabelChipsAndOptions: true, compactLabelSheet: true,
-        localizedRtlSheetInIframe: true, enabled: true, discardDraft: true},
+        localizedRtlSheetInIframe: true, enabled: true, discardDraft: true,
+        createAndEditLabel: true, labelRegistryIndependentOfDeviceDraft: true, labelDialogFocusRestored: true, localizedLabelEditorInIframe: true},
       registryDetail: {columnCounts: [3, 2, 1], sourceOrder: true, focusOnResize: true, links: true, menu: true,
         relatedDialog: true, disabledEntities: true, activeToggle: true, vetoedToggle: true,
         entityDialogAndFocusReturn: true, groupedRelatedLinks: true},

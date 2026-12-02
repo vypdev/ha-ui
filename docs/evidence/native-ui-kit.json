@@ -1017,7 +1017,7 @@
       ],
       "scenario": "Edit/confirmation reference dialog handles validation, pending/error/retry, long content, focus trap and return in standalone and embedded layouts.",
       "status": "partial",
-      "evidence": "The production editor handles required-field feedback, guarded pending state, retry, draft retention, cancellation and restoring the opener. All 48 original and installed dialog pairs matched the dimensions and the offsets and dimensions of the four rows with the same draft. The inline-label layout matched all 144 geometric comparisons and 48 of 72 label field crops pixel for pixel. The adaptive label picker matched the sheet, search and option geometry in 60 compact comparisons and the option geometry in 24 desktop comparisons. Three genuine Ingress journeys in a prior cohort covered label assignment, appearance updates during a draft, save retry and reopening with the accepted state. Full-page raster parity and physical-device validation remain pending. See installedMatchedRegistryEditor, installedRegistryLabels and installedCompactRegistryLabelSheet."
+      "evidence": "The production editor handles required-field feedback, guarded pending state, retry, draft retention, cancellation and restoring the opener. All 48 original and installed device dialog pairs matched the dimensions and the four row rectangles with the same draft. The adaptive label picker matched geometry in 60 compact and 24 desktop comparisons. Creation and editing add 72 paired dialogs with four matching field rectangles each. Three paired workflows also show that a saved label survives discarding its device assignment. Three genuine Ingress journeys in a prior cohort covered label assignment, appearance updates during a draft, save retry and reopening with the accepted state. Full-page raster parity and physical-device validation remain pending. See installedMatchedRegistryEditor, installedCompactRegistryLabelSheet and installedRegistryLabelManagement."
     },
     {
       "id": "HAUI-NativeKit-I46-C044",
@@ -13887,6 +13887,73 @@
       "packedReferencePages": "3922de69e637ac060f809c08cd8be01053ae0f64f760305b722dfb203f020bba",
       "packedFrameworks": "684bdb05b35cf4a2b0bb0e98e518692517cbb04ff3ce9687e95609da49aa831a",
       "packedSsr": "3d96a115ce8883d5a1831e2c5b21f576e238239a80ab23c1d860ec2f36a6f9bf"
+    }
+  },
+  "installedRegistryLabelManagement": {
+    "baselineRevision": "d524b4bfcb380f94e8a90a294b855e8991878b55",
+    "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8 in a disposable loopback Demo instance. A seeded AC device has one selected label. Geometry runs open and cancel the create and edit dialogs. The persistence runs create and rename separate lab labels, discard their device assignments and reopen the picker. RTL geometry runs set direction on the existing native editor and dialog hosts.",
+    "candidate": "The production reference app uses the packed Select, Dialog, Field, Picker and Textarea. Creating a label can use a nonmatching search as the proposed name. Editing opens an assigned chip's name, icon, color and description. Saving either dialog updates the app-instance catalog. The device assignment remains in the device draft until Update.",
+    "coreCohort": "sha256:c18742de4e35594750ed6bbb8d47466d18e5b28bd337e3b40fa6b80ac10aa50f",
+    "coreArchiveSha256": "27f557522c42b5f36b5a62f9aec530636adb1b85a0b428464f5bdf9968035305",
+    "candidateBundleSha256": {
+      "html": "0a2082ad0ff46f1aa6c0d2031a424f05534ffadeecc0bed7913be8674f5fcd34",
+      "script": "b1c9e75235d9cb03a2714bad8153da0734d6d67b268e2f82c1435ffae290e1a5",
+      "style": "080132d510aca5427a19c4e42ed787f769b6e08223367d3f99176840423bfb2f"
+    },
+    "referenceSources": {
+      "createPicker": {"path": "src/components/ha-label-picker.ts", "sha256": "7c51ba7e6f7798a23c0a01d81b4e352ba3045c9007e01df361c05d21704a2fc4"},
+      "assignedChips": {"path": "src/components/ha-labels-picker.ts", "sha256": "cee3584a454b6c6c821dbe12eef6fdf4a5d0c53d0402190e83bce245b49ea3cc"},
+      "labelDialog": {"path": "src/panels/config/labels/dialog-label-detail.ts", "sha256": "5c0577baf6280a804d4c9135e4a206144e9f3b320bafa8e2c674aefc9ad16c73"},
+      "descriptionField": {"path": "src/components/ha-textarea.ts", "sha256": "9cd04037479fb5e3df26aaed391ac217164f08837631c7bd42ab3620540194ff"}
+    },
+    "matrix": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1, browser locale en-US",
+      "viewportsCssPixels": [[320, 840], [768, 840], [1280, 840]],
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "pairedDialogs": 72,
+      "exactFieldBounds": {"Name": 72, "Icon": 72, "Color": 72, "Description": 72},
+      "exactDescriptionInputBoundsAndTypography": 72,
+      "focusedNameInBothDialogs": 72,
+      "candidateRestoredOpenerAfterCancel": 72,
+      "matchingPersistenceJourneys": 3,
+      "pageDiagnostics": 0
+    },
+    "immediateOpenFieldCrops": {
+      "pairs": 24,
+      "exactRasters": 0,
+      "changedPixelsPercentRange": [1.38989, 17.57345],
+      "method": "The crop spans all four fields at widths 320 and 1280 in light and dark LTR. Pointer position follows the source action on each page."
+    },
+    "restingFieldCrops": {
+      "pairs": 24,
+      "exactRasters": 8,
+      "changedPixelsPercentRange": [0, 2.29099],
+      "maximumChangedPixelsPercentByField": {"Name": 3.67647, "Icon": 3.25630, "Color": 5.07484, "Description": 0.02298},
+      "method": "The same unmasked field crops were repeated with the pointer at the viewport origin on both pages."
+    },
+    "localVerification": {
+      "strictCheck": true,
+      "sourceTests": 3096,
+      "testFiles": 233,
+      "coveragePercentAllFourMetrics": 100,
+      "packedBindings": ["React", "Vue", "Angular", "Svelte"],
+      "packedReferencePages": ["list", "detail", "edit"],
+      "packedIconAndCustomHexSelection": true,
+      "packedSpanishDarkRtlLabelEditorInCrossOriginIframe": true,
+      "productionSsr": ["Next.js", "Nuxt", "SvelteKit"]
+    },
+    "remaining": "The label catalog and icon data are app-owned fixtures. The native searchable color panel, full icon catalog, chip description tooltip, complete dialog raster, genuine Supervisor Ingress on this archive, physical devices and Companion still need broader evidence.",
+    "receiptSha256": {
+      "geometry": "b5033969fbcda3b65805c5d6ed1452f90bd5a6bb4b8bd963d82bbbb9df140634",
+      "persistence": "6df0be73d3d44bc1b4e1b2998434c4db780304eebe25339af64742fcf1ae5fd5",
+      "immediateOpenFieldCrops": "ef2eb88baf1e6df89daf8f663fc465b390025af37d9bfecd8c01ec42d305ae8f",
+      "restingFieldCrops": "8f167c7ba5dfe9f9ac398272a857e414a0c9ded69eb0e79d6d2d6fcfdf2171af",
+      "summary": "6be03c8d38f31296a4513b86c62e568b9fb1695c6dd78effffaece46c7f91292",
+      "packedReferencePages": "b44ad03c3b3684357f5907ffacc15586991c75083162a8adb89c440b6f9984b2",
+      "packedFrameworks": "88700ccf02c4ac2fc28635cb9db13f84fc3128a82bb14c554ad83cdedd4ebf3f",
+      "packedSsr": "54da220b56ad6a81a33d1e8f7a895f2bbaa5eacc4d6a002949f66d24813c5595"
     }
   },
   "installedRegistryServiceDetail": {

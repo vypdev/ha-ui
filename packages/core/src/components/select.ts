@@ -1,12 +1,15 @@
 import {markComponent,registerComponent} from './registration.js';
 import {LitElement,css,html,nothing} from 'lit';
+import {styleMap} from 'lit/directives/style-map.js';
 import {SelectInputError,selectState,selectSelection,selectName,selectValidity,selectEntries,selectRestoreState,selectRestoreValue,type SelectState,type SelectSelection,type SelectValueReason,type SelectValueDetail} from '../select-contracts.js';
+import type {SelectActionDetail} from '../select-contracts.js';
 import {moveSelectOption,matchSelectOption} from '../select-navigation.js';
 import {changeMultipleSelection} from '../select-multiple.js';
 import {SelectionPopup} from './selection-popup.js';
 import {SelectChips,selectChipsStyles} from './select-chips.js';
 import {renderSelectList,selectListStyles,syncSelectList} from './select-list.js';
-export type {SelectValueDetail,SelectValueReason} from '../select-contracts.js';
+export type {SelectActionDetail,SelectValueDetail,SelectValueReason} from '../select-contracts.js';
+export type SelectActionEvent=CustomEvent<SelectActionDetail>;
 export type SelectValueEvent=CustomEvent<SelectValueDetail>;
 const attributeName={fromAttribute:(value:string|null)=>value??''};
 /** Controlled typed selection; one shared renderer and one native form bridge. */
@@ -38,6 +41,8 @@ export class HaSelect extends LitElement {
   .overline,.headline{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:var(--ha-font-weight-normal,400) var(--ha-font-size-m,14px)/1.6 var(--vyp-ha-font-family,var(--ha-font-family-body,var(--primary-font-family,Roboto,Noto,sans-serif)));}
   .overline{font:var(--ha-font-weight-normal,400) var(--ha-font-size-s,12px)/calc(var(--ha-font-size-s,12px) * 1.533333333333) var(--vyp-ha-font-family,var(--mdc-typography-caption-font-family,var(--ha-font-family-body,var(--primary-font-family,Roboto,Noto,sans-serif))));white-space:normal;overflow-wrap:anywhere;color:var(--vyp-ha-text-secondary,var(--mdc-text-field-label-ink-color,#0009));}
   .headline{color:var(--vyp-ha-text,var(--primary-text-color,#141414));}.headline[data-placeholder]{color:var(--vyp-ha-text-secondary,var(--secondary-text-color,#5e5e5e));}
+  .swatch{flex:none;inline-size:20px;block-size:20px;box-sizing:border-box;border:1px solid var(--outline-color,#d5d5d5);border-radius:var(--ha-border-radius-md,8px);background:var(--_select-option-color);}
+  .option:has(.swatch){gap:12px;}
   .arrow{position:relative;display:block;flex:none;width:32px;height:20px;vertical-align:middle;color:var(--vyp-ha-text-secondary,var(--secondary-text-color,#5e5e5e));fill:currentColor;}.arrow svg{display:block;width:100%;height:100%;pointer-events:none;}.arrow path{opacity:1;}
   .clear{position:absolute;display:flex;align-items:center;justify-content:center;inset-inline-end:34px;top:6px;width:44px;height:44px;padding:4px;border:0;background:transparent;color:var(--vyp-ha-text-secondary,var(--secondary-text-color,#5e5e5e));cursor:pointer;}
   .clear svg{display:block;width:24px;height:24px;fill:currentColor;}.clear:focus-visible{outline:var(--vyp-ha-focus-ring,var(--wa-focus-ring,solid 2px #989898));outline-offset:2px;}
@@ -183,10 +188,11 @@ export class HaSelect extends LitElement {
   if(this.#chipsMode)return html`<div class="multiple-field"><div class="multiple-paint" part="field">${this.#chips.render(state,this.value,this.disabled||this.#formDisabled,described,!!message)}${state.description?html`<div class="picker-help" id="help" part="help">${state.description}</div>`:nothing}${message?html`<div class="picker-error" id="error" part="error" aria-live="polite">${message}</div>`:nothing}</div></div>`;
   if(this.#pickerMode){
    const selected=this.#selectedIndex<0?null:state.options[this.#selectedIndex],clearable=state.clearable&&!state.required&&!this.disabled&&!this.#formDisabled&&selected!==null;
+   const swatch=(color:string|undefined)=>color===undefined?nothing:html`<span class="swatch" part="option-color" aria-hidden="true" style=${styleMap({'--_select-option-color':color})}></span>`;
    return html`<div class="picker-field" part="field"><label class="accessible-label" for="control">${state.label}</label>
     <div class="picker" part="control" ?data-disabled=${this.disabled||this.#formDisabled} ?data-invalid=${!!message} ?data-open=${this.#opened} ?data-clearable=${clearable} ?data-hovered=${this.#hovered} @pointerenter=${this.#hover} @pointerleave=${this.#hover}>
      <button class="trigger" id="control" part="select" type="button" role="combobox" aria-label=${state.label} aria-haspopup="listbox" aria-expanded=${String(this.#opened)} aria-controls="options" aria-activedescendant=${this.#opened&&this.#active>=0?'option-'+this.#active:nothing} aria-required=${String(state.required)} aria-invalid=${String(!!message)} aria-describedby=${described||nothing} @click=${this.#toggle} @keydown=${this.#key} @blur=${this.#blur}>
-      <span class="text">${selected!==null?html`<span class="overline" part="label">${state.label}${state.required?' *':''}</span>`:nothing}<span class="headline" part="value" ?data-placeholder=${selected===null}>${selected?.label??(state.placeholder||state.label)}${selected===null&&state.required?' *':''}</span></span>
+      ${swatch(selected?.color)}<span class="text">${selected!==null?html`<span class="overline" part="label">${state.label}${state.required?' *':''}</span>`:nothing}<span class="headline" part="value" ?data-placeholder=${selected===null}>${selected?.label??(state.placeholder||state.label)}${selected===null&&state.required?' *':''}</span></span>
       <span class="arrow" aria-hidden="true"><svg preserveAspectRatio="xMidYMid meet" focusable="false" role="img" aria-hidden="true" viewBox="0 0 24 24"><g><path class="primary-path" d="M7,10L12,15L17,10H7Z"></path></g></svg></span>
      </button>
      ${clearable?html`<button class="clear" type="button" aria-label=${state.clearLabel} @click=${(event:MouseEvent)=>this.#choose(-1,state,event.currentTarget)}><svg preserveAspectRatio="xMidYMid meet" focusable="false" role="img" aria-hidden="true" viewBox="0 0 24 24"><g><path class="primary-path" d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"></path></g></svg></button>`:nothing}
@@ -194,7 +200,7 @@ export class HaSelect extends LitElement {
     ${state.description?html`<div class="picker-help" id="help" part="help">${state.description}</div>`:nothing}
     ${message?html`<div class="picker-error" id="error" part="error" aria-live="polite">${message}</div>`:nothing}
     <div class="popup" id="options" part="popup" popover="manual" role="listbox" aria-label=${state.label}>
-     ${state.options.map((option,index)=>html`<div class="option" id=${'option-'+index} part="option" role="option" aria-selected=${String(index===this.#selectedIndex)} aria-disabled=${String(option.disabled)} ?data-keyboard=${this.#keyboard&&index===this.#active} @pointerdown=${(event:PointerEvent)=>event.preventDefault()} @click=${(event:MouseEvent)=>this.#choose(index,state,event.currentTarget)}>${option.label}</div>`)}
+     ${state.options.map((option,index)=>html`<div class="option" id=${'option-'+index} part="option" role="option" aria-selected=${String(index===this.#selectedIndex)} aria-disabled=${String(option.disabled)} ?data-keyboard=${this.#keyboard&&index===this.#active} @pointerdown=${(event:PointerEvent)=>event.preventDefault()} @click=${(event:MouseEvent)=>this.#choose(index,state,event.currentTarget)}>${swatch(option.color)}${option.label}</div>`)}
      ${state.options.length===0?html`<div class="option" role="option" aria-disabled="true">${state.emptyMessage}</div>`:nothing}
     </div></div>`;
   }
@@ -212,4 +218,4 @@ markComponent(HaSelect,'vyp-ha-select');
 export function registerSelect(registry:CustomElementRegistry|undefined=globalThis.customElements):typeof HaSelect{
  return registerComponent(registry,'vyp-ha-select',HaSelect,'registerSelect requires a browser CustomElementRegistry');
 }
-declare global{interface HTMLElementTagNameMap{'vyp-ha-select':HaSelect;}interface HTMLElementEventMap{'ha-select-request':SelectValueEvent;}}
+declare global{interface HTMLElementTagNameMap{'vyp-ha-select':HaSelect;}interface HTMLElementEventMap{'ha-select-request':SelectValueEvent;'ha-select-action-request':SelectActionEvent;}}

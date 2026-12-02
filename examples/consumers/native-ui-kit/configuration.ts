@@ -29,7 +29,7 @@ import {registerToast} from '@vypdev/ha-ui/toast';
 import {createDeviceList} from './device-list.js';
 import {createDeviceDetail, createDeviceEditor} from './device-view.js';
 import {
-  copyFor, initialDevices, registrySectionIcons, registrySections, routeHref, sectionRoute,
+  copyFor, createLabelRegistry, initialDevices, registrySectionIcons, registrySections, routeHref, sectionRoute,
   type Copy, type Device, type Route,
 } from './model.js';
 
@@ -103,6 +103,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   shell.append(sidebar, back, edit, sections, content, toast);
 
   let devices = [...(options.devices ?? initialDevices)];
+  const labelRegistry = createLabelRegistry();
   let route: Route = {kind: 'list'};
   let drawerOpen = false;
   let showSaved = false;
@@ -205,7 +206,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
         devices = devices.map(item => item.id === nextDevice.id ? nextDevice : item);
         showSaved = true;
         returnToDetail();
-      }, returnToDetail);
+      }, returnToDetail, labelRegistry);
       editor = activeEditor;
       editorId = device.id;
       const {locale} = appearance.current;

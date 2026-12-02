@@ -44,6 +44,17 @@ export interface DeviceRegistration {
   readonly detail?: RegistryDetail;
 }
 
+export interface LabelDraft {
+  readonly name: string;
+  readonly icon: string | null;
+  readonly color: string | null;
+  readonly description: string;
+}
+
+export interface RegistryLabel extends LabelDraft {
+  readonly id: string;
+}
+
 export interface Device {
   readonly id: string;
   readonly entityId: string;
@@ -93,6 +104,43 @@ export const deviceLabels = [
   {value: 'guest', color: '#ffc107'},
 ] as const;
 
+// Material Design Icons from Pictogrammers. See packages/core/NOTICE.
+export const registryLabelIcons = [
+  {id: 'mdi:star', iconPath: deviceLabels[0].iconPath},
+  {id: 'mdi:thermometer', iconPath: temperaturePath},
+  {id: 'mdi:home', iconPath: 'M10 20V14H14V20H19V12H22L12 3 2 12H5V20Z'},
+] as const;
+
+export function createLabelRegistry() {
+  const updated = new Map<string, RegistryLabel>();
+  const cached = new Map<Copy, readonly RegistryLabel[]>();
+  let nextId = 1;
+
+  function get(copy: Copy): readonly RegistryLabel[] {
+    const previous = cached.get(copy);
+    if (previous) return previous;
+    const defaults = deviceLabels.filter(label => !updated.has(label.value)).map(label => ({
+      id: label.value, name: copy[label.value], color: label.color,
+      icon: label.value === 'priority' ? 'mdi:star' : null, description: '',
+    }));
+    const entries = [...defaults, ...updated.values()];
+    cached.set(copy, entries);
+    return entries;
+  }
+
+  function save(current: RegistryLabel | undefined, draft: LabelDraft, copy: Copy): string | null {
+    const entries = get(copy);
+    if ((!current && entries.length === 256) || entries.some(label =>
+      label.id !== current?.id && label.name.toLowerCase() === draft.name.toLowerCase())) return null;
+    const id = current?.id ?? `label-${nextId++}`;
+    updated.set(id, {...draft, id});
+    cached.clear();
+    return id;
+  }
+
+  return {get, save};
+}
+
 export const registrySections = ['integrations', 'devices', 'entities', 'helpers'] as const;
 export type RegistrySection = typeof registrySections[number];
 
@@ -129,6 +177,10 @@ const english = {
   registryRelatedService: 'No automations, scripts or scenes have been added using this service yet. You can add one by pressing the + button above.',
   registryRelatedDisabled: 'Enable this entry before adding it to an automation, script or scene.',
   addLabel: 'Add label', searchLabels: 'Search labels', noLabels: 'No labels', removeLabel: 'Remove',
+  newLabel: 'New label', addNewLabel: 'Add new label…', labelSuggestion: "Add new label '{query}'", editLabel: 'Edit label',
+  labelName: 'Name', labelIcon: 'Icon', labelColor: 'Color', labelDescription: 'Description', createLabel: 'Create',
+  customColor: 'Custom color', invalidLabelColor: 'Enter a color name or a hexadecimal color.',
+  invalidLabelName: 'Enter a name without control characters.', duplicateLabel: 'A label with this name already exists.',
   priority: 'Priority', guest: 'Guest', enableDevice: 'Enable device', enableService: 'Enable service',
   enableDescription: 'Disabled devices and services will not be shown and entities belonging to them will be disabled, too.',
   disabledDevice: 'Disabled device', disabledService: 'Disabled service', update: 'Update',
@@ -165,6 +217,10 @@ const spanish: Copy = {
   registryRelatedService: 'Todavía no se han añadido automatizaciones, scripts ni escenas para este servicio. Puedes añadir una con el botón +.',
   registryRelatedDisabled: 'Activa esta entrada antes de añadirla a una automatización, un script o una escena.',
   addLabel: 'Añadir etiqueta', searchLabels: 'Buscar etiquetas', noLabels: 'No hay etiquetas', removeLabel: 'Quitar',
+  newLabel: 'Nueva etiqueta', addNewLabel: 'Añadir nueva etiqueta…', labelSuggestion: 'Añadir etiqueta «{query}»', editLabel: 'Editar etiqueta',
+  labelName: 'Nombre', labelIcon: 'Icono', labelColor: 'Color', labelDescription: 'Descripción', createLabel: 'Crear',
+  customColor: 'Color personalizado', invalidLabelColor: 'Introduce un nombre de color o un color hexadecimal.',
+  invalidLabelName: 'Introduce un nombre sin caracteres de control.', duplicateLabel: 'Ya existe una etiqueta con este nombre.',
   priority: 'Prioridad', guest: 'Invitados', enableDevice: 'Activar dispositivo', enableService: 'Activar servicio',
   enableDescription: 'Los dispositivos y servicios desactivados no se mostrarán y las entidades asociadas también se desactivarán.',
   disabledDevice: 'Dispositivo desactivado', disabledService: 'Servicio desactivado', update: 'Actualizar',

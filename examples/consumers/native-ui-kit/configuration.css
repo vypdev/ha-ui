@@ -75,6 +75,25 @@ vyp-ha-app-shell[data-reference-device-detail]::part(title) {
   --ha-input-empty-hint-height: 0px;
 }
 
+.reference-label-fields {
+  display: grid;
+  padding-block-end: var(--ha-space-5, 20px);
+}
+
+.reference-label-fields > vyp-ha-field {
+  --ha-input-padding-bottom: 0px;
+  --ha-input-empty-hint-height: 0px;
+  padding-block-end: var(--ha-space-5, 20px);
+}
+
+.reference-label-fields > :is(vyp-ha-picker, vyp-ha-select) {
+  margin-block-end: var(--ha-space-5, 20px);
+}
+
+.reference-label-fields > vyp-ha-textarea::part(input) {
+  line-height: normal;
+}
+
 .reference-registry-labels {
   --ha-select-multiple-padding-bottom: 0px;
 }
