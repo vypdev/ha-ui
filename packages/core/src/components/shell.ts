@@ -39,12 +39,32 @@ export class HaAppShell extends LitElement {
     h1 {flex: 1; min-inline-size: 0; margin: 0; overflow-wrap: anywhere;
       font: inherit; font-size: var(--ha-font-size-xl, 20px); font-weight: var(--ha-font-weight-medium, 500);}
     .actions {display: flex; flex: 0 1 auto; min-inline-size: 0; flex-wrap: wrap; justify-content: flex-end;}
-    .content {min-inline-size: 0;}
+    .content {min-inline-size: 0; --ha-integrated-table-layout: auto;}
+    .main[data-wide-toolbar] > header {
+      block-size: var(--header-height, 56px);
+      padding-inline: var(--ha-space-3, 12px);
+      background: var(--sidebar-background-color, var(--app-header-background-color, var(--card-background-color, #fff)));
+      border-block-end: 1px solid var(--divider-color, #e0e0e0);
+    }
+    .main[data-wide-toolbar] h1 {
+      color: var(--sidebar-text-color, var(--app-header-text-color, var(--primary-text-color, #141414)));
+      font-weight: var(--ha-font-weight-normal, 400);
+      max-block-size: var(--header-height, 56px);
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+    .main[data-wide-toolbar] .actions {color: var(--sidebar-icon-color, var(--secondary-text-color, #595959));}
+    .main[data-wide-toolbar] > .content {
+      --ha-integrated-table-layout: wide;
+    }
     .main[data-compact-toolbar] {display: grid; grid-template: "page" auto / minmax(0, 1fr);}
     .main[data-compact-toolbar] > :is(header, .content) {grid-area: page;}
     .main[data-compact-toolbar] > header {
       align-self: start;
       padding-inline: var(--ha-space-1, 4px);
+      padding-block-end: 1px;
       border: 0;
       background: transparent;
       pointer-events: none;
@@ -66,7 +86,8 @@ export class HaAppShell extends LitElement {
     }
     .main[data-compact-toolbar] > .content {
       --ha-compact-toolbar-position: sticky;
-      --ha-compact-toolbar-background: var(--app-header-background-color, var(--card-background-color, #fff));
+      --ha-compact-toolbar-background: var(--sidebar-background-color, var(--app-header-background-color, var(--card-background-color, #fff)));
+      --ha-compact-toolbar-search-action-color: var(--sidebar-icon-color, var(--secondary-text-color, #595959));
     }
     .shell[data-standalone] .main[data-compact-toolbar] > .content {
       --ha-compact-toolbar-leading-space: 52px;
@@ -201,7 +222,8 @@ export class HaAppShell extends LitElement {
           <dialog id="drawer" class="sidebar" part="sidebar" aria-labelledby="drawer-heading"
             @cancel=${this.#cancel} @click=${this.#backdrop}>${navigation}</dialog>
           ` : html`<aside class="sidebar" part="sidebar">${navigation}</aside>` : nothing}
-        <div class="main" ?data-compact-toolbar=${this.#compact && state.compactToolbar}>
+        <div class="main" ?data-compact-toolbar=${this.#compact && state.compactToolbar}
+          ?data-wide-toolbar=${!this.#compact && state.compactToolbar}>
           <header part="header">
             ${standalone && this.#compact ? html`
               <button type="button" class="toggle" part="drawer-trigger" aria-label=${state.openLabel}

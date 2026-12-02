@@ -22,10 +22,14 @@ page styling in the docked sidebar and drawer.
 Set `compactToolbar: true` on a page that starts with a `DataTable` using
 integrated search. At 870 px or less, the search field and the standalone
 drawer toggle share the header row. The page title stays available to
-assistive technology. Project compact commands through the table toolbar.
-The shell's `leading` and `actions` slots appear in the wide layout for
-this mode. Leave `compactToolbar` unset for pages with a standard title and
-toolbar at every width, including device detail pages. [Data table contract](data-table-contract.md)
+assistive technology. Project the primary compact command through the table's
+`search-action` slot and project the wide command through the shell's `actions`
+slot. The shell selects the command location and table presentation using its
+own breakpoint. The desktop controls stay on one horizontally scrollable row
+when a docked sidebar leaves limited space. The wide toolbar uses the sidebar
+palette, a normal-weight title and a 12 px inline inset. Leave `compactToolbar`
+unset for pages with a standard title and toolbar at every width, including
+device detail pages. [Data table contract](data-table-contract.md)
 
 Standalone mode docks the sidebar above 870 px of available container width.
 At 870 px or less, it moves the same navigation into a native modal dialog.

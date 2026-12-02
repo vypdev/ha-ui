@@ -6,9 +6,13 @@ import {areaName, areas, temperaturePath, type Copy, type Device, type Route} fr
 
 export function createDeviceList(document: Document, navigate: (route: Route) => void) {
   const element = document.createElement('vyp-ha-data-table');
-  const menu = document.createElement('vyp-ha-menu');
-  menu.slot = 'search-action';
-  element.append(menu);
+  const searchMenu = createMenu();
+  const headerMenu = createMenu();
+  const headerActions = document.createElement('div');
+  headerActions.slot = 'actions';
+  headerActions.append(headerMenu);
+  searchMenu.slot = 'search-action';
+  element.append(searchMenu);
 
   let query = '';
   let panelOpen = false;
@@ -25,8 +29,11 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
   function refresh(devices: readonly Device[], copy: Copy, locale: string) {
     if (current && current.locale !== locale) collapsed = [];
     current = {devices, copy, locale};
-    menu.state = menuState({label: copy.registryMenu, placement: 'bottom-end',
-      open: menu.state?.open ?? false, items: [{id: 'reset', label: copy.reset}]});
+    headerActions.hidden = false;
+    for (const menu of [searchMenu, headerMenu]) {
+      menu.state = menuState({label: copy.registryMenu, placement: 'bottom-end',
+        open: menu.state?.open ?? false, items: [{id: 'reset', label: copy.reset}]});
+    }
     const needle = query.trim().toLocaleLowerCase(locale);
     const filtered = devices.filter(device =>
       (selectedAreas.length === 0 || selectedAreas.includes(device.area ?? 'unassigned'))
@@ -60,12 +67,16 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
     refresh(current.devices, current.copy, current.locale);
   }
 
-  menu.addEventListener('ha-menu-request', event => {
-    if (!event.defaultPrevented) menu.state = menuState({...menu.state, open: event.detail.open});
-  });
-  menu.addEventListener('ha-menu-select', event => {
-    if (!event.defaultPrevented && event.detail.id === 'reset') reset();
-  });
+  function createMenu() {
+    const menu = document.createElement('vyp-ha-menu');
+    menu.addEventListener('ha-menu-request', event => {
+      if (!event.defaultPrevented) menu.state = menuState({...menu.state, open: event.detail.open});
+    });
+    menu.addEventListener('ha-menu-select', event => {
+      if (!event.defaultPrevented && event.detail.id === 'reset') reset();
+    });
+    return menu;
+  }
 
   element.addEventListener('ha-search-filters-request', event => {
     if (event.defaultPrevented) return;
@@ -110,5 +121,10 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
     refresh(current.devices, current.copy, current.locale);
   });
 
-  return {element, refresh};
+  return {element, headerActions, refresh, deactivate() {
+    headerActions.hidden = true;
+    for (const menu of [searchMenu, headerMenu]) {
+      if (menu.state?.open) menu.state = menuState({...menu.state, open: false});
+    }
+  }};
 }

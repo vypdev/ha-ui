@@ -18,15 +18,36 @@ async function assertCompactList(scope: Page | FrameLocator | Locator, leadingSp
   const firstRow = (await scope.locator('vyp-ha-data-table .data-row').first().boundingBox())!;
   const rtl = await shell.evaluate(element => getComputedStyle(element).direction === 'rtl');
   assert.equal(header.height, 56);
-  assert.equal(search.y - header.y, 8);
+  assert.equal(search.y - header.y, 7.5);
   assert.equal(rtl ? header.x + header.width - search.x - search.width : search.x - header.x, leadingSpace);
   assert.equal(search.height, 40);
   assert.equal(search.width, header.width - leadingSpace - 52);
   assert.equal(action.width, 48);
   assert.equal(action.height, 48);
-  assert.equal(action.y - header.y, 4);
+  assert.equal(action.y - header.y, 3.5);
   assert.equal(rtl ? action.x - header.x : header.x + header.width - action.x - action.width, 4);
   assert.equal(firstRow.y - header.y, 113);
+}
+
+async function assertWideList(scope: Page | FrameLocator | Locator) {
+  const shell = scope.locator('vyp-ha-app-shell');
+  await shell.locator('[data-wide-toolbar]').waitFor();
+  const header = (await shell.locator('.main > header[part=header]').boundingBox())!;
+  const title = shell.locator('h1[part=title]');
+  const action = shell.locator('div[slot=actions] > vyp-ha-menu').getByRole('button');
+  const trigger = (await action.boundingBox())!;
+  const rtl = await shell.evaluate(element => getComputedStyle(element).direction === 'rtl');
+  assert.equal(header.height, 56);
+  assert.deepEqual([trigger.width, trigger.height], [48, 48]);
+  assert.equal(rtl ? trigger.x - header.x : header.x + header.width - trigger.x - trigger.width, 12);
+  assert.equal(trigger.y - header.y, 3.5);
+  assert.equal(await title.evaluate(element => getComputedStyle(element).fontWeight), '400');
+  assert.equal(await scope.locator('vyp-ha-menu[slot=search-action]').getByRole('button').count(), 0);
+  const search = (await scope.locator('vyp-ha-search-filters .search').boundingBox())!;
+  assert.equal(search.height, 32);
+  assert.equal(search.y - header.y, 67.5);
+  assert.equal((await scope.locator('vyp-ha-data-table .data-row').first().boundingBox())?.height, 60);
+  return action;
 }
 
 async function exerciseStandalone(page: Page, url: string) {
@@ -40,6 +61,33 @@ async function exerciseStandalone(page: Page, url: string) {
   const search = page.getByRole('searchbox', {name: 'Search devices'});
   const table = page.getByRole('table');
   const hall = table.getByRole('button', {name: device, exact: true});
+  const wideOverflow = await assertWideList(page);
+  await search.fill('Hall');
+  await wideOverflow.press('Enter');
+  const reset = page.getByRole('menuitem', {name: 'Reset view', exact: true});
+  await reset.waitFor();
+  await page.keyboard.press('Escape');
+  await reset.waitFor({state: 'hidden'});
+  assert.equal(await wideOverflow.evaluate(element => element.matches(':focus')), true);
+  assert.equal(await search.inputValue(), 'Hall');
+  await wideOverflow.press('Enter');
+  await reset.press('Enter');
+  await reset.waitFor({state: 'hidden'});
+  assert.equal(await search.inputValue(), '');
+
+  await page.setViewportSize({width: 871, height: 900});
+  await assertWideList(page);
+  const scrollToolbar = page.locator('vyp-ha-search-filters .toolbar');
+  assert.equal(await scrollToolbar.evaluate(element => element.scrollWidth > element.clientWidth), true);
+  await wideOverflow.press('Enter');
+  await reset.waitFor();
+  await page.setViewportSize({width: 870, height: 900});
+  await assertCompactList(page, 52);
+  await reset.waitFor({state: 'hidden'});
+  await page.setViewportSize({width: 1280, height: 900});
+  await assertWideList(page);
+  assert.equal(await wideOverflow.getAttribute('aria-expanded'), 'false');
+
   await search.fill('Hall');
   const sameInput = (await search.elementHandle())!;
   await search.evaluate(element => (element as HTMLInputElement).setSelectionRange(1, 3));
@@ -61,7 +109,6 @@ async function exerciseStandalone(page: Page, url: string) {
   await page.keyboard.press('Tab');
   assert.equal(await overflow.evaluate(element => element.matches(':focus')), true);
   await page.keyboard.press('Enter');
-  const reset = page.getByRole('menuitem', {name: 'Reset view', exact: true});
   await reset.waitFor();
   await page.keyboard.press('Escape');
   await reset.waitFor({state: 'hidden'});
@@ -372,6 +419,7 @@ async function exerciseSameDocument(page: Page, url: string) {
   await first.evaluate(element => {element.style.width = '320px';});
   await assertCompactList(first, 16);
   assert.equal(await second.locator('[data-compact-toolbar]').count(), 0);
+  await assertWideList(second);
   await first.getByRole('button', {name: device, exact: true}).click();
   await page.getByRole('button', {name: 'Change appearance'}).click();
   await first.getByRole('heading', {name: 'Identificación'}).waitFor();
@@ -440,6 +488,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     const receipt = {production: true, engine: browser.browserType().name(), pages: ['list', 'detail', 'edit'], standalone: true, separatelyServedFrame: true, sameDocument: true,
       ingressStyleSubpath: base, integratedTableToolbar: true, compactHeaderSearch: true, searchFocusAndSelectionOnResize: true,
       compactHeaderOverflow: {trailingSpace: 52, nativeTarget: 48, ltrAndRtl: true, tabOrder: true, keyboardClosureAndFocusReturn: true, appCommand: true},
+      wideHeaderOverflow: {nativeTarget: 48, inlineEndInset: 12, breakpoint: [870, 871], singleVisibleCommand: true, closedOnBreakpointChange: true, wideSearchHeight: 32, wideRowHeight: 60, scrollableToolbar: true, appCommand: true},
       registryEditor: {optionalAlias: true, labels: true, wrappedLabelsAt320: true, keyboardLabelRemoval: true, enabled: true, discardDraft: true},
       registryDetail: {columnCounts: [3, 2, 1], sourceOrder: true, focusOnResize: true, links: true, menu: true, relatedDialog: true, disabledEntities: true},
       selection: true, filterRetention: true, validation: true, pendingAndRetry: true, restoredFocus: true,

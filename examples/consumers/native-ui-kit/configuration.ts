@@ -97,6 +97,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   let editor: ReturnType<typeof createDeviceEditor> | undefined;
   let editorId: string | undefined;
   const list = createDeviceList(document, navigate);
+  shell.append(list.headerActions);
   const detail = createDeviceDetail(document);
 
   back.addEventListener('ha-press-request', event => {
@@ -184,8 +185,10 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
     shell.toggleAttribute('data-reference-device-detail', !!device);
     back.state = buttonState({label: copy.back, iconOnly: true, variant: 'plain'});
     edit.state = buttonState({label: copy.edit, iconOnly: true, variant: 'plain'});
-    if (device) detail.refresh(device, copy, locale);
-    else {
+    if (device) {
+      list.deactivate();
+      detail.refresh(device, copy, locale);
+    } else {
       detail.deactivate();
       list.refresh(devices, copy, locale);
     }

@@ -83,7 +83,9 @@ export class HaDataTable extends LitElement {
       .icon-control.table-toolbar-icon { inline-size: 34px; block-size: 32px; }
       .table-toolbar-icon::after { content: ''; position: absolute; inset: -7px -6px; }
     }
-    @container (min-width: 601px) { .table-tools { gap: var(--ha-space-4, 16px); } }
+    @container ((width > 600px) or style(--ha-integrated-table-layout: wide)) {
+      .table-tools { gap: var(--ha-space-4, 16px); }
+    }
     .column-settings { --dialog-content-padding: var(--ha-space-2, 8px); }
     .column-options { list-style: none; margin: 0; padding: 0; }
     .column-option {
@@ -135,7 +137,7 @@ export class HaDataTable extends LitElement {
     .icon-control:hover:not(:disabled) { background: var(--ha-color-fill-neutral-quiet-hover, rgba(var(--rgb-primary-text-color, 20, 20, 20), .04)); }
     .icon-control[aria-pressed=true] { color: var(--primary-color, #00639c); }
     :host(:dir(rtl)) .directional svg { transform: scaleX(-1); }
-    @container (max-width: 600px) {
+    @container ((width <= 600px) and (not style(--ha-integrated-table-layout: wide))) {
       .row { grid-template-columns: var(--_table-narrow); min-inline-size: var(--_table-narrow-min); min-block-size: var(--ha-data-table-narrow-row-height, 72px); }
       .header { min-block-size: var(--ha-data-table-header-height, 57px); }
       .group { grid-template-columns: 1fr; }
@@ -145,7 +147,7 @@ export class HaDataTable extends LitElement {
       .row-command { min-block-size: 24px; }
       .selection, .icon-cell, .action-cell { padding: 0; }
     }
-    @container (max-width: 870px) {
+    @container ((width <= 870px) and (not style(--ha-integrated-table-layout: wide))) {
       .table-tools { flex-wrap: nowrap; gap: var(--ha-space-4, 16px); }
       .table-tools vyp-ha-menu { flex: none; white-space: nowrap; }
       .frame[data-integrated]:not([data-selection]) .header-group {

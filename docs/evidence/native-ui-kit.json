@@ -966,7 +966,7 @@
       ],
       "scenario": "Standalone shell/header/sidebar/drawer works at desktop/tablet/phone widths, including keyboard overlay dismissal, scroll and focus return.",
       "status": "partial",
-      "evidence": "The standalone shell docks its sidebar above 870 px of container width and uses a modal drawer at 870 px or less. Home Assistant uses the same breakpoint for viewport width. Native and installed content matched the sidebar width and app header sizing in three engines. The compact registry shares the header row with the search field and overflow menu. The browser tabs through search, clear, overflow and filters. Installed tests cover retained input across width changes, keyboard dismissal, cancellation, focus return and teardown. See installedCompactRegistryHeader and compactRegistryOverflowQualification."
+      "evidence": "The standalone shell docks its sidebar above 870 px of container width and uses a modal drawer at 870 px or less. Home Assistant uses the same breakpoint for viewport width. The registry puts the overflow menu in the wide header and beside the compact search field. At 871 px the docked sidebar leaves a narrow table, which keeps the desktop search and row heights. The compact keyboard order is search, clear, overflow and filters. Installed tests cover retained input across width changes, keyboard dismissal, cancellation, focus return and teardown. See registryResponsiveToolbarQualification and compactRegistryOverflowQualification."
     },
     {
       "id": "HAUI-NativeKit-I46-C039",
@@ -13831,6 +13831,38 @@
     "additionalPackedContexts": "The installed three-page Chromium tests also verified the same-document layout, RTL in a separate-origin iframe, and search focus and selection through the responsive transition.",
     "remaining": "The native app-credentials operation and wide page-level overflow are outside the compact search-action API. Genuine Supervisor Ingress on this archive, whole-page raster equivalence, physical devices, virtual keyboards, Companion and final remote validation remain open.",
     "receiptSha256": {"matrix": "2e3b35a12a6a624294287d089d86826d82d8e9772efc6af9096083d47b37aeef", "packedReferencePages": "46dc3947bea16a442a41767c7ef0285fb3a6ebb52f5e65e5d176f7ccf8a6950c", "packedFrameworks": "f2ec1e76b439a4a9c1736d46f86d69c1654e242431fb80aa9385b9ce3a1420c8"}
+  },
+  "registryResponsiveToolbarQualification": {
+    "reference": "Home Assistant Core 2026.11.3 / frontend 20261028.8, running in a loopback-only disposable Home Assistant Container with 63 devices from the official Demo integration. The stock Devices screen was measured through its own rendered controls. The data and local account belonged to the test container.",
+    "referenceSource": "https://github.com/home-assistant/frontend/blob/20261028.8/src/layouts/hass-tabs-subpage.ts",
+    "referenceImageSha256": "24e541ddae5818bf8eb27898b9ba00d0c344a655aa5097e9e9bd4b19356be847",
+    "coreCohort": "sha256:5206f949a94f87e0f504cabd097b663bd2776fe90943bddeecef1f2d600b3b1f",
+    "archiveSha256": "177756cc32cd16b3eef6e4897ad4284a9432f03eecfc11eca87524667bdf40e5",
+    "matrixDimensions": {
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "viewportWidthsCssPixels": [320, 360, 768, 870, 871, 1024, 1280, 1600], "themes": ["light", "dark"],
+      "candidateLocales": ["en", "es"], "candidateDirections": ["ltr", "rtl"], "candidateContexts": ["standalone", "separate-origin iframe"],
+      "nativeMeasurements": 48, "candidateJourneysPassed": 384, "compactJourneys": 192, "wideJourneys": 192,
+      "matchedNativeHeaderHeightMenuBoundsAndSearchVerticalGeometry": 48, "candidatePageErrors": 0, "candidateAssetFailures": 0, "candidateExternalRequests": 0
+    },
+    "nativeGeometryCssPixels": {
+      "headerHeight": 56, "menuTarget": [48, 48], "menuBlockStart": 3.5,
+      "compact": {"menuInlineEnd": 4, "searchHeight": 40, "searchBlockStart": 7.5},
+      "wide": {"menuInlineEnd": 12, "searchHeight": 32, "searchBlockStart": 67.5},
+      "wideSearchWidthsAt871": {"Chromium": 186, "Firefox": 210.33334350585938, "WebKit": 220}
+    },
+    "candidateBehavior": "The app projects the same Reset view command in the shell's wide actions and in the table's compact search-action slot. Only the chosen trigger is rendered for interaction. At 871 px with a 256 px docked sidebar, the table keeps the desktop 32 px search, 60 px rows and one horizontally scrollable controls row. Resizing across 870/871 closes the now-hidden menu and returning to the desktop leaves it closed. The packed reference pages also verified Esc focus restoration, retained search input and selection, and independent same-document instances.",
+    "sourceVerification": {"testFiles": 233, "testsPassed": 3076, "fullyCoveredAuthoredFiles": 282, "emptyFiles": 3, "allFourCoverageMetricsPercent": 100, "strictTypes": true, "pinnedCatalogSdk": true},
+    "precedingRevisionLinux": {
+      "revision": "99748b46ed671fa0ceddc00991cf03ea78268f69",
+      "playwrightImageSha256": "f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+      "sourceTestsPassed": 3076, "packagedChecksPassed": 18, "ssrFrameworks": ["Next.js", "Nuxt", "SvelteKit"], "browserEnginesPassed": 3,
+      "exactWholeFrames": {"chip": 156, "badge": 60}, "firstTabAssistChipChangedPixels": [1, 1, 1, 2, 1, 1, 1, 1],
+      "chipReceiptSha256": "f37a9adbccdc9203ca6a6b261287640db1700a24747c9f733f4bec97ef71fa00",
+      "badgeReceiptSha256": "d498b898cf3590e673d41514564fd74182df09789bc7a7a88a8e70c0a49b17d0"
+    },
+    "remaining": "The original's four navigation tabs, full-page and control raster, identical registry data and affected inline widths, and genuine Supervisor Ingress on this archive remain open. The native reference uses Home Assistant Container. Two light/dark browser sessions reported one page error each under loopback-only request routing and still returned all requested measurements.",
+    "receiptSha256": {"native": "26569b8d18701dcefe48443c50bac7b1bd6ba5475bff9cbe5fe0efe64f60ffb4", "pairedCandidateMatrix": "5e5d1df7f07428bf996713b12250897d5e9da46c6055db185a95e0df2930b68f", "packedReferencePages": "24023bc7c4342b806918bd275722ddaa4eb746af0801224c8f2f3e55bb98c335", "packedFrameworks": "c3feb37ae78631f59ec10b3b987953858c4b886cb1ac108aa795af0a43dc9ea4"}
   },
   "safariStandalonePageZoom": {
     "candidate": "Standalone production reference app from the deviceDetailComposition bundle, served on loopback. A test observer records trusted input and layout on the three routes.",

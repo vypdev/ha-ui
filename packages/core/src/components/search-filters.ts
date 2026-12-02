@@ -153,9 +153,12 @@ export class HaSearchFilters extends LitElement {
       position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden;
       clip-path: inset(50%); padding: 0; white-space: nowrap;
     }
-    @container (width > 870px) {
+    @container ((width > 870px) or style(--ha-integrated-table-layout: wide)) {
       :host([data-vyp-ha-table-toolbar]) :is(.toolbar, .commands) {gap: var(--ha-space-4, 16px);}
-      :host([data-vyp-ha-table-toolbar]) .search {flex-basis: 160px;}
+      :host([data-vyp-ha-table-toolbar]) .toolbar {flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;}
+      :host([data-vyp-ha-table-toolbar]) .commands {flex: none; flex-wrap: nowrap;}
+      :host([data-vyp-ha-table-toolbar]) .toggle {flex: none; white-space: nowrap;}
+      :host([data-vyp-ha-table-toolbar]) .search {flex-basis: 160px; min-inline-size: 160px;}
       @media (pointer: fine) {
         :host([data-vyp-ha-table-toolbar]) :is(.search, .toggle) {
           min-block-size: 32px; border-radius: var(--ha-border-radius-lg, 10px);
@@ -166,20 +169,23 @@ export class HaSearchFilters extends LitElement {
         :host([data-vyp-ha-table-toolbar]) .clear {inline-size: 32px; min-block-size: 30px;}
       }
     }
-    @container (max-width: 870px) {
+    @container ((width <= 870px) and (not style(--ha-integrated-table-layout: wide))) {
       :host([data-vyp-ha-table-toolbar]) .toolbar {
         position: var(--ha-compact-toolbar-position, static); inset-block-start: 0; z-index: 3;
         display: grid; grid-template-columns: minmax(0, 1fr); gap: 0;
         min-block-size: 0; padding: 0; border: 0; background: var(--ha-compact-toolbar-background, var(--_surface));
       }
       .table-search {
-        display: flex; align-items: center; min-inline-size: 0;
+        display: flex; align-items: center; min-inline-size: 0; box-sizing: border-box;
+        block-size: 56px; padding-block-end: 1px;
         margin-inline: var(--ha-compact-toolbar-leading-space, 16px) 4px;
       }
-      .table-search > slot {display: contents;}
+      .table-search > slot {
+        display: contents;
+        color: var(--ha-compact-toolbar-search-action-color, inherit);
+      }
       .table-search .search {
         flex: 1 1 0;
-        margin-block: 8px;
         block-size: 40px;
         min-block-size: 40px;
       }

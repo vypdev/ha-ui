@@ -63,6 +63,17 @@ describe('application shell', () => {
     await expect.element(page.getByRole('button', {name: 'Save settings'})).not.toBeInTheDocument();
     host.style.width = '1000px';
     await expect.element(page.getByRole('button', {name: 'Save settings'})).toBeVisible();
+    host.style.setProperty('--sidebar-background-color', 'rgb(25, 30, 35)');
+    host.style.setProperty('--sidebar-text-color', 'rgb(240, 242, 244)');
+    host.style.setProperty('--sidebar-icon-color', 'rgb(180, 190, 200)');
+    const header = root.querySelector('header')!;
+    const title = header.querySelector('h1')!;
+    expect(getComputedStyle(header).backgroundColor).toBe('rgb(25, 30, 35)');
+    expect(getComputedStyle(header).paddingInlineEnd).toBe('12px');
+    expect(getComputedStyle(title).color).toBe('rgb(240, 242, 244)');
+    expect(getComputedStyle(title).fontWeight).toBe('400');
+    expect(getComputedStyle(header.querySelector('.actions')!).color).toBe('rgb(180, 190, 200)');
+    expect(getComputedStyle(root.querySelector('.content')!).getPropertyValue('--ha-integrated-table-layout')).toBe('wide');
   });
 
   it('controls modal requests, restores focus, and preserves projection across desktop and phone layouts', async () => {
