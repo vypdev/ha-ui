@@ -1078,7 +1078,7 @@
       ],
       "scenario": "Installed same-document consumer receives explicit appearance/locale/direction changes and unmounts without leftover listeners or observers.",
       "status": "partial",
-      "evidence": "Installed same-document appearance inherits the host palette and applies explicit, isolated locale and direction updates. The installed reference app independently mounts two instances, navigates one, changes its appearance and disposes it while leaving the second mounted. The cross-origin test serves the compiled host and frame from two static origins. Four isolated Chromium replays passed after removing the host development server's mid-test reload. Device checks remain."
+      "evidence": "Installed same-document appearance inherits the host palette and applies explicit, isolated locale and direction updates. The installed reference app independently mounts two instances, navigates one, changes its appearance and disposes it while leaving the second mounted. The cross-origin test serves the compiled host and frame from two static origins. Four isolated Chromium replays passed after removing the host development server's mid-test reload. Native Safari at 200 percent preserved the second mount through the first mount's appearance update and disposal. See safariCompactPageZoomAcrossContexts. Device checks remain."
     },
     {
       "id": "HAUI-NativeKit-I46-C050",
@@ -1088,7 +1088,7 @@
       ],
       "scenario": "Installed iframe/Ingress consumer accepts an app-validated allowlisted appearance snapshot without parent credentials/state access.",
       "status": "passed for current native Ingress increment",
-      "evidence": "The installed publisher and receiver passed the separate-origin fixture in Chromium, Firefox and WebKit, including a sibling at the allowed origin and snapshot replay after reload. Six genuine Ingress journeys used the app-owned observer to deliver Home Assistant's live theme, locale, direction and palette without reading parent credentials or application state from the frame. The active search and focus survived. Anonymous requests returned HTTP 401. See installedFrameAppearanceSync and installedNativeIngressAndTabZoom. Companion is tracked separately in C058."
+      "evidence": "The installed publisher and receiver passed the separate-origin fixture in Chromium, Firefox and WebKit, including a sibling at the allowed origin and snapshot replay after reload. Six genuine Ingress journeys used the app-owned observer to deliver Home Assistant's live theme, locale, direction and palette without reading parent credentials or application state from the frame. The active search and focus survived. Anonymous requests returned HTTP 401. Safari at native 200 percent added 24 genuine Ingress journeys and one trusted keyboard, pointer and wheel journey on the installed archive. See installedFrameAppearanceSync, installedNativeIngressAndTabZoom and safariCompactPageZoomAcrossContexts. Companion is tracked separately in C058."
     },
     {
       "id": "HAUI-NativeKit-I46-C051",
@@ -1098,7 +1098,7 @@
       ],
       "scenario": "Standalone installed consumer runs its three reference pages with versioned default theme and no HA runtime/server dependency.",
       "status": "partial",
-      "evidence": "One production app delivers list, detail and editor as hash routes, using local sample device data, the shipped versioned theme and an injectable save operation. The full standalone journey passed on Linux Chromium with the cleanly installed core archive and zero application data requests."
+      "evidence": "One production app delivers list, detail and editor as hash routes, using local sample device data, the shipped versioned theme and an injectable save operation. The full standalone journey passed on Linux Chromium with the cleanly installed core archive and zero application data requests. Native Safari passed 24 compact combinations at 200 percent with local resources and drawer focus return. See safariCompactPageZoomAcrossContexts."
     },
     {
       "id": "HAUI-NativeKit-I46-C052",
@@ -1119,7 +1119,7 @@
       ],
       "scenario": "Two independent instances retain separate accepted state/events, focus and locale through remount and teardown in supported contexts.",
       "status": "partial",
-      "evidence": "Installed embedded, standalone and iframe settings remain separate. The frame listener is disposed by the application."
+      "evidence": "Installed embedded, standalone and iframe settings remain separate. The frame listener is disposed by the application. In native Safari the second mount kept its initial appearance and remained usable after the first was disposed. See safariCompactPageZoomAcrossContexts."
     },
     {
       "id": "HAUI-NativeKit-I46-C054",
@@ -1156,7 +1156,7 @@
       ],
       "scenario": "Chromium, Firefox and WebKit check 320/360/768/1280px, light/dark, EN/ES, RTL, 200% zoom, focus and scroll; report distinct cases separately from repeated matrix runs.",
       "status": "partial",
-      "evidence": "The color-picker revision passed 96 combinations through native Ingress at 100% zoom in Chromium, Firefox and WebKit, plus 32 each in Chromium Ingress and standalone at actual 200% tab zoom. The compact-reading revision passed 32 Firefox Ingress combinations at 200% zoom across 320/360/768/1280 CSS pixel host widths, English/Spanish, light/dark and LTR/RTL. All 32 verified required-field focus, trusted wheel scrolling, search retention and opener focus. Earlier receipts cover Firefox standalone and Chromium and Firefox same-document zoom. The compact-reading revision also adds Safari 200% evidence at 400 CSS pixels in native Ingress and same-document mounting. Broader Safari and Firefox standalone and same-document zoom, and physical devices, remain open. See installedNativeIngressAndTabZoom, firefoxCurrentIngressPageZoom and safariCurrentPageZoom."
+      "evidence": "The color-picker revision passed 96 combinations through native Ingress at 100% zoom in Chromium, Firefox and WebKit, plus 32 each in Chromium Ingress and standalone at actual 200% tab zoom. The compact-reading revision passed 32 Firefox Ingress combinations at 200% zoom across 320/360/768/1280 CSS pixel host widths, English/Spanish, light/dark and LTR/RTL. All 32 verified required-field focus, trusted wheel scrolling, search retention and opener focus. Earlier receipts cover Firefox standalone and Chromium and Firefox same-document zoom. The compact-reading revision also adds Safari 200% evidence at 400 CSS pixels in native Ingress and same-document mounting. The installed drawer-scrim revision adds 72 native Safari journeys at 200 percent across 320, 360 and 400 CSS pixel app widths. Wider native Safari Page Zoom and physical-device tests remain open. See installedNativeIngressAndTabZoom, firefoxCurrentIngressPageZoom, safariCurrentPageZoom and safariCompactPageZoomAcrossContexts."
     },
     {
       "id": "HAUI-NativeKit-I46-C057",
@@ -15382,6 +15382,33 @@
     "sameDocument": {"completeAppearanceJourneys": 4, "locale": "en", "themes": ["light", "dark"], "directions": ["ltr", "rtl"], "completeValidationJourneys": 2, "assertions": "List, detail and editor remained horizontally contained. The list filter and editor opener focus were preserved. The two additional validation walks in the light theme checked required-field focus in both directions."},
     "receiptSha256": {"ingressValidation": "7f8de818fe32f2168fbaec484af990e7ff5346b2e0d574cef765195e1ee80cc8", "ingressAssetAndGeometry": "3b739e5d6f56b427d3d2ed77b8a64ca99c5f6cdbb991b7005fe4967bdf3c758c", "sameDocumentGeometry": "f140e53a8ce9aed9bc218853b0f29241ba21e5beaa084d3c0866884a15a06a1a", "sameDocumentValidation": "2c1ecfc4acad3590ed4e2315540d326376092269c564ae769cdc938679732411"},
     "remaining": "The observer stopped outside the completed cases. Safari still needs additional appearance and width combinations, a completed two-mount isolation run and physical-device acceptance."
+  },
+  "safariCompactPageZoomAcrossContexts": {
+    "sourceRevision": "e0bbf5b4bf672dec9f7506cdefae65300ce09929",
+    "coreCohort": "sha256:63c237f16aa287177ace18ab3bfe97cacaf76d63d0f337f106d63026341f89e9",
+    "coreArchiveSha256": "cbef8a93a2be20c1dad22267e7ace5a85e0d6feba5148487ca7f7d5237648d7a",
+    "browser": "Desktop Safari 27.2 (22625.2.8.11.9) on macOS 27.2.1",
+    "zoomMethod": "The Safari View menu set Actual Size and advanced five Zoom In steps in a private window. The top-level viewport shrank from 800 to 400 CSS pixels, DPR changed from 2 to 4, and visualViewport.scale stayed at 1. The compact Ingress cases constrained the genuine iframe to 320 and 360 CSS pixels and checked the child viewport. In the other contexts the application root was constrained within the 400 CSS pixel top-level viewport.",
+    "matrix": {
+      "contexts": ["same-document", "Supervisor Ingress", "standalone"],
+      "applicationWidthsCssPixels": [320, 360, 400], "locale": ["en", "es"], "themes": ["light", "dark"], "directions": ["ltr", "rtl"],
+      "automatedJourneys": 72, "routeVisits": 216, "liveAppearanceChangesWithEditorOpen": 7,
+      "assertions": "Every journey retained the Hall filter through list, detail and editor, exercised required-name validation and focus, scrolled the editor body, restored the opener and measured zero horizontal overflow in the document, app and editor body. The live appearance changes preserved the draft and focused Name control. The automation used programmatic interactions in the native browser after the real Page Zoom setting."
+    },
+    "ingress": {"journeys": 24, "topLevelHeightsAtZoomCssPixels": [281, 300], "childViewportWidthsCssPixels": [320, 360, 400], "protectedAssetsVerifiedBySha256": 10, "anonymousStatus": 401, "assertions": "The actual Supervisor iframe serves the installed bundle from a temporary subdirectory. A loopback observer in the outer document verifies protected assets and sends snapshots through the reference app's appearance receiver. The instrumented outer response leaves the protected bundle bytes intact."},
+    "sameDocument": {"journeys": 24, "editorBodyScrollCssPixels": [215, 235], "assertions": "The second mount retained its initial English, light and LTR settings while the first changed appearance. After disposing the first mount and revealing the second, its search still filtered the Hall row."},
+    "standalone": {"journeys": 24, "drawerJourneys": 24, "drawerWidthCssPixels": 256, "assertions": "A local production fixture mounts the installed core in standalone mode. The drawer uses the native 25 percent backdrop and restores focus on dismissal. All recorded resource requests went to the fixture's own origin."},
+    "trustedIngressJourney": {"widthCssPixels": 400, "heightCssPixels": 281, "events": ["click", "keydown", "input", "wheel"], "validationObserved": true, "maximumEditorScrollCssPixels": 216, "assertions": "Safari input entered Hall and opened the filtered result and editor. Clearing the name and invoking Save changes surfaced required-name validation and focused the name field. Wheel input scrolled the editor. Escape restored the editor opener and Back to devices preserved Hall and one result."},
+    "receiptSha256": {
+      "ingressAt400": "14b92d334a17d861395659e260db23a21084ce3d01f02c89e411a2c65a07735a",
+      "sameDocumentAt400": "2e3c85b4e99dda7eac7951a4410daf3783fe8dcc06528f77484a6aabdd403369",
+      "ingressAt320And360": "567e406c6df0f7f7f7f66187ba6a11a38772443527078bf14654404ce488a16d",
+      "sameDocumentAt320And360": "d297e4476ba0de7dfac77c5fd76654e84e52417444f898f6b29aaffc18159b9d",
+      "standalone": "f7aa51b0086732a1586e55a8fbab08e6c1ef765d3fd7077ccb8ac60b06a00784",
+      "trustedIngress": "e8dd99bb4982ea0874415d0b8c4d99a2ebfa9cabe079dfca107d0fc38df5203c",
+      "protectedAssetManifest": "dcc1ec58e907f0c4b1a6fbe5530a87d82e711b4e3af92dc4f741319234c3f078"
+    },
+    "remaining": "Safari Page Zoom at wider application sizes remains unmeasured on this build. Physical touch, mobile virtual keyboards, Companion, independent whole-page visual agreement and matching-revision remote CI remain open."
   },
   "embeddedAndStandaloneTabZoom": {
     "candidate": "Two byte-identical packs of the core with the toast live-region containment fix. The standalone app was built from the production reference entry point. The same-document fixture mounted the same compiled components twice and supplied explicit, independent appearance snapshots and palettes.",
