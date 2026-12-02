@@ -274,7 +274,7 @@ export class HaAppShell extends LitElement {
             @cancel=${this.#cancel} @click=${this.#backdrop}>${navigation}</dialog>
           ` : nothing}
         ${standalone && !this.#compact ? html`<aside class="sidebar" part="sidebar">${navigation}</aside>` : nothing}
-        <div class="main" ?data-compact-toolbar=${compactToolbar} ?data-compact-leading=${compactLeading}
+        <div class="main" part="main" ?data-compact-toolbar=${compactToolbar} ?data-compact-leading=${compactLeading}
           ?data-wide-toolbar=${!this.#compact && (state.compactToolbar || state.subpageNavigation)}>
           <header part="header">
             ${showDrawer ? html`

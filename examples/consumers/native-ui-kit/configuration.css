@@ -10,6 +10,11 @@
 
 [data-vyp-ha-context=standalone] .reference-device-list::part(frame) {border-block-end: 0;}
 
+vyp-ha-app-shell:has(.reference-device-list[data-reference-registry-list])::part(main) {
+  background-color: var(--ha-data-table-background, var(--data-table-background-color,
+    var(--vyp-ha-surface-raised, var(--card-background-color, #fff))));
+}
+
 .reference-device-list[data-reference-registry-list]::part(scroll) {
   padding-block-end: calc(80px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
   scroll-padding-block-end: 80px;

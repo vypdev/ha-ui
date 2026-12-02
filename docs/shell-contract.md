@@ -19,6 +19,10 @@ Links and route selection belong to the application.
 Project a `vyp-ha-list` of links for theme-aware navigation rows and current
 page styling in the docked sidebar and drawer.
 
+Use `::part(main)` to style the surface behind the header, content and section
+navigation. `::part(content)` styles the content area itself. Each surface
+can inherit the application's theme variables.
+
 Use the `floating-actions` slot for page actions such as Add device. The
 shell places them at the logical bottom end and accounts for the safe-area
 insets and compact bottom navigation. Set `--ha-shell-min-block-size` to

@@ -738,6 +738,16 @@ async function exerciseSameDocument(page: Page, url: string) {
   await second.getByText('No activity found.', {exact: true}).waitFor();
 }
 
+async function assertRegistrySurface(scope: Page | FrameLocator) {
+  const surface = scope.locator('vyp-ha-app-shell').locator('[part=main]');
+  const frame = scope.locator('vyp-ha-data-table').locator('[part=frame]');
+  await frame.waitFor();
+  const color = await frame.evaluate(element => getComputedStyle(element).backgroundColor);
+  assert.notEqual(color, 'rgba(0, 0, 0, 0)');
+  assert.equal(await surface.evaluate(element => getComputedStyle(element).backgroundColor), color);
+  return surface;
+}
+
 async function exerciseRegistryScroll(page: Page, parent: string, url: string) {
   for (const {width, height, framed} of [
     {width: 320, height: 440, framed: false}, {width: 1280, height: 900, framed: false},
@@ -764,6 +774,7 @@ async function exerciseRegistryScroll(page: Page, parent: string, url: string) {
     const last = table.getByRole('button', {name: 'Fixture device 62', exact: true});
     const query = scope.getByRole('searchbox', {name: 'Search devices'});
     await body.waitFor();
+    const surface = await assertRegistrySurface(scope);
     assert.equal(await table.getByRole('button', {name: 'Next page'}).count(), 0);
     assert.equal(await scope.locator('.data-row').count(), 62);
     await query.fill('Fixture');
@@ -799,6 +810,7 @@ async function exerciseRegistryScroll(page: Page, parent: string, url: string) {
     await last.press('Enter');
     const detail = scope.getByRole('heading', {name: 'Fixture device 62', level: 1});
     await detail.waitFor();
+    assert.equal(await surface.evaluate(element => getComputedStyle(element).backgroundColor), 'rgba(0, 0, 0, 0)');
     const edit = scope.getByRole('button', {name: 'Edit device', exact: true});
     await edit.press('Enter');
     const cancel = scope.getByRole('dialog').getByRole('button', {name: 'Cancel', exact: true});
@@ -808,6 +820,7 @@ async function exerciseRegistryScroll(page: Page, parent: string, url: string) {
     assert.equal(await edit.evaluate(element => element.matches(':focus')), true);
     await scope.getByRole('button', {name: 'Back to devices', exact: true}).press('Enter');
     await body.waitFor();
+    await assertRegistrySurface(scope);
     assert.equal(await query.inputValue(), 'Fixture');
     await table.getByRole('button', {name: 'Filters (1)', exact: true}).waitFor();
     assert.equal(await scope.locator('.data-row').count(), 60);
@@ -900,6 +913,8 @@ async function exerciseRegistryColumns(page: Page, url: string) {
   const row = table.getByRole('row').filter({has: page.getByRole('button', {name: 'Workshop temperature sensor', exact: true})});
   const names = () => header.evaluateAll(cells => cells.map(cell => cell.getAttribute('aria-label') ?? cell.textContent!.trim()));
   await table.getByRole('columnheader', {name: 'Battery', exact: true}).waitFor();
+  const surface = await assertRegistrySurface(page);
+  assert.equal(await surface.evaluate(element => element.getBoundingClientRect().bottom), 900);
   assert.deepEqual(await names(), ['Icon', 'Device', 'Area', 'Integration', 'Manufacturer', 'Model', 'Battery']);
   await row.getByRole('cell', {name: '92%', exact: true}).waitFor();
   const battery = table.locator('[slot="cell-battery:workshop-sensor"] svg');
@@ -920,6 +935,8 @@ async function exerciseRegistryColumns(page: Page, url: string) {
   assert.deepEqual(await names(), ['Icon', 'Device', 'Area', 'Integration', 'Manufacturer', 'Battery']);
   await page.setViewportSize({width: 320, height: 760});
   await assertCompactList(page, 52);
+  await assertRegistrySurface(page);
+  assert.equal(await surface.evaluate(element => element.getBoundingClientRect().bottom), 760);
   const visible = await row.locator('.cell').evaluateAll(cells => cells.map(cell => cell.getBoundingClientRect().width).filter(width => width > 0));
   assert.deepEqual(visible, [64, 155, 101]);
   assert.equal(await table.getByRole('columnheader', {name: 'Model', exact: true}).count(), 0);
@@ -959,9 +976,11 @@ async function exerciseRegistryColumns(page: Page, url: string) {
   assert.equal(await search.getAttribute('placeholder'), 'Search 1 device');
 
   await page.setViewportSize({width: 320, height: 760});
-  await page.goto(url + '?list=registry&locale=es');
+  await page.goto(url + '?list=registry&locale=es&theme=dark&dir=rtl');
   const translatedSearch = table.getByRole('searchbox', {name: 'Buscar dispositivos', exact: true});
   assert.equal(await translatedSearch.getAttribute('placeholder'), 'Buscar 3 dispositivos');
+  await assertRegistrySurface(page);
+  assert.equal(await surface.evaluate(element => getComputedStyle(element).backgroundColor), 'rgb(28, 28, 28)');
 }
 
 async function exerciseRegistryHeader(page: Page, url: string) {
@@ -1170,6 +1189,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
         returnsFromEditorWithAcceptedSearchFiltersScrollAndFocus: true, emptyAfterSaveFocusesMain: true},
       registryColumns: {wideProportionalSizing: true, compactFixedBatteryWidth: 101, retainedHiddenColumn: true,
         metadataSearch: true, searchPlaceholderUsesFilterCount: true, localizedSearchPlaceholder: true},
+      registrySurface: {matchesTable: true, listFillsWideAndCompactViewport: true, darkRtl: true, scopedAcrossNavigation: true,
+        standaloneAndSeparateOriginFrame: true},
       registryHeader: {leadingLink: true, compactRtl: true, focusOnResize: true, resetInOverflow: true},
       registryAdd: {compactAndWideOffsets: true, brandSearchAndKeyboard: true, localizedBrandChooser: true, cancelRestoresFocus: true,
         saveRetry: true, selectedBrandOnNewDevice: true, itemAddedToList: true},
