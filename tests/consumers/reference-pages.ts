@@ -846,6 +846,20 @@ async function exerciseRegistryAdd(page: Page, url: string) {
   });
   assert.deepEqual(await offset(), [16, 84, 48]);
   await trigger.press('Enter');
+  const chooserSurface = page.getByRole('dialog', {name: 'Select brand', exact: true});
+  const chooser = page.locator('.reference-brand-dialog');
+  const brandSearch = chooser.getByRole('searchbox', {name: 'Search for a brand name', exact: true});
+  await chooserSurface.waitFor();
+  assert.equal(await brandSearch.evaluate(el => el.matches(':focus')), false);
+  const chooserBounds = await chooserSurface.boundingBox();
+  await brandSearch.fill('zzqzzqzzqzzz');
+  await chooser.getByText('0 results', {exact: true}).waitFor({state: 'attached'});
+  assert.deepEqual(await chooserSurface.boundingBox(), chooserBounds);
+  await brandSearch.press('Escape');
+  await chooserSurface.waitFor({state: 'hidden'});
+  assert.equal(await trigger.evaluate(button => button.matches(':focus')), true);
+  await trigger.press('Enter');
+  await chooser.getByRole('button', {name: 'Demo', exact: true}).click();
   const surface = page.getByRole('dialog', {name: 'Add device', exact: true});
   const dialog = page.locator('vyp-ha-dialog').filter({has: surface});
   const name = dialog.getByRole('textbox', {name: 'Display name', exact: true});
@@ -860,6 +874,12 @@ async function exerciseRegistryAdd(page: Page, url: string) {
   });
   assert.deepEqual(await offset(), [16, 16, 48]);
   await trigger.click();
+  await page.waitForFunction(() => document.querySelector('.reference-brand-dialog vyp-ha-search-filters')?.matches(':focus-within'));
+  await brandSearch.fill('ZÍGBËË');
+  await brandSearch.press('ArrowDown');
+  const zigbee = chooser.getByRole('button', {name: 'Zigbee Home Automation', exact: true});
+  assert.equal(await zigbee.evaluate(el => el.matches(':focus')), true);
+  await zigbee.press('Enter');
   assert.equal(await name.inputValue(), '');
   await name.fill('Added demo device');
   await dialog.getByRole('button', {name: 'Add device', exact: true}).click();
@@ -867,8 +887,15 @@ async function exerciseRegistryAdd(page: Page, url: string) {
   await page.getByRole('heading', {name: 'Added demo device', level: 1, exact: true}).waitFor();
   await trigger.waitFor({state: 'hidden'});
   await page.getByRole('button', {name: 'Back to devices', exact: true}).click();
-  await page.getByRole('button', {name: 'Added demo device', exact: true}).waitFor();
+  const created = page.getByRole('row').filter({has: page.getByRole('button', {name: 'Added demo device', exact: true})});
+  await created.getByRole('cell', {name: 'Zigbee Home Automation', exact: true}).waitFor();
   assert.equal(await page.getByRole('button', {name: 'Discarded device', exact: true}).count(), 0);
+
+  await page.goto(url + '?list=registry&locale=es&dir=rtl');
+  await page.getByRole('button', {name: 'Añadir dispositivo', exact: true}).click();
+  await page.getByRole('dialog', {name: 'Seleccionar marca', exact: true}).waitFor();
+  await chooser.getByRole('searchbox', {name: 'Buscar un nombre de marca', exact: true}).fill('zigbee');
+  await chooser.getByRole('button', {name: 'Limpiar', exact: true}).waitFor();
 }
 
 export async function exerciseReferencePages(root: string, consumer: string, browser: Browser, parent: string) {
@@ -952,7 +979,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
         onePageWithoutPager: true, fixedSearchAndNavigation: true, lastRowOpens: true},
       registryColumns: {wideProportionalSizing: true, compactFixedBatteryWidth: 101, retainedHiddenColumn: true,
         metadataSearch: true, searchPlaceholderUsesFilterCount: true, localizedSearchPlaceholder: true},
-      registryAdd: {compactAndWideOffsets: true, cancelRestoresFocus: true, saveRetry: true, itemAddedToList: true},
+      registryAdd: {compactAndWideOffsets: true, brandSearchAndKeyboard: true, localizedBrandChooser: true, cancelRestoresFocus: true,
+        saveRetry: true, selectedBrandOnNewDevice: true, itemAddedToList: true},
       compactReadings: {widths: [320, 360, 411, 768], localizedSingleLineStatus: true, longRowName: true, containedSelection: true},
       registryEditor: {optionalAlias: true, labels: true, wrappedLabelsAt320: true, keyboardLabelRemoval: true,
         initialFocus: 'surface', switchLabelGapCssPixels: 23, decoratedLabelChipsAndOptions: true, compactLabelSheet: true,

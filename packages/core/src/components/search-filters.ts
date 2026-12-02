@@ -220,6 +220,10 @@ export class HaSearchFilters extends LitElement {
 
   get state(): SearchFiltersState | undefined {return this.#state;}
 
+  focus(options?: FocusOptions): void {
+    this.shadowRoot?.querySelector<HTMLInputElement>('input[type=search]')?.focus(options);
+  }
+
   set state(raw: SearchFiltersState) {
     const state = searchFiltersState(raw);
     const previous = this.#state;
@@ -429,11 +433,11 @@ export class HaSearchFilters extends LitElement {
       : results.message;
     const search = html`<div class="search" part="search" role="search" aria-label=${searchLabel}>
       ${icon(tableToolbar ? paths.tableSearch : paths.search)}
-      <input type="search" aria-label=${searchLabel} placeholder=${placeholder} ?disabled=${disabled}
+      <input type="search" part="query" aria-label=${searchLabel} placeholder=${placeholder} ?disabled=${disabled}
         @input=${this.#commitQuery} @keydown=${this.#searchKey}
         @compositionstart=${() => {this.#composing = true;}}
         @compositionend=${() => {this.#composing = false; this.#sendQuery();}}>
-      ${query ? html`<button class="clear" type="button" ?disabled=${disabled} aria-label=${labels.clearQuery}
+      ${query ? html`<button class="clear" part="clear-query" type="button" ?disabled=${disabled} aria-label=${labels.clearQuery}
         @click=${this.#clearQuery}>${icon(paths.close)}</button>` : nothing}
     </div>`;
     const filter = groups.length ? html`<button type="button" class="toggle" aria-expanded=${this.#paneOpen}
@@ -456,7 +460,7 @@ export class HaSearchFilters extends LitElement {
           ${filter}<slot name="before-search"></slot>${commands}
         </div>` : [filter, commands]}
       </div>
-      <p class=${resultText ? 'status has-text' : 'status'} role="status" aria-atomic="true"
+      <p class=${resultText ? 'status has-text' : 'status'} part="result-status" role="status" aria-atomic="true"
         ?data-ready=${results.phase === 'ready'} ?data-error=${results.phase === 'error'}>${resultText}</p>
       <div class="workspace" ?data-docked=${docked}>
         ${docked ? html`<aside id="filter-panel" aria-labelledby="filter-title">${this.#panel(active, count)}</aside>` : nothing}

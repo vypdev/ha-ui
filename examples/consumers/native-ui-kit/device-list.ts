@@ -1,8 +1,10 @@
 import {dataTableState, type DataTableCell, type DataTableColumnLayout, type DataTableSort} from '@vypdev/ha-ui/data-table-contracts';
 import {formatStateDisplay, stateDisplayState} from '@vypdev/ha-ui/dashboard-contracts';
+import {dialogState} from '@vypdev/ha-ui/dialog-contracts';
+import {listState} from '@vypdev/ha-ui/interactive-row-contracts';
 import {menuState} from '@vypdev/ha-ui/menu-contracts';
 import {searchFiltersState} from '@vypdev/ha-ui/search-filters-contracts';
-import {areaName, areas, temperaturePath, type Copy, type Device, type Route} from './model.js';
+import {areaName, areas, temperaturePath, type Copy, type Device, type DeviceBrand, type Route} from './model.js';
 
 // Material Design Icons 7.4.47 from Pictogrammers, Apache 2.0.
 const batteryPaths = {
@@ -55,6 +57,92 @@ function batteryPath(value: number | boolean, charging: boolean) {
   const bucket = Math.round(value / 10);
   if (charging) return batteryPaths.charging[value < 10 ? 0 : bucket];
   return batteryPaths.level[value <= 5 ? 0 : bucket];
+}
+
+export function createDeviceBrandSelector(document: Document, catalog: readonly DeviceBrand[],
+  accept: (brand: DeviceBrand) => void, close: () => void) {
+  const element = document.createElement('vyp-ha-dialog');
+  element.className = 'reference-brand-dialog';
+  const search = document.createElement('vyp-ha-search-filters');
+  const list = document.createElement('vyp-ha-list');
+  list.className = 'reference-brand-results';
+  search.append(list);
+  element.append(search);
+
+  const brands = new Map(catalog.map(brand => [brand.id, brand]));
+  const namespace = 'http://www.w3.org/2000/svg';
+  for (const brand of brands.values()) {
+    const icon = document.createElementNS(namespace, 'svg');
+    const path = document.createElementNS(namespace, 'path');
+    icon.setAttribute('slot', `trailing-${brand.id}`);
+    icon.setAttribute('viewBox', '0 0 24 24');
+    icon.setAttribute('aria-hidden', 'true');
+    path.setAttribute('d', 'M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z');
+    icon.append(path);
+    list.append(icon);
+  }
+  let matches: readonly DeviceBrand[] = [];
+  let query = '';
+  let copy: Copy;
+  let locale: string;
+
+  function refresh(nextCopy: Copy, nextLocale: string) {
+    copy = nextCopy;
+    locale = nextLocale;
+    const fold = (text: string) => text.toLocaleLowerCase(locale).normalize('NFD').replace(/\p{M}/gu, '');
+    const needle = fold(query).trim();
+    const terms = needle.split(/\s+/u);
+    const sorted = new Intl.Collator(locale, {sensitivity: 'base'});
+    matches = [...brands.values()].flatMap(brand => {
+      const name = fold(brand.label), id = fold(brand.id);
+      const fields = [name, id, ...Array.from(brand.keywords ?? [], fold)];
+      if (!terms.every(term => fields.some(field => field.includes(term)))) return [];
+      const rank = name === needle || id === needle ? 0 : name.startsWith(needle) || id.startsWith(needle) ? 1 : 2;
+      return [{brand, rank}];
+    }).sort((a, b) => a.rank - b.rank || sorted.compare(a.brand.label, b.brand.label)).map(({brand}) => brand);
+    element.state = dialogState({title: copy.selectBrand, closeLabel: copy.close, cancelLabel: ''});
+    search.state = searchFiltersState({label: copy.selectBrand, searchLabel: copy.searchBrand, locale, query,
+      labels: {clearQuery: copy.clearBrandSearch}, results: {phase: 'ready', count: matches.length}});
+    list.state = listState({label: copy.selectBrand,
+      items: matches.map(({id, label, iconPath}) => ({id, label, iconPath: iconPath ?? 'M2 4H22V9H2ZM2 11H22V20H2ZM4 13V18H20V13Z'}))});
+  }
+
+  search.addEventListener('ha-search-filters-request', event => {
+    if (event.defaultPrevented || event.detail.kind !== 'query') return;
+    query = event.detail.value;
+    list.scrollTop = 0;
+    refresh(copy, locale);
+  });
+  search.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.isComposing || event.repeat ||
+        !(event.composedPath()[0] instanceof document.defaultView!.HTMLInputElement)) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      close();
+    }
+    if (event.key === 'ArrowDown' && matches.length) {event.preventDefault(); list.focus();}
+    if (event.key === 'Enter' && matches.length) {event.preventDefault(); accept(matches[0]);}
+  }, {capture: true});
+  list.addEventListener('ha-list-request', event => {
+    const brand = brands.get(event.detail.id);
+    if (!event.defaultPrevented && brand) accept(brand);
+  });
+  element.addEventListener('ha-dialog-request', event => {
+    if (!event.defaultPrevented && event.target === element) close();
+  });
+
+  async function open() {
+    await search.updateComplete;
+    if (!element.isConnected) return;
+    element.open = true;
+    await element.updateComplete;
+    if (element.open && !document.defaultView!.matchMedia('(max-width: 450px), (max-height: 500px)').matches) {
+      search.focus({preventScroll: true});
+    }
+  }
+
+  return {element, refresh, open, dispose() {element.open = false; element.remove();}};
 }
 
 export function createDeviceList(document: Document, navigate: (route: Route) => void, appearance: 'registry' | undefined) {

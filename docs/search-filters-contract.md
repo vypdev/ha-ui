@@ -26,6 +26,9 @@ Set `state` on `<vyp-ha-search-filters>` or pass it to the framework binding.
 `searchLabel` gives the field its accessible name and supplies the default
 placeholder. Use `placeholder` for visible guidance such as the number of
 devices in a filtered collection. An empty string hides the guidance.
+Call `focus()` on the element after rendering to focus the query input. The
+`query`, `clear-query` and `result-status` parts let a dialog style the search
+controls and keep result announcements available to assistive technology.
 For a combined table toolbar, pass the same state through `DataTableState.search`. The table takes care of control order and exposes the same search request from its host. [Data table contract](data-table-contract.md)
 Project the results through the default slot. Use the `actions` slot for
 additional app-rendered controls. React takes an `actions` node, Vue uses

@@ -82,6 +82,20 @@ export interface Device {
   readonly registration?: DeviceRegistration;
 }
 
+export interface DeviceBrand {
+  readonly id: string;
+  readonly label: string;
+  readonly keywords?: readonly string[];
+  readonly iconPath?: string;
+}
+
+export const initialDeviceBrands: readonly DeviceBrand[] = [
+  {id: 'demo', label: 'Demo'},
+  {id: 'matter', label: 'Matter'},
+  {id: 'mqtt', label: 'MQTT'},
+  {id: 'zha', label: 'Zigbee Home Automation', keywords: ['Zigbee']},
+];
+
 export const temperaturePath = 'M15 13V5A3 3 0 0 0 9 5V13A5 5 0 1 0 15 13M12 20A3 3 0 0 1 11 14V5A1 1 0 0 1 13 5V14A3 3 0 0 1 12 20Z';
 
 export const initialDevices: readonly Device[] = [
@@ -186,6 +200,7 @@ const english = {
   hall: 'Hall', patio: 'Patio', workshop: 'Workshop', unavailable: 'Unavailable',
   reset: 'Reset view', noResults: 'No devices match your search and filters.',
   edit: 'Edit device', addDevice: 'Add device',
+  selectBrand: 'Select brand', searchBrand: 'Search for a brand name', clearBrandSearch: 'Clear',
   identity: 'Identification', maintenance: 'Maintenance', notes: 'Maintenance notes',
   review: 'Current reading',
   registryName: 'Name', deviceInfo: 'Device info', serviceInfo: 'Service info', by: 'by', version: 'Version',
@@ -228,6 +243,7 @@ const spanish: Copy = {
   hall: 'Entrada', patio: 'Patio', workshop: 'Taller', unavailable: 'No disponible',
   reset: 'Restablecer vista', noResults: 'Ningún dispositivo coincide con la búsqueda y los filtros.',
   edit: 'Editar dispositivo', addDevice: 'Añadir dispositivo',
+  selectBrand: 'Seleccionar marca', searchBrand: 'Buscar un nombre de marca', clearBrandSearch: 'Limpiar',
   identity: 'Identificación', maintenance: 'Mantenimiento', notes: 'Notas de mantenimiento',
   review: 'Lectura actual',
   registryName: 'Nombre', deviceInfo: 'Información del dispositivo', serviceInfo: 'Información del servicio', by: 'por', version: 'Versión',

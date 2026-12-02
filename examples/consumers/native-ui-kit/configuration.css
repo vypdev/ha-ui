@@ -15,6 +15,70 @@
   scroll-padding-block-end: 80px;
 }
 
+.reference-brand-dialog {--dialog-content-padding: 0;}
+
+.reference-brand-dialog vyp-ha-search-filters::part(toolbar) {
+  display: block;
+  margin: 0 var(--ha-space-4, 16px) var(--ha-space-3, 12px);
+  padding: 0;
+}
+
+.reference-brand-dialog vyp-ha-search-filters::part(search) {
+  min-block-size: 40px;
+  padding-inline-start: var(--ha-space-2, 8px);
+  gap: 0;
+  color: var(--primary-text-color, #141414);
+}
+
+.reference-brand-dialog vyp-ha-search-filters::part(search):focus-within {
+  border-color: var(--ha-color-border-primary-loud, var(--primary-color, #009ac7));
+  outline: none;
+}
+
+@media (forced-colors: active) {
+  .reference-brand-dialog vyp-ha-search-filters::part(search):focus-within {outline: 2px solid Highlight;}
+}
+
+.reference-brand-dialog vyp-ha-search-filters::part(query) {padding-inline-start: 2px;}
+
+.reference-brand-dialog vyp-ha-search-filters::part(query)::placeholder {
+  color: var(--vyp-ha-field-placeholder, var(--secondary-text-color, #595959));
+}
+
+.reference-brand-dialog vyp-ha-search-filters::part(clear-query) {min-block-size: 38px;}
+
+.reference-brand-dialog vyp-ha-search-filters::part(result-status) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.reference-brand-results {
+  block-size: min(500px, max(0px, calc(var(--safe-height, 100dvh) - 264px)));
+  overflow: auto;
+  overscroll-behavior: contain;
+  --mdc-icon-size: 32px;
+  --vyp-ha-row-min-height: 56px;
+  --vyp-ha-row-icon-color: var(--primary-color, #009ac7);
+}
+
+.reference-brand-results > svg {
+  inline-size: 24px;
+  block-size: 24px;
+  fill: var(--secondary-text-color, #595959);
+  transform: scaleX(var(--scale-direction, 1));
+}
+
+@media (max-width: 450px), (max-height: 500px) {
+  .reference-brand-results {
+    block-size: max(0px, calc(100dvh - 184px - var(--safe-area-inset-top, 0px) - var(--safe-area-inset-bottom, 0px)));
+  }
+}
+
 .reference-battery {
   position: relative;
   inset-block-start: .5px;

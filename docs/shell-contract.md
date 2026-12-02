@@ -27,7 +27,10 @@ as a data table can reserve space after its last row so the action does not
 obscure it. The shell supplies the button shadow token. React uses the
 `floatingActions` prop, Svelte the `floatingActions` snippet, Vue the
 `floating-actions` slot and Angular the native slot attribute. The reference
-registry uses its existing save callback to add a device to its local data.
+registry opens a brand chooser built from `Dialog`, `SearchFilters` and
+`List`. The app supplies `deviceBrands`, chooses how to match the names and
+passes the selected integration into its existing save callback. The reference
+catalog uses the standard `List` limit of 256 entries.
 
 Set `compactToolbar: true` on a page that starts with a `DataTable` using
 integrated search. At 870 px or less, the search field and the standalone

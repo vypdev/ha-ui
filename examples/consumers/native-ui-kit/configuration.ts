@@ -21,16 +21,17 @@ import {registerPicker} from '@vypdev/ha-ui/picker';
 import {registerSelect} from '@vypdev/ha-ui/select';
 import {shellState} from '@vypdev/ha-ui/shell-contracts';
 import {registerAppShell} from '@vypdev/ha-ui/shell';
+import {registerSearchFilters} from '@vypdev/ha-ui/search-filters';
 import {registerSwitch} from '@vypdev/ha-ui/switch';
 import {registerTabs} from '@vypdev/ha-ui/tabs';
 import {registerTextArea} from '@vypdev/ha-ui/textarea';
 import {toastState} from '@vypdev/ha-ui/toast-contracts';
 import {registerToast} from '@vypdev/ha-ui/toast';
-import {createDeviceList} from './device-list.js';
+import {createDeviceBrandSelector, createDeviceList} from './device-list.js';
 import {createDeviceDetail, createDeviceEditor} from './device-view.js';
 import {
-  copyFor, createLabelRegistry, initialDevices, registrySectionIcons, registrySections, routeHref, sectionRoute,
-  type Copy, type Device, type Route,
+  copyFor, createLabelRegistry, initialDeviceBrands, initialDevices, registrySectionIcons, registrySections, routeHref, sectionRoute,
+  type Copy, type Device, type DeviceBrand, type Route,
 } from './model.js';
 
 interface ConfigurationOptions {
@@ -39,6 +40,7 @@ interface ConfigurationOptions {
   route?: Route;
   devices?: readonly Device[];
   deviceList?: 'registry';
+  deviceBrands?: readonly DeviceBrand[];
   onNavigate?: (route: Route, replace: boolean) => void;
   onEntityToggle?: (deviceId: string, entityId: string, checked: boolean) => boolean;
   save: (next: Device, signal: AbortSignal) => Promise<void>;
@@ -61,6 +63,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   const document = root.ownerDocument;
   const registry = document.defaultView!.customElements;
   registerAppShell(registry);
+  registerSearchFilters(registry);
   registerList(registry);
   registerButton(registry);
   registerCard(registry);
@@ -115,6 +118,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   let showSaved = false;
   let disposed = false;
   let editor: ReturnType<typeof createDeviceEditor> | undefined;
+  let brandSelector: ReturnType<typeof createDeviceBrandSelector> | undefined;
   let addEditor: ReturnType<typeof createDeviceEditor> | undefined;
   let addedDeviceCount = 0;
   let editorId: string | undefined;
@@ -132,7 +136,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
     if (!event.defaultPrevented && route.kind === 'detail') navigate({kind: 'edit', id: route.id});
   });
   add.addEventListener('ha-press-request', event => {
-    if (!event.defaultPrevented) openAddDevice();
+    if (!event.defaultPrevented) openBrandSelector();
   });
   sidebar.addEventListener('ha-list-request', event => {
     if (event.defaultPrevented || event.detail.id !== 'devices') return;
@@ -172,23 +176,38 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   }
 
   function closeAddDevice() {
+    brandSelector?.dispose();
+    brandSelector = undefined;
     addEditor?.dispose();
     addEditor = undefined;
   }
 
-  function openAddDevice() {
-    if (disposed || route.kind !== 'list' || add.hidden || addEditor) return;
+  function cancelAddDevice() {
+    closeAddDevice();
+    add.focus({preventScroll: true});
+  }
+
+  function openBrandSelector() {
+    if (disposed || route.kind !== 'list' || add.hidden || brandSelector || addEditor) return;
+    const selector = createDeviceBrandSelector(document, options.deviceBrands ?? initialDeviceBrands, openAddDevice, cancelAddDevice);
+    brandSelector = selector;
+    const {locale} = appearance.current;
+    content.append(selector.element);
+    selector.refresh(copyFor(locale), locale);
+    void selector.open();
+  }
+
+  function openAddDevice(brand: DeviceBrand) {
+    if (!brandSelector) return;
+    closeAddDevice();
     let id: string;
     do {id = `added-device-${++addedDeviceCount}`;} while (devices.some(device => device.id === id));
-    const draft: Device = {id, entityId: `device.${id.replaceAll('-', '_')}`, name: '', area: null, temperature: null};
+    const draft: Device = {id, entityId: `device.${id.replaceAll('-', '_')}`, name: '', area: null, temperature: null, integration: brand.label};
     const activeEditor = createDeviceEditor(document, draft, options.save, next => {
       devices = [...devices, next];
       showSaved = true;
       navigate({kind: 'detail', id});
-    }, () => {
-      closeAddDevice();
-      add.focus({preventScroll: true});
-    }, labelRegistry, 'add');
+    }, cancelAddDevice, labelRegistry, 'add');
     addEditor = activeEditor;
     const {locale} = appearance.current;
     content.append(activeEditor.element);
@@ -330,6 +349,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
       list.refresh(devices, copy, locale, theme === 'dark' || (theme === 'system' && systemTheme.matches));
     }
     editor?.refresh(copy, locale);
+    brandSelector?.refresh(copy, locale);
     addEditor?.refresh(copy, locale);
     refreshToast();
   }

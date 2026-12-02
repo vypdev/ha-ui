@@ -119,7 +119,8 @@ test('preserves the caret when the framework accepts an edit after the event', a
   const input = element.shadowRoot!.querySelector('input[type=search]') as HTMLInputElement;
   const edits: SearchFilterIntent[] = [];
   element.addEventListener('ha-search-filters-request', event => {edits.push(event.detail);});
-  input.focus();
+  element.focus({preventScroll: true});
+  expect(element.shadowRoot?.activeElement).toBe(input);
   input.value = 'Laamp';
   input.setSelectionRange(3, 3);
   input.dispatchEvent(new InputEvent('input'));
