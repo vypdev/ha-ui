@@ -1070,6 +1070,15 @@ filters, accepted changes and retry. The same app mounts in a host document,
 runs in a standalone document and can be framed at a nested path. The frame
 applies explicit appearance snapshots from its configured parent.
 
+The registry detail places identity, related actions, controls, sensors,
+configuration and activity in the same one-, two-, and three-column reading
+order as the Home Assistant device page. [The service fixture comparison](evidence/native-ui-kit.json)
+records card geometry, raster results and Supervisor Ingress behavior.
+
+| Path | Change |
+| --- | --- |
+| examples/consumers/native-ui-kit/registry-view.ts | create |
+
 ### Appearance snapshots (C049–C053)
 
 Applications can apply a revisioned appearance snapshot to an owned root.

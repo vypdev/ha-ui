@@ -1007,7 +1007,7 @@
       ],
       "scenario": "Configuration list filters and actions navigate to a detail form with sections and back through app-owned routing using shipped components.",
       "status": "partial",
-      "evidence": "The production reference app exercises list search, area filters, row actions, detail cards and return routing with retained filters. In native Ingress the detail matches the measured HA device page's toolbar and 3/2/1 responsive column geometry. The matched service fixture compares a second set of 48 detail views with identical title, model, manufacturer and version. All 192 identification text boxes match within 0.001 CSS px. The original card's additional actions and surrounding page composition remain open. See installedMatchedRegistryEditor."
+      "evidence": "The production reference app exercises list search, area filters, row actions, detail cards and return routing with retained filters. The matched service fixture now includes the integration and Visit links, a command menu, related and configuration actions, disabled entity disclosures, and an empty activity card. Across 72 comparisons, all 432 card rectangles and the reading order of the one-, two- and three-column layouts matched the original. Supervisor Ingress qualification covered six widths in three engines. Non-empty activity, integration-specific operations and complete screen raster parity remain open. See installedRegistryServiceDetail."
     },
     {
       "id": "HAUI-NativeKit-I46-C043",
@@ -13669,6 +13669,72 @@
     "rasterObservation": "In the largest-difference crop, dark LTR desktop Chromium with no labels, 26462 pixels changed from RGB 39 to RGB 40. The geometry is exact and the captures retain all text and control-paint differences.",
     "remaining": "Colored and icon-bearing registry labels, the native chip detail action, open-picker raster and real-device validation are outside this comparison. The previous cohort covers genuine Ingress. This increment compared the new layout in a standalone consumer.",
     "matrixReceiptSha256": "2410bc63ccf588282a2012eb59e8b11b05e29be820bf2a205984981c1b4c707e"
+  },
+  "installedRegistryServiceDetail": {
+    "reference": "Stock Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The disposable HA UI Reference Supervisor service supplies the registry identity, one disabled control, five disabled sensors, an up-to-date update entity, and empty Related and Activity cards.",
+    "candidate": "The production reference app composes the same six cards with shipped Card, Button, Menu, InteractiveRow, List, Dialog and the theme. The fixture supplies app-owned destinations and a text brand. The same distribution was loaded in a standalone document and in genuine Supervisor Ingress.",
+    "coreCohort": "sha256:3cabfb13d95c0afb9033f735d8a02034d2cc81448c47f8cf33e5111218735a51",
+    "coreArchiveSha256": "dcbb151fa92064499b350f81a172baf705cbcb74d5d7fb0147ddd5c35b12841e",
+    "matchedBundleSha256": {
+      "html": "4bfabbb143f1afaf4247d97b5ae16c00cc06138bd3c2b78627df2a63fbe36c95",
+      "script": "46118d358ac2bc3ea31e1a42395554695d6fdcd188c9f17e6f35ecb64d44fc93",
+      "style": "c39b5ebab38683f3f4c5351df2c618489765153dd335cbfb2e15e06157f84fbd"
+    },
+    "upstream": {
+      "devicePage": {
+        "url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/config/devices/ha-config-device-page.ts",
+        "sha256": "fefc688951d0b86690442789fd97a82c0ba9485ab7626d801c967860aa73bd17"
+      },
+      "identificationCard": {
+        "url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/config/devices/device-detail/ha-device-info-card.ts",
+        "sha256": "5ba78267b082db47a0a9056ff5872a230753c243ee1fe690b06d9e6848e91cd2"
+      },
+      "entityCards": {
+        "url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/config/devices/device-detail/ha-device-entities-card.ts",
+        "sha256": "230c4a6f30462fc990b6f752ad1c86d9fb044ffd6c839c19e3cd3aa96e6d3055"
+      },
+      "responsiveColumns": {
+        "url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/common/util/responsive-columns.ts",
+        "sha256": "379cae5d2bfa2b5e4a1e819dd691aa3237f9f88e69131bfd9f1b69c5400028a5"
+      }
+    },
+    "matrix": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1, browser locale en-US",
+      "viewportWidthsCssPixels": [320, 360, 768, 870, 1024, 1280],
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "matchingLayoutAndReadingOrderComparisons": 72,
+      "exactCardGeometryPairsRelativeToPanel": 432,
+      "individualCardRasterPairsAt1280CssPixels": 72,
+      "exactIndividualCardRasterPairs": 20,
+      "maximumPercentWithAnyChannelDifferenceByCard": {
+        "Service info": 1.439,
+        "Related": 1.606,
+        "Controls": 0.101,
+        "Sensors": 0.101,
+        "Configuration": 3.382,
+        "Activity": 0.025
+      }
+    },
+    "nativeIngress": {
+      "browserAndWidthCombinations": 18,
+      "retainedExpandedControlsAndKeyboardFocus": 18,
+      "spanishDarkRtlUpdatesKeepingControlFocus": 3,
+      "keyboardCommandMenuAndRelatedDialogDismissal": 3,
+      "anonymousStatus": 401,
+      "applicationRuntimeErrors": 0,
+      "applicationAssetFailures": 0
+    },
+    "remaining": "The matched scenario uses empty Related and Activity states and app-owned links. Live entities, the native integration image and shell navigation, native update actions and non-empty Activity are outside the comparison. Card geometry is measured relative to the page panel. Full-screen raster parity, mobile hardware, keyboard and Companion remain open.",
+    "receiptSha256": {
+      "cardGeometryAndRasterSummary": "aa34b94705a7eb81e4e1613cf7315b2b0b0f5cb2e72ce7ab2e89602ab16783a6",
+      "nativeIngress": {
+        "Chromium": "72756b83004f2c1fde09feef55ff722bcf714f9bc912390e7053a441408abfb2",
+        "Firefox": "14938dca6c03c106d66c4766ad8516b42de9721b179f71b2be9f31910796c10c",
+        "WebKit": "e88bf08c82b25b1f719dfcb43bedb7b517ea57ea49babbb3143ebb6940ce5754"
+      }
+    }
   },
   "installedCompactRegistryHeader": {
     "reference": "The stock Devices list in Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The comparison uses the unmodified stock controls. The harness mirrors the existing list wrapper for RTL runs with English strings.",

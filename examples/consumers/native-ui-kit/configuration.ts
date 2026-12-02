@@ -13,6 +13,7 @@ import {registerField} from '@vypdev/ha-ui/field';
 import {listState} from '@vypdev/ha-ui/interactive-row-contracts';
 import {registerList} from '@vypdev/ha-ui/list';
 import {registerGrid} from '@vypdev/ha-ui/layout';
+import {registerMenu} from '@vypdev/ha-ui/menu';
 import {registerPicker} from '@vypdev/ha-ui/picker';
 import {registerSelect} from '@vypdev/ha-ui/select';
 import {shellState} from '@vypdev/ha-ui/shell-contracts';
@@ -56,6 +57,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   registerCard(registry);
   registerDataTable(registry);
   registerGrid(registry);
+  registerMenu(registry);
   registerTile(registry);
   registerField(registry);
   registerTextArea(registry);
@@ -183,7 +185,10 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
     back.state = buttonState({label: copy.back, iconOnly: true, variant: 'plain'});
     edit.state = buttonState({label: copy.edit, iconOnly: true, variant: 'plain'});
     if (device) detail.refresh(device, copy, locale);
-    else list.refresh(devices, copy, locale);
+    else {
+      detail.deactivate();
+      list.refresh(devices, copy, locale);
+    }
     editor?.refresh(copy, locale);
     refreshToast();
   }
@@ -201,6 +206,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
       if (disposed) return;
       disposed = true;
       editor?.dispose();
+      detail.dispose();
       shell.remove();
       appearance.dispose();
     },

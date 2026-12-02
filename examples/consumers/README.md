@@ -40,7 +40,10 @@ pnpm exec vite examples/consumers/native-ui-kit --host 127.0.0.1
 
 Open the device list, narrow it by text or area, open a detail and use its Edit
 action. The detail groups identification, readings and maintenance in cards
-that reflow with the available width. The editor uses the adaptive dialog
+that reflow with the available width. Open the Workshop device to exercise the
+registry layout with an integration link, command menu, related actions,
+disabled entity disclosures, configuration status, and an empty activity card.
+The application supplies the destinations. The editor uses the adaptive dialog
 presentation and enables Save after an edit. `?simulate=retry` makes the first valid save fail so you can exercise
 retry. `?locale=es&theme=dark&dir=rtl` selects a Spanish, dark, right-to-left
 initial appearance. All devices and readings are sample data. Saved changes

@@ -1,3 +1,7 @@
+vyp-ha-app-shell[data-reference-device-detail] {
+  container: reference-device-shell / inline-size;
+}
+
 vyp-ha-app-shell[data-reference-device-detail]::part(header) {
   padding-inline: var(--ha-space-3, 12px);
 }
@@ -86,10 +90,190 @@ vyp-ha-app-shell[data-reference-device-detail]::part(title) {
 
 .reference-device-version { margin-block-start: var(--ha-space-2, 8px); }
 
-@media (max-width: 870px) {
+.reference-device-entity[data-registration-brand] {
+  justify-content: flex-end;
+  color: var(--vyp-ha-text, var(--primary-text-color, #141414));
+  font-size: var(--ha-font-size-2xl, 24px);
+  font-weight: var(--ha-font-weight-bold, 700);
+  line-height: 1.25;
+}
+
+.reference-registry-columns,
+.reference-registry-columns > div {
+  display: flex;
+  gap: var(--ha-space-4, 16px);
+}
+
+.reference-registry-columns > div {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  flex-direction: column;
+}
+
+.reference-registry-columns[hidden],
+.reference-registry-columns > div[hidden],
+.reference-registry-commands vyp-ha-menu[hidden] { display: none; }
+
+.reference-registry-columns svg {
+  display: block;
+  flex: none;
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+.reference-registry-links > vyp-ha-interactive-row {
+  --vyp-ha-row-icon-color: var(--primary-color, #009ac7);
+  --vyp-ha-row-meta-color: var(--secondary-text-color, #5e5e5e);
+}
+
+.reference-registry-identity::part(actions) {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.reference-registry-commands {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 16px 4px 4px;
+  border-block-start: 1px solid var(--divider-color, #d5d5d5);
+}
+
+.reference-registry-commands > a,
+.reference-registry-more-activity {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 48px;
+  gap: var(--ha-space-1, 4px);
+  padding-inline: var(--ha-space-2, 8px);
+  border-radius: var(--ha-border-radius-pill, 9999px);
+  color: var(--vyp-ha-primary, var(--ha-color-on-primary-normal, var(--primary-color, #009ac7)));
+  font-weight: var(--ha-font-weight-action, 500);
+  text-decoration: none;
+}
+
+.reference-registry-commands > a:hover,
+.reference-registry-more-activity:hover {
+  background: var(--ha-color-fill-primary-quiet-hover, #e6f6fe);
+}
+
+.reference-registry-commands > a:focus-visible,
+.reference-registry-more-activity:focus-visible,
+.reference-registry-entity-group button:focus-visible {
+  outline: var(--vyp-ha-focus-ring, var(--wa-focus-ring, solid 2px #989898));
+  outline-offset: -2px;
+}
+
+.reference-registry-configuration::part(body) {
+  margin-block-start: -12px;
+  padding: 0 0 12px;
+}
+
+.reference-registry-configuration vyp-ha-interactive-row {
+  --vyp-ha-row-icon-color: var(--state-icon-color, #44739e);
+  --vyp-ha-row-gap: var(--ha-space-6, 24px);
+}
+
+.reference-registry-configuration [data-update-available] {
+  --vyp-ha-row-icon-color: var(--state-update-active-color, #ff9800);
+}
+
+.reference-registry-configuration vyp-ha-interactive-row::part(supporting-text) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.reference-registry-entity-group::part(body) {
+  margin-block-start: -13px;
+  padding: 0;
+}
+
+.reference-registry-entity-group button {
+  display: block;
+  min-block-size: 44px;
+  padding: var(--ha-space-4, 16px);
+  border: 0;
+  background: transparent;
+  color: var(--vyp-ha-primary, var(--primary-color, #009ac7));
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.reference-registry-entity-group button:hover { text-decoration: underline; }
+
+.reference-registry-related::part(heading),
+.reference-registry-activity::part(heading) {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.reference-registry-related::part(heading) {
+  min-block-size: 72px;
+  padding-block: 20px 12px;
+  padding-inline-end: 126px;
+  letter-spacing: normal;
+}
+
+.reference-registry-related::part(heading),
+.reference-registry-add { opacity: var(--dark-primary-opacity, .87); }
+
+.reference-registry-related::part(body),
+.reference-registry-activity::part(body) { margin-block-start: 0; padding-block-start: 0; }
+
+.reference-registry-add {
+  position: absolute;
+  inset-block-start: 18px;
+  inset-inline-end: var(--ha-space-2, 8px);
+  --vyp-ha-surface-raised: var(--ha-color-fill-primary-normal-resting, #dff3fc);
+}
+
+.reference-registry-activity::part(heading) {
+  min-block-size: 64px;
+  padding-block: 16px 0;
+  padding-inline-end: 64px;
+}
+
+.reference-registry-activity::part(body) {
+  padding: 0 0 var(--ha-border-radius-lg, 12px);
+}
+
+.reference-registry-more-activity {
+  position: absolute;
+  inset-block-start: var(--ha-space-4, 16px);
+  inset-inline-end: var(--ha-space-2, 8px);
+  box-sizing: border-box;
+  inline-size: 48px;
+  justify-content: center;
+  color: inherit;
+}
+
+.reference-registry-activity-feed {
+  box-sizing: border-box;
+  min-block-size: 400px;
+  padding: var(--ha-space-4, 16px);
+  text-align: center;
+  color: var(--vyp-ha-text-secondary, var(--secondary-text-color, #5e5e5e));
+}
+
+.reference-registry-links [slot=trailing],
+.reference-registry-more-activity svg {
+  transform: scaleX(var(--scale-direction, 1));
+}
+
+@container reference-device-shell (max-width: 870px) {
   .reference-device-detail {
     margin-block-start: 0;
   }
 
+  .reference-registry-activity-feed { min-block-size: 235px; }
+}
+
+@media (max-width: 870px) {
   vyp-ha-app-shell[data-reference-device-detail]::part(title) { margin-inline-start: 0; }
 }

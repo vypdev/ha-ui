@@ -9,6 +9,7 @@ import {selectState} from '@vypdev/ha-ui/select-contracts';
 import {switchState} from '@vypdev/ha-ui/switch-contracts';
 import {textAreaState} from '@vypdev/ha-ui/textarea-contracts';
 import {areaName, areas, deviceLabels, temperaturePath, type Copy, type Device, type DeviceRegistration} from './model.js';
+import {createRegistryView} from './registry-view.js';
 
 type Save = (next: Device, signal: AbortSignal) => Promise<void>;
 
@@ -105,6 +106,7 @@ export function createDeviceDetail(document: Document) {
   grid.className = 'reference-device-cards';
   grid.state = gridState({columns: 3, minColumnWidth: 320});
   const identity = document.createElement('vyp-ha-card');
+  const registryView = createRegistryView(document, identity);
   const current = document.createElement('vyp-ha-card');
   const maintenance = document.createElement('vyp-ha-card');
   const currentReading = document.createElement('vyp-ha-tile');
@@ -124,13 +126,16 @@ export function createDeviceDetail(document: Document) {
   current.append(currentReading);
   maintenance.append(fields.notes);
   grid.append(identity, current, maintenance);
-  element.append(entity, grid);
+  element.append(entity, grid, registryView.element);
 
   function refresh(device: Device, copy: Copy, locale: string) {
-    entity.textContent = device.entityId;
     const registration = device.registration;
+    const registryDetail = registration?.detail;
+    entity.textContent = registryDetail?.brand ?? device.entityId;
+    entity.toggleAttribute('data-registration-brand', !!registryDetail);
     const info = registration?.kind === 'service' ? copy.serviceInfo : copy.deviceInfo;
     identity.state = cardState({title: registration ? info : copy.identity});
+    identity.classList.toggle('reference-registry-identity', !!registryDetail);
     const identityBody = registration ? registrationInfo : fieldGroup;
     if (identity.firstElementChild !== identityBody) identity.replaceChildren(identityBody);
     if (registration) {
@@ -145,9 +150,15 @@ export function createDeviceDetail(document: Document) {
     maintenance.hidden = device.notes === undefined;
     if (device.entityId) currentReading.state = reading(device, copy, locale);
     fields.refresh(device, copy, locale);
+    grid.hidden = !!registryDetail;
+    if (registration && registryDetail) registryView.refresh(registryDetail, registration, copy, locale);
+    else {
+      registryView.deactivate();
+      if (identity.parentElement !== grid) grid.prepend(identity);
+    }
   }
 
-  return {element, refresh};
+  return {element, refresh, deactivate: registryView.deactivate, dispose: registryView.dispose};
 }
 
 export function createDeviceEditor(document: Document, original: Device, save: Save, accept: (next: Device) => void, close: () => void) {

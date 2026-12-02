@@ -224,6 +224,12 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   await dialog.waitFor({state: 'hidden'});
   await frame.getByRole('heading', {name: device, level: 1}).waitFor();
   assert.equal(await frame.getByRole('button', {name: 'Editar dispositivo'}).evaluate(element => element.matches(':focus')), true);
+  await frame.getByRole('button', {name: 'Volver a los dispositivos', exact: true}).click();
+  await frame.getByRole('button', {name: 'Workshop temperature sensor', exact: true}).click();
+  const registry = frame.locator('.reference-registry-columns');
+  await registry.getByRole('heading', {name: 'Información del dispositivo', exact: true}).waitFor();
+  await registry.getByText('No se encontró actividad.', {exact: true}).waitFor();
+  assert.equal(await registry.locator(':scope > div:visible').count(), 1);
   assert.notEqual(new URL(page.url()).origin, origin);
 }
 
@@ -233,9 +239,49 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   await page.getByRole('heading', {name: 'Device info', exact: true}).waitFor();
   await page.getByText('by Example integration', {exact: true}).waitFor();
   await page.getByText('Version 1.0.0', {exact: true}).waitFor();
+  const registry = page.locator('.reference-registry-columns');
+  const columns = registry.locator(':scope > div');
+  const titles = () => registry.locator('vyp-ha-card').evaluateAll(cards => cards.map(card =>
+    card.shadowRoot!.querySelector('[part=heading]')!.textContent));
+  await columns.nth(2).waitFor();
+  assert.deepEqual(await titles(), ['Device info', 'Related', 'Controls', 'Sensors', 'Configuration', 'Activity']);
+  const integration = registry.getByRole('link', {name: 'Example integration', exact: true});
+  assert.equal(await integration.getAttribute('href'), 'https://www.home-assistant.io/integrations/sensor/');
+  await registry.locator('span[slot=trailing]').filter({hasText: /^Up-to-date$/u}).waitFor();
+  await registry.getByText('No activity found.', {exact: true}).waitFor();
+  const menu = registry.getByRole('button', {name: 'Menu', exact: true});
+  await menu.press('Enter');
+  await registry.getByRole('menuitem', {name: 'Integration documentation', exact: true}).waitFor();
+  await page.keyboard.press('Escape');
+  assert.equal(await menu.evaluate(button => button.matches(':focus')), true);
+  const addTo = registry.getByRole('button', {name: 'Add to…', exact: true});
+  await addTo.press('Enter');
+  const addDialog = registry.locator('.reference-registry-add-dialog');
+  const addSurface = addDialog.getByRole('dialog', {name: 'Add to…', exact: true});
+  await addSurface.waitFor();
+  await addDialog.getByRole('link', {name: 'Automation', exact: true}).waitFor();
+  await page.keyboard.press('Escape');
+  await addSurface.waitFor({state: 'hidden'});
+  assert.equal(await addTo.evaluate(button => button.matches(':focus')), true);
+  const controls = registry.locator('vyp-ha-card').filter({has: page.getByRole('heading', {name: 'Controls', exact: true})});
+  await controls.getByRole('button', {name: '+1 disabled entity', exact: true}).press('Enter');
+  await controls.getByRole('link', {name: 'Reporting controls', exact: true}).waitFor();
+  const collapse = controls.getByRole('button', {name: 'Show less', exact: true});
+  await page.setViewportSize({width: 768, height: 900});
+  await columns.nth(2).waitFor({state: 'hidden'});
+  await columns.nth(1).waitFor();
+  assert.deepEqual(await titles(), ['Device info', 'Related', 'Activity', 'Controls', 'Sensors', 'Configuration']);
+  await page.setViewportSize({width: 320, height: 760});
+  await columns.nth(1).waitFor({state: 'hidden'});
+  assert.deepEqual(await titles(), ['Device info', 'Controls', 'Sensors', 'Configuration', 'Related', 'Activity']);
+  assert.equal(await collapse.evaluate(button => button.matches(':focus') && button.getAttribute('aria-expanded') === 'true'), true);
+  await collapse.press('Enter');
+  await controls.getByRole('link', {name: 'Reporting controls', exact: true}).waitFor({state: 'hidden'});
+  await page.setViewportSize({width: 1280, height: 900});
+  await columns.nth(2).waitFor();
   const opener = page.getByRole('button', {name: 'Edit device', exact: true});
   await opener.click();
-  const dialog = page.locator('vyp-ha-dialog');
+  const dialog = page.locator('vyp-ha-dialog:not(.reference-registry-add-dialog)');
   const name = dialog.getByRole('textbox', {name: 'Name', exact: true});
   const update = dialog.getByRole('button', {name: 'Update', exact: true});
   const enabled = dialog.getByRole('switch', {name: 'Enable device', exact: true});
@@ -304,6 +350,12 @@ async function exerciseSameDocument(page: Page, url: string) {
   await first.getByRole('heading', {name: 'Identificación'}).waitFor();
   assert.equal(await first.getAttribute('dir'), 'rtl');
   assert.equal(await second.getAttribute('dir'), 'ltr');
+  await first.getByRole('button', {name: 'Volver a los dispositivos', exact: true}).click();
+  await first.getByRole('button', {name: 'Workshop temperature sensor', exact: true}).click();
+  const registry = first.locator('.reference-registry-columns');
+  await registry.getByRole('heading', {name: 'Actividad', exact: true}).waitFor();
+  assert.equal(await registry.locator(':scope > div:visible').count(), 1);
+  assert.equal(await registry.locator('.reference-registry-activity-feed').evaluate(element => element.getBoundingClientRect().height), 235);
   await second.getByRole('table').waitFor();
   await page.getByRole('button', {name: 'Unmount first'}).click();
   assert.equal(await first.locator('vyp-ha-app-shell').count(), 0);
@@ -315,7 +367,7 @@ async function exerciseSameDocument(page: Page, url: string) {
 export async function exerciseReferencePages(root: string, consumer: string, browser: Browser, parent: string) {
   const source = join(consumer, 'reference-pages');
   await mkdir(source);
-  for (const name of ['index.html', 'main.ts', 'configuration.ts', 'configuration.css', 'model.ts', 'device-list.ts', 'device-view.ts']) {
+  for (const name of ['index.html', 'main.ts', 'configuration.ts', 'configuration.css', 'model.ts', 'device-list.ts', 'device-view.ts', 'registry-view.ts']) {
     await cp(join(root, 'examples/consumers/native-ui-kit', name), join(source, name));
   }
   await writeFile(join(consumer, 'reference-pages-host.html'), '<!doctype html><meta charset="utf-8"><title>Host</title><style>body{margin:0}</style>');
@@ -361,6 +413,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     const receipt = {production: true, engine: browser.browserType().name(), pages: ['list', 'detail', 'edit'], standalone: true, separatelyServedFrame: true, sameDocument: true,
       ingressStyleSubpath: base, integratedTableToolbar: true, compactHeaderSearch: true, searchFocusAndSelectionOnResize: true,
       registryEditor: {optionalAlias: true, labels: true, wrappedLabelsAt320: true, keyboardLabelRemoval: true, enabled: true, discardDraft: true},
+      registryDetail: {columnCounts: [3, 2, 1], sourceOrder: true, focusOnResize: true, links: true, menu: true, relatedDialog: true, disabledEntities: true},
       selection: true, filterRetention: true, validation: true, pendingAndRetry: true, restoredFocus: true,
       narrowScrollingDialog: true, dynamicAppearance: true, isolatedDocument: true, externalRequests: 0};
     await writeFile(join(root, 'test-results/packed-reference-pages.json'), JSON.stringify(receipt, null, 2) + '\n');
