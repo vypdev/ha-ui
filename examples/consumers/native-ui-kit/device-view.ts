@@ -171,11 +171,12 @@ export function createDeviceEditor(document: Document, original: Device, save: S
   const {name, notes, picker, refresh: refreshFields} = createFields(document, true);
   const failure = document.createElement('vyp-ha-feedback');
   const submit = document.createElement('button');
+  const focusNameOnOpen = !original.registration;
   submit.type = 'submit';
   submit.hidden = true;
   form.noValidate = true;
   form.append(failure, name, picker);
-  name.setAttribute('autofocus', '');
+  if (focusNameOnOpen) name.setAttribute('autofocus', '');
   element.append(form);
 
   const initialName = original.name === original.registration?.originalName ? '' : original.name;
@@ -201,7 +202,7 @@ export function createDeviceEditor(document: Document, original: Device, save: S
     failure.state = feedbackState({kind: 'notice', tone: 'error', message: copy.failure});
     failure.hidden = !didFail;
     element.state = dialogState({
-      title: original.name, presentation: 'adaptive',
+      title: original.name, presentation: 'adaptive', initialFocus: focusNameOnOpen ? 'auto' : 'surface',
       closeLabel: copy.close, cancelLabel: copy.cancel, confirmLabel: didFail ? copy.retry : original.registration ? copy.update : copy.save,
       pending: !!pending, pendingLabel: copy.saving, guardDismiss: !!pending, confirmDisabled: !changed(),
     });
@@ -273,7 +274,7 @@ export function createDeviceEditor(document: Document, original: Device, save: S
     if (!element.isConnected) return;
     element.open = true;
     await element.updateComplete;
-    if (element.open && element.isConnected) name.focus({preventScroll: true});
+    if (focusNameOnOpen && element.open && element.isConnected) name.focus({preventScroll: true});
   }
 
   return {element, refresh, open, dispose};

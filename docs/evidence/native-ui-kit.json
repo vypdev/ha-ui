@@ -13685,6 +13685,55 @@
       }
     }
   },
+  "installedRegistryEditorRefinement": {
+    "baselineRevision": "7e07fdfd83d235ff4daf094e74d969e4aa2f23e1",
+    "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8 in a disposable loopback Demo instance. A fresh page opens the same AC device editor for each comparison. Both pages use the same English strings and an empty draft. The RTL runs set direction on the existing native editor and dialog hosts. The original form closes with Cancel.",
+    "candidate": "Production Vite reference app using a byte-reproducible core archive. The registered editor focuses the named dialog on opening, and the availability row uses the native 16 px spacing plus the internal half-em switch label gap.",
+    "coreCohort": "sha256:b12bba1eaa35fc01d21b6dcbaac2ff86be9eaf3878e600f0cf13ba746c9a3032",
+    "coreArchiveSha256": "0e31d87d78df64da72c76bca1eca615243f072c106dd5b0fe13ed8d6c2773c7a",
+    "baselineArchiveSha256": "7873a606583c773a0603bfec86166c7ffd019695e64345e49c8ee07c39aa4719",
+    "candidateBundleSha256": {
+      "html": "d6dbed2a74f4178a56850b492a2eb6b75375b80100bffec52637fbb6637e3c9f",
+      "script": "9dfdcacb6ca0a051cc411d9dc09f0aa47dea3a881a68c8de313bb7dafaa9414b",
+      "style": "808e2c3457df649bcbb282e407e3532ef318054e9444edfc41e38dbfc8fef560"
+    },
+    "matrix": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1, browser locale en-US",
+      "widthsCssPixels": [320, 360, 768, 1280],
+      "heightCssPixels": 840,
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "exactDialogGeometryPairs": 48,
+      "matchingInitialDialogFocusBeforeAndAfter": [0, 48],
+      "matchingNameInputFocusWhenExplicitlyFocused": 48,
+      "matchingAvailabilityTextInlineInsetBeforeAndAfter": [0, 48],
+      "imagesComparedPerRevision": 96,
+      "exactInteriorsBeforeAndAfter": [0, 64],
+      "exactInteriorCounts": {"Chromium": 0, "Firefox": 32, "WebKit": 32},
+      "maxInteriorPixelsWithChannelDifferenceGreaterThanOnePercentBeforeAndAfter": [4.72009, 0.02924],
+      "stockAndCandidateRuntimeErrors": 0
+    },
+    "raster": "The unmodified pixel comparison uses the common dialog interior inset 24 CSS pixels on each side so rounded corners, different background pages and the outer shadow do not enter the score. Chromium dark still paints parts of the translucent label field one RGB level differently. Firefox and WebKit match their original field with the existing live theme alias.",
+    "localVerification": {
+      "strictCheck": true,
+      "sourceTests": 3082,
+      "testFiles": 233,
+      "coveragePercentAllFourMetrics": 100,
+      "packedBindings": ["React", "Vue", "Angular", "Svelte"],
+      "packedReferencePages": ["list", "detail", "edit"],
+      "productionSsr": ["Next.js", "Nuxt", "SvelteKit"]
+    },
+    "remaining": "The comparison covers a blank-label editor with a matching name and enabled switch. Header and footer edges, the page behind the dialog, real mobile keyboards, Companion and genuine Ingress on this exact archive remain open.",
+    "receiptSha256": {
+      "baseline": "b39d7ce2a5e5392d52fee95e429b4f5562b3d71fa666d9ffe26323a1e0e9a97f",
+      "candidate": "c0fa86f672dfe0dff154cf6824ca77898f8e802d87c6a36bab302c0c73025fd4",
+      "summary": "f2c710b81933625a0baa6ed5a11b33f333f3e440f204f5ac530900ce0a26065d",
+      "packedFrameworks": "e4990c10622e9769a37b0f7dc29eb90fad79342a121843c1e7920f2fb6e9fbd7",
+      "packedReferencePages": "bfdb28203864580f34c1318b07318621bddd98ddbdb3750cf2ad371918707161",
+      "packedSsr": "ebea2dd7abf58b23cb333bdc33756b279ecd64930aff04fbcc1f37fcb223628a"
+    }
+  },
   "installedRegistryLabels": {
     "reference": "Stock Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The installed Supervisor service registry editor was opened at each width with the same service data. The harness supplied two uncolored synthetic labels to the stock picker in memory and canceled the editor after measuring.",
     "candidate": "The standalone fixture uses the shipped editor and a byte-reproducible core archive. The reference editor uses the shared multiple Select with chipLayout inline, supplies options sorted for the active locale and accepts the controlled selection.",

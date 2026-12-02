@@ -97,9 +97,12 @@ export class HaDialog extends LitElement {
   if(!dialog.open){
    this.#opener??=focusedElement(this.ownerDocument);dialog.showModal();
    if(this.isConnected&&this.open&&dialog.open){
-    // Some engines choose an internal button before inspecting projected autofocus.
-    const target=[...this.querySelectorAll<HTMLElement>('[autofocus]')].find(control=>!control.matches(':disabled,[disabled]')&&control.getClientRects().length>0);
-    if(target&&!target.matches(':focus-within'))target.focus({preventScroll:true});
+    if(dialog.autofocus)dialog.focus({preventScroll:true});
+    else {
+     // Some engines choose an internal button before inspecting projected autofocus.
+     const target=[...this.querySelectorAll<HTMLElement>('[autofocus]')].find(control=>!control.matches(':disabled,[disabled]')&&control.getClientRects().length>0);
+     if(target&&!target.matches(':focus-within'))target.focus({preventScroll:true});
+    }
    }
   }
   // Native focus can synchronously close or disconnect the owner.
@@ -166,7 +169,7 @@ export class HaDialog extends LitElement {
   const state=this.state;
   return html`<dialog part="dialog" role=${state.kind==='alert'?'alertdialog':nothing} aria-labelledby="dialog-title"
    aria-describedby=${state.description?'dialog-description':nothing} data-kind=${state.kind} data-width=${state.width}
-   data-presentation=${state.presentation??nothing}
+   data-presentation=${state.presentation??nothing} ?autofocus=${state.initialFocus==='surface'}
    @cancel=${this.#cancel} @close=${this.#closed} @pointerdown=${this.#pointerDown} @pointercancel=${this.#pointerCancel} @click=${this.#click}>
    <header class="header" part="header"><vyp-ha-button class="close" part="close" .state=${buttonState({label:state.closeLabel,variant:'plain',iconOnly:true})}
     @ha-press-request=${(event:Event)=>this.#fromButton('close',state,event)}><svg slot="leading" viewBox="0 0 24 24" aria-hidden="true"><path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12Z"></path></svg></vyp-ha-button>

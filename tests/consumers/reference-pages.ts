@@ -452,9 +452,17 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   const enabled = dialog.getByRole('switch', {name: 'Enable device', exact: true});
   await name.waitFor();
   assert.equal(await name.inputValue(), '');
+  assert.equal(await dialog.getByRole('dialog').evaluate(surface => surface.matches(':focus')), true);
   assert.equal(await name.getAttribute('placeholder'), 'Workshop temperature sensor');
   assert.equal(await enabled.isChecked(), true);
   assert.equal(await update.isDisabled(), true);
+  const switchLabelGap = () => dialog.locator('.reference-registry-switch').evaluate(row => {
+    const [control, text] = row.children;
+    const track = control.getBoundingClientRect();
+    const label = text.getBoundingClientRect();
+    return getComputedStyle(row).direction === 'rtl' ? track.left - label.right : label.left - track.right;
+  });
+  assert.equal(await switchLabelGap(), 23);
   const addLabel = dialog.getByRole('button', {name: 'Add label', exact: true});
   await addLabel.click();
   await dialog.getByRole('option', {name: 'Priority', exact: true}).click();
@@ -475,6 +483,7 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   assert.equal(await actionRowOffset(), 0);
   await page.setViewportSize({width: 320, height: 760});
   assert.equal(await actionRowOffset(), 40);
+  assert.equal(await switchLabelGap(), 23);
   await guest.press('Enter');
   await guest.waitFor({state: 'detached'});
   assert.equal(await addLabel.evaluate(button => button.matches(':focus')), true);
@@ -696,7 +705,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
       registryScroll: {rows: 62, widths: [320, 1280], separateOriginIframe: true,
         onePageWithoutPager: true, fixedSearchAndNavigation: true, lastRowOpens: true},
       registryColumns: {wideProportionalSizing: true, compactFixedBatteryWidth: 101, retainedHiddenColumn: true, metadataSearch: true},
-      registryEditor: {optionalAlias: true, labels: true, wrappedLabelsAt320: true, keyboardLabelRemoval: true, enabled: true, discardDraft: true},
+      registryEditor: {optionalAlias: true, labels: true, wrappedLabelsAt320: true, keyboardLabelRemoval: true,
+        initialFocus: 'surface', switchLabelGapCssPixels: 23, enabled: true, discardDraft: true},
       registryDetail: {columnCounts: [3, 2, 1], sourceOrder: true, focusOnResize: true, links: true, menu: true,
         relatedDialog: true, disabledEntities: true, activeToggle: true, vetoedToggle: true,
         entityDialogAndFocusReturn: true, groupedRelatedLinks: true},

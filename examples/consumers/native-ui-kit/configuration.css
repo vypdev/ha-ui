@@ -90,7 +90,8 @@ vyp-ha-app-shell[data-reference-device-detail]::part(title) {
 .reference-registry-switch {
   display: flex;
   align-items: center;
-  column-gap: var(--ha-space-6, 24px);
+  /* The native switch reserves its internal label gap even with a separate label. */
+  column-gap: calc(var(--ha-space-4, 16px) + 0.5em);
 }
 
 .reference-registry-switch vyp-ha-switch { flex: none; }

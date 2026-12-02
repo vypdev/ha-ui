@@ -92,6 +92,26 @@ test('projected autofocus is restored when the browser focuses an internal butto
  await page.elementLocator(opener).click();expect(document.activeElement).toBe(target);expect(disabled.matches(':focus')).toBe(false);
 });
 
+test('surface autofocus leaves text entry to the user and restores the opener',async()=>{
+ const input=document.createElement('input');
+ input.autofocus=true;input.setAttribute('aria-label','Name');
+ const {host,opener}=await mount({initialFocus:'surface'},input);
+ const dialog=surface(host);
+ await page.elementLocator(opener).click();
+ expect(dialog.matches(':focus')).toBe(true);
+ expect(input.matches(':focus')).toBe(false);
+ await userEvent.keyboard('{Tab}');
+ const closeButton=host.shadowRoot!.querySelector('[part=close]')!.shadowRoot!.querySelector('button')!;
+ expect(closeButton.matches(':focus')).toBe(true);
+ await page.elementLocator(input).fill('Edited');
+ host.state=dialogState({...host.state,title:'Updated title'});
+ await host.updateComplete;
+ expect(input.matches(':focus')).toBe(true);
+ host.open=false;
+ await host.updateComplete;
+ expect(document.activeElement).toBe(opener);
+});
+
 test('an application focus observer can immediately withdraw a pending open',async()=>{
  const input=document.createElement('input');input.autofocus=true;
  const {host,opener,seen}=await mount({},input);

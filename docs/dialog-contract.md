@@ -12,6 +12,12 @@ focused control if it is still connected. The default slot accepts ordinary appl
 content, including a visible enabled control marked `autofocus`. The footer slot replaces the
 default Cancel and Confirm actions.
 
+Set `initialFocus: 'surface'` to focus the named modal when it opens. The input
+and other controls remain reachable in the normal Tab order. The registry editor
+uses this option so text entry starts when the user moves focus to the Name field.
+Omitting the option or setting `initialFocus: 'auto'` uses the ordinary autofocus
+behavior, including any eligible projected control marked `autofocus`.
+
 `dialogState` requires a title (1–256 Unicode points). Optional subtitle and description
 allow up to 256 and 1,024 points. The title names the native modal; the description is
 visible and associated with the modal. Text renders as inert content. Width presets are
