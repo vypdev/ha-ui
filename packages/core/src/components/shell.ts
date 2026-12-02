@@ -6,7 +6,7 @@ export type ShellRequestEvent = CustomEvent<ShellIntent>;
 
 const NARROW_SHELL_WIDTH = 870;
 
-/** One projected sidebar switches between a docked column and a native modal drawer. */
+/** A responsive application shell with projected sidebar and section navigation. */
 export class HaAppShell extends LitElement {
   static properties = {state: {attribute: false, noAccessor: true}};
   static get observedAttributes() {return [...super.observedAttributes, 'hidden'];}
@@ -59,6 +59,11 @@ export class HaAppShell extends LitElement {
     .main[data-wide-toolbar] > .content {
       --ha-integrated-table-layout: wide;
     }
+    header:has(> .wide-navigation) {gap: 0;}
+    header:has(> .wide-navigation) > slot[name=leading], header:has(> .wide-navigation) .actions {
+      display: flex; min-inline-size: 48px; color: var(--sidebar-icon-color, var(--secondary-text-color, #595959));
+    }
+    .wide-navigation {flex: 1; min-inline-size: 0; --ha-subpage-navigation-layout: wide;}
     .main[data-compact-toolbar] {display: grid; grid-template: "page" auto / minmax(0, 1fr);}
     .main[data-compact-toolbar] > :is(header, .content) {grid-area: page;}
     .main[data-compact-toolbar] > header {
@@ -70,7 +75,7 @@ export class HaAppShell extends LitElement {
       pointer-events: none;
     }
     .main[data-compact-toolbar] > header > :is(slot, .actions) {display: none;}
-    .main[data-compact-toolbar] h1 {
+    .main[data-compact-toolbar] h1, header:has(> .wide-navigation) h1 {
       position: absolute;
       inline-size: 1px;
       block-size: 1px;
@@ -91,6 +96,24 @@ export class HaAppShell extends LitElement {
     }
     .shell[data-standalone] .main[data-compact-toolbar] > .content {
       --ha-compact-toolbar-leading-space: 52px;
+    }
+    .main:has(> .bottom-navigation) {
+      display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto;
+      min-block-size: var(--ha-shell-min-block-size, 0px);
+    }
+    .shell[data-standalone] .main:has(> .bottom-navigation) {min-block-size: var(--ha-shell-min-block-size, 100dvh);}
+    .main[data-compact-toolbar]:has(> .bottom-navigation) {
+      grid-template: "page" minmax(0, 1fr) "navigation" auto / minmax(0, 1fr);
+    }
+    .main[data-compact-toolbar] > .bottom-navigation {grid-area: navigation;}
+    .bottom-navigation {
+      position: sticky; inset-block-end: 0; z-index: 4; min-inline-size: 0;
+      background: var(--sidebar-background-color, var(--card-background-color, #fff));
+      border-block-start: 1px solid var(--divider-color, #e0e0e0);
+      padding-block-end: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+      padding-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+      padding-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+      --ha-subpage-navigation-layout: compact;
     }
     .sidebar {
       box-sizing: border-box;
@@ -223,7 +246,7 @@ export class HaAppShell extends LitElement {
             @cancel=${this.#cancel} @click=${this.#backdrop}>${navigation}</dialog>
           ` : html`<aside class="sidebar" part="sidebar">${navigation}</aside>` : nothing}
         <div class="main" ?data-compact-toolbar=${this.#compact && state.compactToolbar}
-          ?data-wide-toolbar=${!this.#compact && state.compactToolbar}>
+          ?data-wide-toolbar=${!this.#compact && (state.compactToolbar || state.subpageNavigation)}>
           <header part="header">
             ${standalone && this.#compact ? html`
               <button type="button" class="toggle" part="drawer-trigger" aria-label=${state.openLabel}
@@ -232,9 +255,13 @@ export class HaAppShell extends LitElement {
               </button>` : nothing}
             <slot name="leading"></slot>
             <h1 part="title">${state.title}</h1>
+            ${state.subpageNavigation && !this.#compact ? html`
+              <div class="wide-navigation" part="section-navigation"><slot name="section-navigation"></slot></div>` : nothing}
             <div class="actions" part="toolbar"><slot name="actions"></slot></div>
           </header>
           <div class="content" part="content" role=${standalone ? 'main' : nothing}><slot></slot></div>
+          ${state.subpageNavigation && this.#compact ? html`
+            <div class="bottom-navigation" part="section-navigation"><slot name="section-navigation"></slot></div>` : nothing}
         </div>
       </div>
     `;

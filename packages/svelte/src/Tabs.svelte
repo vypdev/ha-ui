@@ -2,7 +2,7 @@
   import {onMount} from 'svelte';
   import type {HaTabs,NavigationSelectionEvent} from '@vypdev/ha-ui/tabs';
   import type {TabsProps} from './types.js';
-  let {state,onSelectionRequest,panels,id,class:className,style,dir,lang}:TabsProps=$props();
+  let {state,appearance,onSelectionRequest,panels,id,class:className,style,dir,lang}:TabsProps=$props();
   let element:HaTabs;
   onMount(()=>{
     const handle=(event:NavigationSelectionEvent)=>{if(event.composedPath()[0]===element)onSelectionRequest?.(event);};
@@ -11,7 +11,7 @@
   });
   $effect(()=>{element.state=state;});
 </script>
-<vyp-ha-tabs bind:this={element} {id} class={className} {style} {dir} {lang}>
+<vyp-ha-tabs bind:this={element} {id} class={className} {style} {dir} {lang} {appearance}>
   {#each Object.entries(panels ?? {}) as [id,content] (id)}
     <div slot={id}>{@render content()}</div>
   {/each}

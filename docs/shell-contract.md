@@ -31,6 +31,20 @@ palette, a normal-weight title and a 12 px inline inset. Leave `compactToolbar`
 unset for pages with a standard title and toolbar at every width, including
 device detail pages. [Data table contract](data-table-contract.md)
 
+Set `subpageNavigation: true` to project section links through
+`slot="section-navigation"`. The same links appear in the wide header and
+in a sticky bottom bar at 870 px or less. Set `appearance="settings"` on
+`vyp-ha-tabs` and use navigation state with real link destinations and one
+current page. The settings appearance puts labels beside their icons in the
+header and below them in the bottom bar. The application supplies the links,
+handles route changes, and may combine the slot with the compact table toolbar.
+React uses the `sectionNavigation` prop, Vue the `section-navigation` slot,
+Svelte the `sectionNavigation` snippet and Angular the native slot attribute.
+Use `--ha-shell-min-block-size: 100dvh` to fill an Ingress frame while keeping
+the embedded shell free of a second main landmark. The bottom bar respects the
+host safe-area variables and browser safe-area insets.
+[Home Assistant settings navigation](https://github.com/home-assistant/frontend/blob/20261028.8/src/layouts/hass-tabs-subpage.ts)
+
 Standalone mode docks the sidebar above 870 px of available container width.
 At 870 px or less, it moves the same navigation into a native modal dialog.
 The threshold matches Home Assistant's

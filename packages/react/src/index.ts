@@ -1,15 +1,16 @@
 'use client';
 import {createElement, useLayoutEffect, useRef, type HTMLAttributes, type ReactNode} from 'react';
 import type {NavigationState} from '@vypdev/ha-ui/contracts';
-import type {HaTabs, NavigationSelectionEvent} from '@vypdev/ha-ui/tabs';
+import type {HaTabs, NavigationSelectionEvent, TabsAppearance} from '@vypdev/ha-ui/tabs';
 
 export interface TabsProps extends Pick<HTMLAttributes<HaTabs>,'id'|'className'|'style'|'dir'|'lang'> {
   state: NavigationState;
+  appearance?: TabsAppearance;
   onSelectionRequest?: (event:NavigationSelectionEvent)=>void;
   children?: ReactNode;
 }
 /** Only React bindings; the app explicitly registers the shared element at its client boundary. */
-export function Tabs({state,onSelectionRequest,children,id,className,style,dir,lang}:TabsProps) {
+export function Tabs({state,appearance,onSelectionRequest,children,id,className,style,dir,lang}:TabsProps) {
   const element=useRef<HaTabs|null>(null);
   useLayoutEffect(()=>{element.current!.state=state;},[state]);
   useLayoutEffect(()=>{
@@ -18,7 +19,7 @@ export function Tabs({state,onSelectionRequest,children,id,className,style,dir,l
     host.addEventListener('ha-selection-request',handle);
     return ()=>host.removeEventListener('ha-selection-request',handle);
   },[onSelectionRequest]);
-  return createElement('vyp-ha-tabs',{ref:element,id,className,style,dir,lang},children);
+  return createElement('vyp-ha-tabs',{ref:element,id,className,style,dir,lang,appearance},children);
 }
 export {TextField} from './text-field.js';
 export type {TextFieldProps} from './text-field.js';

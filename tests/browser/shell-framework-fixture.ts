@@ -84,8 +84,10 @@ export function shellAdapterCases(mount: (target: HTMLElement, options: ShellOpt
       await expect.element(page.getByRole('link', {name: 'Overview'})).toBeVisible();
       await page.getByRole('button', {name: 'Close navigation'}).click();
       expect(accepted).toHaveBeenLastCalledWith({open: false, reason: 'dismiss'});
-      await app.update({state: shellState({title: 'Ajustes', context: 'embedded'})});
+      await app.update({state: shellState({title: 'Ajustes', context: 'embedded', subpageNavigation: true})});
       await expect.element(page.getByRole('heading', {name: 'Ajustes'})).toBeVisible();
+      await expect.element(page.getByRole('link', {name: 'Registry'})).toBeVisible();
+      expect(host.shadowRoot!.querySelector('slot[name=section-navigation]')?.parentElement?.className).toBe('bottom-navigation');
       expect(host.shadowRoot!.querySelector('dialog')).toBeNull();
     } finally {await app.unmount();}
     expect(target.querySelector('vyp-ha-app-shell')).toBeNull();

@@ -9,6 +9,26 @@ const renamed = 'Entrance temperature sensor';
 const hallRoute = /#\/devices\/hall-sensor$/u;
 const editRoute = /#\/devices\/hall-sensor\/edit$/u;
 
+async function assertSectionBar(scope: Page | FrameLocator | Locator, compact: boolean, viewportBottom = false) {
+  const shell = scope.locator('vyp-ha-app-shell');
+  const bar = shell.locator(compact ? '.bottom-navigation' : 'header .wide-navigation');
+  await bar.waitFor();
+  const tabs = shell.locator('vyp-ha-tabs[slot=section-navigation]');
+  assert.equal(await tabs.getByRole('link').count(), 4);
+  assert.equal(await tabs.locator('a[aria-current=page]').count(), 1);
+  const dimensions = await bar.evaluate(element => {
+    const box = element.getBoundingClientRect();
+    return [getComputedStyle(element).position, box.height, box.bottom, window.innerHeight];
+  });
+  if (compact) {
+    assert.equal(dimensions[0], 'sticky');
+    assert.equal(dimensions[1], 57);
+    if (viewportBottom) assert.equal(dimensions[2], dimensions[3]);
+  } else {
+    assert.equal(dimensions[1], 56);
+  }
+}
+
 async function assertCompactList(scope: Page | FrameLocator | Locator, leadingSpace: number) {
   const shell = scope.locator('vyp-ha-app-shell');
   await shell.locator('[data-compact-toolbar]').waitFor();
@@ -27,6 +47,7 @@ async function assertCompactList(scope: Page | FrameLocator | Locator, leadingSp
   assert.equal(action.y - header.y, 3.5);
   assert.equal(rtl ? action.x - header.x : header.x + header.width - action.x - action.width, 4);
   assert.equal(firstRow.y - header.y, 113);
+  await assertSectionBar(scope, true);
 }
 
 async function assertWideList(scope: Page | FrameLocator | Locator) {
@@ -47,7 +68,48 @@ async function assertWideList(scope: Page | FrameLocator | Locator) {
   assert.equal(search.height, 32);
   assert.equal(search.y - header.y, 67.5);
   assert.equal((await scope.locator('vyp-ha-data-table .data-row').first().boundingBox())?.height, 60);
+  await assertSectionBar(scope, false);
   return action;
+}
+
+async function exerciseSectionRoutes(page: Page) {
+  const nav = page.getByRole('navigation', {name: 'Devices and services'});
+  const devices = nav.getByRole('link', {name: 'Devices', exact: true});
+  const integrations = nav.getByRole('link', {name: 'Integrations', exact: true});
+  const entities = nav.getByRole('link', {name: 'Entities', exact: true});
+  const helpers = nav.getByRole('link', {name: 'Helpers', exact: true});
+  assert.equal(await devices.getAttribute('aria-current'), 'page');
+  assert.deepEqual(await nav.getByRole('link').evaluateAll(links => links.map(link => link.getAttribute('href'))),
+    ['#/integrations', '#/devices', '#/entities', '#/helpers']);
+  await integrations.press('Enter');
+  await page.waitForURL(/#\/integrations$/u);
+  await page.getByRole('table', {name: 'Integrations'}).getByRole('rowheader', {name: 'Example integration', exact: true}).waitFor();
+  assert.equal(await integrations.evaluate(element => element.matches(':focus')), true);
+  assert.equal(await integrations.getAttribute('aria-current'), 'page');
+  await helpers.click();
+  await page.waitForURL(/#\/helpers$/u);
+  await page.getByText('No helpers configured', {exact: true}).waitFor();
+  await page.reload();
+  await page.getByText('No helpers configured', {exact: true}).waitFor();
+  assert.equal(await helpers.getAttribute('aria-current'), 'page');
+  await page.goBack();
+  await page.getByRole('table', {name: 'Integrations'}).waitFor();
+  await page.setViewportSize({width: 320, height: 760});
+  await assertSectionBar(page, true, true);
+  await entities.click();
+  await page.waitForURL(/#\/entities$/u);
+  assert.equal(await entities.getAttribute('aria-current'), 'page');
+  const hall = page.getByRole('table', {name: 'Entities'}).getByRole('button', {name: 'sensor.hall_temperature', exact: true});
+  await hall.click();
+  await page.waitForURL(hallRoute);
+  await page.getByRole('heading', {name: 'Identification'}).waitFor();
+  assert.equal(await nav.count(), 0);
+  await page.goBack();
+  await hall.waitFor();
+  await devices.click();
+  await page.waitForURL(/#\/devices$/u);
+  await assertCompactList(page, 52);
+  await page.setViewportSize({width: 1280, height: 900});
 }
 
 async function exerciseStandalone(page: Page, url: string) {
@@ -61,6 +123,7 @@ async function exerciseStandalone(page: Page, url: string) {
   const search = page.getByRole('searchbox', {name: 'Search devices'});
   const table = page.getByRole('table');
   const hall = table.getByRole('button', {name: device, exact: true});
+  await exerciseSectionRoutes(page);
   const wideOverflow = await assertWideList(page);
   await search.fill('Hall');
   await wideOverflow.press('Enter');
@@ -252,7 +315,9 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   const frame = page.frameLocator('#example');
   await frame.getByRole('table').waitFor();
   assert.equal(await frame.getByRole('main').count(), 1);
-  assert.equal(await frame.getByRole('navigation').count(), 0);
+  assert.equal(await frame.getByRole('navigation', {name: 'Integration settings'}).count(), 0);
+  await frame.getByRole('navigation', {name: 'Devices and services'}).waitFor();
+  await assertSectionBar(frame, true, true);
   await assertCompactList(frame, 16);
   const send = (snapshot: unknown) => page.locator('#example').evaluate((element, payload) => {
     (element as HTMLIFrameElement).contentWindow!.postMessage({type: 'ha-ui:appearance', snapshot: payload.snapshot}, payload.origin);
@@ -299,6 +364,9 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   assert.equal(await frame.getByRole('button', {name: 'Editar dispositivo'}).evaluate(element => element.matches(':focus')), true);
   await frame.getByRole('button', {name: 'Volver a los dispositivos', exact: true}).click();
   await assertCompactList(frame, 16);
+  await frame.getByRole('navigation', {name: 'Dispositivos y servicios'}).getByRole('link', {name: 'Ayudantes'}).click();
+  await frame.getByText('No hay ayudantes configurados', {exact: true}).waitFor();
+  await frame.getByRole('link', {name: 'Dispositivos', exact: true}).click();
   await frame.getByRole('button', {name: 'Workshop temperature sensor', exact: true}).click();
   const registry = frame.locator('.reference-registry-columns');
   await registry.getByRole('heading', {name: 'Información del dispositivo', exact: true}).waitFor();
@@ -414,12 +482,17 @@ async function exerciseSameDocument(page: Page, url: string) {
   await first.getByRole('table').waitFor();
   await second.getByRole('table').waitFor();
   assert.equal(await page.getByRole('main').count(), 1);
-  assert.equal(await page.getByRole('navigation').count(), 0);
+  assert.equal(await page.getByRole('navigation', {name: 'Integration settings'}).count(), 0);
+  assert.equal(await page.getByRole('navigation', {name: 'Devices and services'}).count(), 2);
   assert.equal(await first.evaluate(element => getComputedStyle(element).getPropertyValue('--primary-text-color').trim()), '#435566');
   await first.evaluate(element => {element.style.width = '320px';});
   await assertCompactList(first, 16);
   assert.equal(await second.locator('[data-compact-toolbar]').count(), 0);
   await assertWideList(second);
+  await first.getByRole('link', {name: 'Helpers', exact: true}).click();
+  await first.getByText('No helpers configured', {exact: true}).waitFor();
+  assert.equal(await second.getByRole('link', {name: 'Devices', exact: true}).getAttribute('aria-current'), 'page');
+  await first.getByRole('link', {name: 'Devices', exact: true}).click();
   await first.getByRole('button', {name: device, exact: true}).click();
   await page.getByRole('button', {name: 'Change appearance'}).click();
   await first.getByRole('heading', {name: 'Identificación'}).waitFor();
@@ -489,6 +562,9 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
       ingressStyleSubpath: base, integratedTableToolbar: true, compactHeaderSearch: true, searchFocusAndSelectionOnResize: true,
       compactHeaderOverflow: {trailingSpace: 52, nativeTarget: 48, ltrAndRtl: true, tabOrder: true, keyboardClosureAndFocusReturn: true, appCommand: true},
       wideHeaderOverflow: {nativeTarget: 48, inlineEndInset: 12, breakpoint: [870, 871], singleVisibleCommand: true, closedOnBreakpointChange: true, wideSearchHeight: 32, wideRowHeight: 60, scrollableToolbar: true, appCommand: true},
+      registrySectionNavigation: {routes: ['integrations', 'devices', 'entities', 'helpers'], breakpoint: [870, 871],
+        reloadAndHistory: true, keyboardActivationPreservedFocus: true, stickyBottomBar: true,
+        localizedIframe: true, isolatedSameDocumentRoutes: true},
       registryEditor: {optionalAlias: true, labels: true, wrappedLabelsAt320: true, keyboardLabelRemoval: true, enabled: true, discardDraft: true},
       registryDetail: {columnCounts: [3, 2, 1], sourceOrder: true, focusOnResize: true, links: true, menu: true, relatedDialog: true, disabledEntities: true},
       selection: true, filterRetention: true, validation: true, pendingAndRetry: true, restoredFocus: true,

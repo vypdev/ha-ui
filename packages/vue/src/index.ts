@@ -1,12 +1,12 @@
 import {nativeHostAttributes} from './native-host-attributes.js';
 import {defineComponent,h,onMounted,onBeforeUnmount,shallowRef,watch,type PropType} from 'vue';
 import type {NavigationState} from '@vypdev/ha-ui/contracts';
-import type {HaTabs,NavigationSelectionEvent} from '@vypdev/ha-ui/tabs';
+import type {HaTabs,NavigationSelectionEvent,TabsAppearance} from '@vypdev/ha-ui/tabs';
 
 /** Vue owns props, slots and subscriptions; all visuals remain in the explicitly registered core. */
 export const Tabs=defineComponent({
   name:'HaUiTabs', inheritAttrs:false,
-  props:{state:{type:Object as PropType<NavigationState>,required:true}},
+  props:{state:{type:Object as PropType<NavigationState>,required:true},appearance:String as PropType<TabsAppearance>},
   emits:{selectionRequest:(_event:NavigationSelectionEvent)=>true},
   setup(props,{attrs,slots,emit}) {
     const element=shallowRef<HaTabs|null>(null);
@@ -17,7 +17,7 @@ export const Tabs=defineComponent({
     });
     watch(()=>props.state,state=>{element.value!.state=state;},{flush:'post'});
     onBeforeUnmount(()=>{element.value!.removeEventListener('ha-selection-request',handle);});
-    return ()=>h('vyp-ha-tabs',{...nativeHostAttributes(attrs),ref:element},slots.default?.());
+    return ()=>h('vyp-ha-tabs',{...nativeHostAttributes(attrs),ref:element,appearance:props.appearance},slots.default?.());
   },
 });
 export {TextField} from './text-field.js';

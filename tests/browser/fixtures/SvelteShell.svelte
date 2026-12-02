@@ -22,6 +22,7 @@
 {#snippet leading()}<span>Before</span>{/snippet}
 {#snippet actions()}<button type="button">Save</button>{/snippet}
 {#snippet sidebar()}<a href="#overview">Overview</a>{/snippet}
+{#snippet sectionNavigation()}<a href="#registry">Registry</a>{/snippet}
 {#snippet more()}<button type="button">More</button>{/snippet}
 {#snippet projectedDevice()}<p>Projected device</p>{/snippet}
 {#if picker}
@@ -38,6 +39,7 @@
 {:else}
 <AppShell state={current.state} sidebar={current.project ? sidebar : undefined}
   leading={current.project ? leading : undefined} actions={current.project ? actions : undefined}
+  sectionNavigation={current.project ? sectionNavigation : undefined}
   onRequest={current.onRequest} onIntent={current.onIntent}>
   <p>Settings content</p>
 </AppShell>

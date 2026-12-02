@@ -1,9 +1,12 @@
 import {afterEach, describe, expect, it} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
 import {registerAppShell} from '../../packages/core/src/components/shell.js';
+import {registerTabs} from '../../packages/core/src/components/tabs.js';
+import {navigationState} from '../../packages/core/src/contracts.js';
 import {shellState, type ShellIntent} from '../../packages/core/src/shell-contracts.js';
 
 registerAppShell();
+registerTabs();
 afterEach(() => document.body.replaceChildren());
 
 async function shell(context: 'standalone' | 'embedded', width: number) {
@@ -74,6 +77,51 @@ describe('application shell', () => {
     expect(getComputedStyle(title).fontWeight).toBe('400');
     expect(getComputedStyle(header.querySelector('.actions')!).color).toBe('rgb(180, 190, 200)');
     expect(getComputedStyle(root.querySelector('.content')!).getPropertyValue('--ha-integrated-table-layout')).toBe('wide');
+  });
+
+  it('moves the same settings links into the bottom bar and keeps the focused link', async () => {
+    const {host, base, content} = await shell('standalone', 1280);
+    const nav = document.createElement('vyp-ha-tabs');
+    nav.slot = 'section-navigation';
+    nav.setAttribute('appearance', 'settings');
+    nav.state = navigationState({kind: 'navigation', label: 'Registry', selected: 'entities', items: [
+      {id: 'integrations', label: 'Integrations', href: '#integrations', iconPath: 'M1 1L4 4Z'},
+      {id: 'devices', label: 'Devices', href: '#devices', iconPath: 'M1 1L4 4Z'},
+      {id: 'entities', label: 'Entities', href: '#entities', iconPath: 'M1 1L4 4Z'},
+      {id: 'helpers', label: 'Helpers', href: '#helpers', iconPath: 'M1 1L4 4Z'},
+    ]});
+    host.append(nav);
+    host.state = {...base, subpageNavigation: true};
+    await host.updateComplete;
+    await nav.updateComplete;
+    const root = host.shadowRoot!;
+    const link = nav.shadowRoot!.querySelector<HTMLAnchorElement>('[aria-current=page]')!;
+    const icon = link.querySelector('svg')!;
+    const label = link.querySelector('.label')!;
+    expect(root.querySelector<HTMLSlotElement>('header .wide-navigation slot')?.assignedElements()).toEqual([nav]);
+    expect(root.querySelector('.bottom-navigation')).toBeNull();
+    expect(icon.getBoundingClientRect().right).toBeLessThan(label.getBoundingClientRect().left);
+    expect(getComputedStyle(link).borderBlockEndWidth).toBe('2px');
+    link.focus();
+    expect(link.matches(':focus')).toBe(true);
+
+    host.style.width = '870px';
+    await expect.poll(() => root.querySelector<HTMLSlotElement>('.bottom-navigation slot')?.assignedElements()).toEqual([nav]);
+    const bottom = root.querySelector('.bottom-navigation')!;
+    expect(root.querySelector('header .wide-navigation')).toBeNull();
+    expect(getComputedStyle(bottom).position).toBe('sticky');
+    expect(bottom.getBoundingClientRect().height).toBe(57);
+    expect(icon.getBoundingClientRect().bottom).toBeLessThan(label.getBoundingClientRect().top);
+    expect(getComputedStyle(link).borderBlockEndWidth).toBe('0px');
+    expect(link.matches(':focus')).toBe(true);
+    expect(link.getAttribute('aria-current')).toBe('page');
+    expect(root.querySelectorAll('slot[name=section-navigation]')).toHaveLength(1);
+
+    content.focus();
+    host.style.width = '871px';
+    await expect.poll(() => root.querySelector<HTMLSlotElement>('header .wide-navigation slot')?.assignedElements()).toEqual([nav]);
+    expect(content.matches(':focus')).toBe(true);
+    expect(nav.shadowRoot!.querySelector('[aria-current=page]')).toBe(link);
   });
 
   it('controls modal requests, restores focus, and preserves projection across desktop and phone layouts', async () => {

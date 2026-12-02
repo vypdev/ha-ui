@@ -5,9 +5,12 @@ import {mountAppearance, type AppearanceContext} from '@vypdev/ha-ui/appearance'
 import {buttonState} from '@vypdev/ha-ui/button-contracts';
 import {registerButton} from '@vypdev/ha-ui/button';
 import {registerCard} from '@vypdev/ha-ui/card';
+import {navigationState} from '@vypdev/ha-ui/contracts';
 import {registerTile} from '@vypdev/ha-ui/dashboard';
+import {dataTableState} from '@vypdev/ha-ui/data-table-contracts';
 import {registerDataTable} from '@vypdev/ha-ui/data-table';
 import {registerDialog} from '@vypdev/ha-ui/dialog';
+import {feedbackState} from '@vypdev/ha-ui/feedback-contracts';
 import {registerFeedback} from '@vypdev/ha-ui/feedback';
 import {registerField} from '@vypdev/ha-ui/field';
 import {listState} from '@vypdev/ha-ui/interactive-row-contracts';
@@ -19,12 +22,16 @@ import {registerSelect} from '@vypdev/ha-ui/select';
 import {shellState} from '@vypdev/ha-ui/shell-contracts';
 import {registerAppShell} from '@vypdev/ha-ui/shell';
 import {registerSwitch} from '@vypdev/ha-ui/switch';
+import {registerTabs} from '@vypdev/ha-ui/tabs';
 import {registerTextArea} from '@vypdev/ha-ui/textarea';
 import {toastState} from '@vypdev/ha-ui/toast-contracts';
 import {registerToast} from '@vypdev/ha-ui/toast';
 import {createDeviceList} from './device-list.js';
 import {createDeviceDetail, createDeviceEditor} from './device-view.js';
-import {copyFor, initialDevices, routeHref, type Device, type Route} from './model.js';
+import {
+  copyFor, initialDevices, registrySectionIcons, registrySections, routeHref, sectionRoute,
+  type Copy, type Device, type Route,
+} from './model.js';
 
 interface ConfigurationOptions {
   context: AppearanceContext;
@@ -66,11 +73,13 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   registerSwitch(registry);
   registerDialog(registry);
   registerFeedback(registry);
+  registerTabs(registry);
   registerToast(registry);
 
   const appearance = mountAppearance(root, options.context, options.appearance);
   const shell = document.createElement('vyp-ha-app-shell');
   const sidebar = document.createElement('vyp-ha-list');
+  const sections = document.createElement('vyp-ha-tabs');
   const back = document.createElement('vyp-ha-button');
   const edit = document.createElement('vyp-ha-button');
   const content = document.createElement('div');
@@ -81,13 +90,15 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   content.tabIndex = -1;
   if (options.context === 'ingress') content.setAttribute('role', 'main');
   sidebar.slot = 'sidebar';
+  sections.slot = 'section-navigation';
+  sections.setAttribute('appearance', 'settings');
   back.slot = 'leading';
   edit.slot = 'actions';
   back.className = 'reference-device-toolbar-button';
   edit.className = 'reference-device-toolbar-button';
   back.append(backIcon);
   edit.append(editIcon);
-  shell.append(sidebar, back, edit, content, toast);
+  shell.append(sidebar, back, edit, sections, content, toast);
 
   let devices = [...(options.devices ?? initialDevices)];
   let route: Route = {kind: 'list'};
@@ -96,9 +107,12 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   let disposed = false;
   let editor: ReturnType<typeof createDeviceEditor> | undefined;
   let editorId: string | undefined;
+  let sectionPage = 0;
   const list = createDeviceList(document, navigate);
   shell.append(list.headerActions);
   const detail = createDeviceDetail(document);
+  const overview = document.createElement('vyp-ha-data-table');
+  const helpers = document.createElement('vyp-ha-feedback');
 
   back.addEventListener('ha-press-request', event => {
     if (!event.defaultPrevented) navigate({kind: 'list'});
@@ -111,6 +125,22 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
     event.preventDefault();
     navigate({kind: 'list'});
   });
+  sections.addEventListener('ha-selection-request', event => {
+    const section = registrySections.find(id => id === event.detail.id);
+    if (event.defaultPrevented || !section) return;
+    event.preventDefault();
+    navigate(sectionRoute(section), false, false);
+  });
+  overview.addEventListener('ha-data-table-request', event => {
+    if (event.defaultPrevented || route.kind !== 'section') return;
+    if (event.detail.kind === 'open-row' && route.section === 'entities') {
+      navigate({kind: 'detail', id: event.detail.rowId});
+    } else if (event.detail.kind === 'page') {
+      sectionPage = event.detail.page;
+      const {locale} = appearance.current;
+      refreshSection(route.section, copyFor(locale), locale);
+    }
+  });
   shell.addEventListener('ha-shell-request', event => {
     if (event.defaultPrevented) return;
     drawerOpen = event.detail.open;
@@ -122,16 +152,19 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
     refreshToast();
   });
 
-  function navigate(next: Route, replace = false) {
+  function navigate(next: Route, replace = false, focusPage = true) {
     options.onNavigate?.(next, replace);
-    show(next, true);
+    show(next, focusPage);
   }
 
   function show(next: Route, focusPage = false) {
     if (disposed) return;
     const previous = route;
-    const device = next.kind === 'list' ? undefined : devices.find(device => device.id === next.id);
-    route = device ? next : {kind: 'list'};
+    const device = next.kind === 'detail' || next.kind === 'edit' ? devices.find(device => device.id === next.id) : undefined;
+    route = device || next.kind === 'section' ? next : {kind: 'list'};
+    const section = route.kind === 'section' ? route.section : undefined;
+    const previousSection = previous.kind === 'section' ? previous.section : undefined;
+    if (section !== previousSection) sectionPage = 0;
     drawerOpen = false;
     const closeEditor = editor && (route.kind !== 'edit' || route.id !== editorId);
     if (closeEditor) {
@@ -140,9 +173,13 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
       editorId = undefined;
     }
     refresh();
-    const view = device ? detail.element : list.element;
-    const changedPage = content.firstElementChild !== view || (previous.kind !== 'list' && device && previous.id !== device.id);
+    const view = device ? detail.element : section === 'helpers' ? helpers : section ? overview : list.element;
+    const changedDevice = device && (previous.kind === 'detail' || previous.kind === 'edit') && previous.id !== device.id;
+    const changedPage = content.firstElementChild !== view || section !== previousSection || changedDevice;
     if (content.firstElementChild !== view) content.replaceChildren(view);
+    if (changedPage && options.context !== 'embedded') {
+      document.defaultView!.scrollTo({top: 0, behavior: 'instant'});
+    }
     if (device && route.kind === 'edit' && !editor) {
       const returnToDetail = () => navigate({kind: 'detail', id: device.id}, true);
       const activeEditor = createDeviceEditor(document, device, options.save, nextDevice => {
@@ -162,7 +199,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
       });
     } else if (focusPage && changedPage) {
       content.focus({preventScroll: true});
-      content.scrollIntoView({block: 'nearest'});
+      if (options.context === 'embedded') content.scrollIntoView({block: 'nearest'});
     }
   }
 
@@ -171,14 +208,51 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
     toast.state = toastState({open: showSaved, message: copy.saved, dismissLabel: copy.close, timeoutMs: 6000});
   }
 
+  function refreshSection(section: Extract<Route, {kind: 'section'}>['section'], copy: Copy, locale: string) {
+    if (section === 'helpers') {
+      helpers.state = feedbackState({kind: 'empty', title: copy.emptyHelpers});
+      return;
+    }
+    if (section === 'entities') {
+      overview.state = dataTableState({
+        label: copy.entities, locale, page: sectionPage,
+        columns: [{id: 'entity', label: copy.entityColumn}, {id: 'device', label: copy.deviceColumn, showNarrow: true}],
+        rows: devices.map(device => ({id: device.id, openable: true, cells: {entity: device.entityId, device: device.name}})),
+      });
+      return;
+    }
+    const integrations = new Map<string, number>();
+    for (const device of devices) {
+      const label = device.registration?.detail?.integration.label ?? copy.exampleIntegration;
+      integrations.set(label, (integrations.get(label) ?? 0) + 1);
+    }
+    overview.state = dataTableState({
+      label: copy.integrations, locale, page: sectionPage,
+      columns: [{id: 'integration', label: copy.integrationColumn}, {id: 'devices', label: copy.sectionDevices, numeric: true, showNarrow: true}],
+      rows: [...integrations].map(([integration, devices], index) => ({id: `integration-${index}`, cells: {integration, devices}})),
+    });
+  }
+
   function refresh() {
     const {locale} = appearance.current;
     const copy = copyFor(locale);
-    const activeId = route.kind === 'list' ? null : route.id;
+    const activeId = route.kind === 'detail' || route.kind === 'edit' ? route.id : null;
     const device = devices.find(item => item.id === activeId);
-    shell.state = shellState({title: device?.name ?? copy.devices,
-      context: options.context === 'standalone' ? 'standalone' : 'embedded', drawerOpen, compactToolbar: !device,
+    const section = route.kind === 'section' ? route.section : 'devices';
+    const title = device?.name ?? (section === 'devices' ? copy.devices : copy[section]);
+    shell.state = shellState({title,
+      context: options.context === 'standalone' ? 'standalone' : 'embedded', drawerOpen,
+      compactToolbar: route.kind === 'list', subpageNavigation: !device,
       navigationLabel: copy.navigation, openLabel: copy.openNavigation, closeLabel: copy.closeNavigation});
+    if (!device) {
+      sections.state = navigationState({
+        kind: 'navigation', label: copy.registrySections, selected: section,
+        scrollStartLabel: copy.scrollSectionsStart, scrollEndLabel: copy.scrollSectionsEnd,
+        items: registrySections.map(id => ({
+          id, label: id === 'devices' ? copy.sectionDevices : copy[id], href: routeHref(sectionRoute(id)), iconPath: registrySectionIcons[id],
+        })),
+      });
+    }
     sidebar.state = listState({label: copy.navigation, items: [{id: 'devices', label: copy.devices, href: routeHref({kind: 'list'}), current: route.kind === 'list'}]});
     back.hidden = !device;
     edit.hidden = !device;
@@ -188,6 +262,10 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
     if (device) {
       list.deactivate();
       detail.refresh(device, copy, locale);
+    } else if (route.kind === 'section') {
+      list.deactivate();
+      detail.deactivate();
+      refreshSection(route.section, copy, locale);
     } else {
       detail.deactivate();
       list.refresh(devices, copy, locale);

@@ -1,3 +1,7 @@
+[data-vyp-ha-context=standalone] > vyp-ha-app-shell {
+  --ha-shell-min-block-size: 100dvh;
+}
+
 vyp-ha-app-shell[data-reference-device-detail] {
   container: reference-device-shell / inline-size;
 }

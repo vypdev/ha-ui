@@ -62,8 +62,23 @@ export const areas = ['hall', 'patio', 'workshop'] as const;
 export const deviceLabels = ['priority', 'guest'] as const;
 export const temperaturePath = 'M15 13V5A3 3 0 0 0 9 5V13A5 5 0 1 0 15 13M12 20A3 3 0 0 1 11 14V5A1 1 0 0 1 13 5V14A3 3 0 0 1 12 20Z';
 
+export const registrySections = ['integrations', 'devices', 'entities', 'helpers'] as const;
+export type RegistrySection = typeof registrySections[number];
+
+// Material Design Icons 7.4.47, Pictogrammers, Apache 2.0. See packages/core/NOTICE.
+export const registrySectionIcons: Readonly<Record<RegistrySection, string>> = {
+  integrations: 'M20.5,11H19V7C19,5.89 18.1,5 17,5H13V3.5A2.5,2.5 0 0,0 10.5,1A2.5,2.5 0 0,0 8,3.5V5H4A2,2 0 0,0 2,7V10.8H3.5C5,10.8 6.2,12 6.2,13.5C6.2,15 5,16.2 3.5,16.2H2V20A2,2 0 0,0 4,22H7.8V20.5C7.8,19 9,17.8 10.5,17.8C12,17.8 13.2,19 13.2,20.5V22H17A2,2 0 0,0 19,20V16H20.5A2.5,2.5 0 0,0 23,13.5A2.5,2.5 0 0,0 20.5,11Z',
+  devices: 'M3 6H21V4H3C1.9 4 1 4.9 1 6V18C1 19.1 1.9 20 3 20H7V18H3V6M13 12H9V13.78C8.39 14.33 8 15.11 8 16C8 16.89 8.39 17.67 9 18.22V20H13V18.22C13.61 17.67 14 16.88 14 16S13.61 14.33 13 13.78V12M11 17.5C10.17 17.5 9.5 16.83 9.5 16S10.17 14.5 11 14.5 12.5 15.17 12.5 16 11.83 17.5 11 17.5M22 8H16C15.5 8 15 8.5 15 9V19C15 19.5 15.5 20 16 20H22C22.5 20 23 19.5 23 19V9C23 8.5 22.5 8 22 8M21 18H17V10H21V18Z',
+  entities: 'M11,13.5V21.5H3V13.5H11M12,2L17.5,11H6.5L12,2M17.5,13C20,13 22,15 22,17.5C22,20 20,22 17.5,22C15,22 13,20 13,17.5C13,15 15,13 17.5,13Z',
+  helpers: 'M21.71 20.29L20.29 21.71A1 1 0 0 1 18.88 21.71L7 9.85A3.81 3.81 0 0 1 6 10A4 4 0 0 1 2.22 4.7L4.76 7.24L5.29 6.71L6.71 5.29L7.24 4.76L4.7 2.22A4 4 0 0 1 10 6A3.81 3.81 0 0 1 9.85 7L21.71 18.88A1 1 0 0 1 21.71 20.29M2.29 18.88A1 1 0 0 0 2.29 20.29L3.71 21.71A1 1 0 0 0 5.12 21.71L10.59 16.25L7.76 13.42M20 2L16 4V6L13.83 8.17L15.83 10.17L18 8H20L22 4Z',
+};
+
 const english = {
   devices: 'Integration devices', navigation: 'Integration settings', openNavigation: 'Open navigation',
+  registrySections: 'Devices and services', sectionDevices: 'Devices', integrations: 'Integrations', entities: 'Entities', helpers: 'Helpers',
+  integrationColumn: 'Integration', entityColumn: 'Entity', deviceColumn: 'Device', exampleIntegration: 'Example integration',
+  emptyHelpers: 'No helpers configured',
+  scrollSectionsStart: 'Scroll to first section', scrollSectionsEnd: 'Scroll to last section',
   closeNavigation: 'Close navigation', back: 'Back to devices', search: 'Search devices',
   name: 'Display name', area: 'Area', temperature: 'Temperature', unassigned: 'Unassigned',
   hall: 'Hall', patio: 'Patio', workshop: 'Workshop', unavailable: 'Unavailable',
@@ -94,6 +109,10 @@ export type Copy = typeof english;
 
 const spanish: Copy = {
   devices: 'Dispositivos de la integración', navigation: 'Ajustes de la integración', openNavigation: 'Abrir navegación',
+  registrySections: 'Dispositivos y servicios', sectionDevices: 'Dispositivos', integrations: 'Integraciones', entities: 'Entidades', helpers: 'Ayudantes',
+  integrationColumn: 'Integración', entityColumn: 'Entidad', deviceColumn: 'Dispositivo', exampleIntegration: 'Integración de ejemplo',
+  emptyHelpers: 'No hay ayudantes configurados',
+  scrollSectionsStart: 'Desplazar a la primera sección', scrollSectionsEnd: 'Desplazar a la última sección',
   closeNavigation: 'Cerrar navegación', back: 'Volver a los dispositivos', search: 'Buscar dispositivos',
   name: 'Nombre visible', area: 'Área', temperature: 'Temperatura', unassigned: 'Sin asignar',
   hall: 'Entrada', patio: 'Patio', workshop: 'Taller', unavailable: 'No disponible',
@@ -129,13 +148,21 @@ export function areaName(copy: Copy, area: string | null): string {
   return known ? copy[known] : area ?? copy.unassigned;
 }
 
-export type Route = {kind: 'list'} | {kind: 'detail' | 'edit'; id: string};
+export type Route = {kind: 'list'} | {kind: 'section'; section: Exclude<RegistrySection, 'devices'>} | {kind: 'detail' | 'edit'; id: string};
+
+export function sectionRoute(section: RegistrySection): Route {
+  return section === 'devices' ? {kind: 'list'} : {kind: 'section', section};
+}
 
 export function routeHref(route: Route): string {
-  return route.kind === 'list' ? '#/devices' : `#/devices/${encodeURIComponent(route.id)}${route.kind === 'edit' ? '/edit' : ''}`;
+  if (route.kind === 'list') return '#/devices';
+  if (route.kind === 'section') return `#/${route.section}`;
+  return `#/devices/${encodeURIComponent(route.id)}${route.kind === 'edit' ? '/edit' : ''}`;
 }
 
 export function parseRoute(hash: string): Route {
+  const section = registrySections.find(candidate => hash === `#/${candidate}`);
+  if (section) return sectionRoute(section);
   const match = /^#\/devices\/([^/]+)(\/edit)?$/u.exec(hash);
   if (match) {
     try {return {kind: match[2] ? 'edit' : 'detail', id: decodeURIComponent(match[1])};}

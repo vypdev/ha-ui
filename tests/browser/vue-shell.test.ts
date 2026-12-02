@@ -12,6 +12,7 @@ shellAdapterCases(async (target, initial) => {
     ...(options.value.project ? {
       leading: () => h('span', null, 'Before'), actions: () => h('button', null, 'Save'),
       sidebar: () => h('a', {href: '#overview'}, 'Overview'),
+      'section-navigation': () => h('a', {href: '#registry'}, 'Registry'),
     } : {}),
   })});
   app.mount(target);

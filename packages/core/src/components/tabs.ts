@@ -5,6 +5,7 @@ import {navigationState, type NavigationItem, type NavigationKind, type Navigati
 
 export interface NavigationSelectionDetail { readonly kind: NavigationKind; readonly id: string; }
 export type NavigationSelectionEvent = CustomEvent<NavigationSelectionDetail>;
+export type TabsAppearance = 'settings';
 
 /** A controlled HA-style navigation bar or local, manually activated panel tabs. */
 export class HaTabs extends LitElement {
@@ -56,6 +57,43 @@ export class HaTabs extends LitElement {
       outline:var(--vyp-ha-focus-ring,var(--wa-focus-ring,solid 2px var(--vyp-ha-primary,#989898))); outline-offset:-5px; }
     a[aria-disabled=true],button[part=item]:disabled { cursor:not-allowed; }
     a[aria-disabled=true] .content,button[part=item]:disabled .content { opacity:.5; }
+    :host([appearance=settings]) {font-weight: var(--ha-font-weight-normal, 400);}
+    :host([appearance=settings]) :is(.frame, .bar) {background: transparent; border: 0;}
+    :host([appearance=settings]) .items {align-items: stretch; justify-content: safe center; width: 100%;}
+    :host([appearance=settings]) a[part=item] {
+      flex: 0 1 auto; min-inline-size: 64px; max-inline-size: 45%; overflow: hidden;
+      justify-content: center; align-items: center; color: var(--sidebar-text-color, var(--primary-text-color, #141414)); opacity: 1;
+    }
+    :host([appearance=settings]) a[part=item]::before, :host([appearance=settings]) a[part=item]::after {
+      content: ""; inline-size: var(--ha-space-8, 32px); min-inline-size: 0;
+    }
+    :host([appearance=settings]) .content {flex: none; min-inline-size: 0; max-inline-size: 100%; padding: 0;}
+    :host([appearance=settings]) .label {min-inline-size: 0; overflow: hidden; text-overflow: ellipsis;}
+    :host([appearance=settings]) .icon {fill: currentColor;}
+    :host([appearance=settings]) a[aria-current=page] {
+      color: var(--primary-color, #009ac7); border-color: currentColor;
+    }
+    :host([appearance=settings]) a[part=item]:focus-visible {
+      outline: var(--vyp-ha-focus-ring, var(--wa-focus-ring, 2px solid #989898));
+      outline-offset: calc(-1 * var(--wa-focus-ring-width, 2px));
+      background: color-mix(in srgb, var(--secondary-text-color, #595959) 8%, transparent);
+    }
+    :host([appearance=settings]) a[part=item]:focus-visible .content {outline: none;}
+    @media (hover: hover) {
+      :host([appearance=settings]) a[part=item]:hover:not([aria-disabled=true]) {background: color-mix(in srgb, currentColor 8%, transparent);}
+    }
+    @container style(--ha-subpage-navigation-layout: compact) {
+      :host([appearance=settings]) .bar {padding-inline: var(--ha-space-4, 16px);}
+      :host([appearance=settings]) .items {justify-content: space-around;}
+      :host([appearance=settings]) a[part=item] {flex: 1 1 0; font-size: var(--ha-font-size-s, 12px);}
+      :host([appearance=settings]) a[part=item]::before, :host([appearance=settings]) a[part=item]::after {display: none;}
+      :host([appearance=settings]) a[aria-current=page] {border-block-end: 0;}
+      :host([appearance=settings]) .content {
+        flex-direction: column; gap: var(--ha-space-1, 4px); padding: 0 4px;
+      }
+      :host([appearance=settings]) .icon + .label:not([hidden]) {margin-inline-start: 0;}
+      :host([appearance=settings]) .label {max-inline-size: 100%;}
+    }
     [hidden] { display:none !important; }
   `;
   #model = navigationState({kind:'navigation',label:'Sections',selected:null,items:[]});

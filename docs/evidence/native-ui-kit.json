@@ -13857,12 +13857,37 @@
       "revision": "99748b46ed671fa0ceddc00991cf03ea78268f69",
       "playwrightImageSha256": "f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
       "sourceTestsPassed": 3076, "packagedChecksPassed": 18, "ssrFrameworks": ["Next.js", "Nuxt", "SvelteKit"], "browserEnginesPassed": 3,
+      "staticCatalog": {"phasesPassed": 16, "stories": 292, "docs": 36, "combinations": 976, "runtimeErrors": 0, "externalRequests": 0, "badAssets": 0, "buildArtifactGenerated": true},
       "exactWholeFrames": {"chip": 156, "badge": 60}, "firstTabAssistChipChangedPixels": [1, 1, 1, 2, 1, 1, 1, 1],
       "chipReceiptSha256": "f37a9adbccdc9203ca6a6b261287640db1700a24747c9f733f4bec97ef71fa00",
       "badgeReceiptSha256": "d498b898cf3590e673d41514564fd74182df09789bc7a7a88a8e70c0a49b17d0"
     },
     "remaining": "The original's four navigation tabs, full-page and control raster, identical registry data and affected inline widths, and genuine Supervisor Ingress on this archive remain open. The native reference uses Home Assistant Container. Two light/dark browser sessions reported one page error each under loopback-only request routing and still returned all requested measurements.",
     "receiptSha256": {"native": "26569b8d18701dcefe48443c50bac7b1bd6ba5475bff9cbe5fe0efe64f60ffb4", "pairedCandidateMatrix": "5e5d1df7f07428bf996713b12250897d5e9da46c6055db185a95e0df2930b68f", "packedReferencePages": "24023bc7c4342b806918bd275722ddaa4eb746af0801224c8f2f3e55bb98c335", "packedFrameworks": "c3feb37ae78631f59ec10b3b987953858c4b886cb1ac108aa795af0a43dc9ea4"}
+  },
+  "registrySectionNavigationQualification": {
+    "reference": "Home Assistant Core 2026.11.3 / frontend 20261028.8, Devices in the stock Devices & services dashboard on a disposable loopback-only Home Assistant Container with Demo data.",
+    "referenceSource": "https://github.com/home-assistant/frontend/blob/20261028.8/src/layouts/hass-tabs-subpage.ts",
+    "referenceImageSha256": "24e541ddae5818bf8eb27898b9ba00d0c344a655aa5097e9e9bd4b19356be847",
+    "coreCohort": "sha256:fa81816cca87f3b4bb8b9419201c85c6a690ac62462904cc6e92f82964591f87",
+    "archiveSha256": "827f1751629c5eb0db68ac3dd981e4b09d6a1c60e9a15c7b7489fb60e2605425",
+    "matrix": {
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "widthsCssPixels": [320, 360, 768, 870, 871, 1024, 1280, 1600], "themes": ["light", "dark"],
+      "candidateLocales": ["en", "es"], "candidateDirections": ["ltr", "rtl"], "candidateContexts": ["standalone", "separate-origin iframe"],
+      "nativeMeasurements": 48, "candidateMeasurementsPassed": 384, "candidateRuntimeErrors": 0, "candidateAssetFailures": 0, "candidateExternalRequests": 0
+    },
+    "matchedStandaloneMeasurements": {
+      "pairs": 48, "navigationLinks": 192, "maxBarLinkAndLabelBoundsDifferenceCssPixels": 0,
+      "exactLabelFontSizeWeightAndColor": true, "exactBarBackgroundAndIndicatorThickness": true,
+      "wideIconBoundsExact": true, "compactIconOriginsAndWidthsExact": true,
+      "compactIconMeasurement": "The original icon wrapper includes the 4 px margin below the 24 px icon. The kit measures its 24 px SVG and sets the same 4 px gap. Both place the label at the same coordinate."
+    },
+    "installedBehavior": "The app renders four application-owned destinations and supports reload and history navigation. Entities link to available device details. The Helpers example renders an empty state. The same-document fixture isolates the active route in two integrations. The frame keeps one main landmark and receives live Spanish dark RTL appearance. All three engines preserved the identity and focus of the same link at 871, 870 and 871 px again and through keyboard activation.",
+    "packageBaseVerification": {"reproducibleArchives": 5, "cleanOfflineInstallation": true, "browser": "Chromium", "frameworks": ["React", "Vue", "Angular", "Svelte"], "referenceContexts": ["standalone", "separate-origin iframe", "same-document"]},
+    "sourceVerification": {"testFiles": 233, "testsPassed": 3077, "fullyCoveredAuthoredFiles": 282, "emptyFiles": 3, "allFourCoverageMetricsPercent": 100, "strictTypes": true, "pinnedCatalogSdk": true},
+    "remaining": "The measurements cover rendered navigation geometry and style in the Devices route. The other three routes use reference application data and composition. Whole-page raster comparison with equivalent registry data, physical devices, Companion and genuine Supervisor Ingress on this archive remain open. Three native sessions reported one page error each under loopback-only request routing and returned all requested measurements.",
+    "receiptSha256": {"native": "8c730e6e850daf4caefd7b6838d06b769c20f5c01de91b241e29cf5fd2bbee4e", "pairedCandidateMatrix": "060a2b952c30686fcf32079c69afc0a8b8f95fd3c2d2113aa8db79865dbd3e05", "focus": "b8caa67a5cdb154180c28bec0159d24bd38b817bb917c988bee820e1b7e2072c", "packedReferencePages": "2c1d95a08bef18dc49da4f530fcc6bf01a4048316a4893d7caa050483442d2dc", "packedFrameworks": "28b550d208e0c5e9eaa031b79b8853ac32943da75382c797229fe4b716ad3b69"}
   },
   "safariStandalonePageZoom": {
     "candidate": "Standalone production reference app from the deviceDetailComposition bundle, served on loopback. A test observer records trusted input and layout on the three routes.",

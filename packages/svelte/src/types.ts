@@ -1,9 +1,10 @@
 import type {Snippet} from 'svelte';
 import type {HTMLAttributes} from 'svelte/elements';
 import type {NavigationState} from '@vypdev/ha-ui/contracts';
-import type {NavigationSelectionEvent} from '@vypdev/ha-ui/tabs';
+import type {NavigationSelectionEvent, TabsAppearance} from '@vypdev/ha-ui/tabs';
 export interface TabsProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'|'style'|'lang'|'dir'> {
   state:NavigationState;
+  appearance?:TabsAppearance;
   onSelectionRequest?:(event:NavigationSelectionEvent)=>void;
   panels?:Readonly<Record<string,Snippet>>;
 }
@@ -205,6 +206,7 @@ export interface AppShellProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 
   children?: Snippet;
   sidebar?: Snippet;
   leading?: Snippet;
+  sectionNavigation?: Snippet;
   actions?: Snippet;
   onRequest?: (event: ShellRequestEvent) => void;
   onIntent?: (detail: ShellIntent) => void;

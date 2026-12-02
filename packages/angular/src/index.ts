@@ -1,11 +1,12 @@
 import {Component,ElementRef,EventEmitter,Input,Output,Renderer2,inject,type OnChanges,type OnDestroy} from '@angular/core';
 import type {NavigationState} from '@vypdev/ha-ui/contracts';
-import type {HaTabs,NavigationSelectionEvent} from '@vypdev/ha-ui/tabs';
+import type {HaTabs,NavigationSelectionEvent,TabsAppearance} from '@vypdev/ha-ui/tabs';
 
 /** Angular owns the light DOM; the registered core host alone owns its visual Shadow DOM. */
-@Component({selector:'vyp-ha-tabs',standalone:true,template:'<ng-content />'})
+@Component({selector:'vyp-ha-tabs',standalone:true,template:'<ng-content />',host:{'[attr.appearance]':'appearance'}})
 export class Tabs implements OnChanges,OnDestroy {
   @Input({required:true}) state!:NavigationState;
+  @Input() appearance?:TabsAppearance;
   @Output() readonly selectionRequest=new EventEmitter<NavigationSelectionEvent>(false);
   readonly #host=inject<ElementRef<HaTabs>>(ElementRef).nativeElement;
   readonly #renderer=inject(Renderer2);

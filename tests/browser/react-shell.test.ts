@@ -13,6 +13,7 @@ shellAdapterCases(async (target, initial) => {
     state: options.state, onRequest: options.onRequest, onIntent: options.onIntent,
     ...(options.project ? {
       leading: h('span', null, 'Before'), actions: h('button', null, 'Save'), sidebar: h('a', {href: '#overview'}, 'Overview'),
+      sectionNavigation: h('a', {href: '#registry'}, 'Registry'),
     } : {}),
   }, h('p', null, 'Settings content')))));
   await draw();
