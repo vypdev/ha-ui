@@ -342,7 +342,14 @@ test('combines the toolbar at desktop width and adapts to both a docked pane and
   expect(header.top).toBe(tools.bottom);
   expect(header.height).toBe(57);
   expect(getComputedStyle(root.querySelector('.header')!).fontSize).toBe('14px');
-  expect(getComputedStyle(root.querySelector('.data-row')!).fontSize).toBe('12.25px');
+  const [firstDataRow, secondRow, , lastRow] = root.querySelectorAll('.data-row');
+  expect(getComputedStyle(firstDataRow).fontSize).toBe('12.25px');
+  expect(getComputedStyle(firstDataRow).lineHeight).toBe('14.7px');
+  expect(getComputedStyle(firstDataRow).borderBlockStartWidth).toBe('0px');
+  expect(getComputedStyle(firstDataRow, '::after').content).toBe('none');
+  expect(getComputedStyle(secondRow).borderBlockStartWidth).toBe('1px');
+  expect(secondRow.getBoundingClientRect().top).toBe(firstDataRow.getBoundingClientRect().bottom);
+  expect(getComputedStyle(lastRow, '::after').insetBlockEnd).toBe('-1px');
   const rects = [searchRoot.querySelector('.toggle')!, root.querySelector('[slot=before-search]')!,
     searchRoot.querySelector('.search')!, ...root.querySelectorAll('.table-tools vyp-ha-menu')]
     .map(element => element.getBoundingClientRect());
@@ -392,10 +399,14 @@ test('combines the toolbar at desktop width and adapts to both a docked pane and
   table.style.width = '320px';
   await expect.poll(() => searchRoot.querySelector('[data-compact]')).not.toBeNull();
   const narrowSearch = searchRoot.querySelector('.search')!;
+  const searchRow = searchRoot.querySelector('.table-search')!;
   const rail = searchRoot.querySelector('.table-commands')!;
   expect(narrowSearch.getBoundingClientRect().height).toBe(40);
   expect(narrowSearch.getBoundingClientRect().width).toBe(288);
   expect(narrowSearch.getBoundingClientRect().bottom).toBeLessThan(rail.getBoundingClientRect().top);
+  expect(searchRow.getBoundingClientRect().bottom).toBe(rail.getBoundingClientRect().top);
+  expect(getComputedStyle(rail).borderBlockStartWidth).toBe('0px');
+  expect(getComputedStyle(rail).boxShadow).toContain('0px -1px 0px 0px');
   expect(rail.getBoundingClientRect().height).toBe(57);
   expect(rail.scrollWidth).toBeGreaterThan(rail.clientWidth);
   await click('Filters');

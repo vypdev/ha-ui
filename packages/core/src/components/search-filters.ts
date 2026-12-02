@@ -347,9 +347,10 @@ export class HaSearchFilters extends LitElement {
       }
       .table-commands {
         box-sizing: border-box; display: flex; flex-wrap: nowrap; align-items: center;
-        gap: var(--ha-space-4, 16px); min-block-size: 57px; padding: 5px 16px 6px;
+        gap: var(--ha-space-4, 16px); min-block-size: 57px; padding: 6px 16px;
         overflow-x: auto; scrollbar-width: none;
-        border-block: 1px solid var(--_divider);
+        border-block-end: 1px solid var(--_divider);
+        box-shadow: 0 -1px 0 var(--_divider);
       }
       .table-commands > * {flex: none; order: 0;}
       .table-commands .toggle {flex: none; order: 0;}
@@ -358,7 +359,7 @@ export class HaSearchFilters extends LitElement {
       .table-commands button {white-space: nowrap;}
       [data-table-dock] .table-commands {
         display: grid; grid-template-columns: calc(var(--_pane-width) - 16px) auto minmax(max-content, 1fr);
-        min-block-size: 56px; block-size: 56px; padding-block: 0; border-block-start: 0;
+        min-block-size: 56px; block-size: 56px; padding-block: 0;
       }
       [data-table-dock] .toolbar {position: var(--ha-compact-toolbar-position, relative);}
       [data-table-dock] ::slotted([slot=before-search]) {grid-column: 2;}

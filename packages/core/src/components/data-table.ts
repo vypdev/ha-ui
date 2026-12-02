@@ -107,6 +107,7 @@ export class HaDataTable extends LitElement {
     .frame[data-integrated] { border-radius: 0; border-inline: 0; border-block-start: 0; container-type: inline-size; }
     .frame[data-integrated] .data-row {
       font-size: var(--ha-data-table-compact-font-size, .875em);
+      line-height: var(--ha-line-height-condensed, 1.2);
       letter-spacing: var(--ha-data-table-row-letter-spacing, .0178571429em);
     }
     .frame > :is(.toolbar, .pagination) { flex: none; }
@@ -116,6 +117,9 @@ export class HaDataTable extends LitElement {
       align-items: center; min-block-size: var(--data-table-row-height, 60px);
     }
     .row::after { content: ''; position: absolute; inset: auto 0 0; border-block-end: 1px solid var(--_table-border); pointer-events: none; }
+    .frame[data-integrated] .data-row + .data-row { border-block-start: 1px solid var(--_table-border); }
+    .frame[data-integrated] .data-row:not(:last-child)::after { content: none; }
+    .frame[data-integrated] .data-row:last-child::after { inset-block-end: -1px; }
     .header-group { position: sticky; inset-block-start: 0; z-index: 2; }
     .header { min-block-size: var(--ha-data-table-header-height, 57px); background: var(--_table-surface); }
     .cell { min-inline-size: 0; padding: 8px var(--ha-space-4, 16px); overflow-wrap: anywhere; }
@@ -216,7 +220,6 @@ export class HaDataTable extends LitElement {
       }
       .frame[data-integrated] .data-row {
         min-block-size: var(--ha-data-table-narrow-row-height, 72px);
-        line-height: var(--ha-line-height-condensed, 1.2);
       }
       .frame[data-integrated] .cell[data-fold] { display: none; }
       .frame[data-integrated] .data-row .cell[data-numeric] {
