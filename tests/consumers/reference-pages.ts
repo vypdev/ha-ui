@@ -858,6 +858,9 @@ async function exerciseRegistryFacetFilters(page: Page, url: string) {
   await command('Areas').click();
   await option('Workshop').check();
   await command('Show 3 results').click();
+  const activeFilters = table.getByRole('button', {name: 'Filters (4)', exact: true});
+  await activeFilters.waitFor();
+  assert.equal(await activeFilters.evaluate(button => button.matches(':focus')), true);
   const row = table.getByRole('button', {name: /^Fixture device (1|3|63)$/u});
   assert.deepEqual(await row.evaluateAll(nodes => nodes.map(node => node.textContent?.trim())),
     ['Fixture device 1', 'Fixture device 3', 'Fixture device 63']);
@@ -865,7 +868,7 @@ async function exerciseRegistryFacetFilters(page: Page, url: string) {
   await table.getByRole('button', {name: 'Fixture device 3', exact: true}).waitFor();
   assert.equal(await query.getAttribute('placeholder'), 'Search 3 devices');
   assert.equal(await table.locator('.data-row').count(), 1);
-  await table.getByRole('button', {name: 'Filters (4)', exact: true}).click();
+  await activeFilters.click();
   await command('Show 3 results').waitFor();
   await command('Clear filters: Status').click();
   await command('Show 2 results').waitFor();

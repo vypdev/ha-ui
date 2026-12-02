@@ -15063,6 +15063,13 @@
       }
     },
     "sourceVerification": {"tests": 3134, "testFiles": 233, "fullyCoveredAuthoredFiles": 286, "coverageAllMetricsPercent": 100},
+    "focusFollowup": {
+      "coreCohort": "sha256:da00594023247703f9f873639c120ba4199fea2100b69cdbee063a506c1c24da",
+      "coreArchiveSha256": "de622854e8fff9c671acd31af08c2a131e4618ee60714007ebd160d201d93336",
+      "ingressDeploymentSha256": "be619521fdd734f4ca9e1cb7ca294a30608de64f59b3a4fffe9a5dd8bdde7c41",
+      "ingressReceiptSha256": "29c63be8327dda7b4e27fff313ffd2590571b3d5b584eedaab77f6a8e9d0a2a1",
+      "assertions": "Live Spanish, dark theme and RTL retain checked selections and focus across the 750/751 px transition. The apply button returns focus to Filters after pointer activation in Chromium, Firefox and WebKit. All three installed reference pages also pass in each browser."
+    },
     "receiptSha256": {
       "nativeFacets": "caa92e59a9b42a5592e60d3e5057d157163c174cf022f1f814598a0f83a9e7dc",
       "raster": "57c6a6cce1351a30924d23111a24da9a1851e4da6909a8199e59f195e064150b",

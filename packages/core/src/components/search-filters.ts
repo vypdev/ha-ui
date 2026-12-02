@@ -525,6 +525,11 @@ export class HaSearchFilters extends LitElement {
     this.#request({kind: 'filter-pane', open: false});
   }
 
+  #closeFromButton(event: MouseEvent): void {
+    (event.currentTarget as HTMLButtonElement).focus({preventScroll: true});
+    this.#closePane();
+  }
+
   #cancel(event: Event): void {
     event.preventDefault();
     this.#closePane();
@@ -623,14 +628,14 @@ export class HaSearchFilters extends LitElement {
       ${modal ? html`<span class="pane-handle" aria-hidden="true"></span>
         <header class="pane-header">
           <button type="button" class="pane-icon" data-panel-control="close" aria-label=${labels.close}
-            @click=${this.#closePane}>${icon(paths.close)}</button>
+            @click=${this.#closeFromButton}>${icon(paths.close)}</button>
           ${title}${active ? this.#clearFiltersButton(labels.clearFilters) : nothing}
         </header>` : title}
       <div class="groups">${repeat(groups, group => group.id, group => this.#group(group, tableToolbar))}</div>
       ${!tableToolbar || modal ? html`<div class="footer">
         ${!tableToolbar && active ? html`<button type="button" @click=${() => this.#request({kind: 'clear-filters'})}>${labels.clearFilters}</button>` : nothing}
         <button type="button" class=${modal || (this.#compact && active) ? 'primary' : ''} data-dismiss
-          ?autofocus=${this.#compact} @click=${this.#closePane}>
+          ?autofocus=${this.#compact} @click=${this.#closeFromButton}>
           ${modal || (this.#compact && active) ? resultsLabel : labels.close}
         </button>
       </div>` : nothing}
