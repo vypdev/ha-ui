@@ -181,7 +181,7 @@ export class HaAppShell extends LitElement {
     aside.sidebar {position: sticky; inset-block-start: 0; min-inline-size: 0;}
     dialog[open] {inline-size: min(var(--_sidebar), 90vw);}
     dialog:modal {position: fixed; inset-block: 0; inset-inline: 0 auto; touch-action: pan-y pinch-zoom;}
-    dialog::backdrop {background: var(--ha-dialog-scrim-color, rgb(0 0 0 / .32));}
+    dialog::backdrop {background: var(--ha-dialog-scrim-color, var(--wa-color-overlay-modal, #00000040));}
     .drawer-title {border-block-end: 1px solid var(--divider-color, #e0e0e0); font-size: var(--ha-font-size-xl, 20px);}
     .drawer-title span {min-inline-size: 0; flex: 1; overflow-wrap: anywhere;}
     .sidebar-layout {
@@ -231,6 +231,7 @@ export class HaAppShell extends LitElement {
   #measurement = 0;
   #compact = false;
   #drawerSwipe?: {start: DrawerTouch; last?: DrawerTouch};
+  #backdropPressed = false;
 
   get state(): ShellState | undefined {return this.#state;}
 
@@ -265,6 +266,7 @@ export class HaAppShell extends LitElement {
     this.#resize?.disconnect();
     cancelAnimationFrame(this.#measurement);
     this.#cancelDrawerSwipe();
+    this.#clearBackdropPress();
     this.#drawer?.close();
     super.disconnectedCallback();
   }
@@ -277,6 +279,7 @@ export class HaAppShell extends LitElement {
     const drawer = this.#drawer;
     if (!drawer || !this.isConnected) {
       this.#cancelDrawerSwipe();
+      this.#clearBackdropPress();
       return;
     }
     if (this.state!.drawerOpen && !this.hidden) {
@@ -284,6 +287,7 @@ export class HaAppShell extends LitElement {
       return;
     }
     this.#cancelDrawerSwipe();
+    this.#clearBackdropPress();
     if (!drawer.open) return;
     const restore = drawer.matches(':focus-within');
     drawer.close();
@@ -305,10 +309,23 @@ export class HaAppShell extends LitElement {
     this.#request('escape');
   }
 
-  #backdrop(event: MouseEvent) {
+  #pressBackdrop(event: PointerEvent) {
     const drawer = event.currentTarget as HTMLDialogElement;
-    if (event.target !== drawer || !drawer.matches(':modal')) return;
-    if (outsideDrawer(drawer, event)) this.#request('backdrop');
+    this.#backdropPressed = event.isPrimary && event.button === 0 && event.target === drawer
+      && drawer.matches(':modal') && outsideDrawer(drawer, event);
+  }
+
+  #clearBackdropPress() {
+    this.#backdropPressed = false;
+  }
+
+  #backdrop(event: MouseEvent) {
+    const pressed = this.#backdropPressed;
+    this.#clearBackdropPress();
+    const drawer = event.currentTarget as HTMLDialogElement;
+    if (pressed && event.target === drawer && drawer.matches(':modal') && outsideDrawer(drawer, event)) {
+      this.#request('backdrop');
+    }
   }
 
   #startDrawerSwipe(event: TouchEvent) {
@@ -383,7 +400,8 @@ export class HaAppShell extends LitElement {
       <div class="shell" ?data-standalone=${standalone} ?data-docked=${standalone && !this.#compact} ?data-sidebar-collapsed=${collapsed}>
         ${showDrawer ? html`
           <dialog id="drawer" class="sidebar" part="sidebar" aria-labelledby="drawer-heading"
-            @cancel=${this.#cancel} @click=${this.#backdrop} @touchstart=${this.#startDrawerSwipe}
+            @cancel=${this.#cancel} @pointerdown=${this.#pressBackdrop} @pointercancel=${this.#clearBackdropPress}
+            @click=${this.#backdrop} @touchstart=${this.#startDrawerSwipe}
             @touchmove=${this.#moveDrawerSwipe} @touchend=${this.#finishDrawerSwipe} @touchcancel=${this.#cancelDrawerSwipe}>${navigation}</dialog>
           ` : nothing}
         ${standalone && !this.#compact ? html`<aside class="sidebar" part="sidebar">${navigation}</aside>` : nothing}

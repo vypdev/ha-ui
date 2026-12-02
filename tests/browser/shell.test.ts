@@ -395,12 +395,48 @@ describe('application shell', () => {
     expect(intents.at(-1)).toEqual({open: false, reason: 'dismiss'});
     expect(drawer.open).toBe(false);
     await trigger.click();
-    drawer.dispatchEvent(new MouseEvent('click', {clientX: drawer.getBoundingClientRect().left + 10, clientY: 10, bubbles: true}));
+    const {left, right} = drawer.getBoundingClientRect();
+    const pointer = (target: Element, options: PointerEventInit) => target.dispatchEvent(new PointerEvent('pointerdown', {
+      isPrimary: true, button: 0, pointerType: 'mouse', clientX: right + 10, clientY: 10, bubbles: true, composed: true, ...options,
+    }));
+    const click = (target: Element, x = right + 10) => target.dispatchEvent(new MouseEvent('click', {
+      clientX: x, clientY: 10, bubbles: true, composed: true,
+    }));
+    const priorIntents = intents.length;
+    pointer(drawer, {clientX: left + 10});
+    // A cross-boundary drag can target the dialog with a click after starting inside it.
+    click(drawer);
+    pointer(sidebar, {clientX: left + 10});
+    click(drawer);
+    pointer(drawer, {isPrimary: false});
+    click(drawer);
+    pointer(drawer, {button: 2});
+    click(drawer);
+    pointer(drawer, {});
+    click(drawer, left + 10);
+    pointer(drawer, {});
+    click(drawer.querySelector('#drawer-heading')!, left + 10);
+    pointer(drawer, {});
+    drawer.dispatchEvent(new PointerEvent('pointercancel', {isPrimary: true}));
+    click(drawer);
     expect(drawer.matches(':modal')).toBe(true);
-    drawer.dispatchEvent(new MouseEvent('click', {clientX: drawer.getBoundingClientRect().right + 10, bubbles: true}));
+    expect(intents).toHaveLength(priorIntents);
+    pointer(drawer, {});
+    expect(intents).toHaveLength(priorIntents);
+    click(drawer);
     expect(intents.at(-1)).toEqual({open: false, reason: 'backdrop'});
     await host.updateComplete;
     expect(drawer.open).toBe(false);
+    pointer(drawer, {});
+    click(drawer);
+    expect(intents).toHaveLength(priorIntents + 1);
+
+    host.state = {...base, drawerOpen: true};
+    await host.updateComplete;
+    pointer(drawer, {});
+    drawer.close();
+    click(drawer);
+    expect(intents).toHaveLength(priorIntents + 1);
 
     host.state = {...base, drawerOpen: true};
     await host.updateComplete;
@@ -420,5 +456,20 @@ describe('application shell', () => {
     expect(drawer.matches(':modal')).toBe(true);
     host.remove();
     expect(drawer.open).toBe(false);
+  });
+
+  it('uses the native drawer backdrop with scoped overrides resolved on the open modal', async () => {
+    const {host, base} = await shell('standalone', 320);
+    host.state = {...base, drawerOpen: true};
+    await host.updateComplete;
+    const drawer = host.shadowRoot!.querySelector('dialog')!;
+    const backdrop = () => getComputedStyle(drawer, '::backdrop').backgroundColor;
+    expect(backdrop()).toBe('rgba(0, 0, 0, 0.25)');
+    expect(getComputedStyle(drawer, '::backdrop').backdropFilter).toBe('none');
+    host.style.setProperty('--wa-color-overlay-modal', 'rgba(24, 50, 80, 0.4)');
+    expect(backdrop()).toBe('rgba(24, 50, 80, 0.4)');
+    host.style.setProperty('--ha-dialog-scrim-color', 'rgba(90, 40, 100, 0.6)');
+    expect(backdrop()).toBe('rgba(90, 40, 100, 0.6)');
+    expect(drawer.matches(':modal')).toBe(true);
   });
 });

@@ -31,6 +31,12 @@ top corners and a scrollable body. The same modal and projected controls stay mo
 when the viewport crosses the breakpoint, preserving focus and input. This presentation
 uses a plain Cancel button and keeps the same request contract.
 
+The modal editor uses a transparent backdrop with `brightness(68%)`. Use
+`--ha-dialog-scrim-backdrop-filter` to override the filter and
+`--mdc-dialog-scrim-color` to override the color. An editor in an iframe
+applies the backdrop within that frame. The host page keeps its own paint
+and controls.
+
 Close, Cancel and Confirm use localized labels. Close and Cancel have English defaults;
 an empty Cancel or Confirm label hides that action. Confirm supports primary and danger
 tones. `pending` displays an announced busy state and blocks confirmation; a disabled

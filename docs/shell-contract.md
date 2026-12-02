@@ -76,9 +76,11 @@ Changing the layout preserves the projected nodes. The application accepts
 `ha-shell-request` by updating `drawerOpen`. The close button and a horizontal
 swipe toward the dock edge request `dismiss`. The swipe respects the reading
 direction and preserves vertical scrolling. Toggle, Escape, and backdrop taps
-carry their own reason. On dismissal the modal returns focus from the drawer
-to the toggle, including when a projected navigation link has focus. Hidden
-or detached shells release the modal.
+carry their own reason. A primary press must start and finish on the backdrop
+to dismiss the drawer. The drawer stays modal through release so the same tap
+cannot activate an underlying control. On dismissal the modal returns focus
+from the drawer to the toggle, including when a projected navigation link has
+focus. Hidden or detached shells release the modal.
 The `drawer-trigger` part exposes the native toggle for page-level styling.
 
 Supply `sidebarTitle` to give the standalone navigation a visible title and a
@@ -113,7 +115,9 @@ over the avatar. The application supplies the profile data and destination.
 Supply localized labels for the navigation landmark and open/close buttons.
 Host appearance follows the surrounding theme variables, including
 `--header-height`, `--ha-sidebar-width`, and Home Assistant's header and sidebar
-paint variables.
+paint variables. The drawer uses `--wa-color-overlay-modal` with Home
+Assistant's `#00000040` default. An application can override its backdrop
+locally with `--ha-dialog-scrim-color`.
 
 The local Home Assistant overview measured a 56 px header token and a
 256 px expanded sidebar token. The production shell uses those defaults.

@@ -966,7 +966,7 @@
       ],
       "scenario": "Standalone shell/header/sidebar/drawer works at desktop/tablet/phone widths, including keyboard overlay dismissal, scroll and focus return.",
       "status": "partial",
-      "evidence": "The standalone shell docks its sidebar above 870 px of container width and uses a modal drawer at 870 px or less. Home Assistant uses the same breakpoint for viewport width. The registry opts to show its Back link at both sizes and puts Reset view in the wide and compact overflow menus. The Back target and search field matched native bounds in 36 comparisons, including each browser's intrinsic width at 871 px. Installed tests cover retained input across width changes, keyboard dismissal, cancellation, focus return and teardown. Six genuine Ingress journeys also preserved focus and the search query while changing appearance and navigating. The floating action slot matched the native Add device button bounds in 36 comparisons and kept the final row above the button. The fixed standalone group matched 24 desktop originals with counts and avatars. In 12 compact comparisons the title, row, badge and avatar geometry matched the original. Touch and keyboard tests covered projected-link focus restoration and controlled swipe dismissal. See installedMobileDrawerGeometryAndSwipe, installedSidebarCountsAndAvatar, registryResponsiveToolbarQualification and registryFloatingActionQualification."
+      "evidence": "The standalone shell docks its sidebar above 870 px of container width and uses a modal drawer at 870 px or less. Home Assistant uses the same breakpoint for viewport width. The registry opts to show its Back link at both sizes and puts Reset view in the wide and compact overflow menus. The Back target and search field matched native bounds in 36 comparisons, including each browser's intrinsic width at 871 px. Installed tests cover retained input across width changes, keyboard dismissal, cancellation, focus return and teardown. Six genuine Ingress journeys also preserved focus and the search query while changing appearance and navigating. The floating action slot matched the native Add device button bounds in 36 comparisons and kept the final row above the button. The fixed standalone group matched 24 desktop originals with counts and avatars. In 12 compact comparisons the title, row, badge and avatar geometry matched the original. Touch and keyboard tests covered projected-link focus restoration and controlled swipe dismissal. Twelve installed backdrop cases in both directions kept the tested background control inactive after dismissal. See installedDrawerScrimAndLightDismiss, installedMobileDrawerGeometryAndSwipe, installedSidebarCountsAndAvatar, registryResponsiveToolbarQualification and registryFloatingActionQualification."
     },
     {
       "id": "HAUI-NativeKit-I46-C039",
@@ -977,7 +977,7 @@
       ],
       "scenario": "Embedded page renders content/header/actions without a second HA sidebar or navigation shell.",
       "status": "partial",
-      "evidence": "The installed reference page uses a compact search header in a same-document container and in a separate-origin iframe. The iframe has one app main landmark, and a second same-document instance stays wide. Genuine Ingress verified the compact or wide header and no nested navigation in the 96 browser, width and appearance combinations recorded in installedCompactRegistryHeader."
+      "evidence": "The installed reference page uses a compact search header in a same-document container and in a separate-origin iframe. The iframe has one app main landmark, and a second same-document instance stays wide. Genuine Ingress verified the compact or wide header and no nested navigation in the 96 browser, width and appearance combinations recorded in installedCompactRegistryHeader. Six separate-origin editor journeys preserved the host swatch and the host control while the editor retained focus and its draft through a live appearance update. See installedDrawerScrimAndLightDismiss."
     },
     {
       "id": "HAUI-NativeKit-I46-C040",
@@ -15318,6 +15318,24 @@
     "androidSwipes": {"journeys": 2, "environment": "Android 17 emulator, Chrome 145.0.7632.218, 411 CSS pixels, DPR 2.625", "directions": ["ltr", "rtl"], "assertions": "Chrome repeats the trusted Chromium swipe, vertical scroll, veto and focus restoration assertions."},
     "receiptSha256": {"compactRaster": "e9c209406dff10008fdc565c02e6a8a89595ffea06d9c02afb772bcd58063d3b", "desktopRegression": "228b46f1a99ff1fa4e2dab10970eb93948aea9488c4879a96e4f0d5e34713660", "touchAndFocus": "cb751564983314006f323c68bbea30ca06c0026752d7777ddc4bb75972eeb128", "trustedChromiumSwipes": "2a519d270f7051ce03cb2afda1b6ff42bcffbead9b6f264c8c8aacc2bb0c2dfa", "androidSwipes": "87eeda6aba2122dc60617ffabdb3cbf196a301188c7f0d67d4aecc39128827ef"},
     "remaining": "Stock compact raster evidence covers English LTR. Native profile pictures, real hardware with safe-area insets, browser-specific mobile swipe paths, Companion and matching-revision remote CI remain open."
+  },
+  "installedDrawerScrimAndLightDismiss": {
+    "baselineRevision": "380f53ef2667655d8f2cf7785f5b35bcfb060b07",
+    "coreCohort": "sha256:63c237f16aa287177ace18ab3bfe97cacaf76d63d0f337f106d63026341f89e9",
+    "coreArchiveSha256": "cbef8a93a2be20c1dad22267e7ace5a85e0d6feba5148487ca7f7d5237648d7a",
+    "reference": "Home Assistant Core 2026.11.3 / frontend 20261028.8. The modal drawer and Demo device editor use the original renderers. The comparison puts three identical test swatches behind each modal and samples the composite at CSS-pixel scale. It measures the backdrop separately from page content and dialog surface paint.",
+    "upstream": {
+      "drawer": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-drawer.ts",
+      "dialog": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-dialog.ts"
+    },
+    "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+    "drawer": {"pairs": 12, "viewportsCssPixels": [[320, 840], [360, 840]], "themes": ["light", "dark"], "exactSampledPixels": 36, "previousComputedAlpha": 0.32, "currentComputedAlpha": 0.25, "nativeToken": "--wa-color-overlay-modal", "default": "#00000040", "localOverride": "--ha-dialog-scrim-color"},
+    "editor": {"pairs": 18, "viewportsCssPixels": [[320, 840], [360, 840], [1280, 840]], "themes": ["light", "dark"], "exactSampledPixels": 54, "filter": "brightness(0.68)", "assertions": "Both renderers compute a transparent backdrop with the same filter. The swatches darken in Chromium. They retain their source colors in both headless Firefox and headless WebKit in this measurement."},
+    "pointer": {"pairedJourneys": 12, "assertions": "A drag starting inside stays open in both renderers. The original starts closing on the backdrop press. The installed control closes on a complete primary pointer activation on the backdrop, keeps the application veto and does not activate the tested background control."},
+    "emulatedTouch": {"journeys": 12, "viewportsCssPixels": [[320, 720], [360, 720]], "directions": ["ltr", "rtl"], "assertions": "A veto leaves the drawer open. An accepted tap closes it, restores the opener and leaves the tested control in the same position behind the backdrop with zero activations."},
+    "separateOriginEditor": {"journeys": 6, "viewportsCssPixels": [[320, 840], [360, 840]], "assertions": "The host swatch and its own control remain unchanged while the editor is open. The editor keeps focus and the draft through an accepted Spanish, dark and RTL update, then returns focus to the localized opener on Escape."},
+    "receiptSha256": {"pairedMatrix": "a7e54516d15a676d986484bd03d2fc383235cffd2e81c6a2663a9166c3dc80ff", "emulatedTouch": "33cc646d0f8ab458a346cb66016cad0066e8642f3ac7719c7b1e028fcf4bea92", "separateOriginEditor": "7854e27b8c5184d2fbc1aef397099b8e7a5c60a5a417ddb743f840c4576e9fd8"},
+    "remaining": "The comparisons cover the modal backdrop and a scoped control interaction. Whole-screen visual equivalence, physical devices, Companion and matching-revision remote CI remain open."
   },
   "packedCohortRoundTrip": {
     "candidate": "Two standalone production builds of the registry reference app served at the same origin. The test supplies an app-owned localStorage callback for synthetic device names and reads the accepted names when mounting either build.",
