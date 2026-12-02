@@ -13,6 +13,10 @@ async function exerciseStandalone(page: Page, url: string) {
   await page.setViewportSize({width: 1280, height: 900});
   await page.goto(url + '?simulate=retry');
   await page.getByRole('navigation', {name: 'Integration settings'}).waitFor();
+  assert.equal(await page.evaluate(async () => {
+    const [regular] = await document.fonts.load('400 14px Roboto', 'Integration devices');
+    return regular?.status;
+  }), 'loaded');
   const search = page.getByRole('searchbox', {name: 'Search devices'});
   const table = page.getByRole('table');
   const hall = table.getByRole('button', {name: device, exact: true});

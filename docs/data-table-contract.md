@@ -32,6 +32,6 @@ The `ha-data-table-request` event is cancelable. It carries a sort or group choi
 
 ## Search and filters in the table toolbar
 
-Supply the optional `search` state using `searchFiltersState()` from `@vypdev/ha-ui/search-filters-contracts` to place filters, selection, search, grouping, sorting and application actions in one toolbar. It wraps at narrow widths, where filters open in a modal. When the desktop filter pane is docked, the table adapts to the remaining results width. The ready count is announced through the status region. Loading, empty and error messages remain visible.
+Supply the optional `search` state using `searchFiltersState()` from `@vypdev/ha-ui/search-filters-contracts` to place filters, selection, search, grouping, sorting and application actions in one toolbar. The filter badge counts groups with an active selection. The toolbar wraps at narrow widths, where filters open in a modal. When the desktop filter pane is docked, the table adapts to the remaining results width. The ready count is announced through the status region. Loading, empty and error messages remain visible.
 
 The table sends the cancelable `ha-search-filters-request` event from its host. React and Svelte expose `onSearchRequest` and `onSearchIntent` callbacks. Vue and Angular expose `searchRequest` and `searchIntent` events. Call `preventDefault()` in the request handler to veto a request before the intent callback runs. Update the search state and the rows together when accepting a query or filter change. [Search and filters contract](search-filters-contract.md)

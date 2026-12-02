@@ -42,8 +42,10 @@ native-kit milestone.
 
 The closed state contains `label`, `items`, `open`, `disabled`, `placement` and
 `trigger`. Defaults are closed, enabled, `bottom-start` and the shared icon
-trigger. `trigger: 'button'` uses the shared text button. The four supported
-placements are `bottom-start`, `bottom-end`, `top-start` and `top-end`.
+trigger. `trigger: 'button'` uses the shared text button. Place a decorative icon
+in `slot="trigger-trailing"` to show it beside the label. The trigger retains
+its accessible name from `label`. The four supported placements are
+`bottom-start`, `bottom-end`, `top-start` and `top-end`.
 
 The label is bounded to 256 Unicode characters. There must be 1–256 items with
 unique ids. Items reuse the existing interactive-row validation for literal

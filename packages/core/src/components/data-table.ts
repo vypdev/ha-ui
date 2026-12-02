@@ -21,6 +21,8 @@ const paths = {
   expand: 'M7.41 8.59 12 13.17 16.59 8.59 18 10 12 16 6 10Z',
   collapse: 'M7.41 15.41 12 10.83 16.59 15.41 18 14 12 8 6 14Z',
   check: 'M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3M10 17 5 12 6.41 10.59 10 14.17 17.59 6.58 19 8Z',
+  listChecks: 'M3,5H9V11H3V5M5,7V9H7V7H5M11,7H21V9H11V7M11,15H21V17H11V15M5,20L1.5,16.5L2.91,15.09L5,17.17L9.59,12.59L11,14L5,20Z',
+  menuDown: 'M7,10L12,15L17,10H7Z',
 };
 
 function icon(path: string) {
@@ -46,8 +48,25 @@ export class HaDataTable extends LitElement {
     .table-tools:not(:has(vyp-ha-menu)) { display: none; }
     .table-tools vyp-ha-menu {
       --vyp-ha-button-height: 32px; --vyp-ha-button-radius: var(--ha-border-radius-lg, 10px);
-      --vyp-ha-button-padding: var(--ha-space-3, 12px);
+      --vyp-ha-button-padding: 15px; --vyp-ha-button-trailing-padding: 7px;
+      --vyp-ha-button-trailing-gap: var(--ha-space-2, 8px); --vyp-ha-button-icon-size: 18px;
     }
+    .table-tools vyp-ha-menu::part(trigger) {
+      --vyp-ha-text: var(--primary-text-color, #141414); --vyp-ha-surface: var(--card-background-color, #fff);
+      --vyp-ha-border: var(--outline-color, #d5d5d5);
+      font-size: var(--ha-chip-label-size, 12.25px); font-weight: var(--ha-font-weight-normal, 400);
+    }
+    .table-tools svg { inline-size: 18px; block-size: 18px; }
+    .icon-control.table-selection {
+      position: relative; box-sizing: border-box; border: 1px solid var(--outline-color, #d5d5d5);
+      border-radius: var(--ha-border-radius-lg, 10px); background: var(--card-background-color, #fff);
+    }
+    .table-selection svg { inline-size: 18px; block-size: 18px; }
+    @media (pointer: fine) {
+      .icon-control.table-selection { inline-size: 34px; block-size: 32px; }
+      .table-selection::after { content: ''; position: absolute; inset: -7px -6px; }
+    }
+    @container (min-width: 601px) { .table-tools { gap: var(--ha-space-4, 16px); } }
     .frame { background: var(--_table-surface); border: 1px solid var(--_table-border); border-radius: var(--ha-border-radius-sm, 4px); }
     .frame[data-integrated] { border-radius: 0; border-inline: 0; border-block-start: 0; container-type: inline-size; }
     .frame[data-integrated] .data-row { font-size: var(--ha-data-table-compact-font-size, .875em); }
@@ -203,7 +222,7 @@ export class HaDataTable extends LitElement {
         if (event.detail.reason === 'change' && !this.#select(rowId, event.detail.checked)) event.preventDefault();
       }}></vyp-ha-checkbox>`;
   }
-  #menu(key: string, label: string, items: readonly Partial<MenuItem>[], request: (id: string) => boolean, trigger: 'icon' | 'button') {
+  #menu(key: string, label: string, items: readonly Partial<MenuItem>[], request: (id: string) => boolean, trigger: 'icon' | 'button', indicator = false) {
     return html`<vyp-ha-menu .state=${menuState({label, items, open: this.#openMenu === key, disabled: this.#state!.disabled, placement: 'bottom-end', trigger})}
       @ha-menu-request=${(event: MenuRequestEvent) => {
         event.stopPropagation();
@@ -214,12 +233,12 @@ export class HaDataTable extends LitElement {
       @ha-menu-select=${(event: MenuSelectEvent) => {
         event.stopPropagation();
         if (!request(event.detail.id)) event.preventDefault();
-      }}></vyp-ha-menu>`;
+      }}>${indicator ? html`<svg slot="trigger-trailing" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d=${paths.menuDown}></path></svg>` : nothing}</vyp-ha-menu>`;
   }
   #selectionTool(state: DataTableState, inSearch = false) {
     const {labels, selectable, selectionMode, disabled} = state;
-    return selectable ? html`<button class="icon-control" slot=${inSearch ? 'before-search' : nothing} type="button" aria-label=${selectionMode ? labels.closeSelection : labels.openSelection}
-      aria-pressed=${String(selectionMode)} ?disabled=${disabled} @click=${this.#selectionMode}>${icon(paths.check)}</button>` : nothing;
+    return selectable ? html`<button class=${inSearch ? 'icon-control table-selection' : 'icon-control'} slot=${inSearch ? 'before-search' : nothing} type="button" aria-label=${selectionMode ? labels.closeSelection : labels.openSelection}
+      aria-pressed=${String(selectionMode)} ?disabled=${disabled} @click=${this.#selectionMode}>${icon(inSearch ? paths.listChecks : paths.check)}</button>` : nothing;
   }
   #columnTools(state: DataTableState) {
     const {labels, columns, groupBy, sort} = state;
@@ -227,13 +246,15 @@ export class HaDataTable extends LitElement {
     const groupable = columns.filter(column => column.groupable);
     const sortColumn = sortable.find(column => column.id === sort?.column);
     const groupColumn = groupable.find(column => column.id === groupBy);
+    const integrated = state.search !== undefined;
+    const separator = integrated ? ' ' : ' · ';
     const options = (columnsToShow: readonly DataTableColumn[]) => columnsToShow.map(({id, label}) => ({id: 'column-' + id, label}));
     return html`
-      ${groupable.length ? this.#menu('group', groupColumn ? `${labels.groupBy} · ${groupColumn.label}` : labels.groupBy,
-        [{id: 'none', label: labels.clearGrouping}, ...options(groupable)], id => this.#group(id === 'none' ? null : id.slice(7)), 'button') : nothing}
-      ${sortable.length ? this.#menu('sort', sortColumn ? `${labels.sortBy} · ${sortColumn.label}` : labels.sortBy,
+      ${groupable.length ? this.#menu('group', groupColumn ? `${labels.groupBy}${separator}${groupColumn.label}` : labels.groupBy,
+        [{id: 'none', label: labels.clearGrouping}, ...options(groupable)], id => this.#group(id === 'none' ? null : id.slice(7)), 'button', integrated) : nothing}
+      ${sortable.length ? this.#menu('sort', sortColumn ? `${labels.sortBy}${separator}${sortColumn.label}` : labels.sortBy,
         options(sortable).map(item => sort && item.id === `column-${sort.column}` ? {...item, label: `${item.label} · ${labels[sort.direction]}`} : item),
-        id => this.#sort(id.slice(7)), 'button') : nothing}
+        id => this.#sort(id.slice(7)), 'button', integrated) : nothing}
     `;
   }
   #header(state: DataTableState, selection: boolean) {

@@ -1,3 +1,4 @@
+import '@vypdev/ha-ui/fonts.css';
 import {AppearanceInputError} from '@vypdev/ha-ui/appearance-contracts';
 import {mountConfiguration} from './configuration.js';
 import {parseRoute, routeHref} from './model.js';

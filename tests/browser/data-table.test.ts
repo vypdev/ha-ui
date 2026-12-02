@@ -100,7 +100,7 @@ test('uses controlled checkboxes, ignores veto and keeps selection outside the v
 
 test('combines the toolbar at desktop width and adapts to both a docked pane and a narrow host', async () => {
   const search = searchFiltersState({label: 'Entity filters', searchLabel: 'Search entities', groups: [
-    {id: 'area', label: 'Area', mode: 'multiple', options: [{id: 'hall', label: 'Hall'}]},
+    {id: 'area', label: 'Area', mode: 'multiple', options: [{id: 'hall', label: 'Hall'}, {id: 'garage', label: 'Garage'}]},
   ], results: {phase: 'ready', count: 4}});
   const table = await mount({search, selectable: true}, 1024);
   table.addEventListener('ha-data-table-request', event => {table.state = acceptView(table.state!, event.detail);});
@@ -113,6 +113,7 @@ test('combines the toolbar at desktop width and adapts to both a docked pane and
   const searchRoot = searchHost.shadowRoot!;
   const tools = searchRoot.querySelector('.toolbar')!.getBoundingClientRect();
   expect(tools.height).toBe(56);
+  expect(getComputedStyle(searchRoot.querySelector('.toolbar')!).columnGap).toBe('16px');
   const header = root.querySelector('.header')!.getBoundingClientRect();
   expect(header.top).toBe(tools.bottom);
   expect(header.height).toBe(57);
@@ -123,18 +124,38 @@ test('combines the toolbar at desktop width and adapts to both a docked pane and
     .map(element => element.getBoundingClientRect());
   expect(rects.map(rect => rect.left)).toEqual([...rects].sort((a, b) => a.left - b.left).map(rect => rect.left));
   for (const rect of rects) expect(Math.abs(rect.top + rect.height / 2 - (tools.top + tools.height / 2))).toBeLessThanOrEqual(1);
+  expect(rects[1].width).toBe(34);
+  expect(rects[1].height).toBe(32);
+  for (const menu of root.querySelectorAll<HTMLElementTagNameMap['vyp-ha-menu']>('.table-tools vyp-ha-menu')) {
+    const trigger = menu.shadowRoot!.querySelector('vyp-ha-button')!;
+    await trigger.updateComplete;
+    const caret = menu.querySelector('[slot="trigger-trailing"]')!;
+    expect(caret.getBoundingClientRect().width).toBe(18);
+    expect(caret.getAttribute('aria-hidden')).toBe('true');
+    await expect.poll(() => trigger.shadowRoot!.querySelector('button')!.getAttribute('aria-haspopup')).toBe('menu');
+  }
   const status = searchRoot.querySelector('[role=status]')!;
   expect(status.textContent).toBe('4 results');
   expect(getComputedStyle(status).clipPath).toBe('inset(50%)');
+
+  table.state = {...table.state!, search: {...search, groups: [{...search.groups[0], selected: ['hall', 'garage']}]}};
+  await expect.element(button('Filters (1)')).toBeVisible();
+  const badge = searchRoot.querySelector('.filter-count')!;
+  expect(badge.textContent).toBe('1');
+  expect(badge.getBoundingClientRect().height).toBe(16);
+  table.state = {...table.state!, search};
+  await expect.element(button('Filters')).toBeVisible();
 
   await click('Enter selection mode');
   await expect.element(page.getByRole('checkbox', {name: 'Select all rows on this page'})).toBeVisible();
   await click('Group by');
   await page.getByRole('menuitem', {name: 'Area', exact: true}).click();
   expect(table.state?.groupBy).toBe('area');
+  await expect.element(button('Group by Area')).toBeVisible();
   await click('Sort by');
   await page.getByRole('menuitem', {name: 'Entity', exact: true}).click();
   expect(table.state?.sort?.column).toBe('name');
+  await expect.element(button('Sort by Entity')).toBeVisible();
   table.style.width = '780px';
   await click('Filters');
   await expect.element(page.getByRole('complementary', {name: 'Filters'})).toBeVisible();
