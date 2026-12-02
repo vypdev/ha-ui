@@ -407,7 +407,17 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   await frame.getByRole('button', {name: 'Workshop temperature sensor', exact: true}).click();
   const registry = frame.locator('.reference-registry-columns');
   await registry.getByRole('heading', {name: 'Información del dispositivo', exact: true}).waitFor();
-  await registry.getByText('No se encontró actividad.', {exact: true}).waitFor();
+  const activity = registry.locator('.reference-registry-activity');
+  await activity.getByRole('heading', {name: 'Actividad', exact: true}).waitFor();
+  const activityRow = activity.locator('.reference-activity-row').first();
+  await activityRow.press('Enter');
+  const activityDialog = registry.locator('.reference-registry-activity-dialog');
+  const activityDetails = activityDialog.getByRole('dialog', {name: 'Detalles de la actividad', exact: true});
+  await activityDetails.waitFor();
+  await activityDialog.getByText('19.2 °C', {exact: true}).waitFor();
+  await page.keyboard.press('Escape');
+  await activityDetails.waitFor({state: 'hidden'});
+  assert.equal(await activityRow.evaluate(row => row.matches(':focus') && getComputedStyle(row).direction === 'rtl'), true);
   assert.equal(await registry.locator(':scope > div:visible').count(), 1);
   await frame.getByRole('button', {name: 'Editar dispositivo', exact: true}).click();
   const addLabel = frame.getByRole('button', {name: 'Añadir etiqueta', exact: true});
@@ -467,7 +477,26 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   const integration = registry.getByRole('link', {name: 'Example integration', exact: true});
   assert.equal(await integration.getAttribute('href'), 'https://www.home-assistant.io/integrations/sensor/');
   await registry.locator('span[slot=trailing]').filter({hasText: /^Up-to-date$/u}).waitFor();
-  await registry.getByText('No activity found.', {exact: true}).waitFor();
+  const activity = registry.locator('.reference-registry-activity');
+  assert.equal(await activity.getByRole('list').count(), 2);
+  assert.deepEqual(await activity.locator('.reference-activity-row time').evaluateAll(times => times.map(time => time.getAttribute('datetime'))),
+    ['2026-10-28T12:00:00.000Z', '2026-10-28T11:50:00.000Z', '2026-10-27T16:00:00.000Z']);
+  const activityRow = activity.locator('.reference-activity-row').first();
+  await activityRow.press('Enter');
+  const activityDialog = registry.locator('.reference-registry-activity-dialog');
+  const activityDetails = activityDialog.getByRole('dialog', {name: 'Activity details', exact: true});
+  await activityDetails.waitFor();
+  await activityDialog.getByText('19.2 °C', {exact: true}).waitFor();
+  await page.setViewportSize({width: 768, height: 900});
+  await columns.nth(2).waitFor({state: 'hidden'});
+  await activityDetails.waitFor();
+  await page.keyboard.press('Escape');
+  await activityDetails.waitFor({state: 'hidden'});
+  assert.equal(await activityRow.evaluate(row => row.matches(':focus')), true);
+  await page.setViewportSize({width: 1280, height: 900});
+  await columns.nth(2).waitFor();
+  assert.equal(await activity.getByRole('link', {name: 'Show more activity', exact: true}).getAttribute('href'),
+    'https://www.home-assistant.io/integrations/logbook/');
   const menu = registry.getByRole('button', {name: 'Menu', exact: true});
   await menu.press('Enter');
   await registry.getByRole('menuitem', {name: 'Integration documentation', exact: true}).waitFor();
@@ -691,13 +720,17 @@ async function exerciseSameDocument(page: Page, url: string) {
   await reporting.press('Space');
   assert.equal(await reporting.isChecked(), true);
   assert.equal(await registry.locator(':scope > div:visible').count(), 1);
-  assert.equal(await registry.locator('.reference-registry-activity-feed').evaluate(element => element.getBoundingClientRect().height), 235);
+  assert.deepEqual(await registry.locator('.reference-registry-activity-feed').evaluate(element =>
+    [element.getBoundingClientRect().height, element.scrollHeight > element.clientHeight, element.scrollWidth === element.clientWidth]),
+    [235, true, true]);
   await second.getByRole('table').waitFor();
   await page.getByRole('button', {name: 'Unmount first'}).click();
   assert.equal(await first.locator('vyp-ha-app-shell').count(), 0);
   assert.equal(await first.getAttribute('lang'), null);
   assert.equal(await first.getAttribute('data-vyp-ha-context'), null);
   await second.getByRole('table').waitFor();
+  await second.getByRole('button', {name: 'Workshop temperature sensor', exact: true}).click();
+  await second.getByText('No activity found.', {exact: true}).waitFor();
 }
 
 async function exerciseRegistryScroll(page: Page, parent: string, url: string) {
@@ -795,9 +828,14 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     <main style="--primary-text-color:#435566"><div id="first"></div><div id="second"></div></main>
     <script type="module">
       import {mountConfiguration} from './configuration.ts';
+      import {initialDevices} from './model.ts';
       const options = {context: 'embedded', appearance: {version: 1, revision: 0, locale: 'en'}, save: async () => {}};
       const first = mountConfiguration(document.querySelector('#first'), {...options, onEntityToggle: () => false});
-      mountConfiguration(document.querySelector('#second'), options);
+      const devices = initialDevices.map(device => {
+        const detail = device.registration?.detail;
+        return detail ? {...device, registration: {...device.registration, detail: {...detail, activity: undefined}}} : device;
+      });
+      mountConfiguration(document.querySelector('#second'), {...options, devices});
       document.querySelector('#update').addEventListener('click', () => first.updateAppearance({version: 1, revision: 1, locale: 'es', direction: 'rtl', theme: 'dark'}));
       document.querySelector('#unmount').addEventListener('click', () => first.dispose());
     </script></html>`);
@@ -864,7 +902,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
         searchableLabelColor: true, localizedLabelColor: true, updatedLabelPaletteInIframe: true},
       registryDetail: {columnCounts: [3, 2, 1], sourceOrder: true, focusOnResize: true, links: true, menu: true,
         relatedDialog: true, disabledEntities: true, activeToggle: true, vetoedToggle: true,
-        entityDialogAndFocusReturn: true, groupedRelatedLinks: true},
+        entityDialogAndFocusReturn: true, groupedRelatedLinks: true,
+        activity: {datedGroups: true, narrowScroll: true, detailsAndFocusReturn: true, openOnResize: true, localizedRtl: true, empty: true}},
       selection: true, filterRetention: true, validation: true, pendingAndRetry: true, restoredFocus: true,
       narrowScrollingDialog: true, dynamicAppearance: true, isolatedDocument: true, externalRequests: 0};
     await writeFile(join(root, 'test-results/packed-reference-pages.json'), JSON.stringify(receipt, null, 2) + '\n');

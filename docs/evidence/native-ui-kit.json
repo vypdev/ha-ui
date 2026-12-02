@@ -1007,7 +1007,7 @@
       ],
       "scenario": "Configuration list filters and actions navigate to a detail form with sections and back through app-owned routing using shipped components.",
       "status": "partial",
-      "evidence": "The production reference app exercises list search, area filters, row actions, detail cards and return routing with retained filters. The matched service fixture now includes the integration and Visit links, a command menu, related and configuration actions, disabled entity disclosures, and an empty activity card. Across 72 comparisons, all 432 card rectangles and the reading order of the one-, two- and three-column layouts matched the original. Supervisor Ingress qualification covered six widths in three engines. Non-empty activity, integration-specific operations and complete screen raster parity remain open. See installedRegistryServiceDetail."
+      "evidence": "The production reference app exercises list search, area filters, row actions, detail cards and return routing with retained filters. The matched service fixture covers integration and Visit links, menus, related and configuration actions, disabled entity disclosures and the empty activity state. Across 72 comparisons, all 432 card rectangles and the responsive reading order matched. A later fixture used five recorded Demo switch events to match populated activity geometry in 24 comparisons and exercise date grouping, scrolling and detail focus. Integration-specific operations and complete screen raster parity remain open. See installedRegistryServiceDetail and registryActivityQualification."
     },
     {
       "id": "HAUI-NativeKit-I46-C043",
@@ -14451,6 +14451,54 @@
     "localVerification": {"sourceTestsPassed": 3079, "testFiles": 233, "fullyCoveredAuthoredFiles": 282, "allFourCoverageMetricsPercent": 100, "strictTypes": true, "referenceContexts": ["standalone", "separate-origin iframe", "same-document"]},
     "remaining": "The comparisons cover one toggle and one populated automation group. Whole-page raster, native brand assets, detailed domain controls and heterogeneous related groups still need broader evidence. The reference changes its in-memory model through application acceptance. Genuine Supervisor Ingress on this reference revision, physical devices, Companion and matching-head remote acceptance remain open.",
     "receiptSha256": {"native": "602ad38420b3afc3272ccfca591a3b445acd80b98e0e56cda2c19245d6223b14", "controlsAndEmptyRelated": "c1f8da5a71a94a1957f296c4e94c14f52b074cfda837b6edd37b62dfd3e4367a", "populatedRelated": "3ea98b403ec01498a651f4562652066f4afa888251322d51744dc925117efe08", "packedReferencePages": "daa33b1513e4da44308d6b334dd196c101ca3277b17d6eb27231d73e3f7e113a"}
+  },
+  "registryActivityQualification": {
+    "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8 in a disposable loopback Demo container. The Recorder captured five service-driven state changes of switch.ac. The stock device activity card supplied the event subjects, displayed states and times used in the installed comparison.",
+    "candidate": "The reference application supplies activity records and destinations. The installed composition groups rows by local date, scrolls inside the card and opens details through the shipped Dialog. The host can change locale and direction, and the application can supply an actor, context and status.",
+    "coreCohort": "sha256:0c65f5f8ef15d94b1a1fcbe4c583d228a7331f58061c4766268de6bc031876ea",
+    "installedCoreArchiveSha256": "b5378018f3f3e3912080bec08cc6ea5536272f76f68a16536e8242a127da0f59",
+    "upstream": {
+      "devicePage": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/config/devices/ha-config-device-page.ts", "sha256": "fefc688951d0b86690442789fd97a82c0ba9485ab7626d801c967860aa73bd17"},
+      "groupingAndScroll": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/logbook/ha-logbook-renderer.ts", "sha256": "0430121ecb7f6a53986cc88e3252b1cafd107f52fa330cc5738dd4af98c21c4c"},
+      "entry": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/logbook/ha-logbook-entry.ts", "sha256": "cbe266aa61822880c8f19c3e8d6182dec4cd29e37b37cbbfdc7a7f7c6d47a95e"},
+      "actor": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/user/ha-user-badge.ts", "sha256": "df9cca72b620f7893655b50886fddb1d4fc071465b638dee89a020ae49803a25"}
+    },
+    "matrix": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1, en-US, UTC",
+      "widthsCssPixels": [320, 360, 768, 1280], "heightCssPixels": 840, "themes": ["light", "dark"],
+      "pairs": 24, "exactCardHeaderFeedAndDatedHeadingBounds": 24, "exactRowDotTextTimeAndChevronBounds": 120,
+      "matchedLogTextTimeAndStateDotColor": 120, "activityPaneHeightsCssPixels": {"compact": 235, "desktop": 400},
+      "standaloneKeyboardDetailFocusAndCompactScrollJourneys": 6,
+      "rawCardRaster": {
+        "exactPairs": 0,
+        "changedPixelPercentByEngine": {"Chromium": [1.3244, 2.6942], "Firefox": [0.2971, 1.3004], "WebKit": [1.5632, 2.6163]}
+      }
+    },
+    "packedReferencePages": "Chromium passed the three reference pages and application contexts. The activity checks covered two date groups, narrow scroll containment, the English and Spanish dialog and focus return, RTL and the separately mounted empty state. The retained suite saw no external data requests.",
+    "responsiveDialog": "WebKit initially returned focus to the dialog host after resizing from 320 to 768 CSS pixels with Activity details open. Keeping the dialog mounted outside the moving columns preserved the open surface and restored focus to the originating row on Escape in Chromium and WebKit.",
+    "nativeIngress": {
+      "host": "Home Assistant OS 18.4, Core 2026.11.3 and Supervisor 2026.11.0 on ARM64",
+      "hostWidthsCssPixels": [320, 768, 1280], "iframeWidthsCssPixels": [320, 768, 1024],
+      "journeysAcrossThreeEngines": 9, "compactWheelScrollJourneys": 6,
+      "translatedOpenDetailDialogFromEnglishLightLtrToSpanishDarkRtl": 9,
+      "escapeFocusReturnAndRetainedSearch": 9, "horizontalOverflowJourneys": 0,
+      "anonymousStatus": 401, "applicationErrors": 0, "assetFailures": 0,
+      "matchedBundleSha256": {
+        "html": "950128a6e3d9c68aa534cc6d8f7957ad74fdce5ec1557cb77680aad75e4f7945",
+        "script": "afc301c47c6f5f073e2f6b4f274ed66c0c2505296f5a28abe6c3a1e32341d378",
+        "style": "6222556b1cb821d0b192811719f3fb2edee29207c4e2f0237c970ba9c7fa02bf"
+      }
+    },
+    "strictTypesAndPinnedCatalogValidatorPassed": true,
+    "remaining": "The visual comparison covers the complete Activity card with five events on one date. Row paint still differs. The reference details dialog presents supplied event data. Other cause presentations, complete screen raster parity and real-device acceptance remain open.",
+    "receiptSha256": {
+      "native": "370137bf73215e97b2b48bc624d0af7e3550a8d84acfb81ac879d6ec98e41929",
+      "installed": "13cf3c64c667d4f6ea5ba4310d799f94dc8aaf00d12a2d084186e10a50477550",
+      "packedReferencePages": "9d93e2a997943320853cc44b9d2aacbfcb3e4366529fc9b94c59fb7470b78765",
+      "responsiveDialog": "26434cbb6032404682480b6fdccf69e4e832cdd2f30485fb3d6150e4edee4a6a",
+      "nativeIngress": "1c7516cfe930e6865fbba50ba20c7aee60519a6057514d8dc9cfaf5df7f1ed4c"
+    }
   },
   "registryColumnSizingQualification": {
     "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8, Devices in a disposable loopback-only Demo container. Each measurement starts with a fresh page at the target width and waits for integration data.",

@@ -5,7 +5,7 @@ import {dialogState} from '@vypdev/ha-ui/dialog-contracts';
 import {interactiveRowState, listState} from '@vypdev/ha-ui/interactive-row-contracts';
 import {menuState} from '@vypdev/ha-ui/menu-contracts';
 import {switchState} from '@vypdev/ha-ui/switch-contracts';
-import type {Copy, DeviceRegistration, RegistryDestination, RegistryDetail, RegistryEntity, RegistryRelation} from './model.js';
+import type {Copy, DeviceRegistration, RegistryActivityEntry, RegistryDestination, RegistryDetail, RegistryEntity, RegistryRelation} from './model.js';
 
 const nextPath = 'M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z';
 const externalPath = 'M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3m-2 16H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2z';
@@ -134,6 +134,163 @@ function createEntityGroup(document: Document, open: (id: string) => void, toggl
   };
 }
 
+function createActivity(document: Document, container: HTMLElement) {
+  const card = document.createElement('vyp-ha-card');
+  const more = document.createElement('a');
+  const feed = document.createElement('div');
+  const empty = document.createElement('div');
+  const dialog = document.createElement('vyp-ha-dialog');
+  const summary = document.createElement('p');
+  const description = document.createElement('p');
+  const actor = document.createElement('p');
+  const timestamp = document.createElement('time');
+  card.className = 'reference-registry-activity';
+  more.className = 'reference-registry-more-activity';
+  more.append(icon(document, nextPath));
+  feed.className = 'reference-registry-activity-feed';
+  empty.className = 'reference-registry-activity-empty';
+  dialog.className = 'reference-registry-activity-dialog';
+  feed.append(empty);
+  dialog.append(summary, description, actor, timestamp);
+  card.append(more, feed);
+
+  let items: readonly RegistryActivityEntry[] | undefined;
+  const days = new Map<string, {date: Date; heading: HTMLHeadingElement; list: HTMLOListElement}>();
+  const times: {when: number; element: HTMLTimeElement}[] = [];
+  let selected: RegistryActivityEntry | undefined;
+  let labels: Copy;
+  let locale: string;
+  function close() {
+    selected = undefined;
+    dialog.open = false;
+  }
+  dialog.addEventListener('ha-dialog-request', event => {if (!event.defaultPrevented) close();});
+  function show(entry: RegistryActivityEntry) {
+    selected = entry;
+    dialog.state = dialogState({title: labels.registryActivityDetails, subtitle: entry.subject, closeLabel: labels.close});
+    summary.textContent = entry.value;
+    description.hidden = !entry.context;
+    description.textContent = entry.context ?? '';
+    actor.hidden = !entry.actor;
+    actor.textContent = entry.actor ? `${labels.by} ${entry.actor}` : '';
+    timestamp.dateTime = new Date(entry.when).toISOString();
+    timestamp.textContent = new Intl.DateTimeFormat(locale, {dateStyle: 'long', timeStyle: 'medium'}).format(entry.when);
+    // Keep the open modal connected while responsive columns move its trigger.
+    if (dialog.parentElement !== container) container.append(dialog);
+    dialog.open = true;
+  }
+
+  function rebuild(entries: readonly RegistryActivityEntry[]) {
+    if (selected && !entries.includes(selected)) close();
+    days.clear();
+    times.length = 0;
+    feed.replaceChildren(empty);
+    const ordered = entries.filter(entry => Number.isFinite(new Date(entry.when).getTime()))
+      .sort((a, b) => b.when - a.when);
+    for (const entry of ordered) {
+      const date = new Date(entry.when);
+      const day = date.toDateString();
+      let group = days.get(day);
+      if (!group) {
+        const section = document.createElement('section');
+        group = {date, heading: document.createElement('h3'), list: document.createElement('ol')};
+        group.list.setAttribute('role', 'list');
+        section.append(group.heading, group.list);
+        feed.append(section);
+        days.set(day, group);
+      }
+
+      const item = document.createElement('li');
+      const row = document.createElement('button');
+      const rail = document.createElement('span');
+      const dot = document.createElement('span');
+      const body = document.createElement('span');
+      const text = document.createElement('span');
+      const headline = document.createElement('span');
+      const subject = document.createElement('span');
+      const value = document.createElement('span');
+      const supporting = document.createElement('span');
+      const context = document.createElement('span');
+      const time = document.createElement('time');
+      row.type = 'button';
+      row.className = 'reference-activity-row';
+      if (entry.category) row.dataset.category = entry.category;
+      if (entry.status) row.dataset.status = entry.status;
+      rail.className = 'reference-activity-rail';
+      body.className = 'reference-activity-body';
+      text.className = 'reference-activity-text';
+      headline.className = 'reference-activity-headline';
+      supporting.className = 'reference-activity-supporting';
+      rail.setAttribute('aria-hidden', 'true');
+      subject.textContent = entry.subject;
+      value.textContent = entry.value;
+      context.textContent = entry.context ?? '';
+      time.dateTime = date.toISOString();
+      rail.append(dot);
+      headline.append(subject, value);
+      supporting.append(context);
+      if (entry.actor?.trim()) {
+        const badge = document.createElement('span');
+        const initials = entry.actor.trim().split(/\s+/u).map(part => Array.from(part)[0]);
+        badge.className = 'reference-activity-actor';
+        badge.setAttribute('role', 'img');
+        badge.setAttribute('aria-label', entry.actor);
+        badge.title = entry.actor;
+        badge.textContent = initials.length === 1 ? initials[0] : initials[0] + initials.at(-1)!;
+        supporting.append(badge);
+      }
+      supporting.append(time);
+      text.append(headline, supporting);
+      body.append(text, icon(document, nextPath));
+      row.append(rail, body);
+      row.addEventListener('click', () => show(entry));
+      item.append(row);
+      group.list.append(item);
+      times.push({when: entry.when, element: time});
+    }
+    empty.hidden = times.length > 0;
+  }
+
+  return {
+    card,
+    reset() {
+      close();
+      dialog.remove();
+      feed.scrollTop = 0;
+    },
+    refresh(data: RegistryDetail, copy: Copy, language: string) {
+      labels = copy;
+      locale = language;
+      card.state = cardState({title: copy.registryActivity});
+      more.hidden = !data.activityHref;
+      if (data.activityHref) setLink(more, copy.registryMoreActivity, data.activityHref);
+      empty.textContent = copy.registryEmptyActivity;
+      if (data.activity !== items) {
+        items = data.activity;
+        rebuild(items ?? []);
+      }
+      card.hidden = more.hidden && !times.length;
+      if (!times.length) return;
+
+      const today = new Date();
+      const yesterday = new Date(today);
+      yesterday.setDate(yesterday.getDate() - 1);
+      const dayFormat = new Intl.DateTimeFormat(locale, {dateStyle: 'long'});
+      const timeFormat = new Intl.DateTimeFormat(locale, {timeStyle: 'medium'});
+      const relative = new Intl.RelativeTimeFormat(locale, {numeric: 'auto'});
+      feed.toggleAttribute('data-day-period', timeFormat.formatToParts(0).some(part => part.type === 'dayPeriod'));
+      for (const [day, {date, heading}] of days) {
+        const label = day === today.toDateString() ? relative.format(0, 'day')
+          : day === yesterday.toDateString() ? relative.format(-1, 'day') : '';
+        const formatted = dayFormat.format(date);
+        heading.textContent = label ? label[0].toLocaleUpperCase(locale) + label.slice(1) + ' · ' + formatted : formatted;
+      }
+      for (const {when, element} of times) element.textContent = timeFormat.format(when);
+      if (selected) show(selected);
+    },
+  };
+}
+
 /** Device and service registry composition over the shipped cards, rows, menu and modal. */
 export function createRegistryView(document: Document, identity: HTMLElement, toggle: (id: string, checked: boolean) => void) {
   const element = document.createElement('div');
@@ -207,14 +364,7 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
     if (!event.defaultPrevented) addDialog.open = false;
   });
 
-  const activity = document.createElement('vyp-ha-card');
-  const moreActivity = document.createElement('a');
-  const feed = document.createElement('div');
-  activity.className = 'reference-registry-activity';
-  moreActivity.className = 'reference-registry-more-activity';
-  moreActivity.append(icon(document, nextPath));
-  feed.className = 'reference-registry-activity-feed';
-  activity.append(moreActivity, feed);
+  const activity = createActivity(document, element);
 
   let count = 0;
   let accepted: {id: string; data: RegistryDetail; copy: Copy; locale: string} | undefined;
@@ -241,9 +391,9 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
     const activeHost = document.activeElement;
     const focus = active instanceof HTMLElement && activeHost && element.contains(activeHost) ? active : null;
     const entities = [controls.card, sensors.card, configuration];
-    const groups = next === 3 ? [[identity, related], entities, [activity]]
-      : next === 2 ? [[identity, related, activity], entities]
-        : [[identity, ...entities, related, activity]];
+    const groups = next === 3 ? [[identity, related], entities, [activity.card]]
+      : next === 2 ? [[identity, related, activity.card], entities]
+        : [[identity, ...entities, related, activity.card]];
     columns.forEach((column, index) => {
       const cards = groups[index];
       column.hidden = !cards;
@@ -274,6 +424,7 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
     selectedEntity = undefined;
     controls.reset();
     sensors.reset();
+    activity.reset();
   }
 
   return {
@@ -323,10 +474,7 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
         }
       }
       noRelated.hidden = relatedGroups.some(({section}) => !section.hidden);
-      activity.state = cardState({title: copy.registryActivity});
-      activity.hidden = !data.activityHref;
-      if (data.activityHref) setLink(moreActivity, copy.registryMoreActivity, data.activityHref);
-      feed.textContent = copy.registryEmptyActivity;
+      activity.refresh(data, copy, locale);
     },
     deactivate() {
       if (!accepted) return;
