@@ -63,6 +63,10 @@ Above 600 CSS px of available width, the filter panel sits beside results.
 At 600 px and below, it opens as a native modal bottom sheet. Dismissal
 requests a state update and restores focus. Accepting a new result count
 updates the live announcement and, when open, the sheet's results button.
+Provide `labels.showResults` with a `{count}` placeholder to place the
+localized count in the button text. The data table uses an adaptive pane
+at its own 750 px breakpoint and exposes filters as expandable groups.
+See the [data table contract](data-table-contract.md#search-and-filters-in-the-table-toolbar).
 The [Home Assistant table shell](https://github.com/home-assistant/frontend/blob/20261028.8/src/layouts/hass-tabs-subpage-data-table.ts)
 and [filter pane](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-filter-pane.ts)
 provide the interaction references.

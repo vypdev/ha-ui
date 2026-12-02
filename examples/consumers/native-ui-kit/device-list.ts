@@ -272,7 +272,8 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
     const search = searchFiltersState({
       label: copy.devices, searchLabel: copy.search, locale, query, filtersOpen: panelOpen,
       placeholder,
-      groups: [{id: 'area', label: copy.area, mode: 'multiple', selected: selectedAreas,
+      labels: registry ? {showResults: filtered.length === 1 ? copy.registryResultsOne : copy.registryResultsMany} : {},
+      groups: [{id: 'area', label: registry ? copy.registryAreas : copy.area, mode: 'multiple', selected: selectedAreas,
         options: [...areas, 'unassigned'].map(id => ({id, label: areaName(copy, id === 'unassigned' ? null : id)}))}],
       actions: registry ? [] : [{id: 'reset', label: copy.reset}],
       results: filtered.length ? {phase: 'ready', count: filtered.length} : {phase: 'empty', message: copy.noResults},

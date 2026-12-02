@@ -956,7 +956,7 @@
       ],
       "scenario": "Search/filter/action pattern exposes query, clear, active filters, result count, loading/empty/error and typed intents without owning data fetch.",
       "status": "partial",
-      "evidence": "The shared renderer and all four installed bindings implement controlled search, filter groups, counts, result states and commands. The filter mode changes from dock to modal at the component's available width. Chromium source tests cover caret, IME, veto, focus, retry and resize. Native Ingress and equivalent-row comparisons verify the active-group badge, toolbar controls and local Roboto. At 320, 360 and 768 px, integrated search stays 40 px high with an empty or active query and has a single scrollable command row. The focused sort command was revealed in all 36 prior installed keyboard journeys, and eight emulated touch swipes dispatched no unintended command. The device registry shows a localized count based on the selected area filters and retains it during text search. See registrySearchPlaceholderQualification. Full-page raster, final remote CI and physical-device acceptance remain pending."
+      "evidence": "The shared renderer and all four installed bindings implement controlled search, filter groups, counts, result states and commands. The integrated table filter pane matches the native 750/751 px available-width transition, with accordion groups, an adaptive modal and dock geometry. All 42 modal rectangles and 18 dock widths and inline offsets matched the installed original. Focus and accepted options survive resize and Escape in actual Supervisor Ingress on three engines. Standalone SearchFilters and the ready count, IME, veto, retry and toolbar focus remain covered. See registrySearchPlaceholderQualification and installedFilterPaneQualification. Full-page raster, final remote CI and physical-device acceptance remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C038",
@@ -14964,6 +14964,58 @@
       "ssr": "69ede2735108d0b6147b8bd16e92eff587596ab7c4b591f41b021832263f600a"
     },
     "remaining": "The paired history runs use English and two stock Demo devices. The Companion journey uses an emulator. Whole-screen raster, wider locale and direction coverage, Android and iOS hardware and matching-head remote acceptance remain open."
+  },
+  "installedFilterPaneQualification": {
+    "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8, running in a loopback-only lab with inert Demo devices.",
+    "upstream": "https://github.com/home-assistant/frontend/blob/20261028.8/src/layouts/hass-tabs-subpage-data-table.ts",
+    "baselineRevision": "f4890919bb420678b9239e8252a480b77272677f",
+    "coreCohort": "sha256:550220ccaed9e1a5dd6a826b0a565a71df395efe90a90635968e286efb9107cc",
+    "coreArchiveSha256": "a0fd376ba97c9215b0a4ceee0b5cf1a248139f810206c822eb73281d87079525",
+    "nativeComparison": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "themes": ["light", "dark"], "locale": "en-US", "direction": "ltr",
+      "viewportsCssPixels": [[320, 840], [360, 440], [600, 840], [601, 840], [720, 840], [750, 840], [751, 840], [768, 840], [1280, 840]],
+      "desktopConstrainedHostCssPixels": 720,
+      "pairedCases": 60, "stockBaselineAndCandidateRuns": 180, "harnessErrors": 0,
+      "baselineModeMismatches": 24, "candidateModeMismatches": 0,
+      "equalModalRectangles": 42, "equalDockPaneOriginAndContentWidth": 18,
+      "equalDockTableInlineOffsetAndWidth": 18, "equalDockFilterChipRectangles": 18,
+      "measuredGeometryCssPixels": {
+        "lightModalAt320": [0, 84, 320, 756], "shortModalAt360": [0, 48, 360, 392],
+        "centeredModalIn720pxHost": [32, 40, 1216, 760],
+        "dockContentWidth": 249, "dockTrackIncludingDivider": 250
+      },
+      "dockBlockHeight": "Above the compact application-shell breakpoint the dock content height matched. In the 751 and 768 px cases, the stock dock content extends 57 px behind bottom navigation. The reference app fits its dock above that navigation."
+    },
+    "productionConsumers": {
+      "contexts": ["standalone", "separate-origin iframe", "same document"],
+      "browserEngines": ["Chromium", "Firefox", "WebKit"],
+      "assertions": "The three reference pages still run from the installed archive. In the registry, the 750 to 751 to 750 journey preserves the checked option and its focus. Escape returns focus to the visible Filters button, and reopening preserves the accepted filter."
+    },
+    "supervisorIngress": {
+      "deploymentSha256": "85dbe8f832a38100eca2a061aa0ffbfc54215c2a07f57b91d13586ffb76449f9",
+      "journeys": 3, "anonymousStatus": 401, "matchingProtectedAssetsPerEngine": 9,
+      "assertions": "Each engine opened the sheet at an actual 360 px iframe width, selected an area filter, crossed 751 and 750 px, kept focus on the checked option, and restored focus to Filters after Escape. The toolbar's explicit modal state keeps the button visible after closing in Firefox."
+    },
+    "androidCompanion": {
+      "platform": "Android 17 emulator, official Companion 2026.11.1-minimal and Android System WebView 145.0.7632.218",
+      "journeys": 1,
+      "assertions": "Through actual Supervisor Ingress on the final deployment, touch opened the sheet, expanded Areas and selected Unassigned. A downward gesture from the handle dismissed it with an active-filter badge. Reopening kept the group expanded and Unassigned checked.",
+      "screenshotSha256": {
+        "panel": "6c326c2e4f66d69e23c148d90fa159aa5e8ba346c1e5ab0b8b78056359738f65",
+        "selected": "cbbda479596735082d3c720bf92c813e8e3c389892e05856b8dbcff051871217",
+        "dismissed": "4e8fcccf609511a6729815b2ac5c867db6bdd6b8d2f5777c8c1ea0568c3c01c6",
+        "reopened": "a9f9ecb9d961e09724e070666bc9be41b4e49cabd751222ff80a142e7dc28347"
+      }
+    },
+    "sourceVerification": {"tests": 3128, "testFiles": 233, "fullyCoveredAuthoredFiles": 286, "coverageAllMetricsPercent": 100},
+    "serverFrameworks": ["Next.js", "Nuxt", "SvelteKit"],
+    "receiptSha256": {
+      "paired": "b5c83ef64e73fcec4c84eb49c8c1541b0b7ed984a18bf56a3200178103bac419",
+      "nativeShapes": "11d10405cb0ebd536fb7e2dfd32011bca0f3d666df9c70504fbda577cb061290",
+      "ingress": "c5a40c8615d99a7435fc3e6d5d4c29a0bc57926f9bd244a5e3bb06401ddd01df"
+    },
+    "remaining": "The reference app supplies Areas. The stock registry also supplies Integrations, Status and Labels and groups areas by floor. Complete raster parity, a paired RTL campaign, physical Android and iOS, and matching-revision remote qualification remain open."
   },
   "packedCohortRoundTrip": {
     "candidate": "Two standalone production builds of the registry reference app served at the same origin. The test supplies an app-owned localStorage callback for synthetic device names and reads the accepted names when mounting either build.",

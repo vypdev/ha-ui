@@ -173,6 +173,131 @@ test('uses controlled checkboxes, ignores veto and keeps selection outside the v
   await expect.element(selected).not.toBeInTheDocument();
 });
 
+test('preserves the open filter group, checked option and its focus across the native docking boundary', async () => {
+  const search = searchFiltersState({
+    label: 'Entity filters', searchLabel: 'Search entities',
+    groups: [
+      {id: 'area', label: 'Areas', options: [{id: 'hall', label: 'Hall'}]},
+      {id: 'state', label: 'Status', options: [{id: 'available', label: 'Available'}]},
+    ],
+    labels: {showResults: 'Show {count} results'}, results: {phase: 'ready', count: 4},
+  });
+  const table = await mount({search, selectable: true}, 751);
+  table.addEventListener('ha-search-filters-request', event => {
+    const intent = event.detail;
+    const state = table.state!;
+    const accepted = state.search!;
+    if (intent.kind === 'filter-pane') table.state = {...state, search: {...accepted, filtersOpen: intent.open}};
+    if (intent.kind === 'filter') table.state = {...state, search: {...accepted,
+      groups: accepted.groups.map(group => group.id === intent.groupId ? {...group, selected: intent.selected} : group)}};
+    if (intent.kind === 'clear-filters') table.state = {...state, search: {...accepted,
+      groups: accepted.groups.map(group => ({...group, selected: []}))}};
+  });
+
+  const searchRoot = table.shadowRoot!.querySelector('vyp-ha-search-filters')!.shadowRoot!;
+  const docked = page.getByRole('complementary', {name: 'Filters'});
+  const dialog = page.getByRole('dialog', {name: 'Filters'});
+  const hall = page.getByRole('checkbox', {name: 'Hall', exact: true});
+  await click('Filters');
+  await expect.element(docked).toBeVisible();
+  expect(searchRoot.querySelector('aside')!.getBoundingClientRect().width).toBe(250);
+  await expect.element(button('Areas')).toHaveAttribute('aria-expanded', 'false');
+  await expect.element(hall).not.toBeInTheDocument();
+  await click('Areas');
+  await expect.element(button('Areas')).toHaveAttribute('aria-controls', 'filter-group-area');
+  await userEvent.click(hall);
+  expect(searchRoot.activeElement).toBe(hall.element());
+
+  table.style.width = '750px';
+  await expect.element(dialog).toBeVisible();
+  await expect.element(docked).not.toBeInTheDocument();
+  await expect.element(hall).toBeChecked();
+  await expect.poll(() => searchRoot.activeElement).toBe(hall.element());
+  const bounds = dialog.element().getBoundingClientRect();
+  if (innerWidth > 870 && innerHeight > 500) {
+    expect(bounds.width).toBeCloseTo(innerWidth * .95, 1);
+    expect(bounds.height).toBeCloseTo(innerHeight - 80, 1);
+  } else {
+    expect(bounds.width).toBe(innerWidth);
+    expect(bounds.height).toBeCloseTo(Math.min(innerHeight * .9, innerHeight - 48), 1);
+  }
+  await expect.element(button('Show 4 results')).toBeVisible();
+
+  table.style.width = '751px';
+  await expect.element(docked).toBeVisible();
+  await expect.element(hall).toBeChecked();
+  await expect.poll(() => searchRoot.activeElement).toBe(hall.element());
+  await click('Status');
+  await expect.element(hall).not.toBeInTheDocument();
+  await expect.element(page.getByRole('checkbox', {name: 'Available'})).toBeVisible();
+  await click('Status');
+  await expect.element(page.getByRole('checkbox', {name: 'Available'})).not.toBeInTheDocument();
+  table.style.width = '750px';
+  await expect.element(dialog).toBeVisible();
+  await expect.poll(() => searchRoot.activeElement).toBe(button('Status').element());
+  table.style.width = '751px';
+  await expect.element(docked).toBeVisible();
+  await expect.poll(() => searchRoot.activeElement).toBe(button('Status').element());
+  await userEvent.keyboard('{Escape}');
+  await expect.element(docked).not.toBeInTheDocument();
+  expect(searchRoot.activeElement).toBe(button('Filters (1)').element());
+  expect(table.state?.search?.groups[0].selected).toEqual(['hall']);
+  await userEvent.keyboard('{Escape}');
+  await click('Filters (1)');
+  await click('Clear filters');
+  await expect.element(button('Clear filters')).not.toBeInTheDocument();
+  expect(table.state?.search?.groups[0].selected).toEqual([]);
+  await userEvent.keyboard('{Escape}');
+  await expect.element(docked).not.toBeInTheDocument();
+});
+
+test('allows a native-size table filter sheet to track and dismiss on a downward gesture', async () => {
+  const previous = {width: innerWidth, height: innerHeight};
+  await page.viewport(360, 440);
+  try {
+    const table = await mount({search: searchFiltersState({
+      label: 'Entity filters', searchLabel: 'Search entities',
+      groups: [{id: 'area', label: 'Area', options: [{id: 'hall', label: 'Hall'}]}],
+      results: {phase: 'empty', message: 'No matches'}, labels: {showResults: 'Show {count} results'},
+    })}, 360);
+    table.addEventListener('ha-search-filters-request', event => {
+      if (event.detail.kind === 'filter-pane') table.state = {...table.state!, search: {...table.state!.search!, filtersOpen: event.detail.open}};
+    });
+    await click('Filters');
+    const dialog = page.getByRole('dialog', {name: 'Filters'});
+    await expect.element(dialog).toBeVisible();
+    await expect.element(button('Show 0 results')).toBeVisible();
+    table.state = {...table.state!, search: {...table.state!.search!, results: {phase: 'loading', message: 'Loading'}}};
+    await expect.element(button('Show results')).toBeVisible();
+    const touch = (sheet: Element, type: string, time: number, y: number) => {
+      const point = new Touch({identifier: 0, target: sheet, clientX: 180, clientY: y});
+      const event = new TouchEvent(type, {bubbles: true, cancelable: true, touches: type === 'touchend' ? [] : [point], changedTouches: [point]});
+      Object.defineProperty(event, 'timeStamp', {value: time});
+      sheet.dispatchEvent(event);
+      return event;
+    };
+    const sheet = dialog.element();
+    expect(sheet.getBoundingClientRect().top).toBe(48);
+    touch(sheet, 'touchstart', 100, 54);
+    expect(touch(sheet, 'touchmove', 140, 114).defaultPrevented).toBe(true);
+    expect(sheet.getBoundingClientRect().top).toBe(108);
+    touch(sheet, 'touchend', 150, 114);
+    await expect.element(dialog).not.toBeInTheDocument();
+    expect(button('Filters').element().matches(':focus')).toBe(true);
+    await page.viewport(1280, 840);
+    await click('Filters');
+    await expect.element(dialog).toBeVisible();
+    const centered = dialog.element();
+    expect(centered.getBoundingClientRect().top).toBe(40);
+    touch(centered, 'touchstart', 200, 54);
+    expect(touch(centered, 'touchmove', 240, 114).defaultPrevented).toBe(false);
+    touch(centered, 'touchend', 250, 114);
+    expect(centered.getBoundingClientRect().top).toBe(40);
+  } finally {
+    await page.viewport(previous.width, previous.height);
+  }
+});
+
 test('combines the toolbar at desktop width and adapts to both a docked pane and a narrow host', async () => {
   const search = searchFiltersState({label: 'Entity filters', searchLabel: 'Search entities', groups: [
     {id: 'area', label: 'Area', mode: 'multiple', options: [{id: 'hall', label: 'Hall'}, {id: 'garage', label: 'Garage'}]},
@@ -238,7 +363,7 @@ test('combines the toolbar at desktop width and adapts to both a docked pane and
   await click('Filters');
   await expect.element(page.getByRole('complementary', {name: 'Filters'})).toBeVisible();
   expect(root.querySelector('.data-row')!.getBoundingClientRect().height).toBe(72);
-  await click('Close');
+  await click('Filters');
 
   table.style.width = '320px';
   await expect.poll(() => searchRoot.querySelector('[data-compact]')).not.toBeNull();

@@ -6,6 +6,7 @@ import {
   type FilterGroup, type SearchFilterIntent, type SearchFiltersState,
 } from '../search-filters-contracts.js';
 import {markComponent, registerComponent} from './registration.js';
+import {SelectionSheetSwipe, selectionSheetViewport} from './selection-sheet.js';
 
 export type SearchFilterEvent = CustomEvent<SearchFilterIntent>;
 
@@ -22,6 +23,8 @@ const paths = {
   tableSearch: 'M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z',
   tableFilter: 'M6,13H18V11H6M3,6V8H21V6M10,18H14V16H10V18Z',
   close: 'M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4Z',
+  expand: 'M7.41 8.59 12 13.17 16.59 8.59 18 10 12 16 6 10Z',
+  clearFilters: 'M3 6H21V8H3ZM6 11H13V13H6ZM9 16H13V18H9ZM17 12.59 19 14.59 21 12.59 22.41 14 20.41 16 22.41 18 21 19.41 19 17.41 17 19.41 15.59 18 17.59 16 15.59 14Z',
 };
 
 function icon(path: string) {
@@ -119,7 +122,8 @@ export class HaSearchFilters extends LitElement {
     .table-search {display: contents;}
     .table-search > slot {display: none;}
     .table-commands {display: contents;}
-    .table-commands > .toggle, ::slotted([slot=before-search]) {order: -2;}
+    .filter-controls {display: contents;}
+    .table-commands .toggle, ::slotted([slot=before-search]) {order: -2;}
     ::slotted([slot=before-search]) {flex: none;}
     :host([data-vyp-ha-table-toolbar]) .search {order: -1;}
     :host([data-vyp-ha-table-toolbar]) .toolbar {
@@ -153,6 +157,81 @@ export class HaSearchFilters extends LitElement {
       color: var(--text-primary-color, #fff); background: var(--primary-color, #009ac7);
       font-size: var(--ha-font-size-xs, 10px); line-height: 1;
     }
+    :host([data-vyp-ha-table-toolbar]) {
+      --_pane-width: var(--ha-filter-pane-width, 250px);
+    }
+    :host([data-vyp-ha-table-toolbar]) .workspace[data-docked] {gap: 0;}
+    :host([data-vyp-ha-table-toolbar]) aside {
+      border: 0; border-inline-end: 1px solid var(--_divider); border-radius: 0;
+      background: var(--primary-background-color, #fafafa);
+    }
+    :host([data-vyp-ha-table-toolbar]) aside .pane {block-size: 100%;}
+    .visually-hidden {
+      position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+    }
+    .group-heading {margin: 0; font: inherit;}
+    .filter-group {border-block-end: 1px solid var(--_divider);}
+    .group-command {
+      justify-content: flex-start; gap: var(--ha-space-2, 8px); inline-size: 100%;
+      min-block-size: 48px; padding-inline: var(--ha-space-4, 16px);
+      border-radius: 0; text-align: start;
+    }
+    .group-command svg, .pane-icon svg {inline-size: 24px; block-size: 24px;}
+    .group-command[aria-expanded=true] svg {transform: rotate(180deg);}
+    .filter-group fieldset {padding-block-start: 0; padding-inline-start: var(--ha-space-4, 16px);}
+    .pane-icon {flex: none; inline-size: 48px; min-block-size: 48px; padding: 0;}
+    .pane-clear {margin-inline-start: auto;}
+    [data-table-dock] .filter-controls {display: flex; align-items: center; grid-column: 1;}
+    [data-table-modal] .filter-controls {display: none;}
+    [data-table-dock] .toolbar::after {
+      content: ''; pointer-events: none; position: absolute;
+      inset-block-end: 0; inset-inline-start: calc(var(--_pane-width) - 1px);
+      block-size: 56px; inline-size: 1px; background: var(--_divider);
+    }
+    :host([data-vyp-ha-table-toolbar]) dialog {
+      inline-size: min(100%, var(--ha-bottom-sheet-max-width, 100%));
+      block-size: min(var(--ha-bottom-sheet-max-height, 90dvh), calc(100dvh - max(48px, var(--safe-area-inset-top, 0px))));
+      max-block-size: none; outline: none; overflow: hidden;
+      padding: 0 var(--safe-area-inset-right, 0px) var(--safe-area-inset-bottom, 0px) var(--safe-area-inset-left, 0px);
+      border-radius: var(--ha-bottom-sheet-border-radius, var(--ha-border-radius-2xl, 20px))
+        var(--ha-bottom-sheet-border-radius, var(--ha-border-radius-2xl, 20px)) 0 0;
+      background: var(--ha-bottom-sheet-surface-background, var(--vyp-ha-surface-raised, var(--ha-dialog-surface-background, var(--_surface))));
+      box-shadow: var(--wa-shadow-l, 0 6px 12px -3px #0000001f, 0 16px 32px -6px #0003);
+      transform: translateY(var(--_sheet-offset, 0px));
+    }
+    :host([data-vyp-ha-table-toolbar]) dialog::backdrop {
+      background: var(--mdc-dialog-scrim-color, transparent);
+      backdrop-filter: var(--ha-bottom-sheet-scrim-backdrop-filter, var(--ha-dialog-scrim-backdrop-filter, var(--dialog-backdrop-filter, brightness(68%))));
+    }
+    .pane-handle {
+      pointer-events: none; position: absolute; inset-block-start: 6px; inset-inline: 0;
+      inline-size: 40px; block-size: 4px; margin-inline: auto; border-radius: 4px;
+      background: var(--ha-bottom-sheet-handle-color, var(--divider-color, #d5d5d5));
+    }
+    .pane-header {
+      display: flex; flex: none; align-items: center; gap: var(--ha-space-1, 4px);
+      min-block-size: 68px; padding-inline: var(--ha-space-1, 4px) var(--ha-space-3, 12px);
+    }
+    .pane-header h2 {padding: 0; line-height: var(--ha-dialog-header-title-line-height, 1.2);}
+    .pane-table-modal {flex: 1; min-block-size: 0;}
+    .pane-table-modal .groups {flex: 1;}
+    .pane-table-modal .footer {flex: none; border: 0; background: transparent; padding: 12px 16px 16px;}
+    .pane-table-modal .footer button {min-block-size: 40px; padding-inline: 16px;}
+    @media (min-width: 450px) and (min-height: 500px) {
+      .pane-header {padding-inline: var(--ha-space-2, 8px) var(--ha-space-4, 16px);}
+    }
+    @media (width > 870px) and (height > 500px) {
+      :host([data-vyp-ha-table-toolbar]) dialog {
+        inset: 0; margin: auto;
+        inline-size: var(--ha-dialog-width-full, min(95vw, var(--safe-width, 100vw)));
+        block-size: var(--ha-dialog-max-height, calc(var(--safe-height, 100dvh) - var(--ha-space-20, 80px)));
+        padding: 0; border-radius: var(--ha-dialog-border-radius, var(--ha-border-radius-3xl, 24px));
+        background: var(--vyp-ha-surface-raised, var(--ha-dialog-surface-background, var(--_surface)));
+        transform: translate(calc(var(--safe-area-offset-left, 0px) - var(--safe-area-offset-right, 0px)),
+          calc(var(--safe-area-offset-top, 0px) - var(--safe-area-offset-bottom, 0px)));
+      }
+      .pane-handle {display: none;}
+    }
     :host([data-vyp-ha-table-toolbar]) .status[data-ready] {
       position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden;
       clip-path: inset(50%); padding: 0; white-space: nowrap;
@@ -164,6 +243,15 @@ export class HaSearchFilters extends LitElement {
       :host([data-vyp-ha-table-toolbar]) .toggle {flex: none; white-space: nowrap;}
       :host([data-vyp-ha-table-toolbar]) .search {flex-basis: 160px; min-inline-size: min-content;}
       :host([data-vyp-ha-table-toolbar]) .search input {padding-inline-end: var(--ha-space-2, 8px);}
+      [data-table-dock] .toolbar {
+        position: relative; display: grid;
+        grid-template-columns: calc(var(--_pane-width) - 16px) auto minmax(160px, 1fr) max-content;
+        block-size: 56px; padding-block: 0;
+      }
+      [data-table-dock] .toolbar :is(.filter-controls, .search, .commands) {grid-row: 1;}
+      [data-table-dock] ::slotted([slot=before-search]) {grid-column: 2; grid-row: 1;}
+      [data-table-dock] .table-search .search {grid-column: 3;}
+      [data-table-dock] .table-commands .commands {grid-column: 4;}
       @media (pointer: fine) {
         :host([data-vyp-ha-table-toolbar]) :is(.search, .toggle) {
           min-block-size: 32px; border-radius: var(--ha-border-radius-lg, 10px);
@@ -201,9 +289,17 @@ export class HaSearchFilters extends LitElement {
         border-block: 1px solid var(--_divider);
       }
       .table-commands > * {flex: none; order: 0;}
+      .table-commands .toggle {flex: none; order: 0;}
       ::slotted([slot=before-search]) {order: 0;}
       .table-commands .commands {flex-wrap: nowrap; gap: var(--ha-space-4, 16px); margin-inline-start: auto;}
       .table-commands button {white-space: nowrap;}
+      [data-table-dock] .table-commands {
+        display: grid; grid-template-columns: calc(var(--_pane-width) - 16px) auto minmax(max-content, 1fr);
+        min-block-size: 56px; block-size: 56px; padding-block: 0; border-block-start: 0;
+      }
+      [data-table-dock] .toolbar {position: var(--ha-compact-toolbar-position, relative);}
+      [data-table-dock] ::slotted([slot=before-search]) {grid-column: 2;}
+      [data-table-dock] .table-commands .commands {grid-column: 3;}
       @media (pointer: fine) {
         :host([data-vyp-ha-table-toolbar]) .table-commands .toggle {min-block-size: 32px;}
       }
@@ -220,7 +316,9 @@ export class HaSearchFilters extends LitElement {
   #available = false;
   #composing = false;
   #queryEdit?: QueryEdit;
-  #panelFocused = false;
+  #panelFocus?: HTMLElement;
+  #expandedGroup: string | null = null;
+  #sheetSwipe = new SelectionSheetSwipe(() => this.#closePane());
   #resultsFocused = false;
 
   get state(): SearchFiltersState | undefined {return this.#state;}
@@ -252,16 +350,17 @@ export class HaSearchFilters extends LitElement {
   disconnectedCallback(): void {
     this.#resize?.disconnect();
     cancelAnimationFrame(this.#measurement);
+    this.#sheetSwipe.reset();
     this.shadowRoot?.querySelector('dialog')?.close();
     this.#composing = false;
     this.#queryEdit = undefined;
-    this.#panelFocused = false;
+    this.#panelFocus = undefined;
     this.#resultsFocused = false;
     super.disconnectedCallback();
   }
 
   #measure(width: number): void {
-    const compact = width <= 600, available = width > 0;
+    const compact = width <= (this.hasAttribute('data-vyp-ha-table-toolbar') ? 750 : 600), available = width > 0;
     if (this.#compact === compact && this.#available === available) return;
     this.#rememberFocus();
     this.#compact = compact;
@@ -271,8 +370,19 @@ export class HaSearchFilters extends LitElement {
 
   #rememberFocus(): void {
     const focused = this.shadowRoot?.activeElement;
-    if (focused?.closest('.pane')) this.#panelFocused = true;
+    if (focused instanceof HTMLElement && focused.closest('.pane, .pane-clear')) this.#panelFocus = focused;
     if (focused?.closest('.results')) this.#resultsFocused = true;
+  }
+
+  #restorePanelFocus(root: ShadowRoot, previous: HTMLElement): void {
+    const control = previous instanceof HTMLInputElement
+      ? [...root.querySelectorAll<HTMLInputElement>('.pane input:not(:disabled)')].find(input =>
+        input.name === previous.name && input.value === previous.value && !input.closest('[hidden]'))
+      : [...root.querySelectorAll<HTMLButtonElement>('[data-panel-control]')].find(button =>
+        button.dataset.panelControl === previous.dataset.panelControl);
+    const dismiss = root.querySelector<HTMLButtonElement>('.pane [data-dismiss]');
+    const toggle = root.querySelector<HTMLButtonElement>('.toggle:not(:disabled)');
+    (control ?? dismiss ?? toggle ?? this.#input).focus({preventScroll: true});
   }
 
   get #input(): HTMLInputElement {
@@ -295,14 +405,14 @@ export class HaSearchFilters extends LitElement {
     } else if (dialog?.open) {
       dialog.close();
     }
-    if (this.#available && this.#panelFocused && !root.activeElement?.closest('.pane')) {
-      const dismiss = root.querySelector<HTMLButtonElement>('.pane [data-dismiss]');
-      const toggle = root.querySelector<HTMLButtonElement>('.toggle:not(:disabled)');
-      (dismiss ?? toggle ?? this.#input).focus({preventScroll: true});
+    if (!dialog?.open) this.#sheetSwipe.reset();
+    const previous = this.#panelFocus;
+    if (this.#available && previous && (!previous.isConnected || !root.activeElement)) {
+      this.#restorePanelFocus(root, previous);
     } else if (this.#resultsFocused && !root.activeElement && !dialog?.open) {
       this.#input.focus({preventScroll: true});
     }
-    this.#panelFocused = false;
+    this.#panelFocus = undefined;
     this.#resultsFocused = false;
   }
 
@@ -365,6 +475,10 @@ export class HaSearchFilters extends LitElement {
     this.#closePane();
   }
 
+  #escapeDock(event: KeyboardEvent): void {
+    if (!this.#compact && this.#paneOpen && event.key === 'Escape') this.#cancel(event);
+  }
+
   #revealTableCommand(event: FocusEvent): void {
     const rail = event.currentTarget as HTMLElement;
     if (rail.scrollWidth <= rail.clientWidth) return;
@@ -382,6 +496,12 @@ export class HaSearchFilters extends LitElement {
     if (event.clientY < bounds.top || event.clientY > bounds.bottom || event.clientX < bounds.left || event.clientX > bounds.right) this.#closePane();
   }
 
+  #startSheetSwipe(event: TouchEvent): void {
+    if (this.ownerDocument.defaultView!.matchMedia(selectionSheetViewport).matches) {
+      this.#sheetSwipe.start(event, this.shadowRoot!.querySelector('.groups'));
+    }
+  }
+
   #optionChange(event: Event, groupId: string): void {
     const input = event.target as HTMLInputElement;
     const group = this.#state!.groups.find(group => group.id === groupId);
@@ -395,30 +515,54 @@ export class HaSearchFilters extends LitElement {
     }
   }
 
-  #group(group: FilterGroup) {
-    return html`<fieldset @change=${(event: Event) => this.#optionChange(event, group.id)}>
-      <legend>${group.label}</legend>
+  #group(group: FilterGroup, collapsible: boolean) {
+    const fields = html`<fieldset @change=${(event: Event) => this.#optionChange(event, group.id)}>
+      <legend class=${collapsible ? 'visually-hidden' : ''}>${group.label}</legend>
       ${repeat(group.options, option => option.id, option => html`<label class="option">
         <input type=${group.mode === 'single' ? 'radio' : 'checkbox'} name=${group.id} .value=${option.id}
           .checked=${live(group.selected.includes(option.id))} ?disabled=${option.disabled}>
         <span>${option.label}</span>
       </label>`)}
     </fieldset>`;
+    if (!collapsible) return fields;
+    const expanded = group.id === this.#expandedGroup;
+    return html`<section class="filter-group">
+      <h3 class="group-heading"><button type="button" class="group-command" data-panel-control=${`group:${group.id}`}
+        aria-expanded=${expanded} aria-controls=${`filter-group-${group.id}`} @click=${() => {
+          this.#expandedGroup = expanded ? null : group.id;
+          this.requestUpdate();
+        }}>${icon(paths.expand)}${group.label}</button></h3>
+      <div id=${`filter-group-${group.id}`} ?hidden=${!expanded}>${fields}</div>
+    </section>`;
   }
 
-  #panel(active: number, count: string) {
+  #clearFiltersButton(label: string) {
+    return html`<button type="button" class="pane-icon pane-clear" data-panel-control="clear"
+      aria-label=${label} title=${label} @click=${() => this.#request({kind: 'clear-filters'})}>${icon(paths.clearFilters)}</button>`;
+  }
+
+  #panel(active: number, count: string, tableToolbar: boolean) {
     const {groups, labels} = this.#state!;
-    return html`<div class="pane" part="filter-pane" @keydown=${(event: KeyboardEvent) => {
-      if (!this.#compact && event.key === 'Escape') this.#cancel(event);
-    }}>
-      <h2 id="filter-title">${labels.filters}</h2>
-      <div class="groups">${repeat(groups, group => group.id, group => this.#group(group))}</div>
-      <div class="footer">
-        ${active ? html`<button type="button" @click=${() => this.#request({kind: 'clear-filters'})}>${labels.clearFilters}</button>` : nothing}
-        <button type="button" class=${this.#compact && active ? 'primary' : ''} data-dismiss ?autofocus=${this.#compact} @click=${this.#closePane}>
-          ${this.#compact && active ? [labels.showResults, count && ` (${count})`] : labels.close}
+    const modal = tableToolbar && this.#compact;
+    const title = html`<h2 id="filter-title" class=${tableToolbar && !modal ? 'visually-hidden' : ''}>${labels.filters}</h2>`;
+    const resultsLabel = labels.showResults.includes('{count}')
+      ? (count ? labels.showResults.replaceAll('{count}', count) : labels.showResults.replaceAll(/\s*\{count\}/g, ''))
+      : (count ? `${labels.showResults} (${count})` : labels.showResults);
+    return html`<div class=${modal ? 'pane pane-table-modal' : 'pane'} part="filter-pane" @keydown=${this.#escapeDock}>
+      ${modal ? html`<span class="pane-handle" aria-hidden="true"></span>
+        <header class="pane-header">
+          <button type="button" class="pane-icon" data-panel-control="close" aria-label=${labels.close}
+            @click=${this.#closePane}>${icon(paths.close)}</button>
+          ${title}${active ? this.#clearFiltersButton(labels.clearFilters) : nothing}
+        </header>` : title}
+      <div class="groups">${repeat(groups, group => group.id, group => this.#group(group, tableToolbar))}</div>
+      ${!tableToolbar || modal ? html`<div class="footer">
+        ${!tableToolbar && active ? html`<button type="button" @click=${() => this.#request({kind: 'clear-filters'})}>${labels.clearFilters}</button>` : nothing}
+        <button type="button" class=${modal || (this.#compact && active) ? 'primary' : ''} data-dismiss
+          ?autofocus=${this.#compact} @click=${this.#closePane}>
+          ${modal || (this.#compact && active) ? resultsLabel : labels.close}
         </button>
-      </div>
+      </div>` : nothing}
     </div>`;
   }
 
@@ -445,12 +589,12 @@ export class HaSearchFilters extends LitElement {
       ${query ? html`<button class="clear" part="clear-query" type="button" ?disabled=${disabled} aria-label=${labels.clearQuery}
         @click=${this.#clearQuery}>${icon(paths.close)}</button>` : nothing}
     </div>`;
-    const filter = groups.length ? html`<button type="button" class="toggle" aria-expanded=${this.#paneOpen}
+    const filter = groups.length ? html`<div class="filter-controls" @keydown=${this.#escapeDock}><button type="button" class="toggle" aria-expanded=${this.#paneOpen}
       aria-controls=${this.#paneOpen ? 'filter-panel' : nothing} ?data-active=${active > 0} ?disabled=${disabled} aria-label=${filterLabel}
       @click=${() => this.#request({kind: 'filter-pane', open: !state.filtersOpen})}>
       ${icon(tableToolbar ? paths.tableFilter : paths.filter)} ${tableToolbar ? labels.filters : filterLabel}
       ${tableToolbar && filterCount ? html`<span class="filter-count" aria-hidden="true">${numbers.format(filterCount)}</span>` : nothing}
-    </button>` : nothing;
+    </button>${tableToolbar && docked && active ? this.#clearFiltersButton(labels.clearFilters) : nothing}</div>` : nothing;
     const commands = html`<div class="commands">
           ${tableToolbar ? html`<slot name="table-tools"></slot>` : nothing}
           ${repeat(actions, action => action.id, action => html`<button type="button" ?disabled=${disabled || action.disabled}
@@ -458,7 +602,8 @@ export class HaSearchFilters extends LitElement {
           <slot name="actions"></slot>
         </div>`;
     // Keep the focus stops on the controls when a browser makes the rail scrollable.
-    return html`<div role="group" aria-label=${label} lang=${locale} ?data-compact=${compact}>
+    return html`<div role="group" aria-label=${label} lang=${locale} ?data-compact=${compact}
+      ?data-table-dock=${tableToolbar && docked} ?data-table-modal=${tableToolbar && compact && this.#paneOpen}>
       <div class="toolbar" part="toolbar">
         ${tableToolbar ? html`<div class="table-search">${search}<slot name="search-action"></slot></div>` : search}
         ${tableToolbar ? html`<div class="table-commands" part="table-commands" tabindex="-1" @focusin=${this.#revealTableCommand}>
@@ -468,7 +613,7 @@ export class HaSearchFilters extends LitElement {
       <p class=${resultText ? 'status has-text' : 'status'} part="result-status" role="status" aria-atomic="true"
         ?data-ready=${results.phase === 'ready'} ?data-error=${results.phase === 'error'}>${resultText}</p>
       <div class="workspace" ?data-docked=${docked}>
-        ${docked ? html`<aside id="filter-panel" aria-labelledby="filter-title">${this.#panel(active, count)}</aside>` : nothing}
+        ${docked ? html`<aside id="filter-panel" aria-labelledby="filter-title">${this.#panel(active, count, tableToolbar)}</aside>` : nothing}
         <div class="results" part="results" aria-busy=${results.phase === 'loading'}>
           <div class="projected" ?hidden=${results.phase !== 'ready'}><slot></slot></div>
           ${results.phase === 'error' && results.retryLabel ? html`<button type="button" ?disabled=${disabled}
@@ -476,7 +621,9 @@ export class HaSearchFilters extends LitElement {
         </div>
       </div>
       ${compact && this.#paneOpen ? html`<dialog id="filter-panel" aria-labelledby="filter-title"
-        @cancel=${this.#cancel} @click=${this.#backdrop}>${this.#panel(active, count)}</dialog>` : nothing}
+        @cancel=${this.#cancel} @click=${this.#backdrop} @touchstart=${tableToolbar ? this.#startSheetSwipe : nothing}
+        @touchmove=${this.#sheetSwipe.move} @touchend=${this.#sheetSwipe.finish} @touchcancel=${this.#sheetSwipe.reset}>
+        ${this.#panel(active, tableToolbar && results.phase === 'empty' ? numbers.format(0) : count, tableToolbar)}</dialog>` : nothing}
     </div>`;
   }
 }
