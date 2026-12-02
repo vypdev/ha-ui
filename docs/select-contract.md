@@ -38,6 +38,10 @@ The multiple dropdown accepts localized inert searchLabel (default Search option
 searchPlaceholder (default Search), notFoundMessage (default No matching options.) and removeLabel
 (default Remove). Their bounds are respectively 1..256, 0..256, 1..512 and 1..256 Unicode points.
 The shared clearLabel names the temporary search-clear action as well as the single clear action.
+Set `chipLayout: 'inline'` in a multiple dropdown to place the selected chips and add
+action in one wrapping row, as in the Home Assistant registry editor. Inline chips
+use option order on screen. Applications can sort the options for the current locale.
+The default layout places the chips above the add action.
 
 Configuration and model updates may arrive in either order. A well-typed current/default model
 value missing from the current options, selecting a disabled option, or using the wrong mode is
@@ -73,7 +77,8 @@ Scrolling a long menu preserves its position and does not reposition its anchor.
 scroll or resize retains that offset within the final available menu height, so an offscreen
 option can be brought into view and selected without another row moving under the pointer.
 
-The multiple dropdown preserves model order in its chips and option order in successful entries.
+The default multiple dropdown displays chips in model order. Both layouts keep the
+accepted model in its original order and serialize successful entries in option order.
 Selected values are excluded from search choices; search uses a trimmed case-insensitive label
 substring. Disabled choices remain visible and cannot be added. A 256-value model cannot grow.
 The search combobox owns focus and previews enabled options through Arrow/Home/End keys;
@@ -81,6 +86,7 @@ Enter proposes one typed addition. Chip removal proposes one typed removal. Both
 controlled and cancelable. Search clearing, Escape, light dismissal and closing a modal leave the
 accepted model and native entries intact. Tab cycles through the modal's visible enabled controls;
 closing returns focus to its trigger. Blur validation follows focus leaving the whole component.
+Removing a chip returns focus to the add action, including when that action moves to a different row.
 Required instructions describe the group and trigger; an empty required search combobox exposes
 aria-required. Fieldsets, configuration replacement, reset, restoration, disconnect and reconnect
 retire old modal actions and their listeners. Synchronous focus observers cannot authorize a stale

@@ -27,6 +27,34 @@ test('chip removal stays cancelable and successful entries follow option order a
  await remove.click();expect(seen[0].detail).toEqual({value:[false],reason:'change'});expect(host.value).toEqual([1,false]);host.removeEventListener('ha-select-request',cancel);host.addEventListener('ha-select-request',event=>{host.value=event.detail.value;});await remove.click();await host.updateComplete;expect(host.value).toEqual([false]);
  await add(host).click();await page.elementLocator(host).getByRole('option',{name:'Maintenance',exact:true}).click();await host.updateComplete;expect(host.value).toEqual([false,1]);expect([...new FormData(form)]).toEqual([['category','1'],['category','false']]);expect(seen).toHaveLength(3);
 });
+test('inline chips wrap in option order without changing controlled selection order',async()=>{
+ const {host,seen,form}=await mount({chipLayout:'inline'});
+ host.style.width='400px';
+ host.value=[false,'missing',1];
+ await host.updateComplete;
+ const labels=()=>Array.from(host.shadowRoot!.querySelectorAll('.multi-chip-label'),chip=>chip.textContent);
+ expect(labels()).toEqual(['Maintenance','Other','Select an available option.']);
+ expect([...new FormData(form)]).toEqual([['category','1'],['category','false']]);
+ host.value=[false,1];
+ await host.updateComplete;
+ const scope=page.elementLocator(host);
+ const remove=scope.getByRole('button',{name:'Remove Maintenance',exact:true});
+ const chip=remove.element().parentElement!;
+ const trigger=add(host).element() as HTMLButtonElement;
+ const y=(element:Element)=>element.getBoundingClientRect().y;
+ expect(y(chip)).toBe(y(trigger));
+ (remove.element() as HTMLButtonElement).focus();
+ host.dir='rtl';
+ host.style.width='145px';
+ expect(y(trigger)).toBeGreaterThan(y(chip));
+ expect(host.shadowRoot!.activeElement).toBe(remove.element());
+ host.addEventListener('ha-select-request',event=>{host.value=event.detail.value;});
+ await userEvent.keyboard('{Enter}');
+ await host.updateComplete;
+ expect(seen[0].detail.value).toEqual([false]);
+ expect(labels()).toEqual(['Other']);
+ expect(host.shadowRoot!.activeElement).toBe(trigger);
+});
 test('disabled fieldsets block every action and omit successful entries',async()=>{
  const{host,seen,form}=await mount();const fieldset=document.createElement('fieldset');fieldset.disabled=true;form.append(fieldset);fieldset.append(host);await host.updateComplete;
  expect((add(host).element() as HTMLButtonElement).disabled).toBe(true);const remove=page.elementLocator(host).getByRole('button',{name:'Remove Maintenance',exact:true});expect((remove.element() as HTMLButtonElement).disabled).toBe(true);add(host).element().dispatchEvent(new MouseEvent('click',{bubbles:true}));remove.element().dispatchEvent(new MouseEvent('click',{bubbles:true}));await expect.element(dialog(host)).not.toBeVisible();expect(seen).toHaveLength(0);expect([...new FormData(form)]).toEqual([]);

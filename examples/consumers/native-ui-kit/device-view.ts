@@ -72,14 +72,15 @@ function createRegistrationFields(document: Document, change: (value: Partial<Pi
     if (!event.defaultPrevented && !enable.disabled) change({enabled: event.detail.checked});
   });
 
-  let previousCopy: Copy | undefined;
+  let previousLocale: string | undefined;
   let previousLabels: readonly string[] | undefined;
-  function refresh(registration: DeviceRegistration, copy: Copy, pending: boolean) {
-    if (copy !== previousCopy) {
-      labels.state = selectState({label: copy.addLabel, multiple: true, mode: 'dropdown',
+  function refresh(registration: DeviceRegistration, copy: Copy, locale: string, pending: boolean) {
+    if (locale !== previousLocale) {
+      const collator = new Intl.Collator(locale);
+      labels.state = selectState({label: copy.addLabel, multiple: true, mode: 'dropdown', chipLayout: 'inline',
         searchLabel: copy.searchLabels, emptyMessage: copy.noLabels, removeLabel: copy.removeLabel,
-        options: deviceLabels.map(value => ({value, label: copy[value]}))});
-      previousCopy = copy;
+        options: deviceLabels.map(value => ({value, label: copy[value]})).sort((a, b) => collator.compare(a.label, b.label))});
+      previousLocale = locale;
     }
     if (registration.labels !== previousLabels) {
       labels.value = registration.labels;
@@ -182,7 +183,7 @@ export function createDeviceEditor(document: Document, original: Device, save: S
     copy = nextCopy;
     locale = nextLocale;
     refreshFields(draft, copy, locale, !!pending, didValidate);
-    if (registryFields) registryFields.refresh(draft.registration!, copy, !!pending);
+    if (registryFields) registryFields.refresh(draft.registration!, copy, locale, !!pending);
     failure.state = feedbackState({kind: 'notice', tone: 'error', message: copy.failure});
     failure.hidden = !didFail;
     element.state = dialogState({

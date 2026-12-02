@@ -65,3 +65,9 @@ test('presentation mode is explicit while auto retains the size-based legacy pro
  for(const mode of [null,1,true,'chips',''])invalid(()=>state({mode}));
  const localized=state({multiple:true,mode:'dropdown',searchLabel:'Buscar categorías',searchPlaceholder:'',notFoundMessage:'Sin coincidencias.',removeLabel:'Eliminar'});expect(localized.searchLabel).toBe('Buscar categorías');expect(localized.searchPlaceholder).toBe('');expect(localized.removeLabel).toBe('Eliminar');expect(state({multiple:true}).mode).toBe('auto');
 });
+
+test('multiple dropdown chip layout supports an explicit wrapping row',()=>{
+ for(const chipLayout of ['stacked','inline'])expect(state({multiple:true,mode:'dropdown',chipLayout}).chipLayout).toBe(chipLayout);
+ for(const chipLayout of [null,1,true,'grid',''])invalid(()=>state({chipLayout}));
+ expect(state({multiple:true,mode:'dropdown'}).chipLayout).toBeUndefined();
+});

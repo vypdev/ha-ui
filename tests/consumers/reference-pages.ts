@@ -244,9 +244,30 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   assert.equal(await name.getAttribute('placeholder'), 'Workshop temperature sensor');
   assert.equal(await enabled.isChecked(), true);
   assert.equal(await update.isDisabled(), true);
-  await dialog.getByRole('button', {name: 'Add label', exact: true}).click();
+  const addLabel = dialog.getByRole('button', {name: 'Add label', exact: true});
+  await addLabel.click();
   await dialog.getByRole('option', {name: 'Priority', exact: true}).click();
-  await dialog.getByRole('button', {name: 'Remove Priority'}).waitFor();
+  const priority = dialog.getByRole('button', {name: 'Remove Priority', exact: true});
+  await priority.waitFor();
+  await addLabel.click();
+  await dialog.getByRole('option', {name: 'Guest', exact: true}).click();
+  const guest = dialog.getByRole('button', {name: 'Remove Guest', exact: true});
+  await guest.waitFor();
+  const labelField = dialog.locator('.reference-registry-labels');
+  const chips = labelField.locator('[part=chip]');
+  assert.deepEqual(await chips.allTextContents().then(labels => labels.map(label => label.trim())), ['Guest', 'Priority']);
+  const actionRowOffset = () => labelField.evaluate(element => {
+    const chip = element.shadowRoot!.querySelector('[part=chip]')!;
+    const action = element.shadowRoot!.querySelector('[part=action]')!;
+    return action.getBoundingClientRect().top - chip.getBoundingClientRect().top;
+  });
+  assert.equal(await actionRowOffset(), 0);
+  await page.setViewportSize({width: 320, height: 760});
+  assert.equal(await actionRowOffset(), 40);
+  await guest.press('Enter');
+  await guest.waitFor({state: 'detached'});
+  assert.equal(await addLabel.evaluate(button => button.matches(':focus')), true);
+  await page.setViewportSize({width: 1280, height: 900});
   await enabled.press('Space');
   assert.equal(await enabled.isChecked(), false);
   await update.click();
@@ -339,7 +360,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     assert.deepEqual([...requestOrigins].sort(), [parent, new URL(url).origin].sort());
     const receipt = {production: true, engine: browser.browserType().name(), pages: ['list', 'detail', 'edit'], standalone: true, separatelyServedFrame: true, sameDocument: true,
       ingressStyleSubpath: base, integratedTableToolbar: true, compactHeaderSearch: true, searchFocusAndSelectionOnResize: true,
-      registryEditor: {optionalAlias: true, labels: true, enabled: true, discardDraft: true},
+      registryEditor: {optionalAlias: true, labels: true, wrappedLabelsAt320: true, keyboardLabelRemoval: true, enabled: true, discardDraft: true},
       selection: true, filterRetention: true, validation: true, pendingAndRetry: true, restoredFocus: true,
       narrowScrollingDialog: true, dynamicAppearance: true, isolatedDocument: true, externalRequests: 0};
     await writeFile(join(root, 'test-results/packed-reference-pages.json'), JSON.stringify(receipt, null, 2) + '\n');

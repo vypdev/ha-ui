@@ -1,4 +1,5 @@
 import {css,html,svg,nothing,type ReactiveController,type ReactiveControllerHost} from 'lit';
+import {repeat} from 'lit/directives/repeat.js';
 import type {SelectSelection,SelectState,SelectValue} from '../select-contracts.js';
 import {changeMultipleSelection,multipleSelectOptions} from '../select-multiple.js';
 import {moveSelectOption} from '../select-navigation.js';
@@ -31,6 +32,13 @@ export const selectChipsStyles=css`
  .multi-add:hover:not(:disabled) .multi-add-paint{background:var(--ha-color-fill-primary-normal-hover,#b9e6fc);}.multi-add:active:not(:disabled) .multi-add-paint{background:var(--ha-color-fill-primary-normal-active,#dff3fc);}
  .multi-add:focus-visible .multi-add-paint{outline:var(--vyp-ha-focus-ring,var(--wa-focus-ring,solid 2px #989898));outline-offset:2px;}
  .multi-add:disabled{cursor:not-allowed;}.multi-add:disabled .multi-add-paint{background:var(--ha-color-fill-disabled-normal-resting,#f3f3f3);color:var(--ha-color-on-disabled-normal,#b1b1b1);opacity:.5;}
+ .multi[data-inline]{display:flex;flex-wrap:wrap;gap:var(--ha-space-2,8px);}
+ .multi[data-inline] .multi-chip::before{background:var(--ha-input-chip-selected-container-color,light-dark(rgba(var(--rgb-primary-text-color,33,33,33),.15),color-mix(in srgb,var(--vyp-ha-text,var(--primary-text-color,#e1e1e1)) 15%,transparent)));}
+ .multi[data-inline] .multi-chip[data-disabled]::before{background:var(--primary-text-color,#141414);}
+ .multi[data-inline] .multi-chip::after{content:'';position:absolute;inset:0;border:1px solid var(--outline-color,#d5d5d5);border-radius:inherit;pointer-events:none;}
+ .multi[data-inline] .multi-chip-label{font-size:var(--ha-chip-label-size,12.25px);line-height:var(--ha-chip-label-line-height,17.5px);}
+ .multi[data-inline] .multi-add-wrap{max-width:100%;}
+ .multi[data-inline] .multi-add{position:relative;}
  .multi-dialog{position:fixed;inset:0;box-sizing:border-box;width:100dvw;height:100dvh;max-width:none;max-height:none;padding:0;margin:0;border:0;background:transparent;color:inherit;outline:0;}
  .multi-dialog:not([open]){display:none;}.multi-dialog::backdrop{background:transparent;}
  /* Keep the open painted surface in a separate compositor layer, like HA's popover. */
@@ -98,10 +106,21 @@ export class SelectChips implements ReactiveController {
  render(state:SelectState,value:SelectSelection,disabled:boolean,described:string,invalid:boolean){
   const frame:Frame={state,value,disabled};this.#frame=frame;const values=this.#values(frame),choices=this.#choices(frame);
   described=[described,state.required?'multi-required':''].filter(Boolean).join(' ');
-  return html`<div class="multi" part="multiple" role="group" aria-label=${state.label} aria-disabled=${String(disabled)} aria-invalid=${String(invalid)} aria-describedby=${described||nothing}>
+  const inline=state.chipLayout==='inline';
+  const chips=values.map((item,index)=>({item,index,label:state.options.find(option=>option.value===item)?.label??state.unavailableMessage}));
+  const renderChip=({index,label}:typeof chips[number])=>html`
+   <div class="multi-chip" part="chip" role=${inline?nothing:'listitem'} ?data-disabled=${disabled}>
+    <span class="multi-chip-label">${label}</span>
+    <button class="multi-remove" part="remove" id=${'multi-remove-'+index} type="button" ?disabled=${disabled} aria-label=${state.removeLabel+' '+label} @click=${(event:MouseEvent)=>this.#remove(frame,index,event.currentTarget)}><span class="multi-remove-paint" part="remove-surface">${icon(closePath)}</span></button>
+   </div>`;
+  if(inline){
+   const order=new Map(state.options.map((option,index)=>[option.value,index]));
+   chips.sort((a,b)=>(order.get(a.item)??order.size)-(order.get(b.item)??order.size));
+  }
+  return html`<div class="multi" part="multiple" ?data-inline=${inline} role="group" aria-label=${state.label} aria-disabled=${String(disabled)} aria-invalid=${String(invalid)} aria-describedby=${described||nothing}>
    <label class="accessible-label" for="control">${state.label}</label>
    ${state.required?html`<span class="accessible-label" id="multi-required">${state.requiredMessage}</span>`:nothing}
-   ${values.length?html`<div class="multi-chips" part="chips" role="list" aria-label=${state.label}>${values.map((item,index)=>{const label=state.options.find(option=>option.value===item)?.label??state.unavailableMessage;return html`<div class="multi-chip" part="chip" role="listitem" ?data-disabled=${disabled}><span class="multi-chip-label">${label}</span><button class="multi-remove" part="remove" id=${'multi-remove-'+index} type="button" ?disabled=${disabled} aria-label=${state.removeLabel+' '+label} @click=${(event:MouseEvent)=>this.#remove(frame,index,event.currentTarget)}><span class="multi-remove-paint" part="remove-surface">${icon(closePath)}</span></button></div>`;})}</div>`:nothing}
+   ${inline?repeat(chips,chip=>chip.item,renderChip):values.length?html`<div class="multi-chips" part="chips" role="list" aria-label=${state.label}>${chips.map(renderChip)}</div>`:nothing}
    <div class="multi-add-wrap"><button class="multi-add" id="control" part="select" type="button" ?disabled=${disabled} aria-label=${state.label} aria-haspopup="dialog" aria-expanded=${String(this.#opened)} aria-controls="multi-dialog" aria-invalid=${String(invalid)} aria-describedby=${described||nothing} @click=${(event:MouseEvent)=>this.#show(frame,event.currentTarget)}><span class="multi-add-paint" part="action">${icon(addPath)}<span class="multi-add-label">${state.label}</span></span></button></div>
    <dialog class="multi-dialog" id="multi-dialog" aria-label=${state.label} aria-modal="true"><div class="multi-popup" part="popup">
     <div class="multi-search-wrap"><div class="multi-search-box">${icon(searchPath)}<input class="multi-search-input" id="multi-search" part="search" type="text" role="combobox" aria-label=${state.searchLabel} aria-describedby=${described||nothing} aria-required=${String(state.required&&values.length===0)} placeholder=${state.searchPlaceholder} maxlength="256" autocomplete="off" autofocus aria-autocomplete="list" aria-expanded=${String(this.#opened)} aria-controls="multi-options" aria-activedescendant=${this.#active>=0?'multi-option-'+this.#active:nothing} .value=${this.#query} @input=${(event:Event)=>this.#input(frame,event)} @keydown=${(event:KeyboardEvent)=>this.#key(frame,event)}>${this.#query?html`<span class="multi-search-clear-space"></span><button class="multi-search-clear" type="button" aria-label=${state.clearLabel} @click=${(event:MouseEvent)=>this.#clear(frame,event.currentTarget)}>${icon(closePath)}</button>`:nothing}</div></div>
