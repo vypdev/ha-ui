@@ -60,6 +60,14 @@ The existing `--ha-data-table-max-height` sets a separate limit for the body.
 The standalone and Ingress device registry example derives the frame limit
 from the viewport, toolbars and bottom navigation.
 
+Read `table.scrollPosition` before leaving a route and assign the saved
+`{top, left}` after the table is connected and `updateComplete` resolves.
+The positions address the table body in CSS pixels. The browser clamps the
+assignment to the displayed rows and columns. Call `table.focus({preventScroll: true})`
+to return keyboard focus to the restored table region. The device registry
+keeps this position and the accepted search and filters while opening a
+device detail or editor.
+
 Set a column's optional `width` to an integer from 48 to 640 CSS pixels to reserve a fixed track in the wide layout. The other columns share the remaining space. At narrow widths, the table sizes visible columns using its compact layout and folds secondary values as usual.
 
 Use `minWidth` from 48 to 640 CSS pixels and `grow` from 1 to 8 to set the

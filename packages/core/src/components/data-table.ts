@@ -256,6 +256,13 @@ export class HaDataTable extends LitElement {
   focus(options?: FocusOptions): void {
     this.shadowRoot?.querySelector<HTMLElement>('.scroller')?.focus(options);
   }
+  get scrollPosition(): Readonly<{top: number; left: number}> {
+    const scroller = this.shadowRoot?.querySelector<HTMLElement>('.scroller');
+    return {top: scroller?.scrollTop ?? 0, left: scroller?.scrollLeft ?? 0};
+  }
+  set scrollPosition({top, left}: Readonly<{top: number; left: number}>) {
+    this.shadowRoot?.querySelector<HTMLElement>('.scroller')?.scrollTo({top, left, behavior: 'instant'});
+  }
   disconnectedCallback(): void {
     super.disconnectedCallback();
     this.#openMenu = null;

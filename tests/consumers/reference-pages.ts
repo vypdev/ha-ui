@@ -765,6 +765,13 @@ async function exerciseRegistryScroll(page: Page, parent: string, url: string) {
     await body.waitFor();
     assert.equal(await table.getByRole('button', {name: 'Next page'}).count(), 0);
     assert.equal(await scope.locator('.data-row').count(), 62);
+    await query.fill('Fixture');
+    await table.getByRole('button', {name: 'Filters', exact: true}).click();
+    const filters = width <= 600 ? scope.getByRole('dialog', {name: 'Filters', exact: true}) : table.locator('aside');
+    await filters.getByRole('checkbox', {name: 'Hall', exact: true}).check();
+    await filters.getByRole('button', {name: width <= 600 ? 'Show results (60)' : 'Close', exact: true}).click();
+    await filters.waitFor({state: 'hidden'});
+    assert.equal(await scope.locator('.data-row').count(), 60);
     const before = (await query.boundingBox())!.y;
     await last.scrollIntoViewIfNeeded();
     assert.equal((await query.boundingBox())!.y, before);
@@ -783,8 +790,42 @@ async function exerciseRegistryScroll(page: Page, parent: string, url: string) {
       await assertSectionBar(page, false);
       assert.ok(height - geometry.bottom <= 1);
     }
+    await last.focus();
+    const position = await body.evaluate(element => element.scrollTop);
+    assert.ok(position > 0);
     await last.press('Enter');
-    await scope.getByRole('heading', {name: 'Fixture device 62', level: 1}).waitFor();
+    const detail = scope.getByRole('heading', {name: 'Fixture device 62', level: 1});
+    await detail.waitFor();
+    const edit = scope.getByRole('button', {name: 'Edit device', exact: true});
+    await edit.press('Enter');
+    const cancel = scope.getByRole('dialog').getByRole('button', {name: 'Cancel', exact: true});
+    await cancel.click();
+    await cancel.waitFor({state: 'hidden'});
+    await detail.waitFor();
+    assert.equal(await edit.evaluate(element => element.matches(':focus')), true);
+    await scope.getByRole('button', {name: 'Back to devices', exact: true}).press('Enter');
+    await body.waitFor();
+    assert.equal(await query.inputValue(), 'Fixture');
+    await table.getByRole('button', {name: 'Filters (1)', exact: true}).waitFor();
+    assert.equal(await scope.locator('.data-row').count(), 60);
+    assert.equal(await body.evaluate(element => element.scrollTop), position);
+    assert.equal(await body.evaluate(element => element.matches(':focus')), true);
+    assert.equal(await body.evaluate(() => window.scrollY), 0);
+
+    if (framed) {
+      await query.fill('Fixture device 62');
+      await last.press('Enter');
+      await edit.press('Enter');
+      const dialog = scope.locator('vyp-ha-dialog');
+      await dialog.getByRole('textbox', {name: 'Display name', exact: true}).fill('Renamed device');
+      await dialog.getByRole('button', {name: 'Save changes', exact: true}).click();
+      await scope.getByRole('heading', {name: 'Renamed device', level: 1}).waitFor();
+      await scope.getByRole('button', {name: 'Back to devices', exact: true}).press('Enter');
+      await query.waitFor();
+      assert.equal(await query.inputValue(), 'Fixture device 62');
+      await body.waitFor({state: 'hidden'});
+      assert.equal(await scope.getByRole('main').evaluate(element => element.matches(':focus')), true);
+    }
   }
 }
 
@@ -979,11 +1020,12 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
       import {mountConfiguration} from './configuration.ts';
       const devices = Array.from({length: 62}, (_, index) => {
         const n = index + 1;
-        return {id: 'device-' + n, entityId: 'sensor.fixture_' + n, name: 'Fixture device ' + n, area: null, temperature: null};
+        return {id: 'device-' + n, entityId: 'sensor.fixture_' + n, name: 'Fixture device ' + n,
+          area: n <= 2 ? 'workshop' : 'hall', temperature: null};
       });
       mountConfiguration(document.querySelector('#registry'), {
         context: window.parent === window ? 'standalone' : 'ingress',
-        appearance: {version: 1, revision: 0, locale: 'en'}, devices, save: async () => {},
+        appearance: {version: 1, revision: 0, locale: 'en'}, deviceList: 'registry', devices, save: async () => {},
       });
     </script></html>`);
   const outDir = join(source, 'dist');
@@ -1026,7 +1068,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
         reloadAndHistory: true, keyboardActivationPreservedFocus: true, stickyBottomBar: true,
         localizedIframe: true, isolatedSameDocumentRoutes: true},
       registryScroll: {rows: 62, widths: [320, 1280], separateOriginIframe: true,
-        onePageWithoutPager: true, fixedSearchAndNavigation: true, lastRowOpens: true},
+        onePageWithoutPager: true, fixedSearchAndNavigation: true, lastRowOpens: true,
+        returnsFromEditorWithAcceptedSearchFiltersScrollAndFocus: true, emptyAfterSaveFocusesMain: true},
       registryColumns: {wideProportionalSizing: true, compactFixedBatteryWidth: 101, retainedHiddenColumn: true,
         metadataSearch: true, searchPlaceholderUsesFilterCount: true, localizedSearchPlaceholder: true},
       registryHeader: {leadingLink: true, compactRtl: true, focusOnResize: true, resetInOverflow: true},

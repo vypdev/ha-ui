@@ -44,6 +44,8 @@ test('explicit registration, desktop sorting, grouped keyboard controls and pagi
   expect(registerDataTable()).toBe(HaDataTable);
   await field.updateComplete;
   expect(field.shadowRoot?.querySelector('[role=table]')).toBeNull();
+  expect(field.scrollPosition).toEqual({top: 0, left: 0});
+  field.scrollPosition = {top: 40, left: 60};
   field.remove();
   const table = await mount({groupBy: 'area', pageSize: 2});
   const event = vi.fn();
@@ -73,6 +75,28 @@ test('explicit registration, desktop sorting, grouped keyboard controls and pagi
   await click('Sort by · Entity');
   await userEvent.click(page.getByRole('menuitem', {name: 'Area'}));
   expect(table.state?.sort?.column).toBe('area');
+});
+
+test('captures and restores table body scroll without changing page scroll or focus', async () => {
+  const table = await mount({
+    columns: columns.map(column => ({...column, narrowWidth: column.id === 'name' ? 300 : 180})),
+  }, 320);
+  table.style.setProperty('--ha-data-table-max-height', '120px');
+  const scroller = table.shadowRoot!.querySelector<HTMLElement>('.scroller')!;
+  scroller.scrollTo({top: 80, left: 60});
+  const position = table.scrollPosition;
+  expect(position).toEqual({top: 80, left: 60});
+  table.remove();
+  document.body.append(table);
+  await table.updateComplete;
+  table.scrollPosition = position;
+  expect(table.scrollPosition).toEqual(position);
+  expect(table.shadowRoot!.activeElement).toBeNull();
+  const pageTop = window.scrollY;
+  table.focus({preventScroll: true});
+  expect(table.shadowRoot!.activeElement).toBe(scroller);
+  expect(table.scrollPosition).toEqual(position);
+  expect(window.scrollY).toBe(pageTop);
 });
 
 test('associates a decorative image with its stable row and restores the path when it is removed', async () => {

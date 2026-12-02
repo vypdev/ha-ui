@@ -2,7 +2,7 @@ import {
   appearancePaletteKeys, appearanceSnapshot, AppearanceInputError,
   type AppearancePaletteKey, type AppearanceSnapshot,
 } from './appearance-contracts.js';
-import {opaqueCssColor} from './picker-colors.js';
+import {opaqueCssColor} from './opaque-css-color.js';
 
 export type AppearanceContext = 'embedded' | 'ingress' | 'standalone';
 

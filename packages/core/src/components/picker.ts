@@ -2,7 +2,7 @@ import {LitElement, css, html, nothing} from 'lit';
 import {repeat} from 'lit/directives/repeat.js';
 import {styleMap} from 'lit/directives/style-map.js';
 import {pickerColorCss, pickerIntent, pickerState, type PickerIntent, type PickerOption, type PickerState} from '../picker-contracts.js';
-import {opaqueCssColor as opaquePickerColor} from '../picker-colors.js';
+import {opaqueCssColor as opaquePickerColor} from '../opaque-css-color.js';
 import {colorPickerOption, pickerIndex, pickerView, pickerWindow, type PickerIndex, type PickerOptionRow, type PickerRow, type PickerView} from '../picker-view.js';
 import {markComponent, registerComponent} from './registration.js';
 import {SelectionPopup} from './selection-popup.js';

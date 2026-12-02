@@ -129,6 +129,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   let editorId: string | undefined;
   let sectionPage = 0;
   const list = createDeviceList(document, navigate, options.deviceList);
+  let listScroll: typeof list.element.scrollPosition | undefined;
   shell.append(list.headerActions);
   const detail = createDeviceDetail(document, toggleEntity);
   const overview = document.createElement('vyp-ha-data-table');
@@ -247,6 +248,9 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
     const previous = route;
     const device = next.kind === 'detail' || next.kind === 'edit' ? devices.find(device => device.id === next.id) : undefined;
     route = device || next.kind === 'section' ? next : {kind: 'list'};
+    if (previous.kind === 'list' && route.kind !== 'list' && list.element.isConnected && !listScroll) {
+      listScroll = list.element.scrollPosition;
+    }
     if (route.kind !== 'list') closeAddDevice();
     const section = route.kind === 'section' ? route.section : undefined;
     const previousSection = previous.kind === 'section' ? previous.section : undefined;
@@ -283,9 +287,22 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
         edit.focus({preventScroll: true});
         return activeEditor.open();
       });
-    } else if (focusPage && changedPage) {
-      content.focus({preventScroll: true});
-      if (options.context === 'embedded') content.scrollIntoView({block: 'nearest'});
+    } else if (changedPage) {
+      const position = route.kind === 'list' ? listScroll : undefined;
+      if (position) {
+        void list.element.updateComplete.then(() => {
+          if (disposed || !list.element.isConnected || listScroll !== position) return;
+          listScroll = undefined;
+          list.element.scrollPosition = position;
+          if (focusPage) {
+            const target = list.element.state?.search?.results.phase === 'ready' ? list.element : content;
+            target.focus({preventScroll: true});
+          }
+        });
+      } else if (focusPage) {
+        content.focus({preventScroll: true});
+      }
+      if (focusPage && options.context === 'embedded') content.scrollIntoView({block: 'nearest'});
     }
   }
 

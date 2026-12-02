@@ -946,7 +946,7 @@
       ],
       "scenario": "Data table exposes sort, selection, groups, pagination, row actions and narrow presentation with stable keyboard semantics.",
       "status": "partial",
-      "evidence": "The shared table implements sorting, grouping, app-controlled selection, pagination and row actions. All four installed bindings exercise these controls, honor a row-action veto and preserve projected content through sorting and pagination. Native desktop column offsets and widths and the compact reading order were independently measured. The registry uses projected branding and battery cells. The 99% battery presentation matched all 24 native raster crops, and the renderer retains the raw numeric value for sorting. See registryBrandQualification and registryBatteryQualification. Physical-device validation remains pending."
+      "evidence": "The shared table implements sorting, grouping, app-controlled selection, pagination and row actions. All four installed bindings exercise these controls, honor a row-action veto and preserve projected content through sorting and pagination. Native desktop column offsets and widths and the compact reading order were independently measured. The registry uses projected branding and battery cells. The 99% battery presentation matched all 24 native raster crops, and the renderer retains the raw numeric value for sorting. The table exposes its scroll position, and the reference registry restores it with focus when returning from another route. See registryBrandQualification, registryBatteryQualification and registryReturnQualification. Physical-device validation remains pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C037",
@@ -1007,7 +1007,7 @@
       ],
       "scenario": "Configuration list filters and actions navigate to a detail form with sections and back through app-owned routing using shipped components.",
       "status": "partial",
-      "evidence": "The production reference app exercises list search, area filters, row actions, detail cards and return routing with retained filters. The matched service fixture covers integration and Visit links, menus, related and configuration actions, disabled entity disclosures and the empty activity state. Across 72 comparisons, all 432 card rectangles and the responsive reading order matched. A later fixture used five recorded Demo switch events to match populated activity geometry in 24 comparisons and exercise date grouping, scrolling and detail focus. Integration-specific operations and complete screen raster parity remain open. See installedRegistryServiceDetail and registryActivityQualification."
+      "evidence": "The production reference app exercises list search, area filters, row actions, detail cards and return routing with retained filters. The matched service fixture covers integration and Visit links, menus, related and configuration actions, disabled entity disclosures and the empty activity state. Across 72 comparisons, all 432 card rectangles and the responsive reading order matched. A later fixture used five recorded Demo switch events to match populated activity geometry in 24 comparisons and exercise date grouping, scrolling and detail focus. The registry return campaign matches native browser Back behavior and exercises the editor's Cancel and Save paths in installed reference pages. Integration-specific operations and complete screen raster parity remain open. See installedRegistryServiceDetail, registryActivityQualification and registryReturnQualification."
     },
     {
       "id": "HAUI-NativeKit-I46-C043",
@@ -1146,7 +1146,7 @@
       ],
       "scenario": "Next.js, Nuxt and SvelteKit verify new export server-import, client registration and hydration boundaries, not only framework interoperability.",
       "status": "partial",
-      "evidence": "Shipped CSS/fonts and retained component server/client boundaries pass in actual Next.js/Nuxt/SvelteKit; future exports pending"
+      "evidence": "Shipped CSS/fonts and retained component server/client boundaries pass in actual Next.js, Nuxt and SvelteKit. The color normalization helper is isolated from the pure picker declarations. A clean offline install compiles the retained TypeScript consumer with lib ES2024 and without DOM or ambient types. See registryReturnQualification. Final-revision remote qualification remains open."
     },
     {
       "id": "HAUI-NativeKit-I46-C056",
@@ -14915,6 +14915,55 @@
       "nativeIngress": "50e4d719390f77591c529d1b35eb65d164e47181235d28f76e5f6cad4c23180c"
     },
     "remaining": "The app-owned standalone sidebar and table paint still produce whole-page differences. Physical mobile, Companion and matching-revision remote CI remain open."
+  },
+  "registryReturnQualification": {
+    "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8 on a loopback-only lab with inert Demo devices.",
+    "nativeSources": {
+      "table": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/data-table/ha-data-table.ts",
+      "settingsController": "https://github.com/home-assistant/frontend/blob/20261028.8/src/common/controllers/data-table-settings-controller.ts"
+    },
+    "baselineRevision": "234779c4a4c46ff35ae4c6fdce230d1d9952d4ef",
+    "browserBack": {
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "widthsCssPixels": [320, 360, 768, 1280], "themes": ["light", "dark"], "locale": "en-US",
+      "distinctCases": 24, "referenceBaselineAndCandidateRuns": 72, "matchingSearchAndScrollAndTableFocus": 24,
+      "verticalOffsetBeforeCssPixels": 720,
+      "verticalOffsetAfterCssPixels": {"native": 720, "baseline": 0, "candidate": 720}
+    },
+    "installedReferencePages": {
+      "routes": ["list", "detail", "edit"], "browserEngines": ["Chromium", "Firefox", "WebKit"],
+      "newJourneys": "At 320 and 1280 px in standalone and at 320 px in a separate-origin iframe, apply search and an area filter, open the last of 60 results, cancel the editor, and return to the same table scroll offset and focus. In each iframe, an accepted rename removes the sole matching row. The original query stays visible and focus returns to main."
+    },
+    "supervisorIngress": {
+      "coreArchiveBeforeDeclarationFixSha256": "4423c5143505749fef2462bed11512efdf2c113cdaf8867ffffb255c489641a9",
+      "deploymentSha256": "9ea9c27a80e46824dd050706ed92292cefa15e70e1b3e19c000c9e9f786f6078",
+      "journeys": 12, "anonymousStatus": 401, "matchingProtectedAssetsPerEngine": 9,
+      "frameWidthsCssPixels": [320, 360, 768, 1024],
+      "assertions": "All three browser engines retained the query and 720 CSS pixels of scroll and restored focus to Edit device on Cancel and to the table on return."
+    },
+    "androidCompanion": {
+      "platform": "Android 17 emulator, official Companion 2026.11.1-minimal and Android System WebView 145.0.7632.218",
+      "journeys": 1, "identicalRowCropPixels": 1528200,
+      "assertions": "The Android keyboard entered the query, touch scrolled the list and opened a device and its editor, and Cancel plus Back returned to the same painted rows with the same query. The query's keyboard focus ring differed after return."
+    },
+    "packageAndServer": {
+      "cohort": "sha256:bc6954440d398edd07b495d313d00356e1a633aa5689c4374750809537cd89f9",
+      "coreArchiveSha256": "859c16211d01df9c1767b55b5315fd3426f2d093a357964da3b7f8d6906141bc",
+      "reproducibleArchives": 5, "offlineCleanInstall": true,
+      "frameworks": ["React", "Vue", "Angular", "Svelte"],
+      "typeScriptWithoutDom": true, "ssr": ["Next.js", "Nuxt", "SvelteKit"],
+      "sourceTests": 3126, "sourceTestFiles": 233, "fullyCoveredAuthoredFiles": 286, "coverageAllMetricsPercent": 100
+    },
+    "receiptSha256": {
+      "browserBack": "5330ce1430fefe1dd232a43f0057846d67b1cd5302fae440b5ec48bdbbd252a4",
+      "installedReferenceChromium": "d805cc32d904cbdfa85f311bb562cfabd6745eb756ea40486efb015389e82b96",
+      "installedReferenceFirefox": "a8246e74b3cd7c1c027d7f51b26678180e0d46162a6c2253c1a0f8c8f1ce5121",
+      "installedReferenceWebKit": "8f1adcfe9c389d8a5de8416af1f8bf623f1cff17e97663b6815cd70e45aa6338",
+      "ingress": "e632dfdb11418898f6f61c07463ab8503517fc5d2d6da77a09b0a5bd2cb65e21",
+      "android": "3b1c00546232645877a200626081565c9b564ec5c5a06eb332055fb6ca7a64e6",
+      "ssr": "69ede2735108d0b6147b8bd16e92eff587596ab7c4b591f41b021832263f600a"
+    },
+    "remaining": "The paired history runs use English and two stock Demo devices. The Companion journey uses an emulator. Whole-screen raster, wider locale and direction coverage, Android and iOS hardware and matching-head remote acceptance remain open."
   },
   "packedCohortRoundTrip": {
     "candidate": "Two standalone production builds of the registry reference app served at the same origin. The test supplies an app-owned localStorage callback for synthetic device names and reads the accepted names when mounting either build.",
