@@ -4,26 +4,32 @@ import {join} from 'node:path';
 import type {Browser} from 'playwright';
 import {build, preview, type PreviewServer} from 'vite';
 
-export async function exerciseInstalledAppearance(root: string, consumer: string, browser: Browser, origin: string) {
+export async function exerciseInstalledAppearance(root: string, consumer: string, browser: Browser) {
   const example = join(consumer, 'appearance');
   await mkdir(example);
   for (const name of ['client.ts', 'index.html']) await cp(join(root, 'tests/consumers/fixtures/appearance', name), join(example, name));
   const dist = join(example, 'dist');
   await build({root: example, configFile: false, base: './', logLevel: 'error', build: {outDir: dist}});
-  let frameServer: PreviewServer | undefined;
+  const servers: PreviewServer[] = [];
   const page = await browser.newPage();
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
-  try {
-    frameServer = await preview({
-      configFile: false, base: './', logLevel: 'error', build: {outDir: dist},
+  const serveExample = async () => {
+    const server = await preview({
+      root: example, configFile: false, base: './', logLevel: 'error', build: {outDir: dist},
       preview: {host: '127.0.0.1', port: 0},
     });
-    const address = frameServer.httpServer.address();
+    servers.push(server);
+    const address = server.httpServer.address();
     assert.ok(address && typeof address === 'object');
-    const frameOrigin = 'http://127.0.0.1:' + address.port;
+    return 'http://127.0.0.1:' + address.port;
+  };
+  try {
+    // Both origins serve the compiled fixture without development reloads during postMessage.
+    const origin = await serveExample();
+    const frameOrigin = await serveExample();
     assert.notEqual(origin, frameOrigin);
-    await page.goto(origin + '/appearance/dist/index.html');
+    await page.goto(origin + '/');
     await page.waitForFunction(() => document.body.dataset.ready === 'true');
     const embedded = page.locator('#embedded');
     assert.equal(await embedded.evaluate(node => getComputedStyle(node).getPropertyValue('--primary-text-color').trim()), '#435566');
@@ -79,6 +85,7 @@ export async function exerciseInstalledAppearance(root: string, consumer: string
     return receipt;
   } finally {
     await page.close();
-    if (frameServer) await new Promise<void>((done, reject) => frameServer!.httpServer.close(error => error ? reject(error) : done()));
+    await Promise.all(servers.map(server =>
+      new Promise<void>((done, reject) => server.httpServer.close(error => error ? reject(error) : done()))));
   }
 }

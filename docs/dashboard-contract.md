@@ -23,11 +23,19 @@ const temperature = tileState({
 
 ## Tiles and actions
 
-Set `layout` to `horizontal` or `vertical`. `active` applies the active
-icon paint. Set `selected` to a boolean for a controlled toggle or omit it
-for an ordinary command. An unavailable state uses the unavailable icon
-paint. To disable the commands, set `disabled`. A passive tile has no main
-command. An icon command requires a bounded `iconPath` and an `iconLabel`.
+Set `layout` to `horizontal` or `vertical`. In Sections, the tile fills
+the space reserved by its row span. Vertical tiles in grid rows with a
+specified span reserve the same space for their text whether or not a
+secondary state is shown.
+
+`active` applies `--tile-color` or the theme's `--state-icon-color`.
+An inactive or unavailable state uses its corresponding icon token. When
+a tile has an icon, an unavailable state also draws the orange 16 px status
+indicator. The accompanying state text supplies the accessible status. An
+icon command requires a bounded `iconPath` and an `iconLabel`. That
+independent action draws a circular background under the icon. Set
+`selected` to a boolean for a controlled toggle or omit it for an ordinary
+command. To disable the commands, set `disabled`.
 
 The main and icon buttons emit cancelable `ha-tile-request` events with
 `{kind: 'tile', id}` or `{kind: 'tile-icon', id}`. Project features under
@@ -55,13 +63,18 @@ as `formatStateDisplay`. Supply a finite number, literal text, a boolean,
 or an unknown or unavailable state. Precision is optional and affects
 only the displayed number. The formatter uses the locale for digits,
 decimal separators and the space before a percent sign. Degrees join
-directly and other units use a nonbreaking space. The application supplies
+directly and other units use a nonbreaking space. Tiles display the value
+and unit in the tile's reading direction. The application supplies
 the value and its unit. English and Spanish availability and binary labels
 can be overridden so the application can show domain-specific wording.
 
 The live HA Overview in Spanish dark mode measured a 56 px horizontal tile,
-a 36 px icon surface and a 16 px title. The shared renderer uses those
-dimensions. An actionable icon has an independent 44 px hit target. The
+a 36 px icon surface and a 16 px section heading. The shared renderer uses
+those dimensions. An actionable icon has an independent 44 px hit target.
+Tile name and state use Home Assistant's primary and secondary tile typography
+variables, including 0.1 px and 0.4 px letter spacing respectively. The
 reference sources are the [tile container](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/tile/ha-tile-container.ts),
+[tile icon](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/tile/ha-tile-icon.ts),
+[tile info](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/tile/ha-tile-info.ts),
 [heading card](https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/lovelace/cards/hui-heading-card.ts)
 and [number and unit formatter](https://github.com/home-assistant/frontend/blob/20261028.8/src/common/number/format_number.ts).

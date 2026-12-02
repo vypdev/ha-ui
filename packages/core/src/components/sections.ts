@@ -22,6 +22,8 @@ export class HaSections extends LitElement {
     .cell {
       --span: var(--columns);
       box-sizing: border-box;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
       min-inline-size: 0;
       min-block-size: max(0px, calc(var(--rows) *
         (var(--ha-section-grid-row-height, 56px) + var(--ha-section-grid-row-gap, 8px)) -
@@ -29,6 +31,11 @@ export class HaSections extends LitElement {
       grid-column: span var(--span);
       grid-row: span max(1, var(--rows));
       overflow-wrap: anywhere;
+    }
+    .sections:not([data-masonry]) .cell[data-sized] slot::slotted(vyp-ha-tile) {
+      --_tile-fixed-info-gap: 2px;
+      --_tile-fixed-info-primary-min-height: var(--ha-space-8, 32px);
+      --_tile-fixed-info-min-height: var(--ha-space-12, 48px);
     }
     @container (max-width: 430px) {
       .sections {--tracks: 12;}
@@ -118,7 +125,7 @@ export class HaSections extends LitElement {
         aria-label=${label || nothing} ?data-masonry=${layout === 'masonry'} style=${styleMap({'--section-tracks': String(columns)})}>
         ${layout === 'masonry' ? html`<span aria-hidden="true" class="row-gap"></span>` : nothing}
         ${repeat(items, item => item.id, item => html`
-          <div class="cell" part="card" style=${styleMap({
+          <div class="cell" part="card" ?data-sized=${item.rows > 0} style=${styleMap({
             '--columns': String(item.columns),
             '--compact-columns': String(item.compactColumns),
             '--rows': String(item.rows),

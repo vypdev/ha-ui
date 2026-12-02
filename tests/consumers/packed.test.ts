@@ -360,7 +360,7 @@ document.querySelector('main')!.append(form);`);
     await writeFile(resolve(root,'test-results/packed-lit-textarea.json'),JSON.stringify(litTextArea,null,2)+'\n');
     const foundation=await exerciseInstalledFoundation(root,consumer,browser,'http://127.0.0.1:'+address.port);
     await writeFile(resolve(root,'test-results/packed-foundation.json'),JSON.stringify(foundation,null,2)+'\n');
-    await exerciseInstalledAppearance(root,consumer,browser,'http://127.0.0.1:'+address.port);
+    await exerciseInstalledAppearance(root,consumer,browser);
     await exerciseReferencePages(root,consumer,browser,'http://127.0.0.1:'+address.port);
     const coexistence=await exerciseInstalledCoexistence(root,consumer,browser,'http://127.0.0.1:'+address.port);
     await writeFile(resolve(root,'test-results/packed-coexistence.json'),JSON.stringify(coexistence,null,2)+'\n');

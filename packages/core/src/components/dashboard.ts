@@ -29,6 +29,7 @@ const foundation = css`
 `;
 const levels = {2: literal`h2`, 3: literal`h3`, 4: literal`h4`, 5: literal`h5`, 6: literal`h6`};
 const nextPath = 'M9 5 16 12 9 19 7.6 17.6 13.2 12 7.6 6.4Z';
+const unavailablePath = 'M10 3H14V14H10V3M10 21V17H14V21H10Z';
 
 function icon(path: string) {
   return html`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d=${path}></path></svg>`;
@@ -63,7 +64,7 @@ export class HaTile extends LitElement {
       box-sizing: border-box; display: flex; flex-direction: column; min-inline-size: 0; block-size: 100%; position: relative;
       --_border: var(--ha-card-border-width, 1px);
       --_radius: var(--ha-card-border-radius, var(--ha-border-radius-lg, 12px));
-      --_tile-accent: var(--tile-color, var(--vyp-ha-primary, var(--primary-color, #00639c)));
+      --_tile-accent: var(--tile-color, var(--state-icon-color, var(--vyp-ha-primary, var(--primary-color, #00639c))));
       border: var(--_border) solid var(--vyp-ha-border, var(--ha-card-border-color, var(--divider-color, #d5d5d5)));
       border-radius: var(--_radius);
       background: var(--vyp-ha-surface-raised, var(--ha-card-background, var(--card-background-color, #fff)));
@@ -80,11 +81,40 @@ export class HaTile extends LitElement {
       min-block-size: calc(var(--row-height, 56px) - 2 * var(--_border));
       border-radius: var(--_radius);
     }
-    [data-vertical] .main {flex-direction: column; justify-content: center; padding: 10px 8px; text-align: center;}
+    [data-vertical] .main {
+      flex-direction: column; justify-content: center; text-align: center;
+      gap: var(--_tile-fixed-info-gap, 10px);
+      padding: max(0px, calc(10px - var(--_border))) max(0px, calc(var(--ha-space-2, 8px) - var(--_border)));
+    }
     .body {display: flex; flex: 1; flex-direction: column; justify-content: center; gap: 0; min-inline-size: 0; text-align: inherit; border-radius: inherit;}
-    [data-vertical] .body {flex: initial; align-items: center; inline-size: 100%;}
-    .label {font-weight: var(--ha-font-weight-medium, 500); overflow-wrap: anywhere; max-inline-size: 100%;}
-    .state {font-size: var(--ha-font-size-s, 12px); line-height: var(--ha-line-height-condensed, 1.2); color: var(--_secondary); overflow-wrap: anywhere; max-inline-size: 100%;}
+    [data-vertical] .body {
+      box-sizing: border-box; flex: initial; align-items: center; inline-size: 100%;
+      gap: var(--_tile-fixed-info-gap, 0px);
+      min-block-size: var(--_tile-fixed-info-min-height, auto);
+    }
+    [data-vertical] .body:not(:has(.state)) {padding-block-end: var(--_tile-fixed-info-gap, 0px);}
+    [data-vertical] .label {
+      display: grid; align-content: center;
+      min-block-size: var(--_tile-fixed-info-primary-min-height, auto);
+    }
+    .label {
+      font-size: var(--ha-tile-info-primary-font-size, inherit);
+      font-weight: var(--ha-tile-info-primary-font-weight, var(--ha-font-weight-medium, 500));
+      line-height: var(--ha-tile-info-primary-line-height, inherit);
+      letter-spacing: var(--ha-tile-info-primary-letter-spacing, .1px);
+      color: var(--ha-tile-info-primary-color, inherit);
+      overflow-wrap: anywhere; max-inline-size: 100%;
+    }
+    .state {
+      font-size: var(--ha-tile-info-secondary-font-size, var(--ha-font-size-s, 12px));
+      font-weight: var(--ha-tile-info-secondary-font-weight, var(--ha-font-weight-normal, 400));
+      line-height: var(--ha-tile-info-secondary-line-height, var(--ha-line-height-condensed, 1.2));
+      letter-spacing: var(--ha-tile-info-secondary-letter-spacing, .4px);
+      color: var(--ha-tile-info-secondary-color, inherit);
+      direction: inherit;
+      overflow-wrap: anywhere; max-inline-size: 100%;
+    }
+    .surface:not([data-vertical]) .state {align-self: flex-start;}
     button.body::before {content: ""; position: absolute; inset: 0; border-radius: inherit;}
     button.body:focus-visible {outline: none;}
     button.body:focus-visible::before {outline: 2px solid var(--_focus); outline-offset: -2px;}
@@ -97,12 +127,28 @@ export class HaTile extends LitElement {
     .icon-shape {
       display: grid; place-items: center; inline-size: var(--tile-icon-size, 36px); block-size: var(--tile-icon-size, 36px);
       border-radius: var(--ha-tile-icon-border-radius, var(--ha-border-radius-pill, 99px));
-      color: var(--tile-inactive-color, var(--_secondary));
-      background: color-mix(in srgb, currentColor 12%, transparent);
+      position: relative;
+      color: var(--tile-inactive-color, var(--state-inactive-color, var(--_secondary)));
     }
-    [data-active] .icon-shape {color: var(--_tile-accent); background: color-mix(in srgb, currentColor 18%, transparent);}
+    [data-active] .icon-shape {color: var(--_tile-accent);}
     [data-unavailable] .icon-shape {color: var(--state-unavailable-color, var(--_secondary));}
-    button.icon-wrapper:hover:not(:disabled) .icon-shape {background: color-mix(in srgb, currentColor 24%, transparent);}
+    button.icon-wrapper .icon-shape::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; background: currentColor;
+      opacity: var(--tile-icon-opacity, .20);
+    }
+    @media (hover: hover) {
+      button.icon-wrapper:hover:not(:disabled) .icon-shape::before {opacity: var(--tile-icon-hover-opacity, .35);}
+    }
+    .icon-shape svg {position: relative;}
+    .availability-badge {
+      position: absolute; inset-block-start: -3px; inset-inline-end: -3px;
+      display: grid; place-items: center; inline-size: 16px; block-size: 16px;
+      border-radius: var(--ha-border-radius-md, 8px);
+      color: var(--tile-badge-icon-color, var(--white-color, #fff));
+      background: var(--tile-badge-background-color, var(--orange-color, #ff9800));
+      pointer-events: none;
+    }
+    .availability-badge svg {inline-size: 12px; block-size: 12px;}
     .inline-features::slotted(*) {margin-inline-end: 12px; min-inline-size: 0; max-inline-size: 50%;}
     .features {display: block;}
     .features::slotted(*) {margin: 0 12px 12px;}
@@ -129,7 +175,9 @@ export class HaTile extends LitElement {
     if (!state) return nothing;
     const {label, display: value, iconPath, iconLabel, layout, active, selected, actionable, disabled} = state;
     const unavailable = value?.state.kind === 'unavailable';
-    const glyph = iconPath ? html`<span class="icon-shape" part="icon">${icon(iconPath)}</span>` : nothing;
+    const glyph = iconPath ? html`<span class="icon-shape" part="icon">${icon(iconPath)}
+      ${unavailable ? html`<span class="availability-badge" part="availability-badge" aria-hidden="true">${icon(unavailablePath)}</span>` : nothing}
+    </span>` : nothing;
     const copy = html`<span class="label" id="tile-label" part="label">${label}</span>${value ? display(value) : nothing}`;
     return html`<article class="surface" part="surface" aria-labelledby="tile-label"
       ?data-vertical=${layout === 'vertical'} ?data-active=${active && !unavailable} ?data-selected=${selected === true} ?data-unavailable=${unavailable}>
