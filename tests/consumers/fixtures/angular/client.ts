@@ -250,19 +250,19 @@ import {registerSettingsSection,registerFormRow,registerPageActions} from '@vypd
 registerSettingsSection();registerFormRow();registerPageActions();
 
 import {sectionsState,progressState} from '@vypdev/ha-ui';
-import {registerSections} from '@vypdev/ha-ui/sections';
+import {registerSections,registerSectionsView} from '@vypdev/ha-ui/sections';
 import {registerProgress} from '@vypdev/ha-ui/progress';
-registerSections();registerProgress();
+registerSections();registerSectionsView();registerProgress();
 import {shellState} from '@vypdev/ha-ui/shell-contracts';
 import {registerAppShell} from '@vypdev/ha-ui/shell';
 registerAppShell();
-import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,SearchFilters,Picker,Heading,StateDisplay,Tile,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-angular';
+import {SettingsSection,FormRow,PageActions,Sections,SectionsView,Progress,AppShell,DataTable,SearchFilters,Picker,Heading,StateDisplay,Tile,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-angular';
 import {dateFieldState,dateRangeFieldState,dateRangeValue,timeFieldState,numberFieldState,sliderState,toastState,type DateFieldValue,type TimeFieldValue,type DateRangeValue} from '@vypdev/ha-ui';
 import {registerDateField,type DateFieldEvent} from '@vypdev/ha-ui/date-field';
 import type {PickerIntent} from '@vypdev/ha-ui/picker-contracts';
 import type {DashboardIntent} from '@vypdev/ha-ui/dashboard-contracts';
 import {registerHeading,registerStateDisplay,registerTile} from '@vypdev/ha-ui/dashboard';
-import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
+import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
 import {registerPicker} from '@vypdev/ha-ui/picker';
 import {installedPickers,acceptInstalledPicker,guardInstalledPicker} from './picker-fixture.js';
 import {registerSearchFilters,type SearchFilterEvent} from '@vypdev/ha-ui/search-filters';
@@ -277,16 +277,17 @@ import {registerNumberField,type NumberFieldEvent} from '@vypdev/ha-ui/number-fi
 import {registerSlider,type SliderEvent} from '@vypdev/ha-ui/slider';
 import {registerToast} from '@vypdev/ha-ui/toast';
 registerDateField();registerDateRangeField();registerDataTable();registerSearchFilters();registerPicker();registerHeading();registerStateDisplay();registerTile();registerTimeField();registerNumberField();registerSlider();registerToast();
-@Component({selector:'settings-fixture',standalone:true,imports:[SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,SearchFilters,Picker,Heading,StateDisplay,Tile,Badge,DateField,DateRangeField,TimeField,NumberField,Slider,Toast,ReactiveFormsModule],template:`
+@Component({selector:'settings-fixture',standalone:true,imports:[SettingsSection,FormRow,PageActions,Sections,SectionsView,Progress,AppShell,DataTable,SearchFilters,Picker,Heading,StateDisplay,Tile,Badge,DateField,DateRangeField,TimeField,NumberField,Slider,Toast,ReactiveFormsModule],template:`
 <section><button type="button" (click)="spanish.set(!spanish())">Settings Spanish</button><button type="button" (click)="visible.set(!visible())">Toggle settings components</button><output aria-label="Settings saved">{{saved()}}</output><output aria-label="Settings submits">{{submits()}}</output>
 @if(visible()){<vyp-ha-app-shell id="bound-shell" style="width:320px" [state]="shell()" (intent)="drawerOpen.set($event.open)">
  <a slot="sidebar" href="#settings-pane">Settings page</a>
  <button type="button" slot="floating-actions">Installed floating action</button>
  </vyp-ha-app-shell>}
-@if(visible()){<vyp-ha-sections id="bound-dashboard" style="width:500px" [state]="dashboard">
+@if(visible()){<vyp-ha-sections-view id="bound-sections-view" style="width:800px" [state]="dashboardView()">
+ <vyp-ha-sections slot="activity" id="bound-dashboard" style="width:500px" [state]="dashboard">
  <div slot="job"><vyp-ha-progress [state]="progress()"></vyp-ha-progress></div>
  <button slot="controls" type="button">Import options</button>
- </vyp-ha-sections>}
+ </vyp-ha-sections><div slot="summary">Import summary</div></vyp-ha-sections-view>}
 <form (submit)="save($event)">@if(visible()){<vyp-ha-settings-section id="bound-settings" [attr.lang]="spanish()?'es':'en'" style="width:800px" [state]="section()"><vyp-ha-form-row [state]="row()"><input aria-label="Settings application name" name="application" [value]="name()" (input)="edit($event)" /></vyp-ha-form-row><vyp-ha-page-actions [state]="actions()"><button type="submit">Save settings</button></vyp-ha-page-actions></vyp-ha-settings-section>}</form>
 @if(visible()){<form id="bound-numeric-form" [attr.dir]="spanish()?'rtl':'ltr'" [formGroup]="numeric">
  <vyp-ha-number-field [state]="setpointState" [defaultValue]="2.5" name="setpoint" formControlName="setpoint" (valueRequest)="checkSetpoint($event)" />
@@ -352,6 +353,7 @@ class SettingsFixture{
  checkBrightness(event:SliderEvent){if(event.detail.value===25)event.preventDefault();}
  readonly shell=computed(()=>shellState({title:'App workspace',context:'standalone',drawerOpen:this.drawerOpen()}));
  readonly dashboard=sectionsState({label:'Installed dashboard',layout:'masonry',columns:24,items:[{id:'job',columns:12,compactColumns:12},{id:'controls',columns:12,compactColumns:12}]});
+ readonly dashboardView=computed(()=>installedSectionsView(this.spanish()));
  readonly progress=computed(()=>progressState(this.spanish()?{label:'Importación',value:3,max:4}:{label:'Import'}));
  readonly section=computed(()=>settingsSectionState({heading:this.spanish()?'Preferencias de integración':'Integration preferences',description:this.spanish()?'Solo esta app':'This app only'}));readonly row=computed(()=>formRowState({heading:this.spanish()?'Nombre para mostrar':'Display name',description:this.name()}));readonly actions=computed(()=>pageActionsState({label:this.spanish()?'Acciones de preferencias':'Preference actions'}));
  edit(event:Event){this.name.set((event.target as HTMLInputElement).value);}save(event:SubmitEvent){event.preventDefault();this.saved.set(JSON.stringify([...new FormData(event.currentTarget as HTMLFormElement)]));this.submits.update(v=>v+1);}

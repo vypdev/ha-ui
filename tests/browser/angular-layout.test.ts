@@ -3,16 +3,17 @@ import {afterEach} from 'vitest';
 import {Component,signal} from '@angular/core';
 import {TestBed} from '@angular/core/testing';
 import {BrowserTestingModule,platformBrowserTesting} from '@angular/platform-browser/testing';
-import {Grid,Row,Sections} from '../../packages/angular/src/index.js';
+import {Grid,Row,Sections,SectionsView} from '../../packages/angular/src/index.js';
 import {gridState,rowState} from '../../packages/core/src/layout-contracts.js';
-import {dashboard,layoutAdapterCases,type LayoutOptions} from './layout-framework-fixture.js';
+import {dashboard,dashboardView,layoutAdapterCases,type LayoutOptions} from './layout-framework-fixture.js';
 
 TestBed.initTestEnvironment(BrowserTestingModule,platformBrowserTesting());
-@Component({standalone:true,imports:[Grid,Row,Sections],template:`<vyp-ha-sections [state]="options().dashboard ?? defaultDashboard"><vyp-ha-grid slot="main" [state]="options().grid">
+@Component({standalone:true,imports:[Grid,Row,Sections,SectionsView],template:`<vyp-ha-sections-view [state]="options().view ?? defaultView">
+ <vyp-ha-sections slot="group" [state]="options().dashboard ?? defaultDashboard"><vyp-ha-grid slot="main" [state]="options().grid">
  <div role="list"><vyp-ha-row [state]="options().row">
  @if(options().project){<span slot="leading">Prep</span><button slot="trailing" (click)="options().onReview()">Review row</button>}
- </vyp-ha-row></div></vyp-ha-grid></vyp-ha-sections>`})
-class Consumer{defaultDashboard=dashboard;options=signal<LayoutOptions>({grid:gridState({}),row:rowState({label:'Tasks'}),project:false,onReview:()=>{}});}
+ </vyp-ha-row></div></vyp-ha-grid></vyp-ha-sections></vyp-ha-sections-view>`})
+class Consumer{defaultDashboard=dashboard;defaultView=dashboardView;options=signal<LayoutOptions>({grid:gridState({}),row:rowState({label:'Tasks'}),project:false,onReview:()=>{}});}
 afterEach(()=>TestBed.resetTestingModule());
 layoutAdapterCases(async(target,initial)=>{
  const fixture=TestBed.createComponent(Consumer);target.append(fixture.nativeElement);fixture.componentInstance.options.set(initial);

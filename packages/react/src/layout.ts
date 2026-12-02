@@ -1,6 +1,6 @@
 'use client';
-import type {SectionsState} from '@vypdev/ha-ui/sections-contracts';
-import type {HaSections} from '@vypdev/ha-ui/sections';
+import type {SectionsState, SectionsViewState} from '@vypdev/ha-ui/sections-contracts';
+import type {HaSections, HaSectionsView} from '@vypdev/ha-ui/sections';
 import {createElement,useLayoutEffect,useRef,type HTMLAttributes,type ReactNode} from 'react';
 import type {GridState,RowState} from '@vypdev/ha-ui/layout-contracts';
 import type {HaGrid,HaRow} from '@vypdev/ha-ui/layout';
@@ -33,4 +33,14 @@ export interface SectionsProps extends HostAttributes {
 export function Sections({state, children, ...attributes}: SectionsProps) {
   const ref = useHost<HaSections, SectionsState>(state);
   return createElement('vyp-ha-sections', {...attributes, ref}, children);
+}
+
+export interface SectionsViewProps extends HostAttributes {
+  state: SectionsViewState;
+  children?: ReactNode;
+}
+
+export function SectionsView({state, children, ...attributes}: SectionsViewProps) {
+  const ref = useHost<HaSectionsView, SectionsViewState>(state);
+  return createElement('vyp-ha-sections-view', {...attributes, ref}, children);
 }

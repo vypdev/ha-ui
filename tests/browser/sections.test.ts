@@ -1,10 +1,11 @@
 import {afterEach, describe, expect, it} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
-import {registerSections} from '../../packages/core/src/components/sections.js';
-import {sectionsState} from '../../packages/core/src/sections-contracts.js';
+import {registerSections, registerSectionsView} from '../../packages/core/src/components/sections.js';
+import {sectionsState, sectionsViewState} from '../../packages/core/src/sections-contracts.js';
 
 const items = ['one', 'two', 'three', 'four'].map(id => ({id, columns: 6, compactColumns: 12}));
 registerSections();
+registerSectionsView();
 afterEach(() => document.body.replaceChildren());
 
 async function dashboard(layout: 'grid' | 'masonry') {
@@ -125,5 +126,90 @@ describe('Dashboard Sections', () => {
       .toEqual([[304, 0, 296], [152, 0, 144], [0, 0, 144], [0, 128, 600]]);
     expect(document.activeElement).toBe(focused);
     expect(host.querySelector('[slot="four"] button')).toBe(focused);
+  });
+});
+
+describe('Dashboard Sections view', () => {
+  it('fits sections to the available size and preserves focus and reading order in dense placement', async () => {
+    const view = document.createElement('vyp-ha-sections-view');
+    view.style.inlineSize = '735px';
+    const items = [{id: 'first'}, {id: 'wide', columns: 2}, {id: 'last'}];
+    view.state = sectionsViewState({items, label: 'Complete dashboard'});
+    for (const [slot, size] of [['header', 24], ['first', 50], ['wide', 70], ['last', 30], ['footer', 24]] as const) {
+      const content = document.createElement('button');
+      content.slot = slot;
+      content.style.blockSize = size + 'px';
+      content.textContent = slot;
+      view.append(content);
+    }
+    document.body.append(view);
+    await view.updateComplete;
+    const region = page.getByRole('region', {name: 'Complete dashboard'});
+    await expect.element(region).toBeVisible();
+    expect([...view.shadowRoot!.querySelectorAll('slot')].map(slot => slot.name)).toEqual(['header', 'first', 'wide', 'last', 'footer']);
+    const grid = view.shadowRoot!.querySelector('.grid')!;
+    const bounds = () => [...grid.children].map(element => {
+      const box = element.getBoundingClientRect();
+      const origin = grid.getBoundingClientRect();
+      return [box.x - origin.x, box.y - origin.y, box.width, box.height];
+    });
+    expect(bounds()).toEqual([[0, 24, 500, 50], [0, 98, 500, 70], [0, 192, 500, 30]]);
+
+    const wide = view.querySelector<HTMLButtonElement>('[slot=wide]')!;
+    wide.focus();
+    view.style.inlineSize = '736px';
+    await expect.poll(bounds).toEqual([[0, 24, 320, 50], [0, 98, 672, 70], [0, 192, 320, 30]]);
+    view.state = sectionsViewState({items, layout: 'dense'});
+    await view.updateComplete;
+    expect(bounds()).toEqual([[0, 24, 320, 50], [0, 98, 672, 70], [352, 24, 320, 30]]);
+    expect(document.activeElement).toBe(wide);
+    await userEvent.keyboard('{Tab}');
+    expect(document.activeElement?.textContent).toBe('last');
+
+    view.dir = 'rtl';
+    expect(bounds().map(([x]) => x)).toEqual([352, 0, 0]);
+    view.style.setProperty('--ha-view-sections-column-min-width', '321px');
+    await expect.poll(bounds).toEqual([[0, 24, 500, 50], [0, 98, 500, 70], [0, 192, 500, 30]]);
+    view.remove();
+    view.state = sectionsViewState({items, maxColumns: 1});
+    await view.updateComplete;
+    view.style.inlineSize = '500px';
+    document.body.append(view);
+    await view.updateComplete;
+    expect(grid.getBoundingClientRect().width).toBe(484);
+    view.style.inlineSize = '300px';
+    await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+    expect(grid.getBoundingClientRect().width).toBe(284);
+    expect(view.scrollWidth).toBe(300);
+    expect(registerSectionsView()).toBe(customElements.get('vyp-ha-sections-view'));
+    expect(() => registerSectionsView({get: () => class extends HTMLElement {}} as unknown as CustomElementRegistry)).toThrow();
+  });
+
+  it('clamps a double section to twelve real tracks in a single view column in both card layouts', async () => {
+    const view = document.createElement('vyp-ha-sections-view');
+    view.style.inlineSize = '590px';
+    view.state = sectionsViewState({items: [{id: 'wide', columns: 2}]});
+    const section = document.createElement('vyp-ha-sections');
+    section.slot = 'wide';
+    const items = [{id: 'full', columns: 24}];
+    const card = document.createElement('button');
+    card.slot = 'full';
+    card.textContent = 'Full width';
+    section.append(card);
+    section.state = sectionsState({columns: 24, items});
+    view.append(section);
+    document.body.append(view);
+    await section.updateComplete;
+    expect(position(section).map(({width}) => width)).toEqual([500]);
+    const surface = section.shadowRoot!.querySelector('.sections')!;
+    const tracks = () => getComputedStyle(surface).getPropertyValue('--tracks').trim();
+    expect(tracks()).toBe('12');
+
+    section.state = sectionsState({columns: 24, items, layout: 'masonry'});
+    await section.updateComplete;
+    expect(position(section).map(({width}) => width)).toEqual([500]);
+    view.style.inlineSize = '800px';
+    await expect.poll(tracks).toBe('24');
+    expect(position(section).map(({width}) => width)).toEqual([736]);
   });
 });

@@ -50,9 +50,9 @@ export type {SettingsSectionState,FormRowState,PageActionsState} from './setting
 export {progressState,ProgressInputError} from './progress-contracts.js';
 export type {ProgressState} from './progress-contracts.js';
 
-export {SECTION_COLUMNS, SectionsInputError, sectionsState} from './sections-contracts.js';
+export {SECTION_COLUMNS, SectionsInputError, sectionsState, sectionsViewState} from './sections-contracts.js';
 export type {SectionColumns} from './sections-contracts.js';
-export type {SectionItem, SectionsState} from './sections-contracts.js';
+export type {SectionItem, SectionsState, SectionsViewItem, SectionsViewState} from './sections-contracts.js';
 
 export {appearanceSnapshot, AppearanceInputError} from './appearance-contracts.js';
 export type {AppearancePaletteKey, AppearanceSnapshot} from './appearance-contracts.js';

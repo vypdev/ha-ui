@@ -129,6 +129,12 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     await double.evaluate(host => {host.style.inlineSize = '320px'; host.setAttribute('dir', 'rtl');});
     assert.equal(await tracks.evaluate(grid => getComputedStyle(grid).getPropertyValue('--tracks').trim()), '12');
     assert.deepEqual(await double.getByRole('heading', {level: 3}).allTextContents(), ['Clima', 'Iluminación', 'Energía', 'Entrada']);
+    await visit(page,origin,'composition-sections--dashboard','&globals=locale:es;theme:dark;width:narrow');
+    const sectionsView=page.locator('vyp-ha-sections-view');
+    const sectionsRegion=sectionsView.getByRole('region',{name:'Resumen del hogar',exact:true});
+    await sectionsView.getByText('3 luces encendidas',{exact:true}).waitFor();
+    assert.equal(await sectionsRegion.locator('[part=section]').count(),4);
+    assert.equal(await sectionsRegion.evaluate(region=>getComputedStyle(region).getPropertyValue('--columns').trim()),'1');
     await visit(page,origin,'composition-application-shell--narrow','&globals=locale:es;theme:light;width:narrow');
     const drawerButton=page.getByRole('button',{name:'Abrir menú',exact:true});
     await drawerButton.click();

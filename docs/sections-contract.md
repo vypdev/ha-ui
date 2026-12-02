@@ -30,6 +30,9 @@ the card occupies one grid row sized by its content. The component uses Home Ass
 `--ha-section-grid-column-gap`, `--ha-section-grid-row-gap` and
 `--ha-section-grid-row-height` tokens.
 
+A Tile in a fixed grid row keeps the same vertical information spacing when
+it is projected directly or through a wrapper, including a Svelte card snippet.
+
 The default mode fits cards into rows. Set `layout: 'masonry'` to pack around
 shorter cards. Placement follows the reading direction and starts subsequent
 cards at the same or a later reading position. The layout recalculates when
@@ -43,6 +46,43 @@ places cards by their measured heights and preserves reading
 order. It can leave gaps where a denser placement would move later content
 ahead of earlier cards.
 
-The live Home Assistant dashboard uses 24 tracks in a double-width section,
-with the same 8 px gaps and 56 px row unit. Compose multiple sections in the
-surrounding application layout.
+## Compose a dashboard
+
+Use `registerSectionsView()` from `@vypdev/ha-ui/sections` and `sectionsViewState`
+from the package root or `@vypdev/ha-ui/sections-contracts`. Use `SectionsView`
+from the corresponding adapter in React, Vue, Angular or Svelte.
+
+```ts
+view.state = sectionsViewState({
+  label: 'Home overview',
+  maxColumns: 4,
+  items: [
+    {id: 'climate', rows: 2},
+    {id: 'lighting', columns: 2},
+    {id: 'garden'},
+  ],
+});
+```
+
+Project each `Sections` into the slot named by its item ID. Set `columns: 24`
+on the inner state of a double-width section. It uses 12 tracks when the view
+has room for only one column. Optional `header` and `footer` slots span the
+view. In Svelte, pass section snippets keyed by item ID in the `sections` prop
+and pass `header` and `footer` as snippets.
+
+The view fits up to four section columns by default and centers them. Each
+column is normally 320–500 px wide. A narrow container uses a single column
+and reduces its side inset. Column count, row and column spans, and the set of
+rendered sections are app-owned. Omit an item to remove its section from view.
+
+The default placement follows the item order. Set `layout: 'dense'` to let
+later sections fill earlier visual gaps, as in Home Assistant. The item order
+still defines keyboard navigation and assistive reading. Inner `Sections`
+can use either card placement mode in both view layouts.
+
+The layout uses `--ha-view-sections-column-min-width`,
+`--ha-view-sections-column-max-width`, `--ha-view-sections-column-gap`,
+`--ha-view-sections-narrow-column-gap` and `--ha-view-sections-row-gap`. The
+default side insets and column gaps are 32 px above 600 px of available width
+and 8 px at 600 px or less. The row gap and inset are 24 px.
+[Home Assistant Sections view](https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/lovelace/views/hui-sections-view.ts)

@@ -997,7 +997,7 @@
       ],
       "scenario": "Sections placement supports 12-column spans and reviewed masonry with stable DOM reading order; original plain Grid stays compatible.",
       "status": "partial",
-      "evidence": "Sections defaults to 12 tracks and accepts the 24-track double width observed in HA. Actual row spans now let short cards occupy the rows beside taller cards. Five native and installed sections had identical section bounds in 144 dashboard comparisons. The browser source suite exercises ordered masonry, compact reflow, RTL, preserved nodes and focus. All four clean installed bindings passed the 24-to-12 track reflow in their recorded cohort. Full-page pixel parity remains pending."
+      "evidence": "Sections defaults to 12 tracks and supports the 24-track double width, row spans and ordered masonry. The installed SectionsView owns the outer dashboard grid, with responsive columns, regular and dense flow and row and column spans. Its package matched the layout of 1,536 sections and 4,896 cards across 384 native LTR and RTL comparisons. All four clean installed bindings verified the outer resize and inner 24-to-12 track reflow with retained focus. The 96 dashboard content crops differ by 0.0460% to 0.1503% of pixels. See installedMultiSectionDashboard. Full-page raster and physical-device acceptance remain open."
     },
     {
       "id": "HAUI-NativeKit-I46-C042",
@@ -1208,7 +1208,8 @@
         "HAUI-I46-R11"
       ],
       "scenario": "Documented cohort migration/rollback preserves accepted app state; supported peers widen only with evidence and publication/deployment/adoption are separate observed receipts.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "Three installed registry-editor journeys switched from the previous production bundle to the new bundle and back. The app-owned store preserved both accepted edits and discarded the canceled draft in Chromium, Firefox and WebKit. See packedCohortRoundTrip. Publication, deployed application state and adoption require their own receipts."
     }
   ],
   "retainedInventories": "All foundation, framework-delivery, numeric-field and multiline-textarea inventories remain required and are not recounted here.",
@@ -12629,6 +12630,81 @@
       "webkit": "413d526622e8aa5ed24383f38d7ed0e7236f5da7134c7b697172be2eb26dc839"
     }
   },
+  "installedMultiSectionDashboard": {
+    "reference": "Unmodified Home Assistant OS 18.4, Core 2026.11.3, frontend 20261028.8. The disposable dashboard uses synthetic data and native heading and tile cards, five sections with mixed spans and four view configurations.",
+    "candidate": "The installed SectionsView owns the outer responsive grid. It projects the same Heading and Tile content through inner Sections, including a double section that reduces to 12 tracks within one available view column. Each case uses the width of the corresponding native content area, excluding Home Assistant's outer navigation.",
+    "upstream": {
+      "url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/lovelace/views/hui-sections-view.ts",
+      "sha256": "f791a575d7daaddc1f6b21319d6ad93977f8631504bf62ef07fd0b6c9bea6c42"
+    },
+    "coreCohort": "sha256:0b25678f287869a25aa6aa6d269b277e01a4d2ef0f4ea633361efd12e9a0b250",
+    "installedCoreArchiveSha256": "50c97c7682089cb7ec53095740647df58f443c1b8a9b613cc578ee3777a4ad5e",
+    "measurement": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "nativeViewportWidthsCssPixels": [320, 360, 600, 601, 735, 736, 870, 871, 1280, 1600, 1920],
+      "nativeViewportHeightCssPixels": 960, "direction": "ltr", "locale": "en-US", "devicePixelRatio": 1,
+      "themes": ["light", "dark"], "views": ["regular", "dense", "max two columns", "single section"],
+      "pairs": 264, "equalMeasurementsRoundedToHundredthCssPixel": 264,
+      "equalSectionRectangles": 1056, "equalCardRectangles": 3366,
+      "equalMeasurementsInclude": ["view columns", "grid bounds", "insets", "section rectangles", "card rectangles", "theme background and text colors"],
+      "candidateErrors": 0, "candidateAssetFailures": 0
+    },
+    "raster": {
+      "region": "Dashboard content excluding global Home Assistant chrome. Native viewport height 1400 CSS pixels keeps the complete content clear of the fixed navigation.",
+      "nativeViewportWidthsCssPixels": [360, 736, 1280, 1600], "pairs": 96, "equalSizeCrops": 96, "exactCrops": 0,
+      "changedPixelsPercent": {"Chromium": [0.0659, 0.1503], "Firefox": [0.046, 0.1002], "WebKit": [0.0474, 0.1142]}
+    },
+    "rtlMeasurement": {
+      "referenceDirection": "The stock dashboard view element was set to RTL. The fixture retained the same English names and data.",
+      "nativeViewportWidthsCssPixels": [360, 736, 1280, 1600, 1920],
+      "pairs": 120, "equalMeasurementsRoundedToHundredthCssPixel": 120,
+      "equalSectionRectangles": 480, "equalCardRectangles": 1530, "candidateErrors": 0, "candidateAssetFailures": 0
+    },
+    "resizeRegression": "WebKit reported undelivered ResizeObserver notifications when rendering columns during observer delivery. The final implementation schedules reflow after delivery. A repeated 264-case installed comparison observed no browser errors.",
+    "tileProjection": {
+      "engines": ["Chromium", "WebKit"], "tilePairs": 22, "equalTileAndInfoBoundsAndGap": 22,
+      "verticalInformationBlockSizeCssPixels": {"previousWrapped": 22.39, "fixedDirectAndWrapped": 48},
+      "assertions": "Fixed-row metrics are inherited through a projection wrapper, and nested Sections establish their own metrics. Source browser tests also exercise both projections in masonry mode and with expanded card content."
+    },
+    "nativeIngress": {
+      "journeys": 3, "iframeWidthsCssPixels": [360, 1024], "anonymousStatus": 401, "matchedAssetBytesPerJourney": 8,
+      "assertions": "All three engines loaded the packaged dashboard through Supervisor. A live direction and theme change mirrored the first section while keeping the same heading node. The same iframe reflowed from two columns to one without horizontal overflow or application errors."
+    },
+    "localVerification": {
+      "sourceTestsPassed": 3125, "sourceTestFiles": 233, "coveredAuthoredFiles": 285,
+      "allFourCoverageMetricsPercent": 100, "reproducibleArchives": 5,
+      "installedBindings": ["React", "Vue", "Angular", "Svelte"],
+      "installedBindingAssertions": ["outer column reflow", "dense layout and localized label", "inner track reflow", "projected focus retention"],
+      "coexistence": {"registeredTags": 41, "independentLoadOrdersAndBrowsers": 6},
+      "catalogBrowserEngines": ["Chromium", "Firefox", "WebKit"],
+      "staticCatalog": {"stories": 295, "docs": 36, "accessibilityCombinations": 1000, "newDashboardCombinations": 16,
+        "violations": 0, "externalRequests": 0, "assetFailures": 0, "phasesPassed": 16},
+      "packedReferencePages": ["list", "detail", "edit"],
+      "packedReferenceContexts": ["standalone", "separately served iframe", "same document"]
+    },
+    "receiptSha256": {
+      "stockGeometry": "e4c4ec748d3b6173b5f4268eb0524cdc83e57b83e4a432cdd9d46f50e8dc9020",
+      "stockRasterGeometry": "427b28b31a69455ca42f554845068c285995414612f496577cb2b422822a2411",
+      "stockRtlGeometry": "8ca002444d074cf6da02faadc63ef52d2515608e6bf9b3edbee6a384e04587c0",
+      "pairedGeometry": "b56daa8768e7f32dbd305926e933f54deb95f2069bd746c1e764f593847d19fb",
+      "pairedRtlGeometry": "88cb3d74cd9b60c8186c64a9a119a23ed3335cfd8b1bbc417b0287eef01e4079",
+      "pairedRasters": "17aef13e2dd003d8530abedb20a5b3904c86cc677406b6cb861d842f590f049a",
+      "resizeDiagnosticBeforeFix": "28830956a728dcad2ce9bf0f87084cf69260f0950ea93dd21926d2665629c12b",
+      "tileProjectionBeforeFix": "3bd1c35f1003adc88ab039d6cd6cd469db878103825b35ae60c4dafdde396d82",
+      "tileProjection": "323e81e2c5d4f99296bff970bc4a06f64c56c4a93a58ac02298e086c3ad5bb95",
+      "installedFrameworks": "f2dcb3b287acb198a4ebd5ced03fe4a9850e46f12f4bdcb76826606f2b538eab",
+      "installedCoexistence": "f90fc42d7ffc8b8cc2dfdf5c340c7b31865d4c2dd7b669984a5921d94848b261",
+      "browserCatalog": "a04bab8d1740c8ce3ee9a14cd16442dee00be257eeee02800c7a046ef01f8286",
+      "staticCatalog": "e095d6015081db908e42a0a4b03c135cf807f3bc0b7ccfc113d40cb35eeb447f",
+      "packedReferencePages": {
+        "Chromium": "59325cf82e9c6a3f7d39b68bf3c1684e0a9f391460c717ec18abd5db83c69aae",
+        "Firefox": "d9c4204d78c904167457e7a3d9f74d540fffed9f0a7b5e284e2b4819c46655a1",
+        "WebKit": "49651c64236bbb3ca55a76b7198d11f27aa3c7d7b650791bb8040138c23bf0dd"
+      },
+      "nativeIngress": "2462262c79b7039a154dc7e869c4f0dfa15bde360e8d39eda2ccb3753249902e"
+    },
+    "remaining": "The measured crops still contain raster differences. Global navigation, the native editor for composing dashboards, physical-device behavior and matching-revision remote CI are outside this comparison."
+  },
   "installedHeadingDashboardComparison": {
     "reference": "Unmodified Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The original Heading card runs in a dashboard in the disposable lab. Identical inert states and command icons are supplied to the original and the standalone installed fixture.",
     "candidate": "The standalone fixture imports the core archive reproduced byte for byte in a second pack. It uses the public Badge heading and heading-button appearances and the same available width, background, font and direction as the original.",
@@ -14787,6 +14863,19 @@
       "nativeIngress": "50e4d719390f77591c529d1b35eb65d164e47181235d28f76e5f6cad4c23180c"
     },
     "remaining": "The app-owned standalone sidebar and table paint still produce whole-page differences. Physical mobile, Companion and matching-revision remote CI remain open."
+  },
+  "packedCohortRoundTrip": {
+    "candidate": "Two standalone production builds of the registry reference app served at the same origin. The test supplies an app-owned localStorage callback for synthetic device names and reads the accepted names when mounting either build.",
+    "previous": {"sourceRevision": "4e9ea4ab9db9744c8842c42355c98079f2736200",
+      "coreArchiveSha256": "8f7a5c03ea002489e1e8737e6d56c1bac4d60b476c057f0df62c22ab95a35396",
+      "coreCohort": "sha256:4483b44273859db61bd2cbb93a08b46517d8dda286c541b8c1900c43cdf4ff42"},
+    "next": {"coreArchiveSha256": "50c97c7682089cb7ec53095740647df58f443c1b8a9b613cc578ee3777a4ad5e",
+      "coreCohort": "sha256:0b25678f287869a25aa6aa6d269b277e01a4d2ef0f4ea633361efd12e9a0b250"},
+    "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+    "journeys": 3, "preservedOnUpgrade": 3, "canceledDraftStayedTransient": 3, "preservedNewEditOnRollback": 3,
+    "applicationErrors": 0, "assetFailures": 0,
+    "remaining": "The scope is one accepted field in a standalone synthetic app. Deployment rollback, application data migration and public adoption require separate evidence.",
+    "receiptSha256": "dede40375c942e7b04a41b7011cf191485ad784892552cf4d8f62da0d14139fe"
   },
   "safariStandalonePageZoom": {
     "candidate": "Standalone production reference app from the deviceDetailComposition bundle, served on loopback. A test observer records trusted input and layout on the three routes.",

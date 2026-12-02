@@ -2,11 +2,13 @@
  import {untrack} from 'svelte';
  import Grid from '../../../packages/svelte/src/Grid.svelte';
  import Sections from '../../../packages/svelte/src/Sections.svelte';
- import {sectionsState} from '../../../packages/core/src/sections-contracts.js';
- import {dashboard} from '../layout-framework-fixture.js';
+ import SectionsView from '../../../packages/svelte/src/SectionsView.svelte';
+ import {sectionsState,sectionsViewState} from '../../../packages/core/src/sections-contracts.js';
+ import {dashboard,dashboardView} from '../layout-framework-fixture.js';
  import Row from '../../../packages/svelte/src/Row.svelte';
  import type {LayoutOptions} from '../layout-framework-fixture.js';
  const emptyDashboard=sectionsState({});
+ const emptyView=sectionsViewState({});
  let {options}:{options:LayoutOptions}=$props();let current=$state.raw(untrack(()=>options));
  export function update(patch:Partial<LayoutOptions>){current={...current,...patch};}
 </script>
@@ -17,6 +19,10 @@
  <Row state={current.row} leading={current.project?leading:undefined} trailing={current.project?trailing:undefined} />
 </div></Grid>
 {/snippet}
-<Sections state={current.dashboard??dashboard} cards={{main}}/>
+{#snippet group()}<Sections state={current.dashboard??dashboard} cards={{main}}/>{/snippet}
+{#snippet header()}<h2>Dashboard header</h2>{/snippet}
+{#snippet footer()}<p>Dashboard footer</p>{/snippet}
+<SectionsView state={current.view??dashboardView} sections={{group}} {header} {footer}/>
+<SectionsView state={emptyView}/>
 
 <Sections id="empty-sections" state={emptyDashboard}></Sections>

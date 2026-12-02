@@ -1049,11 +1049,17 @@ and can opt into masonry placement based on measured content heights. Named
 slots keep content, keyboard navigation, and assistive reading in the same
 order as the item list when cards resize or their content changes.
 
+SectionsView places complete sections on the responsive dashboard grid. It
+centers the section columns, clamps wide sections to the available tracks, and
+offers regular and dense placement. The bindings project their own headings,
+cards, and dashboard header or footer into the shared layout.
+
 | Path | Change |
 | --- | --- |
 | packages/core/src/components/sections.ts | create |
 | packages/core/src/sections-contracts.ts | create |
 | packages/svelte/src/Sections.svelte | create |
+| packages/svelte/src/SectionsView.svelte | create |
 | stories/sections.example.ts | create |
 | stories/sections.stories.ts | create |
 | tests/contracts/sections.test.ts | create |

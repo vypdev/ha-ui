@@ -9,3 +9,5 @@ export const Masonry: Story = {args: {masonry: true}};
 export const Narrow: Story = {args: {compact: true, masonry: true}};
 export const RTL: Story = {args: {masonry: true, rtl: true}};
 export const DoubleWidth: Story = {args: {double: true, masonry: true}};
+export const Dashboard: Story = {args: {view: true}};
+export const DenseDashboard: Story = {args: {view: true, dense: true, masonry: true, rtl: true}};

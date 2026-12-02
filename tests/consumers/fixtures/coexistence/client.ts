@@ -1,8 +1,8 @@
 import {registerAppShell} from '@vypdev/ha-ui/shell';
 import {shellState} from '@vypdev/ha-ui/shell-contracts';
-import {registerSections} from '@vypdev/ha-ui/sections';
+import {registerSections,registerSectionsView} from '@vypdev/ha-ui/sections';
 import {registerProgress} from '@vypdev/ha-ui/progress';
-import {sectionsState, progressState, dateFieldState,dateRangeFieldState,stateDisplayState,headingState,tileState,areaPickerState,searchFiltersState,dataTableState,timeFieldState, numberFieldState, sliderState, toastState} from '@vypdev/ha-ui';
+import {sectionsState, sectionsViewState, progressState, dateFieldState,dateRangeFieldState,stateDisplayState,headingState,tileState,areaPickerState,searchFiltersState,dataTableState,timeFieldState, numberFieldState, sliderState, toastState} from '@vypdev/ha-ui';
 import {registerDateField} from '@vypdev/ha-ui/date-field';
 import {registerHeading,registerStateDisplay,registerTile} from '@vypdev/ha-ui/dashboard';
 import {registerPicker} from '@vypdev/ha-ui/picker';
@@ -56,7 +56,7 @@ export async function mount(target:HTMLElement,name:string,focus:boolean){
   'vyp-ha-app-shell':registerAppShell(),
   'vyp-ha-date-field':registerDateField(),'vyp-ha-time-field':registerTimeField(),'vyp-ha-date-range-field':registerDateRangeField(),'vyp-ha-tile':registerTile(),'vyp-ha-heading':registerHeading(),'vyp-ha-state-display':registerStateDisplay(),'vyp-ha-picker':registerPicker(),'vyp-ha-search-filters':registerSearchFilters(),'vyp-ha-data-table':registerDataTable(), 'vyp-ha-number-field':registerNumberField(),'vyp-ha-slider':registerSlider(),
   'vyp-ha-toast':registerToast(),
-  'vyp-ha-sections':registerSections(),'vyp-ha-progress':registerProgress(),
+  'vyp-ha-sections':registerSections(),'vyp-ha-sections-view':registerSectionsView(),'vyp-ha-progress':registerProgress(),
   'vyp-ha-settings-section':registerSettingsSection(),'vyp-ha-form-row':registerFormRow(),'vyp-ha-page-actions':registerPageActions(),
  };
  const form=document.createElement('form');form.dataset.app=name;form.dataset.requests='0';
@@ -88,8 +88,11 @@ export async function mount(target:HTMLElement,name:string,focus:boolean){
  const progress=new constructors['vyp-ha-progress']();
  progress.slot='progress';progress.state=progressState({label:'Progress '+name,value:4,max:8});
  sections.append(progress);
+ const sectionsView=new constructors['vyp-ha-sections-view']();
+ sectionsView.state=sectionsViewState({label:'Dashboard view '+name,items:[{id:'dashboard'}]});
+ sections.slot='dashboard';sectionsView.append(sections);
  const shell=new constructors['vyp-ha-app-shell']();
- shell.state=shellState({title:'Workspace '+name});shell.append(sections);
+ shell.state=shellState({title:'Workspace '+name});shell.append(sectionsView);
  const number=new constructors['vyp-ha-number-field']();
  number.state=numberFieldState({label:'Setpoint '+name,step:0.25});number.value=2.5;
  const slider=new constructors['vyp-ha-slider']();
@@ -131,9 +134,9 @@ export async function mount(target:HTMLElement,name:string,focus:boolean){
  form.append(field,textarea,select,checkbox,binary,activate,icon,radio,group,command,list,tooltip,menu,expansion,chip,badge,settings,shell,submit,reset);
  form.addEventListener('submit',event=>{event.preventDefault();form.dataset.submitted=JSON.stringify([...new FormData(form,event.submitter as HTMLButtonElement)]);});
  target.replaceChildren(form);
- await Promise.all([field,textarea,select,checkbox,binary,activate,icon,radio,group,command,list,tooltip,menu,expansion,chip,badge,settings,settingsRow,settingsActions,shell,sections,progress,number,slider,date,time,range,table,filters,picker,heading,display,tile,toast,help,submit,reset].map(control=>control.updateComplete));await Promise.all([...group.shadowRoot!.querySelectorAll('vyp-ha-radio')].map(control=>control.updateComplete));
+ await Promise.all([field,textarea,select,checkbox,binary,activate,icon,radio,group,command,list,tooltip,menu,expansion,chip,badge,settings,settingsRow,settingsActions,shell,sectionsView,sections,progress,number,slider,date,time,range,table,filters,picker,heading,display,tile,toast,help,submit,reset].map(control=>control.updateComplete));await Promise.all([...group.shadowRoot!.querySelectorAll('vyp-ha-radio')].map(control=>control.updateComplete));
  await Promise.all([...list.shadowRoot!.querySelectorAll('vyp-ha-interactive-row')].map(control=>control.updateComplete));
  tooltip.anchor=help.shadowRoot!.querySelector('button')!;
  if(focus){field.value='Preserved '+name;await field.updateComplete;field.focus();}
- return {constructors,rawButton:HaButton,cohort:componentCohort,canonicalConstruction:heading.constructor===constructors['vyp-ha-heading']&&display.constructor===constructors['vyp-ha-state-display']&&tile.constructor===constructors['vyp-ha-tile']&&picker.constructor===constructors['vyp-ha-picker']&&filters.constructor===constructors['vyp-ha-search-filters']&&table.constructor===constructors['vyp-ha-data-table']&&range.constructor===constructors['vyp-ha-date-range-field']&&time.constructor===constructors['vyp-ha-time-field']&&date.constructor===constructors['vyp-ha-date-field']&&toast.constructor===constructors['vyp-ha-toast']&&number.constructor===constructors['vyp-ha-number-field']&&slider.constructor===constructors['vyp-ha-slider']&&shell.constructor===constructors['vyp-ha-app-shell']&&sections.constructor===constructors['vyp-ha-sections']&&progress.constructor===constructors['vyp-ha-progress']&&settings.constructor===constructors['vyp-ha-settings-section']&&settingsRow.constructor===constructors['vyp-ha-form-row']&&settingsActions.constructor===constructors['vyp-ha-page-actions']&&chip.constructor===constructors['vyp-ha-chip']&&badge.constructor===constructors['vyp-ha-badge']&&menu.constructor===constructors['vyp-ha-menu']&&expansion.constructor===constructors['vyp-ha-expansion']&&tooltip.constructor===constructors['vyp-ha-tooltip']&&activate.constructor===constructors['vyp-ha-button']&&icon.constructor===constructors['vyp-ha-icon-button']&&radio.constructor===constructors['vyp-ha-radio']&&group.constructor===constructors['vyp-ha-radio-group']&&command.constructor===constructors['vyp-ha-interactive-row']&&list.constructor===constructors['vyp-ha-list']&&list.shadowRoot!.querySelector('vyp-ha-interactive-row')!.constructor===constructors['vyp-ha-interactive-row']};
+ return {constructors,rawButton:HaButton,cohort:componentCohort,canonicalConstruction:sectionsView.constructor===constructors['vyp-ha-sections-view']&&heading.constructor===constructors['vyp-ha-heading']&&display.constructor===constructors['vyp-ha-state-display']&&tile.constructor===constructors['vyp-ha-tile']&&picker.constructor===constructors['vyp-ha-picker']&&filters.constructor===constructors['vyp-ha-search-filters']&&table.constructor===constructors['vyp-ha-data-table']&&range.constructor===constructors['vyp-ha-date-range-field']&&time.constructor===constructors['vyp-ha-time-field']&&date.constructor===constructors['vyp-ha-date-field']&&toast.constructor===constructors['vyp-ha-toast']&&number.constructor===constructors['vyp-ha-number-field']&&slider.constructor===constructors['vyp-ha-slider']&&shell.constructor===constructors['vyp-ha-app-shell']&&sections.constructor===constructors['vyp-ha-sections']&&progress.constructor===constructors['vyp-ha-progress']&&settings.constructor===constructors['vyp-ha-settings-section']&&settingsRow.constructor===constructors['vyp-ha-form-row']&&settingsActions.constructor===constructors['vyp-ha-page-actions']&&chip.constructor===constructors['vyp-ha-chip']&&badge.constructor===constructors['vyp-ha-badge']&&menu.constructor===constructors['vyp-ha-menu']&&expansion.constructor===constructors['vyp-ha-expansion']&&tooltip.constructor===constructors['vyp-ha-tooltip']&&activate.constructor===constructors['vyp-ha-button']&&icon.constructor===constructors['vyp-ha-icon-button']&&radio.constructor===constructors['vyp-ha-radio']&&group.constructor===constructors['vyp-ha-radio-group']&&command.constructor===constructors['vyp-ha-interactive-row']&&list.constructor===constructors['vyp-ha-list']&&list.shadowRoot!.querySelector('vyp-ha-interactive-row')!.constructor===constructors['vyp-ha-interactive-row']};
 }

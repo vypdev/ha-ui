@@ -208,19 +208,19 @@ import {registerSettingsSection,registerFormRow,registerPageActions} from '@vypd
 registerSettingsSection();registerFormRow();registerPageActions();
 
 import {sectionsState,progressState} from '@vypdev/ha-ui';
-import {registerSections} from '@vypdev/ha-ui/sections';
+import {registerSections,registerSectionsView} from '@vypdev/ha-ui/sections';
 import {registerProgress} from '@vypdev/ha-ui/progress';
-registerSections();registerProgress();
+registerSections();registerSectionsView();registerProgress();
 import {shellState} from '@vypdev/ha-ui/shell-contracts';
 import {registerAppShell} from '@vypdev/ha-ui/shell';
 registerAppShell();
-import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,SearchFilters,Picker,Heading,StateDisplay,Tile,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-vue';
+import {SettingsSection,FormRow,PageActions,Sections,SectionsView,Progress,AppShell,DataTable,SearchFilters,Picker,Heading,StateDisplay,Tile,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-vue';
 import {dateFieldState,dateRangeFieldState,dateRangeValue,timeFieldState,numberFieldState,sliderState,toastState,type ToastIntent,type NumberFieldValue,type DateFieldValue,type TimeFieldValue,type DateRangeValue} from '@vypdev/ha-ui';
 import {registerDateField,type DateFieldEvent} from '@vypdev/ha-ui/date-field';
 import type {PickerIntent} from '@vypdev/ha-ui/picker-contracts';
 import type {DashboardIntent} from '@vypdev/ha-ui/dashboard-contracts';
 import {registerHeading,registerStateDisplay,registerTile} from '@vypdev/ha-ui/dashboard';
-import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
+import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
 import {registerPicker} from '@vypdev/ha-ui/picker';
 import {installedPickers,acceptInstalledPicker,guardInstalledPicker} from './picker-fixture.js';
 import {registerSearchFilters,type SearchFilterEvent} from '@vypdev/ha-ui/search-filters';
@@ -257,9 +257,10 @@ createApp(defineComponent({setup(){const drawerOpen=ref(false),spanish=ref(false
  visible.value?h(AppShell,{id:'bound-shell',style:{width:'320px'},state:shellState({title:'App workspace',context:'standalone',drawerOpen:drawerOpen.value}),
   onIntent:detail=>drawerOpen.value=detail.open},{sidebar:()=>h('a',{href:'#settings-pane'},'Settings page'),
    'floating-actions':()=>h('button',{type:'button'},'Installed floating action')}):null,
- visible.value?h(Sections,{id:'bound-dashboard',style:{width:'500px'},state:sectionsState({label:'Installed dashboard',layout:'masonry',columns:24,items:[{id:'job',columns:12,compactColumns:12},{id:'controls',columns:12,compactColumns:12}]})},{default:()=>[
+ visible.value?h(SectionsView,{id:'bound-sections-view',style:{width:'800px'},state:installedSectionsView(spanish.value)},{default:()=>[
+  h('div',{slot:'activity'},[h(Sections,{id:'bound-dashboard',style:{width:'500px'},state:sectionsState({label:'Installed dashboard',layout:'masonry',columns:24,items:[{id:'job',columns:12,compactColumns:12},{id:'controls',columns:12,compactColumns:12}]})},{default:()=>[
   h('div',{slot:'job'},[h(Progress,{state:progressState(spanish.value?{label:'Importación',value:3,max:4}:{label:'Import'})})]),
-  h('button',{slot:'controls',type:'button'},'Import options')]}):null,
+  h('button',{slot:'controls',type:'button'},'Import options')]})]),h('div',{slot:'summary'},'Import summary')]}):null,
  h('form',{onSubmit:(event:SubmitEvent)=>{event.preventDefault();saved.value=JSON.stringify([...new FormData(event.currentTarget as HTMLFormElement)]);submits.value++;}},visible.value?[h(SettingsSection,{id:'bound-settings',lang:spanish.value?'es':'en',style:{width:'800px'},state:settingsSectionState({heading:spanish.value?'Preferencias de integración':'Integration preferences',description:spanish.value?'Solo esta app':'This app only'})},{default:()=>[
  h(FormRow,{state:formRowState({heading:spanish.value?'Nombre para mostrar':'Display name',description:name.value})},{default:()=>h('input',{'aria-label':'Settings application name',name:'application',value:name.value,onInput:(event:Event)=>name.value=(event.target as HTMLInputElement).value})}),
  h(PageActions,{state:pageActionsState({label:spanish.value?'Acciones de preferencias':'Preference actions'})},{default:()=>h('button',{type:'submit'},'Save settings')})]})]:[]),

@@ -42,13 +42,14 @@ export async function exerciseInstalledCoexistence(root:string,consumer:string,c
     await page.waitForFunction(()=>document.getElementById('receipt')!.dataset.ready==='true');
     const receipt:Receipt=JSON.parse((await page.locator('#receipt').textContent())!);
     assert.equal(receipt.independentConstructors,true);assert.equal(receipt.canonicalAgreement,true);assert.equal(receipt.canonicalConstruction,true);
-    assert.equal(receipt.registeredTags.length,40);assert.ok(['vyp-ha-heading','vyp-ha-state-display','vyp-ha-tile','vyp-ha-picker','vyp-ha-search-filters','vyp-ha-data-table','vyp-ha-date-range-field','vyp-ha-time-field','vyp-ha-date-field','vyp-ha-toast','vyp-ha-number-field','vyp-ha-slider','vyp-ha-radio','vyp-ha-radio-group','vyp-ha-interactive-row','vyp-ha-list','vyp-ha-tooltip','vyp-ha-menu','vyp-ha-expansion','vyp-ha-chip','vyp-ha-badge','vyp-ha-settings-section','vyp-ha-form-row','vyp-ha-page-actions','vyp-ha-sections','vyp-ha-progress','vyp-ha-app-shell'].every(tag=>receipt.registeredTags.includes(tag)));assert.match(receipt.fingerprint,/^sha256:[a-f0-9]{64}$/u);
+    assert.equal(receipt.registeredTags.length,41);assert.ok(['vyp-ha-heading','vyp-ha-state-display','vyp-ha-tile','vyp-ha-picker','vyp-ha-search-filters','vyp-ha-data-table','vyp-ha-date-range-field','vyp-ha-time-field','vyp-ha-date-field','vyp-ha-toast','vyp-ha-number-field','vyp-ha-slider','vyp-ha-radio','vyp-ha-radio-group','vyp-ha-interactive-row','vyp-ha-list','vyp-ha-tooltip','vyp-ha-menu','vyp-ha-expansion','vyp-ha-chip','vyp-ha-badge','vyp-ha-settings-section','vyp-ha-form-row','vyp-ha-page-actions','vyp-ha-sections','vyp-ha-sections-view','vyp-ha-progress','vyp-ha-app-shell'].every(tag=>receipt.registeredTags.includes(tag)));assert.match(receipt.fingerprint,/^sha256:[a-f0-9]{64}$/u);
     assert.deepEqual(receipt.incompatible,{rejected:true,code:'incompatible_component_cohort',message:'vyp-ha-button registration conflict; load one compatible ha-ui component cohort'});
     assert.equal(receipt.definitionsPreserved,true);assert.equal(receipt.firstFocusPreserved,true);
     for(const name of ['A','B']){
      const shell=page.locator('form[data-app='+name+'] vyp-ha-app-shell');
      assert.equal(await shell.getByRole('heading',{name:'Workspace '+name,exact:true}).count(),1);
      assert.equal(await shell.getByRole('navigation').count(),0);
+     assert.equal(await shell.getByRole('region',{name:'Dashboard view '+name,exact:true}).count(),1);
      const dashboard=page.locator('form[data-app='+name+'] vyp-ha-sections');
      assert.equal(await dashboard.getByRole('region',{name:'Dashboard '+name,exact:true}).count(),1);
      assert.equal(await dashboard.evaluate(host=>host.shadowRoot!.querySelector('slot')!.assignedElements()[0].localName),'vyp-ha-progress');

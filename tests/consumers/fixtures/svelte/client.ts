@@ -32,9 +32,9 @@ import {settingsSectionState,formRowState,pageActionsState} from '@vypdev/ha-ui/
 import {registerSettingsSection,registerFormRow,registerPageActions} from '@vypdev/ha-ui/settings';
 registerSettingsSection();registerFormRow();registerPageActions();
 
-import {registerSections} from '@vypdev/ha-ui/sections';
+import {registerSections,registerSectionsView} from '@vypdev/ha-ui/sections';
 import {registerProgress} from '@vypdev/ha-ui/progress';
-registerSections();registerProgress();
+registerSections();registerSectionsView();registerProgress();
 import {registerDateField} from '@vypdev/ha-ui/date-field';
 import {registerHeading,registerStateDisplay,registerTile} from '@vypdev/ha-ui/dashboard';
 import {registerPicker} from '@vypdev/ha-ui/picker';

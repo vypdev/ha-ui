@@ -273,6 +273,7 @@ https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-toa
 
 Sections metrics adapted from Home Assistant frontend (Apache-2.0):
 https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/lovelace/sections/hui-grid-section.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/lovelace/views/hui-sections-view.ts
 
 Application shell dimensions and token names are based on Home Assistant frontend (Apache-2.0):
 https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-drawer.ts

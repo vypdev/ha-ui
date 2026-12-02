@@ -21,6 +21,10 @@ export async function exerciseFrameworkSettings(page:Page){
  await floating.press('Enter');
  assert.equal(await floating.evaluate(button=>button.matches(':focus')),true);
 
+ const sectionsView=page.locator('#bound-sections-view');
+ await sectionsView.getByRole('region',{name:'Installed sections view',exact:true}).waitFor();
+ await sectionsView.getByText('Import summary',{exact:true}).waitFor();
+ await page.waitForFunction(()=>(document.querySelector('#bound-sections-view')?.shadowRoot?.querySelector('[part=view]') as HTMLElement | null)?.style.getPropertyValue('--columns')==='2');
  const dashboard=page.locator('#bound-dashboard');
  const progress=dashboard.getByRole('progressbar',{name:'Import',exact:true});
  await progress.waitFor();
@@ -36,6 +40,9 @@ export async function exerciseFrameworkSettings(page:Page){
  });
  assert.equal(await sectionGrid.evaluate(grid=>getComputedStyle(grid).getPropertyValue('--tracks').trim()),'12');
  assert.equal(await projected.evaluate(button=>button===document.activeElement),true);
+ await sectionsView.evaluate(host=>{host.style.width='360px';});
+ await page.waitForFunction(()=>(document.querySelector('#bound-sections-view')?.shadowRoot?.querySelector('[part=view]') as HTMLElement | null)?.style.getPropertyValue('--columns')==='1');
+ assert.equal(await projected.evaluate(button=>button===document.activeElement),true);
  await section.getByRole('heading',{name:'Integration preferences',exact:true}).waitFor();
  assert.equal(await section.locator('vyp-ha-form-row').evaluate(host=>getComputedStyle(host.shadowRoot!.querySelector('.row')!).flexDirection),'row');
  await field.fill('Studio');
@@ -45,6 +52,8 @@ export async function exerciseFrameworkSettings(page:Page){
  await page.waitForFunction(()=>document.querySelector('[aria-label="Settings submits"]')!.textContent==='1');
  assert.deepEqual(JSON.parse(await page.getByLabel('Settings saved',{exact:true}).textContent()??'null'),[['application','Studio']]);
  await page.getByRole('button',{name:'Settings Spanish',exact:true}).click();await section.getByRole('heading',{name:'Preferencias de integración',exact:true}).waitFor();assert.equal(await field.inputValue(),'Studio');
+ await sectionsView.getByRole('region',{name:'Panel instalado',exact:true}).waitFor();
+ assert.equal(await sectionsView.locator('[part=grid]').evaluate(grid=>getComputedStyle(grid).gridAutoFlow.includes('dense')),true);
  const localized=dashboard.getByRole('progressbar',{name:'Importación',exact:true});
  assert.equal(await localized.getAttribute('aria-valuenow'),'3');
  assert.equal(await localized.getAttribute('aria-valuemax'),'4');
@@ -244,5 +253,5 @@ export async function exerciseFrameworkSettings(page:Page){
  await toast.getByRole('status').getByText('Settings synced.',{exact:true}).waitFor();
  await toast.getByRole('button',{name:'Close settings notice',exact:true}).press('Space');
  await toast.locator('[part=toast]').waitFor({state:'hidden'});
- return{shellDrawerAndFocus:true,progressUnknownToKnown:true,sectionsResizeAndFocus:true,actualCompiledBinding:true,nativeForm:true,nativeKeyboard:true,acceptedValueAndFocusPreserved:true,runtimeSpanish:true,narrow320:true,teardownAndSingularRemount:true,numericControls:{nativeForm:true,negativeDecimal:true,sliderRtlAndEnd:true,controlledVeto:true,reset:true},dateField:{leapDay:true,draftAndVeto:true,nativeFormAndReset:true},dataTable:{sort:true,groups:true,pagination:true,selection:true,rowActionsAndVeto:true},searchFilters:{queryAndVeto:true,modalAndFocusReturn:true,checkedFilter:true,actionRecovery:true},pickers:{entity:true,area:true,icon:true,searchAndVeto:true,unavailable:true},dashboardPresentation:{tile:true,heading:true,units:true,actionVeto:true,independentFeature:true},dateRangeField:{partialDraft:true,controlledVeto:true,leapBoundary:true,nativeFormAndReset:true},timeField:{literalPrecision:true,invalidCorrection:true,controlledVeto:true,nativeReset:true},toastRecovery:true};
+ return{shellDrawerAndFocus:true,progressUnknownToKnown:true,sectionsResizeAndFocus:true,sectionsViewResizeAndDensePlacement:true,actualCompiledBinding:true,nativeForm:true,nativeKeyboard:true,acceptedValueAndFocusPreserved:true,runtimeSpanish:true,narrow320:true,teardownAndSingularRemount:true,numericControls:{nativeForm:true,negativeDecimal:true,sliderRtlAndEnd:true,controlledVeto:true,reset:true},dateField:{leapDay:true,draftAndVeto:true,nativeFormAndReset:true},dataTable:{sort:true,groups:true,pagination:true,selection:true,rowActionsAndVeto:true},searchFilters:{queryAndVeto:true,modalAndFocusReturn:true,checkedFilter:true,actionRecovery:true},pickers:{entity:true,area:true,icon:true,searchAndVeto:true,unavailable:true},dashboardPresentation:{tile:true,heading:true,units:true,actionVeto:true,independentFeature:true},dateRangeField:{partialDraft:true,controlledVeto:true,leapBoundary:true,nativeFormAndReset:true},timeField:{literalPrecision:true,invalidCorrection:true,controlledVeto:true,nativeReset:true},toastRecovery:true};
 }

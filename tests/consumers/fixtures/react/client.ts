@@ -211,17 +211,17 @@ import {registerSettingsSection,registerFormRow,registerPageActions} from '@vypd
 registerSettingsSection();registerFormRow();registerPageActions();
 
 import {sectionsState,progressState} from '@vypdev/ha-ui';
-import {registerSections} from '@vypdev/ha-ui/sections';
+import {registerSections,registerSectionsView} from '@vypdev/ha-ui/sections';
 import {registerProgress} from '@vypdev/ha-ui/progress';
-registerSections();registerProgress();
+registerSections();registerSectionsView();registerProgress();
 import {shellState} from '@vypdev/ha-ui/shell-contracts';
 import {registerAppShell} from '@vypdev/ha-ui/shell';
 registerAppShell();
-import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,SearchFilters,Picker,Heading,StateDisplay,Tile,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-react';
+import {SettingsSection,FormRow,PageActions,Sections,SectionsView,Progress,AppShell,DataTable,SearchFilters,Picker,Heading,StateDisplay,Tile,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-react';
 import {dateFieldState,dateRangeFieldState,dateRangeValue,timeFieldState,numberFieldState,sliderState,toastState,type NumberFieldValue,type DateFieldValue,type TimeFieldValue,type DateRangeValue} from '@vypdev/ha-ui';
 import {registerDateField} from '@vypdev/ha-ui/date-field';
 import {registerHeading,registerStateDisplay,registerTile} from '@vypdev/ha-ui/dashboard';
-import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
+import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
 import {registerPicker} from '@vypdev/ha-ui/picker';
 import {installedPickers,acceptInstalledPicker,guardInstalledPicker} from './picker-fixture.js';
 import {registerSearchFilters} from '@vypdev/ha-ui/search-filters';
@@ -258,9 +258,11 @@ function SettingsFixture(){
  visible?createElement(AppShell,{id:'bound-shell',style:{width:320},state:shellState({title:'App workspace',context:'standalone',drawerOpen}),
   floatingActions:createElement('button',{type:'button'},'Installed floating action'),
   sidebar:createElement('a',{href:'#settings-pane'},'Settings page'),onIntent:detail=>setDrawerOpen(detail.open)}):null,
- visible?createElement(Sections,{id:'bound-dashboard',style:{width:500},state:sectionsState({label:'Installed dashboard',layout:'masonry',columns:24,items:[{id:'job',columns:12,compactColumns:12},{id:'controls',columns:12,compactColumns:12}]})},
+ visible?createElement(SectionsView,{id:'bound-sections-view',style:{width:800},state:installedSectionsView(spanish)},
+  createElement('div',{slot:'activity'},createElement(Sections,{id:'bound-dashboard',style:{width:500},state:sectionsState({label:'Installed dashboard',layout:'masonry',columns:24,items:[{id:'job',columns:12,compactColumns:12},{id:'controls',columns:12,compactColumns:12}]})},
    createElement('div',{slot:'job'},createElement(Progress,{state:progressState(spanish?{label:'Importación',value:3,max:4}:{label:'Import'})})),
-   createElement('button',{slot:'controls',type:'button'},'Import options')):null,
+   createElement('button',{slot:'controls',type:'button'},'Import options'))),
+  createElement('div',{slot:'summary'},'Import summary')):null,
  createElement('form',{onSubmit:(event:SyntheticEvent<HTMLFormElement>)=>{event.preventDefault();setSaved(JSON.stringify([...new FormData(event.currentTarget)]));setSubmits(v=>v+1);}},visible?createElement(SettingsSection,{id:'bound-settings',lang:spanish?'es':'en',style:{width:800},state:settingsSectionState({heading:spanish?'Preferencias de integración':'Integration preferences',description:spanish?'Solo esta app':'This app only'})},
  createElement(FormRow,{state:formRowState({heading:spanish?'Nombre para mostrar':'Display name',description:name})},createElement('input',{'aria-label':'Settings application name',name:'application',value:name,onInput:(event:SyntheticEvent<HTMLInputElement>)=>setName(event.currentTarget.value)})),
  createElement(PageActions,{state:pageActionsState({label:spanish?'Acciones de preferencias':'Preference actions'})},createElement('button',{type:'submit'},'Save settings'))):null),

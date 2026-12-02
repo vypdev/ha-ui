@@ -74,15 +74,17 @@ test('follows horizontal tile geometry, paints availability and keeps accepted s
   expect(root.querySelector('svg')).toBeNull();
 });
 
-test('fills the space reserved by a Sections row span', async () => {
+test.each(['direct', 'wrapped'])('fills the space reserved by a Sections row span with %s projection', async projection => {
   registerSections();
   registerTile();
   const section = document.createElement('vyp-ha-sections');
   const element = document.createElement('vyp-ha-tile');
-  element.slot = 'temperature';
+  const project = projection === 'direct' ? element : document.createElement('div');
+  if (project !== element) project.append(element);
+  project.slot = 'temperature';
   element.state = tileState({...tile, layout: 'vertical'});
-  section.state = sectionsState({items: [{id: element.slot, rows: 2}]});
-  section.append(element);
+  section.state = sectionsState({items: [{id: project.slot, rows: 2}]});
+  section.append(project);
   document.body.append(section);
   await Promise.all([element.updateComplete, section.updateComplete]);
   const root = element.shadowRoot!;
@@ -96,7 +98,7 @@ test('fills the space reserved by a Sections row span', async () => {
   expect(getComputedStyle(label).letterSpacing).toBe('0.1px');
   expect(getComputedStyle(root.querySelector('.state')!).letterSpacing).toBe('0.4px');
 
-  section.state = sectionsState({layout: 'masonry', items: [{id: element.slot, rows: 3}]});
+  section.state = sectionsState({layout: 'masonry', items: [{id: project.slot, rows: 3}]});
   await section.updateComplete;
   expect(surface.getBoundingClientRect().height).toBe(184);
   expect(cell.getBoundingClientRect().height).toBe(184);

@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest';
-import {placeSectionCards, SectionsInputError, sectionsState} from '../../packages/core/src/sections-contracts.js';
+import {placeSectionCards, SectionsInputError, sectionsState, sectionsViewState} from '../../packages/core/src/sections-contracts.js';
 
 describe('Sections state', () => {
   it('fills independent defaults and freezes the layout snapshot', () => {
@@ -36,6 +36,26 @@ describe('Sections state', () => {
     expect(state.columns).toBe(24);
     expect(state.items.map(item => [item.columns, item.compactColumns])).toEqual([[24, 12], [18, 12], [6, 6]]);
     expect(sectionsState(state)).toEqual(state);
+  });
+});
+
+describe('Sections view state', () => {
+  it('defaults to four columns and normalizes independent immutable view items', () => {
+    expect(sectionsViewState({})).toEqual({items: [], maxColumns: 4, layout: 'grid', label: ''});
+    const first = {id: 'living', columns: 2, rows: 3};
+    const state = sectionsViewState({items: [first, {id: 'garden'}], maxColumns: 2, layout: 'dense', label: 'Home'});
+    first.columns = 1;
+    expect(state).toEqual({items: [{id: 'living', columns: 2, rows: 3}, {id: 'garden', columns: 1, rows: 1}], maxColumns: 2, layout: 'dense', label: 'Home'});
+    expect(sectionsViewState(state)).toEqual(state);
+    expect([state, state.items, ...state.items].every(Object.isFrozen)).toBe(true);
+  });
+
+  it('rejects invalid counts, spans and ambiguous projection', () => {
+    for (const raw of [
+      {items: {}}, {items: Array(129).fill({id: 'section'})}, {layout: 'masonry'}, {label: 1}, {maxColumns: '4'}, {maxColumns: 0},
+      {maxColumns: 129}, {items: [{id: 'header'}]}, {items: [{id: 'footer'}]}, {items: [{id: 'a'}, {id: 'a'}]},
+      {items: [{id: 'a', columns: 0}]}, {items: [{id: 'a', columns: 129}]}, {items: [{id: 'a', rows: 0}]}, {items: [{id: 'a', rows: 25}]},
+    ]) expect(() => sectionsViewState(raw)).toThrow(SectionsInputError);
   });
 });
 

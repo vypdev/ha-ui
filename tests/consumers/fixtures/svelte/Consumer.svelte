@@ -1,7 +1,7 @@
 <script lang="ts">
  import {installedTable,installedTableIcon,applyInstalledTable} from './data-table-fixture.js';
  import type {DataTableIntent} from '@vypdev/ha-ui/data-table-contracts';
- import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,SearchFilters,Picker,Heading,StateDisplay,Tile,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-svelte';
+ import {SettingsSection,FormRow,PageActions,Sections,SectionsView,Progress,AppShell,DataTable,SearchFilters,Picker,Heading,StateDisplay,Tile,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-svelte';
  import {shellState} from '@vypdev/ha-ui/shell-contracts';
  let settingsDrawer=$state(false);
  import {sectionsState,progressState,dateFieldState,dateRangeFieldState,dateRangeValue,timeFieldState,numberFieldState,sliderState,toastState,type NumberFieldValue,type DateFieldValue,type TimeFieldValue,type DateRangeValue} from '@vypdev/ha-ui';
@@ -16,7 +16,7 @@
  import type {PickerIntent} from '@vypdev/ha-ui/picker-contracts';
  import {installedPickers,acceptInstalledPicker,guardInstalledPicker} from './picker-fixture.js';
  import type {DashboardIntent} from '@vypdev/ha-ui/dashboard-contracts';
- import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
+ import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
  let presentation=$state.raw(installedDashboard);
  function acceptDashboard(detail:DashboardIntent){presentation=acceptInstalledDashboard(presentation,detail);}
  let pickers=$state.raw(installedPickers);
@@ -252,7 +252,9 @@ import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
   sidebar={shellSidebar} floatingActions={floatingAction} onIntent={detail=>settingsDrawer=detail.open}/>{/if}
  {#snippet job()}<Progress state={progressState(settingsSpanish?{label:'Importación',value:3,max:4}:{label:'Import'})}/>{/snippet}
  {#snippet controls()}<button type="button">Import options</button>{/snippet}
- {#if settingsVisible}<Sections id="bound-dashboard" style="width:500px" state={settingsDashboard} cards={{job,controls}}/>{/if}
+ {#snippet activity()}<Sections id="bound-dashboard" style="width:500px" state={settingsDashboard} cards={{job,controls}}/>{/snippet}
+ {#snippet summary()}Import summary{/snippet}
+ {#if settingsVisible}<SectionsView id="bound-sections-view" style="width:800px" state={installedSectionsView(settingsSpanish)} sections={{activity,summary}}/>{/if}
 <form onsubmit={settingsSave}>{#if settingsVisible}<SettingsSection id="bound-settings" lang={settingsSpanish?'es':'en'} style="width:800px" state={settingsSectionState({heading:settingsSpanish?'Preferencias de integración':'Integration preferences',description:settingsSpanish?'Solo esta app':'This app only'})}><FormRow state={formRowState({heading:settingsSpanish?'Nombre para mostrar':'Display name',description:settingsName})}><input aria-label="Settings application name" name="application" bind:value={settingsName}/></FormRow><PageActions state={pageActionsState({label:settingsSpanish?'Acciones de preferencias':'Preference actions'})}><button type="submit">Save settings</button></PageActions></SettingsSection>{/if}</form>
 {#if settingsVisible}
  <form id="bound-numeric-form" dir={settingsSpanish?'rtl':'ltr'}>

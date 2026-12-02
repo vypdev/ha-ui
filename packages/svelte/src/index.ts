@@ -68,7 +68,8 @@ export {default as Progress} from './Progress.svelte';
 export type {ProgressProps} from './types.js';
 
 export {default as Sections} from './Sections.svelte';
-export type {SectionsProps} from './types.js';
+export {default as SectionsView} from './SectionsView.svelte';
+export type {SectionsProps,SectionsViewProps} from './types.js';
 
 export {default as AppShell} from './AppShell.svelte';
 export type {AppShellProps} from './types.js';

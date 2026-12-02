@@ -197,8 +197,14 @@ export interface PageActionsProps extends Pick<HTMLAttributes<HTMLElement>,'id'|
 import type {ProgressState} from '@vypdev/ha-ui/progress-contracts';
 export interface ProgressProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'|'style'|'lang'|'dir'>{state:ProgressState;}
 
-import type {SectionsState} from '@vypdev/ha-ui/sections-contracts';
+import type {SectionsState, SectionsViewState} from '@vypdev/ha-ui/sections-contracts';
 export interface SectionsProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'class' | 'style' | 'lang' | 'dir'> {state: SectionsState; cards?: Readonly<Record<string, Snippet>>;}
+export interface SectionsViewProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'class' | 'style' | 'lang' | 'dir'> {
+  state: SectionsViewState;
+  sections?: Readonly<Record<string, Snippet>>;
+  header?: Snippet;
+  footer?: Snippet;
+}
 
 import type {ShellIntent, ShellState} from '@vypdev/ha-ui/shell-contracts';
 import type {ShellRequestEvent} from '@vypdev/ha-ui/shell';

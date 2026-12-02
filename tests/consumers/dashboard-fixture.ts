@@ -1,5 +1,6 @@
 import {headingState, stateDisplayState, tileState, type DashboardIntent} from '@vypdev/ha-ui/dashboard-contracts';
 import {badgeState} from '@vypdev/ha-ui/chip-badge-contracts';
+import {sectionsViewState} from '@vypdev/ha-ui/sections-contracts';
 import type {TileEvent} from '@vypdev/ha-ui/dashboard';
 
 export const installedDashboardDisplay = stateDisplayState({locale: 'es', state: {kind: 'number', value: 21.5, unit: '°C', precision: 1}});
@@ -9,6 +10,11 @@ const installedDashboardTile = tileState({id: 'installed-temperature', label: 'I
   iconPath: 'M6 4H18V20H6Z', iconLabel: 'Installed adjust temperature', active: true, selected: false, actionable: true});
 
 export const installedDashboard = {tile: installedDashboardTile, last: ''};
+
+export function installedSectionsView(spanish: boolean) {
+  return sectionsViewState({label: spanish ? 'Panel instalado' : 'Installed sections view',
+    layout: spanish ? 'dense' : 'grid', items: [{id: 'activity', columns: 2}, {id: 'summary'}]});
+}
 
 export function guardInstalledDashboard(event: TileEvent): void {
   if (event.detail.kind === 'tile-icon') event.preventDefault();
