@@ -76,7 +76,9 @@ export interface Device {
   readonly temperature: number | null;
   readonly integration?: string;
   readonly integrationIcon?: {readonly light: string; readonly dark?: string};
-  readonly battery?: number;
+  /** A numeric percentage or a binary low-battery reading. */
+  readonly battery?: number | boolean;
+  readonly batteryCharging?: boolean;
   readonly registration?: DeviceRegistration;
 }
 
@@ -175,6 +177,7 @@ const english = {
   registrySections: 'Devices and services', sectionDevices: 'Devices', integrations: 'Integrations', entities: 'Entities', helpers: 'Helpers',
   integrationColumn: 'Integration', entityColumn: 'Entity', deviceColumn: 'Device', exampleIntegration: 'Example integration',
   registryManufacturer: 'Manufacturer', registryModel: 'Model', registryBattery: 'Battery', registryUnknown: '<unknown>',
+  batteryLow: 'Battery low', batteryNormal: 'Battery normal', batteryCharging: 'Charging',
   emptyHelpers: 'No helpers configured',
   scrollSectionsStart: 'Scroll to first section', scrollSectionsEnd: 'Scroll to last section',
   closeNavigation: 'Close navigation', back: 'Back to devices', search: 'Search devices',
@@ -215,6 +218,7 @@ const spanish: Copy = {
   registrySections: 'Dispositivos y servicios', sectionDevices: 'Dispositivos', integrations: 'Integraciones', entities: 'Entidades', helpers: 'Ayudantes',
   integrationColumn: 'Integración', entityColumn: 'Entidad', deviceColumn: 'Dispositivo', exampleIntegration: 'Integración de ejemplo',
   registryManufacturer: 'Fabricante', registryModel: 'Modelo', registryBattery: 'Batería', registryUnknown: '<desconocido>',
+  batteryLow: 'Batería baja', batteryNormal: 'Batería normal', batteryCharging: 'Cargando',
   emptyHelpers: 'No hay ayudantes configurados',
   scrollSectionsStart: 'Desplazar a la primera sección', scrollSectionsEnd: 'Desplazar a la última sección',
   closeNavigation: 'Cerrar navegación', back: 'Volver a los dispositivos', search: 'Buscar dispositivos',

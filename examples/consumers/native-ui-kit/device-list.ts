@@ -4,6 +4,37 @@ import {menuState} from '@vypdev/ha-ui/menu-contracts';
 import {searchFiltersState} from '@vypdev/ha-ui/search-filters-contracts';
 import {areaName, areas, temperaturePath, type Copy, type Device, type Route} from './model.js';
 
+// Material Design Icons 7.4.47 from Pictogrammers, Apache 2.0.
+const batteryPaths = {
+  level: [
+    "M14 20H6V6H14M14.67 4H13V2H7V4H5.33C4.6 4 4 4.6 4 5.33V20.67C4 21.4 4.6 22 5.33 22H14.67C15.4 22 16 21.4 16 20.67V5.33C16 4.6 15.4 4 14.67 4M21 7H19V13H21V8M21 15H19V17H21V15Z",
+    "M16,18H8V6H16M16.67,4H15V2H9V4H7.33A1.33,1.33 0 0,0 6,5.33V20.67C6,21.4 6.6,22 7.33,22H16.67A1.33,1.33 0 0,0 18,20.67V5.33C18,4.6 17.4,4 16.67,4Z",
+    "M16,17H8V6H16M16.67,4H15V2H9V4H7.33A1.33,1.33 0 0,0 6,5.33V20.67C6,21.4 6.6,22 7.33,22H16.67A1.33,1.33 0 0,0 18,20.67V5.33C18,4.6 17.4,4 16.67,4Z",
+    "M16,15H8V6H16M16.67,4H15V2H9V4H7.33A1.33,1.33 0 0,0 6,5.33V20.67C6,21.4 6.6,22 7.33,22H16.67A1.33,1.33 0 0,0 18,20.67V5.33C18,4.6 17.4,4 16.67,4Z",
+    "M16,14H8V6H16M16.67,4H15V2H9V4H7.33A1.33,1.33 0 0,0 6,5.33V20.67C6,21.4 6.6,22 7.33,22H16.67A1.33,1.33 0 0,0 18,20.67V5.33C18,4.6 17.4,4 16.67,4Z",
+    "M16,13H8V6H16M16.67,4H15V2H9V4H7.33A1.33,1.33 0 0,0 6,5.33V20.67C6,21.4 6.6,22 7.33,22H16.67A1.33,1.33 0 0,0 18,20.67V5.33C18,4.6 17.4,4 16.67,4Z",
+    "M16,12H8V6H16M16.67,4H15V2H9V4H7.33A1.33,1.33 0 0,0 6,5.33V20.67C6,21.4 6.6,22 7.33,22H16.67A1.33,1.33 0 0,0 18,20.67V5.33C18,4.6 17.4,4 16.67,4Z",
+    "M16,10H8V6H16M16.67,4H15V2H9V4H7.33A1.33,1.33 0 0,0 6,5.33V20.67C6,21.4 6.6,22 7.33,22H16.67A1.33,1.33 0 0,0 18,20.67V5.33C18,4.6 17.4,4 16.67,4Z",
+    "M16,9H8V6H16M16.67,4H15V2H9V4H7.33A1.33,1.33 0 0,0 6,5.33V20.67C6,21.4 6.6,22 7.33,22H16.67A1.33,1.33 0 0,0 18,20.67V5.33C18,4.6 17.4,4 16.67,4Z",
+    "M16,8H8V6H16M16.67,4H15V2H9V4H7.33A1.33,1.33 0 0,0 6,5.33V20.67C6,21.4 6.6,22 7.33,22H16.67A1.33,1.33 0 0,0 18,20.67V5.33C18,4.6 17.4,4 16.67,4Z",
+    "M16.67,4H15V2H9V4H7.33A1.33,1.33 0 0,0 6,5.33V20.67C6,21.4 6.6,22 7.33,22H16.67A1.33,1.33 0 0,0 18,20.67V5.33C18,4.6 17.4,4 16.67,4Z",
+  ],
+  charging: [
+    "M23.05,11H20.05V4L15.05,14H18.05V22M12,20H4L4.05,6H12.05M12.72,4H11.05V2H5.05V4H3.38A1.33,1.33 0 0,0 2.05,5.33V20.67C2.05,21.4 2.65,22 3.38,22H12.72C13.45,22 14.05,21.4 14.05,20.67V5.33A1.33,1.33 0 0,0 12.72,4Z",
+    "M23.05,11H20.05V4L15.05,14H18.05V22M12,18H4L4.05,6H12.05M12.72,4H11.05V2H5.05V4H3.38A1.33,1.33 0 0,0 2.05,5.33V20.67C2.05,21.4 2.65,22 3.38,22H12.72C13.45,22 14.05,21.4 14.05,20.67V5.33A1.33,1.33 0 0,0 12.72,4Z",
+    "M23.05,11H20.05V4L15.05,14H18.05V22M12.05,17H4.05V6H12.05M12.72,4H11.05V2H5.05V4H3.38A1.33,1.33 0 0,0 2.05,5.33V20.67C2.05,21.4 2.65,22 3.38,22H12.72C13.45,22 14.05,21.4 14.05,20.67V5.33A1.33,1.33 0 0,0 12.72,4Z",
+    "M12,15H4V6H12M12.67,4H11V2H5V4H3.33A1.33,1.33 0 0,0 2,5.33V20.67C2,21.4 2.6,22 3.33,22H12.67C13.4,22 14,21.4 14,20.67V5.33A1.33,1.33 0 0,0 12.67,4M23,11H20V4L15,14H18V22L23,11Z",
+    "M13 4H11V2H5V4H3C2.4 4 2 4.4 2 5V21C2 21.6 2.4 22 3 22H13C13.6 22 14 21.6 14 21V5C14 4.4 13.6 4 13 4M12 14.5H4V6H12V14.5M23 11H20V4L15 14H18V22",
+    "M23,11H20V4L15,14H18V22M12,13H4V6H12M12.67,4H11V2H5V4H3.33A1.33,1.33 0 0,0 2,5.33V20.67C2,21.4 2.6,22 3.33,22H12.67C13.4,22 14,21.4 14,20.67V5.33A1.33,1.33 0 0,0 12.67,4Z",
+    "M12,11H4V6H12M12.67,4H11V2H5V4H3.33A1.33,1.33 0 0,0 2,5.33V20.67C2,21.4 2.6,22 3.33,22H12.67C13.4,22 14,21.4 14,20.67V5.33A1.33,1.33 0 0,0 12.67,4M23,11H20V4L15,14H18V22L23,11Z",
+    "M12,10H4V6H12M12.67,4H11V2H5V4H3.33A1.33,1.33 0 0,0 2,5.33V20.67C2,21.4 2.6,22 3.33,22H12.67C13.4,22 14,21.4 14,20.67V5.33A1.33,1.33 0 0,0 12.67,4M23,11H20V4L15,14H18V22L23,11Z",
+    "M23,11H20V4L15,14H18V22M12,9H4V6H12M12.67,4H11V2H5V4H3.33A1.33,1.33 0 0,0 2,5.33V20.67C2,21.4 2.6,22 3.33,22H12.67C13.4,22 14,21.4 14,20.67V5.33A1.33,1.33 0 0,0 12.67,4Z",
+    "M23,11H20V4L15,14H18V22M12,8H4V6H12M12.67,4H11V2H5V4H3.33A1.33,1.33 0 0,0 2,5.33V20.67C2,21.4 2.6,22 3.33,22H12.67C13.4,22 14,21.4 14,20.67V5.33A1.33,1.33 0 0,0 12.67,4Z",
+    "M16.67,4H15V2H9V4H7.33A1.33,1.33 0 0,0 6,5.33V20.66C6,21.4 6.6,22 7.33,22H16.66C17.4,22 18,21.4 18,20.67V5.33C18,4.6 17.4,4 16.67,4M11,20V14.5H9L13,7V12.5H15",
+  ],
+  binaryLow: "M13 14H11V8H13M13 18H11V16H13M16.7 4H15V2H9V4H7.3C6.6 4 6 4.6 6 5.3V20.6C6 21.4 6.6 22 7.3 22H16.6C17.3 22 17.9 21.4 17.9 20.7V5.3C18 4.6 17.4 4 16.7 4Z",
+};
+
 function localImage(document: Document, source: string | undefined) {
   if (!source) return null;
   try {
@@ -12,6 +43,18 @@ function localImage(document: Document, source: string | undefined) {
   } catch {
     return null;
   }
+}
+
+function batteryValue(value: Device['battery']) {
+  if (typeof value === 'boolean') return value;
+  return value !== undefined && Number.isFinite(value) && value >= 0 && value <= 100 ? value : null;
+}
+
+function batteryPath(value: number | boolean, charging: boolean) {
+  if (typeof value === 'boolean') return value ? batteryPaths.binaryLow : batteryPaths.level[10];
+  const bucket = Math.round(value / 10);
+  if (charging) return batteryPaths.charging[value < 10 ? 0 : bucket];
+  return batteryPaths.level[value <= 5 ? 0 : bucket];
 }
 
 export function createDeviceList(document: Document, navigate: (route: Route) => void, appearance: 'registry' | undefined) {
@@ -38,6 +81,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
   let selectionMode = false;
   const selected = new Set<string>();
   const images = new Map<string, {source: string; fallback: string | null; image: HTMLImageElement}>();
+  const batteries = new Map<string, {element: HTMLSpanElement; signature: string}>();
   let current: {devices: readonly Device[]; copy: Copy; locale: string; dark: boolean};
 
   function updateIcons(devices: readonly Device[], dark: boolean) {
@@ -71,6 +115,48 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
     }
   }
 
+  function updateBatteries(devices: readonly Device[], copy: Copy, locale: string) {
+    const active = new Set<string>();
+    for (const device of devices) {
+      const {id} = device;
+      const value = batteryValue(device.battery);
+      if (value === null) continue;
+      active.add(id);
+      const charging = typeof value === 'number' && device.batteryCharging === true;
+      const signature = JSON.stringify([value, charging, locale]);
+      if (batteries.get(id)?.signature === signature) continue;
+      batteries.get(id)?.element.remove();
+      const battery = document.createElement('span');
+      battery.className = 'reference-battery';
+      battery.slot = `cell-battery:${id}`;
+      if (typeof value === 'number') {
+        const label = formatStateDisplay(stateDisplayState({locale, state: {kind: 'number', value, unit: '%'}}));
+        battery.append(label, ' ');
+      }
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      const path = document.createElementNS(ns, 'path');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('focusable', 'false');
+      path.setAttribute('d', batteryPath(value, charging));
+      svg.append(path);
+      battery.append(svg);
+      if (typeof value === 'boolean' || charging) {
+        const status = document.createElement('span');
+        status.className = 'reference-battery-status';
+        status.textContent = charging ? copy.batteryCharging : value ? copy.batteryLow : copy.batteryNormal;
+        battery.append(status);
+      }
+      batteries.set(id, {element: battery, signature});
+      element.append(battery);
+    }
+    for (const [id, {element: battery}] of batteries) if (!active.has(id)) {
+      battery.remove();
+      batteries.delete(id);
+    }
+  }
+
   function refresh(devices: readonly Device[], copy: Copy, locale: string, dark: boolean) {
     if (current && current.locale !== locale) collapsed = [];
     current = {devices, copy, locale, dark};
@@ -87,7 +173,10 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
         ? [integrationName(device), device.registration?.model ?? '', device.registration?.manufacturer ?? ''] : [])]
         .some(value => value.toLocaleLowerCase(locale).includes(needle)),
     );
-    if (registry) updateIcons(filtered, dark);
+    if (registry) {
+      updateIcons(filtered, dark);
+      updateBatteries(filtered, copy, locale);
+    }
     const search = searchFiltersState({
       label: copy.devices, searchLabel: copy.search, locale, query, filtersOpen: panelOpen,
       groups: [{id: 'area', label: copy.area, mode: 'multiple', selected: selectedAreas,
@@ -105,7 +194,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
         {id: 'integration', label: copy.integrationColumn, sortable: true, groupable: true, minWidth: 120, empty: 'blank'},
         {id: 'manufacturer', label: copy.registryManufacturer, sortable: true, groupable: true, minWidth: 120},
         {id: 'model', label: copy.registryModel, sortable: true, minWidth: 120},
-        {id: 'battery', label: copy.registryBattery, sortable: true, numeric: true, showNarrow: true, width: 101, narrowWidth: 101},
+        {id: 'battery', label: copy.registryBattery, sortable: true, numeric: true, showNarrow: true, projected: true, width: 101, narrowWidth: 101},
       ] : [{id: 'name', label: copy.name, sortable: true},
         {id: 'area', label: copy.area, sortable: true, groupable: true},
         {id: 'temperature', label: copy.temperature, numeric: true, showNarrow: true, width: 112,
@@ -115,9 +204,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
         cells: registry ? {
           name: device.name, area: device.area === null ? null : areaName(copy, device.area), integration: integrationName(device),
           manufacturer: device.registration?.manufacturer || copy.registryUnknown, model: device.registration?.model || copy.registryUnknown,
-          battery: device.battery === undefined ? null : formatStateDisplay(stateDisplayState({
-            locale, state: {kind: 'number', value: device.battery, unit: '%'},
-          })),
+          battery: batteryValue(device.battery),
         } : {name: device.name, area: areaName(copy, device.area), temperature: formatStateDisplay(stateDisplayState({
           locale, state: device.temperature === null ? {kind: 'unavailable'} : {kind: 'number', value: device.temperature, unit: '°C'},
         }))},

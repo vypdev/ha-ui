@@ -19,6 +19,7 @@ export interface DataTableColumn {
   readonly narrowWidth?: number;
   readonly empty?: 'blank';
   readonly defaultHidden?: boolean;
+  readonly projected?: boolean;
 }
 export interface DataTableColumnLayout {
   readonly order: readonly string[];
@@ -191,9 +192,9 @@ export function dataTableState(raw: unknown): DataTableState {
   try {local = new Intl.Locale(string(locale, 48));} catch {throw new DataTableInputError();}
   const columns = list(source, 24, rawColumn => {
     const {id, label, sortable = false, groupable = false, numeric = false, showNarrow = false,
-      width, minWidth, grow, narrowWidth, empty, defaultHidden} =
+      width, minWidth, grow, narrowWidth, empty, defaultHidden, projected} =
       record(rawColumn, ['id', 'label', 'sortable', 'groupable', 'numeric', 'showNarrow', 'width', 'minWidth', 'grow',
-        'narrowWidth', 'empty', 'defaultHidden']);
+        'narrowWidth', 'empty', 'defaultHidden', 'projected']);
     if (width !== undefined && (minWidth !== undefined || grow !== undefined)) throw new DataTableInputError();
     if (empty !== undefined && empty !== 'blank') throw new DataTableInputError();
     return Object.freeze({id: identifier(id), label: string(label, 128), sortable: flag(sortable), groupable: flag(groupable),
@@ -202,7 +203,8 @@ export function dataTableState(raw: unknown): DataTableState {
       ...(grow === undefined ? {} : {grow: integer(grow, 1, 8)}),
       ...(narrowWidth === undefined ? {} : {narrowWidth: integer(narrowWidth, 48, 320)}),
       ...(empty === undefined ? {} : {empty}),
-      ...(defaultHidden === undefined ? {} : {defaultHidden: flag(defaultHidden)})});
+      ...(defaultHidden === undefined ? {} : {defaultHidden: flag(defaultHidden)}),
+      ...(projected === undefined ? {} : {projected: flag(projected)})});
   });
   const ids = unique(columns.map(column => column.id));
   const {primary: primaryColumn = ids[0]} = data;

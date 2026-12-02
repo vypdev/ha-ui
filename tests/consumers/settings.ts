@@ -128,6 +128,8 @@ export async function exerciseFrameworkSettings(page:Page){
      slot?.parentElement?.inert, box.width, box.height];
  });
  assert.deepEqual(await rowBrand(),['Lamp 10',true,24,24]);
+ await table.getByRole('row').filter({has:page.getByRole('button',{name:'Lamp 10',exact:true})})
+   .getByRole('cell',{name:'12.5 watts',exact:true}).waitFor();
  const customize=table.getByRole('button',{name:'Customize table',exact:true});
  await customize.press('Enter');
  const columnSettings=table.locator('vyp-ha-dialog.column-settings');
@@ -145,6 +147,7 @@ export async function exerciseFrameworkSettings(page:Page){
  await table.getByRole('button',{name:'Next page',exact:true}).click();
  await table.getByText('Page 2 of 2',{exact:true}).waitFor();
  assert.deepEqual(await rowBrand(),['Lamp 10',true,24,24]);
+ await table.getByRole('cell',{name:'12.5 watts',exact:true}).waitFor();
  const menu=table.getByRole('menu');
  await table.getByRole('button',{name:'Actions · Lamp 10',exact:true}).click();
  await menu.getByRole('menuitem',{name:'Edit row',exact:true}).click();

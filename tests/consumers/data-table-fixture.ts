@@ -3,9 +3,10 @@ import {dataTableState, type DataTableIntent, type DataTableState} from '@vypdev
 export const installedTableIcon = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
 export const installedTable = dataTableState({label: 'Installed entities', selectable: true, pageSize: 2, columnLayout: {},
-  columns: [{id: 'entity', label: 'Entity', sortable: true}, {id: 'area', label: 'Area', groupable: true}],
+  columns: [{id: 'entity', label: 'Entity', sortable: true}, {id: 'area', label: 'Area', groupable: true},
+    {id: 'power', label: 'Power', numeric: true, showNarrow: true, projected: true}],
   rows: [
-    {id: 'light-10', cells: {entity: 'Lamp 10', area: 'Hall'}, iconPath: 'M3 3L20 12 3 21Z', openable: true,
+    {id: 'light-10', cells: {entity: 'Lamp 10', area: 'Hall', power: 12.5}, iconPath: 'M3 3L20 12 3 21Z', openable: true,
       actions: [{id: 'edit', label: 'Edit row'}, {id: 'details', label: 'Show details'}]},
     {id: 'light-2', cells: {entity: 'Lamp 2', area: 'Kitchen'}, openable: true},
     {id: 'door', cells: {entity: 'Door sensor', area: 'Hall'}, openable: true},

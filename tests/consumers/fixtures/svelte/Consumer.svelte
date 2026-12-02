@@ -269,6 +269,7 @@ import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
  <DataTable id="bound-data-table" state={table} onIntent={acceptTable}
   onRequest={event=>{if(event.detail.kind==='row-action'&&event.detail.actionId==='edit')event.preventDefault();}}>
   <img {...{slot: 'icon-light-10'}} alt="" src={installedTableIcon} />
+  <span {...{slot: 'cell-power:light-10'}}>12.5 watts</span>
  </DataTable>
  <output aria-label="Installed table action">{tableAction}</output>
  <SearchFilters id="bound-search" style="width:320px" state={search} onRequest={checkSearch} onIntent={acceptSearch}><p>Installed device results</p></SearchFilters>

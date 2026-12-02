@@ -794,6 +794,11 @@ async function exerciseRegistryColumns(page: Page, url: string) {
   await table.getByRole('columnheader', {name: 'Battery', exact: true}).waitFor();
   assert.deepEqual(await names(), ['Icon', 'Device', 'Area', 'Integration', 'Manufacturer', 'Model', 'Battery']);
   await row.getByRole('cell', {name: '92%', exact: true}).waitFor();
+  const battery = table.locator('[slot="cell-battery:workshop-sensor"] svg');
+  assert.deepEqual(await battery.evaluate(icon => {
+    const box = icon.getBoundingClientRect();
+    return [box.width, box.height, icon.getAttribute('aria-hidden')];
+  }), [24, 24, 'true']);
   assert.equal((await table.getByRole('columnheader', {name: 'Battery', exact: true}).boundingBox())?.width, 101);
   const deviceColumn = (await table.getByRole('columnheader', {name: 'Device', exact: true}).boundingBox())!;
   const areaColumn = (await table.getByRole('columnheader', {name: 'Area', exact: true}).boundingBox())!;

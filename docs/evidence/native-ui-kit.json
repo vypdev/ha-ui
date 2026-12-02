@@ -946,7 +946,7 @@
       ],
       "scenario": "Data table exposes sort, selection, groups, pagination, row actions and narrow presentation with stable keyboard semantics.",
       "status": "partial",
-      "evidence": "The shared table implements sorting, grouping, app-controlled selection, pagination and row actions. All four installed bindings exercise these controls and honor a row-action veto. The desktop table matches the measured native column offsets and widths, 57 px header and five 60 px rows. In the compact Devices list, all 288 matched native rows also agree on 72 px height, typography and text start. Column customization adds visibility, defaults, icon display and reorder requests. The installed bindings now preserve app-supplied 24 px images with their row IDs through sorting and pagination. See registryBrandQualification for the matched screen captures and the remaining differences. Physical-device validation remains pending."
+      "evidence": "The shared table implements sorting, grouping, app-controlled selection, pagination and row actions. All four installed bindings exercise these controls, honor a row-action veto and preserve projected content through sorting and pagination. Native desktop column offsets and widths and the compact reading order were independently measured. The registry uses projected branding and battery cells. The 99% battery presentation matched all 24 native raster crops, and the renderer retains the raw numeric value for sorting. See registryBrandQualification and registryBatteryQualification. Physical-device validation remains pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C037",
@@ -14565,6 +14565,44 @@
       "viewportComparison": "d2413d5902b5446d76709fc78e7cdebabb33d80591da4c88f4cfa25edf16fc00",
       "installedFrameworks": "05603a91cd37e010fe013ed65c9c41fd868b79ae690c6e62ab9028071f8ce05e",
       "nativeIngress": "5aa5482c82a86d75ec6e2f6127a26d7f1ac8eb81a102b93e2a41bd255802b8b5"
+    }
+  },
+  "registryBatteryQualification": {
+    "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8 in the loopback Demo container. The Devices table supplied the Carbon dioxide device with a 99% battery, and AC supplied a cell with no reading. The native battery component also received explicit input snapshots for its threshold, charging and binary cases.",
+    "candidate": "The registry app projects a localized percentage and a 24 px glyph through the shared DataTable. Battery cells retain a raw percentage or binary low-battery value for sorting. Charging and binary statuses have accessible labels. Missing numeric data uses the table's existing dash.",
+    "coreCohort": "sha256:98c967f09abaa480b80f4341e8e8d83a6e06e16f720d54d760f664ce0d8bbbe3",
+    "installedCoreArchiveSha256": "c8385245104f27fb961267834209d23ff064fa79da037edd47d56179f361b288",
+    "upstream": {
+      "batteryComponent": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/entity/ha-battery-icon.ts", "sha256": "3c1fdbacc251cb6d589b52008dbe59ce57d715ff62ce2a1d9656a4f3d5da306c"},
+      "thresholds": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/common/entity/battery_icon.ts", "sha256": "fc9fcb9b3b56d1d68331fe9f20f07d60cacc47c4f5e566538aeca3295e5550d3"}
+    },
+    "matrix": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1, en-US",
+      "widthsCssPixels": [320, 360, 768, 1280], "heightCssPixels": 840, "themes": ["light", "dark"],
+      "batteryCropCssPixels": [101, 24], "exactUnmodifiedBatteryCrops": 24, "batteryCropPairs": 24,
+      "exactPercentageAndGlyphBoundsRelativeToRow": 24,
+      "distinctPresentationCases": 15, "presentationExecutions": 90, "numericSortExecutions": 6
+    },
+    "localVerification": {
+      "sourceTestsPassed": 3108, "testFiles": 233, "fullyCoveredAuthoredFiles": 284, "allFourCoverageMetricsPercent": 100,
+      "focusedTableTestsPassed": 24, "strictTypes": true, "installedBindings": ["React", "Vue", "Angular", "Svelte"],
+      "packedReferencePages": ["list", "detail", "edit"]
+    },
+    "nativeIngress": {
+      "host": "Home Assistant OS 18.4, Core 2026.11.3 and Supervisor 2026.11.0 on ARM64",
+      "hostWidthsCssPixels": [360, 1280], "iframeWidthsCssPixels": [360, 1024],
+      "journeysAcrossThreeEngines": 6, "matchedAssetBytesPerJourney": 9,
+      "localizedChargingLabelAndRetainedSearch": 6, "horizontalOverflowJourneys": 0,
+      "anonymousStatus": 401, "applicationErrors": 0, "assetFailures": 0
+    },
+    "remaining": "The exact raster result covers the painted 99% cell. Other battery inputs were checked for glyph choice, accessible labeling and missing data presentation. Whole-page raster and physical-device acceptance remain open.",
+    "receiptSha256": {
+      "native": "a0f64a8fefab9a0f2575cab59de13eb2dcd3ae3b816eab157f788aecb2dbf318",
+      "candidate": "de23eb3222f30fdf2315693d76026011d77b120821b14472e5d81a9c2921a5d0",
+      "frameworks": "8d7284392c41bc13c8329b0c6de7fc84f6c99294398430a1f75b863885269e4d",
+      "packedReferencePages": "9d93e2a997943320853cc44b9d2aacbfcb3e4366529fc9b94c59fb7470b78765",
+      "nativeIngress": "c61c3ba84a2479691031c4149765d4e0d24ba20d84ddb4ddf888fb8bc02b7f4d"
     }
   },
   "safariStandalonePageZoom": {

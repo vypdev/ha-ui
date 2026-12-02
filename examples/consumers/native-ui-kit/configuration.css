@@ -10,6 +10,29 @@
 
 [data-vyp-ha-context=standalone] .reference-device-list::part(frame) {border-block-end: 0;}
 
+.reference-battery {
+  position: relative;
+  inset-block-start: .5px;
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}
+
+.reference-battery svg {
+  vertical-align: middle;
+  inline-size: 24px;
+  block-size: 24px;
+  fill: currentColor;
+}
+
+.reference-battery-status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 @container reference-configuration (width <= 870px) {
   [data-vyp-ha-context=standalone] .reference-device-list {
     --ha-data-table-frame-max-height: max(128px, calc(100dvh - 3 * var(--header-height, 56px) - 2px

@@ -294,7 +294,7 @@ registerDateField();registerDateRangeField();registerDataTable();registerSearchF
  <vyp-ha-date-range-field [state]="rangeState" [defaultValue]="defaultRange" name="window" formControlName="window" (valueRequest)="checkRange($event)" />
  <vyp-ha-slider [state]="brightnessState" [defaultValue]="35" name="brightness" formControlName="brightness" (valueRequest)="checkBrightness($event)" />
 </form><vyp-ha-data-table id="bound-data-table" [state]="table()" (request)="checkTable($event)" (intent)="acceptTable($event)">
-<img slot="icon-light-10" alt="" [src]="tableIcon" /></vyp-ha-data-table>
+<img slot="icon-light-10" alt="" [src]="tableIcon" /><span slot="cell-power:light-10">12.5 watts</span></vyp-ha-data-table>
 <output aria-label="Installed table action">{{tableAction()}}</output><vyp-ha-search-filters id="bound-search" style="width:320px" [state]="search()"
   (request)="checkSearch($event)" (intent)="acceptSearch($event)"><p>Installed device results</p></vyp-ha-search-filters>
 @for (item of pickers(); track item.kind) {

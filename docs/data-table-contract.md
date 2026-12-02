@@ -43,6 +43,15 @@ dark icon through `integrationIcon`. It selects the image from the current
 appearance, retries the light asset when the dark asset fails, and keeps the
 path fallback available.
 
+Set `projected: true` on a secondary column to render application-owned passive
+content inside the cell. Give a direct table child the slot name
+`cell-COLUMN_ID:ROW_ID`. Sorting and grouping use the original cell value.
+The renderer displays that value when the slot is empty and uses it in folded
+summaries. The device registry uses this pattern for localized battery
+percentages, charging and binary low-battery indicators. The reference app
+accepts a percentage from 0 to 100 or a boolean low-battery reading. It uses
+`batteryCharging` with a percentage and shows a dash for a missing reading.
+
 Set `pagination: 'auto'` to show the pager only when the current results span
 more than one page. Leave it unset to show the pager whenever results exist.
 Set `--ha-data-table-frame-max-height` to fit the table body and pager inside a

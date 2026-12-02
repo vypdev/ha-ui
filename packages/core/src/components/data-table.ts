@@ -501,7 +501,8 @@ export class HaDataTable extends LitElement {
         if (column.id !== primary) {
           const value = row.cells[column.id] ?? null;
           const text = column.empty === 'blank' && (value === null || value === '') ? '' : this.#text(value, numbers);
-          return html`<div class="cell" data-column style=${width} role="cell" ?data-fold=${!column.showNarrow} ?data-numeric=${column.numeric}>${text}</div>`;
+          const contents = column.projected ? html`<slot name=${`cell-${column.id}:${row.id}`}>${text}</slot>` : text;
+          return html`<div class="cell" data-column style=${width} role="cell" ?data-fold=${!column.showNarrow} ?data-numeric=${column.numeric}>${contents}</div>`;
         }
         const summary = columns.filter(item => item.id !== primary && !item.showNarrow && row.cells[item.id] != null && row.cells[item.id] !== '');
         return html`<div class="cell" data-column style=${width} role="rowheader">

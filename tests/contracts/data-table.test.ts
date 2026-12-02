@@ -31,6 +31,14 @@ test('validates inert columns, cell values, actions, localized labels and curren
     ...invalidRows.map(item => ({label, columns, rows: [item]}))]) expect(() => dataTableState(raw)).toThrow('invalid_data_table');
 });
 
+test('preserves projection options for a value column and validates them as booleans', () => {
+  const configurable = columns.map(column => column.id === 'power' ? {...column, projected: true} : column);
+  const table = dataTableState({label, columns: configurable, rows: [row]});
+  expect(dataTableState(table)).toEqual(table);
+  expect(table.columns.find(column => column.id === 'power')?.projected).toBe(true);
+  expect(() => dataTableState({label, columns: [{...columns[0], projected: 'true'}]})).toThrow('invalid_data_table');
+});
+
 test('normalizes optional search state without changing the table-only model', () => {
   expect(dataTableState({label, columns})).not.toHaveProperty('search');
   const search = {label, searchLabel: 'Search entities', locale: 'es-es', query: 'Lamp'};

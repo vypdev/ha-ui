@@ -103,6 +103,28 @@ test('associates a decorative image with its stable row and restores the path wh
   expect(root.querySelector('slot[name=icon-light]')).toBeNull();
 });
 
+test('projects a secondary cell without changing its numeric sort, slot identity, or fallback', async () => {
+  const table = await mount({
+    columns: columns.map(column => column.id === 'power' ? {...column, projected: true, showNarrow: true, sortable: true} : column),
+    rows: [rows[0], {...rows[1], cells: {...rows[1].cells, power: 12.5}}],
+  }, 360);
+  const root = table.shadowRoot!;
+  const reading = document.createElement('span');
+  reading.slot = 'cell-power:light';
+  reading.textContent = '7.5 watts';
+  table.append(reading);
+  const slot = root.querySelector<HTMLSlotElement>('slot[name="cell-power:light"]')!;
+  expect(slot.assignedElements()).toEqual([reading]);
+  expect(slot.closest('[role=cell]')?.hasAttribute('data-numeric')).toBe(true);
+  table.state = {...table.state!, sort: {column: 'power', direction: 'descending'}};
+  await table.updateComplete;
+  expect(root.querySelector('.data-row .row-command')?.textContent).toBe('Lamp 10');
+  expect(slot.assignedElements()).toEqual([reading]);
+  reading.remove();
+  expect(slot.assignedElements()).toEqual([]);
+  expect(slot.textContent).toBe('7.5');
+});
+
 test('uses controlled checkboxes, ignores veto and keeps selection outside the visible page', async () => {
   const table = await mount({selectionMode: false, selectable: true, selected: ['door', 'offscreen'], pageSize: 2});
   const veto = (event: CustomEvent<DataTableIntent>) => {
