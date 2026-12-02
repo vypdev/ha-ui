@@ -1156,7 +1156,7 @@
       ],
       "scenario": "Chromium, Firefox and WebKit check 320/360/768/1280px, light/dark, EN/ES, RTL, 200% zoom, focus and scroll; report distinct cases separately from repeated matrix runs.",
       "status": "partial",
-      "evidence": "Installed foundation at 320/360/768/1280 in all three engines. All three native Ingress pages passed 96 combinations of engine, host width, theme, locale and direction at 100% zoom. Real 200% tab zoom passed for all three pages in Chromium Ingress and in Firefox standalone and Ingress. These journeys exercise pointer row activation and dialog validation, internal scroll and focus restoration with zero horizontal overflow. WebKit, same-document zoom, the remaining Chromium standalone journey and the full theme, language and direction matrix at real zoom remain open."
+      "evidence": "Installed foundation at 320/360/768/1280 in all three engines. All three native Ingress pages passed 96 combinations of engine, host width, theme, locale and direction at 100% zoom. Real 200% tab zoom passed for all three pages in Chromium Ingress, Firefox standalone and Ingress, and Safari standalone with Spanish, dark theme and RTL. These journeys exercise pointer row activation, dialog validation, internal scroll and focus restoration with zero horizontal overflow at 200%. Safari Ingress, same-document zoom, Chromium standalone and the remaining real-zoom appearance combinations remain open."
     },
     {
       "id": "HAUI-NativeKit-I46-C057",
@@ -13119,6 +13119,21 @@
     "editor": {"nativeAndNewWidths": [580, 768, 360], "nativeAndNewHeaderHeight": 68, "nativeAndNewFooterHeight": 68, "firstFieldOffsetFromDialogTop": 68, "desktopRadius": 24, "sheetTopRadius": 20, "oldDesktopHeight": 820, "newDesktopHeight": 570.75, "nativeDesktopHeight": 444.171875},
     "matrix": {"engineAppearanceWidthCombinations": 96, "pageVisits": 288, "sheetVisits": 72, "hostWidths": [320, 360, 768, 1280], "themes": ["light", "dark"], "locales": ["en", "es"], "directions": ["ltr", "rtl"], "applicationRuntimeErrors": 0, "ingressAssetFailures": 0, "hostDiagnostics": {"Firefox": 1, "WebKit": 2}},
     "remaining": "Page content differs. The editor retains a textarea, reading preview and required-field space and has a different overall height. Ingress contains the scrim within its own iframe. Full-page raster and physical touch, keyboard and Companion evidence remain open."
+  },
+  "safariStandalonePageZoom": {
+    "candidate": "Standalone production reference app from the deviceDetailComposition bundle, served on loopback. A test observer records trusted input and layout on the three routes.",
+    "browser": "Safari 27.2 desktop",
+    "zoomMethod": "Safari Page Menu, Zoom, 200% in a private window.",
+    "appearance": {"theme": "dark", "locale": "es-ES", "direction": "rtl"},
+    "innerSizeCssPixelsAt100Percent": [800, 600],
+    "innerSizeCssPixelsAt200Percent": [400, 300],
+    "devicePixelRatio": [2, 4],
+    "visualViewportScale": [1, 1],
+    "horizontalOverflowCssPixelsAt200Percent": {"list": 0, "detail": 0, "editor": 0},
+    "intermediateZoomObservation": {"percent": 115, "innerWidthCssPixels": 695, "listHorizontalOverflowMetricCssPixels": 1},
+    "editor": {"sheetSizeCssPixels": [400, 252], "bodyViewportAndContentCssPixels": [116, 435], "initialAndNotesFocusScrollTopCssPixels": [0, 217]},
+    "journey": "Typed Hall in the search field and observed one result. Trusted clicks opened the device and editor. Clearing the name and saving displayed the required message and restored input focus. Focusing maintenance notes scrolled the body and left the actions visible. Escape restored focus to Editar dispositivo. The wheel action was not verified.",
+    "receiptSha256": "fa863f44ba62d64bc47353cb416c374d8b93cbc890fa89ffc721d1d2cb414e03"
   },
   "dataTableLiveReference": {
     "context": "Home Assistant Settings, Entities, Spanish dark. Closed the filter drawer and exited selection mode after inspection.",
