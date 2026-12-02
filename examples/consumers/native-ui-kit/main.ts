@@ -1,5 +1,5 @@
 import '@vypdev/ha-ui/fonts.css';
-import {AppearanceInputError} from '@vypdev/ha-ui/appearance-contracts';
+import {receiveFrameAppearance} from '@vypdev/ha-ui/appearance';
 import {mountConfiguration} from './configuration.js';
 import {parseRoute, routeHref} from './model.js';
 
@@ -58,15 +58,10 @@ function parseParentOrigin(raw: string | null): string | null {
 
 const parentOrigin = framed ? parseParentOrigin(query.get('parentOrigin')) : null;
 if (parentOrigin) {
-  window.addEventListener('message', event => {
-    if (event.source !== window.parent || event.origin !== parentOrigin || event.data?.type !== 'ha-ui:appearance') return;
-    try {
-      const accepted = app.updateAppearance(event.data.snapshot);
-      root.dataset.appearanceRevision = String(accepted.revision);
-      delete root.dataset.appearanceError;
-    } catch (error) {
-      if (!(error instanceof AppearanceInputError)) throw error;
-      root.dataset.appearanceError = error.code;
-    }
-  }, {signal: lifecycle.signal});
+  const stop = receiveFrameAppearance(window, parentOrigin, snapshot => {
+    const accepted = app.updateAppearance(snapshot);
+    root.dataset.appearanceRevision = String(accepted.revision);
+    delete root.dataset.appearanceError;
+  }, code => {root.dataset.appearanceError = code;});
+  lifecycle.signal.addEventListener('abort', stop, {once: true});
 }

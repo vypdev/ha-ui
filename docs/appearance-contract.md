@@ -38,14 +38,48 @@ primary, divider, and danger as six-digit hexadecimal colors. Omitting a
 previously supplied color restores the pre-mount override or falls back to the
 current theme. Values live on the mounted root and inherit into its descendants.
 
-Apply a snapshot only after your application has accepted it. For frame messages,
-validate the configured parent origin and source window before forwarding the
-payload to the controller. The pure `appearanceSnapshot` function is available
-for applications that need to validate data before accepting it. No listener is
-attached by the controller. Dispose the controller and any transport owned by
-your application when the integration unmounts.
+Apply a snapshot only after your application has accepted it. The pure
+`appearanceSnapshot` function is available for applications that need to
+validate data before accepting it. `mountAppearance` attaches no transport.
 
 Each update must have a revision strictly greater than the last accepted one.
 Malformed data, unsupported versions, or stale revisions throw
 `AppearanceInputError` with a stable code and preserve the last accepted state.
 Do not mount more than one controller on the same root at a time.
+
+## Share appearance with an iframe
+
+An application that controls the host page can share live appearance with a
+specific frame. Supply both trusted origins from application configuration.
+
+```ts
+// In the host application's document.
+const publisher = publishFrameAppearance(frame, integrationOrigin);
+const stopObserving = observeDocumentAppearance(document, publisher.publish);
+// On unmount, call stopObserving() and publisher.dispose().
+
+// In the integration frame.
+const stopReceiving = receiveFrameAppearance(window, hostOrigin,
+  snapshot => appearance.update(snapshot), reportAppearanceError);
+// Before disposing the appearance controller, call stopReceiving().
+```
+
+Import these browser functions from `@vypdev/ha-ui/appearance`. The observer
+reads the document's language, direction, color scheme and reduced motion,
+font scale and seven supported palette variables. It starts at revision 1
+and publishes only when the resolved appearance changes. This leaves revision
+0 available for the integration's initial snapshot. You can also publish your
+own snapshots in ascending revision order.
+
+The publisher and receiver check the configured HTTP(S) origin and exact
+window. The frame requests the latest snapshot on startup, including after a
+reload. The publisher answers with its latest snapshot. The receiver
+ignores identical repeat deliveries and reports malformed or stale messages
+from the expected parent through the optional error callback. It has no need
+to inspect the parent document, credentials or application state.
+
+In Home Assistant frontend 20261028.8, the stock Ingress panel sends route,
+viewport and safe-area information. An integration that installs its own
+host-side adapter can observe Home Assistant's document theme and share that
+appearance with its frame. An Ingress app using only the stock host continues
+to use the shipped defaults or its own appearance settings. [Ingress panel](https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/app/ha-panel-app.ts) · [Home Assistant theme mixin](https://github.com/home-assistant/frontend/blob/20261028.8/src/state/themes-mixin.ts)

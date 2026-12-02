@@ -2,6 +2,7 @@ import {
   appearancePaletteKeys, appearanceSnapshot, AppearanceInputError,
   type AppearancePaletteKey, type AppearanceSnapshot,
 } from './appearance-contracts.js';
+import {opaqueCssColor} from './picker-colors.js';
 
 export type AppearanceContext = 'embedded' | 'ingress' | 'standalone';
 
@@ -28,6 +29,132 @@ export interface AppearanceController {
   readonly current: AppearanceSnapshot;
   update(input: unknown): AppearanceSnapshot;
   dispose(): void;
+}
+
+const snapshotType = 'ha-ui:appearance';
+const readyType = 'ha-ui:appearance-ready';
+
+function exactOrigin(raw: string): string {
+  try {
+    const url = new URL(raw);
+    if (url.origin === raw && (url.protocol === 'https:' || url.protocol === 'http:')) return raw;
+  } catch {
+    // Report the same diagnostic for all unsupported origins.
+  }
+  throw new AppearanceInputError('invalid_appearance');
+}
+
+/** Forward explicitly supplied appearance to one app-owned iframe. */
+export function publishFrameAppearance(frame: HTMLIFrameElement, origin: string) {
+  const targetOrigin = exactOrigin(origin);
+  const window = frame.ownerDocument.defaultView;
+  if (!window) throw new AppearanceInputError('invalid_appearance');
+  let latest: AppearanceSnapshot | undefined;
+  let disposed = false;
+  const send = () => {
+    if (latest) frame.contentWindow?.postMessage({type: snapshotType, snapshot: latest}, targetOrigin);
+  };
+  const ready = (event: MessageEvent) => {
+    if (event.origin === targetOrigin && event.source === frame.contentWindow && event.data?.type === readyType) send();
+  };
+  window.addEventListener('message', ready);
+  return {
+    publish(input: unknown): AppearanceSnapshot {
+      if (disposed) throw new AppearanceInputError('invalid_appearance');
+      const next = appearanceSnapshot(input);
+      if (latest && next.revision <= latest.revision) throw new AppearanceInputError('stale_appearance');
+      latest = next;
+      send();
+      return next;
+    },
+    dispose() {
+      disposed = true;
+      window.removeEventListener('message', ready);
+    },
+  };
+}
+
+/** Subscribe to snapshots from the configured parent, without reading its document. */
+export function receiveFrameAppearance(window: Window, origin: string, accept: (snapshot: AppearanceSnapshot) => void,
+  onError?: (code: AppearanceInputError['code']) => void): () => void {
+  const targetOrigin = exactOrigin(origin);
+  const parent = window.parent;
+  if (parent === window) throw new AppearanceInputError('invalid_appearance');
+  let latest: AppearanceSnapshot | undefined;
+  const receive = (event: MessageEvent) => {
+    if (event.origin !== targetOrigin || event.source !== parent || event.data?.type !== snapshotType) return;
+    try {
+      const next = appearanceSnapshot(event.data.snapshot);
+      if (latest && next.revision <= latest.revision) {
+        // A ready reply can repeat a snapshot already delivered during mounting.
+        if (next.revision === latest.revision && JSON.stringify(next) === JSON.stringify(latest)) return;
+        throw new AppearanceInputError('stale_appearance');
+      }
+      accept(next);
+      latest = next;
+    } catch (error) {
+      if (!(error instanceof AppearanceInputError)) throw error;
+      onError?.(error.code);
+    }
+  };
+  window.addEventListener('message', receive);
+  parent.postMessage({type: readyType}, targetOrigin);
+  return () => window.removeEventListener('message', receive);
+}
+
+/** Report allowlisted appearance from the app's own host document. */
+export function observeDocumentAppearance(document: Document, accept: (snapshot: AppearanceSnapshot) => void): () => void {
+  const window = document.defaultView;
+  if (!window) throw new AppearanceInputError('invalid_appearance');
+  const root = document.documentElement;
+  const dark = window.matchMedia('(prefers-color-scheme: dark)');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let revision = 0;
+  let request = 0;
+  let locale = 'en';
+  let previous: string | undefined;
+
+  function read() {
+    const style = window!.getComputedStyle(root);
+    const scheme = root.dataset.vypHaTheme ?? document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]')?.content.trim();
+    const theme = scheme === 'light' || scheme === 'dark' ? scheme : dark.matches ? 'dark' : 'light';
+    const direction = root.dir === 'ltr' || root.dir === 'rtl' ? root.dir : style.direction === 'rtl' ? 'rtl' : 'ltr';
+    const motion = root.dataset.vypHaMotion === 'reduced' || reduced.matches ? 'reduced' : 'system';
+    if (root.lang.length <= 48) {
+      try {locale = new Intl.Locale(root.lang).toString();} catch { /* Retain the last valid locale. */ }
+    }
+    const scale = Number(style.getPropertyValue('--ha-font-size-scale'));
+    const fontScale = scale >= .75 && scale <= 2 ? scale : undefined;
+    const palette: Partial<Record<AppearancePaletteKey, string>> = {};
+    for (const key of appearancePaletteKeys) {
+      const [variable] = colorVariables[key];
+      const color = opaqueCssColor(document, style.getPropertyValue(variable));
+      if (color) palette[key] = color;
+    }
+    const data = {theme, locale, direction, motion, fontScale, palette};
+    const signature = JSON.stringify(data);
+    if (signature === previous) return;
+    const snapshot = appearanceSnapshot({version: 1, revision: ++revision, ...data});
+    previous = signature;
+    accept(snapshot);
+  }
+
+  const schedule = () => {
+    window.cancelAnimationFrame(request);
+    request = window.requestAnimationFrame(read);
+  };
+  read();
+  const observer = new window.MutationObserver(schedule);
+  observer.observe(root, {attributes: true, attributeFilter: ['class', 'style', 'lang', 'dir', 'data-vyp-ha-theme', 'data-vyp-ha-motion']});
+  observer.observe(document.head, {subtree: true, childList: true, attributes: true, attributeFilter: ['content', 'name']});
+  dark.addEventListener('change', schedule);
+  reduced.addEventListener('change', schedule);
+  return () => {
+    observer.disconnect();
+    window.cancelAnimationFrame(request);
+    dark.removeEventListener('change', schedule);
+    reduced.removeEventListener('change', schedule);
+  };
 }
 
 /** Apply app-validated data to an owned root. Transport and the surrounding shell stay app-owned. */

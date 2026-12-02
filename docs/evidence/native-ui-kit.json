@@ -75,7 +75,7 @@
       "status": "partial",
       "scope": "Explicit same-document, iframe/Ingress and standalone installed consumers",
       "completed": "Installed same-document and separate-origin iframe fixtures verify scoped, revisioned appearance changes with locale, direction and teardown. Chromium and Firefox also ran two same-document mounts at actual 200% tab zoom. The same three-route app passed through Supervisor Ingress on Home Assistant OS in Chromium, Firefox and WebKit and in the official Android Companion app on an emulator.",
-      "remaining": "Physical Android and iOS, including Companion, touch and virtual keyboards, and the remaining real-zoom cases. Stock Ingress appearance still needs an app-owned host that supplies the explicit snapshot."
+      "remaining": "Physical Android and iOS, including Companion, touch and virtual keyboards, and the remaining real-zoom cases. The stock Ingress panel needs an app-owned publisher for live appearance. The shipped adapter reads only the host document's presentation metadata and has been verified through the genuine panel."
     },
     {
       "id": "qualification",
@@ -1088,7 +1088,7 @@
       ],
       "scenario": "Installed iframe/Ingress consumer accepts an app-validated allowlisted appearance snapshot without parent credentials/state access.",
       "status": "passed for current native Ingress increment",
-      "evidence": "The separate-origin fixture rejects a sibling at the allowlisted origin. The color-picker revision was installed as a local app on disposable HAOS Supervisor. Chromium, Firefox and WebKit checked the authenticated same-origin bytes and ran three label-edit journeys through the stock Ingress panel. The explicit host snapshots updated theme, language, direction and palette while retaining draft selection and focus. Replaying a stale snapshot was rejected. Anonymous requests returned HTTP 401. See installedNativeIngressAndTabZoom. Companion is tracked separately in C058."
+      "evidence": "The installed publisher and receiver passed the separate-origin fixture in Chromium, Firefox and WebKit, including a sibling at the allowed origin and snapshot replay after reload. Six genuine Ingress journeys used the app-owned observer to deliver Home Assistant's live theme, locale, direction and palette without reading parent credentials or application state from the frame. The active search and focus survived. Anonymous requests returned HTTP 401. See installedFrameAppearanceSync and installedNativeIngressAndTabZoom. Companion is tracked separately in C058."
     },
     {
       "id": "HAUI-NativeKit-I46-C051",
@@ -14706,6 +14706,38 @@
       "nativeIngress": "0d02b9f9309e1ab928c460adf91f9c4ee299620d3810b8b9ae27a2677effa9ce"
     },
     "remaining": "The example uses a bounded app-supplied catalog, deterministic name matching and an app-owned save callback. Stock catalog scale, fuzzy ranking, brand art, protocol discovery and live provisioning remain outside this comparison. Whole-page image parity, physical devices, Companion and matching-revision remote CI remain open."
+  },
+  "installedFrameAppearanceSync": {
+    "reference": "Home Assistant OS 18.4, Core 2026.11.3, Supervisor 2026.11.0 and unmodified frontend 20261028.8 on ARM64. The stock app panel's properties protocol sends viewport, route and safe-area information. The Home Assistant theme mixin applies theme tokens and color-scheme metadata to the host document.",
+    "candidate": "The browser package exports an explicit publisher, receiver and document appearance observer. Hosts provide trusted origins and choose when to connect. The observer publishes only when resolved presentation data changes. The frame validates the source, origin, payload and revision, and requests the latest revision after loading. The reference app receives the snapshot without reading the parent document.",
+    "rtlRegression": "When switching the stock host to Arabic, the HTML root declared dir=rtl while its computed direction remained ltr. The observer prioritizes the declared document direction. It uses computed direction when no explicit ltr or rtl is declared.",
+    "upstream": {
+      "stockPanel": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/app/ha-panel-app.ts", "sha256": "bc2a33348b0840b4e3b11813a1acd3025f3b471ecd1c1d0680655a0a41aae322"},
+      "themeMixin": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/state/themes-mixin.ts", "sha256": "55e15a089f6f8e80edf36af5c1e66a55a9d41556ff9b0eb43787f0e51a8b82fa"}
+    },
+    "coreCohort": "sha256:29318ca386d41c705909d59bdf788d9861e8f7d7222d0c64a126c86bab6fd9c3",
+    "installedCoreArchiveSha256": "bc2248907fa41086e6f69b8c7291ec1ee0430ca35fc22c22c9ab90e8eb1defc0",
+    "canonicalCoreArchiveSha256": "398b685020c3b2fb53174c39556deeca8c90dab8db02784d89daf334a3e9617f",
+    "matrix": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "separateOriginJourneys": 3, "genuineIngressJourneys": 6,
+      "nativeHostWidthsCssPixels": [360, 1280], "observedNativeIframeWidthsCssPixels": [360, 1024, 1280],
+      "enEsArWithNativeDirection": 6, "darkPreferenceApplied": 6, "customHostPaletteApplied": 6,
+      "retainedQueryAndFocus": 6, "latestAppearanceAfterReload": 6, "teardownStoppedUpdates": 6,
+      "matchedAssetBytesPerJourney": 11, "anonymousStatus": 401, "applicationErrors": 0, "assetFailures": 0
+    },
+    "localVerification": {"sourceTestsPassed": 3117, "testFiles": 233, "fullyCoveredAuthoredFiles": 284,
+      "allFourCoverageMetricsPercent": 100, "installedBindings": ["React", "Vue", "Angular", "Svelte"],
+      "packedReferencePages": ["list", "detail", "edit"], "reproducibleArchives": 5,
+      "productionSsr": ["Next.js", "Nuxt", "SvelteKit"]},
+    "receiptSha256": {
+      "separateOrigin": "599a1d1fc613f17b09f42b8a6e3c2b2bc4bb8eb31dad02f065810ef788a21d92",
+      "nativeIngress": "f3743a98cfd6317bc8e11241ff533d9a57688e2e06a993f50ff2d3768895852d",
+      "installedFrameworks": "3a165b5700ab6d42a04fd4c8dee6de4fa113274517fe9acd5aa188c18828854d",
+      "packedReferencePages": "7b8f366fcf4b9462ad8b051a9613fbba552dfa66bc5fb757ffb7e51a873b2c44",
+      "packedSsr": "e209317653461d7f333675243ed7f39e530420a338cd42a9494ff11106fa1f76"
+    },
+    "remaining": "The integration supplies the host-side adapter. The stock panel does not automatically publish this protocol. The Arabic journey measures language and layout direction. The demo copy is available in English and Spanish. Physical mobile and Companion acceptance and matching-revision remote CI remain open."
   },
   "safariStandalonePageZoom": {
     "candidate": "Standalone production reference app from the deviceDetailComposition bundle, served on loopback. A test observer records trusted input and layout on the three routes.",

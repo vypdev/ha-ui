@@ -4,6 +4,11 @@ import {join} from 'node:path';
 import type {Browser} from 'playwright';
 import {build, preview, type PreviewServer} from 'vite';
 
+interface FixtureWindow extends Window {
+  startFixtureAppearance?: (frame: HTMLIFrameElement, origin: string) => () => void;
+  stopFixtureAppearance?: () => void;
+}
+
 export async function exerciseInstalledAppearance(root: string, consumer: string, browser: Browser) {
   const example = join(consumer, 'appearance');
   await mkdir(example);
@@ -43,14 +48,36 @@ export async function exerciseInstalledAppearance(root: string, consumer: string
       frame.id = 'integration';
       frame.title = 'Embedded integration';
       frame.src = frameOrigin + '/?parentOrigin=' + encodeURIComponent(origin);
+      document.documentElement.dataset.vypHaTheme = 'light';
+      const fixture = window as FixtureWindow;
+      fixture.stopFixtureAppearance = fixture.startFixtureAppearance!(frame, frameOrigin);
       document.body.append(frame);
     }, {origin, frameOrigin});
     const frame = page.frameLocator('#integration');
     await frame.getByRole('progressbar', {name: 'Import progress'}).waitFor();
+    await frame.locator('main[data-revision="1"]').waitFor({state: 'attached'});
     assert.equal(await frame.locator('main').evaluate(node => getComputedStyle(node).getPropertyValue('--primary-text-color').trim() !== '#435566'), true);
-    assert.equal(await page.locator('iframe').evaluate(element => (element as HTMLIFrameElement).contentDocument), null);
+    assert.equal(await frame.locator('body').evaluate(() => location.origin), frameOrigin);
+    await page.evaluate(() => {
+      const root = document.documentElement;
+      root.lang = 'es';
+      root.dir = 'rtl';
+      root.dataset.vypHaTheme = 'dark';
+      root.style.setProperty('--primary-text-color', 'rgb(112, 128, 144)');
+    });
+    await frame.locator('main[data-revision="2"]').waitFor({state: 'attached'});
+    assert.equal(await frame.locator('main').getAttribute('lang'), 'es');
+    assert.equal(await frame.locator('main').getAttribute('dir'), 'rtl');
+    assert.equal(await frame.locator('main').getAttribute('data-vyp-ha-theme'), 'dark');
+    assert.equal(await frame.locator('main').evaluate(el => el.style.getPropertyValue('--vyp-ha-text')), '#708090');
+    const navigation = page.waitForEvent('framenavigated', {predicate: child => child.parentFrame() === page.mainFrame()});
+    await page.locator('#integration').evaluate((element: HTMLIFrameElement) => {element.src = element.src;});
+    await navigation;
+    await frame.locator('main[data-revision="2"]').waitFor({state: 'attached'});
+    await page.evaluate(() => {(window as FixtureWindow).stopFixtureAppearance?.(); document.documentElement.lang = 'fr';});
     const send = (payload: unknown) => page.locator('#integration').evaluate((element, {payload, frameOrigin}) => {
-      (element as HTMLIFrameElement).contentWindow!.postMessage(payload, frameOrigin);
+      const message = payload === 'dispose-example' ? payload : {type: 'ha-ui:appearance', snapshot: payload};
+      (element as HTMLIFrameElement).contentWindow!.postMessage(message, frameOrigin);
     }, {payload, frameOrigin});
     const next = {version: 1, revision: 3, theme: 'dark', locale: 'es', direction: 'rtl', palette: {text: '#abcdef'}};
     await page.evaluate(({next, frameOrigin}) => {
@@ -60,7 +87,7 @@ export async function exerciseInstalledAppearance(root: string, consumer: string
       // A same-origin sibling has the right origin but the wrong source Window.
       const sender = sibling.contentDocument!.createElement('script');
       sender.textContent = 'parent.document.querySelector("#integration").contentWindow.postMessage('
-        + JSON.stringify({...next, revision: 9}) + ',' + JSON.stringify(frameOrigin) + ')';
+        + JSON.stringify({type: 'ha-ui:appearance', snapshot: {...next, revision: 9}}) + ',' + JSON.stringify(frameOrigin) + ')';
       sibling.contentDocument!.body.append(sender);
     }, {next, frameOrigin});
     await send(next);
@@ -80,7 +107,8 @@ export async function exerciseInstalledAppearance(root: string, consumer: string
     assert.equal(await frame.locator('main').getAttribute('data-vyp-ha-theme'), null);
     assert.equal(await frame.getByRole('progressbar').count(), 0);
     assert.deepEqual(errors, []);
-    const receipt = {sameDocument: true, separateFrameOrigin: true, wrongSourceIgnored: true, scopedUpdates: true, staleAndInvalidRejected: true, disposal: true};
+    const receipt = {sameDocument: true, separateFrameOrigin: true, wrongSourceIgnored: true, scopedUpdates: true,
+      liveHostDocumentAppearance: true, latestSnapshotOnReload: true, staleAndInvalidRejected: true, disposal: true};
     await writeFile(join(root, 'test-results/packed-appearance.json'), JSON.stringify(receipt, null, 2) + '\n');
     return receipt;
   } finally {
