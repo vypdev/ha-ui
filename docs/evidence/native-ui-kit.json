@@ -1023,7 +1023,7 @@
       ],
       "scenario": "Entity picker renders app-supplied grouped/searchable entity data and disabled/unavailable states; selection is only an intent.",
       "status": "partial",
-      "evidence": "The shared renderer groups literal supplied metadata and searches localized names, exact entity IDs, supporting text and keywords. Disabled choices are skipped and unavailable status is explicit. Source tests cover IME, controlled veto, focus and scope. Installed and original frame qualification are pending for this candidate."
+      "evidence": "The shared renderer groups literal supplied metadata and searches localized names, exact entity IDs, supporting text and keywords. Disabled choices are skipped and unavailable status is explicit. All four installed bindings exercise searching, veto and accepted selection. Independent original frames and matching-head remote qualification remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C045",
@@ -1033,7 +1033,7 @@
       ],
       "scenario": "Area picker renders inert area metadata, empty/missing data and controlled selection with bounded labels.",
       "status": "partial",
-      "evidence": "The shared renderer accepts bounded area IDs and literal metadata, reports missing and empty entries with localized copy, and preserves the query while changing between the modal and anchored modes. All four source adapters pass controlled clear, veto and cleanup. Installed and original frame qualification are pending for this candidate."
+      "evidence": "The shared renderer accepts bounded area IDs and literal metadata, reports missing and empty entries with localized copy, and preserves the query while changing between the modal and anchored modes. All four installed adapters select supplied areas. Next.js, Nuxt and SvelteKit pass area search and selection after hydration. Independent original frames and matching-head remote qualification remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C046",
@@ -1043,7 +1043,7 @@
       ],
       "scenario": "Icon picker uses the documented safe icon/path projection and search contract; arbitrary data does not become executable markup.",
       "status": "partial",
-      "evidence": "The pure state accepts prefixed icon IDs and the existing bounded path grammar. Browser source tests verify decorative paths, actual Arrow/Enter selection and a small rendered scroll window over 5,000 supplied icons. Pure viewport tests cover 8,000 entries. Installed and original frame qualification are pending for this candidate."
+      "evidence": "The pure state accepts prefixed icon IDs and the existing bounded path grammar. Browser source tests verify decorative paths, actual Arrow/Enter selection and a small rendered scroll window over 5,000 supplied icons. Pure viewport tests cover 8,000 entries. All four installed bindings search and select a supplied icon. Independent original frames and matching-head remote qualification remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C047",
@@ -12936,6 +12936,14 @@
     },
     "virtualizedKeyboardSource": {"entries": 5000, "positionsAndActiveDescendantChecked": true, "fetchAndStorageWrites": 0},
     "openAreaPanelAccessibility": {"empty": "axe passed", "populated": "axe passed"},
+    "packed": {
+      "frameworks": ["React", "Vue", "Angular", "Svelte"],
+      "durationMs": 168825.544902,
+      "coreArchiveSha256": "cb4687daac013532872573d3cf7be82afd4730874c354e0d9627496289c22839",
+      "coexistence": {"tags": 37, "independentLoadOrders": 2, "engines": 3},
+      "verified": ["search by ID or alias", "entity veto", "unavailable entity status", "area metadata", "icon selection", "DOM-free contract"]
+    },
+    "productionSSR": ["Next.js", "Nuxt", "SvelteKit"],
     "previousCandidate": {
       "cohort": "sha256:3f375d07a543071ea059dafd8e34a9cd4d9f04c3052196e6756a1a44bd2f8f6e",
       "coreArchiveSha256": "933d8003ba1e8de544c538dd020a0b6868e4c2f9aa5134645b37b7c74620bb66",
@@ -12944,7 +12952,7 @@
       "productionEngines": ["Chromium", "Firefox", "WebKit"],
       "qualificationChange": "The current picker marks its combobox as collapsed when the option list is empty; the containing dialog stays available and announces the empty state."
     },
-    "pending": ["matching-artifact installed consumers and SSR", "production engines and catalog matrix", "independent original frames for all three specializations", "physical mobile and virtual keyboard", "Companion"]
+    "pending": ["matching-artifact production engines and full catalog matrix", "matching-head remote qualification", "independent original frames for all three specializations", "physical mobile and virtual keyboard", "Companion"]
   },
   "dataTableLiveReference": {
     "context": "Home Assistant Settings, Entities, Spanish dark. Closed the filter drawer and exited selection mode after inspection.",
