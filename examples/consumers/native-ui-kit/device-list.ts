@@ -65,7 +65,8 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
         {id: 'battery', label: copy.registryBattery, sortable: true, numeric: true, showNarrow: true, width: 101, narrowWidth: 101},
       ] : [{id: 'name', label: copy.name, sortable: true},
         {id: 'area', label: copy.area, sortable: true, groupable: true},
-        {id: 'temperature', label: copy.temperature, showNarrow: true, width: 112}],
+        {id: 'temperature', label: copy.temperature, numeric: true, showNarrow: true, width: 112,
+          ...(selectionMode ? {} : {narrowWidth: 96})}],
       rows: filtered.map(device => ({
         id: device.id, iconPath: temperaturePath, openable: true, actions: registry ? [] : [{id: 'edit', label: copy.edit}],
         cells: registry ? {

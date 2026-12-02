@@ -14080,9 +14080,48 @@
     "transport": "The official app authenticated to the disposable Supervisor over an Android Debug Bridge reverse tunnel to loopback. A Companion navigation link opened the stock local app panel and the device flow remained in the app WebView.",
     "journey": "Android taps focused the search, opened the filtered result and opened its editor. The Android input method was visible in the search and editor. Android input commands supplied the test characters. An empty name produced the required-name message and brought the keyboard back. Cancel returned to detail. A second edit saved the test name in the reference session, then the list kept the query and displayed one matching result with that name.",
     "keyboardComparison": "With the keyboard open, the WebView ended at physical y=1517 in both the stock mobile device editor and the reference editor. Stock Cancel/Update and reference Cancel/Save changes all exposed bounds of zero height at that boundary. Dismissing the keyboard restored the actions. The stock editor used the emulator's Mobile App registry entry and was closed without saving.",
-    "listObservation": "The Unavailable reading wraps inside the word in the compact sample list. This was visible before entering the search query.",
+    "listObservation": "The Unavailable reading wrapped inside the word before entering the search query on this revision. The later compactReferenceReadings compares the corrected layout against this baseline.",
     "screenshotSha256": {"list": "de06e5b620f213a4e2d87a904bf4207dd12232b6badf5387c19c44422024c8f0", "searchKeyboard": "8bc73fd2df78115bbcaf3bcfa9ae114401d4dd79cc8e8d8a18947f170047c42f", "detail": "db4044f521f612b44ec5cee0318d8f6a9c5272bddf94837ac78c60f4d0777995", "editorKeyboard": "dd1e232bef3921c8992ed7107b4496252be6d1e1228bb3dd10d7145f95bebae4", "requiredName": "f326d935fdad60f81cf5a7b391839e3c9e70427bcb9adbf6b9a5b1493d6d3cfe", "retainedFilter": "56b3bb2672b73f59d412febbe9f7eb2f12b234a5c585b2ec8a3786b4b4b500c1", "stockEditor": "6697297d0a651fb6f342d6bfee8d9fa3af2b306c491e37f7438d71997bcb3189", "stockEditorKeyboard": "45febc7e90e15ed85b1bdbfa26176bcf3fe36774ffa5709cd801ac2a4ed3af89"},
-    "remaining": "Review the compact reading wrap and repeat touch, virtual keyboard and Companion qualification on physical Android and iOS devices."
+    "remaining": "Repeat touch, virtual keyboard and Companion qualification on physical Android and iOS devices."
+  },
+  "compactReferenceReadings": {
+    "baselineSource": "d8d3f70463fbdb780f14a18691035d0d88084696",
+    "candidateCoreCohort": "sha256:0c65f5f8ef15d94b1a1fcbe4c583d228a7331f58061c4766268de6bc031876ea",
+    "candidateCoreArchiveSha256": "b5378018f3f3e3912080bec08cc6ea5536272f76f68a16536e8242a127da0f59",
+    "candidateBundleSha256": {"html": "fb5617c428f0c55b55f7b7ae70be77765b26cf2c25f48ca723318b6da2947942", "script": "96af3f97fd4688e33c74c15390d3dccb2bfd5a2b23aba03630fd9d0e84cc4d7d", "style": "ead8975e97981c1010bd5865a5cafc4e30837076842e4dd7f80b6a9fa25b93bf"},
+    "behavior": "Compact integrated numeric cells use one line and ellipsize at the edge if space is limited. The reference temperature column reserves 96 CSS pixels in normal compact browsing, with 8 pixels of inline padding per side. Selection mode adds a checkbox column and lets the reading track narrow while keeping the full accessible value.",
+    "matrix": {
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "widthsCssPixels": [320, 360, 411, 768],
+      "themes": ["light", "dark"],
+      "locales": ["en", "es"],
+      "directions": ["ltr", "rtl"],
+      "pairs": 96,
+      "baselineStatusWrapped": 72,
+      "candidateStatusFullyVisibleOnOneLine": 96,
+      "candidateLongNameFullyVisibleAt411And768CssPixels": 48,
+      "maximumCandidateStatusTextWidthCssPixels": 77.734375,
+      "candidateSelectionCasesAt320CssPixels": 12,
+      "candidatePageOrTableHorizontalOverflow": 0
+    },
+    "supervisorIngress": {"anonymousStatus": 401, "authenticatedAssetsMatchedExactly": true, "hostWidthCssPixels": 411, "readingLines": 1},
+    "androidCompanion": "The rebuilt local Supervisor app displayed the full Unavailable reading and the complete Workshop temperature sensor name in the Android 17 emulator used by androidCompanionIngressJourney.",
+    "receiptSha256": {"paired": "1193c8d8831c778b97b0448cb8d9fd6b2c76cd1c4e90603db8c95535ffd494e6", "packedReferencePages": "ce7fdbbc5bc47f701c6b4b43b48b2b2b3c2849644274b8c270c464663c64fa55", "nativeIngress": "4e9676bea86239d84cfa59c8a1dceb55a07650544573dfdd8fd4f09e790755ad", "androidCompanionScreenshot": "f327ee6d04facfdf1f5035ff0e590988d53bb61542036be67187216a05995b27"}
+  },
+  "colorPickerStaticCatalogQualification": {
+    "previousLocalLinuxCiRevision": "84571a461945491da3bbf79bbb3ee552dd50a895",
+    "previousResult": "Source checks and coverage, installed package, SSR, and production engine checks passed. The static catalog stopped at its outdated expected count of 292 stories after the color picker added one story.",
+    "correctedStage": "The static gate expects 293 stories and runs the new color story across the retained locale, theme and width matrix. The rebuilt catalog passed all phases in the same pinned Linux ARM64 Playwright image on the first compact reading candidate.",
+    "testedCoreCohort": "sha256:cddb58a215ed84836e44283366a9b51b9054c6afca92d41a8ea860d866f75cb0",
+    "stories": 293,
+    "docs": 36,
+    "accessibilityCombinations": 984,
+    "colorPickerCombinations": 8,
+    "phasesPassed": 16,
+    "runtimeErrors": 0,
+    "externalRequests": 0,
+    "failedAssets": 0,
+    "receiptSha256": "6ecef0ea244b8de4ab38038b1db740775d7ef96fd78d0f0f8a9eab5d8914ce5d"
   },
   "installedRegistryServiceDetail": {
     "reference": "Stock Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The disposable HA UI Reference Supervisor service supplies the registry identity, one disabled control, five disabled sensors, an up-to-date update entity, and empty Related and Activity cards.",

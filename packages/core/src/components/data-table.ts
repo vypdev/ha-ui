@@ -216,6 +216,9 @@ export class HaDataTable extends LitElement {
         line-height: var(--ha-line-height-condensed, 1.2);
       }
       .frame[data-integrated] .cell[data-fold] { display: none; }
+      .frame[data-integrated] .data-row .cell[data-numeric] {
+        padding-inline: var(--ha-space-2, 8px); overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+      }
       .frame[data-integrated] [role=rowheader] { padding-inline: var(--ha-space-4, 16px); }
       .frame[data-integrated] .row-command, .frame[data-integrated] .summary {
         min-block-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;

@@ -298,6 +298,43 @@ async function exerciseStandalone(page: Page, url: string) {
   assert.ok(narrowCards[0] < narrowCards[1] && narrowCards[1] < narrowCards[2]);
 }
 
+async function exerciseCompactReadings(page: Page, url: string) {
+  for (const [locale, direction, unavailable] of [['en', 'ltr', 'Unavailable'], ['es', 'rtl', 'No disponible']]) {
+    await page.goto(`${url}?locale=${locale}&dir=${direction}`);
+    const table = page.locator('.reference-device-list');
+    const reading = table.getByRole('cell', {name: unavailable, exact: true});
+    await reading.waitFor();
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    const scroller = table.locator('[part=scroll]');
+    for (const width of [320, 360, 411, 768]) {
+      await page.setViewportSize({width, height: 760});
+      const bounds = await reading.evaluate(cell => {
+        const style = getComputedStyle(cell);
+        const range = cell.ownerDocument.createRange();
+        range.selectNodeContents(cell);
+        return {text: range.getBoundingClientRect().width, lines: range.getClientRects().length,
+          available: cell.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)};
+      });
+      assert.equal(bounds.lines, 1, `${unavailable} occupies one line at ${width}px`);
+      assert.ok(bounds.text <= bounds.available, `${unavailable} fits at ${width}px`);
+      assert.equal(await scroller.evaluate(element => element.scrollWidth - element.clientWidth), 0);
+      const longName = table.getByRole('button', {name: 'Workshop temperature sensor', exact: true});
+      assert.equal(await longName.count(), 1);
+      if (width >= 411) assert.ok(await longName.evaluate(button => button.scrollWidth <= button.clientWidth));
+    }
+    if (locale === 'en') {
+      await page.setViewportSize({width: 320, height: 760});
+      await table.getByRole('button', {name: 'Enter selection mode', exact: true}).click();
+      await table.getByRole('checkbox', {name: 'Select Patio temperature sensor', exact: true}).waitFor();
+      assert.deepEqual(await reading.evaluate(cell => {
+        const {whiteSpace, textOverflow} = getComputedStyle(cell);
+        return [whiteSpace, textOverflow];
+      }), ['nowrap', 'ellipsis']);
+      assert.equal(await scroller.evaluate(element => element.scrollWidth - element.clientWidth), 0);
+    }
+  }
+}
+
 async function exerciseFrame(page: Page, parent: string, url: string) {
   await page.setViewportSize({width: 360, height: 440});
   await page.goto(parent + '/reference-pages-host.html');
@@ -800,6 +837,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
   });
   try {
     await exerciseStandalone(page, url);
+    await exerciseCompactReadings(page, url);
     await exerciseRegistryEditor(page, url);
     await exerciseFrame(page, parent, url);
     await exerciseSameDocument(page, url);
@@ -818,6 +856,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
       registryScroll: {rows: 62, widths: [320, 1280], separateOriginIframe: true,
         onePageWithoutPager: true, fixedSearchAndNavigation: true, lastRowOpens: true},
       registryColumns: {wideProportionalSizing: true, compactFixedBatteryWidth: 101, retainedHiddenColumn: true, metadataSearch: true},
+      compactReadings: {widths: [320, 360, 411, 768], localizedSingleLineStatus: true, longRowName: true, containedSelection: true},
       registryEditor: {optionalAlias: true, labels: true, wrappedLabelsAt320: true, keyboardLabelRemoval: true,
         initialFocus: 'surface', switchLabelGapCssPixels: 23, decoratedLabelChipsAndOptions: true, compactLabelSheet: true,
         localizedRtlSheetInIframe: true, enabled: true, discardDraft: true,

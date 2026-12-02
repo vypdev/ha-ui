@@ -2,6 +2,8 @@
 
 The data table displays application-supplied rows. The wide layout shows sortable column headers. At a container width of 600 px or less, secondary values move below the primary value, while columns with `showNarrow: true` keep their own cells. With integrated search, this presentation starts at 870 px of available width. The compact table retains semantic column headers and provides visible sorting and grouping in the toolbar. One native checkbox per selectable row and a mixed-state page checkbox appear in selection mode.
 
+In compact tables with integrated search, numeric readings stay on one line and show an ellipsis when the column cannot fit the full value. The accessible cell retains the complete text.
+
 Import the pure contract from `@vypdev/ha-ui/data-table-contracts`. Call `registerDataTable()` from `@vypdev/ha-ui/data-table` at the browser entry point. React, Vue, Angular and Svelte expose `DataTable` over the same renderer.
 
 ```ts
