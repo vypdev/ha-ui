@@ -946,7 +946,7 @@
       ],
       "scenario": "Data table exposes sort, selection, groups, pagination, row actions and narrow presentation with stable keyboard semantics.",
       "status": "partial",
-      "evidence": "The shared table implements sorting, grouping, app-controlled selection, pagination and row actions. All four installed bindings exercise these controls and honor a row-action veto. The desktop table matches the native column offsets and widths, 57 px header and five 60 px rows. The optional column customization adds visibility, defaults, icon display and reorder requests. The installed app verified keyboard and trusted desktop drag in native Ingress. See dataTableMatchedRows and dataTableColumnCustomization. Physical-device validation remains pending."
+      "evidence": "The shared table implements sorting, grouping, app-controlled selection, pagination and row actions. All four installed bindings exercise these controls and honor a row-action veto. The desktop table matches the measured native column offsets and widths, 57 px header and five 60 px rows. In the compact Devices list, all 288 matched native rows also agree on 72 px height, typography and text start. Column customization adds visibility, defaults, icon display and reorder requests, exercised with trusted desktop drag and keyboard in native Ingress. See installedRegistryPageComparison, dataTableMatchedRows and dataTableColumnCustomization. Physical-device validation remains pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C037",
@@ -956,7 +956,7 @@
       ],
       "scenario": "Search/filter/action pattern exposes query, clear, active filters, result count, loading/empty/error and typed intents without owning data fetch.",
       "status": "partial",
-      "evidence": "The shared renderer and all four installed bindings implement controlled search, filter groups, counts, result states and commands. The filter mode changes from dock to modal at the component's available width. Chromium source tests cover caret, IME, veto, focus, retry and resize. Native Ingress and equivalent-row comparisons in Chromium, Firefox and WebKit verify the active-group badge, toolbar controls and local Roboto. See dataTableToolbarPresentation. Full-page raster, final remote CI and physical-device acceptance remain pending."
+      "evidence": "The shared renderer and all four installed bindings implement controlled search, filter groups, counts, result states and commands. The filter mode changes from dock to modal at the component's available width. Chromium source tests cover caret, IME, veto, focus, retry and resize. Native Ingress and equivalent-row comparisons verify the active-group badge, toolbar controls and local Roboto. At 320, 360 and 768 px, integrated search has a 40 px field and a single scrollable command row. The focused sort command was revealed in all 36 installed keyboard journeys, and eight emulated touch swipes dispatched no unintended command. Full-page raster, final remote CI and physical-device acceptance remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C038",
@@ -1007,7 +1007,7 @@
       ],
       "scenario": "Configuration list filters and actions navigate to a detail form with sections and back through app-owned routing using shipped components.",
       "status": "partial",
-      "evidence": "The production reference app exercises list search, area filters, row actions, detail cards and return routing with retained filters. In native Ingress the detail matches the measured HA device page's 56 px toolbar and 3/2/1 responsive column geometry. The sample uses its own device data. Full-page raster parity and real-device validation remain pending."
+      "evidence": "The production reference app exercises list search, area filters, row actions, detail cards and return routing with retained filters. In native Ingress the detail matches the measured HA device page's 56 px toolbar and 3/2/1 responsive column geometry. The independent standalone comparison records 72 screen pairs across list, detail and editor, and a separate Devices-list pass uses the same eight names, secondary texts and statuses on both sides. Detail and editor content differ. Full-page raster parity and real-device validation remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C043",
@@ -13516,6 +13516,64 @@
     "editor": {"nativeAndNewWidths": [580, 768, 360], "nativeAndNewHeaderHeight": 68, "nativeAndNewFooterHeight": 68, "firstFieldOffsetFromDialogTop": 68, "desktopRadius": 24, "sheetTopRadius": 20, "oldDesktopHeight": 820, "newDesktopHeight": 570.75, "nativeDesktopHeight": 444.171875},
     "matrix": {"engineAppearanceWidthCombinations": 96, "pageVisits": 288, "sheetVisits": 72, "hostWidths": [320, 360, 768, 1280], "themes": ["light", "dark"], "locales": ["en", "es"], "directions": ["ltr", "rtl"], "applicationRuntimeErrors": 0, "ingressAssetFailures": 0, "hostDiagnostics": {"Firefox": 1, "WebKit": 2}},
     "remaining": "Page content differs. The editor retains a textarea, reading preview and required-field space and has a different overall height. Ingress contains the scrim within its own iframe. Full-page raster and physical touch, keyboard and Companion evidence remain open."
+  },
+  "installedRegistryPageComparison": {
+    "reference": "Unmodified Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The disposable lab opens Settings > Devices & services > Devices, a registered laboratory device, and its native edit dialog. The form closes with Cancel.",
+    "candidate": "The production standalone reference application consumes the published-shape archive reproduced byte for byte in a second pack. The full-screen navigation uses the app's sample devices. A separate list comparison supplies the same eight observed device names, summaries and status values to the public table state. The original renders its own integration icons. For the RTL row comparison the lab sets direction on the existing native table and page wrapper and uses the same English strings.",
+    "coreCohort": "sha256:392e77a436a9efd898aeeffadeb828d9c58f7ead3eee672d1fcb6725c5eac0fc",
+    "reproducibleCoreArchiveSha256": "6b3e9261bfc5e962db8e4a022700d2807ded7b952c866f06539c33cab1eb8bde",
+    "bundleSha256": {
+      "html": "896dc4711cb5c7547e5410bc8dc1edf32275056e1086fc64997cecf7b584799d",
+      "script": "d0396640e44734fdb7cc62ddc958df3e4a552cf9c1ccf39879f3981047dac5a3",
+      "style": "27f50cacccadc1bc54a0295902686f5eb9d1ff6001786d7d72f24b1d7595f6e3"
+    },
+    "upstream": {
+      "devices": {
+        "url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/config/devices/ha-config-devices-dashboard.ts",
+        "sha256": "558b370c97d6c5cc5a4d9c121aabd203f1ad09323ca807356894477d1a8cb7a6"
+      },
+      "toolbar": {
+        "url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/layouts/hass-tabs-subpage-data-table.ts",
+        "sha256": "4c8e7078591b5fee5d339f308be724b853f93d2035ea2559c0aa0aba6b172641"
+      },
+      "table": {
+        "url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/data-table/ha-data-table.ts",
+        "sha256": "09894da3e83eecc938dc44c9e4699848c2f960ebfa219ef4039be184154fd2a2"
+      }
+    },
+    "matrix": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1, browser locale en-US",
+      "screenPaths": ["list", "detail", "edit"],
+      "screenWidthsCssPixels": [320, 360, 768, 1280],
+      "themes": ["light", "dark"],
+      "fullScreenPairsWithDifferentPageData": 72,
+      "matchedListWidthsCssPixels": [320, 360, 768],
+      "matchedListDirections": ["ltr", "rtl"],
+      "matchedListComparisons": 36,
+      "matchedRowPairs": 288,
+      "matchedRowHeightCssPixels": 72,
+      "matchedPrimaryAndSummaryFontSizeAndLineHeightCssPixels": [12.25, 14.7],
+      "matchedPrimaryLabelInlineStartCssPixels": 72,
+      "maximumPrimaryTextTopDifferenceRelativeToRowCssPixels": 0.5000152587890625,
+      "installedSortRevealOpenAndDismissJourneys": {"Tab": 24, "Option+Tab": 12},
+      "emulatedChromiumTouchJourneys": 8
+    },
+    "list": {
+      "firstRowTopAt320CssPixels": {"native": 113, "previousInstalled": 342.171875, "installed": 168},
+      "firstRowTopAt360CssPixels": {"native": 113, "previousInstalled": 272, "installed": 168},
+      "firstRowTopAt768CssPixels": {"native": 113, "previousInstalled": 169, "installed": 168},
+      "firstRowTopAt1280CssPixels": {"native": 169, "previousInstalled": 169, "installed": 169},
+      "installedCompactEmptySearchFieldHeight": 40,
+      "installedCompactToolbarHeight": 112,
+      "result": "The compact toolbar places search above one scrollable command row. Keyboard focus reveals an offscreen command without scrolling the table body. Emulated swipes moved the command row without activating anything. A subsequent tap successfully submitted exactly one sort request."
+    },
+    "remaining": "The compact standalone page still starts its first row 55 px below Home Assistant. The original hosts search in the main header and has a bottom navigation bar. The sample uses a distinct title and navigation row, different icon assets, and pagination. The detail starts its cards at the same measured position in the Chromium comparison, with different cards and content. At 1280 px the editor width is 580 px on both sides. The installed editor measures about 548 px high against about 444 px on the original because their field sets and auxiliary content differ. Full-page visual agreement, matching-screen data in detail and editor, real-device touch, virtual keyboard, Companion and matching-head remote qualification remain open.",
+    "receiptSha256": {
+      "summary": "b8c3b7c99261990250a19865aed36b162320942d410b1312dd8615e8c9275129",
+      "baselineChromiumLight": "2091ca2596b97a9adabdd5455d5b1e25191b0c68ea9a945109b0da1377f2faff",
+      "emulatedTouchChromium": "f74d7b7d84fa44b5cd848fbba50796ee55f50d974d431897b261cb7ea81d0484"
+    }
   },
   "safariStandalonePageZoom": {
     "candidate": "Standalone production reference app from the deviceDetailComposition bundle, served on loopback. A test observer records trusted input and layout on the three routes.",

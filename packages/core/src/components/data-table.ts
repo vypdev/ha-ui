@@ -144,6 +144,27 @@ export class HaDataTable extends LitElement {
       .row-command { min-block-size: 24px; }
       .selection, .icon-cell, .action-cell { padding: 0; }
     }
+    @container (max-width: 870px) {
+      .table-tools { flex-wrap: nowrap; gap: var(--ha-space-4, 16px); }
+      .table-tools vyp-ha-menu { flex: none; white-space: nowrap; }
+      .frame[data-integrated]:not([data-selection]) .header-group {
+        position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%);
+      }
+      .frame[data-integrated]:not([data-selection]) .header .sort { display: none; }
+      .frame[data-integrated] :is(.header, .data-row) {
+        grid-template-columns: var(--_table-narrow-integrated); min-inline-size: var(--_table-narrow-integrated-min);
+      }
+      .frame[data-integrated] .data-row {
+        min-block-size: var(--ha-data-table-narrow-row-height, 72px);
+        line-height: var(--ha-line-height-condensed, 1.2);
+      }
+      .frame[data-integrated] .cell[data-fold] { display: none; }
+      .frame[data-integrated] [role=rowheader] { padding-inline: var(--ha-space-4, 16px); }
+      .frame[data-integrated] .row-command, .frame[data-integrated] .summary {
+        min-block-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      }
+      .frame[data-integrated] .summary { display: block; margin-block-start: 2px; }
+    }
   `;
 
   #state?: DataTableState;
@@ -390,7 +411,7 @@ export class HaDataTable extends LitElement {
       ${view.hasIcons ? html`<div class="cell icon-cell" role="columnheader"><span class="sr-only">${labels.icon}</span></div>` : nothing}
       ${repeat(columns, column => column.id, column => {
         const direction = sort?.column === column.id ? sort.direction : null;
-        return html`<div class="cell" role="columnheader" aria-sort=${direction ?? nothing} ?data-fold=${column.id !== primary && !column.showNarrow} ?data-numeric=${column.numeric}>
+        return html`<div class="cell" role="columnheader" aria-label=${column.label} aria-sort=${direction ?? nothing} ?data-fold=${column.id !== primary && !column.showNarrow} ?data-numeric=${column.numeric}>
           ${column.sortable ? html`<button class="sort" type="button" ?disabled=${disabled} @click=${() => this.#sort(column.id)}>
             ${column.label}${direction ? icon(direction === 'ascending' ? paths.up : paths.down) : nothing}</button>` : column.label}
         </div>`;
@@ -447,10 +468,13 @@ export class HaDataTable extends LitElement {
     const wideCells = columns.map(column => column.width === undefined ? `minmax(${minimumFlexibleWidth}px, 1fr)` : `${column.width}px`);
     const wideMinimum = columns.reduce((total, column) => total + (column.width ?? minimumFlexibleWidth), 0);
     const narrowCells = narrow.map(column => column.id === primary ? 'minmax(96px, 3fr)' : 'minmax(56px, 1fr)');
+    const narrowIntegratedCells = narrow.map(column => column.id === primary ? 'minmax(96px, 3fr)' : 'minmax(64px, 1fr)');
     const styles = styleMap({'--_table-wide': tracks(wideCells, 64, 60), '--_table-narrow': tracks(narrowCells, 40, 48),
       '--_table-min': `${wideMinimum + (selection ? 60 : 0) + (view.hasIcons ? 64 : 0) + (view.hasActions ? 48 : 0)}px`,
-      '--_table-narrow-min': `${96 + (narrow.length - 1) * 56 + (selection ? 48 : 0) + (view.hasIcons ? 40 : 0) + (view.hasActions ? 48 : 0)}px`});
-    const surface = html`<div class="frame" part="frame" lang=${locale} ?data-integrated=${search !== undefined}>
+      '--_table-narrow-min': `${96 + (narrow.length - 1) * 56 + (selection ? 48 : 0) + (view.hasIcons ? 40 : 0) + (view.hasActions ? 48 : 0)}px`,
+      '--_table-narrow-integrated': tracks(narrowIntegratedCells, 56, 48),
+      '--_table-narrow-integrated-min': `${96 + (narrow.length - 1) * 64 + (selection ? 48 : 0) + (view.hasIcons ? 56 : 0) + (view.hasActions ? 48 : 0)}px`});
+    const surface = html`<div class="frame" part="frame" lang=${locale} ?data-integrated=${search !== undefined} ?data-selection=${selection}>
       ${search === undefined ? html`<div class="toolbar" part="tools">${this.#selectionTool(state)}${this.#columnTools(state)}${this.#columnToggle(state, copy)}</div>` : nothing}
       <div class="scroller" part="scroll" tabindex="0" role="region" aria-label=${state.label} style=${styles}>
         <div role="table" aria-label=${state.label}>

@@ -115,13 +115,15 @@ export class HaSearchFilters extends LitElement {
     .status {color: var(--_secondary); margin: 0; overflow-wrap: anywhere;}
     .status.has-text {padding: 4px 8px;}
     .status[data-error] {color: var(--vyp-ha-danger, var(--error-color, #b3261e));}
+    :host([data-vyp-ha-table-toolbar]) {container-type: inline-size;}
+    .table-commands {display: contents;}
+    .table-commands > .toggle, ::slotted([slot=before-search]) {order: -2;}
+    :host([data-vyp-ha-table-toolbar]) .search {order: -1;}
     :host([data-vyp-ha-table-toolbar]) .toolbar {
       box-sizing: border-box; min-block-size: 56px; padding: 5px 16px;
       background: var(--ha-panel-toolbar-background, var(--primary-background-color, transparent));
       border-block-end: 1px solid var(--_divider);
     }
-    :host([data-vyp-ha-table-toolbar]) :not([data-compact]) > .toolbar,
-    :host([data-vyp-ha-table-toolbar]) :not([data-compact]) > .toolbar .commands {gap: var(--ha-space-4, 16px);}
     :host([data-vyp-ha-table-toolbar]) .toggle {
       position: relative; gap: var(--ha-space-2, 8px); padding-inline: 7px 15px;
       color: var(--primary-text-color, #141414); background: var(--_surface); border-color: var(--outline-color, var(--_divider));
@@ -149,17 +151,41 @@ export class HaSearchFilters extends LitElement {
       position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden;
       clip-path: inset(50%); padding: 0; white-space: nowrap;
     }
-    @media (pointer: fine) {
-      :host([data-vyp-ha-table-toolbar]) :not([data-compact]) > .toolbar :is(.search, .toggle) {
-        min-block-size: 32px; border-radius: var(--ha-border-radius-lg, 10px);
+    @container (width > 870px) {
+      :host([data-vyp-ha-table-toolbar]) :is(.toolbar, .commands) {gap: var(--ha-space-4, 16px);}
+      :host([data-vyp-ha-table-toolbar]) .search {flex-basis: 160px;}
+      @media (pointer: fine) {
+        :host([data-vyp-ha-table-toolbar]) :is(.search, .toggle) {
+          min-block-size: 32px; border-radius: var(--ha-border-radius-lg, 10px);
+        }
+        :host([data-vyp-ha-table-toolbar]) .toggle::before {
+          content: ''; position: absolute; inset-block: -7px; inset-inline: 0;
+        }
+        :host([data-vyp-ha-table-toolbar]) .clear {inline-size: 32px; min-block-size: 30px;}
       }
-      :host([data-vyp-ha-table-toolbar]) :not([data-compact]) > .toolbar .toggle::before {
-        content: ''; position: absolute; inset-block: -7px; inset-inline: 0;
-      }
-      :host([data-vyp-ha-table-toolbar]) :not([data-compact]) > .toolbar .clear {inline-size: 32px; min-block-size: 30px;}
     }
-    :host([data-vyp-ha-table-toolbar]) :not([data-compact]) > .toolbar .search {flex-basis: 160px;}
-    :host([data-vyp-ha-table-toolbar]) [data-compact] > .toolbar {padding-inline: 8px;}
+    @container (max-width: 870px) {
+      :host([data-vyp-ha-table-toolbar]) .toolbar {
+        display: grid; grid-template-columns: minmax(0, 1fr); gap: 0;
+        min-block-size: 0; padding: 0; border: 0; background: var(--_surface);
+      }
+      :host([data-vyp-ha-table-toolbar]) .search {
+        margin: 8px 16px 7px; min-block-size: 40px;
+      }
+      .table-commands {
+        box-sizing: border-box; display: flex; flex-wrap: nowrap; align-items: center;
+        gap: var(--ha-space-4, 16px); min-block-size: 57px; padding: 5px 16px;
+        overflow-x: auto; scrollbar-width: none;
+        border-block: 1px solid var(--_divider);
+      }
+      .table-commands > * {flex: none; order: 0;}
+      ::slotted([slot=before-search]) {flex: none; order: 0;}
+      .table-commands .commands {flex-wrap: nowrap; gap: var(--ha-space-4, 16px); margin-inline-start: auto;}
+      .table-commands button {white-space: nowrap;}
+      @media (pointer: fine) {
+        :host([data-vyp-ha-table-toolbar]) .table-commands .toggle {min-block-size: 32px;}
+      }
+    }
     @media (forced-colors: active) {
       button:focus-visible, .search:focus-within, .option:has(input:focus-visible) {outline-color: Highlight;}
     }
@@ -313,6 +339,16 @@ export class HaSearchFilters extends LitElement {
     this.#closePane();
   }
 
+  #revealTableCommand(event: FocusEvent): void {
+    const rail = event.currentTarget as HTMLElement;
+    if (rail.scrollWidth <= rail.clientWidth) return;
+    const command = (event.composedPath()[0] as Element).getBoundingClientRect();
+    const bounds = rail.getBoundingClientRect();
+    const before = Math.min(0, command.left - bounds.left);
+    const after = Math.max(0, command.right - bounds.right);
+    rail.scrollLeft += Math.floor(before) + Math.ceil(after);
+  }
+
   #backdrop(event: MouseEvent): void {
     const dialog = event.currentTarget as HTMLDialogElement;
     if (event.target !== dialog) return;
@@ -389,15 +425,18 @@ export class HaSearchFilters extends LitElement {
       ${icon(tableToolbar ? paths.tableFilter : paths.filter)} ${tableToolbar ? labels.filters : filterLabel}
       ${tableToolbar && filterCount ? html`<span class="filter-count" aria-hidden="true">${numbers.format(filterCount)}</span>` : nothing}
     </button>` : nothing;
-    return html`<div role="group" aria-label=${label} lang=${locale} ?data-compact=${compact}>
-      <div class="toolbar" part="toolbar">
-        ${tableToolbar ? [filter, html`<slot name="before-search"></slot>`, search] : [search, filter]}
-        <div class="commands">
+    const commands = html`<div class="commands">
           ${tableToolbar ? html`<slot name="table-tools"></slot>` : nothing}
           ${repeat(actions, action => action.id, action => html`<button type="button" ?disabled=${disabled || action.disabled}
             @click=${() => this.#request({kind: 'action', actionId: action.id})}>${action.label}</button>`)}
           <slot name="actions"></slot>
-        </div>
+        </div>`;
+    return html`<div role="group" aria-label=${label} lang=${locale} ?data-compact=${compact}>
+      <div class="toolbar" part="toolbar">
+        ${search}
+        ${tableToolbar ? html`<div class="table-commands" part="table-commands" @focusin=${this.#revealTableCommand}>
+          ${filter}<slot name="before-search"></slot>${commands}
+        </div>` : [filter, commands]}
       </div>
       <p class=${resultText ? 'status has-text' : 'status'} role="status" aria-atomic="true"
         ?data-ready=${results.phase === 'ready'} ?data-error=${results.phase === 'error'}>${resultText}</p>

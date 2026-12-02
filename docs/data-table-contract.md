@@ -1,6 +1,6 @@
 # Data table
 
-The data table displays application-supplied rows. The wide layout shows sortable column headers. At a container width of 600 px or less, secondary values move below the primary value, while columns with `showNarrow: true` keep their own cells. The toolbar remains available for sorting and grouping in either layout. One native checkbox per selectable row and a mixed-state page checkbox appear in selection mode.
+The data table displays application-supplied rows. The wide layout shows sortable column headers. At a container width of 600 px or less, secondary values move below the primary value, while columns with `showNarrow: true` keep their own cells. With integrated search, this presentation starts at 870 px of available width. The compact table retains semantic column headers and provides visible sorting and grouping in the toolbar. One native checkbox per selectable row and a mixed-state page checkbox appear in selection mode.
 
 Import the pure contract from `@vypdev/ha-ui/data-table-contracts`. Call `registerDataTable()` from `@vypdev/ha-ui/data-table` at the browser entry point. React, Vue, Angular and Svelte expose `DataTable` over the same renderer.
 
@@ -32,7 +32,7 @@ The `ha-data-table-request` event is cancelable. It carries a sort or group choi
 
 ## Search and filters in the table toolbar
 
-Supply the optional `search` state using `searchFiltersState()` from `@vypdev/ha-ui/search-filters-contracts` to place filters, selection, search, grouping, sorting and application actions in one toolbar. The filter badge counts groups with an active selection. The toolbar wraps at narrow widths, where filters open in a modal. When the desktop filter pane is docked, the table adapts to the remaining results width. The ready count is announced through the status region. Loading, empty and error messages remain visible.
+Supply the optional `search` state using `searchFiltersState()` from `@vypdev/ha-ui/search-filters-contracts` to combine filters, selection, search, grouping, sorting and application actions. At 870 px or less, the search field occupies the first row and the commands share a horizontally scrollable second row. Moving keyboard focus reveals the focused command, including controls projected from a nested shadow root. The filter badge counts groups with an active selection. The filter pane opens in a modal at 600 px or less. When it docks beside the table, the table adapts to the remaining results width. The ready count is announced through the status region. Loading, empty and error messages remain visible.
 
 The table sends the cancelable `ha-search-filters-request` event from its host. React and Svelte expose `onSearchRequest` and `onSearchIntent` callbacks. Vue and Angular expose `searchRequest` and `searchIntent` events. Call `preventDefault()` in the request handler to veto a request before the intent callback runs. Update the search state and the rows together when accepting a query or filter change. [Search and filters contract](search-filters-contract.md)
 

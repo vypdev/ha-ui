@@ -158,18 +158,51 @@ test('combines the toolbar at desktop width and adapts to both a docked pane and
   expect(table.state?.sort?.column).toBe('name');
   await expect.element(button('Sort by Entity')).toBeVisible();
   table.style.width = '780px';
+  const searchFrame = searchRoot.querySelector('.search')!;
+  expect(searchFrame.getBoundingClientRect().height).toBe(40);
+  expect(searchRoot.querySelector('.toolbar')!.getBoundingClientRect().height).toBe(112);
   await click('Filters');
   await expect.element(page.getByRole('complementary', {name: 'Filters'})).toBeVisible();
   expect(root.querySelector('.data-row')!.getBoundingClientRect().height).toBe(72);
   await click('Close');
 
-  table.style.width = '360px';
+  table.style.width = '320px';
   await expect.poll(() => searchRoot.querySelector('[data-compact]')).not.toBeNull();
+  const narrowSearch = searchRoot.querySelector('.search')!;
+  const rail = searchRoot.querySelector('.table-commands')!;
+  expect(narrowSearch.getBoundingClientRect().height).toBe(40);
+  expect(narrowSearch.getBoundingClientRect().bottom).toBeLessThan(rail.getBoundingClientRect().top);
+  expect(rail.getBoundingClientRect().height).toBe(57);
+  expect(rail.scrollWidth).toBeGreaterThan(rail.clientWidth);
   await click('Filters');
   await expect.element(page.getByRole('dialog', {name: 'Filters'})).toBeVisible();
-  expect(searchRoot.querySelector('.search')!.getBoundingClientRect().height).toBe(44);
   await userEvent.keyboard('{Escape}');
   await expect.poll(() => searchRoot.activeElement).toBe(searchRoot.querySelector('.toggle'));
+  const commandFocus: string[] = [];
+  for (let index = 0; index < 3; index++) {
+    await userEvent.tab();
+    let active = document.activeElement;
+    while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
+    commandFocus.push(active?.getAttribute('aria-label') ?? active?.localName ?? '');
+  }
+  expect(commandFocus).toEqual(['Exit selection mode', 'Group by Area', 'Sort by Entity']);
+  const sortTrigger = button('Sort by Entity').element();
+  expect(sortTrigger.getBoundingClientRect().right).toBeLessThanOrEqual(rail.getBoundingClientRect().right);
+  await userEvent.keyboard('{Enter}');
+  await expect.element(page.getByRole('menuitem', {name: 'Entity · Ascending'})).toBeVisible();
+  await userEvent.keyboard('{Escape}');
+
+  await click('Exit selection mode');
+  const firstRow = root.querySelector('.group')!;
+  expect(firstRow.getBoundingClientRect().top).toBe(rail.getBoundingClientRect().bottom);
+  const dataRow = root.querySelector('.data-row')!;
+  expect(dataRow.getBoundingClientRect().height).toBe(72);
+  const primary = dataRow.querySelector('.row-command')!;
+  const secondary = dataRow.querySelector('.summary')!;
+  expect(getComputedStyle(primary).lineHeight).toBe('14.7px');
+  expect(secondary.getBoundingClientRect().top - primary.getBoundingClientRect().bottom).toBe(2);
+  await expect.element(page.getByRole('columnheader', {name: 'Entity'})).toBeInTheDocument();
+  await expect.element(button('Entity')).not.toBeInTheDocument();
 
   table.state = {...table.state!, search: {...search, results: {phase: 'empty', message: 'No matches'}}};
   await expect.poll(() => status.textContent).toBe('No matches');
