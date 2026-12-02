@@ -42,6 +42,20 @@ test('normalizes optional search state without changing the table-only model', (
   }
 });
 
+test('accepts bounded integer widths on individual wide columns', () => {
+  const withStatusWidth = [...columns, {id: 'status', label: 'Status', width: 80}];
+  const state = dataTableState({label, columns: withStatusWidth});
+  expect(state.columns[0]).not.toHaveProperty('width');
+  expect(state.columns[3].width).toBe(80);
+  expect(dataTableState(state).columns).toEqual(state.columns);
+  for (const width of [48, 640]) {
+    expect(dataTableState({label, columns: [{...columns[0], width}]}).columns[0].width).toBe(width);
+  }
+  for (const width of [47, 641, 80.5, '80px', null, Infinity]) {
+    expect(() => dataTableState({label, columns: [{...columns[0], width}]})).toThrow('invalid_data_table');
+  }
+});
+
 test('projects stable natural sort, grouped pagination, collapsed groups and visible selection', () => {
   const rows = [row, {id: 'door', cells: {name: 'Door 10', area: 'Garage', power: 10}, selectable: false},
     {id: 'door2', cells: {name: 'Door 2', area: 'Garage', power: false}},

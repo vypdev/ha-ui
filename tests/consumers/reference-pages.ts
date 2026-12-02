@@ -16,6 +16,10 @@ async function exerciseStandalone(page: Page, url: string) {
   const search = page.getByRole('searchbox', {name: 'Search devices'});
   const table = page.getByRole('table');
   const hall = table.getByRole('button', {name: device, exact: true});
+  const temperature = table.getByRole('columnheader', {name: 'Temperature', exact: true});
+  await temperature.waitFor();
+  assert.equal((await temperature.boundingBox())?.width, 112);
+  assert.equal((await table.getByRole('row').first().boundingBox())?.height, 57);
   const filters = page.getByRole('button', {name: 'Filters', exact: true});
   const select = page.getByRole('button', {name: 'Enter selection mode', exact: true});
   const group = page.getByRole('button', {name: 'Group by', exact: true});

@@ -154,6 +154,28 @@ test('combines the toolbar at desktop width and adapts to both a docked pane and
   expect(getComputedStyle(status).clipPath).toBe('none');
 });
 
+test('aligns a fixed-width status column with flexible table tracks on desktop and reflows it on narrow hosts', async () => {
+  const configured = columns.map(column => column.id === 'status' ? {...column, width: 80} : column);
+  const table = await mount({columns: configured});
+  const root = table.shadowRoot!;
+  function widths(row: string) {
+    return [...root.querySelectorAll(`${row} .cell`)].map(cell => cell.getBoundingClientRect().width);
+  }
+  const wide = widths('.header');
+  expect(wide[3]).toBe(80);
+  expect(wide[1]).toBe(wide[2]);
+  expect(wide[2]).toBe(wide[4]);
+  expect(widths('.data-row:first-child')).toEqual(wide);
+
+  table.style.width = '360px';
+  const compact = widths('.header');
+  expect(compact[2]).toBe(0);
+  expect(compact[3]).toBeGreaterThanOrEqual(56);
+  expect(compact[3]).not.toBe(80);
+  expect(widths('.data-row:first-child')).toEqual(compact);
+  expect(root.querySelector('.scroller')!.scrollWidth).toBe(root.querySelector('.scroller')!.clientWidth);
+});
+
 test('forwards a single cancelable search request from the table and honors current state', async () => {
   const search = searchFiltersState({label: 'Entity filters', searchLabel: 'Search entities'});
   const table = await mount({search});

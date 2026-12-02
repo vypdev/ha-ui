@@ -946,7 +946,7 @@
       ],
       "scenario": "Data table exposes sort, selection, groups, pagination, row actions and narrow presentation with stable keyboard semantics.",
       "status": "partial",
-      "evidence": "The shared table implements sorting, grouping, app-controlled selection, pagination and row actions. All four installed bindings exercise these controls and honor a row-action veto. The compact example keeps secondary values under the row title and matches the measured 57/60/72 px header and row heights. Chromium, Firefox and WebKit pass navigation, selection and row actions. Independent whole-frame originals and physical-device validation remain pending."
+      "evidence": "The shared table implements sorting, grouping, app-controlled selection, pagination and row actions. All four installed bindings exercise these controls and honor a row-action veto. The desktop table matches the native column offsets and widths, 57 px header and five 60 px rows at two widths in Chromium, Firefox and WebKit. The optional fixed column width preserves compact reflow. See dataTableMatchedRows for the independent captures and remaining visual differences. Physical-device validation remains pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C037",
@@ -13134,6 +13134,37 @@
     "editor": {"sheetSizeCssPixels": [400, 252], "bodyViewportAndContentCssPixels": [116, 435], "initialAndNotesFocusScrollTopCssPixels": [0, 217]},
     "journey": "Typed Hall in the search field and observed one result. Trusted clicks opened the device and editor. Clearing the name and saving displayed the required message and restored input focus. Focusing maintenance notes scrolled the body and left the actions visible. Escape restored focus to Editar dispositivo. The wheel action was not verified.",
     "receiptSha256": "fa863f44ba62d64bc47353cb416c374d8b93cbc890fa89ffc721d1d2cb414e03"
+  },
+  "dataTableMatchedRows": {
+    "reference": "Home Assistant Settings > Devices & services > Entities in the disposable HAOS 18.4/Core 2026.11.3 lab, stock frontend 20261028.8. The comparison used the native search and cleared grouping through the native toolbar.",
+    "candidate": "Production reference application loaded in an isolated iframe with equivalent table widths. The stock and installed tables used the same five sandbox rows, visible column order and ascending name sort. The installed candidate received the fixture through its public state. The original component and styles were unmodified.",
+    "coreCohort": "sha256:6d4bb046c746ebc530d890086c6940ea5e126dd882c93f5d28d8544314541e9f",
+    "archiveSha256": "4542994d1a4128f4a1fc6065a84cddb24f86dbf502e7a43f575443d20e018b9b",
+    "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+    "context": {"themes": ["light", "dark"], "hostWidthsCssPixels": [1280, 1600], "tableWidthsCssPixels": [1024, 1344], "devicePixelRatio": 1, "rows": 5, "runs": 12},
+    "geometry": {
+      "columns": ["Icon", "Entity", "Device", "Area", "Integration", "Status"],
+      "oldColumnWidthsCssPixels": [[64, 192, 192, 192, 192, 192], [64, 256, 256, 256, 256, 256]],
+      "nativeAndNewColumnWidthsCssPixels": [[64, 220, 220, 220, 220, 80], [64, 300, 300, 300, 300, 80]],
+      "nativeAndNewHeaderCssPixels": 57,
+      "nativeAndNewBodyRowCssPixels": 60,
+      "webkitGrid": "The previous border occupied an extra pixel in WebKit. The probe measured a 58 px header and 61 px rows against 57 and 60 px in the native reference. A separator drawn outside the grid track calculation retains the native height in all three engines."
+    },
+    "rasterExample": {"engine": "Chromium", "theme": "light", "hostWidthCssPixels": 1280, "comparedStripPixels": 422912, "changedPixelsBefore": 38961, "changedPixelsAfter": 36014},
+    "remaining": "The matched-row strips still differ in the search toolbar, sort and status icons, native filter count, clipping of long values, text paint and the installed table's em dash for blank cells. Mobile stock layout and full-page pixel parity remain open. The equivalent-row candidate was embedded in a separate fixture iframe.",
+    "receiptSha256": {
+      "ChromiumLight": "b48379cc63f80743c86d1e820e0b587fbfa86dd5ab5d8ff1f2587cc5a1f15725",
+      "ChromiumDark": "ad715536cd1fa999441523c016ec1eeb323228501cac156df9017473250c6650",
+      "FirefoxLight": "1d896815dff090ff12e77e00714f641cd85c89ad115a97659435372cbf1540e9",
+      "FirefoxDark": "432832ab0fbfd6002df5dca33013ec5f31797f90d8fbaee68dd921f45dc14772",
+      "WebKitLight": "47bd8c20bf8fde8a67d3a31b0002636718dc6c9c06bdd5e0b10070d5c8e54567",
+      "WebKitDark": "6902d7012be4374f1e6447ac09e3ac7360a3e810247aad946b6ff0e5ee44ed47"
+    },
+    "installedReferencePages": {
+      "contexts": ["standalone", "separately served iframe", "same document"],
+      "routes": ["list", "detail", "edit"],
+      "receiptSha256": {"Chromium": "5645659bec6fc09aa8f95e7bcc52f4de9b5defb2110ca98b2a45e39da53bab0a", "Firefox": "a0b58ebbaac4354cf301920dd1a306776a2b9a9d76c509501ecc98458bbd4ac3", "WebKit": "22c358c5a1e6d96df9097382eb5a6e8a54135e90451ef987681a5bd8cf61f87a"}
+    }
   },
   "dataTableLiveReference": {
     "context": "Home Assistant Settings, Entities, Spanish dark. Closed the filter drawer and exited selection mode after inspection.",

@@ -37,7 +37,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
       selectable: true, selectionMode, selected: [...selected],
       columns: [{id: 'name', label: copy.name, sortable: true},
         {id: 'area', label: copy.area, sortable: true, groupable: true},
-        {id: 'temperature', label: copy.temperature, showNarrow: true}],
+        {id: 'temperature', label: copy.temperature, showNarrow: true, width: 112}],
       rows: filtered.map(device => ({
         id: device.id, iconPath: temperaturePath, openable: true, actions: [{id: 'edit', label: copy.edit}],
         cells: {name: device.name, area: areaName(copy, device.area), temperature: formatStateDisplay(stateDisplayState({

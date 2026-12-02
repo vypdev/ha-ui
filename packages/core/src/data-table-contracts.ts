@@ -13,6 +13,7 @@ export interface DataTableColumn {
   readonly groupable: boolean;
   readonly numeric: boolean;
   readonly showNarrow: boolean;
+  readonly width?: number;
 }
 export type DataTableAction = Omit<MenuItem, 'href' | 'current'>;
 export interface DataTableRow {
@@ -160,10 +161,10 @@ export function dataTableState(raw: unknown): DataTableState {
   let local: Intl.Locale;
   try {local = new Intl.Locale(string(locale, 48));} catch {throw new DataTableInputError();}
   const columns = list(source, 24, rawColumn => {
-    const {id, label, sortable = false, groupable = false, numeric = false, showNarrow = false} =
-      record(rawColumn, ['id', 'label', 'sortable', 'groupable', 'numeric', 'showNarrow']);
+    const {id, label, sortable = false, groupable = false, numeric = false, showNarrow = false, width} =
+      record(rawColumn, ['id', 'label', 'sortable', 'groupable', 'numeric', 'showNarrow', 'width']);
     return Object.freeze({id: identifier(id), label: string(label, 128), sortable: flag(sortable), groupable: flag(groupable),
-      numeric: flag(numeric), showNarrow: flag(showNarrow)});
+      numeric: flag(numeric), showNarrow: flag(showNarrow), ...(width === undefined ? {} : {width: integer(width, 48, 640)})});
   });
   const ids = unique(columns.map(column => column.id));
   const {primary: primaryColumn = ids[0]} = data;

@@ -53,9 +53,10 @@ export class HaDataTable extends LitElement {
     .frame[data-integrated] .data-row { font-size: var(--ha-data-table-compact-font-size, .875em); }
     .scroller { max-block-size: var(--ha-data-table-max-height, 640px); overflow: auto; overscroll-behavior: contain; }
     .row {
-      box-sizing: border-box; display: grid; grid-template-columns: var(--_table-wide); min-inline-size: var(--_table-min);
-      align-items: center; min-block-size: var(--data-table-row-height, 60px); border-block-end: 1px solid var(--_table-border);
+      position: relative; box-sizing: border-box; display: grid; grid-template-columns: var(--_table-wide); min-inline-size: var(--_table-min);
+      align-items: center; min-block-size: var(--data-table-row-height, 60px);
     }
+    .row::after { content: ''; position: absolute; inset: auto 0 0; border-block-end: 1px solid var(--_table-border); pointer-events: none; }
     .header-group { position: sticky; inset-block-start: 0; z-index: 2; }
     .header { min-block-size: var(--ha-data-table-header-height, 57px); background: var(--_table-surface); }
     .cell { min-inline-size: 0; padding: 8px var(--ha-space-4, 16px); overflow-wrap: anywhere; }
@@ -289,14 +290,16 @@ export class HaDataTable extends LitElement {
     const {labels, columns, locale, primary, groupBy, disabled, search} = state;
     const selection = state.selectable && state.selectionMode;
     const numbers = new Intl.NumberFormat(locale);
-    const dataColumns = columns.length, narrow = columns.filter(column => column.id === primary || column.showNarrow);
+    const narrow = columns.filter(column => column.id === primary || column.showNarrow);
     const tracks = (cells: readonly string[], iconWidth: number, selectionWidth: number) => [
       selection ? `${selectionWidth}px` : '', view.hasIcons ? `${iconWidth}px` : '', ...cells, view.hasActions ? '48px' : '',
     ].filter(Boolean).join(' ');
-    const wideCells = columns.map(() => 'minmax(128px, 1fr)');
+    const minimumFlexibleWidth = 128;
+    const wideCells = columns.map(column => column.width === undefined ? `minmax(${minimumFlexibleWidth}px, 1fr)` : `${column.width}px`);
+    const wideMinimum = columns.reduce((total, column) => total + (column.width ?? minimumFlexibleWidth), 0);
     const narrowCells = narrow.map(column => column.id === primary ? 'minmax(96px, 3fr)' : 'minmax(56px, 1fr)');
     const styles = styleMap({'--_table-wide': tracks(wideCells, 64, 60), '--_table-narrow': tracks(narrowCells, 40, 48),
-      '--_table-min': `${dataColumns * 128 + (selection ? 60 : 0) + (view.hasIcons ? 64 : 0) + (view.hasActions ? 48 : 0)}px`,
+      '--_table-min': `${wideMinimum + (selection ? 60 : 0) + (view.hasIcons ? 64 : 0) + (view.hasActions ? 48 : 0)}px`,
       '--_table-narrow-min': `${96 + (narrow.length - 1) * 56 + (selection ? 48 : 0) + (view.hasIcons ? 40 : 0) + (view.hasActions ? 48 : 0)}px`});
     const surface = html`<div class="frame" part="frame" lang=${locale} ?data-integrated=${search !== undefined}>
       ${search === undefined ? html`<div class="toolbar" part="tools">${this.#selectionTool(state)}${this.#columnTools(state)}</div>` : nothing}
