@@ -9,6 +9,10 @@ const renamed = 'Entrance temperature sensor';
 const hallRoute = /#\/devices\/hall-sensor$/u;
 const editRoute = /#\/devices\/hall-sensor\/edit$/u;
 
+function nativeTabKey(page: Page) {
+  return process.platform === 'darwin' && page.context().browser()?.browserType().name() === 'webkit' ? 'Alt+Tab' : 'Tab';
+}
+
 async function assertSectionBar(scope: Page | FrameLocator | Locator, compact: boolean, viewportBottom = false) {
   const shell = scope.locator('vyp-ha-app-shell');
   const bar = shell.locator(compact ? '.bottom-navigation' : 'header .wide-navigation');
@@ -167,9 +171,9 @@ async function exerciseStandalone(page: Page, url: string) {
   await page.keyboard.press('Escape');
   assert.equal(await drawer.evaluate(element => element.matches(':focus')), true);
   const overflow = page.getByRole('button', {name: 'Menu', exact: true});
-  await search.press('Tab');
+  await search.press(nativeTabKey(page));
   assert.equal(await page.getByRole('button', {name: 'Clear search'}).evaluate(element => element.matches(':focus')), true);
-  await page.keyboard.press('Tab');
+  await page.keyboard.press(nativeTabKey(page));
   assert.equal(await overflow.evaluate(element => element.matches(':focus')), true);
   await page.keyboard.press('Enter');
   await reset.waitFor();
@@ -177,7 +181,7 @@ async function exerciseStandalone(page: Page, url: string) {
   await reset.waitFor({state: 'hidden'});
   assert.equal(await overflow.evaluate(element => element.matches(':focus')), true);
   assert.equal(await search.inputValue(), 'Hall');
-  await page.keyboard.press('Tab');
+  await page.keyboard.press(nativeTabKey(page));
   assert.equal(await page.getByRole('button', {name: 'Filters', exact: true}).evaluate(element => element.matches(':focus')), true);
   await overflow.press('Enter');
   await reset.press('Enter');
@@ -392,7 +396,7 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
     const scrollBody = element.querySelector<HTMLElement>('[part="body"]')!;
     return scrollBody.scrollHeight > scrollBody.clientHeight && element.scrollWidth === element.clientWidth;
   }), true);
-  await translatedInput.press('Tab');
+  await translatedInput.press(nativeTabKey(page));
   assert.equal(await dialog.evaluate(host => host.contains(host.ownerDocument.activeElement)), true,
     'Tab cannot move focus from the top-layer editor to the background');
   await dialog.getByRole('button', {name: 'Cancelar'}).click();
@@ -835,6 +839,51 @@ async function exerciseRegistryColumns(page: Page, url: string) {
   assert.equal(await translatedSearch.getAttribute('placeholder'), 'Buscar 3 dispositivos');
 }
 
+async function exerciseRegistryHeader(page: Page, url: string) {
+  await page.setViewportSize({width: 1280, height: 900});
+  await page.goto(url + '?list=registry');
+  const shell = page.locator('vyp-ha-app-shell');
+  const search = page.getByRole('searchbox', {name: 'Search devices', exact: true});
+  const back = page.getByRole('link', {name: 'Back to integrations', exact: true});
+  const overflow = await assertWideList(page);
+  assert.equal(await back.getAttribute('href'), '#/integrations');
+  assert.equal(await page.getByRole('button', {name: 'Reset view', exact: true}).count(), 0);
+  assert.equal(await search.evaluate(input => getComputedStyle(input, '::placeholder').color), 'rgb(152, 152, 152)');
+  const leadOffset = (link: Locator) => link.evaluate(node => {
+    const header = node.assignedSlot!.parentElement!.getBoundingClientRect();
+    const box = node.getBoundingClientRect();
+    const start = node.matches(':dir(rtl)') ? header.right - box.right : box.x - header.x;
+    return [start, box.y - header.y, box.width, box.height];
+  });
+  assert.deepEqual(await leadOffset(back), [12, 3.5, 48, 48]);
+  await search.fill('Hall');
+  await overflow.press('Enter');
+  await page.getByRole('menuitem', {name: 'Reset view', exact: true}).press('Enter');
+  assert.equal(await search.inputValue(), '');
+  await back.focus();
+  await page.setViewportSize({width: 871, height: 760});
+  assert.ok((await page.locator('vyp-ha-search-filters .search').boundingBox())!.width > 160);
+  assert.equal((await page.getByRole('button', {name: 'Enter selection mode', exact: true}).boundingBox())?.width, 34);
+  assert.equal(await back.evaluate(link => link.matches(':focus')), true);
+  await page.setViewportSize({width: 360, height: 760});
+  await assertCompactList(page, 52);
+  assert.deepEqual(await leadOffset(back), [4, 3.5, 48, 48]);
+  const filters = page.getByRole('button', {name: 'Filters', exact: true});
+  assert.equal((await filters.boundingBox())?.y, 68);
+  assert.equal(await shell.getByRole('button', {name: 'Open navigation'}).count(), 0);
+  assert.equal(await back.evaluate(link => link.matches(':focus')), true);
+  await back.press('Enter');
+  await page.waitForURL(/#\/integrations$/u);
+  await page.getByRole('table', {name: 'Integrations', exact: true}).waitFor();
+  await page.goBack();
+  await back.waitFor();
+  await page.goto(url + '?list=registry&locale=es&dir=rtl');
+  const translated = page.getByRole('link', {name: 'Volver a integraciones', exact: true});
+  await translated.waitFor();
+  assert.deepEqual(await leadOffset(translated), [4, 3.5, 48, 48]);
+  await assertCompactList(page, 52);
+}
+
 async function exerciseRegistryAdd(page: Page, url: string) {
   await page.setViewportSize({width: 320, height: 760});
   await page.goto(url + '?list=registry&simulate=retry');
@@ -842,7 +891,7 @@ async function exerciseRegistryAdd(page: Page, url: string) {
   await trigger.waitFor();
   const offset = () => trigger.evaluate(button => {
     const box = button.getBoundingClientRect();
-    return [innerWidth - box.right, innerHeight - box.bottom, box.height];
+    return [innerWidth - box.right, innerHeight - box.bottom, box.height].map(value => Number(value.toFixed(3)));
   });
   assert.deepEqual(await offset(), [16, 84, 48]);
   await trigger.press('Enter');
@@ -964,6 +1013,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     await exerciseSameDocument(page, url);
     await exerciseRegistryScroll(page, parent, url);
     await exerciseRegistryColumns(page, url);
+    await exerciseRegistryHeader(page, url);
     await exerciseRegistryAdd(page, url);
     assert.deepEqual(errors, []);
     assert.deepEqual(dataRequests, []);
@@ -979,6 +1029,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
         onePageWithoutPager: true, fixedSearchAndNavigation: true, lastRowOpens: true},
       registryColumns: {wideProportionalSizing: true, compactFixedBatteryWidth: 101, retainedHiddenColumn: true,
         metadataSearch: true, searchPlaceholderUsesFilterCount: true, localizedSearchPlaceholder: true},
+      registryHeader: {leadingLink: true, compactRtl: true, focusOnResize: true, resetInOverflow: true},
       registryAdd: {compactAndWideOffsets: true, brandSearchAndKeyboard: true, localizedBrandChooser: true, cancelRestoresFocus: true,
         saveRetry: true, selectedBrandOnNewDevice: true, itemAddedToList: true},
       compactReadings: {widths: [320, 360, 411, 768], localizedSingleLineStatus: true, longRowName: true, containedSelection: true},

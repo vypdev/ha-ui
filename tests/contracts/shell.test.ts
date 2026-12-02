@@ -10,6 +10,7 @@ describe('shell presentation state', () => {
     expect(state.drawerOpen).toBe(true);
     expect(Object.isFrozen(state)).toBe(true);
     expect(shellState({title: 'Devices', compactToolbar: true}).compactToolbar).toBe(true);
+    expect(shellState({title: 'Devices', compactToolbar: true, compactToolbarLeading: true}).compactToolbarLeading).toBe(true);
     expect(shellState({title: 'Devices', compactToolbar: false})).toEqual(shellState({title: 'Devices'}));
     expect(shellState({title: 'Devices', subpageNavigation: true}).subpageNavigation).toBe(true);
     expect(shellState({title: 'Devices', subpageNavigation: false})).toEqual(shellState({title: 'Devices'}));
@@ -24,7 +25,7 @@ describe('shell presentation state', () => {
   it('rejects invalid labels and requests or opening a second drawer inside a host page', () => {
     for (const raw of [null, [], 4, {title: 'Home', [Symbol()]: 'unknown'}, {title: 'Home', extra: true},
       {title: ''}, {title: 'Home', context: 'outside'}, {title: 'Home', drawerOpen: true},
-      {title: 'Home', drawerOpen: 'true'}, {title: 'Home', compactToolbar: 'true'},
+      {title: 'Home', drawerOpen: 'true'}, {title: 'Home', compactToolbar: 'true'}, {title: 'Home', compactToolbarLeading: 'true'},
       {title: 'Home', subpageNavigation: 'true'}, {title: 'Home', navigationLabel: ''},
       {title: 'Home', openLabel: ''}, {title: 'Home', closeLabel: ''}]) {
       expect(() => shellState(raw)).toThrow('invalid_shell');

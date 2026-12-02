@@ -136,6 +136,23 @@ vyp-ha-app-shell[data-reference-device-detail]::part(title) {
   --vyp-ha-primary: var(--secondary-text-color, #5e5e5e);
 }
 
+.reference-registry-back {
+  display: grid;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: 50%;
+  color: var(--sidebar-icon-color, var(--secondary-text-color, #595959));
+}
+
+.reference-registry-back[hidden] {display: none;}
+.reference-registry-back svg {inline-size: 24px; block-size: 24px;}
+.reference-registry-back:focus-visible {outline: var(--wa-focus-ring, 2px solid currentColor); outline-offset: -2px;}
+
+@media (hover: hover) {
+  .reference-registry-back:hover {background: color-mix(in srgb, currentColor 8%, transparent);}
+}
+
 .reference-device-detail {
   box-sizing: border-box;
   max-inline-size: 1280px;

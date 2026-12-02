@@ -966,7 +966,7 @@
       ],
       "scenario": "Standalone shell/header/sidebar/drawer works at desktop/tablet/phone widths, including keyboard overlay dismissal, scroll and focus return.",
       "status": "partial",
-      "evidence": "The standalone shell docks its sidebar above 870 px of container width and uses a modal drawer at 870 px or less. Home Assistant uses the same breakpoint for viewport width. The registry puts the overflow menu in the wide header and beside the compact search field. At 871 px the docked sidebar leaves a narrow table, which keeps the desktop search and row heights. The compact keyboard order is search, clear, overflow and filters. Installed tests cover retained input across width changes, keyboard dismissal, cancellation, focus return and teardown. The new floating action slot matched the native Add device button bounds in 36 comparisons and kept the final row above the button. See registryResponsiveToolbarQualification, compactRegistryOverflowQualification and registryFloatingActionQualification."
+      "evidence": "The standalone shell docks its sidebar above 870 px of container width and uses a modal drawer at 870 px or less. Home Assistant uses the same breakpoint for viewport width. The registry opts to show its Back link at both sizes and puts Reset view in the wide and compact overflow menus. The Back target and search field matched native bounds in 36 comparisons, including each browser's intrinsic width at 871 px. Installed tests cover retained input across width changes, keyboard dismissal, cancellation, focus return and teardown. Six genuine Ingress journeys also preserved focus and the search query while changing appearance and navigating. The floating action slot matched the native Add device button bounds in 36 comparisons and kept the final row above the button. See registryResponsiveToolbarQualification, compactRegistryOverflowQualification, registryFloatingActionQualification and registryHeaderParity."
     },
     {
       "id": "HAUI-NativeKit-I46-C039",
@@ -14738,6 +14738,55 @@
       "packedSsr": "e209317653461d7f333675243ed7f39e530420a338cd42a9494ff11106fa1f76"
     },
     "remaining": "The integration supplies the host-side adapter. The stock panel does not automatically publish this protocol. The Arabic journey measures language and layout direction. The demo copy is available in English and Spanish. Physical mobile and Companion acceptance and matching-revision remote CI remain open."
+  },
+  "registryHeaderParity": {
+    "reference": "Unmodified Home Assistant Demo registry, Core 2026.11.3 and frontend 20261028.8. The baseline and candidate used the same 63 device rows, English labels, local fonts and matching integration brand assets.",
+    "upstream": {
+      "url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/layouts/hass-tabs-subpage.ts",
+      "sha256": "9f58dc438c83718ca75c20c055a1cd621f2c41331d94d04ae2d26634840a41ca"
+    },
+    "candidate": "The optional compact leading slot keeps a single Back link through resizing and live appearance changes. The example uses its Integrations route as the destination. Reset view is available in both overflow menus. The integrated search uses the field placeholder token and its intrinsic minimum at desktop widths. The projected selection command retains its 34 px target.",
+    "baselineSourceRevision": "eb1028b7130eaf9a0bcf4f3fcc2f31dba35d8f50",
+    "baselineCoreArchiveSha256": "bc2248907fa41086e6f69b8c7291ec1ee0430ca35fc22c22c9ab90e8eb1defc0",
+    "coreCohort": "sha256:4483b44273859db61bd2cbb93a08b46517d8dda286c541b8c1900c43cdf4ff42",
+    "installedCoreArchiveSha256": "8f7a5c03ea002489e1e8737e6d56c1bac4d60b476c057f0df62c22ab95a35396",
+    "matrix": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "widthsCssPixels": [320, 360, 768, 870, 871, 1280], "heightCssPixels": 840,
+      "themes": ["light", "dark"], "locale": "en-US", "direction": "ltr", "devicePixelRatio": 1,
+      "pairs": 36, "equalBackAndSearchBounds": 36, "equalIconColorAndSearchTypography": 36,
+      "compactCommandAndFirstRowTopAt360CssPixels": [68, 113],
+      "searchWidthAt871CssPixels": {"Chromium": 186, "Firefox": 210.33334350585938, "WebKit": 220}
+    },
+    "raster": {
+      "headerRegion": "Top 112 CSS pixels of the content, excluding the docked global sidebar when present.",
+      "pairsWithFewerChangedPixelsAndLowerChannelDelta": 36,
+      "fewerChangedPixelsPerHeaderAndViewport": [1099, 7087],
+      "remainingChangedViewportPixelsPercent": [3.1363, 8.5095]
+    },
+    "nativeIngress": {
+      "environment": "Home Assistant OS 18.4/Core 2026.11.3/Supervisor 2026.11.0, ARM64.",
+      "journeys": 6, "hostWidthsCssPixels": [360, 1280], "iframeWidthsCssPixels": [360, 1024],
+      "matchedAssetBytesPerJourney": 14, "anonymousStatus": 401, "applicationErrors": 0, "assetFailures": 0,
+      "assertions": "All three engines opened the protected production build. Switching from English light LTR to Spanish dark RTL preserved Back focus and the active search. Keyboard navigation opened Integrations and the Devices route retained the search. Reset view was exposed through a single overflow."
+    },
+    "localVerification": {"sourceTestsPassed": 3118, "testFiles": 233, "fullyCoveredAuthoredFiles": 284,
+      "allFourCoverageMetricsPercent": 100, "installedBindings": ["React", "Vue", "Angular", "Svelte"],
+      "packedReferencePages": ["list", "detail", "edit"], "packedReferenceEngines": ["Chromium", "Firefox", "WebKit"],
+      "packedReferenceContexts": ["standalone", "separately served iframe", "same document"]},
+    "receiptSha256": {
+      "stockDesktopAndCompact": "971f339ed0737ba58dafb64a5a3ab018c27b5bbe8ea3004305647d566b193e8c",
+      "stockCompactCommands": "9f69911f059be64b2e6a5a360ef9c4c9e7a4cf82fd50ddda3c885eeea50cd5bd",
+      "pairedRegistry": "5a2f46ea2fb2cbe84f5e91dda1631e4a800374a8a89b4bd0d444f5fc62c7102a",
+      "installedFrameworks": "b8eb5c96ecb77fb65fb340f0e930e51e8f79bf2b543cc17a067750fcb48db278",
+      "packedReferencePages": {
+        "Chromium": "59325cf82e9c6a3f7d39b68bf3c1684e0a9f391460c717ec18abd5db83c69aae",
+        "Firefox": "d9c4204d78c904167457e7a3d9f74d540fffed9f0a7b5e284e2b4819c46655a1",
+        "WebKit": "49651c64236bbb3ca55a76b7198d11f27aa3c7d7b650791bb8040138c23bf0dd"
+      },
+      "nativeIngress": "50e4d719390f77591c529d1b35eb65d164e47181235d28f76e5f6cad4c23180c"
+    },
+    "remaining": "The app-owned standalone sidebar and table paint still produce whole-page differences. Physical mobile, Companion and matching-revision remote CI remain open."
   },
   "safariStandalonePageZoom": {
     "candidate": "Standalone production reference app from the deviceDetailComposition bundle, served on loopback. A test observer records trusted input and layout on the three routes.",

@@ -44,6 +44,12 @@ palette, a normal-weight title and a 12 px inline inset. Leave `compactToolbar`
 unset for pages with a standard title and toolbar at every width, including
 device detail pages. [Data table contract](data-table-contract.md)
 
+Set `compactToolbarLeading: true` with `compactToolbar` to keep the `leading`
+slot visible at compact widths. The shell reserves 52 px at inline start
+and gives the leading control the space normally used by the drawer trigger.
+Project a named control with a 48 px target. The registry example projects an
+ordinary link to the Integrations section and puts Reset view in the overflow.
+
 Set `subpageNavigation: true` to project section links through
 `slot="section-navigation"`. The same links appear in the wide header and
 in a sticky bottom bar at 870 px or less. Set `appearance="settings"` on

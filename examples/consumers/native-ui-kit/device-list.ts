@@ -274,7 +274,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
       placeholder,
       groups: [{id: 'area', label: copy.area, mode: 'multiple', selected: selectedAreas,
         options: [...areas, 'unassigned'].map(id => ({id, label: areaName(copy, id === 'unassigned' ? null : id)}))}],
-      actions: [{id: 'reset', label: copy.reset}],
+      actions: registry ? [] : [{id: 'reset', label: copy.reset}],
       results: filtered.length ? {phase: 'ready', count: filtered.length} : {phase: 'empty', message: copy.noResults},
     });
     element.state = dataTableState({

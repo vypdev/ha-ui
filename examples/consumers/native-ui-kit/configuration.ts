@@ -87,6 +87,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   const sidebar = document.createElement('vyp-ha-list');
   const sections = document.createElement('vyp-ha-tabs');
   const back = document.createElement('vyp-ha-button');
+  const registryBack = document.createElement('a');
   const edit = document.createElement('vyp-ha-button');
   const add = document.createElement('vyp-ha-button');
   const content = document.createElement('div');
@@ -100,6 +101,10 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   sections.slot = 'section-navigation';
   sections.setAttribute('appearance', 'settings');
   back.slot = 'leading';
+  registryBack.slot = 'leading';
+  registryBack.className = 'reference-registry-back';
+  registryBack.href = routeHref(sectionRoute('integrations'));
+  registryBack.append(backIcon.cloneNode(true));
   edit.slot = 'actions';
   back.className = 'reference-device-toolbar-button';
   edit.className = 'reference-device-toolbar-button';
@@ -109,7 +114,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   back.append(backIcon);
   edit.append(editIcon);
   add.append(toolbarIcon(document, 'M19 13H13V19H11V13H5V11H11V5H13V11H19V13Z'));
-  shell.append(sidebar, back, edit, sections, content, toast, add);
+  shell.append(sidebar, back, registryBack, edit, sections, content, toast, add);
 
   let devices = [...(options.devices ?? initialDevices)];
   const labelRegistry = createLabelRegistry();
@@ -131,6 +136,11 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
 
   back.addEventListener('ha-press-request', event => {
     if (!event.defaultPrevented) navigate({kind: 'list'});
+  });
+  registryBack.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    navigate(sectionRoute('integrations'));
   });
   edit.addEventListener('ha-press-request', event => {
     if (!event.defaultPrevented && route.kind === 'detail') navigate({kind: 'edit', id: route.id});
@@ -316,9 +326,10 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
     const device = devices.find(item => item.id === activeId);
     const section = route.kind === 'section' ? route.section : 'devices';
     const title = device?.name ?? (section === 'devices' ? copy.devices : copy[section]);
+    const registryList = options.deviceList === 'registry' && route.kind === 'list';
     shell.state = shellState({title,
       context: options.context === 'standalone' ? 'standalone' : 'embedded', drawerOpen,
-      compactToolbar: route.kind === 'list', subpageNavigation: !device,
+      compactToolbar: route.kind === 'list', compactToolbarLeading: registryList, subpageNavigation: !device,
       navigationLabel: copy.navigation, openLabel: copy.openNavigation, closeLabel: copy.closeNavigation});
     if (!device) {
       sections.state = navigationState({
@@ -331,8 +342,10 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
     }
     sidebar.state = listState({label: copy.navigation, items: [{id: 'devices', label: copy.devices, href: routeHref({kind: 'list'}), current: route.kind === 'list'}]});
     back.hidden = !device;
+    registryBack.hidden = !registryList;
+    registryBack.setAttribute('aria-label', copy.registryBack);
     edit.hidden = !device;
-    add.hidden = options.deviceList !== 'registry' || route.kind !== 'list';
+    add.hidden = !registryList;
     shell.toggleAttribute('data-reference-device-detail', !!device);
     back.state = buttonState({label: copy.back, iconOnly: true, variant: 'plain'});
     edit.state = buttonState({label: copy.edit, iconOnly: true, variant: 'plain'});

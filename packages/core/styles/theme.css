@@ -1116,6 +1116,7 @@
     --clear-background-color: #111111;
     --primary-text-color: #e1e1e1;
     --secondary-text-color: #9b9b9b;
+    --sidebar-icon-color: rgba(225, 225, 225, 0.6);
     --disabled-text-color: #6f6f6f;
     --divider-color: rgba(225, 225, 225, 0.12);
     --outline-color: rgba(225, 225, 225, 0.12);
@@ -1179,6 +1180,7 @@
     --clear-background-color: #111111;
     --primary-text-color: #e1e1e1;
     --secondary-text-color: #9b9b9b;
+    --sidebar-icon-color: rgba(225, 225, 225, 0.6);
     --disabled-text-color: #6f6f6f;
     --divider-color: rgba(225, 225, 225, 0.12);
     --outline-color: rgba(225, 225, 225, 0.12);

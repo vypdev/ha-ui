@@ -120,6 +120,7 @@ export class HaSearchFilters extends LitElement {
     .table-search > slot {display: none;}
     .table-commands {display: contents;}
     .table-commands > .toggle, ::slotted([slot=before-search]) {order: -2;}
+    ::slotted([slot=before-search]) {flex: none;}
     :host([data-vyp-ha-table-toolbar]) .search {order: -1;}
     :host([data-vyp-ha-table-toolbar]) .toolbar {
       box-sizing: border-box; min-block-size: 56px; padding: 5px 16px;
@@ -141,6 +142,9 @@ export class HaSearchFilters extends LitElement {
       gap: 0; padding-inline-start: var(--ha-space-2, 8px); color: var(--primary-text-color, #141414);
     }
     :host([data-vyp-ha-table-toolbar]) .search input {padding-inline: var(--ha-space-1, 4px) 0;}
+    :host([data-vyp-ha-table-toolbar]) input[type=search]::placeholder {
+      color: var(--vyp-ha-field-placeholder, var(--ha-color-neutral-60, #989898));
+    }
     :host([data-vyp-ha-table-toolbar]) :is(.search,.toggle) svg {inline-size: 18px; block-size: 18px;}
     .filter-count {
       position: absolute; inset-block-start: -5px; inset-inline-end: -5px;
@@ -158,7 +162,8 @@ export class HaSearchFilters extends LitElement {
       :host([data-vyp-ha-table-toolbar]) .toolbar {flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;}
       :host([data-vyp-ha-table-toolbar]) .commands {flex: none; flex-wrap: nowrap;}
       :host([data-vyp-ha-table-toolbar]) .toggle {flex: none; white-space: nowrap;}
-      :host([data-vyp-ha-table-toolbar]) .search {flex-basis: 160px; min-inline-size: 160px;}
+      :host([data-vyp-ha-table-toolbar]) .search {flex-basis: 160px; min-inline-size: min-content;}
+      :host([data-vyp-ha-table-toolbar]) .search input {padding-inline-end: var(--ha-space-2, 8px);}
       @media (pointer: fine) {
         :host([data-vyp-ha-table-toolbar]) :is(.search, .toggle) {
           min-block-size: 32px; border-radius: var(--ha-border-radius-lg, 10px);
@@ -191,12 +196,12 @@ export class HaSearchFilters extends LitElement {
       }
       .table-commands {
         box-sizing: border-box; display: flex; flex-wrap: nowrap; align-items: center;
-        gap: var(--ha-space-4, 16px); min-block-size: 57px; padding: 5px 16px;
+        gap: var(--ha-space-4, 16px); min-block-size: 57px; padding: 5px 16px 6px;
         overflow-x: auto; scrollbar-width: none;
         border-block: 1px solid var(--_divider);
       }
       .table-commands > * {flex: none; order: 0;}
-      ::slotted([slot=before-search]) {flex: none; order: 0;}
+      ::slotted([slot=before-search]) {order: 0;}
       .table-commands .commands {flex-wrap: nowrap; gap: var(--ha-space-4, 16px); margin-inline-start: auto;}
       .table-commands button {white-space: nowrap;}
       @media (pointer: fine) {

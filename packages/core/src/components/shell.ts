@@ -75,6 +75,11 @@ export class HaAppShell extends LitElement {
       pointer-events: none;
     }
     .main[data-compact-toolbar] > header > :is(slot, .actions) {display: none;}
+    .main[data-compact-leading] > header > slot[name=leading] {
+      display: flex;
+      pointer-events: auto;
+      color: var(--sidebar-icon-color, var(--secondary-text-color, #595959));
+    }
     .main[data-compact-toolbar] h1, header:has(> .wide-navigation) h1 {
       position: absolute;
       inline-size: 1px;
@@ -94,7 +99,8 @@ export class HaAppShell extends LitElement {
       --ha-compact-toolbar-background: var(--sidebar-background-color, var(--app-header-background-color, var(--card-background-color, #fff)));
       --ha-compact-toolbar-search-action-color: var(--sidebar-icon-color, var(--secondary-text-color, #595959));
     }
-    .shell[data-standalone] .main[data-compact-toolbar] > .content {
+    .shell[data-standalone] .main[data-compact-toolbar] > .content,
+    .main[data-compact-leading] > .content {
       --ha-compact-toolbar-leading-space: 52px;
     }
     .main:has(> .bottom-navigation) {
@@ -248,6 +254,9 @@ export class HaAppShell extends LitElement {
     const state = this.state;
     if (!state) return nothing;
     const standalone = state.context === 'standalone';
+    const compactToolbar = this.#compact && state.compactToolbar;
+    const compactLeading = compactToolbar && state.compactToolbarLeading;
+    const showDrawer = standalone && this.#compact && !compactLeading;
     const navigation = html`
       <div class="drawer-title" part="sidebar-heading">
         <span id="drawer-heading">${state.navigationLabel}</span>
@@ -260,14 +269,15 @@ export class HaAppShell extends LitElement {
     `;
     return html`
       <div class="shell" ?data-standalone=${standalone} ?data-docked=${standalone && !this.#compact}>
-        ${standalone ? this.#compact ? html`
+        ${showDrawer ? html`
           <dialog id="drawer" class="sidebar" part="sidebar" aria-labelledby="drawer-heading"
             @cancel=${this.#cancel} @click=${this.#backdrop}>${navigation}</dialog>
-          ` : html`<aside class="sidebar" part="sidebar">${navigation}</aside>` : nothing}
-        <div class="main" ?data-compact-toolbar=${this.#compact && state.compactToolbar}
+          ` : nothing}
+        ${standalone && !this.#compact ? html`<aside class="sidebar" part="sidebar">${navigation}</aside>` : nothing}
+        <div class="main" ?data-compact-toolbar=${compactToolbar} ?data-compact-leading=${compactLeading}
           ?data-wide-toolbar=${!this.#compact && (state.compactToolbar || state.subpageNavigation)}>
           <header part="header">
-            ${standalone && this.#compact ? html`
+            ${showDrawer ? html`
               <button type="button" class="toggle" part="drawer-trigger" aria-label=${state.openLabel}
                 aria-controls="drawer" aria-expanded=${String(state.drawerOpen)} @click=${() => this.#request('toggle')}>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6H21V8H3ZM3 11H21V13H3ZM3 16H21V18H3Z"></path></svg>

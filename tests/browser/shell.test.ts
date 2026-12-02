@@ -46,6 +46,29 @@ describe('application shell', () => {
     expect(() => registerAppShell({get: () => class extends HTMLElement {}} as unknown as CustomElementRegistry)).toThrow();
   });
 
+  it('projects the compact leading action in both contexts and keeps its focus through resize', async () => {
+    const {host, base} = await shell('standalone', 320);
+    const link = document.createElement('a');
+    link.slot = 'leading';
+    link.href = '#integrations';
+    link.textContent = 'Back to integrations';
+    host.append(link);
+    host.state = {...base, compactToolbar: true, compactToolbarLeading: true};
+    await expect.element(page.getByRole('link', {name: 'Back to integrations'})).toBeVisible();
+    expect(host.shadowRoot!.querySelector('dialog')).toBeNull();
+    expect(host.shadowRoot!.querySelector('[part=drawer-trigger]')).toBeNull();
+    const content = host.shadowRoot!.querySelector('[part=content]')!;
+    expect(getComputedStyle(content).getPropertyValue('--ha-compact-toolbar-leading-space').trim()).toBe('52px');
+    link.focus();
+    host.style.width = '871px';
+    await expect.poll(() => host.shadowRoot!.querySelector('[data-compact-leading]')).toBeNull();
+    expect(document.activeElement).toBe(link);
+    host.state = {...host.state!, context: 'embedded'};
+    host.style.width = '320px';
+    await expect.poll(() => getComputedStyle(content).getPropertyValue('--ha-compact-toolbar-leading-space').trim()).toBe('52px');
+    expect(document.activeElement).toBe(link);
+  });
+
   it('keeps projected floating actions above the bottom navigation and mirrors safe insets', async () => {
     const {host, base} = await shell('standalone', 320);
     host.style.setProperty('--ha-shell-min-block-size', '350px');

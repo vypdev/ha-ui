@@ -8,6 +8,7 @@ export interface ShellState {
   readonly closeLabel: string;
   readonly drawerOpen: boolean;
   readonly compactToolbar?: boolean;
+  readonly compactToolbarLeading?: boolean;
   readonly subpageNavigation?: boolean;
 }
 
@@ -35,17 +36,19 @@ function record(raw: unknown, keys: readonly string[]): Record<string, unknown> 
 
 export function shellState(raw: unknown): ShellState {
   const {
-    title, context = 'embedded', drawerOpen = false, compactToolbar = false, subpageNavigation = false,
+    title, context = 'embedded', drawerOpen = false, compactToolbar = false, compactToolbarLeading = false, subpageNavigation = false,
     navigationLabel = 'Application navigation', openLabel = 'Open navigation', closeLabel = 'Close navigation',
-  } = record(raw, ['title', 'context', 'drawerOpen', 'compactToolbar', 'subpageNavigation', 'navigationLabel', 'openLabel', 'closeLabel']);
+  } = record(raw, ['title', 'context', 'drawerOpen', 'compactToolbar', 'compactToolbarLeading', 'subpageNavigation', 'navigationLabel', 'openLabel', 'closeLabel']);
   if (!presentationText(title, 256)
     || !presentationText(navigationLabel, 256) || !presentationText(openLabel, 256) || !presentationText(closeLabel, 256)
     || (context !== 'embedded' && context !== 'standalone')
     || typeof compactToolbar !== 'boolean'
+    || typeof compactToolbarLeading !== 'boolean'
     || typeof subpageNavigation !== 'boolean'
     || typeof drawerOpen !== 'boolean' || (drawerOpen && context === 'embedded')) throw new ShellInputError();
   return Object.freeze({title, context, navigationLabel, openLabel, closeLabel, drawerOpen,
-    ...(compactToolbar ? {compactToolbar} : {}), ...(subpageNavigation ? {subpageNavigation} : {})});
+    ...(compactToolbar ? {compactToolbar} : {}), ...(compactToolbarLeading ? {compactToolbarLeading} : {}),
+    ...(subpageNavigation ? {subpageNavigation} : {})});
 }
 
 export function shellIntent(raw: unknown): ShellIntent {
