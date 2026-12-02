@@ -12,6 +12,7 @@ type Story = StoryObj<PickerArgs>;
 export const Entity: Story = {};
 export const Area: Story = {args: {kind: 'area', value: 'kitchen', rtl: true}};
 export const Icon: Story = {args: {kind: 'icon', value: 'mdi:lightbulb'}};
+export const Color: Story = {args: {kind: 'color', value: 'teal'}};
 export const MissingArea: Story = {args: {kind: 'area', value: 'unknown', empty: true}};
 export const Disabled: Story = {args: {kind: 'icon', value: 'mdi:door', disabled: true}};
 export const Interactive: Story = {

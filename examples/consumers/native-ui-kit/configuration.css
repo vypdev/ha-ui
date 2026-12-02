@@ -86,7 +86,7 @@ vyp-ha-app-shell[data-reference-device-detail]::part(title) {
   padding-block-end: var(--ha-space-5, 20px);
 }
 
-.reference-label-fields > :is(vyp-ha-picker, vyp-ha-select) {
+.reference-label-fields > vyp-ha-picker {
   margin-block-end: var(--ha-space-5, 20px);
 }
 

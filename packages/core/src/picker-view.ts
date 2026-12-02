@@ -1,5 +1,9 @@
 import type {PickerKind, PickerOption, PickerState} from './picker-contracts.js';
 
+export function colorPickerOption(id: string, label = id, description = ''): PickerOption {
+  return {id, label, description, color: id, group: '', keywords: [], iconPath: null, disabled: false, unavailable: false};
+}
+
 interface IndexedOption {
   readonly option: PickerOption;
   readonly id: string;
@@ -33,6 +37,7 @@ export interface PickerView {
   readonly selectable: readonly PickerOptionRow[];
   readonly count: number;
   readonly height: number;
+  readonly noMatchesBeforeCustom?: boolean;
 }
 
 function fold(value: string, locale: string): string {
@@ -41,8 +46,11 @@ function fold(value: string, locale: string): string {
 
 export function pickerIndex(state: PickerState): PickerIndex {
   const {kind, locale, options} = state;
+  const value = state.value;
+  const choices = kind === 'color' && value?.startsWith('#') && !options.some(option => option.id === value)
+    ? [...options, colorPickerOption(value)] : options;
   return {
-    kind, locale, entries: options.map(option => {
+    kind, locale, entries: choices.map(option => {
       const id = fold(option.id, locale);
       const name = fold(option.label, locale);
       return {option, id, name, fields: [id, name, ...[option.group, option.description, ...option.keywords].map(field => fold(field, locale))]};
@@ -59,15 +67,17 @@ function match(item: IndexedOption, query: string, tokens: readonly string[], ki
   return tokens.every(token => item.fields.some(field => field.includes(token))) ? 4 : -1;
 }
 
-export function pickerView(index: PickerIndex, value: string): PickerView {
+export function pickerView(index: PickerIndex, value: string, custom?: PickerOption): PickerView {
   const query = fold(value, index.locale);
   const tokens = query.split(' ');
-  const matches = query
+  const matches = (query
     ? index.entries.map(entry => ({entry, rank: match(entry, query, tokens, index.kind)}))
       .filter(match => match.rank >= 0).sort((a, b) => a.rank - b.rank).map(match => match.entry)
-    : index.entries;
+    : index.entries).map(({option}) => option);
+  const noMatchesBeforeCustom = custom !== undefined && matches.length === 0;
+  if (custom && !matches.some(option => option.id === custom.id)) matches.push(custom);
   const groups = new Map<string, PickerOption[]>();
-  for (const {option} of matches) {
+  for (const option of matches) {
     const bucket = groups.get(option.group);
     if (bucket) bucket.push(option);
     else groups.set(option.group, [option]);
@@ -80,13 +90,13 @@ export function pickerView(index: PickerIndex, value: string): PickerView {
       offset += 32;
     }
     for (const option of options) {
-      const row = {option, offset, height: option.description || option.unavailable ? 64 : 48, position: ++position};
+      const row = {option, offset, height: option.description || option.unavailable ? (index.kind === 'color' ? 65.6 : 64) : 48, position: ++position};
       rows.push(row);
       if (!option.disabled) selectable.push(row);
       offset += row.height;
     }
   }
-  return {rows, selectable, count: matches.length, height: offset};
+  return {rows, selectable, count: matches.length, height: offset, ...(noMatchesBeforeCustom ? {noMatchesBeforeCustom} : {})};
 }
 
 /** Render the list viewport with a buffer on either side. */

@@ -5,6 +5,7 @@ import {feedbackState} from '@vypdev/ha-ui/feedback-contracts';
 import {textFieldState, textFieldValidity} from '@vypdev/ha-ui/field-contracts';
 import {gridState} from '@vypdev/ha-ui/layout-contracts';
 import {areaPickerState} from '@vypdev/ha-ui/picker-contracts';
+import {opaquePickerColor} from '@vypdev/ha-ui/picker';
 import {selectState, type SelectActionDetail} from '@vypdev/ha-ui/select-contracts';
 import {switchState} from '@vypdev/ha-ui/switch-contracts';
 import {textAreaState} from '@vypdev/ha-ui/textarea-contracts';
@@ -81,17 +82,26 @@ function createRegistrationFields(document: Document, change: (value: Partial<Pi
   let previousLocale: string | undefined;
   let previousLabels: readonly string[] | undefined;
   let previousCatalog: readonly RegistryLabel[] | undefined;
+  let previousPalette: string | undefined;
   function refresh(registration: DeviceRegistration, copy: Copy, locale: string, pending: boolean, catalog: readonly RegistryLabel[]) {
-    if (locale !== previousLocale || catalog !== previousCatalog) {
+    let style: CSSStyleDeclaration | undefined;
+    const colors = catalog.map(({color}) => {
+      if (color === null || color.startsWith('#')) return color;
+      style ??= document.defaultView!.getComputedStyle(labels);
+      return opaquePickerColor(document, style.getPropertyValue(`--${color}-color`));
+    });
+    const palette = colors.join('|');
+    if (locale !== previousLocale || catalog !== previousCatalog || palette !== previousPalette) {
       const collator = new Intl.Collator(locale);
       labels.state = selectState({label: copy.addLabel, multiple: true, mode: 'dropdown', chipLayout: 'inline',
         searchLabel: copy.searchLabels, emptyMessage: copy.noLabels, removeLabel: copy.removeLabel, closeLabel: copy.close,
         editChipLabel: copy.editLabel,
         ...(catalog.length < 256 ? {createOption: {label: copy.addNewLabel, suggestion: copy.labelSuggestion}} : {}),
-        options: catalog.map(label => ({value: label.id, label: label.name, color: label.color,
+        options: catalog.map((label, index) => ({value: label.id, label: label.name, color: colors[index],
           iconPath: registryLabelIcons.find(icon => icon.id === label.icon)?.iconPath})).sort((a, b) => collator.compare(a.label, b.label))});
       previousLocale = locale;
       previousCatalog = catalog;
+      previousPalette = palette;
     }
     if (registration.labels !== previousLabels) {
       labels.value = registration.labels;

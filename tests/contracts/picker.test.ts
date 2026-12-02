@@ -1,6 +1,6 @@
 import {describe, expect, test} from 'vitest';
-import {areaPickerState, entityPickerState, iconPickerState, PickerInputError, pickerIntent, pickerState} from '../../packages/core/src/picker-contracts.js';
-import {pickerIndex, pickerView, pickerWindow, type PickerOptionRow} from '../../packages/core/src/picker-view.js';
+import {areaPickerState, colorPickerState, entityPickerState, iconPickerState, PickerInputError, pickerColorCss, pickerIntent, pickerState} from '../../packages/core/src/picker-contracts.js';
+import {colorPickerOption, pickerIndex, pickerView, pickerWindow, type PickerOptionRow} from '../../packages/core/src/picker-view.js';
 
 const iconPath = 'M2 3H22V18H2Z';
 const options = [
@@ -111,4 +111,32 @@ test('uses a bounded window even for an installed icon registry with thousands o
   expect(middle).toHaveLength(13);
   expect(middle[0]).toMatchObject({position: 3998});
   expect(pickerWindow(view, view.height * 2, 336)).toEqual([]);
+});
+
+test('color picker supplies localized theme aliases and admits only opaque literal swatches', () => {
+  const state = colorPickerState({label: 'Color', locale: 'es'});
+  expect(state.options).toHaveLength(25);
+  expect(state.options[0]).toMatchObject({id: 'primary', label: 'Primario', color: 'primary'});
+  expect(state.labels).toMatchObject({customColor: 'Color personalizado', noMatches: 'No se encontraron colores'});
+  expect(colorPickerState({label: 'Color'}).labels.noMatches).toBe('No matching colors found');
+  expect(colorPickerState({label: 'Color', labels: {customColor: 'New color', noMatches: 'Try a color'}, options: []}).labels)
+    .toMatchObject({customColor: 'New color', noMatches: 'Try a color'});
+  expect(colorPickerState({...state, value: '#f0a100'}).options).toBe(state.options);
+  expect(pickerColorCss('primary')).toBe('var(--primary-color)');
+  expect(pickerColorCss('#005a64')).toBe('#005a64');
+  expect(pickerColorCss('var(--background)')).toBeUndefined();
+  for (const color of ['var(--red-color)', 'url(https://example.test)', '#1234', null, 23]) {
+    expect(() => colorPickerState({label: 'Color', options: [{id: 'alarm', label: 'Alarm', color}]})).toThrow(PickerInputError);
+  }
+  expect(() => areaPickerState({label: 'Area', options: [{id: 'office', label: 'Office', color: 'red'}]})).toThrow(PickerInputError);
+  expect(pickerIntent({kind: 'color', reason: 'select', value: '#005a64'})).toEqual({kind: 'color', reason: 'select', value: '#005a64'});
+  expect(pickerIntent({kind: 'color', reason: 'clear', value: null})).toEqual({kind: 'color', reason: 'clear', value: null});
+});
+
+test('a custom swatch cannot duplicate a matching configured color', () => {
+  const index = pickerIndex(colorPickerState({label: 'Color', options: [{id: '#00ffff', label: 'Aquarium'}]}));
+  const view = pickerView(index, 'aqua', colorPickerOption('#00ffff', 'Custom color', 'aqua'));
+  expect(view.count).toBe(1);
+  expect(view.selectable[0].option.label).toBe('Aquarium');
+  expect(view.noMatchesBeforeCustom).toBeUndefined();
 });

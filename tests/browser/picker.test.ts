@@ -1,8 +1,8 @@
 import axe from 'axe-core';
 import {afterEach, expect, test, vi} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
-import {areaPickerState, entityPickerState, iconPickerState, type PickerState} from '../../packages/core/src/picker-contracts.js';
-import {HaPicker, registerPicker} from '../../packages/core/src/components/picker.js';
+import {areaPickerState, colorPickerState, entityPickerState, iconPickerState, type PickerState} from '../../packages/core/src/picker-contracts.js';
+import {HaPicker, opaquePickerColor, registerPicker} from '../../packages/core/src/components/picker.js';
 
 const iconPath = 'M2 3H22V18H2Z';
 const examples = [
@@ -374,4 +374,85 @@ test('recognizes all backdrop edges and releases hidden modal surfaces', async (
   nativeTrigger.click();
   await element.updateComplete;
   expect(ready()).toBeNull();
+});
+
+test('selects live theme aliases and opaque custom colors in the same modal search', async () => {
+  const element = await mount(colorPickerState({label: 'Color', labels: {placeholder: 'Color'}}), 360, 800);
+  element.style.setProperty('--primary-color', '#00639c');
+  const root = element.shadowRoot!;
+  const requests = vi.fn();
+  element.addEventListener('ha-picker-request', event => {
+    requests(event.detail);
+    if (!event.defaultPrevented) element.state = {...element.state!, value: event.detail.value};
+  });
+  await button('Color').click();
+  const scope = page.elementLocator(element);
+  const primary = scope.getByRole('option', {name: 'Primary', exact: true});
+  const swatch = primary.element().querySelector('[part=color-swatch]')!;
+  expect(getComputedStyle(swatch).backgroundColor).toBe('rgb(0, 99, 156)');
+  expect(getComputedStyle(swatch).borderRadius).toBe('50%');
+  expect(swatch.getBoundingClientRect().width).toBe(20);
+  await primary.click();
+  expect(requests).toHaveBeenLastCalledWith({kind: 'color', reason: 'select', value: 'primary'});
+  const preview = root.querySelector('.trigger [part=color-swatch]')!;
+  expect(getComputedStyle(preview).backgroundColor).toBe('rgb(0, 99, 156)');
+  element.style.setProperty('--primary-color', '#aabbcc');
+  expect(getComputedStyle(preview).backgroundColor).toBe('rgb(170, 187, 204)');
+  await button('Color Primary').click();
+  await search('Search').fill('transparent');
+  await expect.element(scope.getByRole('status')).toHaveTextContent('No matching colors found');
+  await expect.element(match(/Custom color/u)).not.toBeInTheDocument();
+  await search('Search').fill('rgb(34, 51, 68)');
+  await expect.element(scope.getByRole('status')).toHaveTextContent('No matching colors found');
+  await expect.element(match(/Custom color.*rgb/u)).toBeVisible();
+  await userEvent.keyboard('{Enter}');
+  expect(requests).toHaveBeenLastCalledWith({kind: 'color', reason: 'select', value: '#223344'});
+  expect(element.state?.value).toBe('#223344');
+  expect(root.activeElement?.className).toBe('trigger');
+  await button('Color #223344').click();
+  await search('Search').fill('#223344');
+  await expect.element(match('#223344')).toBeVisible();
+  await search('Search').fill('rgb(34, 51, 68)');
+  await expect.element(match('#223344')).toBeVisible();
+  await userEvent.keyboard('{Escape}');
+  await button('Color #223344').click();
+  (button('Close').element() as HTMLButtonElement).focus();
+  await userEvent.keyboard('{Escape}');
+  await expect.element(popup('Color')).not.toBeInTheDocument();
+  await button('Clear selection').click();
+  expect(requests).toHaveBeenLastCalledWith({kind: 'color', reason: 'clear', value: null});
+});
+
+test('color search retains delegated swatches and rejects stale or disabled choices', async () => {
+  const element = await mount(colorPickerState({label: 'Color', labels: {placeholder: 'Color'}, options: [
+    {id: 'picked-color', label: 'Preset', color: '#bbccdd', iconPath},
+    {id: '#aabbcc', label: 'Unavailable color', disabled: true},
+    {id: 'unpainted', label: 'Unpainted color'},
+  ]}));
+  const requests = vi.fn();
+  element.addEventListener('ha-picker-request', requests);
+  await button('Color').click();
+  const old = match('Preset').element() as HTMLElement;
+  expect(old.querySelector('svg path')?.getAttribute('d')).toBe(iconPath);
+  expect(match('Unpainted color').element().querySelector('svg')).not.toBeNull();
+  await search('Search').fill('#abc');
+  await expect.element(match('Unavailable color')).toHaveAttribute('aria-disabled', 'true');
+  old.click();
+  (match('Unavailable color').element() as HTMLElement).click();
+  expect(requests).not.toHaveBeenCalled();
+  element.state = colorPickerState({label: 'Color', value: 'unknown', options: []});
+  await element.updateComplete;
+  expect(element.shadowRoot!.querySelector('[data-missing]')).not.toBeNull();
+});
+
+test('opaque CSS color conversion ignores contextual, invalid and transparent input', () => {
+  expect(opaquePickerColor(document, ' #AABBCC ')).toBe('#aabbcc');
+  expect(opaquePickerColor(document, '#abc')).toBe('#aabbcc');
+  expect(opaquePickerColor(document, 'gold')).toBe('#ffd700');
+  expect(opaquePickerColor(document, 'rgb(1 2 3)')).toBe('#010203');
+  for (const value of ['', 'currentColor', 'var(--primary-color)', 'not-a-color', 'rgb(1 2 3 / .5)']) {
+    expect(opaquePickerColor(document, value)).toBeUndefined();
+  }
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+  expect(opaquePickerColor(document, 'lime')).toBeUndefined();
 });

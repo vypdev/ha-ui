@@ -1017,7 +1017,7 @@
       ],
       "scenario": "Edit/confirmation reference dialog handles validation, pending/error/retry, long content, focus trap and return in standalone and embedded layouts.",
       "status": "partial",
-      "evidence": "The production editor handles required-field feedback, guarded pending state, retry, draft retention, cancellation and restoring the opener. All 48 original and installed device dialog pairs matched the dimensions and the four row rectangles with the same draft. The adaptive label picker matched geometry in 60 compact and 24 desktop comparisons. Creation and editing add 72 paired dialogs with four matching field rectangles each. Three paired workflows also show that a saved label survives discarding its device assignment. Three genuine Ingress journeys in a prior cohort covered label assignment, appearance updates during a draft, save retry and reopening with the accepted state. Full-page raster parity and physical-device validation remain pending. See installedMatchedRegistryEditor, installedCompactRegistryLabelSheet and installedRegistryLabelManagement."
+      "evidence": "The production editor handles required-field feedback, guarded pending state, retry, draft retention, cancellation and restoring the opener. All 48 original and installed device dialog pairs matched the dimensions and the four row rectangles with the same draft. The adaptive label picker matched geometry in 60 compact and 24 desktop comparisons. Creation and editing add 72 paired dialogs with four matching field rectangles each. Three paired workflows show that a saved label survives discarding its device assignment. The label color picker matches the field, search, first option and its swatch in 48 comparisons. Three genuine Ingress journeys in a prior cohort covered label assignment, appearance updates during a draft, save retry and reopening with the accepted state. Full-page raster parity and physical-device validation remain pending. See installedMatchedRegistryEditor, installedCompactRegistryLabelSheet, installedRegistryLabelManagement and installedRegistryLabelColorPicker."
     },
     {
       "id": "HAUI-NativeKit-I46-C044",
@@ -13954,6 +13954,66 @@
       "packedReferencePages": "b44ad03c3b3684357f5907ffacc15586991c75083162a8adb89c440b6f9984b2",
       "packedFrameworks": "88700ccf02c4ac2fc28635cb9db13f84fc3128a82bb14c554ad83cdedd4ebf3f",
       "packedSsr": "54da220b56ad6a81a33d1e8f7a895f2bbaa5eacc4d6a002949f66d24813c5595"
+    }
+  },
+  "installedRegistryLabelColorPicker": {
+    "baselineRevision": "42ce27f3c3947aaf0acae8c333ff923e6d5dc4a7",
+    "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8 in a disposable loopback Demo instance. RTL runs set direction on the existing device editor, label dialog and picker hosts. Each run opens the Color picker with a blank name, selects a custom rgb color, reopens the picker and selects Blue.",
+    "candidate": "The installed reference app composes the shared Color picker with the label editor. Color options use the 25 named theme aliases. Custom opaque CSS colors are selected as canonical six-digit sRGB values. The name field retains required form validity and defers the visible error when focus moves to Color.",
+    "referenceSources": {
+      "colorPicker": {"path": "src/components/ha-color-picker.ts", "sha256": "f7eb508f5d286ffe302bc9e92e0dac48bb5d5353d67c156b5fcb2093a6761e47"},
+      "hexColor": {"path": "src/common/color/hex.ts", "sha256": "984e75f46a642844a8085ec4c16ef9314abcffdd3e171589f7a40644ef6c3573"}
+    },
+    "coreCohort": "sha256:519053326827b69e38313e6c5d7c19dbd06ece87ddbf45a647f5a27056b69955",
+    "coreArchiveSha256": "cc89732738a0d59f236a945df8813ccee35ae9fb323e11fb17bbb5dd4f4e1595",
+    "candidateBundleSha256": {
+      "html": "56defe2534f171d4ece9aae4a1641d87e2362a9359e176c34db1b3d1de1c92a1",
+      "script": "0661ef3cfa43de56c357b2b1c7bbeafe82f8caa9109113dabe8d5455b558da1c",
+      "style": "ead8975e97981c1010bd5865a5cafc4e30837076842e4dd7f80b6a9fa25b93bf"
+    },
+    "matrix": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1, browser locale en-US",
+      "viewportsCssPixels": [[320, 840], [768, 840], [1280, 840], [1280, 900]],
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "pairedJourneys": 48,
+      "exactFieldSearchFirstOptionAndSwatchBounds": 48,
+      "exactCompactPanelBounds": 24,
+      "exactAnchoredPanelBounds": 12,
+      "anchoredPanelPairsCompared": 24,
+      "matchingPresetAndCustomSwatchPaint": 48,
+      "maximumCustomOptionOrSwatchBoundsDifferenceCssPixels": 0.015625,
+      "bothFocusedSearchAndAcceptedCustomAndPreset": 48,
+      "candidateRestoredOpenerAfterCustomSelection": 48,
+      "pageDiagnostics": 0
+    },
+    "restingPanelCrops": {
+      "pairs": 24,
+      "exactRasters": 0,
+      "changedPixelsPercentRange": [0.33139, 11.45067],
+      "method": "LTR clips cover the first 182 CSS pixels of the compact 320 by 840 and anchored 1280 by 900 panel after moving the pointer out. For filtered results the captures wait for the active row to settle. Firefox dark desktop produced the two largest differences. Every other crop differed by at most 2.87775 percent."
+    },
+    "localVerification": {
+      "strictCheck": true,
+      "sourceTests": 3105,
+      "testFiles": 233,
+      "coveragePercentAllFourMetrics": 100,
+      "packedBindings": ["React", "Vue", "Angular", "Svelte"],
+      "packedReferencePages": ["list", "detail", "edit"],
+      "packedCustomRgbAndSpanishDarkRtlPresetSelectionInCrossOriginIframe": true,
+      "packedThemeUpdateRepaintsSelectedLabelAndPreservesFocus": true,
+      "storybookColorStoryBuilt": true,
+      "productionSsr": ["Next.js", "Nuxt", "SvelteKit"]
+    },
+    "remaining": "At 1280 by 840 the installed anchored panel is 388 or 390 CSS pixels high after clamping. The original shows a 400 pixel panel. The remaining paint differences include the search and active result. Full-screen comparison, native Supervisor Ingress on this archive, physical devices and Companion remain open.",
+    "receiptSha256": {
+      "geometry": "7d591a4166c54d18f69461eb2cecf601de785c47a4044b5e20b90f906a9e44a4",
+      "restingPanelCrops": "0ecc39cef965f68915e06ba37ba8b297a22b234710b403d996db9053558e3d0c",
+      "summary": "a8c8a02888ff5558b5ee7f87e7f94cb7a819a8aa1013554a46f48d1a52929af4",
+      "packedReferencePages": "6a42170477be53716b8ad7d8b9603be51915bdb684475b1e8b4eb81150888cee",
+      "packedFrameworks": "d3bd8e6cf10206f5c284138cb932feb935752265f296587a3600e5a5f1383b55",
+      "packedSsr": "0219527725a74144ec4fce6fc6aae658bdb76df0bf4875ac6b639cd8b72afb1a"
     }
   },
   "installedRegistryServiceDetail": {

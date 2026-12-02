@@ -16,15 +16,15 @@ export const initialArgs: PickerArgs = {kind: 'entity', value: null, empty: fals
 
 const translations = {
   en: {
-    entity: 'Entity', area: 'Area', icon: 'Icon', lamp: 'Desk lamp', power: 'Power meter', blind: 'Window shade',
+    entity: 'Entity', area: 'Area', icon: 'Icon', color: 'Color', lamp: 'Desk lamp', power: 'Power meter', blind: 'Window shade',
     hallway: 'Hallway', upstairs: 'Upstairs', kitchen: 'Kitchen', office: 'Study',
-    selectEntity: 'Select an entity', selectArea: 'Select an area', selectIcon: 'Select an icon', details: 'Reference devices',
+    selectEntity: 'Select an entity', selectArea: 'Select an area', selectIcon: 'Select an icon', selectColor: 'Select a color', details: 'Reference devices',
     bulb: 'Light bulb', door: 'Door', sun: 'Sun',
   },
   es: {
-    entity: 'Entidad', area: 'Área', icon: 'Icono', lamp: 'Lámpara de escritorio', power: 'Medidor de potencia', blind: 'Persiana',
+    entity: 'Entidad', area: 'Área', icon: 'Icono', color: 'Color', lamp: 'Lámpara de escritorio', power: 'Medidor de potencia', blind: 'Persiana',
     hallway: 'Recibidor', upstairs: 'Primera planta', kitchen: 'Cocina', office: 'Despacho',
-    selectEntity: 'Seleccionar una entidad', selectArea: 'Seleccionar un área', selectIcon: 'Seleccionar un icono', details: 'Dispositivos de referencia',
+    selectEntity: 'Seleccionar una entidad', selectArea: 'Seleccionar un área', selectIcon: 'Seleccionar un icono', selectColor: 'Seleccionar un color', details: 'Dispositivos de referencia',
     bulb: 'Bombilla', door: 'Puerta', sun: 'Sol',
   },
 };
@@ -54,8 +54,9 @@ export function renderExample(controls: PickerArgs, context: {globals: Record<st
       {id: 'mdi:door', label: t.door, iconPath: glyphs.door},
       {id: 'mdi:white-balance-sunny', label: t.sun, iconPath: glyphs.sun, keywords: ['weather']},
     ],
+    color: undefined,
   };
-  const placeholders = {entity: t.selectEntity, area: t.selectArea, icon: t.selectIcon};
+  const placeholders = {entity: t.selectEntity, area: t.selectArea, icon: t.selectIcon, color: t.selectColor};
   return catalogExample(controls, (args, update) => {
     const state = pickerState({
       kind: args.kind, label: t[args.kind], value: args.value, disabled: args.disabled, locale,

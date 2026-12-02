@@ -1,8 +1,8 @@
 import {LitElement, css, html, nothing} from 'lit';
 import {repeat} from 'lit/directives/repeat.js';
 import {styleMap} from 'lit/directives/style-map.js';
-import {pickerIntent, pickerState, type PickerIntent, type PickerOption, type PickerState} from '../picker-contracts.js';
-import {pickerIndex, pickerView, pickerWindow, type PickerIndex, type PickerOptionRow, type PickerRow, type PickerView} from '../picker-view.js';
+import {pickerColorCss, pickerIntent, pickerState, type PickerIntent, type PickerOption, type PickerState} from '../picker-contracts.js';
+import {colorPickerOption, pickerIndex, pickerView, pickerWindow, type PickerIndex, type PickerOptionRow, type PickerRow, type PickerView} from '../picker-view.js';
 import {markComponent, registerComponent} from './registration.js';
 import {SelectionPopup} from './selection-popup.js';
 import {SelectionSheetSwipe, selectionSheetViewport} from './selection-sheet.js';
@@ -13,6 +13,7 @@ const paths = {
   entity: 'M4 5H20V19H4ZM6 7V17H18V7ZM8 10H16V12H8ZM8 14H13V16H8Z',
   area: 'M12 2A7 7 0 0 1 19 9C19 14 12 22 12 22S5 14 5 9A7 7 0 0 1 12 2M12 7A2 2 0 1 0 12 11 2 2 0 0 0 12 7Z',
   icon: 'M12 3 21 12 12 21 3 12ZM12 6 6 12 12 18 18 12Z',
+  color: 'M12 3C7 3 3 6.7 3 11.5S7 20 12 20H13.5A1.5 1.5 0 0 0 15 18.5V17A1.5 1.5 0 0 1 16.5 15.5H18A3 3 0 0 0 21 12.5C21 7 17 3 12 3M7 12A1.5 1.5 0 1 1 7 9A1.5 1.5 0 0 1 7 12M10 8A1.5 1.5 0 1 1 10 5A1.5 1.5 0 0 1 10 8M15 8A1.5 1.5 0 1 1 15 5A1.5 1.5 0 0 1 15 8M18 12A1.5 1.5 0 1 1 18 9A1.5 1.5 0 0 1 18 12Z',
   search: 'M9.5 3A6.5 6.5 0 0 1 16 9.5C16 11.11 15.41 12.59 14.44 13.73L14.71 14H15.5L20.5 19L19 20.5L14 15.5V14.71L13.73 14.44C12.59 15.41 11.11 16 9.5 16A6.5 6.5 0 0 1 3 9.5A6.5 6.5 0 0 1 9.5 3M9.5 5C7 5 5 7 5 9.5C5 12 7 14 9.5 14C12 14 14 12 14 9.5C14 7 12 5 9.5 5Z',
   close: 'M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z',
   expand: 'M7 10L12 15L17 10H7Z',
@@ -22,6 +23,29 @@ const defaultViewportHeight = 336;
 
 function glyph(path: string) {
   return html`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d=${path}></path></svg>`;
+}
+
+/** Normalize standalone opaque CSS colors to their canonical sRGB form. */
+export function opaquePickerColor(document: Document, value: string): string | undefined {
+  const raw = value.trim();
+  if (!raw || /\bcurrentcolor\b/iu.test(raw)) return undefined;
+  if (/^#[0-9a-f]{6}$/iu.test(raw)) return raw.toLowerCase();
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 1;
+  const context = canvas.getContext('2d');
+  if (!context) return undefined;
+  // Invalid writes retain the last color. Use two starting colors to distinguish a valid match.
+  context.fillStyle = '#010203';
+  context.fillStyle = raw;
+  if (context.fillStyle === '#010203') {
+    context.fillStyle = '#030201';
+    context.fillStyle = raw;
+    if (context.fillStyle === '#030201') return undefined;
+  }
+  context.fillRect(0, 0, 1, 1);
+  const [red, green, blue, alpha] = context.getImageData(0, 0, 1, 1).data;
+  if (alpha !== 255) return undefined;
+  return '#' + [red, green, blue].map(channel => channel.toString(16).padStart(2, '0')).join('');
 }
 
 export class HaPicker extends LitElement {
@@ -149,6 +173,22 @@ export class HaPicker extends LitElement {
     .option[data-active]:not([aria-selected=true]) {
       background: var(--_row-highlight); border-radius: var(--ha-border-radius-sm, 4px);
     }
+    .swatch {
+      display: block; flex: none; box-sizing: border-box; inline-size: 20px; block-size: 20px;
+      border: 1px solid var(--outline-color, var(--_divider)); border-radius: 50%;
+      background: var(--_picker-swatch, var(--_divider));
+    }
+    [data-kind=color] dialog.panel {
+      background: var(--ha-bottom-sheet-surface-background, var(--_surface));
+    }
+    [data-kind=color] dialog::backdrop {
+      background: var(--ha-bottom-sheet-scrim-color, var(--mdc-dialog-scrim-color, transparent));
+      backdrop-filter: var(--ha-bottom-sheet-scrim-backdrop-filter, var(--ha-dialog-scrim-backdrop-filter, var(--dialog-backdrop-filter, brightness(68%))));
+    }
+    .no-color-results {
+      box-sizing: border-box; display: flex; align-items: center; flex: none; min-block-size: 48px;
+      margin: 0; padding-inline: var(--ha-space-4, 16px); color: var(--_context); overflow-wrap: anywhere;
+    }
     @media (prefers-color-scheme: dark) {
       :host {--_row-highlight: var(--ha-color-fill-neutral-normal-hover, var(--_hover));}
     }
@@ -185,7 +225,8 @@ export class HaPicker extends LitElement {
     const state = pickerState(raw);
     const previous = this.#state;
     this.#state = state;
-    if (!previous || previous.options !== state.options || previous.locale !== state.locale || previous.kind !== state.kind) {
+    if (!previous || previous.options !== state.options || previous.locale !== state.locale || previous.kind !== state.kind
+      || (state.kind === 'color' && previous.value !== state.value)) {
       this.#index = pickerIndex(state);
       if (this.#open) this.#filter(this.#query);
     }
@@ -292,12 +333,23 @@ export class HaPicker extends LitElement {
 
   #filter(query: string): void {
     this.#query = query;
-    this.#view = pickerView(this.#index!, query);
+    this.#view = pickerView(this.#index!, query, this.#customColor(query));
     this.#active = -1;
     this.#scroll = 0;
     this.#syncScroll = true;
     if (query.trim()) this.#move(0);
     this.requestUpdate();
+  }
+
+  #customColor(query: string): PickerOption | undefined {
+    const state = this.#state!;
+    if (state.kind !== 'color') return undefined;
+    const candidate = query.trim().toLocaleLowerCase(state.locale);
+    if (this.#index!.entries.some(({id, name}) => id === candidate || name === candidate)) return undefined;
+    const color = opaquePickerColor(this.ownerDocument, query);
+    if (color === undefined) return undefined;
+    const existing = this.#index!.entries.find(({id}) => id === color);
+    return existing?.option ?? colorPickerOption(color, state.labels.customColor!, query.trim());
   }
 
   #search(event: Event): void {
@@ -333,7 +385,10 @@ export class HaPicker extends LitElement {
   #key(event: KeyboardEvent): void {
     if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
     const {key} = event;
-    if (key === 'ArrowDown' || key === 'ArrowUp') {
+    if (key === 'Escape') {
+      event.preventDefault();
+      this.#close();
+    } else if (key === 'ArrowDown' || key === 'ArrowUp') {
       event.preventDefault();
       const step = key === 'ArrowDown' ? 1 : -1;
       this.#move(this.#active < 0 && step < 0 ? this.#view!.selectable.length - 1 : this.#active + step);
@@ -353,8 +408,7 @@ export class HaPicker extends LitElement {
 
   #choose(id: string): void {
     const state = this.#state!;
-    const option = state.options.find(candidate => candidate.id === id);
-    if (!this.#open || state.disabled || !option || option.disabled) return;
+    if (!this.#open || state.disabled || !this.#view!.selectable.some(({option}) => option.id === id)) return;
     if (state.value === id || this.#request({kind: state.kind, value: id, reason: 'select'})) this.#close();
   }
 
@@ -389,6 +443,16 @@ export class HaPicker extends LitElement {
     return [option.description, option.unavailable ? this.#state!.labels.unavailable : ''].filter(Boolean).join(' · ');
   }
 
+  #leading(option: PickerOption | undefined, id: string) {
+    const kind = this.#state!.kind;
+    if (kind === 'color' && !option?.iconPath) {
+      const color = pickerColorCss(option?.color ?? id);
+      if (color !== undefined) return html`<span class="swatch" part="color-swatch" aria-hidden="true"
+        style=${styleMap({'--_picker-swatch': color})}></span>`;
+    }
+    return glyph(option?.iconPath ?? paths[kind]);
+  }
+
   #paint(row: PickerRow, selected: string | null, active: PickerOptionRow | undefined, count: number) {
     if ('group' in row) return html`<div class="group-title" aria-hidden="true">${row.group}</div>`;
     const {option, position} = row;
@@ -397,7 +461,7 @@ export class HaPicker extends LitElement {
       aria-selected=${option.id === selected} aria-disabled=${option.disabled} aria-description=${option.group || nothing}
       ?data-active=${row === active} style=${styleMap({blockSize: `${row.height}px`})}
       @mousedown=${(event: MouseEvent) => event.preventDefault()} @click=${() => this.#choose(option.id)}>
-      ${glyph(option.iconPath ?? paths[this.#state!.kind])}
+      ${this.#leading(option, option.id)}
       <span class="copy"><span>${option.label}</span>${detail ? html`<span class="detail" ?data-identifier=${detail === option.id}>${detail}</span>` : nothing}</span>
       ${option.id === selected ? glyph(paths.check) : nothing}
     </div>`;
@@ -420,6 +484,7 @@ export class HaPicker extends LitElement {
         ${this.#query ? html`<button class="search-clear" type="button" aria-label=${state.labels.clearSearch}
           @click=${this.#resetSearch}>${glyph(paths.close)}</button>` : nothing}
       </div>
+      ${view.noMatchesBeforeCustom ? html`<p class="no-color-results" role="status">${state.labels.noMatches}</p>` : nothing}
       ${first ? html`<div class="list" part="list" id="picker-options" role="listbox" aria-label=${state.label} @scroll=${this.#onScroll}>
         <div aria-hidden="true" style=${styleMap({blockSize: `${first.offset}px`})}></div>
         ${repeat(shown, row => 'group' in row ? `group/${row.group}` : `option/${row.option.id}`,
@@ -434,9 +499,10 @@ export class HaPicker extends LitElement {
     if (!state) return nothing;
     const {label, description, value, options, kind, labels, disabled, required, locale} = state;
     const selection = value === null ? undefined : options.find(option => option.id === value);
-    const detail = selection ? this.#detail(selection) : value === null ? '' : labels.missing;
+    const hasColor = kind === 'color' && value !== null && pickerColorCss(value) !== undefined;
+    const missing = value !== null && !selection && !hasColor;
+    const detail = selection ? this.#detail(selection) : missing ? labels.missing : '';
     const topLabel = kind === 'entity';
-    const missing = value !== null && !selection;
     const requiredMark = required ? html` <span aria-hidden="true" class="required">*</span>` : nothing;
     const fieldLabel = html`${label}${requiredMark}`;
     const nameRefs = value === null && labels.placeholder === label ? 'picker-label' : 'picker-label picker-value';
@@ -447,7 +513,7 @@ export class HaPicker extends LitElement {
           aria-controls=${this.#open ? 'picker-panel' : nothing} aria-labelledby=${nameRefs}
           aria-describedby=${description ? 'picker-description' : nothing}
           ?disabled=${disabled}>
-          ${value === null ? nothing : glyph(selection?.iconPath ?? paths[kind])}
+          ${value === null ? nothing : this.#leading(selection, value)}
           <span class="copy">
             ${topLabel ? nothing : html`<span id="picker-label" class="overline" ?hidden=${value === null}>${fieldLabel}</span>`}
             <span class="copy" id="picker-value">

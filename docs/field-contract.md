@@ -5,6 +5,11 @@ bindings assign its properties and acknowledge its typed requests; they add no v
 The [component API](component-library.md#controlled-text-field)
 describes value, validation, reset and composition behavior.
 
+Set `validateOnBlur: false` on a text field to defer automatic error
+presentation when focus moves. Required and length constraints still contribute
+to native form validity. Form validation, `checkValidity()` or `reportValidity()`
+can reveal the error.
+
 The filled control has a 56px painted and native input height, 16px horizontal padding, a
 14px resting label and a 10px floating label. Focus, a nonempty value or a placeholder raises
 the label. The underline grows from 1px to 2px on focus. Required fields show one marker while

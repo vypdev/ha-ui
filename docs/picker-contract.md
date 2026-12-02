@@ -1,4 +1,4 @@
-# Entity, area and icon pickers
+# Entity, area, icon and color pickers
 
 Import the theme and call `registerPicker()` from `@vypdev/ha-ui/picker` in the
 browser. React, Vue, Angular and Svelte expose `Picker` around
@@ -54,8 +54,9 @@ Enter selects and Escape closes. Clearing the search leaves the accepted
 selection in place and returns focus to the search input.
 
 The field uses a 56 px minimum height. Entity fields show the label above
-the field, while area and icon fields show the label inside the field.
-Options with supporting text are 64 px high, and other options are 48 px.
+the field. Area, icon and color fields show the label inside the field.
+Single-line options are 48 px high. Supporting text gives entity, area
+and icon rows 64 px, and color rows approximately 66 px.
 Wide viewports use an anchored surface that keeps its opening height
 when the list is filtered. At 870 CSS px or less, or below 501 CSS px of
 height, the picker uses a bottom-sheet dialog with a 600 px width cap and
@@ -67,8 +68,23 @@ the list, and dismissing the sheet preserves the accepted selection.
 The application supplies the registry data and owns any Home Assistant
 operations.
 
+## Color
+
+`colorPickerState({label: 'Color', value: 'primary'})` supplies the named Home
+Assistant palette in English or Spanish. Preset IDs remain stable as theme
+variables change. A color option can provide a palette alias or a six-digit
+hexadecimal `color` and an optional icon. Pass `options` to supply a separate
+palette.
+
+Enter an opaque browser-supported CSS color in the search to preview and
+select it. The picker sends a canonical six-digit sRGB identifier in the
+existing request. The accepted custom color remains available when the
+picker is reopened. The result uses literal supporting text and a
+decorative circular swatch.
+
 The interaction and layout reference is Home Assistant frontend 20261028.8.
 [Shared picker](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-generic-picker.ts),
 [entity picker](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/entity/ha-entity-picker.ts),
-[area picker](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-area-picker.ts) and
-[icon picker](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-icon-picker.ts).
+[area picker](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-area-picker.ts),
+[icon picker](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-icon-picker.ts) and
+[color picker](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-color-picker.ts).

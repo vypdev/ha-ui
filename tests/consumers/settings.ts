@@ -187,7 +187,11 @@ export async function exerciseFrameworkSettings(page:Page){
  await entitySearch.press('Enter');
  await entities.waitFor({state:'hidden'});
  await page.getByRole('button',{name:/^Installed entity picker Power meter/}).waitFor();
- for(const {type,query,option} of [{type:'area',query:'ground',option:'Hall'},{type:'icon',query:'mdi:lamp',option:'Lamp'}]){
+ for(const {type,query,option,value} of [
+  {type:'area',query:'ground',option:'Hall',value:'Hall'},
+  {type:'icon',query:'mdi:lamp',option:'Lamp',value:'Lamp'},
+  {type:'color',query:'#abc',option:'Custom color',value:'#aabbcc'},
+ ]){
   const label='Installed '+type+' picker';
   await page.getByRole('button',{name:new RegExp('^'+label+' ','u')}).click();
   const dialog=page.getByRole('dialog',{name:label,exact:true});
@@ -195,7 +199,7 @@ export async function exerciseFrameworkSettings(page:Page){
   const row=dialog.getByRole('option',{name:new RegExp('^'+option,'u')});
   await row.click();
   await dialog.waitFor({state:'hidden'});
-  await page.getByRole('button',{name:new RegExp('^'+label+' '+option,'u')}).waitFor();
+  await page.getByRole('button',{name:new RegExp('^'+label+' '+value,'u')}).waitFor();
  }
  const presentation=page.locator('#installed-dashboard-presentation');
  const dashboardAction=presentation.locator('output[aria-label="Dashboard action"]');

@@ -114,6 +114,7 @@ export class HaTextField extends LitElement {
   }
   protected updated():void{this.#sync();}
   #reveal():void{this.#showValidation=true;this.#sync();this.requestUpdate();}
+  #onBlur():void{if(this.state.validateOnBlur!==false)this.#reveal();}
   #request(raw:unknown,reason:FieldValueReason):void{
     try{
       const value=textFieldValue(raw),control=this.#input;
@@ -152,7 +153,7 @@ export class HaTextField extends LitElement {
       <div class="control" part="control" @click=${()=>this.focus()}><input id="control" part="input" type="text" inputmode=${state.inputMode??nothing}
         .value=${this.value} placeholder=${state.placeholder} ?required=${state.required}
         minlength=${state.minLength} maxlength=${state.maxLength} aria-label=${state.label} aria-invalid=${String(!!message)} aria-describedby=${described||nothing}
-        @input=${this.#edit} @blur=${this.#reveal} @keydown=${this.#enter} @compositionstart=${this.#startComposition} @compositionend=${this.#endComposition}></div>
+        @input=${this.#edit} @blur=${this.#onBlur} @keydown=${this.#enter} @compositionstart=${this.#startComposition} @compositionend=${this.#endComposition}></div>
       <div class="hint" ?data-visible=${!!(state.required||state.description||message)}>
         ${state.description?html`<div class="help" part="help" id="help">${state.description}</div>`:nothing}
         ${message?html`<div class="error" part="error" id="error" aria-live="polite">${message}</div>`:nothing}</div></div>`;

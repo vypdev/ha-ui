@@ -53,6 +53,8 @@ On the Workshop device, `Add label` can assign an existing label or open the
 creation dialog with the search text as a suggested name. Activating a selected
 label opens its name, icon, color and description. Saving that dialog updates
 the app's label catalog. The device editor saves the label assignment separately.
+Search inside Color for a named theme color or enter an opaque CSS color such as
+`#263238` or `rgb(38 50 56)` to preview a custom swatch.
 
 Build with `pnpm exec vite build examples/consumers/native-ui-kit --base ./` to
 serve the same app at a subpath. The hash routes leave that subpath intact.

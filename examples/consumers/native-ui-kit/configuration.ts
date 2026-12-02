@@ -210,8 +210,8 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
       editor = activeEditor;
       editorId = device.id;
       const {locale} = appearance.current;
-      activeEditor.refresh(copyFor(locale), locale);
       content.append(activeEditor.element);
+      activeEditor.refresh(copyFor(locale), locale);
       void edit.updateComplete.then(() => {
         if (editor !== activeEditor || disposed) return;
         edit.focus({preventScroll: true});

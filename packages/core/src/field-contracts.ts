@@ -2,6 +2,7 @@ import {presentationText} from './presentation-text.js';
 export interface TextFieldState {
   readonly label:string; readonly description:string; readonly placeholder:string;
   readonly inputMode?:'decimal'|'numeric';
+  readonly validateOnBlur?:boolean;
   readonly required:boolean; readonly readOnly:boolean; readonly minLength:number; readonly maxLength:number;
   readonly error:string; readonly requiredMessage:string; readonly tooShortMessage:string; readonly tooLongMessage:string;
 }
@@ -16,7 +17,7 @@ function length(value:unknown,fallback:number):number {
   return current;
 }
 export function textFieldState(raw:unknown):TextFieldState {
-  const keys=['label','description','placeholder','inputMode','required','readOnly','minLength','maxLength','error','requiredMessage','tooShortMessage','tooLongMessage'];
+  const keys=['label','description','placeholder','inputMode','validateOnBlur','required','readOnly','minLength','maxLength','error','requiredMessage','tooShortMessage','tooLongMessage'];
   if(typeof raw!=='object'||raw===null||Array.isArray(raw)||!Object.hasOwn(raw,'label')||Object.keys(raw).some(key=>!keys.includes(key)))invalid();
   const source=raw as Record<string,unknown>;
   function text(key:string,maximum:number,empty:boolean,fallback:string):string {
@@ -43,6 +44,7 @@ export function textFieldState(raw:unknown):TextFieldState {
     tooShortMessage:text('tooShortMessage',512,false,'Enter more characters.'),
     tooLongMessage:text('tooLongMessage',512,false,'Enter fewer characters.'),
     ...(inputMode===undefined?{}:{inputMode}),
+    ...(source.validateOnBlur===undefined?{}:{validateOnBlur:boolean('validateOnBlur')}),
   });
 }
 /** A literal single-line API value; no HTML parsing, normalization or diagnostic echo. */

@@ -396,9 +396,21 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   await labelName.waitFor();
   assert.equal(await labelName.inputValue(), 'Noche');
   assert.equal(await labelName.evaluate(input => input.matches(':focus') && getComputedStyle(input).direction === 'rtl'), true);
-  await labelEditor.getByRole('button', {name: 'Cancelar', exact: true}).click();
+  await labelEditor.getByRole('button', {name: 'Color', exact: true}).click();
+  const localizedColors = labelEditor.getByRole('dialog', {name: 'Color', exact: true});
+  await localizedColors.getByRole('combobox', {name: 'Buscar', exact: true}).fill('primario');
+  await localizedColors.getByRole('option', {name: 'Primario', exact: true}).click();
+  await labelEditor.getByRole('button', {name: 'Color Primario', exact: true}).waitFor();
+  await labelEditor.getByRole('button', {name: 'Crear', exact: true}).click();
   await labelEditor.waitFor({state: 'detached'});
   assert.equal(await addLabel.evaluate(button => button.matches(':focus')), true);
+  const nightLabel = frame.getByRole('button', {name: 'Editar etiqueta Noche', exact: true});
+  await nightLabel.focus();
+  await send({...snapshot, revision: 2, palette: {primary: '#112233'}});
+  await frame.locator('#configuration[data-appearance-revision="2"]').waitFor();
+  const nightChip = frame.locator('.reference-registry-labels [part=chip]').filter({hasText: 'Noche'});
+  assert.equal(await nightChip.evaluate(chip => getComputedStyle(chip, '::before').backgroundColor), 'rgb(17, 34, 51)');
+  assert.equal(await nightLabel.evaluate(button => button.matches(':focus')), true);
   await frame.getByRole('button', {name: 'Cancelar', exact: true}).click();
   assert.notEqual(new URL(page.url()).origin, origin);
 }
@@ -568,10 +580,14 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   await nested.getByRole('button', {name: 'Icon', exact: true}).click();
   await nested.getByRole('option', {name: 'mdi:star', exact: true}).click();
   await nested.getByRole('button', {name: 'Icon mdi:star', exact: true}).waitFor();
-  await nested.getByRole('combobox', {name: 'Color', exact: true}).click();
-  await nested.getByRole('option', {name: 'Custom color', exact: true}).click();
-  const hex = nested.getByRole('textbox', {name: 'Custom color', exact: true});
-  await hex.fill('#223344');
+  await nested.getByRole('button', {name: 'Color', exact: true}).click();
+  const colors = nested.getByRole('dialog', {name: 'Color', exact: true});
+  const colorSearch = colors.getByRole('combobox', {name: 'Search', exact: true});
+  await colorSearch.fill('rgb(34 51 68)');
+  const customColor = colors.getByRole('option', {name: /^Custom color/u});
+  assert.equal(await customColor.locator('[part=color-swatch]').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(34, 51, 68)');
+  await colorSearch.press('Enter');
+  await nested.getByRole('button', {name: 'Color #223344', exact: true}).waitFor();
   await nested.getByRole('textbox', {name: 'Description', exact: true}).fill('Evening fixtures');
   await nested.getByRole('button', {name: 'Create', exact: true}).click();
   await nested.waitFor({state: 'detached'});
@@ -805,7 +821,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
       registryEditor: {optionalAlias: true, labels: true, wrappedLabelsAt320: true, keyboardLabelRemoval: true,
         initialFocus: 'surface', switchLabelGapCssPixels: 23, decoratedLabelChipsAndOptions: true, compactLabelSheet: true,
         localizedRtlSheetInIframe: true, enabled: true, discardDraft: true,
-        createAndEditLabel: true, labelRegistryIndependentOfDeviceDraft: true, labelDialogFocusRestored: true, localizedLabelEditorInIframe: true},
+        createAndEditLabel: true, labelRegistryIndependentOfDeviceDraft: true, labelDialogFocusRestored: true, localizedLabelEditorInIframe: true,
+        searchableLabelColor: true, localizedLabelColor: true, updatedLabelPaletteInIframe: true},
       registryDetail: {columnCounts: [3, 2, 1], sourceOrder: true, focusOnResize: true, links: true, menu: true,
         relatedDialog: true, disabledEntities: true, activeToggle: true, vetoedToggle: true,
         entityDialogAndFocusReturn: true, groupedRelatedLinks: true},
