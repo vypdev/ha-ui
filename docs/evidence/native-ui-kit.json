@@ -866,7 +866,7 @@
       ],
       "scenario": "Public chips and badges support inert status, selection and remove intents with accessible labels; not private select-only markup.",
       "status": "partial",
-      "evidence": "The installed renderer matches 144 Chip and 60 Badge whole frames across Chromium, Firefox and WebKit in the pinned Linux image. In Chromium, the native Assist Chip changes one pixel after a pointer enters and leaves while keyboard focus stays visible. The installed frame matches that unmodified native frame in both themes, with and without an icon. The first-Tab difference remains in the receipt. Both families passed the installed visual phase in GitHub run 46793035046. Final-revision CI, physical mobile and Companion qualification remain pending. VoiceOver is deferred by the user."
+      "evidence": "The installed renderer matches 144 Chip and 60 Badge whole frames across Chromium, Firefox and WebKit in the pinned Linux image. In Chromium, the native Assist Chip changes one pixel after a pointer enters and leaves while keyboard focus stays visible. The installed frame matches that unmodified native frame in both themes, with and without an icon. The first-Tab difference remains in the receipt. Both families passed the installed visual phase in GitHub runs 46793035046 and 46798934010. Final-revision CI, physical mobile and Companion qualification remain pending. VoiceOver is deferred by the user."
     },
     {
       "id": "HAUI-NativeKit-I46-C029",
@@ -13223,7 +13223,17 @@
         "receiptSha256": {"Chromium": "b3f104a4d1664c7cde177f15424fce29b319754ab5bdd3248d110f52ed3cb0b5", "Firefox": "7fdd6159fa832e9500d9a16e15a5bf63b40802d59e7ab7dcfbcfc82c738d57e1", "WebKit": "0f40aee6ab30ae005eff0140518ed82f899b7df3b10deef9499a7344d6682c56"}
       }
     },
+    "packedAdapters": {"revision": "00afb3223e900ad26a28701ea3ea9810bf181ee8", "bindings": ["React", "Vue", "Angular", "Svelte"], "reproducible": true, "assertions": "Each compiled installed binding accepted hide and restore requests and restored focus to the trigger. The packed reference app independently exercised its desktop table, modal and three routes."},
     "remaining": "Full-page and modal raster parity, compact toolbar parity, touch reorder on physical devices, Companion and final remote acceptance remain open. The example stores the accepted settings in memory for the session."
+  },
+  "workflowExecutionBudget": {
+    "previousRevision": "da049267f83d97636cd3f640fd95792579f94211",
+    "run": "https://github.com/vypdev/ha-ui/actions/runs/46798934010",
+    "jobConclusion": "cancelled", "jobElapsedSeconds": 1822,
+    "qualificationStep": {"conclusion": "success", "elapsedSeconds": 1774, "installedPhasesPassed": 16, "installedPhasesFailed": 0, "confirmedFamilies": ["Menu", "Chip", "Badge"]},
+    "remainingSteps": "Specification validation and evidence upload both succeeded. The job-level deadline was crossed during completion.",
+    "jobTimeoutMinutes": 45,
+    "policy": "The workflow has additional time for the complete job. Individual phases retain their existing deadlines and requirements. Final-revision remote acceptance remains pending."
   },
   "dataTableLiveReference": {
     "context": "Home Assistant Settings, Entities, Spanish dark. Closed the filter drawer and exited selection mode after inspection.",
