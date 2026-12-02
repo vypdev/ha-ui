@@ -4,6 +4,8 @@ import {shellIntent, shellState, type ShellIntent, type ShellState} from '../she
 
 export type ShellRequestEvent = CustomEvent<ShellIntent>;
 
+const NARROW_SHELL_WIDTH = 870;
+
 /** One projected sidebar switches between a docked column and a native modal drawer. */
 export class HaAppShell extends LitElement {
   static properties = {state: {attribute: false, noAccessor: true}};
@@ -82,9 +84,9 @@ export class HaAppShell extends LitElement {
 
   connectedCallback(): void {
     super.connectedCallback();
-    this.#compact = this.clientWidth <= 767;
+    this.#compact = this.clientWidth <= NARROW_SHELL_WIDTH;
     this.#resize = new ResizeObserver(entries => {
-      const compact = entries[0].contentRect.width <= 767;
+      const compact = entries[0].contentRect.width <= NARROW_SHELL_WIDTH;
       cancelAnimationFrame(this.#measurement);
       this.#measurement = requestAnimationFrame(() => {
         if (compact === this.#compact) return;

@@ -14,8 +14,8 @@ export const menuVisualStates:readonly MenuVisualState[]=[
  {id:'scroll-to-last',many:true,interaction:'focus',target:'danger'},{id:'safe-bottom',many:true,safeBottom:24},{id:'top-flipped',anchorBottom:true},
 ];
 const retainedDarkFocusFrames=[
- {name:'chromium-linux-arm64-dark-focus-first-home.png',sha256:'deb76dd87847f54d680596d1602d639038697772fb2a7feadd8a4e5542db2fee'},
- {name:'chromium-linux-arm64-dark-focus-end-home.png',sha256:'e71730105938c353801ada190e4373be3914e0ce7e8b4b5adcbec04bced87014'},
+ {name:'chromium-linux-arm64-dark-focus-first-home.png.base64',sha256:'deb76dd87847f54d680596d1602d639038697772fb2a7feadd8a4e5542db2fee'},
+ {name:'chromium-linux-arm64-dark-focus-end-home.png.base64',sha256:'e71730105938c353801ada190e4373be3914e0ce7e8b4b5adcbec04bced87014'},
 ].map(({name,sha256})=>({
  file:fileURLToPath(new URL('./reference/menu/'+name,import.meta.url)),
  capture:{frames:3,twoConsecutiveEqual:true,sha256},

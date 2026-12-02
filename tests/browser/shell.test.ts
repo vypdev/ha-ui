@@ -43,6 +43,21 @@ describe('application shell', () => {
     expect(() => registerAppShell({get: () => class extends HTMLElement {}} as unknown as CustomElementRegistry)).toThrow();
   });
 
+  it('switches to a drawer when the shell is no wider than 870 pixels', async () => {
+    const {host, sidebar} = await shell('standalone', 870);
+    const root = host.shadowRoot!;
+    expect(root.querySelector<HTMLSlotElement>('dialog slot')?.assignedElements()[0]).toBe(sidebar);
+    expect(root.querySelector('aside')).toBeNull();
+
+    host.style.width = '871px';
+    await expect.poll(() => root.querySelector<HTMLSlotElement>('aside slot')?.assignedElements()[0]).toBe(sidebar);
+    expect(root.querySelector('dialog')).toBeNull();
+
+    host.style.width = '800px';
+    await expect.element(page.getByRole('button', {name: 'Open navigation'})).toBeVisible();
+    expect(root.querySelector<HTMLSlotElement>('dialog slot')?.assignedElements()[0]).toBe(sidebar);
+  });
+
   it('controls modal requests, restores focus, and preserves projection across desktop and phone layouts', async () => {
     const {host, base, sidebar, content} = await shell('standalone', 1000);
     const dock = host.shadowRoot!.querySelector('aside')!;

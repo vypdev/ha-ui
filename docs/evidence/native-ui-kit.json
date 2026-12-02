@@ -60,7 +60,7 @@
       "id": "composition",
       "status": "partial",
       "scope": "Shell, configuration/list/detail/dialog patterns and separate Sections layout",
-      "completed": "Settings sections, form rows, action bars, shell, 12- and 24-column Sections with masonry and an application-owned list/detail/editor journey are implemented. The 35c installed campaign passed native checks with all four bindings and 54 exact original settings-row images.",
+      "completed": "Settings sections, form rows, action bars, shell, 12- and 24-column Sections with masonry and an application-owned list/detail/editor journey are implemented. The 35c installed campaign passed native checks with all four bindings and 54 exact original settings-row images. The installed Sections dashboard matched native section bounds and the navigation breakpoint in 144 desktop browser comparisons.",
       "remaining": "Independent whole-page originals, complete reference-page qualification across contexts, and physical devices."
     },
     {
@@ -966,7 +966,7 @@
       ],
       "scenario": "Standalone shell/header/sidebar/drawer works at desktop/tablet/phone widths, including keyboard overlay dismissal, scroll and focus return.",
       "status": "partial",
-      "evidence": "Shared standalone shell docks its sidebar above 767 px and shows a native modal drawer on small containers. Source and installed tests cover keyboard dismissal, cancellation, focus return and teardown."
+      "evidence": "The standalone shell now docks its sidebar above 870 px of container width and uses a modal drawer at 870 px or less. Home Assistant uses the same breakpoint for viewport width. Native and installed content matched the sidebar width and the 56 px header at 871, 870 and 800 px in three engines. Source and installed tests cover keyboard dismissal, cancellation, focus return and teardown."
     },
     {
       "id": "HAUI-NativeKit-I46-C039",
@@ -997,7 +997,7 @@
       ],
       "scenario": "Sections placement supports 12-column spans and reviewed masonry with stable DOM reading order; original plain Grid stays compatible.",
       "status": "partial",
-      "evidence": "Sections defaults to 12 tracks and accepts the 24-track double width observed in HA. The browser source suite exercises grid and masonry at 600px and reflows to 12 compact tracks at 320px, in RTL, with the same nodes, reading order and focus. All four clean installed bindings passed the 24-to-12 track reflow. Independent full-page validation remains pending."
+      "evidence": "Sections defaults to 12 tracks and accepts the 24-track double width observed in HA. Actual row spans now let short cards occupy the rows beside taller cards. Five native and installed sections had identical section bounds in 144 dashboard comparisons. The browser source suite exercises ordered masonry, compact reflow, RTL, preserved nodes and focus. All four clean installed bindings passed the 24-to-12 track reflow in their recorded cohort. Full-page pixel parity remains pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C042",
@@ -12590,6 +12590,44 @@
     "rowAndColumnGapCssPx": 8,
     "rowHeightTokenCssPx": 56
   },
+  "installedSectionsDashboardComparison": {
+    "reference": "Home Assistant OS 18.4, Core 2026.11.3, frontend 20261028.8. The disposable lab stored two Lovelace views using five real grid sections with mixed row spans, native headings and native Tile cards over one inert sensor.",
+    "candidate": "A standalone fixture imported AppShell, Sections, Heading, Tile, theme and fonts from the installed core archive. The application owns the outer grid and navigation links. The regular and dense view options use native CSS grid flow in the outer grid. The separate SDK ordered masonry mode has source-level resize, RTL and focus coverage.",
+    "cohort": "sha256:4cf75f0c8c84385c008c05839234bee1022cc1986e12f179c841df9ca94c119b",
+    "reproducibleCoreArchiveSha256": "2b643137a4d6180e5faa0f9ec292e854ce037a2e08298bf3a5771780f27ec715",
+    "bundleSha256": {
+      "html": "f43340499ab5c262dd843f2362a5457b7ec5e9026318a1c4b876aaf12202adb0",
+      "script": "9097f1c34396096ae6e941be3c8249a4aae35e459d4b7e18c33104e1fababd6f",
+      "style": "5494740041a1726f68fb99e25d753d1862c761f01bf92b28a07378ea142a29c1"
+    },
+    "matrix": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "widthsCssPixels": [360, 800, 870, 871, 1280, 1600],
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "nativeBrowserLocales": ["en-US", "ar"],
+      "viewModes": ["regular", "dense"],
+      "pagePairs": 144,
+      "identicalSectionBounds": 144,
+      "allCardBoundsWithinOneCssPixel": 144,
+      "exactFullPageRasters": 0,
+      "candidateRuntimeErrors": 0,
+      "stockLabHostDiagnostics": {"Chromium": 0, "Firefox": 2, "WebKit": 11},
+      "documentHorizontalOverflow": 0
+    },
+    "regressions": {
+      "thirdCardTopWithinSectionAt1600": {"native": 97.594, "before": 161.594, "after": 97.594},
+      "contentWidthAt800": {"native": 800, "before": 544, "after": 800},
+      "navigationThreshold": {"dockedAt": 871, "drawerAt": 870, "dockedSidebarWidth": 256}
+    },
+    "remaining": "The native toolbar and sidebar use different content from the standalone fixture. In the 800 px light LTR capture, a vertical tile's visible surface measures 90 px in the kit and 120 px in HA even though both cells measure 120 px. Icon color and container treatment also differ. Independent whole-page parity and device acceptance remain open.",
+    "receiptSha256": {
+      "baselineChromium": "2ae1b9c8ddc094dd0bf34441409e2031a029ff2537a8eb8bf5f86acc5f799787",
+      "chromium": "9461812c544356da4cc9998e108e3655d58dc82d025609f2b7c668a777071710",
+      "firefox": "ab980f7cb79b4db39fa1ec2f98161ab997700fbe3a02730c438ae23be9dd91c7",
+      "webkit": "413d526622e8aa5ed24383f38d7ed0e7236f5da7134c7b697172be2eb26dc839"
+    }
+  },
   "installedShellSectionsIncrement": {
     "cohort": "sha256:35c05df100dff689730b0daae25bea797822e6be1b70ea75e1b29747f65f2f15",
     "archiveDigests": [
@@ -13131,8 +13169,10 @@
       "playwrightImageSha256": "f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
       "sourceProvenanceSha256": "52c47356f793f44f47889f2565a1f8061fe6b85ce5f8f7a7fdabe33b59a19f7d",
       "originalOnlyReceiptSha256": "8b10bab7ec9338742854bff0ce319cb4c0407213f30cc1f353cfb941787eff75",
-      "firstHome": {"path": "tests/consumers/reference/menu/chromium-linux-arm64-dark-focus-first-home.png", "sha256": "deb76dd87847f54d680596d1602d639038697772fb2a7feadd8a4e5542db2fee", "matchesRemote": "installed"},
-      "endThenHome": {"path": "tests/consumers/reference/menu/chromium-linux-arm64-dark-focus-end-home.png", "sha256": "e71730105938c353801ada190e4373be3914e0ce7e8b4b5adcbec04bced87014", "matchesRemote": "original"},
+      "storageEncoding": "Base64 preserves the captured PNG bytes for inspection by the managed revision verifier. The hashes bind the decoded PNG files. Replay passed with an exact match and rejected both a changed live original and an incorrect retained hash.",
+      "base64ReplayReceiptSha256": "50a045ab80a97edce2330a36036bb3ce6c5b76c3cb0cf052d204ff4e0e48254a",
+      "firstHome": {"path": "tests/consumers/reference/menu/chromium-linux-arm64-dark-focus-first-home.png.base64", "sha256": "deb76dd87847f54d680596d1602d639038697772fb2a7feadd8a4e5542db2fee", "matchesRemote": "installed"},
+      "endThenHome": {"path": "tests/consumers/reference/menu/chromium-linux-arm64-dark-focus-end-home.png.base64", "sha256": "e71730105938c353801ada190e4373be3914e0ce7e8b4b5adcbec04bced87014", "matchesRemote": "original"},
       "firstHomeIndependentPages": {"pages": 21, "matchedRemoteInstalled": 20, "matchedRemoteOriginal": 1},
       "verification": {"remotePairAcceptedExactly": true, "changedLiveOriginalRejected": true, "wrongRetainedShaRejected": true, "replayReceiptSha256": "27c4cf8a8da5740ca16e7ccf88581935272c4d3a5af534b41290e939829d355c"},
       "packedVerification": {"coreArchiveSha256": "494342d79828f5eb441844c18d30cca191bc9aa964d95cbdebaff0532f8b7418", "exactFrames": {"menu": 96, "chip": 156, "badge": 60}, "receiptSha256": {"menu": "58175a6e7153c70cf7cfd0fa04c8b2c66de19d1b579fb9c732b2cbc81e6ad70d", "chip": "42f2ab9b4157871c793a73bef1c04103a2550452668de9739b2e8daf08a90138", "badge": "b3d449eaea3616d634c099dd8aa78c278eb4cc62b67f3cfab9d555f740446c11"}}

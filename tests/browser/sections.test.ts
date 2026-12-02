@@ -50,6 +50,23 @@ describe('Dashboard Sections', () => {
     expect(() => registerSections({get: () => class extends HTMLElement {}} as unknown as CustomElementRegistry)).toThrow();
   });
 
+  it('lets short cards sit beside a two-row card in either reading direction', async () => {
+    const host = await dashboard('grid');
+    const cards = items.map((item, index) => ({
+      ...item, columns: index === 3 ? 12 : 6, rows: index === 0 ? 2 : 1,
+    }));
+    host.state = sectionsState({items: cards});
+    await host.updateComplete;
+    const bounds = () => position(host).map(({x, y, height}) => [x, y, height]);
+    expect(bounds()).toEqual([[0, 0, 120], [304, 0, 56], [304, 64, 56], [0, 128, 56]]);
+
+    host.dir = 'rtl';
+    expect(bounds()).toEqual([[304, 0, 120], [0, 0, 56], [0, 64, 56], [0, 128, 56]]);
+
+    host.style.width = '320px';
+    expect(bounds()).toEqual([[0, 0, 120], [0, 128, 56], [0, 192, 56], [0, 256, 56]]);
+  });
+
   it('repacks changed content and width while leaving keyboard order and focus in place', async () => {
     const host = await dashboard('masonry');
     expect(position(host).map(cell => [cell.x, cell.y])).toEqual([[0, 0], [304, 0], [304, 48], [304, 96]]);

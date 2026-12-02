@@ -27,6 +27,7 @@ export class HaSections extends LitElement {
         (var(--ha-section-grid-row-height, 56px) + var(--ha-section-grid-row-gap, 8px)) -
         var(--ha-section-grid-row-gap, 8px)));
       grid-column: span var(--span);
+      grid-row: span max(1, var(--rows));
       overflow-wrap: anywhere;
     }
     @container (max-width: 430px) {

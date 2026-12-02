@@ -38,7 +38,7 @@ export async function transientFrames(original:Page,candidate:Page,output:string
   references.push({file,capture,url:'data:image/png;base64,'+(await readFile(file)).toString('base64')});
  }
  for(const {file,capture} of retainedOriginals){
-  const bytes=await readFile(file);
+  const bytes=Buffer.from(await readFile(file,'utf8'),'base64');
   assert.equal(createHash('sha256').update(bytes).digest('hex'),capture.sha256,'Retained original frame changed: '+file);
   references.push({file,capture,url:'data:image/png;base64,'+bytes.toString('base64')});
  }

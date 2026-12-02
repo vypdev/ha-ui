@@ -19,8 +19,10 @@ Links and route selection belong to the application.
 Project a `vyp-ha-list` of links for theme-aware navigation rows and current
 page styling in the docked sidebar and drawer.
 
-Standalone mode docks the sidebar above 767 px of available width. Below
-that width, it moves the same navigation into a native modal dialog.
+Standalone mode docks the sidebar above 870 px of available container width.
+At 870 px or less, it moves the same navigation into a native modal dialog.
+The threshold matches Home Assistant's
+[narrow viewport](https://github.com/home-assistant/frontend/blob/20261028.8/src/layouts/home-assistant-main.ts#L52-L54).
 Changing the layout preserves the projected nodes. The application accepts
 `ha-shell-request` by updating `drawerOpen`. Toggle, close, Escape, and
 backdrop requests carry their reason and the proposed open state. The modal

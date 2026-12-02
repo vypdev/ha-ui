@@ -24,9 +24,9 @@ Spans range from 1 to 12 and default to 12. Set `columns: 24` on the section
 to allow spans of up to 24 and make unspecified desktop spans full-width.
 `compactColumns` inherits the item span up to a maximum of 12. At container
 widths of 430 px or less, either kind of section has 12 tracks and uses its
-compact spans. A row span sets a minimum
-height in 56 px units with the intervening gaps. A span of zero uses the card's
-content height. The component uses Home Assistant's
+compact spans. A positive row span reserves that many grid rows and sets a
+minimum height in 56 px units with the intervening gaps. With a span of zero,
+the card occupies one grid row sized by its content. The component uses Home Assistant's
 `--ha-section-grid-column-gap`, `--ha-section-grid-row-gap` and
 `--ha-section-grid-row-height` tokens.
 
@@ -38,7 +38,8 @@ and focus when the layout changes. Remove an item from the state to remove
 its reserved space.
 
 Home Assistant's [Sections grid](https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/lovelace/sections/hui-grid-section.ts) supplies the base metrics.
-The ordered masonry mode uses measured card heights and preserves reading
+The ordered masonry mode uses the row span for the card's minimum height, then
+places cards by their measured heights and preserves reading
 order. It can leave gaps where a denser placement would move later content
 ahead of earlier cards.
 
