@@ -51,6 +51,15 @@ leaves. The default matrix retains these native frames. The supplemental Linux
 check requires an exact match to the original first Tab with partial
 rasterization disabled in both pages. See the [captured evidence](evidence/native-ui-kit.json).
 
+The qualification also compares the computed focus ring's color, style, width
+and offset, and the focused button's bounds. In Chromium 156.0.8078.80 on Linux
+ARM64, a plain HTML button reproduced the same one-pixel change at (28, 53).
+Use the fixture at 960 × 400 CSS pixels and DPR 1 with `data-simple` on its HTML
+root. Focus the previous button and send Tab, then move the pointer over the
+focused button and back to (0, 0). The ring keeps its geometry while the pixel
+changes from RGB (156, 156, 156) to (153, 153, 153). With full rasterization it
+keeps the same value through both captures. [HTML and CSS reproduction](../tests/consumers/fixtures/chip/chromium-focus-repro.html)
+
 The pinned [original chips](https://github.com/home-assistant/frontend/tree/20261028.8/src/components/chips)
 mutate filter selection before dispatch and remove their own host after an
 accepted removal. The SDK keeps those operations application-owned. The original
@@ -77,5 +86,9 @@ the 36 px dashboard badge.
 
 Soft-disabled/elevated/filled chips, arbitrary nested content, chip-set toolbar
 coordination, picture badges and HA entity presentation are outside this baseline.
-Native 200% zoom, hardware touch, virtual keyboard and Companion remain open for
-this family. Human VoiceOver is deferred.
+The installed controls passed 32 desktop keyboard journeys with native 200%
+tab zoom in Chromium and Firefox, including a 320 px viewport and RTL.
+Android Companion in the emulator passed the protected Ingress journey with
+touch, a visible virtual keyboard, retained draft text and a canceled removal.
+Safari page zoom and Companion on physical devices remain open for this family.
+Human VoiceOver is deferred.

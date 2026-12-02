@@ -77,8 +77,12 @@ async function measure(page:Page,family:'chip'|'badge'){
   const host=document.getElementById('measured-compact')!,root=host.shadowRoot!,surface=root.querySelector(family==='badge'?'.badge':'.container')!,label=root.querySelector('.label'),value=family==='badge'?root.querySelector('.value,.content'):label;
   const box=(e:Element)=>{const r=e.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height};};
   const text=(e:Element|null)=>{if(!e)return null;const s=getComputedStyle(e);return{fontFamily:s.fontFamily,fontSize:s.fontSize,lineHeight:s.lineHeight,fontWeight:s.fontWeight,color:s.color,paddingBlockStart:s.paddingBlockStart,paddingBlockEnd:s.paddingBlockEnd};};
-  const styles=getComputedStyle(surface),before=getComputedStyle(surface,'::before'),after=getComputedStyle(surface,'::after'),primary=getComputedStyle((root.querySelector('.primary,.remove,.badge')??root.querySelector('.content'))!);
-  return{box:box(surface),label:text(label),value:text(value),borderRadius:styles.borderRadius,background:styles.backgroundColor,primary:{background:primary.backgroundColor,color:primary.color,transitionDuration:primary.transitionDuration},before:{background:before.backgroundColor,opacity:before.opacity},after:{borderWidth:after.borderWidth,borderColor:after.borderColor},originalRegistered:customElements.get('ha-badge')!==undefined,sdkRegistered:customElements.get('vyp-ha-'+family)!==undefined,scrollWidth:document.documentElement.scrollWidth,viewport:innerWidth};
+  const styles=getComputedStyle(surface),before=getComputedStyle(surface,'::before'),after=getComputedStyle(surface,'::after');
+  const command=(root.querySelector('.primary,.remove,.badge')??root.querySelector('.content'))!;
+  const primary=getComputedStyle(command);
+  const focus={visible:command.matches(':focus-visible'),color:primary.outlineColor,style:primary.outlineStyle,
+   width:primary.outlineWidth,offset:primary.outlineOffset};
+  return{box:box(surface),commandBox:box(command),label:text(label),value:text(value),borderRadius:styles.borderRadius,background:styles.backgroundColor,primary:{background:primary.backgroundColor,color:primary.color,transitionDuration:primary.transitionDuration},focus,before:{background:before.backgroundColor,opacity:before.opacity},after:{borderWidth:after.borderWidth,borderColor:after.borderColor},originalRegistered:customElements.get('ha-badge')!==undefined,sdkRegistered:customElements.get('vyp-ha-'+family)!==undefined,scrollWidth:document.documentElement.scrollWidth,viewport:innerWidth};
  },family);
 }
 
@@ -99,6 +103,13 @@ async function exerciseCompactState(original:Page,candidate:Page,output:string,e
    for(const key of ['x','y','width','height'] as const)assert.ok(Math.abs(a.box[key]-b.box[key])<=.1,label+' surface '+key);
    for(const key of ['label','value','borderRadius','background'] as const)assert.deepEqual(b[key],a[key],label+' effective '+key);
    if(family==='chip'){assert.deepEqual(b.before,a.before,label+' background layer');assert.deepEqual(b.after,a.after,label+' outline layer');}
+   if(family==='chip'&&state.focus){
+    assert.equal(a.focus.visible,true,label+' visible native keyboard focus');
+    assert.equal(a.focus.style,'solid',label+' native focus outline');
+    assert.ok(Number.parseFloat(a.focus.width)>0,label+' native focus outline width');
+    assert.deepEqual(b.focus,a.focus,label+' computed focus outline');
+    for(const key of ['x','y','width','height'] as const)assert.ok(Math.abs(a.commandBox[key]-b.commandBox[key])<=.1,label+' focused command '+key);
+   }
    assert.equal(b.scrollWidth,b.viewport,label+' document overflow');
    // Chromium can rasterize the same native keyboard focus differently after
    // a pointer passes over the chip. Retain the first Tab frame and two native

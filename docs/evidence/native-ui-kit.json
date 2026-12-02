@@ -866,7 +866,7 @@
       ],
       "scenario": "Public chips and badges support inert status, selection and remove intents with accessible labels; not private select-only markup.",
       "status": "partial",
-      "evidence": "The Linux ARM64 recheck of the color-picker revision matched 156 Chip and 60 Badge frames across Chromium, Firefox and WebKit. All eight supplemental first-Tab frames matched with partial rasterization disabled in both pages. With the default Chromium setting, two Assist Chip first-Tab frames matched the first native frame and six matched after native pointer exit. The first-Tab differences in those six cases were one or two pixels. See packedChipAndBadgeRecheck and chipFirstTabRasterIsolation. Final-revision CI, physical mobile and Companion qualification remain open. VoiceOver is deferred."
+      "evidence": "The installed Linux ARM64 matrix matched 156 Chip and 60 Badge frames across Chromium, Firefox and WebKit. It matched all 38 focused Chip measurements, including eight supplemental first-Tab frames with full rasterization. On default Chromium, the eight direct first-Tab comparisons still differ by one or two pixels and match the native focused frame after pointer exit. An independent HTML button reproduced the same pixel variation in 15 of 16 repetitions with equal measured focus style. The installed controls passed 32 native 200% tab-zoom journeys in Chromium and Firefox and a touch and virtual-keyboard journey in Android Companion on an emulator. See chipKeyboardFocusCurrentQualification. Final-revision CI and physical mobile and Companion qualification remain open. VoiceOver is deferred."
     },
     {
       "id": "HAUI-NativeKit-I46-C029",
@@ -13611,6 +13611,58 @@
     "behavior": "Both installed families verified native keyboard handling, cancellation, disabled and detached behavior, remounting and form isolation across all three engines. Chromium checked the actual accessible nodes for Chip selection and removal and for Badge action and status. No page errors or external requests were recorded.",
     "receiptSha256": {"chip": "10356c395ef64c81e4a9603f7400020c3f606f14271f75477536ff56e0895002", "badge": "66b64d1316cce4278b98533ff559f7c607f252391fda27c98f56519f41f25c20"},
     "remaining": "Default Chromium first-Tab raster variation, final-revision remote qualification and real-device validation stay open."
+  },
+  "chipKeyboardFocusCurrentQualification": {
+    "referenceFrontend": "20261028.8",
+    "packedSource": "9218dc8244037184b315b761f0f675aded546412",
+    "coreCohort": "sha256:0b25678f287869a25aa6aa6d269b277e01a4d2ef0f4ea633361efd12e9a0b250",
+    "coreArchiveSha256": "50c97c7682089cb7ec53095740647df58f443c1b8a9b613cc578ee3777a4ad5e",
+    "focusAssertionSourceSha256": "a17ea1424f05c45e57e4e7ba4fb277e2de56d588d78c78bca3d706d5666c26c1",
+    "platform": "Linux ARM64, Node 24.20.0",
+    "playwrightImageSha256": "f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+    "browsers": {"Chromium": "156.0.8078.80", "Firefox": "157.0", "WebKit": "27.2"},
+    "installed": {
+      "exactWholeFrames": {"chip": 156, "badge": 60},
+      "equalFocusRingAndCommandGeometry": 38, "computedOutlineWidthAndOffsetCssPixels": [2, 2],
+      "chromiumDefaultAssistFirstTab": {"pairs": 8, "matchedFirstFrameExactly": 0, "matchedAfterNativePointerExit": 8, "onePixelDifferences": 7, "twoPixelDifferences": 1, "peakChannelDifference": 3},
+      "chromiumFullRasterAssistFirstTab": {"pairs": 8, "matchedFirstFrameExactly": 8},
+      "candidateStyleExperiment": "Thirteen candidate-only changes tested outline placement, stable rest values, paint isolation and layering. Ten preserved the one- or two-pixel residual. Three introduced larger raster differences. The qualification measures the packaged renderer."
+    },
+    "plainBrowserControl": {
+      "fixture": "tests/consumers/fixtures/chip/chromium-focus-repro.html",
+      "setup": "Plain HTML and CSS, light theme, LTR, decorative border disabled, 960 by 400 CSS pixels and DPR 1. Capture the first Tab and a subsequent pointer exit with keyboard focus retained.",
+      "defaultRasterPairs": 16, "defaultPairsWithOneChangedPixel": 15, "fullRasterPairs": 16, "fullRasterPairsExactlyEqual": 16,
+      "sameComputedFocusGeometry": true, "coordinateCssPixels": [28, 53], "firstTabRgba": [156, 156, 156, 255], "afterPointerExitRgba": [153, 153, 153, 255]
+    },
+    "actualTabZoom": {
+      "engines": {"Chromium": 16, "Firefox": 16}, "zoomPercent": 200,
+      "unzoomedWidthsCssPixels": [640, 720, 1536, 2560], "zoomedWidthsCssPixels": [320, 360, 768, 1280],
+      "themes": ["light", "dark"], "directions": ["ltr", "rtl"], "minimumMeasuredOutlineClearanceCssPixels": 12,
+      "assertions": "Native browser tab zoom reports 2, the DPR changes from 1 to 2, and visualViewport.scale remains 1. Every journey verifies trusted Tab, Enter, Space and logical arrows, focus outline clearance, accepted filter, canceled removal, the Badge action and an unchanged draft. Horizontal overflow and native form submissions stayed at zero."
+    },
+    "androidCompanion": {
+      "environment": "Android 17 emulator, official Companion 2026.11.1-minimal and Android System WebView 145.0.7632.218 through HAOS Supervisor Ingress.",
+      "journeys": 1, "matchedProtectedAssets": 8, "anonymousStatus": 401, "trustedTouches": 5,
+      "assertions": "The native virtual keyboard entered a draft. Touch activated Assist Chip, accepted Filter Chip selection, independently requested and canceled Input Chip removal and activated Badge. The input chip and draft were retained, status Badge stayed inert and native form submissions stayed at zero.",
+      "pressedState": "The installed filter and a plain HTML toggle both reported aria-pressed=true after activation. UI Automator exposed both as android.widget.ToggleButton with the same checkable=false and checked=false fields before and after the DOM transition."
+    },
+    "localVerification": {"sourceTestsPassed": 3125, "sourceTestFiles": 233, "coveredAuthoredFiles": 285, "allFourCoverageMetricsPercent": 100},
+    "receiptSha256": {
+      "installedChip": "d743345fd9015757190d2f1aa332e33f7b43a2fd5c6c65c009ae2fb78444f103",
+      "installedBadge": "c103d8367e2e0a7fca64f460242fdeb46bdada2331083293e4b0c4d4da8ae70b",
+      "defaultFirstTabDiagnostic": "04a7e312ed83cce4859bb986660f3f7bdf665be245590dc44c192b093fb6d4bd",
+      "fullRasterFirstTabDiagnostic": "f244419612348bb18d7956c6d7f53e8f9ac2249d5a6affa1cfb32cbc4a9be548",
+      "candidateStyles": "589c99799b785789501de01d004f119596fb6e197df4f48e4e96fb60a1bde741",
+      "plainHtml": "fc7aeaf8ce8222e3c356e8e1692b04796096085c4ccd1af4c801322870fd0b7b",
+      "plainBrowserRepeat": "63f451ca38193acad48343f9db8a53ccd1b5d918ad0d1e9a9f404b00b56a6a05",
+      "chromiumActualTabZoom": "abc06899adde487b7f115ba1eed1975f8d7601d7ec48e9b2ef257f795b9ee860",
+      "firefoxActualTabZoom": "b0379bab974774840509e6507eb7fbaf12846b52a4d693712f918afb3158e226",
+      "androidCompanion": "b40822c77c6777de7ec027791c3eef389dd0725029037953ac58ab6a052bf76c",
+      "androidProtectedAssets": "391e7b8b14d541e31b2ca68c68ee100816f7e2d22d3d69982f6bc8693e61bea0",
+      "androidVirtualKeyboardImage": "5062aa57cc83f8a27481453cf3c0606799ba5f03212d3d4689672c26a227f966",
+      "androidCompletedActionsImage": "18d2844909d42f044d1034abff1fc880e0cb584b6f1aaa1e5f9db6d419adf813"
+    },
+    "remaining": "Direct first-Tab raster at default Chromium settings, Safari page zoom, Companion on physical Android and iOS, and matching-revision remote CI remain open."
   },
   "menuFocusHistory": {
     "referenceFrontend": "20261028.8",
