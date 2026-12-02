@@ -141,7 +141,10 @@ test('keeps both numeric segments editable beside the time period in a compact f
   accept(field);
   const hour = input(field, 'hour').getBoundingClientRect();
   const minute = input(field, 'minute').getBoundingClientRect();
-  const period = field.shadowRoot!.querySelector('vyp-ha-select')!.getBoundingClientRect();
+  const control = field.shadowRoot!.querySelector('[part=control]')!;
+  const periodField = field.shadowRoot!.querySelector('vyp-ha-select')!;
+  const period = periodField.getBoundingClientRect();
+  expect(control.getBoundingClientRect().width).toBe(204);
   expect(hour.width).toBeGreaterThan(32);
   expect(minute.width).toBeGreaterThan(32);
   expect(minute.right).toBeLessThanOrEqual(period.left);
@@ -150,6 +153,9 @@ test('keeps both numeric segments editable beside the time period in a compact f
   await userEvent.click(page.getByRole('spinbutton', {name: 'Hours'}));
   await userEvent.keyboard('{ControlOrMeta>}a{/ControlOrMeta}10{Enter}');
   expect(new FormData(form).get('start')).toBe('22:35');
+  form.style.inlineSize = '180px';
+  expect(control.getBoundingClientRect().width).toBe(180);
+  expect(form.scrollWidth).toBe(form.clientWidth);
 });
 
 test('restores, resets, handles inherited disabled and read-only state, and submits accepted values', async () => {

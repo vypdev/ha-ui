@@ -896,7 +896,7 @@
       ],
       "scenario": "Date input handles valid/invalid leap dates, bounds and locale without unrequested timezone conversion.",
       "status": "partial",
-      "evidence": "The shared date field and all four installed adapters pass civil leap days, app-owned acceptance and veto, bounds, native form reset/restore and ISO submission. The installed control works after hydration in Next.js, Nuxt and SvelteKit. Eight Chromium and Firefox comparisons against the official Calendar editor matched picker and grid geometry. The corrected confirm action uses the original primary accent. Pixel differences and independent WebKit and physical-device comparisons remain open."
+      "evidence": "The shared date field and all four installed adapters pass civil leap days, app-owned acceptance and veto, bounds, native form reset/restore and ISO submission. The installed control works after hydration in Next.js, Nuxt and SvelteKit. The official Calendar editor comparison now covers all three engines. All 18 paired picker and grid measurements match, and both editors retain the accepted date until confirmation. See calendarControlsThreeEngineComparison for the raster differences and remaining physical-device coverage."
     },
     {
       "id": "HAUI-NativeKit-I46-C032",
@@ -906,7 +906,7 @@
       ],
       "scenario": "Time input handles supported precision/step, limits, localized display and correction without changing literal accepted value.",
       "status": "partial",
-      "evidence": "The shared time field uses localized 12/24-hour numeric segments. Source tests cover exact precision, overnight limits and step. All four installed bindings preserve fraction precision, correct invalid drafts, honor app veto and reset through a native form. Next.js, Nuxt and SvelteKit exercise the installed control after hydration. Sixteen comparisons against the official Calendar editor verified both numeric segments and the corrected AM/PM control in Chromium and Firefox. Whole-frame differences and physical-device evidence remain open."
+      "evidence": "The shared time field uses localized 12/24-hour numeric segments. Source tests cover exact precision, overnight limits and step. All four installed bindings preserve fraction precision, correct invalid drafts, honor app veto and reset through a native form. Next.js, Nuxt and SvelteKit exercise the installed control after hydration. The 36 comparisons against the official Calendar editor match the inline geometry of both numeric segments. All 18 AM/PM journeys preserve the minutes. See calendarControlsThreeEngineComparison for the three-engine matrix and remaining raster and physical-device coverage."
     },
     {
       "id": "HAUI-NativeKit-I46-C033",
@@ -13963,7 +13963,56 @@
     },
     "receiptSha256": {"Chromium": "faf1138d55e135225b1c77c0ff6470188e37492f3ea7e277b80b1de0a7ab7b0e", "Firefox": "3fc12ae472c1ae8be7cae9299d42b9c49b9a0159ca5c6846c9262d3457a0c030"},
     "webkitInstalled": {"version": "27.2", "journeys": 16, "languages": ["en-US", "es-ES"], "directions": ["ltr", "rtl"], "assertions": "Real input editing of both numeric segments, AM/PM selection, calendar draft and confirm, centered and bottom-sheet layouts, directional date navigation, and restored focus. No page errors or failed asset requests.", "receiptSha256": "2563b837906d5a016f7d8323b8d53998d6e2a5a3447dc9de4c8ed934fb916fdd"},
-    "remaining": "Independent WebKit originals remain open. The official editor failed to load a frontend module through the local relay and the direct VM URL was unreachable from WebKit. Full raster parity, other locale originals, standalone anchored originals, physical touch, virtual keyboard and Companion remain open."
+    "remaining": "This earlier run could not open the official Calendar editor in WebKit. The subsequent calendarControlsThreeEngineComparison covers that original. Full raster parity, other locale originals, standalone anchored originals, physical touch, virtual keyboard and Companion remain open."
+  },
+  "calendarControlsThreeEngineComparison": {
+    "reference": "Home Assistant Core 2026.11.3 in the disposable HAOS 18.4 lab with the 20261028.8 frontend. The official Add event editor used the test calendar. The date and time changes stayed in an unsaved event draft.",
+    "candidate": "The production fixture installs a core archive reproduced byte for byte from two builds. The date divider uses the original neutral border token and Cancel uses the quiet primary foreground. Time segments use the intended inline size before shrinking to fit the container, with the original 12 px separator and its 4 px overlap at each edge.",
+    "coreCohort": "sha256:dbe7e97311ee8f2a2d3854eafd21ff50eabd340064620f5366330965f7a64fdf",
+    "archiveSha256": "7a0ac76f9341f6cf36c0c7d04f50b3ac1988fe8e44358b94a8e2e0481678bc44",
+    "bundleSha256": {
+      "html": "53f92605baca00291064ae6c0a693216aff838bcfbe82a1b33edd3c993c9132b",
+      "script": "3088754d85d5a24dd48d52d2a7f995b06468d92476d1e5b658c1e3b45b301b7d",
+      "style": "49784e968cc8fcda44bb4326bd948b0fa5f662fcde4b1ead4981af933ad86d7f"
+    },
+    "matrix": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1, browser locale en-US, LTR",
+      "themes": ["light", "dark"],
+      "viewportWidthsCssPixels": [320, 360, 1280],
+      "geometryResolutionCssPixels": 0.01,
+      "datePairs": 18,
+      "timePairs": 36,
+      "pointerOpenedPeriodMenuPairs": 18
+    },
+    "date": {
+      "matchingPickerAndCalendarTableGeometryPairs": 18,
+      "pickerDimensionsByWidth": {"320": [320, 525], "360": [360, 525], "1280": [320, 525]},
+      "matchingDraftAndConfirmationJourneys": 18,
+      "matchingCancellationJourneys": 18,
+      "openDatePickerChangedPixelPercentRange": [1.279, 2.634],
+      "closedDateFieldComparableDimensions": 16
+    },
+    "time": {
+      "matchingNumericSegmentInlinePositionsAndWidths": 36,
+      "maximumGroupWidthDifference24HourCssPixels": 0,
+      "maximumGroupWidthDifference12HourCssPixels": 0.06,
+      "webkit24HourOriginalAndEarlierSdkWidthsCssPixels": [127, 126.39],
+      "matchingPeriodChangeJourneys": 18,
+      "closedTimeFieldComparableDimensions": 34,
+      "periodMenuComparableDimensions": 12,
+      "periodMenuChangedPixelPercentRange": [0.724, 2.661],
+      "rasterObservation": "In the largest whole time-field difference, WebKit light at 320 and 360 px, 134 differences were inside the 56 px control and 1600 were in the 8 px bottom space where the original dialog casts a shadow."
+    },
+    "webkitReferenceMethod": "The harness entered Calendar from the existing Home Assistant navigation and opened the stock event button by its DOM class or slot. It disabled the WebKit frontend-asset cache through request routing without changing asset bodies and explicitly supplied en-US to both pages. Stock startup emitted some module or translation warnings and the Calendar editor and all paired control interactions still completed. No candidate page errors occurred.",
+    "remaining": "Whole-raster parity, other locale and standalone anchored originals, physical touch, virtual keyboard and Companion remain open. The Calendar comparison uses a nested dialog and an unsaved event.",
+    "receiptSha256": {
+      "summary": "9d30469aae43fa9b37f9815ad86effef23dfe5089d92bdb9561ae9acaa4fa655",
+      "baselineWebkit": "f7dc4abf268c1f541b301237cca855e8d39162408855f98e118f2dba7dc82c1b",
+      "Chromium": "382152322e89107ebc8318533ac31b2155ad2651957f91546e4a7b077c731236",
+      "Firefox": "3267103dbea1aa9321a460021219bd8d2ab204184ea5d3f175813ed8f567ba42",
+      "WebKit": "728a2fbd2d82aea3d1e287aefc9656bb8e3ba99af152b54eac3f2ded3606303d"
+    }
   },
   "timeFieldIncrement": {
     "cohort": "sha256:496c8b7e676425893f1eb7953c4ba8a0c8b2e7637e62556ae60dda299d73084c",

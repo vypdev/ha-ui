@@ -38,7 +38,16 @@ export class HaTimeField extends LitElement {
       --_time-field-surface: var(--vyp-ha-surface, var(--ha-color-form-background, var(--card-background-color, #f3f3f3)));
     }
     .group-label { display: block; padding-inline-start: var(--ha-space-1, 4px); font-size: var(--ha-font-size-s, 12px); }
-    .segments { display: flex; align-items: stretch; box-sizing: border-box; inline-size: max-content; max-inline-size: 100%; padding-inline-end: 3px; direction: ltr; }
+    .segments {
+      display: flex; align-items: stretch; box-sizing: border-box; direction: ltr;
+      max-inline-size: 100%; padding-inline-end: 3px; overflow: clip;
+      /* Use the intended segment widths before shrinking to the available space. */
+      inline-size: calc(60px + (var(--_time-segment-count, 2) - 1) * 64px + 3px + var(--_time-period-width, 0px) + var(--_time-clear-width, 0px));
+    }
+    .segments:has(#second) { --_time-segment-count: 3; }
+    .segments:has(#millisecond) { --_time-segment-count: 4; }
+    .segments:has(vyp-ha-select) { --_time-period-width: 77px; }
+    .segments:has(.clear) { --_time-clear-width: 36px; }
     .segments .control { flex: 0 1 60px; min-inline-size: 0; inline-size: 60px; padding-inline: var(--ha-space-1, 4px); border-radius: 0; }
     .segments .control:first-child { border-start-start-radius: var(--ha-border-radius-sm, 4px); padding-inline-start: var(--ha-space-4, 16px); }
     .segments .control:last-child { border-start-end-radius: var(--ha-border-radius-sm, 4px); padding-inline-end: var(--ha-space-4, 16px); }
@@ -52,7 +61,7 @@ export class HaTimeField extends LitElement {
     .segments[data-placeholder-labels] input { padding-block-start: 0; }
     .segments input::-webkit-inner-spin-button, .segments input::-webkit-outer-spin-button { appearance: none; margin: 0; }
     .separator, .clear { background: var(--_time-field-surface); border-block-end: 1px solid var(--vyp-ha-border, var(--ha-color-border-neutral-loud, #5e5e5e)); color: var(--vyp-ha-text-secondary, var(--secondary-text-color, #5e5e5e)); }
-    .separator { display: grid; place-items: center; flex: 0 0 4px; }
+    .separator { display: grid; place-items: center; flex: 0 0 12px; margin-inline: -4px; pointer-events: none; }
     vyp-ha-select {
       flex: 0 1 85px; inline-size: 85px; margin-inline: calc(-1 * var(--ha-space-1, 4px)); padding: 0;
       --vyp-ha-select-min-inline-size: 3em;

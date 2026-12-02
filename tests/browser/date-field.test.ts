@@ -58,6 +58,10 @@ test('desktop popover keeps a tentative leap date until OK and returns focus', a
   field.style.setProperty('--ha-color-fill-primary-loud-resting', '#006fae');
   field.style.setProperty('--ha-color-on-primary-loud', '#ffffff');
   field.style.setProperty('--ha-color-fill-primary-normal-resting', '#dff3fc');
+  field.style.setProperty('--ha-color-on-primary-normal', '#004156');
+  field.style.setProperty('--wa-color-surface-border', '#5e5e5e');
+  field.style.setProperty('--divider-color', '#e0e0e0');
+  field.style.setProperty('--primary-color', '#009ac7');
   const requests = vi.fn();
   field.addEventListener('ha-date-value-request', requests);
   accept(field);
@@ -65,6 +69,8 @@ test('desktop popover keeps a tentative leap date until OK and returns focus', a
   const confirmStyle = getComputedStyle(root(field).querySelector('.confirm')!);
   expect(confirmStyle.backgroundColor).toBe('rgb(0, 111, 174)');
   expect(confirmStyle.color).toBe('rgb(255, 255, 255)');
+  expect(getComputedStyle(root(field).querySelector('.cancel')!).color).toBe('rgb(0, 65, 86)');
+  expect(getComputedStyle(root(field).querySelector('.divider')!).borderBlockStartColor).toBe('rgb(94, 94, 94)');
   expect(trigger.getAttribute('aria-controls')).toBe('picker');
   expect(active(field)).toBe('2024-02-28');
   expect(root(field).querySelector('dialog')?.getAttribute('data-mode')).toBe('anchored');

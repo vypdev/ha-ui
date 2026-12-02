@@ -41,7 +41,10 @@ export const datePickerStyles = css`
   h2 { font-size: var(--ha-dialog-header-title-font-size, var(--ha-font-size-xl, 20px)); font-weight: var(--ha-font-weight-medium, 500); line-height: 1.2; }
   .year { color: var(--vyp-ha-text-secondary, var(--secondary-text-color, #595959)); }
   .calendar { min-block-size: 0; overflow: auto; overscroll-behavior: contain; }
-  .divider { border-block-start: 1px solid var(--divider-color, #d5d5d5); margin-block: var(--ha-space-4, 16px); }
+  .divider {
+    border-block-start: 1px solid var(--vyp-ha-border, var(--wa-color-surface-border, var(--ha-color-border-neutral-quiet, var(--divider-color, #d5d5d5))));
+    margin-block: var(--ha-space-4, 16px);
+  }
   .month-navigation { min-block-size: 48px; margin-block-end: 14px; }
   .month-name { flex: 1; min-inline-size: 0; font-weight: var(--ha-font-weight-medium, 500); margin-inline-start: min(48px, 15%); text-align: center; overflow-wrap: anywhere; }
   .month-body { min-block-size: calc(42px * 7); }
@@ -61,7 +64,7 @@ export const datePickerStyles = css`
   .day[aria-pressed=true] { inline-size: min(100%, 40px); block-size: 40px; background: var(--primary-color, #03a9f4); color: var(--text-primary-color, #fff); }
   footer { justify-content: flex-end; gap: var(--ha-space-3, 12px); padding: var(--ha-space-3, 12px) var(--ha-space-4, 16px) var(--ha-space-4, 16px); }
   footer button { min-block-size: 40px; min-inline-size: 52px; max-inline-size: 60%; padding: 4px 16px; border-radius: var(--ha-border-radius-pill, 9999px); font-weight: var(--ha-font-weight-medium, 500); overflow-wrap: anywhere; }
-  .cancel { color: var(--primary-color, #03a9f4); }
+  .cancel { color: var(--vyp-ha-primary, var(--ha-color-on-primary-normal, var(--primary-color, #03a9f4))); }
   .cancel:hover { background: var(--ha-color-fill-primary-quiet-hover, #03a9f41a); }
   .confirm { background: var(--ha-color-fill-primary-loud-resting, var(--primary-color, #03a9f4)); color: var(--ha-color-on-primary-loud, var(--text-primary-color, #fff)); }
   .confirm:not(:disabled):hover { background: var(--ha-color-fill-primary-loud-hover, var(--primary-color, #03a9f4)); }
