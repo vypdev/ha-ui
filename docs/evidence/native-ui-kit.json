@@ -13049,7 +13049,17 @@
         "viewportCssPixels": [1280, 900], "devicePixelRatio": 1, "fontStack": "Roboto, Noto, sans-serif",
         "originalCssPixels": {"contentWidth": 1024, "tableHeadingTop": 112, "tableHeadingHeight": 57, "filterTargetHeight": 32, "groupTargetHeight": 32, "sortTargetHeight": 32, "searchInputHeight": 30, "rowLabelFontSize": 12.25},
         "candidateCssPixels": {"contentWidth": 1024, "tableHeadingTop": 200, "tableHeadingHeight": 57, "filterTargetHeight": 44, "groupTargetHeight": 44, "sortTargetHeight": 44, "searchInputHeight": 42, "rowLabelFontSize": 14},
-        "remaining": "Native places filters, selection, search, grouping, sorting and table customization in one desktop toolbar. The reference splits search and table controls and adds a result-count row. The measurements compare layout with different page content. Raster equivalence remains open."
+        "baselineFinding": "The original places filters, selection, search, grouping, sorting and table customization in one desktop toolbar. This earlier reference build splits the toolbar and adds a result-count row. The two pages use different data."
+      },
+      "integratedTableToolbar": {
+        "scope": "The same HAOS lab and native Ingress route. The add-on was rebuilt from the compiled workspace core and the production reference app.",
+        "coreCohort": "sha256:647baa702391211599e6d56aa275066d867dcd7fcfd394afca92e170f8d806b2",
+        "bundle": {"indexHtmlSha256": "e8de0b90a5398fcbe7e7de7cf7caf74afd007c0273ce87fa472ac9986a3ef4b5", "javascriptSha256": "3be0c17f67e4dd3037c3c1b7c6d054dcd1e21f01575b8d86555b870e711bf9ee", "stylesheetSha256": "e09fabad07fff0ef3a224ce760d94a0dc0302edb56c03359691b9bc22ae7770f"},
+        "viewportCssPixels": [1280, 900], "devicePixelRatio": 1,
+        "desktopCssPixels": {"contentWidth": 1024, "toolbarHeight": 56, "tableHeadingTop": 112, "tableHeadingFontSize": 14, "searchInputHeight": 30, "filterTargetHeight": 32, "groupPaintHeight": 32, "sortPaintHeight": 32, "groupTargetHeight": 44, "sortTargetHeight": 44, "rowLabelFontSize": 12.25},
+        "browserDimensions": {"Chromium": {"headerHeight": 57, "rowHeightAt360": 72}, "Firefox": {"headerHeight": 57, "rowHeightAt360": 72}, "WebKit": {"headerHeight": 58, "rowHeightAt360": 73}},
+        "interaction": "All three engines exercised the integrated desktop toolbar, controlled selection, group and sort menus, docked filters and the filter dialog at an iframe width of 360 CSS pixels. Escape returned focus to Filters. The list, detail and editor journey passed with zero application runtime or asset errors.",
+        "remaining": "Toolbar widths, icons and table customization still differ. The measurements compare geometry with different data. Independent full-page raster comparison and physical device acceptance remain open."
       }
     },
     "matchingHeadCI": {

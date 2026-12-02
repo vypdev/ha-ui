@@ -8,6 +8,7 @@ import {dataTableView, type DataTableGroup} from '../data-table-view.js';
 import {menuState, type MenuItem} from '../menu-contracts.js';
 import {registerCheckbox, type CheckboxChangeEvent} from './checkbox.js';
 import {registerMenu, type MenuRequestEvent, type MenuSelectEvent} from './menu.js';
+import {registerSearchFilters, type SearchFilterEvent} from './search-filters.js';
 import {markComponent, registerComponent} from './registration.js';
 
 export type DataTableEvent = CustomEvent<DataTableIntent>;
@@ -41,7 +42,15 @@ export class HaDataTable extends LitElement {
     .toolbar, .pagination { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ha-space-2, 8px); }
     .toolbar { padding: 6px 8px; border-block-end: 1px solid var(--_table-border); }
     .toolbar:empty { display: none; }
+    .table-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ha-space-2, 8px); }
+    .table-tools:not(:has(vyp-ha-menu)) { display: none; }
+    .table-tools vyp-ha-menu {
+      --vyp-ha-button-height: 32px; --vyp-ha-button-radius: var(--ha-border-radius-lg, 10px);
+      --vyp-ha-button-padding: var(--ha-space-3, 12px);
+    }
     .frame { background: var(--_table-surface); border: 1px solid var(--_table-border); border-radius: var(--ha-border-radius-sm, 4px); }
+    .frame[data-integrated] { border-radius: 0; border-inline: 0; border-block-start: 0; container-type: inline-size; }
+    .frame[data-integrated] .data-row { font-size: var(--ha-data-table-compact-font-size, .875em); }
     .scroller { max-block-size: var(--ha-data-table-max-height, 640px); overflow: auto; overscroll-behavior: contain; }
     .row {
       box-sizing: border-box; display: grid; grid-template-columns: var(--_table-wide); min-inline-size: var(--_table-min);
@@ -147,6 +156,14 @@ export class HaDataTable extends LitElement {
     const state = this.#state!;
     if (state.selectable) this.#request({kind: 'selection-mode', enabled: !state.selectionMode});
   }
+  #searchRequest(event: SearchFilterEvent): void {
+    event.stopPropagation();
+    if (event.defaultPrevented) return;
+    const {disabled, search} = this.#state!;
+    if (disabled || search === undefined || search.disabled || !this.dispatchEvent(new CustomEvent('ha-search-filters-request', {
+      detail: event.detail, bubbles: true, composed: true, cancelable: true,
+    }))) event.preventDefault();
+  }
   #select(context: string | null, checked: boolean): boolean {
     const state = this.#state!, view = this.#view!;
     if (!state.selectable || !state.selectionMode) return false;
@@ -198,22 +215,25 @@ export class HaDataTable extends LitElement {
         if (!request(event.detail.id)) event.preventDefault();
       }}></vyp-ha-menu>`;
   }
-  #tools(state: DataTableState) {
-    const {labels, columns, groupBy, sort, selectable, selectionMode, disabled} = state;
+  #selectionTool(state: DataTableState, inSearch = false) {
+    const {labels, selectable, selectionMode, disabled} = state;
+    return selectable ? html`<button class="icon-control" slot=${inSearch ? 'before-search' : nothing} type="button" aria-label=${selectionMode ? labels.closeSelection : labels.openSelection}
+      aria-pressed=${String(selectionMode)} ?disabled=${disabled} @click=${this.#selectionMode}>${icon(paths.check)}</button>` : nothing;
+  }
+  #columnTools(state: DataTableState) {
+    const {labels, columns, groupBy, sort} = state;
     const sortable = columns.filter(column => column.sortable);
     const groupable = columns.filter(column => column.groupable);
     const sortColumn = sortable.find(column => column.id === sort?.column);
     const groupColumn = groupable.find(column => column.id === groupBy);
     const options = (columnsToShow: readonly DataTableColumn[]) => columnsToShow.map(({id, label}) => ({id: 'column-' + id, label}));
-    return html`<div class="toolbar" part="tools">
-      ${selectable ? html`<button class="icon-control" type="button" aria-label=${selectionMode ? labels.closeSelection : labels.openSelection}
-        aria-pressed=${String(selectionMode)} ?disabled=${disabled} @click=${this.#selectionMode}>${icon(paths.check)}</button>` : nothing}
+    return html`
       ${groupable.length ? this.#menu('group', groupColumn ? `${labels.groupBy} · ${groupColumn.label}` : labels.groupBy,
         [{id: 'none', label: labels.clearGrouping}, ...options(groupable)], id => this.#group(id === 'none' ? null : id.slice(7)), 'button') : nothing}
       ${sortable.length ? this.#menu('sort', sortColumn ? `${labels.sortBy} · ${sortColumn.label}` : labels.sortBy,
         options(sortable).map(item => sort && item.id === `column-${sort.column}` ? {...item, label: `${item.label} · ${labels[sort.direction]}`} : item),
         id => this.#sort(id.slice(7)), 'button') : nothing}
-    </div>`;
+    `;
   }
   #header(state: DataTableState, selection: boolean) {
     const {columns, primary, sort, labels, disabled} = state, view = this.#view!;
@@ -266,7 +286,7 @@ export class HaDataTable extends LitElement {
   protected render() {
     const state = this.#state, view = this.#view;
     if (state === undefined || view === undefined) return nothing;
-    const {labels, columns, locale, primary, groupBy, disabled} = state;
+    const {labels, columns, locale, primary, groupBy, disabled, search} = state;
     const selection = state.selectable && state.selectionMode;
     const numbers = new Intl.NumberFormat(locale);
     const dataColumns = columns.length, narrow = columns.filter(column => column.id === primary || column.showNarrow);
@@ -278,8 +298,8 @@ export class HaDataTable extends LitElement {
     const styles = styleMap({'--_table-wide': tracks(wideCells, 64, 60), '--_table-narrow': tracks(narrowCells, 40, 48),
       '--_table-min': `${dataColumns * 128 + (selection ? 60 : 0) + (view.hasIcons ? 64 : 0) + (view.hasActions ? 48 : 0)}px`,
       '--_table-narrow-min': `${96 + (narrow.length - 1) * 56 + (selection ? 48 : 0) + (view.hasIcons ? 40 : 0) + (view.hasActions ? 48 : 0)}px`});
-    return html`<div class="frame" part="frame" lang=${locale}>
-      ${this.#tools(state)}
+    const surface = html`<div class="frame" part="frame" lang=${locale} ?data-integrated=${search !== undefined}>
+      ${search === undefined ? html`<div class="toolbar" part="tools">${this.#selectionTool(state)}${this.#columnTools(state)}</div>` : nothing}
       <div class="scroller" part="scroll" tabindex="0" role="region" aria-label=${state.label} style=${styles}>
         <div role="table" aria-label=${state.label}>
           <div role="rowgroup" class="header-group">${this.#header(state, selection)}</div>
@@ -296,13 +316,19 @@ export class HaDataTable extends LitElement {
         <button type="button" class="icon-control directional" aria-label=${labels.nextPage} ?disabled=${disabled || view.page + 1 >= view.pageCount} @click=${() => this.#page(1)}>${icon(paths.next)}</button>
       </div>` : nothing}
     </div>`;
+    return search === undefined ? surface : html`<vyp-ha-search-filters data-vyp-ha-table-toolbar
+      .state=${{...search, disabled: disabled || search.disabled}} @ha-search-filters-request=${this.#searchRequest}>
+      ${this.#selectionTool(state, true)}
+      <div class="table-tools" slot="table-tools" part="tools">${this.#columnTools(state)}</div>
+      ${surface}
+    </vyp-ha-search-filters>`;
   }
 }
 
 markComponent(HaDataTable, 'vyp-ha-data-table');
 export function registerDataTable(registry: CustomElementRegistry | undefined = globalThis.customElements): typeof HaDataTable {
   return registerComponent(registry, 'vyp-ha-data-table', HaDataTable, 'registerDataTable requires a browser CustomElementRegistry',
-    () => {registerCheckbox(registry); registerMenu(registry);});
+    () => {registerCheckbox(registry); registerMenu(registry); registerSearchFilters(registry);});
 }
 
 declare global {

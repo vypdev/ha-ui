@@ -1,6 +1,7 @@
 import {menuState, type MenuItem} from './menu-contracts.js';
 import {interactiveRowState} from './interactive-row-contracts.js';
 import {presentationText} from './presentation-text.js';
+import {searchFiltersState, type SearchFiltersState} from './search-filters-contracts.js';
 
 export type DataTableCell = string | number | boolean | null;
 export type DataTableDirection = 'ascending' | 'descending';
@@ -61,6 +62,7 @@ export interface DataTableState {
   readonly selectable: boolean;
   readonly disabled: boolean;
   readonly labels: DataTableLabels;
+  readonly search?: SearchFiltersState;
 }
 
 export type DataTableIntent =
@@ -152,7 +154,7 @@ function actions(raw: unknown): readonly DataTableAction[] {
 const maxRows = 20_000;
 
 export function dataTableState(raw: unknown): DataTableState {
-  const data = record(raw, ['label', 'locale', 'columns', 'primary', 'rows', 'sort', 'groupBy', 'collapsed', 'page', 'pageSize', 'selected', 'selectionMode', 'selectable', 'disabled', 'labels']);
+  const data = record(raw, ['label', 'locale', 'columns', 'primary', 'rows', 'sort', 'groupBy', 'collapsed', 'page', 'pageSize', 'selected', 'selectionMode', 'selectable', 'disabled', 'labels', 'search']);
   const {locale = 'en-US', columns: source, rows = [], sort = null, groupBy = null, collapsed = [], selected = [],
     page = 0, pageSize = 25, selectionMode = false, selectable = false, disabled = false, labels = {}} = data;
   let local: Intl.Locale;
@@ -193,10 +195,14 @@ export function dataTableState(raw: unknown): DataTableState {
   if (group !== null && !columns.some(candidate => candidate.id === group && candidate.groupable)) throw new DataTableInputError();
   const translated = {...(local.language === 'es' ? labelsEs : labelsEn)};
   for (const [key, value] of Object.entries(record(labels, Object.keys(translated)))) translated[key as keyof DataTableLabels] = string(value, 96);
+  let search: SearchFiltersState | undefined;
+  if (data.search !== undefined) {
+    try {search = searchFiltersState(data.search);} catch {throw new DataTableInputError();}
+  }
   return Object.freeze({label: string(data.label), locale: local.toString(), columns, primary, rows: rowList, sort: sortState, groupBy: group,
     collapsed: unique(list(collapsed, maxRows, cell)), selected: unique(list(selected, maxRows, identifier)),
     page: integer(page, 0, maxRows), pageSize: integer(pageSize, 1, 200), selectionMode: flag(selectionMode), selectable: flag(selectable),
-    disabled: flag(disabled), labels: Object.freeze(translated)});
+    disabled: flag(disabled), labels: Object.freeze(translated), ...(search === undefined ? {} : {search})});
 }
 
 export function dataTableIntent(raw: unknown): DataTableIntent {

@@ -4,9 +4,7 @@ import {searchFiltersState} from '@vypdev/ha-ui/search-filters-contracts';
 import {areaName, areas, temperaturePath, type Copy, type Device, type Route} from './model.js';
 
 export function createDeviceList(document: Document, navigate: (route: Route) => void) {
-  const element = document.createElement('vyp-ha-search-filters');
-  const table = document.createElement('vyp-ha-data-table');
-  element.append(table);
+  const element = document.createElement('vyp-ha-data-table');
 
   let query = '';
   let panelOpen = false;
@@ -15,6 +13,8 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
   let groupBy: string | null = null;
   let collapsed: readonly DataTableCell[] = [];
   let page = 0;
+  let selectionMode = false;
+  const selected = new Set<string>();
   let current: {devices: readonly Device[]; copy: Copy; locale: string};
 
   function refresh(devices: readonly Device[], copy: Copy, locale: string) {
@@ -25,15 +25,16 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
       (selectedAreas.length === 0 || selectedAreas.includes(device.area ?? 'unassigned'))
       && [device.name, device.entityId, areaName(copy, device.area)].some(value => value.toLocaleLowerCase(locale).includes(needle)),
     );
-    element.state = searchFiltersState({
+    const search = searchFiltersState({
       label: copy.devices, searchLabel: copy.search, locale, query, filtersOpen: panelOpen,
       groups: [{id: 'area', label: copy.area, mode: 'multiple', selected: selectedAreas,
         options: [...areas, 'unassigned'].map(id => ({id, label: areaName(copy, id === 'unassigned' ? null : id)}))}],
       actions: [{id: 'reset', label: copy.reset}],
       results: filtered.length ? {phase: 'ready', count: filtered.length} : {phase: 'empty', message: copy.noResults},
     });
-    table.state = dataTableState({
-      label: copy.devices, locale, primary: 'name', sort, groupBy, collapsed, page,
+    element.state = dataTableState({
+      label: copy.devices, locale, primary: 'name', sort, groupBy, collapsed, page, search,
+      selectable: true, selectionMode, selected: [...selected],
       columns: [{id: 'name', label: copy.name, sortable: true},
         {id: 'area', label: copy.area, sortable: true, groupable: true},
         {id: 'temperature', label: copy.temperature, showNarrow: true}],
@@ -56,13 +57,14 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
       case 'clear-filters': selectedAreas = []; page = 0; break;
       case 'action':
         if (intent.actionId !== 'reset') return;
-        query = ''; selectedAreas = []; sort = null; groupBy = null; collapsed = []; page = 0; break;
+        query = ''; selectedAreas = []; sort = null; groupBy = null; collapsed = []; page = 0;
+        selectionMode = false; selected.clear(); break;
       case 'retry': return;
     }
     refresh(current.devices, current.copy, current.locale);
   });
 
-  table.addEventListener('ha-data-table-request', event => {
+  element.addEventListener('ha-data-table-request', event => {
     if (event.defaultPrevented) return;
     const intent = event.detail;
     switch (intent.kind) {
@@ -78,7 +80,12 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
         break;
       case 'page': page = intent.page; break;
       case 'selection':
-      case 'selection-mode': return;
+        for (const id of intent.rows) {
+          if (intent.checked) selected.add(id);
+          else selected.delete(id);
+        }
+        break;
+      case 'selection-mode': selectionMode = intent.enabled; break;
     }
     refresh(current.devices, current.copy, current.locale);
   });

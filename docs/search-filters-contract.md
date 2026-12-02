@@ -22,6 +22,7 @@ const state = searchFiltersState({
 ```
 
 Set `state` on `<vyp-ha-search-filters>` or pass it to the framework binding.
+For a combined table toolbar, pass the same state through `DataTableState.search`. The table takes care of control order and exposes the same search request from its host. [Data table contract](data-table-contract.md)
 Project the results through the default slot. Use the `actions` slot for
 additional app-rendered controls. React takes an `actions` node, Vue uses
 the named slot, Angular uses a projected element with `slot="actions"`,

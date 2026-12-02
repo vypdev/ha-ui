@@ -31,6 +31,17 @@ test('validates inert columns, cell values, actions, localized labels and curren
     ...invalidRows.map(item => ({label, columns, rows: [item]}))]) expect(() => dataTableState(raw)).toThrow('invalid_data_table');
 });
 
+test('normalizes optional search state without changing the table-only model', () => {
+  expect(dataTableState({label, columns})).not.toHaveProperty('search');
+  const search = {label, searchLabel: 'Search entities', locale: 'es-es', query: 'Lamp'};
+  const combined = dataTableState({label, columns, search});
+  expect(combined.search).toMatchObject({...search, locale: 'es-ES'});
+  expect(Object.isFrozen(combined.search)).toBe(true);
+  for (const invalid of [null, {...search, query: 42}]) {
+    expect(() => dataTableState({label, columns, search: invalid})).toThrow('invalid_data_table');
+  }
+});
+
 test('projects stable natural sort, grouped pagination, collapsed groups and visible selection', () => {
   const rows = [row, {id: 'door', cells: {name: 'Door 10', area: 'Garage', power: 10}, selectable: false},
     {id: 'door2', cells: {name: 'Door 2', area: 'Garage', power: false}},

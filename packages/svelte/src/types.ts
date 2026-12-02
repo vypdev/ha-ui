@@ -34,6 +34,8 @@ export interface DataTableProps extends Pick<HTMLAttributes<HTMLElement>, 'id' |
   state: DataTableState;
   onRequest?: (event: DataTableEvent) => void;
   onIntent?: (intent: DataTableIntent) => void;
+  onSearchRequest?: (event: SearchFilterEvent) => void;
+  onSearchIntent?: (intent: SearchFilterIntent) => void;
 }
 
 export interface SliderProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'class' | 'style' | 'dir' | 'lang'> {

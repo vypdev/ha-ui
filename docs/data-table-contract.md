@@ -5,9 +5,13 @@ The data table displays application-supplied rows. The wide layout shows sortabl
 Import the pure contract from `@vypdev/ha-ui/data-table-contracts`. Call `registerDataTable()` from `@vypdev/ha-ui/data-table` at the browser entry point. React, Vue, Angular and Svelte expose `DataTable` over the same renderer.
 
 ```ts
+import {dataTableState} from '@vypdev/ha-ui/data-table-contracts';
+import {searchFiltersState} from '@vypdev/ha-ui/search-filters-contracts';
+
 const table = document.querySelector('vyp-ha-data-table')!;
 table.state = dataTableState({
   label: 'Integration devices', locale: 'en-GB', primary: 'name', selectable: true,
+  search: searchFiltersState({label: 'Devices', searchLabel: 'Search devices'}),
   columns: [{id: 'name', label: 'Entity', sortable: true}, {id: 'area', label: 'Area', groupable: true}],
   rows: [{id: 'lamp', cells: {name: 'Lamp', area: 'Kitchen'}, openable: true,
     actions: [{id: 'edit', label: 'Edit'}]}],
@@ -23,3 +27,9 @@ table.addEventListener('ha-data-table-request', event => {
 Columns and row IDs are stable and unique. Cell values are literal text, finite numbers, booleans or null. Row and action icons are validated SVG paths. Rows and action labels can contain literal text such as markup. The renderer displays it as text. Sorting is stable, uses the supplied locale, and keeps missing values at the end. Groups are ordered by their values, with the current direction when sorted by the grouping column. A collapsed group keeps its header visible. Page numbers are zero-based in the model and one-based in the UI.
 
 The `ha-data-table-request` event is cancelable. It carries a sort or group choice, a group expansion change, a page, a selection-mode change, a selection change, or a row command. A selection request carries the affected IDs, the requested checked state and its scope. Selecting a page affects visible, selectable rows on that page. The consuming application owns the accepted selection, the data and any domain operation. It updates `state` to accept a request. The table keeps keyboard focus on the same control when possible and returns focus to the table when that control is removed.
+
+## Search and filters in the table toolbar
+
+Supply the optional `search` state using `searchFiltersState()` from `@vypdev/ha-ui/search-filters-contracts` to place filters, selection, search, grouping, sorting and application actions in one toolbar. It wraps at narrow widths, where filters open in a modal. When the desktop filter pane is docked, the table adapts to the remaining results width. The ready count is announced through the status region. Loading, empty and error messages remain visible.
+
+The table sends the cancelable `ha-search-filters-request` event from its host. React and Svelte expose `onSearchRequest` and `onSearchIntent` callbacks. Vue and Angular expose `searchRequest` and `searchIntent` events. Call `preventDefault()` in the request handler to veto a request before the intent callback runs. Update the search state and the rows together when accepting a query or filter change. [Search and filters contract](search-filters-contract.md)

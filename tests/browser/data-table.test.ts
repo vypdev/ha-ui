@@ -2,6 +2,7 @@ import {afterEach, expect, test, vi} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
 import {dataTableState, type DataTableIntent, type DataTableState} from '../../packages/core/src/data-table-contracts.js';
 import {HaDataTable, registerDataTable} from '../../packages/core/src/components/data-table.js';
+import {searchFiltersState} from '../../packages/core/src/search-filters-contracts.js';
 
 const columns = [{id: 'name', label: 'Entity', sortable: true}, {id: 'area', label: 'Area', sortable: true, groupable: true}, {id: 'status', label: 'Active', showNarrow: true}, {id: 'power', label: 'Power', numeric: true}];
 const rows = [{id: 'light', cells: {name: 'Lamp 2', area: 'Hall', status: false, power: 7.5}, openable: true, iconPath: 'M3 3L20 12 3 21Z', actions: [{id: 'edit', label: 'Edit'}, {id: 'remove', label: 'Remove', disabled: true}]},
@@ -95,6 +96,95 @@ test('uses controlled checkboxes, ignores veto and keeps selection outside the v
   expect(table.state?.selected).toEqual(['door', 'offscreen']);
   await click('Exit selection mode');
   await expect.element(selected).not.toBeInTheDocument();
+});
+
+test('combines the toolbar at desktop width and adapts to both a docked pane and a narrow host', async () => {
+  const search = searchFiltersState({label: 'Entity filters', searchLabel: 'Search entities', groups: [
+    {id: 'area', label: 'Area', mode: 'multiple', options: [{id: 'hall', label: 'Hall'}]},
+  ], results: {phase: 'ready', count: 4}});
+  const table = await mount({search, selectable: true}, 1024);
+  table.addEventListener('ha-data-table-request', event => {table.state = acceptView(table.state!, event.detail);});
+  table.addEventListener('ha-search-filters-request', event => {
+    const intent = event.detail;
+    if (intent.kind === 'filter-pane') table.state = {...table.state!, search: {...search, filtersOpen: intent.open}};
+  });
+  const root = table.shadowRoot!;
+  const searchHost = root.querySelector('vyp-ha-search-filters')!;
+  const searchRoot = searchHost.shadowRoot!;
+  const tools = searchRoot.querySelector('.toolbar')!.getBoundingClientRect();
+  expect(tools.height).toBe(56);
+  const header = root.querySelector('.header')!.getBoundingClientRect();
+  expect(header.top).toBe(tools.bottom);
+  expect(header.height).toBe(57);
+  expect(getComputedStyle(root.querySelector('.header')!).fontSize).toBe('14px');
+  expect(getComputedStyle(root.querySelector('.data-row')!).fontSize).toBe('12.25px');
+  const rects = [searchRoot.querySelector('.toggle')!, root.querySelector('[slot=before-search]')!,
+    searchRoot.querySelector('.search')!, ...root.querySelectorAll('.table-tools vyp-ha-menu')]
+    .map(element => element.getBoundingClientRect());
+  expect(rects.map(rect => rect.left)).toEqual([...rects].sort((a, b) => a.left - b.left).map(rect => rect.left));
+  for (const rect of rects) expect(Math.abs(rect.top + rect.height / 2 - (tools.top + tools.height / 2))).toBeLessThanOrEqual(1);
+  const status = searchRoot.querySelector('[role=status]')!;
+  expect(status.textContent).toBe('4 results');
+  expect(getComputedStyle(status).clipPath).toBe('inset(50%)');
+
+  await click('Enter selection mode');
+  await expect.element(page.getByRole('checkbox', {name: 'Select all rows on this page'})).toBeVisible();
+  await click('Group by');
+  await page.getByRole('menuitem', {name: 'Area', exact: true}).click();
+  expect(table.state?.groupBy).toBe('area');
+  await click('Sort by');
+  await page.getByRole('menuitem', {name: 'Entity', exact: true}).click();
+  expect(table.state?.sort?.column).toBe('name');
+  table.style.width = '780px';
+  await click('Filters');
+  await expect.element(page.getByRole('complementary', {name: 'Filters'})).toBeVisible();
+  expect(root.querySelector('.data-row')!.getBoundingClientRect().height).toBe(72);
+  await click('Close');
+
+  table.style.width = '360px';
+  await expect.poll(() => searchRoot.querySelector('[data-compact]')).not.toBeNull();
+  await click('Filters');
+  await expect.element(page.getByRole('dialog', {name: 'Filters'})).toBeVisible();
+  expect(searchRoot.querySelector('.search')!.getBoundingClientRect().height).toBe(44);
+  await userEvent.keyboard('{Escape}');
+  await expect.poll(() => searchRoot.activeElement).toBe(searchRoot.querySelector('.toggle'));
+
+  table.state = {...table.state!, search: {...search, results: {phase: 'empty', message: 'No matches'}}};
+  await expect.poll(() => status.textContent).toBe('No matches');
+  expect(getComputedStyle(status).clipPath).toBe('none');
+});
+
+test('forwards a single cancelable search request from the table and honors current state', async () => {
+  const search = searchFiltersState({label: 'Entity filters', searchLabel: 'Search entities'});
+  const table = await mount({search});
+  const inner = table.shadowRoot!.querySelector('vyp-ha-search-filters')!;
+  const received = vi.fn<(event: HTMLElementEventMap['ha-search-filters-request']) => void>();
+  table.addEventListener('ha-search-filters-request', received);
+  const request = () => new CustomEvent('ha-search-filters-request', {
+    detail: {kind: 'query', value: 'Lamp', reason: 'input'}, bubbles: true, composed: true, cancelable: true,
+  });
+  const canceled = request();
+  canceled.preventDefault();
+  expect(inner.dispatchEvent(canceled)).toBe(false);
+  expect(received).not.toHaveBeenCalled();
+  received.mockImplementationOnce(event => {
+    expect(event.composedPath()[0]).toBe(table);
+    event.preventDefault();
+  });
+  expect(inner.dispatchEvent(request())).toBe(false);
+  expect(inner.dispatchEvent(request())).toBe(true);
+  expect(received).toHaveBeenCalledTimes(2);
+
+  table.state = {...table.state!, disabled: true};
+  expect(inner.dispatchEvent(request())).toBe(false);
+  table.state = {...table.state!, disabled: false, search: {...search, disabled: true}};
+  expect(inner.dispatchEvent(request())).toBe(false);
+  const {search: _search, ...withoutSearch} = table.state!;
+  table.state = withoutSearch;
+  expect(inner.dispatchEvent(request())).toBe(false);
+  expect(received).toHaveBeenCalledTimes(2);
+  await table.updateComplete;
+  expect(table.shadowRoot!.querySelector('vyp-ha-search-filters')).toBeNull();
 });
 
 test('keeps projected compact data and a separate row command menu with focus recovery', async () => {

@@ -96,6 +96,8 @@ export interface DataTableOptions {
   state: DataTableState;
   onRequest?: (event: DataTableEvent) => void;
   onIntent?: (intent: DataTableIntent) => void;
+  onSearchRequest?: (event: SearchFilterEvent) => void;
+  onSearchIntent?: (intent: SearchFilterIntent) => void;
 }
 type DataTableMount = {update(patch: Partial<DataTableOptions>): Promise<void>; unmount(): Promise<void>};
 export const initialDataTable = dataTableState({label: 'Devices', columns: [{id: 'entity', label: 'Entity', sortable: true}],
@@ -126,6 +128,38 @@ export function dataTableAdapterCases(mount: (target: HTMLElement, options: Data
       await expect.element(page.getByRole('table', {name: 'Household devices'})).toBeVisible();
     } finally {await app.unmount();}
     host.dispatchEvent(new CustomEvent('ha-data-table-request', {detail, cancelable: true}));
+    expect(observed).toHaveBeenCalledTimes(2);
+    expect(accepted).toHaveBeenCalledTimes(1);
+  });
+  test('maps integrated search requests separately and preserves veto and unmount', async () => {
+    registerDataTable();
+    const target = document.createElement('div');
+    document.body.append(target);
+    const observed = vi.fn(), accepted = vi.fn(), rowAction = vi.fn();
+    const search = searchFiltersState({label: 'Devices', searchLabel: 'Search devices'});
+    const state = dataTableState({...initialDataTable, search});
+    const app = await mount(target, {state, onIntent: rowAction});
+    const host = target.querySelector('vyp-ha-data-table')!;
+    const field = page.getByRole('searchbox', {name: 'Search devices'});
+    const query = {kind: 'query', value: 'Lamp', reason: 'input'};
+    try {
+      await field.fill('Door');
+      await app.update({onSearchRequest: event => {observed(event.detail); event.preventDefault();}, onSearchIntent: accepted});
+      const nested = document.createElement('span');
+      host.append(nested);
+      nested.dispatchEvent(new CustomEvent('ha-search-filters-request', {detail: query, bubbles: true, composed: true}));
+      await field.fill('Lamp');
+      expect(observed).toHaveBeenCalledExactlyOnceWith(query);
+      expect(accepted).not.toHaveBeenCalled();
+      await expect.element(field).toHaveValue('');
+      await app.update({onSearchRequest: event => observed(event.detail)});
+      await field.fill('Lamp');
+      expect(accepted).toHaveBeenCalledExactlyOnceWith(query);
+      expect(rowAction).not.toHaveBeenCalled();
+      await app.update({state: dataTableState({...state, search: {...search, query: 'Lamp'}})});
+      await expect.element(field).toHaveValue('Lamp');
+    } finally {await app.unmount();}
+    host.dispatchEvent(new CustomEvent('ha-search-filters-request', {detail: query, cancelable: true}));
     expect(observed).toHaveBeenCalledTimes(2);
     expect(accepted).toHaveBeenCalledTimes(1);
   });

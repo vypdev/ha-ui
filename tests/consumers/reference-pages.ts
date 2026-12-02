@@ -16,12 +16,30 @@ async function exerciseStandalone(page: Page, url: string) {
   const search = page.getByRole('searchbox', {name: 'Search devices'});
   const table = page.getByRole('table');
   const hall = table.getByRole('button', {name: device, exact: true});
+  const filters = page.getByRole('button', {name: 'Filters', exact: true});
+  const select = page.getByRole('button', {name: 'Enter selection mode', exact: true});
+  const group = page.getByRole('button', {name: 'Group by', exact: true});
+  const sort = page.getByRole('button', {name: 'Sort by', exact: true});
+  const controls = [];
+  for (const control of [filters, select, search, group, sort]) {
+    await control.waitFor();
+    controls.push((await control.boundingBox())!);
+  }
+  for (const [index, control] of controls.entries()) {
+    assert.ok(Math.abs(control.y + control.height / 2 - (controls[0].y + controls[0].height / 2)) <= 1);
+    if (index > 0) assert.ok(control.x >= controls[index - 1].x + controls[index - 1].width);
+  }
+  await select.click();
+  const selected = table.getByRole('checkbox', {name: `Select ${device}`, exact: true});
+  await selected.check();
+  assert.equal(await selected.isChecked(), true);
+  await page.getByRole('button', {name: 'Exit selection mode', exact: true}).click();
   await search.fill('sensor.hall_temperature');
   await hall.waitFor();
   assert.equal(await table.getByRole('row').count(), 2);
   await page.getByRole('button', {name: 'Reset view'}).click();
   await table.getByRole('button', {name: 'Patio temperature sensor', exact: true}).waitFor();
-  await page.getByRole('button', {name: 'Filters', exact: true}).click();
+  await filters.click();
   await page.getByRole('checkbox', {name: 'Hall', exact: true}).check();
   assert.equal(await table.getByRole('row').count(), 2);
   await hall.click();
@@ -204,7 +222,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     assert.deepEqual(dataRequests, []);
     assert.deepEqual([...requestOrigins].sort(), [parent, new URL(url).origin].sort());
     const receipt = {production: true, engine: browser.browserType().name(), pages: ['list', 'detail', 'edit'], standalone: true, separatelyServedFrame: true, sameDocument: true,
-      ingressStyleSubpath: base, filterRetention: true, validation: true, pendingAndRetry: true, restoredFocus: true,
+      ingressStyleSubpath: base, integratedTableToolbar: true, selection: true, filterRetention: true, validation: true, pendingAndRetry: true, restoredFocus: true,
       narrowScrollingDialog: true, dynamicAppearance: true, isolatedDocument: true, externalRequests: 0};
     await writeFile(join(root, 'test-results/packed-reference-pages.json'), JSON.stringify(receipt, null, 2) + '\n');
   } finally {

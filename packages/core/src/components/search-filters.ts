@@ -113,6 +113,22 @@ export class HaSearchFilters extends LitElement {
     .status {color: var(--_secondary); margin: 0; overflow-wrap: anywhere;}
     .status.has-text {padding: 4px 8px;}
     .status[data-error] {color: var(--vyp-ha-danger, var(--error-color, #b3261e));}
+    :host([data-vyp-ha-table-toolbar]) .toolbar {
+      box-sizing: border-box; min-block-size: 56px; padding: 5px 16px;
+      border-block-end: 1px solid var(--_divider);
+    }
+    :host([data-vyp-ha-table-toolbar]) .status[data-ready] {
+      position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden;
+      clip-path: inset(50%); padding: 0; white-space: nowrap;
+    }
+    @media (pointer: fine) {
+      :host([data-vyp-ha-table-toolbar]) :not([data-compact]) > .toolbar :is(.search, .toggle) {
+        min-block-size: 32px; border-radius: var(--ha-border-radius-lg, 10px);
+      }
+      :host([data-vyp-ha-table-toolbar]) :not([data-compact]) > .toolbar .clear {inline-size: 32px; min-block-size: 30px;}
+    }
+    :host([data-vyp-ha-table-toolbar]) :not([data-compact]) > .toolbar .search {flex-basis: 160px;}
+    :host([data-vyp-ha-table-toolbar]) [data-compact] > .toolbar {padding-inline: 8px;}
     @media (forced-colors: active) {
       button:focus-visible, .search:focus-within, .option:has(input:focus-visible) {outline-color: Highlight;}
     }
@@ -317,6 +333,7 @@ export class HaSearchFilters extends LitElement {
     const state = this.#state;
     if (!state) return nothing;
     const {label, searchLabel, query, locale, labels, groups, results, actions, disabled} = state;
+    const tableToolbar = this.hasAttribute('data-vyp-ha-table-toolbar');
     const compact = this.#compact, docked = !compact && this.#paneOpen;
     const active = groups.reduce((count, group) => count + group.selected.length, 0);
     const numbers = new Intl.NumberFormat(locale);
@@ -324,30 +341,32 @@ export class HaSearchFilters extends LitElement {
     const resultText = results.phase === 'ready'
       ? count && `${count} ${results.count === 1 ? labels.oneResult : labels.results}`
       : results.message;
+    const search = html`<div class="search" part="search" role="search" aria-label=${searchLabel}>
+      ${icon(paths.search)}
+      <input type="search" aria-label=${searchLabel} placeholder=${searchLabel} ?disabled=${disabled}
+        @input=${this.#commitQuery} @keydown=${this.#searchKey}
+        @compositionstart=${() => {this.#composing = true;}}
+        @compositionend=${() => {this.#composing = false; this.#sendQuery();}}>
+      ${query ? html`<button class="clear" type="button" ?disabled=${disabled} aria-label=${labels.clearQuery}
+        @click=${this.#clearQuery}>${icon(paths.close)}</button>` : nothing}
+    </div>`;
+    const filter = groups.length ? html`<button type="button" class="toggle" aria-expanded=${this.#paneOpen}
+      aria-controls=${this.#paneOpen ? 'filter-panel' : nothing} ?data-active=${active > 0} ?disabled=${disabled}
+      @click=${() => this.#request({kind: 'filter-pane', open: !state.filtersOpen})}>
+      ${icon(paths.filter)} ${labels.filters}${active ? ` (${numbers.format(active)})` : ''}
+    </button>` : nothing;
     return html`<div role="group" aria-label=${label} lang=${locale} ?data-compact=${compact}>
       <div class="toolbar" part="toolbar">
-        <div class="search" part="search" role="search" aria-label=${searchLabel}>
-          ${icon(paths.search)}
-          <input type="search" aria-label=${searchLabel} placeholder=${searchLabel} ?disabled=${disabled}
-            @input=${this.#commitQuery} @keydown=${this.#searchKey}
-            @compositionstart=${() => {this.#composing = true;}}
-            @compositionend=${() => {this.#composing = false; this.#sendQuery();}}>
-          ${query ? html`<button class="clear" type="button" ?disabled=${disabled} aria-label=${labels.clearQuery}
-            @click=${this.#clearQuery}>${icon(paths.close)}</button>` : nothing}
-        </div>
-        ${groups.length ? html`<button type="button" class="toggle" aria-expanded=${this.#paneOpen}
-          aria-controls=${this.#paneOpen ? 'filter-panel' : nothing} ?data-active=${active > 0} ?disabled=${disabled}
-          @click=${() => this.#request({kind: 'filter-pane', open: !state.filtersOpen})}>
-          ${icon(paths.filter)} ${labels.filters}${active ? ` (${numbers.format(active)})` : ''}
-        </button>` : nothing}
+        ${tableToolbar ? [filter, html`<slot name="before-search"></slot>`, search] : [search, filter]}
         <div class="commands">
+          ${tableToolbar ? html`<slot name="table-tools"></slot>` : nothing}
           ${repeat(actions, action => action.id, action => html`<button type="button" ?disabled=${disabled || action.disabled}
             @click=${() => this.#request({kind: 'action', actionId: action.id})}>${action.label}</button>`)}
           <slot name="actions"></slot>
         </div>
       </div>
       <p class=${resultText ? 'status has-text' : 'status'} role="status" aria-atomic="true"
-        ?data-error=${results.phase === 'error'}>${resultText}</p>
+        ?data-ready=${results.phase === 'ready'} ?data-error=${results.phase === 'error'}>${resultText}</p>
       <div class="workspace" ?data-docked=${docked}>
         ${docked ? html`<aside id="filter-panel" aria-labelledby="filter-title">${this.#panel(active, count)}</aside>` : nothing}
         <div class="results" part="results" aria-busy=${results.phase === 'loading'}>

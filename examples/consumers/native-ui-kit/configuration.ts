@@ -11,7 +11,6 @@ import {listState} from '@vypdev/ha-ui/interactive-row-contracts';
 import {registerList} from '@vypdev/ha-ui/list';
 import {registerGrid} from '@vypdev/ha-ui/layout';
 import {registerPicker} from '@vypdev/ha-ui/picker';
-import {registerSearchFilters} from '@vypdev/ha-ui/search-filters';
 import {pageActionsState} from '@vypdev/ha-ui/settings-contracts';
 import {registerFormRow, registerPageActions, registerSettingsSection} from '@vypdev/ha-ui/settings';
 import {shellState} from '@vypdev/ha-ui/shell-contracts';
@@ -37,7 +36,6 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   registerAppShell(registry);
   registerList(registry);
   registerButton(registry);
-  registerSearchFilters(registry);
   registerDataTable(registry);
   registerGrid(registry);
   registerTile(registry);
