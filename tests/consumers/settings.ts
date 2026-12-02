@@ -95,6 +95,7 @@ export async function exerciseFrameworkSettings(page:Page){
  const windowFormValue=(start:string,end:string)=>JSON.stringify({start:{date:start,time:null},end:{date:end,time:null}});
  const originalWindow=windowFormValue('2024-02-28','2024-03-01');
  const range=numeric.locator('vyp-ha-date-range-field');
+ await range.locator('.trigger-row[data-toolbar]').waitFor();
  const rangeTrigger=range.locator('#trigger');
  await rangeTrigger.press('Space');
  const rangeDialog=range.getByRole('dialog',{name:'Select date range'});

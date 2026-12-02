@@ -315,7 +315,7 @@ class SettingsFixture{
  readonly startDateState=dateFieldState({label:'Installed start date',min:'2024-02-01',max:'2024-04-30',today:'2024-02-28'});
  readonly startTimeState=timeFieldState({label:'Installed start time',clock:24,precision:'millisecond'});
  readonly defaultRange=dateRangeValue({start:{date:'2024-02-28'},end:{date:'2024-03-01'}})!;
- readonly rangeState=dateRangeFieldState({label:'Installed history range',today:'2024-02-28'});
+ readonly rangeState=dateRangeFieldState({label:'Installed history range',today:'2024-02-28',appearance:'toolbar'});
  readonly brightnessState=sliderState({label:'Installed brightness',step:5});
  readonly numeric=new FormGroup({setpoint:new FormControl(2.5,{nonNullable:true}),start:new FormControl<DateFieldValue>('2024-02-28',{nonNullable:true}),time:new FormControl<TimeFieldValue>('08:05:07.04',{nonNullable:true}),window:new FormControl<DateRangeValue>(this.defaultRange,{nonNullable:true}),brightness:new FormControl(35,{nonNullable:true})});
  readonly presentation=signal(installedDashboard);

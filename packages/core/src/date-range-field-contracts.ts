@@ -1,4 +1,4 @@
-import {calendarDateParts, isCalendarDate, shiftCalendarDays} from './calendar-date.js';
+import {calendarDateParts, isCalendarDate, localCalendarToday, shiftCalendarDays} from './calendar-date.js';
 import {dateFieldState, type DatePickerLabels} from './date-field-contracts.js';
 import {presentationText} from './presentation-text.js';
 import {timeFieldParts, timeFieldValue} from './time-field-contracts.js';
@@ -52,6 +52,7 @@ export interface DateRangeFieldState extends DateRangeConstraints {
   readonly clearable: boolean;
   readonly timePicker: boolean;
   readonly navigation: boolean;
+  readonly appearance?: 'field' | 'toolbar';
   readonly error: string;
   readonly labels: DateRangeLabels;
   readonly presets: readonly DateRangePreset[];
@@ -160,9 +161,10 @@ function presetId(id: unknown): string {
 
 export function dateRangeFieldState(raw: unknown): DateRangeFieldState {
   const {label, description, locale, min = null, max, today, firstWeekday, required, readOnly, clearable,
-    timePicker = false, navigation = true, error, labels = {}, presets = []} = ownData(raw,
-    ['label', 'description', 'locale', 'min', 'max', 'today', 'firstWeekday', 'required', 'readOnly', 'clearable', 'timePicker', 'navigation', 'error', 'labels', 'presets']);
+    timePicker = false, navigation = true, appearance = 'field', error, labels = {}, presets = []} = ownData(raw,
+    ['label', 'description', 'locale', 'min', 'max', 'today', 'firstWeekday', 'required', 'readOnly', 'clearable', 'timePicker', 'navigation', 'appearance', 'error', 'labels', 'presets']);
   if (typeof timePicker !== 'boolean' || typeof navigation !== 'boolean' || !Array.isArray(presets) || presets.length > 64) throw new DateRangeInputError();
+  if (appearance !== 'field' && appearance !== 'toolbar') throw new DateRangeInputError();
   let field;
   try { field = dateFieldState({label, description, locale, min, max, today, firstWeekday, required, readOnly, clearable, error}); }
   catch { throw new DateRangeInputError(); }
@@ -183,7 +185,7 @@ export function dateRangeFieldState(raw: unknown): DateRangeFieldState {
   });
   return Object.freeze({label: field.label, description: field.description, locale: field.locale, min: field.min, max: field.max,
     today: field.today, firstWeekday: field.firstWeekday, required: field.required, readOnly: field.readOnly,
-    clearable: field.clearable, timePicker, navigation, error: field.error, labels: Object.freeze(translation), presets: Object.freeze(entries)});
+    clearable: field.clearable, timePicker, navigation, appearance, error: field.error, labels: Object.freeze(translation), presets: Object.freeze(entries)});
 }
 
 export function dateRangeIntent(raw: unknown): DateRangeIntent {
@@ -221,16 +223,20 @@ export function restoreDateRange(raw: unknown): DateRange | null {
 
 export function formatDateRange(value: DateRange | null, state: DateRangeFieldState): string {
   if (value === null) return '';
-  const {locale, timePicker} = state;
-  const day = new Intl.DateTimeFormat(locale, {calendar: 'gregory', timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric'});
+  const {locale, timePicker, appearance} = state;
+  const toolbar = appearance === 'toolbar';
+  const currentYear = toolbar ? (state.today ?? localCalendarToday(new Date())).slice(0, 4) : '';
   const format = (point: DateRangePoint) => {
     const calendarDay = calendarDateParts(point.date);
-    if (!timePicker || point.time === null) return day.format(calendarDay);
+    const date: Intl.DateTimeFormatOptions = {calendar: 'gregory', timeZone: 'UTC', month: 'short', day: 'numeric',
+      year: point.date.slice(0, 4) === currentYear ? undefined : 'numeric'};
+    if (!timePicker || point.time === null) return new Intl.DateTimeFormat(locale, date).format(calendarDay);
     const {hour, minute, second, millisecond, precision} = timeFieldParts(point.time);
     calendarDay.setUTCHours(hour, minute, second, millisecond);
-    const time = new Intl.DateTimeFormat(locale, {timeZone: 'UTC', hour: 'numeric', minute: '2-digit',
-      second: precision === 'minute' ? undefined : '2-digit', fractionalSecondDigits: precision === 'millisecond' ? 3 : undefined});
-    return `${day.format(calendarDay)}, ${time.format(calendarDay)}`;
+    const clock: Intl.DateTimeFormatOptions = {timeZone: 'UTC', hour: 'numeric', minute: '2-digit',
+      second: precision === 'minute' ? undefined : '2-digit', fractionalSecondDigits: precision === 'millisecond' ? 3 : undefined};
+    if (toolbar) return new Intl.DateTimeFormat(locale, {...date, ...clock}).format(calendarDay);
+    return `${new Intl.DateTimeFormat(locale, date).format(calendarDay)}, ${new Intl.DateTimeFormat(locale, clock).format(calendarDay)}`;
   };
   return `${format(value.start)} – ${format(value.end)}`;
 }

@@ -916,7 +916,7 @@
       ],
       "scenario": "Date range preserves start/end ordering, partial edits, bounds, localization and invalid-value recovery.",
       "status": "partial",
-      "evidence": "The adaptive calendar shares focus and navigation with Date Field. The four installed bindings preserve a partial draft, accept reverse-order leap-day selection, honor app veto and retain native form submission and reset. The original History picker was measured on desktop and at 360 CSS pixels. Independent original raster comparison and physical-device acceptance remain open."
+      "evidence": "The adaptive calendar shares focus and navigation with Date Field. The four installed bindings preserve partial drafts, accept reverse-order leap-day selection, honor app veto and retain native form submission and reset. The History toolbar appearance was independently compared with the original at 360, 768 and 1280 CSS pixels in Chromium, Firefox and WebKit. 68 of 72 open panel bounds matched, and all 27 paired journeys accepted or preserved the same range. Complete open-panel raster parity and physical-device acceptance remain partial."
     },
     {
       "id": "HAUI-NativeKit-I46-C034",
@@ -12719,6 +12719,74 @@
       "firefox": "8033d551314cd228ea9af8f421ad885478b4fcf804f579438ec91c5aefd71c7e",
       "webkit": "6b90c431c503ca1cdf5014a54a9648efa752af8ba69bd92d05be33daf8080dd1",
       "measurementSummary": "0c6fcac9afcfdabbed5ef7c3df47d3b12fdcb3f7f2147955647a814bde34491c"
+    }
+  },
+  "installedHistoryRangeComparison": {
+    "reference": "Unmodified ha-date-range-nav and date-range-picker in the History panel of Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The lab compares identical synthetic dates and preset values with the browser clock fixed to 2026-12-02 and time zone UTC.",
+    "candidate": "A production standalone fixture imports the installed core archive and selects the History toolbar appearance. A second pack reproduced the archive byte for byte. The original inherits styles from the loaded History panel. The fixtures share the same starting position and available width. For RTL, the reference document direction is set before constructing the original buttons and the calendar receives the direction before capture.",
+    "cohort": "sha256:de04b85cfe91d071ef7313a7e8a7c826fe48b146811385bc3183ad89b468a43f",
+    "reproducibleCoreArchiveSha256": "4d95df3f6eb84b9b7a748170d93d5e4a39fb1183903549f812a183ee0b7c4335",
+    "bundleSha256": {
+      "html": "27ec6f727d987f12877289f4171cd6168eb3ae8fd2094c746831e32eafb9fb29",
+      "script": "861ee1439f77c5d822297808e87723a9deac561d25a85eb2293bf61321aece9f",
+      "style": "974b82938835c8453e313561f6fa5536608bdadc4f65801941a61e83a4c26a7a"
+    },
+    "upstream": {
+      "toolbar": {
+        "url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/date-picker/ha-date-range-nav.ts",
+        "sha256": "bd1b3ebd6ef8c90471524767f26129e6ae42bff39542606991dbd00a4ca0545e"
+      },
+      "calendar": {
+        "url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/date-picker/date-range-picker.ts",
+        "sha256": "1f36065be2546dc41f0383f9755af76a4c630840cae17a266877a4c1d0766855"
+      },
+      "overlay": {
+        "url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/date-picker/ha-date-range-picker.ts",
+        "sha256": "5537f1c6760262faff6960f309c0c510f12e3a6fa466e43739c685188d906b78"
+      }
+    },
+    "matrix": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1, browser locale en-US",
+      "viewportsCssPixels": [[1280, 900], [768, 900], [360, 760]],
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "variants": ["with times and ten presets", "date-only with presets omitted"],
+      "pairedOpenCaptures": 72,
+      "matchingPanelBoundsWithinPointElevenCssPixels": {"timed": 36, "dateOnly": 32},
+      "matchingWeekdaySelectedBandAndFooterBoundsWithinPointElevenCssPixels": 68,
+      "matchingClosedTimedToolbarBoundsWithinPointElevenCssPixels": 32,
+      "exactClosedTimedCaptures": {"Chromium": 6, "Firefox": 12, "WebKit": 0},
+      "closedTimedCapturesWithEqualDimensionsAndPeakChannelDeltaOne": 14,
+      "openExactFrames": 0,
+      "changedPixelsPercentInEqualSizeOpenFrames": {"timed": [0.822, 3.778], "dateOnly": [0.229, 1.836]},
+      "trustedPairedJourneys": 27,
+      "journeysPerEngine": ["Cancel after reverse-order draft", "Select the same reverse-order draft", "Apply the Today preset"],
+      "matchingAcceptedRanges": 27,
+      "installedFormEntriesAndTriggerFocusRestored": 27,
+      "candidateRuntimeErrors": 0,
+      "referenceHostModuleDiagnostics": {"Chromium": 0, "Firefox": 3, "WebKit": 2}
+    },
+    "corrections": {
+      "trigger": "The 34 CSS pixel History toolbar places 32 CSS pixel navigation buttons around the date chip. The compatible desktop popover uses the chip's logical start and no vertical gap.",
+      "presets": "Desktop and tablet presets use 48 CSS pixel rows. The tablet preset column grows with the sheet. Compact sheets keep the preset chips and reserve the top preset spacing only when presets exist.",
+      "times": "Empty numeric segments use placeholders in the History appearance. Entered numbers remain centered and the period label is fully visible."
+    },
+    "localQualification": "All 3072 source tests in 233 files pass with full coverage. Strict typing and the installed React, Vue, Angular and Svelte toolbar lifecycle pass.",
+    "productionCatalog": {
+      "stories": 292,
+      "docs": 36,
+      "retainedAccessibilityCombinationsPassed": 976,
+      "focusedToolbarCombinations": 8,
+      "focusedVerification": "The built History story passes the WCAG A and AA axe check both closed and open in English and Spanish, light and dark, and anchored and sheet layouts. Cancel preserves the form value and returns focus in every case.",
+      "focusedReceiptSha256": "2a332d575eb7a62c8b7c2c9240e2c60417cb939316c33040e9c43af6e6380bf1"
+    },
+    "remaining": "Whole-panel paint still differs, including the RTL preset divider and edges and paint around the time controls. In WebKit the kit contains the mobile toolbar within the available width and the original timed toolbar extends beyond it by 12 CSS pixels. The stock toolbar displays times even when the editor omits the time controls, while the kit's date-only toolbar displays the civil dates. This accounts for a six-pixel desktop panel width difference in WebKit. Physical touch, virtual keyboards, Companion and matching-revision remote qualification remain open.",
+    "receiptSha256": {
+      "baselineChromium": "bae933906b5a51b9db03be43c1dc2b47adeb7f484be25feab09adb80496fb3f2",
+      "chromium": "ae12825d5aa21149ae5889c63603fb43ef58734ac43617cc8c4d844186dd4fee",
+      "firefox": "ea41db610e892cd9b771b1e9c2c25480ee9581c1881617c315aedc2383f6f36f",
+      "webkit": "b099addf740bbbb0c406813a419ac656b896b8ac7a2f1e6b4663a057b140d61a"
     }
   },
   "installedNumberFieldComparison": {

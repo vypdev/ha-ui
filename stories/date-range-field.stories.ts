@@ -5,7 +5,9 @@ import {defaultRange, initialArgs, renderExample, type DateRangeArgs} from './da
 
 const meta = {
   title: 'Forms/Date range', component: 'vyp-ha-date-range-field', tags: ['autodocs'],
-  args: initialArgs, argTypes: {value: {control: 'object'}, submitted: {table: {disable: true}}}, render: renderExample,
+  args: initialArgs,
+  argTypes: {value: {control: 'object'}, appearance: {control: 'radio', options: ['field', 'toolbar']}, submitted: {table: {disable: true}}},
+  render: renderExample,
 } satisfies Meta<DateRangeArgs>;
 export default meta;
 type Story = StoryObj<DateRangeArgs>;
@@ -32,6 +34,7 @@ export const Default: Story = {
   },
 };
 export const Empty: Story = {args: {value: null}};
+export const HistoryToolbar: Story = {args: {appearance: 'toolbar', timePicker: true}};
 export const ReadOnly: Story = {args: {readOnly: true}};
 export const Disabled: Story = {
   args: {disabled: true},

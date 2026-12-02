@@ -84,3 +84,13 @@ test('formats localized dates and moves civil windows across leap days and midni
   expect(shiftDateRange(single, 1)?.start).toEqual({date: '2024-03-01', time: '11:59:30'});
   expect(formatDateRange(single, state)).toContain('11:59:30');
 });
+
+test('formats toolbar ranges like History and validates the optional appearance', () => {
+  const value = dateRangeValue({start: {date: '2024-12-31', time: '23:30'}, end: {date: '2025-01-01', time: '08:05'}})!;
+  const toolbar = dateRangeFieldState({label, locale: 'en-US', timePicker: true, today: '2025-01-02', appearance: 'toolbar'});
+  expect(formatDateRange(value, toolbar)).toBe('Dec 31, 2024, 11:30 PM – Jan 1, 8:05 AM');
+  const current = dateRangeFieldState({label, locale: 'en-US', appearance: 'toolbar'});
+  expect(formatDateRange(value, current)).toContain('Dec 31');
+  expect(dateRangeFieldState({label}).appearance).toBe('field');
+  expect(() => dateRangeFieldState({label, appearance: 'pill'})).toThrow('invalid_date_range');
+});

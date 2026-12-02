@@ -239,7 +239,7 @@ const setpointState=numberFieldState({label:'Installed setpoint',min:-10,max:35,
 const startDateState=dateFieldState({label:'Installed start date',min:'2024-02-01',max:'2024-04-30',today:'2024-02-28'});
  const startTimeState=timeFieldState({label:'Installed start time',clock:24,precision:'millisecond'});
  const defaultRange=dateRangeValue({start:{date:'2024-02-28'},end:{date:'2024-03-01'}})!;
- const rangeState=dateRangeFieldState({label:'Installed history range',today:'2024-02-28'});
+ const rangeState=dateRangeFieldState({label:'Installed history range',today:'2024-02-28',appearance:'toolbar'});
  const brightnessState=sliderState({label:'Installed brightness',step:5});
 function SettingsFixture(){
  const [dashboard,setDashboard]=useState(installedDashboard);

@@ -2,6 +2,8 @@
 
 The time field edits hours and minutes in a group of native number inputs. Set `precision` to `second` or `millisecond` to add segments. The hour cycle follows `locale` or an explicit `clock` of `12` or `24`. In 12-hour mode the period has a separate selector. Keyboard focus selects the current number. The segments follow chronological order in either text direction.
 
+Set `placeholderLabels: true` to show the short segment captions inside empty inputs, as in the History range picker. Entered numbers remain vertically centered and each segment retains its accessible name.
+
 Import the pure contract from `@vypdev/ha-ui/time-field-contracts` on the server or in the browser. At the application’s browser entry point, import and call `registerTimeField()` from `@vypdev/ha-ui/time-field`. React, Vue, Angular and Svelte expose `TimeField` and consume the same custom element.
 
 ```ts

@@ -31,7 +31,7 @@
  }
  const startTimeState=timeFieldState({label:'Installed start time',clock:24,precision:'millisecond'});
  const defaultRange=dateRangeValue({start:{date:'2024-02-28'},end:{date:'2024-03-01'}})!;
- const rangeState=dateRangeFieldState({label:'Installed history range',today:'2024-02-28'});
+ const rangeState=dateRangeFieldState({label:'Installed history range',today:'2024-02-28',appearance:'toolbar'});
  const brightnessState=sliderState({label:'Installed brightness',step:5});
  let setpoint=$state<NumberFieldValue>(2.5),brightness=$state(35),date=$state<DateFieldValue>('2024-02-28'),time=$state<TimeFieldValue>('08:05:07.04'),range=$state<DateRangeValue>(defaultRange);
  let notice=$state<'alert'|'status'|'closed'>('alert');

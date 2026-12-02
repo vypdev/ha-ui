@@ -43,16 +43,50 @@ export class HaDateRangeField extends LitElement {
     .range-label { font-size: var(--ha-font-size-s, 12px); }
     .range-value[data-empty] { color: var(--vyp-ha-text-secondary, var(--secondary-text-color, #595959)); }
     .trigger-row .icon { inline-size: 40px; block-size: 40px; }
+    .trigger-row[data-toolbar] {
+      box-sizing: border-box; inline-size: fit-content; gap: 0; overflow: hidden;
+      border: 1px solid var(--outline-color, #d5d5d5);
+      border-radius: var(--ha-assist-chip-container-shape, 10px);
+      background: var(--ha-assist-chip-container-color, transparent);
+    }
+    .trigger-row[data-toolbar] .icon { inline-size: 32px; block-size: 32px; }
+    .trigger-row[data-toolbar] .icon svg { inline-size: 20px; block-size: 20px; }
+    .trigger-row[data-toolbar] button:focus-visible { outline-color: var(--ha-color-focus, #989898); }
+    #trigger.toolbar-trigger {
+      display: flex; align-items: center; justify-content: flex-start; inline-size: auto;
+      min-block-size: 32px; gap: var(--ha-assist-chip-icon-label-space, 8px);
+      padding-inline: var(--ha-space-2, 8px) var(--ha-assist-chip-trailing-space, 16px);
+      color: var(--ha-assist-chip-label-text-color, var(--primary-text-color, #141414));
+    }
+    [data-toolbar][data-navigation] #trigger { border-inline: 1px solid var(--divider-color, #d5d5d5); }
+    .toolbar-trigger > span { min-inline-size: 0; }
+    .toolbar-trigger .field-icon { flex: none; color: inherit; }
+    .toolbar-trigger .field-icon svg { inline-size: 18px; block-size: 18px; }
+    #trigger.toolbar-trigger .range-value {
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      font-size: var(--ha-chip-label-size, 12.25px); line-height: var(--ha-chip-label-line-height, 17.5px);
+    }
+    .toolbar-trigger:not(:disabled):hover { background: color-mix(in srgb, currentColor 8%, transparent); }
     .surface { inline-size: min(336px, var(--date-picker-available-width, 100%)); border-radius: var(--ha-border-radius-lg, 12px); }
     .surface[data-presets] { inline-size: min(481px, var(--date-picker-available-width, 100%)); }
+    [data-mode=anchored] .surface[data-toolbar] {
+      inline-size: min(326px, var(--date-picker-available-width, 100%));
+      border: 1px solid var(--ha-color-border-neutral-quiet, #e6e6e6);
+      border-radius: var(--ha-border-radius-3xl, 24px);
+    }
+    [data-mode=anchored] .surface[data-toolbar][data-presets] {
+      inline-size: min(467px, var(--date-picker-available-width, 100%));
+    }
     [data-mode=sheet] .surface { inline-size: 100%; border-radius: var(--ha-bottom-sheet-border-radius, 20px) var(--ha-bottom-sheet-border-radius, 20px) 0 0; }
     .picker { display: flex; min-block-size: 0; overflow: auto; overscroll-behavior: contain; }
     .presets { box-sizing: border-box; flex: 0 1 145px; min-inline-size: 140px; border-inline-end: 1px solid var(--divider-color, #d5d5d5); }
     .preset-list { display: flex; flex-direction: column; padding: 8px 0; }
-    .preset { min-block-size: 40px; padding: 4px 12px; text-align: start; overflow-wrap: anywhere; }
+    .preset { min-block-size: 48px; padding: 4px 16px; text-align: start; overflow-wrap: anywhere; }
     .preset:hover, .preset[aria-pressed=true] { background: var(--ha-color-fill-primary-quiet-hover, #03a9f41a); }
     .preset-chips { display: none; }
     .range { box-sizing: border-box; flex: 1 1 336px; min-inline-size: 0; display: flex; flex-direction: column; padding: var(--ha-space-3, 12px); }
+    .surface[data-toolbar] .presets { flex: 0 1 calc(30% + 1px); min-inline-size: 141px; }
+    .surface[data-toolbar] .month-name { margin-inline-start: min(48px, 30%); }
     .month-body { min-block-size: 294px; }
     .month-body .day { position: relative; z-index: 1; }
     .month-body .day[data-outside]:not([aria-pressed=true]) { color: var(--vyp-ha-text-secondary, var(--secondary-text-color, #595959)); }
@@ -62,12 +96,18 @@ export class HaDateRangeField extends LitElement {
     td[data-band=end] .day { border-start-end-radius: 50%; border-end-end-radius: 50%; }
     .times { display: flex; flex-direction: column; align-self: center; gap: var(--ha-space-2, 8px); max-inline-size: 100%; }
     .times vyp-ha-time-field::part(label) { line-height: 1.2; }
+    .surface[data-toolbar] .times vyp-ha-time-field { --ha-input-padding-bottom: 0px; }
+    .surface[data-toolbar] .times vyp-ha-time-field::part(label) { display: inline; letter-spacing: .017857em; }
     .draft-error { margin: 0; color: var(--vyp-ha-danger, var(--error-color, #b3261e)); overflow-wrap: anywhere; }
     footer { border-block-start: 1px solid var(--divider-color, #d5d5d5); padding: var(--ha-space-2, 8px); }
+    .surface[data-toolbar] footer { gap: 0; }
+    .surface[data-toolbar] footer button { padding-inline: 17px; }
     .visually-hidden { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     @media (max-width: 450px), (max-height: 500px) {
       .picker { flex-direction: column; padding-block-start: var(--ha-space-5, 20px); }
+      .surface[data-toolbar]:not([data-presets]) .picker { padding-block-start: 0; }
       .presets { min-inline-size: 0; flex: none; border-inline-end: 0; border-block-end: 1px solid var(--divider-color, #d5d5d5); }
+      .surface[data-toolbar] .presets { min-inline-size: 0; flex: none; }
       .preset-list { display: none; }
       .preset-chips { display: flex; gap: var(--ha-space-2, 8px); padding: var(--ha-space-3, 12px); overflow: auto; scrollbar-width: none; }
       .preset-chips vyp-ha-chip { flex: none; }
@@ -77,7 +117,7 @@ export class HaDateRangeField extends LitElement {
 
   readonly #internals = this.attachInternals();
   readonly #modal = new SelectionDialog(this, () => this.#dismiss(), (anchor, surface) => {
-    if (this.#picker?.mode === 'anchored') positionCalendarPicker(anchor, surface);
+    if (this.#picker?.mode === 'anchored') positionCalendarPicker(anchor, surface, this.state.appearance === 'toolbar' ? 'start' : 'center');
   });
   #state = dateRangeFieldState({label: 'Date range'});
   #value: DateRange | null = null;
@@ -253,8 +293,9 @@ export class HaDateRangeField extends LitElement {
   }
   #preset(preset: DateRangePreset) { this.#finish(preset.value, 'preset', preset.id); }
   #time(endpoint: Endpoint, picker: RangePicker) {
-    const {labels, locale} = this.state;
-    return html`<vyp-ha-time-field .state=${timeFieldState({label: endpoint === 'start' ? labels.startTime : labels.endTime, locale, step: 'any'})}
+    const {labels, locale, appearance} = this.state;
+    return html`<vyp-ha-time-field .state=${timeFieldState({label: endpoint === 'start' ? labels.startTime : labels.endTime,
+      locale, step: 'any', placeholderLabels: appearance === 'toolbar'})}
       .value=${picker.times[endpoint]} @ha-time-value-request=${(event: TimeFieldEvent) => {
         event.stopPropagation();
         if (event.defaultPrevented) return;
@@ -271,7 +312,7 @@ export class HaDateRangeField extends LitElement {
     const current = dateRangeFormValue(this.value);
     const selected = (preset: DateRangePreset) => dateRangeFormValue(preset.value) === current;
     return html`<dialog id="picker" part="dialog" data-mode=${picker.mode} aria-modal="true" aria-label=${labels.title}>
-      <div class="surface" part="surface" ?data-presets=${presets.length > 0}>
+      <div class="surface" part="surface" ?data-presets=${presets.length > 0} ?data-toolbar=${this.state.appearance === 'toolbar'}>
         ${picker.mode === 'sheet' ? html`<div class="handle" aria-hidden="true"></div>` : nothing}
         <div class="picker" part="picker">
           ${presets.length === 0 ? nothing : html`<div class="presets" part="presets" role="group" aria-label=${labels.presets}>
@@ -309,17 +350,24 @@ export class HaDateRangeField extends LitElement {
     const message = (this.#showValidation || state.error) && !this.#unavailable ? dateRangeFieldValidity(this.value, state).message : '';
     const described = [state.description ? 'help' : '', message ? 'error' : ''].filter(Boolean).join(' ');
     const value = formatDateRange(this.value, state);
+    const toolbar = state.appearance === 'toolbar';
+    const caption = value || state.labels.empty;
+    const icon = html`<span class="field-icon">${calendarIcon(toolbar ? 'rangeCalendar' : 'calendar')}</span>`;
     const disabled = this.disabled || this.#formDisabled;
     return html`<div class="field" part="field" ?data-disabled=${disabled} ?data-invalid=${message !== ''}>
-      <div class="trigger-row" part="trigger-row">
-        <button id="trigger" type="button" class="control" part="trigger" aria-haspopup="dialog" aria-expanded=${String(picker !== null)}
+      <div class="trigger-row" part="trigger-row" ?data-toolbar=${toolbar} ?data-navigation=${state.navigation}>
+        ${toolbar && state.navigation ? this.#navigation(-1) : nothing}
+        <button id="trigger" type="button" class=${toolbar ? 'toolbar-trigger' : 'control'} part="trigger" aria-haspopup="dialog" aria-expanded=${String(picker !== null)}
           aria-controls=${picker === null ? nothing : 'picker'} aria-describedby=${described || nothing} aria-invalid=${String(message !== '')}
+          aria-label=${toolbar ? `${state.label}: ${caption}` : nothing}
           aria-disabled=${state.readOnly ? 'true' : nothing} ?disabled=${disabled} @click=${this.#open}>
-          <span><span class="range-label" part="label">${state.label + (state.required ? '*' : '')}</span>
-            <span class="range-value" part="value" ?data-empty=${value === ''}>${value || state.labels.empty}</span></span>
-          <span class="field-icon">${calendarIcon('calendar')}</span>
+          ${toolbar ? icon : nothing}
+          <span>${toolbar ? nothing : html`<span class="range-label" part="label">${state.label + (state.required ? '*' : '')}</span>`}
+            <span class="range-value" part="value" ?data-empty=${value === ''}>${caption}</span></span>
+          ${toolbar ? nothing : icon}
         </button>
-        ${state.navigation ? html`${this.#navigation(-1)}${this.#navigation(1)}` : nothing}
+        ${!toolbar && state.navigation ? this.#navigation(-1) : nothing}
+        ${state.navigation ? this.#navigation(1) : nothing}
       </div>
       <div class="hint" ?data-visible=${!!(state.description || state.required || message)}>
         ${state.description ? html`<div id="help" class="help" part="help">${state.description}</div>` : nothing}

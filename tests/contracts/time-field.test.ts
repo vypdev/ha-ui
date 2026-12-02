@@ -11,7 +11,7 @@ test('validates closed, immutable control state without reading accessor propert
     {[Symbol()]: 'name', label: 'Clock'}, {get label() { throw 'unsupported accessor'; }},
     {label: 'Hour', clock: 13}, {label: 'Hour', precision: 'microsecond'}, {label: 'Hour', locale: 'not_a_locale'},
     {label: 'Hour', locale: 'a'.repeat(49)}, {label: 'Hour', locale: 0}, {label: 'Hour', required: 1},
-    {label: 'Hour', readOnly: 'maybe'}, {label: 'Hour', hideLabel: 'true'}, {label: 'Hour', clearable: 'yes'},
+    {label: 'Hour', readOnly: 'maybe'}, {label: 'Hour', hideLabel: 'true'}, {label: 'Hour', clearable: 'yes'}, {label: 'Hour', placeholderLabels: 'yes'},
     {label: 'Hour', step: '.5'}, {label: 'Hour', step: Infinity}, {label: 'Hour', step: 0},
     {label: 'Hour', step: 86401}, {label: 'Hour', step: .0015}, {label: 'Hour', labels: {hour: ' '}},
     {label: 'Hour', labels: {unknown: 'Hour'}}, {label: 'Hour', min: '24:00'}]) {

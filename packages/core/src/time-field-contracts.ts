@@ -41,6 +41,7 @@ export interface TimeFieldState {
   readonly required: boolean;
   readonly readOnly: boolean;
   readonly hideLabel: boolean;
+  readonly placeholderLabels?: boolean;
   readonly clearable: boolean;
   readonly error: string;
   readonly labels: Readonly<TimeFieldLabels>;
@@ -110,9 +111,9 @@ function stepMilliseconds(step: number): bigint {
 
 export function timeFieldState(raw: unknown): TimeFieldState {
   const {label, description = '', locale = 'en-US', clock = 'locale', precision = 'minute', min = null, max = null,
-    step: rawStep, required = false, readOnly = false, hideLabel = false, clearable = false,
+    step: rawStep, required = false, readOnly = false, hideLabel = false, clearable = false, placeholderLabels = false,
     error = '', labels = {}} = ownData(raw,
-      ['label', 'description', 'locale', 'clock', 'precision', 'min', 'max', 'step', 'required', 'readOnly', 'hideLabel', 'clearable', 'error', 'labels']);
+      ['label', 'description', 'locale', 'clock', 'precision', 'min', 'max', 'step', 'required', 'readOnly', 'hideLabel', 'clearable', 'placeholderLabels', 'error', 'labels']);
   if (typeof locale !== 'string' || locale.length > 48 || (clock !== 'locale' && clock !== 12 && clock !== 24)
     || (precision !== 'minute' && precision !== 'second' && precision !== 'millisecond') || typeof required !== 'boolean'
     || typeof readOnly !== 'boolean' || typeof hideLabel !== 'boolean' || typeof clearable !== 'boolean') {
@@ -120,6 +121,7 @@ export function timeFieldState(raw: unknown): TimeFieldState {
   }
   const step = rawStep === undefined ? precisionStep[precision] : rawStep;
   if (step !== 'any' && (typeof step !== 'number' || !Number.isFinite(step) || step < .001 || step > 86400)) throw new TimeFieldInputError();
+  if (typeof placeholderLabels !== 'boolean') throw new TimeFieldInputError();
   let language: Intl.Locale;
   try { language = new Intl.Locale(locale); } catch { throw new TimeFieldInputError(); }
   if (step !== 'any') stepMilliseconds(step);
@@ -127,7 +129,7 @@ export function timeFieldState(raw: unknown): TimeFieldState {
   const translated = {...defaults};
   for (const [key, value] of Object.entries(ownData(labels, Object.keys(defaults)))) translated[key as keyof TimeFieldLabels] = text(value, 160);
   return Object.freeze({label: text(label, 256), description: text(description, 512, true), locale: language.toString(),
-    clock, precision, min: timeFieldValue(min), max: timeFieldValue(max), step, required, readOnly, hideLabel, clearable,
+    clock, precision, min: timeFieldValue(min), max: timeFieldValue(max), step, required, readOnly, hideLabel, clearable, placeholderLabels,
     error: text(error, 512, true), labels: Object.freeze(translated)});
 }
 

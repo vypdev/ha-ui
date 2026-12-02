@@ -91,6 +91,46 @@ test('uses a bottom sheet with preset chips, RTL keyboard and focus return', asy
   expect(new FormData(form).get('window')).toContain('2024-02-15');
 });
 
+test('uses the History toolbar order, logical anchoring and a tablet preset column', async () => {
+  const preset = {id: 'today', label: 'Hoy', value: dates('2024-02-15', '2024-02-15')};
+  const {field, form, trigger} = await mount({appearance: 'toolbar', presets: [preset]});
+  accept(field);
+  const row = shadow(field).querySelector<HTMLElement>('.trigger-row')!;
+  const [previous, middle, next] = row.querySelectorAll('button');
+  expect(previous.getAttribute('aria-label')).toBe('Intervalo anterior');
+  expect(middle).toBe(trigger);
+  expect(next.getAttribute('aria-label')).toBe('Intervalo siguiente');
+  expect(row.getBoundingClientRect().height).toBe(34);
+  expect(trigger.getAttribute('aria-label')).toMatch(/^Date range: /u);
+  expect(trigger.getAttribute('aria-label')).not.toContain('2024');
+
+  form.style.cssText = 'width:800px;margin-inline: auto';
+  await click(field, '#trigger');
+  const surface = () => shadow(field).querySelector('.surface')!.getBoundingClientRect();
+  expect(surface().left).toBe(trigger.getBoundingClientRect().left);
+  expect(surface().top).toBe(trigger.getBoundingClientRect().bottom);
+  await userEvent.keyboard('{Escape}');
+  expect(shadow(field).activeElement).toBe(trigger);
+
+  field.dir = 'rtl';
+  await click(field, '#trigger');
+  expect(surface().right).toBe(trigger.getBoundingClientRect().right);
+  await userEvent.keyboard('{Escape}');
+  await page.viewport(768, 900);
+  await click(field, '#trigger');
+  expect(shadow(field).querySelector('dialog')?.dataset.mode).toBe('sheet');
+  expect(shadow(field).querySelector('.presets')?.getBoundingClientRect().width).toBeCloseTo(231.4, 1);
+  await click(field, '.preset');
+  expect(new FormData(form).get('window')).toBe(dateRangeFormValue(preset.value));
+
+  field.state = config({appearance: 'toolbar', navigation: false});
+  await field.updateComplete;
+  expect(row.querySelectorAll('button')).toHaveLength(1);
+  await page.viewport(360, 760);
+  await click(field, '#trigger');
+  expect(getComputedStyle(shadow(field).querySelector('.picker')!).paddingBlockStart).toBe('0px');
+});
+
 test('corrects malformed and reversed time drafts and preserves minutes and fractional precision on submit', async () => {
   const timed = dateRangeValue({start: {date: '2024-02-29', time: '08:05:12.07'}, end: {date: '2024-02-29', time: '09:00'}})!;
   const {field, form} = await mount({timePicker: true}, timed);

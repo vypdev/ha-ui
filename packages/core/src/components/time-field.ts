@@ -49,6 +49,7 @@ export class HaTimeField extends LitElement {
     .segments .label { padding-top: var(--ha-space-5, 20px); font-size: var(--ha-font-size-m, 14px); }
     .segments .control:focus-within .label, .segments .control:has(input:not(:placeholder-shown)) .label { padding-top: var(--ha-space-3, 12px); font-size: var(--ha-font-size-xs, 10px); }
     .segments input { text-align: center; appearance: textfield; }
+    .segments[data-placeholder-labels] input { padding-block-start: 0; }
     .segments input::-webkit-inner-spin-button, .segments input::-webkit-outer-spin-button { appearance: none; margin: 0; }
     .separator, .clear { background: var(--_time-field-surface); border-block-end: 1px solid var(--vyp-ha-border, var(--ha-color-border-neutral-loud, #5e5e5e)); color: var(--vyp-ha-text-secondary, var(--secondary-text-color, #5e5e5e)); }
     .separator { display: grid; place-items: center; flex: 0 0 4px; }
@@ -59,7 +60,7 @@ export class HaTimeField extends LitElement {
     }
     vyp-ha-select::part(label) { display: none; }
     vyp-ha-select::part(control) { border-radius: 0; }
-    vyp-ha-select::part(select) { padding-inline: var(--ha-space-4, 16px) var(--ha-space-2, 8px); }
+    vyp-ha-select::part(select) { padding-inline: var(--ha-space-4, 16px) var(--ha-space-2, 8px); gap: var(--ha-space-1, 4px); }
     .clear { display: grid; place-items: center; flex: 0 0 36px; border: 0; border-block-end: 1px solid var(--vyp-ha-border, var(--ha-color-border-neutral-loud, #5e5e5e)); border-start-end-radius: var(--ha-border-radius-sm, 4px); cursor: pointer; }
     .clear:focus-visible { outline: 2px solid var(--vyp-ha-primary, var(--primary-color, #00639c)); outline-offset: -2px; }
     .clear svg { width: 20px; height: 20px; fill: currentColor; }
@@ -250,8 +251,9 @@ export class HaTimeField extends LitElement {
   #segment(name: TimeFieldSegment, values: TimeFieldSegments, described: string, invalid: boolean) {
     const state = this.state;
     return html`<div class="control" part="segment ${name}">
-      <label class="label" for=${name} aria-hidden="true">${segmentLabels[name]}</label>
-      <input id=${name} type="number" inputmode="numeric" min="0" max=${maximum[name]} step="1" placeholder=" "
+      ${state.placeholderLabels ? nothing : html`<label class="label" for=${name} aria-hidden="true">${segmentLabels[name]}</label>`}
+      <input id=${name} type="number" inputmode="numeric" min="0" max=${maximum[name]} step="1"
+        placeholder=${state.placeholderLabels ? segmentLabels[name] : ' '}
         .value=${this.#editing ? noChange : live(values[name])} aria-label=${state.labels[name]}
         aria-invalid=${String(invalid)} aria-describedby=${described || nothing}
         ?required=${state.required} ?readonly=${state.readOnly} ?disabled=${this.disabled || this.#formDisabled}
@@ -268,7 +270,8 @@ export class HaTimeField extends LitElement {
     const separator = html`<span class="separator" aria-hidden="true">:</span>`;
     return html`<div class="field" part="field" lang=${state.locale} ?data-disabled=${disabled} ?data-invalid=${!!message}>
       ${state.hideLabel ? nothing : html`<span class="group-label" part="label">${state.label}</span>`}
-      <div class="segments" part="control" role="group" aria-label=${state.label} aria-describedby=${described || nothing}>
+      <div class="segments" part="control" ?data-placeholder-labels=${state.placeholderLabels} role="group"
+        aria-label=${state.label} aria-describedby=${described || nothing}>
         ${this.#segment('hour', values, described, !!message)}${separator}${this.#segment('minute', values, described, !!message)}
         ${state.precision === 'minute' ? nothing : html`${separator}${this.#segment('second', values, described, !!message)}`}
         ${state.precision !== 'millisecond' ? nothing : html`${separator}${this.#segment('millisecond', values, described, !!message)}`}

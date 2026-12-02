@@ -8,6 +8,7 @@ import type {DatePickerLabels} from '../date-field-contracts.js';
 
 const icons = {
   calendar: 'M19 3H18V1H16V3H8V1H6V3H5C3.89 3 3 3.9 3 5V19C3 20.1 3.89 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3M19 19H5V8H19V19Z',
+  rangeCalendar: 'M19,19H5V8H19M16,1V3H8V1H6V3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3H18V1M17,12H12V17H17V12Z',
   today: 'M19 3H18V1H16V3H8V1H6V3H5C3.89 3 3 3.9 3 5V19C3 20.1 3.89 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3M19 19H5V8H19V19M7 10H12V15H7Z',
   close: 'M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12Z',
   clear: 'M22 3H7C6.31 3 5.77 3.35 5.41 3.88L0 12L5.41 20.12C5.77 20.65 6.31 21 7 21H22C23.1 21 24 20.1 24 19V5C24 3.9 23.1 3 22 3M19 15.59L17.59 17L14 13.41L10.41 17L9 15.59L12.59 12L9 8.41L10.41 7L14 10.59L17.59 7L19 8.41L15.41 12Z',
@@ -34,10 +35,10 @@ export function calendarPickerMode(host: HTMLElement): CalendarPickerMode {
   return 'anchored';
 }
 
-export function positionCalendarPicker(anchor: HTMLElement, surface: HTMLElement): void {
+export function positionCalendarPicker(anchor: HTMLElement, surface: HTMLElement, align: 'center' | 'start' = 'center'): void {
   const view = anchor.ownerDocument.defaultView!;
   const viewport = view.visualViewport;
-  const inset = 16, gap = 4;
+  const inset = 16, gap = align === 'start' ? 0 : 4;
   const left = (viewport?.offsetLeft ?? 0) + inset, top = (viewport?.offsetTop ?? 0) + inset;
   const right = left + (viewport?.width ?? view.innerWidth) - 2 * inset;
   const bottom = top + (viewport?.height ?? view.innerHeight) - 2 * inset;
@@ -50,7 +51,9 @@ export function positionCalendarPicker(anchor: HTMLElement, surface: HTMLElement
   const down = below >= height || below >= above;
   const available = Math.max(0, down ? below : above);
   surface.style.maxHeight = `${available / zoom}px`;
-  surface.style.left = `${Math.max(left, Math.min(right - width, box.left + (box.width - width) / 2)) / zoom}px`;
+  const aligned = align === 'center' ? box.left + (box.width - width) / 2
+    : view.getComputedStyle(anchor).direction === 'rtl' ? box.right - width : box.left;
+  surface.style.left = `${Math.max(left, Math.min(right - width, aligned)) / zoom}px`;
   surface.style.top = `${Math.max(top, down ? box.bottom + gap : box.top - gap - Math.min(height, available)) / zoom}px`;
 }
 

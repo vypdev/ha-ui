@@ -118,6 +118,23 @@ test('chooses a localized time period before a blank hour and recovers after vet
   expect(field.shadowRoot?.activeElement).toBe(input(field, 'hour'));
 });
 
+test('centers numbers over placeholder captions and leaves the time period readable', async () => {
+  const {field, form} = await mount(null, timeFieldState({...state, clock: 12, placeholderLabels: true}));
+  const hour = input(field, 'hour');
+  const root = field.shadowRoot!;
+  expect(hour.placeholder).toBe('hh');
+  expect(hour.getAttribute('aria-label')).toBe('Hours');
+  expect(root.querySelector('label[for=hour]')).toBeNull();
+  expect(getComputedStyle(hour).paddingBlockStart).toBe('0px');
+  accept(field);
+  change(hour, '8');
+  await field.updateComplete;
+  expect(new FormData(form).get('start')).toBe('08:00');
+  const period = root.querySelector('vyp-ha-select')!.shadowRoot!.querySelector('[part=value]')!;
+  expect(period.textContent).toBe('AM');
+  expect(period.scrollWidth).toBeLessThanOrEqual(period.clientWidth);
+});
+
 test('keeps both numeric segments editable beside the time period in a compact form', async () => {
   const {field, form} = await mount('21:35', timeFieldState({...state, clock: 12, hideLabel: true}));
   form.style.inlineSize = '220px';

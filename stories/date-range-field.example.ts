@@ -8,6 +8,7 @@ import {catalogSettings} from './catalog-state.js';
 export const defaultRange = dateRangeValue({start: {date: '2024-02-28', time: '08:05'}, end: {date: '2024-03-01', time: '10:00'}})!;
 export interface DateRangeArgs {
   value: DateRangeValue;
+  appearance: 'field' | 'toolbar';
   timePicker: boolean;
   rtl: boolean;
   readOnly: boolean;
@@ -15,7 +16,7 @@ export interface DateRangeArgs {
   error: string;
   submitted: string;
 }
-export const initialArgs: DateRangeArgs = {value: defaultRange, timePicker: false, rtl: false, readOnly: false, disabled: false, error: '', submitted: ''};
+export const initialArgs: DateRangeArgs = {value: defaultRange, appearance: 'field', timePicker: false, rtl: false, readOnly: false, disabled: false, error: '', submitted: ''};
 
 const labels = {
   en: {label: 'History range', save: 'Save range', reset: 'Reset range', submitted: 'Saved interval', today: 'Today only', week: 'This week', last: 'Last seven days'},
@@ -36,7 +37,7 @@ export function renderExample(controls: DateRangeArgs, context: {globals: Record
     update({...args, submitted: typeof submitted === 'string' ? submitted : ''});
   }}>
     <vyp-ha-date-range-field .state=${dateRangeFieldState({label: t.label, locale, today: '2024-02-29',
-      timePicker: args.timePicker, readOnly: args.readOnly, presets, error: args.error})}
+      appearance: args.appearance, timePicker: args.timePicker, readOnly: args.readOnly, presets, error: args.error})}
       .value=${args.value} .defaultValue=${defaultRange} .disabled=${args.disabled} name="window"
       @ha-date-range-request=${(event: DateRangeEvent) => update({...args, value: event.detail.value})}></vyp-ha-date-range-field>
     <vyp-ha-page-actions .state=${{label: t.label}}>
