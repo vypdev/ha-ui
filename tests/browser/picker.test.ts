@@ -91,6 +91,13 @@ test('uses the HA field, search and row sizes in the compact sheet and desktop p
   await userEvent.keyboard('{Escape}');
   element.state = {...element.state!, labels: {...element.state!.labels, placeholder: 'Area'}};
   await expect.element(button('Area')).toBeVisible();
+  element.state = {...element.state!, value: 'attic'};
+  await element.updateComplete;
+  const clear = root.querySelector('.icon-button')!.getBoundingClientRect();
+  const arrow = root.querySelector('.arrow')!.getBoundingClientRect();
+  expect([clear.width, clear.height]).toEqual([32, 44]);
+  expect(arrow.left + arrow.width / 2 - (clear.left + clear.width / 2)).toBe(32);
+  expect(root.querySelector('.trigger path')?.getAttribute('d')).toMatch(/^M20 2H4/u);
 });
 
 function touch(target: Element, type: string, time: number, x: number, y: number, contacts = 1, cancelable = true) {

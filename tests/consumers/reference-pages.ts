@@ -517,6 +517,12 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   await addSurface.waitFor({state: 'hidden'});
   assert.equal(await addTo.evaluate(button => button.matches(':focus')), true);
   const controls = registry.locator('vyp-ha-card').filter({has: page.getByRole('heading', {name: 'Controls', exact: true})});
+  const controlList = controls.locator('.reference-registry-active-entities');
+  assert.deepEqual(await controlList.evaluate(element => {
+    const list = getComputedStyle(element);
+    const surface = element.querySelector('vyp-ha-interactive-row')!.shadowRoot!.querySelector('[part=surface]')!;
+    return [list.marginInlineStart, list.marginInlineEnd, getComputedStyle(surface).columnGap];
+  }), ['16px', '16px', '24px']);
   const reporting = controls.getByRole('switch', {name: 'Temperature reporting', exact: true});
   await reporting.waitFor();
   assert.equal(await reporting.isChecked(), true);

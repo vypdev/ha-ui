@@ -12,7 +12,7 @@ export type PickerEvent = CustomEvent<PickerIntent>;
 
 const paths = {
   entity: 'M4 5H20V19H4ZM6 7V17H18V7ZM8 10H16V12H8ZM8 14H13V16H8Z',
-  area: 'M12 2A7 7 0 0 1 19 9C19 14 12 22 12 22S5 14 5 9A7 7 0 0 1 12 2M12 7A2 2 0 1 0 12 11 2 2 0 0 0 12 7Z',
+  area: 'M20 2H4C2.9 2 2 2.9 2 4V20C2 21.11 2.9 22 4 22H20C21.11 22 22 21.11 22 20V4C22 2.9 21.11 2 20 2M4 6L6 4H10.9L4 10.9V6M4 13.7L13.7 4H18.6L4 18.6V13.7M20 18L18 20H13.1L20 13.1V18M20 10.3L10.3 20H5.4L20 5.4V10.3Z',
   icon: 'M12 3 21 12 12 21 3 12ZM12 6 6 12 12 18 18 12Z',
   color: 'M12 3C7 3 3 6.7 3 11.5S7 20 12 20H13.5A1.5 1.5 0 0 0 15 18.5V17A1.5 1.5 0 0 1 16.5 15.5H18A3 3 0 0 0 21 12.5C21 7 17 3 12 3M7 12A1.5 1.5 0 1 1 7 9A1.5 1.5 0 0 1 7 12M10 8A1.5 1.5 0 1 1 10 5A1.5 1.5 0 0 1 10 8M15 8A1.5 1.5 0 1 1 15 5A1.5 1.5 0 0 1 15 8M18 12A1.5 1.5 0 1 1 18 9A1.5 1.5 0 0 1 18 12Z',
   search: 'M9.5 3A6.5 6.5 0 0 1 16 9.5C16 11.11 15.41 12.59 14.44 13.73L14.71 14H15.5L20.5 19L19 20.5L14 15.5V14.71L13.73 14.44C12.59 15.41 11.11 16 9.5 16A6.5 6.5 0 0 1 3 9.5A6.5 6.5 0 0 1 9.5 3M9.5 5C7 5 5 7 5 9.5C5 12 7 14 9.5 14C12 14 14 12 14 9.5C14 7 12 5 9.5 5Z',
@@ -82,6 +82,7 @@ export class HaPicker extends LitElement {
     .arrow {display: grid; place-items: center; inline-size: 32px; flex: none; pointer-events: none;}
     .arrow svg {inline-size: 20px; block-size: 20px;}
     .icon-button {display: grid; place-items: center; inline-size: 32px; block-size: 44px; flex: none; border-radius: 50%; align-self: center;}
+    .field > .icon-button {margin-inline: calc(-1 * var(--ha-space-2, 8px));}
     .copy {display: grid; flex: 1; min-inline-size: 0; line-height: var(--ha-line-height-normal, 1.6);}
     .copy > * {overflow: hidden; white-space: nowrap; text-overflow: ellipsis;}
     .detail, .placeholder {color: var(--_context);}

@@ -1037,7 +1037,7 @@
       ],
       "scenario": "Area picker renders inert area metadata, empty/missing data and controlled selection with bounded labels.",
       "status": "partial",
-      "evidence": "The shared renderer accepts bounded area IDs and literal metadata, reports missing and empty entries with localized copy, and preserves the query while changing between the modal and anchored modes. All four installed adapters select supplied areas. Next.js, Nuxt and SvelteKit pass area search and selection after hydration. In 36 independent native comparisons, the panel and search matched geometry in the anchored and sheet modes and the keyboard accepted the same area. The installed picker sheet and original HA agreed on dismissal across 44 emulated Chromium touch journeys spanning entity, area and icon pickers. Complete raster comparisons and physical-device acceptance remain open."
+      "evidence": "The shared renderer accepts bounded area IDs and literal metadata, reports missing and empty entries with localized copy, and preserves the query while changing between the modal and anchored modes. All four installed adapters select supplied areas. Next.js, Nuxt and SvelteKit pass area search and selection after hydration. In 36 independent native comparisons, the panel and search matched geometry in the anchored and sheet modes and the keyboard accepted the same area. The installed picker sheet and original HA agreed on dismissal across 44 emulated Chromium touch journeys spanning entity, area and icon pickers. The wholeRegistryDeviceDetailEditorQualification matches all 48 clear-icon centers and tests clearing and canceling a device editor draft in each engine. Complete raster comparisons and physical-device acceptance remain open."
     },
     {
       "id": "HAUI-NativeKit-I46-C046",
@@ -15234,6 +15234,35 @@
     },
     "receiptSha256": {"detail": "6d9e87b03a3f5bb37866237e6057de5e2950d8d8774ab33895b27e910a7bf2f6", "editor": "f032fdb8116dd3c9adf099f70d5aae26ef26f02d4b68fd06201f5ecfa3bec8e8", "editorRegions": "3c8bd5474528adb5d6444d92d0d227b7726ab1844703a3014b4858e5e1aa64a0", "ingress": "53dccca22c265db9e4397c1b05b9280e62efc712cd21e7f6ac61d82158f2a128", "ingressDeployment": "5614beed28b364c398beceae370508e1dd35c1788317d19cb172bd3bae2b4634"},
     "remaining": "The area label paint, device toolbar overflow and editor paint still differ. The measurements cover one directly assigned device with one active control and its recorded activity. Inferred areas, multiple integrations, physical touch, Companion and matching-revision remote CI remain open."
+  },
+  "wholeRegistryDeviceDetailEditorQualification": {
+    "reference": "Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8 in the disposable loopback lab. Standalone production fixtures install the core archive and supply the same Demo AC, selected area, integration artwork, switch state, toolbar options and five recorded activity entries. The browser clock is fixed to 2026-12-02T23:31:15.147Z. Registry and activity data were read through the lab frontend. All edited drafts were canceled.",
+    "upstream": {
+      "detail": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/config/devices/ha-config-device-page.ts", "sha256": "fefc688951d0b86690442789fd97a82c0ba9485ab7626d801c967860aa73bd17"},
+      "editor": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/config/devices/device-registry-detail/dialog-device-registry-detail.ts", "sha256": "954256c4c0c2999f911d0957d98425eafdf2c4dfa442880ccab7ba17954f04ff"},
+      "entityRow": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/lovelace/components/hui-generic-entity-row.ts", "sha256": "10483422aaacebeba25ff04c639ed1b5c392c899b852ddaeb3e353a7c6e99e30"},
+      "pickerField": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-picker-field.ts", "sha256": "fe234f33d6f6d0035595894aa6e351c6c1b528e831897e10fc96ddafc45379e1"}
+    },
+    "baseline": {"revision": "65c73b827ab45f7cccf21fc5076d57f24641f09a", "coreArchiveSha256": "7812504bad81b52955feec309c232e96138d10610b23ef60ed55839a6b9987a2"},
+    "candidate": {"coreCohort": "sha256:0559f192235e0ca17f2036b9b700883e1d42ea41cb5d3e51b31f3f2fdff9810a", "coreArchiveSha256": "6b8abe96c9d8842972bebe156f7e73c83659453121aabecda70db03d3f4454db"},
+    "changes": "Device control lists use 16 CSS pixel insets and a 24 pixel leading gap with the existing 44 pixel target. The shared picker uses the original Texture Box fallback for areas and moves the clear glyph to the original center. The candidate clear control measures 32 by 44 CSS pixels. The stock control measures 32 by 32 CSS pixels.",
+    "matrix": {
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1", "locale": "en-US", "directions": ["ltr", "rtl"], "themes": ["light", "dark"],
+      "viewportWidthsCssPixels": [320, 360, 768, 1280], "viewportHeightCssPixels": 840,
+      "directionMethod": "The original visual hosts received RTL attributes and matching legacy direction tokens after startup. Both fixtures retained the same English strings.",
+      "configurations": 48,
+      "wholeDetailAndEditorCapturesWithFewerChangedPixels": {"detail": 48, "editor": 48},
+      "matchingDialogRectangles": 48, "matchingClearCenters": 48,
+      "editorSelectedAreaFieldsWithFewerChangedPixels": 48,
+      "remainingChangedPixelsPercentRanges": {"wholeDetail": [0.1271, 3.4998], "detailMain": [0.1271, 1.6827], "wholeEditor": [0.3203, 9.2747]},
+      "candidateFocusRestoredAfterCancel": 48, "stockFocusObservedAfterCancel": 47,
+      "documentedPageErrors": 0
+    },
+    "compactChromiumExample": {"viewportCssPixels": [360, 840], "theme": "light", "direction": "ltr", "wholeDetailChangedPixelsBeforeAndAfter": [3209, 2687], "wholeEditorChangedPixelsBeforeAndAfter": [5895, 4830], "editorInteriorPixelsWithChannelDifferenceGreaterThanOneBeforeAndAfter": [1280, 735]},
+    "draftJourneys": "In Chromium, Firefox and WebKit at 360 CSS pixels, clearing the selected area makes the draft empty. Cancel and reopen restore the original area on both screens. Both editors close with Cancel after the check.",
+    "remaining": "The selected area text still carries a vertical paint offset. The standalone desktop sidebar and the page behind the editor contribute to the full-frame differences. Chromium dark also retains the previously observed one-channel label-fill variation. Complete raster agreement, physical devices, Companion and matching-revision remote CI remain open.",
+    "receiptSha256": {"Chromium": "7cf8bd8d603941669b8b769ac58c0108822bc76508115af757305a425ea0ebd6", "Firefox": "ff663b5188a1c2ef2ecd68f67ccd63ec168d07b030716c90161c6ab38398fd76", "WebKit": "bdb9a410e7dae43c127078756ba49aa6055819835679ed9d01d67bbb5f5dff40", "draftJourneys": "550fea8529abac7d1c580ee10fc804d18d6dc0ed6de82935a27027cfb8cd5691"}
   },
   "installedRegistryDeviceToolbar": {
     "baselineRevision": "69f08abe5b1180e7a529e38d19a9d30fdb0f77d5",

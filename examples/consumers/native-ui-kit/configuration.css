@@ -406,7 +406,7 @@ vyp-ha-app-shell[data-reference-device-detail]::part(title) {
 }
 
 .reference-registry-active-entities {
-  margin-inline: var(--ha-space-2, 8px) var(--ha-space-4, 16px);
+  margin-inline: var(--ha-space-4, 16px);
   /* Keep the native row center while giving the controls a 44px target. */
   padding-block: 3px 14px;
 }
@@ -415,7 +415,7 @@ vyp-ha-app-shell[data-reference-device-detail]::part(title) {
   --vyp-ha-row-min-height: 44px;
   --vyp-ha-row-padding-block: 0px;
   --vyp-ha-row-padding-inline: 0px;
-  --vyp-ha-row-gap: var(--ha-space-4, 16px);
+  --vyp-ha-row-gap: var(--ha-space-6, 24px);
   --vyp-ha-row-icon-color: var(--state-icon-color, #44739e);
   --vyp-ha-row-meta-color: var(--secondary-text-color, #5e5e5e);
 }
