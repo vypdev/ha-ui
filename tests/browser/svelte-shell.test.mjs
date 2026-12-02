@@ -1,3 +1,5 @@
+import DashboardConsumer from './fixtures/SvelteDashboard.svelte';
+import {dashboardAdapterCases} from './dashboard-framework-fixture.js';
 import {flushSync, mount, unmount} from 'svelte';
 import Consumer from './fixtures/SvelteShell.svelte';
 import {shellAdapterCases,toastAdapterCases,dataTableAdapterCases,searchFiltersAdapterCases,pickerAdapterCases} from './shell-framework-fixture.js';
@@ -31,5 +33,12 @@ pickerAdapterCases(async (target, pickerOptions) => {
   const instance = mount(Consumer, {target, props: {pickerOptions}});
   flushSync();
   return {update: async patch => {flushSync(() => instance.updatePicker(patch));},
+    unmount: async () => {await unmount(instance);}};
+});
+
+dashboardAdapterCases(async (target, options) => {
+  const instance = mount(DashboardConsumer, {target, props: {options}});
+  flushSync();
+  return {update: async patch => {flushSync(() => instance.update(patch));},
     unmount: async () => {await unmount(instance);}};
 });

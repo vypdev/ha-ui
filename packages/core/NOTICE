@@ -320,3 +320,10 @@ ha-picker-combo-box and the entity, area and icon picker specializations at
 https://github.com/home-assistant/frontend/tree/20261028.8/src/components.
 The kit uses native dialogs, a local scroll window, caller-supplied path data
 and controlled selection requests. Fallback glyphs are authored locally.
+
+Dashboard presentation layout and unit spacing reference Home Assistant
+frontend 20261028.8 (Apache License, Version 2.0), specifically the tile
+container, icon and info, Lovelace heading card, and blank-before-unit and
+blank-before-percent rules at https://github.com/home-assistant/frontend/tree/20261028.8.
+The kit uses native buttons, logical slots and app-supplied scalar states and
+units. It renders decorative local paths without loading the HA icon registry.

@@ -1,7 +1,7 @@
 <script lang="ts">
  import {installedTable,applyInstalledTable} from './data-table-fixture.js';
  import type {DataTableIntent} from '@vypdev/ha-ui/data-table-contracts';
- import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,SearchFilters,Picker,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-svelte';
+ import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,SearchFilters,Picker,Heading,StateDisplay,Tile,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-svelte';
  import {shellState} from '@vypdev/ha-ui/shell-contracts';
  let settingsDrawer=$state(false);
  import {sectionsState,progressState,dateFieldState,dateRangeFieldState,dateRangeValue,timeFieldState,numberFieldState,sliderState,toastState,type NumberFieldValue,type DateFieldValue,type TimeFieldValue,type DateRangeValue} from '@vypdev/ha-ui';
@@ -15,6 +15,10 @@
  import {installedSearch,acceptInstalledSearch} from './search-filters-fixture.js';
  import type {PickerIntent} from '@vypdev/ha-ui/picker-contracts';
  import {installedPickers,acceptInstalledPicker,guardInstalledPicker} from './picker-fixture.js';
+ import type {DashboardIntent} from '@vypdev/ha-ui/dashboard-contracts';
+ import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
+ let presentation=$state.raw(installedDashboard);
+ function acceptDashboard(detail:DashboardIntent){presentation=acceptInstalledDashboard(presentation,detail);}
  let pickers=$state.raw(installedPickers);
  function acceptPicker(detail:PickerIntent){pickers=acceptInstalledPicker(pickers,detail);}
  let search=$state.raw(installedSearch);
@@ -269,6 +273,14 @@ import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
  {#each pickers as item (item.kind)}
  <Picker state={item} style="width:320px" onRequest={guardInstalledPicker} onIntent={acceptPicker}/>
  {/each}
+ <div id="installed-dashboard-presentation" style="width:320px">
+  <Heading state={installedDashboardHeading} onIntent={acceptDashboard}><span>Dashboard badge</span></Heading>
+  <Tile state={presentation.tile} onRequest={guardInstalledDashboard} onIntent={acceptDashboard}>
+   <button type="button" onclick={()=>{presentation={...presentation,last:'feature'};}}>Tile feature</button>
+  </Tile>
+  <StateDisplay state={installedDashboardDisplay}/>
+  <output aria-label="Dashboard action">{presentation.last}</output>
+ </div>
  <Toast id="bound-toast" state={toastState({placement:'inline',open:notice!=='closed',tone:notice==='alert'?'alert':'status',
   message:notice==='alert'?'Settings sync paused.':'Settings synced.',actionLabel:notice==='alert'?'Retry settings':'',dismissLabel:'Close settings notice'})}
   onIntent={detail=>notice=detail.reason==='action'?'status':'closed'} />

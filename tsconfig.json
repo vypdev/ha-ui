@@ -51,6 +51,12 @@
       "@vypdev/ha-ui/date-range-field": [
         "./packages/core/src/components/date-range-field.ts"
       ],
+      "@vypdev/ha-ui/dashboard-contracts": [
+        "./packages/core/src/dashboard-contracts.ts"
+      ],
+      "@vypdev/ha-ui/dashboard": [
+        "./packages/core/src/components/dashboard.ts"
+      ],
       "@vypdev/ha-ui/picker-contracts": [
         "./packages/core/src/picker-contracts.ts"
       ],

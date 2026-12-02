@@ -77,3 +77,5 @@ export {searchFilterIntent, searchFiltersState, SearchFiltersInputError} from '.
 export type {FilterGroup, FilterOption, SearchFilterIntent, SearchFiltersLabels, SearchFiltersState, SearchResults} from './search-filters-contracts.js';
 export {pickerState, entityPickerState, areaPickerState, iconPickerState, pickerIntent, PickerInputError} from './picker-contracts.js';
 export type {PickerIntent, PickerKind, PickerLabels, PickerOption, PickerState} from './picker-contracts.js';
+export {DashboardInputError, dashboardIntent, formatStateDisplay, headingIntent, headingState, stateDisplayState, tileIntent, tileState} from './dashboard-contracts.js';
+export type {DashboardIntent, HeadingIntent, HeadingState, StateDisplayState, StateDisplayValue, TileIntent, TileState} from './dashboard-contracts.js';

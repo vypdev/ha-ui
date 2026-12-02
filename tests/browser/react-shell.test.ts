@@ -1,7 +1,8 @@
+import {dashboardAdapterCases} from './dashboard-framework-fixture.js';
 import {vi} from 'vitest';
 import {act, createElement as h, StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
-import {AppShell, Toast, DataTable, SearchFilters, Picker} from '../../packages/react/src/index.js';
+import {AppShell, Toast, DataTable, SearchFilters, Picker, Heading, StateDisplay, Tile} from '../../packages/react/src/index.js';
 import {shellAdapterCases,toastAdapterCases,dataTableAdapterCases,searchFiltersAdapterCases,pickerAdapterCases} from './shell-framework-fixture.js';
 
 vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
@@ -53,6 +54,21 @@ pickerAdapterCases(async (target, initial) => {
   const root = createRoot(target);
   let options = initial;
   const render = () => act(() => root.render(h(Picker, options)));
+  await render();
+  return {update: async patch => {options = {...options, ...patch}; await render();},
+    unmount: async () => {await act(() => root.unmount());}};
+});
+
+dashboardAdapterCases(async (target, initial) => {
+  const root = createRoot(target);
+  let options = initial;
+  const render = () => act(() => root.render(h('div', null,
+    h(Heading, {state: options.heading, onRequest: options.onHeadingRequest, onIntent: options.onHeadingIntent},
+      options.project ? h('span', null, 'Projected badge') : undefined),
+    h(Tile, {state: options.tile, onRequest: options.onTileRequest, onIntent: options.onTileIntent,
+      inlineFeatures: options.project ? h('span', null, 'Inline adjustment') : undefined},
+      options.project ? h('p', null, 'Feature settings') : undefined),
+    h(StateDisplay, {state: options.display}))));
   await render();
   return {update: async patch => {options = {...options, ...patch}; await render();},
     unmount: async () => {await act(() => root.unmount());}};

@@ -76,3 +76,7 @@ export {default as SearchFilters} from './SearchFilters.svelte';
 export type {SearchFiltersProps} from './types.js';
 export {default as Picker} from './Picker.svelte';
 export type {PickerProps} from './types.js';
+export {default as Heading} from './Heading.svelte';
+export {default as StateDisplay} from './StateDisplay.svelte';
+export {default as Tile} from './Tile.svelte';
+export type {HeadingProps, StateDisplayProps, TileProps} from './types.js';

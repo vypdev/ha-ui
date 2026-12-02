@@ -114,6 +114,7 @@ theme, locale and direction to an integration root.
 [Data table](docs/data-table-contract.md) provides controlled sorting, grouping, selection and pagination with a compact layout.
 [Search and filters](docs/search-filters-contract.md) adds a search field, adaptive filter panel and app-owned actions around the table or other results.
 [Entity, area and icon pickers](docs/picker-contract.md) use application-provided data and a shared adaptive search panel.
+[Dashboard tiles, headings and states](docs/dashboard-contract.md) compose independent actions, badges and localized values.
 [Number field](docs/number-field-contract.md) adds a native numeric control
 with app-controlled edits, units, bounds, decimal steps and form submission.
 [Slider](docs/slider-contract.md) adds a horizontal range control with a

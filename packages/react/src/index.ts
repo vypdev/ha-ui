@@ -93,3 +93,5 @@ export {SearchFilters} from './search-filters.js';
 export type {SearchFiltersProps} from './search-filters.js';
 export {Picker} from './picker.js';
 export type {PickerProps} from './picker.js';
+export {Heading, StateDisplay, Tile} from './dashboard.js';
+export type {HeadingProps, StateDisplayProps, TileProps} from './dashboard.js';

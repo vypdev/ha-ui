@@ -1,0 +1,20 @@
+import {headingState, stateDisplayState, tileState, type DashboardIntent} from '@vypdev/ha-ui/dashboard-contracts';
+import type {TileEvent} from '@vypdev/ha-ui/dashboard';
+
+export const installedDashboardDisplay = stateDisplayState({locale: 'es', state: {kind: 'number', value: 21.5, unit: '°C', precision: 1}});
+export const installedDashboardHeading = headingState({id: 'installed-climate', label: 'Installed climate section', size: 'subtitle', actionable: true});
+const installedDashboardTile = tileState({id: 'installed-temperature', label: 'Installed temperature', display: installedDashboardDisplay,
+  iconPath: 'M6 4H18V20H6Z', iconLabel: 'Installed adjust temperature', active: true, selected: false, actionable: true});
+
+export const installedDashboard = {tile: installedDashboardTile, last: ''};
+
+export function guardInstalledDashboard(event: TileEvent): void {
+  if (event.detail.kind === 'tile-icon') event.preventDefault();
+}
+
+export function acceptInstalledDashboard(current: typeof installedDashboard, intent: DashboardIntent): typeof installedDashboard {
+  return {
+    tile: intent.kind === 'tile' ? {...current.tile, selected: !current.tile.selected} : current.tile,
+    last: intent.kind,
+  };
+}

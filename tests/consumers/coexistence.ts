@@ -42,7 +42,7 @@ export async function exerciseInstalledCoexistence(root:string,consumer:string,c
     await page.waitForFunction(()=>document.getElementById('receipt')!.dataset.ready==='true');
     const receipt:Receipt=JSON.parse((await page.locator('#receipt').textContent())!);
     assert.equal(receipt.independentConstructors,true);assert.equal(receipt.canonicalAgreement,true);assert.equal(receipt.canonicalConstruction,true);
-    assert.equal(receipt.registeredTags.length,37);assert.ok(['vyp-ha-picker','vyp-ha-search-filters','vyp-ha-data-table','vyp-ha-date-range-field','vyp-ha-time-field','vyp-ha-date-field','vyp-ha-toast','vyp-ha-number-field','vyp-ha-slider','vyp-ha-radio','vyp-ha-radio-group','vyp-ha-interactive-row','vyp-ha-list','vyp-ha-tooltip','vyp-ha-menu','vyp-ha-expansion','vyp-ha-chip','vyp-ha-badge','vyp-ha-settings-section','vyp-ha-form-row','vyp-ha-page-actions','vyp-ha-sections','vyp-ha-progress','vyp-ha-app-shell'].every(tag=>receipt.registeredTags.includes(tag)));assert.match(receipt.fingerprint,/^sha256:[a-f0-9]{64}$/u);
+    assert.equal(receipt.registeredTags.length,40);assert.ok(['vyp-ha-heading','vyp-ha-state-display','vyp-ha-tile','vyp-ha-picker','vyp-ha-search-filters','vyp-ha-data-table','vyp-ha-date-range-field','vyp-ha-time-field','vyp-ha-date-field','vyp-ha-toast','vyp-ha-number-field','vyp-ha-slider','vyp-ha-radio','vyp-ha-radio-group','vyp-ha-interactive-row','vyp-ha-list','vyp-ha-tooltip','vyp-ha-menu','vyp-ha-expansion','vyp-ha-chip','vyp-ha-badge','vyp-ha-settings-section','vyp-ha-form-row','vyp-ha-page-actions','vyp-ha-sections','vyp-ha-progress','vyp-ha-app-shell'].every(tag=>receipt.registeredTags.includes(tag)));assert.match(receipt.fingerprint,/^sha256:[a-f0-9]{64}$/u);
     assert.deepEqual(receipt.incompatible,{rejected:true,code:'incompatible_component_cohort',message:'vyp-ha-button registration conflict; load one compatible ha-ui component cohort'});
     assert.equal(receipt.definitionsPreserved,true);assert.equal(receipt.firstFocusPreserved,true);
     for(const name of ['A','B']){
@@ -62,6 +62,10 @@ export async function exerciseInstalledCoexistence(root:string,consumer:string,c
      const picker=page.locator('form[data-app='+name+'] vyp-ha-picker');
      await picker.getByRole('button',{name:'Clear selection',exact:true}).click();
      await picker.getByRole('button',{name:'Room '+name+' Choose an option',exact:true}).waitFor();
+     const tile=page.locator('form[data-app='+name+'] vyp-ha-tile').getByRole('button',{name:'Device '+name,exact:true});
+     await tile.press('Enter');
+     assert.equal(await tile.getAttribute('aria-pressed'),'true');
+     assert.equal(await page.locator('form[data-app='+name+'] vyp-ha-state-display bdi').textContent(),'42 W');
      const setpoint=page.getByRole('spinbutton',{name:'Setpoint '+name,exact:true});
      assert.equal(await setpoint.inputValue(),'2.5');
      const slider=page.getByRole('slider',{name:'Brightness '+name,exact:true});

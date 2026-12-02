@@ -1,5 +1,6 @@
+import {dashboardAdapterCases} from './dashboard-framework-fixture.js';
 import {createApp, h, nextTick, shallowRef} from 'vue';
-import {AppShell, Toast, DataTable, SearchFilters, Picker} from '../../packages/vue/src/index.js';
+import {AppShell, Toast, DataTable, SearchFilters, Picker, Heading, StateDisplay, Tile} from '../../packages/vue/src/index.js';
 import {shellAdapterCases,toastAdapterCases,dataTableAdapterCases,searchFiltersAdapterCases,pickerAdapterCases} from './shell-framework-fixture.js';
 
 shellAdapterCases(async (target, initial) => {
@@ -48,6 +49,23 @@ searchFiltersAdapterCases(async (target, initial) => {
 pickerAdapterCases(async (target, initial) => {
   const options = shallowRef(initial);
   const app = createApp({render: () => h(Picker, options.value)});
+  app.mount(target);
+  return {update: async patch => {options.value = {...options.value, ...patch}; await nextTick();},
+    unmount: async () => {app.unmount();}};
+});
+
+dashboardAdapterCases(async (target, initial) => {
+  const options = shallowRef(initial);
+  const app = createApp({render: () => {
+    const {tile, heading, display, project, onTileRequest, onTileIntent, onHeadingRequest, onHeadingIntent} = options.value;
+    return h('div', null, [
+      h(Heading, {state: heading, onRequest: onHeadingRequest, onIntent: onHeadingIntent}, project ? {default: () => h('span', null, 'Projected badge')} : undefined),
+      h(Tile, {state: tile, onRequest: onTileRequest, onIntent: onTileIntent}, project ? {
+        default: () => h('p', null, 'Feature settings'), inlineFeatures: () => h('span', null, 'Inline adjustment'),
+      } : undefined),
+      h(StateDisplay, {state: display}),
+    ]);
+  }});
   app.mount(target);
   return {update: async patch => {options.value = {...options.value, ...patch}; await nextTick();},
     unmount: async () => {app.unmount();}};

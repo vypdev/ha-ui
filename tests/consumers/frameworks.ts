@@ -46,6 +46,7 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
     await cp(join(root,'tests/consumers/data-table-fixture.ts'),join(folder,'data-table-fixture.ts'));
     await cp(join(root,'tests/consumers/search-filters-fixture.ts'),join(folder,'search-filters-fixture.ts'));
     await cp(join(root,'tests/consumers/picker-fixture.ts'),join(folder,'picker-fixture.ts'));
+    await cp(join(root,'tests/consumers/dashboard-fixture.ts'),join(folder,'dashboard-fixture.ts'));
     await fixtureFonts(root,folder);
     const lock=parse(await readFile(join(folder,'pnpm-lock.yaml'),'utf8'));
     const candidateArchives=[];

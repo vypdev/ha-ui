@@ -1237,3 +1237,31 @@ panel to a sheet on narrow or short viewports.
 | stories/picker.example.ts | create |
 | stories/picker.stories.ts | create |
 | docs/picker-contract.md | create |
+
+### Dashboard presentation (C047–C048)
+
+Tiles render application-provided status, active and selected paint, and
+horizontal or vertical composition. Native tile and icon buttons emit
+distinct commands. Feature controls remain siblings. Dashboard headings
+provide native levels and a badge slot. The formatter uses the accepted
+locale, display precision, and unit spacing for both the standalone state
+and tile state text.
+
+| Path | Change |
+| --- | --- |
+| packages/core/src/dashboard-contracts.ts | create |
+| packages/core/src/components/dashboard.ts | create |
+| packages/react/src/dashboard.ts | create |
+| packages/vue/src/dashboard.ts | create |
+| packages/angular/src/dashboard.ts | create |
+| packages/svelte/src/Tile.svelte | create |
+| packages/svelte/src/Heading.svelte | create |
+| packages/svelte/src/StateDisplay.svelte | create |
+| tests/contracts/dashboard.test.ts | create |
+| tests/browser/dashboard.test.ts | create |
+| tests/browser/dashboard-framework-fixture.ts | create |
+| tests/browser/fixtures/SvelteDashboard.svelte | create |
+| tests/consumers/dashboard-fixture.ts | create |
+| stories/dashboard.example.ts | create |
+| stories/dashboard.stories.ts | create |
+| docs/dashboard-contract.md | create |

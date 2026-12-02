@@ -183,11 +183,27 @@ export async function exerciseFrameworkSettings(page:Page){
   await dialog.waitFor({state:'hidden'});
   await page.getByRole('button',{name:new RegExp('^'+label+' '+option,'u')}).waitFor();
  }
+ const presentation=page.locator('#installed-dashboard-presentation');
+ const dashboardAction=presentation.locator('output[aria-label="Dashboard action"]');
+ await presentation.getByRole('heading',{name:'Installed climate section',level:3}).waitFor();
+ await presentation.getByText('Dashboard badge',{exact:true}).waitFor();
+ const mainTile=presentation.getByRole('button',{name:/^Installed temperature /});
+ assert.equal(await mainTile.getAttribute('aria-pressed'),'false');
+ await mainTile.press('Enter');
+ await presentation.locator('button[aria-pressed=true]').waitFor();
+ await dashboardAction.filter({hasText:'tile'}).waitFor();
+ await presentation.getByRole('button',{name:'Installed adjust temperature',exact:true}).click();
+ assert.equal(await dashboardAction.textContent(),'tile');
+ await presentation.getByRole('button',{name:'Tile feature',exact:true}).click();
+ await dashboardAction.filter({hasText:'feature'}).waitFor();
+ await presentation.getByRole('button',{name:'Installed climate section',exact:true}).press('Space');
+ await dashboardAction.filter({hasText:'heading'}).waitFor();
+ assert.equal(await presentation.locator('vyp-ha-state-display bdi').textContent(),'21,5 °C');
  const toast=page.locator('#bound-toast');
  await toast.getByRole('alert').getByText('Settings sync paused.',{exact:true}).waitFor();
  await toast.getByRole('button',{name:'Retry settings',exact:true}).press('Enter');
  await toast.getByRole('status').getByText('Settings synced.',{exact:true}).waitFor();
  await toast.getByRole('button',{name:'Close settings notice',exact:true}).press('Space');
  await toast.locator('[part=toast]').waitFor({state:'hidden'});
- return{shellDrawerAndFocus:true,progressUnknownToKnown:true,sectionsResizeAndFocus:true,actualCompiledBinding:true,nativeForm:true,nativeKeyboard:true,acceptedValueAndFocusPreserved:true,runtimeSpanish:true,narrow320:true,teardownAndSingularRemount:true,numericControls:{nativeForm:true,negativeDecimal:true,sliderRtlAndEnd:true,controlledVeto:true,reset:true},dateField:{leapDay:true,draftAndVeto:true,nativeFormAndReset:true},dataTable:{sort:true,groups:true,pagination:true,selection:true,rowActionsAndVeto:true},searchFilters:{queryAndVeto:true,modalAndFocusReturn:true,checkedFilter:true,actionRecovery:true},pickers:{entity:true,area:true,icon:true,searchAndVeto:true,unavailable:true},dateRangeField:{partialDraft:true,controlledVeto:true,leapBoundary:true,nativeFormAndReset:true},timeField:{literalPrecision:true,invalidCorrection:true,controlledVeto:true,nativeReset:true},toastRecovery:true};
+ return{shellDrawerAndFocus:true,progressUnknownToKnown:true,sectionsResizeAndFocus:true,actualCompiledBinding:true,nativeForm:true,nativeKeyboard:true,acceptedValueAndFocusPreserved:true,runtimeSpanish:true,narrow320:true,teardownAndSingularRemount:true,numericControls:{nativeForm:true,negativeDecimal:true,sliderRtlAndEnd:true,controlledVeto:true,reset:true},dateField:{leapDay:true,draftAndVeto:true,nativeFormAndReset:true},dataTable:{sort:true,groups:true,pagination:true,selection:true,rowActionsAndVeto:true},searchFilters:{queryAndVeto:true,modalAndFocusReturn:true,checkedFilter:true,actionRecovery:true},pickers:{entity:true,area:true,icon:true,searchAndVeto:true,unavailable:true},dashboardPresentation:{tile:true,heading:true,units:true,actionVeto:true,independentFeature:true},dateRangeField:{partialDraft:true,controlledVeto:true,leapBoundary:true,nativeFormAndReset:true},timeField:{literalPrecision:true,invalidCorrection:true,controlledVeto:true,nativeReset:true},toastRecovery:true};
 }

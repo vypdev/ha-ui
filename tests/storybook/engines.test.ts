@@ -302,6 +302,35 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     await page.getByRole('button',{name:/^Icono Sol/}).waitFor();
     const pickers={localizedEntity:true,unavailableStatus:true,rtlAreaSheet:true,disabledArea:true,iconAliasAndSafePath:true};
 
+    const dashboardGlobals='&globals=locale:es;theme:dark;width:narrow;motion:reduced';
+    await visit(page,origin,'home-assistant-dashboard-presentation--horizontal',dashboardGlobals);
+    const climate=page.getByRole('heading',{name:'Climatización',level:2});
+    assert.equal(await climate.evaluate(element=>getComputedStyle(element).fontSize),'16px');
+    const temperature=page.getByRole('article',{name:'Temperatura interior'});
+    assert.equal(await temperature.evaluate(element=>element.getBoundingClientRect().height),56);
+    assert.equal(await temperature.locator('.icon-shape').evaluate(element=>element.getBoundingClientRect().width),36);
+    assert.equal(await temperature.locator('bdi').textContent(),'21,5 °C');
+    await visit(page,origin,'home-assistant-dashboard-presentation--unavailable',dashboardGlobals);
+    assert.equal(await temperature.getAttribute('data-unavailable'),'');
+    assert.equal(await temperature.locator('bdi').textContent(),'No disponible');
+    await visit(page,origin,'home-assistant-dashboard-presentation--right-to-left',dashboardGlobals);
+    assert.equal(await temperature.evaluate(element=>getComputedStyle(element).direction),'rtl');
+    assert.equal(await temperature.getAttribute('data-vertical'),'');
+    await visit(page,origin,'home-assistant-dashboard-presentation--interactive',dashboardGlobals);
+    const result=page.locator('output[aria-label="Última acción"]');
+    const toggleTile=page.getByRole('button',{name:/^Temperatura interior /});
+    assert.equal(await toggleTile.getAttribute('aria-pressed'),'true');
+    await toggleTile.press('Enter');
+    await result.filter({hasText:'Detalles'}).waitFor();
+    assert.equal(await toggleTile.getAttribute('aria-pressed'),'false');
+    await page.getByRole('button',{name:'Ajustar temperatura',exact:true}).click();
+    await result.filter({hasText:'Ajustar temperatura'}).waitFor();
+    assert.equal(await temperature.getAttribute('data-active'),'');
+    await page.getByRole('button',{name:'Opciones',exact:true}).press('Space');
+    await result.filter({hasText:'Opciones'}).waitFor();
+    assert.equal(await toggleTile.getAttribute('aria-pressed'),'false');
+    const dashboardPresentation={tileGeometry:true,localizedUnits:true,unavailable:true,rtlVertical:true,nativeIndependentActions:true};
+
     await visit(page,origin,'forms-slider--right-to-left','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
     const slider=page.getByRole('slider',{name:'Brillo',exact:true});
     assert.equal(await slider.inputValue(),'65');
@@ -327,7 +356,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     const toastNotice={nativeTopLayer:true,spanish:true,keyboardCloseAndReopen:true};
 
     assert.deepEqual({errors,external,badAssets},{errors:[],external:[],badAssets:[]});
-    evidence.push({engine,version:browser.version(),panels,overflow,forms,implicitSubmit,decimalField,textArea,checkbox,select,dialog,card,layout,feedback,compact,settings,nativeDashboard,numberField,dateField,dateRangeField,dataTable,searchFilters,pickers,timeField,sliderField,toastNotice,errors,external,badAssets});
+    evidence.push({engine,version:browser.version(),panels,overflow,forms,implicitSubmit,decimalField,textArea,checkbox,select,dialog,card,layout,feedback,compact,settings,nativeDashboard,numberField,dateField,dateRangeField,dataTable,searchFilters,pickers,dashboardPresentation,timeField,sliderField,toastNotice,errors,external,badAssets});
    }finally{await browser?.close();await isolated?.dispose();}
   });
   assert.equal(evidence.length,3,'Every supported browser family must pass');

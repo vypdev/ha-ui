@@ -55,3 +55,4 @@ export {Progress} from './progress.js';
 export {AppShell} from './shell.js';
 export {SearchFilters} from './search-filters.js';
 export {Picker} from './picker.js';
+export {Heading, StateDisplay, Tile} from './dashboard.js';

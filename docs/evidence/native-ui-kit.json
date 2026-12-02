@@ -1052,7 +1052,8 @@
         "HAUI-I46-R8"
       ],
       "scenario": "Tiles/headings/badges render state, units, selection and unavailable presentation using original visual references.",
-      "status": "pending"
+      "status": "partial",
+      "evidence": "Tiles, headings and inline state use the measured Overview geometry and the pinned HA unit spacing rules. Source tests verify horizontal and vertical layouts, a true heading hierarchy, projected badges, RTL, decimal and unit display, selected styling and unavailable state. Installed and independent whole-frame qualifications remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C048",
@@ -1063,7 +1064,7 @@
       ],
       "scenario": "Domain presentation emits bounded intents; test instrumentation proves no authentication, household API, device operation or persistence is performed by the core.",
       "status": "partial",
-      "evidence": "Picker contracts and source adapter requests are bounded and cancelable. The large icon picker exercise observes no fetch or browser storage writes. Tile, heading and state/unit presentation and the combined installed isolation exercise remain pending."
+      "evidence": "Picker, tile and heading requests are bounded and cancelable. Tests exercise keyboard selection, independent tile/icon/feature activation and projected badges. Source browser instrumentation sees no fetch or storage writes from those core interactions. Full frame, installed context and device acceptance remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C049",
@@ -12944,6 +12945,8 @@
       "verified": ["search by ID or alias", "entity veto", "unavailable entity status", "area metadata", "icon selection", "DOM-free contract"]
     },
     "productionSSR": ["Next.js", "Nuxt", "SvelteKit"],
+    "productionBrowsers": ["Chromium", "Firefox", "WebKit"],
+    "catalogAccessibility": {"stories": 283, "docs": 35, "combinations": 912, "staticPhasesPassed": 16, "errors": 0, "externalRequests": 0, "badAssets": 0},
     "previousCandidate": {
       "cohort": "sha256:3f375d07a543071ea059dafd8e34a9cd4d9f04c3052196e6756a1a44bd2f8f6e",
       "coreArchiveSha256": "933d8003ba1e8de544c538dd020a0b6868e4c2f9aa5134645b37b7c74620bb66",
@@ -12952,7 +12955,22 @@
       "productionEngines": ["Chromium", "Firefox", "WebKit"],
       "qualificationChange": "The current picker marks its combobox as collapsed when the option list is empty; the containing dialog stays available and announces the empty state."
     },
-    "pending": ["matching-artifact production engines and full catalog matrix", "matching-head remote qualification", "independent original frames for all three specializations", "physical mobile and virtual keyboard", "Companion"]
+    "pending": ["matching-head remote qualification", "independent original frames for all three specializations", "physical mobile and virtual keyboard", "Companion"]
+  },
+  "dashboardPresentationIncrement": {
+    "cohort": "sha256:89aff12f148b44d85c5bbf65ef89251d4275c4629803038b38dc07eb9bb4422c",
+    "source": {"testsPassed": 3041, "filesPassed": 233, "fullyCoveredAuthoredFiles": 282, "allFourCoverageMetricsPercent": 100},
+    "sourceBindings": ["React", "Vue", "Angular", "Svelte"],
+    "referenceFrontendSource": "20261028.8",
+    "liveReference": {
+      "context": "Local HA Overview, Spanish dark, read-only view. No tile contents or identifying labels recorded.",
+      "viewport": [1728, 940], "deviceScale": 2,
+      "horizontalCardCssPixels": [226, 56], "cardRadius": 12,
+      "contentPaddingInline": 10, "contentGap": 10,
+      "iconSurface": 36, "heading": {"level": 2, "rowHeightRounded": 26, "fontSize": 16, "iconSizeWhenPresent": 18}
+    },
+    "verifiedSource": ["56px external tile", "36px icon surface and 24px glyph", "10px icon inset", "selected edge ring", "Spanish units", "separate logical commands", "passed fetch and storage check"],
+    "pending": ["installed consumers and SSR for this cohort", "compiled engine and catalog matrix", "independent whole-frame comparison", "physical mobile and Companion"]
   },
   "dataTableLiveReference": {
     "context": "Home Assistant Settings, Entities, Spanish dark. Closed the filter drawer and exited selection mode after inspection.",

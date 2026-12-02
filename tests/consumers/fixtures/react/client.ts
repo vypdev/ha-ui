@@ -217,9 +217,11 @@ registerSections();registerProgress();
 import {shellState} from '@vypdev/ha-ui/shell-contracts';
 import {registerAppShell} from '@vypdev/ha-ui/shell';
 registerAppShell();
-import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,SearchFilters,Picker,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-react';
+import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,SearchFilters,Picker,Heading,StateDisplay,Tile,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-react';
 import {dateFieldState,dateRangeFieldState,dateRangeValue,timeFieldState,numberFieldState,sliderState,toastState,type NumberFieldValue,type DateFieldValue,type TimeFieldValue,type DateRangeValue} from '@vypdev/ha-ui';
 import {registerDateField} from '@vypdev/ha-ui/date-field';
+import {registerHeading,registerStateDisplay,registerTile} from '@vypdev/ha-ui/dashboard';
+import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
 import {registerPicker} from '@vypdev/ha-ui/picker';
 import {installedPickers,acceptInstalledPicker,guardInstalledPicker} from './picker-fixture.js';
 import {registerSearchFilters} from '@vypdev/ha-ui/search-filters';
@@ -232,7 +234,7 @@ import {registerTimeField} from '@vypdev/ha-ui/time-field';
 import {registerNumberField} from '@vypdev/ha-ui/number-field';
 import {registerSlider} from '@vypdev/ha-ui/slider';
 import {registerToast} from '@vypdev/ha-ui/toast';
-registerDateField();registerDateRangeField();registerDataTable();registerSearchFilters();registerPicker();registerTimeField();registerNumberField();registerSlider();registerToast();
+registerDateField();registerDateRangeField();registerDataTable();registerSearchFilters();registerPicker();registerHeading();registerStateDisplay();registerTile();registerTimeField();registerNumberField();registerSlider();registerToast();
 const setpointState=numberFieldState({label:'Installed setpoint',min:-10,max:35,step:0.25,required:true});
 const startDateState=dateFieldState({label:'Installed start date',min:'2024-02-01',max:'2024-04-30',today:'2024-02-28'});
  const startTimeState=timeFieldState({label:'Installed start time',clock:24,precision:'millisecond'});
@@ -240,6 +242,7 @@ const startDateState=dateFieldState({label:'Installed start date',min:'2024-02-0
  const rangeState=dateRangeFieldState({label:'Installed history range',today:'2024-02-28'});
  const brightnessState=sliderState({label:'Installed brightness',step:5});
 function SettingsFixture(){
+ const [dashboard,setDashboard]=useState(installedDashboard);
  const [pickers,setPickers]=useState(installedPickers);
  const [search,setSearch]=useState(installedSearch);
  const [table,setTable]=useState(installedTable),[tableAction,setTableAction]=useState('');
@@ -280,6 +283,13 @@ function SettingsFixture(){
   createElement('p',null,'Installed device results')):null,
  visible?pickers.map(state=>createElement(Picker,{key:state.kind,state,style:{width:320},onRequest:guardInstalledPicker,
   onIntent:detail=>setPickers(current=>acceptInstalledPicker(current,detail))})):null,
+ visible?createElement('div',{id:'installed-dashboard-presentation',style:{width:320}},
+  createElement(Heading,{state:installedDashboardHeading,onIntent:detail=>setDashboard(current=>acceptInstalledDashboard(current,detail))},
+    createElement('span',null,'Dashboard badge')),
+  createElement(Tile,{state:dashboard.tile,onRequest:guardInstalledDashboard,onIntent:detail=>setDashboard(current=>acceptInstalledDashboard(current,detail))},
+    createElement('button',{type:'button',onClick:()=>setDashboard(current=>({...current,last:'feature'}))},'Tile feature')),
+  createElement(StateDisplay,{state:installedDashboardDisplay}),
+  createElement('output',{'aria-label':'Dashboard action'},dashboard.last)):null,
  visible?createElement(Toast,{id:'bound-toast',state:toastState({placement:'inline',open:notice!=='closed',tone:notice==='alert'?'alert':'status',
    message:notice==='alert'?'Settings sync paused.':'Settings synced.',actionLabel:notice==='alert'?'Retry settings':'',dismissLabel:'Close settings notice'}),
    onIntent:detail=>setNotice(detail.reason==='action'?'status':'closed')}):null);

@@ -256,10 +256,13 @@ registerSections();registerProgress();
 import {shellState} from '@vypdev/ha-ui/shell-contracts';
 import {registerAppShell} from '@vypdev/ha-ui/shell';
 registerAppShell();
-import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,SearchFilters,Picker,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-angular';
+import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,SearchFilters,Picker,Heading,StateDisplay,Tile,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-angular';
 import {dateFieldState,dateRangeFieldState,dateRangeValue,timeFieldState,numberFieldState,sliderState,toastState,type DateFieldValue,type TimeFieldValue,type DateRangeValue} from '@vypdev/ha-ui';
 import {registerDateField,type DateFieldEvent} from '@vypdev/ha-ui/date-field';
 import type {PickerIntent} from '@vypdev/ha-ui/picker-contracts';
+import type {DashboardIntent} from '@vypdev/ha-ui/dashboard-contracts';
+import {registerHeading,registerStateDisplay,registerTile} from '@vypdev/ha-ui/dashboard';
+import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
 import {registerPicker} from '@vypdev/ha-ui/picker';
 import {installedPickers,acceptInstalledPicker,guardInstalledPicker} from './picker-fixture.js';
 import {registerSearchFilters,type SearchFilterEvent} from '@vypdev/ha-ui/search-filters';
@@ -273,8 +276,8 @@ import {registerTimeField,type TimeFieldEvent} from '@vypdev/ha-ui/time-field';
 import {registerNumberField,type NumberFieldEvent} from '@vypdev/ha-ui/number-field';
 import {registerSlider,type SliderEvent} from '@vypdev/ha-ui/slider';
 import {registerToast} from '@vypdev/ha-ui/toast';
-registerDateField();registerDateRangeField();registerDataTable();registerSearchFilters();registerPicker();registerTimeField();registerNumberField();registerSlider();registerToast();
-@Component({selector:'settings-fixture',standalone:true,imports:[SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,SearchFilters,Picker,DateField,DateRangeField,TimeField,NumberField,Slider,Toast,ReactiveFormsModule],template:`
+registerDateField();registerDateRangeField();registerDataTable();registerSearchFilters();registerPicker();registerHeading();registerStateDisplay();registerTile();registerTimeField();registerNumberField();registerSlider();registerToast();
+@Component({selector:'settings-fixture',standalone:true,imports:[SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,SearchFilters,Picker,Heading,StateDisplay,Tile,DateField,DateRangeField,TimeField,NumberField,Slider,Toast,ReactiveFormsModule],template:`
 <section><button type="button" (click)="spanish.set(!spanish())">Settings Spanish</button><button type="button" (click)="visible.set(!visible())">Toggle settings components</button><output aria-label="Settings saved">{{saved()}}</output><output aria-label="Settings submits">{{submits()}}</output>
 @if(visible()){<vyp-ha-app-shell id="bound-shell" style="width:320px" [state]="shell()" (intent)="drawerOpen.set($event.open)">
  <a slot="sidebar" href="#settings-pane">Settings page</a>
@@ -296,6 +299,14 @@ registerDateField();registerDateRangeField();registerDataTable();registerSearchF
 @for (item of pickers(); track item.kind) {
   <vyp-ha-picker [state]="item" style="width:320px" (request)="checkPicker($event)" (intent)="acceptPicker($event)" />
 }
+<div id="installed-dashboard-presentation" style="width:320px">
+ <vyp-ha-heading [state]="dashboardHeading" (intent)="acceptDashboard($event)"><span>Dashboard badge</span></vyp-ha-heading>
+ <vyp-ha-tile [state]="presentation().tile" (request)="checkDashboard($event)" (intent)="acceptDashboard($event)">
+  <button type="button" (click)="dashboardFeature()">Tile feature</button>
+ </vyp-ha-tile>
+ <vyp-ha-state-display [state]="dashboardDisplay" />
+ <output aria-label="Dashboard action">{{presentation().last}}</output>
+</div>
 <vyp-ha-toast id="bound-toast" [state]="toast()" (intent)="notice.set($event.reason==='action'?'status':'closed')" />}</section>`})
 class SettingsFixture{
  readonly spanish=signal(false);readonly visible=signal(true);readonly name=signal('Kitchen');readonly saved=signal('');readonly submits=signal(0);
@@ -307,6 +318,12 @@ class SettingsFixture{
  readonly rangeState=dateRangeFieldState({label:'Installed history range',today:'2024-02-28'});
  readonly brightnessState=sliderState({label:'Installed brightness',step:5});
  readonly numeric=new FormGroup({setpoint:new FormControl(2.5,{nonNullable:true}),start:new FormControl<DateFieldValue>('2024-02-28',{nonNullable:true}),time:new FormControl<TimeFieldValue>('08:05:07.04',{nonNullable:true}),window:new FormControl<DateRangeValue>(this.defaultRange,{nonNullable:true}),brightness:new FormControl(35,{nonNullable:true})});
+ readonly presentation=signal(installedDashboard);
+ readonly dashboardHeading=installedDashboardHeading;
+ readonly dashboardDisplay=installedDashboardDisplay;
+ readonly checkDashboard=guardInstalledDashboard;
+ acceptDashboard(detail:DashboardIntent){this.presentation.update(current=>acceptInstalledDashboard(current,detail));}
+ dashboardFeature(){this.presentation.update(current=>({...current,last:'feature'}));}
  readonly pickers=signal(installedPickers);
  readonly checkPicker=guardInstalledPicker;
  acceptPicker(detail:PickerIntent){this.pickers.update(current=>acceptInstalledPicker(current,detail));}

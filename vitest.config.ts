@@ -5,6 +5,8 @@ import {playwright} from '@vitest/browser-playwright';
 import {svelte} from '@sveltejs/vite-plugin-svelte';
 import {completeCoverage} from './tooling/coverage.mjs';
 const contractSources=Object.fromEntries([
+  ['@vypdev/ha-ui/dashboard-contracts', 'dashboard-contracts.ts'],
+  ['@vypdev/ha-ui/dashboard', 'components/dashboard.ts'],
   ['@vypdev/ha-ui/picker-contracts', 'picker-contracts.ts'],
   ['@vypdev/ha-ui/picker', 'components/picker.ts'],
   ['@vypdev/ha-ui/search-filters-contracts', 'search-filters-contracts.ts'],

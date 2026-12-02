@@ -2,8 +2,9 @@
 import '@vypdev/ha-ui/theme.css';
 import '@vypdev/ha-ui/fonts.css';
 import {settingsSectionState,formRowState,pageActionsState} from '@vypdev/ha-ui/settings-contracts';
-import {dateFieldState,dateRangeFieldState,searchFiltersState,entityPickerState,dataTableState,timeFieldState,numberFieldState,sliderState,toastState} from '@vypdev/ha-ui';
+import {dateFieldState,dateRangeFieldState,searchFiltersState,stateDisplayState,formatStateDisplay,entityPickerState,dataTableState,timeFieldState,numberFieldState,sliderState,toastState} from '@vypdev/ha-ui';
 const serverDate=dateFieldState({label:'SSR start date',min:'2024-02-01'});
+const serverDisplay=formatStateDisplay(stateDisplayState({state:{kind:'number',value:32,unit:'W'}}));
 const serverPicker=entityPickerState({label:'SSR Entity',value:'sensor.example'});
 const serverSearch=searchFiltersState({label:'Find SSR devices',searchLabel:'Search SSR devices',locale:'es-es'});
 const serverTable=dataTableState({label:'SSR entities',columns:[{id:'entity',label:'Entity'}]});
@@ -30,7 +31,7 @@ const initial=navigationState({kind:'panels',label:'Household sections',selected
 </script>
 
 <template>
-  <main :data-date-min="serverDate.min" :data-picker-value="serverPicker.value" :data-search-locale="serverSearch.locale" :data-table-columns="serverTable.columns.length" :data-range-min="serverRange.min" :data-time-precision="serverTime.precision" :data-ssr-toast-open="String(serverToast.open)" :data-number-step="serverNumber.step" :data-slider-max="serverSlider.max" data-vyp-ha-context="standalone" data-vyp-ha-theme="light" :data-settings-heading="serverSettings.section.heading" :data-note-limit="noteState.maxLength" :data-menu-items="serverMenu.items.length" :data-expansion-open="String(serverExpansion.expanded)" :data-chip-selected="String(serverChip.selected)" :data-badge-value="serverBadge.value">
+  <main :data-date-min="serverDate.min" :data-dashboard-value="serverDisplay" :data-picker-value="serverPicker.value" :data-search-locale="serverSearch.locale" :data-table-columns="serverTable.columns.length" :data-range-min="serverRange.min" :data-time-precision="serverTime.precision" :data-ssr-toast-open="String(serverToast.open)" :data-number-step="serverNumber.step" :data-slider-max="serverSlider.max" data-vyp-ha-context="standalone" data-vyp-ha-theme="light" :data-settings-heading="serverSettings.section.heading" :data-note-limit="noteState.maxLength" :data-menu-items="serverMenu.items.length" :data-expansion-open="String(serverExpansion.expanded)" :data-chip-selected="String(serverChip.selected)" :data-badge-value="serverBadge.value">
     <h1>Nuxt server shell</h1>
     <ClientOnly>
       <ClientTabs :initial="initial" />

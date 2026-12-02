@@ -214,10 +214,13 @@ registerSections();registerProgress();
 import {shellState} from '@vypdev/ha-ui/shell-contracts';
 import {registerAppShell} from '@vypdev/ha-ui/shell';
 registerAppShell();
-import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,SearchFilters,Picker,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-vue';
+import {SettingsSection,FormRow,PageActions,Sections,Progress,AppShell,DataTable,SearchFilters,Picker,Heading,StateDisplay,Tile,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-vue';
 import {dateFieldState,dateRangeFieldState,dateRangeValue,timeFieldState,numberFieldState,sliderState,toastState,type ToastIntent,type NumberFieldValue,type DateFieldValue,type TimeFieldValue,type DateRangeValue} from '@vypdev/ha-ui';
 import {registerDateField,type DateFieldEvent} from '@vypdev/ha-ui/date-field';
 import type {PickerIntent} from '@vypdev/ha-ui/picker-contracts';
+import type {DashboardIntent} from '@vypdev/ha-ui/dashboard-contracts';
+import {registerHeading,registerStateDisplay,registerTile} from '@vypdev/ha-ui/dashboard';
+import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
 import {registerPicker} from '@vypdev/ha-ui/picker';
 import {installedPickers,acceptInstalledPicker,guardInstalledPicker} from './picker-fixture.js';
 import {registerSearchFilters,type SearchFilterEvent} from '@vypdev/ha-ui/search-filters';
@@ -231,7 +234,7 @@ import {registerTimeField,type TimeFieldEvent} from '@vypdev/ha-ui/time-field';
 import {registerNumberField,type NumberFieldEvent} from '@vypdev/ha-ui/number-field';
 import {registerSlider,type SliderEvent} from '@vypdev/ha-ui/slider';
 import {registerToast} from '@vypdev/ha-ui/toast';
-registerDateField();registerDateRangeField();registerDataTable();registerSearchFilters();registerPicker();registerTimeField();registerNumberField();registerSlider();registerToast();
+registerDateField();registerDateRangeField();registerDataTable();registerSearchFilters();registerPicker();registerHeading();registerStateDisplay();registerTile();registerTimeField();registerNumberField();registerSlider();registerToast();
 const setpointState=numberFieldState({label:'Installed setpoint',min:-10,max:35,step:0.25,required:true});
 const startDateState=dateFieldState({label:'Installed start date',min:'2024-02-01',max:'2024-04-30',today:'2024-02-28'});
  const startTimeState=timeFieldState({label:'Installed start time',clock:24,precision:'millisecond'});
@@ -240,6 +243,8 @@ const startDateState=dateFieldState({label:'Installed start date',min:'2024-02-0
  const brightnessState=sliderState({label:'Installed brightness',step:5});
 const settingsTarget=document.createElement('section');document.body.append(settingsTarget);
 createApp(defineComponent({setup(){const drawerOpen=ref(false),spanish=ref(false),visible=ref(true),name=ref('Kitchen'),saved=ref(''),submits=ref(0);
+ const dashboard=shallowRef(installedDashboard);
+ const acceptDashboard=(intent:DashboardIntent)=>{dashboard.value=acceptInstalledDashboard(dashboard.value,intent);};
  const pickers=shallowRef(installedPickers);
  const search=shallowRef(installedSearch);
  const table=shallowRef(installedTable),tableAction=ref('');
@@ -278,6 +283,11 @@ createApp(defineComponent({setup(){const drawerOpen=ref(false),spanish=ref(false
   {default:()=>h('p',null,'Installed device results')}):null,
  visible.value?pickers.value.map(state=>h(Picker,{key:state.kind,state,style:{width:'320px'},onRequest:guardInstalledPicker,
   onIntent:(detail:PickerIntent)=>{pickers.value=acceptInstalledPicker(pickers.value,detail);}})):null,
+ visible.value?h('div',{id:'installed-dashboard-presentation',style:{width:'320px'}},[
+  h(Heading,{state:installedDashboardHeading,onIntent:acceptDashboard},{default:()=>h('span',null,'Dashboard badge')}),
+  h(Tile,{state:dashboard.value.tile,onRequest:guardInstalledDashboard,onIntent:acceptDashboard},
+   {default:()=>h('button',{type:'button',onClick:()=>{dashboard.value={...dashboard.value,last:'feature'};}},'Tile feature')}),
+  h(StateDisplay,{state:installedDashboardDisplay}),h('output',{'aria-label':'Dashboard action'},dashboard.value.last)]):null,
  visible.value?h(Toast,{id:'bound-toast',state:toastState({placement:'inline',open:notice.value!=='closed',tone:notice.value==='alert'?'alert':'status',
    message:notice.value==='alert'?'Settings sync paused.':'Settings synced.',actionLabel:notice.value==='alert'?'Retry settings':'',dismissLabel:'Close settings notice'}),
    onIntent:(detail:ToastIntent)=>{notice.value=detail.reason==='action'?'status':'closed';}}):null]);}})).mount(settingsTarget);

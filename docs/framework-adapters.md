@@ -554,6 +554,12 @@ Each adapter exposes `Picker` with a state prepared by `entityPickerState`,
 clear request and the application supplies the new accepted value.
 See the [picker contract](picker-contract.md).
 
+## Dashboard tiles, headings and states
+
+Use `Tile`, `Heading` and `StateDisplay` around accepted application data.
+The four adapters preserve projected controls and expose cancelable tile
+and heading commands. See the [dashboard contract](dashboard-contract.md).
+
 ## Number field bindings
 
 The four adapters export `NumberField`. Register the shared element from

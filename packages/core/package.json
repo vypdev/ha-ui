@@ -65,7 +65,15 @@
       "types": "./dist/components/date-range-field.d.ts",
       "import": "./dist/components/date-range-field.js"
     },
-        "./picker-contracts": {
+      "./dashboard-contracts": {
+        "types": "./dist/dashboard-contracts.d.ts",
+        "import": "./dist/dashboard-contracts.js"
+      },
+      "./dashboard": {
+        "types": "./dist/components/dashboard.d.ts",
+        "import": "./dist/components/dashboard.js"
+      },
+    "./picker-contracts": {
         "types": "./dist/picker-contracts.d.ts",
         "import": "./dist/picker-contracts.js"
       },
