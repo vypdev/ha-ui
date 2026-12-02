@@ -29,6 +29,9 @@ string when the model value is `null`. It supports external form owners,
 disabled fieldsets, native validation, and controlled reset and restore.
 Set `defaultValue` to specify the proposed reset value. Native read-only
 fields remain in form data. The label, hint, unit and error render as
-literal text. Theme and spacing inherit from the text field; the exposed
-parts are `field`, `label`, `control`, `input`, `help`, `unit` and
-`error`.
+literal text. A revealed error takes the hint's visual position and the
+input retains the help text in its accessible description. Correcting
+the number restores the visible hint. Theme and spacing inherit from the
+text field. The unit follows the pinned Home Assistant appearance in each
+theme, including its narrower spacing in dark mode. The exposed parts are
+`field`, `label`, `control`, `input`, `help`, `unit` and `error`.

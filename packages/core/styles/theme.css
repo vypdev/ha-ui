@@ -1257,10 +1257,17 @@
   -webkit-font-smoothing: var(--ha-font-smoothing, antialiased);
   -moz-osx-font-smoothing: var(--ha-moz-osx-font-smoothing, grayscale);
 }
-:where([data-vyp-ha-context="standalone"]) { --vyp-ha-invalid-label: var(--ha-color-fill-danger-loud-resting); --vyp-ha-field-placeholder: var(--ha-color-neutral-60); color-scheme: light; background: var(--primary-background-color); }
-:where([data-vyp-ha-context="standalone"][data-vyp-ha-theme="dark"]) { color-scheme: dark; }
+:where([data-vyp-ha-context="standalone"]) {
+  --vyp-ha-invalid-label: var(--ha-color-fill-danger-loud-resting);
+  --vyp-ha-field-placeholder: var(--ha-color-neutral-60);
+  --_vyp-ha-number-unit-gap: var(--wa-form-control-padding-inline);
+  color-scheme: light;
+  background: var(--primary-background-color);
+}
+/* The pinned HA dark theme drops the numeric input's unit gap. Keep the shared WA spacing token valid. */
+:where([data-vyp-ha-context="standalone"][data-vyp-ha-theme="dark"]) { --_vyp-ha-number-unit-gap: 0px; color-scheme: dark; }
 @media (prefers-color-scheme: dark) {
-  :where([data-vyp-ha-context="standalone"][data-vyp-ha-theme="system"]) { color-scheme: dark; }
+  :where([data-vyp-ha-context="standalone"][data-vyp-ha-theme="system"]) { --_vyp-ha-number-unit-gap: 0px; color-scheme: dark; }
 }
 :where([data-vyp-ha-context][data-vyp-ha-profile="accessible"]){
   --text-primary-color: var(--ha-color-on-primary-loud);

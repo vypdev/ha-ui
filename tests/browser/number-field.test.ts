@@ -1,3 +1,4 @@
+import '@vypdev/ha-ui/theme.css';
 import {afterEach, expect, test, vi} from 'vitest';
 import {userEvent} from 'vitest/browser';
 import {numberFieldState, type NumberFieldValue} from '../../packages/core/src/number-field-contracts.js';
@@ -121,6 +122,38 @@ test('native validity covers bounds and step and reveals text after invalid subm
   expect(() => {field.value = Infinity;}).toThrow(/invalid_number_field/u);
   expect(field.state).toBe(previous);
   expect(field.value).toBe(0.35);
+});
+
+test('validation reuses the help row and restores the hint after correction', async () => {
+  const {field, form, control} = await mount({min: 0, max: 35, description: 'Choose a temperature', unit: '°C'});
+  form.dataset.vypHaContext = 'standalone';
+  form.dataset.vypHaTheme = 'light';
+  const root = field.shadowRoot!;
+  const hint = root.querySelector('.hint')!;
+  const help = root.querySelector<HTMLElement>('#help')!;
+  const initialHeight = hint.getBoundingClientRect().height;
+  const unit = root.querySelector('#unit')!;
+  expect(unit.getBoundingClientRect().left - control.getBoundingClientRect().right).toBe(12);
+
+  field.value = 40;
+  expect(field.checkValidity()).toBe(false);
+  await field.updateComplete;
+  expect(help.hidden).toBe(true);
+  expect(root.querySelector('#error')?.textContent).toBe(field.validationMessage);
+  expect(hint.getBoundingClientRect().height).toBe(initialHeight);
+  expect(control.getAttribute('aria-describedby')).toBe('help unit error');
+
+  field.dir = 'rtl';
+  expect(control.getBoundingClientRect().left - unit.getBoundingClientRect().right).toBe(12);
+  expect(field.getBoundingClientRect().right - hint.getBoundingClientRect().right).toBe(12);
+  form.dataset.vypHaTheme = 'dark';
+  expect(control.getBoundingClientRect().left - unit.getBoundingClientRect().right).toBe(0);
+  expect(getComputedStyle(unit).color).toBe('rgb(204, 204, 204)');
+  field.value = 20;
+  await field.updateComplete;
+  expect(help.hidden).toBe(false);
+  expect(root.querySelector('#error')).toBeNull();
+  expect(control.getAttribute('aria-describedby')).toBe('help unit');
 });
 
 test('form reset, restore, ownership, disabled fieldset and read-only state preserve submission', async () => {

@@ -21,12 +21,16 @@ export class HaNumberField extends LitElement {
   };
   static get observedAttributes() { return [...super.observedAttributes, 'form']; }
   static styles = [HaTextField.styles, css`
+    .hint {
+      margin-inline: var(--ha-space-3, 12px) 0;
+      line-height: normal;
+    }
     .unit {
       flex: none;
       max-inline-size: 40%;
-      margin-inline-start: var(--ha-space-2, 8px);
+      margin-inline-start: var(--_vyp-ha-number-unit-gap, var(--wa-form-control-padding-inline, var(--ha-space-3, 12px)));
       overflow-wrap: anywhere;
-      color: var(--vyp-ha-text-secondary, var(--secondary-text-color, #5e5e5e));
+      color: var(--vyp-ha-text-secondary, var(--ha-color-text-secondary, var(--secondary-text-color, #5e5e5e)));
     }
     input[data-hide-spinners] { appearance: textfield; }
     input[data-hide-spinners]::-webkit-inner-spin-button,
@@ -257,7 +261,7 @@ export class HaNumberField extends LitElement {
           ${state.unit ? html`<span class="unit" part="unit" id="unit">${state.unit}</span>` : nothing}
         </div>
         <div class="hint" ?data-visible=${!!(state.description || state.required || message)}>
-          ${state.description ? html`<div class="help" part="help" id="help">${state.description}</div>` : nothing}
+          ${state.description ? html`<div class="help" part="help" id="help" ?hidden=${!!message}>${state.description}</div>` : nothing}
           ${message ? html`<div class="error" part="error" id="error" aria-live="polite">${message}</div>` : nothing}
         </div>
       </div>`;

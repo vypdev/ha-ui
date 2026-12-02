@@ -876,7 +876,7 @@
       ],
       "scenario": "Number input validates finite value/bounds/step and localized display while preserving controlled requests and native forms.",
       "status": "partial",
-      "evidence": "The 3122 reproducible archives pass negative decimal editing, controlled veto, native form serialization and reset in installed React, Vue, Angular and Svelte. Production Next.js, Nuxt and SvelteKit exercise the installed number field after hydration. The compiled example submits the canonical decimal and displays the localized value in three engines. Independent HA visual parity and physical keyboard/Companion evidence remain open."
+      "evidence": "Installed React, Vue, Angular and Svelte exercise negative decimals, controlled veto, native form serialization and reset. Production Next.js, Nuxt and SvelteKit exercise the installed number field after hydration. The packaged field matched all 264 complete original HA captures across Chromium, Firefox and WebKit and completed the same signed-decimal and Arrow Up journey in each engine. See installedNumberFieldComparison for the state matrix, measured layout corrections and remaining physical virtual keyboard and Companion checks."
     },
     {
       "id": "HAUI-NativeKit-I46-C030",
@@ -12719,6 +12719,60 @@
       "firefox": "8033d551314cd228ea9af8f421ad885478b4fcf804f579438ec91c5aefd71c7e",
       "webkit": "6b90c431c503ca1cdf5014a54a9648efa752af8ba69bd92d05be33daf8080dd1",
       "measurementSummary": "0c6fcac9afcfdabbed5ef7c3df47d3b12fdcb3f7f2147955647a814bde34491c"
+    }
+  },
+  "installedNumberFieldComparison": {
+    "reference": "Unmodified ha-selector-number in box mode from Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The read-only case uses the original ha-input with type number, since the selector itself exposes disabled but has no read-only setting.",
+    "candidate": "A production standalone fixture imports the installed core archive. A second pack reproduced that archive byte for byte. An identical background and isolated popover position for each form prevent dashboard and sidebar paint from affecting the field crops.",
+    "cohort": "sha256:2e301c009ae94c8da24ae9866d29381d6bdee5e9074f0750fe02879f8fc1182f",
+    "reproducibleCoreArchiveSha256": "88da0fcbdde6cab412eecd9e3b63f19b53fa1fda34f0a7e920c08616fccbe0d1",
+    "bundleSha256": {
+      "html": "3f725450f13d91178a8f13280bfb6bb3c0d85e75ce289f5a9e30907ebfb21405",
+      "script": "3bc1ca07a373400db8dc58f485e075ea971d17a9fdbd877cf0feff104886ae10",
+      "style": "974b82938835c8453e313561f6fa5536608bdadc4f65801941a61e83a4c26a7a"
+    },
+    "upstream": {
+      "numberSelector": {
+        "url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-selector/ha-selector-number.ts",
+        "sha256": "284bac83e04a7b12fc54f794cafc40c80ea4d040d5a6ebd9c6fa0d00078eb55b"
+      },
+      "input": {
+        "url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/input/ha-input.ts",
+        "sha256": "85587b7b6f20da8f551efb99a0d89e6d000962d543a92d5883bc325ccca4c560"
+      },
+      "validation": {
+        "url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/input/wa-input-mixin.ts",
+        "sha256": "1f4efc0f49b698ef7c7dbd5a7359e76771d3946290fc6a2da31e48154db5c218"
+      }
+    },
+    "matrix": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1, browser locale en-US",
+      "viewportsCssPixels": [[1280, 900], [360, 800]],
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "states": ["empty", "filled", "help", "disabled", "application error", "browser range error", "focus", "hover", "placeholder", "required", "read-only"],
+      "wholeExactFrames": {"Chromium": 88, "Firefox": 88, "WebKit": 88},
+      "matchingHostFieldLabelInputHintAndUnitBoundsWithinPointOneCssPixels": 264,
+      "matchingVisibleHelpOrError": 264,
+      "pairedTrustedKeyboardJourneys": 3,
+      "keyboardJourney": "Both the original and the kit retained an unfinished minus sign without accepting a value, accepted -2.5 and incremented to -2 when Arrow Up was pressed.",
+      "candidateRuntimeErrors": 0,
+      "referenceWebKitHostDiagnostics": 2
+    },
+    "corrections": {
+      "invalidFieldHeightCssPixels": {"native": 84, "before": 102.375, "after": 84},
+      "gapBeforeUnitCssPixels": {"nativeLight": 12, "before": 8, "afterLight": 12, "nativeAndAfterDark": 0},
+      "hint": "The error takes the visible hint position. The hidden description remains available to the input's accessible description and becomes visible again when the value is valid.",
+      "darkTheme": "The stock dark theme's invalid WA padding token resolves the unit's gap to zero. The kit scopes the measured spacing to NumberField and uses the HA secondary text token for the unit."
+    },
+    "localQualification": "All 3068 source tests in 233 files pass with full coverage. Strict typing and the clean package lifecycle tests in React, Vue, Angular and Svelte pass.",
+    "remaining": "The installed input omits the keyboard hint when negative values are allowed. The original does so only in Safari. The matrix uses desktop browser keyboard events and English labels. Physical virtual keyboard tests, Companion and matching-revision remote qualification remain open.",
+    "receiptSha256": {
+      "baselineChromium": "f246ccf48544c5ef64b9bfba9667db9b36275ad4d0fad9a7ed280b9eaa47c6b2",
+      "chromium": "935a9fea6fe90a87c11ae0469928864f31ea99de2c63dd5d59f9c332e8172f7e",
+      "firefox": "9c8233cdc8dae14d7a3c1fb1a6d5bdd71c70a604534513483dad7c949b251553",
+      "webkit": "25d812fbe06482143bad9be7c0b994eefdca5d582d3704d1c1e8c46db34940a5"
     }
   },
   "installedPickerSwipe": {
