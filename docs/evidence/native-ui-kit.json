@@ -953,7 +953,7 @@
       ],
       "scenario": "Data table exposes sort, selection, groups, pagination, row actions and narrow presentation with stable keyboard semantics.",
       "status": "partial",
-      "evidence": "The shared table implements sorting, grouping, app-controlled selection, pagination and row actions. All four installed bindings exercise these controls, honor a row-action veto and preserve projected content through sorting and pagination. Native desktop column offsets and widths and the compact reading order were independently measured. The registry uses projected branding and battery cells. The 99% battery presentation matched all 24 native raster crops, and the renderer retains the raw numeric value for sorting. The table exposes its scroll position, and the reference registry restores it with focus when returning from another route. See registryBrandQualification, registryBatteryQualification and registryReturnQualification. The wholeRegistryListRasterQualification compares equal data and records 34 exact row crops out of 48 cases for one result and 14 out of 14 for the seven-result exercise. Whole-screen and physical-device validation remain pending."
+      "evidence": "The shared table implements sorting, grouping, app-controlled selection, pagination and row actions. All four installed bindings exercise these controls, honor a row-action veto and preserve projected content through sorting and pagination. Native desktop column offsets and widths and the compact reading order were independently measured. The registry uses projected branding and battery cells. The 99% battery presentation matched all 24 native raster crops, and the renderer retains the raw numeric value for sorting. The table exposes its scroll position, and the reference registry restores it with focus when returning from another route. See registryBrandQualification, registryBatteryQualification and registryReturnQualification. The wholeRegistryListRasterQualification compares equal data and records 34 exact row crops out of 48 cases for one result and 14 out of 14 for the seven-result exercise. The registryGroupToolbarQualification records all 24 native comparisons of the eight grouping menu items, with exact geometry and raster for both bulk actions. Whole-screen and physical-device validation remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C037",
@@ -15752,6 +15752,42 @@
     "webkitCompactRecheck": "An initial border on the full-width search row suppressed the Add device plus glyph and changed the button shadow in all four light WebKit cases at 320 and 360 CSS pixels, with identical button geometry. The final separator is painted by the command rail and the prior search-row margins remain in place. At 360 LTR the original baseline differs by 2924 pixels, the intermediate by 4585 and the final candidate by 1492. The final row crops match in all four cases.",
     "remaining": "The standalone example supplies its own desktop sidebar navigation. Compact search and clear glyph paint and RTL text paint still differ. The measurements cover the list with matched test data. Whole-screen detail and editor, physical devices, Companion and matching-revision remote CI remain open.",
     "receiptSha256": {"Chromium": "337658660f66559a31521713f60677e011040a8d79bf9ef9c0d13ba4683f96cf", "Firefox": "ce58b1daadae653e1d31c7ea994ad836caef2d75ac2bae8151d439234d7929e4", "WebKit": "38308ff91f995549f403a7377ce4093bd1b19d6276475a24553690eb7c0c63a8", "sevenResults": "57c1455fa16f1a3d91af58505c5bd95020f64a2a325f41a6d9a5b2affc122d52", "webkitIntermediate": "1a7cb7ac6180a55874c8cdaa4d284f0956b47cf5e1da35faad376f2da59eec88"}
+  },
+  "registryGroupToolbarQualification": {
+    "reference": "Home Assistant Core 2026.11.3 and frontend 20261028.8. The comparison projected 63 synthetic devices from the disposable lab registry into the installed reference page. No registry records were changed.",
+    "upstream": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/config/devices/ha-config-devices-dashboard.ts", "sha256": "558b370c97d6c5cc5a4d9c121aabd203f1ad09323ca807356894477d1a8cb7a6"},
+    "candidate": {"revision": "6ae2a8ecdfff277d3f78010c4a2fae373ea33b11", "coreCohort": "sha256:15fc863a61df6730ebc95edbf7e79959c24b79bfa3b73c0f76a4e057f6b3c94e", "coreArchiveSha256": "b5f2653f95eb4c6bd27c2458e0a17a301df9990f6f51d51d8c4aa80eb9f21b3e", "byteIdenticalArchivesAcrossPackPasses": 5},
+    "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+    "matchedGroupingJourneys": {
+      "pairs": 24, "widthsCssPixels": [360, 1280], "heightCssPixels": 840, "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"], "locale": "en-US", "platform": "macOS ARM64, device pixel ratio 1",
+      "directionMethod": "Matching direction attributes and legacy direction tokens were applied to the stock visual hosts. Copy stayed in en-US.",
+      "menu": ["Area", "Floor", "Integration", "Parent device", "Manufacturer", "Don't group", "Collapse all", "Expand all"],
+      "assertions": "All menus matched the order and names of the eight items. Both bulk actions were disabled until grouped. Grouping by Area then collapsing hid the result and all displayed groups. Expanding restored the result. The trigger regained focus after each acceptance. No page errors or requests outside assigned origins were seen.",
+      "exactBulkActionRectangles": 48, "exactBulkActionInteriorCrops": 48,
+      "exactUnselectedItemInteriorCrops": 168, "comparedItemInteriorCrops": 192,
+      "maximumChangedPixelsInSelectedItemCrop": 240,
+      "previousInlineOffsetCssPixels": [17.546875, 17.566665649414062],
+      "candidateInlineOffsetCssPixels": 0,
+      "wholeViewportPairsWithFewerChangedPixelsAfterAnchorChange": 24
+    },
+    "controlledState": "The installed React, Vue, Svelte and Angular bindings collapse and expand groups across pages and preserve selection. The browser test includes the ungrouped key and confirms an app veto leaves the menu open. The reference app also collapses groups hidden by text search. Its hidden-by-default Floor and Parent device columns are available in Customize. The relationship fixture verifies floor inheritance through a gateway, parent-child grouping and a blank parent cell for the parent itself.",
+    "referencePages": {"routes": ["list", "detail", "edit"], "browserEngines": 3, "contexts": ["standalone", "same document", "separately served frame"], "ssr": ["Next.js", "Nuxt", "SvelteKit"]},
+    "supervisorIngress": {"journeys": 9, "hostWidthsCssPixels": [360, 768, 1280], "browserEngines": 3, "assertions": "Both actions work before and after the live English light LTR to Spanish dark RTL transition. The list retains its query and the editor keeps its draft across the resize. The authenticated responses match the seven installed asset digests. The same Ingress route returns HTTP 401 without a session. The temporary route was removed after testing."},
+    "sourceVerification": {"tests": 3149, "testFiles": 233, "fullyCoveredAuthoredFiles": 286, "coverageAllMetricsPercent": 100},
+    "receiptSha256": {
+      "matchedRegistry": "d14f59e1bc05e5cc739e8e23bf5fb7af87436cf8a004c48b395afd638356423c",
+      "beforeAnchorChange": "a18aac6b880532b22d6108462e9943eda23a300e7cb30814daa059ee7ead8fe2",
+      "referenceChromium": "c03bab6539eae72732df5218a681ec35e7c4548b429676749d9989fdc9dbe186",
+      "referenceFirefox": "9dadbec134f1e3c92da494f61646da0f5f23e4078ad5c4503992b9f787c8f607",
+      "referenceWebKit": "c911df2f06766afe859d27c104f716bf1eeef629bd2ce1da60baa6b09056d664",
+      "installedFrameworks": "4618e85cd3b2f3f9590fd76c1565700adf35aeab3c85100683f3149f2d0cf015",
+      "ingress": "4b9aa196e362558af04700f40d032cca9c3f4a979e5424969c3474413cb0e7ae",
+      "ingressBundle": "4a6090b0d43647e36cd5facf553d807acf5141b5878b698c36b1dabb26b366d8",
+      "ssr": "65639e99de8638d4b31898f938ac748c18aaf580daec19a850a61e54f90bff65",
+      "closedListBaseline": "308c873418a1eb8854cbf4bf3f01a85c8dc66f068554da11f6fe40f063a0e011"
+    },
+    "remaining": "The checked Area item and the whole open-menu frames retain paint differences. In the closed-list baseline, Chromium at 360 CSS pixels showed a one-pixel vertical text offset in Filters, Group by and Sort by. The Add device shadow halo accounted for 7597 of 9037 changed pixels in the corresponding dark LTR frame, mostly one level per color channel. Whole-screen acceptance, physical Android and iOS, and matching-revision remote CI remain open."
   },
   "installedRegistryDetailContextQualification": {
     "baselineRevision": "30331df7a85dd6a1f19ad5e61192ce4a57f1ed3e",
