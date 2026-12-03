@@ -916,7 +916,7 @@
       ],
       "scenario": "Date range preserves start/end ordering, partial edits, bounds, localization and invalid-value recovery.",
       "status": "partial",
-      "evidence": "The adaptive calendar shares focus and navigation with Date Field. The four installed bindings preserve partial drafts, accept reverse-order leap-day selection, honor app veto and retain native form submission and reset. The History toolbar appearance was independently compared with the original at 360, 768 and 1280 CSS pixels in Chromium, Firefox and WebKit. 68 of 72 open panel bounds matched, and all 27 paired journeys accepted or preserved the same range. All 144 selected-day pairs matched at rest and on hover in the dateRangeHistoryHoverComparison. Complete open-panel raster parity and physical-device acceptance remain partial."
+      "evidence": "The adaptive calendar shares focus and navigation with Date Field. The four installed bindings preserve partial drafts, accept reverse-order leap-day selection, honor app veto and retain native form submission and reset. The History toolbar appearance was independently compared with the original at 360, 768 and 1280 CSS pixels in Chromium, Firefox and WebKit. All 144 selected-day pairs matched at rest and on hover in dateRangeHistoryHoverComparison. The installed toolbar now matches the original text color and opacity for all 288 observed unselected adjacent-month dates across 72 genuinely localized panel pairs. All 72 candidate journeys preserved the accepted value and restored focus on Cancel. Live appearance changes inside Supervisor Ingress preserved the open draft in all three engines. See dateRangeHistoryAdjacentDaysQualification. Complete open-panel raster parity and physical-device acceptance remain partial."
     },
     {
       "id": "HAUI-NativeKit-I46-C034",
@@ -13087,6 +13087,39 @@
     "verification": {"sourceTestsPassed": 3146, "fullyCoveredAuthoredFiles": 286, "allFourCoverageMetricsPercent": 100, "strictTypeCheck": "passed", "installedFrameworks": ["React", "Vue", "Angular", "Svelte"], "productionSSR": ["Next.js", "Nuxt", "SvelteKit"]},
     "receiptSha256": {"nativeSizingProbe": "45b6c5874cb04ec0a4f630994c3d6786e4c3273b133e051daaef44bcaf300afe", "packedComparison": "2c7937a0219df8ab4b76da6f41a0700e03e0b45e19d9b6ba41f7258158bee765"},
     "remaining": "Whole-panel glyph and edge paint, physical touch, virtual keyboards, Companion and matching-revision CI remain open for History."
+  },
+  "dateRangeHistoryAdjacentDaysQualification": {
+    "reference": "Unmodified History panel from Home Assistant Core 2026.11.3 and frontend 20261028.8. The disposable account's actual language and theme settings were restored and read back.",
+    "baselineSourceRevision": "17a583df33ce953e50c47a59d67018cbf651abe6",
+    "baselineCoreArchiveSha256": "c9fa78ce94ff35ac4f8f1bb30417263f7ea612dcd3ad88edca243232c7c6cd16",
+    "candidateSourceRevision": "438a2d7671306abc5a27003a200e13d836c30144",
+    "candidateCoreArchiveSha256": "08c3c1a7f494cc7d6f3a4fd44f21a7e632349a258aca77414c385108bf37efd3",
+    "candidateCohort": "sha256:98261e30b4dfffec6dc5bc78b6be2b2a7eeb55ccde0e16f3826856249dcc1b53",
+    "change": "The native History toolbar uses the normal date color at 50 percent opacity for enabled, unselected dates from adjacent months. The previous kit used the secondary color at full opacity. The accessible profile keeps full opacity. Selected dates and the ordinary form appearance retain their established treatment.",
+    "measurement": {
+      "method": "Separate production installs used the same Roboto font setup and platform glyph fallback, timed range, dates, native first day of week, translations and visible presets. The disposable account supplied real Arabic, Hebrew, English and Spanish preferences to the stock frontend. The capture fixture aligned the installed desktop popover's screen origin to the native screen origin before taking raw viewport crops. Changed pixels are counted in their common extent without masks. These measurements cover the opened picker, including its perimeter.",
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "widthsCssPixels": [360, 768, 1280], "heightCssPixels": 900, "locales": ["ar", "he", "en", "es"], "themes": ["light", "dark"],
+      "pairs": 72, "observedUnselectedAdjacentDays": 288,
+      "matchingAdjacentDayTextColorBeforeAndAfter": [0, 288], "matchingAdjacentDayOpacityBeforeAndAfter": [0, 288],
+      "adjacentDayRegionChangedPixelsBeforeAndAfter": [20538, 4091],
+      "calendarGridChangedPixelsBeforeAndAfter": [73647, 57200], "calendarGridsWithFewerChangedPixels": 72,
+      "wholePanelChangedPixelsBeforeAndAfter": [255496, 239094],
+      "wholePanelsWithFewerChangedPixels": 69, "wholePanelsWithEqualChangedPixels": 3, "wholePanelsWithMoreChangedPixels": 0,
+      "installedCancelPreservedValueAndRestoredOpenerFocus": 72
+    },
+    "accessibleProfile": "Eight installed standalone Chromium combinations cover 360 and 1280 CSS pixels, English LTR and Spanish RTL, and light and dark. Adjacent dates retained full opacity and the normal date color. The WCAG A and AA axe scan reported no violations before and after opening, and Escape preserved the form value and returned focus in every case.",
+    "supervisorIngress": "In the isolated Home Assistant OS 18.4 lab with Core 2026.11.3 and Supervisor 2026.11.0, Chromium, Firefox and WebKit used the authenticated built-in panel. The unauthenticated URL returned 401, and all seven served assets matched the production bundle in each engine. At 1024 CSS pixels, the dark Spanish RTL accessible snapshot changed the appearance and kept the same anchored dialog and draft. Confirm accepted the sorted range with its existing times and restored focus. At 360 CSS pixels, returning to the native profile kept the same sheet and draft. Escape discarded the draft, kept the accepted form value and restored focus. The temporary route and guest files were removed after verification.",
+    "verification": {"strictTypeCheck": "passed", "sourceTestsPassed": 3146, "fullyCoveredAuthoredFiles": 286, "allFourCoverageMetricsPercent": 100, "installedFrameworks": ["React", "Vue", "Angular", "Svelte"], "reproducibleArchives": 5},
+    "receiptSha256": {
+      "localizedPanels": "dea9105f2481b3c30b6158c8fc10a9a601c1a38fc0a67671e4dcf9da9357c0b4",
+      "accessibleStandalone": "bc55cca8d020d210791a6d11379394e27765be053a299f1fdcbbe10f2caf31dd",
+      "installedFrameworks": "d960a020c0f40986dfda74bec48c185cd1ced2c91b7e82b6ab44ab12be4fee7f",
+      "supervisorIngress": "37e002c33c4089c8c37fcda79dc1133538f62df4f22e74d255bbbccd66df2e72",
+      "supervisorBundle": "bb8a7e74bb2e741a0bff6576d1a7f60ae88eb84555e4f585d4890bf940025ca1"
+    },
+    "remaining": "Complete open-panel paint, particularly around time controls and the outer desktop perimeter, physical touch, virtual keyboards, Companion and matching-revision remote CI remain open."
   },
   "dateRangeHistoryHoverComparison": {
     "reference": "Home Assistant Core 2026.11.3 and frontend 20261028.8. The harness mounted a second original ha-date-range-nav in the History panel to hold the synthetic selection independently of the active History navigation. Both controls used en-US and UTC with the clock fixed to 2026-12-02 and presets omitted. Each calendar received the corresponding layout direction.",
