@@ -873,7 +873,7 @@
       ],
       "scenario": "Public chips and badges support inert status, selection and remove intents with accessible labels; not private select-only markup.",
       "status": "partial",
-      "evidence": "The installed Linux ARM64 matrix matched 156 Chip and 60 Badge frames across Chromium, Firefox and WebKit. Eight supplemental first-Tab captures with full rasterization and eight default-raster keyboard reentry captures match their single original frames exactly. Default Chromium at DPR 1 matches the first Tab in the tested scrollable document. At the same density in a document that fits the viewport, all 16 first-Tab pairs match exactly with Mesa llvmpipe. Some SwiftShader frames still differ by one or two pixels. The independent density matrix matched all recorded first-Tab captures at DPR 1.25 and 2. Desktop zoom now covers 32 native 200% Chromium and Firefox journeys plus 24 native Safari journeys. Android Companion passed an emulator journey with touch and the virtual keyboard. See chipFirstTabDocumentHeightQualification, chipNativeSafariZoomQualification and chipChromiumRenderersQualification. Matching-revision CI and physical mobile and Companion qualification remain open. VoiceOver is deferred."
+      "evidence": "The installed Linux ARM64 matrix matched 156 Chip and 60 Badge frames across Chromium, Firefox and WebKit. Both complete installed production phases also passed their 180-second local limit. Eight supplemental first-Tab captures with full rasterization and eight default-raster keyboard reentry captures match their single original frames exactly. Default Chromium at DPR 1 matches the first Tab in the tested scrollable document. At the same density in a document that fits the viewport, all 16 first-Tab pairs match exactly with Mesa llvmpipe. Some SwiftShader frames still differ by one or two pixels. The independent density matrix matched all recorded first-Tab captures at DPR 1.25 and 2. Desktop zoom now covers 32 native 200% Chromium and Firefox journeys plus 24 native Safari journeys. Android Companion passed an emulator journey with touch and the virtual keyboard. See installedChipBadgeVisualExecution, chipFirstTabDocumentHeightQualification, chipNativeSafariZoomQualification and chipChromiumRenderersQualification. Matching-revision CI and physical mobile and Companion qualification remain open. VoiceOver is deferred."
     },
     {
       "id": "HAUI-NativeKit-I46-C029",
@@ -16934,6 +16934,83 @@
     "remainingSteps": "Specification validation and evidence upload both succeeded. The job-level deadline was crossed during completion.",
     "jobTimeoutMinutes": 45,
     "policy": "The workflow has additional time for the complete job. Individual phases retain their existing deadlines and requirements. Final-revision remote acceptance remains pending."
+  },
+  "installedChipBadgeVisualExecution": {
+    "baselineRevision": "6aea0c4268c440f9235f5fcd8f8b96e918760bc3",
+    "candidateRevision": "9fbeab193c5c6303104f930b8daa2f241f0398f2",
+    "candidateVerifierSha256": "7b13b77cfcf38ab4ebee0cfc7ac99ff17ee04b46844bf3c0a7bc714490894339",
+    "installedLifecycleSourceSha256": "e8af4b89d365e8b8d8805d97d6ff9a1a73a69a8d60fbc714741cd035e1495c37",
+    "coreArchiveSha256": "2d4c4cc5d50eb02ca9b2dbddd73346552607124d787d3cb3dbf26eb7337ba9c8",
+    "originalSourceProvenanceSha256": "52c47356f793f44f47889f2565a1f8061fe6b85ce5f8f7a7fdabe33b59a19f7d",
+    "referenceFrontend": "20261028.8",
+    "remoteObservations": {
+      "chipTimeouts": [
+        "https://github.com/vypdev/ha-ui/actions/runs/47047608606",
+        "https://github.com/vypdev/ha-ui/actions/runs/47064887302"
+      ],
+      "passedRun": "https://github.com/vypdev/ha-ui/actions/runs/47062162235",
+      "passedChipMs": 121099,
+      "familyTimeoutMs": 180000
+    },
+    "linuxVisualBenchmark": {
+      "architecture": "ARM64",
+      "node": "24.20.0",
+      "imageSha256": "f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+      "engines": {"Chromium": "156.0.8078.80", "Firefox": "157.0", "WebKit": "27.2"},
+      "method": "The baseline and candidate served the same independently compiled original and installed production fixture at separate origins. The visual runs were consecutive in a container capped at three CPUs. Host load varied. The candidate runs consecutive passive states in pairs while each state keeps separate browser contexts and fresh documents. Focus, hover, pressed states and supplemental focus probes execute sequentially. Results preserve the baseline order.",
+      "chipBaselineMs": 161856,
+      "chipCandidateMs": 108745,
+      "chipExactWholeFramesPerRun": 156,
+      "chipOriginalVariantsComparedPerRun": 172,
+      "chipExactFullRasterFirstTabPerRun": 8,
+      "chipExactDefaultKeyboardReentryPerRun": 8,
+      "candidateDefaultFirstTab": {
+        "pairs": 8,
+        "firstFrameOnePixel": 7,
+        "firstFrameTwoPixels": 1,
+        "maximumChannelDelta": 3,
+        "wholeFrameMatchesAfterOriginalPointerExit": 8
+      },
+      "badgeCandidateMs": 89035,
+      "badgeCandidateExactWholeFrames": 60
+    },
+    "installedProductionServing": {
+      "developmentServerChipTimeoutMs": 180113,
+      "productionServerChipTimeoutWithThreeCpuCapMs": 180083,
+      "observation": "The development server inserted /@vite/client ahead of the same compiled entry. The installed qualification now serves the built output from its own production preview at the established subpath. The fixture checks that the served HTML exactly equals the built bytes before launching browser comparisons. The original remains on its separate preview origin. The production rerun uses the same fixed image and browser versions without a local CPU cap, matching the CI container settings."
+    },
+    "linuxInstalledProduction": {
+      "chipElapsedMs": 127363,
+      "chipExactOriginalFrames": 156,
+      "chipExactFullRasterFirstTab": 8,
+      "chipExactDefaultKeyboardReentry": 8,
+      "badgeElapsedMs": 47632,
+      "badgeExactOriginalFrames": 60,
+      "behavior": "The frozen offline installation of the exact archived package verified native Chip and Badge behavior, controlled cancellation and button semantics. Chromium checked the installed Filter Chip selected and independent Remove button accessible nodes and the Badge action and status nodes. All three engines reported zero page errors and requests outside assigned origins.",
+      "otherSharedPhases": [
+        {"family": "Menu", "elapsedMs": 139493, "frames": 96, "exact": 96},
+        {"family": "Expansion", "elapsedMs": 127883, "frames": 84, "exact": 81},
+        {"family": "Settings", "elapsedMs": 64501, "frames": 54, "exact": 54},
+        {"family": "Progress", "elapsedMs": 62260, "frames": 48, "exact": 48},
+        {"family": "Slider", "elapsedMs": 100674, "frames": 54, "exact": 54},
+        {"family": "Toast", "elapsedMs": 51202, "frames": 30, "exact": 30}
+      ],
+      "sharedFamilyRun": "All eight phases passed their original 180-second deadlines in the pinned Linux ARM64 image. Expansion accepted three frames under its existing Chromium dark translucent-border rule. No phase reported page errors or requests outside assigned origins."
+    },
+    "receiptsSha256": {
+      "chipBaseline": "6edc54647a3711a1d9b4b468000b7c75c67271cbe034d824b6ae57588c18ab71",
+      "chipCandidate": "6cf6b0ab76d96e4d88b728c1e5cc213fdbc100d7ef9052e831fb3aaee8d00f6e",
+      "badgeCandidate": "bc5a8ebe736121d8771df9dca9902af0af0ff1caf3bfce64d562e34928de5332",
+      "linuxInstalledChip": "dd936292e33491bb1eea8939411eb676c85278d6bac978b3523ee377e1564b65",
+      "linuxInstalledBadge": "f2caad6d6f0064d59f8002a456f8451619535ec6b494d637ee5ea832fdf9fb2c",
+      "linuxInstalledMenu": "c09d921b041071e71ece7d9fd419a2f05be2711c3f88734de11a2ecf92c132e0",
+      "linuxInstalledExpansion": "a6dd6fe9fb780f0ab7deaae30841b65d4e3db5b210849e06920c14044691c022",
+      "linuxInstalledSettings": "8199dcbec86a56b3b062343f41a5a6227d35de1054dc29553b7eb43ce795afa1",
+      "linuxInstalledProgress": "a683b62f82e4c1375c911c7fd1bc84329ef6fb49fcf69157bea41d4af10e5689",
+      "linuxInstalledSlider": "8048da095600ee392f122be9ee6cbc4d0c4c1a173097c1352ebe03cb34103691",
+      "linuxInstalledToast": "5387427fe14d50ab410f79d371cea163a0000b818111e7c530d8cd78c0f74a92"
+    },
+    "remaining": "Default Chromium partial raster still produces the measured first-Tab variation in the short Linux document. Physical devices and matching-revision remote CI remain open."
   },
   "installedSwitchVisualExecution": {
     "baselineRevision": "246e9712335dc9eab9e78415f5ceda05751ea58d",
