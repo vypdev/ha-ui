@@ -973,7 +973,7 @@
       ],
       "scenario": "Standalone shell/header/sidebar/drawer works at desktop/tablet/phone widths, including keyboard overlay dismissal, scroll and focus return.",
       "status": "partial",
-      "evidence": "The standalone shell docks its sidebar above 870 px of container width and uses a modal drawer at 870 px or less. Home Assistant uses the same breakpoint for viewport width. The registry opts to show its Back link at both sizes and puts Reset view in the wide and compact overflow menus. The Back target and search field matched native bounds in 36 comparisons, including each browser's intrinsic width at 871 px. Installed tests cover retained input across width changes, keyboard dismissal, cancellation, focus return and teardown. Six genuine Ingress journeys also preserved focus and the search query while changing appearance and navigating. The floating action slot matched the native Add device button bounds in 36 comparisons and kept the final row above the button. The docked sidebar yields 84 exact full crops in 96 comparisons across two widths, both themes, both directions, expanded and collapsed modes, and two stock routes. Its separator and fixed group are exact in all 96. In 12 compact comparisons the title, row, badge and avatar geometry matched the original. Touch and keyboard tests covered projected-link focus restoration and controlled swipe dismissal. Twelve installed backdrop cases in both directions kept the tested background control inactive after dismissal. The floating action glyph matches the original in all 132 paired registry captures after correcting the zero-size icon in WebKit. All 36 startup drawer headers match the original through the edge in English, Spanish and Arabic. Tab reveals the close control and Escape restores the opener in every paired installed run. See installedDrawerRestHeading, installedDockedSidebarRaster, installedDrawerScrimAndLightDismiss, installedMobileDrawerGeometryAndSwipe, registryResponsiveToolbarQualification, registryFloatingActionQualification and registryFloatingActionGlyphQualification."
+      "evidence": "The standalone shell docks its sidebar above 870 px of container width and uses a modal drawer at 870 px or less. Home Assistant uses the same breakpoint for viewport width. The registry opts to show its Back link at both sizes and puts Reset view in the wide and compact overflow menus. The Back target and search field matched native bounds in 36 comparisons, including each browser's intrinsic width at 871 px. Installed tests cover retained input across width changes, keyboard dismissal, cancellation, focus return and teardown. Six genuine Ingress journeys also preserved focus and the search query while changing appearance and navigating. The floating action slot matched the native Add device button bounds in 36 comparisons and kept the final row above the button. The docked sidebar yields 84 exact full crops in 96 comparisons across two widths, both themes, both directions, expanded and collapsed modes, and two stock routes. Its separator and fixed group are exact in all 96. In 12 compact comparisons the title, row, badge and avatar geometry matched the original. Touch and keyboard tests covered projected-link focus restoration and controlled swipe dismissal. Twelve installed backdrop cases in both directions kept the tested background control inactive after dismissal. The floating action glyph matches the original in all 132 paired registry captures after correcting the zero-size icon in WebKit. The compact floating action stays below the sticky search toolbar. At 768 CSS pixels the installed WebKit light shadow crop drops from 3,943 changed pixels to four in both directions. See registryCompactFloatingLayerQualification. All 36 startup drawer headers match the original through the edge in English, Spanish and Arabic. Tab reveals the close control and Escape restores the opener in every paired installed run. See installedDrawerRestHeading, installedDockedSidebarRaster, installedDrawerScrimAndLightDismiss, installedMobileDrawerGeometryAndSwipe, registryResponsiveToolbarQualification, registryFloatingActionQualification and registryFloatingActionGlyphQualification."
     },
     {
       "id": "HAUI-NativeKit-I46-C039",
@@ -16621,7 +16621,55 @@
       "ingressBundle": "8e4074c6040040528d0d43d89e2aa4e72bcba45b26c40a2bfea2f4012a84efd9",
       "ingressCleanup": "4c4c10f4a1df6c6cf2471f60c9f402dd2ff04762e04888e59933c2c9d2bc1ce6"
     },
-    "remaining": "WebKit still paints the light floating-action shadow differently at 768 and 871 CSS pixels despite the same computed shadow. Whole-screen visual equivalence, physical devices, Companion and matching-revision remote CI remain open."
+    "remaining": "The later registryCompactFloatingLayerQualification resolves the measured 768 CSS pixel WebKit shadow discrepancy to four changed pixels per crop. The desktop 871 CSS pixel case and whole-screen, physical-device, Companion and matching-head remote acceptance remain open."
+  },
+  "registryCompactFloatingLayerQualification": {
+    "reference": "Home Assistant Core 2026.11.3 / frontend 20261028.8 in the isolated lab. Stock and installed pages use the same 30 synthetic registry records, local badges, theme and Spanish copy. RTL comparisons apply direction to the original presentation hosts. The original account language preference was read back after restoration.",
+    "upstream": "https://github.com/home-assistant/frontend/blob/20261028.8/src/layouts/hass-tabs-subpage.ts",
+    "baseline": {"revision": "099ebd0a060ee5a0e25b0350dd71648348e7a0e3", "coreArchiveSha256": "8700cc4bb0d8ee507a2ea3e8b241e1d08e1a95db591e8d1a37c28c9276630509"},
+    "candidate": {"shellSourceSha256": "b17ce0496adbd86c966e450a48c64b6cfe1faa0cbfaca654da588b34ab7b41ff", "coreCohort": "sha256:849e9088ed93f05098eb87aecf6fa84a14f9aaf619cb05f33f6e844864f63c80", "reproducibleCoreArchiveSha256": "d82dc0be110069123bfbfdbad096215229c4123a14298dd590a54cca1e72a4f4"},
+    "diagnosis": "The narrow search toolbar and the floating action had the same stacking index. Putting the action below that toolbar removes the WebKit shadow artifact on the measured 768 CSS pixel layout. The button and icon use the same bounds, local positioning and computed shadow.",
+    "runtimeProbe": {
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "viewportWidthsCssPixels": [320, 360, 768],
+      "heightCssPixels": 840,
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "stages": ["resting", "search"],
+      "perEngine": {
+        "chromium": {"configurations": 12, "visualStages": 24, "floatingCropPixelsChangedBeforeAndAfter": [60, 60], "improvedStages": 0, "regressions": 0},
+        "firefox": {"configurations": 12, "visualStages": 24, "floatingCropPixelsChangedBeforeAndAfter": [108, 108], "improvedStages": 0, "regressions": 0},
+        "webkit": {"configurations": 12, "visualStages": 24, "floatingCropPixelsChangedBeforeAndAfter": [15852, 96], "improvedStages": 4, "regressions": 0}
+      }
+    },
+    "installedComparison": {
+      "engine": "WebKit 27.2",
+      "viewportWidthsCssPixels": [768, 871],
+      "heightCssPixels": 840,
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "summary": {"configurations": 8, "visualStages": 16, "floatingCropPixelsChangedBeforeAndAfter": [33474, 17718], "improvedStages": 4, "regressions": 0},
+      "light768WholeFramePixelsChangedBeforeAndAfter": {"ltr": [3963, 24], "rtl": [4059, 120]},
+      "light768FloatingCropPixelsChangedBeforeAndAfter": [3943, 4],
+      "desktopResidualPerLightCropPixels": [4180, 4182],
+      "appliesToStages": ["resting", "search"]
+    },
+    "installedReferencePages": {"pages": ["list", "detail", "edit"], "engines": ["Chromium", "Firefox", "WebKit"], "contexts": ["standalone", "same document", "separately served frame"], "assertions": "The Add device action opens the localized brand chooser from the actual packed application at compact and wide widths. Its icon remains 24 CSS pixels square. Keyboard selection, Escape focus return, retry and the resulting registry row all pass."},
+    "sourceVerification": {"workspaceCheck": "passed", "testsPassed": 3160, "testFilesPassed": 233, "authoredFilesCovered": 286, "coveragePercentInAllFourMetrics": 100},
+    "receiptSha256": {
+      "installedReferenceChromium": "e2db2c860966e9a18d175f9c6aaeb02ad98e518469f1570a0348a0fb375a3069",
+      "installedReferenceFirefox": "4be0726b4a0e446b4b6c8a04b5ba065cf7ab09a5074726ab456357abd2780769",
+      "installedReferenceWebKit": "86867ac47d4042870e12181f797af1173b3f45c95e90d34af07bf7c0662bf663",
+      "compactRuntimeMatrix": "c7b5c1ce51b4c12fa107916017a01473c34e042a969873db635c09ebba626924",
+      "installedVisualMatrix": "8ffb24682de461f386b64e7b6b80646e510d134140236fab79aba991be63d688",
+      "focusedLayerProbe": "1bc4b430bce5ee2173fdcc646d74c66ee8f6b1f51b8a1ad36276b6497c09fa89",
+      "desktopScrollProbe": "98c2915085c79abd1f7c3c4da88a2d342b4599858f7b7ec9bb6f8a075d851168",
+      "installedVisualProgram": "b648dc301659e18c55dee9b875b7cd8a0d58438212e9191936af6c27206efa29",
+      "sourceSuite": "324c30ed08a9791e51bfce4f5d683231a54ce60a0526c4bc0ba148b406186c61",
+      "sourceRegression": "8a6f63275022f16893d25f2dd2a918a001a68ed740d9b9d185bcc73148c7231b"
+    },
+    "remaining": "The shadow at 871 CSS pixels still depends on the desktop scroll composition in WebKit. A diagnostic override of the table overflow reduces the discrepancy. Desktop parity with operational scrolling, other whole-screen differences, physical devices, Companion and matching-head remote acceptance remain open."
   },
   "registryToolbarAndFloatingRasterQualification": {
     "reference": "Home Assistant Core 2026.11.3 and frontend 20261028.8. Both sides used the same projected synthetic registry data. The closed-list comparison searched for Back Garden. Copy stayed in en-US and the native hosts received matching direction attributes and legacy direction tokens. The lab registry stayed unchanged.",

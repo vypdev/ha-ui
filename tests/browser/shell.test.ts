@@ -327,6 +327,12 @@ describe('application shell', () => {
     expect(floating.getBoundingClientRect().width).toBe(274);
     expect(second.getBoundingClientRect().top - add.getBoundingClientRect().bottom).toBe(8);
     expect(second.getBoundingClientRect().left - host.getBoundingClientRect().left).toBe(21);
+    expect(getComputedStyle(floating).zIndex).toBe('3');
+
+    host.state = {...host.state!, compactToolbar: true};
+    await host.updateComplete;
+    expect(getComputedStyle(floating).zIndex).toBe('2');
+    expect(offset()[1]).toBe(21);
   });
 
   it('switches to a drawer when the shell is no wider than 870 pixels', async () => {

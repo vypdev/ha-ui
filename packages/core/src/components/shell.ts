@@ -159,6 +159,8 @@ export class HaAppShell extends LitElement {
       --_floating-safe-end: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
       --ha-button-box-shadow: var(--ha-box-shadow-l, 0 6px 12px -3px rgb(0 0 0 / .12), 0 16px 32px -6px rgb(0 0 0 / .2));
     }
+    /* Keep floating actions below the sticky search toolbar in the compact layout. */
+    .main[data-compact-toolbar] > .floating-actions {z-index: 2;}
     :host(:dir(rtl)) .floating-actions {
       --_floating-safe-start: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
       --_floating-safe-end: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
