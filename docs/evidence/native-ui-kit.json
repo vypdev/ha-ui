@@ -15699,6 +15699,57 @@
     "remaining": "The selected area text still carries a vertical paint offset. The standalone desktop sidebar and the page behind the editor contribute to the full-frame differences. Chromium dark also retains the previously observed one-channel label-fill variation. Complete raster agreement, physical devices, Companion and matching-revision remote CI remain open.",
     "receiptSha256": {"Chromium": "7cf8bd8d603941669b8b769ac58c0108822bc76508115af757305a425ea0ebd6", "Firefox": "ff663b5188a1c2ef2ecd68f67ccd63ec168d07b030716c90161c6ab38398fd76", "WebKit": "bdb9a410e7dae43c127078756ba49aa6055819835679ed9d01d67bbb5f5dff40", "draftJourneys": "550fea8529abac7d1c580ee10fc804d18d6dc0ed6de82935a27027cfb8cd5691"}
   },
+  "registryDeviceControlsAndRelatedHeadingQualification": {
+    "reference": "Unmodified Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8 in the isolated lab. Both standalone production builds and the stock frontend show the same synthetic Demo AC, 20 or 23 recorded Activity entries and the same desktop navigation. The browser clock is fixed to 2026-12-02T23:31:15.147Z.",
+    "baselineRevision": "d6af698c40372fed70e9427879adbea24e93ec95",
+    "candidateRevision": "d859b97da717b52e29c40a2a8a3a549c3079920d",
+    "sharedCoreCohort": "sha256:354d3d7494f6865de1bf5467380c241eae42f78847cd77ad6db3c323b5b72225",
+    "sharedCoreArchiveSha256": "db7f74a345190cdd366347806ea4b62dece7ce68329dc1f2efc033c41ff0dac0",
+    "upstream": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/config/devices/device-detail/ha-device-entities-card.ts",
+    "matrix": {
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1", "widthsCssPixels": [320, 360, 768, 1280], "heightCssPixels": 840,
+      "locale": "en-US", "directions": ["ltr", "rtl"], "themes": ["light", "dark"], "pairedConfigurations": 48,
+      "method": "Compare raw RGBA frames from both production example builds with the same original. RTL applies direction attributes and the original direction tokens while retaining the same English strings.",
+      "framesWithFewerChangedPixels": {"wholeDetail": 48, "wholeEditor": 36},
+      "framesWithTheSameChangedPixelCount": {"wholeDetail": 0, "wholeEditor": 12},
+      "changedPixelsBeforeAndAfter": {"wholeDetail": [83068, 22252], "wholeEditor": [79386, 46901], "controls": [31125, 3877], "rtlControls": [29707, 2459], "relatedHeading": [33700, 132], "activity": [727, 727], "editorInterior": [1164, 1164]},
+      "matchingControlGlyphRectanglesBeforeAndAfter": [24, 48], "matchingRelatedTitleTextRectanglesBeforeAndAfter": [0, 48],
+      "exactRelatedHeadingCropsBeforeAndAfter": [0, 32], "exactEditorInteriorCropsBeforeAndAfter": [42, 42],
+      "matchingDialogRectangles": 48, "candidateFocusRestoredAfterCancel": 48, "stockFocusObservedAfterCancel": 47, "pageErrors": 0
+    },
+    "installedReferencePages": {
+      "strictTypeCheck": "passed", "pages": ["list", "detail", "edit"],
+      "contexts": ["standalone", "same-document", "separately served iframe"],
+      "assertions": "All three engines pass the production program with the shared archive. Standalone LTR and live same-document RTL assert physical left and right control margins of 8 and 16 CSS pixels, a 16 pixel gap and two 8 pixel icon paddings.",
+      "receiptSha256": {"Chromium": "c03bab6539eae72732df5218a681ec35e7c4548b429676749d9989fdc9dbe186", "Firefox": "9dadbec134f1e3c92da494f61646da0f5f23e4078ad5c4503992b9f787c8f607", "WebKit": "c911df2f06766afe859d27c104f716bf1eeef629bd2ce1da60baa6b09056d664"}
+    },
+    "sharedArchiveVerification": {
+      "sourceRevision": "d6af698c40372fed70e9427879adbea24e93ec95", "localInstalledPackageGatesPassed": 18,
+      "productionSsr": ["Next.js", "Nuxt", "SvelteKit"],
+      "receiptSha256": {"installedPackageGates": "fd3ec3099b5b6dcc8636c43402e4f6970100909276d11e885859cd537c347963", "productionSsr": "042b04c7589c30ad4338ec5c1d785c77502c5a2c60203c5795f0a71b27e0710a"}
+    },
+    "supervisorIngress": {
+      "host": "Isolated Home Assistant OS 18.4, Core 2026.11.3, Supervisor 2026.11.0, ARM64",
+      "archiveSha256": "a98ad864d9707252eae3778dc0cdac352017b5d7d7524d90bdff782602bacfa5",
+      "journeys": 9, "hostWidthsCssPixels": [360, 768, 1280], "observedIframeWidthsCssPixels": [360, 768, 1024],
+      "anonymousStatus": 401, "protectedAssetsVerifiedBySha256PerJourney": 7, "pageErrors": 0,
+      "assertions": "The real Supervisor iframe serves all compiled assets. With a synthetic device selected, keyboard activation updates the switch. Revisioned parent messages change light, English and LTR to dark, Spanish and RTL. Resizing keeps the same editor instance, draft and focus. Cancel restores the opener, and returning to the list restores the query.",
+      "keyboard": "Chromium and Firefox use Enter. The first WebKit Enter test times out looking for the translated opener at 360 CSS pixels and a fresh repeat passes. All three WebKit widths then pass with Space. Cleanup verifies removal of the temporary lab route.",
+      "receiptSha256": {"chromiumAndFirefox": "fed9becef8acfece249688e8065d1283fe0b96eb9f35fff723dddf7cc34b8a5e", "webkit": "101eb85dfdef5dd44d4fa1e77e52a1d79a7cec61b64d3826e427326fc665738d", "webkitEnterRepeat": "757010b40b65f6f5a743ab00d9a71dd90f4425cdeff808c0def71a7877edb351", "cleanup": "b22d36eb50190edf6234362bf7cf6fd75408c6538483a9b307a271d49314b186"}
+    },
+    "visualReceiptSha256": "652fd14a4c98498e6359330398c7de1e3d5b4d18e99297b3c3154b2396c384b8",
+    "remaining": "Full-page pixels still differ. The exact stock comparison covers one synthetic device, unchanged English strings and the four desktop browser viewport sizes. Physical touch, virtual keyboards, Companion and matching-revision remote acceptance remain open."
+  },
+  "remoteSwitchFocusCropObservation": {
+    "revision": "f04a6c08b5cf567c29eeb7edde8339bacd6b43b6",
+    "run": "https://github.com/vypdev/ha-ui/actions/runs/47029589190",
+    "case": "Chromium Linux, dark, unchecked and keyboard focused",
+    "wholeDimensions": [296, 44], "exactSettledWholeFrames": 3,
+    "focusCropDimensions": [60, 36], "focusCropDifferentPixels": [[2, 17], [4, 17]], "focusCropMaximumChannelDelta": 2, "alphaChanges": 0,
+    "frameSha256": {"wholeOriginalAndInstalled": "abff5d2fdc1abbd8c7c09b8dc45d6f0d63a9303d5d3c09d3a461a3c0347a70d8", "focusOriginal": "fdb904f705373f31a46fb74c338af2f3a8e94f76f1643d6d9a5184f7bf0de6bb", "focusInstalled": "c2fd649250ef18d2670972764c95e0814357508b7a53012b96d3963d3d8836f3"},
+    "remaining": "The strict focus-crop assertion failed on this remote revision. An independent native replay and the current remote result remain open."
+  },
   "deviceEditorPickerTypographyQualification": {
     "reference": "The same Demo AC and selected area from wholeRegistryDeviceDetailEditorQualification. The browser clock, stock frontend and supplied registry data are identical. Firefox waits for the translated Device info and Controls headings before capture.",
     "upstream": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-combo-box-item.ts", "sha256": "54793f6ad3ee75e1a51305a1c66331ead16c20e988464346428d821d84aed4d0"},
