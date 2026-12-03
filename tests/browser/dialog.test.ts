@@ -29,10 +29,13 @@ test('an adaptive modal becomes a bottom sheet while preserving the open draft a
   input.autofocus=true;input.setAttribute('aria-label','Draft');
   content.style.minHeight='900px';content.append(input);
   const {host,opener,seen}=await mount({presentation:'adaptive'},content);
+  host.style.setProperty('--wa-shadow-l','0 0 2px rgb(1 2 3)');
+  host.style.setProperty('--ha-box-shadow-l','0 0 4px rgb(4 5 6)');
   await page.elementLocator(opener).click();
   const dialog=surface(host);
   expect(dialog.getBoundingClientRect().width).toBe(580);
   expect(getComputedStyle(dialog).borderBottomLeftRadius).toBe('24px');
+  expect(getComputedStyle(dialog).boxShadow).toBe('rgb(4, 5, 6) 0px 0px 4px 0px');
   await page.elementLocator(input).fill('Retained draft');
   await page.viewport(768,720);
   await expect.poll(()=>dialog.hasAttribute('data-sheet')).toBe(true);
@@ -41,6 +44,10 @@ test('an adaptive modal becomes a bottom sheet while preserving the open draft a
   expect(sheet.bottom).toBe(innerHeight);
   expect(getComputedStyle(dialog).borderTopLeftRadius).toBe('20px');
   expect(getComputedStyle(dialog).borderBottomLeftRadius).toBe('0px');
+  expect(getComputedStyle(dialog).boxShadow).toBe('rgb(4, 5, 6) 0px 0px 4px 0px');
+  host.style.setProperty('--dialog-box-shadow','none');
+  expect(getComputedStyle(dialog).boxShadow).toBe('none');
+  host.style.removeProperty('--dialog-box-shadow');
   const body=dialog.querySelector('[part=body]')!;
   expect(body.scrollHeight).toBeGreaterThan(body.clientHeight);
   expect(dialog.matches(':modal')).toBe(true);
@@ -57,6 +64,7 @@ test('an adaptive modal becomes a bottom sheet while preserving the open draft a
   host.state=dialogState({...host.state,presentation:'dialog'});
   await host.updateComplete;
   expect(dialog.hasAttribute('data-sheet')).toBe(false);
+  expect(getComputedStyle(dialog).boxShadow).toBe('rgb(1, 2, 3) 0px 0px 2px 0px');
   host.state=dialogState({...host.state,presentation:'adaptive'});
   await host.updateComplete;
   expect(dialog.hasAttribute('data-sheet')).toBe(true);

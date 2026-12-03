@@ -21,19 +21,21 @@ export class HaDialog extends LitElement {
   :host{display:contents;}
   dialog{--full-width:var(--ha-dialog-width-full,min(95vw,var(--safe-width,100vw)));
    --surface-width:min(var(--ha-dialog-width-md,580px),var(--full-width));
+   --_theme-shadow:var(--wa-shadow-l);
    position:fixed;box-sizing:border-box;inset:0;width:var(--surface-width);max-width:var(--surface-width);min-width:0;
    max-height:var(--ha-dialog-max-height,calc(var(--safe-height,100dvh) - var(--ha-space-20,80px)));min-height:var(--ha-dialog-min-height,0px);
    margin:var(--dialog-surface-margin-top,auto) auto auto;padding:0;border:0;outline:none;
    border-radius:var(--ha-dialog-border-radius,var(--ha-border-radius-3xl,24px));
    color:var(--vyp-ha-text,var(--primary-text-color,#141414));
    background:var(--vyp-ha-surface-raised,var(--ha-dialog-surface-background,var(--card-background-color,#fff)));
-   box-shadow:var(--dialog-box-shadow,var(--wa-shadow-l,0 6px 12px -3px #0000001f,0 16px 32px -6px #0003));
+   box-shadow:var(--dialog-box-shadow,var(--_theme-shadow,0 6px 12px -3px #0000001f,0 16px 32px -6px #0003));
    backdrop-filter:var(--ha-dialog-surface-backdrop-filter,none);
    transform:translate(calc(var(--safe-area-offset-left,0px) - var(--safe-area-offset-right,0px)),calc(var(--safe-area-offset-top,0px) - var(--safe-area-offset-bottom,0px)));
    font:var(--ha-font-weight-normal,400) var(--ha-font-size-m,14px)/1.6 var(--vyp-ha-font-family,var(--ha-font-family-body,var(--primary-font-family,Roboto,Noto,sans-serif)));
    overflow:hidden;
   }
   dialog[open]{display:flex;flex-direction:column;}
+  dialog[data-presentation=adaptive]{--_theme-shadow:var(--ha-box-shadow-l,var(--wa-shadow-l));}
   dialog[data-width=small]{--surface-width:min(var(--ha-dialog-width-sm,320px),var(--full-width));}
   dialog[data-width=large]{--surface-width:min(var(--ha-dialog-width-lg,1024px),var(--full-width));}
   dialog[data-width=full]{--surface-width:var(--full-width);}

@@ -29,7 +29,8 @@ Set `presentation: 'adaptive'` to use the native configuration pattern. At width
 870 px or less, or heights of 500 px or less, the modal sits at the bottom with rounded
 top corners and a scrollable body. The same modal and projected controls stay mounted
 when the viewport crosses the breakpoint, preserving focus and input. This presentation
-uses a plain Cancel button and keeps the same request contract.
+uses a plain Cancel button and the theme's `--ha-box-shadow-l` in both layouts.
+An explicit `--dialog-box-shadow` still takes precedence.
 
 The modal editor uses a transparent backdrop with `brightness(68%)`. Use
 `--ha-dialog-scrim-backdrop-filter` to override the filter and

@@ -346,6 +346,7 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   const address = new URL(url);
   const origin = address.origin;
   address.searchParams.set('parentOrigin', parent);
+  address.searchParams.set('theme', 'light');
   await page.evaluate(source => {
     const frame = document.createElement('iframe');
     frame.id = 'example';
@@ -372,6 +373,9 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   const dialog = frame.locator('vyp-ha-dialog');
   const surface = dialog.getByRole('dialog', {name: device, exact: true});
   await surface.waitFor();
+  const shadow = () => surface.evaluate(element => getComputedStyle(element).boxShadow);
+  const lightShadow = await shadow();
+  assert.equal(lightShadow, 'rgba(0, 0, 0, 0.12) 0px 6px 12px -3px, rgba(0, 0, 0, 0.2) 0px 16px 32px -6px');
   assert.equal(await surface.evaluate(element => {
     const box = element.getBoundingClientRect();
     return box.bottom === element.ownerDocument.defaultView!.innerHeight && getComputedStyle(element).borderTopLeftRadius === '20px';
@@ -385,6 +389,7 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   assert.equal(await configuration.getAttribute('lang'), 'es');
   assert.equal(await configuration.getAttribute('dir'), 'rtl');
   assert.equal(await configuration.getAttribute('data-vyp-ha-theme'), 'dark');
+  assert.equal(await shadow(), 'rgba(0, 0, 0, 0.4) 0px 6px 12px -3px, rgba(0, 0, 0, 0.55) 0px 16px 32px -6px');
   await send({...snapshot, revision: 0});
   await frame.locator('[data-appearance-error="stale_appearance"]').waitFor();
   await send({...snapshot, revision: 2, palette: {text: 'invalid'}});
@@ -1487,7 +1492,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
         entityDialogAndFocusReturn: true, groupedRelatedLinks: true,
         activity: {datedGroups: true, narrowScroll: true, detailsAndFocusReturn: true, openOnResize: true, localizedRtl: true, empty: true}},
       selection: true, filterRetention: true, validation: true, pendingAndRetry: true, restoredFocus: true,
-      narrowScrollingDialog: true, dynamicAppearance: true, isolatedDocument: true, externalRequests: 0};
+      narrowScrollingDialog: true, dynamicAppearance: true, adaptiveDialogShadowFollowsIframeTheme: true, isolatedDocument: true, externalRequests: 0};
     await writeFile(join(root, 'test-results/packed-reference-pages.json'), JSON.stringify(receipt, null, 2) + '\n');
   } finally {
     await page.close();
