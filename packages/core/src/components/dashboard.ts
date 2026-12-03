@@ -132,12 +132,16 @@ export class HaTile extends LitElement {
     }
     [data-active] .icon-shape {color: var(--_tile-accent);}
     [data-unavailable] .icon-shape {color: var(--state-unavailable-color, var(--_secondary));}
-    button.icon-wrapper .icon-shape::before {
+    .icon-paint {
+      display: grid; place-items: center; inline-size: 100%; block-size: 100%;
+      position: relative; border-radius: inherit; overflow: hidden;
+    }
+    button.icon-wrapper .icon-paint::before {
       content: ""; position: absolute; inset: 0; border-radius: inherit; background: currentColor;
       opacity: var(--tile-icon-opacity, .20);
     }
     @media (hover: hover) {
-      button.icon-wrapper:hover:not(:disabled) .icon-shape::before {opacity: var(--tile-icon-hover-opacity, .35);}
+      button.icon-wrapper:hover:not(:disabled) .icon-paint::before {opacity: var(--tile-icon-hover-opacity, .35);}
     }
     .icon-shape svg {position: relative;}
     .glyph {display: block;}
@@ -177,7 +181,8 @@ export class HaTile extends LitElement {
     if (!state) return nothing;
     const {label, display: value, iconPath, iconLabel, layout, active, selected, actionable, disabled} = state;
     const unavailable = value?.state.kind === 'unavailable';
-    const glyph = iconPath ? html`<span class="icon-shape" part="icon"><span class="glyph">${icon(iconPath)}</span>
+    const glyph = iconPath ? html`<span class="icon-shape" part="icon">
+      <span class="icon-paint"><span class="glyph">${icon(iconPath)}</span></span>
       ${unavailable ? html`<span class="availability-badge" part="availability-badge" aria-hidden="true">${icon(unavailablePath)}</span>` : nothing}
     </span>` : nothing;
     const copy = html`<span class="label" id="tile-label" part="label">${label}</span>${value ? display(value) : nothing}`;

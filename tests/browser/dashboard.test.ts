@@ -124,24 +124,27 @@ test('shows the icon background only for an independent icon action', async () =
   document.body.append(element);
   await element.updateComplete;
   const shape = element.shadowRoot!.querySelector('.icon-shape')!;
+  const paint = () => element.shadowRoot!.querySelector('.icon-paint')!;
   expect(getComputedStyle(shape).color).toBe('rgb(30, 70, 110)');
   expect(getComputedStyle(shape).backgroundColor).toBe('rgba(0, 0, 0, 0)');
-  expect(getComputedStyle(shape, '::before').content).toBe('none');
+  expect(getComputedStyle(paint()).overflow).toBe('hidden');
+  expect(getComputedStyle(paint(), '::before').content).toBe('none');
 
   element.state = tileState({...tile, iconLabel: 'Adjust temperature'});
   await element.updateComplete;
   const interactiveShape = element.shadowRoot!.querySelector('.icon-shape')!;
   expect(interactiveShape.querySelector('.availability-badge')).toBeNull();
   expect(getComputedStyle(interactiveShape).color).toBe('rgb(100, 110, 120)');
-  expect(getComputedStyle(interactiveShape, '::before').opacity).toBe('0.2');
+  expect(getComputedStyle(paint(), '::before').opacity).toBe('0.2');
   await button('Adjust temperature').hover();
-  await expect.poll(() => getComputedStyle(interactiveShape, '::before').opacity).toBe('0.35');
+  await expect.poll(() => getComputedStyle(paint(), '::before').opacity).toBe('0.35');
 
   element.state = tileState({...tile, iconLabel: 'Adjust temperature', active: true,
     display: {locale: 'es', state: {kind: 'unavailable'}}});
   await element.updateComplete;
   expect(getComputedStyle(interactiveShape).color).toBe('rgb(150, 150, 150)');
   const badge = interactiveShape.querySelector('.availability-badge')!;
+  expect(paint().contains(badge)).toBe(false);
   const bounds = () => badge.getBoundingClientRect();
   expect(bounds().width).toBe(16);
   expect(bounds().right - interactiveShape.getBoundingClientRect().right).toBe(3);

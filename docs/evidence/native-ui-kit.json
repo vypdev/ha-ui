@@ -1004,7 +1004,7 @@
       ],
       "scenario": "Sections placement supports 12-column spans and reviewed masonry with stable DOM reading order; original plain Grid stays compatible.",
       "status": "partial",
-      "evidence": "Sections defaults to 12 tracks and supports the 24-track double width, row spans and ordered masonry. The installed SectionsView owns the outer dashboard grid, with responsive columns, regular and dense flow and row and column spans. Its package matched the layout of 1,536 sections and 4,896 cards across 384 native LTR and RTL comparisons. All four clean installed bindings verified the outer resize and inner 24-to-12 track reflow with retained focus. The current glyph alignment matches all 840 LTR tile icon rectangles to 0.001 CSS pixels, with 60 of 96 exact dashboard content crops. See installedMultiSectionDashboard and sectionsTileGlyphAlignmentQualification. Full-page raster and physical-device acceptance remain open."
+      "evidence": "Sections defaults to 12 tracks and supports the 24-track double width, row spans and ordered masonry. The installed SectionsView owns the outer dashboard grid, with responsive columns, regular and dense flow and row and column spans. Its package matched the layout of 1,536 sections and 4,896 cards across 384 native LTR and RTL comparisons. All four clean installed bindings verified the outer resize and inner 24-to-12 track reflow with retained focus. Glyph alignment matched all 840 LTR tile icon rectangles to 0.001 CSS pixels. Clipping the tile icon surface increased exact LTR content crops from 60 to 66 in 96 standalone comparisons and from 60 to 92 after matching the position of the original content in the viewport. All 32 viewport-aligned Chromium LTR crops are exact. See installedMultiSectionDashboard, sectionsTileGlyphAlignmentQualification and sectionsTileIconPaintQualification. Full-page raster and physical-device acceptance remain open."
     },
     {
       "id": "HAUI-NativeKit-I46-C042",
@@ -1064,7 +1064,7 @@
       ],
       "scenario": "Tiles/headings/badges render state, units, selection and unavailable presentation using original visual references.",
       "status": "partial",
-      "evidence": "An independent original dashboard comparison matched the card surface, icon geometry, icon paint and actions in all 336 installed tile pairs. All 48 unavailable indicators matched the native geometry and color. The visible translated state strings matched in 120 of 120 comparisons. 198 complete tile crops were exact. A second comparison against an original Home Assistant dashboard matched heading, title and badge-rail geometry in 240 pairs. 208 complete heading crops were exact. All 48 desktop drag and 8 emulated touch journeys passed. Full tile raster parity, broader heading accessibility profiles and physical-device acceptance remain open."
+      "evidence": "An independent original dashboard comparison matched the card surface, icon geometry, icon paint and actions in all 336 installed tile pairs. All 48 unavailable indicators matched the native geometry and color. The visible translated state strings matched in 120 of 120 comparisons. 198 complete tile crops were exact. A second comparison against an original Home Assistant dashboard matched heading, title and badge-rail geometry in 240 pairs. 208 complete heading crops were exact. All 48 desktop drag and 8 emulated touch journeys passed. The installed tile icon clip preserves the 3 CSS pixel projected badge and independent actions in 12 painted state checks across three engines, both themes and both directions. See sectionsTileIconPaintQualification. Full tile raster parity, broader heading accessibility profiles and physical-device acceptance remain open."
     },
     {
       "id": "HAUI-NativeKit-I46-C048",
@@ -12796,6 +12796,77 @@
     "verification": {"strictTypeCheck": "passed", "sourceTestsPassed": 3146, "fullyCoveredAuthoredFiles": 286, "allFourCoverageMetricsPercent": 100, "reproducibleArchives": 5, "installedFrameworks": ["React", "Vue", "Angular", "Svelte"]},
     "receiptSha256": {"pairedContent": "150bb5cc243a63a62ece4c085eeaf8e5b485cc327f43ab1a855525f11690f879", "rtlContent": "5e26ec4429b2e4903fd6ff55bb0994e9d97b9ad297000908fc0da3f0f237d780", "installedFrameworks": "51297a033a6b0ddbe9d9b6af50008e59e98c9f8c1bd9d291d6da030a272e523a"},
     "remaining": "Chromium retains small differences in the LTR content. The dashboard-only crops exclude global navigation and include one synthetic sensor and one glyph. Physical devices, Companion and matching-revision remote CI remain open."
+  },
+  "sectionsTileIconPaintQualification": {
+    "reference": "Unmodified Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The same disposable Sections dashboards use resolved thermometer icons, matching labels and synthetic data.",
+    "upstream": {
+      "tileIcon": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/tile/ha-tile-icon.ts",
+      "tileIconSha256": "dbfe65c9d8702168f4bc4004a10f9fccf64ee4f9160c3d7ae5837a01b5fef01d"
+    },
+    "baseline": {"revision": "17a583df33ce953e50c47a59d67018cbf651abe6", "coreArchiveSha256": "c9fa78ce94ff35ac4f8f1bb30417263f7ea612dcd3ad88edca243232c7c6cd16", "scope": "The dashboard and Sections renderers had the same source through 00aa9f2718d49f7dbbe901136348c167edc24413. The intervening theme stylesheet edits only define the date-range adjacent-day opacity, which the dashboard does not render."},
+    "candidate": {
+      "parentRevision": "00aa9f2718d49f7dbbe901136348c167edc24413",
+      "dashboardSourceSha256": "75a609f4ac64fd94daafc0dc1b6d17ca23e17df2196ec3b5ecf03065721a8e29",
+      "coreCohort": "sha256:eef23a4b125f4a1f887e6484108a411c80eccec12903906a5a39bc4c67db60b5",
+      "reproducibleCoreArchiveSha256": "4912212eeffc4358105b94eb8192aa362af188cc294f86ea11bf9d42bb1c3634",
+      "change": "Give the glyph and interactive icon background a rounded clipping surface matching the original. The unavailable badge retains its original containing block outside this clip."
+    },
+    "matrix": {
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "themes": ["light", "dark"],
+      "locale": "en-US",
+      "viewportHeightCssPixels": 1400,
+      "ltr": {"pairs": 96, "widthsCssPixels": [360, 736, 1280, 1600], "views": ["regular", "dense", "limited to two columns", "single section"]},
+      "rtl": {"pairs": 12, "widthsCssPixels": [360, 1280], "views": ["regular"]},
+      "method": "Each stock content crop is compared against both the previous and current packed core dashboard at equivalent content widths. Both builds are captured at their normal standalone position and again with the same absolute content coordinates as the stock dashboard. Each comparison includes all pixels within the equivalent content extents beyond the installed outer block padding.",
+      "exactCropsBeforeAndAfter": {"ltrStandalone": [60, 66], "ltrViewportAligned": [60, 92], "rtlStandalone": [8, 8], "rtlViewportAligned": [8, 8]},
+      "changedPixelsBeforeAndAfter": {"ltrStandalone": [3021, 988], "ltrViewportAligned": [2341, 12], "rtlStandalone": [897, 594], "rtlViewportAligned": [753, 396]},
+      "chromiumLtrViewportAlignedExactCropsBeforeAndAfter": [0, 32],
+      "casesWithIncreasedDifferences": 0,
+      "candidatePageErrors": 0,
+      "candidateFailedResources": 0,
+      "matchingParentRevisionReplay": {
+        "revision": "00aa9f2718d49f7dbbe901136348c167edc24413",
+        "coreArchiveSha256": "eb47e6a0a3d9be16e7e5e3edafd016f67d85c78138375e5a0bf54dac0b1a9354",
+        "pairs": 12,
+        "widthsCssPixels": [360, 1600],
+        "view": "regular",
+        "matchingMatrixResults": 12,
+        "notes": "An initial Firefox dark 360 CSS pixel stock frame omitted painted text. The installed bytes were identical to the first matrix. A new browser session reproduced the first matrix's original stock bytes and both installed comparisons.",
+        "receiptSha256": {"initial": "9f1adda9527af0306d9f6f314ad26c9129b0e07bd1758c960a074975f5452fce", "replay": "6ce5c4f611bbbd5fadf05a2845803d51cd9d8d4d03479708ca160deaff93d7bd"}
+      }
+    },
+    "packedTileStates": {
+      "checks": 12,
+      "widthCssPixels": 360,
+      "assertions": "Three browsers, both themes and both directions. In every case the measured 16 CSS pixel availability badge extends 3 CSS pixels beyond the icon in the inline direction. The screenshot contains the expected badge color outside the clip. Hover changes only the independent icon action background opacity. Enter on the icon and click on the tile each emit one action and leave the accepted state intact."
+    },
+    "supervisorIngress": {
+      "journeys": 3,
+      "iframeWidthsCssPixels": [1024, 360],
+      "protectedAssetsPerJourney": 8,
+      "anonymousStatus": 401,
+      "assertions": "In each engine the same 24 CSS pixel SVG survives the appearance update from light English LTR to dark Spanish RTL, then reflows to one column. The rounded clip and visible badge placement remain intact without horizontal overflow or page errors. The isolated route was removed and its absence was verified.",
+      "receiptSha256": {"bundle": "31ffa60f496f8fa4df5ed8161a0272841b29a7568cd143ffe9ed2a725a1fc6c0", "journeys": "55df112093569fefece8e6616320575e1af412f96d9de23baeecfacf306efc98", "cleanup": "b15af70df0e1145ae23624d48f59bcc094319c81cd982f59cf64bbb12de5478c"}
+    },
+    "sourceVerification": {"focusedTestsPassed": 15, "workspaceTypeCheck": "passed", "consumerTypeCheck": "passed"},
+    "installedBindings": {
+      "frameworks": ["React", "Vue", "Angular", "Svelte"],
+      "assertions": "The four isolated consumers installed the new core archive from frozen lockfiles, compiled their production types and completed the binding and teardown journeys in Chromium.",
+      "receiptSha256": "78f22e855f73eef4b9da0f0c36a98fa5628051221fb3c1777e6d55730ffe0477"
+    },
+    "receiptSha256": {
+      "pixelLocationAnalysisSource": "a811e4b44c5dc9fbfa965f2dbe52f2dfe9f3fb960c4d68f0827c52ec136e49c6",
+      "initialPaintVariants": "95f638b20a7ec25931de94ce63cd1d1bb6859e157caf24505fc4e92e29e11317",
+      "installedComparisonSource": "e415b10e3f0024114bf31d6de35ddb5f3d5458e690374c92a1b743e5ae369cdb",
+      "installedLtrComparison": "ab067e2972cee0f4bb3e4baef6daf5bc33d605e262a387dafc081dd939d14914",
+      "installedRtlComparison": "446c36f3998075c974df34e97786f68b666de3c63b950c97cf121e3e1049c630",
+      "installedComparisonSummary": "3a00c1e340013b03de18a70394de2471bf589676db1d708ab0aac9e2a426ef21",
+      "installedTileStates": "daa48c2876ed7d7bb1288c844e9c0d961115abda16baf64f52d946a04ccdcccd",
+      "focusedSourceTests": "9c5ab2a78ffcd0e055b84e346d9877e120d3648129c9cdf9ea1a9899e0b91dba"
+    },
+    "remaining": "The standalone position still produces localized Chromium paint differences, and Chromium RTL and four WebKit LTR captures retain differences with matching placement. Global chrome, physical-device behavior and final-revision CI remain open."
   },
   "installedHeadingDashboardComparison": {
     "reference": "Unmodified Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The original Heading card runs in a dashboard in the disposable lab. Identical inert states and command icons are supplied to the original and the standalone installed fixture.",
