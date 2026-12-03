@@ -182,8 +182,19 @@ export class HaDataTable extends LitElement {
     .summary { display: none; color: var(--_table-secondary); margin-block-start: 4px; }
     .row-command { display: block; inline-size: 100%; min-block-size: 32px; }
     .row:has(.row-command:focus-visible) { outline: 2px solid var(--ha-color-focus, var(--primary-color, #00639c)); outline-offset: -2px; }
-    .data-row:hover { background: var(--ha-color-fill-neutral-quiet-hover, rgba(var(--rgb-primary-text-color, 20, 20, 20), .04)); }
-    .data-row[data-selected] { background: var(--ha-color-fill-primary-quiet-resting, rgba(var(--rgb-primary-color, 3, 169, 244), .08)); }
+    .frame:not([data-integrated]) .data-row:hover {
+      background: var(--ha-color-fill-neutral-quiet-hover, rgba(var(--rgb-primary-text-color, 20, 20, 20), .04));
+    }
+    .frame:not([data-integrated]) .data-row[data-selected] {
+      background: var(--ha-color-fill-primary-quiet-resting, rgba(var(--rgb-primary-color, 3, 169, 244), .08));
+    }
+    .frame[data-integrated] .data-row[data-actionable] { cursor: pointer; }
+    .frame[data-integrated] .data-row[data-actionable]:not([data-selected]):hover {
+      background: color-mix(in srgb, var(--vyp-ha-text, var(--primary-text-color, #141414)) 4%, transparent);
+    }
+    .frame[data-integrated] .data-row[data-selected] {
+      background: color-mix(in srgb, var(--primary-color, #03a9f4) 4%, transparent);
+    }
     .group { display: grid; grid-template-columns: 1fr; }
     .group > .cell { grid-column: 1 / -1; padding-block: 4px; }
     .group-control { display: flex; align-items: center; inline-size: 100%; min-block-size: 44px; gap: 8px; font-weight: var(--ha-font-weight-medium, 500); }
@@ -386,6 +397,17 @@ export class HaDataTable extends LitElement {
     if (state.selectable && state.selectionMode) this.#select(rowId, !this.#view!.selected.has(rowId));
     else if (row.openable) this.#request({kind: 'open-row', rowId});
   }
+  #activateFromRow(event: MouseEvent, rowId: string): void {
+    if (event.defaultPrevented) return;
+    const row = event.currentTarget as HTMLElement;
+    const path = event.composedPath();
+    const control = path.slice(0, path.indexOf(row)).some(node => node instanceof Element && node.matches(
+      'button, a[href], input, select, textarea, label, summary, [contenteditable]:not([contenteditable=false]), [tabindex], [role=button], [role=link]'
+    ));
+    if (control) return;
+    row.querySelector<HTMLButtonElement>('.row-command')!.focus({preventScroll: true});
+    this.#activate(rowId);
+  }
   #action(rowId: string, actionId: string): boolean {
     const row = this.#view!.visibleRows.find(item => item.id === rowId);
     if (!row?.actions.some(action => action.id === actionId && !action.disabled)) return false;
@@ -519,12 +541,15 @@ export class HaDataTable extends LitElement {
     </div>`;
   }
   #row(row: DataTableRow, selection: boolean, numbers: Intl.NumberFormat, sizing: ReadonlyMap<string, string>) {
-    const {primary, labels, disabled} = this.#state!, view = this.#view!;
+    const {primary, labels, disabled, search} = this.#state!, view = this.#view!;
     const columns = view.visibleColumns;
     const accepted = view.selected.has(row.id);
+    const hasCommand = selection ? row.selectable : row.openable;
+    const actionable = search !== undefined && hasCommand && !disabled;
     const primaryValue = this.#text(row.cells[primary] ?? null, numbers);
     const name = Array.from(primaryValue === '—' ? row.id : primaryValue).slice(0, 144).join('');
-    return html`<div role="row" class="row data-row" part="row" ?data-selected=${accepted}>
+    return html`<div role="row" class="row data-row" part="row" ?data-selected=${accepted} ?data-actionable=${actionable}
+      @click=${actionable ? (event: MouseEvent) => this.#activateFromRow(event, row.id) : nothing}>
       ${selection ? html`<div class="cell selection" role="cell">${this.#checkbox(`${labels.selectRow} ${name}`, accepted, false, disabled || !row.selectable, row.id)}</div>` : nothing}
       ${view.hasIcons ? html`<div class="cell icon-cell" role="cell">${row.iconPath ? html`
         <span class="row-icon" aria-hidden="true" inert><slot name=${`icon-${row.id}`}>${icon(row.iconPath)}</slot></span>` : nothing}</div>` : nothing}
@@ -538,7 +563,7 @@ export class HaDataTable extends LitElement {
         }
         const summary = columns.filter(item => item.id !== primary && !item.showNarrow && row.cells[item.id] != null && row.cells[item.id] !== '');
         return html`<div class="cell" data-column style=${width} role="rowheader">
-          ${(selection ? row.selectable : row.openable) ? html`<button class="row-command" type="button" ?disabled=${disabled}
+          ${hasCommand ? html`<button class="row-command" type="button" ?disabled=${disabled}
             @click=${() => this.#activate(row.id)}>${primaryValue}</button>` : primaryValue}
           ${summary.length ? html`<div class="summary">${summary.map((item, index) => html`${index ? html`<span aria-hidden="true"> · </span>` : nothing}<span><span class="sr-only">${item.label} </span>${this.#text(row.cells[item.id], numbers)}</span>`)}</div>` : nothing}
           <slot name=${`row-extra-${row.id}`}></slot>

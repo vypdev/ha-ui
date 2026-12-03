@@ -221,6 +221,69 @@ test('uses controlled checkboxes, ignores veto and keeps selection outside the v
   await expect.element(selected).not.toBeInTheDocument();
 });
 
+test('activates integrated rows from secondary cells with native hover and independent controls', async () => {
+  const search = searchFiltersState({label: 'Devices', searchLabel: 'Search devices'});
+  const table = await mount({search, selectable: true});
+  table.style.setProperty('--primary-text-color', '#212121');
+  table.style.setProperty('--primary-color', '#03a9f4');
+  const pixel = document.createElement('canvas').getContext('2d')!;
+  const paintedColor = (color: string, surface: string) => {
+    pixel.fillStyle = surface;
+    pixel.fillRect(0, 0, 1, 1);
+    pixel.fillStyle = color;
+    pixel.fillRect(0, 0, 1, 1);
+    return [...pixel.getImageData(0, 0, 1, 1).data];
+  };
+  const requests: DataTableIntent[] = [];
+  table.addEventListener('ha-data-table-request', event => {
+    requests.push(event.detail);
+    table.state = acceptView(table.state!, event.detail);
+  });
+  const root = table.shadowRoot!;
+  const [first, , , passive] = root.querySelectorAll<HTMLElement>('.data-row');
+  const command = button('Lamp 2');
+  const reading = page.getByRole('cell', {name: '7.5', exact: true});
+  await reading.hover();
+  const rowColor = () => getComputedStyle(first).backgroundColor;
+  expect(paintedColor(rowColor(), '#fff')).toEqual(paintedColor('rgba(33, 33, 33, .04)', '#fff'));
+  table.style.setProperty('--primary-text-color', '#e1e1e1');
+  expect(paintedColor(rowColor(), '#1c1c1c')).toEqual(paintedColor('rgba(225, 225, 225, .04)', '#1c1c1c'));
+  await reading.click();
+  const opened = {kind: 'open-row', rowId: 'light'};
+  expect(requests).toEqual([opened]);
+  expect(root.activeElement).toBe(command.element());
+  await userEvent.keyboard('{Enter}');
+  expect(requests).toEqual([opened, opened]);
+
+  const extra = document.createElement('button');
+  extra.slot = 'row-extra-light';
+  extra.textContent = 'Projected action';
+  const activated = vi.fn();
+  extra.addEventListener('click', activated);
+  table.append(extra);
+  await click('Projected action');
+  expect(activated).toHaveBeenCalledOnce();
+  expect(requests).toHaveLength(2);
+  const cancel = (event: Event) => event.preventDefault();
+  reading.element().addEventListener('click', cancel, {once: true});
+  await reading.click();
+  expect(requests).toHaveLength(2);
+  await userEvent.hover(passive);
+  expect(getComputedStyle(passive).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+  await userEvent.click(passive);
+  expect(requests).toHaveLength(2);
+
+  table.state = {...table.state!, selectionMode: true};
+  await table.updateComplete;
+  await reading.click();
+  expect(requests.at(-1)).toEqual({kind: 'selection', rows: ['light'], checked: true, scope: 'row'});
+  expect(paintedColor(rowColor(), '#fff')).toEqual(paintedColor('rgba(3, 169, 244, .04)', '#fff'));
+  table.state = {...table.state!, disabled: true};
+  await table.updateComplete;
+  await reading.click();
+  expect(requests).toHaveLength(3);
+});
+
 test('preserves the open filter group, checked option and its focus across the native docking boundary', async () => {
   const search = searchFiltersState({
     label: 'Entity filters', searchLabel: 'Search entities',

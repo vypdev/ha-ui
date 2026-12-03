@@ -1350,6 +1350,11 @@ async function exerciseRegistryColumns(page: Page, url: string) {
   await search.fill('Example integration');
   await row.waitFor();
   assert.equal(await table.locator('.data-row').count(), 3);
+  await row.getByRole('cell', {name: '92%', exact: true}).click();
+  await page.locator('.reference-device-detail').waitFor();
+  await page.getByRole('button', {name: 'Back to devices', exact: true}).click();
+  await row.waitFor();
+  assert.equal(await search.inputValue(), 'Example integration');
   await search.fill('Hall');
   await row.waitFor({state: 'hidden'});
   assert.equal(await search.getAttribute('placeholder'), 'Search 3 devices');
@@ -1659,7 +1664,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
         onePageWithoutPager: true, fixedSearchAndNavigation: true, lastRowOpens: true,
         returnsFromEditorWithAcceptedSearchFiltersScrollAndFocus: true, emptyAfterSaveFocusesMain: true},
       registryColumns: {wideProportionalSizing: true, compactFixedBatteryWidth: 101, retainedHiddenColumn: true,
-        metadataSearch: true, searchPlaceholderUsesFilterCount: true, localizedSearchPlaceholder: true},
+        metadataSearch: true, secondaryCellOpensDetailWithSearchRetained: true,
+        searchPlaceholderUsesFilterCount: true, localizedSearchPlaceholder: true},
       registrySurface: {matchesTable: true, listFillsWideAndCompactViewport: true, darkRtl: true, scopedAcrossNavigation: true,
         standaloneAndSeparateOriginFrame: true},
       registryHeader: {leadingLink: true, compactRtl: true, focusOnResize: true, resetInOverflow: true},

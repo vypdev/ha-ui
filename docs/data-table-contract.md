@@ -4,6 +4,8 @@ The data table displays application-supplied rows. The wide layout shows sortabl
 
 In compact tables with integrated search, numeric readings stay on one line and show an ellipsis when the column cannot fit the full value. The accessible cell retains the complete text.
 
+With integrated search, a pointer can activate an actionable row from its secondary cells. The row name is the keyboard command and receives focus before a background click sends its request. Checkboxes, projected controls, and row actions keep their own activation. Hover and accepted selection use the corresponding translucent Home Assistant surface colors.
+
 Import the pure contract from `@vypdev/ha-ui/data-table-contracts`. Call `registerDataTable()` from `@vypdev/ha-ui/data-table` at the browser entry point. React, Vue, Angular and Svelte expose `DataTable` over the same renderer.
 
 ```ts
