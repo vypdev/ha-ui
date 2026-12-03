@@ -826,7 +826,7 @@
       ],
       "scenario": "Icon button has a required accessible name, HA toolbar geometry, decorative icon projection and usable hit target.",
       "status": "passed for current plain IconButton increment",
-      "evidence": "Required native accessible name/title, inert decorative projection, 48px default paint/inset focus, selected/hover/active/disabled group and >=44px reserved compact target; 96 exact whole-frame original/installed comparisons in three engines and all four actual installed bindings. Specialized ha-icon-button-toggle/group are separate unqualified variants."
+      "evidence": "Required native accessible name and title, inert decorative projection, 48px default paint, inset focus and a reserved compact target of at least 44px. A viewBox-only SVG remains visible and centered, with 96 exact original and installed frames and passing geometry assertions in all four installed bindings across Chromium, Firefox and WebKit. See installedDockedSidebarRaster. Specialized icon toggle and group variants have separate scope."
     },
     {
       "id": "HAUI-NativeKit-I46-C025",
@@ -966,7 +966,7 @@
       ],
       "scenario": "Standalone shell/header/sidebar/drawer works at desktop/tablet/phone widths, including keyboard overlay dismissal, scroll and focus return.",
       "status": "partial",
-      "evidence": "The standalone shell docks its sidebar above 870 px of container width and uses a modal drawer at 870 px or less. Home Assistant uses the same breakpoint for viewport width. The registry opts to show its Back link at both sizes and puts Reset view in the wide and compact overflow menus. The Back target and search field matched native bounds in 36 comparisons, including each browser's intrinsic width at 871 px. Installed tests cover retained input across width changes, keyboard dismissal, cancellation, focus return and teardown. Six genuine Ingress journeys also preserved focus and the search query while changing appearance and navigating. The floating action slot matched the native Add device button bounds in 36 comparisons and kept the final row above the button. The fixed standalone group matched 24 desktop originals with counts and avatars. In 12 compact comparisons the title, row, badge and avatar geometry matched the original. Touch and keyboard tests covered projected-link focus restoration and controlled swipe dismissal. Twelve installed backdrop cases in both directions kept the tested background control inactive after dismissal. See installedDrawerScrimAndLightDismiss, installedMobileDrawerGeometryAndSwipe, installedSidebarCountsAndAvatar, registryResponsiveToolbarQualification and registryFloatingActionQualification."
+      "evidence": "The standalone shell docks its sidebar above 870 px of container width and uses a modal drawer at 870 px or less. Home Assistant uses the same breakpoint for viewport width. The registry opts to show its Back link at both sizes and puts Reset view in the wide and compact overflow menus. The Back target and search field matched native bounds in 36 comparisons, including each browser's intrinsic width at 871 px. Installed tests cover retained input across width changes, keyboard dismissal, cancellation, focus return and teardown. Six genuine Ingress journeys also preserved focus and the search query while changing appearance and navigating. The floating action slot matched the native Add device button bounds in 36 comparisons and kept the final row above the button. The docked sidebar yields 84 exact full crops in 96 comparisons across two widths, both themes, both directions, expanded and collapsed modes, and two stock routes. Its separator and fixed group are exact in all 96. In 12 compact comparisons the title, row, badge and avatar geometry matched the original. Touch and keyboard tests covered projected-link focus restoration and controlled swipe dismissal. Twelve installed backdrop cases in both directions kept the tested background control inactive after dismissal. See installedDockedSidebarRaster, installedDrawerScrimAndLightDismiss, installedMobileDrawerGeometryAndSwipe, registryResponsiveToolbarQualification and registryFloatingActionQualification."
     },
     {
       "id": "HAUI-NativeKit-I46-C039",
@@ -15474,6 +15474,77 @@
     },
     "receiptSha256": {"desktop": "228b46f1a99ff1fa4e2dab10970eb93948aea9488c4879a96e4f0d5e34713660", "touchEmulation": "5a858dcbb00fff22635c6e759433a55c8b9e8ef8748f79e0b21ba472545b2eec"},
     "remaining": "The stock captures cover English LTR and initials. Native drawer and profile-picture raster comparison, physical Android and iOS, Companion and matching-revision remote CI remain open."
+  },
+  "installedDockedSidebarRaster": {
+    "reference": "Stock Home Assistant Core 2026.11.3 / frontend 20261028.8 in the disposable HAOS 18.4 lab. The harness opened the device registry list and a synthetic device detail. It used the real sidebar control to switch docked widths and matched the app-supplied title, selected item, links, icons, counts and profile initials in a separate production sidebar fixture. The harness applied RTL to the stock layout with direction attributes and tokens while retaining the same English copy.",
+    "upstream": {
+      "drawer": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-drawer.ts",
+      "drawerGitBlob": "2bc8823a80e922a08649d6d274815b7b10ecddfa",
+      "sidebar": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-sidebar.ts",
+      "sidebarGitBlob": "5bdc5bcb6cf510b19cfcbd36431081e45297ea01"
+    },
+    "baseline": {"sourceRevision": "4dcb774f235858ee042b0ec3d377a7760b6432cd", "coreArchiveSha256": "6542a8ccb98b5232a53925c265b387295f92e12dfc3b07545c277dba705d4e6e"},
+    "candidate": {
+      "sourceRevision": "1d64cea7992dd378ac3bf824dc9992e845e009f6",
+      "cohort": "sha256:396133039dec00765df9f4ac75de7ae7bc98a7a9b0ce41734fa18c525c479ed6",
+      "screenshotCoreArchiveSha256": "460dd2580eb8ef3336796853bb14183d8efa57ad9a9feba6381db78d892ff37d",
+      "canonicalCoreArchiveSha256": "f2fb59bd426a8eff5f0d50c279ee8e82d117f39b3b3dadfdfae53476b0c45fbf",
+      "unpackedArchiveContentsMatch": true
+    },
+    "changes": "The desktop sidebar composites the divider over the page surface. The rail count shares stock HA's 26px physical-left inset from the row edge in LTR and RTL. The icon button assigns a default size to a directly projected viewBox-only SVG. The React, Vue and Svelte projection wrapper provides a centered square for the same SVG without explicit dimensions; Angular projects the SVG directly.",
+    "matrix": {
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "viewportCssPixels": [[1024, 840], [1280, 840]],
+      "sidebarWidthsCssPixels": [56, 256],
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "stockRoutes": ["device registry list", "device detail"],
+      "cropScope": "The whole docked sidebar, from y=0 through y=839, including its 1px separator. The main page surface beyond that boundary is outside the crop. Raw RGBA comparisons use no masks or tolerance.",
+      "pairsPerArchive": 96,
+      "identicalStockCropsAcrossBothCaptureRuns": 96,
+      "exactWholeSidebarCropsBeforeAndAfter": [0, 84],
+      "exactWholeSidebarCropsByEngine": {"Chromium": 20, "Firefox": 32, "WebKit": 32},
+      "pairsWithFewerChangedPixels": 96,
+      "largestChangedPixelsPercentBeforeAndAfter": [4.1922, 0.5585],
+      "peakColorChannelDifferenceOnRemaining12Crops": 1,
+      "exactSeparatorCropsBeforeAndAfter": [0, 96],
+      "exactHeadingCropsBeforeAndAfter": [60, 92],
+      "exactFixedGroupCropsBeforeAndAfter": [72, 96],
+      "matchedNavigationRowRectangles": 768,
+      "matchedFixedRowRectangles": 288,
+      "matchedBadgeRectanglesBeforeAndAfter": [144, 192],
+      "matchedAvatarRectangles": 96,
+      "visible24pxToggleSvgBeforeAndAfter": [64, 96]
+    },
+    "installedVerification": {
+      "originalIconButtonExactCrops": 96,
+      "originalIconButtonUsesViewBoxOnlySvg": true,
+      "compiledBindingsWithCenteredSvg": ["React", "Vue", "Angular", "Svelte"],
+      "compiledBindingEnginePairs": 12,
+      "compiledBindingEngines": ["Chromium", "Firefox", "WebKit"],
+      "referencePageEngineRuns": 9,
+      "referencePageRoutes": ["list", "detail", "editor"],
+      "referenceContexts": ["standalone", "same-document", "separately served frame"],
+      "reproducibleArchives": 5,
+      "productionSsr": ["Next.js", "Nuxt", "SvelteKit"],
+      "localTests": 3144,
+      "localAuthoredFilesFullyCovered": 286
+    },
+    "receiptSha256": {
+      "baseline": "8c376598d969af992f11f6702a719b1feee331d893729d245a3b5ac549391a21",
+      "candidate": "0697f8d42f4b63287177426b03ce832c151b3bffbc5ed547c288912fa319b443",
+      "summary": "222abbe9ff017cc228d8c64ca552878be6cef2a10771d9648a6a8bff87c32700",
+      "packedCohort": "9810aad34780e8b95c906d0eb304ef6cbd79645ed15fc8abf3753f2d9550ae4d",
+      "packedIconButton": "aff82e1ac13a2a259cd5a4a5ef3e901987e614bff3445712e3e1959062326668",
+      "packedFrameworks": "de6033d57ed885d7e6b7390b4b291b786242ab302270876d30efde9de855f36b",
+      "firefoxAndWebKitBindings": "c3fd6ea736ed1ab0335476bf2e6056a19f87e63b9c90ace4d5c8496697ff3dc9",
+      "referenceChromium": "369f322ac6eb1949bcbd1d0b7db3a3714dafb0c5477ea181a1841fb460ec8b7c",
+      "referenceFirefox": "0368017bb92131a918e5397c2709e8217c4028720aa59204885ee0a1d4bf2c5c",
+      "referenceWebKit": "fdf644638b3e2a330126f901c410bc8205d1b649b756880d6265b92cb7aa41b8",
+      "productionSsr": "0b3dd4f51c772c2efbb4d4b0989dbaedb223b016771fe663db66bb30e1b79c7d"
+    },
+    "remaining": "Dark Chromium retains one-level differences in some sidebar text and icons. Whole-page equivalence, real mobile touch and virtual keyboards, Companion and matching-revision remote CI remain open."
   },
   "installedMobileDrawerGeometryAndSwipe": {
     "baselineRevision": "e4ec0f8bfe53fd5cccbd5127fe29c0921d4d917a",
