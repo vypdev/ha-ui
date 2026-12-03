@@ -1,4 +1,4 @@
-import '@vypdev/ha-ui/fonts.css';
+import '@vypdev/ha-ui/fonts-roboto.css';
 import {receiveFrameAppearance} from '@vypdev/ha-ui/appearance';
 import {mountConfiguration} from './configuration.js';
 import {parseRoute, routeHref} from './model.js';

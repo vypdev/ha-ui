@@ -8,6 +8,12 @@ test('the shipped theme assets and licensed fonts have exact public package iden
  const manifest=JSON.parse(readFileSync('packages/core/package.json','utf8'));
  expect(manifest.exports['./theme.css']).toEqual({types:'./styles/theme.d.ts',default:'./styles/theme.css'});
  expect(manifest.exports['./fonts.css']).toEqual({types:'./styles/fonts.d.ts',default:'./styles/fonts.css'});
+ expect(manifest.exports['./fonts-roboto.css']).toEqual({types:'./styles/fonts.d.ts',default:'./styles/fonts-roboto.css'});
+ const robotoCss=readFileSync('packages/core/styles/fonts-roboto.css','utf8');
+ expect([...robotoCss.matchAll(/font-family: (\w+);/gu)].map(match=>match[1])).toEqual(['Roboto','Roboto','Roboto','Roboto']);
+ const combinedFonts=readFileSync('packages/core/styles/fonts.css','utf8');
+ expect(combinedFonts).toContain('@import "./fonts-roboto.css";');
+ expect(combinedFonts).toContain('font-family: Noto;');
  expect(manifest.files).toContain('styles');expect(manifest.sideEffects).toContain('**/*.css');
  const evidence=JSON.parse(readFileSync('docs/evidence/theme-reference.json','utf8'));
  expect(evidence.reference.frontend).toBe('20261028.8');expect(evidence.fonts).toHaveLength(5);

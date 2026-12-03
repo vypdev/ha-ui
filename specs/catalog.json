@@ -48,7 +48,8 @@
         "packages/core/src/textarea-contracts.ts",
         "packages/core/src/components/textarea.ts",
         "packages/core/styles/theme.css",
-        "packages/core/styles/fonts.css"
+        "packages/core/styles/fonts.css",
+        "packages/core/styles/fonts-roboto.css"
       ],
       "code": [
         "packages/core/src/contracts.ts",
@@ -148,6 +149,7 @@
         "tooling/component-cohort.mjs",
         "packages/core/styles/theme.css",
         "packages/core/styles/fonts.css",
+        "packages/core/styles/fonts-roboto.css",
         "packages/core/styles/theme.d.ts",
         "packages/core/styles/fonts.d.ts",
         "tooling/theme-assets.mjs",

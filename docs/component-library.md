@@ -396,6 +396,7 @@ embedded mode; standalone mode deliberately installs the versioned reference def
 |---|---|
 | packages/core/styles/theme.css | create |
 | packages/core/styles/fonts.css | create |
+| packages/core/styles/fonts-roboto.css | create |
 | packages/core/LICENSES/Roboto-Apache-2.0.txt | create |
 | packages/core/LICENSES/Noto-Sans-Arabic-OFL-1.1.txt | create |
 | docs/theme.md | create |

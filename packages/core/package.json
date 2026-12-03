@@ -193,6 +193,10 @@
       "types": "./styles/fonts.d.ts",
       "default": "./styles/fonts.css"
     },
+    "./fonts-roboto.css": {
+      "types": "./styles/fonts.d.ts",
+      "default": "./styles/fonts-roboto.css"
+    },
     "./switch-contracts": {
       "types": "./dist/switch-contracts.d.ts",
       "import": "./dist/switch-contracts.js"

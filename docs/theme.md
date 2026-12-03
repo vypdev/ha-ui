@@ -5,7 +5,7 @@ Core **2026.11.3**. It ships independently of Storybook and requires no HA serve
 
 ```ts
 import '@vypdev/ha-ui/theme.css';
-import '@vypdev/ha-ui/fonts.css'; // optional, document-wide font registration
+import '@vypdev/ha-ui/fonts-roboto.css'; // optional, document-wide font registration
 import {registerButton} from '@vypdev/ha-ui/button';
 registerButton();
 ```
@@ -25,7 +25,7 @@ Use ordinary `dir` and `lang` attributes on each owned root.
 
 For a same-document integration, use `data-vyp-ha-context="embedded"`. It inherits
 host tokens and does not replace the host palette. Import `theme.css` for root
-font/color presentation; omit `fonts.css` when HA already supplies its fonts.
+font and color presentation. Leave font registration to the host when HA already supplies it.
 An iframe needs its own stylesheet and explicitly supplied appearance. It cannot
 inherit custom properties through its frame boundary.
 
@@ -86,16 +86,19 @@ available when animation is paused. No animation is needed to understand state.
 
 ## Assets and drift
 
-`fonts.css` registers unmodified Roboto 300/400/500/700 WOFF2 from
-`roboto-fontface@0.10.0`, the same dependency used by the reference, and the reviewed
-Noto Sans Arabic regular TTF. Registration is document-wide; loading the file is
-explicit. The source build verifies all five complete byte hashes and generates package copies
-from the existing locked Roboto dependency and reviewed Noto catalog asset; it does
-not download fonts. Run `pnpm fonts:generate` before serving source files directly.
-Normal check/build commands prepare them. Relative font URLs are handled by bundlers. Direct serving must preserve
-the `styles/fonts` directory. Font display uses `swap`; consumers must wait for
-`document.fonts.ready` before comparing geometry. Fallback rendering is supported,
-but cannot establish Roboto visual parity.
+`fonts-roboto.css` registers the four unmodified Roboto WOFF2 faces from
+`roboto-fontface@0.10.0`, the same dependency used by the reference. It lets the browser choose
+its platform fallback for scripts outside those faces, as observed in the installed Home Assistant
+Arabic sidebar. The standalone reference uses this sheet. `fonts.css` registers the same Roboto
+faces and also supplies the reviewed Noto Sans Arabic Regular TTF for apps that want a bundled
+Arabic fallback.
+
+Both imports register fonts for the entire document. The build verifies all five complete byte
+hashes against the existing locked dependency and reviewed catalog asset. Run `pnpm fonts:generate`
+before serving source files directly. Normal check and build commands prepare them. Direct serving
+must preserve both stylesheets and the `styles/fonts` directory. Fonts use `swap`. Wait for
+`document.fonts.ready` and compare against Home Assistant on the same platform when fallback type
+faces are involved.
 
 [Source and asset identities](evidence/theme-reference.json) and packaged NOTICE /
 licences accompany the sheet. Two dangling upstream dark aliases have explicit
