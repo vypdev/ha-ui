@@ -963,7 +963,7 @@
       ],
       "scenario": "Search/filter/action pattern exposes query, clear, active filters, result count, loading/empty/error and typed intents without owning data fetch.",
       "status": "partial",
-      "evidence": "The shared renderer and all four installed bindings implement controlled search, filter groups, counts, result states and commands. The integrated table filter pane matches the native 750/751 px available-width transition, with accordion groups, an adaptive modal and dock geometry. All 42 modal rectangles and 18 dock widths and inline offsets matched the installed original. The four registry groups and floor hierarchy match the original's combined result counts and rows in three engines, including through Supervisor Ingress. Standalone SearchFilters and the ready count, IME, veto, retry and toolbar focus remain covered. See registrySearchPlaceholderQualification, installedFilterPaneQualification and installedRegistryFacetsQualification. The installedCompactQueryGeometryAndTouch comparison matches the populated query box and clear glyph in all 48 cases and verifies 12 paired coarse-pointer journeys. The installedWideQueryGeometryAndTouch comparison aligns the first row in 24 wide touch cases and verifies query focus and clear activation at the adjacent targets. Full-page raster, final remote CI and physical-device acceptance remain pending."
+      "evidence": "The shared renderer and all four installed bindings implement controlled search, filter groups, counts, result states and commands. The integrated table filter pane matches the native 750/751 px available-width transition, with accordion groups, an adaptive modal and dock geometry. All 42 modal rectangles and 18 dock widths and inline offsets matched the installed original. The four registry groups and floor hierarchy match the original's combined result counts and rows in three engines, including through Supervisor Ingress. Standalone SearchFilters and the ready count, IME, veto, retry and toolbar focus remain covered. See registrySearchPlaceholderQualification, installedFilterPaneQualification and installedRegistryFacetsQualification. The installedCompactQueryGeometryAndTouch comparison matches the populated query box and clear glyph in all 48 cases and verifies 12 paired coarse-pointer journeys. The installedWideQueryGeometryAndTouch comparison aligns the first row in 24 wide touch cases and verifies query focus and clear activation at the adjacent targets. The installedIosRegistrySearch comparison verifies native iOS keyboard handling, viewport scale and zoom. Full-page raster, final remote CI and physical-device acceptance remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C038",
@@ -15554,6 +15554,52 @@
       "ingressBundle": "fc0abbcab28bad07eab95968a7ccc523cda2ee40205a23e5f139fed2fbd06ce8"
     },
     "remaining": "At the 871 CSS pixel viewport the candidate query is 8 CSS pixels wider than the original. Whole-viewport differences, current-candidate Companion, physical devices and matching-revision remote acceptance remain open."
+  },
+  "installedIosRegistrySearch": {
+    "reference": "Home Assistant Core 2026.11.3 / frontend 20261028.8, Devices list in the isolated lab. MobileSafari displayed the original over a loopback proxy that supplied a disposable laboratory session and observed viewport and input events.",
+    "environment": "iPhone 18 Pro Simulator, iOS 27.2, MobileSafari and native simulator input at device pixel ratio 3",
+    "baseline": {"revision": "8f766756587b81d2e94cf019a4804bbb4f3c8a1d", "coreArchiveSha256": "7e2735beea285b43e648ce8073933e4dec7f5afac14469d0824133fe7de4a0ad"},
+    "candidate": {"revision": "d69f0d7f8e0bdc04bf9832303df99423b1f4949b", "coreArchiveSha256": "32cbca5081fba28beb955c029e7a89b762d53b1aabbd754eef43f272272cfdb7", "coreCohort": "sha256:22c45aeb62053369a68c08cd5b9a19ca96b05f0016eea6dbcee04f7d446d724b", "byteIdenticalPackagePairs": 5},
+    "observation": "At rest the original and the kit both compute 14 CSS pixel query text. The original host disables automatic focus scaling through its viewport settings. The previous installed standalone app magnified the page to 1.14179 when the keyboard appeared and shifted the viewport 37.94 CSS pixels horizontally. A prototype with transformed text alone shrank the touch target. The wrapped input provides WebKit a 16 CSS pixel focus size, renders the default text at 14 CSS pixels and keeps the original query rectangle to within 0.02 CSS pixels in both directions. The host viewport metadata stays under application control.",
+    "standalone": {
+      "nativeStockJourneys": 1,
+      "installedJourneys": [{"language": "English", "theme": "light", "direction": "ltr"}, {"language": "Spanish", "theme": "dark", "direction": "rtl"}],
+      "startingViewportCssPixels": [402, 714],
+      "stockAndCandidateWithKeyboardCssPixels": [402, 384],
+      "stockAndCandidateScaleAndInlineOffset": [1, 0],
+      "assertions": "A touch opens the system keyboard. A native keyboard key enters a query. Touching just inside the logical end preserves the query. Clearing restores the placeholder and input focus. The device detail opens at full width and retains scale 1. The kit viewport and the document scroll width stay within 402 CSS pixels."
+    },
+    "nativePageZoom": {
+      "userSelectedScale": 2,
+      "detailAndListViewportCssPixels": [201, 357],
+      "searchWithKeyboardViewportCssPixels": [201, 192],
+      "assertions": "Safari's Page Zoom controls set 200 percent. Returning to the Spanish RTL list and focusing its search preserves that scale and the 201 CSS pixel layout. The document has no horizontal scroll overflow."
+    },
+    "supervisorIngress": {
+      "desktopJourneys": 9,
+      "desktopEngines": ["Chromium", "Firefox", "WebKit"],
+      "desktopHostWidthsCssPixels": [360, 768, 1280],
+      "protectedAssetHashesPerDesktopJourney": 17,
+      "anonymousStatus": 401,
+      "desktopAssertions": "The frame retains the query through a Spanish dark RTL appearance update. Touch and Enter clear it and restore focus. The compact and wide search frames stay 40 and 32 CSS pixels high respectively, and the restored query keeps the first result at the same vertical position.",
+      "iosSafariJourney": "At native Page Zoom 200 percent the real Supervisor iframe accepted a touch and the virtual keyboard entered a query. Touching Clear restored the focused search. The host retained its 201 CSS pixel width and scale 2 while the software keyboard reduced its visual viewport height to 192 CSS pixels. The child retained its 201 CSS pixel width."
+    },
+    "verification": {"strictTypeCheck": "passed", "sourceTestsPassed": 3152, "sourceTestFiles": 233, "coverageAllMetricsPercent": 100, "referenceBrowserEngines": 3, "installedFrameworkBindings": 4, "productionSsrShells": 3, "pinnedCatalogValidator": "passed"},
+    "receiptSha256": {
+      "nativeStock": "e324ae07b667db96b8b76ec6ec18b6b35d936bb759f64119ea46656f41b3bab6",
+      "focusPrototypes": "35cfa2bf0d1dc09e474d9986963cb8a2e6532ef4685c8ff51b451a071ddfc14e",
+      "installedIos": "f983ef4583789ecadc26caed598148a30edb907beca0cedd267e1118c1d58c22",
+      "nativePageZoom": "5c6ab1daec70722af792ccc0e4a8d103d682c070fd9040d205724ea35c183ad6",
+      "desktopIngress": "642b422fbfba9fe322bb2aadfa3dcf21e39cc993c6d0160e3b6feb1e26d7b410",
+      "ingressBundle": "1cf8ab849dc95bddb56e5c8786ec286035ec3e3e66d2ef49a5a212b5781340e0",
+      "iosSafariIngress": "67b89baabd9cf683b04fe46cd04d98561c60de44438cd3b1fa718c0bdcd1d5bf",
+      "installedFrameworks": "17d4e8c1dac98093c26897edec57780616bff9eada32d8ea728099ae98973815",
+      "productionSsr": "45a4f756f0785a70b3fcedfec5046b5bf553e73a80c0f769247666595f55beea",
+      "referenceChromium": "3f31860a357d0e83f3e9ac8ed844db43c453707e7e57d3ca89ae781667e8cab1",
+      "referenceFirefox": "ece14ef16f6ed8d3b16c326287c4a3756cfc745d9956ffcd88ed05627d25db0f",
+      "referenceWebKit": "58934a46ad3b817224d5e93069e70b2ad8d777cd8a82eb00f068b135606f72d3"
+    },
+    "remaining": "Physical iOS and Android, Companion, complete whole-page paint and matching-revision remote acceptance remain open."
   },
   "installedCompactQueryGeometryAndTouch": {
     "reference": "Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The stock Devices list and installed standalone production app use 63 demonstration records, the same search text Back Garden and the same visible Demo artwork. Test tabs use the same English strings and the corresponding direction. The stock renderer and styles supply the original controls.",
