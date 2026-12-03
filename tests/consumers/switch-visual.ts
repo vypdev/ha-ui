@@ -62,9 +62,26 @@ async function measure(page:Page,original:boolean){
 }
 
 async function pixels(page:Page,bytes:Buffer[]){
- const decoded=await page.evaluate(async sources=>Promise.all(sources.map(async src=>{const image=new Image();image.src=src;await image.decode();const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;const context=canvas.getContext('2d',{willReadFrequently:true})!;context.drawImage(image,0,0);return{width:canvas.width,height:canvas.height,pixels:Array.from(context.getImageData(0,0,canvas.width,canvas.height).data)};})),bytes.map(value=>'data:image/png;base64,'+value.toString('base64')));
+ const decoded=await page.evaluate(async sources=>Promise.all(sources.map(async src=>{
+  const image=new Image();
+  image.src=src;
+  await image.decode();
+  const canvas=document.createElement('canvas');
+  canvas.width=image.naturalWidth;
+  canvas.height=image.naturalHeight;
+  const context=canvas.getContext('2d',{willReadFrequently:true})!;
+  context.drawImage(image,0,0);
+  const rgba=context.getImageData(0,0,canvas.width,canvas.height).data;
+  return {width:canvas.width,height:canvas.height,pixels:new Uint8Array(rgba.buffer,rgba.byteOffset,rgba.byteLength)};
+ })),bytes.map(value=>'data:image/png;base64,'+value.toString('base64')));
  if(decoded[0].width!==decoded[1].width||decoded[0].height!==decoded[1].height)return{sameDimensions:false as const,exact:false,original:{width:decoded[0].width,height:decoded[0].height},actual:{width:decoded[1].width,height:decoded[1].height}};
- return{sameDimensions:true as const,...rasterAgreement({...decoded[0],pixels:Uint8Array.from(decoded[0].pixels)},{...decoded[1],pixels:Uint8Array.from(decoded[1].pixels)})};
+ return{sameDimensions:true as const,...rasterAgreement(decoded[0],decoded[1])};
+}
+
+async function captureSwitchPair<T>(state:SwitchVisualState,captureOriginal:()=>Promise<T>,captureInstalled:()=>Promise<T>):Promise<[T,T]>{
+ // Preserve paint history for focus and hover. Static frames use isolated pages and can settle together.
+ if(state.interaction)return [await captureOriginal(),await captureInstalled()];
+ return Promise.all([captureOriginal(),captureInstalled()]);
 }
 async function capturePart(page:Page,selector:string,path:string,outset=0){
  const box=await page.locator(selector).boundingBox();assert.ok(box);const clip={x:box.x-outset,y:box.y-outset,width:box.width+outset*2,height:box.height+outset*2};let previous:Buffer|undefined;
@@ -136,7 +153,7 @@ export async function exerciseSwitchVisual(original:Page,candidate:Page,output:s
  const receipts=[];
  for(const state of switchVisualStates){
   await configureVisualSwitch(original,true,state);await configureVisualSwitch(candidate,false,state);
-  const reference=await measure(original,true),actual=await measure(candidate,false),prefix=engine+'/'+theme+'/'+state.id;
+  const [reference,actual]=await Promise.all([measure(original,true),measure(candidate,false)]),prefix=engine+'/'+theme+'/'+state.id;
   assert.equal(reference.registeredOriginal,true);assert.equal(reference.registeredSdk,false);assert.equal(actual.registeredOriginal,false);assert.equal(actual.registeredSdk,true);
   // Firefox retains the original stylesheet's CSS quotes in FontFace.family; actual font/style/pixel checks remain exact.
   for(const data of [reference,actual]){assert.equal(data.role,'switch');assert.equal(data.checked,!!state.checked);assert.equal(data.ariaChecked,String(!!state.checked));for(const weight of ['400','500'])assert.ok(data.fonts.some(face=>(face.family==='Roboto'||face.family==='"Roboto"')&&face.weight===weight),prefix+' '+(data.context.original?'original':'installed')+' loaded '+weight+' '+JSON.stringify(data.fonts));assert.ok(data.fonts.some(face=>face.family==='Noto'&&face.weight==='400'),prefix+' loaded Noto '+JSON.stringify(data.fonts));}
@@ -151,15 +168,21 @@ export async function exerciseSwitchVisual(original:Page,candidate:Page,output:s
    for(const key of ['x','y','width','height'] as const){const expected=key==='y'?expectedY:reference.painted[name].box[key];assert.ok(Math.abs(actual.painted[name].box[key]-expected)<=.1,prefix+' '+name+' '+key+' '+actual.painted[name].box[key]+' vs '+expected);}
   }
   const originalPath=join(output,'switch-original-'+engine+'-'+theme+'-'+state.id+'.png'),candidatePath=join(output,'switch-installed-'+engine+'-'+theme+'-'+state.id+'.png');
-  const originalImage=await captureSettledElement(original,'#fixture',originalPath),candidateImage=await captureSettledElement(candidate,'#fixture',candidatePath),whole=await pixels(candidate,[await readFile(originalPath),await readFile(candidatePath)]);
+  const [originalImage,candidateImage]=await captureSwitchPair(state,
+   ()=>captureSettledElement(original,'#fixture',originalPath),
+   ()=>captureSettledElement(candidate,'#fixture',candidatePath),
+  );
+  const whole=await pixels(candidate,await Promise.all([readFile(originalPath),readFile(candidatePath)]));
   if(!state.hint)assert.equal(switchRasterAccepted(whole as ReturnType<typeof rasterAgreement>&{sameDimensions:boolean},engine,theme,state.id,'whole'),true,prefix+' complete original/installed frame');
   else assert.ok(Math.abs(actual.context.holder.height-reference.context.holder.height-rowDelta)<=.1,prefix+' documented helper flow');
   const parts=[];
   for(const [name,selector,outset]of [['track-and-focus','.switch',6],...(!state.hidden?[['label','[part=label]',0]]:[]),...(state.hint?[['hint','[part=hint]',0]]:[])] as [string,string,number][]){
    const a = originalPath.replace(/\.png$/u, `.${name}.png`), b = candidatePath.replace(/\.png$/u, `.${name}.png`);
-   const originalPart = await capturePart(original, '#measured-switch '+selector, a, outset);
-   const actualPart = await capturePart(candidate, '#measured-switch '+selector, b, outset);
-   const originalCrop = await readFile(a), candidateCrop = await readFile(b);
+   const [originalPart, actualPart] = await captureSwitchPair(state,
+    ()=>capturePart(original, '#measured-switch '+selector, a, outset),
+    ()=>capturePart(candidate, '#measured-switch '+selector, b, outset),
+   );
+   const [originalCrop, candidateCrop] = await Promise.all([readFile(a), readFile(b)]);
    const agreement = await pixels(candidate, [originalCrop, candidateCrop]);
    const accepted = switchRasterAccepted(agreement as ReturnType<typeof rasterAgreement>&{sameDimensions:boolean}, engine, theme, state.id, name);
    const mayReplay = !accepted && whole.exact && agreement.sameDimensions && agreement.pixels === 2160

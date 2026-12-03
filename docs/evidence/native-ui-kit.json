@@ -16856,6 +16856,50 @@
     "jobTimeoutMinutes": 45,
     "policy": "The workflow has additional time for the complete job. Individual phases retain their existing deadlines and requirements. Final-revision remote acceptance remains pending."
   },
+  "installedSwitchVisualExecution": {
+    "baselineRevision": "246e9712335dc9eab9e78415f5ceda05751ea58d",
+    "candidateVerifierSha256": "bdf94de4af2bcf54a40732754dcc55728dea87da548be115bfeeeefa5fa6f951",
+    "coreArchiveSha256": "b21b19814f5355bc0a05e4300eb12680a79a1339174ceac691127d2d652ec758",
+    "originalSourceProvenanceSha256": "52c47356f793f44f47889f2565a1f8061fe6b85ce5f8f7a7fdabe33b59a19f7d",
+    "referenceFrontend": "20261028.8",
+    "remoteObservations": {
+      "switchTimeout": "https://github.com/vypdev/ha-ui/actions/runs/47059868414",
+      "chipTimeout": "https://github.com/vypdev/ha-ui/actions/runs/47047608606",
+      "passedRun": "https://github.com/vypdev/ha-ui/actions/runs/47058768027",
+      "passedSwitchMs": 153427,
+      "passedChipMs": 118912,
+      "familyTimeoutMs": 180000
+    },
+    "linuxVisualBenchmark": {
+      "architecture": "ARM64",
+      "node": "24.20.0",
+      "playwrightImageSha256": "f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+      "engines": {"Chromium": "156.0.8078.80", "Firefox": "157.0", "WebKit": "27.2"},
+      "method": "Each run serves the same pinned compiled original and production fixture built from the same package archive at separate origins. Measurements cover the visual loop in separate containers capped at three CPUs. Host load varied between runs.",
+      "baselineElapsedMs": 115690,
+      "candidateElapsedMs": 53163,
+      "switchStatesPerRun": 96,
+      "switchPartComparisonsPerRun": 192,
+      "switchScreenshotsPerRun": 1728,
+      "switchAcceptedDifference": "The candidate dark Chromium hover-on case used the existing original-derived quantization rule. The full frame changed by one channel level in 37 pixels. The helper row retains its documented height difference.",
+      "chipElapsedMs": 134842,
+      "chipExactOriginalFrames": 156,
+      "chipFullRasterFirstTabExact": 8,
+      "chipDefaultKeyboardReentryExact": 8
+    },
+    "macOSCompleteInstalledSwitch": {
+      "elapsedMs": 41581,
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "checks": "Fresh frozen offline installation of the reproduced archive, strict fixture compilation, production build, pinned independent originals, 96 visual states, 192 part comparisons and native keyboard, validation, cancellation, submission, reset and restoration behavior."
+    },
+    "receiptsSha256": {
+      "switchLinuxBaseline": "5b9797ba27824bd98338c66b4bfed11635fecac8e2ae8785b22f3d280a97a0cd",
+      "switchLinuxCandidate": "4afa0b7e41e02c1be82e348abc6804c58b0b1c9ef3d44b44f0c171d9badf2fd0",
+      "chipLinux": "8eaa785b21eb15655eec177bc0e5f73e65525ee9cf38e6968c42a1ad606081d1",
+      "switchMacOSInstalled": "d5d623821ddf670cee01b92c6c541b70e3ee9469c03144cdfeeafe30370ed28b"
+    },
+    "remaining": "The benchmark and offline installed phase qualify this test change locally. Matching-revision CI and physical device acceptance remain open. Default partial-raster first Tab in Chromium Linux remains covered by the separate Chip renderer observations."
+  },
   "qualificationExecutionReliability": {
     "productRevision": "f10d5024617e21539a55df75dd718e6facd35dd1",
     "previousRemote": [
