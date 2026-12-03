@@ -963,7 +963,7 @@
       ],
       "scenario": "Search/filter/action pattern exposes query, clear, active filters, result count, loading/empty/error and typed intents without owning data fetch.",
       "status": "partial",
-      "evidence": "The shared renderer and all four installed bindings implement controlled search, filter groups, counts, result states and commands. The integrated table filter pane matches the native 750/751 px available-width transition, with accordion groups, an adaptive modal and dock geometry. All 42 modal rectangles and 18 dock widths and inline offsets matched the installed original. The four registry groups and floor hierarchy match the original's combined result counts and rows in three engines, including through Supervisor Ingress. Standalone SearchFilters and the ready count, IME, veto, retry and toolbar focus remain covered. See registrySearchPlaceholderQualification, installedFilterPaneQualification and installedRegistryFacetsQualification. The installedCompactQueryGeometryAndTouch comparison matches the populated query box and clear glyph in all 48 cases and verifies 12 paired coarse-pointer journeys. The installedWideQueryGeometryAndTouch comparison aligns the first row in 24 wide touch cases and verifies query focus and clear activation at the adjacent targets. The installedIosRegistrySearch comparison verifies native iOS keyboard handling, viewport scale and zoom. Full-page raster, final remote CI and physical-device acceptance remain pending."
+      "evidence": "The shared renderer and all four installed bindings implement controlled search, filter groups, counts, result states and commands. The integrated table filter pane matches the native 750/751 px available-width transition, with accordion groups, an adaptive modal and dock geometry. All 42 modal rectangles and 18 dock widths and inline offsets matched the installed original. The four registry groups and floor hierarchy match the original's combined result counts and rows in three engines, including through Supervisor Ingress. Standalone SearchFilters and the ready count, IME, veto, retry and toolbar focus remain covered. See registrySearchPlaceholderQualification, installedFilterPaneQualification and installedRegistryFacetsQualification. The installedCompactQueryGeometryAndTouch comparison matches the populated query box and clear glyph in all 48 cases and verifies 12 paired coarse-pointer journeys. The installedWideQueryGeometryAndTouch comparison aligns the first row in 24 wide touch cases and verifies query focus and clear activation at the adjacent targets. The installedIosRegistrySearch comparison verifies native iOS keyboard handling, viewport scale and zoom. The installedAndroidCompanionRegistryJourney verifies real Companion touch input, the search targets, live appearance, editor cancellation and rotation. Full-page raster, final remote CI and physical-device acceptance remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C038",
@@ -15532,7 +15532,7 @@
     "androidCompanion": {
       "version": "2026.11.1-minimal",
       "status": "unverified",
-      "observation": "The official app in the disposable Android emulator rendered the stock Devices list in landscape. The direct link and opening the lab app from Supervisor did not display the installed list, leaving the installed search and native keyboard unverified. The lab entry point and emulator settings were restored and checked. Earlier Companion journeys belong to their recorded archives."
+      "observation": "The official app in the disposable Android emulator rendered the stock Devices list in landscape. The direct link and opening the lab app from Supervisor did not display the installed list with this archive. The lab entry point and emulator settings were restored and checked. The later installedAndroidCompanionRegistryJourney verifies the same touch cases with the current archive."
     },
     "sourceVerification": {
       "tests": 3152,
@@ -15600,6 +15600,50 @@
       "referenceWebKit": "58934a46ad3b817224d5e93069e70b2ad8d777cd8a82eb00f068b135606f72d3"
     },
     "remaining": "Physical iOS and Android, Companion, complete whole-page paint and matching-revision remote acceptance remain open."
+  },
+  "installedAndroidCompanionRegistryJourney": {
+    "candidate": {"revision": "d69f0d7f8e0bdc04bf9832303df99423b1f4949b", "coreArchiveSha256": "32cbca5081fba28beb955c029e7a89b762d53b1aabbd754eef43f272272cfdb7", "coreCohort": "sha256:22c45aeb62053369a68c08cd5b9a19ca96b05f0016eea6dbcee04f7d446d724b"},
+    "environment": {
+      "device": "Pixel 7 emulator, Android 17",
+      "officialCompanion": "2026.11.1-minimal",
+      "apkSha256": "28abf486cd489ae796c3b4072b2af42b3efdfd149cf82643e92f5ff7656e0215",
+      "webView": "158.0.8127.51",
+      "portraitPhysicalPixelsAndDensityDpi": [1080, 2400, 420],
+      "wideLandscapePhysicalPixelsAndDensityDpi": [3000, 1800, 320]
+    },
+    "transport": "The official app used its authenticated test server through the emulator's reverse tunnel. A loopback observer selected the temporary production app within the real Supervisor iframe. It checked the served files against the production manifest before adding observation to the HTML. All 17 protected assets matched, across 87 original asset responses. There were no reported browser errors.",
+    "portrait": {
+      "iframeViewportCssPixels": [412, 800],
+      "appearance": ["English light LTR", "Spanish dark RTL"],
+      "assertions": "Native touch and Android keyboard input filtered five fixture devices to one. The query and input focus survived the appearance update. Touching the localized Clear action restored all five results and returned focus to the input with the keyboard visible."
+    },
+    "wideLandscape": {
+      "iframeViewportCssPixels": [1159, 840],
+      "directions": ["rtl", "ltr"],
+      "queryAndClearHeightCssPixels": 30,
+      "clearWidthCssPixels": 26,
+      "logicalGapCssPixels": 6,
+      "edgeTouchInsideInputCssPixels": 2,
+      "clearTouchAboveVisibleButtonCssPixels": 5,
+      "assertions": "In each direction the first touch preserved the query and focused its field. The second cleared the query and restored focus and all five results. The native keyboard was visible during input and after clearing."
+    },
+    "editor": "In portrait a touch opened the filtered result and then its editor. Display name received focus and a draft from Android keyboard input. Cancel discarded the draft and returned focus to Edit device. Back to devices restored the original query and its sole matching result.",
+    "rotation": {
+      "orientationOnlyIframeViewportCssPixels": [916, 296],
+      "orientationOnlySelectedNewFrame": false,
+      "orientationOnlyRetainedQueryAndResult": true,
+      "forcedDisplaySettings": "An earlier trial that also changed the emulator's resolution and density recreated the frame and cleared the in-memory query."
+    },
+    "cleanup": "The original reverse tunnel, screen size, density and rotation settings were restored. The loopback observer was stopped and the temporary Supervisor route was removed and checked.",
+    "receiptSha256": {
+      "searchJourneys": "28e983b46e37e27899aeb9e71e56692187ca97687f5b8f3c741fd54f2c249dee",
+      "editor": "ef3fddc1c7ffd110c4ced827787f058627f9c6f3a7db901f4f0c4d312d99b6dd",
+      "orientationOnly": "17c9b655eef96aba4d6efd3e4adafa1817fcfa3a0b23e23b261a5fa08a7e8502",
+      "forcedDisplaySettings": "1722bddebbc9c5203320e1e9a1abecfff3e8ff5c50b353949622499a3f19b14f",
+      "protectedAssets": "6abdfc40529132abb2b3c968b458cdfe6808f81d3ebc125f9a2846abefc62fc6",
+      "emulatorRestored": "b44ed1068317b83488e97ce55572756219b402ebd5c69ec2c0f028c436258f11"
+    },
+    "remaining": "Physical Android and iOS, iOS Companion, whole-page raster agreement and matching-revision remote acceptance remain open."
   },
   "installedCompactQueryGeometryAndTouch": {
     "reference": "Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The stock Devices list and installed standalone production app use 63 demonstration records, the same search text Back Garden and the same visible Demo artwork. Test tabs use the same English strings and the corresponding direction. The stock renderer and styles supply the original controls.",
