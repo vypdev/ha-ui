@@ -35,6 +35,15 @@ test('menu presentation accepts grouped items and a link-only navigation chevron
   invalid(()=>menuState(input({items:[{id:'one',label:'Item',...patch}]})));
  }
 });
+test('menu choices snapshot one accepted checked command',()=>{
+ const first={id:'area',label:'Area',checked:true},second={id:'none',label:'No grouping',checked:false};
+ const state=menuState(input({items:[first,second]}));
+ expect(state.items.map(item=>item.checked)).toEqual([true,false]);
+ expect(menuState(state)).toEqual(state);
+ for(const choices of [[{...first,checked:'true'}],[{...first,href:'#area'}],[first,{...second,checked:true}]]){
+  invalid(()=>menuState(input({items:choices})));
+ }
+});
 test('vertical focus wraps and skips disabled entries without invoking or selecting anything',()=>{
  expect(moveMenuFocus(input(),null,'first')).toBe('one');expect(moveMenuFocus(input(),null,'last')).toBe('danger');expect(moveMenuFocus(input(),'one','next')).toBe('two');expect(moveMenuFocus(input(),'two','previous')).toBe('one');expect(moveMenuFocus(input(),'danger','next')).toBe('one');expect(moveMenuFocus(input(),'one','previous')).toBe('danger');expect(moveMenuFocus(input(),'off','next')).toBe('two');expect(moveMenuFocus(input(),'gone','next')).toBe('one');expect(moveMenuFocus(input(),'gone','previous')).toBe('danger');expect(moveMenuFocus(input({items:items.map(item=>({...item,disabled:true}))}),'one','next')).toBe(null);
  for(const [current,move]of [[null,'page'],['','next'],[7,'previous'],['\ud800','first']])invalid(()=>moveMenuFocus(input(),current,move));

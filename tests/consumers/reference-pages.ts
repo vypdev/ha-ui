@@ -227,6 +227,22 @@ async function exerciseStandalone(page: Page, url: string) {
     assert.ok(Math.abs(control.y + control.height / 2 - (controls[0].y + controls[0].height / 2)) <= 1);
     if (index > 0) assert.ok(control.x >= controls[index - 1].x + controls[index - 1].width);
   }
+  const groupMenuItem = (name: string) => page.getByRole('menuitem', {name, exact: true});
+  await group.press('Enter');
+  assert.equal(await groupMenuItem('Collapse all groups').isDisabled(), true);
+  await page.getByRole('menuitemradio', {name: 'Area', exact: true}).click();
+  const grouped = page.getByRole('button', {name: 'Group by Area', exact: true});
+  await grouped.press('Enter');
+  await groupMenuItem('Collapse all groups').click();
+  await table.getByRole('button', {name: /^Expand group Hall /}).waitFor();
+  assert.equal(await table.getByRole('button', {name: device, exact: true}).count(), 0);
+  assert.equal(await grouped.evaluate(element => element.matches(':focus')), true);
+  await grouped.press('Enter');
+  await groupMenuItem('Expand all groups').click();
+  await hall.waitFor();
+  await grouped.press('Enter');
+  await page.getByRole('menuitemradio', {name: 'No grouping', exact: true}).click();
+  await group.waitFor();
   await select.click();
   const selected = table.getByRole('checkbox', {name: `Select ${device}`, exact: true});
   await selected.check();
@@ -886,6 +902,43 @@ async function exerciseDeviceRelationships(page: Page, url: string) {
   assert.equal(await table.getByRole('row').count(), 2);
   await query.fill('');
 
+  const group = table.getByRole('button', {name: 'Group by', exact: true});
+  const choice = (name: string) => page.getByRole('menuitemradio', {name, exact: true});
+  const action = (name: string) => page.getByRole('menuitem', {name, exact: true});
+  await group.press('Enter');
+  assert.equal(await action('Collapse all').isDisabled(), true);
+  await choice('Floor').click();
+  const byFloor = table.getByRole('button', {name: 'Group by Floor', exact: true});
+  await table.getByRole('button', {name: /^Collapse group Basement .*3/u}).waitFor();
+  await byFloor.press('Enter');
+  await choice('Parent device').click();
+  const byParent = table.getByRole('button', {name: 'Group by Parent device', exact: true});
+  await table.getByRole('button', {name: /^Collapse group Main hub .*2/u}).waitFor();
+  await table.getByRole('button', {name: /^Collapse group Ungrouped .*1/u}).waitFor();
+  await query.fill('Child sensor');
+  await byParent.press('Enter');
+  await action('Collapse all').click();
+  await child.waitFor({state: 'hidden'});
+  await query.fill('');
+  await table.getByRole('button', {name: /^Expand group Ungrouped .*1/u}).waitFor();
+  await byParent.press('Enter');
+  await action('Expand all').click();
+  await child.waitFor();
+  await bridgeRow.waitFor();
+  await byParent.press('Enter');
+  await choice("Don't group").click();
+  await group.waitFor();
+
+  await table.getByRole('button', {name: 'Customize table', exact: true}).click();
+  const columns = table.locator('vyp-ha-dialog.column-settings');
+  await columns.getByRole('dialog', {name: 'Customize', exact: true}).waitFor();
+  await columns.getByRole('button', {name: 'Show column Floor', exact: true}).click();
+  await columns.getByRole('button', {name: 'Show column Parent device', exact: true}).click();
+  await columns.getByRole('button', {name: 'Done', exact: true}).click();
+  await childRow.getByRole('cell', {name: 'Main hub', exact: true}).waitFor();
+  await bridgeRow.getByRole('cell', {name: 'Basement', exact: true}).waitFor();
+  assert.equal(await table.locator('span[slot="cell-parent:hub"]').textContent(), '');
+
   await table.getByRole('button', {name: 'Filters', exact: true}).click();
   const filters = page.getByRole('complementary', {name: 'Filters', exact: true});
   await filters.getByRole('button', {name: 'Areas', exact: true}).click();
@@ -1461,7 +1514,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
       ];
       const app = mountConfiguration(document.querySelector('#device-context'), {context:'embedded', deviceList:'registry',
         appearance:{version:1, revision:0, locale:'en', theme:'light'}, devices, save:async()=>{},
-        registryCatalog:{floors:[], integrations:[], areas:[{id:'room', label:'Machine room', href:'#machine-room'},
+        registryCatalog:{floors:[{id:'basement', label:'Basement'}], integrations:[], areas:[
+          {id:'room', label:'Machine room', floorId:'basement', href:'#machine-room'},
           {id:'bay', label:'Service bay', href:'#service-bay'}]}});
       document.querySelector('#appearance').addEventListener('click',()=>app.updateAppearance({version:1, revision:1, locale:'es', direction:'rtl', theme:'dark'}));
     </script></html>`);

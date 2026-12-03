@@ -25,6 +25,8 @@ const paths = {
   next: 'M8.59 7.41 10 6 16 12 10 18 8.59 16.59 13.17 12Z',
   expand: 'M7.41 8.59 12 13.17 16.59 8.59 18 10 12 16 6 10Z',
   collapse: 'M7.41 15.41 12 10.83 16.59 15.41 18 14 12 8 6 14Z',
+  collapseAll: 'M16.59,5.41L15.17,4L12,7.17L8.83,4L7.41,5.41L12,10M7.41,18.59L8.83,20L12,16.83L15.17,20L16.58,18.59L12,14L7.41,18.59Z',
+  expandAll: 'M12,18.17L8.83,15L7.42,16.41L12,21L16.59,16.41L15.17,15M12,5.83L15.17,9L16.58,7.59L12,3L7.41,7.59L8.83,9L12,5.83Z',
   check: 'M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3M10 17 5 12 6.41 10.59 10 14.17 17.59 6.58 19 8Z',
   listChecks: 'M3,5H9V11H3V5M5,7V9H7V7H5M11,7H21V9H11V7M11,15H21V17H11V15M5,20L1.5,16.5L2.91,15.09L5,17.17L9.59,12.59L11,14L5,20Z',
   menuDown: 'M7,10L12,15L17,10H7Z',
@@ -301,6 +303,13 @@ export class HaDataTable extends LitElement {
     const group = this.#view!.groups.find(item => item.key === key);
     if (group && this.#state!.groupBy !== null) this.#request({kind: 'group-toggle', group: key, expanded: group.collapsed});
   }
+  #chooseGroup(id: string): boolean {
+    if (id !== 'collapse-all' && id !== 'expand-all') return this.#group(id === 'none' ? null : id.slice(7));
+    const {groupBy, rows} = this.#state!;
+    if (groupBy === null) return false;
+    const groups = [...new Set(rows.map(row => row.cells[groupBy] ?? null))];
+    return this.#request({kind: 'groups-toggle', groups, expanded: id === 'expand-all'});
+  }
   #selectionMode(): void {
     const state = this.#state!;
     if (state.selectable) this.#request({kind: 'selection-mode', enabled: !state.selectionMode});
@@ -467,9 +476,15 @@ export class HaDataTable extends LitElement {
     const integrated = state.search !== undefined;
     const separator = integrated ? ' ' : ' · ';
     const options = (columnsToShow: readonly DataTableColumn[]) => columnsToShow.map(({id, label}) => ({id: 'column-' + id, label}));
+    const grouping = options(groupable).map(item => ({...item, checked: item.id === `column-${groupBy}`}));
+    const ungrouped = {id: 'none', label: labels.clearGrouping, checked: groupBy === null};
     return html`
       ${groupable.length ? this.#menu('group', groupColumn ? `${labels.groupBy}${separator}${groupColumn.label}` : labels.groupBy,
-        [{id: 'none', label: labels.clearGrouping}, ...options(groupable)], id => this.#group(id === 'none' ? null : id.slice(7)), 'button', integrated) : nothing}
+        [
+          ...(integrated ? [...grouping, ungrouped] : [ungrouped, ...grouping]),
+          {id: 'collapse-all', label: labels.collapseAllGroups!, iconPath: paths.collapseAll, separatorBefore: true, disabled: groupBy === null},
+          {id: 'expand-all', label: labels.expandAllGroups!, iconPath: paths.expandAll, disabled: groupBy === null},
+        ], id => this.#chooseGroup(id), 'button', integrated) : nothing}
       ${sortable.length ? this.#menu('sort', sortColumn ? `${labels.sortBy}${separator}${sortColumn.label}` : labels.sortBy,
         options(sortable).map(item => sort && item.id === `column-${sort.column}` ? {...item, label: `${item.label} · ${labels[sort.direction]}`} : item),
         id => this.#sort(id.slice(7)), 'button', integrated) : nothing}

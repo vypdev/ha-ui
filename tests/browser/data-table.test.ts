@@ -27,6 +27,7 @@ function acceptView(state: DataTableState, intent: DataTableIntent): DataTableSt
     case 'group': return {...state, groupBy: intent.column, collapsed: []};
     case 'column-layout': return {...state, columnLayout: intent.layout};
     case 'group-toggle': return {...state, collapsed: intent.expanded ? state.collapsed.filter(key => key !== intent.group) : [...state.collapsed, intent.group]};
+    case 'groups-toggle': return {...state, collapsed: intent.expanded ? [] : intent.groups, page: 0};
     case 'page': return {...state, page: intent.page};
     case 'selection-mode': return {...state, selectionMode: intent.enabled};
     case 'selection': return {...state, selected: intent.checked ? [...new Set([...state.selected, ...intent.rows])] : state.selected.filter(id => !intent.rows.includes(id))};
@@ -67,14 +68,57 @@ test('explicit registration, desktop sorting, grouped keyboard controls and pagi
   await click('Previous page');
   await expect.element(button('Previous page')).toBeDisabled();
   await click('Group by · Area');
-  await userEvent.click(page.getByRole('menuitem', {name: 'No grouping'}));
+  await userEvent.click(page.getByRole('menuitemradio', {name: 'No grouping'}));
   expect(table.state?.groupBy).toBeNull();
   await click('Group by');
-  await userEvent.click(page.getByRole('menuitem', {name: 'Area'}));
+  await userEvent.click(page.getByRole('menuitemradio', {name: 'Area'}));
   expect(table.state?.groupBy).toBe('area');
   await click('Sort by · Entity');
   await userEvent.click(page.getByRole('menuitem', {name: 'Area'}));
   expect(table.state?.sort?.column).toBe('area');
+});
+
+test('proposes group expansion across every page and keeps a vetoed command open', async () => {
+  const search = searchFiltersState({label: 'Devices', searchLabel: 'Search devices'});
+  const table = await mount({search, pageSize: 2}, 360);
+  const requests: DataTableIntent[] = [];
+  let veto = true;
+  table.addEventListener('ha-data-table-request', event => {
+    requests.push(event.detail);
+    if (veto && event.detail.kind === 'groups-toggle') event.preventDefault();
+    if (!event.defaultPrevented) table.state = acceptView(table.state!, event.detail);
+  });
+  const item = (name: string) => page.getByRole('menuitem', {name, exact: true});
+  const collapse = item('Collapse all groups'), expand = item('Expand all groups');
+
+  await click('Group by');
+  await expect.element(collapse).toBeDisabled();
+  await expect.element(expand).toBeDisabled();
+  const area = page.getByRole('menuitemradio', {name: 'Area', exact: true});
+  await expect.element(page.getByRole('menuitemradio', {name: 'No grouping'})).toHaveAttribute('aria-checked', 'true');
+  await userEvent.click(area);
+  await click('Group by Area');
+  await expect.element(area).toHaveAttribute('aria-checked', 'true');
+  await expect.element(page.getByRole('separator')).toBeVisible();
+  await userEvent.click(collapse);
+  expect(requests.at(-1)).toEqual({kind: 'groups-toggle', groups: ['Hall', 'Garage', null], expanded: false});
+  expect(table.state!.collapsed).toEqual([]);
+  await expect.element(collapse).toBeVisible();
+
+  veto = false;
+  await userEvent.click(collapse);
+  expect(table.state!.collapsed).toEqual(['Hall', 'Garage', null]);
+  await expect.element(collapse).not.toBeInTheDocument();
+  await expect.poll(() => button('Group by Area').element().matches(':focus')).toBe(true);
+  await click('Next page');
+  await expect.element(button(/^Expand group Ungrouped /)).toBeVisible();
+  await click('Group by Area');
+  await userEvent.click(expand);
+  expect(requests.at(-1)).toEqual({kind: 'groups-toggle', groups: ['Hall', 'Garage', null], expanded: true});
+  expect(table.state!.collapsed).toEqual([]);
+  expect(table.state!.page).toBe(0);
+  await expect.element(button('Entry')).toBeVisible();
+  await expect.poll(() => button('Group by Area').element().matches(':focus')).toBe(true);
 });
 
 test('captures and restores table body scroll without changing page scroll or focus', async () => {
@@ -380,7 +424,7 @@ test('combines the toolbar at desktop width and adapts to both a docked pane and
   await click('Enter selection mode');
   await expect.element(page.getByRole('checkbox', {name: 'Select all rows on this page'})).toBeVisible();
   await click('Group by');
-  await page.getByRole('menuitem', {name: 'Area', exact: true}).click();
+  await page.getByRole('menuitemradio', {name: 'Area', exact: true}).click();
   expect(table.state?.groupBy).toBe('area');
   await expect.element(button('Group by Area')).toBeVisible();
   await click('Sort by');
@@ -778,6 +822,7 @@ test('ignores stale sorting, grouping, selection and row actions after accepted 
   row.dispatchEvent(new Event('click'));
   prev.dispatchEvent(new Event('click'));
   expect(command(groupMenu, 'column-area')).toBe(false);
+  expect(command(groupMenu, 'collapse-all')).toBe(false);
   expect(selection('change')).toBe(false);
   table.state = {...table.state!, rows: [{...table.state!.rows[0], cells: {}, selectable: false}], selectable: true, selectionMode: true};
   expect(selection('change')).toBe(false);

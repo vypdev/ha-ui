@@ -59,6 +59,11 @@ Set `separatorBefore: true` on an item to start a new visual group. The
 separator has no focus target. A link can set `navigationChevron: true` to
 show a decorative chevron that follows the current text direction.
 
+For mutually exclusive commands, set `checked` to `true` or `false`. These
+commands expose `menuitemradio` and announce the accepted choice. At most one
+command can be checked. The application updates the checked state when it
+accepts a choice.
+
 `ha-menu-request` carries `{open, reason}`. Reasons are `trigger`, `keyboard`,
 `escape`, `outside`, `blur`, `select` and `unavailable`; opening is valid only for
 trigger or keyboard requests. `ha-menu-select` carries `{id, kind}` where kind

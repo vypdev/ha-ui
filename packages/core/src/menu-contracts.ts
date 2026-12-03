@@ -9,6 +9,7 @@ export interface MenuItem {
  readonly href:string|null;
  readonly disabled:boolean;
  readonly current:boolean;
+ readonly checked?:boolean;
  readonly danger:boolean;
  readonly iconPath:string|null;
  readonly separatorBefore?:true;
@@ -31,16 +32,17 @@ export function menuState(raw:unknown):MenuState{
   const length=source.length,items:MenuItem[]=[];if(!Number.isSafeInteger(length)||length<1||length>256)throw new MenuInputError();
   for(let index=0;index<length;index++){
    if(!Object.hasOwn(source,index))throw new MenuInputError();
-   const {id,label:itemLabel,href,disabled:itemDisabled,current=false,danger=false,iconPath,
+   const {id,label:itemLabel,href,disabled:itemDisabled,current=false,checked,danger=false,iconPath,
     separatorBefore=false,navigationChevron=false}=record(source[index],
-    ['id','label','href','disabled','current','danger','iconPath','separatorBefore','navigationChevron'],['id','label']);
+    ['id','label','href','disabled','current','checked','danger','iconPath','separatorBefore','navigationChevron'],['id','label']);
    if(typeof danger!=='boolean'||typeof separatorBefore!=='boolean'||typeof navigationChevron!=='boolean')throw new MenuInputError();
    const item=interactiveRowState({id,label:itemLabel,href,disabled:itemDisabled,current,iconPath});
    if(navigationChevron&&item.href===null)throw new MenuInputError();
-   items.push(Object.freeze({id:item.id,label:item.label,href:item.href,disabled:item.disabled,current:item.current,danger,
+   if(checked!==undefined&&(typeof checked!=='boolean'||item.href!==null))throw new MenuInputError();
+   items.push(Object.freeze({id:item.id,label:item.label,href:item.href,disabled:item.disabled,current:item.current,danger,...(checked===undefined?{}:{checked}),
     iconPath:item.iconPath,...(separatorBefore?{separatorBefore:true}:{}),...(navigationChevron?{navigationChevron:true}:{})}));
   }
-  if(new Set(items.map(item=>item.id)).size!==length||items.filter(item=>item.current).length>1)throw new MenuInputError();
+  if(new Set(items.map(item=>item.id)).size!==length||items.filter(item=>item.current).length>1||items.filter(item=>item.checked).length>1)throw new MenuInputError();
   return Object.freeze({label,items:Object.freeze(items),open,disabled,placement:placement as MenuPlacement,trigger});
  });
 }

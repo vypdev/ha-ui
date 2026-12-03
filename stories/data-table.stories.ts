@@ -25,6 +25,11 @@ export const Interactive: Story = {
     await waitFor(() => expect(table.state?.collapsed).toEqual(['Utility room']));
     propose({kind: 'group-toggle', group: 'Utility room', expanded: true});
     await waitFor(() => expect(table.state?.collapsed).toHaveLength(0));
+    const groups = ['Living room', 'Utility room', 'Kitchen'];
+    propose({kind: 'groups-toggle', groups, expanded: false});
+    await waitFor(() => expect(table.state?.collapsed).toEqual(groups));
+    propose({kind: 'groups-toggle', groups, expanded: true});
+    await waitFor(() => expect(table.state?.collapsed).toHaveLength(0));
     propose({kind: 'selection-mode', enabled: true});
     await waitFor(() => expect(table.state?.selectionMode).toBe(true));
     propose({kind: 'selection', scope: 'row', rows: ['meter'], checked: true});

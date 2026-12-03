@@ -28,6 +28,14 @@ table.addEventListener('ha-data-table-request', event => {
 
 Columns and row IDs are stable and unique. Cell values are literal text, finite numbers, booleans or null. Row and action icons are validated SVG paths. Rows and action labels can contain literal text such as markup. The renderer displays it as text. Sorting is stable, uses the supplied locale, and keeps missing values at the end. Groups are ordered by their values, with the current direction when sorted by the grouping column. A collapsed group keeps its header visible. Page numbers are zero-based in the model and one-based in the UI.
 
+With an active grouping column, the Group by menu offers **Collapse all groups** and
+**Expand all groups**. Both send a cancelable `groups-toggle` request with `expanded`
+and the unique group keys from the supplied rows before pagination. A missing group
+value is represented by `null`. The example accepts collapse by assigning those
+keys to `collapsed` and accepts expand by clearing `collapsed`. An application can
+keep other keys it owns when its supplied rows represent a filter or a server page.
+Override `labels.collapseAllGroups` and `labels.expandAllGroups` to customize the text.
+
 For a row with an `iconPath`, project an application-owned `<img alt="">` with
 `slot="icon-ROW_ID"` to show a 24 × 24 px integration mark. The path is the
 fallback when the image is absent. The slot is decorative and excluded from

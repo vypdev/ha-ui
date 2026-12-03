@@ -37,22 +37,23 @@ export function createRegistryFilters(catalog: RegistryFilterCatalog | undefined
       }
     }
     const items: LocationOption[] = [];
-    const floorIds = new Set(floors.map(floor => floor.id));
+    const floorNames = new Map(floors.map(floor => [floor.id, floor.label]));
     const areaOption = (area: (typeof knownAreas)[number]): LocationOption => ({
       id: optionId('area', area.id), label: area.label, iconPath: area.iconPath ?? registryAreaPath,
-      ...(area.floorId && floorIds.has(area.floorId) ? {parentId: optionId('floor', area.floorId)} : {}),
+      ...(area.floorId && floorNames.has(area.floorId) ? {parentId: optionId('floor', area.floorId)} : {}),
     });
     for (const floor of floors) {
       items.push({id: optionId('floor', floor.id), label: floor.label, iconPath: floor.iconPath ?? paths.floor});
       for (const area of locations.values()) if (area.floorId === floor.id) items.push(areaOption(area));
     }
-    for (const area of locations.values()) if (!area.floorId || !floorIds.has(area.floorId)) items.push(areaOption(area));
-    return {locations, items};
+    for (const area of locations.values()) if (!area.floorId || !floorNames.has(area.floorId)) items.push(areaOption(area));
+    return {locations, items, floorNames};
   }
 
   function resolve(devices: readonly Device[], copy: Copy, locale: string, direction: 'ltr' | 'rtl') {
     const lookup = new Map(devices.map(device => [device.id, device]));
-    const {locations, items} = locationOptions(lookup, copy);
+    const {locations, items, floorNames} = locationOptions(lookup, copy);
+    const parents = new Set(devices.map(device => device.parentDeviceId));
     const integrations = new Map(catalog?.integrations.map(item => [optionId('integration', item.id),
       {label: item.label, iconPath: item.iconPath ?? paths.integration}]));
     const labels = new Map(getLabels(copy).map(item => [optionId('label', item.id),
@@ -106,11 +107,17 @@ export function createRegistryFilters(catalog: RegistryFilterCatalog | undefined
       const parent = device.parentDeviceId ? lookup.get(device.parentDeviceId) : undefined;
       const via = device.viaDeviceId ? lookup.get(device.viaDeviceId) : undefined;
       const effectiveArea = effectiveDeviceArea(device, lookup);
-      if (effectiveArea !== null) return {label: locations.get(effectiveArea)?.label ?? effectiveArea, parentName: parent?.name};
       const viaArea = via && effectiveDeviceArea(via, lookup);
+      const floorId = locations.get(effectiveArea ?? viaArea ?? '')?.floorId;
       const separator = direction === 'rtl' ? ' ◂ ' : ' ▸ ';
-      const label = via && viaArea ? `${locations.get(viaArea)?.label ?? viaArea}${separator}${via.name}` : via?.name;
-      return {label: label ?? null, parentName: parent?.name};
+      const viaLabel = via && viaArea ? `${locations.get(viaArea)?.label ?? viaArea}${separator}${via.name}` : via?.name;
+      const label = effectiveArea === null ? viaLabel : locations.get(effectiveArea)?.label ?? effectiveArea;
+      return {
+        label: label ?? null,
+        floorName: floorId ? floorNames.get(floorId) ?? null : null,
+        parentName: parent?.name,
+        familyName: parent?.name ?? (parents.has(device.id) ? device.name : null),
+      };
     }
     return {groups, available, location};
   }

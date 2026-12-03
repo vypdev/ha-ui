@@ -26,7 +26,7 @@ export interface DataTableColumnLayout {
   readonly hidden: readonly string[];
   readonly showIcons: boolean;
 }
-export type DataTableAction = Omit<MenuItem, 'href' | 'current'>;
+export type DataTableAction = Omit<MenuItem, 'href' | 'current' | 'checked'>;
 export interface DataTableRow {
   readonly id: string;
   readonly cells: Readonly<Record<string, DataTableCell>>;
@@ -39,8 +39,10 @@ export interface DataTableLabels {
   readonly actions: string;
   readonly clearGrouping: string;
   readonly collapseGroup: string;
+  readonly collapseAllGroups?: string;
   readonly empty: string;
   readonly expandGroup: string;
+  readonly expandAllGroups?: string;
   readonly groupBy: string;
   readonly icon: string;
   readonly noGroup: string;
@@ -84,6 +86,7 @@ export type DataTableIntent =
   | Readonly<{kind: 'group'; column: string | null}>
   | Readonly<{kind: 'column-layout'; layout: DataTableColumnLayout}>
   | Readonly<{kind: 'group-toggle'; group: DataTableCell; expanded: boolean}>
+  | Readonly<{kind: 'groups-toggle'; groups: readonly DataTableCell[]; expanded: boolean}>
   | Readonly<{kind: 'selection'; rows: readonly string[]; checked: boolean; scope: 'row' | 'page'}>
   | Readonly<{kind: 'selection-mode'; enabled: boolean}>
   | Readonly<{kind: 'page'; page: number}>
@@ -95,12 +98,14 @@ export class DataTableInputError extends Error {
   constructor() {super('invalid_data_table'); this.name = 'DataTableInputError';}
 }
 
-const labelsEn: DataTableLabels = {actions: 'Actions', clearGrouping: 'No grouping', collapseGroup: 'Collapse group',
-  empty: 'No results', expandGroup: 'Expand group', groupBy: 'Group by', icon: 'Icon', noGroup: 'Ungrouped', openSelection: 'Enter selection mode',
+const labelsEn: Required<DataTableLabels> = {actions: 'Actions', clearGrouping: 'No grouping', collapseGroup: 'Collapse group',
+  collapseAllGroups: 'Collapse all groups', empty: 'No results', expandGroup: 'Expand group', expandAllGroups: 'Expand all groups',
+  groupBy: 'Group by', icon: 'Icon', noGroup: 'Ungrouped', openSelection: 'Enter selection mode',
   closeSelection: 'Exit selection mode', page: 'Page', pageOf: 'of', previousPage: 'Previous page', nextPage: 'Next page',
   selectPage: 'Select all rows on this page', selectRow: 'Select', sortBy: 'Sort by', ascending: 'Ascending', descending: 'Descending', yes: 'Yes', no: 'No'};
-const labelsEs: DataTableLabels = {actions: 'Acciones', clearGrouping: 'Sin agrupación', collapseGroup: 'Contraer grupo',
-  empty: 'No hay resultados', expandGroup: 'Expandir grupo', groupBy: 'Agrupar por', icon: 'Icono', noGroup: 'Sin grupo', openSelection: 'Acceder al modo de selección',
+const labelsEs: Required<DataTableLabels> = {actions: 'Acciones', clearGrouping: 'Sin agrupación', collapseGroup: 'Contraer grupo',
+  collapseAllGroups: 'Contraer todos los grupos', empty: 'No hay resultados', expandGroup: 'Expandir grupo', expandAllGroups: 'Expandir todos los grupos',
+  groupBy: 'Agrupar por', icon: 'Icono', noGroup: 'Sin grupo', openSelection: 'Acceder al modo de selección',
   closeSelection: 'Salir del modo de selección', page: 'Página', pageOf: 'de', previousPage: 'Página anterior', nextPage: 'Página siguiente',
   selectPage: 'Seleccionar todas las filas de esta página', selectRow: 'Seleccionar', sortBy: 'Ordenar por', ascending: 'Ascendente', descending: 'Descendente', yes: 'Sí', no: 'No'};
 
@@ -249,7 +254,7 @@ export function dataTableState(raw: unknown): DataTableState {
 }
 
 export function dataTableIntent(raw: unknown): DataTableIntent {
-  const kind = record(raw, ['kind', 'column', 'direction', 'group', 'expanded', 'rows', 'checked', 'scope', 'rowId', 'enabled', 'page', 'actionId', 'layout']).kind;
+  const kind = record(raw, ['kind', 'column', 'direction', 'group', 'groups', 'expanded', 'rows', 'checked', 'scope', 'rowId', 'enabled', 'page', 'actionId', 'layout']).kind;
   switch (kind) {
     case 'sort': {
       const {column, direction: order} = record(raw, ['kind', 'column', 'direction']);
@@ -269,6 +274,10 @@ export function dataTableIntent(raw: unknown): DataTableIntent {
     case 'group-toggle': {
       const {group, expanded} = record(raw, ['kind', 'group', 'expanded']);
       return Object.freeze({kind, group: cell(group), expanded: flag(expanded)});
+    }
+    case 'groups-toggle': {
+      const {groups, expanded} = record(raw, ['kind', 'groups', 'expanded']);
+      return Object.freeze({kind, groups: unique(list(groups, maxRows, cell)), expanded: flag(expanded)});
     }
     case 'selection': {
       const {rows, checked, scope} = record(raw, ['kind', 'rows', 'checked', 'scope']);

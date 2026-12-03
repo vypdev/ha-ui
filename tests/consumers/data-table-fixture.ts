@@ -17,6 +17,7 @@ export function applyInstalledTable(state: DataTableState, detail: DataTableInte
   switch (detail.kind) {
     case 'sort': return {...state, sort: {column: detail.column, direction: detail.direction}};
     case 'group': return {...state, groupBy: detail.column};
+    case 'groups-toggle': return {...state, collapsed: detail.expanded ? [] : detail.groups, page: 0};
     case 'column-layout': return {...state, columnLayout: detail.layout};
     case 'selection-mode': return {...state, selectionMode: detail.enabled};
     case 'selection': return {...state, selected: detail.checked ? [...new Set([...state.selected, ...detail.rows])] : state.selected.filter(id => !detail.rows.includes(id))};

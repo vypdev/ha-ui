@@ -183,7 +183,15 @@ export async function exerciseFrameworkSettings(page:Page){
  await table.getByRole('button',{name:'Previous page',exact:true}).click();
  await table.getByText('Page 1 of 2',{exact:true}).waitFor();
  await table.getByRole('button',{name:'Group by',exact:true}).click();
- await menu.getByRole('menuitem',{name:'Area',exact:true}).click();
+ await menu.getByRole('menuitemradio',{name:'Area',exact:true}).click();
+ await table.getByRole('button',{name:/^Collapse group Hall /}).waitFor();
+ const grouped=table.getByRole('button',{name:'Group by · Area',exact:true});
+ await grouped.click();
+ await menu.getByRole('menuitem',{name:'Collapse all groups',exact:true}).click();
+ await table.getByRole('button',{name:/^Expand group Hall /}).waitFor();
+ assert.equal(await grouped.evaluate(element=>element.matches(':focus')),true);
+ await grouped.click();
+ await menu.getByRole('menuitem',{name:'Expand all groups',exact:true}).click();
  await table.getByRole('button',{name:/^Collapse group Hall /}).waitFor();
  assert.equal(await row.isChecked(),true);
  const search=page.locator('#bound-search');

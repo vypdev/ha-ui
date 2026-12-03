@@ -52,6 +52,7 @@ function accept(state: DataTableState, intent: Exclude<DataTableIntent, {kind: '
     case 'group': return {groupBy: intent.column, collapsed: [], page: 0};
     case 'column-layout': return {columnLayout: intent.layout};
     case 'group-toggle': return {collapsed: intent.expanded ? state.collapsed.filter(key => key !== intent.group) : [...state.collapsed, intent.group]};
+    case 'groups-toggle': return {collapsed: intent.expanded ? [] : intent.groups, page: 0};
     case 'selection-mode': return {selectionMode: intent.enabled};
     case 'selection': return {selected: intent.checked ? [...new Set([...state.selected, ...intent.rows])] : state.selected.filter(id => !intent.rows.includes(id))};
     case 'page': return {page: intent.page};

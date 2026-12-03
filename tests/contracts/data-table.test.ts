@@ -18,6 +18,9 @@ test('validates inert columns, cell values, actions, localized labels and curren
     expect(Object.isFrozen(frozen)).toBe(true);
   }
   expect(dataTableState({label, columns}).labels.nextPage).toBe('Next page');
+  expect(dataTableState({label, columns, locale: 'es', labels: {collapseAllGroups: 'Contraer todo'}}).labels).toMatchObject({
+    collapseAllGroups: 'Contraer todo', expandAllGroups: 'Expandir todos los grupos',
+  });
   const invalidRows = [{...row, cells: {typo: false}}, {...row, cells: {name: NaN}}, {...row, cells: {power: 90n}},
     {...row, iconPath: '<svg/>'}, {...row, actions: [{id: 'x'.repeat(97), label: 'Edit'}]},
     {...row, actions: [{id: 'edit', label: ''}]}, {...row, actions: [{id: 'edit', label: 'Edit', href: '#x'}]}, {...row, openable: 1}];
@@ -128,7 +131,8 @@ test('projects stable natural sort, grouped pagination, collapsed groups and vis
 test('checks every typed request and rejects unrecognized keys and mass selections', () => {
   const intents = [{kind: 'sort', column: 'name', direction: 'descending'}, {kind: 'group', column: 'area'}, {kind: 'group', column: null},
     {kind: 'column-layout', layout: {order: ['name', 'area'], hidden: ['area'], showIcons: true}},
-    {kind: 'group-toggle', group: false, expanded: true}, {kind: 'selection', scope: 'row', rows: ['light'], checked: true},
+    {kind: 'group-toggle', group: false, expanded: true}, {kind: 'groups-toggle', groups: ['Hall', false, null], expanded: false},
+    {kind: 'groups-toggle', groups: [], expanded: true}, {kind: 'selection', scope: 'row', rows: ['light'], checked: true},
     {kind: 'selection', scope: 'page', rows: ['light', 'door'], checked: false}, {kind: 'selection-mode', enabled: false},
     {kind: 'page', page: 1}, {kind: 'open-row', rowId: 'light'}, {kind: 'row-action', rowId: 'light', actionId: 'edit'}];
   for (const intent of intents) expect(dataTableIntent(intent)).toEqual(intent);
@@ -136,6 +140,9 @@ test('checks every typed request and rejects unrecognized keys and mass selectio
   for (const raw of [{kind: 'unknown'}, {...selection, scope: 'all'}, {...selection, rows: []}, {...selection, rows: ['a', 'b']},
     {...selection, scope: 'page', rows: ['a', 'a']}, {...selection, checked: 'false'}, {kind: 'sort', column: 'name', direction: 'up'},
     {kind: 'page', page: 2, rowId: 'other'}]) expect(() => dataTableIntent(raw)).toThrow('invalid_data_table');
+  for (const groups of [['Hall', 'Hall'], [Number.NaN], [{id: 'Hall'}]]) {
+    expect(() => dataTableIntent({kind: 'groups-toggle', groups, expanded: false})).toThrow('invalid_data_table');
+  }
   for (const layout of [{order: [], hidden: []}, {order: ['name'], hidden: ['name']}, {order: ['name'], hidden: ['area']}]) {
     expect(() => dataTableIntent({kind: 'column-layout', layout: {...layout, showIcons: true}})).toThrow('invalid_data_table');
   }
