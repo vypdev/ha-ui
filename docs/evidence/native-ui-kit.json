@@ -963,7 +963,7 @@
       ],
       "scenario": "Search/filter/action pattern exposes query, clear, active filters, result count, loading/empty/error and typed intents without owning data fetch.",
       "status": "partial",
-      "evidence": "The shared renderer and all four installed bindings implement controlled search, filter groups, counts, result states and commands. The integrated table filter pane matches the native 750/751 px available-width transition, with accordion groups, an adaptive modal and dock geometry. All 42 modal rectangles and 18 dock widths and inline offsets matched the installed original. The four registry groups and floor hierarchy match the original's combined result counts and rows in three engines, including through Supervisor Ingress. Standalone SearchFilters and the ready count, IME, veto, retry and toolbar focus remain covered. See registrySearchPlaceholderQualification, installedFilterPaneQualification and installedRegistryFacetsQualification. The installedCompactQueryGeometryAndTouch comparison matches the populated query box and clear glyph in all 48 cases and verifies 12 paired coarse-pointer journeys. The installedWideQueryGeometryAndTouch comparison aligns the first row in 24 wide touch cases and verifies query focus and clear activation at the adjacent targets. The installedIosRegistrySearch comparison verifies native iOS keyboard handling, viewport scale and zoom. The installedAndroidCompanionRegistryJourney verifies real Companion touch input, the search targets, live appearance, editor cancellation and rotation. Full-page raster, final remote CI and physical-device acceptance remain pending."
+      "evidence": "The shared renderer and all four installed bindings implement controlled search, filter groups, counts, result states and commands. The integrated table filter pane matches the native 750/751 px available-width transition, with accordion groups, an adaptive modal and dock geometry. All 42 modal rectangles and 18 dock widths and inline offsets matched the installed original. The four registry groups and floor hierarchy match the original's combined result counts and rows in three engines, including through Supervisor Ingress. Standalone SearchFilters and the ready count, IME, veto, retry and toolbar focus remain covered. See registrySearchPlaceholderQualification, installedFilterPaneQualification and installedRegistryFacetsQualification. The installedCompactQueryGeometryAndTouch comparison matches the populated query box and clear glyph in all 48 cases and verifies 12 paired coarse-pointer journeys. The installedWideQueryGeometryAndTouch comparison aligns the first row in 24 wide touch cases and verifies query focus and clear activation at the adjacent targets. The installedIosRegistrySearch comparison verifies native iOS keyboard handling, viewport scale and zoom. The installedAndroidCompanionRegistryJourney verifies touch input, the search targets, live appearance, editor cancellation and rotation. The installedIosCompanionRegistryJourney verifies touch and text input at scale 1, live appearance, clear and editor cancellation in the official simulator build. Full-page raster, final remote CI and physical-device acceptance remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C038",
@@ -1183,7 +1183,7 @@
       ],
       "scenario": "Real touch/virtual keyboard and Companion contexts receive explicit device/human evidence; absent execution stays pending and blocks the corresponding claim.",
       "status": "partial",
-      "evidence": "Official Android Companion opened genuine Supervisor Ingress in an Android 17 emulator. With the visible Android keyboard, the installed reference filtered to one result, opened the device and editor, showed required-name validation, canceled, saved a new name, and returned to the retained search. The ef009f0 bundle repeats the journey in English light LTR and Spanish dark RTL in WebView 158. The keyboard boundary is at the same physical y-coordinate in the stock editor and both reference appearances. The 4be20f2 package closes a clean editor on a downward swipe, preserves a draft entered with the native keyboard during the same swipe, and restores the opener and original value on explicit Cancel. Physical Android and iOS Companion evidence remains pending. See androidCompanionIngressJourney, androidCompanionCurrentIngressQualification and registryEditorSheetTouchQualification."
+      "evidence": "Official Android Companion opened genuine Supervisor Ingress in an Android 17 emulator. With the visible Android keyboard, the installed reference filtered to one result, opened the device and editor, showed required-name validation, canceled, saved a new name, and returned to the retained search. The ef009f0 bundle repeats the journey in English light LTR and Spanish dark RTL in WebView 158. The keyboard boundary is at the same physical y-coordinate in the stock editor and both reference appearances. The 4be20f2 package closes a clean editor on a downward swipe, preserves a draft entered with the native keyboard during the same swipe, and restores the opener and original value on explicit Cancel. The official iOS Companion simulator build opened the same protected production package, accepted native touch and simulator key input, and retained query and focus through presentation changes. The stock and package WKWebView searches both showed the keyboard accessory bar without visible keys. Physical Android and iOS Companion and the iOS Companion software keyboard remain pending. See androidCompanionIngressJourney, androidCompanionCurrentIngressQualification, registryEditorSheetTouchQualification and installedIosCompanionRegistryJourney."
     },
     {
       "id": "HAUI-NativeKit-I46-C059",
@@ -9420,7 +9420,7 @@
   "remainingLimits": [
     "Installed common primitives, application composition, HA presentation and context consumers have recorded evidence. Whole-page visual comparisons and final-revision acceptance remain open.",
     "The remaining native 200% zoom matrix includes Menu and Expansion, which already passed Spanish and dark at 320px in desktop Chrome. The independent stock textarea comparison is recorded for light and dark with Chromium paint residuals.",
-    "Physical touch, virtual keyboard and Companion evidence remain pending on Android and iOS. The Android emulator has a recorded Companion journey and a comparison with the stock editor while the keyboard is visible. VoiceOver is deferred at the user's request.",
+    "Physical touch, virtual keyboard and Companion evidence remain pending on Android and iOS. Both official Companion apps have authenticated Ingress journeys on the current package in an emulator or simulator. The Android keyboard was visible during its journey. In iOS Companion the simulator supplied native text input while visible software keys were absent for both the kit and the stock search. MobileSafari independently passed the visible iOS keyboard journey. VoiceOver is deferred at the user's request.",
     "No package publication, deployment or application adoption is asserted"
   ],
   "installedTextareaThemeComparison": {
@@ -15643,7 +15643,49 @@
       "protectedAssets": "6abdfc40529132abb2b3c968b458cdfe6808f81d3ebc125f9a2846abefc62fc6",
       "emulatorRestored": "b44ed1068317b83488e97ce55572756219b402ebd5c69ec2c0f028c436258f11"
     },
-    "remaining": "Physical Android and iOS, iOS Companion, whole-page raster agreement and matching-revision remote acceptance remain open."
+    "remaining": "Physical Android and iOS, whole-page raster agreement and final remote acceptance remain open. The installedIosCompanionRegistryJourney records the same archive in the official iOS simulator build."
+  },
+  "installedIosCompanionRegistryJourney": {
+    "candidate": {"revision": "d69f0d7f8e0bdc04bf9832303df99423b1f4949b", "coreArchiveSha256": "32cbca5081fba28beb955c029e7a89b762d53b1aabbd754eef43f272272cfdb7", "coreCohort": "sha256:22c45aeb62053369a68c08cd5b9a19ca96b05f0016eea6dbcee04f7d446d724b"},
+    "environment": {
+      "device": "iPhone 18 Pro Simulator, iOS 27.2, device pixel ratio 3",
+      "officialCompanion": "2026.12.0, simulator bundle io.robbie.HomeAssistant.dev",
+      "sourceRevision": "fb2ed4d2c8fe3d58e346506896366354bee16c98",
+      "officialCiRun": "https://github.com/home-assistant/iOS/actions/runs/46364817405",
+      "officialCiArtifactId": 15353477756,
+      "simulatorArchiveSha256": "0be86cdd602b5c1b29f42f7cab2fb6b2c3deed40fa75cfeab70bdc8692056c4d",
+      "homeAssistant": "Home Assistant OS 18.4, Core 2026.11.3 / frontend 20261028.8, Supervisor 2026.11.0, isolated fixture"
+    },
+    "transport": {
+      "context": "The official simulator app authenticated normally to the isolated Home Assistant instance. Its WKWebView opened the packed reference in a genuine Supervisor iframe. A loopback observer verified response bytes against the installed package manifest before adding observation to the page.",
+      "matchingProtectedResponses": 56,
+      "distinctProtectedAssets": 17,
+      "observedBrowserErrors": 0
+    },
+    "search": {
+      "iframeViewportCssPixels": [402, 738],
+      "companionViewportCssPixels": [402, 874],
+      "iframeScale": 1,
+      "restingQueryBoxCssPixels": [79, 8.5, 270, 38],
+      "focusedQueryBoxCssPixels": [79, 8.5, 269.9921875, 37.994140625],
+      "appearance": ["English light LTR", "Spanish dark RTL"],
+      "assertions": "A trusted touch focused the query. Native simulator key input entered and verified each character of Unbranded, filtering five fixture devices to one. The query and focus survived the appearance update in the same frame. A touch two CSS pixels inside the input's logical end preserved the query. Touching the localized Clear action restored all five results and input focus. The input used a 16 CSS pixel focus size with a 14 CSS pixel rendered type size."
+    },
+    "editor": "A native touch opened the filtered result and its editor in Spanish dark RTL. Native simulator key input appended a character to the Display name draft. Cancel discarded the draft and returned focus to Edit device. Back to devices restored the original query and its sole matching result.",
+    "softwareKeyboardComparison": "The package in Ingress and the stock Devices search in the same official app both focused by trusted touch and displayed a caret and keyboard accessory bar without visible software keys. Both kept the 402 by 874 CSS pixel WKWebView viewport at scale 1 with no visual viewport transition. The package behavior persisted after a simulator reboot. This qualifies native key input and focus in Companion. Full software keyboard presentation is covered independently in simulated MobileSafari and remains open in physical Companion.",
+    "cleanup": "The synthetic Mobile App registration and protected Supervisor route were removed. The original registrations were verified, the loopback observer stopped and the temporary iPhone simulator was deleted.",
+    "receiptSha256": {
+      "officialArtifactMetadata": "a8dce624017d7c41b20b8b330ee81e6027c09685ccb173f14f26fa0b8f582767",
+      "search": "fc8a004954c4d16596b2b9322c3935ec26ee1bb20905de655368398f6d5cb3bc",
+      "editor": "2729abb6731729d35c5088eef556de8c9765cc6777f0ce9e63c6d92e53b27dd2",
+      "protectedAssets": "239b071bf1a963facf3ed9f5d6dba7e656ad5612a43268940222d3fa6444b6a6",
+      "candidateKeyboard": "f0a8622db5d9ad9c25be2c314490ec0b9ff7052c144e4892377915ae073e04c9",
+      "candidateKeyboardCaptureAfterReboot": "11f36ca76d27d5719685710da97f442a7cf20b4c7722893ef8842f8c3645c48c",
+      "stockFocus": "0f251b2d61bcc9eb38d000b58e71d27914c3699a6ec3b386b93173801d29b727",
+      "stockFocusedCapture": "091cd12f16098763cbe98078f0b6f83894c91f17f9b1d1181b59fbf8f9d8802e",
+      "cleanup": "05099b782e98dd0fa4cf3621341459e513458db349c640fa9c5fba28a57585b0"
+    },
+    "remaining": "Physical Android and iOS including the iOS Companion software keyboard, whole-page raster agreement and final remote acceptance remain open."
   },
   "installedCompactQueryGeometryAndTouch": {
     "reference": "Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The stock Devices list and installed standalone production app use 63 demonstration records, the same search text Back Garden and the same visible Demo artwork. Test tabs use the same English strings and the corresponding direction. The stock renderer and styles supply the original controls.",

@@ -6,7 +6,7 @@ import {exerciseCardVisual} from './card-visual.ts';
 import {exerciseInstalledCard} from '../consumers/cards.ts';
 import {exerciseFieldVisual} from './field-visual.ts';
 import {exerciseSelectVisual} from './select-visual.ts';
-import {exerciseSelectMultipleVisual} from './select-multiple-visual.ts';
+import {exerciseSelectMultipleAccessibility,exerciseSelectMultipleVisual} from './select-multiple-visual.ts';
 import {exerciseSelectListVisual} from './select-list-visual.ts';
 import {exerciseDialogVisual} from './dialog-visual.ts';
 import {exerciseInstalledDialog} from '../consumers/dialogs.ts';
@@ -213,7 +213,8 @@ test('the complete static catalog works at the repository subpath with local ass
       fieldVisual:await originalFamily('original HA text-field states',page=>exerciseFieldVisual(page,origin,output)),
       selectVisual:await originalFamily('original HA single picker and open-menu accessibility',page=>exerciseSelectVisual(page,origin,output)),
     };
-    selectMultipleVisual=await originalFamily('original HA multiple chips, search and open-dialog accessibility',page=>exerciseSelectMultipleVisual(page,origin,output));
+    const selectMultipleAccessibility=await originalFamily('open multiple-search dialog accessibility',page=>exerciseSelectMultipleAccessibility(page,origin,output));
+    selectMultipleVisual=await originalFamily('original HA multiple chips and search paint',page=>exerciseSelectMultipleVisual(page,origin,output,selectMultipleAccessibility));
     selectListVisual=await originalFamily('original HA visible radio and checkbox lists',page=>exerciseSelectListVisual(page,origin,output));
     dialogVisual=await originalFamily('original HA modal surfaces, footer commands and scroll states',page=>exerciseDialogVisual(page,origin,output));
     cardVisual=await originalFamily('original HA card surfaces, heading geometry and projected action paint',page=>exerciseCardVisual(page,origin,output));

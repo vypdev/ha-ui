@@ -27,11 +27,16 @@ export async function exerciseSelectMultipleAccessibility(page:Page,origin:strin
  await writeFile(resolve(output,'ha-select-multiple-accessibility.json'),JSON.stringify({scope:'Independent default-rule scans of the real catalog palette with open multiple-search dialogs.',results},null,2)+'\n');assert.deepEqual(results.flatMap(row=>row.violations),[],'Open multiple dialog accessibility');return results;
 }
 /** Independent original chip/search references; native 44px targets reserve 12px beyond the unchanged 32px action paint. */
-export async function exerciseSelectMultipleVisual(page:Page,origin:string,output:string){
+export async function exerciseSelectMultipleVisual(
+ page:Page,
+ origin:string,
+ output:string,
+ accessibility:Awaited<ReturnType<typeof exerciseSelectMultipleAccessibility>>,
+){
  const reference=JSON.parse(await readFile(resolve('docs/evidence/ha-select-multiple-reference.json'),'utf8')) as {themes:Record<string,Record<string,string>>;states:Row[];referenceRepeatsComplete:boolean};
  const platform=await page.evaluate(()=>/Linux/u.test(navigator.userAgent)?'linux':/Mac OS X/u.test(navigator.userAgent)?'macos':null);assert.ok(platform);const architecture=process.arch,browser=page.context().browser()!.version();
  const rows=reference.states.filter(row=>row.platform===platform&&row.architecture===architecture);assert.equal(rows.length,30,'Complete original multiple references are required for '+platform+'/'+architecture);assert.equal(reference.referenceRepeatsComplete,true);
- const results=[],problems:string[]=[];await page.setViewportSize({width:1280,height:900});const accessibility=await exerciseSelectMultipleAccessibility(page,origin,output);
+ const results=[],problems:string[]=[];await page.setViewportSize({width:1280,height:900});
  for(const row of rows){
   const config=row.configuration,story='forms-select--disabled';await page.goto(origin+'/ha-ui/iframe.html?id='+story+'&viewMode=story');await waitForCatalogStory(page,story);
   const original=await readOriginalRaster(row.image);
