@@ -539,6 +539,8 @@ vyp-ha-app-shell[data-reference-device-detail]::part(title) {
   color: var(--vyp-ha-text-secondary, var(--secondary-text-color, #5e5e5e));
 }
 
+.reference-registry-activity-feed section { display: flow-root; }
+
 .reference-registry-activity-feed h3 {
   position: sticky;
   inset-block-start: 0;
@@ -562,6 +564,7 @@ vyp-ha-app-shell[data-reference-device-detail]::part(title) {
 }
 
 .reference-activity-row {
+  position: relative;
   display: grid;
   grid-template-columns: 28px minmax(0, 1fr);
   gap: var(--ha-space-2, 8px);

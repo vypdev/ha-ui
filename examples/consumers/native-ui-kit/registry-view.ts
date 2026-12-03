@@ -180,8 +180,23 @@ function createActivity(document: Document, container: HTMLElement) {
   card.append(more, feed);
 
   let items: readonly RegistryActivityEntry[] | undefined;
-  const days = new Map<string, {date: Date; heading: HTMLHeadingElement; list: HTMLOListElement}>();
-  const times: {when: number; element: HTMLTimeElement}[] = [];
+  const days = new Map<string, {date: Date; section: HTMLElement; heading: HTMLHeadingElement; list: HTMLOListElement}>();
+  const times: {when: number; element: HTMLTimeElement; anchor: HTMLElement; row: HTMLButtonElement}[] = [];
+  const resize = new document.defaultView!.ResizeObserver(() => {
+    if (!feed.clientHeight) return;
+    const origin = feed.getBoundingClientRect().top + feed.clientTop - feed.scrollTop;
+    const positions = times.map(({anchor, row}) => {
+      const offset = anchor.getBoundingClientRect().top - origin;
+      return {row, fraction: offset - Math.round(offset)};
+    });
+    for (const {row, fraction} of positions) {
+      const transform = fraction ? `translateY(${fraction}px)` : '';
+      if (row.style.transform === transform) continue;
+      // Paint at a whole CSS pixel origin, then restore the fractional placement.
+      row.style.top = fraction ? `${-fraction}px` : '';
+      row.style.transform = transform;
+    }
+  });
   let selected: RegistryActivityEntry | undefined;
   let labels: Copy;
   let locale: string;
@@ -207,6 +222,7 @@ function createActivity(document: Document, container: HTMLElement) {
 
   function rebuild(entries: readonly RegistryActivityEntry[]) {
     if (selected && !entries.includes(selected)) close();
+    resize.disconnect();
     days.clear();
     times.length = 0;
     feed.replaceChildren(empty);
@@ -218,11 +234,12 @@ function createActivity(document: Document, container: HTMLElement) {
       let group = days.get(day);
       if (!group) {
         const section = document.createElement('section');
-        group = {date, heading: document.createElement('h3'), list: document.createElement('ol')};
+        group = {date, section, heading: document.createElement('h3'), list: document.createElement('ol')};
         group.list.setAttribute('role', 'list');
         section.append(group.heading, group.list);
         feed.append(section);
         days.set(day, group);
+        resize.observe(section, {box: 'border-box'});
       }
 
       const item = document.createElement('li');
@@ -270,10 +287,14 @@ function createActivity(document: Document, container: HTMLElement) {
       row.append(rail, body);
       row.addEventListener('click', () => show(entry));
       item.append(row);
+      // Home Assistant positions the first row together with its date heading.
+      const anchor = group.list.childElementCount ? item : group.section;
       group.list.append(item);
-      times.push({when: entry.when, element: time});
+      times.push({when: entry.when, element: time, anchor, row});
+      resize.observe(item, {box: 'border-box'});
     }
     empty.hidden = times.length > 0;
+    if (times.length) resize.observe(feed);
   }
 
   return {
@@ -282,6 +303,9 @@ function createActivity(document: Document, container: HTMLElement) {
       close();
       dialog.remove();
       feed.scrollTop = 0;
+    },
+    dispose() {
+      resize.disconnect();
     },
     refresh(data: RegistryDetail, copy: Copy, language: string) {
       labels = copy;
@@ -537,6 +561,7 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
       observer.disconnect();
       if (resizeFrame !== null) view.cancelAnimationFrame(resizeFrame);
       reset();
+      activity.dispose();
     },
   };
 }

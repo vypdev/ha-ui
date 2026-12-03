@@ -491,6 +491,17 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   assert.equal(await activity.getByRole('list').count(), 2);
   assert.deepEqual(await activity.locator('.reference-activity-row time').evaluateAll(times => times.map(time => time.getAttribute('datetime'))),
     ['2026-10-28T12:00:00.000Z', '2026-10-28T11:50:00.000Z', '2026-10-27T16:00:00.000Z']);
+  const dateHeading = activity.getByRole('heading', {level: 3}).first();
+  await dateHeading.evaluate(heading => heading.style.lineHeight = '24.25px');
+  await page.waitForFunction(() => {
+    const row = document.querySelectorAll<HTMLButtonElement>('.reference-activity-row')[1];
+    if (!row?.style.transform) return false;
+    const shift = new DOMMatrixReadOnly(getComputedStyle(row).transform).m42;
+    const anchor = row.parentElement!.getBoundingClientRect();
+    const control = row.getBoundingClientRect();
+    return Math.abs(shift - .25) < .02 && Math.abs(control.top - anchor.top) < .02 && control.height === anchor.height;
+  });
+  await dateHeading.evaluate(heading => heading.style.removeProperty('line-height'));
   const activityRow = activity.locator('.reference-activity-row').first();
   await activityRow.press('Enter');
   const activityDialog = registry.locator('.reference-registry-activity-dialog');
