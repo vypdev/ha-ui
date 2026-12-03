@@ -75,7 +75,15 @@ export class HaDateRangeField extends LitElement {
       border-radius: var(--ha-border-radius-3xl, 24px);
     }
     [data-mode=anchored] .surface[data-toolbar][data-presets] {
-      inline-size: min(467px, var(--date-picker-available-width, 100%));
+      inline-size: max-content;
+      min-inline-size: min(467px, var(--date-picker-available-width, 100%));
+      max-inline-size: var(--date-picker-available-width, 100%);
+    }
+    [data-mode=anchored] .surface[data-toolbar][data-presets] .range {
+      /* Give the calendar a 300px intrinsic content width, plus its padding. */
+      contain: inline-size;
+      contain-intrinsic-inline-size: 300px;
+      flex-basis: calc(300px + 2 * var(--ha-space-3, 12px));
     }
     [data-mode=sheet] .surface { inline-size: 100%; border-radius: var(--ha-bottom-sheet-border-radius, 20px) var(--ha-bottom-sheet-border-radius, 20px) 0 0; }
     .picker { display: flex; min-block-size: 0; overflow: auto; overscroll-behavior: contain; }
@@ -95,6 +103,10 @@ export class HaDateRangeField extends LitElement {
     .surface[data-toolbar] .preset {
       padding-inline: var(--mdc-list-side-padding-left, var(--mdc-list-side-padding, 20px))
         var(--mdc-list-side-padding-right, var(--mdc-list-side-padding, 20px));
+      letter-spacing: .009375em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .surface[data-toolbar] .month-name { margin-inline-start: min(48px, 30%); }
     .month-body { min-block-size: 294px; }
@@ -130,6 +142,7 @@ export class HaDateRangeField extends LitElement {
   readonly #modal = new SelectionDialog(this, () => this.#dismiss(), (anchor, surface) => {
     if (this.#picker?.mode === 'anchored') positionCalendarPicker(anchor, surface, this.state.appearance === 'toolbar' ? 'start' : 'center');
   });
+  readonly #surfaceResize = new ResizeObserver(this.#modal.position);
   #state = dateRangeFieldState({label: 'Date range'});
   #value: DateRange | null = null;
   #defaultValue: DateRange | null = null;
@@ -254,6 +267,7 @@ export class HaDateRangeField extends LitElement {
     if (this.#picker === null) return;
     this.#picker = null;
     this.#focusDay = false;
+    this.#surfaceResize.disconnect();
     this.#modal.close();
     this.requestUpdate();
   };
@@ -297,7 +311,11 @@ export class HaDateRangeField extends LitElement {
     this.#sync();
     if (this.#picker === null || !this.isConnected) return;
     const dialog = this.renderRoot.querySelector('dialog')!;
-    if (!this.#modal.opened) this.#modal.show(this.#trigger!, dialog, dialog.querySelector('.surface')!);
+    if (!this.#modal.opened) {
+      const surface = dialog.querySelector<HTMLElement>('.surface')!;
+      this.#modal.show(this.#trigger!, dialog, surface);
+      if (this.#modal.opened && dialog.dataset.mode === 'anchored') this.#surfaceResize.observe(surface);
+    }
     if (!this.#modal.opened || !this.#focusDay) return;
     this.#focusDay = false;
     dialog.querySelector<HTMLElement>('.day[tabindex="0"]')!.focus();

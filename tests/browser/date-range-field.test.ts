@@ -142,6 +142,40 @@ test('uses the History toolbar order, logical anchoring and a tablet preset colu
   expect(getComputedStyle(shadow(field).querySelector('.picker')!).paddingBlockStart).toBe('0px');
 });
 
+test('sizes the History popover from preset labels and realigns it while open', async () => {
+  await page.viewport(1280, 900);
+  const preset = {id: 'today', label: 'Today', value: seed};
+  const {field, form, trigger} = await mount({appearance: 'toolbar', presets: [preset]});
+  form.style.cssText = 'width:640px;margin-inline:auto';
+  field.dir = 'rtl';
+  await click(field, '#trigger');
+  const bounds = () => shadow(field).querySelector('.surface')!.getBoundingClientRect();
+  expect(bounds().width).toBe(467);
+  expect(bounds().right).toBe(trigger.getBoundingClientRect().right);
+
+  const label = 'Extended reporting period '.repeat(2).trim();
+  field.state = config({appearance: 'toolbar', presets: [{...preset, label}]});
+  await field.updateComplete;
+  expect(bounds().width).toBeGreaterThan(467);
+  await expect.poll(() => bounds().right).toBeCloseTo(trigger.getBoundingClientRect().right, 1);
+
+  const wideLabel = 'W'.repeat(160);
+  field.state = config({appearance: 'toolbar', presets: [{...preset, label: wideLabel}]});
+  await field.updateComplete;
+  await expect.poll(() => [bounds().left, bounds().right]).toEqual([16, 1264]);
+  const widePreset = button(field, '.preset');
+  expect(widePreset.textContent).toBe(wideLabel);
+  expect(widePreset.scrollWidth).toBeGreaterThan(widePreset.clientWidth);
+
+  field.state = config({appearance: 'toolbar', presets: [preset]});
+  await field.updateComplete;
+  await expect.poll(() => bounds().right).toBe(trigger.getBoundingClientRect().right);
+  expect(bounds().width).toBe(467);
+  await userEvent.keyboard('{Escape}');
+  expect(shadow(field).activeElement).toBe(trigger);
+  expect(new FormData(form).get('window')).toBe(dateRangeFormValue(seed));
+});
+
 test('uses the History hover foreground across the selected band while preserving single-day and field colors', async () => {
   const {field} = await mount({appearance: 'toolbar'});
   field.style.setProperty('--primary-text-color', '#141414');

@@ -24,4 +24,6 @@ The native form uses one named JSON entry containing the accepted pair. The empt
 
 Set `appearance: 'toolbar'` for the Home Assistant History layout. Previous and next flank the calendar button in keyboard order. The compact caption omits the year for dates in the current year. Supply `today` to fix the reference date across server and browser rendering. On desktop the calendar aligns to the button's inline start, and on tablets the bottom sheet keeps the preset column beside the calendar. The trigger retains the supplied field label in its accessible name. The default `appearance: 'field'` presents the labeled form control.
 
+The desktop History popover can widen for long preset labels up to the available viewport width. The list shows a single line per preset and clips long text with an ellipsis while retaining the full accessible name. The popover realigns to its opener when its size changes.
+
 In the History layout, hovering over the start, interior or end of a multi-day selection uses the theme's `--primary-text-color` on the range fill.
