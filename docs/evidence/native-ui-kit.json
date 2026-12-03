@@ -14904,6 +14904,85 @@
     "remaining": "The native app-credentials operation and wide page-level overflow are outside the compact search-action API. Genuine Supervisor Ingress on this archive, whole-page raster equivalence, physical devices, virtual keyboards, Companion and final remote validation remain open.",
     "receiptSha256": {"matrix": "2e3b35a12a6a624294287d089d86826d82d8e9772efc6af9096083d47b37aeef", "packedReferencePages": "46dc3947bea16a442a41767c7ef0285fb3a6ebb52f5e65e5d176f7ccf8a6950c", "packedFrameworks": "f2ec1e76b439a4a9c1736d46f86d69c1654e242431fb80aa9385b9ce3a1420c8"}
   },
+  "registryToolbarOutlineAndTouchQualification": {
+    "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8 in the isolated lab. Both installed production builds received the same 63 synthetic devices, configuration entries, area and floor metadata, and artwork. The query was AC in en-US. Direction was supplied to the original visual hosts without changing its strings. No registry records were changed.",
+    "baseline": {
+      "revision": "931d18f1b186d01b1ee67ff556dec45babb025ea",
+      "coreArchiveSha256": "b21b19814f5355bc0a05e4300eb12680a79a1339174ceac691127d2d652ec758"
+    },
+    "candidate": {
+      "revision": "c87f5167445dcf016ce91c386811d69227b1fa7c",
+      "coreArchiveSha256": "2d4c4cc5d50eb02ca9b2dbddd73346552607124d787d3cb3dbf26eb7337ba9c8",
+      "coreCohort": "sha256:f36f1ea3259193ea410c2626490386d855dee52fe9a44d5cd93783ec0217c254",
+      "byteIdenticalPackagePairs": 5
+    },
+    "observedCorrection": "The original toolbar's chips used a 10 CSS pixel radius and translucent outlines painted on a separate layer. The installed baseline used a 12 CSS pixel radius and painted the border on the button. The candidate uses the inherited Assist Chip shape and a separate outline. Under coarse pointer input, Filters, selection mode and Customize retain expanded hit areas around the 32 CSS pixel visible commands. The native menu button still anchors the popup and owns its keyboard behavior.",
+    "visualMatrix": {
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "heightCssPixels": 840,
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "wholeViewportPairs": 48,
+      "wholeViewportPairsWithFewerChangedPixels": 48,
+      "commandRowsWithFewerChangedPixels": 48,
+      "pixelsSummedByWidth": [
+        {"widthCssPixels": 320, "wholeBefore": 8640, "wholeAfter": 1432, "commandsBefore": 7379, "commandsAfter": 171},
+        {"widthCssPixels": 360, "wholeBefore": 8676, "wholeAfter": 1469, "commandsBefore": 7379, "commandsAfter": 172},
+        {"widthCssPixels": 768, "wholeBefore": 18167, "wholeAfter": 7899, "commandsBefore": 10684, "commandsAfter": 416},
+        {"widthCssPixels": 1280, "wholeBefore": 28984, "wholeAfter": 19332, "commandsBefore": 13197, "commandsAfter": 3545}
+      ],
+      "pageErrors": 0,
+      "requestsOutsideAssignedOrigins": 0
+    },
+    "coarsePointer": {
+      "environment": "Chromium 156.0.8078.4 with Playwright touch enabled, device pixel ratio 1",
+      "pairs": 4,
+      "candidateTapsAboveOutlineCssPx": 5,
+      "candidateFiltersHeightCssPx": 32,
+      "baselineFiltersHeightCssPx": 44,
+      "assertions": "A trusted touch opened the Filters pane in each run, including at a point 5 CSS pixels above the candidate's visible button. The first Areas row bounds matched the original in all four cases.",
+      "examples": [
+        {"widthCssPixels": 360, "theme": "light", "direction": "ltr", "wholeBefore": 2439, "wholeAfter": 54},
+        {"widthCssPixels": 768, "theme": "light", "direction": "ltr", "wholeBefore": 3411, "wholeAfter": 90},
+        {"widthCssPixels": 768, "theme": "dark", "direction": "rtl", "wholeBefore": 3438, "wholeAfter": 219},
+        {"widthCssPixels": 1280, "theme": "light", "direction": "ltr", "wholeBefore": 64363, "wholeAfter": 57539}
+      ]
+    },
+    "installedVerification": {
+      "bindings": ["React", "Vue", "Angular", "Svelte"],
+      "ssr": ["Next.js", "Nuxt", "SvelteKit"],
+      "routes": ["list", "detail", "edit"],
+      "contexts": ["standalone", "same document", "separately served frame"],
+      "engines": ["Chromium", "Firefox", "WebKit"]
+    },
+    "supervisorIngress": {
+      "journeys": 9,
+      "widthsCssPixels": [360, 768, 1280],
+      "protectedAssetsPerJourney": 17,
+      "assertions": "The protected iframe retained its query while changing to Spanish, dark theme and RTL. Filters and Sort by retained the measured outline. Keyboard dismissal restored focus to the localized Sort by trigger. All served assets matched the exact application bundle, the anonymous request returned 401, and the temporary route was removed."
+    },
+    "sourceVerification": {
+      "tests": 3152,
+      "testFiles": 233,
+      "fullyCoveredAuthoredFiles": 286,
+      "coverageAllMetricsPercent": 100,
+      "strictCheck": "passed",
+      "pinnedCatalogValidator": "passed"
+    },
+    "receiptSha256": {
+      "visualMatrix": "dd0594b0f0fd79a04e64dbdcab8b718c3a74e63cf21c4418e87f436bda773c05",
+      "touch": "fb75d65921e9f8cfaf2e8b093b054e880f842fdae5ccff50cdfe5e489f07e538",
+      "bindings": "7f9c6f8de221c80e961cc3ed138d3e6b14df2410fb994d361bb555ec0ade01c7",
+      "referenceChromium": "e0e86c30420eb98b9d58d2ad6d9edbff41b9ddcd1250e506f0cb0143d335f99a",
+      "referenceFirefox": "12f426cadec818b4bec4f9701e9349c585ae3c0199823db7be9e2bc04f14f451",
+      "referenceWebKit": "0545bbfa6740339d1b74cd217b7f4e678cd27243fdb7c707d1834bf28f3ac5e4",
+      "ssr": "4b2348cb411967b7ce81262c654498b9fef7dc94bd6072159e398b1e322dea62",
+      "ingress": "d11061dc41aef8b50c8b006eebfd5262b555f93a8f272d4b326a5d6aeca179e8",
+      "ingressBundle": "07e1fe6d0363c1d660e0f115be47d1e11bfe389bc86948fa05aaf8837cd7618f"
+    },
+    "remaining": "Whole-frame differences remain. In the 768 CSS pixel WebKit light RTL case, 3,145 of the 3,257 differing pixels fall around the floating action. The 1280 CSS pixel coarse-pointer comparison retains a one-pixel row displacement and wider toolbar and page raster differences. Physical devices, Companion and matching-revision remote CI remain open."
+  },
   "registryResponsiveToolbarQualification": {
     "reference": "Home Assistant Core 2026.11.3 / frontend 20261028.8, running in a loopback-only disposable Home Assistant Container with 63 devices from the official Demo integration. The stock Devices screen was measured through its own rendered controls. The data and local account belonged to the test container.",
     "referenceSource": "https://github.com/home-assistant/frontend/blob/20261028.8/src/layouts/hass-tabs-subpage.ts",
