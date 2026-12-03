@@ -863,32 +863,25 @@ milestones remain required.
 | tests/consumers/ssr/fixtures/sveltekit/src/routes/+page.svelte | update |
 | tests/consumers/ssr/fixtures/sveltekit/src/routes/ClientTabs.svelte | update |
 
-### Chip and Badge design in progress
+### Chip and Badge qualification
 
-HAUI-NativeKit-I46-C028 is the next additive family. Independent research of
-frontend 20261028.8 covers 66 original-only frames in three engines and two
-themes. Chips have 32px paint; badges have 36px paint. The original chip label
-computes to 12.25px/17.5px with HA's 14px root, rather than the inherited 14px
-button text. Original interactive badges use DIV button semantics without
-native Enter/Space activation. These observations guide the new native renderer;
-they do not establish SDK parity or installed acceptance.
+HAUI-NativeKit-I46-C028 covers the public Chip and Badge components. The
+pinned HA frontend has 32 px Chip and 36 px Badge surfaces. At the original
+14 px root size, the Chip label uses 12.25 px type and a 17.5 px line height.
+The kit uses native buttons for actions and supports Enter and Space for Badge.
 
-The design separates inert status, command, accepted filter selection and
-removal. Removal remains an application-owned cancelable intent and never deletes
-the host automatically. Four bindings, installed consumers, original comparisons,
-SSR, catalog and retained gates remain required before this case is accepted.
-The published Menu/Expansion qualification and its evidence remain separate.
+The public state covers inert status, commands and controlled filter selection.
+Removing an input chip emits a cancelable intent for the application. The same
+renderers serve the four framework bindings.
 
-The current C028 source campaign passes2,605 tests in175 files with100%
-global/per-file coverage across178 runtime files. An earlier Chromium source exploration matched66 complete raw original/SDK
-frames exactly. The latest Linux source focus subset passes16of18 frames;
-two Assist Chip focus frames remain one RGB3pixel different. Badge focus now
-matches all three engines after preserving glyph ink. Four actual installed
-bindings, three production SSR shells and the204story/22doc catalog with464
-automated combinations pass. These checks do not qualify the still-incomplete
-198frame installed-original matrix or the complete12phase installed gate.
-VoiceOver is deferred by the current user instruction; mobile/Companion remain
-requested and unperformed. No new raster precision allowance was added.
+The installed matrix covers 156 Chip and 60 Badge frames in Chromium, Firefox
+and WebKit. Default Chromium on Linux at DPR 1 matched the first Tab in the
+tested scrollable document. A one- or two-pixel difference remains in some
+captures when the document fits the viewport. Native desktop Safari passed 24
+standalone keyboard cases at 200% Page Zoom. The Android Companion emulator
+passed a protected Ingress journey. Physical Android and iOS, Companion, and
+the matching-revision remote result remain pending. VoiceOver is deferred.
+[Chip and Badge contract](chip-badge-contract.md)
 
 | Path | Change |
 | --- | --- |

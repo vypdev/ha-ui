@@ -866,7 +866,7 @@
       ],
       "scenario": "Public chips and badges support inert status, selection and remove intents with accessible labels; not private select-only markup.",
       "status": "partial",
-      "evidence": "The installed Linux ARM64 matrix matched 156 Chip and 60 Badge frames across Chromium, Firefox and WebKit. Eight supplemental first-Tab captures with full rasterization and eight default-raster keyboard reentry captures match their single original frames exactly. Default Chromium still shows one- or two-pixel differences on some DPR 1 first-Tab captures. The independent density matrix matched all recorded first-Tab captures at DPR 1.25 and 2. Earlier receipts cover 32 native 200% tab-zoom journeys and an Android Companion emulator journey with touch and the virtual keyboard. See chipKeyboardReentryQualification and chipKeyboardFocusCurrentQualification. Final-revision CI and physical mobile and Companion qualification remain open. VoiceOver is deferred."
+      "evidence": "The installed Linux ARM64 matrix matched 156 Chip and 60 Badge frames across Chromium, Firefox and WebKit. Eight supplemental first-Tab captures with full rasterization and eight default-raster keyboard reentry captures match their single original frames exactly. Default Chromium at DPR 1 matches the first Tab in the tested scrollable document. A one- or two-pixel variation remains in some captures when the document fits the viewport. The independent density matrix matched all recorded first-Tab captures at DPR 1.25 and 2. Desktop zoom now covers 32 native 200% Chromium and Firefox journeys plus 24 native Safari journeys. Android Companion passed an emulator journey with touch and the virtual keyboard. See chipFirstTabDocumentHeightQualification and chipNativeSafariZoomQualification. Matching-revision CI and physical mobile and Companion qualification remain open. VoiceOver is deferred."
     },
     {
       "id": "HAUI-NativeKit-I46-C029",
@@ -13924,6 +13924,41 @@
       "androidCompletedActionsImage": "18d2844909d42f044d1034abff1fc880e0cb584b6f1aaa1e5f9db6d419adf813"
     },
     "remaining": "Direct first-Tab raster at default Chromium settings, Safari page zoom, Companion on physical Android and iOS, and matching-revision remote CI remain open."
+  },
+  "chipFirstTabDocumentHeightQualification": {
+    "referenceFrontend": "20261028.8", "originalSourceProvenanceSha256": "52c47356f793f44f47889f2565a1f8061fe6b85ce5f8f7a7fdabe33b59a19f7d",
+    "packedSource": "d275e2b50ce0b44f40646c499ba1572286269159", "coreArchiveSha256": "c9fa78ce94ff35ac4f8f1bb30417263f7ea612dcd3ad88edca243232c7c6cd16",
+    "platform": "Linux ARM64, Node 24.20.0, Chromium 156.0.8078.80, device pixel ratio 1", "playwrightImageSha256": "f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+    "method": "Compare separately served unmodified HA and compiled installed controls after one trusted Tab. The pointer remains outside. Four focus variants and two themes use 960 or 320 CSS pixel widths and a 400 pixel viewport height. Only the assigned page context changes. Computed focus style and command geometry match between the runtimes in every case.",
+    "positionsInScrollableDocument": {"bodyInsetPairsCssPixels": [[32, 32], [32.5, 32.5], [252, 241], [292, 146]], "documentHeightCssPixels": 480, "focusVariants": 3, "defaultFirstTabExact": 24, "fullRasterFirstTabExact": 24},
+    "initialViewportAndDocumentHeight": {
+      "pairsPerProfile": 8, "originalViewportAnd400PixelDocumentExact": 1, "widerInitialViewportAnd400PixelDocumentExact": 0,
+      "originalViewportAnd480PixelDocumentExact": 8, "widerInitialViewportAnd480PixelDocumentExact": 8
+    },
+    "captureOrder": {
+      "pairsPerProfile": 8, "fourHundredPixelDocumentExact": {"viewportCapturedFirst": 6, "rootCapturedFirst": 5},
+      "fourHundredEightyPixelDocumentExact": {"viewportCapturedFirst": 8, "rootCapturedFirst": 8},
+      "assertions": "Every pair is compared with both an ordinary viewport capture and a root-element capture. Within each profile the settled viewport and root comparisons have the same verdict. The shorter document has up to two differing pixels and a maximum three-level RGB difference. The scrollable document matches with either capture order."
+    },
+    "naturalContent": {"viewportHeightCssPixels": 400, "documentScrollHeightCssPixels": 532, "scrollTopAtCaptureCssPixels": 0, "firstTabExactWithBothCaptureMethods": 16, "assertions": "The root uses its natural height. Both pages append the same Additional preferences section in document flow. All four variants match in both themes and with either capture order."},
+    "canonicalInstalledGates": {
+      "engines": {"Chromium": "156.0.8078.80", "Firefox": "157.0", "WebKit": "27.2"},
+      "exactWholeFrames": {"chip": 156, "badge": 60}, "exactFullRasterFirstTab": 8, "exactDefaultRasterKeyboardReentry": 8,
+      "pageErrors": 0, "requestsOutsideAssignedOrigins": 0,
+      "receiptSha256": {"chip": "35264bbad1c516308405e8fadb4f3e1fea80e804f4e59635ba4b0f30802ca581", "badge": "cc22958111cab230749bddf5f686b7618077f06562ee9cc64535b53f485fd62a"}
+    },
+    "receiptSha256": {"bodyPositions": "a21d447a6cd7fb57f3d75afec022fac4069df30837371193b899f40d53c5ce70", "initialViewportAndHeight": "70a21f8efd5409e06f2d4ec27d7d75f0ec41ce1615f98ca971372c03c6cc331b", "captureOrder": "fbc31df663ad9c73d38896d00a59a9f0f766704af715fdbf62be7e4f0393e540", "naturalContent": "c767a59395e38463be5d260d36ef030aff7055038b272b229c5354f0149abc68"},
+    "remaining": "The first Tab in a document that fits the viewport can still vary under default rasterization. Hardware-accelerated Linux and final matching-revision remote qualification remain open."
+  },
+  "chipNativeSafariZoomQualification": {
+    "packedSource": "d275e2b50ce0b44f40646c499ba1572286269159", "coreCohort": "sha256:db3bf262565c9dd85e55e91a7d5a121f95dcd0684b0f4eb88b642ec84406dc7a", "coreArchiveSha256": "c9fa78ce94ff35ac4f8f1bb30417263f7ea612dcd3ad88edca243232c7c6cd16",
+    "browser": "Desktop Safari 27.2 on macOS ARM64", "context": "Standalone production fixture on loopback in a private window",
+    "zoomMethod": "Safari's Page Menu selects 200 percent explicitly after each navigation. The same browser reports an 800 by 600 CSS pixel viewport and DPR 2 at actual size, and a 400 by 300 viewport and DPR 4 at 200 percent. Visual viewport scale remains 1.",
+    "applicationWidthsCssPixels": [320, 360, 400], "languages": ["en", "es"], "themes": ["light", "dark"], "directions": ["ltr", "rtl"],
+    "nativeKeyboardJourneys": 24, "trackedFocusPositions": 144, "supplementalPrimaryFocusReplays": 3, "minimumOutlineClearanceCssPixels": 12,
+    "assertions": "Trusted Option+Tab reaches Assist, Filter, the input chip primary action, Badge and the following control. The logical arrow reaches the chip's localized remove button. Enter activates Assist and attempts removal. Space accepts Filter and activates Badge. The veto keeps the input chip mounted, the status Badge remains inert, the draft is preserved, and all page and application width checks report zero horizontal overflow. No form submits.",
+    "receiptSha256": "32ebdf489e62c24df6783174ecab9fe97c21cdbc8a6f540125f2b44c47210c7b", "rawEventsSha256": "9abf8de66d315246b3ad6a4810062b65f03c9ec9ac793ba0ad8101cd491a6c9d",
+    "remaining": "Physical Android and iOS, including Companion and virtual keyboards, require separate evidence."
   },
   "chipChromiumLaunchModesQualification": {
     "referenceFrontend": "20261028.8",

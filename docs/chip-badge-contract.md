@@ -77,6 +77,12 @@ Unequal frames differed by at most two pixels and three levels per color
 channel. The same plain HTML control reproduced the one-pixel change after
 pointer exit in all three modes. [Launch-mode evidence](evidence/native-ui-kit.json)
 
+At DPR 1, the document height affects the first-Tab result. In a 400 px
+viewport, paired 480 px documents matched on the first Tab across all the
+tested positions. Both the viewport and root captures matched. When the
+document fit the viewport, some pairs still differed by one or two pixels
+with the same computed focus style and bounds. [Document-height evidence](evidence/native-ui-kit.json)
+
 The pinned [original chips](https://github.com/home-assistant/frontend/tree/20261028.8/src/components/chips)
 mutate filter selection before dispatch and remove their own host after an
 accepted removal. The SDK keeps those operations application-owned. The original
@@ -105,7 +111,12 @@ Soft-disabled/elevated/filled chips, arbitrary nested content, chip-set toolbar
 coordination, picture badges and HA entity presentation are outside this baseline.
 The installed controls passed 32 desktop keyboard journeys with native 200%
 tab zoom in Chromium and Firefox, including a 320 px viewport and RTL.
+Desktop Safari passed 24 additional trusted keyboard journeys at native 200%
+Page Zoom with app widths of 320, 360 and 400 px. The matrix covered English,
+Spanish, LTR, RTL and both themes. Every journey preserved the draft and the
+vetoed removal, and the focus outline had at least 12 px of horizontal
+clearance. [Safari zoom evidence](evidence/native-ui-kit.json)
 Android Companion in the emulator passed the protected Ingress journey with
 touch, a visible virtual keyboard, retained draft text and a canceled removal.
-Safari page zoom and Companion on physical devices remain open for this family.
+Companion on physical devices remains open for this family.
 Human VoiceOver is deferred.
