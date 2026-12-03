@@ -10755,6 +10755,13 @@
     "behavior": "Twenty-four searches in compact and desktop layouts returned the original primary and secondary text with equal result widths and a maximum row-height difference of 0.015625 CSS pixels. The installed picker accepted the expected choice and restored focus. React, Vue, Angular and Svelte clean-installed bindings verified a time-zone ID with a slash, the option description, and the closed field without a leading icon or clear button.",
     "completeRegionalComposition": {"matchingCardAndControlGeometry": 6, "engines": ["Chromium", "Firefox", "WebKit"], "widthsCssPixels": [360, 1280], "context": "English LTR, light theme, standalone fixture built from the installed Card, Button, NumberField, RadioGroup and generic Picker.", "behavior": "Keyboard submission passed all six values to the fixture application. The original interface was used for geometry and paint without saving through Home Assistant.", "representativeChromium360Frame": {"width": 320, "height": 631, "changedPixels": 36, "maximumChannelDifference": 2}},
     "sourceVerification": {"workspaceCheck": "passed", "sourceTestsPassed": 3169, "testFilesPassed": 233, "authoredFilesChecked": 289, "coveragePercentInAllFourMetrics": 100, "pinnedSdkCatalog": "passed"},
+    "regionalCi": {
+      "revision": "97c325d7bf9dd944993a21f3fcaa950c6f3d9957",
+      "run": "https://github.com/vypdev/ha-ui/actions/runs/47206689313",
+      "passed": ["Strict source checks and complete per-file coverage", "All installed package families and framework bindings", "Production SSR", "Compiled Chromium, Firefox and WebKit behavior"],
+      "failure": "The static catalog counted 296 stories. Its assertion still expected 295 after the Regional picker story was added.",
+      "correction": "The catalog expects all 296 stories and exercises the Regional picker in the retained language, theme and width accessibility matrix."
+    },
     "receiptSha256": {"installedMatrix": "8aa6eba03c184c317b19b97be7c2b0088e9cd3f86e62eb238baf0306240bf0b5", "regionalComposition": "bc98a5a825391365536770c5318cb7b5d8a6a00eb71637e77bf3c8db0add4f15", "installedFrameworks": "36ad5967b23e3d3bfdea5a5eee00fcdd9632bf63c3c60fc92c23f633a329c6fe", "sourceSuite": "8aab97521b0ae910bf1ee607d6f272bbfaa009c2f66eee9bb7ab81d616498ace", "coverageSummary": "d5aeed52746ff961b03e8fc4c81002f5061740fce62139c8f9108c413d26d586"},
     "remaining": "Full popup raster equality, alternate regional page states, physical mobile and Companion and matching-head remote qualification remain open."
   },
