@@ -99,6 +99,7 @@ test('proposes group expansion across every page and keeps a vetoed command open
   await userEvent.click(area);
   await click('Group by Area');
   await expect.element(area).toHaveAttribute('aria-checked', 'true');
+  expect(getComputedStyle(area.element()).borderInlineStartWidth).toBe('1px');
   const popup = page.getByRole('menu', {name: 'Group by Area', exact: true});
   await expect.poll(() => popup.element().getBoundingClientRect().left)
     .toBeCloseTo(button('Group by Area').element().getBoundingClientRect().left);

@@ -26,7 +26,7 @@ export class HaMenu extends LitElement {
   .item.danger{color:var(--ha-color-on-danger-quiet,#d92f2f);}
   .item.danger:focus-visible{background:var(--ha-color-fill-danger-normal-resting,#d92f2f);color:var(--ha-color-on-danger-normal,#fff);}
   .item.current,.item[aria-checked=true]{font-weight:var(--ha-font-weight-medium,500);color:var(--primary-color,#03a9f4);background:var(--ha-color-fill-primary-quiet-resting,#e6f6fe);}
-  .item[aria-checked=true]{box-shadow:inset 0 0 0 1px currentColor;}
+  .item[aria-checked=true]{border:1px solid currentColor;}
   .item[aria-disabled=true]{opacity:.5;cursor:not-allowed;}
   @media(hover:hover){.item:hover:not([aria-disabled=true]){background:var(--ha-color-fill-neutral-normal-resting,#e6e6e6);}.item.danger:hover:not([aria-disabled=true]){background:var(--ha-color-fill-danger-normal-resting,#d92f2f);color:var(--ha-color-on-danger-normal,#fff);}.item.current:hover:not([aria-disabled=true]){background:var(--ha-color-fill-primary-quiet-hover,#d4eefe);}}
   .label{flex:1;min-width:0;}
