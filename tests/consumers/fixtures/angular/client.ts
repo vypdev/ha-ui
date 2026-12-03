@@ -91,7 +91,7 @@ class Consumer {
   taskFeedback=computed(()=>feedbackState(this.feedbackReady()?{kind:'empty',title:'No tasks yet'}:{kind:'notice',tone:'error',title:'Unable to load tasks',message:'Try loading the list again.'}));
   taskGrid=computed(()=>gridState({columns:this.layoutReviewed()?2:3,minColumnWidth:150,label:this.layoutReviewed()?'Reviewed layout':'Household layout'}));
   taskRow=computed(()=>rowState({label:this.layoutReviewed()?'Reviewed supplies':'Inspect supplies',description:'Shopping list'}));
-  taskCard=computed(()=>cardState({title:this.cardReviewed()?'Reviewed tasks':'Household tasks',headingLevel:this.cardReviewed()?3:2,raised:this.cardReviewed()}));
+  taskCard=computed(()=>cardState({title:this.cardReviewed()?'Reviewed tasks':'Household tasks',headingLevel:this.cardReviewed()?3:2,raised:this.cardReviewed(),actionsLayout:'settings'}));
   taskDialog=dialogState({title:'Review household task',description:'Review the task before making changes.',confirmLabel:'Confirm task'});
   dialogOpen=signal(false);dialogMounted=signal(true);dialogReject=signal(false);dialogAction=signal('');dialogRequests=signal(0);
   showDialog(){this.dialogMounted.set(true);this.dialogAction.set('');this.dialogOpen.set(true);}

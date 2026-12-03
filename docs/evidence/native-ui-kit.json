@@ -12652,6 +12652,35 @@
     },
     "remaining": "Full retained installed-family chain, current-source Chip/Badge198frame matrix and matching-head remote acceptance are incomplete. Original section/action composition in full pages and real mobile/Companion remain pending. VoiceOver is explicitly deferred, not passed."
   },
+  "settingsCardActionLayoutQualification": {
+    "case": "HAUI-NativeKit-I46-C040",
+    "reference": "Authenticated General settings at /config/general on isolated Home Assistant Core 2026.11.3 / frontend 20261028.8. The first card is compared at rest using the same inert field value and localized copy. The lab preference was restored and read back.",
+    "upstream": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/config/core/ha-config-section-general.ts",
+    "baseline": {"revision": "1b19ba2adadd93783e9afdd2f981bbef881e7267", "coreArchiveSha256": "6a9528a7478d7c91795a6306f5cbd17dc2c3a89c5c6be7e21a4742a05d8fa985"},
+    "candidate": {"cohort": "sha256:9236102cff1389382cd6aea2ff24b4445a54f48a03b4a0d2eebef30e1df096b3", "coreArchiveSha256": "687e1212693cbd418cc6df873d762429a89b27dfcfdb9a3bbabfef3ad31e366a", "canonicalCoreArchiveSha256": "9be2bbda4c6cf9801c79c4e4f59234892eefc22d0b7eece436a97bcaf3844b68", "cardContractSha256": "077616b7837e0ac10f6785e62e3acf1878d8a43b2a97e4cdb98895b579cc490f", "cardRendererSha256": "5cb5ba1f450906f2dab2b7e0a7f1280bc2184dae76eb267641dd564ed97a093f"},
+    "visualMatrix": {
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "viewportWidthsCssPixels": [320, 360, 768, 1280],
+      "viewportHeightCssPixels": 840,
+      "themes": ["light", "dark"],
+      "languages": ["en", "es"],
+      "directions": ["ltr", "rtl"],
+      "pairedConfigurations": 96,
+      "matchingCardHeadingBodyFieldFooterAndPaintedButtonBounds": 96,
+      "exactFieldImages": 96,
+      "exactWholeCardImages": 64,
+      "wholeCardImagesImprovedFromBaseline": 96,
+      "perEngine": {
+        "chromium": {"version": "156.0.8078.4", "pairs": 32, "mismatchingPixelsBefore": [4576, 6179], "mismatchingPixelsAfter": [31, 47], "maximumRemainingChannelDifference": 4},
+        "firefox": {"version": "157.0", "pairs": 32, "mismatchingPixelsBefore": [4546, 6160], "mismatchingPixelsAfter": [0, 0]},
+        "webkit": {"version": "27.2", "pairs": 32, "mismatchingPixelsBefore": [4552, 6152], "mismatchingPixelsAfter": [0, 0]}
+      }
+    },
+    "behavior": "Six installed keyboard submits across three engines and both languages stored the controlled field value in the native form. The 40 CSS pixel painted Save surface retains a 44 CSS pixel native target in every comparison. The four archived binding consumers passed the settings footer, native activation and empty action lifecycle. Narrow wrapping, RTL alignment and focus across a layout change passed source tests. Two build and packaging passes produced byte-identical canonical archives for core and all four bindings.",
+    "sourceVerification": {"workspaceCheck": "passed", "sourceTestsPassed": 3164, "testFilesPassed": 233, "authoredFilesChecked": 289, "coveragePercentInAllFourMetrics": 100, "pinnedSdkCatalog": "passed"},
+    "receiptSha256": {"visualMatrix": "dc14bb10be50a486659ac5bf13b60309f9415ca08dd07f7d7f167d79f7a4492f", "visualProgram": "11bbb31ccf9395fb2daf80e1d376e5a3048a36c7dba12c6f18e1f139d3523d6f", "installedFrameworks": "70741115bb861e12fae878c7273835c26c99c0d08175f6ecaecc6a73ac5ca051", "sourceSuite": "89f6d1b98008e6e0c534a5b74258c5ef0115b78a576360df065fff9056f7b52e", "coverageSummary": "f9e08c0c36d782802fae2bfbcf3324492b00d971fe9d4bec5aa52f6791b08d94"},
+    "remaining": "The first complete card is qualified at rest. The other General settings sections, physical touch, and Companion remain pending. The baseline revision passed its full remote chain; the candidate needs its matching-head CI run."
+  },
   "installedProgress": {
     "cohort": "sha256:4ba88190657dbdfacb97630b2507d59b0d1dce33c78f406478c7d8c0c0f2e00d",
     "status": "Installed comparison passed",
@@ -16794,7 +16823,17 @@
     "installedReferencePages": {"pages": ["list", "detail", "edit"], "engines": ["Chromium", "Firefox", "WebKit"], "contexts": ["standalone", "same document", "separately served frame"], "externalRequests": 0},
     "nativeHeadingAccessibility": {"engine": "Chromium 156.0.8078.4", "widthsCssPixels": [320, 360, 1280], "directions": ["ltr", "rtl"], "sampleCount": 6, "assertions": "Chrome exposes the installed shadow heading as a level-one heading with its full accessible name, including when painted as two lines."},
     "receiptSha256": {"nativeAndMigrationMatrix": "10e9460fcb7bbd92a32dd1cc88c8e657f7b68fb877dbc22e944b2a0a3b0b4bdd", "installedReferencePages": "2a62e5358c63689c13ba957cdf7972e46dc4ebb5b08d4de125c760fc1ceabba2", "nativeHeadingAccessibility": "a05e5025d72f7ec4925199be9bebf8f76bce41ea1d2a31d0386a4e5bd89ff0c4"},
-    "remaining": "The title region is compared to native Home Assistant. The whole frames compare the two example implementations with identical projected service data. Physical touch, Companion and matching-head remote acceptance remain open."
+    "remaining": "The title region is compared to native Home Assistant. The whole frames compare the two example implementations with identical projected service data. Physical touch and Companion remain open."
+  },
+  "publicDetailShellRemoteQualification": {
+    "revision": "1b19ba2adadd93783e9afdd2f981bbef881e7267",
+    "run": "https://github.com/vypdev/ha-ui/actions/runs/47194439832",
+    "artifact": "https://github.com/vypdev/ha-ui/actions/runs/47194439832/artifacts/15771117392",
+    "artifactSha256": "d99a067ec56502dad9594cb3934815a2c5695fc02ea2d433bc40f29e4893558f",
+    "ciCheck": "success",
+    "copilotReview": "neutral",
+    "passed": ["Strict checks", "All four coverage metrics at 100 percent globally and per authored file", "Reproducible archives and installed core", "Three reference pages and independent registrations", "Four installed framework bindings", "Independent settings row and progress, slider and toast comparisons", "Next.js, Nuxt and SvelteKit production shells", "Chromium, Firefox and WebKit production component checks", "Full static catalog and pinned SDK validator"],
+    "phaseMs": {"settingsRows": 36926.732, "progress": 32345.678, "slider": 38031.315, "toast": 26221.807}
   },
   "registryDesktopHeaderAndSurfaceQualification": {
     "reference": "Home Assistant Core 2026.11.3 / frontend 20261028.8 in the isolated lab. Stock and installed pages use the same 30 synthetic records, local badges, theme and Spanish locale. The lab locale was restored and read back.",
@@ -18245,7 +18284,7 @@
     "candidateToastDeadlineMs": 240000,
     "otherInstalledFamilyDeadlineMs": 180000,
     "localInstalledToast": {"platform": "macOS ARM64", "engines": ["Chromium 156.0.8078.4", "Firefox 157.0", "WebKit 27.2"], "phaseMs": 106875, "exactWholeFrames": 30, "assertions": "Live alert and status, vetoed recovery, keyboard recovery and dismissal pass in all three engines using the reproducible registry search candidate archive.", "receiptSha256": "843fef49cfd61c504ede8cebc2b493aa6e662cb947737211a1be6d08934d976f"},
-    "status": "The Toast phase needs matching-head remote acceptance. The candidate runs the same frame and native recovery assertions with a four-minute phase deadline."
+    "status": "The same frame and native recovery assertions passed with the four-minute phase deadline in runs 47188544739 and 47194439832. See publicDetailShellRemoteQualification for the exact revision and elapsed duration."
   },
   "installedChipBadgeVisualExecution": {
     "baselineRevision": "6aea0c4268c440f9235f5fcd8f8b96e918760bc3",

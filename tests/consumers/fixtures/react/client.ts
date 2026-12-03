@@ -84,7 +84,7 @@ function Consumer() {
       createElement('div',{role:'list'},createElement(Row,{state:rowState({label:layoutReviewed?'Reviewed supplies':'Inspect supplies',description:'Shopping list'}),
        trailing:createElement('button',{onClick:()=>setLayoutReviewed(true)},'Review list row')}))),
     createElement('button',{onClick:()=>setCardVisible(!cardVisible)},'Toggle task card'),
-    cardVisible?createElement(Card,{id:'bound-card',state:cardState({title:cardReviewed?'Reviewed tasks':'Household tasks',headingLevel:cardReviewed?3:2,raised:cardReviewed}),
+    cardVisible?createElement(Card,{id:'bound-card',state:cardState({title:cardReviewed?'Reviewed tasks':'Household tasks',headingLevel:cardReviewed?3:2,raised:cardReviewed,actionsLayout:'settings'}),
       actions:cardReviewed?null:createElement('button',{onClick:()=>setCardReviewed(true)},'Review card task')},createElement('p',null,'Check the shared shopping list.')):null,
     createElement('button',{onClick:showDialog},'Open task dialog'),createElement('button',{onClick:()=>setDialogReject(!dialogReject)},'Toggle confirmation rejection'),
     createElement('output',{'aria-label':'Dialog action'},dialogAction),createElement('output',{'aria-label':'Dialog requests'},String(dialogRequests)),

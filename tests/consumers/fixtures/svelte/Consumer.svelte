@@ -120,7 +120,7 @@ import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
   const taskFeedback=$derived(feedbackState(feedbackReady?{kind:'empty',title:'No tasks yet'}:{kind:'notice',tone:'error',title:'Unable to load tasks',message:'Try loading the list again.'}));
   const taskGrid=$derived(gridState({columns:layoutReviewed?2:3,minColumnWidth:150,label:layoutReviewed?'Reviewed layout':'Household layout'}));
   const taskRow=$derived(rowState({label:layoutReviewed?'Reviewed supplies':'Inspect supplies',description:'Shopping list'}));
-  const taskCard=$derived(cardState({title:cardReviewed?'Reviewed tasks':'Household tasks',headingLevel:cardReviewed?3:2,raised:cardReviewed}));
+  const taskCard=$derived(cardState({title:cardReviewed?'Reviewed tasks':'Household tasks',headingLevel:cardReviewed?3:2,raised:cardReviewed,actionsLayout:'settings'}));
   const taskDialog=dialogState({title:'Review household task',description:'Review the task before making changes.',confirmLabel:'Confirm task'});
   let dialogOpen=$state(false),dialogMounted=$state(true),dialogReject=$state(false),dialogAction=$state(''),dialogRequests=$state(0);
   function showDialog(){dialogMounted=true;dialogAction='';dialogOpen=true;}

@@ -33,11 +33,12 @@ public bar does not expose HA's decorative tip-image extension or a ring variant
 
 Label text is bounded to 256 code units and localized value text to 512; unknown
 keys, malformed records and invalid numeric domains throw `invalid_progress`
-without echoing the submitted data. Implementation, native visual comparison,
-installed consumers and device acceptance are recorded separately. C035 remains
-partial until its acceptance checks have actually run.
+without echoing the submitted data.
 
-The current source campaign passes2,650tests in191files, including all four
-source bindings, with100%global/per-file coverage across194runtime files and
-strict typing with0errors/0warnings. These are source observations; current
-progress native/installed/SSR/production catalog acceptance remains pending.
+The [CI run at `1b19ba2`](https://github.com/vypdev/ha-ui/actions/runs/47194439832)
+passed 48 installed comparisons against the independent HA progress bar across
+Chromium, Firefox and WebKit. It also checked the static reduced-motion state,
+the absent numeric value for unknown progress and the actual value, maximum and
+spoken text after a state update. The four installed bindings, three production
+SSR shells and production catalog passed in that run. Physical mobile and
+Companion acceptance remain pending.

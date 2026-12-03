@@ -28,14 +28,23 @@ model. Sticky mode uses the containing scrollport and device safe-area inset.
 Form actions must use the existing Button form contract, including an explicit
 `form` owner when they are outside the form. There is no implicit save or routing.
 
+For a bordered settings card like Home Assistant’s General settings, use
+`cardState({title: 'Application name', actionsLayout: 'settings'})` on a
+[Card](card-contract.md). Project the labeled field into the body and assign
+`slot="actions"` to the submit Button. Put both inside the owning form, or
+use the form’s ID on each detached control. The footer wraps multiple actions
+at narrow widths. Use `PageActions` for a standalone action group or a sticky
+footer outside the card.
+
 All three state records are frozen, reject unknown keys and bound their text.
 Section/row/action labels are limited to 256 code units; descriptions/errors to
 1,024. Updating a state preserves projected controls, values and focus. Hiding or
 unmounting the application remains app-owned. No global listeners, observer,
 theme persistence, Home Assistant runtime or household API is introduced.
 
-The observed959partial cohort passes all54whole original-row frames, four actual
-compiled bindings, three production SSR shells and engines, and the213story/
-512combination catalog. Full original section/action pages, real mobile/Companion
-and the retained whole-family chain remain pending. Later source cohorts require
-their own artifact qualification; source results alone do not establish parity.
+The [CI run at `1b19ba2`](https://github.com/vypdev/ha-ui/actions/runs/47194439832)
+passed the 54 independent settings-row comparisons, four installed bindings,
+three production SSR shells and full catalog. The [General settings card
+comparison](evidence/native-ui-kit.json) records the installed package against
+the original first card. The rest of the original General settings page and
+physical mobile and Companion checks remain pending.

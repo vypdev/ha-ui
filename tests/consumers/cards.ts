@@ -8,6 +8,8 @@ export async function exerciseFrameworkCard(page:Page,root:string,framework:stri
  await host.getByRole('heading',{name:'Household tasks',level:2}).waitFor();
  await host.getByText('Check the shared shopping list.',{exact:true}).waitFor();
  assert.equal(await host.getAttribute('state'),null);
+ const footer=host.locator('[part=actions]');
+ assert.deepEqual(await footer.evaluate(element=>({padding:getComputedStyle(element).padding,alignment:getComputedStyle(element).justifyContent})),{padding:'6px 8px',alignment:'flex-end'});
  await page.locator('#bound-card').screenshot({path:join(root,'test-results','packed-'+framework+'-card.png')});
  await review.press('Enter');
  await host.getByRole('heading',{name:'Reviewed tasks',level:3}).waitFor();
@@ -16,7 +18,7 @@ export async function exerciseFrameworkCard(page:Page,root:string,framework:stri
  const toggle=page.getByRole('button',{name:'Toggle task card',exact:true});
  await toggle.click();await host.waitFor({state:'detached'});
  await toggle.click();await host.getByRole('heading',{name:'Reviewed tasks',level:3}).waitFor();
- return{namedArticle:true,projectedBody:true,nativeProjectedKeyboardCommand:true,typedStateUpdate:true,optionalActions:true,remount:true};
+ return{namedArticle:true,projectedBody:true,nativeProjectedKeyboardCommand:true,typedStateUpdate:true,optionalActions:true,settingsFooter:true,remount:true};
 }
 
 export async function exerciseInstalledCard(page:Page){

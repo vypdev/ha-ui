@@ -34,6 +34,8 @@ export class HaCard extends LitElement {
   .heading+.content{padding-block-start:0;margin-block-start:calc(var(--ha-space-2,8px) * -1);}
   .actions{border-block-start:1px solid var(--divider-color,#e8e8e8);padding-inline:var(--ha-space-2,8px);
    padding-block:var(--vyp-ha-card-actions-padding-block,calc(var(--ha-space-2,8px) - 2px));}
+  .actions[data-settings]:not([hidden]){display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:var(--ha-space-2,8px);}
+  .actions[data-settings] ::slotted([data-vyp-ha-card-projection]){display:contents;}
   [hidden]{display:none;}
   @media(prefers-reduced-motion:reduce){.card{transition:none;}}
  `;
@@ -59,7 +61,7 @@ export class HaCard extends LitElement {
   return html`<article class="card" part="card" ?data-raised=${state.raised} aria-labelledby=${state.title?'card-title':nothing}>
    ${state.title?html`<${tag} class="heading" id="card-title" part="heading">${state.title}</${tag}>`:nothing}
    <div class="content" part="body" ?hidden=${!this.#body}><slot @slotchange=${this.#slots}></slot></div>
-   <div class="actions" part="actions" ?hidden=${!this.#actions}><slot name="actions" @slotchange=${this.#slots}></slot></div>
+   <div class="actions" part="actions" ?data-settings=${state.actionsLayout==='settings'} ?hidden=${!this.#actions}><slot name="actions" @slotchange=${this.#slots}></slot></div>
   </article>`;
  }
 }

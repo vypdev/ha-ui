@@ -942,6 +942,10 @@ container. Descriptions/errors remain visible and long localized headings wrap.
 The named wrapping action group preserves native Tab order and application-owned
 submit/reset behavior. See [the complete contract](settings-contract.md).
 
+A settings form can use `Card` with `actionsLayout: 'settings'` to reproduce
+the bordered General settings card, including a projected field and a footer
+that wraps actions at the inline end. The same state works in all four bindings.
+
 Observed local cohort959passes2,626tests in183files with strict full coverage,
 five reproducible archives, four actual compiled settings bindings,25tag
 coexistence in both orders across3engines,3productionSSR shells and3production

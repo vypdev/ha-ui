@@ -83,7 +83,7 @@ createApp({setup(){
       {default:()=>h('div',{role:'list'},[h(Row,{state:rowState({label:layoutReviewed.value?'Reviewed supplies':'Inspect supplies',description:'Shopping list'})},
        {trailing:()=>h('button',{onClick:()=>layoutReviewed.value=true},'Review list row')})])}),
     h('button',{onClick:()=>cardVisible.value=!cardVisible.value},'Toggle task card'),
-    cardVisible.value?h(Card,{id:'bound-card',state:cardState({title:cardReviewed.value?'Reviewed tasks':'Household tasks',headingLevel:cardReviewed.value?3:2,raised:cardReviewed.value})},
+    cardVisible.value?h(Card,{id:'bound-card',state:cardState({title:cardReviewed.value?'Reviewed tasks':'Household tasks',headingLevel:cardReviewed.value?3:2,raised:cardReviewed.value,actionsLayout:'settings'})},
       {default:()=>h('p','Check the shared shopping list.'),actions:()=>cardReviewed.value?null:h('button',{onClick:()=>cardReviewed.value=true},'Review card task')}):null,
     h('button',{onClick:showDialog},'Open task dialog'),h('button',{onClick:()=>dialogReject.value=!dialogReject.value},'Toggle confirmation rejection'),
     h('output',{'aria-label':'Dialog action'},dialogAction.value),h('output',{'aria-label':'Dialog requests'},String(dialogRequests.value)),
