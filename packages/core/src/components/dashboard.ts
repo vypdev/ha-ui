@@ -104,7 +104,7 @@ export class HaTile extends LitElement {
       line-height: var(--ha-tile-info-primary-line-height, inherit);
       letter-spacing: var(--ha-tile-info-primary-letter-spacing, .1px);
       color: var(--ha-tile-info-primary-color, inherit);
-      overflow-wrap: anywhere; max-inline-size: 100%;
+      overflow: hidden; overflow-wrap: anywhere; max-inline-size: 100%;
     }
     .state {
       font-size: var(--ha-tile-info-secondary-font-size, var(--ha-font-size-s, 12px));

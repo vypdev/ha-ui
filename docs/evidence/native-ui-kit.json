@@ -1004,7 +1004,7 @@
       ],
       "scenario": "Sections placement supports 12-column spans and reviewed masonry with stable DOM reading order; original plain Grid stays compatible.",
       "status": "partial",
-      "evidence": "Sections defaults to 12 tracks and supports the 24-track double width, row spans and ordered masonry. The installed SectionsView owns the outer dashboard grid, with responsive columns, regular and dense flow and row and column spans. Its package matched the layout of 1,536 sections and 4,896 cards across 384 native LTR and RTL comparisons. All four clean installed bindings verified the outer resize and inner 24-to-12 track reflow with retained focus. Glyph alignment matched all 840 LTR tile icon rectangles to 0.001 CSS pixels. Clipping the tile icon surface increased exact LTR content crops from 60 to 66 in 96 standalone comparisons and from 60 to 92 after matching the position of the original content in the viewport. All 32 viewport-aligned Chromium LTR crops are exact. Matching the vertical tile label width gives exact viewport-aligned content in all 12 RTL comparisons. See installedMultiSectionDashboard, sectionsTileGlyphAlignmentQualification, sectionsTileIconPaintQualification and sectionsVerticalTileLabelQualification. Full-page raster and physical-device acceptance remain open."
+      "evidence": "Sections defaults to 12 tracks and supports the 24-track double width, row spans and ordered masonry. The installed SectionsView owns the outer dashboard grid, with responsive columns, regular and dense flow and row and column spans. Its package matched the layout of 1,536 sections and 4,896 cards across 384 native LTR and RTL comparisons. All four clean installed bindings verified the outer resize and inner 24-to-12 track reflow with retained focus. Glyph alignment matched all 840 LTR tile icon rectangles to 0.001 CSS pixels. Clipping the tile icon surface increased exact LTR content crops from 60 to 66 in 96 standalone comparisons and from 60 to 92 after matching the position of the original content in the viewport. All 32 viewport-aligned Chromium LTR crops are exact. Matching the vertical tile label width gives exact viewport-aligned content in all 12 RTL comparisons. Clipping the horizontal label removes the residual WebKit pixels. The installed Sections content now matches all 108 captures when placed at the original viewport position. See installedMultiSectionDashboard, sectionsTileGlyphAlignmentQualification, sectionsTileIconPaintQualification and sectionsTileLabelClipQualification. Whole-screen raster and physical-device acceptance remain open."
     },
     {
       "id": "HAUI-NativeKit-I46-C042",
@@ -1064,7 +1064,7 @@
       ],
       "scenario": "Tiles/headings/badges render state, units, selection and unavailable presentation using original visual references.",
       "status": "partial",
-      "evidence": "An independent original dashboard comparison matched the card surface, icon geometry, icon paint and actions in all 336 installed tile pairs. All 48 unavailable indicators matched the native geometry and color. The visible translated state strings matched in 120 of 120 comparisons. 198 complete tile crops were exact. A second comparison against an original Home Assistant dashboard matched heading, title and badge-rail geometry in 240 pairs. 208 complete heading crops were exact. All 48 desktop drag and 8 emulated touch journeys passed. The installed tile icon clip preserves the 3 CSS pixel projected badge and independent actions in 12 painted state checks across three engines, both themes and both directions. See sectionsTileIconPaintQualification. Full tile raster parity, broader heading accessibility profiles and physical-device acceptance remain open."
+      "evidence": "An independent original dashboard comparison matched the card surface, icon geometry, icon paint and actions in all 336 installed tile pairs. All 48 unavailable indicators matched the native geometry and color. The visible translated state strings matched in 120 of 120 comparisons. 198 complete tile crops were exact. A second comparison against an original Home Assistant dashboard matched heading, title and badge-rail geometry in 240 pairs. 208 complete heading crops were exact. All 48 desktop drag and 8 emulated touch journeys passed. The installed tile icon clip preserves the 3 CSS pixel projected badge and independent actions in 12 painted state checks across three engines, both themes and both directions. Horizontal label clipping closes the remaining WebKit differences in the 108-case Sections content matrix. See sectionsTileIconPaintQualification and sectionsTileLabelClipQualification. Broader tile variants, heading accessibility profiles and physical-device acceptance remain open."
     },
     {
       "id": "HAUI-NativeKit-I46-C048",
@@ -12961,7 +12961,37 @@
       "installedComparisonSummary": "ad575e1cf844ce854f9d028f9315834930c7e8c7fa673a6cdedc5f3407e976fd",
       "completeSourceSuite": "dc728b1e61d2b7855c02a882f23d851acbdd06b710898306e5a592cfaeb461de"
     },
-    "remaining": "The standalone position still produces localized Chromium paint differences. Four WebKit LTR captures retain small text differences. Global chrome, physical-device behavior and final-revision CI remain open."
+    "remaining": "The standalone position still produces localized Chromium paint differences. The later sectionsTileLabelClipQualification resolves the four WebKit LTR label differences. Global chrome and physical-device behavior remain open."
+  },
+  "sectionsTileLabelClipQualification": {
+    "reference": "Retained production Home Assistant Core 2026.11.3 / frontend 20261028.8 dashboard captures with matched fixture data, icon assets and fonts.",
+    "upstream": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/tile/ha-tile-info.ts",
+    "baselineRevision": "d984264253fe4973f5aba3aaa95a8e8db184a64d",
+    "candidate": {
+      "dashboardSourceSha256": "f47c7a782f80aa1ed55c0a6be2fca5d0503dfb2d960ac663f345508e23ea3525",
+      "coreCohort": "sha256:e49792c9d77648253a0ea986756dc1d0a7f2e9ddf54b25ec540f6af8053822ca",
+      "coreArchiveSha256": "be6d75e716ba4520ef8172e675eef7bed74c1d40f0b29b1826f14b19b4b5992d"
+    },
+    "diagnosis": "At 1600 CSS pixels in WebKit, the first letter of three horizontal Security labels painted one pixel before the label's leading edge. The original component clips the text box. The candidate applies the same clip to its label and keeps wrapping for long supplied text. Clipping the enclosing tile body exposed additional paint differences in the same probe.",
+    "matrix": {
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "ltr": {"widthsCssPixels": [360, 736, 1280, 1600], "views": ["regular", "dense", "limited to two columns", "single section"], "cases": 96, "alignedExactBeforeAndAfter": [92, 96]},
+      "rtl": {"widthsCssPixels": [360, 1280], "views": ["regular"], "cases": 12, "alignedExactBeforeAndAfter": [12, 12]},
+      "themes": ["light", "dark"],
+      "webkitLtrChangedPixelsBeforeAndAfter": {"viewportAligned": [12, 0], "standalone": [12, 0]},
+      "matchingUnchangedGridRectangles": 108,
+      "casesWithIncreasedDifferences": 0
+    },
+    "sourceVerification": {"workspaceCheck": "passed", "focusedBrowserAndContractTestsPassed": 52, "testFilesPassed": 233, "testsPassed": 3159, "authoredFilesCovered": 286, "coveragePercentAllFourMetrics": 100},
+    "receiptSha256": {
+      "comparison": "a3454e50fd5952d9417131cb726adba3ff036b3cc09bf70fcec8d22c43bd17a1",
+      "comparisonSource": "643a7369d76432326aa77c71d8b963e3601ce6891b6f08bf3607f8018833b3f8",
+      "isolatedClipProbe": "32085cad74bc9ebb335a0268ba07ec6f4fc97ec70ac3a966858615f28e171bbf",
+      "browserRegression": "618259e74ed2d5f4f5cc1592fd5f38d3b4df8607c11509fdcd4f7caa4670b33e",
+      "sourceSuite": "a2d1c45f8be059810bebf22ce19a3897d9e17bc5ac26e1301fd537c2c64a2449"
+    },
+    "remaining": "Chromium still paints some standalone labels differently when the content has a different absolute position. This content matrix excludes global chrome. Physical devices and matching-head remote verification of this change remain open."
   },
   "installedHeadingDashboardComparison": {
     "reference": "Unmodified Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The original Heading card runs in a dashboard in the disposable lab. Identical inert states and command icons are supplied to the original and the standalone installed fixture.",

@@ -44,7 +44,10 @@ test('follows horizontal tile geometry, paints availability and keeps accepted s
   await element.updateComplete;
   const root = element.shadowRoot!;
   const surface = root.querySelector('article')!;
+  const label = root.querySelector('.label')!;
   expect(surface.getBoundingClientRect().height).toBe(56);
+  expect(getComputedStyle(label).overflow).toBe('hidden');
+  expect(getComputedStyle(label).overflowWrap).toBe('anywhere');
   expect(root.querySelector('.icon-shape')?.getBoundingClientRect().width).toBe(36);
   expect(root.querySelector('.icon-shape')!.getBoundingClientRect().left - surface.getBoundingClientRect().left).toBe(10);
   const glyph = root.querySelector('.icon-shape svg')!;
