@@ -14850,7 +14850,32 @@
       "packedFrameworks": "53ff7c3c9f944b0daa428650be41632fe8bb4c98f027b8ac92432ba1e6667d57",
       "packedSsr": "79172170ca1307de76897a298cfb466b9e8207f6f1b7734c7043d40de22a34cd"
     },
-    "remaining": "Firefox at 320 CSS pixels retains paint differences in the first Activity row. The visual matrix uses one day of Demo activity. The installed reference exercises two dates and the current Ingress card. Physical touch, mobile Companion and the matching-revision remote pipeline remain open."
+    "remaining": "The subsequent registryActivityDayPaintQualification resolves the first-row paint difference in Firefox at 320 CSS pixels. The visual matrix uses one day of Demo activity. The installed reference exercises two dates and the current Ingress card. Physical touch, mobile Companion and the matching-revision remote pipeline remain open."
+  },
+  "registryActivityDayPaintQualification": {
+    "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8 with matching synthetic Demo AC events. The original creates the date heading and its first entry inside the same translated virtualizer item. The example creates the same paint context on each date section while retaining native buttons and list flow.",
+    "baselineReferenceSource": "13bf11b41a5da877a4c998315de32104dd3b61d1",
+    "candidateReferenceCssSha256": "7a7d54fae8dbd3bf8d607e7d0e556046df6a1e8c59061c61b9fd78fa97006bcf",
+    "installedCoreArchiveSha256": "935769e82297f71ce393e25d17ebafb994fdd00a0e43df2e10871814369300e4",
+    "comparison": {
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "widthsCssPixels": [320, 360, 768, 1280], "heightCssPixels": 840,
+      "themes": ["light", "dark"], "directions": ["ltr", "rtl"], "locale": "en-US",
+      "renderedEventCounts": [20, 23], "pairsPerBrowser": 16,
+      "method": "Separate production builds use the same installed archive and paired original event data. The harness scrolls the card into view and compares the complete RGBA crop inside its bounding rectangle. The original receives the direction tokens before opening the device route in RTL. No mask or tolerance is used.",
+      "exactFirefoxActivityCropsBeforeAndAfter": [12, 16],
+      "activityChangedPixelsBeforeAndAfter": {"Chromium": [460, 460], "Firefox": [3302, 0], "WebKit": [267, 267]},
+      "wholeDetailChangedPixelsBeforeAndAfter": [86295, 82993],
+      "wholeEditorChangedPixelCountsEqualBetweenBuilds": 48,
+      "editorOpenerFocusRestored": 48,
+      "pageErrors": 0,
+      "matchedDesktopNavigation": {"pairs": 12, "exact": 10, "twoRemainingMaximumChannelDelta": 1, "twoRemainingChangedPixels": [1201, 19], "widthCssPixels": 256, "scope": "The standalone example receives the same stock title, navigation items, icons, counts and initials as the original for the entire 1280 pixel detail capture."}
+    },
+    "twoDayBehavior": {"journeys": 6, "events": 16, "days": 2, "widthsCssPixels": [320, 1280], "assertions": "Trusted wheel input pins each date heading in turn. The first heading clears the second. A click opens the intended event. Keyboard activation, resize, dismissal and focus return preserve that event and opener."},
+    "verification": {"strictTypeCheck": "passed", "installedReferencePages": "passed", "specificationCatalog": "passed"},
+    "receiptSha256": {"chromium": "d6f68f19dc6469b7933c104be10d847416f6c7282f0197e38e1aa62534af5163", "firefox": "ebf2ee10e9b98fe9f689622a37eab9d849538959bfb01c51e37acf4ce66eac70", "webkit": "c784ec368d921e807b4c5707feece4d8937a54e397d0ef62f4639154645ad8ea", "regions": "a3c7a913b50f4ddbde95cd361752dc141af97e92ae3c59fe3998d72f74b2819e", "twoDayBehavior": "a76e7010b67b9c446fbba0032200ed258f912755138c362999b012f3ec73084e", "installedReferencePages": "c03bab6539eae72732df5218a681ec35e7c4548b429676749d9989fdc9dbe186"},
+    "remaining": "Small Activity paint differences in Chromium and WebKit, whole-screen detail and editor differences, exact-candidate Supervisor Ingress, physical touch, mobile Companion and matching-revision remote qualification remain open."
   },
   "registryColumnSizingQualification": {
     "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8, Devices in a disposable loopback-only Demo container. Each measurement starts with a fresh page at the target width and waits for integration data.",

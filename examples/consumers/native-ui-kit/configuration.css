@@ -539,7 +539,11 @@ vyp-ha-app-shell[data-reference-device-detail]::part(title) {
   color: var(--vyp-ha-text-secondary, var(--secondary-text-color, #5e5e5e));
 }
 
-.reference-registry-activity-feed section { display: flow-root; }
+.reference-registry-activity-feed section {
+  display: flow-root;
+  /* The native logbook paints the date and its first entry in a translated wrapper. */
+  transform: translateY(0);
+}
 
 .reference-registry-activity-feed h3 {
   position: sticky;
