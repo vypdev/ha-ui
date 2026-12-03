@@ -427,6 +427,11 @@ vyp-ha-app-shell[data-reference-device-detail]::part(title) {
   padding-inline: var(--ha-space-2, 8px);
 }
 
+.reference-registry-active-entities vyp-ha-interactive-row::part(headline) {
+  line-height: 1.5;
+  letter-spacing: .009375em;
+}
+
 .reference-registry-active-entities vyp-ha-interactive-row::part(supporting-text) {
   position: absolute;
   inline-size: 1px;

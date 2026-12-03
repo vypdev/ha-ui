@@ -520,8 +520,10 @@ async function assertDeviceControlLayout(scope: Locator) {
     const row = element.querySelector('vyp-ha-interactive-row')!.shadowRoot!;
     const surface = getComputedStyle(row.querySelector('[part=surface]')!);
     const leading = getComputedStyle(row.querySelector('[part=leading]')!);
-    return [list.marginLeft, list.marginRight, surface.columnGap, leading.paddingInlineStart, leading.paddingInlineEnd];
-  }), ['8px', '16px', '16px', '8px', '8px']);
+    const headline = getComputedStyle(row.querySelector('[part=headline]')!);
+    return [list.marginLeft, list.marginRight, surface.columnGap, leading.paddingInlineStart, leading.paddingInlineEnd,
+      headline.lineHeight, headline.letterSpacing];
+  }), ['8px', '16px', '16px', '8px', '8px', '21px', '0.13125px']);
 }
 
 async function exerciseRegistryEditor(page: Page, url: string) {
