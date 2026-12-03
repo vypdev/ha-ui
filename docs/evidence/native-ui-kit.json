@@ -1017,7 +1017,7 @@
       ],
       "scenario": "Edit/confirmation reference dialog handles validation, pending/error/retry, long content, focus trap and return in standalone and embedded layouts.",
       "status": "partial",
-      "evidence": "The production editor handles required-field feedback, guarded pending state, retry, draft retention, cancellation and restoring the opener. All 48 original and installed device dialog pairs matched the dimensions and the four row rectangles with the same draft. The adaptive label picker matched geometry in 60 compact and 24 desktop comparisons. Creation and editing add 72 paired dialogs with four matching field rectangles each. Three paired workflows show that a saved label survives discarding its device assignment. The label color picker matches the field, search, first option and its swatch in 48 comparisons. The adaptive editor now also matches the original shadow and scrim in all 48 device editor captures, with fewer changed pixels across the viewport in every comparison. The separately served iframe applies the correct shadow when the theme changes during editing and retains the draft and focus in three engines. Three genuine Ingress journeys in a prior cohort covered label assignment, appearance updates during a draft, save retry and reopening with the accepted state. Full-page raster parity and physical-device validation remain pending. See installedAdaptiveEditorShadow, installedMatchedRegistryEditor, installedCompactRegistryLabelSheet, installedRegistryLabelManagement and installedRegistryLabelColorPicker."
+      "evidence": "The production editor handles required-field feedback, guarded pending state, retry, draft retention, cancellation and restoring the opener. All 48 original and installed device dialog pairs matched the dimensions and the four row rectangles with the same draft. The adaptive label picker matched geometry in 60 compact and 24 desktop comparisons. Creation and editing add 72 paired dialogs with four matching field rectangles each. Three paired workflows show that a saved label survives discarding its device assignment. The label color picker matches the field, search, first option and its swatch in 48 comparisons. The adaptive editor matches the original shadow and scrim in 48 captures. Containing scroll chaining at the dialog boundary in Chromium also produced 16 exact interior crops, with 48 exact label-field crops across all engines. The separately served iframe applies the correct shadow on appearance changes and retains draft and focus in three engines. Three genuine Ingress journeys in a prior cohort covered label assignment, appearance updates during a draft, save retry and reopening with the accepted state. Full-page raster parity and physical-device validation remain pending. See installedEditorTranslucentField, installedAdaptiveEditorShadow, installedMatchedRegistryEditor, installedCompactRegistryLabelSheet, installedRegistryLabelManagement and installedRegistryLabelColorPicker."
     },
     {
       "id": "HAUI-NativeKit-I46-C044",
@@ -15496,7 +15496,64 @@
       "referenceWebKit": "c911df2f06766afe859d27c104f716bf1eeef629bd2ce1da60baa6b09056d664",
       "productionSsr": "f2dda9a82c59fb9c81ae8137913ebbc0160ec98eae4beb8809fff9b367289db9"
     },
-    "remaining": "The stock and installed pages behind the editor still differ in some content paint. Dark Chromium retains label-fill raster differences inside the editor. Whole-page raster equivalence, physical devices, Companion and the matching-revision remote result remain open."
+    "remaining": "The stock and installed pages behind the editor still differ in some content paint. The subsequent installedEditorTranslucentField qualifies the Chromium label fill. Whole-page raster equivalence, physical devices, Companion and the matching-revision remote result remain open."
+  },
+  "installedEditorTranslucentField": {
+    "reference": "Home Assistant Core 2026.11.3 / frontend 20261028.8. The loopback reference serves the stock editor for the synthetic Demo AC. The builds use the same selected area, integration branding, switch state and desktop navigation. The initial paired comparison uses five native Activity entries in the installed fixture. A later desktop comparison supplies all 23 entries visible to the native Activity renderer in every case.",
+    "upstream": {"labelPicker": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-labels-picker.ts", "gitBlob": "b0d37c2c3f7e826a6056a7b941303e8999b9d662"}},
+    "baseline": {"sourceRevision": "d2829fcec3e03acca9651baa6981a3f471b0df1b", "coreArchiveSha256": "67fdf05109c4b969ce9ebe232b3a3071a62df9fc8ed40bf974ad0f8b2b6cea84"},
+    "candidate": {"sourceRevision": "7b076007e061ab58da4344f85abca2df813b47ae", "coreCohort": "sha256:3183f4c63e181ea995c9032658ac2ffd6aa6323633492f39a1132690c2b40db2", "coreArchiveSha256": "935769e82297f71ce393e25d17ebafb994fdd00a0e43df2e10871814369300e4"},
+    "causeAndChange": "Chromium computed the same translucent field color over RGB 28 in both editors. The stock rendered RGB 39 and the installed body with scroll containment rendered RGB 40. Chromium also rendered RGB 40 after explicitly giving the original field a composited layer. Moving the installed containment from the scrolling body to the outer dialog matched the original paint while keeping the theme tokens. WebKit let the wheel reach the background with the outer rule alone at both measured widths. In WebKit the CSS retains containment on the body.",
+    "matrix": {
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "widthsCssPixels": [320, 360, 768, 1280],
+      "heightCssPixels": 840,
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "locale": "en-US",
+      "pairs": 48,
+      "matchingDialogAndLabelFieldRectangles": 48,
+      "exactLabelFieldCropsBeforeAndAfter": [32, 48],
+      "exactEditorInteriorCropsBeforeAndAfter": [26, 42],
+      "chromiumExactEditorInteriorCropsBeforeAndAfter": [0, 16],
+      "chromiumLabelFieldChangedPixelsBeforeAndAfter": [176805, 0],
+      "chromiumEditorInteriorChangedPixelsBeforeAndAfter": [197571, 0],
+      "chromiumWholeFrameChangedPixelsBeforeAndAfter": [263845, 66274],
+      "chromiumWholeFramesWithFewerChangedPixels": 16,
+      "unchangedFirefoxAndWebKitWholeFrameRasterMetrics": 32,
+      "unchangedDetailRasterMetrics": 48,
+      "focusRestoredOnCancel": 48,
+      "documentedPageErrors": 0
+    },
+    "scrollBoundary": {"pairedJourneys": 6, "widthsCssPixels": [360, 1280], "theme": "dark", "assertions": "Both the original and the installed editor scrolled 320 CSS pixels from actual wheel input. At the end of the editor content, another wheel action left the scrollable underlying page at its initial offset. The two compiled Storybook boundary cases repeat this assertion alongside the standard dialog comparisons."},
+    "matchedDesktopActivity": {
+      "pairs": 12,
+      "viewportCssPixels": [1280, 840],
+      "matchingPresentedActivityEntriesPerPair": 23,
+      "matchingActivityCardRectangles": 12,
+      "exactEditorInteriorCrops": 12,
+      "wholeEditorChangedPixelsBeforeAndAfter": [108902, 51289],
+      "wholeDetailChangedPixels": 63146,
+      "detailChangedPixelsInsideActivityCard": 42685,
+      "scope": "Each stock capture supplies its Activity event subjects, values and timestamps to the two installed fixtures. The remaining detail differences are concentrated in the Activity card even with the event set and card box matched."
+    },
+    "verification": {"sourceTestsPassed": 3144, "typeCheck": "passed", "reproducibleArchives": 5, "compiledBindings": 4, "productionSsrShells": 3, "compiledCatalogDialogComparisons": 32, "compiledCatalogBoundaryChecks": 2},
+    "receiptSha256": {
+      "compositingProbe": "6d529af8b7f68e2e096ac67fd4020206b3f97921ce6ff8c9917c61921c560dee",
+      "chromiumBoundaryProbe": "1fe633b42766092e71cf78135b49c017ca3fe82efe3363e8c21e9f128743685e",
+      "webkitBoundaryProbe": "1a6b452b0a997bd94fa373ae15dbebd8aebf12c84e98568cc79132365636cbfa",
+      "chromium": "04099a3984589b8759fbd459a32452d5887efe7e5c5e0bd13171144b2912a06a",
+      "firefox": "15ec0ff74e86b6b0be62b6e7fa0964399f1581aeba771f1acd80f5a2bdf41346",
+      "webkit": "c5e53f2c2b53f297d33bae3adace4b8f6ddefa3a43b9a6505bf2ec72d51f8f8f",
+      "installedScrollBoundary": "06a30371a33902671974716f076701792228f5bb9452b4083288423b5eed3499",
+      "matchedDesktopActivity": "8cee52029157b477a86b46436b27433a90e5b6d7afc5d90c40bf29cf08809083",
+      "compiledCatalogDialog": "4ed9acbf3fb8691ca6eeab720a3647e2d1beb2cf21b4cf01c704d1a8a072d3d4",
+      "packedCohort": "d690b75a9d4aebdb32167dbb74f603b959794158e62f75d3afd9cd7fd47fc5d1",
+      "packedFrameworks": "45fa856a72d047fab56da6471ecdd1cd134533932c90f7949c54645fbfeab871",
+      "packedSsr": "79172170ca1307de76897a298cfb466b9e8207f6f1b7734c7043d40de22a34cd"
+    },
+    "remaining": "Whole detail and editor frames retain differences outside the editor interior, with Activity the largest measured desktop region. WebKit also retains narrow editor interior differences outside the label field. Physical touch, mobile Companion and matching-revision remote checks remain open."
   },
   "installedRegistryDeviceToolbar": {
     "baselineRevision": "69f08abe5b1180e7a529e38d19a9d30fdb0f77d5",
