@@ -997,7 +997,7 @@
       ],
       "scenario": "Sections placement supports 12-column spans and reviewed masonry with stable DOM reading order; original plain Grid stays compatible.",
       "status": "partial",
-      "evidence": "Sections defaults to 12 tracks and supports the 24-track double width, row spans and ordered masonry. The installed SectionsView owns the outer dashboard grid, with responsive columns, regular and dense flow and row and column spans. Its package matched the layout of 1,536 sections and 4,896 cards across 384 native LTR and RTL comparisons. All four clean installed bindings verified the outer resize and inner 24-to-12 track reflow with retained focus. The 96 dashboard content crops differ by 0.0460% to 0.1503% of pixels. See installedMultiSectionDashboard. Full-page raster and physical-device acceptance remain open."
+      "evidence": "Sections defaults to 12 tracks and supports the 24-track double width, row spans and ordered masonry. The installed SectionsView owns the outer dashboard grid, with responsive columns, regular and dense flow and row and column spans. Its package matched the layout of 1,536 sections and 4,896 cards across 384 native LTR and RTL comparisons. All four clean installed bindings verified the outer resize and inner 24-to-12 track reflow with retained focus. The current glyph alignment matches all 840 LTR tile icon rectangles to 0.001 CSS pixels, with 60 of 96 exact dashboard content crops. See installedMultiSectionDashboard and sectionsTileGlyphAlignmentQualification. Full-page raster and physical-device acceptance remain open."
     },
     {
       "id": "HAUI-NativeKit-I46-C042",
@@ -12756,6 +12756,39 @@
       "nativeIngress": "2462262c79b7039a154dc7e869c4f0dfa15bde360e8d39eda2ccb3753249902e"
     },
     "remaining": "The measured crops still contain raster differences. Global navigation, the native editor for composing dashboards, physical-device behavior and matching-revision remote CI are outside this comparison."
+  },
+  "sectionsTileGlyphAlignmentQualification": {
+    "reference": "Unmodified Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The stock synthetic dashboard and both compiled standalone builds render the same title and tile labels, sensor state, colors and native resolved MDI thermometer path. An earlier fixture supplied a different revision of the thermometer path. Both builds use the matching path for this comparison.",
+    "upstream": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-svg-icon.ts",
+    "baseline": {"revision": "755b9c8803a490349ff57e6aa02f0020bd98d9fe", "coreArchiveSha256": "db7f74a345190cdd366347806ea4b62dece7ce68329dc1f2efc033c41ff0dac0"},
+    "candidate": {"revision": "17a583df33ce953e50c47a59d67018cbf651abe6", "coreCohort": "sha256:db3bf262565c9dd85e55e91a7d5a121f95dcd0684b0f4eb88b642ec84406dc7a", "coreArchiveSha256": "c9fa78ce94ff35ac4f8f1bb30417263f7ea612dcd3ad88edca243232c7c6cd16"},
+    "change": "The SVG follows the font-aware inline vertical alignment used by the stock icon. It remains 24 CSS pixels inside the 36 pixel icon surface, with a separate 44 pixel target for actionable icons. This removes the approximately 0.14 CSS pixel vertical offset seen in Chromium and WebKit.",
+    "matrix": {
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"}, "platform": "macOS ARM64, device pixel ratio 1",
+      "nativeViewportWidthsCssPixels": [360, 736, 1280, 1600], "nativeViewportHeightCssPixels": 1400,
+      "themes": ["light", "dark"], "locale": "en-US", "directions": ["ltr"], "views": ["regular", "dense", "limited to two columns", "single section"],
+      "pairs": 96, "repeatStockFramesWithIdenticalBytes": 96, "equalOuterCardRectangles": 1224,
+      "matchingHeadingGlyphRectangles": 384, "matchingTileGlyphRectanglesBeforeAndAfter": [280, 840], "rectangleComparisonLimitCssPixels": 0.001,
+      "exactContentCropsBeforeAndAfter": {"Chromium": [0, 0], "Firefox": [32, 32], "WebKit": [8, 28]},
+      "changedPixelsBeforeAndAfter": {"Chromium": [5069, 3009], "Firefox": [0, 0], "WebKit": [2192, 12], "total": [7261, 3021]},
+      "maximumChannelDifferenceBeforeAndAfter": [187, 11], "contentCropsWithFewerChangedPixels": 40, "unchangedDifferenceCounts": 56,
+      "method": "Compare raw RGBA in the equivalent dashboard content bounds. Remove the installed grid's outer 24 pixel padding at the block start and end to match the measured stock content extents. All pixels within the content bounds are compared."
+    },
+    "rtl": {
+      "pairs": 12, "widthsCssPixels": [360, 1280], "themes": ["light", "dark"], "view": "regular",
+      "matchingTileGlyphRectangles": 132, "matchingHeadingGlyphRectangles": 60, "exactContentCrops": 8,
+      "method": "Apply RTL to the stock dashboard and installed host while keeping the same English strings."
+    },
+    "supervisorIngress": {
+      "host": "Isolated Home Assistant OS 18.4, Core 2026.11.3, Supervisor 2026.11.0, ARM64",
+      "archiveSha256": "ff402457c58d7a3a2d241cb63c212cf94353d9508114eb0508944aa0b122b2b7",
+      "journeys": 3, "iframeWidthsCssPixels": [1024, 360], "anonymousStatus": 401, "protectedAssetsVerifiedBySha256PerJourney": 8, "pageErrors": 0,
+      "assertions": "All three engines retain the same 24 pixel SVG while the real parent frame sends light English LTR to dark Spanish RTL appearance and resizes from two columns to one. The first section mirrors from a 32 to a 528 pixel left inset at the wide width. The compact section measures 344 pixels with no horizontal overflow. The fixture retains the supplied card names, and the temporary route was removed after verification.",
+      "receiptSha256": {"journeys": "dda7f159fb7f0d1cf08bbc8bec229edab5db70712a5e9b8b486084df974ac37d", "cleanup": "ea9a36d422a822c632333f6932554875981db67d27768db4ee648f712be119a2"}
+    },
+    "verification": {"strictTypeCheck": "passed", "sourceTestsPassed": 3146, "fullyCoveredAuthoredFiles": 286, "allFourCoverageMetricsPercent": 100, "reproducibleArchives": 5, "installedFrameworks": ["React", "Vue", "Angular", "Svelte"]},
+    "receiptSha256": {"pairedContent": "150bb5cc243a63a62ece4c085eeaf8e5b485cc327f43ab1a855525f11690f879", "rtlContent": "5e26ec4429b2e4903fd6ff55bb0994e9d97b9ad297000908fc0da3f0f237d780", "installedFrameworks": "51297a033a6b0ddbe9d9b6af50008e59e98c9f8c1bd9d291d6da030a272e523a"},
+    "remaining": "Chromium retains small differences in the LTR content. The dashboard-only crops exclude global navigation and include one synthetic sensor and one glyph. Physical devices, Companion and matching-revision remote CI remain open."
   },
   "installedHeadingDashboardComparison": {
     "reference": "Unmodified Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The original Heading card runs in a dashboard in the disposable lab. Identical inert states and command icons are supplied to the original and the standalone installed fixture.",
