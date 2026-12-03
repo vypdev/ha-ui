@@ -17806,6 +17806,41 @@
     },
     "remaining": "GitHub Actions acceptance for a revision containing the split."
   },
+  "originalReferenceIntegrityTimingQualification": {
+    "observedLocalFailure": {
+      "parentRevision": "00aa9f2718d49f7dbbe901136348c167edc24413",
+      "platform": "macOS ARM64",
+      "sourceTestsPassed": 3153,
+      "sourceTestsFailed": 1,
+      "timedOutTest": "rejects a changed compiler, original source, lock, dependency or font instead of accepting new originals",
+      "timeoutMs": 5000,
+      "observedDurationMs": 5225
+    },
+    "change": {
+      "source": "tests/original-controls.test.mjs",
+      "sourceSha256": "46519c6a6b76568f9479cf9b287a6a279f75a755b2adfb1e1e2c4db7965d9bc9",
+      "caseTimeoutMs": 5000,
+      "cases": ["compiler", "source", "lock", "patch", "package", "font"],
+      "assertions": "Each isolated fixture still checks its original integrity error code."
+    },
+    "macosArm64": {
+      "focused": {"testsPassed": 15, "suiteSeconds": 4.84},
+      "completeSourceSuite": {"testsPassed": 3159, "testFilesPassed": 233, "authoredFilesCovered": 286, "coveragePercentInAllFourMetrics": 100}
+    },
+    "localLinuxArm64": {
+      "playwrightImageSha256": "f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+      "node": "24.20.0",
+      "pnpm": "10.34.0",
+      "completeSourceSuite": {"testsPassed": 3159, "testFilesPassed": 233, "vitestSeconds": 92.5, "authoredFilesCovered": 286, "coveragePercentInAllFourMetrics": 100}
+    },
+    "receiptSha256": {
+      "macosObservedFailure": "71c128aee6f41efba955bc1a284909bffa3d7b109f7694b6fa44a1db5c3f41bb",
+      "macosFocused": "7b6a1253fed09dbb043f7c40120d41980dc498742f6aadc0848a72b4c57fe42a",
+      "macosComplete": "9210919711c145606f97301720e4f102e7dc20d8b75f7429a292b565664d1306",
+      "linuxComplete": "7a0739ac231858714a804fee6de1fb376af616869337f97fe459dd0b7dd0b656"
+    },
+    "remaining": "GitHub Actions acceptance for a revision containing the parameterized integrity cases."
+  },
   "qualificationExecutionReliability": {
     "productRevision": "f10d5024617e21539a55df75dd718e6facd35dd1",
     "previousRemote": [

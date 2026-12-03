@@ -25,8 +25,8 @@ test('rejects malformed or incomplete original manifests',async()=>{
  const target=await fixture(),path=join(target,'tests/original-controls/manifest.json');
  for(const raw of ['not json','null',JSON.stringify({format:99})]){await writeFile(path,raw);await expect(verifyOriginalControls(target)).rejects.toThrow('invalid_original_reference_manifest');}
 });
-test('rejects a changed compiler, original source, lock, dependency or font instead of accepting new originals',async()=>{
- for(const kind of ['compiler','source','lock','patch','package','font']){
+test.each(['compiler','source','lock','patch','package','font'])(
+ 'rejects a changed %s instead of accepting new originals',async kind=>{
   const target=await fixture();
   if(kind==='compiler')await changeManifest(target,x=>x.compiler.typescript='0');
   if(kind==='source')await writeFile(join(target,'tests/original-controls/upstream/components/ha-switch.ts'),'changed source');
@@ -35,8 +35,7 @@ test('rejects a changed compiler, original source, lock, dependency or font inst
   if(kind==='package')await changeManifest(target,x=>x.packages.lit='0');
   if(kind==='font')await changeManifest(target,x=>x.fonts[0].sha256='0'.repeat(64));
   await expect(verifyOriginalControls(target)).rejects.toThrow('original_reference_'+kind+'_changed');
- }
-});
+ });
 test('rejects traversal and unrelated source roots before reading them',async()=>{
  const target=await fixture(),manifestPath=join(target,'tests/original-controls/manifest.json'),originalManifest=await readFile(manifestPath);
  // Only manifest fields change in these cases. Restore exact bytes between
