@@ -13028,7 +13028,32 @@
     },
     "verification": {"strictTypeCheck": "passed", "sourceTestsPassed": 3145, "fullyCoveredAuthoredFiles": 286, "specificationCatalog": "passed"},
     "receiptSha256": {"localizedPanel": "ed0d86a2756eaf677d0ddaf898332cab46d7b7fe222c6f7c7eff2fd34881e141"},
-    "remaining": "Desktop Hebrew panel width, whole-panel glyph and edge paint, physical touch, virtual keyboards, Companion and matching-revision CI remain open."
+    "remaining": "The subsequent dateRangeHistoryIntrinsicWidthQualification records the desktop Hebrew width correction. Whole-panel glyph and edge paint, physical touch, virtual keyboards, Companion and matching-revision CI remain open."
+  },
+  "dateRangeHistoryIntrinsicWidthQualification": {
+    "referenceFrontend": "20261028.8",
+    "baselineSourceRevision": "ef009f0cfee744a9828478644a2fdc28d1761fac",
+    "baselineCoreArchiveSha256": "70923630c91b26615a7b0a1ebc70ad5ea4894e0aa6419a583af734ed1e5cf0b7",
+    "candidateSourceRevision": "9e284fb3b9327006a1bcb642b983f26328418804",
+    "candidateCoreArchiveSha256": "95da209cfd3eb0b60a95bd24e395e67319922dfadac3306774510e0b10b62dc3",
+    "candidateCohort": "sha256:7e00bea04bb425c5b502cccc617132394703d9ce5187bcd0fc75ff6abf780364",
+    "nativeDiagnosis": "The disposable laboratory's unmodified History picker measured the longest Hebrew preset at about 108 CSS pixels in Chromium and WebKit and 98 CSS pixels in Firefox. With 40 CSS pixels of list padding, the longer labels increase intrinsic width in Chromium and WebKit. Hiding the list or reducing the preset font in a disposable probe returned the panel to 467 CSS pixels. The stock styles were restored before the acceptance captures.",
+    "change": "The installed toolbar popover uses intrinsic preset width and the nominal calendar size, clamped to the available viewport. Preset labels stay on one line with native letter spacing. The anchored surface repositions as it resizes, including when a new set of presets arrives while open.",
+    "measurement": {
+      "method": "Home Assistant OS lab with actual Arabic and Hebrew profile settings, the same dates, native first day of week, translated labels and ten presets in both compiled package consumers. Each crop is the unmodified stock panel or separately installed panel. Changed-pixel counts use their common extent. The synthetic user preference was restored and read back.",
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "widthsCssPixels": [360, 768, 1280], "heightCssPixels": 900, "themes": ["light", "dark"], "locales": ["ar", "he"],
+      "pairs": 36, "matchingPanelDimensionsBeforeAndAfter": [32, 36], "matchingRelativeTableBoundsBeforeAndAfter": [32, 36],
+      "matchingDayCells": 1260, "installedCancelPreservedValueAndRestoredOpenerFocus": 36,
+      "desktopHebrewPanelWidthCssPixels": {"Chromium": 474.859375, "Firefox": 467, "WebKit": 474.84375},
+      "panelChangedPixelsBeforeAndAfter": [274946, 201488], "presetChangedPixelsBeforeAndAfter": [112770, 65362],
+      "hebrewDesktopChangedPixelsBeforeAndAfter": [87845, 33792],
+      "panelsWithFewerChangedPixels": 24, "panelsWithEqualChangedPixels": 12, "panelsWithMoreChangedPixels": 0
+    },
+    "verification": {"sourceTestsPassed": 3146, "fullyCoveredAuthoredFiles": 286, "allFourCoverageMetricsPercent": 100, "strictTypeCheck": "passed", "installedFrameworks": ["React", "Vue", "Angular", "Svelte"], "productionSSR": ["Next.js", "Nuxt", "SvelteKit"]},
+    "receiptSha256": {"nativeSizingProbe": "45b6c5874cb04ec0a4f630994c3d6786e4c3273b133e051daaef44bcaf300afe", "packedComparison": "2c7937a0219df8ab4b76da6f41a0700e03e0b45e19d9b6ba41f7258158bee765"},
+    "remaining": "Whole-panel glyph and edge paint, physical touch, virtual keyboards, Companion and matching-revision CI remain open for History."
   },
   "dateRangeHistoryHoverComparison": {
     "reference": "Home Assistant Core 2026.11.3 and frontend 20261028.8. The harness mounted a second original ha-date-range-nav in the History panel to hold the synthetic selection independently of the active History navigation. Both controls used en-US and UTC with the clock fixed to 2026-12-02 and presets omitted. Each calendar received the corresponding layout direction.",
