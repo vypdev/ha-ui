@@ -14268,6 +14268,34 @@
     "receiptSha256": {"defaultRaster": "1076f2109a6f86f640093a872fa446b139342542b389e5a08015fa99726882a6", "fullRaster": "225217ee22fdf435eb4e7f3b51d10a8016f73399d40f5cf3f79f2be97eac9b39", "comparisonProgram": "aee9f030bde108e3e32f312788588e1aa7d383f10a105704745666af41f30b61", "framebufferReader": "ed4f5ac29d80bb0a7ccac52f11c971ec0b3258f2e50ed6342724b9a4c4f728c7"},
     "remaining": "Exact first Tab with default partial rasterization in the measured Linux software-rendered window and hardware-accelerated Linux qualification remain open."
   },
+  "chipLinuxRasterProviderQualification": {
+    "revision": "1b19ba2adadd93783e9afdd2f981bbef881e7267",
+    "referenceFrontend": "20261028.8",
+    "coreArchiveSha256": "6a9528a7478d7c91795a6306f5cbd17dc2c3a89c5c6be7e21a4742a05d8fa985",
+    "originalSourceProvenanceSha256": "52c47356f793f44f47889f2565a1f8061fe6b85ce5f8f7a7fdabe33b59a19f7d",
+    "playwrightImageSha256": "f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+    "platform": "Linux ARM64, Chromium 156.0.8078.80 in Xvfb, DPR 1, 960 or 320 by 400 CSS pixels.",
+    "chromiumRevision": "fb096c0011f9d50f0a264a9376420cdea9c421e3",
+    "chromiumSources": ["https://github.com/chromium/chromium/blob/fb096c0011f9d50f0a264a9376420cdea9c421e3/cc/trees/layer_tree_host_impl.cc#L3795-L3837", "https://github.com/chromium/chromium/blob/fb096c0011f9d50f0a264a9376420cdea9c421e3/cc/raster/zero_copy_raster_buffer_provider.cc#L108-L159"],
+    "keyboardHistory": {
+      "method": "Reach the Chip for the first time with a trusted Tab. The previous native button is reached by programmatic focus or by a separate trusted Tab from the fresh document. Each path is tested immediately and after three animation frames. The pointer stays outside. The independent stock and installed buttons have equal geometry and outline properties.",
+      "defaultRasterExactFirstFocusByHistory": {"programmaticImmediate": [1, 8], "programmaticSettled": [2, 8], "keyboardImmediate": [3, 8], "keyboardSettled": [2, 8]},
+      "exactFirstFocusWithPartialRasterDisabled": [16, 16],
+      "changedCssPixelCoordinates": [[28,53],[810,53],[812,53]],
+      "maximumChannelDifference": 3
+    },
+    "rasterProvidersWithPartialRasterEnabled": {
+      "swiftShaderSoftwareComposition": {"tracedRoute": "ZeroCopy", "exactUntracedFirstFocus": [0, 4], "exactTracedFirstFocus": [2, 2]},
+      "mesaLlvmPipeCpuRasterWithComposition": {"tracedRoute": "OneCopy", "exactUntracedFirstFocus": [8, 8], "exactTracedFirstFocus": [4, 4]},
+      "mesaLlvmPipeCpuRasterWithoutComposition": {"tracedRoute": "ZeroCopy", "exactUntracedFirstFocus": [0, 4], "exactTracedFirstFocus": [0, 2]},
+      "mesaLlvmPipeAcceleratedRaster": {"tracedRoute": "GpuRasterBuffer", "exactUntracedFirstFocus": [4, 4], "exactTracedFirstFocus": [2, 2]},
+      "allPairsMatchedAfterPointerExit": true,
+      "forcedZeroCopyWithMesaComposition": "The surface capture failed. The alternate view capture did not contain the measured outline and was excluded. The profile with Mesa software composition supplied valid surface captures and ZeroCopy trace events."
+    },
+    "paintTrace": "Blink reports the same 960 by 400 CSS pixel clip in each of the eight Assist button paint events measured in the stock and installed documents, in light and dark themes with default and full rasterization. The ZeroCopy worker trace reports the provider without exposing the tile's dirty rectangle. The standalone HTML repetition also changes one pixel after pointer exit on untraced SwiftShader and on one untraced Mesa OneCopy run.",
+    "receiptSha256": {"focusHistory": "5a2250a8797945d1e93ef5851543bfd844ddb6fa7c898549b7abbde6e2f98f5b", "traceControl": "6f4f0684db7a6c0af3ade449a5fe487ec9b911ec2e858e129c2f9f9c740047e6", "blinkPaintClips": "ee701eb54f9516ca161b95add2f05d0100c9c1846e36e2a7b024b6b5afdcaa87", "providerComparison": "ec95f881f2dd4d61ec6553f8cb6ab6c4bf789b54723325c783cb974a7cc7f89d", "mesaOneCopyRecheck": "2688c948ddd3f2ff716dd383c664c34bd7225279b37550b34eb0397d1cb8abb5", "mesaSoftwareComposition": "8c33fc59bbc399ff808fd5a0309f5bb8c8082ec81e0b70eb226e68e8b6273b53"},
+    "remaining": "Direct first-Tab equality in default software-composited Chromium and on physical Linux graphics hardware remains open. This comparison qualifies the current packed control in measured browser configurations and retains the original strict visual acceptance policy."
+  },
   "installedIosCompanionChipBadgeJourney": {
     "candidate": {"fixtureRevision": "f78c80ad4099d2973259ff64c55e5a9c01cd2134", "coreSourceRevision": "d69f0d7f8e0bdc04bf9832303df99423b1f4949b", "coreArchiveSha256": "32cbca5081fba28beb955c029e7a89b762d53b1aabbd754eef43f272272cfdb7"},
     "environment": {

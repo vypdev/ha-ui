@@ -83,6 +83,16 @@ Chromium matched 17 of 24, with at most one changed pixel per frame. The two
 iframe differences matched the original chip's own change after hover exit.
 All 24 windowed frames matched after pointer exit. [Frame evidence](evidence/native-ui-kit.json)
 
+The current installed archive reproduced the difference after two trusted Tabs
+in a fresh window, including with three animation frames between presses.
+Chromium used ZeroCopy when the compositor ran in software. With the same
+Mesa llvmpipe driver and CPU rasterization, the installed Chip matched the
+original with OneCopy in all 12 comparisons. With composition disabled,
+Chromium used ZeroCopy and all six comparisons differed by one pixel on first
+focus. Every pair matched after pointer exit. The recorded Blink paint clips
+and computed focus rings agreed for the measured Assist control.
+[Raster provider evidence](evidence/native-ui-kit.json)
+
 At DPR 1, the document height affects the first-Tab result. In a 400 px
 viewport, paired 480 px documents matched on the first Tab across all the
 tested positions. Both the viewport and root captures matched. When the
