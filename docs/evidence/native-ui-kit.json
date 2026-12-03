@@ -15287,6 +15287,39 @@
       "nativeIngress": "5aa5482c82a86d75ec6e2f6127a26d7f1ac8eb81a102b93e2a41bd255802b8b5"
     }
   },
+  "registryProjectedBrandColumnQualification": {
+    "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8 in the disposable loopback lab. The comparison projects the same 63 synthetic devices, configuration entry domains, localized integration labels and light and dark brand responses. The five integration domains are Demo, Backup, Met, Sun and Google Translate. The app supplies resources from the same origin.",
+    "baseline": {"revision": "b71494d2d7cd29cb622a51b2933dd52a5c3e3758", "coreArchiveSha256": "d62425d88c72a036bb706b9409fa4dec0747ffcef5b22336e2ba4a63cf95fcad"},
+    "candidate": {"revision": "728b9f0ff059558a3f63d7c02809b521082a1105", "coreArchiveSha256": "b21b19814f5355bc0a05e4300eb12680a79a1339174ceac691127d2d652ec758", "coreCohort": "sha256:d3b66b8ab5df34d31349fd208a6e87301f4273b35c0aa5c15d962459331901db", "reproducibleCanonicalArchives": 5},
+    "change": "DataTable can reserve its decorative icon column without requiring a vector path. Projected images and supplied fallback paths preserve row identity. Absent artwork leaves the icon cell empty while preserving the column width. The reference uses the primary integration's imagery and resolves display names and fallback paths for app-supplied integration IDs through its catalog.",
+    "matrix": {
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"}, "platform": "macOS ARM64, device pixel ratio 1",
+      "widthsCssPixels": [320, 360, 768, 1280], "heightCssPixels": 840, "themes": ["light", "dark"], "directions": ["ltr", "rtl"], "locale": "en-US",
+      "nativeDirection": "The original received the matching direction attributes and legacy direction properties during the comparison.",
+      "queries": {"AC": {"pairs": 48, "logoCrops": 456, "exactLogoCrops": 456, "framesWithFewerChangedPixels": 44, "framesWithUnchangedPixelCounts": 4, "wholeViewportChangedPixelsBeforeAndAfter": [389237, 64467]},
+        "Sun": {"pairs": 24, "widthsCssPixels": [360, 1280], "logoCrops": 24, "exactLogoCrops": 22},
+        "Google Translate en com": {"pairs": 24, "widthsCssPixels": [360, 1280], "logoCrops": 24, "exactLogoCrops": 22}},
+      "matchingVisibleRowOrders": 96, "matchingSelectedRowRectangles": 96, "matchingLogoRectangles": 504,
+      "remainingLogoDifferences": "The light and dark compact RTL captures of Sun and Google Translate in Chromium retain 56 to 68 differing pixels inside an otherwise matching 24 by 24 CSS pixel icon rectangle."
+    },
+    "installedReferencePages": {"browserEngines": 3, "routes": ["list", "detail", "edit"], "checks": "A device with no integration filters to a single result and keeps the empty icon cell. A failed image uses the app catalog's fallback glyph. The primary localized artwork in a multi-integration device follows the live theme update and is still present on list return."},
+    "supervisorIngress": {"journeys": 9, "hostWidthsCssPixels": [360, 768, 1280], "protectedAssetsPerJourney": 17, "checks": "English light LTR changes to Spanish dark RTL. The correct dark artwork appears, the search remains open and its query is retained, an unbranded row keeps its 64 CSS pixel column, and a missing image uses the supplied fallback. Anonymous access returns HTTP 401 and the temporary route was removed."},
+    "installedDelivery": {"bindings": ["React", "Vue", "Angular", "Svelte"], "ssr": ["Next.js", "Nuxt", "SvelteKit"]},
+    "sourceVerification": {"tests": 3152, "testFiles": 233, "fullyCoveredAuthoredFiles": 286, "coverageAllMetricsPercent": 100, "strictCheck": "passed"},
+    "receiptSha256": {
+      "list": "752170473369e220194431666c576720c498ac857845e6e76a91b491b6182d0d",
+      "sun": "a68c5052f6977f7a4e440f3b17f448460f163ed8b18c82b268b7a2d62856b5f4",
+      "translate": "ed8b67cfc24a531125653215e89eaa7916962f5459b411d4333e65f6b9f7ff1d",
+      "bindings": "ce91f280ad20d8680caa9aef28094106818a831aac38abcfda8edd06e64e4fe3",
+      "referenceChromium": "e0e86c30420eb98b9d58d2ad6d9edbff41b9ddcd1250e506f0cb0143d335f99a",
+      "referenceFirefox": "12f426cadec818b4bec4f9701e9349c585ae3c0199823db7be9e2bc04f14f451",
+      "referenceWebKit": "0545bbfa6740339d1b74cd217b7f4e678cd27243fdb7c707d1834bf28f3ac5e4",
+      "ssr": "a6b661f27a81701c39ea0c83826df484dbc0e4ff9a695902d78cd3a4f167881b",
+      "ingress": "8603305776e25eada0306143758da7e4ae234a6c22b2f62574d636470e53eb9c",
+      "ingressBundle": "5b9679fb6588563dc6eddb256f959bc9319ef0156dfbd6d14233dac582fde0d8"
+    },
+    "remaining": "The paired visual captures use en-US strings and a synthetic registry. The missing-image case is exercised in installed consumers. Wider visual scenarios, physical Android and iOS, and matching-revision remote CI remain open."
+  },
   "registryBatteryQualification": {
     "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8 in the loopback Demo container. The Devices table supplied the Carbon dioxide device with a 99% battery, and AC supplied a cell with no reading. The native battery component also received explicit input snapshots for its threshold, charging and binary cases.",
     "candidate": "The registry app projects a localized percentage and a 24 px glyph through the shared DataTable. Battery cells retain a raw percentage or binary low-battery value for sorting. Charging and binary statuses have accessible labels. Missing numeric data uses the table's existing dash.",
