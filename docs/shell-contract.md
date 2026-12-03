@@ -101,10 +101,12 @@ The device detail example uses its existing back action as the leading control.
 
 Set `sidebarCount` on a row with display `text` and a localized `description`,
 such as `7` and `7 new notifications`. The pill moves from the end of the row
-to the icon when the sidebar is collapsed. The accessible description stays
-associated with the same link or command. Update the row state when the
-application accepts a new count. Use a short display value that fits above the
-rail icon, and put the full localized count in `description`.
+to the icon when the sidebar is collapsed. The collapsed pill sits on the
+upper-right side of the icon in both reading directions, as in Home Assistant.
+The accessible description stays associated with the same link or command.
+Update the row state when the application accepts a new count. Use a short
+display value that fits above the rail icon and put the full localized count in
+`description`.
 
 A footer row can display its profile through `sidebarAvatar`. Supply
 `initials` and optionally an `image` URL from the app's origin. The 32 px
@@ -115,7 +117,8 @@ over the avatar. The application supplies the profile data and destination.
 Supply localized labels for the navigation landmark and open/close buttons.
 Host appearance follows the surrounding theme variables, including
 `--header-height`, `--ha-sidebar-width`, and Home Assistant's header and sidebar
-paint variables. The drawer uses `--wa-color-overlay-modal` with Home
+paint variables. The docked sidebar's translucent divider blends with the
+surrounding page surface. The drawer uses `--wa-color-overlay-modal` with Home
 Assistant's `#00000040` default. An application can override its backdrop
 locally with `--ha-dialog-scrim-color`.
 

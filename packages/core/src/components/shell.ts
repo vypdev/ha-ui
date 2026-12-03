@@ -178,7 +178,11 @@ export class HaAppShell extends LitElement {
       max-inline-size: 100vw;
     }
     .sidebar {block-size: 100dvh;}
-    aside.sidebar {position: sticky; inset-block-start: 0; min-inline-size: 0;}
+    aside.sidebar {
+      position: sticky; inset-block-start: 0; min-inline-size: 0; background-clip: padding-box;
+      /* Composite the translucent divider over the page, like HA's docked drawer. */
+      will-change: opacity;
+    }
     dialog[open] {inline-size: min(var(--_sidebar), 90vw);}
     dialog:modal {position: fixed; inset-block: 0; inset-inline: 0 auto; touch-action: pan-y pinch-zoom;}
     dialog::backdrop {background: var(--ha-dialog-scrim-color, var(--wa-color-overlay-modal, #00000040));}

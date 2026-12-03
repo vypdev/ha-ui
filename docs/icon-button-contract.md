@@ -34,7 +34,8 @@ toggle or open a panel; the application owns those changes. Native type, name,
 value, disabled, formNoValidate and external form ownership also use that contract.
 
 The default painted circle is 48px with a 24px icon, and the focus outline is
-inset by 4px. Hover or `pressed: true` paints the original 10% current-color
+inset by 4px. A projected SVG with a `viewBox` can omit its width and height.
+The button sizes it with `--mdc-icon-size`. Hover or `pressed: true` paints the original 10% current-color
 layer. Disabled icons use HA's disabled color, and the complete original button
 group, including its selected layer, uses 0.5 opacity. Active paint follows HA's
 neutral normal-active token. `--ha-icon-button-size` and `--mdc-icon-size` configure

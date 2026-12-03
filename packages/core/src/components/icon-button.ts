@@ -20,6 +20,11 @@ export class HaIconButton extends HaButton {
   button:disabled .surface{opacity:1;}
   .icon{width:var(--mdc-icon-size,24px);height:var(--mdc-icon-size,24px);}
   ::slotted(*){max-width:var(--mdc-icon-size,24px);max-height:var(--mdc-icon-size,24px);}
+  ::slotted(svg:not([width]):not([height])){width:var(--mdc-icon-size,24px);height:var(--mdc-icon-size,24px);}
+  ::slotted([data-vyp-ha-icon-projection]){
+    display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);place-items:center;
+    width:var(--mdc-icon-size,24px);height:var(--mdc-icon-size,24px);
+  }
   .trailing{display:none!important;}
  `;
  constructor(){super();super.state=iconButtonState({label:'Action'});}

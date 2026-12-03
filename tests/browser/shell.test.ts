@@ -79,6 +79,7 @@ describe('application shell', () => {
     const scroll = root.querySelector<HTMLElement>('[part=sidebar-navigation]')!;
     const footerY = footer.getBoundingClientRect().top;
     expect(aside.getBoundingClientRect().width).toBe(256);
+    expect(getComputedStyle(aside).backgroundClip).toBe('padding-box');
     expect(scroll.scrollHeight).toBeGreaterThan(scroll.clientHeight);
     scroll.scrollTop = 100;
     expect(footer.getBoundingClientRect().top).toBe(footerY);
@@ -110,7 +111,7 @@ describe('application shell', () => {
     expect(document.activeElement).toBe(control);
     host.dir = 'rtl';
     expect(aside.getBoundingClientRect().right).toBe(host.getBoundingClientRect().right);
-    expect(paint.getBoundingClientRect().right-railCount.getBoundingClientRect().right).toBe(26);
+    expect(railCount.getBoundingClientRect().left-paint.getBoundingClientRect().left).toBe(26);
 
     host.addEventListener('ha-shell-request', event => {host.state = {...host.state!, drawerOpen: event.detail.open};});
     host.style.width = '320px';

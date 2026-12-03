@@ -19,5 +19,5 @@ export function IconButton({state,type='button',name='',value='',disabled=false,
     const handle=(event:ButtonPressEvent)=>{if(event.composedPath()[0]!==host)return;const detail=buttonPressDetail(event.detail);onPressRequest?.(event);if(!event.defaultPrevented)onPress?.(detail);};
     host.addEventListener('ha-press-request',handle);return ()=>host.removeEventListener('ha-press-request',handle);
   },[onPressRequest,onPress]);
-  return createElement('vyp-ha-icon-button',{ref:element,id,className,style,dir,lang},icon===undefined?null:createElement('span',{slot:'leading'},icon));
+  return createElement('vyp-ha-icon-button',{ref:element,id,className,style,dir,lang},icon===undefined?null:createElement('span',{slot:'leading','data-vyp-ha-icon-projection':''},icon));
 }

@@ -197,7 +197,7 @@ import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
 <output aria-label="Icon model">{String(iconPressed)}</output><output aria-label="Icon requests">{iconRequests}</output><output aria-label="Icon accepted">{iconAccepted}</output><output aria-label="Icon submits">{iconSubmits}</output><output aria-label="Saved icon">{iconSaved}</output><output aria-label="Icon submitter">{String(iconMetadata)}</output>
 <form aria-label="Icon action form" onsubmit={iconSave}>{#if iconVisible}<IconButton id="bound-icon-button" state={iconButtonState({label:'Pin item',pressed:iconPressed,loading:iconBusy})} type="submit" name="action" value="pin" disabled={iconDisabled} onPressRequest={iconObserve} onPress={()=>{iconAccepted++;iconPressed=!iconPressed;}} {icon} />{/if}</form></section>
 
-{#snippet icon()}<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19 11H13V5H11V11H5V13H11V19H13V13H19Z" /></svg>{/snippet}
+{#snippet icon()}<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19 11H13V5H11V11H5V13H11V19H13V13H19Z" /></svg>{/snippet}
 
 <section><button onclick={()=>radioReject=!radioReject}>Reject radio changes</button><button onclick={()=>radioDisabled=!radioDisabled}>Toggle radio disabled</button><button onclick={()=>radiosVisible=!radiosVisible}>Toggle radios</button>
 <output aria-label="Radio model">{JSON.stringify(radioMode)}</output><output aria-label="Digest model">{JSON.stringify(digestMode)}</output><output aria-label="Radio events">{radioEvents}</output><output aria-label="Digest events">{digestEvents}</output><output aria-label="Saved radios">{radiosSaved}</output>

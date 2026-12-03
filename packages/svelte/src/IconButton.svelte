@@ -15,5 +15,5 @@
   });
 </script>
 <vyp-ha-icon-button bind:this={element} {id} class={className} {style} {dir} {lang}>
-  {#if icon}<span slot="leading">{@render icon()}</span>{/if}
+  {#if icon}<span slot="leading" data-vyp-ha-icon-projection="">{@render icon()}</span>{/if}
 </vyp-ha-icon-button>

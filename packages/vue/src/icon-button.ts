@@ -19,6 +19,6 @@ export const IconButton=defineComponent({
     onMounted(()=>{apply();element.value!.addEventListener('ha-press-request',handle);});
     watch(()=>[props.state,props.type,props.name,props.value,props.disabled,props.formNoValidate,props.form],apply,{flush:'post'});
     onBeforeUnmount(()=>element.value!.removeEventListener('ha-press-request',handle));
-    return ()=>h('vyp-ha-icon-button',{...nativeHostAttributes(attrs),ref:element},[slots.icon?h('span',{slot:'leading'},slots.icon()):null]);
+    return ()=>h('vyp-ha-icon-button',{...nativeHostAttributes(attrs),ref:element},[slots.icon?h('span',{slot:'leading','data-vyp-ha-icon-projection':''},slots.icon()):null]);
   },
 });
