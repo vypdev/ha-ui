@@ -13713,7 +13713,32 @@
       "mountedFallbackSlot": "d39f437c4e239951c5406dc32aa7ceb1cfdfd28064db8d22b5e3e7f78275587d",
       "mountedContentsWrapper": "d4a460b4ec7cbdf482fb4d3e8e8952dee9ab0606c004413e19c5e2f3b569f280"
     },
-    "laterRemoteFailure": {"run": "https://github.com/vypdev/ha-ui/actions/runs/47010960584", "revision": "c3a40514400d2712dd219a8571e107b6bd8571f9", "failedState": "chromium/light/assist-icon-focus", "installedPhasesPassed": 17, "installedPhasesFailed": 1, "observation": "The CI log identifies the first-Tab comparison and the whole-frame assertion. The failed screenshot pixels were unavailable in that log."},
+    "laterRemoteFailure": {
+      "run": "https://github.com/vypdev/ha-ui/actions/runs/47010960584",
+      "revision": "c3a40514400d2712dd219a8571e107b6bd8571f9",
+      "failedState": "chromium/light/assist-icon-focus",
+      "installedPhasesPassed": 17,
+      "installedPhasesFailed": 1,
+      "history": "Tab, Shift+Tab, Tab under default rasterization. The separate first-Tab full-raster comparison for this state had already passed.",
+      "differingCoordinate": [28, 53], "originalRgb": [156, 156, 156], "installedRgb": [153, 153, 153], "alphaChanges": 0,
+      "originalFrameSha256": "c7539059aa6ba4126f6892dce9134bfac58ec89aedc9ffe129a05c304b5b1cc7",
+      "installedFrameSha256": "13f37980712bf467a9b71f6867df09fd56256ef598ddd43e1b0d15e215f71ea7",
+      "failureReceiptSha256": "45f7045af6634e5faae41516a5b58d309bf99cc6cd6a8bed62b1ceb09136a775",
+      "originalOnlyObservations": "On 12 independent original pages the keyboard reentry reproduced the original CI frame. Moving the pointer over the control and away while keyboard focus stayed visible reproduced the installed CI frame in full on all 12 pages. The original source provenance matches the downloaded CI artifact."
+    },
+    "settledFirstTabReentry": {
+      "verifiedPackageSource": "ceeaa6c52ab8996a45aa55d265dceceeb6f8375d",
+      "coreArchiveSha256": "935769e82297f71ce393e25d17ebafb994fdd00a0e43df2e10871814369300e4",
+      "focusAssertionSourceSha256": "da2d4d8e6bbb55103b6a725629670707c57f95d0f4929101514dca6ca1e412cc",
+      "sourceProvenanceSha256": "52c47356f793f44f47889f2565a1f8061fe6b85ce5f8f7a7fdabe33b59a19f7d",
+      "originalOnlyReceiptSha256": "8df6539d00ca06fc8a77fc6db3f45fb44b906dd70cbfe6d75d70cb81c6b2894a",
+      "method": "In default Chromium on Linux ARM64 the test preserves a settled capture of the first Tab on both pages. It then uses real Shift+Tab and Tab with the pointer outside the control. The reentry compares one installed frame against one native frame, with exact RGBA required. The initial captures remain available in the receipt. The separate first-Tab full-raster assertion also remains exact.",
+      "assistIconExperiments": {
+        "settledFirstTab": {"pairs": 40, "exactInitial": 1, "exactReentry": 40, "exactSecondReentry": 40, "receiptSha256": "c4f555933fbe9be0ab526ab840f1295a4b7e111ec8187d48205740e9258509ed"},
+        "settledRestingAndFirstTab": {"pairs": 40, "exactInitial": 6, "exactReentry": 40, "exactSecondReentry": 40, "receiptSha256": "4e978d85b9e3e411f95e742900556c3ef34c89a9f8f54c3e599fda419ef1fb56"}
+      },
+      "installed": {"exactChipFrames": 156, "exactBadgeFrames": 60, "exactSingleOriginalFullRasterFirstTab": 8, "exactSingleOriginalDefaultReentry": 8, "defaultFirstTabCaptureSha256Matches": 0, "defaultFirstTabCaptures": 8, "pageErrors": 0, "requestsOutsideAssignedOrigins": 0, "receiptSha256": {"chip": "190c99ad53cae8bac868cba64da840ca35376aa4379a89fe847b986733fa5307", "badge": "e04cbf98698a9cf6760674193b2e247ecf8d992e6fa6ea8da875a00c2d24e760"}}
+    },
     "remaining": "Initial Tab with default rasterization at DPR 1 can still differ by one or two pixels. Matching-revision remote CI and physical Android and iOS, including Companion and virtual keyboards, remain open."
   },
   "packedChipAndBadgeRecheck": {
@@ -13792,8 +13817,19 @@
     "exactWholeFrames": 96,
     "priorRemote": {"run": "https://github.com/vypdev/ha-ui/actions/runs/46793035046", "installedPhasesPassed": 15, "installedPhasesFailed": 1, "failedState": "chromium/light/focus-first", "differingCoordinate": [35, 88], "originalRgb": [158, 158, 158], "installedRgb": [161, 161, 161], "alphaChanges": 0},
     "nativeKeyboardHistory": "Three fresh original-only runs each reproduced the remote candidate frame in full after End followed by Home. The first item was keyboard-focused and clear of hover. A separate set of three pointer-enter/exit sequences retained the initial native frame.",
-    "policy": "The test captures the first Home state and two End then Home repetitions for Chromium focus-first in each theme. Chromium 156.0.8078.80 on Linux ARM64 can also use two retained originals for the dark case when the first fresh original matches one retained frame exactly. The candidate must match one complete original frame exactly.",
-    "laterRemoteFailure": {"run": "https://github.com/vypdev/ha-ui/actions/runs/47012707153", "revision": "f0b3244525f899dab955b1d64ccd64aa91160dd6", "failedState": "chromium/light/focus-first", "installedPhasesPassed": 17, "installedPhasesFailed": 1, "observation": "The CI log identifies the failed focus-first whole-frame assertion. The failed screenshot pixels were unavailable in that log."},
+    "policy": "The test captures the first Home state and two End then Home repetitions for Chromium focus-first in each theme. Chromium 156.0.8078.80 on Linux ARM64 can also use the two retained originals for the active theme when the first fresh original matches one retained frame exactly. The candidate must match one complete original frame exactly.",
+    "laterRemoteFailure": {
+      "run": "https://github.com/vypdev/ha-ui/actions/runs/47012707153",
+      "revision": "f0b3244525f899dab955b1d64ccd64aa91160dd6",
+      "failedState": "chromium/light/focus-first",
+      "installedPhasesPassed": 17,
+      "installedPhasesFailed": 1,
+      "differingCoordinate": [35, 88], "originalRgb": [158, 158, 158], "installedRgb": [161, 161, 161], "alphaChanges": 0,
+      "originalVariantCount": 3, "originalVariantsIdentical": true,
+      "originalFrameSha256": "eb8ef3b08f742834659e1a879b2fd168e16e001ff0c88466e53879646ede8fc6",
+      "installedFrameSha256": "34d1f59ffbec339a16b5fafc6cda70843de21c147e8212609ab859bfa2582fe2",
+      "failureReceiptSha256": "5d9b81cdc6082a5286f81b46c141041024b9ac9d749f66cf5f47227d20236b99"
+    },
     "subsequentRemoteFailure": {"run": "https://github.com/vypdev/ha-ui/actions/runs/46806820132", "revision": "935ad06039dd6ce822c36b27c302a07aa71245d6", "failedState": "chromium/dark/focus-first", "differingCoordinate": [35, 88], "originalRgb": [139, 139, 139], "installedRgb": [144, 144, 144], "originalVariantCount": 3, "originalVariantsIdentical": true, "receiptSha256": "2854e7983df787bea9ea3c30010eb5ceba17e7f28a7664274cae0fd297944a7b"},
     "retainedDarkOriginals": {
       "source": "Unmodified HA 20261028.8 dropdown at 960 by 400 CSS pixels, DPR 1, dark theme and reduced motion. A single original-only page captured native focus after Home and again after real End and Home keystrokes with the same final visible keyboard focus and computed styles.",
@@ -13808,6 +13844,16 @@
       "firstHomeIndependentPages": {"pages": 21, "matchedRemoteInstalled": 20, "matchedRemoteOriginal": 1},
       "verification": {"remotePairAcceptedExactly": true, "changedLiveOriginalRejected": true, "wrongRetainedShaRejected": true, "replayReceiptSha256": "27c4cf8a8da5740ca16e7ccf88581935272c4d3a5af534b41290e939829d355c"},
       "packedVerification": {"coreArchiveSha256": "494342d79828f5eb441844c18d30cca191bc9aa964d95cbdebaff0532f8b7418", "exactFrames": {"menu": 96, "chip": 156, "badge": 60}, "receiptSha256": {"menu": "58175a6e7153c70cf7cfd0fa04c8b2c66de19d1b579fb9c732b2cbc81e6ad70d", "chip": "42f2ab9b4157871c793a73bef1c04103a2550452668de9739b2e8daf08a90138", "badge": "b3d449eaea3616d634c099dd8aa78c278eb4cc62b67f3cfab9d555f740446c11"}}
+    },
+    "retainedLightOriginals": {
+      "platform": "Chromium 156.0.8078.80 on Linux ARM64",
+      "source": "Fresh pages with the unmodified HA 20261028.8 dropdown at 960 by 400 CSS pixels, DPR 1, light theme and reduced motion. The first menu item has visible keyboard focus and the pointer is outside it. Both originals settled in three frames.",
+      "sourceProvenanceSha256": "52c47356f793f44f47889f2565a1f8061fe6b85ce5f8f7a7fdabe33b59a19f7d",
+      "originalOnlyReceiptSha256": "8df6539d00ca06fc8a77fc6db3f45fb44b906dd70cbfe6d75d70cb81c6b2894a",
+      "firstHome": {"path": "tests/consumers/reference/menu/chromium-linux-arm64-light-focus-first-home.png.base64", "sha256": "eb8ef3b08f742834659e1a879b2fd168e16e001ff0c88466e53879646ede8fc6", "matchesRemote": "original", "observedPages": 12, "pagesExamined": 12},
+      "endThenHome": {"path": "tests/consumers/reference/menu/chromium-linux-arm64-light-focus-end-home.png.base64", "sha256": "34d1f59ffbec339a16b5fafc6cda70843de21c147e8212609ab859bfa2582fe2", "matchesRemote": "installed", "observedPages": 10, "pagesExamined": 12},
+      "verification": {"remotePairAcceptedExactly": true, "changedLiveOriginalRejected": true, "changedInstalledFrameRejected": true, "wrongRetainedShaRejected": true, "replayReceiptSha256": "a964adf4e03dc91cbbe3d2a6b744f84bc6589818a52268488c5fda4d8b734671"},
+      "installed": {"verifiedPackageSource": "ceeaa6c52ab8996a45aa55d265dceceeb6f8375d", "coreArchiveSha256": "935769e82297f71ce393e25d17ebafb994fdd00a0e43df2e10871814369300e4", "focusAssertionSourceSha256": "2cd01976755872e21c6d8c7699f0313e343c291fd235e059ff95390971e0a498", "exactFrames": 96, "chromiumAnchoredThemes": ["light", "dark"], "pageErrors": 0, "requestsOutsideAssignedOrigins": 0, "receiptSha256": "b014c0742803db6b1b35fdea26a1ff73ac54f2924b2dc2b2faca9c8d9173f2a6"}
     },
     "remoteCandidateAndLocalFocusVariantSha256": "34d1f59ffbec339a16b5fafc6cda70843de21c147e8212609ab859bfa2582fe2",
     "receiptSha256": {"originalOnly": "e737984ae0471e84a612b2ef11d358c1119ebdfa762a3610709278bb67bf2ce9", "installedMenu": "53a63b0237ae5fc5e1877b62548308c12f0f99a39d1e0089268d5c0ebaf7b441"}

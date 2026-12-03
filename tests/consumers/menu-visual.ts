@@ -13,13 +13,16 @@ export const menuVisualStates:readonly MenuVisualState[]=[
  {id:'long-narrow',long:true,narrow:true},{id:'rtl-icons',rtl:true,icons:true,long:true},{id:'scaled',scale:1.25},
  {id:'scroll-to-last',many:true,interaction:'focus',target:'danger'},{id:'safe-bottom',many:true,safeBottom:24},{id:'top-flipped',anchorBottom:true},
 ];
-const retainedDarkFocusFrames=[
- {name:'chromium-linux-arm64-dark-focus-first-home.png.base64',sha256:'deb76dd87847f54d680596d1602d639038697772fb2a7feadd8a4e5542db2fee'},
- {name:'chromium-linux-arm64-dark-focus-end-home.png.base64',sha256:'e71730105938c353801ada190e4373be3914e0ce7e8b4b5adcbec04bced87014'},
-].map(({name,sha256})=>({
- file:fileURLToPath(new URL('./reference/menu/'+name,import.meta.url)),
- capture:{frames:3,twoConsecutiveEqual:true,sha256},
-}));
+const retainedFocusFrames={
+ light:[
+  {name:'chromium-linux-arm64-light-focus-first-home.png.base64',sha256:'eb8ef3b08f742834659e1a879b2fd168e16e001ff0c88466e53879646ede8fc6'},
+  {name:'chromium-linux-arm64-light-focus-end-home.png.base64',sha256:'34d1f59ffbec339a16b5fafc6cda70843de21c147e8212609ab859bfa2582fe2'},
+ ],
+ dark:[
+  {name:'chromium-linux-arm64-dark-focus-first-home.png.base64',sha256:'deb76dd87847f54d680596d1602d639038697772fb2a7feadd8a4e5542db2fee'},
+  {name:'chromium-linux-arm64-dark-focus-end-home.png.base64',sha256:'e71730105938c353801ada190e4373be3914e0ce7e8b4b5adcbec04bced87014'},
+ ],
+};
 type OriginalMenu=HTMLElement&{open:boolean;placement:MenuPlacement;updateComplete:Promise<boolean>};
 type OriginalTrigger=HTMLElement&{label:string;path:string;disabled:boolean;updateComplete:Promise<boolean>};
 type OriginalItem=HTMLElement&{value:string;href:string;disabled:boolean;selected:boolean;variant:string;updateComplete:Promise<boolean>};
@@ -69,8 +72,11 @@ export async function exerciseMenuVisual(original:Page,candidate:Page,output:str
   // from the last item. Capture both native keyboard histories at exact precision.
   const renderOriginal=engine==='chromium'&&state.id==='focus-first'?()=>revisitFirstMenuItem(original):undefined;
   const originalFocusHistory=renderOriginal?['initial-home','end-home','repeat-end-home']:undefined;
-  const retained=renderOriginal&&theme==='dark'&&process.platform==='linux'&&process.arch==='arm64'
-    &&original.context().browser()?.version()==='156.0.8078.80'?retainedDarkFocusFrames:[];
+  const retained=renderOriginal&&(theme==='light'||theme==='dark')&&process.platform==='linux'&&process.arch==='arm64'
+    &&original.context().browser()?.version()==='156.0.8078.80'?retainedFocusFrames[theme].map(({name,sha256})=>({
+      file:fileURLToPath(new URL('./reference/menu/'+name,import.meta.url)),
+      capture:{frames:3,twoConsecutiveEqual:true,sha256},
+    })):[];
   const frames=await transientFrames(original,candidate,output,'menu',engine,theme,state.id,{reference,actual,originalFocusHistory},renderOriginal,false,retained);assert.equal(reference.registeredOriginal&&!reference.registeredSDK,true);assert.equal(actual.registeredSDK&&!actual.registeredOriginal,true);assert.deepEqual(actual.styles,reference.styles,label+' original effective paint');assert.equal(actual.items.length,reference.items.length);
   for(const key of ['x','y','width','height'] as const)assert.ok(Math.abs(actual.box[key]-reference.box[key])<=.1,label+' actual menu '+key);
   for(const [index,item]of actual.items.entries()){assert.equal(item.label,reference.items[index].label);assert.equal(item.disabled,reference.items[index].disabled);assert.deepEqual(item.styles,reference.items[index].styles,label+' item '+index);}

@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
+import {join} from 'node:path';
 import {chromium,type Browser,type Page} from 'playwright';
 import type {HaChip} from '@vypdev/ha-ui/chip';
 import type {HaBadge} from '@vypdev/ha-ui/badge';
+import {captureSettledElement} from '../storybook/screenshot.ts';
 import {transientView,transientFrames,isolatedTransientState,type TransientView} from './transient-visual.ts';
 
 export interface CompactVisualState extends TransientView {
@@ -106,7 +108,14 @@ async function returnToAssistChip(page:Page){
 async function exerciseCompactState(original:Page,candidate:Page,output:string,engine:string,theme:string,family:'chip'|'badge',state:CompactVisualState,focusCapture?:FocusCapture){
  return isolatedTransientState(original,candidate,async(reference,installed)=>{
    await configureCompact(reference,true,family,state);await configureCompact(installed,false,family,state);
+   let initialFocusFrames;
    if(focusCapture?.kind==='keyboard-reentry'){
+    // Let default Chromium settle the first trusted Tab before leaving focus.
+    const suffix=[engine,theme,state.id].join('-')+'.initial-focus.png';
+    initialFocusFrames={
+     reference:await captureSettledElement(reference,'html',join(output,'chip-keyboard-reentry-original-'+suffix)),
+     installed:await captureSettledElement(installed,'html',join(output,'chip-keyboard-reentry-installed-'+suffix)),
+    };
     await returnToAssistChip(reference);await returnToAssistChip(installed);
    }
    const a=await measure(reference,family),b=await measure(installed,family),label=family+'/'+engine+'/'+theme+'/'+state.id;
@@ -131,8 +140,8 @@ async function exerciseCompactState(original:Page,candidate:Page,output:string,e
    const originalFocusHistory=focusCapture?.kind==='keyboard-reentry'?['tab','shift-tab','tab']:
     focusCapture?['tab']:renderOriginal?['tab','hover-and-exit','repeat-hover-and-exit']:undefined;
    const captureFamily=focusCapture?'chip-'+focusCapture.kind:family;
-   const frames=await transientFrames(reference,installed,output,captureFamily,engine,theme,state.id,{reference:a,actual:b,originalFocusHistory},renderOriginal);
-   return{engine,theme,state:state.id,reference:a,actual:b,...frames,originalFocusHistory,policy:'Separate immutable original and clean installed runtimes. Every pixel must match one raw whole original frame exactly.'};
+   const frames=await transientFrames(reference,installed,output,captureFamily,engine,theme,state.id,{reference:a,actual:b,originalFocusHistory,initialFocusFrames},renderOriginal);
+   return{engine,theme,state:state.id,reference:a,actual:b,...frames,originalFocusHistory,initialFocusFrames,policy:'Separate immutable original and clean installed runtimes. Every pixel must match one raw whole original frame exactly.'};
  },focusCapture?.kind==='first-tab-full-raster'?focusCapture.browser:undefined);
 }
 export async function exerciseCompactVisual(original:Page,candidate:Page,output:string,engine:string,theme:string,family:'chip'|'badge'){
