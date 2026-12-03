@@ -107,8 +107,8 @@ frame outside the observer callback; retired callbacks cannot reposition a new
 session.
 
 The icon trigger uses HA's 48px geometry. The text trigger retains its larger
-native hit target and positions the popup from its visible HA surface. The
-top-layer popup uses document coordinates, bounded viewport placement and
+native hit target and anchors the popup to its visible `::part(trigger-surface)`.
+The top-layer popup uses document coordinates, bounded viewport placement and
 chosen-side safe-area constraints. Repositioning preserves user scroll offsets.
 The standard menu item is 40px, matching HA; the local
 `--vyp-ha-menu-item-min-height` hook can increase it.

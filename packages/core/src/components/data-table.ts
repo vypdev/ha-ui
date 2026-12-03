@@ -66,7 +66,7 @@ export class HaDataTable extends LitElement {
     .table-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ha-space-2, 8px); }
     .table-tools:not(:has(vyp-ha-menu, .column-settings-trigger)) { display: none; }
     .table-tools vyp-ha-menu {
-      --vyp-ha-button-height: 32px; --vyp-ha-button-radius: var(--ha-border-radius-lg, 10px);
+      --vyp-ha-button-height: 32px; --vyp-ha-button-radius: var(--ha-assist-chip-container-shape, 10px);
       --vyp-ha-button-padding: 15px; --vyp-ha-button-trailing-padding: 7px;
       --vyp-ha-button-trailing-gap: var(--ha-space-2, 8px); --vyp-ha-button-icon-size: 18px;
       --_trigger-text: var(--vyp-ha-text, var(--primary-text-color, #141414));
@@ -83,6 +83,18 @@ export class HaDataTable extends LitElement {
       position: relative; box-sizing: border-box; border: 1px solid var(--outline-color, #d5d5d5);
       border-radius: var(--ha-border-radius-lg, 10px); background: var(--card-background-color, #fff);
     }
+    vyp-ha-search-filters .icon-control.table-toolbar-icon {
+      inline-size: 34px; block-size: 32px;
+      border-color: transparent; border-radius: var(--ha-assist-chip-container-shape, 10px);
+    }
+    vyp-ha-search-filters .table-toolbar-icon::after { content: ''; position: absolute; inset: -7px -6px; }
+    .table-tools vyp-ha-menu::part(trigger-surface) { border-color: transparent; }
+    .table-tools vyp-ha-menu::part(trigger-surface)::after,
+    vyp-ha-search-filters .table-toolbar-icon::before {
+      content: ''; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+      border: 1px solid var(--outline-color, #d5d5d5);
+    }
+    .table-tools vyp-ha-menu::part(trigger-surface)::after { border-color: var(--_border); }
     .table-toolbar-icon svg { inline-size: 18px; block-size: 18px; }
     @media (pointer: fine) {
       .icon-control.table-toolbar-icon { inline-size: 34px; block-size: 32px; }

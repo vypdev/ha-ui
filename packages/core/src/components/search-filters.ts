@@ -134,10 +134,18 @@ export class HaSearchFilters extends LitElement {
       border-block-end: 1px solid var(--_divider);
     }
     :host([data-vyp-ha-table-toolbar]) .toggle {
-      position: relative; gap: var(--ha-space-2, 8px); padding-inline: 7px 15px;
-      color: var(--primary-text-color, #141414); background: var(--_surface); border-color: var(--outline-color, var(--_divider));
+      position: relative; min-block-size: 32px; gap: var(--ha-space-2, 8px); padding-inline: 7px 15px;
+      color: var(--primary-text-color, #141414); background: var(--_surface);
+      border-color: transparent; border-radius: var(--ha-assist-chip-container-shape, 10px);
       font-size: var(--ha-chip-label-size, 12.25px); font-weight: var(--ha-font-weight-normal, 400);
       line-height: var(--ha-chip-label-line-height, 17.5px);
+    }
+    :host([data-vyp-ha-table-toolbar]) .toggle::before {
+      content: ''; position: absolute; inset-block: -7px; inset-inline: 0;
+    }
+    :host([data-vyp-ha-table-toolbar]) .toggle::after {
+      content: ''; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+      border: 1px solid var(--outline-color, var(--_divider));
     }
     :host([data-vyp-ha-table-toolbar]) .toggle:is([aria-expanded=true],[data-active]) {
       background: color-mix(in srgb, var(--primary-color, #009ac7) 15%, transparent);
@@ -325,12 +333,7 @@ export class HaSearchFilters extends LitElement {
       [data-table-dock] .table-search .search {grid-column: 3;}
       [data-table-dock] .table-commands .commands {grid-column: 4;}
       @media (pointer: fine) {
-        :host([data-vyp-ha-table-toolbar]) :is(.search, .toggle) {
-          min-block-size: 32px; border-radius: var(--ha-border-radius-lg, 10px);
-        }
-        :host([data-vyp-ha-table-toolbar]) .toggle::before {
-          content: ''; position: absolute; inset-block: -7px; inset-inline: 0;
-        }
+        :host([data-vyp-ha-table-toolbar]) .search {min-block-size: 32px; border-radius: var(--ha-border-radius-lg, 10px);}
         :host([data-vyp-ha-table-toolbar]) .clear {min-block-size: 30px;}
       }
     }
@@ -374,9 +377,6 @@ export class HaSearchFilters extends LitElement {
       [data-table-dock] .toolbar {position: var(--ha-compact-toolbar-position, relative);}
       [data-table-dock] ::slotted([slot=before-search]) {grid-column: 2;}
       [data-table-dock] .table-commands .commands {grid-column: 3;}
-      @media (pointer: fine) {
-        :host([data-vyp-ha-table-toolbar]) .table-commands .toggle {min-block-size: 32px;}
-      }
     }
     @media (forced-colors: active) {
       button:focus-visible, .search:focus-within, .option:has(input:focus-visible) {outline-color: Highlight;}

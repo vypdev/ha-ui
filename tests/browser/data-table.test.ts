@@ -497,11 +497,28 @@ test('combines the toolbar at desktop width and adapts to both a docked pane and
   for (const rect of rects) expect(Math.abs(rect.top + rect.height / 2 - (tools.top + tools.height / 2))).toBeLessThanOrEqual(1);
   expect(rects[1].width).toBe(34);
   expect(rects[1].height).toBe(32);
-  expect(getComputedStyle(button('Filters').element()).lineHeight).toBe('17.5px');
+  const filter = button('Filters').element();
+  const selection = root.querySelector('[slot=before-search]')!;
+  expect(getComputedStyle(filter).lineHeight).toBe('17.5px');
+  expect(getComputedStyle(filter, '::before').insetBlockStart).toBe('-7px');
+  expect(getComputedStyle(filter, '::before').insetBlockEnd).toBe('-7px');
+  expect(getComputedStyle(selection, '::after').insetBlockStart).toBe('-7px');
+  expect(getComputedStyle(selection, '::after').insetInlineStart).toBe('-6px');
+  for (const [control, outline] of [[filter, '::after'], [selection, '::before']] as const) {
+    expect(getComputedStyle(control).borderTopColor).toBe('rgba(0, 0, 0, 0)');
+    expect(getComputedStyle(control, outline).borderRadius).toBe('10px');
+    expect(getComputedStyle(control, outline).borderTopWidth).toBe('1px');
+    expect(getComputedStyle(control, outline).pointerEvents).toBe('none');
+  }
   for (const menu of root.querySelectorAll<HTMLElementTagNameMap['vyp-ha-menu']>('.table-tools vyp-ha-menu')) {
     const trigger = menu.shadowRoot!.querySelector('vyp-ha-button')!;
     await trigger.updateComplete;
     expect(getComputedStyle(trigger.shadowRoot!.querySelector('.label')!).lineHeight).toBe('17.5px');
+    const surface = trigger.shadowRoot!.querySelector('[part=surface]')!;
+    expect(getComputedStyle(surface).borderTopColor).toBe('rgba(0, 0, 0, 0)');
+    expect(getComputedStyle(surface, '::after').borderRadius).toBe('10px');
+    expect(getComputedStyle(surface, '::after').borderTopWidth).toBe('1px');
+    expect(getComputedStyle(surface, '::after').pointerEvents).toBe('none');
     const caret = menu.querySelector('[slot="trigger-trailing"]')!;
     expect(caret.getBoundingClientRect().width).toBe(18);
     expect(caret.getAttribute('aria-hidden')).toBe('true');

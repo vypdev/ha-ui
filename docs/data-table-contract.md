@@ -112,6 +112,11 @@ The `ha-data-table-request` event is cancelable. It carries a sort or group choi
 
 Supply the optional `search` state using `searchFiltersState()` from `@vypdev/ha-ui/search-filters-contracts` to combine filters, selection, search, grouping, sorting and application actions. At 870 px or less, the search field occupies the first row and the commands share a horizontally scrollable second row. Moving keyboard focus reveals the focused command, including controls projected from a nested shadow root. The filter badge counts groups with an active selection.
 
+The integrated toolbar uses the 10 px Assist Chip radius and a separately
+painted outline for Filters, selection mode, Group by, Sort by and Customize.
+The 32 px visible commands retain at least 44 px of vertical hit area for touch.
+Set `--ha-assist-chip-container-shape` on the table to match a host theme override.
+
 The integrated filter pane uses a modal up to 750 CSS px of available width. It opens as a bottom sheet in viewports up to 870 px wide or 500 px high. A narrower table inside a wider viewport opens a centered dialog. Above 750 px of available width, the pane docks in a 250 px leading column by default and the table adapts to the remaining width. Use the Filters button or Escape to close the docked pane. Expand a group to reach its options. When the pane changes presentation, it keeps the expanded group, accepted selections and the focused option when it is still available. The ready count is announced through the status region. Loading, empty and error messages remain visible.
 
 The compact search field stays 40 px high while typing and clearing. When the table starts an application shell page, enable `compactToolbar` on the shell to use the same search field in the compact page header. The input, its selection and focus persist while the container changes width. [Application shell contract](shell-contract.md)
