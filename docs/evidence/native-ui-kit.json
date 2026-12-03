@@ -1088,7 +1088,7 @@
       ],
       "scenario": "Installed iframe/Ingress consumer accepts an app-validated allowlisted appearance snapshot without parent credentials/state access.",
       "status": "passed for current native Ingress increment",
-      "evidence": "The installed publisher and receiver passed the separate-origin fixture in Chromium, Firefox and WebKit, including a sibling at the allowed origin and snapshot replay after reload. Six genuine Ingress journeys used the app-owned observer to deliver Home Assistant's live theme, locale, direction and palette without reading parent credentials or application state from the frame. The active search and focus survived. Anonymous requests returned HTTP 401. Safari at native 200 percent added 24 genuine Ingress journeys and one trusted keyboard, pointer and wheel journey on the installed archive. See installedFrameAppearanceSync, installedNativeIngressAndTabZoom and safariCompactPageZoomAcrossContexts. Companion is tracked separately in C058."
+      "evidence": "The installed publisher and receiver passed the separate-origin fixture in Chromium, Firefox and WebKit, including a sibling at the allowed origin and snapshot replay after reload. Six genuine Ingress journeys used the app-owned observer to deliver Home Assistant's live theme, locale, direction and palette without reading parent credentials or application state from the frame. The active search and focus survived. Anonymous requests returned HTTP 401. Safari at native 200 percent added 24 genuine Ingress journeys and one trusted keyboard, pointer and wheel journey on the installed archive. The adaptive-shadow archive also completed 12 list, detail and editor journeys through Supervisor Ingress at 100 percent, with 24 live appearance transitions. See installedFrameAppearanceSync, installedNativeIngressAndTabZoom, safariCompactPageZoomAcrossContexts and installedAdaptiveEditorShadow.nativeIngress. Companion is tracked separately in C058."
     },
     {
       "id": "HAUI-NativeKit-I46-C051",
@@ -15457,6 +15457,29 @@
       "firefoxDarkLtrBeforeAndAfter": [42172, 2276],
       "chromiumDarkLtrBeforeAndAfter": [69905, 35709],
       "chromiumDarkLtrInteriorChangedPixels": 28654
+    },
+    "nativeIngress": {
+      "host": {"os": "Home Assistant OS 18.4", "core": "2026.11.3", "supervisor": "2026.11.0", "architecture": "ARM64", "fixture": "Local Registry Facets app in an isolated laboratory"},
+      "appBuild": "The reference app was rebuilt with Vite 8.3.5 from the explicitly unpacked canonical candidate archive. The production files were copied to a dedicated test directory in the installed local app. Home Assistant's real panel iframe loaded the test entry through the Supervisor ingress endpoint.",
+      "hostViewportsCssPixels": [[320, 840], [360, 840], [768, 840], [1280, 840]],
+      "ingressWidthsCssPixels": [320, 360, 768, 1024],
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "settings": {"browserZoomPercent": 100, "reducedMotion": "reduce"},
+      "journeysPassed": 12,
+      "routeVisits": 36,
+      "liveAppearanceTransitions": 24,
+      "sheetJourneys": 9,
+      "centeredJourneys": 3,
+      "authenticatedFileHashesMatchedPerJourney": 8,
+      "anonymousStatus": 401,
+      "assertions": "The explicitly configured parent sent a light, English, LTR snapshot, then dark, Spanish, RTL, then the initial appearance while the keyboard-opened editor stayed mounted. Each transition repainted the exact theme shadow and retained the draft, selected text and input focus. The dialog was centered or pinned to the bottom according to the available frame. Cancel restored opener focus. The list kept its search and all three routes reported zero horizontal document overflow.",
+      "webkitCompactRetry": "A first run in parallel with the other engines timed out resolving the edit opener after Cancel at 320 CSS pixels. The isolated four-width run passed, followed by five additional independent contexts at 320 CSS pixels with successful focus return. The original timeout remains unexplained.",
+      "receiptSha256": {
+        "chromium": "1decad35bef07e3afd951d8b993baaca4a9d91fc6d064139e1d91645b2402f9f",
+        "firefox": "405ef669c9cdd479afd6a3ff0c0fe520c0c477f487288a456cad9cf1ace87d1b",
+        "webkit": "70aab9633536551eeff8385974e215a0311e5c888c63662bf4e00454895ccca3",
+        "webkitCompactRetry": "c0e06c7a2e7b195986a694544bce37e30c4ba6e831d6f2d3ebd1ff88c6108e7b"
+      }
     },
     "verification": {"localTests": 3144, "typeCheck": "passed", "reproducibleArchives": 5, "compiledBindings": 4, "productionSsrShells": 3, "liveIframeShadowUpdateEngines": 3},
     "receiptSha256": {
