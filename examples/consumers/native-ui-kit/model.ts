@@ -40,6 +40,8 @@ export interface RegistryActivityEntry {
   readonly when: number;
   readonly subject: string;
   readonly value: string;
+  readonly previousValue?: string;
+  readonly entity?: Pick<RegistryEntity, 'id' | 'iconPath' | 'href'> & {readonly area?: string};
   readonly context?: string;
   readonly actor?: string;
   readonly status?: 'active' | 'inactive' | 'unavailable';
@@ -169,7 +171,8 @@ export const initialDevices: readonly Device[] = [
         update: {href: 'https://www.home-assistant.io/integrations/update/', available: false},
         activityHref: 'https://www.home-assistant.io/integrations/logbook/',
         activity: [
-          {when: Date.UTC(2026, 9, 28, 12, 0), subject: 'Temperature', value: '19.2 °C', context: 'Workshop'},
+          {when: Date.UTC(2026, 9, 28, 12, 0), subject: 'Temperature', value: '19.2 °C', previousValue: '18.4 °C',
+            entity: {id: 'workshop-temperature', area: 'Workshop'}, context: 'Workshop'},
           {when: Date.UTC(2026, 9, 28, 11, 50), subject: 'Temperature reporting', value: 'On', status: 'active', actor: 'Workshop operator'},
           {when: Date.UTC(2026, 9, 27, 16, 0), subject: 'Workshop temperature alert', value: '18.4 °C', category: 'automation'},
         ],
@@ -266,6 +269,8 @@ const english = {
   registryVisit: 'Visit', registryMenu: 'Menu', registryRelated: 'Related', registryAddTo: 'Add to…',
   registryActivity: 'Activity', registryMoreActivity: 'Show more activity', registryEmptyActivity: 'No activity found.',
   registryActivityDetails: 'Activity details',
+  registryActivityState: 'State', registryActivityTime: 'Time', registryActivityCause: 'What happened',
+  registryActivityNoCause: 'No cause was recorded for this activity.',
   registryShowLess: 'Show less', registryOneDisabled: '+1 disabled entity', registryDisabled: 'disabled entities',
   registryUpdate: 'Update', registryUpToDate: 'Up-to-date', registryUpdateAvailable: 'Update available',
   registryRelatedDevice: 'No automations, scripts or scenes have been added using this device yet. You can add one by pressing the + button above.',
@@ -317,6 +322,8 @@ const spanish: Copy = {
   registryVisit: 'Visitar', registryMenu: 'Menú', registryRelated: 'Relacionado', registryAddTo: 'Añadir a…',
   registryActivity: 'Actividad', registryMoreActivity: 'Ver más actividad', registryEmptyActivity: 'No se encontró actividad.',
   registryActivityDetails: 'Detalles de la actividad',
+  registryActivityState: 'Estado', registryActivityTime: 'Hora', registryActivityCause: 'Qué ocurrió',
+  registryActivityNoCause: 'No se registró ninguna causa para esta actividad.',
   registryShowLess: 'Mostrar menos', registryOneDisabled: '+1 entidad desactivada', registryDisabled: 'entidades desactivadas',
   registryUpdate: 'Actualización', registryUpToDate: 'Al día', registryUpdateAvailable: 'Actualización disponible',
   registryRelatedDevice: 'Todavía no se han añadido automatizaciones, scripts ni escenas para este dispositivo. Puedes añadir una con el botón +.',

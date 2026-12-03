@@ -159,24 +159,73 @@ function createEntityGroup(document: Document, open: (id: string) => void, toggl
   };
 }
 
-function createActivity(document: Document, container: HTMLElement) {
+function relativeActivityTime(when: number, locale: string) {
+  const seconds = (when - Date.now()) / 1000;
+  const units = [['year', 31_536_000], ['month', 2_592_000], ['week', 604_800], ['day', 86_400],
+    ['hour', 3600], ['minute', 60], ['second', 1]] as const;
+  const [unit, interval] = units.find(([, duration]) => Math.abs(seconds) >= duration) ?? units.at(-1)!;
+  const text = new Intl.RelativeTimeFormat(locale, {numeric: 'auto'}).format(Math.trunc(seconds / interval), unit);
+  return text[0].toLocaleUpperCase(locale) + text.slice(1);
+}
+
+function createActivity(document: Document, container: HTMLElement, findEntity: (id: string) => RegistryEntity | undefined,
+  openEntity: (id: string) => void) {
   const card = document.createElement('vyp-ha-card');
   const more = document.createElement('a');
   const feed = document.createElement('div');
   const empty = document.createElement('div');
   const dialog = document.createElement('vyp-ha-dialog');
-  const summary = document.createElement('p');
+  const summary = document.createElement('div');
+  const entityAction = document.createElement('vyp-ha-interactive-row');
+  const caption = document.createElement('div');
+  const captionIcon = document.createElement('span');
+  const captionText = document.createElement('div');
+  const captionLabel = document.createElement('span');
+  const captionArea = document.createElement('span');
+  const fields = document.createElement('dl');
+  const stateRow = document.createElement('div');
+  const stateLabel = document.createElement('dt');
+  const stateValues = document.createElement('dd');
+  const previous = document.createElement('span');
+  const transition = document.createElement('span');
+  const current = document.createElement('strong');
+  const timeRow = document.createElement('div');
+  const timeLabel = document.createElement('dt');
+  const timeValues = document.createElement('dd');
+  const timestamp = document.createElement('time');
+  const relativeTime = document.createElement('span');
+  const causeHeading = document.createElement('h3');
+  const cause = document.createElement('div');
   const description = document.createElement('p');
   const actor = document.createElement('p');
-  const timestamp = document.createElement('time');
   card.className = 'reference-registry-activity';
   more.className = 'reference-registry-more-activity';
   more.append(icon(document, nextPath));
   feed.className = 'reference-registry-activity-feed';
   empty.className = 'reference-registry-activity-empty';
   dialog.className = 'reference-registry-activity-dialog';
+  summary.className = 'reference-activity-summary';
+  entityAction.className = 'reference-activity-entity-action';
+  entityAction.append(icon(document, nextPath, 'trailing'));
+  caption.className = 'reference-activity-entity-caption';
+  captionIcon.className = 'reference-activity-entity-icon';
+  captionText.append(captionLabel, captionArea);
+  caption.append(captionIcon, captionText);
+  fields.className = 'reference-activity-fields';
+  stateValues.className = 'reference-activity-transition';
+  transition.textContent = '→';
+  stateValues.append(previous, transition, current);
+  stateRow.append(stateLabel, stateValues);
+  relativeTime.className = 'reference-activity-relative-time';
+  timeValues.append(timestamp, relativeTime);
+  timeRow.append(timeLabel, timeValues);
+  fields.append(stateRow, timeRow);
+  summary.append(entityAction, caption, fields);
+  causeHeading.className = 'reference-activity-cause-heading';
+  cause.className = 'reference-activity-cause';
+  cause.append(description, actor);
   feed.append(empty);
-  dialog.append(summary, description, actor, timestamp);
+  dialog.append(summary, causeHeading, cause);
   card.append(more, feed);
 
   let items: readonly RegistryActivityEntry[] | undefined;
@@ -200,6 +249,11 @@ function createActivity(document: Document, container: HTMLElement) {
   let selected: RegistryActivityEntry | undefined;
   let labels: Copy;
   let locale: string;
+  entityAction.addEventListener('ha-row-request', event => {
+    if (!event.defaultPrevented && event.detail.kind === 'action' && selected?.entity?.id === event.detail.id) {
+      openEntity(event.detail.id);
+    }
+  });
   function close() {
     selected = undefined;
     dialog.open = false;
@@ -207,14 +261,38 @@ function createActivity(document: Document, container: HTMLElement) {
   dialog.addEventListener('ha-dialog-request', event => {if (!event.defaultPrevented) close();});
   function show(entry: RegistryActivityEntry) {
     selected = entry;
-    dialog.state = dialogState({title: labels.registryActivityDetails, subtitle: entry.subject, closeLabel: labels.close});
-    summary.textContent = entry.value;
-    description.hidden = !entry.context;
-    description.textContent = entry.context ?? '';
-    actor.hidden = !entry.actor;
-    actor.textContent = entry.actor ? `${labels.by} ${entry.actor}` : '';
+    dialog.state = dialogState({title: labels.registryActivityDetails, presentation: 'adaptive', closeLabel: labels.close, cancelLabel: ''});
+    const entity = entry.entity && findEntity(entry.entity.id);
+    const subject = entry.subject.trim() || entity?.label || labels.registryActivityDetails;
+    const iconPath = entry.entity?.iconPath ?? entity?.iconPath;
+    const href = entry.entity?.href ?? entity?.href;
+    const hasAction = !!(href || entity);
+    entityAction.hidden = !hasAction;
+    caption.hidden = hasAction;
+    if (hasAction && entry.entity) {
+      entityAction.state = interactiveRowState({id: entry.entity.id, label: subject,
+        description: entry.entity.area, iconPath, href});
+    } else {
+      captionLabel.textContent = subject;
+      captionArea.textContent = entry.entity?.area ?? '';
+      captionArea.hidden = !entry.entity?.area;
+      captionIcon.replaceChildren(...(iconPath ? [icon(document, iconPath)] : []));
+      captionIcon.hidden = !iconPath;
+    }
+    stateLabel.textContent = labels.registryActivityState;
+    current.textContent = entry.value;
+    previous.textContent = entry.previousValue?.trim() || '';
+    previous.hidden = transition.hidden = !previous.textContent;
+    timeLabel.textContent = labels.registryActivityTime;
     timestamp.dateTime = new Date(entry.when).toISOString();
     timestamp.textContent = new Intl.DateTimeFormat(locale, {dateStyle: 'long', timeStyle: 'medium'}).format(entry.when);
+    relativeTime.textContent = relativeActivityTime(entry.when, locale);
+    causeHeading.textContent = labels.registryActivityCause;
+    const context = entry.context?.trim(), actorName = entry.actor?.trim();
+    description.hidden = !context && !!actorName;
+    description.textContent = context || labels.registryActivityNoCause;
+    actor.hidden = !actorName;
+    actor.textContent = actorName ? `${labels.by} ${actorName}` : '';
     // Keep the open modal connected while responsive columns move its trigger.
     if (dialog.parentElement !== container) container.append(dialog);
     dialog.open = true;
@@ -435,14 +513,17 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
     if (!event.defaultPrevented) addDialog.open = false;
   });
 
-  const activity = createActivity(document, element);
+  const activity = createActivity(document, element, findEntity, showEntity);
 
   let count = 0;
   let accepted: {id: string; data: RegistryDetail; copy: Copy; locale: string} | undefined;
+  function findEntity(id: string) {
+    return accepted?.data.controls?.find(item => item.id === id) ?? accepted?.data.sensors?.find(item => item.id === id);
+  }
   function showEntity(id: string) {
     if (!accepted) return;
-    const {data, copy, locale} = accepted;
-    const entity = data.controls?.find(item => item.id === id) ?? data.sensors?.find(item => item.id === id);
+    const {copy, locale} = accepted;
+    const entity = findEntity(id);
     if (!entity) {
       selectedEntity = undefined;
       entityDialog.open = false;
