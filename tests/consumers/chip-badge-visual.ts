@@ -94,9 +94,21 @@ async function revisitFocusedAssistChip(page:Page) {
  assert.equal(await button.evaluate(element=>element.matches(':focus-visible:not(:hover)')),true);
 }
 
-async function exerciseCompactState(original:Page,candidate:Page,output:string,engine:string,theme:string,family:'chip'|'badge',state:CompactVisualState,fullRasterBrowser?:Browser){
+type FocusCapture = {kind:'first-tab-full-raster';browser:Browser} | {kind:'keyboard-reentry'};
+
+async function returnToAssistChip(page:Page){
+ await page.keyboard.press('Shift+Tab');
+ assert.equal(await page.locator('#before').evaluate(element=>element.matches(':focus-visible')),true);
+ await page.keyboard.press('Tab');
+ assert.equal(await page.locator('#measured-compact .primary').evaluate(element=>element.matches(':focus-visible:not(:hover)')),true);
+}
+
+async function exerciseCompactState(original:Page,candidate:Page,output:string,engine:string,theme:string,family:'chip'|'badge',state:CompactVisualState,focusCapture?:FocusCapture){
  return isolatedTransientState(original,candidate,async(reference,installed)=>{
    await configureCompact(reference,true,family,state);await configureCompact(installed,false,family,state);
+   if(focusCapture?.kind==='keyboard-reentry'){
+    await returnToAssistChip(reference);await returnToAssistChip(installed);
+   }
    const a=await measure(reference,family),b=await measure(installed,family),label=family+'/'+engine+'/'+theme+'/'+state.id;
    assert.equal(a.originalRegistered&&!a.sdkRegistered,true);assert.equal(b.sdkRegistered&&!b.originalRegistered,true);
    if(family==='chip'&&state.kind!=='status')for(const paint of [a,b])assert.equal(paint.primary.transitionDuration,'0.001s',label+' same effective native capture motion');
@@ -114,13 +126,14 @@ async function exerciseCompactState(original:Page,candidate:Page,output:string,e
    // Chromium can rasterize the same native keyboard focus differently after
    // a pointer passes over the chip. Retain the first Tab frame and two native
    // hover exits with focus intact, independent of the installed frame.
-   const renderOriginal=!fullRasterBrowser&&family==='chip'&&engine==='chromium'&&state.kind==='assist'&&state.focus
+   const renderOriginal=!focusCapture&&family==='chip'&&engine==='chromium'&&state.kind==='assist'&&state.focus
      ?()=>revisitFocusedAssistChip(reference):undefined;
-   const originalFocusHistory=fullRasterBrowser?['tab']:renderOriginal?['tab','hover-and-exit','repeat-hover-and-exit']:undefined;
-   const captureFamily=fullRasterBrowser?'chip-first-tab-full-raster':family;
+   const originalFocusHistory=focusCapture?.kind==='keyboard-reentry'?['tab','shift-tab','tab']:
+    focusCapture?['tab']:renderOriginal?['tab','hover-and-exit','repeat-hover-and-exit']:undefined;
+   const captureFamily=focusCapture?'chip-'+focusCapture.kind:family;
    const frames=await transientFrames(reference,installed,output,captureFamily,engine,theme,state.id,{reference:a,actual:b,originalFocusHistory},renderOriginal);
    return{engine,theme,state:state.id,reference:a,actual:b,...frames,originalFocusHistory,policy:'Separate immutable original and clean installed runtimes. Every pixel must match one raw whole original frame exactly.'};
- },fullRasterBrowser);
+ },focusCapture?.kind==='first-tab-full-raster'?focusCapture.browser:undefined);
 }
 export async function exerciseCompactVisual(original:Page,candidate:Page,output:string,engine:string,theme:string,family:'chip'|'badge'){
  const receipts=[];
@@ -135,8 +148,11 @@ export async function exerciseChipFirstTab(original:Page,candidate:Page,output:s
  const browser=await chromium.launch({args});
  try{
   const states=chipVisualStates.filter(state=>state.kind==='assist'&&state.focus);
-  const frames=[];
-  for(const state of states)frames.push(await exerciseCompactState(original,candidate,output,engine,theme,'chip',state,browser));
-  return {args,frames};
+  const frames=[],keyboardReentryFrames=[];
+  for(const state of states){
+   frames.push(await exerciseCompactState(original,candidate,output,engine,theme,'chip',state,{kind:'first-tab-full-raster',browser}));
+   keyboardReentryFrames.push(await exerciseCompactState(original,candidate,output,engine,theme,'chip',state,{kind:'keyboard-reentry'}));
+  }
+  return {args,frames,keyboardReentryFrames};
  }finally{await browser.close();}
 }

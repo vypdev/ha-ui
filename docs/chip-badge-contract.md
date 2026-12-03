@@ -49,7 +49,16 @@ first Tab can vary by one or two pixels with default rasterization. The original
 also changes those pixels after the pointer passes over the focused Chip and
 leaves. The default matrix retains these native frames. The supplemental Linux
 check requires an exact match to the original first Tab with partial
-rasterization disabled in both pages. See the [captured evidence](evidence/native-ui-kit.json).
+rasterization disabled in both pages. A separate exact check uses default
+rasterization and returns to the focused chip with Shift+Tab followed by Tab.
+That keyboard sequence compares one original frame against one installed frame,
+with the pointer kept outside both chips. [Captured evidence](evidence/native-ui-kit.json)
+
+An independent Chromium/Linux run compared the first focus and keyboard-only
+reentry over six viewport and device-pixel-ratio profiles. Initial focus matched
+at DPR 1.25 and 2 in every tested case. At DPR 1 the initial one- or two-pixel
+variation remained with both viewport and root-element capture. Reentry matched
+every case in both capture modes.
 
 The qualification also compares the computed focus ring's color, style, width
 and offset, and the focused button's bounds. In Chromium 156.0.8078.80 on Linux

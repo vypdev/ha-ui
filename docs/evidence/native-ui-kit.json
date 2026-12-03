@@ -54,7 +54,7 @@
       "status": "partial",
       "scope": "All approved common public controls and four bindings",
       "completed": "Installed original comparisons cover Switch, IconButton, Radio/RadioGroup, InteractiveRow/List, Tooltip, Menu, Expansion, Chip, Badge, Progress, Slider and Toast. Number, Slider, Date, Time, Date range, Toast, Progress, Data table and Search/filters/actions are implemented in the four bindings.",
-      "remaining": "Outstanding independent control captures and the retained installed gate on the final revision. See chipFirstTabRasterIsolation for the strict Chromium/Linux first-Tab comparison and the observed variation with default rasterization."
+      "remaining": "Outstanding independent control captures and the retained installed gate on the final revision. See chipKeyboardReentryQualification for exact Chromium/Linux keyboard reentry under default rasterization and the remaining first-Tab variation at DPR 1."
     },
     {
       "id": "composition",
@@ -866,7 +866,7 @@
       ],
       "scenario": "Public chips and badges support inert status, selection and remove intents with accessible labels; not private select-only markup.",
       "status": "partial",
-      "evidence": "The installed Linux ARM64 matrix matched 156 Chip and 60 Badge frames across Chromium, Firefox and WebKit. It matched all 38 focused Chip measurements, including eight supplemental first-Tab frames with full rasterization. On default Chromium, the eight direct first-Tab comparisons still differ by one or two pixels and match the native focused frame after pointer exit. An independent HTML button reproduced the same pixel variation in 15 of 16 repetitions with equal measured focus style. The installed controls passed 32 native 200% tab-zoom journeys in Chromium and Firefox and a touch and virtual-keyboard journey in Android Companion on an emulator. See chipKeyboardFocusCurrentQualification. Final-revision CI and physical mobile and Companion qualification remain open. VoiceOver is deferred."
+      "evidence": "The installed Linux ARM64 matrix matched 156 Chip and 60 Badge frames across Chromium, Firefox and WebKit. Eight supplemental first-Tab captures with full rasterization and eight default-raster keyboard reentry captures match their single original frames exactly. Default Chromium still shows one- or two-pixel differences on some DPR 1 first-Tab captures. The independent density matrix matched all recorded first-Tab captures at DPR 1.25 and 2. Earlier receipts cover 32 native 200% tab-zoom journeys and an Android Companion emulator journey with touch and the virtual keyboard. See chipKeyboardReentryQualification and chipKeyboardFocusCurrentQualification. Final-revision CI and physical mobile and Companion qualification remain open. VoiceOver is deferred."
     },
     {
       "id": "HAUI-NativeKit-I46-C029",
@@ -13668,6 +13668,52 @@
       "packedChip": "32a60dbf8bc0d1849cb1e4d070c8ad0460b5b1b72dd859cfd504b10d6b676edc",
       "packedBadge": "c52bcd041d9a0023e899354c9ff061051132ef74e30f3fa1cf94e1aeff46b627"
     }
+  },
+  "chipKeyboardReentryQualification": {
+    "referenceFrontend": "20261028.8",
+    "testBaseRevision": "0484c1e6fec387d6b307f969e1b1cfb10b538d57",
+    "archiveSourceRevision": "1d64cea7992dd378ac3bf824dc9992e845e009f6",
+    "coreCohort": "sha256:396133039dec00765df9f4ac75de7ae7bc98a7a9b0ce41734fa18c525c479ed6",
+    "coreArchiveSha256": "f2fb59bd426a8eff5f0d50c279ee8e82d117f39b3b3dadfdfae53476b0c45fbf",
+    "focusAssertionSourceSha256": "eefbafcde8000db4a5ebac4e2ed6eac3a6163cf40ae31ef0231c97866407b49b",
+    "platform": "Linux ARM64, Node 24.20.0, pnpm 10.34.0 and Chromium 156.0.8078.80",
+    "playwrightImageSha256": "f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+    "installed": {
+      "exactWholeFrames": {"chip": 156, "badge": 60},
+      "engines": {"Chromium": "156.0.8078.80", "Firefox": "157.0", "WebKit": "27.2"},
+      "defaultChromiumFirstTabAgainstFirstOriginal": {"pairs": 8, "exact": 1, "onePixelDifferences": 6, "twoPixelDifferences": 1},
+      "defaultChromiumKeyboardReentryExactPairs": 8,
+      "fullRasterFirstTabExactPairs": 8,
+      "supplementalCapturePolicy": "Each of the eight reentry pairs compares one original and one installed frame after trusted Tab, Shift+Tab and Tab. Both buttons must have visible keyboard focus, equal computed outline and equal bounds. The pointer stays outside. The independent full-raster check still compares the first Tab directly. Both supplemental checks require exact whole-frame RGBA.",
+      "pageErrors": 0,
+      "requestsOutsideAssignedOrigins": 0
+    },
+    "defaultChromiumDensityMatrix": {
+      "themes": ["light", "dark"],
+      "states": ["plain", "with leading icon", "long label in 320px", "RTL with leading icon"],
+      "profiles": "Original 960x400 and 320x400 fixture sizes, 360x720 and 1280x840 at DPR 1, 768x768 at DPR 1.25, and 360x720 and 1280x840 at DPR 2. The long-label state stays at 320px in every profile.",
+      "rootElementCapture": {"pairs": 48, "exactFirstTab": 34, "exactKeyboardReentry": 48, "knownStockFirstTabChangesAfterKeyboardReentry": 8},
+      "directViewportCapture": {"pairs": 48, "exactFirstTab": 38, "exactKeyboardReentry": 48, "knownStockFirstTabChangesAfterKeyboardReentry": 8},
+      "exactInitialFocusAtDprAboveOnePerCaptureMode": 24,
+      "peakColorChannelDifference": 3,
+      "largestFirstTabChangedPixelCount": 2,
+      "method": "Default Chromium launch in separate browsers for original and installed pages. Captures used the same content, theme, viewport and DPR within each pair. The reentry uses only the keyboard, with equal focus geometry and style in every pair. No masks or pixel tolerances were used."
+    },
+    "markupPrototypes": {
+      "mountedFromCleanNavigationEachTime": true,
+      "firstTabExactOver24Pairs": {"pristine": 20, "fallbackSlot": 17, "displayContentsWrapper": 14},
+      "observation": "Reinserting the label after the initial render improved some immediate diagnostic comparisons. Neither compiled markup prototype carried that result through a fresh mount. The package under test uses the authored renderer."
+    },
+    "receiptSha256": {
+      "installedChip": "fdaa7acca47513a6adf17f853b2814a7d055c245e9b991f6567f5fb05d69e6d1",
+      "installedBadge": "3057e0c25082c303d91a985d373fabf39e0c4f2d593c8ea3d38e9babc3635083",
+      "rootElementDensityMatrix": "fc9450cbaa8df13c029e0d5ca2c7fd08c9592b13c202c20835f0fb8f3d021377",
+      "viewportDensityMatrix": "085ccfcb5535b7fda5257a4db724d3d496b9bc48568607c3406ad7b72da2a3ec",
+      "mountedPristine": "b16c13a6cedfe384e906f8eb29d281f735bdb74245cead76d6e70d8727e7c602",
+      "mountedFallbackSlot": "d39f437c4e239951c5406dc32aa7ceb1cfdfd28064db8d22b5e3e7f78275587d",
+      "mountedContentsWrapper": "d4a460b4ec7cbdf482fb4d3e8e8952dee9ab0606c004413e19c5e2f3b569f280"
+    },
+    "remaining": "Initial Tab with default rasterization at DPR 1 can still differ by one or two pixels. Matching-revision remote CI and physical Android and iOS, including Companion and virtual keyboards, remain open."
   },
   "packedChipAndBadgeRecheck": {
     "testSourceRevision": "da77b6d7d7a839d1e55b0e289873725c63ac02e4",
