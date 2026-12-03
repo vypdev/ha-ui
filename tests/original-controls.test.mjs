@@ -106,12 +106,43 @@ test('limits the observed original-only border quantization to its exact platfor
  expect(switchRasterAccepted({...observed,pixels:2161},'chromium','light','hover-on','track-and-focus','linux')).toBe(false);
 });
 
-test('strict original checking preserves runtime bytes and rejects weakened or invalid compiler inputs',{timeout:30000},async()=>{
- const accepted=await checkOriginalControls(root);expect(accepted).toMatchObject({strict:true,skipLibCheck:false,originalSourcesUnmodified:true,diagnostics:0,compilerOnlyAnnotation:{runtimeBytesIdentical:true}});
+test('strict original checking preserves the runtime bytes',{timeout:30000},async()=>{
+ const accepted=await checkOriginalControls(root);
+ expect(accepted).toMatchObject({strict:true,skipLibCheck:false,originalSourcesUnmodified:true,diagnostics:0,compilerOnlyAnnotation:{runtimeBytesIdentical:true}});
  expect(accepted.compilerOnlyAnnotations).toContainEqual({file:'node_modules/@home-assistant/webawesome/dist/components/slider/slider.d.ts',runtimeBytesIdentical:true});
- const target=await fixture(),configPath=join(target,'tests/original-controls/tsconfig.json'),config=await readFile(configPath,'utf8');
- for(const source of ['not json',JSON.stringify({compilerOptions:{strict:true,skipLibCheck:false,notACompilerOption:true}}),JSON.stringify({compilerOptions:{strict:false,skipLibCheck:false}}),JSON.stringify({compilerOptions:{strict:true,skipLibCheck:true}}),JSON.stringify({compilerOptions:{strict:true,skipLibCheck:false,noImplicitAny:false}})]){await writeFile(configPath,source);await expect(checkOriginalControls(target)).rejects.toThrow('invalid_original_reference_typecheck_config');}
- await writeFile(configPath,config);await writeFile(join(target,'tests/original-controls/entry.ts'),'const broken: string = 1;');await expect(checkOriginalControls(target)).rejects.toThrow('TS2322');
- expect(accepted.compilerOnlyAnnotations).toHaveLength(3);expect(accepted.compilerOnlyAnnotations.every(annotation=>annotation.runtimeBytesIdentical)).toBe(true);
- for(const name of ['upstream/common/dom/compare-node-order.ts','upstream/components/ha-expansion-panel.ts']){const separate=await fixture(),file=join(separate,'tests/original-controls',name),changed=(await readFile(file,'utf8'))+'\n';await writeFile(file,changed);await changeManifest(separate,x=>x.sources.find(item=>item.path===name).sha256=createHash('sha256').update(changed).digest('hex'));await expect(checkOriginalControls(separate)).rejects.toThrow('original_reference_annotation_source_changed');}
+ expect(accepted.compilerOnlyAnnotations).toHaveLength(3);
+ expect(accepted.compilerOnlyAnnotations.every(annotation=>annotation.runtimeBytesIdentical)).toBe(true);
+});
+
+test('strict original checking rejects invalid compiler settings and type errors',{timeout:30000},async()=>{
+ const target=await fixture();
+ const configPath=join(target,'tests/original-controls/tsconfig.json');
+ const config=await readFile(configPath,'utf8');
+ const invalidConfigs=[
+  'not json',
+  JSON.stringify({compilerOptions:{strict:true,skipLibCheck:false,notACompilerOption:true}}),
+  JSON.stringify({compilerOptions:{strict:false,skipLibCheck:false}}),
+  JSON.stringify({compilerOptions:{strict:true,skipLibCheck:true}}),
+  JSON.stringify({compilerOptions:{strict:true,skipLibCheck:false,noImplicitAny:false}}),
+ ];
+ for(const source of invalidConfigs){
+  await writeFile(configPath,source);
+  await expect(checkOriginalControls(target)).rejects.toThrow('invalid_original_reference_typecheck_config');
+ }
+ await writeFile(configPath,config);
+ await writeFile(join(target,'tests/original-controls/entry.ts'),'const broken: string = 1;');
+ await expect(checkOriginalControls(target)).rejects.toThrow('TS2322');
+});
+
+test('compiler-only annotations reject changes to the measured original sources',{timeout:30000},async()=>{
+ for(const name of ['upstream/common/dom/compare-node-order.ts','upstream/components/ha-expansion-panel.ts']){
+  const target=await fixture();
+  const file=join(target,'tests/original-controls',name);
+  const changed=(await readFile(file,'utf8'))+'\n';
+  await writeFile(file,changed);
+  await changeManifest(target,manifest=>{
+   manifest.sources.find(item=>item.path===name).sha256=createHash('sha256').update(changed).digest('hex');
+  });
+  await expect(checkOriginalControls(target)).rejects.toThrow('original_reference_annotation_source_changed');
+ }
 });

@@ -1173,7 +1173,7 @@
       ],
       "scenario": "Independent HA references identify upstream revision/build, capture context, fonts, device scale, states and intentional differences; authored screenshots cannot be their own originals.",
       "status": "partial",
-      "evidence": "Pinned independent HA sources, fonts and original images identified. Switch, IconButton and Radio/RadioGroup add original, state and engine comparisons with explicit native-target and semantic differences. Tooltip adds 96 exact unmasked frames from 29 unmodified original source files. Menu adds 96 frames and Expansion adds 84, with the recorded dark-border policy. The installed textarea adds 336 light and dark comparisons against stock HA. Further family captures and final-revision acceptance stay open."
+      "evidence": "Pinned independent HA sources, fonts and original images identified. Switch, IconButton and Radio/RadioGroup add original, state and engine comparisons with explicit native-target and semantic differences. Tooltip adds 96 exact unmasked frames from 29 unmodified original source files. Menu adds 96 frames and Expansion adds 84, with the recorded dark-border policy. The installed textarea adds 336 light and dark comparisons against stock HA. The strict compiler gate passed the complete source suite in the local Linux ARM64 CI image after splitting its assertions into independently timed tests. See originalReferenceTypecheckTimingQualification. Further family captures and final-revision acceptance stay open."
     },
     {
       "id": "HAUI-NativeKit-I46-C058",
@@ -17703,6 +17703,37 @@
       "linuxTiming": "dae676bd51dce71b9e4116711f17f9ee72a3799ede549015ab5c0e0161b71b9d"
     },
     "remaining": "Final-revision GitHub qualification and human contrast assessment of the remaining indeterminate targets stay open."
+  },
+  "originalReferenceTypecheckTimingQualification": {
+    "observedRemoteFailure": {
+      "revision": "0636179b1e79bbb963a15258305f17858d4572bf",
+      "run": "https://github.com/vypdev/ha-ui/actions/runs/47119349457",
+      "sourceTestsPassed": 3151,
+      "sourceTestsFailed": 1,
+      "timedOutTest": "strict original checking preserves runtime bytes and rejects weakened or invalid compiler inputs",
+      "timeoutMs": 30000
+    },
+    "change": {
+      "source": "tests/original-controls.test.mjs",
+      "sourceSha256": "dc3870491900b79e458c33a3e5cd200625707b31b525a68749e009cccb596bb0",
+      "caseTimeoutMs": 30000,
+      "cases": ["original runtime byte identity", "rejection of invalid compiler settings and type errors", "rejection of changes to original sources with compiler-only annotations"]
+    },
+    "focusedMacOsArm64": {"testsPassed": 10, "suiteSeconds": 7.87},
+    "localLinuxArm64": {
+      "playwrightImageSha256": "f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+      "node": "24.20.0",
+      "pnpm": "10.34.0",
+      "focused": {"testsPassed": 10, "suiteSeconds": 10.24, "strictCaseDurationsMs": [2647, 1488, 95]},
+      "completeSourceSuite": {"testsPassed": 3154, "testFilesPassed": 233, "vitestSeconds": 95.21, "authoredFilesCovered": 286, "coveragePercentInAllFourMetrics": 100}
+    },
+    "receiptSha256": {
+      "remoteFailureLog": "29371e6b7f8dee813a2315d4474d7dff13da08dc6f92f7364ac11f1d88ec19a9",
+      "macosFocused": "a328b2334644e769cfceb34cdfd194457cb4c8880eb198252b645ef3ba7459d5",
+      "linuxFocused": "79fb9b25820356bdd767cdd3853278fd9d0c5e90ae5f7a483d34c5f713bd7ef7",
+      "linuxComplete": "9a1650d518946d6c32020cdf29708a7d1a7162638570513056e729ded131cc4e"
+    },
+    "remaining": "GitHub Actions acceptance for a revision containing the split."
   },
   "qualificationExecutionReliability": {
     "productRevision": "f10d5024617e21539a55df75dd718e6facd35dd1",
