@@ -17381,6 +17381,53 @@
     },
     "remaining": "The benchmark and offline installed phase qualify this test change locally. Matching-revision CI and physical device acceptance remain open. Default partial-raster first Tab in Chromium Linux remains covered by the separate Chip renderer observations."
   },
+  "catalogAccessibilityMatrixExecution": {
+    "baselineRevision": "14608338f1a3f158f37f68d708da0d52d1aeaccd",
+    "observedRemoteTimeout": {"revision": "fe7cf5c7d1c8c8c1020829b5d1f3f25bdada8fc2", "run": "https://github.com/vypdev/ha-ui/actions/runs/47102855308", "completedCases": 788, "requiredCases": 1000, "matrixLimitMs": 300000},
+    "change": "Each locale, theme and viewport combination opens one preview document. Its remaining stories use the same Storybook selection event as the manager. The test waits for a new automatic completion revision after each selection and then runs its independent full-rule axe audit. The matrix has a 300-second deadline and the complete suite has a 750-second deadline.",
+    "macosComparison": {
+      "browser": "Chromium 156.0.8078.4",
+      "platform": "macOS ARM64, Node 24.20.0",
+      "catalog": {"stories": 295, "docs": 36, "auditedStoriesPerCombination": 125, "combinations": 8},
+      "matrixElapsedMsBeforeAndAfter": [118694.324167, 78277.284583],
+      "documentLoadsBeforeAndAfter": [1000, 8],
+      "automaticReportsPassedInEachRun": 1000,
+      "independentAxeCasesWithoutViolationsInEachRun": 1000,
+      "matchingCaseReportsAfterNormalizingCompletionRevision": 999,
+      "caseReportDifference": "The English dark 360 CSS pixel default list recorded eight indeterminate contrast targets during story selection and six in the first document-per-story run. Six repeat direct navigations already produced six or eight. Six repeat preview selections produced eight. Both methods observed the same union of targets and zero violations in the twelve probes.",
+      "retainedScreenshotFiles": 144,
+      "byteIdenticalScreenshotFiles": 141,
+      "screenshotDifferences": "The remaining three multiple-select diagnostics differ by 26 to 35 pixels in the focus contour with a maximum per-channel delta of three.",
+      "externalRequests": 0,
+      "failedAssets": 0,
+      "pageErrors": 0
+    },
+    "indeterminateContrastProbe": {"scope": "The two default-list targets that varied between runs, the heading and selected-area status", "measuredTextAndBackgroundPairs": 8, "foreground": "#e1e1e1", "background": "#111111", "contrastRatio": 14.44},
+    "linuxArm64StaticSuite": {
+      "playwrightImageSha256": "f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+      "node": "26.13.0",
+      "compiledCatalog": "The retained local Storybook build and original-control fixtures",
+      "matrixElapsedMs": 89748.601757,
+      "suiteElapsedMs": 342960.648232,
+      "cases": 1000,
+      "testsPassed": 17,
+      "axeViolations": 0,
+      "externalRequests": 0,
+      "failedAssets": 0,
+      "pageErrors": 0
+    },
+    "receiptSha256": {
+      "macosBaselineMatrix": "4fc231ca466c885630d07066016ada5c29bc1131e6a9be4de034b9425e706614",
+      "macosCandidateMatrix": "f4d1f44ec2111ab32f0b683cb4099f0e4a5c4b949567bc7365ae5bf2063cd2c3",
+      "macosContrastProbe": "6d22b7f401055b86316958bf2d8262119b5b0b0171196722d620dc554181c6d9",
+      "macosContrastSurfaces": "01832710625ddd97fc874ed3accacca92143ab940c178db9bd6d08d8131ef27e",
+      "macosBaselineTiming": "0318a3e498da504cb9905f0ba8016e041a9aba930f6a6346500ab8cbe3deedea",
+      "macosCandidateTiming": "4fb1d49929d37a01f78fd0009229d35519d6163a70620ed7956a3da0c9b5a28d",
+      "linuxSuite": "812d52e92910f6a0cd0cdcf1525ea843f2b21b507097c4ec755d872b59553cb5",
+      "linuxTiming": "dae676bd51dce71b9e4116711f17f9ee72a3799ede549015ab5c0e0161b71b9d"
+    },
+    "remaining": "Final-revision GitHub qualification and human contrast assessment of the remaining indeterminate targets stay open."
+  },
   "qualificationExecutionReliability": {
     "productRevision": "f10d5024617e21539a55df75dd718e6facd35dd1",
     "previousRemote": [
