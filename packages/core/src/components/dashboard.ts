@@ -95,6 +95,7 @@ export class HaTile extends LitElement {
     [data-vertical] .body:not(:has(.state)) {padding-block-end: var(--_tile-fixed-info-gap, 0px);}
     [data-vertical] .label {
       display: grid; align-content: center;
+      inline-size: 100%;
       min-block-size: var(--_tile-fixed-info-primary-min-height, auto);
     }
     .label {

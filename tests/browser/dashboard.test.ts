@@ -94,12 +94,16 @@ test.each(['direct', 'wrapped'])('fills the space reserved by a Sections row spa
   const surface = root.querySelector('article')!;
   const cell = section.shadowRoot!.querySelector('.cell')!;
   const main = root.querySelector('.main')!;
+  const body = root.querySelector('.body')!;
   const label = root.querySelector('.label')!;
   expect(surface.getBoundingClientRect().height).toBe(120);
   expect(getComputedStyle(main).gap).toBe('2px');
   expect(getComputedStyle(label).minBlockSize).toBe('32px');
   expect(getComputedStyle(label).letterSpacing).toBe('0.1px');
   expect(getComputedStyle(root.querySelector('.state')!).letterSpacing).toBe('0.4px');
+  expect(label.getBoundingClientRect().width).toBe(body.getBoundingClientRect().width);
+  element.dir = 'rtl';
+  expect(label.getBoundingClientRect().width).toBe(body.getBoundingClientRect().width);
 
   section.state = sectionsState({layout: 'masonry', items: [{id: project.slot, rows: 3}]});
   await section.updateComplete;

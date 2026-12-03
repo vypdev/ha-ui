@@ -1004,7 +1004,7 @@
       ],
       "scenario": "Sections placement supports 12-column spans and reviewed masonry with stable DOM reading order; original plain Grid stays compatible.",
       "status": "partial",
-      "evidence": "Sections defaults to 12 tracks and supports the 24-track double width, row spans and ordered masonry. The installed SectionsView owns the outer dashboard grid, with responsive columns, regular and dense flow and row and column spans. Its package matched the layout of 1,536 sections and 4,896 cards across 384 native LTR and RTL comparisons. All four clean installed bindings verified the outer resize and inner 24-to-12 track reflow with retained focus. Glyph alignment matched all 840 LTR tile icon rectangles to 0.001 CSS pixels. Clipping the tile icon surface increased exact LTR content crops from 60 to 66 in 96 standalone comparisons and from 60 to 92 after matching the position of the original content in the viewport. All 32 viewport-aligned Chromium LTR crops are exact. See installedMultiSectionDashboard, sectionsTileGlyphAlignmentQualification and sectionsTileIconPaintQualification. Full-page raster and physical-device acceptance remain open."
+      "evidence": "Sections defaults to 12 tracks and supports the 24-track double width, row spans and ordered masonry. The installed SectionsView owns the outer dashboard grid, with responsive columns, regular and dense flow and row and column spans. Its package matched the layout of 1,536 sections and 4,896 cards across 384 native LTR and RTL comparisons. All four clean installed bindings verified the outer resize and inner 24-to-12 track reflow with retained focus. Glyph alignment matched all 840 LTR tile icon rectangles to 0.001 CSS pixels. Clipping the tile icon surface increased exact LTR content crops from 60 to 66 in 96 standalone comparisons and from 60 to 92 after matching the position of the original content in the viewport. All 32 viewport-aligned Chromium LTR crops are exact. Matching the vertical tile label width gives exact viewport-aligned content in all 12 RTL comparisons. See installedMultiSectionDashboard, sectionsTileGlyphAlignmentQualification, sectionsTileIconPaintQualification and sectionsVerticalTileLabelQualification. Full-page raster and physical-device acceptance remain open."
     },
     {
       "id": "HAUI-NativeKit-I46-C042",
@@ -12867,6 +12867,47 @@
       "focusedSourceTests": "9c5ab2a78ffcd0e055b84e346d9877e120d3648129c9cdf9ea1a9899e0b91dba"
     },
     "remaining": "The standalone position still produces localized Chromium paint differences, and Chromium RTL and four WebKit LTR captures retain differences with matching placement. Global chrome, physical-device behavior and final-revision CI remain open."
+  },
+  "sectionsVerticalTileLabelQualification": {
+    "reference": "The unmodified Home Assistant dashboards from sectionsTileIconPaintQualification, including the same mixed vertical and horizontal tiles, English strings and resolved icons.",
+    "baseline": {"revision": "7492d52f0fd544e601900dcb35791900a37d8367", "coreArchiveSha256": "4912212eeffc4358105b94eb8192aa362af188cc294f86ea11bf9d42bb1c3634"},
+    "candidate": {
+      "dashboardSourceSha256": "7e4837a149efd3405f0b35fc69c2205a1f83b018dabfee5aba7ff38936a5be0f",
+      "coreCohort": "sha256:c9d6a3c8c4a980f9b5bf4305b4b93fedf8ef07545be925405058adce47fe765c",
+      "reproducibleCoreArchiveSha256": "9a2d7477f443648cf48ef612f5bb3e88df20c8eb83c0c66c0e93afdd75ad5078",
+      "change": "Give the vertical tile label the full width of its information area so text centers in the same box as the original. The browser layout regression checks the width in both directions and with direct and wrapped projection."
+    },
+    "diagnosis": "The 396 remaining changed pixels in the viewport-aligned RTL Chromium captures all fell within vertical tile labels. In the compact Lighting 1 example the candidate text started 0.015625 CSS pixels farther to the right, with both text dimensions and vertical coordinates equal. Giving the label the full width removed the shift in the local CSS probe and in the rebuilt package.",
+    "matrix": {
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "rtl": {"pairs": 12, "widthsCssPixels": [360, 1280], "exactViewportAlignedCropsBeforeAndAfter": [8, 12], "viewportAlignedChangedPixelsBeforeAndAfter": [396, 0], "standaloneChangedPixelsBeforeAndAfter": [594, 198]},
+      "ltr": {"pairs": 96, "widthsCssPixels": [360, 736, 1280, 1600], "exactViewportAlignedCropsBeforeAndAfter": [92, 92], "viewportAlignedChangedPixelsBeforeAndAfter": [12, 12], "exactStandaloneCropsBeforeAndAfter": [66, 66], "standaloneChangedPixelsBeforeAndAfter": [988, 988]},
+      "ltrMethod": "Compare the new packed dashboard against the 96 original LTR captures retained from sectionsTileIconPaintQualification, preserving each recorded viewport, view layout, browser version, stock content extent and both placement methods. A fresh original run agreed for the 24 completed Chromium cases and then timed out waiting for the original tile to render.",
+      "casesWithIncreasedDifferences": 0
+    },
+    "packedTileStates": {"checks": 12, "receiptSha256": "daa48c2876ed7d7bb1288c844e9c0d961115abda16baf64f52d946a04ccdcccd"},
+    "supervisorIngress": {
+      "journeys": 3,
+      "iframeWidthsCssPixels": [1024, 360],
+      "protectedAssetsPerJourney": 8,
+      "anonymousStatus": 401,
+      "assertions": "Fresh sessions completed the appearance transition and responsive reflow with the same SVG and availability projection. The temporary route was removed and its absence verified.",
+      "receiptSha256": {"bundle": "11ec45dcdb15b102989d3314279d94e65ec6f5b6f201795a7ac9b56516623c45", "journeys": "7a11311aea30c33459846b0fa2b8a062f2c4f8d17eaf205445dc469f7e461c8d", "cleanup": "b15af70df0e1145ae23624d48f59bcc094319c81cd982f59cf64bbb12de5478c"}
+    },
+    "sourceVerification": {"workspaceTypeCheck": "passed", "testFilesPassed": 233, "testsPassed": 3159, "authoredFilesCovered": 286, "coveragePercentInAllFourMetrics": 100},
+    "receiptSha256": {
+      "remainingRtlPixelLocations": "630655f78d40e12b1e9216c8627af40ea829d17ab0f78f97203cdbbf58905c9b",
+      "rtlLabelWidthProbe": "ad9d6a3361d100619d825f143a6e90dc133fd5ea0954f2549e59392da023b534",
+      "ltrLabelWidthProbe": "5f7c6160f8570e8b1f9cac3adc8498371dcf3196c0d0fbb2a5d64c5d12aedab1",
+      "rtlInstalledComparisonSource": "418cbc3ed46065e7daadc2ee23af5e405f5f8126e7e86171d3d8882352804634",
+      "rtlInstalledComparison": "3459d5fb1400580eb0b8262818283e372a31dbbc8f87e7a86907b8d9f6426f84",
+      "ltrRetainedComparisonSource": "d837b017af76d6e35c3097cf81a3fa3c35be12e8aa86d65ca895cc009cab92a0",
+      "ltrRetainedComparison": "1a02df3ac050f38ac2423cc21ed45cb960f84699090a03d1cb13832630b6d438",
+      "installedComparisonSummary": "ad575e1cf844ce854f9d028f9315834930c7e8c7fa673a6cdedc5f3407e976fd",
+      "completeSourceSuite": "dc728b1e61d2b7855c02a882f23d851acbdd06b710898306e5a592cfaeb461de"
+    },
+    "remaining": "The standalone position still produces localized Chromium paint differences. Four WebKit LTR captures retain small text differences. Global chrome, physical-device behavior and final-revision CI remain open."
   },
   "installedHeadingDashboardComparison": {
     "reference": "Unmodified Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The original Heading card runs in a dashboard in the disposable lab. Identical inert states and command icons are supplied to the original and the standalone installed fixture.",
