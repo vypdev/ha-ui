@@ -64,22 +64,36 @@ export class HaAppShell extends LitElement {
       font: inherit; font-size: var(--ha-font-size-xl, 20px); font-weight: var(--ha-font-weight-medium, 500);}
     .actions {display: flex; flex: 0 1 auto; min-inline-size: 0; flex-wrap: wrap; justify-content: flex-end;}
     .content {min-inline-size: 0; --ha-integrated-table-layout: auto;}
-    .main[data-wide-toolbar] > header {
+    .main:is([data-wide-toolbar], [data-detail-header]) > header {
       block-size: var(--header-height, 56px);
       padding-inline: var(--ha-space-3, 12px);
+    }
+    .main[data-wide-toolbar] > header {
       background: var(--sidebar-background-color, var(--app-header-background-color, var(--card-background-color, #fff)));
       border-block-end: 1px solid var(--divider-color, #e0e0e0);
     }
-    .main[data-wide-toolbar] h1 {
-      color: var(--sidebar-text-color, var(--app-header-text-color, var(--primary-text-color, #141414)));
+    .main:is([data-wide-toolbar], [data-detail-header]) h1 {
       font-weight: var(--ha-font-weight-normal, 400);
-      max-block-size: var(--header-height, 56px);
       overflow: hidden;
       display: -webkit-box;
       -webkit-box-orient: vertical;
       -webkit-line-clamp: 2;
     }
-    .main[data-wide-toolbar] .actions {color: var(--sidebar-icon-color, var(--secondary-text-color, #595959));}
+    .main[data-wide-toolbar] h1 {
+      color: var(--sidebar-text-color, var(--app-header-text-color, var(--primary-text-color, #141414)));
+      max-block-size: var(--header-height, 56px);
+    }
+    .main[data-detail-header] > header {gap: 0;}
+    .main[data-detail-header] h1 {
+      margin-inline-start: var(--ha-space-6, 24px);
+      overflow-wrap: break-word;
+      text-overflow: ellipsis;
+    }
+    .main[data-detail-header][data-narrow] h1 {margin-inline-start: var(--ha-space-2, 8px);}
+    .main:is([data-wide-toolbar], [data-detail-header]) .actions,
+    .main[data-detail-header] > header > slot[name=leading] {
+      color: var(--sidebar-icon-color, var(--secondary-text-color, #595959));
+    }
     .main[data-wide-toolbar] > .content {
       --ha-integrated-table-layout: wide;
     }
@@ -296,6 +310,11 @@ export class HaAppShell extends LitElement {
     return this.shadowRoot?.querySelector('dialog') ?? null;
   }
 
+  #showsDrawer(state: ShellState): boolean {
+    return state.context === 'standalone' && this.#compact && state.headerLayout !== 'detail'
+      && !(state.compactToolbar && state.compactToolbarLeading);
+  }
+
   protected updated(): void {
     const drawer = this.#drawer;
     if (!drawer || !this.isConnected) {
@@ -317,7 +336,7 @@ export class HaAppShell extends LitElement {
 
   #request(reason: ShellIntent['reason']) {
     const state = this.#state!;
-    if (state.context !== 'standalone' || !this.#compact || !this.isConnected) return;
+    if (!this.#showsDrawer(state) || !this.isConnected) return;
     const open = reason === 'toggle' && !state.drawerOpen;
     if (open === state.drawerOpen) return;
     const detail = shellIntent({open, reason});
@@ -392,7 +411,8 @@ export class HaAppShell extends LitElement {
     const standalone = state.context === 'standalone';
     const compactToolbar = this.#compact && state.compactToolbar;
     const compactLeading = compactToolbar && state.compactToolbarLeading;
-    const showDrawer = standalone && this.#compact && !compactLeading;
+    const showDrawer = this.#showsDrawer(state);
+    const detailHeader = state.headerLayout === 'detail';
     const collapsed = standalone && !this.#compact && state.sidebarCollapsed === true;
     const focusClose = showDrawer && state.drawerCloseButton === 'focus-visible';
     const title = html`<span id="drawer-heading" part="sidebar-title" tabindex=${focusClose ? -1 : nothing}
@@ -427,7 +447,8 @@ export class HaAppShell extends LitElement {
           ` : nothing}
         ${standalone && !this.#compact ? html`<aside class="sidebar" part="sidebar">${navigation}</aside>` : nothing}
         <div class="main" part="main" ?data-compact-toolbar=${compactToolbar} ?data-compact-leading=${compactLeading}
-          ?data-wide-toolbar=${!this.#compact && (state.compactToolbar || state.subpageNavigation)}>
+          ?data-wide-toolbar=${!this.#compact && (state.compactToolbar || state.subpageNavigation)}
+          ?data-detail-header=${detailHeader} ?data-narrow=${detailHeader && this.#compact}>
           <header part="header">
             ${showDrawer ? html`
               <button type="button" class="toggle" part="drawer-trigger" aria-label=${state.openLabel}

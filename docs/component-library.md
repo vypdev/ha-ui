@@ -1069,8 +1069,8 @@ runs in a standalone document and can be framed at a nested path. The frame
 applies explicit appearance snapshots from its configured parent.
 
 The registry detail places identity, related actions and activity around the
-entity cards in one, two or three columns. The toolbar allows two lines for a
-device or service name. [The service fixture comparison](evidence/native-ui-kit.json)
+entity cards in one, two or three columns. It uses the shell's `headerLayout: 'detail'`
+to display up to two lines for a device or service name. [The service fixture comparison](evidence/native-ui-kit.json)
 records card geometry, raster results and Supervisor Ingress behavior.
 
 Applications can supply `registration.detail.entityGroups` for the Home Assistant

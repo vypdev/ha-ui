@@ -44,9 +44,18 @@ assistive technology. Project the primary compact command through the table's
 slot. The shell selects the command location and table presentation using its
 own breakpoint. The desktop controls stay on one horizontally scrollable row
 when a docked sidebar leaves limited space. The wide toolbar uses the sidebar
-palette, a normal-weight title and a 12 px inline inset. Leave `compactToolbar`
-unset for pages with a standard title and toolbar at every width, including
-device detail pages. [Data table contract](data-table-contract.md)
+palette, a normal-weight title and a 12 px inline inset. Ordinary pages use the
+standard title and toolbar layout. [Data table contract](data-table-contract.md)
+
+Set `headerLayout: 'detail'` for a device, service or settings detail page.
+The heading keeps its full accessible name and displays up to two lines in a
+header sized by `--header-height`. The title inset follows the shell's container
+width. Project the back link or button through `leading` and page commands
+through `actions`. At compact widths the app's leading action provides navigation.
+At wide widths the standalone sidebar remains available. Use this layout with
+`drawerOpen`, `compactToolbar`, `compactToolbarLeading` and `subpageNavigation`
+unset or false. The same `state` property works in all four framework bindings.
+[Home Assistant detail header](https://github.com/home-assistant/frontend/blob/20261028.8/src/layouts/hass-subpage.ts)
 
 Set `compactToolbarLeading: true` with `compactToolbar` to keep the `leading`
 slot visible at compact widths. The shell reserves 52 px at inline start

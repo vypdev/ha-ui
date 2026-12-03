@@ -10,6 +10,7 @@ export interface ShellState {
   readonly drawerCloseButton?: 'visible' | 'focus-visible';
   readonly sidebarTitle?: string;
   readonly sidebarCollapsed?: boolean;
+  readonly headerLayout?: 'standard' | 'detail';
   readonly compactToolbar?: boolean;
   readonly compactToolbarLeading?: boolean;
   readonly subpageNavigation?: boolean;
@@ -40,14 +41,16 @@ function record(raw: unknown, keys: readonly string[]): Record<string, unknown> 
 export function shellState(raw: unknown): ShellState {
   const {
     title, context = 'embedded', drawerOpen = false, drawerCloseButton = 'visible', sidebarTitle, sidebarCollapsed = false,
-    compactToolbar = false, compactToolbarLeading = false, subpageNavigation = false,
+    headerLayout = 'standard', compactToolbar = false, compactToolbarLeading = false, subpageNavigation = false,
     navigationLabel = 'Application navigation', openLabel = 'Open navigation', closeLabel = 'Close navigation',
   } = record(raw, ['title', 'context', 'drawerOpen', 'drawerCloseButton', 'sidebarTitle', 'sidebarCollapsed',
-    'compactToolbar', 'compactToolbarLeading', 'subpageNavigation', 'navigationLabel', 'openLabel', 'closeLabel']);
+    'headerLayout', 'compactToolbar', 'compactToolbarLeading', 'subpageNavigation', 'navigationLabel', 'openLabel', 'closeLabel']);
   if (!presentationText(title, 256)
     || !presentationText(navigationLabel, 256) || !presentationText(openLabel, 256) || !presentationText(closeLabel, 256)
     || (context !== 'embedded' && context !== 'standalone')
     || (drawerCloseButton !== 'visible' && drawerCloseButton !== 'focus-visible')
+    || (headerLayout !== 'standard' && headerLayout !== 'detail')
+    || headerLayout === 'detail' && (compactToolbar || compactToolbarLeading || subpageNavigation || drawerOpen)
     || typeof compactToolbar !== 'boolean'
     || typeof compactToolbarLeading !== 'boolean'
     || typeof subpageNavigation !== 'boolean'
@@ -57,6 +60,7 @@ export function shellState(raw: unknown): ShellState {
   return Object.freeze({title, context, navigationLabel, openLabel, closeLabel, drawerOpen,
     ...(drawerCloseButton === 'focus-visible' ? {drawerCloseButton} : {}),
     ...(sidebarTitle === undefined ? {} : {sidebarTitle}), ...(sidebarCollapsed ? {sidebarCollapsed} : {}),
+    ...(headerLayout === 'detail' ? {headerLayout} : {}),
     ...(compactToolbar ? {compactToolbar} : {}), ...(compactToolbarLeading ? {compactToolbarLeading} : {}),
     ...(subpageNavigation ? {subpageNavigation} : {})});
 }

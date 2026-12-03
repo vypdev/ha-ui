@@ -91,6 +91,11 @@ export function shellAdapterCases(mount: (target: HTMLElement, options: ShellOpt
       await expect.element(page.getByRole('link', {name: 'Registry'})).toBeVisible();
       expect(host.shadowRoot!.querySelector('slot[name=section-navigation]')?.parentElement?.className).toBe('bottom-navigation');
       expect(host.shadowRoot!.querySelector('dialog')).toBeNull();
+      await app.update({state: shellState({...initialShell, title: 'Detalle del dispositivo', headerLayout: 'detail'})});
+      await expect.element(page.getByRole('heading', {name: 'Detalle del dispositivo'})).toBeVisible();
+      await expect.element(page.getByRole('button', {name: 'Save'})).toBeVisible();
+      expect(host.state?.headerLayout).toBe('detail');
+      expect(host.shadowRoot!.querySelector('dialog, [part=drawer-trigger]')).toBeNull();
       target.style.width = '1024px';
       await app.update({state: shellState({...initialShell, sidebarTitle: 'Registry', sidebarCollapsed: true})});
       await expect.element(page.getByRole('button', {name: 'Toggle density'})).toBeVisible();

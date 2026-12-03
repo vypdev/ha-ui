@@ -393,6 +393,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
     shell.state = shellState({title,
       context: options.context === 'standalone' ? 'standalone' : 'embedded', drawerOpen,
       ...(options.context === 'standalone' ? {sidebarTitle: copy.navigation, sidebarCollapsed, drawerCloseButton: 'focus-visible'} : {}),
+      headerLayout: device ? 'detail' : 'standard',
       compactToolbar: route.kind === 'list', compactToolbarLeading: registryList, subpageNavigation: !device,
       navigationLabel: copy.navigation, openLabel: copy.openNavigation, closeLabel: copy.closeNavigation});
     if (!device) {

@@ -289,6 +289,62 @@ describe('application shell', () => {
     expect(document.activeElement).toBe(link);
   });
 
+  it('keeps the native detail title and projected actions in a narrow container', async () => {
+    const {host, base, sidebar} = await shell('standalone', 360);
+    const root = host.shadowRoot!;
+    const leading = document.createElement('a');
+    leading.href = '#devices';
+    leading.slot = 'leading';
+    leading.textContent = 'Back';
+    leading.style.cssText = 'display:grid;place-items:center;inline-size:48px;block-size:48px;color:inherit';
+    const actions = [host.querySelector<HTMLButtonElement>('[slot=actions]')!, document.createElement('button')];
+    actions[1].slot = 'actions';
+    actions[1].textContent = 'Menu';
+    for (const action of actions) action.style.cssText = 'inline-size:48px;block-size:48px;color:inherit';
+    host.append(leading, actions[1]);
+    host.style.setProperty('--vyp-ha-font-family', 'monospace');
+    host.style.setProperty('--sidebar-icon-color', 'rgb(180, 190, 200)');
+    host.state = {...base, drawerOpen: true};
+    await host.updateComplete;
+    const drawer = root.querySelector('dialog')!;
+    expect(drawer.matches(':modal')).toBe(true);
+    const trigger = root.querySelector<HTMLButtonElement>('[part=drawer-trigger]')!;
+    const intents: ShellIntent[] = [];
+    host.addEventListener('ha-shell-request', event => {intents.push(event.detail);});
+
+    const title = 'HA UI Registry Filters Lab';
+    host.state = {...base, headerLayout: 'detail', title};
+    await expect.element(page.getByRole('heading', {name: title, exact: true})).toBeVisible();
+    await expect.element(page.getByRole('button', {name: 'Save settings'})).toBeVisible();
+    expect(root.querySelector('dialog, [part=drawer-trigger]')).toBeNull();
+    trigger.click();
+    expect(intents).toEqual([]);
+    const heading = root.querySelector('h1')!;
+    const header = root.querySelector('header')!;
+    const layout = () => {
+      const {x, y, width, height} = heading.getBoundingClientRect();
+      const outer = header.getBoundingClientRect();
+      return [outer.height, x - outer.x, y - outer.y, width, height];
+    };
+    expect(layout()).toEqual([56, 68, -4.5, 184, 64]);
+    expect(getComputedStyle(leading).color).toBe('rgb(180, 190, 200)');
+    expect(getComputedStyle(actions[0]).color).toBe('rgb(180, 190, 200)');
+    leading.focus();
+    host.dir = 'rtl';
+    expect(layout()).toEqual([56, 108, -4.5, 184, 64]);
+    host.style.width = '871px';
+    await expect.poll(() => root.querySelector<HTMLSlotElement>('aside slot[name=sidebar]')?.assignedElements()).toEqual([sidebar]);
+    expect(getComputedStyle(heading).marginInlineStart).toBe('24px');
+    expect(heading.getBoundingClientRect().height).toBe(32);
+    expect(document.activeElement).toBe(leading);
+
+    host.state = {...host.state!, context: 'embedded'};
+    host.style.width = '360px';
+    await expect.poll(() => layout()).toEqual([56, 108, -4.5, 184, 64]);
+    expect(root.querySelector('[role=main], dialog, aside')).toBeNull();
+    expect(document.activeElement).toBe(leading);
+  });
+
   it('keeps projected floating actions above the bottom navigation and mirrors safe insets', async () => {
     const {host, base} = await shell('standalone', 320);
     host.style.setProperty('--ha-shell-min-block-size', '350px');

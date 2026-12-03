@@ -138,26 +138,7 @@ vyp-ha-app-shell[data-reference-device-detail] > .reference-configuration-conten
   overflow: auto;
 }
 
-vyp-ha-app-shell[data-reference-device-detail]::part(header) {
-  block-size: var(--header-height, 56px);
-  gap: 0;
-  padding-inline: var(--ha-space-3, 12px);
-}
-
-vyp-ha-app-shell[data-reference-device-detail]::part(drawer-trigger) { display: none; }
-
-vyp-ha-app-shell[data-reference-device-detail]::part(title) {
-  margin-inline-start: var(--ha-space-6, 24px);
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-  overflow-wrap: break-word;
-  text-overflow: ellipsis;
-  font-weight: var(--ha-font-weight-normal, 400);
-}
-
-.reference-device-back, .reference-device-actions, .reference-sidebar-control {
+.reference-sidebar-control {
   color: var(--sidebar-icon-color, var(--secondary-text-color, #595959));
 }
 
@@ -956,9 +937,6 @@ vyp-ha-app-shell[data-reference-device-detail]::part(title) {
   .reference-registry-activity-feed { block-size: 235px; }
 }
 
-@media (max-width: 870px) {
-  vyp-ha-app-shell[data-reference-device-detail]::part(title) { margin-inline-start: var(--ha-space-2, 8px); }
-}
 .reference-row-labels {
   position: relative; display: flex; align-items: flex-start; gap: var(--ha-space-2, 8px);
   min-inline-size: 0; block-size: 22px; margin-block-start: var(--ha-space-1, 4px);
