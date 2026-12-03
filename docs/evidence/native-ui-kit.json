@@ -1017,7 +1017,7 @@
       ],
       "scenario": "Edit/confirmation reference dialog handles validation, pending/error/retry, long content, focus trap and return in standalone and embedded layouts.",
       "status": "partial",
-      "evidence": "The production editor handles required-field feedback, guarded pending state, retry, draft retention, cancellation and restoring the opener. All 48 original and installed device dialog pairs matched the dimensions and the four row rectangles with the same draft. The adaptive label picker matched geometry in 60 compact and 24 desktop comparisons. Creation and editing add 72 paired dialogs with four matching field rectangles each. Three paired workflows show that a saved label survives discarding its device assignment. The label color picker matches the field, search, first option and its swatch in 48 comparisons. Three genuine Ingress journeys in a prior cohort covered label assignment, appearance updates during a draft, save retry and reopening with the accepted state. Full-page raster parity and physical-device validation remain pending. See installedMatchedRegistryEditor, installedCompactRegistryLabelSheet, installedRegistryLabelManagement and installedRegistryLabelColorPicker."
+      "evidence": "The production editor handles required-field feedback, guarded pending state, retry, draft retention, cancellation and restoring the opener. All 48 original and installed device dialog pairs matched the dimensions and the four row rectangles with the same draft. The adaptive label picker matched geometry in 60 compact and 24 desktop comparisons. Creation and editing add 72 paired dialogs with four matching field rectangles each. Three paired workflows show that a saved label survives discarding its device assignment. The label color picker matches the field, search, first option and its swatch in 48 comparisons. The adaptive editor now also matches the original shadow and scrim in all 48 device editor captures, with fewer changed pixels across the viewport in every comparison. The separately served iframe applies the correct shadow when the theme changes during editing and retains the draft and focus in three engines. Three genuine Ingress journeys in a prior cohort covered label assignment, appearance updates during a draft, save retry and reopening with the accepted state. Full-page raster parity and physical-device validation remain pending. See installedAdaptiveEditorShadow, installedMatchedRegistryEditor, installedCompactRegistryLabelSheet, installedRegistryLabelManagement and installedRegistryLabelColorPicker."
     },
     {
       "id": "HAUI-NativeKit-I46-C044",
@@ -15408,6 +15408,72 @@
     "compactChromiumExample": {"viewportCssPixels": [360, 840], "theme": "light", "direction": "ltr", "wholeEditorChangedPixelsBeforeAndAfter": [4830, 4116], "editorInteriorPixelsWithChannelDifferenceGreaterThanOneBeforeAndAfter": [735, 28]},
     "remaining": "Area icon and button antialiasing can still vary. The desktop sidebar, page behind the editor and Chromium dark label-fill shade remain the largest full-frame differences. Physical devices, Companion and matching-revision remote CI remain open.",
     "receiptSha256": {"Chromium": "9eb7e28cb86aed92b8260abd1fb2404df48bb7075607d4485b21538adac1fe6b", "Firefox": "2ff1fe8b08da8c8e2abae3b326215c17bf10206c32c535597491c4dde9d191f1", "WebKit": "ed6bb2d6422c3e7920a4a4f158aed2cf3b6a6b752da77005661de5e561648db4"}
+  },
+  "installedAdaptiveEditorShadow": {
+    "reference": "Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. Both installed production builds used the same synthetic Demo AC, selected area, integration artwork, switch state and activity feed. Each editor opened by keyboard and closed with Cancel. The browser clock was fixed to 2026-12-02T23:31:15.147Z.",
+    "upstream": {
+      "adaptiveDialog": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-adaptive-dialog.ts", "gitBlob": "6570b2d5dd3f6dffb53a64f8403ea102c15ad89c"},
+      "dialog": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-dialog.ts", "gitBlob": "a6926fa7b6c2a1f02451ab232812a906bd571c24"},
+      "bottomSheet": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-bottom-sheet.ts", "gitBlob": "62463d68a3572c1ce2a500037634a903dfce75d4"},
+      "semanticTheme": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/resources/theme/semantic.globals.ts", "gitBlob": "328d8b895e8a61c42d3b76134da36a6b666c3108"}
+    },
+    "baseline": {"sourceRevision": "78771d2b275ce9680157f3c264a27fe18b586e52", "canonicalCoreArchiveSha256": "f2fb59bd426a8eff5f0d50c279ee8e82d117f39b3b3dadfdfae53476b0c45fbf"},
+    "candidate": {
+      "sourceRevision": "d2829fcec3e03acca9651baa6981a3f471b0df1b",
+      "cohort": "sha256:bfcf2fc12a8085c0a71fdd46a8ebe10da18a0375da11642802814fb64d7753f2",
+      "screenshotCoreArchiveSha256": "18ce9ca4409b0f33ca6e01a3e9b1f573212b61e3fd3363ae80ca86062593fd92",
+      "canonicalCoreArchiveSha256": "67fdf05109c4b969ce9ebe232b3a3071a62df9fc8ed40bf974ad0f8b2b6cea84",
+      "unpackedArchiveContentsMatch": true
+    },
+    "change": "The adaptive presentation uses the theme's --ha-box-shadow-l in both the centered and bottom-sheet layouts. The explicit --dialog-box-shadow still wins. The separately served iframe updates the shadow while retaining the entered draft and focused field.",
+    "matrix": {
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "widthsCssPixels": [320, 360, 768, 1280],
+      "viewportHeightCssPixels": 840,
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "locale": "en-US with RTL direction attributes and tokens when requested",
+      "editorPairsCompared": 48,
+      "matchingComputedShadowBeforeAndAfter": [0, 48],
+      "matchingComputedScrim": 48,
+      "matchingDialogRectangles": 48,
+      "wholeViewportPairsWithFewerChangedPixels": 48,
+      "outsideShadowBandPairsWithFewerChangedPixels": 48,
+      "wholeViewportChangedPixelsBeforeAndAfter": [1242331, 671979],
+      "outsideShadowBandChangedPixelsBeforeAndAfter": [590489, 41459],
+      "outsideShadowBandScope": "The visible 36 CSS pixel perimeter outside the dialog rectangle. Whole-viewport comparisons are recorded separately and include all pixels.",
+      "exactDialogInteriorCropsBeforeAndAfter": [26, 26],
+      "unchangedReplayedDetailRasterMetrics": 48,
+      "installedFocusReturnsAfterCancel": 48,
+      "documentedPageErrors": 0
+    },
+    "desktopWithMatchedNavigation": {
+      "viewportCssPixels": [1280, 840],
+      "pairs": 12,
+      "pairsWithFewerChangedPixels": 12,
+      "scope": "The installed shell is supplied the same sidebar title, labels, icons, active destination, counts and profile initials as the original test navigation. This supplementary run captures the whole viewport with one fewer source of fixture differences.",
+      "candidateChangedPixelRange": [2276, 35709],
+      "firefoxDarkLtrBeforeAndAfter": [42172, 2276],
+      "chromiumDarkLtrBeforeAndAfter": [69905, 35709],
+      "chromiumDarkLtrInteriorChangedPixels": 28654
+    },
+    "verification": {"localTests": 3144, "typeCheck": "passed", "reproducibleArchives": 5, "compiledBindings": 4, "productionSsrShells": 3, "liveIframeShadowUpdateEngines": 3},
+    "receiptSha256": {
+      "chromium": "7e843a3727864781fe6f3f568fa75dd92d61857cbab046aa650d7cd0b95cd66d",
+      "firefoxThrough768AndFirstWideCase": "e3bb9dcbc214dc318438aa4d42f9ca9b04d30d4d22fa9735133c46cd8ba64448",
+      "firefoxWideRecheck": "5076bee103e59ad95cd322457ad9758f6b10daed6aa0b759d62a89ade28fe309",
+      "webkit": "fbcf8349e332bd84e263f68047445032906cc813a3780f76fca1d1ae7953d334",
+      "matchedNavigation": "95ccbcd67dcbf154e3391b84f356e5c1391cac3f0edc49ea3ce366b5b935119d",
+      "summary": "d536f97f7806f8bb72da7b8e54e80eb432d585e179658a1cd953f9b3d9be747b",
+      "packedCohort": "f454aaac6eb3e161a371b756b326d50b3b9fffcf1585e5444bd69c909ce32039",
+      "packedFrameworks": "8afa896fdc0ea993bf57264045c748f92c298094f9273aad01b0e884adbe27f5",
+      "referenceChromium": "c03bab6539eae72732df5218a681ec35e7c4548b429676749d9989fdc9dbe186",
+      "referenceFirefox": "9dadbec134f1e3c92da494f61646da0f5f23e4078ad5c4503992b9f787c8f607",
+      "referenceWebKit": "c911df2f06766afe859d27c104f716bf1eeef629bd2ce1da60baa6b09056d664",
+      "productionSsr": "f2dda9a82c59fb9c81ae8137913ebbc0160ec98eae4beb8809fff9b367289db9"
+    },
+    "remaining": "The stock and installed pages behind the editor still differ in some content paint. Dark Chromium retains label-fill raster differences inside the editor. Whole-page raster equivalence, physical devices, Companion and the matching-revision remote result remain open."
   },
   "installedRegistryDeviceToolbar": {
     "baselineRevision": "69f08abe5b1180e7a529e38d19a9d30fdb0f77d5",
