@@ -873,7 +873,7 @@
       ],
       "scenario": "Public chips and badges support inert status, selection and remove intents with accessible labels; not private select-only markup.",
       "status": "partial",
-      "evidence": "The installed Linux ARM64 matrix matched 156 Chip and 60 Badge frames across Chromium, Firefox and WebKit. Eight supplemental first-Tab captures with full rasterization and eight default-raster keyboard reentry captures match their single original frames exactly. Default Chromium at DPR 1 matches the first Tab in the tested scrollable document. A one- or two-pixel variation remains in some captures when the document fits the viewport. The independent density matrix matched all recorded first-Tab captures at DPR 1.25 and 2. Desktop zoom now covers 32 native 200% Chromium and Firefox journeys plus 24 native Safari journeys. Android Companion passed an emulator journey with touch and the virtual keyboard. See chipFirstTabDocumentHeightQualification and chipNativeSafariZoomQualification. Matching-revision CI and physical mobile and Companion qualification remain open. VoiceOver is deferred."
+      "evidence": "The installed Linux ARM64 matrix matched 156 Chip and 60 Badge frames across Chromium, Firefox and WebKit. Eight supplemental first-Tab captures with full rasterization and eight default-raster keyboard reentry captures match their single original frames exactly. Default Chromium at DPR 1 matches the first Tab in the tested scrollable document. At the same density in a document that fits the viewport, all 16 first-Tab pairs match exactly with Mesa llvmpipe. Some SwiftShader frames still differ by one or two pixels. The independent density matrix matched all recorded first-Tab captures at DPR 1.25 and 2. Desktop zoom now covers 32 native 200% Chromium and Firefox journeys plus 24 native Safari journeys. Android Companion passed an emulator journey with touch and the virtual keyboard. See chipFirstTabDocumentHeightQualification, chipNativeSafariZoomQualification and chipChromiumRenderersQualification. Matching-revision CI and physical mobile and Companion qualification remain open. VoiceOver is deferred."
     },
     {
       "id": "HAUI-NativeKit-I46-C029",
@@ -14018,6 +14018,24 @@
     "plainHtml": "In each mode all four light trials reproduced the (28, 53) pixel changing from RGB (156, 156, 156) to (153, 153, 153) when the pointer entered and left the already focused native button. All four dark trials per mode stayed exact. The computed outline and button bounds stayed equal throughout.",
     "receiptSha256": "13ba2f0355255206851ff80e391e158b7ca7d82d164067d86e283043594189d3",
     "remaining": "Default first-Tab paint at DPR 1 still differs in the measured Linux software-rendered modes. Hardware-accelerated windowed Linux was outside this run. The existing strict comparisons remain in use."
+  },
+  "chipChromiumRenderersQualification": {
+    "referenceFrontend": "20261028.8",
+    "originalSourceProvenanceSha256": "52c47356f793f44f47889f2565a1f8061fe6b85ce5f8f7a7fdabe33b59a19f7d",
+    "packSource": "c03ba4737b2f6e04c66e72526c2f85231aa24cb1",
+    "coreArchiveSha256": "159c801d9e58abec6fa927d2494fac8b54a59a4134b1dc18b21fda851b3c14de",
+    "platform": "Linux ARM64, Node 26.13.0, Chromium 156.0.8078.80 in Xvfb, DPR 1",
+    "playwrightImageSha256": "f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+    "method": "Compile the Assist Chip fixture against the extracted package archive. Capture the full 320 or 960 by 400 CSS pixel viewport after one trusted Tab with the pointer outside the control. Use fresh foreground browser contexts, the original frontend fixture and a document of the same height as the viewport. Four Assist variants and both themes each run twice per profile. CDP identifies the renderer and reports the raster and compositing status. The plain HTML control compares the first Tab with the same focus after pointer exit.",
+    "profiles": [
+      {"renderer": "ANGLE Vulkan SwiftShader 5.0.0, default partial raster", "raster": "disabled_software", "compositing": "disabled_software", "pairs": 16, "exact": 4, "onePixel": 10, "twoPixels": 2, "plainHtmlExact": 2, "plainHtmlPairs": 4},
+      {"renderer": "ANGLE OpenGL Mesa llvmpipe 25.2.8, default partial raster", "raster": "enabled", "compositing": "enabled", "pairs": 16, "exact": 16, "onePixel": 0, "twoPixels": 0, "plainHtmlExact": 4, "plainHtmlPairs": 4},
+      {"renderer": "ANGLE Vulkan SwiftShader 5.0.0, explicit CPU raster", "raster": "disabled_software", "compositing": "disabled_software", "pairs": 16, "exact": 5, "onePixel": 9, "twoPixels": 2, "plainHtmlExact": 2, "plainHtmlPairs": 4},
+      {"renderer": "ANGLE Vulkan SwiftShader 5.0.0, partial raster disabled", "raster": "disabled_software", "compositing": "disabled_software", "pairs": 16, "exact": 16, "onePixel": 0, "twoPixels": 0, "plainHtmlExact": 4, "plainHtmlPairs": 4}
+    ],
+    "assertions": "All 64 paired buttons have identical measured bounds and outline, visible keyboard focus and focused documents. The paired pages report no errors or requests outside their assigned origins. Unequal pixels occur at (28, 53), (810, 53) or (812, 53), with a maximum per-channel delta of 3. In the two SwiftShader profiles with partial raster enabled, both light plain HTML trials reproduce a one-pixel difference and both dark trials match.",
+    "receiptSha256": "ad8c279150b1895e28cd251740088c0b18d76ae3d8809fb14d77f78cdf0e392b",
+    "remaining": "SwiftShader at DPR 1 with partial raster enabled retains the first-Tab variation in the measured short document. Both available renderers use software and this Linux host exposes no GPU device. Hardware-accelerated Linux and final matching-revision remote qualification remain open. Existing strict comparisons remain in use."
   },
   "menuFocusHistory": {
     "referenceFrontend": "20261028.8",
