@@ -118,8 +118,10 @@ Supply localized labels for the navigation landmark and open/close buttons.
 Host appearance follows the surrounding theme variables, including
 `--header-height`, `--ha-sidebar-width`, and Home Assistant's header and sidebar
 paint variables. The docked sidebar's translucent divider blends with the
-surrounding page surface. The drawer uses `--wa-color-overlay-modal` with Home
-Assistant's `#00000040` default. An application can override its backdrop
+surrounding page surface. The modal drawer paints a continuous edge and uses
+`--ha-box-shadow-l` for its elevation, with `--wa-shadow-l` as a fallback.
+Its backdrop uses `--wa-color-overlay-modal` with Home Assistant's `#00000040`
+default. An application can override its backdrop
 locally with `--ha-dialog-scrim-color`.
 
 The local Home Assistant overview measured a 56 px header token and a

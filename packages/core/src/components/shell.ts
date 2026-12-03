@@ -184,7 +184,11 @@ export class HaAppShell extends LitElement {
       will-change: opacity;
     }
     dialog[open] {inline-size: min(var(--_sidebar), 90vw);}
-    dialog:modal {position: fixed; inset-block: 0; inset-inline: 0 auto; touch-action: pan-y pinch-zoom;}
+    dialog:modal {
+      position: fixed; inset-block: 0; inset-inline: 0 auto; touch-action: pan-y pinch-zoom;
+      border-inline-end-color: transparent;
+      box-shadow: var(--ha-box-shadow-l, var(--wa-shadow-l, 0 6px 12px -3px rgb(0 0 0 / .12), 0 16px 32px -6px rgb(0 0 0 / .2)));
+    }
     dialog::backdrop {background: var(--ha-dialog-scrim-color, var(--wa-color-overlay-modal, #00000040));}
     .drawer-title {border-block-end: 1px solid var(--divider-color, #e0e0e0); font-size: var(--ha-font-size-xl, 20px);}
     .drawer-title span {min-inline-size: 0; flex: 1; overflow-wrap: anywhere;}

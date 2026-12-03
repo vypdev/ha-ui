@@ -72,6 +72,9 @@ describe('application shell', () => {
     contentList.state = listState({appearance: 'sidebar', label: 'Related pages', items: [{id: 'archive', label: 'Archive', href: '#archive'}]});
     host.append(list, control, footerList, footer, contentList);
     host.state = {...base, sidebarTitle: 'Workspace'};
+    host.style.setProperty('--divider-color', '#345678');
+    host.style.setProperty('--ha-box-shadow-l', '0 8px 16px rgb(0 0 0 / .4)');
+    host.style.setProperty('--wa-shadow-l', '0 2px 4px #000');
     control.onclick = () => {host.state = {...host.state!, sidebarCollapsed: !host.state!.sidebarCollapsed};};
     await expect.element(page.getByRole('link', {name: 'Page 0', exact: true})).toBeVisible();
     const root = host.shadowRoot!;
@@ -80,6 +83,8 @@ describe('application shell', () => {
     const footerY = footer.getBoundingClientRect().top;
     expect(aside.getBoundingClientRect().width).toBe(256);
     expect(getComputedStyle(aside).backgroundClip).toBe('padding-box');
+    expect(getComputedStyle(aside).borderInlineEndColor).toBe('rgb(52, 86, 120)');
+    expect(getComputedStyle(aside).boxShadow).toBe('none');
     expect(scroll.scrollHeight).toBeGreaterThan(scroll.clientHeight);
     scroll.scrollTop = 100;
     expect(footer.getBoundingClientRect().top).toBe(footerY);
@@ -123,6 +128,8 @@ describe('application shell', () => {
     const footerPaint = footerList.shadowRoot!.querySelector('vyp-ha-interactive-row')!.shadowRoot!.querySelector('[part=surface]')!;
     expect(rect.width).toBe(256);
     expect(rect.right).toBe(window.innerWidth);
+    expect(getComputedStyle(drawer).borderInlineEndColor).toBe('rgba(0, 0, 0, 0)');
+    expect(getComputedStyle(drawer).boxShadow).toBe('rgba(0, 0, 0, 0.4) 0px 8px 16px 0px');
     expect(rect.right-drawerTitle.getBoundingClientRect().right).toBe(20);
     expect(rect.right-paint.getBoundingClientRect().right).toBe(4);
     expect(paint.getBoundingClientRect().width).toBe(240);
