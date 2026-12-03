@@ -16726,6 +16726,31 @@
     },
     "remaining": "Light WebKit at 871 CSS pixels still shows a shadow discrepancy while scrolling works. Other whole-page differences, physical mobile hardware, Companion and matching-head remote acceptance remain open."
   },
+  "registryWebKitCaptureRegionQualification": {
+    "revision": "056af3a89d701bf84116b16a2c2f3c210742ef89",
+    "coreArchiveSha256": "cb05226f0ad42f806e69349b5438336740488316ce581ebcc7f05f73b864a46d",
+    "reference": "Authenticated Home Assistant Core 2026.11.3 / frontend 20261028.8 with 30 synthetic registry records. The kit is a separately installed copy of the exact archived package.",
+    "browser": "WebKit 27.2 on macOS ARM64, CSS viewport height 840 and device pixel ratio 1. The light LTR capture-region comparison used a visible browser; light RTL and both dark directions used headless browsers.",
+    "widthSweep": "In the full viewport screenshots of the filtered light LTR registry, aligned floating-action crops differed by 3,947 pixels at widths 871, 960, 1030 and 1052, and by eight pixels at tested widths from 1060 through 1280. Returning to 871 reproduced the discrepancy. At 1052 the resting state differed by eight pixels and the searched state by 3,947, even with equal kit scroll and client widths.",
+    "captureRegionComparison": {
+      "widthsCssPixels": [871, 1052, 1060, 1280],
+      "directCapturePairs": 16,
+      "changedPixelsInEveryDirectCapturePair": 8,
+      "fullCapturesRepeatedExactlyAfterDirectCapture": 32,
+      "changedStockShadowPixelsWhenSwitchingCaptureRegionInLightMode": 3939,
+      "method": "Compare a crop of a full viewport screenshot with a directly requested screenshot of the same rectangle and repeat the full screenshot after the direct capture. At 871 an explicit viewport-sized clip reproduced the uncropped screenshot. The CSS viewport and action geometry stayed unchanged."
+    },
+    "layerProbe": "Fourteen fixture-only changes were tried at 871 in light LTR. Moving the existing action rail into a manual browser popover reduced both captures to eight changed pixels while preserving the measured action geometry and registry overflow. This qualifies the capture result for the experiment. Overlay order, focus, sticky behavior and mount boundaries in the three application contexts remain open before using this approach in production.",
+    "receiptSha256": {
+      "widthSweep": "b37fedc4089d6ed0369e3d33a493c79f8f97ad01c86a93e88b646d2f5373d0fd",
+      "visibleLightLtr": "507838b6ea7f49f210b75a7ae58a4af479dde5db2a8f417168dc5e1998c86b39",
+      "headlessLightRtl": "60dc6d402a317f75ad75a65185b81bb789b2f7624824fbab74d6d9f129af6762",
+      "headlessDarkLtr": "b2966c29dd4fdfdfc7470e599fa6d109286083267ee6a543cc444439be1de8b7",
+      "headlessDarkRtl": "f79d7a5d6415f3dbba7f59c8a5eada9eca41d2432086012eb9751f84292a294a",
+      "layerProbe": "f323f0bb9ce021f828d589774d278bd5751a83a9bd3e13bc3324f364fa9b3671",
+      "widthSweepProgram": "fb684d74e946a477b65d1db1a9272280c92a7babeb1dec10a9930d4c7ea0806c"
+    }
+  },
   "registryDesktopScrollIngressQualification": {
     "revision": "056af3a89d701bf84116b16a2c2f3c210742ef89",
     "coreArchiveSha256": "cb05226f0ad42f806e69349b5438336740488316ce581ebcc7f05f73b864a46d",
@@ -17944,7 +17969,14 @@
       "chromiumProgram": "6fc895a3d33f2fced1c215e6687e78261f909fbd954f0a52b3c9cc5616b4a696",
       "firefoxProgram": "c1654b264781a6618861e1254419c80832376b14389b8504375040bf50c6d054"
     },
-    "remaining": "Equivalent Safari overlay cases, whole-page raster agreement and physical mobile devices remain open."
+    "safariManualAttempt": {
+      "browser": "Safari 27.2 on macOS, private window, Spanish RTL.",
+      "observed": "The Safari Page Menu showed 200 percent before the interaction and 100 percent after resetting it. The browser displayed the Menu commands, skipped the disabled command on Arrow Down, closed on Escape and submitted the final command on Enter. Space collapsed the Expansion and Enter reopened it with the edited draft present.",
+      "qualificationLimit": "All 38 asynchronous telemetry callbacks sampled the final state at 800 by 600 CSS pixels and DPR 2. The effective CSS zoom and palette during those interactions still need independent verification. This attempt adds zero cases to the accepted zoom matrix.",
+      "entryHtmlSha256": "e78f3a21600eb3e1fd56777219e02cd786e992179279f0c8d2090d9692bde7e4",
+      "eventReceiptSha256": "f82db15420d073ddb4cd20f6291284d30fede936a0f9c6d729c3cff044c1b808"
+    },
+    "remaining": "Safari overlay qualification, whole-page raster agreement and physical mobile devices remain open."
   },
   "embeddedAndStandaloneTabZoom": {
     "candidate": "Two byte-identical packs of the core with the toast live-region containment fix. The standalone app was built from the production reference entry point. The same-document fixture mounted the same compiled components twice and supplied explicit, independent appearance snapshots and palettes.",
