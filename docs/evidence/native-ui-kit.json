@@ -953,7 +953,7 @@
       ],
       "scenario": "Data table exposes sort, selection, groups, pagination, row actions and narrow presentation with stable keyboard semantics.",
       "status": "partial",
-      "evidence": "The shared table implements sorting, grouping, app-controlled selection, pagination and row actions. All four installed bindings exercise these controls, honor a row-action veto and preserve projected content through sorting and pagination. Native desktop column offsets and widths and the compact reading order were independently measured. The registry uses projected branding and battery cells. The 99% battery presentation matched all 24 native raster crops, and the renderer retains the raw numeric value for sorting. The table exposes its scroll position, and the reference registry restores it with focus when returning from another route. See registryBrandQualification, registryBatteryQualification and registryReturnQualification. The wholeRegistryListRasterQualification compares equal data and records 34 exact row crops out of 48 cases for one result and 14 out of 14 for the seven-result exercise. The registryToolbarAndFloatingRasterQualification matches 144 visible toolbar labels and all 192 grouping item interiors across three engines. Whole-screen and physical-device validation remain pending."
+      "evidence": "The shared table implements sorting, grouping, app-controlled selection, pagination and row actions. All four installed bindings exercise these controls, honor a row-action veto and preserve projected content through sorting and pagination. Native desktop column offsets and widths and the compact reading order were independently measured. The registry uses projected branding and battery cells. The 99% battery presentation matched all 24 native raster crops, and the renderer retains the raw numeric value for sorting. The table exposes its scroll position, and the reference registry restores it with focus when returning from another route. See registryBrandQualification, registryBatteryQualification and registryReturnQualification. The wholeRegistryListRasterQualification compares equal data and records 34 exact row crops out of 48 cases for one result and 14 out of 14 for the seven-result exercise. The registryToolbarAndFloatingRasterQualification matches 144 visible toolbar labels and all 192 grouping item interiors across three engines. The registrySortMenuQualification records the original persistent sort menu, all 12 registry options and 572 exact sort menu item crops out of 576. Whole-screen and physical-device validation remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C037",
@@ -15824,6 +15824,42 @@
       "ssr": "602f76217acc91be1da99449cc56e354cc4e9dab12cc2e7ff00a7dcec32e8f81"
     },
     "remaining": "The comparisons cover the matched registry fixture and the measured control crops. Whole listing, detail and editor frames retain visual differences. Physical Android and iOS, including Companion and virtual keyboards, and matching-revision remote CI remain open."
+  },
+  "registrySortMenuQualification": {
+    "reference": "Home Assistant Core 2026.11.3 and frontend 20261028.8. The comparison projected 63 synthetic registry devices into a production app with the installed archive. The original interface used en-US and the native hosts received matching direction attributes and legacy direction tokens. The lab registry stayed unchanged.",
+    "upstream": {
+      "sortMenu": "https://github.com/home-assistant/frontend/blob/20261028.8/src/layouts/hass-tabs-subpage-data-table.ts",
+      "columns": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/config/common/data-table-columns.ts"
+    },
+    "baseline": {"revision": "73062492ce61885865054ed066b3f79343397b9a", "coreArchiveSha256": "0a8fafbb2b7b1ab070e7bf912f2709466f920ddff4f870a52ffd166762cd1d36"},
+    "candidate": {"revision": "c03ba4737b2f6e04c66e72526c2f85231aa24cb1", "coreArchiveSha256": "159c801d9e58abec6fa927d2494fac8b54a59a4134b1dc18b21fda851b3c14de", "coreCohort": "sha256:27ad4a0146b232fb09e286fadcd7aa78faedb8c7b3bee813c83d07e8b9e2bb8e", "byteIdenticalArchivesAcrossPackPasses": 5},
+    "nativeComparison": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "viewportWidthsCssPixels": [360, 1280], "heightCssPixels": 840, "themes": ["light", "dark"], "directions": ["ltr", "rtl"],
+      "pairs": 24, "twoSelectionCapturesPerPair": true,
+      "labelsInOrder": ["Device", "Area", "Floor", "Integration", "Parent device", "Manufacturer", "Model", "Firmware", "Battery", "Created", "Modified", "Status"],
+      "rowBoundsEqual": 576, "rowCropsExact": 572, "rowCropsCompared": 576,
+      "exactRowCropsByEngine": {"Chromium": 188, "Firefox": 192, "WebKit": 192},
+      "largestCountOfChangedPixelsInOneRow": 40, "maximumColorChannelDifference": 1,
+      "checks": "Every pointer sequence kept the menu open when reversing Device, switching to Model and reversing Model. Active labels matched the original. Candidate keyboard input also reversed the direction, closed the menu on Escape and returned focus to its trigger. The candidate announces the accepted direction in the selected command's accessible description. No page errors or requests outside assigned origins were seen."
+    },
+    "referenceData": "Firmware, Created, Modified and Status are available in Customize and Sort by. The reference app filters on supplied firmware. It sorts with the timestamp values, displays localized date and time, and projects the original-style disabled status icon with an accessible label. The packed fixture verifies date ordering in both directions, a firmware query, optional date rendering and the disabled state.",
+    "supervisorIngress": {"journeys": 9, "browserEngines": 3, "assertions": "Pointer and keyboard input change the column and reverse the order. The selected Model direction and the Workshop query survive the live English light LTR to Spanish dark RTL change and editor round trip. The language changes the accessible direction to Descendente or Ascendente. Escape returns focus to the localized sort trigger. The temporary route was removed."},
+    "androidCompanion": {"environment": "Official Home Assistant Companion 2026.11.1-minimal in an Android 17 emulator", "assertions": "A touch reversed the Device order while keeping the menu open. The visible device order reversed after an outside touch dismissed the menu. The Android virtual keyboard entered Workshop in search. Touch selected Model and the query and matching row were retained. The disposable add-on index was restored and the temporary route removed.", "receiptSha256": "44e69ce34fad8f70bb38f9ab60a02c0121d79b78834a71540d800cd1e1d2e033"},
+    "sourceVerification": {"tests": 3149, "testFiles": 233, "fullyCoveredAuthoredFiles": 286, "coverageAllMetricsPercent": 100},
+    "installedVerification": {"routes": ["list", "detail", "edit"], "browserEngines": 3, "contexts": ["standalone", "same document", "separately served frame"], "bindings": ["React", "Vue", "Svelte", "Angular"], "ssr": ["Next.js", "Nuxt", "SvelteKit"]},
+    "receiptSha256": {
+      "beforeImplementation": "7156009e97e05633b462b083708bd446fad012f180b4e407ffb4068a33f726fe",
+      "pairedSortMenu": "941353286138a7a3989595b200525538a11a76e524a2378c4e97fde2e5c76d28",
+      "referenceChromium": "c03bab6539eae72732df5218a681ec35e7c4548b429676749d9989fdc9dbe186",
+      "referenceFirefox": "9dadbec134f1e3c92da494f61646da0f5f23e4078ad5c4503992b9f787c8f607",
+      "referenceWebKit": "c911df2f06766afe859d27c104f716bf1eeef629bd2ce1da60baa6b09056d664",
+      "installedFrameworks": "fd765f2b96eba573ceb6c6693e8da4e854176bdc70a3c9616b778a1aa4516f23",
+      "ingress": "5b47a3eca6b4dc875bcdbcd1fdf78e82d8fd2228865f219058026694c1c65555",
+      "ingressBundle": "6c6889de3a9e81d55e0ba08f509cc719234475ba3a45e2293342f4784c914375",
+      "ssr": "0bbdf1682b1c28e2c2d62861621c0470940f180439f213a48540145e95a59625"
+    },
+    "remaining": "The four compact Chromium comparisons after selecting Model retain small border differences. Whole-screen and physical-mobile acceptance, including Companion and matching-revision remote CI, remain open."
   },
   "installedRegistryDetailContextQualification": {
     "baselineRevision": "30331df7a85dd6a1f19ad5e61192ce4a57f1ed3e",
