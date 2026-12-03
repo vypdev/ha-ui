@@ -13959,6 +13959,15 @@
       "installed": {"verifiedPackageSource": "ceeaa6c52ab8996a45aa55d265dceceeb6f8375d", "coreArchiveSha256": "935769e82297f71ce393e25d17ebafb994fdd00a0e43df2e10871814369300e4", "focusAssertionSourceSha256": "2cd01976755872e21c6d8c7699f0313e343c291fd235e059ff95390971e0a498", "exactFrames": 96, "chromiumAnchoredThemes": ["light", "dark"], "pageErrors": 0, "requestsOutsideAssignedOrigins": 0, "receiptSha256": "b014c0742803db6b1b35fdea26a1ff73ac54f2924b2dc2b2faca9c8d9173f2a6"}
     },
     "remoteCandidateAndLocalFocusVariantSha256": "34d1f59ffbec339a16b5fafc6cda70843de21c147e8212609ab859bfa2582fe2",
+    "macOSDangerReplay": {
+      "platform": "Chromium 156.0.8078.4 on macOS ARM64",
+      "packedSource": "9e284fb3b9327006a1bcb642b983f26328418804",
+      "coreArchiveSha256": "95da209cfd3eb0b60a95bd24e395e67319922dfadac3306774510e0b10b62dc3",
+      "packageRun": {"phasesPassed": 17, "phasesFailed": 1, "failedState": "chromium/light/focus-danger", "differentCoordinates": [[34, 83], [139, 83], [34, 246], [139, 246]], "peakChannelDifference": 2},
+      "diagnosis": "The four changed pixels fall on the outside rounded border. The original and installed item rectangles and computed styles matched. The independent replays retain the failure as an observation.",
+      "replays": {"freshDangerPairs": 32, "exactFreshDangerPairs": 32, "fullChromiumSequenceFrames": 32, "exactFullChromiumSequenceFrames": 32},
+      "receiptSha256": {"failure": "1700e530a29601c2548465dedf54ffbd23b8ad8b780d26722ed2e7b1aecc04bb", "freshDanger": "8db784c2fe56ba4416df5d0b1dc1f33b32b8ef5431e3b126eee2624fac4a51b5", "fullChromiumSequence": "89d6ad9dccb4d4d0007c02b0c1724f298542bd25ebed71f8911ac3812339f58a"}
+    },
     "receiptSha256": {"originalOnly": "e737984ae0471e84a612b2ef11d358c1119ebdfa762a3610709278bb67bf2ce9", "installedMenu": "53a63b0237ae5fc5e1877b62548308c12f0f99a39d1e0089268d5c0ebaf7b441"}
   },
   "deviceDetailComposition": {
