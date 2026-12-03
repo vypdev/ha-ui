@@ -7,8 +7,9 @@ import type {Page} from 'playwright';
 import type {AxeResults} from 'axe-core';
 import {selectState} from '@vypdev/ha-ui/select-contracts';
 import {captureSettledElement} from './screenshot.ts';
+import {compareVisualPng} from './raster-comparison.ts';
 import {waitForCatalogStory} from './lifecycle.ts';
-import {rasterAgreement,selectorRasterTolerance} from '../../tooling/raster.mjs';
+import {selectorRasterTolerance} from '../../tooling/raster.mjs';
 type Box={x:number;y:number;width:number;height:number};
 type Piece={box:Box;style:Record<string,string>};
 type Parts={host:Piece;chipset:Piece|null;chips:{surface:Piece;label:Piece;remove:Piece;icon:Piece}[];trigger:Piece;triggerLabel:Piece;dialog:Piece|null;searchBox:Piece|null;searchInput:Piece|null;rows:Piece[];rowLabels:Piece[];message:Piece|null;helper:Piece|null};
@@ -73,8 +74,8 @@ export async function exerciseSelectMultipleVisual(
   for(const name of ['rows','rowLabels'] as const){if(actual[name].length!==row.parts[name].length)local.push(name+' count');else for(let i=0;i<actual[name].length;i++)near(actual[name][i].box,row.parts[name][i].box,name+i);}
   assert.equal(actual.nativeHost.box.height-actual.host.box.height,12,'Explicit native hit reservation');for(const piece of [actual.nativeTrigger,...actual.nativeRemovals])assert.ok(piece.box.width>=44&&piece.box.height>=44,'Native touch targets must remain 44px');
   const path=resolve(output,'ha-select-'+row.theme+'-'+row.name+'.png'),raster=await captureSettledElement(page,'#select-capture',path);
-  const decoded=await page.evaluate(async sources=>Promise.all(sources.map(async source=>{const image=new Image();image.src=source;await image.decode();const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;const context=canvas.getContext('2d',{willReadFrequently:true})!;context.drawImage(image,0,0);return{width:canvas.width,height:canvas.height,pixels:Array.from(context.getImageData(0,0,canvas.width,canvas.height).data)};})),[original,await readFile(path)].map(bytes=>'data:image/png;base64,'+bytes.toString('base64')));
-  const agreement=rasterAgreement({...decoded[0],pixels:Uint8Array.from(decoded[0].pixels)},{...decoded[1],pixels:Uint8Array.from(decoded[1].pixels)});if(!agreement.accepted)local.push('Original HA raster exceeds selector quantization bounds');
+  const {agreement}=await compareVisualPng(page,original,await readFile(path));
+  if(!agreement.accepted)local.push('Original HA raster exceeds selector quantization bounds');
   problems.push(...local.map(problem=>row.theme+'/'+row.name+'/'+problem));results.push({platform,architecture,browser,theme:row.theme,name:row.name,identicalPixels:raster.sha256===row.image.sha256,rasterAgreement:agreement,problems:local,referenceImage:row.image,raster,actual});
  }
  await writeFile(resolve(output,'ha-select-multiple-parity.json'),JSON.stringify({reference:'docs/evidence/ha-select-multiple-reference.json',scope:'Multiple dropdown chips and search only. Painted layout is compared independently from the explicit 12px native touch-target reservation.',selectorRasterTolerance,accessibility,results,problems},null,2)+'\n');assert.deepEqual(problems,[],'Original HA multiple select paint and geometry');return results;

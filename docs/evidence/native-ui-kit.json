@@ -9419,7 +9419,7 @@
   },
   "remainingLimits": [
     "Installed common primitives, application composition, HA presentation and context consumers have matching-head CI evidence. Whole-page raster agreement and the separate remote Copilot assessment remain open.",
-    "The remaining native 200% zoom matrix includes Menu and Expansion, which already passed Spanish and dark at 320px in desktop Chrome. The independent stock textarea comparison is recorded for light and dark with Chromium paint residuals.",
+    "Menu and Expansion passed real 200% tab zoom at 320 and 360 CSS pixels in Chromium and Firefox. Equivalent Safari cases and the broader native zoom matrix remain open. The independent stock textarea comparison is recorded for light and dark with Chromium paint residuals.",
     "Physical touch, virtual keyboard and Companion evidence remain pending on Android and iOS. Both official Companion apps have authenticated registry Ingress journeys with visible software keyboard input in an emulator or simulator. The iOS Chip and Badge fixture and MobileSafari also have independent visible-keyboard journeys. VoiceOver is deferred at the user's request.",
     "No package publication, deployment or application adoption is asserted"
   ],
@@ -16726,6 +16726,24 @@
     },
     "remaining": "Light WebKit at 871 CSS pixels still shows a shadow discrepancy while scrolling works. Other whole-page differences, physical mobile hardware, Companion and matching-head remote acceptance remain open."
   },
+  "registryDesktopScrollIngressQualification": {
+    "revision": "056af3a89d701bf84116b16a2c2f3c210742ef89",
+    "coreArchiveSha256": "cb05226f0ad42f806e69349b5438336740488316ce581ebcc7f05f73b864a46d",
+    "entryHtmlSha256": "13d1305a918bf3c4b358816efe9710624ff11eb332ffbf51d173efe265cf268b",
+    "host": "Isolated Home Assistant Core 2026.11.3 / frontend 20261028.8 with its real Supervisor Ingress.",
+    "authentication": "Every parent rendered the real Home Assistant app iframe and selected the installed bundle through the resulting Supervisor Ingress path. A separate unauthenticated request returned HTTP 401. All 17 served assets were checked against their original digests.",
+    "coverage": {"engines": {"chromium": "156.0.8078.4", "firefox": "157.0", "webkit": "27.2"}, "hostWidthsCssPixels": [360, 768, 1280], "journeys": 9, "assetsVerifiedPerJourney": 17},
+    "appearanceAndWorkflows": "The host sends appearance snapshots from its live origin. The application preserves the query while changing to Spanish dark RTL, updates the projected brand, retains an editor draft and focus through a later English light LTR update, and restores editor and registry focus on return.",
+    "wideRegistryReturn": {"hostWidthCssPixels": 1280, "syntheticRows": 62, "journeys": 3, "scrollTopBeforeAndAfterCssPixels": [3130, 3130], "returnedHeaderHeightCssPixels": 57, "focusedScroller": true},
+    "temporaryRouteRemovedAndReadBack": true,
+    "receiptSha256": {
+      "fixtureManifest": "ac3c8fcb1c10a7630e62935358e42183ae530c48c16132c97cd8eb0218699d9a",
+      "journeys": "7c80e062fe372ca3c0b445338a8e76f9d29364f6f65b4e08f2a212522918e855",
+      "transferAndCleanup": "07b2cf4bb6d1b8f2bbc03d0cc01a6c397236be42b439d88dd66ec6e1128da7dc",
+      "checkProgram": "55701847abf46f1bc666d456abafc4785fae18bb75346f6c45dcd34b70254c6c"
+    },
+    "remaining": "Physical Android and iOS, the corresponding Companion sessions and whole-page visual differences remain open."
+  },
   "registryToolbarAndFloatingRasterQualification": {
     "reference": "Home Assistant Core 2026.11.3 and frontend 20261028.8. Both sides used the same projected synthetic registry data. The closed-list comparison searched for Back Garden. Copy stayed in en-US and the native hosts received matching direction attributes and legacy direction tokens. The lab registry stayed unchanged.",
     "baseline": {"revision": "99ed43364577f394bb562c83bff3099bbda5e52c", "coreArchiveSha256": "b5f2653f95eb4c6bd27c2458e0a17a301df9990f6f51d51d8c4aa80eb9f21b3e"},
@@ -17912,6 +17930,22 @@
     },
     "remaining": "The same-document and standalone width of 768 is a constrained application root in a 1280 CSS pixel browser viewport. The 768 CSS pixel media-query viewport in this run is covered inside Ingress. The wider three-context matrix used scripted in-page interactions, with trusted input recorded separately in the stock Ingress frame. Physical touch, virtual keyboards, Companion and matching-revision remote validation remain open."
   },
+  "installedMenuExpansionRealTabZoomQualification": {
+    "revision": "056af3a89d701bf84116b16a2c2f3c210742ef89",
+    "coreArchiveSha256": "cb05226f0ad42f806e69349b5438336740488316ce581ebcc7f05f73b864a46d",
+    "entryHtmlSha256": "70e81454e4c16c0ad183b363fb53ac28863f8b33e1909c58d8357c4b8034a00e",
+    "context": "Standalone fixture built from an independent extraction of the installed archive.",
+    "method": "Dedicated browser profiles use the native extensions tabs.setZoom and tabs.getZoom APIs. The actual CSS viewport width halves, device pixel ratio doubles and visual viewport scale stays at one. Browser zoom returns to 100 percent after every case.",
+    "matrix": {"engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0"}, "browserWidthsCssPixelsAt200Percent": [320, 360], "languages": ["en", "es"], "themes": ["light", "dark"], "directions": ["ltr", "rtl"], "casesPerEngine": 16},
+    "assertions": "Trusted keyboard input opens a viewport-contained Menu, moves to the last command, activates it and restores focus. Escape independently restores focus. Expansion uses native keyboard controls, makes the body inert when collapsed and restores the same edited input and value when reopened. The document has zero horizontal overflow and the fixture makes no external requests.",
+    "receiptSha256": {
+      "chromium": "55ce762a3a53b79bd049a2a1aae2bed0041e26270bcc7f6d16772a92bfb098e6",
+      "firefox": "fb3ab1e91627a50ac21acddc38b409312ac7b8d170570f679f56e2185cfb1f29",
+      "chromiumProgram": "6fc895a3d33f2fced1c215e6687e78261f909fbd954f0a52b3c9cc5616b4a696",
+      "firefoxProgram": "c1654b264781a6618861e1254419c80832376b14389b8504375040bf50c6d054"
+    },
+    "remaining": "Equivalent Safari overlay cases, whole-page raster agreement and physical mobile devices remain open."
+  },
   "embeddedAndStandaloneTabZoom": {
     "candidate": "Two byte-identical packs of the core with the toast live-region containment fix. The standalone app was built from the production reference entry point. The same-document fixture mounted the same compiled components twice and supplied explicit, independent appearance snapshots and palettes.",
     "coreCohort": "sha256:452c55609e9778ee60d21660a5ee61106bcb3b40c7f4138a38901fee2c038795",
@@ -18191,6 +18225,61 @@
       "linuxTiming": "dae676bd51dce71b9e4116711f17f9ee72a3799ede549015ab5c0e0161b71b9d"
     },
     "remaining": "Final-revision GitHub qualification and human contrast assessment of the remaining indeterminate targets stay open."
+  },
+  "currentLinuxChipBadgeAndRegistryPackages": {
+    "revision": "056af3a89d701bf84116b16a2c2f3c210742ef89",
+    "run": "https://github.com/vypdev/ha-ui/actions/runs/47164976035",
+    "scope": "Installed package phases read from the exact self-hosted CI checkout. Full workflow and catalog outcome are tracked separately.",
+    "coreArchiveSha256": "cb05226f0ad42f806e69349b5438336740488316ce581ebcc7f05f73b864a46d",
+    "reproducibleArchives": 5,
+    "platform": "Linux ARM64",
+    "node": "24.20.0",
+    "engines": {"chromium": "156.0.8078.80", "firefox": "157.0", "webkit": "27.2"},
+    "installedExactFrames": {"chip": 156, "badge": 60},
+    "compiledAdapters": ["react", "vue", "angular", "svelte"],
+    "adapterEvidence": "Every installed binding exercises keyboard selection and cancellation for Chip and the native Badge command, including controlled removal, disabled silence and remount.",
+    "coexistenceRuns": 6,
+    "defaultChromiumFocus": {"firstTabDifferences": 8, "onePixelCases": 7, "twoPixelCases": 1, "peakChannelDelta": 3, "alphaChanges": 0, "exactAfterRecordedOriginalPointerExit": 8},
+    "supplementalChromiumFocus": {"argument": "--disable-partial-raster", "exactFirstTabs": 8, "exactKeyboardReentries": 8},
+    "remoteReferencePages": {"engine": "Chromium", "pages": ["list", "detail", "edit"], "contexts": ["standalone", "separately served frame", "same document"], "wideHeaderScrollAndFixedActions": true},
+    "receiptSha256": {
+      "packed-cohort.json": "eab3a3a197abea198c48a35a2656b7eb14625dcca2188f8a67c33ae34c9831ec",
+      "packed-chip.json": "cbfd6eb361de3404ffe6959ff7c89d5bc60a886e80042e44487d43a48c32fff0",
+      "packed-badge.json": "4186ec7165a2cfc20e29c05fe9001acfde97240eda2aef19d25deae830c73d21",
+      "packed-frameworks.json": "b376bfdb2d3ef59143f050b698a31e509b26b35692710e264e628ffc0c19095f",
+      "packed-coexistence.json": "fe6c43859706884bd4931c630895980cd6f20d2dd80e474473871b7e413cc54d",
+      "packed-reference-pages.json": "d646ca24a53d02b2b5449e22f5fd8cdd83e319e3c7ea305b8edad8ddfc58e451"
+    },
+    "remaining": "Default first-Tab paint in software-rendered Chromium at DPR 1, hardware-accelerated windowed Linux and physical mobile and Companion remain open."
+  },
+  "catalogMultipleSelectRasterExecution": {
+    "baselineRevision": "056af3a89d701bf84116b16a2c2f3c210742ef89",
+    "observedRemoteTimeout": {"revision": "e6776c28933598dfdb0ea4bfbdd00c26b50ad32a", "run": "https://github.com/vypdev/ha-ui/actions/runs/47158793123", "phase": "original HA multiple chips and search paint", "deadlineMs": 120000},
+    "change": "The multiple-select raster gate uses the existing catalog PNG comparator. Identical encoded images prove pixel equality directly. Other captures keep Chromium canvas decoding and transfer packed RGBA bytes instead of numeric arrays. The same comparator checks every channel. Geometry assertions, native targets, render settling, screenshots, focus checks, independent Axe scans and deadlines retain their original scope.",
+    "comparisonScope": "Both measurements use the same local Storybook preview, original PNG archive, Chromium version per platform, 30 visual cases and eight accessibility cases. They start separate browser contexts. Elapsed times describe these runs.",
+    "qualification": {
+      "visualCasesPerRun": 30,
+      "axeCasesPerRun": 8,
+      "deadlinesMs": {"originalFamily": 120000, "staticSuite": 750000},
+      "node": "24.20.0",
+      "macosArm64": {"chromium": "156.0.8078.4", "wallTimeMsBeforeAndAfter": [68614.036, 16082.412], "pixelComparisonMsBeforeAndAfter": [51099.513, 412.233], "matchingComparisonReceipts": 30, "exactFramesBeforeAndAfter": [19, 19]},
+      "linuxArm64": {"chromium": "156.0.8078.80", "wallTimeMsBeforeAndAfter": [113126.221, 22579.654], "pixelComparisonMsBeforeAndAfter": [86299.61, 629.014], "matchingComparisonReceipts": 29, "exactFramesBeforeAndAfter": [20, 20]},
+      "linuxPlaywrightImageSha256": "f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197"
+    },
+    "linuxCaptureVariation": "The independent light filtered captures differed by 12 and five pixels from the original, both with peak channel delta one. Replaying each exact PNG through both comparison paths yielded identical metrics for that PNG.",
+    "fullStaticCatalog": {"compiledFromCurrentWorkspace": true, "platform": "macOS ARM64", "stories": 295, "docs": 36, "axeCases": 1000, "testsPassed": 17, "totalElapsedMs": 276569.255542, "multipleSelectVisualPhaseMs": 16011.811625, "externalRequests": 0, "failedAssets": 0, "pageErrors": 0},
+    "source": {"multipleSelectVisualCheckSha256": "25a1a7c5f85f997b20cbf0f9cb225c7ac404aaeb0e5fd5054d79fe6bb77bfa4c", "sharedComparatorSha256": "3060655537a1bf70c5ec3950a88141e01f50d999e696ddfeabaf5f5cf90b4106", "frozenOriginalImageInventorySha256": "86394dee3c76ba13a92eff4a297e3e3b7aa0cf717eda0d4ede6af06699c0a9e8"},
+    "receiptSha256": {
+      "macosBenchmark": "97763562e0c54053c5d48d1bf635a92564255210ec84e1b095ae1f285e8a676e",
+      "macosTiming": "0dc6c6d756137a9ef5fbd2eafc38ffdc7d9800f8f0ec1e6b876996e63cd2608b",
+      "linuxBenchmark": "aa7e28904f1eee1b439882cfd5a9ec4ef9dc2c379e8a391acf8669ed18d06b74",
+      "linuxTiming": "78b7f38b70ac3658898df6cde9b73abf6adc48e5394c2fae73e430c14a4b824a",
+      "linuxSameInputReplay": "8b828822e18fb4a05727c2409919775d26765c17974de284a2658cb13e6ec969",
+      "staticEvidence": "0aeb0b7d4386706927a1e40e8ac31119989d5ad1380ec811167543750f84c9b9",
+      "staticRun": "c011f18714f9bd7798cc9e1d84a37a097650c4af29ff39f552e7c76844f0b54f",
+      "workspaceCheck": "65f6a3a697df12646e67aa35f62295737587d2b1d248a1855424b700fe662bbb"
+    },
+    "remaining": "Matching-head GitHub Actions acceptance remains open."
   },
   "originalReferenceTypecheckTimingQualification": {
     "observedRemoteFailure": {
