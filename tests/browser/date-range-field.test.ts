@@ -1,5 +1,6 @@
 import {afterEach, expect, test, vi} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
+import '../../packages/core/styles/theme.css';
 import {type DateRangeValue, dateRangeFieldState, dateRangeFormValue, dateRangeValue} from '../../packages/core/src/date-range-field-contracts.js';
 import {type HaDateRangeField, registerDateRangeField} from '../../packages/core/src/components/date-range-field.js';
 
@@ -177,10 +178,25 @@ test('sizes the History popover from preset labels and realigns it while open', 
 });
 
 test('uses the History hover foreground across the selected band while preserving single-day and field colors', async () => {
-  const {field} = await mount({appearance: 'toolbar'});
+  const {field, form} = await mount({appearance: 'toolbar'});
   field.style.setProperty('--primary-text-color', '#141414');
   field.style.setProperty('--text-primary-color', '#ffffff');
   await click(field, '#trigger');
+
+  const outsideDay = button(field, '[data-date="2024-03-02"]');
+  const selectedOutsideDay = button(field, '[data-date="2024-03-01"]');
+  expect(outsideDay.hasAttribute('data-outside')).toBe(true);
+  expect(outsideDay.disabled).toBe(false);
+  expect(getComputedStyle(outsideDay).color).toBe('rgb(20, 20, 20)');
+  expect(getComputedStyle(outsideDay).opacity).toBe('0.5');
+  expect(selectedOutsideDay.hasAttribute('data-outside')).toBe(true);
+  expect(getComputedStyle(selectedOutsideDay).opacity).toBe('1');
+
+  form.dataset.vypHaContext = 'standalone';
+  form.dataset.vypHaProfile = 'accessible';
+  expect(getComputedStyle(outsideDay).opacity).toBe('1');
+  delete form.dataset.vypHaProfile;
+  delete form.dataset.vypHaContext;
 
   for (const band of ['start', 'interior', 'end']) {
     const day = button(field, `td[data-band=${band}] .day`);
@@ -203,6 +219,7 @@ test('uses the History hover foreground across the selected band while preservin
   const ordinaryBand = button(field, 'td[data-band=interior] .day');
   await userEvent.hover(ordinaryBand);
   expect(getComputedStyle(ordinaryBand).color).toBe('rgb(255, 255, 255)');
+  expect(getComputedStyle(button(field, '[data-date="2024-03-02"]')).opacity).toBe('1');
 });
 
 test('corrects malformed and reversed time drafts and preserves minutes and fractional precision on submit', async () => {

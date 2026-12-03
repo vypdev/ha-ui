@@ -27,3 +27,4 @@ Set `appearance: 'toolbar'` for the Home Assistant History layout. Previous and 
 The desktop History popover can widen for long preset labels up to the available viewport width. The list shows a single line per preset and clips long text with an ellipsis while retaining the full accessible name. The popover realigns to its opener when its size changes.
 
 In the History layout, hovering over the start, interior or end of a multi-day selection uses the theme's `--primary-text-color` on the range fill.
+Unselected dates from adjacent months use the same foreground as the current month at half opacity. The accessible profile uses full opacity for these dates. Selected dates keep their range colors.

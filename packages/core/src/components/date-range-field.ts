@@ -111,7 +111,8 @@ export class HaDateRangeField extends LitElement {
     .surface[data-toolbar] .month-name { margin-inline-start: min(48px, 30%); }
     .month-body { min-block-size: 294px; }
     .month-body .day { position: relative; z-index: 1; }
-    .month-body .day[data-outside]:not([aria-pressed=true]) { color: var(--vyp-ha-text-secondary, var(--secondary-text-color, #595959)); }
+    .surface:not([data-toolbar]) .day[data-outside]:not([aria-pressed=true]) { color: var(--vyp-ha-text-secondary, var(--secondary-text-color, #595959)); }
+    .surface[data-toolbar] .day[data-outside]:not([aria-pressed=true], :disabled) { opacity: var(--_vyp-ha-date-range-adjacent-day-opacity, .5); }
     td[data-band] .day { inline-size: 100%; block-size: 40px; border-radius: 0; }
     td[data-band] .day[aria-pressed=true]:hover { background: var(--primary-color, #00639c); }
     .surface[data-toolbar] td[data-band] .day[aria-pressed=true]:hover { color: var(--primary-text-color, #141414); }

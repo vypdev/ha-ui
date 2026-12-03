@@ -1253,6 +1253,7 @@
 
 }
 :where([data-vyp-ha-context]) {
+  --_vyp-ha-date-range-adjacent-day-opacity: .5;
   font: var(--ha-font-weight-body, 400) var(--ha-font-size-m, 14px)/var(--ha-line-height-normal, 1.6) var(--vyp-ha-font-family, var(--ha-font-family-body, var(--primary-font-family, Roboto, Noto, sans-serif)));
   color: var(--vyp-ha-text, var(--primary-text-color, #141414));
   text-align: start;
@@ -1272,6 +1273,7 @@
   :where([data-vyp-ha-context="standalone"][data-vyp-ha-theme="system"]) { --_vyp-ha-number-unit-gap: 0px; color-scheme: dark; }
 }
 :where([data-vyp-ha-context][data-vyp-ha-profile="accessible"]){
+  --_vyp-ha-date-range-adjacent-day-opacity: 1;
   --text-primary-color: var(--ha-color-on-primary-loud);
   --ha-color-border-neutral-normal: #7a7a7a;
   --ha-color-on-danger-quiet: #b3261e;
