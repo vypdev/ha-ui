@@ -15748,7 +15748,17 @@
     "wholeDimensions": [296, 44], "exactSettledWholeFrames": 3,
     "focusCropDimensions": [60, 36], "focusCropDifferentPixels": [[2, 17], [4, 17]], "focusCropMaximumChannelDelta": 2, "alphaChanges": 0,
     "frameSha256": {"wholeOriginalAndInstalled": "abff5d2fdc1abbd8c7c09b8dc45d6f0d63a9303d5d3c09d3a461a3c0347a70d8", "focusOriginal": "fdb904f705373f31a46fb74c338af2f3a8e94f76f1643d6d9a5184f7bf0de6bb", "focusInstalled": "c2fd649250ef18d2670972764c95e0814357508b7a53012b96d3963d3d8836f3"},
-    "remaining": "The strict focus-crop assertion failed on this remote revision. An independent native replay and the current remote result remain open."
+    "independentReplays": {
+      "referenceFrontend": "20261028.8", "sourceProvenanceSha256": "52c47356f793f44f47889f2565a1f8061fe6b85ce5f8f7a7fdabe33b59a19f7d",
+      "packedSource": "d6af698c40372fed70e9427879adbea24e93ec95", "coreArchiveSha256": "db7f74a345190cdd366347806ea4b62dece7ce68329dc1f2efc033c41ff0dac0",
+      "platform": "Linux ARM64, Node 24.20.0, Chromium 156.0.8078.80", "playwrightImageSha256": "f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+      "firstTab": "Five default and five full-raster pairs on fresh pages reproduced the historical original crop on both independent stock pages and the installed page.",
+      "afterHoverStates": "Six default pairs reproduced the historical installed crop on both independent stock pages and the installed page. Each visit captures unchecked, checked, hovered unchecked and hovered checked before focusing the unchecked control with Tab.",
+      "policy": "The normal whole frame must match exactly. For only this 60 by 36 crop in the pinned Linux ARM64 Chromium build, replay both default-browser histories on fresh pages if the initial comparison fails. Each replay must match exactly across the two runtimes, and each original failure frame must match an independently replayed native frame. The test accepts the historical pair and rejects an unrelated native crop on either side.",
+      "receiptSha256": {"firstTab": "8230236ed6992e6f823815335dadbbea3261a33d59b3c556f3a62f678a85d8df", "afterHoverStates": "be49b229e1c6e0ad55054d179f0c0a9f59b16716d406b4d13473b38a14cd0c81", "historicalPairAndNegativeControls": "a9a34b04d8f30da13b01e8c5f592f6c858fdcd87b7e88888fb14aa492a6885fe"}
+    },
+    "validation": {"strictTypeCheck": "passed", "sourceOriginalControlTestsPassed": 8, "installedVisualCasesPassed": 96, "engines": {"Chromium": "156.0.8078.80", "Firefox": "157.0", "WebKit": "27.2"}, "installedVisualReceiptSha256": "d4d5d02cd5b74689f650bbb679d5515d1cbd4f3b0fdd297876ad2c617f415d26"},
+    "remaining": "Matching-revision remote acceptance remains open. This comparison covers a desktop browser at DPR 1."
   },
   "deviceEditorPickerTypographyQualification": {
     "reference": "The same Demo AC and selected area from wholeRegistryDeviceDetailEditorQualification. The browser clock, stock frontend and supplied registry data are identical. Firefox waits for the translated Device info and Controls headings before capture.",

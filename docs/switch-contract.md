@@ -77,11 +77,18 @@ VoiceOver, Companion or actual browser zoom.
 Linux Chromium also shows a small original-only raster variation: two identical
 HA renderers differ in the hovered checked border by one RGB level across at
 most 61 light / 37 dark pixels. The reference record preserves a 60-comparison
-self-check and raw image identities. Only that state, engine and painted region
-uses the measured bound; dimensions, alpha, labels and all other states remain
-exact. The comparator-only correction passes the isolated Linux strict check,
-full source/coverage run and all 96 installed comparisons. Remote CI is a
-separate receipt; the five production packages retain their exact prior bytes.
+self-check and raw image identities. The measured bound applies only to the
+hovered, checked track and its enclosing frame. Dimensions, alpha and labels
+remain exact.
+
+Chromium 156 on Linux ARM64 also produces two exact native renderings of the
+dark, unchecked keyboard-focus crop, depending on preceding hover states. The
+test still requires the complete frame to match. For this crop it can replay
+both histories on fresh pages. The original and installed captures must match
+exactly in each replay, and each initial crop must match one of those native
+captures. The record includes the original CI images and the two replay
+histories. [Native UI kit evidence](evidence/native-ui-kit.json)
+
 Original `--ha-switch-*` color,
 border, geometry, marker, shadow and disabled-opacity hooks remain available.
 Only the track is dimmed to the measured HA default of 0.3 when disabled; its

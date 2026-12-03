@@ -2,14 +2,17 @@ import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
-import type {Page} from 'playwright';
+import {chromium, type Page} from 'playwright';
 import type {SwitchState} from '@vypdev/ha-ui/switch-contracts';
 import {captureSettledElement} from '../storybook/screenshot.ts';
 import {rasterAgreement} from '../../tooling/raster.mjs';
 
 export interface SwitchVisualState {id:string;checked?:boolean;disabled?:boolean;required?:boolean;hidden?:boolean;label?:string;hint?:string;dir?:'ltr'|'rtl';scale?:number;interaction?:'hover'|'focus';hooks?:Record<string,string>;}
-export const switchVisualStates:readonly SwitchVisualState[]=[
+const switchStatesBeforeFocus: readonly SwitchVisualState[] = [
  {id:'off'},{id:'on',checked:true},{id:'hover-off',interaction:'hover'},{id:'hover-on',checked:true,interaction:'hover'},
+];
+export const switchVisualStates:readonly SwitchVisualState[]=[
+ ...switchStatesBeforeFocus,
  {id:'focus-off',interaction:'focus'},{id:'focus-on',checked:true,interaction:'focus'},
  {id:'disabled-off',disabled:true},{id:'disabled-on',disabled:true,checked:true},{id:'required',required:true},
  {id:'hidden-label',hidden:true},{id:'hint',hint:'Share this task update.'},
@@ -60,8 +63,8 @@ async function measure(page:Page,original:boolean){
 
 async function pixels(page:Page,bytes:Buffer[]){
  const decoded=await page.evaluate(async sources=>Promise.all(sources.map(async src=>{const image=new Image();image.src=src;await image.decode();const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;const context=canvas.getContext('2d',{willReadFrequently:true})!;context.drawImage(image,0,0);return{width:canvas.width,height:canvas.height,pixels:Array.from(context.getImageData(0,0,canvas.width,canvas.height).data)};})),bytes.map(value=>'data:image/png;base64,'+value.toString('base64')));
- if(decoded[0].width!==decoded[1].width||decoded[0].height!==decoded[1].height)return{sameDimensions:false,exact:false,original:{width:decoded[0].width,height:decoded[0].height},actual:{width:decoded[1].width,height:decoded[1].height}};
- return{sameDimensions:true,...rasterAgreement({...decoded[0],pixels:Uint8Array.from(decoded[0].pixels)},{...decoded[1],pixels:Uint8Array.from(decoded[1].pixels)})};
+ if(decoded[0].width!==decoded[1].width||decoded[0].height!==decoded[1].height)return{sameDimensions:false as const,exact:false,original:{width:decoded[0].width,height:decoded[0].height},actual:{width:decoded[1].width,height:decoded[1].height}};
+ return{sameDimensions:true as const,...rasterAgreement({...decoded[0],pixels:Uint8Array.from(decoded[0].pixels)},{...decoded[1],pixels:Uint8Array.from(decoded[1].pixels)})};
 }
 async function capturePart(page:Page,selector:string,path:string,outset=0){
  const box=await page.locator(selector).boundingBox();assert.ok(box);const clip={x:box.x-outset,y:box.y-outset,width:box.width+outset*2,height:box.height+outset*2};let previous:Buffer|undefined;
@@ -71,6 +74,52 @@ async function capturePart(page:Page,selector:string,path:string,outset=0){
   previous=bytes;await page.evaluate(()=>new Promise<void>(done=>requestAnimationFrame(()=>done())));
  }
  throw Error('Original/installed switch part did not settle');
+}
+
+/** Chromium can rasterize the same native dark outline differently after earlier hover states. */
+async function replayDarkSwitchFocus(original: Page, candidate: Page, output: string, originalCrop: Buffer, candidateCrop: Buffer) {
+ const browser = await chromium.launch();
+ const replays = [];
+ try {
+  for (const history of ['first-tab', 'after-hover-states'] as const) {
+   const errors: string[] = [];
+   const frames = await Promise.all([original, candidate].map(async (source, index) => {
+    const page = await browser.newPage({viewport: source.viewportSize(), reducedMotion: 'reduce'});
+    try {
+     const url = new URL(source.url());
+     page.on('pageerror', error => errors.push(error.message));
+     await page.route('**/*', route => new URL(route.request().url()).origin === url.origin ? route.continue() : route.abort());
+     await page.goto(url.href);
+     await page.waitForFunction(() => document.body.dataset.ready === 'true');
+     if (history === 'after-hover-states') {
+      for (const state of switchStatesBeforeFocus) {
+       await configureVisualSwitch(page, index === 0, state);
+       await page.screenshot({animations: 'disabled'});
+      }
+     }
+     await configureVisualSwitch(page, index === 0, {id: 'focus-off', interaction: 'focus'});
+     const path = join(output, `switch-${index === 0 ? 'original' : 'installed'}-chromium-dark-focus-off.${history}.png`);
+     const capture = await capturePart(page, '#measured-switch .switch', path, 6);
+     return {capture, bytes: await readFile(path)};
+    } finally {
+     await page.close();
+    }
+   }));
+   assert.deepEqual(errors, []);
+   const [native, installed] = frames;
+   const agreement = await pixels(original, [native.bytes, installed.bytes]);
+   const originalAgreement = await pixels(original, [native.bytes, originalCrop]);
+   const candidateAgreement = await pixels(candidate, [native.bytes, candidateCrop]);
+   replays.push({history, original: native.capture, installed: installed.capture, agreement, originalAgreement, candidateAgreement});
+  }
+  return {
+   accepted: replays.every(replay => replay.agreement.exact) && replays.some(replay => replay.originalAgreement.exact)
+    && replays.some(replay => replay.candidateAgreement.exact),
+   replays,
+  };
+ } finally {
+  await browser.close();
+ }
 }
 
 /** Only the independently observed original-versus-original Linux Chromium border quantization.
@@ -107,9 +156,20 @@ export async function exerciseSwitchVisual(original:Page,candidate:Page,output:s
   else assert.ok(Math.abs(actual.context.holder.height-reference.context.holder.height-rowDelta)<=.1,prefix+' documented helper flow');
   const parts=[];
   for(const [name,selector,outset]of [['track-and-focus','.switch',6],...(!state.hidden?[['label','[part=label]',0]]:[]),...(state.hint?[['hint','[part=hint]',0]]:[])] as [string,string,number][]){
-   const a=originalPath.replace(/\.png$/u,'.'+name+'.png'),b=candidatePath.replace(/\.png$/u,'.'+name+'.png'),originalPart=await capturePart(original,'#measured-switch '+selector,a,outset),actualPart=await capturePart(candidate,'#measured-switch '+selector,b,outset),agreement=await pixels(candidate,[await readFile(a),await readFile(b)]);assert.equal(switchRasterAccepted(agreement as ReturnType<typeof rasterAgreement>&{sameDimensions:boolean},engine,theme,state.id,name),true,prefix+' '+name+' original paint');parts.push({name,originalPart,actualPart,agreement});
+   const a = originalPath.replace(/\.png$/u, `.${name}.png`), b = candidatePath.replace(/\.png$/u, `.${name}.png`);
+   const originalPart = await capturePart(original, '#measured-switch '+selector, a, outset);
+   const actualPart = await capturePart(candidate, '#measured-switch '+selector, b, outset);
+   const originalCrop = await readFile(a), candidateCrop = await readFile(b);
+   const agreement = await pixels(candidate, [originalCrop, candidateCrop]);
+   const accepted = switchRasterAccepted(agreement as ReturnType<typeof rasterAgreement>&{sameDimensions:boolean}, engine, theme, state.id, name);
+   const mayReplay = !accepted && whole.exact && agreement.sameDimensions && agreement.pixels === 2160
+    && process.platform === 'linux' && process.arch === 'arm64' && engine === 'chromium'
+    && original.context().browser()?.version() === '156.0.8078.80' && theme === 'dark' && state.id === 'focus-off' && name === 'track-and-focus';
+   const replay = mayReplay ? await replayDarkSwitchFocus(original, candidate, output, originalCrop, candidateCrop) : undefined;
+   assert.equal(accepted || replay?.accepted === true, true, prefix+' '+name+' original paint');
+   parts.push({name,originalPart,actualPart,agreement,...(replay ? {replay} : {})});
   }
-  receipts.push({engine,theme,state:state.id,reference,actual,originalImage,candidateImage,whole,parts,rasterRule:'Exact except independently measured original-versus-original Linux Chromium hover-on border quantization: <=1 RGB channel, zero alpha drift, <=61 light / <=37 dark pixels; labels and all other states remain exact',captureMotion:'Explicit public --wa-transition-normal:0ms in both separate pages; system reduced motion; settled captures',captureSurface:'296px surface with a common 16px card surround; unmodified original control, no pixel editing or masking',intentionalDifference:{minimumNativeTarget:44,originalNativeTarget:reference.target,reservedRowDeltaCssPx:rowDelta,helpFollowsReservedRow:!!state.hint}});
+  receipts.push({engine,theme,state:state.id,reference,actual,originalImage,candidateImage,whole,parts,rasterRule:'Exact whole frames and painted regions with two Linux Chromium rules: bounded original hover-on border quantization, and exact native raster replay for the dark focus-off track crop',captureMotion:'Explicit public --wa-transition-normal:0ms in both separate pages; system reduced motion; settled captures',captureSurface:'296px surface with a common 16px card surround; unmodified original control, no pixel editing or masking',intentionalDifference:{minimumNativeTarget:44,originalNativeTarget:reference.target,reservedRowDeltaCssPx:rowDelta,helpFollowsReservedRow:!!state.hint}});
  }
  return receipts;
 }
