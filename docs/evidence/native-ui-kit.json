@@ -1024,7 +1024,7 @@
       ],
       "scenario": "Edit/confirmation reference dialog handles validation, pending/error/retry, long content, focus trap and return in standalone and embedded layouts.",
       "status": "partial",
-      "evidence": "The production editor handles required-field feedback, guarded pending state, retry, draft retention, cancellation and restoring the opener. All 48 original and installed device dialog pairs matched the dimensions and the four row rectangles with the same draft. The adaptive label picker matched geometry in 60 compact and 24 desktop comparisons. Creation and editing add 72 paired dialogs with four matching field rectangles each. Three paired workflows show that a saved label survives discarding its device assignment. The label color picker matches the field, search, first option and its swatch in 48 comparisons. The adaptive editor matches the original shadow and scrim in 48 captures. Containing scroll chaining at the dialog boundary in Chromium also produced 16 exact interior crops, with 48 exact label-field crops across all engines. The separately served iframe applies the correct shadow on appearance changes and retains draft and focus in three engines. Three genuine Ingress journeys in a prior cohort covered label assignment, appearance updates during a draft, save retry and reopening with the accepted state. Full-page raster parity and physical-device validation remain pending. See installedEditorTranslucentField, installedAdaptiveEditorShadow, installedMatchedRegistryEditor, installedCompactRegistryLabelSheet, installedRegistryLabelManagement and installedRegistryLabelColorPicker."
+      "evidence": "The production editor handles required-field feedback, guarded pending state, retry, draft retention, cancellation and restoring the opener. All 48 original and installed device dialog pairs matched the dimensions and the four row rectangles with the same draft. The adaptive label picker matched geometry in 60 compact and 24 desktop comparisons. Creation and editing add 72 paired dialogs with four matching field rectangles each. Three paired workflows show that a saved label survives discarding its device assignment. The label color picker matches the field, search, first option and its swatch in 48 comparisons. The adaptive editor matches the original shadow and scrim in 48 captures. Containing scroll chaining at the dialog boundary in Chromium also produced 16 exact interior crops, with 48 exact label-field crops across all engines. The separately served iframe applies the correct shadow on appearance changes and retains draft and focus in three engines. Three genuine Ingress journeys in a prior cohort covered label assignment, appearance updates during a draft, save retry and reopening with the accepted state. The installed editor now matches the handle in all 36 compact comparisons and protects a typed draft from swipe dismissal in Android Companion on an emulator. See registryEditorSheetTouchQualification. Full-page raster parity and physical-device validation remain pending. See installedEditorTranslucentField, installedAdaptiveEditorShadow, installedMatchedRegistryEditor, installedCompactRegistryLabelSheet, installedRegistryLabelManagement and installedRegistryLabelColorPicker."
     },
     {
       "id": "HAUI-NativeKit-I46-C044",
@@ -1183,7 +1183,7 @@
       ],
       "scenario": "Real touch/virtual keyboard and Companion contexts receive explicit device/human evidence; absent execution stays pending and blocks the corresponding claim.",
       "status": "partial",
-      "evidence": "Official Android Companion opened genuine Supervisor Ingress in an Android 17 emulator. With the visible Android keyboard, the installed reference filtered to one result, opened the device and editor, showed required-name validation, canceled, saved a new name, and returned to the retained search. The ef009f0 bundle repeats the journey in English light LTR and Spanish dark RTL in WebView 158. The keyboard boundary is at the same physical y-coordinate in the stock editor and both reference appearances. Physical Android and iOS Companion evidence remains pending. See androidCompanionIngressJourney and androidCompanionCurrentIngressQualification."
+      "evidence": "Official Android Companion opened genuine Supervisor Ingress in an Android 17 emulator. With the visible Android keyboard, the installed reference filtered to one result, opened the device and editor, showed required-name validation, canceled, saved a new name, and returned to the retained search. The ef009f0 bundle repeats the journey in English light LTR and Spanish dark RTL in WebView 158. The keyboard boundary is at the same physical y-coordinate in the stock editor and both reference appearances. The 4be20f2 package closes a clean editor on a downward swipe, preserves a draft entered with the native keyboard during the same swipe, and restores the opener and original value on explicit Cancel. Physical Android and iOS Companion evidence remains pending. See androidCompanionIngressJourney, androidCompanionCurrentIngressQualification and registryEditorSheetTouchQualification."
     },
     {
       "id": "HAUI-NativeKit-I46-C059",
@@ -15887,6 +15887,47 @@
     "compactChromiumExample": {"viewportCssPixels": [360, 840], "theme": "light", "direction": "ltr", "wholeEditorChangedPixelsBeforeAndAfter": [4830, 4116], "editorInteriorPixelsWithChannelDifferenceGreaterThanOneBeforeAndAfter": [735, 28]},
     "remaining": "Area icon and button antialiasing can still vary. The desktop sidebar, page behind the editor and Chromium dark label-fill shade remain the largest full-frame differences. Physical devices, Companion and matching-revision remote CI remain open.",
     "receiptSha256": {"Chromium": "9eb7e28cb86aed92b8260abd1fb2404df48bb7075607d4485b21538adac1fe6b", "Firefox": "2ff1fe8b08da8c8e2abae3b326215c17bf10206c32c535597491c4dde9d191f1", "WebKit": "ed6bb2d6422c3e7920a4a4f158aed2cf3b6a6b752da77005661de5e561648db4"}
+  },
+  "registryEditorSheetTouchQualification": {
+    "reference": "Unmodified device editor in Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. Both installed production builds used the same synthetic Demo AC, selected area, integration artwork, controls and recorded activity. The browser clock was fixed to 2026-12-02T23:31:15.147Z for the raster comparison.",
+    "nativeBottomSheetSource": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-bottom-sheet.ts",
+    "baseline": {"sourceRevision": "af8369f7f701fff1a66348205bf18f1008c17b87", "coreArchiveSha256": "08c3c1a7f494cc7d6f3a4fd44f21a7e632349a258aca77414c385108bf37efd3"},
+    "candidate": {"sourceRevision": "4be20f2b1159fbc3bd04782ff96690b16d72f4ef", "cohort": "sha256:3d0cf13de6315f4a076d5bdb28f5068ee6f93e1129b81a7d7ebc99658d4cb38e", "coreArchiveSha256": "9912c79301dc1f51392d7618e6bc86d0998aa380d6129500d171e7fe62688b2d"},
+    "change": "The shared adaptive dialog displays the native-style 40 by 4 CSS pixel handle. A downward swipe proposes the existing controlled cancel action. A protected dialog hides its handle, and an edited registry draft requires an explicit action. Scrolled content, nested dialogs and input gestures keep control of their touches. The sheet honors bottom-sheet-specific scrim and surface tokens.",
+    "androidTouchDiagnosis": "The last delivered touchmove was 86 CSS pixels below the starting point. The touchend contact was 254 pixels below it. The shared recognizer now checks the matching contact at release before applying distance and velocity thresholds. A browser regression reproduces the sparse movement stream and the same release path is used by pickers and filter sheets.",
+    "matrix": {
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1", "widthsCssPixels": [320, 360, 768, 1280], "heightCssPixels": 840,
+      "themes": ["light", "dark"], "locale": "en-US", "directions": ["ltr", "rtl"],
+      "method": "Compare raw RGBA across the complete viewport using equivalent navigation and synthetic data. The RTL runs set direction attributes and the original direction tokens while retaining English strings. The separate interior crop starts 24 CSS pixels inside the measured dialog bounds.",
+      "pairs": 48, "matchingDialogRectangles": 48, "matchingSheetHandleSizePositionRadiusAndColor": 36, "centeredPairsWithoutHandle": 12,
+      "wholeViewportChangedPixelsBeforeAndAfter": [47189, 41429], "wholeViewportPixelsDifferingByMoreThanOneChannelLevelBeforeAndAfter": [14376, 8616],
+      "wholeViewportPairsWithFewerChangedPixels": 36, "wholeViewportPairsWithEqualChangedPixels": 12,
+      "exactDialogInteriorCrops": 42, "maximumCandidateWholeViewportChangedPixelsPercent": 0.8426,
+      "installedCancelRestoredFocus": 48, "documentedPageErrors": 0
+    },
+    "trustedChromiumTouch": "At 360 CSS pixels, Chromium touch input dismissed the clean sheet and restored focus in both the stock and installed editors. A draft stayed open during the same swipe. Explicit Cancel restored focus and reopening showed the original value in both editors.",
+    "androidCompanion": {
+      "appVersion": "2026.11.1-minimal", "device": "Pixel 7 emulator", "android": "17 (API 37)", "webView": "158.0.8127.51",
+      "screenPhysicalPixels": [1080, 2400], "webViewPhysicalPixels": [1080, 2264], "orientation": "portrait",
+      "supervisor": "Home Assistant OS 18.4, Core 2026.11.3, Supervisor 2026.11.0, ARM64",
+      "protectedAssetsVerifiedBySha256": 7, "anonymousStatus": 401, "browserProbeIframeWidthCssPixels": 411,
+      "journey": "Android touch dismissed the clean sheet and returned focus to Edit device. The native keyboard entered a synthetic name. Once the keyboard was hidden, the same swipe kept the dirty sheet and its value open. Explicit Cancel restored focus and reopening showed the original value. The temporary Ingress route was removed and the original entry point was verified after restoration."
+    },
+    "localVerification": {"strictTypeCheck": "passed", "sourceTestsPassed": 3147, "sourceTestFiles": 233, "fullyCoveredAuthoredFiles": 286, "allFourCoverageMetricsPercent": 100, "reproducibleArchives": 5, "installedFrameworks": ["React", "Vue", "Angular", "Svelte"], "productionSSR": ["Next.js", "Nuxt", "SvelteKit"], "installedReferencePages": ["list", "detail", "edit"], "installedReferenceContexts": ["standalone", "same-document", "separately served iframe"]},
+    "receiptSha256": {
+      "pairedEditorMatrix": "09736ea8c880423e6d95fc192f7fa06c576afdaab6c38b39f02bcc14b1b980ec",
+      "chromiumTouch": "c2f21d4c3da0258faea269b3df3fcc352e4d82f2cb540fb10c19cf3b81cfda66",
+      "androidTouchDiagnosis": "3482f3888deae3eb11106a4bb7e8bedc22815f8caed63f399ff535afbbe49dc2",
+      "androidCompanion": "fb3bdb6a31e7cb68112cc0f4e9d2c03c73854c004c88382e608ebf19f4128fd3",
+      "supervisorIngress": "b073e1238626e3f9e2447ffad34d7110d1f8089459129431ec722c92af42cfc9",
+      "supervisorBundle": "8816cbb6f28df4a6bb3126961154cc06fa4f0b25d17c62ef5513173188955d09",
+      "supervisorCleanup": "27b061279c9c510d7db1a1044f84ee0383eca82891cf56217334bfb020abb17f",
+      "installedFrameworks": "48592cbb5b3a4c7daed2342ffdc5207eaf2790b954979ac295364683fe38a891",
+      "productionSSR": "10e74f51e451eb93b4bc89d704e88f27a93f464d2ae2e0c3a82ef93d09d62019",
+      "referencePages": {"Chromium": "c03bab6539eae72732df5218a681ec35e7c4548b429676749d9989fdc9dbe186", "Firefox": "9dadbec134f1e3c92da494f61646da0f5f23e4078ad5c4503992b9f787c8f607", "WebKit": "c911df2f06766afe859d27c104f716bf1eeef629bd2ce1da60baa6b09056d664"}
+    },
+    "remaining": "Full-viewport differences remain around the sheet perimeter and background. The independent stock comparison covers one synthetic device. Physical Android and iOS, including Companion and virtual keyboards, and matching-revision remote CI remain open."
   },
   "installedAdaptiveEditorShadow": {
     "reference": "Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. Both installed production builds used the same synthetic Demo AC, selected area, integration artwork, switch state and activity feed. Each editor opened by keyboard and closed with Cancel. The browser clock was fixed to 2026-12-02T23:31:15.147Z.",
