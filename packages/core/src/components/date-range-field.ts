@@ -85,7 +85,13 @@ export class HaDateRangeField extends LitElement {
     .preset:hover, .preset[aria-pressed=true] { background: var(--ha-color-fill-primary-quiet-hover, #03a9f41a); }
     .preset-chips { display: none; }
     .range { box-sizing: border-box; flex: 1 1 336px; min-inline-size: 0; display: flex; flex-direction: column; padding: var(--ha-space-3, 12px); }
-    .surface[data-toolbar] .presets { flex: 0 1 calc(30% + 1px); min-inline-size: 141px; }
+    .surface[data-toolbar] .presets {
+      flex: 0 1 calc(30% + 1px);
+      min-inline-size: 141px;
+      /* Home Assistant's History presets keep their border on the physical right. */
+      border-inline-end: 0;
+      border-right: var(--ha-border-width-sm, 1px) solid var(--divider-color, #d5d5d5);
+    }
     .surface[data-toolbar] .month-name { margin-inline-start: min(48px, 30%); }
     .month-body { min-block-size: 294px; }
     .month-body .day { position: relative; z-index: 1; }

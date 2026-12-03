@@ -12974,13 +12974,34 @@
       "focusedVerification": "The built History story passes the WCAG A and AA axe check both closed and open in English and Spanish, light and dark, and anchored and sheet layouts. Cancel preserves the form value and returns focus in every case.",
       "focusedReceiptSha256": "2a332d575eb7a62c8b7c2c9240e2c60417cb939316c33040e9c43af6e6380bf1"
     },
-    "remaining": "Whole-panel paint still differs, including the RTL preset divider and edges and paint around the time controls. In WebKit the kit contains the mobile toolbar within the available width and the original timed toolbar extends beyond it by 12 CSS pixels. The stock toolbar displays times even when the editor omits the time controls, while the kit's date-only toolbar displays the civil dates. This accounts for a six-pixel desktop panel width difference in WebKit. Physical touch, virtual keyboards, Companion and matching-revision remote qualification remain open.",
+    "remaining": "Whole-panel paint still differs around the edges and time controls. See dateRangeHistoryPresetDividerQualification for the matched preset divider and the remaining locale-specific visual work. In WebKit the kit contains the mobile toolbar within the available width and the original timed toolbar extends beyond it by 12 CSS pixels. The stock toolbar displays times even when the editor omits the time controls, while the kit's date-only toolbar displays the civil dates. This accounts for a six-pixel desktop panel width difference in WebKit. Physical touch, virtual keyboards, Companion and matching-revision remote qualification remain open.",
     "receiptSha256": {
       "baselineChromium": "bae933906b5a51b9db03be43c1dc2b47adeb7f484be25feab09adb80496fb3f2",
       "chromium": "ae12825d5aa21149ae5889c63603fb43ef58734ac43617cc8c4d844186dd4fee",
       "firefox": "ea41db610e892cd9b771b1e9c2c25480ee9581c1881617c315aedc2383f6f36f",
       "webkit": "b099addf740bbbb0c406813a419ac656b896b8ac7a2f1e6b4663a057b140d61a"
     }
+  },
+  "dateRangeHistoryPresetDividerQualification": {
+    "referenceFrontend": "20261028.8",
+    "upstream": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/date-picker/date-range-picker.ts#L394-L399",
+    "baselineCoreArchiveSha256": "935769e82297f71ce393e25d17ebafb994fdd00a0e43df2e10871814369300e4",
+    "candidateCoreArchiveSha256": "a8aefbcdee2dc3978d6c6b3b4d3c6813dd8e4fe11cbe31a35f2731a464308448",
+    "testedRawArchiveSha256": "500c193752308aa3897877d81011f26bec1b1e391daaacd49652b6b56c417f22",
+    "candidateCohort": "sha256:4cd708b60d97e7df16155943792623444b9945343112fdde363231f36821f036",
+    "method": "Separate production builds use the previous and current packed archives. Each receives the same initial timed range and ten option labels as the stock History fixture. The comparison measures the physical left, right and bottom borders and separately counts changed pixels in the overlapping area of the full panel crops.",
+    "matrix": {
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "widthsCssPixels": [360, 768, 1280], "heightCssPixels": 900,
+      "themes": ["light", "dark"], "directions": ["ltr", "rtl"], "locale": "en-US",
+      "comparisons": 36, "matchingPhysicalBordersBeforeAndAfter": [12, 36],
+      "rtlPanelsWithFewerChangedPixels": 18, "rtlPanelChangedPixelsBeforeAndAfter": [430066, 405514],
+      "nativeBorderWidthsCssPixels": {"left": 0, "right": 1, "bottomOnMobile": 1, "bottomOnTabletAndDesktop": 0}
+    },
+    "nativeLanguageCheck": "In Chromium the reference used the real Arabic and Hebrew preferences of the disposable test account. The component and day table both resolved to RTL. The physical-right divider stayed at 1 CSS pixel in both locales. Each stored preference was restored and read back after the measurement.",
+    "verification": {"strictTypeCheck": "passed", "rangeBrowserTestsPassed": 8, "sourceTestsPassed": 3144, "fullyCoveredAuthoredFiles": 286, "specificationCatalog": "passed"},
+    "receiptSha256": {"chromium": "a66b1caca1098c7e61c131d1820d83bb574b701a2998aa2f2d6feafc889971b4", "firefox": "72688b3faafe2c43ff025e15478483100bfe705b9783143eb69069894feb17ab", "webkit": "187de86c982a5a4edc72a9f4413ea581c910dd6c55fbcc31cf095673f753b93f", "nativeLanguages": "00b3533096e67c8eed5ad9d1f34c1cd1bd7089eb3a25277100ff5acd5708adfb"},
+    "remaining": "The synthetic English RTL fixture measures borders. Whole-panel comparison with genuinely localized Arabic and Hebrew, time-field paint, physical touch, virtual keyboards, Companion and matching-revision CI remain open."
   },
   "dateRangeHistoryHoverComparison": {
     "reference": "Home Assistant Core 2026.11.3 and frontend 20261028.8. The harness mounted a second original ha-date-range-nav in the History panel to hold the synthetic selection independently of the active History navigation. Both controls used en-US and UTC with the clock fixed to 2026-12-02 and presets omitted. Each calendar received the corresponding layout direction.",

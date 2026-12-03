@@ -115,6 +115,11 @@ test('uses the History toolbar order, logical anchoring and a tablet preset colu
   field.dir = 'rtl';
   await click(field, '#trigger');
   expect(surface().right).toBe(trigger.getBoundingClientRect().right);
+  const presetBorder = () => {
+    const style = getComputedStyle(shadow(field).querySelector('.presets')!);
+    return [style.borderLeftWidth, style.borderRightWidth, style.borderBottomWidth];
+  };
+  expect(presetBorder()).toEqual(['0px', '1px', '0px']);
   await userEvent.keyboard('{Escape}');
   await page.viewport(768, 900);
   await click(field, '#trigger');
@@ -123,10 +128,14 @@ test('uses the History toolbar order, logical anchoring and a tablet preset colu
   await click(field, '.preset');
   expect(new FormData(form).get('window')).toBe(dateRangeFormValue(preset.value));
 
+  await page.viewport(360, 760);
+  await click(field, '#trigger');
+  expect(presetBorder()).toEqual(['0px', '1px', '1px']);
+  await userEvent.keyboard('{Escape}');
+
   field.state = config({appearance: 'toolbar', navigation: false});
   await field.updateComplete;
   expect(row.querySelectorAll('button')).toHaveLength(1);
-  await page.viewport(360, 760);
   await click(field, '#trigger');
   expect(getComputedStyle(shadow(field).querySelector('.picker')!).paddingBlockStart).toBe('0px');
 });
