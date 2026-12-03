@@ -28,7 +28,7 @@ export type {SwitchState,SwitchValidity,SwitchChangeReason,SwitchChangeDetail} f
 export {iconButtonState,IconButtonInputError,type IconButtonState} from './icon-button-contracts.js';
 
 export {RadioInputError,radioState,radioChecked,radioName,radioValue,radioChangeDetail,radioRestoreState,radioRestoreValue,radioValidity,radioSelection,radioGroupState,radioGroupValidity,radioGroupEntries,radioValueDetail,radioGroupRestoreState,radioGroupRestoreValue} from './radio-contracts.js';
-export type {RadioState,RadioChangeReason,RadioChangeDetail,RadioValidity,RadioValue,RadioSelection,RadioGroupState,RadioValueDetail} from './radio-contracts.js';
+export type {RadioState,RadioChangeReason,RadioChangeDetail,RadioValidity,RadioValue,RadioSelection,RadioGroupState,RadioGroupOption,RadioValueDetail} from './radio-contracts.js';
 
 export {interactiveRowState,listState,rowPressDetail,moveListFocus,RowListInputError} from './interactive-row-contracts.js';
 export type {InteractiveRowState,ListState,RowPressDetail,ListMovement,RowListErrorCode,SidebarAvatar,SidebarCount} from './interactive-row-contracts.js';

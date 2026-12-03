@@ -150,7 +150,7 @@ registerRadioGroup();
  <vyp-ha-radio id="bound-radio-on" [state]="on" name="digest" value="on" formControlName="digest" (checkedRequest)="digestObserve($event)" />
  }<button type="submit">Save radios</button><button type="reset">Reset radios</button></form></section>`})
 class RadioFixture{
- group=new FormGroup({mode:new FormControl<RadioSelection>(null),digest:new FormControl<string|null>(null)});state=radioGroupState({label:'Notification mode',required:true,options:[{label:'Quiet',value:false},{label:'Mentions',value:1},{label:'All',value:'all'}]});off=radioState({label:'Disable digest'});on=radioState({label:'Enable digest'});reject=signal(false);visible=signal(true);events=signal(0);digestEvents=signal(0);saved=signal('');
+ group=new FormGroup({mode:new FormControl<RadioSelection>(null),digest:new FormControl<string|null>(null)});state=radioGroupState({label:'Notification mode',required:true,appearance:'cards',columns:2,options:[{label:'Quiet',value:false,description:'No alerts'},{label:'Mentions',value:1},{label:'All',value:'all'}]});off=radioState({label:'Disable digest'});on=radioState({label:'Enable digest'});reject=signal(false);visible=signal(true);events=signal(0);digestEvents=signal(0);saved=signal('');
  json(value:unknown){return JSON.stringify(value);}
  observe(event:RadioValueEvent){this.events.update(n=>n+1);if(this.reject())event.preventDefault();}
  digestObserve(event:RadioChangeEvent){this.digestEvents.update(n=>n+1);if(this.reject())event.preventDefault();}

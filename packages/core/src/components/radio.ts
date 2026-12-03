@@ -7,7 +7,8 @@ const nameAttribute={fromAttribute:(raw:string|null)=>raw??''},valueAttribute={f
 /** Native independent radio; accepted exclusivity is scoped by host root, form owner and nonempty name. */
 export class HaRadio extends LitElement {
  static formAssociated=true;static shadowRootOptions={...LitElement.shadowRootOptions,delegatesFocus:true};
- static properties={state:{attribute:false,noAccessor:true},checked:{attribute:false,noAccessor:true},defaultChecked:{attribute:'checked',type:Boolean,noAccessor:true},name:{converter:nameAttribute,noAccessor:true},value:{converter:valueAttribute,noAccessor:true},disabled:{type:Boolean,noAccessor:true}};
+ static properties={state:{attribute:false,noAccessor:true},checked:{attribute:false,noAccessor:true},defaultChecked:{attribute:'checked',type:Boolean,noAccessor:true},name:{converter:nameAttribute,noAccessor:true},value:{converter:valueAttribute,noAccessor:true},disabled:{type:Boolean,noAccessor:true},_cardOption:{attribute:'data-card-option',type:Boolean}};
+ declare protected _cardOption:boolean|undefined;
  // Geometry and public hooks adapt the attributed HA/Web Awesome radio option; no upstream runtime.
  static styles=css`
   :host{display:inline-flex;flex-direction:column;box-sizing:border-box;min-inline-size:0;max-inline-size:100%;font:var(--wa-form-control-value-font-weight,var(--ha-font-weight-normal,400)) var(--ha-font-size-m,14px)/var(--wa-form-control-value-line-height,1.2) var(--vyp-ha-font-family,var(--ha-font-family-body,var(--primary-font-family,Roboto,Noto,sans-serif)));color:var(--wa-form-control-value-color,var(--vyp-ha-text,var(--primary-text-color,#141414)));-webkit-tap-highlight-color:transparent;}
@@ -21,7 +22,7 @@ export class HaRadio extends LitElement {
   .checked-icon{display:flex;inline-size:var(--ha-radio-option-toggle-size,20px);block-size:var(--ha-radio-option-toggle-size,20px);scale:var(--ha-radio-option-checked-icon-scale,.7);fill:currentColor;}
   .input:not(:checked) ~ .control circle{opacity:0;}
   .input:checked ~ .control{background:var(--ha-radio-option-checked-background-color,var(--ha-color-fill-primary-normal-resting,#dff3fc));color:var(--ha-radio-option-checked-icon-color,var(--ha-radio-option-active-color,var(--ha-color-fill-primary-loud-resting,#009ac7)));border-color:currentColor;}
-  label:hover .input:not(:checked):not(:disabled) ~ .control{border-color:var(--ha-radio-option-border-color-hover,var(--ha-radio-option-border-color,var(--ha-color-border-neutral-loud,#5e5e5e)));background:var(--ha-radio-option-background-color-hover,var(--ha-color-fill-neutral-quiet-hover,#e6e6e6));}
+  label:not(.card):hover .input:not(:checked):not(:disabled) ~ .control{border-color:var(--ha-radio-option-border-color-hover,var(--ha-radio-option-border-color,var(--ha-color-border-neutral-loud,#5e5e5e)));background:var(--ha-radio-option-background-color-hover,var(--ha-color-fill-neutral-quiet-hover,#e6e6e6));}
   .input:focus-visible ~ .control{outline:var(--vyp-ha-focus-ring,var(--wa-focus-ring,solid 2px #989898));outline-offset:var(--wa-focus-ring-offset,2px);}
   .label{display:inline-flex;align-items:center;align-self:stretch;min-inline-size:0;overflow-wrap:anywhere;line-height:inherit;}
   .label.hidden{display:none;}label:has(.input:disabled){opacity:.5;cursor:not-allowed;}
@@ -29,7 +30,24 @@ export class HaRadio extends LitElement {
   .hint,.error{display:block;overflow-wrap:anywhere;margin-block-start:.5em;}
   .hint{color:var(--wa-form-control-hint-color,inherit);font-weight:var(--wa-form-control-hint-font-weight,inherit);line-height:var(--wa-form-control-hint-line-height,inherit);font-size:var(--wa-font-size-smaller,inherit);}
   .error{font-size:var(--ha-font-size-xs,10px);line-height:1.2;color:var(--vyp-ha-danger,var(--ha-color-on-danger-quiet,var(--error-color,#b3261e)));}
-  @media(prefers-reduced-motion:reduce){.control{transition-duration:0ms;}}
+  label.card{flex:1;min-inline-size:0;min-block-size:46px;gap:var(--ha-space-2,8px);padding:var(--ha-space-3,12px);
+   border:1px solid var(--vyp-ha-border,var(--divider-color,#d5d5d5));border-radius:var(--ha-card-border-radius,var(--ha-border-radius-lg,12px));overflow:hidden;}
+  .card::before{content:'';position:absolute;inset:0;background:transparent;opacity:.2;pointer-events:none;
+   transition:background var(--vyp-ha-motion-duration,180ms) ease-in-out,opacity var(--vyp-ha-motion-duration,180ms) ease-in-out;}
+  @media(hover:hover){.card:hover::before{background:var(--divider-color,#d5d5d5);}}
+  .card:has(.input:checked)::before{background:var(--vyp-ha-primary,var(--primary-color,#009ac7));}
+  .card:has(.input:disabled){opacity:1;}
+  .card:has(.input:disabled)::before{background:var(--disabled-color,#bdbdbd);opacity:.05;}
+  .card:has(.input:disabled) .copy{opacity:.5;}
+  .card .input:disabled ~ .control{opacity:.25;}
+  .card .control{margin:0;}
+  .card .copy{display:flex;flex:1;flex-direction:column;justify-content:center;gap:var(--ha-space-1,4px);min-inline-size:0;min-block-size:var(--ha-radio-option-toggle-size,20px);position:relative;}
+  .card .label{display:block;color:var(--vyp-ha-text,var(--primary-text-color,#141414));font-weight:var(--ha-font-weight-normal,400);
+   line-height:var(--ha-line-height-condensed,1.2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+  .card .label.hidden{display:none;}
+  .card .hint{margin:0;color:var(--vyp-ha-text-secondary,var(--secondary-text-color,#5e5e5e));font-size:var(--ha-font-size-s,12px);
+   line-height:var(--ha-line-height-condensed,1.2);font-weight:var(--ha-font-weight-normal,400);}
+  @media(prefers-reduced-motion:reduce){.control,.card::before{transition-duration:0ms;}}
   @media(forced-colors:active){.control{forced-color-adjust:none;border-color:ButtonText;}.input:checked ~ .control{color:Highlight;border-color:Highlight;background:Canvas;}.input:focus-visible ~ .control{outline-color:Highlight;}}
  `;
  static #members=new Set<HaRadio>();
@@ -101,10 +119,12 @@ export class HaRadio extends LitElement {
   target.focus();if(!target.checked){target.#dirty=true;target.#request(true,'change');}
  }
  protected render(){
-  const state=this.state,validity=this.#validity(),message=(this.#showValidation||state.error||this.#customError)?validity.message:'',described=[state.description?'help':'',message?'error':''].filter(Boolean).join(' ');
-  return html`<label class=${state.required?'required':''} part="row" for="control"><input class="input" id="control" type="radio" name="choice" part="input" ?required=${state.required} aria-checked=${String(this.checked)} aria-label=${state.labelHidden?state.label:nothing} aria-invalid=${String(!!message)} aria-describedby=${described||nothing} @change=${()=>this.#change(state)} @click=${this.#click} @keydown=${this.#key} @blur=${this.#reveal}>
-   <span class="control" part="control" aria-hidden="true"><svg class="checked-icon" part="checked-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8"/></svg></span><span class=${state.labelHidden?'label hidden':'label'} part="label">${state.label}${state.required?html`<span class="required-marker" aria-hidden="true"></span>`:nothing}</span></label>
-   ${state.description?html`<div class="hint" id="help" part="hint">${state.description}</div>`:nothing}${message?html`<div class="error" id="error" part="error" aria-live="polite">${message}</div>`:nothing}`;
+  const state=this.state,card=this._cardOption,validity=this.#validity(),message=(this.#showValidation||state.error||this.#customError)?validity.message:'',described=[state.description?'help':'',message?'error':''].filter(Boolean).join(' ');
+  const label=html`<span id="label" class=${state.labelHidden?'label hidden':'label'} part="label">${state.label}${state.required?html`<span class="required-marker" aria-hidden="true"></span>`:nothing}</span>`;
+  const hint=state.description?html`<span class="hint" id="help" part="hint">${state.description}</span>`:nothing;
+  return html`<label class=${card?'card':state.required?'required':''} part="row" for="control"><input class="input" id="control" type="radio" name="choice" part="input" ?required=${state.required} aria-checked=${String(this.checked)} aria-label=${state.labelHidden?state.label:nothing} aria-labelledby=${card?'label':nothing} aria-invalid=${String(!!message)} aria-describedby=${described||nothing} @change=${()=>this.#change(state)} @click=${this.#click} @keydown=${this.#key} @blur=${this.#reveal}>
+   <span class="control" part="control" aria-hidden="true"><svg class="checked-icon" part="checked-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8"/></svg></span>${card?html`<span class="copy">${label}${hint}</span>`:label}</label>
+   ${card?nothing:hint}${message?html`<div class="error" id="error" part="error" aria-live="polite">${message}</div>`:nothing}`;
  }
 }
 markComponent(HaRadio,'vyp-ha-radio');

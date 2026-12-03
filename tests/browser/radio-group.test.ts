@@ -1,5 +1,5 @@
 import {afterEach,expect,test,vi} from 'vitest';
-import {userEvent} from 'vitest/browser';
+import {page,userEvent} from 'vitest/browser';
 import {RadioInputError,radioGroupState,radioState} from '../../packages/core/src/radio-contracts.js';
 import {HaRadioGroup,registerRadioGroup,type RadioValueEvent} from '../../packages/core/src/components/radio-group.js';
 import type {HaRadio} from '../../packages/core/src/components/radio.js';
@@ -48,6 +48,21 @@ test('stale presentation, value, disabled and unknown origins cannot issue a gro
 });
 test('horizontal wrapping retains one roving native target per enabled group',async()=>{
  const {group}=await mount({orientation:'horizontal'});group.style.width='140px';await settled(group);expect(getComputedStyle(group.shadowRoot!.querySelector('.options')!).flexDirection).toBe('row');expect(group.shadowRoot!.querySelector('fieldset')!.getAttribute('aria-orientation')).toBe('horizontal');expect(radios(group).filter(radio=>input(radio).tabIndex===0)).toHaveLength(1);group.state=state({options:[{label:'Disabled',value:'x',disabled:true}]});await settled(group);group.focus();expect(radios(group).every(radio=>input(radio).tabIndex===-1)).toBe(true);
+});
+test('option cards preserve accessible description, layout, native activation and accepted state',async()=>{
+ const options=[{label:'Metric system',value:'metric',description:'Celsius and kilograms'},{label:'Disabled',value:'disabled',disabled:true},{label:'US customary',value:'customary',description:'Fahrenheit and pounds'}];
+ const {group,form}=await mount({appearance:'cards',columns:2,options});group.dir='rtl';group.style.width='246px';group.defaultValue='metric';accept(group);await settled(group);
+ const [metric,,customary]=radios(group),grid=group.shadowRoot!.querySelector('[part=radios]')!;
+ expect(getComputedStyle(grid).gridTemplateColumns).toBe('117px 117px');
+ const target=page.getByRole('radio',{name:'Metric system',exact:true});await expect.element(target).toHaveAccessibleDescription('Celsius and kilograms');
+ expect(input(metric).getBoundingClientRect().width).toBeGreaterThanOrEqual(44);
+ expect(input(metric).getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
+ expect(group.scrollWidth).toBe(246);expect(grid.parentElement!.hasAttribute('aria-orientation')).toBe(false);
+ metric.focus();await userEvent.keyboard('{ArrowRight}');await settled(group);expect(entries(form)).toEqual([['mode','customary']]);
+ expect(customary.shadowRoot!.activeElement).toBe(input(customary));
+ group.state=state({options});await settled(group);expect(customary.shadowRoot!.activeElement).toBe(input(customary));
+ expect(entries(form)).toEqual([['mode','customary']]);form.reset();await settled(group);expect(entries(form)).toEqual([['mode','metric']]);
+ group.state=state({appearance:'cards',options:[]});await settled(group);expect(group.shadowRoot!.querySelector('[role=status]')!.textContent).toBe('No options available.');
 });
 test('malformed name attributes roll back atomically before form serialization',async()=>{
  const {group}=await mount(),errors:unknown[]=[],capture=(event:ErrorEvent)=>{event.preventDefault();errors.push(event.error);};window.addEventListener('error',capture);

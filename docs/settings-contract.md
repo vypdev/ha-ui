@@ -36,6 +36,10 @@ use the form’s ID on each detached control. The footer wraps multiple actions
 at narrow widths. Use `PageActions` for a standalone action group or a sticky
 footer outside the card.
 
+Use a [RadioGroup with option cards](radio-contract.md#option-cards) for choices
+with supporting text, such as the regional unit system. The application supplies
+the available choices, accepted value and save behavior.
+
 All three state records are frozen, reject unknown keys and bound their text.
 Section/row/action labels are limited to 256 code units; descriptions/errors to
 1,024. Updating a state preserves projected controls, values and focus. Hiding or

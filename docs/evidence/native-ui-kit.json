@@ -10719,6 +10719,33 @@
       "previousQualifiedSourceRevision": "77d9895441e3d357cc49764295e816cdaa3466fc"
     }
   },
+  "regionalRadioCardQualification": {
+    "cases": ["HAUI-NativeKit-I46-C022", "HAUI-NativeKit-I46-C040"],
+    "reference": "Authenticated General settings at /config/general on isolated Home Assistant Core 2026.11.3 / frontend 20261028.8. The unit-system option cards use the original localized labels and descriptions. The disabled presentation was set in the test document. The lab preference was restored and read back.",
+    "upstream": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-select-box.ts",
+    "candidate": {"coreArchiveSha256": "57b3d78f41a542c07f198b1d87395ad88460f6779f4272f4007568fd48c7c03d", "cohort": "sha256:ead8682bce5ab7628fd0c5da8e62632b123d43924cb4b6cb45e8e5c297153e", "radioContractSha256": "6fd8f5a401e3c922fed62dd73e5d66b02b402b246c6fa6c7ba089b26dc2d3ed6", "radioRendererSha256": "8e8e4dbc3709468ca878dfa5e0acad494451a79c21a1438ae7b1a4a67bbf8a65", "radioGroupRendererSha256": "cd1bb6fbe802ece50e8966ce8b6853cfc13668dfe90a3f2d08dfc037e13e57dc"},
+    "visualMatrix": {
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "viewportWidthsCssPixels": [320, 360, 768, 1280],
+      "viewportHeightCssPixels": 840,
+      "themes": ["light", "dark"],
+      "languagesAndDirections": ["English LTR", "Spanish with forced RTL"],
+      "configurations": 48,
+      "matchingGridCardRadioLabelAndDescriptionBounds": 96,
+      "exactSelectedImages": 44,
+      "exactDisabledImages": 0,
+      "perEngine": {
+        "chromium": {"version": "156.0.8078.4", "exactSelectedImages": 12, "maximumSelectedMismatchingPixels": 41, "maximumSelectedChannelDifference": 50, "maximumDisabledMismatchingPixels": 378, "maximumDisabledChannelDifference": 15},
+        "firefox": {"version": "157.0", "exactSelectedImages": 16, "maximumDisabledMismatchingPixels": 397, "maximumDisabledChannelDifference": 1},
+        "webkit": {"version": "27.2", "exactSelectedImages": 16, "maximumDisabledMismatchingPixels": 180, "maximumDisabledChannelDifference": 1}
+      }
+    },
+    "behavior": "Six installed browser journeys verified a click at the card edge, the next option via the keyboard, the accessible description and one controlled form entry. React, Vue, Angular and Svelte clean-installed bindings verified card layout and descriptions alongside their existing typed values, cancellation, disabled state, reset, remount and native form checks. The unchanged standalone and group configurations reproduced all 150 exact independent original images.",
+    "desktopRecheck": "Chromium reproduced 41 light and 37 dark changed pixels in the selected circle at 1280 CSS pixels in English LTR. No other region differed in those selected rechecks. The next comparison matched the exact viewport coordinates and the SVG with its scaled dot, then reproduced 40 light and 36 dark differences in the selected images. Disabled images also show minor compositing differences outside the circles in the repeated dark capture.",
+    "sourceVerification": {"workspaceCheck": "passed", "sourceTestsPassed": 3166, "testFilesPassed": 233, "authoredFilesChecked": 289, "coveragePercentInAllFourMetrics": 100, "pinnedSdkCatalog": "passed", "execution": "The complete source suite passed with one worker, using the existing per-test time limits."},
+    "receiptSha256": {"installedMatrix": "89ed4087e0298d1cf38651ac1cbbc15fba42da6a204a44c5c65a40d47f927e9f", "defaultRadioMatrix": "568ab3de5d47e0047be89cbb41fff05569e2cf38c6e08c71ae8b786ee3432948", "installedFrameworks": "049eb0939641cb464cd1a1ff3c73a82930259affec9c4c89fecfa57bdcd561a2", "desktopRecheck": "827c2905ac3407e98f281bde1d5a23ab11a03fbbb11e263d0ff7eb050dd8f251", "desktopGeometry": "8798d47e2d43b4519872454512f10241f43d77926c8dd9a9ee8fe77bf866d49e", "sourceSuite": "943d1ee52f206a9145abb06bf01ee32ae9bba9ef8eac276ac26c0593cb1af919", "coverageSummary": "f9513dfd0232d613318b4294fdbc7f2b89d380486309e494ca37ee67986c38f6"},
+    "remaining": "The comparison covers the unit-system option cards. Other regional settings fields, acceptance in physical mobile and Companion and matching-head remote qualification remain open. No physical Android or iOS device was connected to the host."
+  },
   "nextRowListResearch": {
     "status": "Current interactive row/list C023 automated increment passed; settings-row and whole-sidebar composition remain pending.",
     "frontend": "20261028.8",

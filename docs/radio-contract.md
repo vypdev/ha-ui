@@ -75,6 +75,33 @@ on the pinned original, which can retain and submit its old value with no
 checked option. No substitute is silently accepted. Invalid configuration and
 stale events preserve the accepted model and use `invalid_radio` diagnostics.
 
+### Option cards
+
+Use the card appearance for settings such as the unit system.
+
+```ts
+const settings = radioGroupState({
+  label: 'Unit system',
+  appearance: 'cards',
+  columns: 2,
+  options: [
+    {label: 'Celsius, kilograms', description: 'Metric', value: 'metric'},
+    {label: 'Fahrenheit, pounds', description: 'US customary', value: 'us_customary'},
+  ],
+});
+```
+
+The grid uses up to three columns and automatically uses fewer when there are
+fewer options. Set `columns: 1` for narrow containers with long option labels.
+Card labels stay on one line and retain their full accessible name when they
+ellipsize. Up to 512 characters of literal option description wrap underneath
+and are exposed as the accessible description. Clicking the card selects its
+native radio. Arrow keys, controlled requests, typed values and form semantics
+are shared with the other radio group appearances.
+
+The text card appearance follows the selector used in the regional settings for
+Home Assistant 20261028.8. [Upstream option cards](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-select-box.ts)
+
 ## Appearance and evidence
 
 The shared radio paints the original 20px circle, 2px border, 0.7 dot scale,

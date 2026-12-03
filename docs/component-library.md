@@ -638,6 +638,10 @@ default appearances pass 150 exact original/installed whole frames in three
 engines. [The contract](radio-contract.md) records the intentional native-target
 and unavailable-value differences; radio-button appearance remains unqualified.
 
+For regional settings and other descriptive choices, `RadioGroup` also offers
+[option cards](radio-contract.md#option-cards). It retains the same native
+radio targets, controlled values and form bindings.
+
 The increment passes 2,126 tests in 134 files with full per-file coverage, five
 sequential installed-package phases, production SSR and every retained original
 gate. Fifteen tags coexist in both load orders. The catalog contains 136 stories,

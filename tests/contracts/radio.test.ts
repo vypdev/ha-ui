@@ -40,6 +40,20 @@ test('radio groups expose one frozen typed selection, options and orientation wi
  const value=group();expect(value.orientation).toBe('vertical');expect(value.options.map(option=>option.value)).toEqual([false,1,'all','disabled']);expect(Object.isFrozen(value)&&Object.isFrozen(value.options)&&value.options.every(Object.isFrozen)).toBe(true);expect(group({orientation:'horizontal',description:'Ayuda',required:true,requiredMessage:'Elige.',unavailableMessage:'Otra opción.',emptyMessage:'Vacío.'}).orientation).toBe('horizontal');
  for(const raw of [null,[],true,{}, {label:'Mode',options:[],multiple:false},{label:'Mode',options:[],orientation:'grid'},Object.assign({label:'Mode',options:[]},{[Symbol('x')]:1}),{label:'Mode',options:[{label:'A',value:1},{label:'B',value:1}]}])invalid(()=>radioGroupState(raw));
 });
+test('radio groups normalize bounded card columns and inert option descriptions',()=>{
+ const options=[{label:'Metric',value:1,description:'<b>Kilograms</b>'},{label:'Customary',value:false,description:''}];
+ const value=group({appearance:'cards',columns:2,options});
+ expect(value).toMatchObject({appearance:'cards',columns:2,options});
+ expect(Object.isFrozen(value.options[0])).toBe(true);
+ for(const columns of [1,3])expect(group({appearance:'cards',columns}).columns).toBe(columns);
+ expect(radioGroupEntries(1,value)).toEqual(['1']);
+ expect(radioGroupValidity(false,value).message).toBe('');
+ for(const patch of [{appearance:'table'},{columns:2},{appearance:'cards',columns:4},{appearance:'cards',columns:1.5},
+  {options:[{label:'One',value:1,description:null}]},{options:[{label:'One',value:1,description:'bad\nline'}]},
+  {options:[{label:'One',value:1,description:'a'.repeat(513)}]},{options:[{label:'One',value:1,description:'Valid',extra:true}]},
+  ...[null,1,[]].map(option=>({options:[option]})),{options:Array(257).fill({label:'One',value:1})},
+  ...[{extra:true},{[Symbol('extra')]:true},{'4294967295':true}].map(extra=>({options:Object.assign(options.slice(),extra)}))])invalid(()=>group(patch));
+});
 test('one scalar value preserves false, zero, strings and null while rejecting arrays/coercion',()=>{
  for(const value of [false,true,0,-1,'', 'literal\n<script>',null])expect(radioSelection(value)).toBe(value);for(const value of [[],[1],{},NaN,Infinity,undefined,()=>1,'\ud800'])invalid(()=>radioSelection(value));
 });
