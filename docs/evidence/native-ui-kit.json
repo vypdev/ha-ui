@@ -1014,7 +1014,7 @@
       ],
       "scenario": "Configuration list filters and actions navigate to a detail form with sections and back through app-owned routing using shipped components.",
       "status": "partial",
-      "evidence": "The production reference app exercises list search, area filters, row actions, detail cards and return routing with retained filters. The matched service fixture covers integration and Visit links, menus, related and configuration actions, disabled entity disclosures and the empty activity state. Across 72 comparisons, all 432 card rectangles and the responsive reading order matched. A later fixture used five recorded Demo switch events to match populated activity geometry in 24 comparisons and exercise date grouping, scrolling and detail focus. The Activity placement correction improved all 48 card captures with 20 or 23 matched events. The later registryActivityDetailsQualification matches all 48 adaptive event detail rectangles and records nine Supervisor Ingress journeys that retain the selected event through live appearance and width changes and restore focus through entity details. The registry return campaign matches native browser Back behavior and exercises the editor's Cancel and Save paths in installed reference pages. Integration-specific operations and complete screen raster parity remain open. See installedRegistryServiceDetail, registryActivityQualification, registryActivityPlacementQualification and registryReturnQualification."
+      "evidence": "The production reference app exercises list search, area filters, row actions, detail cards and return routing with retained filters. The matched service fixture covers integration and Visit links, menus, related and configuration actions, disabled entity disclosures and the empty activity state. Across 72 comparisons, all 432 card rectangles and the responsive reading order matched. The Activity placement correction improved all 48 card captures with 20 or 23 matched events. The adaptive event details matched all 48 dialog rectangles and preserved the selected event through live appearance and width changes in Supervisor Ingress. The causal chain adds 60 matched original comparisons and supports independent trace and entity actions with localized focus retention. The registry return campaign matches native browser Back behavior and exercises the editor's Cancel and Save paths. Integration-specific operations and complete screen raster parity remain open. See installedRegistryServiceDetail, registryActivityPlacementQualification, registryActivityDetailsQualification, registryActivityCauseChainQualification and registryReturnQualification."
     },
     {
       "id": "HAUI-NativeKit-I46-C043",
@@ -15184,6 +15184,41 @@
       "referenceWebKit": "c911df2f06766afe859d27c104f716bf1eeef629bd2ce1da60baa6b09056d664"
     },
     "remaining": "The paired raster fixture uses one matched event without a recorded cause. The remaining whole-frame pixels, other native cause presentations, physical Android and iOS, and matching-revision remote qualification remain open."
+  },
+  "registryActivityCauseChainQualification": {
+    "reference": "Home Assistant Core 2026.11.3 / frontend 20261028.8. The disposable lab's stock dialog rendered one Demo AC event with fixed input and five cause combinations. The harness called the original dialog with a selected event, a synthetic user name and synthetic context where applicable. No registry records, device states or automations were modified. The standalone candidate received the same subject, transition, time, cause labels and meaningful destinations as app-owned data.",
+    "upstream": {
+      "dialog": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/logbook/dialog-logbook-detail.ts", "sha256": "d30b42ae2dc85b831dbb1896cd597376d562f1a474a30fb47b1c574543006951"},
+      "chain": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/logbook/ha-logbook-chain.ts", "sha256": "c846d694e1c85785dc36303b7d4b884fe984c389c039193be0380f44f0e9b2b7"}
+    },
+    "baselineReferenceRevision": "a214465139c16aea4e0b60ad6f29ab37ee00419d",
+    "candidateReferenceRevision": "1dcf9a33273d14b212b5e61eff564a2dcacf9d1c",
+    "coreArchiveSha256ForBothBuilds": "159c801d9e58abec6fa927d2494fac8b54a59a4134b1dc18b21fda851b3c14de",
+    "matrix": {
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "widthsCssPixels": [360, 1280], "heightCssPixels": 840, "themes": ["light", "dark"], "locale": "en-US", "direction": "ltr",
+      "scenarios": ["no cause", "user", "automation", "user and automation", "integration"],
+      "pairs": 60, "matchingCauseInteriorRectangles": 60, "matchingRowRectangles": 108, "matchingGlyphContainerRectangles": 108,
+      "causeInteriorsWithFewerChangedPixels": 60, "exactCauseInteriors": 36,
+      "causeInteriorChangedPixelsBeforeAndAfterByEngine": {"Chromium": [519789, 300], "Firefox": [518020, 0], "WebKit": [520443, 56]},
+      "largestCandidateChangedPixelCount": 49,
+      "metric": "Compare the full area inside the What happened frame at its rendered size. Count overlapping changed pixels and any area present in just one frame. The counts apply to the cause interiors."
+    },
+    "installedReferencePages": "List, detail and editor passed in Chromium, Firefox and WebKit. An event with location metadata but no cause displays the empty message. The event opens with focus on the dialog surface. The ordered chain preserves distinct trace navigation and entity actions, event facts and focus return. The separate-origin iframe changes English LTR light to Spanish RTL dark and back while the same trace link holds focus.",
+    "supervisorIngress": {"journeys": 9, "hostWidthsCssPixels": [360, 768, 1280], "protectedAssetsPerJourney": 7, "assertions": "The same focused trace link survives theme, language, direction and sheet-to-dialog changes. Trace activation and the entity modal remain independent. Escape restores the entity action, then the Activity row. Returning to the list retains the search. Anonymous access returns HTTP 401 and the temporary route was removed."},
+    "sourceVerification": {"tests": 3149, "testFiles": 233, "fullyCoveredAuthoredFiles": 286, "coverageAllMetricsPercent": 100, "strictCheck": "passed"},
+    "receiptSha256": {
+      "visualChromium": "8233e398bad34fe1295a8c26ed0892760c5a542ff34b31b018bbe2afdb5e1758",
+      "visualFirefox": "2dfc357466b0338b0df6142a19820f7998eaed1b9e7d7471233f5b6dbf69210a",
+      "visualWebKit": "6659aec7455f36de96166aa682f62e80b735a62b27bdd49cc32d442b0357c438",
+      "referenceChromium": "7c82e54afaf6fa84ddbb0336ab751ed1811c797cbde9d71a9d56a46259554fc8",
+      "referenceFirefox": "f5f27073661e28f26169a0d21fb01fd68c39c7c252cc8c548fa12f63cfd6339a",
+      "referenceWebKit": "7cecb8415d356f1d0a0481c4d82bf3f017f0975f9749c229da1033698644c45b",
+      "ingress": "f080acc446edf655773427e7410c1731c682d090f86fc7f3b591fb9bc4339fa5",
+      "ingressBundle": "f3c705beca229b16eeaa4c46057b176a68ed75d89bf8bade433f8d28d0f314e1"
+    },
+    "remaining": "The raster matrix uses one selected state-change event and five cause variations. Other cause sources, whole viewport equivalence, physical Android and iOS, and matching-revision remote CI remain open."
   },
   "registryColumnSizingQualification": {
     "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8, Devices in a disposable loopback-only Demo container. Each measurement starts with a fresh page at the target width and waits for integration data.",
