@@ -1014,7 +1014,7 @@
       ],
       "scenario": "Configuration list filters and actions navigate to a detail form with sections and back through app-owned routing using shipped components.",
       "status": "partial",
-      "evidence": "The production reference app exercises list search, area filters, row actions, detail cards and return routing with retained filters. The matched service fixture covers integration and Visit links, menus, related and configuration actions, disabled entity disclosures and the empty activity state. Across 72 comparisons, all 432 card rectangles and the responsive reading order matched. A later fixture used five recorded Demo switch events to match populated activity geometry in 24 comparisons and exercise date grouping, scrolling and detail focus. The Activity placement correction improved all 48 card captures with 20 or 23 matched events. Six Supervisor Ingress journeys preserved the open event, focus return and list query through a live appearance update and resize. The registry return campaign matches native browser Back behavior and exercises the editor's Cancel and Save paths in installed reference pages. Integration-specific operations and complete screen raster parity remain open. See installedRegistryServiceDetail, registryActivityQualification, registryActivityPlacementQualification and registryReturnQualification."
+      "evidence": "The production reference app exercises list search, area filters, row actions, detail cards and return routing with retained filters. The matched service fixture covers integration and Visit links, menus, related and configuration actions, disabled entity disclosures and the empty activity state. Across 72 comparisons, all 432 card rectangles and the responsive reading order matched. A later fixture used five recorded Demo switch events to match populated activity geometry in 24 comparisons and exercise date grouping, scrolling and detail focus. The Activity placement correction improved all 48 card captures with 20 or 23 matched events. The later registryActivityDetailsQualification matches all 48 adaptive event detail rectangles and records nine Supervisor Ingress journeys that retain the selected event through live appearance and width changes and restore focus through entity details. The registry return campaign matches native browser Back behavior and exercises the editor's Cancel and Save paths in installed reference pages. Integration-specific operations and complete screen raster parity remain open. See installedRegistryServiceDetail, registryActivityQualification, registryActivityPlacementQualification and registryReturnQualification."
     },
     {
       "id": "HAUI-NativeKit-I46-C043",
@@ -15137,6 +15137,35 @@
     "verification": {"strictTypeCheck": "passed", "installedReferencePages": "passed", "specificationCatalog": "passed"},
     "receiptSha256": {"chromium": "d6f68f19dc6469b7933c104be10d847416f6c7282f0197e38e1aa62534af5163", "firefox": "ebf2ee10e9b98fe9f689622a37eab9d849538959bfb01c51e37acf4ce66eac70", "webkit": "c784ec368d921e807b4c5707feece4d8937a54e397d0ef62f4639154645ad8ea", "regions": "a3c7a913b50f4ddbde95cd361752dc141af97e92ae3c59fe3998d72f74b2819e", "twoDayBehavior": "a76e7010b67b9c446fbba0032200ed258f912755138c362999b012f3ec73084e", "installedReferencePages": "c03bab6539eae72732df5218a681ec35e7c4548b429676749d9989fdc9dbe186"},
     "remaining": "Small Activity paint differences in Chromium and WebKit, whole-screen detail and editor differences, physical touch, mobile Companion and matching-revision remote qualification remain open."
+  },
+  "registryActivityDetailsQualification": {
+    "reference": "Home Assistant Core 2026.11.3 / frontend 20261028.8. The comparison opened a synthetic Demo AC event in the stock device registry. Each candidate received the original event, its previous state, the same entity and its area. The locale was en-US. Direction tokens were applied to the stock visual hosts. The lab registry stayed unchanged.",
+    "baseline": {"referenceRevision": "33df14119aa31d204d2c1944d9d3fcf016d93e67"},
+    "candidate": {"referenceRevision": "0f11984979d0fd9a61929f4612baa66844216914", "coreArchiveSha256ForBothBuilds": "159c801d9e58abec6fa927d2494fac8b54a59a4134b1dc18b21fda851b3c14de"},
+    "closedDeviceBaseline": {"pairs": 48, "largestChangedPixelCountInAnActivityCardCrop": 37, "largestWholeDetailChangedPixelCount": 1848},
+    "changes": "The event uses the adaptive dialog shared with other Home Assistant surfaces. The projected entity row opens the known controls or sensors details, or follows a supplied destination. The read-only fallback, state transition, absolute and relative timestamps, and context and actor text work with independently supplied event data. Events with no recorded cause show the localized empty message.",
+    "pairedDialogMatrix": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1", "widthsCssPixels": [320, 360, 768, 1280], "heightCssPixels": 840,
+      "themes": ["light", "dark"], "directions": ["ltr", "rtl"], "pairs": 48,
+      "identicalModalRectangles": 48, "screensWithFewerChangedPixels": 48, "candidateFocusRestored": 48, "candidatePageErrors": 0,
+      "wholeViewportChangedPixelsBeforeAndAfterByEngine": {"Chromium": [3257211, 17442], "Firefox": [1983228, 9562], "WebKit": [1918554, 12065]},
+      "chromiumDark360Ltr": {"changedPixelsBeforeAndAfter": [178297, 809], "nativeModalSizeCssPixels": [360, 372.328125]},
+      "chromiumLight1280Ltr": {"changedPixelsBeforeAndAfter": [125672, 738], "nativeModalSizeCssPixels": [580, 349.9375]}
+    },
+    "installedReferencePages": {"routes": ["list", "detail", "edit"], "browserEngines": 3, "checks": "Responsive sheet, localized event metadata, transition values, opening entity details, nested Escape dismissal, returning to the row and a passive entity caption for events without a destination. The core archive is unchanged."},
+    "supervisorIngress": {"journeys": 9, "browserEngines": 3, "hostWidthsCssPixels": [360, 768, 1280], "checks": "The same open dialog and timestamp survive a live theme, locale and direction update plus a resize between the bottom sheet and the centered dialog. The entity opens on top. Escape returns focus to the entity action and then to the event row. Returning to the list retains the query. The temporary route was removed."},
+    "androidCompanion": {"environment": "Official Home Assistant Companion 2026.11.1-minimal in an Android 17 emulator", "checks": "Touch opens the bottom sheet and shows State and What happened. A second touch opens the entity. Closing the entity returns to Activity details, and closing Activity details returns to the event row. The original add-on index was restored and the temporary route removed.", "receiptSha256": "f8f603fd1b9c1626fafa1c0ea1d6debc36aab4945be0244ee4f711fd5049a291"},
+    "receiptSha256": {
+      "closedDeviceBaseline": "e09908fddfb7b1d6119849bf1319eb322799039d9cb64f9a8d3da4d569645af5",
+      "pairedDialogMatrix": "b0c0e394a55ed8d65cffd6b5b41f9c2a12282e5adbdbf724a0ca047db195a059",
+      "ingress": "1ef00d5993b4fccb76d11896b8c9062d55a00a8fee4c4455d7f58061d6fa1725",
+      "ingressBundle": "3fff71e1076b0d4fb914a5fff9c438c5cf9f833fc5a3f0658d1f7d1d53e7e4e9",
+      "referenceChromium": "c03bab6539eae72732df5218a681ec35e7c4548b429676749d9989fdc9dbe186",
+      "referenceFirefox": "9dadbec134f1e3c92da494f61646da0f5f23e4078ad5c4503992b9f787c8f607",
+      "referenceWebKit": "c911df2f06766afe859d27c104f716bf1eeef629bd2ce1da60baa6b09056d664"
+    },
+    "remaining": "The paired raster fixture uses one matched event without a recorded cause. The remaining whole-frame pixels, other native cause presentations, physical Android and iOS, and matching-revision remote qualification remain open."
   },
   "registryColumnSizingQualification": {
     "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8, Devices in a disposable loopback-only Demo container. Each measurement starts with a fresh page at the target width and waits for integration data.",
