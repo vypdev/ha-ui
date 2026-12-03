@@ -677,8 +677,11 @@ test('aligns a fixed-width status column with flexible table tracks on desktop a
 test('aligns proportional registry columns and preserves a fixed compact track', async () => {
   const search = searchFiltersState({label: 'Devices', searchLabel: 'Search devices'});
   const sized = [{...columns[0], grow: 2}, {...columns[1], minWidth: 120, empty: 'blank'},
-    {...columns[2], width: 101, narrowWidth: 101}, {...columns[3], minWidth: 120}];
-  const devices = rows.map((row, index) => ({...row, cells: {...row.cells, area: index === 0 ? null : index === 1 ? '' : row.cells.area}}));
+    {...columns[2], width: 101, narrowWidth: 101, projected: true}, {...columns[3], minWidth: 120}];
+  const longArea = 'First floor meeting room and adjoining equipment storage';
+  const devices = rows.map((row, index) => ({...row, cells: {
+    ...row.cells, area: [null, '', longArea, row.cells.area][index],
+  }}));
   const table = await mount({search, columns: sized, rows: devices, columnLayout: {}}, 1024);
   const root = table.shadowRoot!;
   const widths = (selector: string) => [...root.querySelectorAll(`${selector} .cell`)].map(cell => cell.getBoundingClientRect().width);
@@ -689,6 +692,13 @@ test('aligns proportional registry columns and preserves a fixed compact track',
   expect(wide[3]).toBe(101);
   expect(widths('.data-row:first-child')).toEqual(wide);
   expect([...root.querySelectorAll('.data-row [data-fold]')].slice(0, 3).map(cell => cell.textContent)).toEqual(['', '7.5', '']);
+  const textCell = page.getByRole('cell', {name: longArea, exact: true}).element();
+  expect(textCell.scrollWidth).toBeGreaterThan(textCell.clientWidth);
+  expect(getComputedStyle(textCell).textOverflow).toBe('ellipsis');
+  textCell.scrollLeft = 20;
+  expect(textCell.scrollLeft).toBe(0);
+  const projectedCell = root.querySelector('slot[name="cell-status:light"]')!.parentElement!;
+  expect(getComputedStyle(projectedCell).overflowX).toBe('hidden');
   const sortPath = () => root.querySelector('[aria-sort] .sort svg path')!.getAttribute('d');
   table.state = {...table.state!, sort: {column: 'name', direction: 'ascending'}};
   await table.updateComplete;

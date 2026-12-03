@@ -16929,6 +16929,56 @@
     },
     "remaining": "The list still has whole-frame paint differences. The detail and editor, physical devices, Companion and the matching-head remote result need their own acceptance."
   },
+  "registryRtlPlainCellClippingQualification": {
+    "requirements": ["HAUI-NativeKit-I46-C036", "HAUI-NativeKit-I46-C042", "HAUI-NativeKit-I46-C057"],
+    "reference": "Authenticated device list in isolated Home Assistant Core 2026.11.3 / frontend 20261028.8 with 30 synthetic records.",
+    "baselineRevision": "9526bb9db90154f6fec7410e760240ed7be5fbd4",
+    "baselineCoreArchiveSha256": "068738531cb241eb15dedb91e18fb0c141861cfcdc274e3418ebc176b89728c5",
+    "candidateCoreArchiveSha256": "742a815b5698abb7c771aba432d8336162299cea9403b64c4cb5a1524ba87af4",
+    "candidateCohort": "sha256:a2f0227274e68c158b63fcf6d04037efc0f57437884b184bdf5a258135da7f7e",
+    "diagnosis": "In the representative WebKit RTL integration cell, both runtimes use a 148.5 CSS pixel track. The original cell reports scrollLeft 0 and the previous package reports -1, with the text range displaced by one CSS pixel. Resetting that offset or applying overflow: clip produces an exact column comparison. Restoring the previous style and offset reproduces the discrepancy.",
+    "change": "Plain secondary text cells in proportionally sized tables keep their CSS ellipsis and full accessible text without a nested scroll area. Projected cells and primary row controls retain their existing overflow handling.",
+    "installedMatrix": {
+      "engines": {"chromium": "156.0.8078.4", "firefox": "157.0", "webkit": "27.2"},
+      "viewportsCssPixels": [360, 871, 1280],
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "language": "English with an explicit RTL layout in the RTL cases.",
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "states": ["resting", "searched"],
+      "matchingVisibleRowOrderAndRectangles": 72,
+      "observedNonzeroOffsetsInSampledPlainTextCellsBeforeAndAfter": [24, 0],
+      "largestWebKitViewportResidual": {"widthCssPixels": 871, "theme": "light", "direction": "rtl", "changedPixels": 3318, "pixelsInFloatingActionRegion": 3102},
+      "webkit1280Rtl": [
+        {"theme": "light", "state": "resting", "integrationChangedPixels": [6565, 0], "wholeViewportChangedPixels": [8392, 1107]},
+        {"theme": "light", "state": "searched", "integrationChangedPixels": [730, 0], "wholeViewportChangedPixels": [1139, 409]},
+        {"theme": "dark", "state": "resting", "integrationChangedPixels": [6424, 0], "wholeViewportChangedPixels": [8183, 1053]},
+        {"theme": "dark", "state": "searched", "integrationChangedPixels": [715, 0], "wholeViewportChangedPixels": [1082, 367]}
+      ]
+    },
+    "webkitDpr2": {
+      "viewportsCssPixels": [360, 1280],
+      "direction": "rtl",
+      "framesWithMatchingVisibleRowOrderAndRectangles": 8,
+      "exactWideIntegrationColumnFrames": 4,
+      "lightWideRestingWholeViewportChangedPixels": [25732, 3110],
+      "darkWideRestingWholeViewportChangedPixels": [25517, 3002]
+    },
+    "behavior": "Both packed versions retain the same 180 CSS pixel horizontal scroll range at 871 CSS pixels. Trusted wheel input reaches the end of that range in both directions in all three engines. The regression test measures overflow and the accessible text, confirms the plain cell cannot scroll independently and verifies projected cell overflow.",
+    "installedReferencePages": {"pages": ["list", "detail", "edit"], "engines": ["Chromium", "Firefox", "WebKit"], "mounts": ["standalone", "separately served frame", "same document"], "externalRequests": 0},
+    "chromiumRecheck": "Two searched, LTR whole frames initially gained five or six changed pixels. The desktop difference did not reproduce in two fresh pairs. The compact difference reproduced once as six single-level pixels on the rounded search-field edge above the table. The other three fresh pairs were pixel-identical between packages.",
+    "sourceVerification": {"tests": 3169, "testFiles": 233, "authoredFiles": 289, "allFourCoverageMetricsPercent": 100, "strictCheck": "passed", "pinnedSdkCatalog": "passed"},
+    "receiptSha256": {
+      "geometryAndComputedStyle": "de341c42d0843d9870fca33346a61213fb7d8cffc0256c37480c112dd57fd2a8",
+      "scrollOffsetVariants": "494a5f0b6ab1bbf87a2a4f915b7a18ec6ab8ccb874466638613d43635275ddfd",
+      "packedMatrix": "3180205ad730c0c725a50a846c10a0dfac7c92724e6ef1f30ea426640adb10c9",
+      "trustedTableScroll": "37840960134e973816f722aea78511eab0c0064d2d5a1b30c83240374fe1b558",
+      "webkitDpr2": "efd8a5979c8ea8ad9427cd1f016cc2e714feb4672e13eb10f060c7a8d19de2c8",
+      "referencePages": "2a62e5358c63689c13ba957cdf7972e46dc4ebb5b08d4de125c760fc1ceabba2",
+      "chromiumRecheck": "6cc9a8923782787e8a4c386e3833395ef8c9afd9446813f9dda24c16dd0bae08"
+    },
+    "remaining": "The list, detail and editor retain whole-frame paint differences. Matching-head CI and physical mobile and Companion remain separate acceptance gates. No physical iOS or Android device was connected to the host during this session."
+  },
   "registryServiceHeaderAndEntityGroupsQualification": {
     "reference": "Isolated Home Assistant Core 2026.11.3 / frontend 20261028.8. The stock and installed examples use the same synthetic service name, metadata, theme and decoded integration artwork. The installed projection contains the same one disabled control, five disabled sensors and active Configuration update entity.",
     "upstream": ["https://github.com/home-assistant/frontend/blob/20261028.8/src/layouts/hass-subpage.ts", "https://github.com/home-assistant/frontend/blob/20261028.8/src/data/device/device_entity_category.ts", "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/config/devices/device-detail/ha-device-entities-card.ts"],

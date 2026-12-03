@@ -266,6 +266,8 @@ export class HaDataTable extends LitElement {
       }
       .frame[data-integrated] .summary { display: block; margin-block-start: 2px; }
     }
+    /* Plain text keeps its ellipsis without a scrollable cell. */
+    .frame[data-flex-columns] .data-row .cell[data-text-cell] { overflow: clip; }
   `;
 
   #state?: DataTableState;
@@ -581,7 +583,8 @@ export class HaDataTable extends LitElement {
           const value = row.cells[column.id] ?? null;
           const text = column.empty === 'blank' && (value === null || value === '') ? '' : this.#text(value, numbers);
           const contents = column.projected ? html`<slot name=${`cell-${column.id}:${row.id}`}>${text}</slot>` : text;
-          return html`<div class="cell" data-column style=${width} role="cell" ?data-fold=${!column.showNarrow} ?data-numeric=${column.numeric}>${contents}</div>`;
+          return html`<div class="cell" data-column style=${width} role="cell"
+            ?data-fold=${!column.showNarrow} ?data-numeric=${column.numeric} ?data-text-cell=${!column.projected}>${contents}</div>`;
         }
         const summary = columns.filter(item => item.id !== primary && !item.showNarrow && row.cells[item.id] != null && row.cells[item.id] !== '');
         return html`<div class="cell" data-column style=${width} role="rowheader">

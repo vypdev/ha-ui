@@ -100,6 +100,8 @@ minimum and share of the available wide-table space. Choose a fixed `width`
 or a proportional size for each wide column. Fixed columns occupy their
 tracks before the flexible columns share the remainder. Proportional sizing
 uses the native registry typography and sort indicators for the headers.
+Secondary cells with plain text show an ellipsis when the content exceeds the
+track width. The table's scroll region handles horizontal scrolling.
 Use `narrowWidth` from 48 to 320 CSS pixels to retain a fixed compact track
 for a visible column. Set `empty: 'blank'` on a secondary column to leave
 missing values blank. These settings follow the column when it is hidden,
