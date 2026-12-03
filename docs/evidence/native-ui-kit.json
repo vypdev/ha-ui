@@ -1014,7 +1014,7 @@
       ],
       "scenario": "Configuration list filters and actions navigate to a detail form with sections and back through app-owned routing using shipped components.",
       "status": "partial",
-      "evidence": "The production reference app exercises list search, area filters, row actions, detail cards and return routing with retained filters. The matched service fixture covers integration and Visit links, menus, related and configuration actions, disabled entity disclosures and the empty activity state. Across 72 comparisons, all 432 card rectangles and the responsive reading order matched. The Activity placement correction improved all 48 card captures with 20 or 23 matched events. The adaptive event details matched all 48 dialog rectangles and preserved the selected event through live appearance and width changes in Supervisor Ingress. The causal chain adds 60 matched original comparisons and supports independent trace and entity actions with localized focus retention. The registry return campaign matches native browser Back behavior and exercises the editor's Cancel and Save paths. Integration-specific operations and complete screen raster parity remain open. See installedRegistryServiceDetail, registryActivityPlacementQualification, registryActivityDetailsQualification, registryActivityCauseChainQualification and registryReturnQualification."
+      "evidence": "The production reference app exercises list search, area filters, row actions, detail cards and return routing with retained filters. The matched service fixture covers integration and Visit links, menus, related and configuration actions, disabled entity disclosures and the empty activity state. Across 72 comparisons, all 432 card rectangles and the responsive reading order matched. The Activity placement correction improved all 48 card captures with 20 or 23 matched events. The adaptive event details matched all 48 dialog rectangles and preserved the selected event through live appearance and width changes in Supervisor Ingress. The causal chain adds 60 matched original comparisons and supports independent trace and entity actions with localized focus retention. The registry return campaign matches native browser Back behavior and exercises the editor's Cancel and Save paths. The standalone detail now matches the original scroll viewport and extent in 48 comparisons and retains the detail scroll on editor Cancel in three engines. All 144 toolbar glyph crops match. Integration-specific operations and complete screen raster parity remain open. See installedRegistryServiceDetail, registryActivityPlacementQualification, registryActivityDetailsQualification, registryActivityCauseChainQualification, registryReturnQualification and standaloneRegistryDetailViewportQualification."
     },
     {
       "id": "HAUI-NativeKit-I46-C043",
@@ -16720,6 +16720,63 @@
       "referenceWebKit": "58934a46ad3b817224d5e93069e70b2ad8d777cd8a82eb00f068b135606f72d3"
     },
     "remaining": "The exact control text is for the shared synthetic fixture. Other page regions still differ, including Chromium toolbar paint and a WebKit light sheet switch shadow. Full-frame comparison, the stock Safari mobile focus zoom, physical devices, Companion and matching-revision remote acceptance remain open."
+  },
+  "standaloneRegistryDetailViewportQualification": {
+    "reference": "Home Assistant Core 2026.11.3 / frontend 20261028.8 in the isolated lab. Both standalone builds receive the same synthetic Demo AC, selected area, integration branding, switch state, activity data and desktop navigation. RTL applies the original direction attributes and tokens while retaining English strings. The harness freezes the clock and cancels all edits.",
+    "upstream": {
+      "subpage": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/layouts/hass-subpage.ts", "sha256": "81242d82e2691f81cb1b4fd212b8f3289637e6d9d781ce418fd6d21f033694ed"},
+      "iconButton": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-icon-button.ts", "sha256": "e1b16ce34fe16bc8a2958808a14e9c816b47f7b8364fd5633151c69aa25baba9"}
+    },
+    "baselineRevision": "fe7cf5c7d1c8c8c1020829b5d1f3f25bdada8fc2",
+    "sharedCoreArchiveSha256": "32cbca5081fba28beb955c029e7a89b762d53b1aabbd754eef43f272272cfdb7",
+    "candidateReferenceFilesSha256": {"configuration.css": "13fd9c9e83de4a7ad4f0709d8779bd42eaba69fd05fef781ec883f6fd9aa0486", "configuration.ts": "1b3225d45c23f8dce77ecd7af00382ff146bcf8b652063758fd28c55b1350224"},
+    "change": "The standalone device detail scrolls in the content area between the stationary header and the one-pixel viewport inset used by Home Assistant. The Back and Edit device glyphs use the observed native paths. The RTL Back glyph mirrors the left path and renders identically to the original right path.",
+    "matrix": {
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "widthsCssPixels": [320, 360, 768, 1280],
+      "heightCssPixels": 840,
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "pairsPerPage": 48,
+      "matchingScrollViewportRectanglesAndExtents": 48,
+      "matchingDocumentScrollHeights": 48,
+      "exactToolbarGlyphCrops": 144,
+      "toolbarGlyphChangedPixelsBeforeAndAfter": [3548, 0],
+      "detailChangedPixelsBeforeAndAfter": [18691, 5012],
+      "editorChangedPixelsBeforeAndAfter": [10216, 4670],
+      "improvedWholeFramesPerPage": 48,
+      "exactActivityCrops": 22,
+      "exactEditorInteriorCrops": 42,
+      "restoredEditorOpenerFocus": 48,
+      "pageErrors": 0
+    },
+    "installedReferencePages": "The list, detail and editor passed from the extracted archive in all three engines, including same-document and separate-origin frame journeys. At a 320 by 760 CSS pixel viewport, the detail viewport ran from y=56 through y=759. Trusted wheel scrolling kept the document and header stationary. Cancel returned focus and preserved the detail scroll position. Returning to the list and opening the detail again started at the top.",
+    "linuxArm64InstalledReferencePages": {
+      "playwrightImageSha256": "f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+      "node": "26.13.0",
+      "engines": {"Chromium": "156.0.8078.80", "Firefox": "157.0", "WebKit": "27.2"},
+      "assertions": "All production reference journeys and the standalone scroll assertions passed in the same Linux ARM64 Playwright image used by GitHub. All three structured receipts match the corresponding macOS reports."
+    },
+    "supervisorIngress": {
+      "journeys": 9,
+      "hostWidthsCssPixels": [360, 768, 1280],
+      "engines": ["Chromium", "Firefox", "WebKit"],
+      "matchingProtectedAssetsPerJourney": 17,
+      "anonymousStatus": 401,
+      "pageErrors": 0,
+      "assertions": "The native panel iframe retains its page flow and mirrors the Back glyph in RTL. A live appearance update to English light LTR retains the editor draft and focused field. Cancel restores the editor opener. The returned list retains the query. The temporary route was removed and its removal was verified."
+    },
+    "receiptSha256": {
+      "visualMatrix": "788ae4b5d4a5abaeeae4fcadb78b296376158ca779ca3a2a49dc0def086670aa",
+      "toolbarCrops": "69f63e0c5ccc1f9278dbad54b4c4795201768ea398981486b8a67fa83f07c1fa",
+      "referenceChromium": "35fdbc477193425577fdd936ad231b31825defd9848aae3b329fc4578985caed",
+      "referenceFirefox": "74a724037e51f1df5f372ac8657f811002c71e1a8a4949a70ec41e2588fefd3b",
+      "referenceWebKit": "38fec4369a1e1e8f0f8b4539e28fba4c8016eca2f504070193d160d699a8d78b",
+      "linuxReferenceLog": "e79f027703916badbe74471b74f83a3c2da1c8117c0a5dffa13d5a55fe9aeadc",
+      "ingress": "57d26b8a28b59049cbb65cc6f5807a048c29545e54272de951c9345ef8afadcf",
+      "ingressBundle": "b3d9f345c527a00a8313ef7e17cab7067a4f315ee734eb8b9d4cc32bff56a97c"
+    },
+    "remaining": "The complete detail and editor retain pixel differences. The largest measured dark Chromium detail frame includes one-channel variations in sidebar and detail text paint. Further device data, physical mobile and matching-revision remote acceptance remain open."
   },
   "installedRegistryDeviceToolbar": {
     "baselineRevision": "69f08abe5b1180e7a529e38d19a9d30fdb0f77d5",

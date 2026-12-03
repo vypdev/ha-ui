@@ -385,6 +385,8 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   const hall = frame.getByRole('button', {name: device, exact: true});
   await hall.click();
   const opener = frame.getByRole('button', {name: 'Edit device', exact: true});
+  await opener.waitFor();
+  assert.equal(await frame.getByRole('main').evaluate(element => getComputedStyle(element).overflowY), 'visible');
   await opener.click();
   const dialog = frame.locator('vyp-ha-dialog');
   const surface = dialog.getByRole('dialog', {name: device, exact: true});
@@ -812,6 +814,45 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   assert.equal(await update.isDisabled(), true);
   await dialog.getByRole('button', {name: 'Cancel', exact: true}).click();
   await dialog.waitFor({state: 'hidden'});
+
+  await page.setViewportSize({width: 320, height: 760});
+  await columns.nth(1).waitFor({state: 'hidden'});
+  await page.locator('vyp-ha-app-shell [data-docked]').waitFor({state: 'detached'});
+  const viewport = page.locator('.reference-configuration-content');
+  const header = page.getByRole('banner');
+  assert.deepEqual(await viewport.evaluate(element => {
+    const box = element.getBoundingClientRect();
+    return [box.top, box.bottom, box.width, element.clientWidth === element.scrollWidth];
+  }), [56, 759, 320, true]);
+  const headerBounds = await header.boundingBox();
+  await viewport.evaluate(element => {
+    const observed = new AbortController();
+    let idle = 0;
+    element.addEventListener('scroll', () => {
+      window.clearTimeout(idle);
+      idle = window.setTimeout(() => {
+        element.setAttribute('data-test-scroll-settled', '');
+        observed.abort();
+      }, 150);
+    }, {signal: observed.signal});
+  });
+  await page.mouse.move(160, 360);
+  await page.mouse.wheel(0, 360);
+  await viewport.and(page.locator('[data-test-scroll-settled]')).waitFor();
+  const detailScroll = () => viewport.evaluate(element => element.scrollTop);
+  const scrolled = await detailScroll();
+  assert.ok(scrolled > 0);
+  assert.equal(await page.evaluate(() => window.scrollY), 0);
+  assert.deepEqual(await header.boundingBox(), headerBounds);
+  await opener.press('Enter');
+  await dialog.getByRole('button', {name: 'Cancel', exact: true}).press('Enter');
+  await dialog.waitFor({state: 'hidden'});
+  assert.equal(await detailScroll(), scrolled);
+  assert.equal(await opener.evaluate(button => button.matches(':focus')), true);
+  await page.getByRole('button', {name: 'Back to devices', exact: true}).press('Enter');
+  await page.getByRole('button', {name: 'Workshop temperature sensor', exact: true}).press('Enter');
+  await registry.waitFor();
+  assert.equal(await detailScroll(), 0);
 }
 
 async function exerciseSameDocument(page: Page, url: string) {
@@ -1723,6 +1764,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
         createAndEditLabel: true, labelRegistryIndependentOfDeviceDraft: true, labelDialogFocusRestored: true, localizedLabelEditorInIframe: true,
         searchableLabelColor: true, localizedLabelColor: true, updatedLabelPaletteInIframe: true},
       registryDetail: {columnCounts: [3, 2, 1], sourceOrder: true, focusOnResize: true, links: true, menu: true,
+        standaloneDetailScroll: {fixedHeader: true, retainedAfterCancel: true, resetOnReentry: true},
         customAreaCatalogInDetailAndEditor: true, sameOriginArtworkAndDarkFallback: true,
         deviceRelationships: {inheritedArea: true, directAssignmentAndRestore: true, parentLink: true, primaryIntegrationOrderAndLogo: true,
           secondaryIntegrationSearchAndFilter: true, liveArtworkAndDirection: true},

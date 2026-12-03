@@ -124,6 +124,13 @@ vyp-ha-app-shell[data-reference-device-detail] {
   container: reference-device-shell / inline-size;
 }
 
+vyp-ha-app-shell[data-reference-device-detail] > .reference-configuration-content[data-standalone] {
+  box-sizing: border-box;
+  block-size: max(0px, calc(100dvh - var(--header-height, 56px) - 1px));
+  padding-block-end: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  overflow: auto;
+}
+
 vyp-ha-app-shell[data-reference-device-detail]::part(header) {
   padding-inline: var(--ha-space-3, 12px);
 }

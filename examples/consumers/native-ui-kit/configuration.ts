@@ -103,11 +103,13 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   const add = document.createElement('vyp-ha-button');
   const content = document.createElement('div');
   const toast = document.createElement('vyp-ha-toast');
-  const backIcon = toolbarIcon(document, 'M20 11H7.83L13.42 5.41 12 4 4 12l8 8 1.42-1.41L7.83 13H20v-2Z');
+  const backIcon = toolbarIcon(document, 'M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z');
   backIcon.style.transform = 'scaleX(var(--scale-direction, 1))';
-  const editIcon = toolbarIcon(document, 'M3 17.25V21h3.75l11.06-11.06-3.75-3.75L3 17.25Zm17.71-10.1a1 1 0 0 0 0-1.42l-2.34-2.34a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82Z');
+  const editIcon = toolbarIcon(document, 'M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z');
   const sidebarIcon = toolbarIcon(document, '');
   sidebarIcon.style.transform = 'scaleX(var(--scale-direction, 1))';
+  content.className = 'reference-configuration-content';
+  content.toggleAttribute('data-standalone', options.context === 'standalone');
   content.tabIndex = -1;
   if (options.context === 'ingress') content.setAttribute('role', 'main');
   sidebar.slot = 'sidebar';
@@ -301,6 +303,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
     const changedPage = content.firstElementChild !== view || section !== previousSection || changedDevice;
     if (content.firstElementChild !== view) content.replaceChildren(view);
     if (changedPage && options.context !== 'embedded') {
+      if (options.context === 'standalone') content.scrollTop = 0;
       document.defaultView!.scrollTo({top: 0, behavior: 'instant'});
     }
     if (device && route.kind === 'edit' && !editor) {
