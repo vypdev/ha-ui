@@ -1272,9 +1272,11 @@ async function assertRegistrySurface(scope: Page | FrameLocator) {
 }
 
 async function exerciseRegistryScroll(page: Page, parent: string, url: string) {
-  for (const {width, height, framed} of [
-    {width: 320, height: 440, framed: false}, {width: 1280, height: 900, framed: false},
-    {width: 320, height: 440, framed: true},
+  for (const {width, height, framed, filtersAsDialog} of [
+    {width: 320, height: 440, framed: false, filtersAsDialog: true},
+    {width: 871, height: 900, framed: false, filtersAsDialog: true},
+    {width: 1280, height: 900, framed: false, filtersAsDialog: false},
+    {width: 320, height: 440, framed: true, filtersAsDialog: true},
   ]) {
     await page.setViewportSize({width, height});
     const source = url + 'registry-scroll.html';
@@ -1302,13 +1304,28 @@ async function exerciseRegistryScroll(page: Page, parent: string, url: string) {
     assert.equal(await scope.locator('.data-row').count(), 62);
     await query.fill('Fixture');
     await table.getByRole('button', {name: 'Filters', exact: true}).click();
-    const filters = width <= 750 ? scope.getByRole('dialog', {name: 'Filters', exact: true}) : table.locator('aside');
+    const filters = filtersAsDialog ? scope.getByRole('dialog', {name: 'Filters', exact: true}) : table.locator('aside');
     await filters.getByRole('button', {name: 'Areas', exact: true}).click();
     await filters.getByRole('checkbox', {name: 'Hall', exact: true}).check();
-    if (width <= 750) await filters.getByRole('button', {name: 'Show 60 results', exact: true}).click();
+    if (filtersAsDialog) await filters.getByRole('button', {name: 'Show 60 results', exact: true}).click();
     else await table.getByRole('button', {name: 'Filters (1)', exact: true}).click();
     await filters.waitFor({state: 'hidden'});
     assert.equal(await scope.locator('.data-row').count(), 60);
+    if (width === 871) {
+      const addDevice = scope.getByRole('button', {name: 'Add device', exact: true});
+      await addDevice.waitFor();
+      const actionBox = await addDevice.boundingBox();
+      const queryBox = await query.boundingBox();
+      await body.hover({position: {x: 200, y: 120}});
+      await page.mouse.wheel(350, 0);
+      await page.waitForFunction(() => {
+        const scroll = document.querySelector('vyp-ha-data-table')?.shadowRoot?.querySelector('[part=scroll]');
+        return !!scroll && scroll.scrollLeft > 0;
+      });
+      assert.deepEqual(await addDevice.boundingBox(), actionBox);
+      assert.deepEqual(await query.boundingBox(), queryBox);
+      await body.evaluate(element => element.scrollTo({left: 0, behavior: 'instant'}));
+    }
     const before = (await query.boundingBox())!.y;
     await last.scrollIntoViewIfNeeded();
     assert.equal((await query.boundingBox())!.y, before);
@@ -1347,6 +1364,7 @@ async function exerciseRegistryScroll(page: Page, parent: string, url: string) {
     assert.equal(await query.inputValue(), 'Fixture');
     await table.getByRole('button', {name: 'Filters (1)', exact: true}).waitFor();
     assert.equal(await scope.locator('.data-row').count(), 60);
+    if (width === 871) assert.equal((await table.locator('.header-group').boundingBox())?.height, 57);
     assert.equal(await body.evaluate(element => element.scrollTop), position);
     assert.equal(await body.evaluate(element => element.matches(':focus')), true);
     assert.equal(await body.evaluate(() => window.scrollY), 0);
@@ -1811,8 +1829,9 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
       registrySectionNavigation: {routes: ['integrations', 'devices', 'entities', 'helpers'], breakpoint: [870, 871],
         reloadAndHistory: true, keyboardActivationPreservedFocus: true, stickyBottomBar: true,
         localizedIframe: true, isolatedSameDocumentRoutes: true},
-      registryScroll: {rows: 62, widths: [320, 1280], separateOriginIframe: true,
+      registryScroll: {rows: 62, widths: [320, 871, 1280], separateOriginIframe: true,
         onePageWithoutPager: true, fixedSearchAndNavigation: true, lastRowOpens: true,
+        wideBreakpointHorizontalScrollKeepsSearchAndAddDeviceFixed: true, wideBreakpointRestoresHeaderAndScroll: true,
         returnsFromEditorWithAcceptedSearchFiltersScrollAndFocus: true, emptyAfterSaveFocusesMain: true},
       registryColumns: {wideProportionalSizing: true, compactFixedBatteryWidth: 101, retainedHiddenColumn: true,
         metadataSearch: true, secondaryCellOpensDetailWithSearchRetained: true,

@@ -120,6 +120,13 @@ vyp-ha-app-shell:has(.reference-device-list[data-reference-registry-list])::part
   }
 }
 
+@container reference-configuration (width > 870px) {
+  [data-vyp-ha-context=standalone] > vyp-ha-app-shell:has(.reference-device-list[data-reference-registry-list])::part(main) {
+    /* The viewport background remains visible below the registry's scroll frame. */
+    box-shadow: inset 0 -1px var(--primary-background-color);
+  }
+}
+
 vyp-ha-app-shell[data-reference-device-detail] {
   container: reference-device-shell / inline-size;
 }

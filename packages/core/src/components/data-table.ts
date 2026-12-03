@@ -126,7 +126,11 @@ export class HaDataTable extends LitElement {
       letter-spacing: var(--ha-data-table-row-letter-spacing, .0178571429em);
     }
     .frame > :is(.toolbar, .pagination) { flex: none; }
-    .scroller { min-block-size: 0; max-block-size: var(--ha-data-table-max-height, 640px); overflow: auto; overscroll-behavior: contain; }
+    .scroller {
+      min-block-size: 0; max-block-size: var(--ha-data-table-max-height, 640px); overflow: auto; overscroll-behavior: contain;
+      --_table-header-position: sticky; --_table-header-size: auto; --_table-header-overflow: visible;
+      --_table-header-clip: none; --_table-sort-display: inline-flex;
+    }
     .row {
       position: relative; box-sizing: border-box; display: grid; grid-template-columns: var(--_table-wide); min-inline-size: var(--_table-min);
       align-items: center; min-block-size: var(--data-table-row-height, 60px);
@@ -135,7 +139,11 @@ export class HaDataTable extends LitElement {
     .frame[data-integrated] .data-row + .data-row { border-block-start: 1px solid var(--_table-border); }
     .frame[data-integrated] .data-row:not(:last-child)::after { content: none; }
     .frame[data-integrated] .data-row:last-child::after { inset-block-end: -1px; }
-    .header-group { position: sticky; inset-block-start: 0; z-index: 2; }
+    .header-group {
+      position: var(--_table-header-position); inset-block-start: 0; z-index: 2;
+      inline-size: var(--_table-header-size); block-size: var(--_table-header-size);
+      overflow: var(--_table-header-overflow); clip-path: var(--_table-header-clip);
+    }
     .header { min-block-size: var(--ha-data-table-header-height, 57px); background: var(--_table-surface); }
     .cell { min-inline-size: 0; padding: 8px var(--ha-space-4, 16px); overflow-wrap: anywhere; }
     .cell[data-numeric] { text-align: end; font-variant-numeric: tabular-nums; }
@@ -189,7 +197,7 @@ export class HaDataTable extends LitElement {
     button { appearance: none; border: 0; outline: 0; padding: 0; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; text-align: start; cursor: pointer; }
     button:disabled { opacity: .5; cursor: not-allowed; }
     button:focus-visible, .scroller:focus-visible { outline: 2px solid var(--ha-color-focus, var(--primary-color, #00639c)); outline-offset: -2px; }
-    .sort { display: inline-flex; gap: 4px; align-items: center; min-block-size: 40px; font-weight: var(--ha-font-weight-medium, 500); }
+    .sort { display: var(--_table-sort-display); gap: 4px; align-items: center; min-block-size: 40px; font-weight: var(--ha-font-weight-medium, 500); }
     .sort svg { inline-size: 18px; block-size: 18px; flex: none; }
     .summary { display: none; color: var(--_table-secondary); margin-block-start: 4px; }
     .row-command { display: block; inline-size: 100%; min-block-size: 32px; }
@@ -233,10 +241,11 @@ export class HaDataTable extends LitElement {
     @container ((width <= 870px) and (not style(--ha-integrated-table-layout: wide))) {
       .table-tools { flex-wrap: nowrap; gap: var(--ha-space-4, 16px); }
       .table-tools vyp-ha-menu { flex: none; white-space: nowrap; }
-      .frame[data-integrated]:not([data-selection]) .header-group {
-        position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%);
+      /* Keep the query on the scroll container when the header moves out of flow. */
+      .frame[data-integrated]:not([data-selection]) .scroller {
+        --_table-header-position: absolute; --_table-header-size: 1px; --_table-header-overflow: hidden;
+        --_table-header-clip: inset(50%); --_table-sort-display: none;
       }
-      .frame[data-integrated]:not([data-selection]) .header .sort { display: none; }
       .frame[data-integrated] :is(.header, .data-row) {
         grid-template-columns: var(--_table-narrow-integrated); min-inline-size: var(--_table-narrow-integrated-min);
       }

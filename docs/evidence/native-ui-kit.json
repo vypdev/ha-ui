@@ -16671,6 +16671,61 @@
     },
     "remaining": "The shadow at 871 CSS pixels still depends on the desktop scroll composition in WebKit. A diagnostic override of the table overflow reduces the discrepancy. Desktop parity with operational scrolling, other whole-screen differences, physical devices, Companion and matching-head remote acceptance remain open."
   },
+  "registryDesktopHeaderAndSurfaceQualification": {
+    "reference": "Home Assistant Core 2026.11.3 / frontend 20261028.8 in the isolated lab. Stock and installed pages use the same 30 synthetic records, local badges, theme and Spanish locale. The lab locale was restored and read back.",
+    "upstream": ["https://github.com/home-assistant/frontend/blob/20261028.8/src/layouts/hass-tabs-subpage.ts", "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/data-table/ha-data-table.ts"],
+    "baseline": {"revision": "e6776c28933598dfdb0ea4bfbdd00c26b50ad32a", "coreArchiveSha256": "d82dc0be110069123bfbfdbad096215229c4123a14298dd590a54cca1e72a4f4"},
+    "candidate": {"dataTableSourceSha256": "d883c66449085a8a916d7f12f7868eaa235057d7597d4a4b0a0535abc6c06504", "referenceStylesSha256": "a68a998af5438dbc51d580a1ee7f8579e9b7f38eae0e3fa37f4c7b0e94891c09", "installedJourneySourceSha256": "87294c2a71b4132be806aae3de2b70a9cb650562db8621d8782d8e0b0910561a", "coreCohort": "sha256:8afbd47bf8f7f7ec758f775e413ba269d5e37e5176fb7024483b4b3a72443cac", "reproducibleCoreArchiveSha256": "cb05226f0ad42f806e69349b5438336740488316ce581ebcc7f05f73b864a46d"},
+    "desktopReturn": {
+      "fixtureRowsAfterFiltering": 60,
+      "viewportWidthCssPixels": 871,
+      "registryContentWidthCssPixels": 615,
+      "chromiumBefore": {"savedScrollTop": 2979, "returnedScrollTop": 2922, "headerHeightAfterReturn": 1},
+      "chromiumAfter": {"savedScrollTop": 2979, "returnedScrollTop": 2979, "headerHeightAfterReturn": 57},
+      "causeAndChange": "At the wide breakpoint Chromium kept the visually clipped compact header after reattaching the table. The compact header rules now set the layout values on the scroller and the header inherits them. The 57 CSS pixel wide header stays present when returning.",
+      "installedAssertions": "Chromium, Firefox and WebKit pass list, detail and editor journeys in standalone, a separately served frame and an embedded document. In the 871 CSS pixel standalone registry a real horizontal wheel scroll keeps search and Add device in place. Opening a device, cancelling its editor and returning preserves the header height, search, facets, scroll and focus."
+    },
+    "viewportEdge": {
+      "change": "The desktop standalone registry paints the existing one-pixel viewport edge with the host background token below the table. The compact view keeps its existing bottom navigation presentation.",
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "engines": {"chromium": "156.0.8078.4", "firefox": "157.0", "webkit": "27.2"},
+      "viewportWidthsCssPixels": [768, 871, 1280],
+      "heightCssPixels": 840,
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "stages": ["resting", "search"],
+      "configurations": 36,
+      "pairedVisualStages": 72,
+      "perEngine": {
+        "chromium": {"visualStages": 24, "improvedWholeFrames": 16, "wholeFramePixelsChangedBeforeAndAfter": [45616, 32516], "floatingCropPixelsChangedBeforeAndAfter": [3844, 116]},
+        "firefox": {"visualStages": 24, "improvedWholeFrames": 16, "wholeFramePixelsChangedBeforeAndAfter": [18805, 5693], "floatingCropPixelsChangedBeforeAndAfter": [3869, 141]},
+        "webkit": {"visualStages": 24, "improvedWholeFrames": 16, "wholeFramePixelsChangedBeforeAndAfter": [53940, 40828], "floatingCropPixelsChangedBeforeAndAfter": [19646, 15918]}
+      },
+      "webkitLight1280LtrWholeFrameBeforeAndAfter": [1428, 404],
+      "webkitLight1280LtrFloatingCropBeforeAndAfter": [241, 8],
+      "webkitLight871LtrFloatingCropBeforeAndAfter": [4180, 3947],
+      "samePackageIsolation": "A separate comparison used the baseline core archive for both example revisions. Floating crop counts match the final-package comparison in every pair. The whole-frame improvement count matches in 69 of 72 pairs and varies by 12 to 28 pixels in the other three Chromium search pairs. Row geometry, row order and glyph differences remain stable in all 72 pairs."
+    },
+    "desktopWebKitScrollDiagnosis": "At 871 CSS pixels real horizontal wheel input moves the baseline kit scroller by 180 CSS pixels. Moving functional overflow to an outer wrapper, inner wrapper, frame or host retains the 4,180-pixel light WebKit difference before the edge correction. At 1,051 and 1,052 CSS pixels the searched frame can show the same difference with equal scrollWidth and clientWidth. The overflow-visible control reduces the crop to 241 pixels while removing the tested scrolling mechanism. Main height, frame clipping, sticky-header promotion and moving the action through ordinary page layers did not remove the difference.",
+    "sourceVerification": {"workspaceCheck": "passed", "testsPassed": 3160, "testFilesPassed": 233, "authoredFilesCovered": 289, "coveragePercentInAllFourMetrics": 100},
+    "receiptSha256": {
+      "installedComparison": "698c522bbd577bcb6f7d62845f536aec8d666e2dc9f592d2fec470a970b1a9a7",
+      "samePackageEdgeIsolation": "3a95fb9fc7bfa096f2563eb92bd7cea62ef80332eb19193dcf1b5ba70d798ef5",
+      "geometryAndLayerProbe": "ad15e14cfb4421fd5be8aec788cd1573ad7153d76f1e0efc56cba988e3ef52d1",
+      "tableLayoutProbe": "01e2d8ec45ff8eb71c421b79565616bb71af615f80c9f3c137b4df7ab30242ca",
+      "scrollOwnershipProbe": "aec68f6fce7382b1937e60e4d8cf113ddb022ce4104f185e3d4d8bb9c132737a",
+      "edgeIsolationProbe": "5048fdef3f8d79bb37b80b7cdc16c1f764e803dc9114a9a2999659c64ea6d4e2",
+      "chromiumBaselineReturn": "bb7875a685582f076576ac059d67de9a35212fb07d1ac6275ab6589c5b6533e1",
+      "chromiumFixedReturn": "108f685b86002d36e92d8787383efa80abffdde9eb4c087dc538f2e359907d4f",
+      "installedReferenceChromium": "d646ca24a53d02b2b5449e22f5fd8cdd83e319e3c7ea305b8edad8ddfc58e451",
+      "installedReferenceFirefox": "62e48d89ee365300878290343a2142eec64aecc78b0a7b51d05473bf191267d7",
+      "installedReferenceWebKit": "e76cf168da9a0023875a02da873c937e470765e83c926451fd2c21461a3a9a1e",
+      "sourceSuite": "b1c115048272781186f073264b7f79d2a31639710df43bb94da75e989ddc0b7f",
+      "installedVisualProgram": "34cc0105c72c51faed025dff27afaebce0ddef87d19514852af2d8a2bbb379d6",
+      "typeCheck": "65f6a3a697df12646e67aa35f62295737587d2b1d248a1855424b700fe662bbb"
+    },
+    "remaining": "Light WebKit at 871 CSS pixels still shows a shadow discrepancy while scrolling works. Other whole-page differences, physical mobile hardware, Companion and matching-head remote acceptance remain open."
+  },
   "registryToolbarAndFloatingRasterQualification": {
     "reference": "Home Assistant Core 2026.11.3 and frontend 20261028.8. Both sides used the same projected synthetic registry data. The closed-list comparison searched for Back Garden. Copy stayed in en-US and the native hosts received matching direction attributes and legacy direction tokens. The lab registry stayed unchanged.",
     "baseline": {"revision": "99ed43364577f394bb562c83bff3099bbda5e52c", "coreArchiveSha256": "b5f2653f95eb4c6bd27c2458e0a17a301df9990f6f51d51d8c4aa80eb9f21b3e"},
