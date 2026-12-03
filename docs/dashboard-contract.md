@@ -76,6 +76,8 @@ can be overridden so the application can show domain-specific wording.
 The live HA Overview in Spanish dark mode measured a 56 px horizontal tile,
 a 36 px icon surface and a 16 px section heading. The shared renderer uses
 those dimensions. An actionable icon has an independent 44 px hit target.
+Tile glyphs use inline vertical alignment within the icon surface, matching
+the placement of Home Assistant's SVG icon.
 Tile name and state use Home Assistant's primary and secondary tile typography
 variables, including 0.1 px and 0.4 px letter spacing respectively. The
 reference sources are the [tile container](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/tile/ha-tile-container.ts),

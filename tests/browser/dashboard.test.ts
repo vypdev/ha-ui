@@ -47,7 +47,10 @@ test('follows horizontal tile geometry, paints availability and keeps accepted s
   expect(surface.getBoundingClientRect().height).toBe(56);
   expect(root.querySelector('.icon-shape')?.getBoundingClientRect().width).toBe(36);
   expect(root.querySelector('.icon-shape')!.getBoundingClientRect().left - surface.getBoundingClientRect().left).toBe(10);
-  expect(root.querySelector('.icon-shape svg')?.getBoundingClientRect().width).toBe(24);
+  const glyph = root.querySelector('.icon-shape svg')!;
+  expect(glyph.getBoundingClientRect().width).toBe(24);
+  expect(getComputedStyle(glyph).display).toBe('inline-block');
+  expect(getComputedStyle(glyph).verticalAlign).toBe('middle');
   expect(root.querySelector('path')?.getAttribute('d')).toBe(iconPath);
   expect(root.querySelector('bdi')?.textContent).toBe('21,5 °C');
   expect(root.querySelector('bdi')?.lang).toBe('es');
