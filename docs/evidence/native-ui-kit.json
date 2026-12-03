@@ -873,7 +873,7 @@
       ],
       "scenario": "Public chips and badges support inert status, selection and remove intents with accessible labels; not private select-only markup.",
       "status": "partial",
-      "evidence": "The installed Linux ARM64 matrix matched 156 Chip and 60 Badge frames across Chromium, Firefox and WebKit. The first-Tab matrix across a root page and two iframe origins matched all 24 headless Chromium pairs. Windowed SwiftShader matched 17 first frames and all 24 after pointer exit. The two iframe differences each affect one pixel and match the original chip's own change after hover exit. The independent density matrix matched all recorded first-Tab captures at DPR 1.25 and 2. Desktop zoom covers 32 native 200% Chromium and Firefox journeys and 24 native Safari journeys. Android and iOS Companion passed authenticated Ingress journeys in an emulator or simulator with trusted touch and visible software keyboard input. See chipFirstTabAcrossFrames, chipChromiumRenderersQualification, chipNativeSafariZoomQualification and installedIosCompanionChipBadgeJourney. Hardware-accelerated Linux, final-revision CI and physical mobile and Companion qualification remain open. VoiceOver is deferred."
+      "evidence": "The installed Linux ARM64 matrix matched 156 Chip and 60 Badge frames across Chromium, Firefox and WebKit. The first-Tab matrix across a root page and two iframe origins matched all 24 headless Chromium pairs. Windowed SwiftShader matched 17 first frames and all 24 after pointer exit. The two iframe differences each affect one pixel and match the original chip's own change after hover exit. The independent density matrix matched all recorded first-Tab captures at DPR 1.25 and 2. Desktop zoom covers 32 native 200% Chromium and Firefox journeys and 24 native Safari journeys. Android and iOS Companion passed authenticated Ingress journeys in an emulator or simulator with trusted touch and visible software keyboard input. See chipFirstTabAcrossFrames, chipChromiumRenderersQualification, chipNativeSafariZoomQualification and installedIosCompanionChipBadgeJourney. The matching-head Linux ARM64 CI passed all 156 Chip and 60 Badge frames, including zero changed pixels for Chromium Assist focus in light and dark. See installedNativeKitRemoteQualification. The separate first-Tab windowed hardware-accelerated Linux check and physical mobile and Companion qualification remain open. VoiceOver is deferred."
     },
     {
       "id": "HAUI-NativeKit-I46-C029",
@@ -963,7 +963,7 @@
       ],
       "scenario": "Search/filter/action pattern exposes query, clear, active filters, result count, loading/empty/error and typed intents without owning data fetch.",
       "status": "partial",
-      "evidence": "The shared renderer and all four installed bindings implement controlled search, filter groups, counts, result states and commands. The integrated table filter pane matches the native 750/751 px available-width transition, with accordion groups, an adaptive modal and dock geometry. All 42 modal rectangles and 18 dock widths and inline offsets matched the installed original. The four registry groups and floor hierarchy match the original's combined result counts and rows in three engines, including through Supervisor Ingress. Standalone SearchFilters and the ready count, IME, veto, retry and toolbar focus remain covered. See registrySearchPlaceholderQualification, installedFilterPaneQualification and installedRegistryFacetsQualification. The installedCompactQueryGeometryAndTouch comparison matches the populated query box and clear glyph in all 48 cases and verifies 12 paired coarse-pointer journeys. The installedWideQueryGeometryAndTouch comparison aligns the first row in 24 wide touch cases and verifies query focus and clear activation at the adjacent targets. The installedRegistrySearchInlineEndQualification matches all 132 query input rectangles and placeholders with the original, including the corrected 871 CSS pixel width, and verifies the clear target with trusted touch. The installedIosRegistrySearch comparison verifies native iOS keyboard handling, viewport scale and zoom. The installedAndroidCompanionRegistryJourney verifies touch input, the search targets, live appearance, editor cancellation and rotation. The installedIosCompanionRegistryJourney verifies touch and text input at scale 1, live appearance, clear and editor cancellation in the official simulator build. Full-page raster, final remote CI and physical-device acceptance remain pending."
+      "evidence": "The shared renderer and all four installed bindings implement controlled search, filter groups, counts, result states and commands. The integrated table filter pane matches the native 750/751 px available-width transition, with accordion groups, an adaptive modal and dock geometry. All 42 modal rectangles and 18 dock widths and inline offsets matched the installed original. The four registry groups and floor hierarchy match the original's combined result counts and rows in three engines, including through Supervisor Ingress. Standalone SearchFilters and the ready count, IME, veto, retry and toolbar focus remain covered. See registrySearchPlaceholderQualification, installedFilterPaneQualification and installedRegistryFacetsQualification. The installedCompactQueryGeometryAndTouch comparison matches the populated query box and clear glyph in all 48 cases and verifies 12 paired coarse-pointer journeys. The installedWideQueryGeometryAndTouch comparison aligns the first row in 24 wide touch cases and verifies query focus and clear activation at the adjacent targets. The installedRegistrySearchInlineEndQualification matches all 132 query input rectangles and placeholders with the original, including the corrected 871 CSS pixel width, and verifies the clear target with trusted touch. The installedIosRegistrySearch comparison verifies native iOS keyboard handling, viewport scale and zoom. The installedAndroidCompanionRegistryJourney verifies touch input, the search targets, live appearance, editor cancellation and rotation. The installedIosCompanionRegistryJourney verifies touch and text input at scale 1, live appearance, clear and editor cancellation in the official simulator build. The newer installedIosCompanionVisibleRegistryKeyboardJourney verifies keys tapped on the native software keyboard, the live appearance update, draft discard and retained search. Matching-head installed references passed in CI. Full-page raster and physical-device acceptance remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C038",
@@ -1139,8 +1139,8 @@
         "HAUI-I46-R10"
       ],
       "scenario": "Packed core and all four bindings exercise each new public family, theme assets and three pages through actual installed artifacts.",
-      "status": "partial",
-      "evidence": "The four installed bindings exercise the new families and the native reference app runs all three pages against its installed core archive. The same packed core built the Supervisor app used in the native Ingress matrix. Chip and Badge passed their installed phase in GitHub run 46793035046. The full retained suite still requires a green run on the final revision."
+      "status": "passed for current increment",
+      "evidence": "Matching-head GitHub CI installed all five archives and exercised the public families, the four bindings and the list, detail and edit pages. The reference app passed same-document, separately served frame and standalone journeys with live appearance. The Supervisor lab also exercised native Ingress. See installedNativeKitRemoteQualification and installedIosCompanionVisibleRegistryKeyboardJourney."
     },
     {
       "id": "HAUI-NativeKit-I46-C055",
@@ -1152,8 +1152,8 @@
         "HAUI-I46-R11"
       ],
       "scenario": "Next.js, Nuxt and SvelteKit verify new export server-import, client registration and hydration boundaries, not only framework interoperability.",
-      "status": "partial",
-      "evidence": "Shipped CSS/fonts and retained component server/client boundaries pass in actual Next.js, Nuxt and SvelteKit. The color normalization helper is isolated from the pure picker declarations. A clean offline install compiles the retained TypeScript consumer with lib ES2024 and without DOM or ambient types. See registryReturnQualification. Final-revision remote qualification remains open."
+      "status": "passed for current increment",
+      "evidence": "Shipped CSS/fonts and retained component server/client boundaries pass in actual Next.js, Nuxt and SvelteKit. The color normalization helper is isolated from the pure picker declarations. A clean offline install compiles the retained TypeScript consumer with lib ES2024 and without DOM or ambient types. See registryReturnQualification. The matching-head CI also passed the actual Next.js, Nuxt and SvelteKit checks. See installedNativeKitRemoteQualification."
     },
     {
       "id": "HAUI-NativeKit-I46-C056",
@@ -1183,7 +1183,7 @@
       ],
       "scenario": "Real touch/virtual keyboard and Companion contexts receive explicit device/human evidence; absent execution stays pending and blocks the corresponding claim.",
       "status": "partial",
-      "evidence": "Official Android Companion opened genuine Supervisor Ingress in an Android 17 emulator. With the visible Android keyboard, the installed reference filtered to one result, opened the device and editor, showed required-name validation, canceled, saved a new name, and returned to the retained search. The keyboard boundary matched the stock editor in both reference appearances. A downward swipe closed a clean editor and preserved a typed draft. Official iOS Companion passed the protected registry search and editor journey with native touch and simulator key input. The stock and installed WKWebView searches displayed the accessory bar. A separate iOS simulator journey entered draft text by tapping a visible software key in the protected Chip and Badge fixture and preserved the draft and selection through live appearance updates. Physical devices and an iOS Companion registry replay with visible software keys remain pending. See androidCompanionCurrentIngressQualification, registryEditorSheetTouchQualification, installedIosCompanionRegistryJourney and installedIosCompanionChipBadgeJourney."
+      "evidence": "Official Android Companion opened genuine Supervisor Ingress in an Android 17 emulator. With the visible Android keyboard, the installed reference filtered to one result, opened the device and editor, showed required-name validation, canceled, saved a new name, and returned to the retained search. The keyboard boundary matched the stock editor in both reference appearances. A downward swipe closed a clean editor and preserved a typed draft. Official iOS Companion passed the protected registry search and editor journey with native touch and simulator key input. The stock and installed WKWebView searches displayed the accessory bar. A separate iOS simulator journey entered draft text by tapping a visible software key in the protected Chip and Badge fixture and preserved the draft and selection through live appearance updates. The subsequent official iOS Companion registry replay used visible native keys with trusted input, matched the stock keyboard viewport transition, retained the query during live appearance and restored it after discarding a draft. Physical Android and iOS remain pending. See androidCompanionCurrentIngressQualification, registryEditorSheetTouchQualification, installedIosCompanionChipBadgeJourney and installedIosCompanionVisibleRegistryKeyboardJourney."
     },
     {
       "id": "HAUI-NativeKit-I46-C059",
@@ -1194,7 +1194,7 @@
       ],
       "scenario": "All retained baseline/delivery/field/textarea cases and strict full global/per-file coverage and architecture/typing gates remain enabled and pass.",
       "status": "passed for current increment",
-      "evidence": "The compact-reading source revision passed strict checks, 3,105 tests across 233 test files and full coverage. All 18 package phases, four SSR phases, four production browser phases and 16 static catalog phases passed in the pinned Linux ARM64 image. See compactReferenceLocalQualification. GitHub CI remains a separate check."
+      "evidence": "Matching-head GitHub CI passed strict checks and 3,159 source tests across 233 files with 100 percent in all four coverage metrics. All 19 package checks, four SSR checks, four browser-engine checks and 17 static catalog checks passed in the pinned Linux ARM64 image. See installedNativeKitRemoteQualification."
     },
     {
       "id": "HAUI-NativeKit-I46-C060",
@@ -1205,7 +1205,7 @@
       ],
       "scenario": "Catalog ownership/generated view, docs, public exports, examples, licences and source-to-artifact identities agree under the original pinned SDK validator.",
       "status": "passed for current increment",
-      "evidence": "Original pinned SDK catalog validation, explicit identities, CSS exports and shipped source/assets/licence integrity pass; later families still required"
+      "evidence": "The unchanged pinned SDK passed catalog validation on the matching GitHub CI revision. The retained artifact manifest was bound to that source SHA and all five package digests were independently verified. See installedNativeKitRemoteQualification."
     },
     {
       "id": "HAUI-NativeKit-I46-C061",
@@ -9418,9 +9418,9 @@
     }
   },
   "remainingLimits": [
-    "Installed common primitives, application composition, HA presentation and context consumers have recorded evidence. Whole-page visual comparisons and final-revision acceptance remain open.",
+    "Installed common primitives, application composition, HA presentation and context consumers have matching-head CI evidence. Whole-page raster agreement and the separate remote Copilot assessment remain open.",
     "The remaining native 200% zoom matrix includes Menu and Expansion, which already passed Spanish and dark at 320px in desktop Chrome. The independent stock textarea comparison is recorded for light and dark with Chromium paint residuals.",
-    "Physical touch, virtual keyboard and Companion evidence remain pending on Android and iOS. Both official Companion apps have authenticated Ingress journeys in an emulator or simulator. A visible software keyboard entered text in the Android registry and the iOS Chip and Badge fixture. The iOS Companion registry used simulator key input with the accessory bar visible; MobileSafari independently passed the registry search journey with visible software keys. VoiceOver is deferred at the user's request.",
+    "Physical touch, virtual keyboard and Companion evidence remain pending on Android and iOS. Both official Companion apps have authenticated registry Ingress journeys with visible software keyboard input in an emulator or simulator. The iOS Chip and Badge fixture and MobileSafari also have independent visible-keyboard journeys. VoiceOver is deferred at the user's request.",
     "No package publication, deployment or application adoption is asserted"
   ],
   "installedTextareaThemeComparison": {
@@ -11607,6 +11607,60 @@
     },
     "limitations": "The orchestration budget increase is not a successful CI result. New matching-head execution must complete every phase; Menu/Expansion WIP remains excluded.",
     "currentQualification": "Tooltip42fcd41 matching-head CI, Commit, Branch Sync and PR workflows all succeeded; current Menu/Expansion source cohort still awaits its own matching-head remote qualification."
+  },
+  "installedNativeKitRemoteQualification": {
+    "sourceRevision": "badda93dc5cf0caf436327431d913820217b8260",
+    "ci": {
+      "run": "https://github.com/vypdev/ha-ui/actions/runs/47135781991/attempts/2",
+      "job": "https://github.com/vypdev/ha-ui/actions/runs/47135781991/job/144369146199",
+      "conclusion": "success",
+      "environment": "Pinned Playwright Linux ARM64 container for source, package and browser verification",
+      "sourceTests": 3159,
+      "sourceTestFiles": 233,
+      "coveragePercentAllFourMetrics": 100,
+      "packageChecks": 19,
+      "ssrChecks": 4,
+      "engineChecks": 4,
+      "staticCatalogChecks": 17,
+      "originalPinnedSdkCatalog": "passed"
+    },
+    "artifact": {
+      "url": "https://github.com/vypdev/ha-ui/actions/runs/47135781991/artifacts/15743964427",
+      "sha256": "835ca61ca53633d4ce46a7e939b0256650ae1ccfb64cb8511c27047129b277f8",
+      "packageCandidateId": "f093e51234ecc2b10215a76880b6dbee3844e6934a752f33e1c930e5b9709d1a",
+      "verifiedPackageArchives": 5,
+      "coreArchiveSha256": "de49e624bcdd803b7bd9229c051b045f60d2a9fbdacef155c48116496c19ba10",
+      "coreUncompressedTarSha256": "cac3a0dba6e272ac0defd5db0477ec07b314c49e78593b6ac6acfcb347fa9776",
+      "companionComparison": "The CI core and the iOS Companion core archive differ at the gzip layer. The decompressed tarballs have identical SHA-256 digests and all 494 members match."
+    },
+    "installed": {
+      "referencePages": ["list", "detail", "edit"],
+      "referencePageContexts": ["same document", "separately served frame at the Ingress-style subpath", "standalone"],
+      "liveAppearance": true,
+      "frameworks": ["React", "Vue", "Angular", "Svelte"],
+      "productionSsr": ["Next.js", "Nuxt", "SvelteKit"],
+      "engines": {"Chromium": "156.0.8078.80", "Firefox": "157.0", "WebKit": "27.2"},
+      "coexistenceJourneys": 6,
+      "exactWholeChipFrames": 156,
+      "exactWholeBadgeFrames": 60,
+      "chromiumAssistFocusChangedPixels": {"light": 0, "dark": 0},
+      "focusComparisonPolicy": "Every pixel matches a single raw whole frame from the independent original capture set. The CI matrix and the separate strict first-Tab windowed hardware check use different launch conditions."
+    },
+    "receiptSha256": {
+      "chip": "daf821bd5568829d73ba582f3a7effe1ab1d75e07863ae453ad5f93c403fbaa2",
+      "badge": "dde0e57258731457f78f5f8100790044acc08c3d6e88b27063b172f776be6201",
+      "referencePages": "1ffe6b08c43ab9ca365d426c3b4d7eb4323f7cba8b7a8359a3f5ffd24d0f0f2f",
+      "coexistence": "ad108f519ea10cb662eb1d99992169634b3193cd6146a708692167bd6c8f2aac",
+      "frameworks": "ca0435bc783b0ba08708b0890fa868785fb29b68791834356e835ca718b5286c"
+    },
+    "copilotAssessment": {
+      "check": "https://github.com/vypdev/ha-ui/runs/144384732617",
+      "conclusion": "failure",
+      "error": "validation.evidence-unavailable",
+      "reason": "time-budget",
+      "verifiedBatches": 0
+    },
+    "remaining": "Whole-page raster differences, first-Tab focus on windowed hardware-accelerated Linux, physical Android and iOS, and the separate Copilot assessment remain open."
   },
   "qualifiedTooltip42RemoteQualification": {
     "sourceRevision": "42fcd41b64194b7c636ccd3900050649a763bb58",
@@ -14202,7 +14256,7 @@
       "registrationCleanup": "a5e36097524d194df284c9fb9fa4ea7b9762665cf3b1036a1ca0f84cbfb2e74f",
       "routeCleanup": "d99c6a956a5728937b7ec93d5267b075f8efcc57c38649f14dc487b64ec559c4"
     },
-    "remaining": "Physical Companion and registry search and editor acceptance with the visible iOS Companion software keyboard remain open. The field in this fixture is application-owned."
+    "remaining": "Physical Companion remains open. This fixture uses an application-owned field. See installedIosCompanionVisibleRegistryKeyboardJourney for the protected registry search and editor."
   },
   "menuFocusHistory": {
     "referenceFrontend": "20261028.8",
@@ -15852,7 +15906,67 @@
       "stockFocusedCapture": "091cd12f16098763cbe98078f0b6f83894c91f17f9b1d1181b59fbf8f9d8802e",
       "cleanup": "05099b782e98dd0fa4cf3621341459e513458db349c640fa9c5fba28a57585b0"
     },
-    "remaining": "Physical Android and iOS including the iOS Companion software keyboard, whole-page raster agreement and final remote acceptance remain open."
+    "remaining": "Physical Android and iOS, whole-page raster agreement and final remote acceptance remain open. The later installedIosCompanionVisibleRegistryKeyboardJourney verifies visible keys in the official iOS simulator app."
+  },
+  "installedIosCompanionVisibleRegistryKeyboardJourney": {
+    "candidate": {
+      "revision": "d984264253fe4973f5aba3aaa95a8e8db184a64d",
+      "coreArchiveSha256": "9a2d7477f443648cf48ef612f5bb3e88df20c8eb83c0c66c0e93afdd75ad5078",
+      "coreCohort": "sha256:c9d6a3c8c4a980f9b5bf4305b4b93fedf8ef07545be925405058adce47fe765c"
+    },
+    "environment": {
+      "device": "iPhone 18 Pro Simulator, iOS 27.2, device pixel ratio 3",
+      "officialCompanion": "2026.12.0, simulator bundle io.robbie.HomeAssistant.dev",
+      "sourceRevision": "fb2ed4d2c8fe3d58e346506896366354bee16c98",
+      "officialCiRun": "https://github.com/home-assistant/iOS/actions/runs/46364817405",
+      "officialCiArtifactId": 15353477756,
+      "simulatorArchiveSha256": "0be86cdd602b5c1b29f42f7cab2fb6b2c3deed40fa75cfeab70bdc8692056c4d",
+      "homeAssistant": "Home Assistant OS 18.4, Core 2026.11.3 / frontend 20261028.8, Supervisor 2026.11.0, isolated fixture"
+    },
+    "transport": {
+      "context": "The official app authenticated to the isolated Home Assistant lab and opened the installed registry through Supervisor Ingress. The loopback observer checked response bytes before adding observation to the page.",
+      "matchingProtectedResponses": 28,
+      "distinctProtectedAssets": 17,
+      "observedBrowserErrors": 0
+    },
+    "search": {
+      "fixtureDevices": 5,
+      "matchingDevices": 1,
+      "visibleKeyTaps": {"englishLightLtr": 9, "spanishDarkRtl": 9},
+      "assertions": "Native XCTest tapped individual visible keys. The browser reported trusted insertText events and filtered the list to a single result. The live update in the same frame switched to Spanish, dark theme and RTL while retaining focus, the keyboard and the query. A trusted Clear touch restored all five results and input focus, and retyping the query restored the single result."
+    },
+    "stockComparison": {
+      "scope": "The same official app opened the unmodified Home Assistant Devices search. A native XCTest touch focused the input and tapped the visible Z key. Its trusted insertText event and the viewport transition matched the corresponding behavior in Ingress.",
+      "restingSearchInputDimensionsCssPixels": [262, 38],
+      "hostBeforeKeyboardCssPixels": [402, 874],
+      "hostWithKeyboardCssPixels": [402, 478],
+      "hostKeyboardReductionCssPixels": 396,
+      "ingressFrameCssPixels": [402, 738],
+      "viewportScale": 1,
+      "stockRegistryMutations": 0
+    },
+    "editor": {
+      "assertions": "Native touches opened the result and its editor. Two trusted software key events changed the draft. Cancel returned focus to Editar dispositivo. Reopening confirmed the original name, and returning to the list restored the query and its single result.",
+      "verification": "The first XCTest stopped after Cancel because its broad label selector also matched the read-only detail field. The recorded browser events verified closure and focus. A follow-up XCTest in the same logged-in run independently passed draft discard and query restoration. The stock native keyboard baseline also passed."
+    },
+    "cleanup": "Removed one synthetic Mobile App registration and verified the original registration set. Verified the absence of the Supervisor test route and its transfer files. Stopped the test processes and removed the temporary simulator.",
+    "receiptSha256": {
+      "candidate": "061028485740125edd00db8897f6bcb88d4ec9ab7e91f1dfc5860ee774067818",
+      "stock": "84ac2b8badd14e77ae396f61861971b54338bdbb1dce22c980930d12211e69f4",
+      "liveAppearance": "cf7b850828d8b6ecba06d2cbbff6c020036a280e415aecffaa61cfafe6bdfb1a",
+      "protectedAssetManifest": "7d595ea2d54199a22b073559031afc061e8b9900279712de23a10b5e7fcce581",
+      "candidateTestLog": "967bd5b4b740a400e41b01e8af315ae556920288c41422372ae7bd19c7dba6b2",
+      "draftAndReturnTestLog": "71908641d02571cfe21b72c592044db9b60e4442f1474af11087b39d2e4140d9",
+      "stockTestLog": "8ce020f3d9ae501421a2f3ab4ae8bd7a2dcdf030c954183b5459",
+      "searchCapture": "3341afeb64adcfbdbe04c3e9df0ad30327426b1a1ea1cd45e024d5e3e8d38eec",
+      "localizedSearchCapture": "11b7b96a0eb7a7ba98a2aec61aaf53983555115831b1172f4d8ecad8874c5366",
+      "editorCapture": "b99f462e3aad2fedff0fe51a7cf0c567c08c708779bb4a5c09210a7a321186d2",
+      "returnCapture": "b8be75fd5551bfbffac2cceaffd14218acedbc1fd767f07c71d705fbc27ff77b",
+      "stockCapture": "40c0f0a27ac2b2310bce25dab190fd6f6b0b98bf7e4d643586b5e4617b5e50ae",
+      "registrationCleanup": "a5e36097524d194df284c9fb9fa4ea7b9762665cf3b1036a1ca0f84cbfb2e74f",
+      "routeAbsence": "d0e3a4ea76782cc53ee4f374a0a27b8871fcde95666d8b297f92ec231aae70cb"
+    },
+    "remaining": "Repeat on physical iOS and Android and complete whole-page raster and remote acceptance."
   },
   "installedRegistrySearchInlineEndQualification": {
     "reference": "Home Assistant OS 18.4, Core 2026.11.3 / frontend 20261028.8 in the isolated lab. The harness projects the same 63 synthetic devices, two battery readings and five integrations with their ten light and dark brand assets into both installed reference builds. The original shows Spanish naturally in LTR. The RTL runs invert the original layout while retaining its Spanish strings. The original lab language preference was restored. The registry was read without changing its records.",
