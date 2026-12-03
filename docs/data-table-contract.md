@@ -125,7 +125,10 @@ layouts while typing and clearing. The wide Clear search button retains a
 the text field and keeps the icon in its native position. When the table starts
 an application shell page, enable `compactToolbar` to use the same search field
 in the compact page header. The input, its selection and focus persist while
-the container changes width. [Application shell contract](shell-contract.md)
+the container changes width. On touch devices running iOS WebKit, focusing the
+search keeps the default text size, touch area, and page scale. The host controls
+its own viewport and zoom settings.
+[Application shell contract](shell-contract.md)
 
 Project one default-size IconButton or Menu into `search-action` to add a command beside the compact search field. The command comes after the search input and its clear button in keyboard order, before the table filters. Inside an application shell with `compactToolbar` enabled, the shell's breakpoint controls the table presentation. The wide layout puts page actions in the header and keeps the table controls on one horizontally scrollable row. React accepts a `searchAction` prop, Vue a `searchAction` slot, Svelte a `searchAction` snippet, and Angular the native `slot="search-action"` attribute.
 

@@ -60,6 +60,7 @@ export class HaSearchFilters extends LitElement {
       color: var(--_secondary); background: var(--_surface);
     }
     [data-compact] .search {flex-basis: 100%;}
+    .query {display: contents;}
     .search:focus-within {outline: 2px solid var(--_focus); outline-offset: -2px;}
     .search svg, button svg {flex: none; inline-size: 20px; block-size: 20px; fill: currentColor;}
     input[type=search] {
@@ -159,6 +160,24 @@ export class HaSearchFilters extends LitElement {
     }
     :host([data-vyp-ha-table-toolbar]) .search input {
       padding-inline: var(--ha-space-1, 4px) 0; line-height: var(--ha-line-height-condensed, 1.2);
+    }
+    @supports (-webkit-touch-callout: none) {
+      @media (any-pointer: coarse) {
+        /* iOS WebKit magnifies focused inputs below 16px. Preserve the painted size and hit area. */
+        :host([data-vyp-ha-table-toolbar]) .query:focus-within {
+          --_focused-query-scale: .875;
+          display: block; position: relative; align-self: stretch; flex: 1; min-inline-size: 0;
+        }
+        :host([data-vyp-ha-table-toolbar]) .query input:focus {
+          position: absolute; inset-block-start: 0; inset-inline-start: 0; box-sizing: border-box;
+          inline-size: calc(100% / var(--_focused-query-scale));
+          block-size: calc(100% / var(--_focused-query-scale));
+          font-size: max(16px, calc(1em / var(--_focused-query-scale)));
+          padding-inline: calc(var(--ha-space-1, 4px) / var(--_focused-query-scale)) 0;
+          transform: scale(var(--_focused-query-scale)); transform-origin: left top;
+        }
+        :host([data-vyp-ha-table-toolbar]) .query input:focus:dir(rtl) {transform-origin: right top;}
+      }
     }
     :host([data-vyp-ha-table-toolbar]) .clear {
       inline-size: 32px; padding-inline-end: var(--ha-space-2, 8px);
@@ -703,10 +722,12 @@ export class HaSearchFilters extends LitElement {
       : results.message;
     const search = html`<div class="search" part="search" role="search" aria-label=${searchLabel}>
       ${icon(tableToolbar ? paths.tableSearch : paths.search)}
-      <input type="search" part="query" aria-label=${searchLabel} placeholder=${placeholder} ?disabled=${disabled}
-        @input=${this.#commitQuery} @keydown=${this.#searchKey}
-        @compositionstart=${() => {this.#composing = true;}}
-        @compositionend=${() => {this.#composing = false; this.#sendQuery();}}>
+      <span class="query">
+        <input type="search" part="query" aria-label=${searchLabel} placeholder=${placeholder} ?disabled=${disabled}
+          @input=${this.#commitQuery} @keydown=${this.#searchKey}
+          @compositionstart=${() => {this.#composing = true;}}
+          @compositionend=${() => {this.#composing = false; this.#sendQuery();}}>
+      </span>
       ${query ? html`<button class="clear" part="clear-query" type="button" ?disabled=${disabled} aria-label=${labels.clearQuery}
         @click=${this.#clearQuery}>${icon(tableToolbar ? paths.tableClose : paths.close)}</button>` : nothing}
     </div>`;

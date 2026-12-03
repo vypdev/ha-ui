@@ -1165,6 +1165,10 @@ async function exerciseQueryTouch(browser: Browser, url: string, width: 320 | 12
       await page.touchscreen.tap(nearEnd(inputBox), inputBox.y + inputBox.height / 2);
       assert.equal(await input.inputValue(), 'Hall');
       assert.equal(await input.evaluate(node => node.matches(':focus')), true);
+      const focusedBox = (await input.boundingBox())!;
+      for (const edge of ['x', 'y', 'width', 'height'] as const) {
+        assert.ok(Math.abs(focusedBox[edge] - inputBox[edge]) < 0.05, `Search focus shifts the ${edge} of the input`);
+      }
       const clearTapY = compact ? clearBox.y + clearBox.height / 2 : clearBox.y - 5;
       await page.touchscreen.tap(nearEnd(clearBox), clearTapY);
       await clear.waitFor({state: 'hidden'});
