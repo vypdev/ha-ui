@@ -963,7 +963,7 @@
       ],
       "scenario": "Search/filter/action pattern exposes query, clear, active filters, result count, loading/empty/error and typed intents without owning data fetch.",
       "status": "partial",
-      "evidence": "The shared renderer and all four installed bindings implement controlled search, filter groups, counts, result states and commands. The integrated table filter pane matches the native 750/751 px available-width transition, with accordion groups, an adaptive modal and dock geometry. All 42 modal rectangles and 18 dock widths and inline offsets matched the installed original. The four registry groups and floor hierarchy match the original's combined result counts and rows in three engines, including through Supervisor Ingress. Standalone SearchFilters and the ready count, IME, veto, retry and toolbar focus remain covered. See registrySearchPlaceholderQualification, installedFilterPaneQualification and installedRegistryFacetsQualification. The installedCompactQueryGeometryAndTouch comparison matches the populated query box and clear glyph in all 48 cases and verifies 12 paired coarse-pointer journeys. Full-page raster, final remote CI and physical-device acceptance remain pending."
+      "evidence": "The shared renderer and all four installed bindings implement controlled search, filter groups, counts, result states and commands. The integrated table filter pane matches the native 750/751 px available-width transition, with accordion groups, an adaptive modal and dock geometry. All 42 modal rectangles and 18 dock widths and inline offsets matched the installed original. The four registry groups and floor hierarchy match the original's combined result counts and rows in three engines, including through Supervisor Ingress. Standalone SearchFilters and the ready count, IME, veto, retry and toolbar focus remain covered. See registrySearchPlaceholderQualification, installedFilterPaneQualification and installedRegistryFacetsQualification. The installedCompactQueryGeometryAndTouch comparison matches the populated query box and clear glyph in all 48 cases and verifies 12 paired coarse-pointer journeys. The installedWideQueryGeometryAndTouch comparison aligns the first row in 24 wide touch cases and verifies query focus and clear activation at the adjacent targets. Full-page raster, final remote CI and physical-device acceptance remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C038",
@@ -14981,7 +14981,7 @@
       "ingress": "d11061dc41aef8b50c8b006eebfd5262b555f93a8f272d4b326a5d6aeca179e8",
       "ingressBundle": "07e1fe6d0363c1d660e0f115be47d1e11bfe389bc86948fa05aaf8837cd7618f"
     },
-    "remaining": "Whole-frame differences remain. In the 768 CSS pixel WebKit light RTL case, 3,145 of the 3,257 differing pixels fall around the floating action. The 1280 CSS pixel coarse-pointer comparison retains a one-pixel row displacement and wider toolbar and page raster differences. Physical devices, Companion and matching-revision remote CI remain open."
+    "remaining": "Whole-frame differences remain. In the 768 CSS pixel WebKit light RTL case, 3,145 of the 3,257 differing pixels fall around the floating action. The subsequent installedWideQueryGeometryAndTouch corrects the observed 1280 CSS pixel coarse-pointer row displacement. Physical devices, Companion and matching-revision remote CI remain open."
   },
   "registryResponsiveToolbarQualification": {
     "reference": "Home Assistant Core 2026.11.3 / frontend 20261028.8, running in a loopback-only disposable Home Assistant Container with 63 devices from the official Demo integration. The stock Devices screen was measured through its own rendered controls. The data and local account belonged to the test container.",
@@ -15463,6 +15463,97 @@
       "nativeIngress": "bddb8bfc39bede3e0325ba5aab0480b0bae7db694a7e0836017e6bbb448315f0"
     },
     "remaining": "This comparison verifies the placeholder text and the filter/query split. Toolbar and whole-page raster equivalence, physical devices and matching-revision remote CI remain open."
+  },
+  "installedWideQueryGeometryAndTouch": {
+    "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8 in the isolated lab. The original, baseline and installed candidate showed the same synthetic registry, artwork and AC query. The original hosts received the matching direction attributes and legacy direction properties. No registry records were changed.",
+    "baseline": {
+      "revision": "f84b3ba2ab3754271d61426ac5e2d1de81b0696b",
+      "coreArchiveSha256": "2d4c4cc5d50eb02ca9b2dbddd73346552607124d787d3cb3dbf26eb7337ba9c8"
+    },
+    "candidate": {
+      "revision": "3e01d8bfaa674553635fc29fe9f50dac2551c72d",
+      "coreArchiveSha256": "7e2735beea285b43e648ce8073933e4dec7f5afac14469d0824133fe7de4a0ad",
+      "coreCohort": "sha256:72f0b05c9e10d988c27c5ea15a58cd99308500a2995409bee855d61f7768251d",
+      "byteIdenticalPackagePairs": 5
+    },
+    "observedCorrection": "Home Assistant used a 32 CSS pixel wide-layout search frame for both pointer types. The populated integrated search with a coarse pointer grew to 46 CSS pixels, shifting the results down one pixel. The candidate keeps the native wide height and a 44 CSS pixel vertical hit area for Clear search. A 6 CSS pixel logical gap separates its touch target from the query while the glyph remains in place. The gap prevents Chromium's touch adjustment from selecting Clear search when tapping inside the adjacent input.",
+    "visualMatrix": {
+      "viewportHeightCssPixels": 840,
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "coarsePointer": {
+        "engines": {"Chromium": "156.0.8078.4", "WebKit": "27.2"},
+        "themes": ["light", "dark"],
+        "directions": ["ltr", "rtl"],
+        "wholeViewportPairs": 24,
+        "wholeViewportPairsWithFewerChangedPixels": 24,
+        "matchingFirstRowRectangles": 24,
+        "matchingQueryInputRectangles": 16,
+        "pixelsSummedByWidth": [
+          {"widthCssPixels": 871, "pairs": 8, "wholeBefore": 322770, "wholeAfter": 35465, "commandsBefore": 55323, "commandsAfter": 20725, "firstRowBefore": 16759, "firstRowAfter": 6},
+          {"widthCssPixels": 1024, "pairs": 8, "wholeBefore": 358236, "wholeAfter": 13611, "commandsBefore": 43983, "commandsAfter": 2821, "firstRowBefore": 19424, "firstRowAfter": 6},
+          {"widthCssPixels": 1280, "pairs": 8, "wholeBefore": 463185, "wholeAfter": 13806, "commandsBefore": 78792, "commandsAfter": 2811, "firstRowBefore": 22878, "firstRowAfter": 6}
+        ],
+        "chromium1280LightLtr": {"wholeBefore": 57539, "wholeAfter": 1467, "firstRowTopBefore": 170, "firstRowTopAfter": 169}
+      },
+      "finePointer": {
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "widthCssPixels": 1280,
+        "wholeViewportPairs": 12,
+        "matchingFirstRowRectangles": 12,
+        "matchingQueryInputRectangles": 12,
+        "byteIdenticalRgbaFramesBetweenInstalledBuilds": 11,
+        "wholePixelsChangedAgainstOriginalSum": 19350,
+        "remainingBuildDifference": "The twelfth captured pair differs at four toolbar pixels by one RGB level. Both installed builds have the same differing-pixel count against the original in every pair."
+      },
+      "pageErrors": 0,
+      "requestsOutsideAssignedOrigins": 0
+    },
+    "trustedTouch": {
+      "journeys": 24,
+      "inputTapBeforeLogicalEndCssPixels": 2,
+      "clearTapAboveVisibleControlCssPixels": 5,
+      "assertions": "The first touch focused the query with the accepted AC value intact. The second cleared the query and returned focus to the input. The populated and empty toolbar and search frame retained their height. The installed reference app separately exercises both writing directions at 320 and 1280 CSS pixels in Chromium and WebKit."
+    },
+    "installedVerification": {
+      "bindings": ["React", "Vue", "Angular", "Svelte"],
+      "ssr": ["Next.js", "Nuxt", "SvelteKit"],
+      "routes": ["list", "detail", "edit"],
+      "contexts": ["standalone", "same document", "separately served frame"],
+      "engines": ["Chromium", "Firefox", "WebKit"]
+    },
+    "supervisorIngress": {
+      "journeys": 9,
+      "touchJourneys": 6,
+      "keyboardJourneys": 3,
+      "hostWidthsCssPixels": [360, 768, 1280],
+      "protectedAssetsPerJourney": 17,
+      "assertions": "The protected iframe retained the query while changing to Spanish, dark theme and RTL. Touch or Enter cleared the query and returned focus to the input. The first result remained at its original vertical position when the query returned. The search frame measured 40 CSS pixels at the two smaller sizes and 32 at the wide size, and the anonymous request returned 401."
+    },
+    "androidCompanion": {
+      "version": "2026.11.1-minimal",
+      "status": "unverified",
+      "observation": "The official app in the disposable Android emulator rendered the stock Devices list in landscape. The direct link and opening the lab app from Supervisor did not display the installed list, leaving the installed search and native keyboard unverified. The lab entry point and emulator settings were restored and checked. Earlier Companion journeys belong to their recorded archives."
+    },
+    "sourceVerification": {
+      "tests": 3152,
+      "testFiles": 233,
+      "fullyCoveredAuthoredFiles": 286,
+      "coverageAllMetricsPercent": 100,
+      "strictCheck": "passed",
+      "pinnedCatalogValidator": "passed"
+    },
+    "receiptSha256": {
+      "coarseVisualMatrix": "9f1a3f9782ee8f8a56395c761dbdcc151d8a20829f1dfb3e6a58d5478ead3174",
+      "fineVisualMatrix": "c0dc4cdce4ce326f90ef5249ab96a786b16d7d3108385354e1657e77105c0624",
+      "bindings": "45bc8af243e84d6cb4aa119ce67173346b776ccd4c1e358798236126b570814f",
+      "referenceChromium": "3f31860a357d0e83f3e9ac8ed844db43c453707e7e57d3ca89ae781667e8cab1",
+      "referenceFirefox": "ece14ef16f6ed8d3b16c326287c4a3756cfc745d9956ffcd88ed05627d25db0f",
+      "referenceWebKit": "58934a46ad3b817224d5e93069e70b2ad8d777cd8a82eb00f068b135606f72d3",
+      "ssr": "130b389ef53f0d34463f0a581372f02b7aef327a9b982957b305a530762889c8",
+      "ingress": "642b422fbfba9fe322bb2aadfa3dcf21e39cc993c6d0160e3b6feb1e26d7b410",
+      "ingressBundle": "fc0abbcab28bad07eab95968a7ccc523cda2ee40205a23e5f139fed2fbd06ce8"
+    },
+    "remaining": "At the 871 CSS pixel viewport the candidate query is 8 CSS pixels wider than the original. Whole-viewport differences, current-candidate Companion, physical devices and matching-revision remote acceptance remain open."
   },
   "installedCompactQueryGeometryAndTouch": {
     "reference": "Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The stock Devices list and installed standalone production app use 63 demonstration records, the same search text Back Garden and the same visible Demo artwork. Test tabs use the same English strings and the corresponding direction. The stock renderer and styles supply the original controls.",
