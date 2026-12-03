@@ -17958,25 +17958,28 @@
   "installedMenuExpansionRealTabZoomQualification": {
     "revision": "056af3a89d701bf84116b16a2c2f3c210742ef89",
     "coreArchiveSha256": "cb05226f0ad42f806e69349b5438336740488316ce581ebcc7f05f73b864a46d",
-    "entryHtmlSha256": "70e81454e4c16c0ad183b363fb53ac28863f8b33e1909c58d8357c4b8034a00e",
-    "context": "Standalone fixture built from an independent extraction of the installed archive.",
+    "entryHtmlSha256": "5cad136020d88d1039527b3651c9ec327935eb5ca379789c67dfd4d53b007c0f",
+    "context": "Standalone fixtures are built from the installed archive and use the public appearance controller. At 200 percent the runners read the effective language, direction and body background. Light cases use RGB 250, 250, 250 and dark cases use RGB 17, 17, 17.",
     "method": "Dedicated browser profiles use the native extensions tabs.setZoom and tabs.getZoom APIs. The actual CSS viewport width halves, device pixel ratio doubles and visual viewport scale stays at one. Browser zoom returns to 100 percent after every case.",
     "matrix": {"engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0"}, "browserWidthsCssPixelsAt200Percent": [320, 360], "languages": ["en", "es"], "themes": ["light", "dark"], "directions": ["ltr", "rtl"], "casesPerEngine": 16},
     "assertions": "Trusted keyboard input opens a viewport-contained Menu, moves to the last command, activates it and restores focus. Escape independently restores focus. Expansion uses native keyboard controls, makes the body inert when collapsed and restores the same edited input and value when reopened. The document has zero horizontal overflow and the fixture makes no external requests.",
     "receiptSha256": {
-      "chromium": "55ce762a3a53b79bd049a2a1aae2bed0041e26270bcc7f6d16772a92bfb098e6",
-      "firefox": "fb3ab1e91627a50ac21acddc38b409312ac7b8d170570f679f56e2185cfb1f29",
-      "chromiumProgram": "6fc895a3d33f2fced1c215e6687e78261f909fbd954f0a52b3c9cc5616b4a696",
-      "firefoxProgram": "c1654b264781a6618861e1254419c80832376b14389b8504375040bf50c6d054"
+      "chromium": "5b04626efe9cb7a78024ac6425d0709a13dfd68eaec92de3f5e2bc1e423b089b",
+      "firefox": "482179eb2aee75d114212b2ea2ffe082c10f0ba1606a11bba0b722e186b206c5",
+      "chromiumProgram": "581dcae07d5b26ec892f3daa069d63f1a20b061c7033abde87ca744f8a52f2c7",
+      "firefoxProgram": "b13b70755947bb95b4c258f5c088e6abc6fad09e80eac86087700a49c86ab75f",
+      "fixtureProgram": "81314b87f930207c31d2c2b9147089707188daa27b04d3a70b9241282402d666"
     },
-    "safariManualAttempt": {
-      "browser": "Safari 27.2 on macOS, private window, Spanish RTL.",
-      "observed": "The Safari Page Menu showed 200 percent before the interaction and 100 percent after resetting it. The browser displayed the Menu commands, skipped the disabled command on Arrow Down, closed on Escape and submitted the final command on Enter. Space collapsed the Expansion and Enter reopened it with the edited draft present.",
-      "qualificationLimit": "All 38 asynchronous telemetry callbacks sampled the final state at 800 by 600 CSS pixels and DPR 2. The effective CSS zoom and palette during those interactions still need independent verification. This attempt adds zero cases to the accepted zoom matrix.",
-      "entryHtmlSha256": "e78f3a21600eb3e1fd56777219e02cd786e992179279f0c8d2090d9692bde7e4",
-      "eventReceiptSha256": "f82db15420d073ddb4cd20f6291284d30fede936a0f9c6d729c3cff044c1b808"
+    "safariManualQualification": {
+      "browser": "Safari 27.2 (22625.2.8.11.9) on macOS, private window, native Page Menu zoom.",
+      "cases": [{"language": "en", "theme": "light", "direction": "ltr"}, {"language": "es", "theme": "dark", "direction": "rtl"}],
+      "viewportsCssPixelsAt100And200Percent": [[800, 600], [400, 300]],
+      "devicePixelRatioAt100And200Percent": [2, 4],
+      "assertions": "All 98 events record the viewport at event time. The active zoom has visual viewport scale one and zero horizontal overflow. Trusted Arrow Down skips the disabled item and reopens the menu after Escape. The menu fits within the viewport, Enter activates the final command and focus returns after Escape and activation. Space and Enter operate Expansion. The body becomes inert on collapse, the same edited input survives reopening and focus stays on the summary. Both cases restore the initial 100 percent geometry.",
+      "entryHtmlSha256": "493b95da076cfc0dcd0cca32541dfd7dea15595c76b30d8ac0da8cbfb1019d18",
+      "receiptSha256": {"summary": "0ad49ae4d2ef55203843e89934218b51dfd6c461d53b92d67c2933a16fcc62f9", "events": "f3812567c0e7c657edc00ff0ef8c05edf8107bc48e071cf06783e94f88a4ed62", "fixtureProgram": "e7fff871ab06222e7ab11b3e0fb152321dc230435a2f816d19e59db410d886ac", "assertions": "dbe78b3073d2688b2e5ad7341b689dfaa2ea29435f6858b6287c0ede3523f6e9"}
     },
-    "remaining": "Safari overlay qualification, whole-page raster agreement and physical mobile devices remain open."
+    "remaining": "Safari at 320 and 360 CSS pixels, remaining Safari language and appearance combinations, real Safari zoom in embedded and Ingress layouts, whole-page raster agreement and physical mobile devices remain open."
   },
   "embeddedAndStandaloneTabZoom": {
     "candidate": "Two byte-identical packs of the core with the toast live-region containment fix. The standalone app was built from the production reference entry point. The same-document fixture mounted the same compiled components twice and supplied explicit, independent appearance snapshots and palettes.",
@@ -18300,6 +18303,7 @@
     },
     "linuxCaptureVariation": "The independent light filtered captures differed by 12 and five pixels from the original, both with peak channel delta one. Replaying each exact PNG through both comparison paths yielded identical metrics for that PNG.",
     "fullStaticCatalog": {"compiledFromCurrentWorkspace": true, "platform": "macOS ARM64", "stories": 295, "docs": 36, "axeCases": 1000, "testsPassed": 17, "totalElapsedMs": 276569.255542, "multipleSelectVisualPhaseMs": 16011.811625, "externalRequests": 0, "failedAssets": 0, "pageErrors": 0},
+    "matchingHeadRemote": {"revision": "938b96b5b164dd5278e135558f28a69b6da7d54c", "run": "https://github.com/vypdev/ha-ui/actions/runs/47171176695", "ciCheck": "success", "multipleSelectVisualPhaseMs": 16671.107409, "staticCatalogElapsedMs": 287924.814349, "specificationCatalog": "passed", "coverageAndPackageEvidenceArtifactId": 15760371518},
     "source": {"multipleSelectVisualCheckSha256": "25a1a7c5f85f997b20cbf0f9cb225c7ac404aaeb0e5fd5054d79fe6bb77bfa4c", "sharedComparatorSha256": "3060655537a1bf70c5ec3950a88141e01f50d999e696ddfeabaf5f5cf90b4106", "frozenOriginalImageInventorySha256": "86394dee3c76ba13a92eff4a297e3e3b7aa0cf717eda0d4ede6af06699c0a9e8"},
     "receiptSha256": {
       "macosBenchmark": "97763562e0c54053c5d48d1bf635a92564255210ec84e1b095ae1f285e8a676e",
@@ -18311,7 +18315,7 @@
       "staticRun": "c011f18714f9bd7798cc9e1d84a37a097650c4af29ff39f552e7c76844f0b54f",
       "workspaceCheck": "65f6a3a697df12646e67aa35f62295737587d2b1d248a1855424b700fe662bbb"
     },
-    "remaining": "Matching-head GitHub Actions acceptance remains open."
+    "remaining": "Newer pull-request revisions require their own matching-head run."
   },
   "originalReferenceTypecheckTimingQualification": {
     "observedRemoteFailure": {
