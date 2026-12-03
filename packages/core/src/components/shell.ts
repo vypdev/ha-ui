@@ -216,6 +216,14 @@ export class HaAppShell extends LitElement {
     .sidebar-layout nav {min-block-size: 0; flex: 1; overflow: auto; overscroll-behavior: contain;}
     .sidebar-footer {flex: none; max-block-size: 50%; overflow: auto; overscroll-behavior: contain;}
     .sidebar-layout .dismiss {color: var(--sidebar-icon-color, var(--secondary-text-color, #595959));}
+    /* The navigation and footer scroll independently, leaving the divider free to reach the edge. */
+    dialog[data-focus-close]:has(> .sidebar-layout) {overflow: visible;}
+    dialog[data-focus-close] #drawer-heading:focus {outline: none;}
+    dialog[data-focus-close] .dismiss:not(:focus-visible) {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
     dialog .sidebar-layout {
       --_drawer-safe-start: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
       --vyp-ha-sidebar-list-end-inset: max(0px, calc(var(--ha-space-3, 12px) - 1px));
@@ -384,24 +392,24 @@ export class HaAppShell extends LitElement {
     const compactLeading = compactToolbar && state.compactToolbarLeading;
     const showDrawer = standalone && this.#compact && !compactLeading;
     const collapsed = standalone && !this.#compact && state.sidebarCollapsed === true;
+    const focusClose = showDrawer && state.drawerCloseButton === 'focus-visible';
+    const title = html`<span id="drawer-heading" part="sidebar-title" tabindex=${focusClose ? -1 : nothing}
+      ?autofocus=${focusClose}>${state.sidebarTitle ?? state.navigationLabel}</span>`;
+    const dismiss = this.#compact ? html`
+      <button type="button" class="dismiss" part="sidebar-dismiss" tabindex=${focusClose ? 0 : nothing} ?autofocus=${!focusClose}
+        aria-label=${state.closeLabel} @click=${() => this.#request('dismiss')}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.6 12 10.6 18 4.6 19.4 6 13.4 12 19.4 18 18 19.4 12 13.4 6 19.4 4.6 18 10.6 12 4.6 6Z"></path></svg>
+      </button>` : nothing;
     const navigation = state.sidebarTitle === undefined ? html`
       <div class="drawer-title" part="sidebar-heading">
-        <span id="drawer-heading">${state.navigationLabel}</span>
-        ${this.#compact ? html`
-          <button type="button" class="dismiss" autofocus aria-label=${state.closeLabel} @click=${() => this.#request('dismiss')}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.6 12 10.6 18 4.6 19.4 6 13.4 12 19.4 18 18 19.4 12 13.4 6 19.4 4.6 18 10.6 12 4.6 6Z"></path></svg>
-          </button>` : nothing}
+        ${title}${dismiss}
       </div>
       <nav aria-label=${state.navigationLabel}><slot name="sidebar"></slot></nav>
     ` : html`
       <div class="sidebar-layout">
         <div class="drawer-title" part="sidebar-heading">
           ${this.#compact ? nothing : html`<slot name="sidebar-control"></slot>`}
-          <span id="drawer-heading" part="sidebar-title">${state.sidebarTitle}</span>
-          ${this.#compact ? html`
-            <button type="button" class="dismiss" part="sidebar-dismiss" autofocus aria-label=${state.closeLabel} @click=${() => this.#request('dismiss')}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.6 12 10.6 18 4.6 19.4 6 13.4 12 19.4 18 18 19.4 12 13.4 6 19.4 4.6 18 10.6 12 4.6 6Z"></path></svg>
-            </button>` : nothing}
+          ${title}${dismiss}
         </div>
         <nav part="sidebar-navigation" aria-label=${state.navigationLabel}><slot name="sidebar"></slot></nav>
         <div class="sidebar-footer" part="sidebar-footer"><slot name="sidebar-footer"></slot></div>
@@ -410,7 +418,7 @@ export class HaAppShell extends LitElement {
     return html`
       <div class="shell" ?data-standalone=${standalone} ?data-docked=${standalone && !this.#compact} ?data-sidebar-collapsed=${collapsed}>
         ${showDrawer ? html`
-          <dialog id="drawer" class="sidebar" part="sidebar" aria-labelledby="drawer-heading"
+          <dialog id="drawer" class="sidebar" part="sidebar" aria-labelledby="drawer-heading" ?data-focus-close=${focusClose}
             @cancel=${this.#cancel} @pointerdown=${this.#pressBackdrop} @pointercancel=${this.#clearBackdropPress}
             @click=${this.#backdrop} @touchstart=${this.#startDrawerSwipe}
             @touchmove=${this.#moveDrawerSwipe} @touchend=${this.#finishDrawerSwipe} @touchcancel=${this.#cancelDrawerSwipe}>${navigation}</dialog>

@@ -14,6 +14,9 @@ describe('shell presentation state', () => {
     expect(shellState({title: 'Devices', compactToolbar: false})).toEqual(shellState({title: 'Devices'}));
     expect(shellState({title: 'Devices', subpageNavigation: true}).subpageNavigation).toBe(true);
     expect(shellState({title: 'Devices', subpageNavigation: false})).toEqual(shellState({title: 'Devices'}));
+    expect(shellState({title: 'Devices', drawerCloseButton: 'visible'})).toEqual(shellState({title: 'Devices'}));
+    expect(shellState({title: 'Devices', context: 'standalone', drawerCloseButton: 'focus-visible'}).drawerCloseButton)
+      .toBe('focus-visible');
     expect(shellState({title: 'Devices', context: 'standalone', sidebarTitle: 'Registry', sidebarCollapsed: true}))
       .toMatchObject({sidebarTitle: 'Registry', sidebarCollapsed: true});
     expect(shellState({title: 'Devices', context: 'standalone', sidebarTitle: 'Registry', sidebarCollapsed: false}))
@@ -29,7 +32,8 @@ describe('shell presentation state', () => {
   it('rejects invalid labels and requests or opening a second drawer inside a host page', () => {
     for (const raw of [null, [], 4, {title: 'Home', [Symbol()]: 'unknown'}, {title: 'Home', extra: true},
       {title: ''}, {title: 'Home', context: 'outside'}, {title: 'Home', drawerOpen: true},
-      {title: 'Home', drawerOpen: 'true'}, {title: 'Home', compactToolbar: 'true'}, {title: 'Home', compactToolbarLeading: 'true'},
+      {title: 'Home', drawerOpen: 'true'}, {title: 'Home', drawerCloseButton: 'hidden'},
+      {title: 'Home', compactToolbar: 'true'}, {title: 'Home', compactToolbarLeading: 'true'},
       {title: 'Home', subpageNavigation: 'true'}, {title: 'Home', navigationLabel: ''},
       {title: 'Home', sidebarCollapsed: true}, {title: 'Home', context: 'standalone', sidebarCollapsed: true},
       {title: 'Home', sidebarTitle: 'Registry', sidebarCollapsed: true}, {title: 'Home', sidebarTitle: ''},

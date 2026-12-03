@@ -7,6 +7,7 @@ export interface ShellState {
   readonly openLabel: string;
   readonly closeLabel: string;
   readonly drawerOpen: boolean;
+  readonly drawerCloseButton?: 'visible' | 'focus-visible';
   readonly sidebarTitle?: string;
   readonly sidebarCollapsed?: boolean;
   readonly compactToolbar?: boolean;
@@ -38,14 +39,15 @@ function record(raw: unknown, keys: readonly string[]): Record<string, unknown> 
 
 export function shellState(raw: unknown): ShellState {
   const {
-    title, context = 'embedded', drawerOpen = false, sidebarTitle, sidebarCollapsed = false,
+    title, context = 'embedded', drawerOpen = false, drawerCloseButton = 'visible', sidebarTitle, sidebarCollapsed = false,
     compactToolbar = false, compactToolbarLeading = false, subpageNavigation = false,
     navigationLabel = 'Application navigation', openLabel = 'Open navigation', closeLabel = 'Close navigation',
-  } = record(raw, ['title', 'context', 'drawerOpen', 'sidebarTitle', 'sidebarCollapsed',
+  } = record(raw, ['title', 'context', 'drawerOpen', 'drawerCloseButton', 'sidebarTitle', 'sidebarCollapsed',
     'compactToolbar', 'compactToolbarLeading', 'subpageNavigation', 'navigationLabel', 'openLabel', 'closeLabel']);
   if (!presentationText(title, 256)
     || !presentationText(navigationLabel, 256) || !presentationText(openLabel, 256) || !presentationText(closeLabel, 256)
     || (context !== 'embedded' && context !== 'standalone')
+    || (drawerCloseButton !== 'visible' && drawerCloseButton !== 'focus-visible')
     || typeof compactToolbar !== 'boolean'
     || typeof compactToolbarLeading !== 'boolean'
     || typeof subpageNavigation !== 'boolean'
@@ -53,6 +55,7 @@ export function shellState(raw: unknown): ShellState {
     || typeof sidebarCollapsed !== 'boolean' || sidebarCollapsed && (context !== 'standalone' || sidebarTitle === undefined)
     || typeof drawerOpen !== 'boolean' || (drawerOpen && context === 'embedded')) throw new ShellInputError();
   return Object.freeze({title, context, navigationLabel, openLabel, closeLabel, drawerOpen,
+    ...(drawerCloseButton === 'focus-visible' ? {drawerCloseButton} : {}),
     ...(sidebarTitle === undefined ? {} : {sidebarTitle}), ...(sidebarCollapsed ? {sidebarCollapsed} : {}),
     ...(compactToolbar ? {compactToolbar} : {}), ...(compactToolbarLeading ? {compactToolbarLeading} : {}),
     ...(subpageNavigation ? {subpageNavigation} : {})});

@@ -383,7 +383,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
     const registryList = options.deviceList === 'registry' && route.kind === 'list';
     shell.state = shellState({title,
       context: options.context === 'standalone' ? 'standalone' : 'embedded', drawerOpen,
-      ...(options.context === 'standalone' ? {sidebarTitle: copy.navigation, sidebarCollapsed} : {}),
+      ...(options.context === 'standalone' ? {sidebarTitle: copy.navigation, sidebarCollapsed, drawerCloseButton: 'focus-visible'} : {}),
       compactToolbar: route.kind === 'list', compactToolbarLeading: registryList, subpageNavigation: !device,
       navigationLabel: copy.navigation, openLabel: copy.openNavigation, closeLabel: copy.closeNavigation});
     if (!device) {

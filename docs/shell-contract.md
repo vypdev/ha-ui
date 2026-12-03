@@ -88,7 +88,11 @@ scrolling body. The optional `sidebar-footer` slot holds a fixed group of links
 or commands. The app can place a toggle in `sidebar-control` and update
 `sidebarCollapsed` to switch the docked navigation between 256 px and 56 px.
 The compact modal drawer displays the full labels, a title inset by 20 px, and
-the close control. Sidebar lists use 240 px rows at the full 256 px drawer
+the close control by default. Set `drawerCloseButton: 'focus-visible'` to match
+the Home Assistant drawer heading at rest. The title receives initial focus,
+and pressing Tab reveals the close button. Escape, backdrop activation, and
+swipe still dismiss the drawer through the controlled request.
+Sidebar lists use 240 px rows at the full 256 px drawer
 width. The drawer adds the inline-start safe-area inset to the title and lists
 and takes it out of the available row width. React and Svelte accept
 `sidebarControl` and `sidebarFooter`. Vue and Angular use the named slots.

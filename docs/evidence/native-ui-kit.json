@@ -973,7 +973,7 @@
       ],
       "scenario": "Standalone shell/header/sidebar/drawer works at desktop/tablet/phone widths, including keyboard overlay dismissal, scroll and focus return.",
       "status": "partial",
-      "evidence": "The standalone shell docks its sidebar above 870 px of container width and uses a modal drawer at 870 px or less. Home Assistant uses the same breakpoint for viewport width. The registry opts to show its Back link at both sizes and puts Reset view in the wide and compact overflow menus. The Back target and search field matched native bounds in 36 comparisons, including each browser's intrinsic width at 871 px. Installed tests cover retained input across width changes, keyboard dismissal, cancellation, focus return and teardown. Six genuine Ingress journeys also preserved focus and the search query while changing appearance and navigating. The floating action slot matched the native Add device button bounds in 36 comparisons and kept the final row above the button. The docked sidebar yields 84 exact full crops in 96 comparisons across two widths, both themes, both directions, expanded and collapsed modes, and two stock routes. Its separator and fixed group are exact in all 96. In 12 compact comparisons the title, row, badge and avatar geometry matched the original. Touch and keyboard tests covered projected-link focus restoration and controlled swipe dismissal. Twelve installed backdrop cases in both directions kept the tested background control inactive after dismissal. The floating action glyph matches the original in all 132 paired registry captures after correcting the zero-size icon in WebKit. See installedDockedSidebarRaster, installedDrawerScrimAndLightDismiss, installedMobileDrawerGeometryAndSwipe, registryResponsiveToolbarQualification, registryFloatingActionQualification and registryFloatingActionGlyphQualification."
+      "evidence": "The standalone shell docks its sidebar above 870 px of container width and uses a modal drawer at 870 px or less. Home Assistant uses the same breakpoint for viewport width. The registry opts to show its Back link at both sizes and puts Reset view in the wide and compact overflow menus. The Back target and search field matched native bounds in 36 comparisons, including each browser's intrinsic width at 871 px. Installed tests cover retained input across width changes, keyboard dismissal, cancellation, focus return and teardown. Six genuine Ingress journeys also preserved focus and the search query while changing appearance and navigating. The floating action slot matched the native Add device button bounds in 36 comparisons and kept the final row above the button. The docked sidebar yields 84 exact full crops in 96 comparisons across two widths, both themes, both directions, expanded and collapsed modes, and two stock routes. Its separator and fixed group are exact in all 96. In 12 compact comparisons the title, row, badge and avatar geometry matched the original. Touch and keyboard tests covered projected-link focus restoration and controlled swipe dismissal. Twelve installed backdrop cases in both directions kept the tested background control inactive after dismissal. The floating action glyph matches the original in all 132 paired registry captures after correcting the zero-size icon in WebKit. All 36 startup drawer headers match the original through the edge in English, Spanish and Arabic. Tab reveals the close control and Escape restores the opener in every paired installed run. See installedDrawerRestHeading, installedDockedSidebarRaster, installedDrawerScrimAndLightDismiss, installedMobileDrawerGeometryAndSwipe, registryResponsiveToolbarQualification, registryFloatingActionQualification and registryFloatingActionGlyphQualification."
     },
     {
       "id": "HAUI-NativeKit-I46-C039",
@@ -17549,7 +17549,136 @@
     },
     "receiptSha256": {"fontComparison": "802316dd6a0266aa20f3bec8e7ed99b6b7314c3f8d91e5d30bbb0fb15eb7b2f9", "modalEdgeComparison": "c8a7878ab34735de535db6bc8efeb0e0ee789d670609e3bd7ba20f43795ae7ca"},
     "verification": {"strictTypeCheck": "passed", "sourceTestsPassed": 3146, "fullyCoveredAuthoredFiles": 286, "allFourCoverageMetricsPercent": 100},
-    "remaining": "The full modal still differs in its header and some Chromium row paint. These comparisons use initials and desktop browsers at mobile widths. Real mobile safe areas, profiles with a native portrait, Companion and matching-revision remote acceptance remain open."
+    "remaining": "The later installedDrawerRestHeading verifies the complete header and its last edge pixel. The Chromium row paint residual, real mobile safe areas, native profile portraits and matching-head remote acceptance remain open."
+  },
+  "installedDrawerRestHeading": {
+    "reference": "Home Assistant Core 2026.11.3 / frontend 20261028.8 in the isolated lab. Stock and installed drawers use the same inert navigation rows, icons, test profile initials and translated labels. The original account language preference was read back after restoration.",
+    "upstream": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-sidebar.ts",
+    "baseline": {
+      "revision": "9be16a00d57ada4eb8c72fec5440bb21be8ea802",
+      "coreArchiveSha256": "be6d75e716ba4520ef8172e675eef7bed74c1d40f0b29b1826f14b19b4b5992d"
+    },
+    "candidate": {
+      "shellSourceSha256": "1569202cc50ccdb0048fb5aef96f08bb0ab785bbb746d4eb5850ddb096ac830e",
+      "coreCohort": "sha256:c620c84bde14aa227b8913417e1a2dffe6af52e758814ef348a46617dc34abc9",
+      "reproducibleCoreArchiveSha256": "8700cc4bb0d8ee507a2ea3e8b241e1d08e1a95db591e8d1a37c28c9276630509",
+      "option": "drawerCloseButton: 'focus-visible'"
+    },
+    "behavior": "The optional close control is unpainted at rest. The title receives focus on open. An actual Tab reveals the localized close button, including in WebKit. Escape restores the opener. The named drawer's navigation and footer retain their scrolling regions, and the header divider reaches the transparent edge.",
+    "matrix": {
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "engines": {
+        "Chromium": "156.0.8078.4",
+        "Firefox": "157.0",
+        "WebKit": "27.2"
+      },
+      "viewportCssPixels": [
+        [
+          320,
+          840
+        ],
+        [
+          360,
+          840
+        ]
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "localeDirections": {
+        "English": "LTR",
+        "Spanish": "LTR",
+        "Arabic": "RTL"
+      },
+      "pairs": 36,
+      "completeHeading": {
+        "changedPixelsBeforeAndAfter": [
+          9600,
+          0
+        ],
+        "exactPairsBeforeAndAfter": [
+          0,
+          36
+        ]
+      },
+      "drawerIncludingOuterEdge": {
+        "changedPixelsBeforeAndAfter": [
+          16720,
+          7120
+        ],
+        "exactPairsBeforeAndAfter": [
+          0,
+          28
+        ]
+      },
+      "navigationRows": {
+        "changedPixelsBeforeAndAfter": [
+          7120,
+          7120
+        ],
+        "exactPairsBeforeAndAfter": [
+          28,
+          28
+        ]
+      },
+      "fixedFooter": {
+        "changedPixelsBeforeAndAfter": [
+          0,
+          0
+        ],
+        "exactPairsBeforeAndAfter": [
+          36,
+          36
+        ]
+      },
+      "shadowBand": {
+        "changedPixelsBeforeAndAfter": [
+          0,
+          0
+        ],
+        "exactPairsBeforeAndAfter": [
+          36,
+          36
+        ]
+      },
+      "matchingHeadingRectangles": 36,
+      "keyboardFocusJourneys": 36
+    },
+    "sourceVerification": {
+      "workspaceCheck": "passed",
+      "testsPassed": 3160,
+      "testFilesPassed": 233,
+      "authoredFilesCovered": 286,
+      "coveragePercentInAllFourMetrics": 100
+    },
+    "installedReferences": {
+      "pages": [
+        "list",
+        "detail",
+        "edit"
+      ],
+      "engines": [
+        "Chromium",
+        "Firefox",
+        "WebKit"
+      ],
+      "contexts": [
+        "same document",
+        "separately served frame",
+        "standalone"
+      ]
+    },
+    "receiptSha256": {
+      "installedReferenceChromium": "e2db2c860966e9a18d175f9c6aaeb02ad98e518469f1570a0348a0fb375a3069",
+      "installedReferenceFirefox": "4be0726b4a0e446b4b6c8a04b5ba065cf7ab09a5074726ab456357abd2780769",
+      "installedReferenceWebKit": "86867ac47d4042870e12181f797af1173b3f45c95e90d34af07bf7c0662bf663",
+      "wholeDrawerMatrix": "1ea1308fefc4187325fce9e1a19b4164c1085e218443c36fd18b28876ac2904c",
+      "comparisonProgram": "1bd42e4978befe71e02dd31c15d02beb734c1f65f28b95824a7dfe3119dd0609",
+      "sourceSuite": "85ddeebec3d8300058112ce974ccd8708e45dae5c311d8ecabb46c2b379f1058",
+      "browserRegression": "b7b2aa5d6061b00dc18b2538ca2ce627170d0f4fbe5e0cf40c72c9d12cab1cb4"
+    },
+    "remaining": "Eight Chromium drawer row captures still differ by one channel level, including six dark cases and two Arabic light cases. Full-screen reference page differences, physical mobile safe areas, profile portraits and matching-head remote acceptance remain open."
   },
   "installedDrawerScrimAndLightDismiss": {
     "baselineRevision": "380f53ef2667655d8f2cf7785f5b35bcfb060b07",

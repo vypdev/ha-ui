@@ -158,6 +158,47 @@ describe('application shell', () => {
     await expect.poll(() => drawer.open).toBe(false);
   });
 
+  it('reveals the Home Assistant drawer close control when it receives keyboard focus', async () => {
+    const {host, base, sidebar} = await shell('standalone', 320);
+    host.state = {...base, sidebarTitle: 'Workspace', drawerCloseButton: 'focus-visible'};
+    sidebar.style.display = 'block';
+    sidebar.style.minBlockSize = '200dvh';
+    const intents: ShellIntent[] = [];
+    host.addEventListener('ha-shell-request', event => {
+      intents.push(event.detail);
+      host.state = {...host.state!, drawerOpen: event.detail.open};
+    });
+    const root = host.shadowRoot!;
+    const open = page.getByRole('button', {name: 'Open navigation'});
+    await open.click();
+    const dialog = root.querySelector('dialog')!;
+    const title = dialog.querySelector('[part=sidebar-title]')!;
+    const close = dialog.querySelector('[part=sidebar-dismiss]')!;
+    const navigation = dialog.querySelector<HTMLElement>('[part=sidebar-navigation]')!;
+    await expect.poll(() => root.activeElement).toBe(title);
+    expect(getComputedStyle(dialog).overflow).toBe('visible');
+    const titleTop = title.getBoundingClientRect().top;
+    navigation.scrollTop = 42;
+    expect(navigation.scrollTop).toBe(42);
+    expect(title.getBoundingClientRect().top).toBe(titleTop);
+    expect(getComputedStyle(close).opacity).toBe('0');
+    expect(getComputedStyle(close).pointerEvents).toBe('none');
+    await userEvent.keyboard('{Tab}');
+    expect(root.activeElement).toBe(close);
+    expect(getComputedStyle(close).opacity).toBe('1');
+    await userEvent.keyboard('{Enter}');
+    await expect.poll(() => dialog.open).toBe(false);
+    expect(intents.at(-1)).toEqual({open: false, reason: 'dismiss'});
+    expect(root.activeElement?.getAttribute('part')).toBe('drawer-trigger');
+
+    host.state = {...base, drawerCloseButton: 'focus-visible'};
+    await open.click();
+    await expect.poll(() => dialog.open).toBe(true);
+    expect(getComputedStyle(dialog).overflow).toBe('auto');
+    expect(dialog.scrollHeight).toBeGreaterThan(dialog.clientHeight);
+    await userEvent.keyboard('{Escape}');
+  });
+
   it('accepts a directed drawer swipe through the same controlled dismissal request as the close button', async () => {
     const {host, base, sidebar} = await shell('standalone', 320);
     const intents: ShellIntent[] = [];

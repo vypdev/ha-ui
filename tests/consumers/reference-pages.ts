@@ -1187,7 +1187,7 @@ async function exerciseStandaloneSidebar(page: Page, url: string) {
   await page.setViewportSize({width: 320, height: 680});
   await page.goto(`${url}?locale=es&dir=rtl`);
   const open = shell.getByRole('button', {name: 'Abrir navegación', exact: true});
-  await open.press('Enter');
+  await open.click();
   const drawer = shell.getByRole('dialog', {name: 'Ajustes de la integración', exact: true});
   await drawer.waitFor();
   const rect = await drawer.boundingBox();
@@ -1196,7 +1196,13 @@ async function exerciseStandaloneSidebar(page: Page, url: string) {
   assert.equal(rect.x + rect.width, 320);
   await shell.getByRole('link', {name: 'Documentación', exact: true}).waitFor();
   assert.equal(await shell.locator('vyp-ha-list[slot=sidebar-footer]').evaluate(element => element.assignedSlot?.closest('dialog')?.open), true);
-  await drawer.getByRole('button', {name: 'Cerrar navegación', exact: true}).press('Escape');
+  const title = drawer.locator('[part=sidebar-title]');
+  const close = drawer.getByRole('button', {name: 'Cerrar navegación', exact: true});
+  assert.equal(await title.evaluate(element => element.matches(':focus')), true);
+  assert.equal(await close.evaluate(element => getComputedStyle(element).opacity), '0');
+  await page.keyboard.press('Tab');
+  assert.equal(await close.evaluate(element => element.matches(':focus-visible') && getComputedStyle(element).opacity === '1'), true);
+  await page.keyboard.press('Escape');
   await drawer.waitFor({state: 'hidden'});
   assert.equal(await open.evaluate(element => element.matches(':focus')), true);
 }
@@ -1796,7 +1802,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     assert.deepEqual(dataRequests, []);
     assert.deepEqual([...requestOrigins].sort(), [parent, new URL(url).origin].sort());
     const receipt = {production: true, engine: browser.browserType().name(), pages: ['list', 'detail', 'edit'], standalone: true, separatelyServedFrame: true, sameDocument: true,
-      standaloneSidebar: {desktopWidths: [256, 56], keyboardCollapseAndExpand: true, stableFocus: true, accessibleLinkNames: true, fixedFooter: true, compactRtlDrawer: true},
+      standaloneSidebar: {desktopWidths: [256, 56], keyboardCollapseAndExpand: true, stableFocus: true, accessibleLinkNames: true,
+        fixedFooter: true, compactRtlDrawer: true, initiallyUnpaintedCloseButton: true, keyboardRevealsCloseButton: true},
       ingressStyleSubpath: base, integratedTableToolbar: true, compactHeaderSearch: true,
       compactQueryTouch: queryTouch, wideQueryTouch: queryTouch, wideBreakpointQueryTouch: queryTouch, searchFocusAndSelectionOnResize: true,
       compactHeaderOverflow: {trailingSpace: 52, nativeTarget: 48, ltrAndRtl: true, tabOrder: true, keyboardClosureAndFocusReturn: true, appCommand: true},
