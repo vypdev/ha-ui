@@ -1024,7 +1024,7 @@
       ],
       "scenario": "Edit/confirmation reference dialog handles validation, pending/error/retry, long content, focus trap and return in standalone and embedded layouts.",
       "status": "partial",
-      "evidence": "The production editor handles required-field feedback, guarded pending state, retry, draft retention, cancellation and restoring the opener. All 48 original and installed device dialog pairs matched the dimensions and the four row rectangles with the same draft. The adaptive label picker matched geometry in 60 compact and 24 desktop comparisons. Creation and editing add 72 paired dialogs with four matching field rectangles each. Three paired workflows show that a saved label survives discarding its device assignment. The label color picker matches the field, search, first option and its swatch in 48 comparisons. The adaptive editor matches the original shadow and scrim in 48 captures. Containing scroll chaining at the dialog boundary in Chromium also produced 16 exact interior crops, with 48 exact label-field crops across all engines. The separately served iframe applies the correct shadow on appearance changes and retains draft and focus in three engines. Three genuine Ingress journeys in a prior cohort covered label assignment, appearance updates during a draft, save retry and reopening with the accepted state. The installed editor matches the handle in all 36 compact comparisons and protects a typed draft from swipe dismissal in Android Companion on an emulator. Separating the visible sheet from its rectangular shadow improves every compact comparison. Nine genuine Ingress journeys preserve the open editor, draft and focus through live theme, locale, direction and viewport changes. See registryEditorSheetTouchQualification and editorSheetPerimeterQualification. Full-page raster parity and physical-device validation remain pending. See installedEditorTranslucentField, installedAdaptiveEditorShadow, installedMatchedRegistryEditor, installedCompactRegistryLabelSheet, installedRegistryLabelManagement and installedRegistryLabelColorPicker."
+      "evidence": "The production editor handles required-field feedback, guarded pending state, retry, draft retention, cancellation and restoring the opener. All 48 original and installed device dialog pairs matched the dimensions and the four row rectangles with the same draft. The adaptive label picker matched geometry in 60 compact and 24 desktop comparisons. Creation and editing add 72 paired dialogs with four matching field rectangles each. Three paired workflows show that a saved label survives discarding its device assignment. The label color picker matches the field, search, first option and its swatch in 48 comparisons. The adaptive editor matches the original shadow and scrim in 48 captures. The separately served iframe applies the correct shadow through appearance changes and retains draft and focus in three engines. The installed editor matches the handle in all 36 compact comparisons and protects a typed draft from swipe dismissal in Android Companion on an emulator. The current matrix matches all 48 original editor interior crops, including six corrected light WebKit sheet comparisons. Nine genuine Ingress journeys preserve the open editor, name draft and focus through a live appearance update, edit the switch draft by touch or keyboard and restore its accepted state after Cancel. See registryEditorSheetSwitchRasterQualification, registryEditorSheetTouchQualification and editorSheetPerimeterQualification. Full-page raster parity and physical-device validation remain pending. See installedEditorTranslucentField, installedAdaptiveEditorShadow, installedMatchedRegistryEditor, installedCompactRegistryLabelSheet, installedRegistryLabelManagement and installedRegistryLabelColorPicker."
     },
     {
       "id": "HAUI-NativeKit-I46-C044",
@@ -16832,6 +16832,59 @@
       "ingressBundle": "b3d9f345c527a00a8313ef7e17cab7067a4f315ee734eb8b9d4cc32bff56a97c"
     },
     "remaining": "The complete detail and editor retain pixel differences. The largest measured dark Chromium detail frame includes one-channel variations in sidebar and detail text paint. Further device data, physical mobile and matching-revision remote acceptance remain open."
+  },
+  "registryEditorSheetSwitchRasterQualification": {
+    "reference": "Home Assistant OS 18.4, Core 2026.11.3 / frontend 20261028.8 in the isolated lab. The original, prior and candidate renders use the same test device and area, control state, artwork, navigation and recorded activity. The harness freezes the clock, applies RTL while retaining English strings and cancels edits. Both production consumers install the same archive.",
+    "baselineRevision": "717a548b93682021aa9a828fae64d787378c34cc",
+    "coreArchiveSha256": "32cbca5081fba28beb955c029e7a89b762d53b1aabbd754eef43f272272cfdb7",
+    "configurationCssSha256": "f33cb3d8a2cdc568866d224368b295c0d9180e5df803b185e0e8542b1e2feaf9",
+    "packedRegressionSourceSha256": "67e5300db4873aaa989648c6ec0e1ba895d54160d68cb7b13cbe4abad8d1518b",
+    "diagnosis": "In WebKit light at 360 CSS pixels both checked switches had identical track and thumb bounds, colors and computed thumb shadow. Applying a zero translation to the reference editor track corrected its paint without moving it. The unscoped prototype reproduced the difference in both WebKit light desktop editors. The final rule uses the same viewport query as adaptive sheet placement.",
+    "matrix": {
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "widthsCssPixels": [320, 360, 768, 1280],
+      "heightCssPixels": 840,
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "pairedConfigurations": 48,
+      "matchingDialogRectangles": 48,
+      "editorInteriorInsetCssPixels": 24,
+      "exactEditorInteriorsBeforeAndAfter": [42, 48],
+      "webKitLightSheetCasesImproved": 6,
+      "changedInteriorPixelsPerImprovedCaseBeforeAndAfter": [194, 0],
+      "wholeEditorChangedPixelsPerImprovedCaseBeforeAndAfter": [[202, 203], [8, 9]],
+      "wholeEditorChangedPixelsAcrossCasesBeforeAndAfter": [4745, 3581],
+      "otherEditorFramesAndDetailComparisonsMatchedBaseline": true,
+      "worstRemainingWholeEditor": {"engine": "Chromium", "theme": "dark", "direction": "ltr", "widthCssPixels": 1280, "changedPixels": 1227, "outsideDialogPixels": 1227, "percentOfViewport": 0.11412},
+      "restoredEditorOpenerFocus": 48,
+      "pageErrors": 0
+    },
+    "installedReferencePages": "Chromium, Firefox and WebKit pass the production list, detail and editor journeys. The compact switch paints a 48 by 24 CSS pixel track and preserves its native target of at least 44 CSS pixels per axis. Space toggles the draft and keeps focus. The regression detects the missing zero translation in the previous WebKit stylesheet. Resizing to desktop restores the ordinary track styling.",
+    "supervisorIngress": {
+      "journeys": 9,
+      "hostWidthsCssPixels": [360, 768, 1280],
+      "matchingProtectedAssetsPerJourney": 17,
+      "anonymousStatus": 401,
+      "sheetAndDialogJourneys": [6, 3],
+      "trustedTouchAndKeyboardJourneys": [6, 3],
+      "paintedTrackCssPixels": [48, 24],
+      "nativeTargetCssPixels": [48, 44],
+      "assertions": "The app retains the name draft and focus through an appearance update. The switch changes only the draft. Cancel restores the opener, and reopening restores the accepted enabled state. The returned list preserves the query. The verified temporary route was removed."
+    },
+    "receiptSha256": {
+      "visualMatrix": "29d3bfdb8d7da828f299e4b479125b49e72cc87d95e10d29b558d148859c78b6",
+      "webKitLayerProbe": "ceb8bb70a24f238d5537bef40620dfda2f899e5cd14e192baa0a857483e0885a",
+      "unscopedPrototype": "da6e183ba390c8f04d95419c473a7bfe5a6aac7ef2476d026cd795641fe93f63",
+      "webkitNegativeRegression": "28111c251f484d8907cf5854f839df3da21e5378a7e935e43501b3884569f8ba",
+      "referenceChromium": "0eddfb5bc9194eeb6b71985c254cb315f878507ef021bd4d418f06a398842a2c",
+      "referenceFirefox": "c8c7187b4b37c0a2cb9533051f29bff75702dac42f8aa4168ea56695d58b7062",
+      "referenceWebKit": "a479384fd1bfd376cc3116cb7796461b601205188c4496d724d69746f1dc1eea",
+      "ingressBundle": "701ef92646da26e853718585bd902b422a09a99c56ea6aa262e21a8ccfb3eacb",
+      "ingress": "c48102aed8e599ba92fde6207e9db7e36903b43f969efaa526f39aee8f333eaa",
+      "ingressCleanup": "bf110ad085f3518106b56e224b94b0a030c0de5fee70e7616cdf8dbd34c9a0e1"
+    },
+    "remaining": "Whole-page differences, localized original editor captures, physical devices, Companion and matching-revision remote qualification remain open."
   },
   "installedRegistryDeviceToolbar": {
     "baselineRevision": "69f08abe5b1180e7a529e38d19a9d30fdb0f77d5",

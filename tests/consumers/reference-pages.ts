@@ -740,7 +740,26 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   await compactPicker.getByRole('button', {name: 'Close', exact: true}).click();
   await compactPicker.waitFor({state: 'hidden'});
   assert.equal(await addLabel.evaluate(button => button.matches(':focus')), true);
+  const switchTrack = dialog.locator('vyp-ha-switch [part=control]');
+  assert.deepEqual(await switchTrack.evaluate(track => {
+    const {width, height} = track.getBoundingClientRect();
+    return [width, height, getComputedStyle(track).translate];
+  }), [48, 24, '0px']);
+  const switchTarget = (await enabled.boundingBox())!;
+  assert.ok(switchTarget.width >= 44 && switchTarget.height >= 44);
+  await enabled.press('Space');
+  assert.equal(await enabled.isChecked(), false);
+  assert.equal(await enabled.evaluate(input => input.matches(':focus')), true);
+  await enabled.press('Space');
+  assert.equal(await enabled.isChecked(), true);
   await page.setViewportSize({width: 1280, height: 900});
+  await dialog.locator('dialog[part=dialog]:not([data-sheet])').waitFor();
+  const paintedTrack = (await switchTrack.elementHandle())!;
+  try {
+    await page.waitForFunction(track => getComputedStyle(track).translate === 'none', paintedTrack);
+  } finally {
+    await paintedTrack.dispose();
+  }
   await enabled.press('Space');
   assert.equal(await enabled.isChecked(), false);
   await update.click();
@@ -1760,6 +1779,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
       compactReadings: {widths: [320, 360, 411, 768], localizedSingleLineStatus: true, longRowName: true, containedSelection: true},
       registryEditor: {optionalAlias: true, labels: true, wrappedLabelsAt320: true, keyboardLabelRemoval: true,
         initialFocus: 'surface', switchLabelGapCssPixels: 23, decoratedLabelChipsAndOptions: true, compactLabelSheet: true,
+        compactSwitch: {paintedTrackCssPixels: [48, 24], minimumTargetCssPixels: 44, keyboardToggleKeepsFocus: true},
         localizedRtlSheetInIframe: true, enabled: true, discardDraft: true,
         createAndEditLabel: true, labelRegistryIndependentOfDeviceDraft: true, labelDialogFocusRestored: true, localizedLabelEditorInIframe: true,
         searchableLabelColor: true, localizedLabelColor: true, updatedLabelPaletteInIframe: true},

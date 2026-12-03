@@ -244,6 +244,13 @@ vyp-ha-app-shell[data-reference-device-detail]::part(title) {
 
 .reference-registry-switch vyp-ha-switch { flex: none; }
 
+@media (max-width: 870px), (max-height: 500px) {
+  .reference-editor-fields .reference-registry-switch vyp-ha-switch::part(control) {
+    /* Keep the track and its translated thumb in the same paint layer in a WebKit bottom sheet. */
+    translate: 0;
+  }
+}
+
 .reference-registry-switch vyp-ha-switch::part(hint) {
   position: absolute;
   inline-size: 1px;
