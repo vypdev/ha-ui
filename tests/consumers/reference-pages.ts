@@ -374,11 +374,17 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   const surface = dialog.getByRole('dialog', {name: device, exact: true});
   await surface.waitFor();
   const shadow = () => surface.evaluate(element => getComputedStyle(element).boxShadow);
+  const fill = () => surface.evaluate(element => getComputedStyle(element.querySelector(':scope > .surface')!).backgroundColor);
   const lightShadow = await shadow();
+  const lightFill = await fill();
   assert.equal(lightShadow, 'rgba(0, 0, 0, 0.12) 0px 6px 12px -3px, rgba(0, 0, 0, 0.2) 0px 16px 32px -6px');
+  assert.notEqual(lightFill, 'rgba(0, 0, 0, 0)');
   assert.equal(await surface.evaluate(element => {
     const box = element.getBoundingClientRect();
-    return box.bottom === element.ownerDocument.defaultView!.innerHeight && getComputedStyle(element).borderTopLeftRadius === '20px';
+    const face = element.querySelector<HTMLElement>(':scope > .surface')!;
+    const paint = face.getBoundingClientRect();
+    return box.bottom === element.ownerDocument.defaultView!.innerHeight && paint.top === box.top && paint.bottom === box.bottom
+      && getComputedStyle(element).borderTopLeftRadius === '0px' && getComputedStyle(face).borderTopLeftRadius === '20px';
   }), true);
   const input = dialog.getByRole('textbox', {name: 'Display name'});
   await input.fill('Draft in iframe');
@@ -390,6 +396,9 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   assert.equal(await configuration.getAttribute('dir'), 'rtl');
   assert.equal(await configuration.getAttribute('data-vyp-ha-theme'), 'dark');
   assert.equal(await shadow(), 'rgba(0, 0, 0, 0.4) 0px 6px 12px -3px, rgba(0, 0, 0, 0.55) 0px 16px 32px -6px');
+  const darkFill = await fill();
+  assert.notEqual(darkFill, 'rgba(0, 0, 0, 0)');
+  assert.notEqual(darkFill, lightFill);
   await send({...snapshot, revision: 0});
   await frame.locator('[data-appearance-error="stale_appearance"]').waitFor();
   await send({...snapshot, revision: 2, palette: {text: 'invalid'}});
