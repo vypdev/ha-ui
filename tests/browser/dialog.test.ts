@@ -85,9 +85,10 @@ test('a sheet swipe proposes controlled cancel and respects protected content an
   const {host,opener,seen}=await mount({presentation:'adaptive'},content);
   const dialog=surface(host),header=dialog.querySelector<HTMLElement>('header')!,grip=dialog.querySelector<HTMLElement>('.sheet-handle')!;
   const body=dialog.querySelector<HTMLElement>('[part=body]')!;
-  const touch=(target:HTMLElement,type:string,y:number)=>{
-   const point=new Touch({identifier:1,target,clientX:180,clientY:y});
+  const touch=(target:HTMLElement,type:string,y:number,timeStamp?:number,identifier=1)=>{
+   const point=new Touch({identifier,target,clientX:180,clientY:y});
    const event=new TouchEvent(type,{bubbles:true,composed:true,cancelable:true,touches:type==='touchend'?[]:[point],changedTouches:[point]});
+   if(timeStamp!==undefined)Object.defineProperty(event,'timeStamp',{value:timeStamp});
    target.dispatchEvent(event);return event;
   };
   const drag=(target:HTMLElement)=>{
@@ -126,14 +127,16 @@ test('a sheet swipe proposes controlled cancel and respects protected content an
   const veto=(event:DialogRequestEvent)=>event.preventDefault();
   host.addEventListener('ha-dialog-request',veto,{once:true});
   expect(drag(header).defaultPrevented).toBe(true);
-  touch(header,'touchend',200);
+  touch(header,'touchend',0,undefined,2);
   expect(seen.map(event=>event.detail.action)).toEqual(['cancel']);
   expect(seen[0].defaultPrevented).toBe(true);
   expect(dialog.open).toBe(true);
   expect(dialog.hasAttribute('data-dragging')).toBe(false);
   host.addEventListener('ha-dialog-request',()=>{host.open=false;},{once:true});
-  expect(drag(header).defaultPrevented).toBe(true);
-  touch(header,'touchend',200);
+  const start=Math.floor(dialog.getBoundingClientRect().top)+8;
+  touch(header,'touchstart',start,1000);
+  expect(touch(header,'touchmove',start+80,1300).defaultPrevented).toBe(true);
+  touch(header,'touchend',start+Math.floor(dialog.offsetHeight/2)+12,1600);
   await host.updateComplete;
   expect(seen.map(event=>event.detail.action)).toEqual(['cancel','cancel']);
   expect(dialog.open).toBe(false);
