@@ -16544,6 +16544,51 @@
     },
     "remaining": "Whole detail and editor frames retain differences outside the editor interior, with Activity the largest measured desktop region. WebKit also retains narrow editor interior differences outside the label field. Physical touch, mobile Companion and matching-revision remote checks remain open."
   },
+  "installedDeviceControlTypography": {
+    "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8. The closed device detail and open editor show the same synthetic Demo AC, selected area, branding, control, activity and desktop navigation.",
+    "baselineRevision": "283a2f82f794c16ab02f9879eb56c525408863ef",
+    "candidateRevision": "089a94d142db41941937e5427146b91651455ee7",
+    "sharedCoreArchiveSha256": "7e2735beea285b43e648ce8073933e4dec7f5afac14469d0824133fe7de4a0ad",
+    "referenceCssSha256": "07d9f1ffde72e18428f53c2d77e24500059525bd2a4cf009bf5b1cd2706d23b1",
+    "change": "The registry entity headline uses the original device row typography. At 14 CSS pixels the original resolves to a 21 pixel line and 0.13125 pixel letter spacing. Each production reference fixture checks both properties through the component's public headline part.",
+    "matrix": {
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "viewportWidthsCssPixels": [320, 360, 768, 1280],
+      "viewportHeightCssPixels": 840,
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "locale": "en-US with the original direction attributes and tokens in the RTL cases",
+      "pairs": 48,
+      "exactControlLabelCropsBeforeAndAfter": [8, 48],
+      "controlLabelChangedPixelsBeforeAndAfter": [3486, 0],
+      "detailFramesImproved": 40,
+      "editorFramesImproved": 30,
+      "wholeDetailChangedPixelsBeforeAndAfter": [22177, 18691],
+      "wholeEditorChangedPixelsBeforeAndAfter": [12717, 10216],
+      "wholeFramesWithMoreChangedPixels": 0,
+      "matchingDialogRectangles": 48,
+      "editorOpenerFocusRestored": 48,
+      "pageErrors": 0
+    },
+    "iosSafari": {
+      "environment": "iPhone 18 Pro Simulator, iOS 27.2, MobileSafari and native simulator input",
+      "context": "The installed standalone reference app was rendered in Safari from a loopback production build using the core archive above.",
+      "viewportBeforeFocus": {"widthCssPixels": 402, "heightCssPixels": 714, "scale": 1},
+      "viewportWithSearchKeyboard": {"widthCssPixels": 352.078125, "heightCssPixels": 336.3125, "scale": 1.1417909860610962},
+      "assertions": "Native touch focused the search and opened the system keyboard. A trusted input added a query. Touching Clear restored the placeholder and focused the search again. A touch opened the device and its editor. Swiping the clean sheet header down dismissed it and returned focus to Edit device. A separate touch opened the editor again and focused the Name field.",
+      "limits": "Safari retained the search focus zoom while navigating to the detail and editor. The original Safari behavior still needs comparison. The Name field showed the keyboard accessory bar. This receipt covers the standalone fixture in the simulator.",
+      "receiptSha256": "29e803f6f07d31c55327e4f24b0e56202ba4001ff92a163fb3e770d0b231650d"
+    },
+    "verification": {"strictTypeCheck": "passed", "sourceTestsPassed": 3152, "sourceTestFiles": 233, "coverageAllMetricsPercent": 100, "referencePagesPassedInThreeEngines": 3, "pinnedCatalogValidator": "passed"},
+    "receiptSha256": {
+      "pairedDetailAndEditor": "f3b119e5ead8513569e35a24869915e8f73759c453fab8c0145f932ebea3053e",
+      "referenceChromium": "3f31860a357d0e83f3e9ac8ed844db43c453707e7e57d3ca89ae781667e8cab1",
+      "referenceFirefox": "ece14ef16f6ed8d3b16c326287c4a3756cfc745d9956ffcd88ed05627d25db0f",
+      "referenceWebKit": "58934a46ad3b817224d5e93069e70b2ad8d777cd8a82eb00f068b135606f72d3"
+    },
+    "remaining": "The exact control text is for the shared synthetic fixture. Other page regions still differ, including Chromium toolbar paint and a WebKit light sheet switch shadow. Full-frame comparison, the stock Safari mobile focus zoom, physical devices, Companion and matching-revision remote acceptance remain open."
+  },
   "installedRegistryDeviceToolbar": {
     "baselineRevision": "69f08abe5b1180e7a529e38d19a9d30fdb0f77d5",
     "coreCohort": "sha256:80511c24f9037f7c7ac8a9339f81e5e6f67aab7fc94cc8e8d980e4a1c2c1b82d",
