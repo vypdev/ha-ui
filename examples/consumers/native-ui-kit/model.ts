@@ -33,6 +33,14 @@ export interface RegistryEntity {
   readonly disabled?: boolean;
 }
 
+export const registryAdditionalEntityCategories = ['notify', 'event', 'assist', 'config', 'diagnostic'] as const;
+type RegistryAdditionalEntityCategory = typeof registryAdditionalEntityCategories[number];
+
+export interface RegistryEntityGroup {
+  readonly entities?: readonly RegistryEntity[];
+  readonly disabledEntities?: readonly RegistryDestination[];
+}
+
 export type RegistryRelation = 'automation' | 'script' | 'scene';
 
 export interface RegistryActivityStep {
@@ -73,11 +81,22 @@ export interface RegistryDetail {
   readonly relatedItems?: Readonly<Partial<Record<RegistryRelation, readonly RegistryDestination[]>>>;
   readonly controls?: readonly RegistryEntity[];
   readonly sensors?: readonly RegistryEntity[];
+  readonly entityGroups?: Readonly<Partial<Record<RegistryAdditionalEntityCategory, RegistryEntityGroup>>>;
   readonly disabledControls: readonly RegistryDestination[];
   readonly disabledSensors: readonly RegistryDestination[];
   readonly update?: {readonly href: string; readonly available: boolean};
   readonly activityHref?: string;
   readonly activity?: readonly RegistryActivityEntry[];
+}
+
+export function registryEntityLocation(detail: RegistryDetail, id: string) {
+  for (const category of ['controls', 'sensors', ...registryAdditionalEntityCategories] as const) {
+    const entities = category === 'controls' || category === 'sensors'
+      ? detail[category] : detail.entityGroups?.[category]?.entities;
+    const entity = entities?.find(item => item.id === id);
+    if (entities && entity) return {category, entities, entity};
+  }
+  return undefined;
 }
 
 export interface DeviceRegistration {
@@ -288,7 +307,8 @@ const english = {
   review: 'Current reading',
   registryName: 'Name', registryInArea: 'In {area}', deviceInfo: 'Device info', serviceInfo: 'Service info', by: 'by', version: 'Version',
   registryControls: 'Controls', registrySensors: 'Sensors', registryConfiguration: 'Configuration',
-  registryAutomations: 'Automations', registryScripts: 'Scripts', registryScenes: 'Scenes', registryNoEntities: 'No entities',
+  registryNotifyEntities: 'Notifiers', registryEventEntities: 'Events', registryAssistEntities: 'Assist', registryDiagnosticEntities: 'Diagnostic',
+  registryAutomations: 'Automations', registryScripts: 'Scripts', registryScenes: 'Scenes', registryNoEntities: 'This device has no entities',
   registryVisit: 'Visit', registryMenu: 'Menu', registryRelated: 'Related', registryAddTo: 'Add to…',
   registryActivity: 'Activity', registryMoreActivity: 'Show more activity', registryEmptyActivity: 'No activity found.',
   registryActivityDetails: 'Activity details',
@@ -342,7 +362,8 @@ const spanish: Copy = {
   review: 'Lectura actual',
   registryName: 'Nombre', registryInArea: 'En {area}', deviceInfo: 'Información del dispositivo', serviceInfo: 'Información del servicio', by: 'por', version: 'Versión',
   registryControls: 'Controles', registrySensors: 'Sensores', registryConfiguration: 'Configuración',
-  registryAutomations: 'Automatizaciones', registryScripts: 'Scripts', registryScenes: 'Escenas', registryNoEntities: 'No hay entidades',
+  registryNotifyEntities: 'Notificadores', registryEventEntities: 'Eventos', registryAssistEntities: 'Assist', registryDiagnosticEntities: 'Diagnóstico',
+  registryAutomations: 'Automatizaciones', registryScripts: 'Scripts', registryScenes: 'Escenas', registryNoEntities: 'Este dispositivo no tiene entidades',
   registryVisit: 'Visitar', registryMenu: 'Menú', registryRelated: 'Relacionado', registryAddTo: 'Añadir a...',
   registryActivity: 'Actividad', registryMoreActivity: 'Ver más actividad', registryEmptyActivity: 'No se encontró actividad.',
   registryActivityDetails: 'Detalles de la actividad',

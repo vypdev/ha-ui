@@ -5,7 +5,7 @@ import {dialogState} from '@vypdev/ha-ui/dialog-contracts';
 import {interactiveRowState, listState} from '@vypdev/ha-ui/interactive-row-contracts';
 import {menuState} from '@vypdev/ha-ui/menu-contracts';
 import {switchState} from '@vypdev/ha-ui/switch-contracts';
-import {localImage, type Copy, type DeviceRegistration, type RegistryActivityEntry, type RegistryActivityStep,
+import {localImage, registryAdditionalEntityCategories, registryEntityLocation, type Copy, type DeviceRegistration, type RegistryActivityEntry, type RegistryActivityStep,
   type RegistryArtwork, type RegistryDestination, type RegistryDetail, type RegistryEntity, type RegistryIntegration,
   type RegistryRelation} from './model.js';
 
@@ -68,7 +68,8 @@ function entityState(entity: RegistryEntity, locale: string) {
   return formatStateDisplay(stateDisplayState({locale, state}));
 }
 
-function createEntityGroup(document: Document, open: (id: string) => void, toggle: (id: string, checked: boolean) => void) {
+function createEntityGroup(document: Document, open: (id: string) => void, toggle: (id: string, checked: boolean) => void,
+  fixedRow?: HTMLElement) {
   const card = document.createElement('vyp-ha-card');
   const rows = document.createElement('div');
   const divider = document.createElement('hr');
@@ -83,9 +84,11 @@ function createEntityGroup(document: Document, open: (id: string) => void, toggl
   disclosure.id = `reference-entities-${++disclosureId}`;
   list.id = `${disclosure.id}-list`;
   disclosure.setAttribute('aria-controls', list.id);
+  if (fixedRow) card.append(fixedRow);
   card.append(rows, empty, list, disclosure);
   let collapsedLabel = '';
   let expandedLabel = '';
+  let wasEnabled: boolean | undefined;
   function setExpanded(expanded: boolean) {
     disclosure.setAttribute('aria-expanded', String(expanded));
     disclosure.textContent = expanded ? expandedLabel : collapsedLabel;
@@ -94,14 +97,19 @@ function createEntityGroup(document: Document, open: (id: string) => void, toggl
   disclosure.addEventListener('click', () => setExpanded(list.hidden === true));
   return {
     card,
-    reset() {setExpanded(false);},
+    reset() {
+      wasEnabled = undefined;
+      setExpanded(false);
+    },
     refresh(title: string, active: readonly RegistryEntity[], destinations: readonly RegistryDestination[],
       copy: Copy, locale: string, enabled: boolean, showEmpty: boolean) {
       card.state = cardState({title});
-      card.hidden = !active.length && !destinations.length && !showEmpty;
+      const hasEntries = active.length > 0 || destinations.length > 0 || !!(fixedRow && !fixedRow.hidden);
+      card.hidden = !hasEntries && !showEmpty;
       rows.hidden = !active.length;
-      empty.hidden = !!active.length || !!destinations.length;
-      empty.textContent = copy.registryNoEntities;
+      const hasEmptyState = !hasEntries && showEmpty;
+      empty.hidden = !hasEmptyState;
+      empty.textContent = hasEmptyState ? copy.registryNoEntities : '';
       list.state = listState({label: title, items: listItems(destinations)});
       disclosure.hidden = !destinations.length;
       const activeIds = new Set(active.map(entity => entity.id));
@@ -155,7 +163,9 @@ function createEntityGroup(document: Document, open: (id: string) => void, toggl
       collapsedLabel = destinations.length === 1 ? copy.registryOneDisabled
         : `+${new Intl.NumberFormat(locale).format(destinations.length)} ${copy.registryDisabled}`;
       expandedLabel = copy.registryShowLess;
-      setExpanded(disclosure.getAttribute('aria-expanded') === 'true');
+      const expanded = wasEnabled === enabled ? disclosure.getAttribute('aria-expanded') === 'true' : !enabled;
+      wasEnabled = enabled;
+      setExpanded(destinations.length > 0 && expanded);
     },
   };
 }
@@ -580,13 +590,18 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
   });
   const controls = createEntityGroup(document, showEntity, toggle);
   const sensors = createEntityGroup(document, showEntity, toggle);
-  const configuration = document.createElement('vyp-ha-card');
   const update = document.createElement('vyp-ha-interactive-row');
   const updateStatus = document.createElement('span');
-  configuration.className = 'reference-registry-configuration';
+  update.className = 'reference-registry-update';
   updateStatus.slot = 'trailing';
   update.append(updateStatus);
-  configuration.append(update);
+  const extraTitles = {notify: 'registryNotifyEntities', event: 'registryEventEntities', assist: 'registryAssistEntities',
+    config: 'registryConfiguration', diagnostic: 'registryDiagnosticEntities'} as const satisfies Record<typeof registryAdditionalEntityCategories[number], keyof Copy>;
+  const extraGroups = registryAdditionalEntityCategories.map(category => {
+    const group = createEntityGroup(document, showEntity, toggle, category === 'config' ? update : undefined);
+    if (category === 'config') group.card.classList.add('reference-registry-configuration');
+    return {category, ...group};
+  });
 
   const related = document.createElement('vyp-ha-card');
   const add = document.createElement('vyp-ha-button');
@@ -621,7 +636,7 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
   let count = 0;
   let accepted: {id: string; data: RegistryDetail; copy: Copy; locale: string} | undefined;
   function findEntity(id: string) {
-    return accepted?.data.controls?.find(item => item.id === id) ?? accepted?.data.sensors?.find(item => item.id === id);
+    return accepted && registryEntityLocation(accepted.data, id)?.entity;
   }
   function showEntity(id: string) {
     if (!accepted) return;
@@ -645,7 +660,7 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
     while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
     const activeHost = document.activeElement;
     const focus = active instanceof HTMLElement && activeHost && element.contains(activeHost) ? active : null;
-    const entities = [controls.card, sensors.card, configuration];
+    const entities = [controls.card, sensors.card, ...extraGroups.map(group => group.card)];
     const groups = next === 3 ? [[identity, related], entities, [activity.card]]
       : next === 2 ? [[identity, related, activity.card], entities]
         : [[identity, ...entities, related, activity.card]];
@@ -679,6 +694,7 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
     selectedEntity = undefined;
     controls.reset();
     sensors.reset();
+    for (const group of extraGroups) group.reset();
     activity.reset();
   }
 
@@ -699,12 +715,14 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
       commands.hidden = visit.hidden && menu.hidden;
       if (data.menu.length) menu.state = menuState({label: copy.registryMenu, items: listItems(data.menu),
         open: menu.state?.open ?? false, placement: 'bottom-end'});
-      controls.refresh(copy.registryControls, data.controls ?? [], data.disabledControls, copy, locale, registration.enabled,
-        !data.sensors?.length && !data.disabledSensors.length && !data.update);
+      const hasCategorizedEntities = extraGroups.some(({category}) => {
+        const group = data.entityGroups?.[category];
+        return group?.entities?.length || group?.disabledEntities?.length;
+      });
+      const showEmptyControls = !data.sensors?.length && !data.disabledSensors.length && !data.update && !hasCategorizedEntities;
+      controls.refresh(copy.registryControls, data.controls ?? [], data.disabledControls, copy, locale, registration.enabled, showEmptyControls);
       sensors.refresh(copy.registrySensors, data.sensors ?? [], data.disabledSensors, copy, locale, registration.enabled, false);
-      if (selectedEntity) showEntity(selectedEntity);
-      configuration.state = cardState({title: copy.registryConfiguration});
-      configuration.hidden = !data.update;
+      update.hidden = !data.update;
       if (data.update) {
         const updateState = data.update.available ? copy.registryUpdateAvailable : copy.registryUpToDate;
         update.state = interactiveRowState({id: 'update', label: copy.registryUpdate, description: updateState,
@@ -712,6 +730,14 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
         update.toggleAttribute('data-update-available', data.update.available);
         updateStatus.textContent = updateState;
       }
+      for (const group of extraGroups) {
+        const entries = data.entityGroups?.[group.category];
+        if (group.category === 'config') {
+          group.card.toggleAttribute('data-update-only', !!data.update && !entries?.entities?.length && !entries?.disabledEntities?.length);
+        }
+        group.refresh(copy[extraTitles[group.category]], entries?.entities ?? [], entries?.disabledEntities ?? [], copy, locale, registration.enabled, false);
+      }
+      if (selectedEntity) showEntity(selectedEntity);
       related.state = cardState({title: copy.registryRelated});
       noRelated.textContent = !registration.enabled ? copy.registryRelatedDisabled
         : registration.kind === 'service' ? copy.registryRelatedService : copy.registryRelatedDevice;

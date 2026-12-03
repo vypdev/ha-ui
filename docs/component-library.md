@@ -1068,10 +1068,18 @@ filters, accepted changes and retry. The same app mounts in a host document,
 runs in a standalone document and can be framed at a nested path. The frame
 applies explicit appearance snapshots from its configured parent.
 
-The registry detail places identity, related actions, controls, sensors,
-configuration and activity in the same one-, two-, and three-column reading
-order as the Home Assistant device page. [The service fixture comparison](evidence/native-ui-kit.json)
+The registry detail places identity, related actions and activity around the
+entity cards in one, two or three columns. The toolbar allows two lines for a
+device or service name. [The service fixture comparison](evidence/native-ui-kit.json)
 records card geometry, raster results and Supervisor Ingress behavior.
+
+Applications can supply `registration.detail.entityGroups` for the Home Assistant
+categories `notify`, `event`, `assist`, `config` and `diagnostic`. Each group
+accepts `entities` and `disabledEntities`. The cards follow Home Assistant's
+category order after Controls and Sensors. Active entities support the existing
+links, detail dialog and controlled switch requests. Disabled entities appear
+under a disclosure in their own card. The optional `registration.detail.update`
+continues to supply the dedicated update row in Configuration.
 
 Applications can supply `registration.detail.activity` with timestamps in Unix
 milliseconds, subjects and display values, plus optional actor, context and

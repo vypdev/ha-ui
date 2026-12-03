@@ -33,7 +33,7 @@ import {registerToast} from '@vypdev/ha-ui/toast';
 import {createDeviceBrandSelector, createDeviceList} from './device-list.js';
 import {createDeviceDetail, createDeviceEditor} from './device-view.js';
 import {
-  copyFor, createLabelRegistry, displayedDeviceIntegrations, initialDeviceBrands, initialDevices, registrySectionIcons, registrySections, routeHref, sectionRoute,
+  copyFor, createLabelRegistry, displayedDeviceIntegrations, initialDeviceBrands, initialDevices, registryEntityLocation, registrySectionIcons, registrySections, routeHref, sectionRoute,
   type Copy, type Device, type DeviceBrand, type RegistryFilterCatalog, type RegistryLabel, type Route,
 } from './model.js';
 
@@ -268,12 +268,15 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
     const registration = device?.registration;
     const data = registration?.detail;
     if (!device || !registration?.enabled || !data) return;
-    const group = data.controls?.some(entity => entity.id === id) ? 'controls' : 'sensors';
-    const entries = data[group];
-    const entity = entries?.find(item => item.id === id);
-    if (!entries || entity?.checked === undefined || entity.disabled || entity.checked === checked) return;
+    const location = registryEntityLocation(data, id);
+    if (!location) return;
+    const {category, entities, entity} = location;
+    if (entity.checked === undefined || entity.disabled || entity.checked === checked) return;
     if (options.onEntityToggle?.(activeId, id, checked) === false) return;
-    const updated = {...data, [group]: entries.map(item => item.id === id ? {...item, checked} : item)};
+    const updatedEntities = entities.map(item => item === entity ? {...item, checked} : item);
+    const updated = category === 'controls' || category === 'sensors'
+      ? {...data, [category]: updatedEntities}
+      : {...data, entityGroups: {...data.entityGroups, [category]: {...data.entityGroups?.[category], entities: updatedEntities}}};
     devices = devices.map(item => item.id === activeId ? {...device, registration: {...registration, detail: updated}} : item);
     refresh();
   }

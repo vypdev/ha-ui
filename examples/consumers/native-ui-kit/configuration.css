@@ -139,16 +139,21 @@ vyp-ha-app-shell[data-reference-device-detail] > .reference-configuration-conten
 }
 
 vyp-ha-app-shell[data-reference-device-detail]::part(header) {
+  block-size: var(--header-height, 56px);
+  gap: 0;
   padding-inline: var(--ha-space-3, 12px);
 }
 
 vyp-ha-app-shell[data-reference-device-detail]::part(drawer-trigger) { display: none; }
 
 vyp-ha-app-shell[data-reference-device-detail]::part(title) {
-  margin-inline-start: var(--ha-space-4, 16px);
+  margin-inline-start: var(--ha-space-6, 24px);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   overflow: hidden;
+  overflow-wrap: break-word;
   text-overflow: ellipsis;
-  white-space: nowrap;
   font-weight: var(--ha-font-weight-normal, 400);
 }
 
@@ -401,12 +406,12 @@ vyp-ha-app-shell[data-reference-device-detail]::part(title) {
   outline-offset: -2px;
 }
 
-.reference-registry-configuration::part(body) {
+.reference-registry-configuration[data-update-only]::part(body) {
   margin-block-start: -12px;
   padding: 0 0 12px;
 }
 
-.reference-registry-configuration vyp-ha-interactive-row {
+.reference-registry-update {
   --vyp-ha-row-icon-color: var(--state-icon-color, #44739e);
   --vyp-ha-row-gap: var(--ha-space-6, 24px);
 }
@@ -415,7 +420,7 @@ vyp-ha-app-shell[data-reference-device-detail]::part(title) {
   --vyp-ha-row-icon-color: var(--state-update-active-color, #ff9800);
 }
 
-.reference-registry-configuration vyp-ha-interactive-row::part(supporting-text) {
+.reference-registry-update::part(supporting-text) {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;
@@ -952,7 +957,7 @@ vyp-ha-app-shell[data-reference-device-detail]::part(title) {
 }
 
 @media (max-width: 870px) {
-  vyp-ha-app-shell[data-reference-device-detail]::part(title) { margin-inline-start: 0; }
+  vyp-ha-app-shell[data-reference-device-detail]::part(title) { margin-inline-start: var(--ha-space-2, 8px); }
 }
 .reference-row-labels {
   position: relative; display: flex; align-items: flex-start; gap: var(--ha-space-2, 8px);

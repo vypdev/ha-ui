@@ -556,7 +556,7 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   await page.getByText('Version 1.0.0', {exact: true}).waitFor();
   const registry = page.locator('.reference-registry-columns');
   const columns = registry.locator(':scope > div');
-  const titles = () => registry.locator('vyp-ha-card').evaluateAll(cards => cards.map(card =>
+  const titles = () => registry.locator('vyp-ha-card:visible').evaluateAll(cards => cards.map(card =>
     card.shadowRoot!.querySelector('[part=heading]')!.textContent));
   await columns.nth(2).waitFor();
   assert.deepEqual(await titles(), ['Device info', 'Related', 'Controls', 'Sensors', 'Configuration', 'Activity']);
@@ -954,6 +954,20 @@ async function exerciseDeviceContext(page: Page, url: string) {
   await integrationIcon.evaluate(image => (image as HTMLImageElement).decode());
   assert.equal((await integrationIcon.boundingBox())?.width, 24);
 
+  const heading = page.getByRole('heading', {name: 'HA UI Registry Filters Lab', exact: true});
+  const titleLayout = () => heading.evaluate(title => {
+    const range = document.createRange();
+    range.selectNodeContents(title);
+    const header = title.closest('header')!;
+    const style = getComputedStyle(title);
+    return [header.getBoundingClientRect().height, title.getBoundingClientRect().height,
+      new Set([...range.getClientRects()].map(rect => rect.top)).size, style.getPropertyValue('-webkit-line-clamp')];
+  });
+  assert.deepEqual(await titleLayout(), [56, 64, 2, '2']);
+  await page.setViewportSize({width: 768, height: 760});
+  assert.deepEqual(await titleLayout(), [56, 32, 1, '2']);
+  await page.setViewportSize({width: 360, height: 760});
+
   const toolbar = page.locator('.reference-device-actions');
   const overflow = toolbar.getByRole('button', {name: 'Menu', exact: true});
   const edit = toolbar.getByRole('button', {name: 'Edit device', exact: true});
@@ -979,8 +993,35 @@ async function exerciseDeviceContext(page: Page, url: string) {
   await command.waitFor({state: 'hidden'});
   assert.equal(await overflow.evaluate(element => element.matches(':focus')), true);
 
+  const cards = page.locator('.reference-registry-entity-group:visible');
+  const categoryTitles = () => cards.evaluateAll(items => items.map(card => card.shadowRoot!.querySelector('[part=heading]')!.textContent));
+  assert.deepEqual(await categoryTitles(), ['Notifiers', 'Events', 'Assist', 'Configuration', 'Diagnostic']);
+  const configuration = cards.filter({has: page.getByRole('heading', {name: 'Configuration', exact: true})});
+  const preference = configuration.getByRole('switch', {name: 'Use local discovery', exact: true});
+  await preference.waitFor();
+  assert.equal(await preference.isChecked(), true);
+  await preference.press('Space');
+  assert.equal(await preference.isChecked(), false);
+  await page.getByText('workshop-sensor:local-discovery:false', {exact: true}).waitFor();
+  assert.equal(await preference.evaluate(control => control.matches(':focus')), true);
+  const setting = configuration.getByRole('button', {name: 'Use local discovery', exact: true});
+  await setting.press('Enter');
+  const settingDialog = page.getByRole('dialog', {name: 'Use local discovery', exact: true});
+  await settingDialog.waitFor();
+  await page.locator('.reference-registry-entity-dialog').getByText('Off', {exact: true}).waitFor();
+  await page.keyboard.press('Escape');
+  await settingDialog.waitFor({state: 'hidden'});
+  assert.equal(await setting.evaluate(control => control.matches(':focus')), true);
+  await configuration.getByRole('button', {name: '+1 disabled entity', exact: true}).press('Enter');
+  assert.equal(await configuration.getByRole('link', {name: 'Fallback discovery', exact: true}).getAttribute('href'), '#fallback-discovery');
+
   await page.getByRole('button', {name: 'Change appearance', exact: true}).click();
   await page.getByRole('link', {name: 'En Machine room', exact: true}).waitFor();
+  assert.deepEqual(await titleLayout(), [56, 64, 2, '2']);
+  assert.deepEqual(await categoryTitles(), ['Notificadores', 'Eventos', 'Assist', 'Configuración', 'Diagnóstico']);
+  const localizedConfiguration = cards.filter({has: page.getByRole('heading', {name: 'Configuración', exact: true})});
+  await localizedConfiguration.getByRole('button', {name: 'Mostrar menos', exact: true}).press('Enter');
+  assert.equal(await localizedConfiguration.getByRole('switch', {name: 'Use local discovery', exact: true}).isChecked(), false);
   await page.waitForFunction(() => {
     const logo = document.querySelector<HTMLImageElement>('.reference-device-brand img');
     const icon = document.querySelector<HTMLImageElement>('.reference-registry-links img[slot=leading]');
@@ -1010,10 +1051,13 @@ async function exerciseDeviceContext(page: Page, url: string) {
   assert.equal(await editor.locator('.sheet-handle').isVisible(), false);
   await updatedArea.press('Escape');
   await updatedArea.waitFor();
+  await editor.getByRole('switch', {name: 'Habilitar dispositivo', exact: true}).press('Space');
   await editor.getByRole('button', {name: 'Actualizar', exact: true}).click();
   await editor.waitFor({state: 'hidden'});
   await page.getByRole('link', {name: 'En Service bay', exact: true}).waitFor();
   assert.equal(await page.getByRole('link', {name: 'En Service bay', exact: true}).getAttribute('href'), '#service-bay');
+  assert.equal(await localizedConfiguration.getByRole('switch', {name: 'Use local discovery', exact: true}).isDisabled(), true);
+  await localizedConfiguration.getByRole('link', {name: 'Fallback discovery', exact: true}).waitFor();
 }
 
 async function exerciseDeviceRelationships(page: Page, url: string) {
@@ -1130,6 +1174,7 @@ async function exerciseDeviceRelationships(page: Page, url: string) {
 
   const area = page.getByRole('link', {name: 'In Machine room', exact: true});
   await area.waitFor();
+  await page.getByText('This device has no entities', {exact: true}).waitFor();
   assert.equal(await area.getAttribute('href'), '#machine-room');
   const links = page.locator('.reference-registry-links > vyp-ha-interactive-row');
   const destinations = () => links.evaluateAll(rows => rows.map(row => {
@@ -1163,6 +1208,7 @@ async function exerciseDeviceRelationships(page: Page, url: string) {
 
   await page.getByRole('button', {name: 'Change appearance', exact: true}).click();
   await page.getByRole('link', {name: 'En Machine room', exact: true}).waitFor();
+  await page.getByText('Este dispositivo no tiene entidades', {exact: true}).waitFor();
   await page.waitForFunction(() => {
     const logo = document.querySelector<HTMLImageElement>('.reference-device-brand img');
     const icons = Array.from(document.querySelectorAll<HTMLImageElement>('.reference-registry-links img[slot=leading]'));
@@ -1741,19 +1787,32 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
   }
   await writeFile(registryDeviceContextHtml, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Device context</title>
     <meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0}</style>
-    <button id="appearance">Change appearance</button><output id="result"></output><div id="device-context"></div><script type="module">
+    <button id="appearance">Change appearance</button><output id="result"></output><output id="entity-result"></output><div id="device-context"></div><script type="module">
       import '@vypdev/ha-ui/fonts.css';
       import {mountConfiguration} from './configuration.ts';
       import {initialDevices, registryAreaPath} from './model.ts';
       const sample = initialDevices.find(item => item.id === 'workshop-sensor');
-      const device = {...sample, area: 'room', integrationIcon: {light: './context-light.svg', dark: './context-dark.svg'},
+      const {brand, integration, menu, related} = sample.registration.detail;
+      const device = {...sample, name: 'HA UI Registry Filters Lab', area: 'room', integrationIcon: {light: './context-light.svg', dark: './context-dark.svg'},
         integrationLogo: {light: './context-light.svg', dark: './context-missing.svg'}, toolbarActions: [
           {id:'docs', label:'Registry documentation', href:'#registry-documentation', navigationChevron:true},
           {id:'refresh', label:'Refresh entity metadata', separatorBefore:true},
-        ]};
+        ], registration: {...sample.registration, detail: {brand, integration, menu, related, disabledControls: [], disabledSensors: [],
+          entityGroups: {
+            notify: {entities: [{id:'notify', label:'Send notice', href:'#notify'}]},
+            event: {entities: [{id:'event', label:'Discovery event', href:'#event'}]},
+            assist: {entities: [{id:'assist', label:'Voice satellite', href:'#assist'}]},
+            config: {entities: [{id:'local-discovery', label:'Use local discovery', checked:true}],
+              disabledEntities: [{label:'Fallback discovery', href:'#fallback-discovery'}]},
+            diagnostic: {entities: [{id:'diagnostic', label:'Response time', state:{kind:'number', value:35, unit:'ms', precision:null}}]},
+          }}}};
       let attempts = 0;
       const app = mountConfiguration(document.querySelector('#device-context'), {context:'embedded', deviceList:'registry',
         appearance:{version:1, revision:0, locale:'en', theme:'light'}, route:{kind:'detail', id:device.id}, devices:[device], save:async()=>{},
+        onEntityToggle:(deviceId, entityId, checked)=>{
+          document.querySelector('#entity-result').textContent = [deviceId, entityId, checked].join(':');
+          return true;
+        },
         onDeviceToolbarAction:(deviceId, actionId)=>{
           document.querySelector('#result').textContent = [deviceId, actionId, ++attempts].join(':');
           return attempts > 1;
@@ -1781,7 +1840,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
           integrations:[secondary, primary], primaryIntegrationId:primary.id,
           registration:{kind:'device', originalName:'Child sensor', model:'', manufacturer:'', version:'2.3.4', enabled:true, labels:[],
             createdAt:Date.UTC(2025,1,2,12), modifiedAt:Date.UTC(2025,2,2,12),
-            detail:{menu:[], related:[], disabledControls:[], disabledSensors:[]}}},
+            detail:{menu:[], related:[], disabledControls:[], disabledSensors:[], entityGroups:{config:undefined}}}},
         {id:'disabled', name:'Disabled relay', entityId:'switch.disabled', area:null, temperature:null, integrationIds:['legacy'],
           integrationIcon:{light:'./catalog-missing.svg'},
           registration:{kind:'device', originalName:'Disabled relay', model:'', manufacturer:'', version:'', enabled:false, labels:[]}},
@@ -1866,6 +1925,9 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
         createAndEditLabel: true, labelRegistryIndependentOfDeviceDraft: true, labelDialogFocusRestored: true, localizedLabelEditorInIframe: true,
         searchableLabelColor: true, localizedLabelColor: true, updatedLabelPaletteInIframe: true},
       registryDetail: {columnCounts: [3, 2, 1], sourceOrder: true, focusOnResize: true, links: true, menu: true,
+        detailToolbarTitle: {widths: [360, 768], headerHeight: 56, lines: [2, 1], rtl: true},
+        additionalEntityCategories: {localized: true, nativeOrder: true, controlledSwitch: true, detailAndFocusReturn: true,
+          disabledDisclosure: true, statePreservedOnAppearanceChange: true, disabledDeviceExpandsDisabledEntities: true},
         standaloneDetailScroll: {fixedHeader: true, retainedAfterCancel: true, resetOnReentry: true},
         customAreaCatalogInDetailAndEditor: true, sameOriginArtworkAndDarkFallback: true,
         deviceRelationships: {inheritedArea: true, directAssignmentAndRestore: true, parentLink: true, primaryIntegrationOrderAndLogo: true,

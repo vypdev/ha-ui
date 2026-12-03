@@ -16727,8 +16727,34 @@
     "wholeFramePixelsChanged": {"light": {"filteredList": 523, "detail": 30427, "editor": 7477}, "dark": {"filteredList": 543, "detail": 29122, "editor": 6212}},
     "editorBoundsCssPixels": [0, 373.4375, 360, 466.5625],
     "editorBehavior": "The projected and stock editor bounds match in both themes. Cancel returns focus to the opener in both applications.",
-    "scope": "The service title wraps to two lines in stock and truncates in the installed example. The example uses a different integration label and omits the stock logo and Configuration card. The frame counts include the different projected data and placement.",
+    "scope": "In this baseline the service title wraps to two lines in stock and truncates in the installed example. The example uses a different integration label and omits the stock logo and Configuration card. The frame counts include the different projected data and placement. The later registryServiceHeaderAndEntityGroupsQualification measures the corrected header and category geometry with the projected stock brand artwork.",
     "receiptSha256": "790808d4702805c3b9cf3fb148c1591775bde0f0e6d6e52f90f8242a926715a0"
+  },
+  "registryServiceHeaderAndEntityGroupsQualification": {
+    "reference": "Isolated Home Assistant Core 2026.11.3 / frontend 20261028.8. The stock and installed examples use the same synthetic service name, metadata, theme and decoded integration artwork. The installed projection contains the same one disabled control, five disabled sensors and active Configuration update entity.",
+    "upstream": ["https://github.com/home-assistant/frontend/blob/20261028.8/src/layouts/hass-subpage.ts", "https://github.com/home-assistant/frontend/blob/20261028.8/src/data/device/device_entity_category.ts", "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/config/devices/device-detail/ha-device-entities-card.ts"],
+    "baselineRevision": "a1a5b9c71b0e30dd9226a236711950bc7ef7e9fd",
+    "installedCoreArchiveSha256": "ce9a0a8098c3907244ceb68f8fd1fe274315fe92d62526de49555936d73f37e8",
+    "candidateSourcesSha256": {"referenceStyles": "2f8800d7d2df2032ff7fa0819998ec063b8316e3b34b440039fe57481543ac29", "referenceApp": "a935fe541c6052cfea50f752bceeb29bee4cd03c218c20a7b376c5fa4d6fdbc7", "registryModel": "5041f2314a6816f3dd81dfb426e29f5ef0c6973ec1a9eb8cfe05cfd3cd7cc2fb", "registryRenderer": "15cd05e3220b62d323a9830278cac1925bd238706fd2f2fe01ea59bedd84aec5", "installedJourney": "8cbff6096f36429ee1c3b0c1b66a2fef66c534167437211399c222af179d42e4"},
+    "visualMatrix": {
+      "engines": {"chromium": "156.0.8078.4", "firefox": "157.0", "webkit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "widthsCssPixels": [360, 768, 1280],
+      "heightCssPixels": 840,
+      "themes": ["light", "dark"],
+      "directions": ["English LTR", "English with forced RTL"],
+      "configurations": 36,
+      "toolbarAndCandidateTitleBoxesMatch": 36,
+      "candidateConfigurationCardBoundsMatchAfterLoading": 36,
+      "candidateLogoBoundsMatchAfterLoading": 36,
+      "exactTitleCropsBeforeAndAfterInSettledMatrix": [24, 35],
+      "representativeLight360LtrTitleCropPixelsChangedBeforeAndAfter": [2765, 0],
+      "representativeLight360LtrTitleBoundsBeforeAndAfterCssPixels": [[68, 11.5, 176, 32], [68, -4.5, 184, 64]],
+      "firefoxCompactLightRtlRecheck": "One stock result showed alternate glyph widths and text height during the matrix. The candidate title crop and text rectangles matched stock in three consecutive paired comparisons after explicitly confirming the 20 CSS pixel Roboto face loaded in both apps. The first independent matrix also matched this title crop."
+    },
+    "referenceDataAndInteractions": "The app adds Notifiers, Events, Assist, Configuration and Diagnostic after Controls and Sensors in stock category order. Active entities reuse links, detail dialogs, focus return and app-owned switch requests. Disabling a device opens its disabled disclosures and disables its switches. An empty device shows the stock message. Standalone, embedded and separately served frame journeys for list, detail and editor passed in Chromium, Firefox and WebKit with zero external requests. The lab confirmed all five category names and the empty-device message in Spanish, then restored and read back its original locale.",
+    "receiptsSha256": {"settledVisualMatrix": "b082bd05b5b174e99b4dd878e5a120aca1caede4e56fc1e0829ac33709e08ce3", "earlierVisualMatrix": "beb2d571c6cfd973d117371439aaa8ec9d3efdf0d6a65d52c30852394703bd30", "firefoxRobotoRecheck": "bff0e43d49a85f955ff2d9c69ce3c677d4d0e0c761c75e1105023c51404ad938", "installedReferencePages": "2a62e5358c63689c13ba957cdf7972e46dc4ebb5b08d4de125c760fc1ceabba2", "nativeSpanishCopy": "f4ff9ff8d96fff894afba2490e6c072d38599d1d8e78837eccbc16c283c1eb1c"},
+    "remaining": "The comparisons cover the title raster, the measured category geometry and the supplied service data. Whole-screen equality, native visual states for the other additional categories, physical touch, Companion and matching-head remote acceptance remain open. No physical iOS or Android device was available to the test host during this session."
   },
   "registryDesktopHeaderAndSurfaceQualification": {
     "reference": "Home Assistant Core 2026.11.3 / frontend 20261028.8 in the isolated lab. Stock and installed pages use the same 30 synthetic records, local badges, theme and Spanish locale. The lab locale was restored and read back.",
