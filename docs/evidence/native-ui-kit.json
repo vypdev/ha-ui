@@ -14543,6 +14543,7 @@
     "change": "The visual test keeps its initial measurements for capture failure diagnostics. Geometry and paint assertions now read both menus after the existing exact, settled capture. The settled native and installed item both have a background of rgb(255, 222, 220), foreground of rgb(179, 5, 50), and menu scrollTop of 656 CSS pixels.",
     "verification": {"scope": "Exact compiled CI fixture and pinned original on the CI Playwright ARM64 image, using its Node 26.13.0 runtime for the replay", "exactFrames": {"Chromium": 32, "Firefox": 32, "WebKit": 32}, "matchingGeometryAndComputedStyles": 96, "webkitLightFinalFrameSha256": "60094f680a370fe4b460ce6f79125acb374f22e565d5d65a320dadc841a06b04", "chipAndBadgeInstalledPhasesPassedInBaselineCi": true},
     "receiptSha256": {"remoteFailure": "72f327c1cb8df7931c8f0696fec4bdb9cccee429640831599031b9cc4286d133", "baselineReplay": "1bb7898b59dcd097ab6585732a67b47d8d050dc9c3fa97a1f06fc00208ef21b1", "chromiumReplay": "290fec520d4ee805a2a9a70a72717b20e8460b0f27ab6f776489544ec9c33ea0", "firefoxReplay": "946c370ee08f5f882d3a299be24de45954df12fea7b63e8cd9ae12beb8ffd30d", "webkitReplay": "8bdb2ab9a6d75742af1eeea9cc763d2a51692dcbd1e01f9179d294c8f9d406ef"},
+    "followupRemoteMenuPhase": {"revision": "f66bbf8977fe9553df9470204c70bffac02095b5", "run": "https://github.com/vypdev/ha-ui/actions/runs/47226252929", "result": "passed", "durationMilliseconds": 82933.052011},
     "remaining": "Matching-revision remote CI remains open."
   },
   "deviceDetailComposition": {
@@ -17194,6 +17195,30 @@
       "coverage": "f780990d6f4b4daa726bba750ee0792098d549c9455071d171f9836a21de7992"
     },
     "remaining": "The stock WebKit viewport capture has a residual shadow difference. Whole-page visual agreement, physical iOS and Android including Companion, and matching-revision remote acceptance remain open."
+  },
+  "registryWideIngressScrollQualification": {
+    "requirements": ["HAUI-NativeKit-I46-C042", "HAUI-NativeKit-I46-C050", "HAUI-NativeKit-I46-C056"],
+    "sourceRevision": "f66bbf8977fe9553df9470204c70bffac02095b5",
+    "coreArchiveSha256": "f2a699d4d3dc16619afba4a595ad0238c44a8d4d381dd639674410cd562a3324",
+    "environment": "macOS ARM64. Chromium 156.0.8078.4, Firefox 157.0 and WebKit 27.2. The real Ingress host is the isolated Home Assistant Core 2026.11.3 / frontend 20261028.8 laboratory with Supervisor.",
+    "viewportGeometry": {
+      "separatelyServedIframe": {"frameCssPixels": [871, 680], "scrollBodyBottomCssPixels": 679, "floatingActionBottomCssPixels": 664, "restoredVerticalOffsetCssPixels": 3290},
+      "authenticatedSupervisorIngress": {"frameCssPixels": [871, 760], "scrollBodyBottomCssPixels": 759, "floatingActionBottomCssPixels": 744, "restoredVerticalOffsetCssPixels": 3210},
+      "embeddedDocumentFlow": {"singleResultPanelHeightCssPixels": 310, "followingHostContentTopCssPixels": 350}
+    },
+    "checks": "Six browser-context journeys search the synthetic registry down to one result with extra columns visible. Trusted horizontal wheels under that result move the table 90 CSS pixels in English light LTR and minus 90 in Spanish dark RTL. The toolbar and floating action keep their positions. The editor preserves its draft and focus during the next appearance update. Cancel restores the edit command, and Back to devices restores search, vertical offset and table focus. The iframe document stays at vertical offset zero.",
+    "transport": {"anonymousStatus": 401, "protectedAssetsVerifiedPerEngine": 10, "temporaryRouteRemovedAndReadBack": true},
+    "coverageChange": "The installed reference suite adds a separately served desktop Ingress frame offset inside a wider host. It checks horizontal wheel input below the sole result, pinned actions, vertical scrolling, and the detail and editor return with retained search and filters. Ingress and standalone use the existing viewport preset for this registry.",
+    "installedReferencePages": {"pages": ["list", "detail", "edit"], "engines": ["Chromium", "Firefox", "WebKit"], "contexts": ["standalone", "separately served frame", "same document"], "externalRequests": 0},
+    "receiptSha256": {
+      "supervisorIngress": "c3da10cda703638e14ea152a8fc6fbe72fd9ef601e6d92c85ddb9ac7cfd467c2",
+      "separatelyServedFrameAndSameDocument": "d9a6079c7a0c9355913fa422b0c19a081e754b5eeb9821daf179ac3a53e91c6f",
+      "bundle": "b3633cfbb5788c7771fd4060f6873625a1d9e28bf106170f76ec29c180caf0ff",
+      "install": "fe1ffe08102e61a6bbe9f072c0912f123e3b5354064834b5b6e97fa179ca8e12",
+      "cleanedRoute": "48e6e5c74ada9b578deb00f1cc659ffa462f2563cd65823b833177fb5ddbad83",
+      "installedReferences": "afa99c696c40be760e38dc371ced64777d68bc4d3de22b639a898a3ede436067"
+    },
+    "remaining": "Physical mobile and Companion, whole-screen visual agreement and matching-revision CI remain open."
   },
   "registrySafariZoomHistoryAndFocusQualification": {
     "baselineRevision": "c9435cac7bcd325fdb8b9862177a1b121fb78b18",

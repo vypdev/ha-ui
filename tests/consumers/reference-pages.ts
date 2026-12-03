@@ -1340,20 +1340,24 @@ async function exerciseRegistryScroll(page: Page, parent: string, url: string) {
     {width: 871, height: 900, framed: false, filtersAsDialog: true},
     {width: 1280, height: 900, framed: false, filtersAsDialog: false},
     {width: 320, height: 440, framed: true, filtersAsDialog: true},
+    {width: 871, height: 680, framed: true, filtersAsDialog: false},
   ]) {
-    await page.setViewportSize({width, height});
+    const wideFrame = framed && width > 870;
+    await page.setViewportSize(wideFrame ? {width: width + 140, height: height + 60} : {width, height});
     const source = url + 'registry-scroll.html';
     const scope = framed ? page.frameLocator('#registry-frame') : page;
     if (framed) {
       await page.goto(parent + '/reference-pages-host.html');
-      await page.evaluate(address => {
+      await page.evaluate(({address, wideFrame, width, height}) => {
         const frame = document.createElement('iframe');
         frame.id = 'registry-frame';
         frame.title = 'Registry';
         frame.src = address;
-        frame.style.cssText = 'display:block;width:100%;height:100dvh;border:0';
+        frame.style.cssText = wideFrame
+          ? `display:block;width:${width}px;height:${height}px;border:0;margin:24px 0 0 16px`
+          : 'display:block;width:100%;height:100dvh;border:0';
         document.body.append(frame);
-      }, source);
+      }, {address: source, wideFrame, width, height});
     } else {
       await page.goto(source);
     }
@@ -1375,6 +1379,15 @@ async function exerciseRegistryScroll(page: Page, parent: string, url: string) {
     await filters.waitFor({state: 'hidden'});
     assert.equal(await scope.locator('.data-row').count(), 60);
     if (width === 871) {
+      if (wideFrame) {
+        await scope.getByRole('button', {name: 'Customize table', exact: true}).click();
+        const columns = table.locator('.column-settings');
+        for (const name of ['Floor', 'Firmware', 'Created']) {
+          await columns.getByRole('button', {name: `Show column ${name}`, exact: true}).click();
+          await columns.getByRole('button', {name: `Hide column ${name}`, exact: true}).waitFor();
+        }
+        await columns.getByRole('button', {name: 'Done', exact: true}).click();
+      }
       const addDevice = scope.getByRole('button', {name: 'Add device', exact: true});
       await addDevice.waitFor();
       const actionBox = await addDevice.boundingBox();
@@ -1384,14 +1397,18 @@ async function exerciseRegistryScroll(page: Page, parent: string, url: string) {
       const bodyBox = (await body.boundingBox())!;
       const rowBox = (await last.boundingBox())!;
       const wheelY = Math.round((bodyBox.y + bodyBox.height + rowBox.y + rowBox.height) / 2);
-      assert.equal(bodyBox.y + bodyBox.height, height - 1);
+      const frameTop = wideFrame ? (await page.locator('#registry-frame').boundingBox())!.y : 0;
+      assert.equal(bodyBox.y + bodyBox.height, frameTop + height - 1);
       assert.ok(wheelY > rowBox.y + rowBox.height);
       await page.mouse.move(Math.round(bodyBox.x + bodyBox.width / 2), wheelY);
       await page.mouse.wheel(350, 0);
-      await page.waitForFunction(() => {
-        const scroll = document.querySelector('vyp-ha-data-table')?.shadowRoot?.querySelector('[part=scroll]');
-        return !!scroll && scroll.scrollLeft > 0;
+      const horizontal = await body.evaluate(async scroller => {
+        for (let frame = 0; frame < 60 && scroller.scrollLeft === 0; frame++) {
+          await new Promise(resolve => requestAnimationFrame(resolve));
+        }
+        return scroller.scrollLeft;
       });
+      assert.ok(horizontal > 0);
       assert.deepEqual(await addDevice.boundingBox(), actionBox);
       assert.deepEqual(await query.boundingBox(), queryBox);
       await body.evaluate(element => element.scrollTo({left: 0, behavior: 'instant'}));
@@ -1413,7 +1430,7 @@ async function exerciseRegistryScroll(page: Page, parent: string, url: string) {
       await assertSectionBar(scope, true, true);
       assert.ok(geometry.bottom <= (await scope.locator('.bottom-navigation').boundingBox())!.y);
     } else {
-      await assertSectionBar(page, false);
+      await assertSectionBar(scope, false);
       assert.ok(height - geometry.bottom <= 1);
     }
     await last.focus();
@@ -1916,7 +1933,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
         localizedIframe: true, isolatedSameDocumentRoutes: true},
       registryScroll: {rows: 62, widths: [320, 871, 1280], separateOriginIframe: true,
         onePageWithoutPager: true, fixedSearchAndNavigation: true, lastRowOpens: true,
-        horizontalScrollBelowOneResult: true, wideBreakpointHorizontalScrollKeepsSearchAndAddDeviceFixed: true,
+        horizontalScrollBelowOneResult: true, framedViewportHeight: 680, framedHorizontalScrollBelowOneResult: true,
+        wideBreakpointHorizontalScrollKeepsSearchAndAddDeviceFixed: true,
         wideBreakpointRestoresHeaderAndScroll: true,
         returnsFromEditorWithAcceptedSearchFiltersScrollAndFocus: true, emptyAfterSaveFocusesMain: true},
       registryColumns: {wideProportionalSizing: true, compactFixedBatteryWidth: 101, retainedHiddenColumn: true,

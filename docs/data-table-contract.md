@@ -86,9 +86,9 @@ few rows. The body uses the available space and can scroll horizontally below
 the last result.
 The body still honors `--ha-data-table-max-height`. Set it to `none` when the
 frame sets the only height limit.
-The standalone and Ingress device registry example derives the frame limit
-from the viewport, toolbars and bottom navigation. The standalone desktop
-registry uses that limit as the table height.
+The desktop registry example uses the standalone or Ingress viewport to set
+the table height below its toolbars. Ingress measures the frame's own
+viewport. A registry mounted in the same document can grow in document flow.
 
 Read `table.scrollPosition` before leaving a route and assign the saved
 `{top, left}` after the table is connected and `updateComplete` resolves.
