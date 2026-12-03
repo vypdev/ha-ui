@@ -953,7 +953,7 @@
       ],
       "scenario": "Data table exposes sort, selection, groups, pagination, row actions and narrow presentation with stable keyboard semantics.",
       "status": "partial",
-      "evidence": "The shared table implements sorting, grouping, app-controlled selection, pagination and row actions. All four installed bindings exercise these controls, honor a row-action veto and preserve projected content through sorting and pagination. Native desktop column offsets and widths and the compact reading order were independently measured. The registry uses projected branding and battery cells. The 99% battery presentation matched all 24 native raster crops, and the renderer retains the raw numeric value for sorting. The table exposes its scroll position, and the reference registry restores it with focus when returning from another route. See registryBrandQualification, registryBatteryQualification and registryReturnQualification. The wholeRegistryListRasterQualification compares equal data and records 34 exact row crops out of 48 cases for one result and 14 out of 14 for the seven-result exercise. The registryGroupToolbarQualification records all 24 native comparisons of the eight grouping menu items, with exact geometry and raster for both bulk actions. Whole-screen and physical-device validation remain pending."
+      "evidence": "The shared table implements sorting, grouping, app-controlled selection, pagination and row actions. All four installed bindings exercise these controls, honor a row-action veto and preserve projected content through sorting and pagination. Native desktop column offsets and widths and the compact reading order were independently measured. The registry uses projected branding and battery cells. The 99% battery presentation matched all 24 native raster crops, and the renderer retains the raw numeric value for sorting. The table exposes its scroll position, and the reference registry restores it with focus when returning from another route. See registryBrandQualification, registryBatteryQualification and registryReturnQualification. The wholeRegistryListRasterQualification compares equal data and records 34 exact row crops out of 48 cases for one result and 14 out of 14 for the seven-result exercise. The registryToolbarAndFloatingRasterQualification matches 144 visible toolbar labels and all 192 grouping item interiors across three engines. Whole-screen and physical-device validation remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C037",
@@ -15788,6 +15788,42 @@
       "closedListBaseline": "308c873418a1eb8854cbf4bf3f01a85c8dc66f068554da11f6fe40f063a0e011"
     },
     "remaining": "The checked Area item and the whole open-menu frames retain paint differences. In the closed-list baseline, Chromium at 360 CSS pixels showed a one-pixel vertical text offset in Filters, Group by and Sort by. The Add device shadow halo accounted for 7597 of 9037 changed pixels in the corresponding dark LTR frame, mostly one level per color channel. Whole-screen acceptance, physical Android and iOS, and matching-revision remote CI remain open."
+  },
+  "registryToolbarAndFloatingRasterQualification": {
+    "reference": "Home Assistant Core 2026.11.3 and frontend 20261028.8. Both sides used the same projected synthetic registry data. The closed-list comparison searched for Back Garden. Copy stayed in en-US and the native hosts received matching direction attributes and legacy direction tokens. The lab registry stayed unchanged.",
+    "baseline": {"revision": "99ed43364577f394bb562c83bff3099bbda5e52c", "coreArchiveSha256": "b5f2653f95eb4c6bd27c2458e0a17a301df9990f6f51d51d8c4aa80eb9f21b3e"},
+    "closedListRevision": {"revision": "10a6fb641943f30e5541b71b0670dfe9d17c2355", "coreArchiveSha256": "89b6b555b355261cb46c801eb7349de4d4c74f3328b639a94b1e807e0cbf653a"},
+    "finalRevision": {"revision": "4d14f2fe3eebb529226cbe43719c11de1f01b077", "coreArchiveSha256": "0a8fafbb2b7b1ab070e7bf912f2709466f920ddff4f870a52ffd166762cd1d36", "coreCohort": "sha256:9b173c594e16582338e0d7c3c9217f1e4dbd231e3d49db9c0750624e2f991fab", "byteIdenticalArchivesAcrossPackPasses": 5},
+    "closedList": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1", "widthsCssPixels": [320, 360, 768, 1280], "heightCssPixels": 840,
+      "themes": ["light", "dark"], "directions": ["ltr", "rtl"], "pairs": 48,
+      "visualChanges": "Filter, Group by and Sort by labels use the native 17.5 CSS pixel line height. The floating action rail shrinks to its projected content and is composited independently from the page. It retains local positioning, safe-area insets and wrapping for multiple actions.",
+      "matchingToolbarLabelVerticalPositions": {"baseline": 96, "candidate": 144},
+      "matchingVisibleToolbarLabelRgbaCrops": {"baseline": 108, "candidate": 144},
+      "matchingFloatingButtonBoundsWithinCssPixels": 0.05, "matchingFloatingButtonBoundsPairs": 48,
+      "wholeViewportComparedPairs": {"ChromiumFewerChangedPixels": 16, "FirefoxUnchangedPixelCounts": 16, "WebKitUnchangedPixelCounts": 16},
+      "chromium360LtrComparedPixels": {"wholeLight": [3825, 635], "wholeDark": [9037, 614], "darkFloatingCrop": [7594, 3], "wholeFramePixelCount": 302400},
+      "pageErrors": 0, "requestsOutsideAssignedOrigins": 0
+    },
+    "groupMenu": {"pairs": 24, "widthsCssPixels": [360, 1280], "matchedItemInteriorRgbaCrops": 192, "matchedActionRectangles": 48, "assertions": "A real border matches the native selected item. All eight visible rows match inside their measured item rectangles. Both bulk actions continue to return focus to the trigger after acceptance."},
+    "supervisorIngress": {"journeys": 9, "browserEngines": 3, "assertions": "The action rail matches the button width in both directions. The button retains the 16 pixel logical end inset and the 84 or 16 pixel bottom offset relative to its shell. The live appearance change retains the list query and editor draft. The localized Add device action opens the brand chooser, Escape dismisses it, and focus returns to the action. The temporary route was removed."},
+    "installedVerification": {"routes": ["list", "detail", "edit"], "browserEngines": 3, "contexts": ["standalone", "same document", "separately served frame"], "bindings": ["React", "Vue", "Svelte", "Angular"], "ssr": ["Next.js", "Nuxt", "SvelteKit"]},
+    "sourceVerification": {"tests": 3149, "testFiles": 233, "fullyCoveredAuthoredFiles": 286, "coverageAllMetricsPercent": 100},
+    "receiptSha256": {
+      "closedList": "5988e9f94ca6009b13b3ac07d9158f098508df6345bffa07635acc167f9c392d",
+      "closedListRasterAnalysis": "2cf6be3afb0efd8edf32973468dad69a612250c70030bd1aa1e948e879d56608",
+      "groupMenu": "a04abd394a2bbbc588af672050a051da9c16ecf82f737567dd76d15132880a8b",
+      "groupMenuItemRasters": "5806c9811810967be66c83b28f8ca5166033037cd91e229703d72ffa380aa9a6",
+      "ingress": "8a9149be88c5f8e45a1fde23487d73f31863779a7a5cf9be60171094063e9a45",
+      "ingressBundle": "ca3e6dfa69c930572b6aae2942feb9ee3c3b1803bf376f6599d7bf8e960e30a1",
+      "referenceChromium": "c03bab6539eae72732df5218a681ec35e7c4548b429676749d9989fdc9dbe186",
+      "referenceFirefox": "9dadbec134f1e3c92da494f61646da0f5f23e4078ad5c4503992b9f787c8f607",
+      "referenceWebKit": "c911df2f06766afe859d27c104f716bf1eeef629bd2ce1da60baa6b09056d664",
+      "installedFrameworks": "06136123b6362333a1fa2f23583b7c5141f40e66a570a13aabf3095b212ff1aa",
+      "ssr": "602f76217acc91be1da99449cc56e354cc4e9dab12cc2e7ff00a7dcec32e8f81"
+    },
+    "remaining": "The comparisons cover the matched registry fixture and the measured control crops. Whole listing, detail and editor frames retain visual differences. Physical Android and iOS, including Companion and virtual keyboards, and matching-revision remote CI remain open."
   },
   "installedRegistryDetailContextQualification": {
     "baselineRevision": "30331df7a85dd6a1f19ad5e61192ce4a57f1ed3e",
