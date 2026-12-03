@@ -30,6 +30,8 @@ Call `focus()` on the element after rendering to focus the query input. The
 `query`, `clear-query` and `result-status` parts let a dialog style the search
 controls and keep result announcements available to assistive technology.
 For a combined table toolbar, pass the same state through `DataTableState.search`. The table takes care of control order and exposes the same search request from its host. [Data table contract](data-table-contract.md)
+The compact toolbar gives the query and its clear button separate touch targets.
+Activating Clear sends a `query` request with reason `clear` and returns focus to the query field.
 Project the results through the default slot. Use the `actions` slot for
 additional app-rendered controls. React takes an `actions` node, Vue uses
 the named slot, Angular uses a projected element with `slot="actions"`,

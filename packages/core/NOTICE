@@ -314,7 +314,8 @@ Search and filter pane composition references Home Assistant frontend 20261028.8
 https://github.com/home-assistant/frontend/blob/20261028.8/src/layouts/hass-tabs-subpage-data-table.ts
 https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-filter-pane.ts
 The kit uses native search, filter and dialog controls, app-owned result state
-and controlled commands. The local search, filter and close glyphs are authored.
+and controlled commands. Standalone search, filter and close glyphs are authored.
+The integrated table toolbar uses the attributed Material Design Icons 7.4.47 paths.
 
 Registry picker layout and behavior reference Home Assistant frontend
 20261028.8 (Apache License, Version 2.0), specifically ha-generic-picker,

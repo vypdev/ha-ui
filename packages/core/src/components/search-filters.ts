@@ -23,6 +23,7 @@ const paths = {
   filter: 'M3 5H21V7H3ZM6 11H18V13H6ZM9 17H15V19H9Z',
   tableSearch: 'M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z',
   tableFilter: 'M6,13H18V11H6M3,6V8H21V6M10,18H14V16H10V18Z',
+  tableClose: 'M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z',
   close: 'M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4Z',
   expand: 'M7.41 8.59 12 13.17 16.59 8.59 18 10 12 16 6 10Z',
   clearFilters: 'M21 8H3V6H21V8M13.81 16H10V18H13.09C13.21 17.28 13.46 16.61 13.81 16M18 11H6V13H18V11M21.12 15.46L19 17.59L16.88 15.46L15.47 16.88L17.59 19L15.47 21.12L16.88 22.54L19 20.41L21.12 22.54L22.54 21.12L20.41 19L22.54 16.88L21.12 15.46Z',
@@ -66,7 +67,7 @@ export class HaSearchFilters extends LitElement {
       appearance: none; border: 0; outline: 0; background: transparent; color: var(--vyp-ha-text, var(--primary-text-color, #141414));
       font: inherit;
     }
-    input[type=search]::-webkit-search-cancel-button {appearance: none;}
+    input[type=search]::-webkit-search-cancel-button {appearance: none; display: none;}
     input[type=search]::placeholder {color: var(--_secondary); opacity: 1;}
     button {
       display: inline-flex; gap: 6px; justify-content: center; align-items: center; min-inline-size: 0;
@@ -145,8 +146,15 @@ export class HaSearchFilters extends LitElement {
     }
     :host([data-vyp-ha-table-toolbar]) .search {
       gap: 0; padding-inline-start: var(--ha-space-2, 8px); color: var(--primary-text-color, #141414);
+      border-color: var(--vyp-ha-border, var(--ha-color-border-neutral-quiet, var(--_divider)));
     }
-    :host([data-vyp-ha-table-toolbar]) .search input {padding-inline: var(--ha-space-1, 4px) 0;}
+    :host([data-vyp-ha-table-toolbar]) .search input {
+      padding-inline: var(--ha-space-1, 4px) 0; line-height: var(--ha-line-height-condensed, 1.2);
+    }
+    :host([data-vyp-ha-table-toolbar]) .clear {
+      inline-size: 32px; padding-inline-end: var(--ha-space-2, 8px);
+      color: var(--vyp-ha-text-secondary, var(--ha-color-text-secondary, var(--_secondary)));
+    }
     :host([data-vyp-ha-table-toolbar]) input[type=search]::placeholder {
       color: var(--vyp-ha-field-placeholder, var(--ha-color-neutral-60, #989898));
     }
@@ -322,7 +330,7 @@ export class HaSearchFilters extends LitElement {
         :host([data-vyp-ha-table-toolbar]) .toggle::before {
           content: ''; position: absolute; inset-block: -7px; inset-inline: 0;
         }
-        :host([data-vyp-ha-table-toolbar]) .clear {inline-size: 32px; min-block-size: 30px;}
+        :host([data-vyp-ha-table-toolbar]) .clear {min-block-size: 30px;}
       }
     }
     @container ((width <= 870px) and (not style(--ha-integrated-table-layout: wide))) {
@@ -685,7 +693,7 @@ export class HaSearchFilters extends LitElement {
         @compositionstart=${() => {this.#composing = true;}}
         @compositionend=${() => {this.#composing = false; this.#sendQuery();}}>
       ${query ? html`<button class="clear" part="clear-query" type="button" ?disabled=${disabled} aria-label=${labels.clearQuery}
-        @click=${this.#clearQuery}>${icon(paths.close)}</button>` : nothing}
+        @click=${this.#clearQuery}>${icon(tableToolbar ? paths.tableClose : paths.close)}</button>` : nothing}
     </div>`;
     const filter = groups.length ? html`<div class="filter-controls" @keydown=${this.#escapeDock}><button type="button" class="toggle" aria-expanded=${this.#paneOpen}
       aria-controls=${this.#paneOpen ? 'filter-panel' : nothing} ?data-active=${active > 0} ?disabled=${disabled} aria-label=${filterLabel}

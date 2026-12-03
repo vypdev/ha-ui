@@ -956,7 +956,7 @@
       ],
       "scenario": "Search/filter/action pattern exposes query, clear, active filters, result count, loading/empty/error and typed intents without owning data fetch.",
       "status": "partial",
-      "evidence": "The shared renderer and all four installed bindings implement controlled search, filter groups, counts, result states and commands. The integrated table filter pane matches the native 750/751 px available-width transition, with accordion groups, an adaptive modal and dock geometry. All 42 modal rectangles and 18 dock widths and inline offsets matched the installed original. The four registry groups and floor hierarchy match the original's combined result counts and rows in three engines, including through Supervisor Ingress. Standalone SearchFilters and the ready count, IME, veto, retry and toolbar focus remain covered. See registrySearchPlaceholderQualification, installedFilterPaneQualification and installedRegistryFacetsQualification. Full-page raster, final remote CI and physical-device acceptance remain pending."
+      "evidence": "The shared renderer and all four installed bindings implement controlled search, filter groups, counts, result states and commands. The integrated table filter pane matches the native 750/751 px available-width transition, with accordion groups, an adaptive modal and dock geometry. All 42 modal rectangles and 18 dock widths and inline offsets matched the installed original. The four registry groups and floor hierarchy match the original's combined result counts and rows in three engines, including through Supervisor Ingress. Standalone SearchFilters and the ready count, IME, veto, retry and toolbar focus remain covered. See registrySearchPlaceholderQualification, installedFilterPaneQualification and installedRegistryFacetsQualification. The installedCompactQueryGeometryAndTouch comparison matches the populated query box and clear glyph in all 48 cases and verifies 12 paired coarse-pointer journeys. Full-page raster, final remote CI and physical-device acceptance remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C038",
@@ -14779,6 +14779,33 @@
       "nativeIngress": "bddb8bfc39bede3e0325ba5aab0480b0bae7db694a7e0836017e6bbb448315f0"
     },
     "remaining": "This comparison verifies the placeholder text and the filter/query split. Toolbar and whole-page raster equivalence, physical devices and matching-revision remote CI remain open."
+  },
+  "installedCompactQueryGeometryAndTouch": {
+    "reference": "Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The stock Devices list and installed standalone production app use 63 demonstration records, the same search text Back Garden and the same visible Demo artwork. Test tabs use the same English strings and the corresponding direction. The stock renderer and styles supply the original controls.",
+    "upstream": {
+      "input": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/input/ha-input.ts", "sha256": "85587b7b6f20da8f551efb99a0d89e6d000962d543a92d5883bc325ccca4c560"},
+      "search": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/input/ha-input-search.ts", "sha256": "c89538efd57e7141a06c13e57feb2779f1218c546b83fed147fd107e96a1452e"}
+    },
+    "baseline": {"revision": "42857bc21a5f30234dd1afe0ba65acb65ba22cdc", "coreArchiveSha256": "cbc880240232129d9197ab4704ab458c899d1062ddd61cf45710e41f0fe6880e"},
+    "candidate": {"coreCohort": "sha256:071c2bf4d94296628ca10199ee3216aa285d6c36eb7297f0580eb6d4a6546dc4", "coreArchiveSha256": "f4f234c7739f79d718ee0064d5c2b60ef52f26f2f1122bf5fedb043d47f36d3b"},
+    "matrix": {
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1", "locale": "en-US", "directions": ["ltr", "rtl"], "themes": ["light", "dark"],
+      "viewportWidthsCssPixels": [320, 360, 768, 1280], "viewportHeightCssPixels": 840,
+      "pairCount": 48, "compactPairCount": 36, "matchingPopulatedInputRectangles": 48,
+      "matchingClearGlyphPathColorAndRectangles": 48, "compactTextWidthGainCssPixels": 12,
+      "pairsWithFewerChangedPixelsInSearchAndWholeViewport": 48,
+      "exactSearchCropsBeforeAndAfter": [0, 24], "exactCompactSearchCropsByEngine": {"Firefox": 12, "WebKit": 12},
+      "acceptedKeyboardClearAndFocusReturn": 48, "documentedPageErrors": 0, "requestsOutsideAssignedOrigins": 0
+    },
+    "touch": {
+      "engines": ["Chromium", "WebKit"], "viewportWidthsCssPixels": [320, 360, 768], "theme": "light", "directions": ["ltr", "rtl"],
+      "matchedCoarsePointerJourneys": 12, "trustedTouchesAcrossBothSides": 48, "testedCandidateClearTargetCssPixels": [32, 44],
+      "assertions": "A touch two CSS pixels before the text field's inline end reaches the input and preserves the query. A second touch inside the clear target clears and restores input focus. The same journeys verify that the results reappear on both sides.",
+      "chromiumDiagnosis": "The baseline and the intermediate package both routed the near-edge text touch to the clear command at 320 CSS pixels. A temporary display:none override on the browser's own search cancel pseudo-element restored the intended input target. The final package includes that rule."
+    },
+    "remaining": "Chromium compact captures retain a text paint offset and desktop field paint still differs. Physical mobile, Companion and the matching-revision remote check remain open.",
+    "receiptSha256": {"Chromium": "83a42142750ad5b6c925a837b0b455879f7266ed73064cb7188e760621ec3c7a", "Firefox": "bcd500d1311d14d79a6eece9f4f42090dd1edc7719766835fb6eb7b3b9ced04f", "WebKit": "b1b8711b67a9f13b2814b1181ffe62e1a045e0fb84db250765a02f065a107c85", "ChromiumTouch": "6e93505a02e87978c03778ee7e83ada32dc5eb48abb5bd21599e8e3ac5a05e84", "WebKitTouch": "564a144e5f91ec3e63ec8c0bde86581a3ab02fa382591090e851b57dc6e54c45", "chromiumBaselineTap": "64498e6ed3c209b03ac84ae8045315c3c9cc1ee0dde4ab595584da12dff0fa82", "chromiumTapWithTemporaryOverride": "8c594ed5f34f4dd8c09e70e1ca98a5d454421ba165f8f2cd2f74e08f04b42138"}
   },
   "registryFloatingActionQualification": {
     "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8 in the disposable loopback Demo instance. The Devices registry shows the native Add device button. Activating it opens Home Assistant's Select brand dialog.",

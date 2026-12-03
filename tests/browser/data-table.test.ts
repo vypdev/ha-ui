@@ -442,7 +442,15 @@ test('combines the toolbar at desktop width and adapts to both a docked pane and
 
   table.state = {...table.state!, search: {...search, query: 'Lamp'}};
   await expect.element(button('Clear search')).toBeVisible();
-  expect(narrowSearch.getBoundingClientRect().height).toBe(40);
+  const searchBounds = narrowSearch.getBoundingClientRect();
+  const queryInput = searchRoot.querySelector('input[type=search]')!;
+  const clearButton = button('Clear search').element();
+  const clearBounds = clearButton.getBoundingClientRect();
+  const clearGlyph = clearButton.querySelector('svg')!.getBoundingClientRect();
+  expect(searchBounds.height).toBe(40);
+  expect([clearBounds.width, clearBounds.height]).toEqual([32, 44]);
+  expect(queryInput.getBoundingClientRect().right).toBe(clearBounds.left);
+  expect(clearGlyph.left + clearGlyph.width / 2).toBe(clearBounds.left + 12);
   expect(firstRow.getBoundingClientRect().top).toBe(rail.getBoundingClientRect().bottom);
 
   table.state = {...table.state!, search: {...search, results: {phase: 'empty', message: 'No matches'}}};

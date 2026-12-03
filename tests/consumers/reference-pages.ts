@@ -929,6 +929,33 @@ async function exerciseStandaloneSidebar(page: Page, url: string) {
   assert.equal(await open.evaluate(element => element.matches(':focus')), true);
 }
 
+async function exerciseCompactQueryTouch(browser: Browser, url: string) {
+  const page = await browser.newPage({viewport: {width: 320, height: 760}, hasTouch: true});
+  page.setDefaultTimeout(5000);
+  try {
+    for (const direction of ['ltr', 'rtl']) {
+      await page.goto(`${url}?list=registry&dir=${direction}`);
+      const input = page.getByRole('searchbox', {name: 'Search devices', exact: true});
+      const clear = page.getByRole('button', {name: 'Clear search', exact: true});
+      await input.fill('Hall');
+      await clear.waitFor();
+      await input.blur();
+      const inputBox = (await input.boundingBox())!;
+      const clearBox = (await clear.boundingBox())!;
+      const nearEnd = (box: typeof inputBox) => direction === 'ltr' ? box.x + box.width - 2 : box.x + 2;
+      await page.touchscreen.tap(nearEnd(inputBox), inputBox.y + inputBox.height / 2);
+      assert.equal(await input.inputValue(), 'Hall');
+      assert.equal(await input.evaluate(node => node.matches(':focus')), true);
+      await page.touchscreen.tap(nearEnd(clearBox), clearBox.y + clearBox.height / 2);
+      await clear.waitFor({state: 'hidden'});
+      assert.equal(await input.inputValue(), '');
+      assert.equal(await input.evaluate(node => node.matches(':focus')), true);
+    }
+  } finally {
+    await page.close();
+  }
+}
+
 async function assertRegistrySurface(scope: Page | FrameLocator) {
   const surface = scope.locator('vyp-ha-app-shell').locator('[part=main]');
   const frame = scope.locator('vyp-ha-data-table').locator('[part=frame]');
@@ -1410,6 +1437,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
   });
   try {
     await exerciseStandalone(page, url);
+    const compactQueryTouch = ['chromium', 'webkit'].includes(browser.browserType().name());
+    if (compactQueryTouch) await exerciseCompactQueryTouch(browser, url);
     await exerciseStandaloneSidebar(page, url);
     await exerciseCompactReadings(page, url);
     await exerciseRegistryEditor(page, url);
@@ -1427,7 +1456,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     assert.deepEqual([...requestOrigins].sort(), [parent, new URL(url).origin].sort());
     const receipt = {production: true, engine: browser.browserType().name(), pages: ['list', 'detail', 'edit'], standalone: true, separatelyServedFrame: true, sameDocument: true,
       standaloneSidebar: {desktopWidths: [256, 56], keyboardCollapseAndExpand: true, stableFocus: true, accessibleLinkNames: true, fixedFooter: true, compactRtlDrawer: true},
-      ingressStyleSubpath: base, integratedTableToolbar: true, compactHeaderSearch: true, searchFocusAndSelectionOnResize: true,
+      ingressStyleSubpath: base, integratedTableToolbar: true, compactHeaderSearch: true, compactQueryTouch, searchFocusAndSelectionOnResize: true,
       compactHeaderOverflow: {trailingSpace: 52, nativeTarget: 48, ltrAndRtl: true, tabOrder: true, keyboardClosureAndFocusReturn: true, appCommand: true},
       wideHeaderOverflow: {nativeTarget: 48, inlineEndInset: 12, breakpoint: [870, 871], singleVisibleCommand: true, closedOnBreakpointChange: true, wideSearchHeight: 32, wideRowHeight: 60, scrollableToolbar: true, appCommand: true},
       registrySectionNavigation: {routes: ['integrations', 'devices', 'entities', 'helpers'], breakpoint: [870, 871],
