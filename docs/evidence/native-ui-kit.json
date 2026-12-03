@@ -16072,7 +16072,39 @@
     "trustedChromiumSwipes": {"journeys": 4, "viewportsCssPixels": [[320, 720], [360, 720]], "directions": ["ltr", "rtl"], "assertions": "Trusted touch input preserves vertical scrolling and ignores a swipe away from the dock edge. A rejected dismissal leaves the dialog open. A long swipe toward the dock edge closes it and restores the opener."},
     "androidSwipes": {"journeys": 2, "environment": "Android 17 emulator, Chrome 145.0.7632.218, 411 CSS pixels, DPR 2.625", "directions": ["ltr", "rtl"], "assertions": "Chrome repeats the trusted Chromium swipe, vertical scroll, veto and focus restoration assertions."},
     "receiptSha256": {"compactRaster": "e9c209406dff10008fdc565c02e6a8a89595ffea06d9c02afb772bcd58063d3b", "desktopRegression": "228b46f1a99ff1fa4e2dab10970eb93948aea9488c4879a96e4f0d5e34713660", "touchAndFocus": "cb751564983314006f323c68bbea30ca06c0026752d7777ddc4bb75972eeb128", "trustedChromiumSwipes": "2a519d270f7051ce03cb2afda1b6ff42bcffbead9b6f264c8c8aacc2bb0c2dfa", "androidSwipes": "87eeda6aba2122dc60617ffabdb3cbf196a301188c7f0d67d4aecc39128827ef"},
-    "remaining": "Stock compact raster evidence covers English LTR. Native profile pictures, real hardware with safe-area insets, browser-specific mobile swipe paths, Companion and matching-revision remote CI remain open."
+    "remaining": "The subsequent installedLocalizedDrawerFontAndEdge adds actual Arabic RTL and Spanish LTR captures. Native profile pictures, real hardware with safe-area insets, browser-specific mobile swipe paths, Companion and matching-revision remote CI remain open."
+  },
+  "installedLocalizedDrawerFontAndEdge": {
+    "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8 in the isolated Home Assistant OS laboratory. The installed drawer uses the original's test-account initials, badge values, icons and translated row labels. The actual synthetic account profile supplies language and direction. The harness restores the preference and reads it back.",
+    "platform": "macOS ARM64, device pixel ratio 1",
+    "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+    "viewportCssPixels": [[320, 840], [360, 840]], "themes": ["light", "dark"],
+    "fontComparison": {
+      "sourceRevision": "c2802390f9d43f3cdc586768c5c6a26d5a61c035",
+      "coreArchiveSha256": "0f9ab64dc485534eddfdee3f3bc1ca0239aa205ee3f7ad8d8fd6bbfa229a39a9",
+      "profiles": ["fonts.css", "fonts-roboto.css"],
+      "languages": {"English": "ltr", "Spanish": "ltr", "Arabic": "rtl"},
+      "pairs": 36, "matchingStockRowTextBounds": 396, "matchingRowBadgeAndAvatarGeometry": 396,
+      "arabicMainGroupChangedPixelsBeforeAndAfter": [31100, 2278],
+      "arabicFixedGroupChangedPixelsBeforeAndAfter": [8346, 0],
+      "arabicDrawerInteriorChangedPixelsBeforeAndAfter": [45712, 8544],
+      "arabicExactMainGroupCropsBeforeAndAfter": [0, 8], "arabicExactFixedGroupCropsBeforeAndAfter": [0, 12],
+      "exactFixedGroupCropsAcrossLanguages": 36, "sameEnglishAndSpanishRasterCountsAcrossProfiles": 24,
+      "nativeFontSelection": "Chromium reports Roboto Medium and the system Geeza Pro Bold for an Arabic sidebar label in Home Assistant and the new Roboto-only consumer. The combined sheet paints that label with the bundled Noto Sans Arabic Regular. The export choice leaves platform fallback available for scripts Roboto does not cover."
+    },
+    "modalEdgeComparison": {
+      "sourceRevision": "cd9600c1152b53b906a9d50c6a1c6923ac2de29a",
+      "coreArchiveSha256": "db7f74a345190cdd366347806ea4b62dece7ce68329dc1f2efc033c41ff0dac0",
+      "coreCohort": "sha256:354d3d7494f6865de1bf5467380c241eae42f78847cd77ad6db3c323b5b72225",
+      "languages": {"English": "ltr", "Arabic": "rtl"},
+      "pairs": 24, "matchingRowTextAndBadgeGeometry": 264, "exactFixedGroupCrops": 24,
+      "shadowBandCssPixels": [38, 28], "shadowBandPixels": 25536, "shadowBandChangedPixelsBeforeAndAfter": [19600, 0],
+      "completeDrawerChangedPixelsBeforeAndAfter": [37348, 17236], "completeDrawerPairsWithFewerChangedPixels": 24,
+      "method": "Compare raw pixels near the edge over the same backdrop color. The installed modal paints a transparent logical border and uses the native large shadow token. The geometry preserves the existing sidebar layout and the keyboard journey restores opener focus after Escape. The licensed fonts and modal styles are imported from the compiled archives."
+    },
+    "receiptSha256": {"fontComparison": "802316dd6a0266aa20f3bec8e7ed99b6b7314c3f8d91e5d30bbb0fb15eb7b2f9", "modalEdgeComparison": "c8a7878ab34735de535db6bc8efeb0e0ee789d670609e3bd7ba20f43795ae7ca"},
+    "verification": {"strictTypeCheck": "passed", "sourceTestsPassed": 3146, "fullyCoveredAuthoredFiles": 286, "allFourCoverageMetricsPercent": 100},
+    "remaining": "The full modal still differs in its header and some Chromium row paint. These comparisons use initials and desktop browsers at mobile widths. Real mobile safe areas, profiles with a native portrait, Companion and matching-revision remote acceptance remain open."
   },
   "installedDrawerScrimAndLightDismiss": {
     "baselineRevision": "380f53ef2667655d8f2cf7785f5b35bcfb060b07",
