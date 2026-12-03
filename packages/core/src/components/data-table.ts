@@ -75,6 +75,7 @@ export class HaDataTable extends LitElement {
     }
     .table-tools vyp-ha-menu::part(trigger) {
       --vyp-ha-text: var(--_trigger-text); --vyp-ha-surface: var(--_trigger-surface); --vyp-ha-border: var(--_trigger-border);
+      --vyp-ha-button-label-line-height: var(--ha-chip-label-line-height, 17.5px);
       font-size: var(--ha-chip-label-size, 12.25px); font-weight: var(--ha-font-weight-normal, 400);
     }
     .table-tools svg { inline-size: 18px; block-size: 18px; }

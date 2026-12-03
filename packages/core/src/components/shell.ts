@@ -147,11 +147,14 @@ export class HaAppShell extends LitElement {
     }
     .floating-actions {
       position: absolute;
-      inset-inline: calc(16px + var(--_floating-safe-start)) calc(16px + var(--_floating-safe-end));
+      inset-inline-end: calc(16px + var(--_floating-safe-end));
       inset-block-end: calc(16px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+      max-inline-size: calc(100% - 32px - var(--_floating-safe-start) - var(--_floating-safe-end));
       display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--ha-space-2, 8px);
       z-index: 3;
       pointer-events: none;
+      /* Composite the shadow with the action-sized layer. */
+      will-change: opacity;
       --_floating-safe-start: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
       --_floating-safe-end: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
       --ha-button-box-shadow: var(--ha-box-shadow-l, 0 6px 12px -3px rgb(0 0 0 / .12), 0 16px 32px -6px rgb(0 0 0 / .2));

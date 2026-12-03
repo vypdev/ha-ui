@@ -137,6 +137,7 @@ export class HaSearchFilters extends LitElement {
       position: relative; gap: var(--ha-space-2, 8px); padding-inline: 7px 15px;
       color: var(--primary-text-color, #141414); background: var(--_surface); border-color: var(--outline-color, var(--_divider));
       font-size: var(--ha-chip-label-size, 12.25px); font-weight: var(--ha-font-weight-normal, 400);
+      line-height: var(--ha-chip-label-line-height, 17.5px);
     }
     :host([data-vyp-ha-table-toolbar]) .toggle:is([aria-expanded=true],[data-active]) {
       background: color-mix(in srgb, var(--primary-color, #009ac7) 15%, transparent);

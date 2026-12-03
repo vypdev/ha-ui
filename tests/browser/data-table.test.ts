@@ -404,9 +404,11 @@ test('combines the toolbar at desktop width and adapts to both a docked pane and
   for (const rect of rects) expect(Math.abs(rect.top + rect.height / 2 - (tools.top + tools.height / 2))).toBeLessThanOrEqual(1);
   expect(rects[1].width).toBe(34);
   expect(rects[1].height).toBe(32);
+  expect(getComputedStyle(button('Filters').element()).lineHeight).toBe('17.5px');
   for (const menu of root.querySelectorAll<HTMLElementTagNameMap['vyp-ha-menu']>('.table-tools vyp-ha-menu')) {
     const trigger = menu.shadowRoot!.querySelector('vyp-ha-button')!;
     await trigger.updateComplete;
+    expect(getComputedStyle(trigger.shadowRoot!.querySelector('.label')!).lineHeight).toBe('17.5px');
     const caret = menu.querySelector('[slot="trigger-trailing"]')!;
     expect(caret.getBoundingClientRect().width).toBe(18);
     expect(caret.getAttribute('aria-hidden')).toBe('true');

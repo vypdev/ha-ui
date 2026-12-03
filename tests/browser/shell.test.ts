@@ -267,6 +267,8 @@ describe('application shell', () => {
       return [shell.bottom - button.bottom, host.dir === 'rtl' ? button.left - shell.left : shell.right - button.right];
     };
     await expect.element(page.getByRole('button', {name: 'Add device'})).toBeVisible();
+    const floating = host.shadowRoot!.querySelector('[part=floating-actions]')!;
+    expect(floating.getBoundingClientRect().width).toBe(add.getBoundingClientRect().width);
     expect(offset()).toEqual([104, 25]);
     add.focus();
     host.dir = 'rtl';
@@ -274,6 +276,16 @@ describe('application shell', () => {
     host.style.width = '871px';
     await expect.poll(() => offset()).toEqual([36, 21]);
     expect(document.activeElement).toBe(add);
+
+    add.style.width = '180px';
+    const second = add.cloneNode() as HTMLButtonElement;
+    second.textContent = 'Import devices';
+    host.append(second);
+    host.style.width = '320px';
+    await expect.poll(() => host.getBoundingClientRect().bottom - second.getBoundingClientRect().bottom).toBe(104);
+    expect(floating.getBoundingClientRect().width).toBe(274);
+    expect(second.getBoundingClientRect().top - add.getBoundingClientRect().bottom).toBe(8);
+    expect(second.getBoundingClientRect().left - host.getBoundingClientRect().left).toBe(21);
   });
 
   it('switches to a drawer when the shell is no wider than 870 pixels', async () => {
