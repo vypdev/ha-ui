@@ -953,7 +953,7 @@
       ],
       "scenario": "Data table exposes sort, selection, groups, pagination, row actions and narrow presentation with stable keyboard semantics.",
       "status": "partial",
-      "evidence": "The shared table implements sorting, grouping, app-controlled selection, pagination and row actions. All four installed bindings exercise these controls, honor a row-action veto and preserve projected content through sorting and pagination. Native desktop column offsets and widths and the compact reading order were independently measured. The registry uses projected branding and battery cells. The 99% battery presentation matched all 24 native raster crops, and the renderer retains the raw numeric value for sorting. The table exposes its scroll position, and the reference registry restores it with focus when returning from another route. See registryBrandQualification, registryBatteryQualification and registryReturnQualification. The wholeRegistryListRasterQualification compares equal data and records 34 exact row crops out of 48 cases for one result and 14 out of 14 for the seven-result exercise. The registryToolbarAndFloatingRasterQualification matches 144 visible toolbar labels and all 192 grouping item interiors across three engines. The registrySortMenuQualification records the original persistent sort menu, all 12 registry options and 572 exact sort menu item crops out of 576. Whole-screen and physical-device validation remain pending."
+      "evidence": "The shared table implements sorting, grouping, app-controlled selection, pagination and row actions. All four installed bindings exercise these controls, honor a row-action veto and preserve projected content through sorting and pagination. Native desktop column offsets and widths and the compact reading order were independently measured. The registry uses projected branding and battery cells. The 99% battery presentation matched all 24 native raster crops, and the renderer retains the raw numeric value for sorting. The table exposes its scroll position, and the reference registry restores it with focus when returning from another route. The installed reference opens a device from its battery cell and preserves the query on return. The integrated row uses the current theme's text and primary colors for the native translucent hover and selection. See registryBatteryQualification, registryReturnQualification and registryFullPageRowInteractionQualification. The native toolbar, grouping and sort measurements are recorded in registryToolbarAndFloatingRasterQualification and registrySortMenuQualification. Full visual equivalence and physical-device validation remain open."
     },
     {
       "id": "HAUI-NativeKit-I46-C037",
@@ -15942,6 +15942,44 @@
       "ssr": "0bbdf1682b1c28e2c2d62861621c0470940f180439f213a48540145e95a59625"
     },
     "remaining": "The four compact Chromium comparisons after selecting Model retain small border differences. Whole-screen and physical-mobile acceptance, including Companion and matching-revision remote CI, remain open."
+  },
+  "registryFullPageRowInteractionQualification": {
+    "reference": "Home Assistant Core 2026.11.3 / frontend 20261028.8. The list compares the same AC query over 63 synthetic devices. Its Demo images and desktop sidebar rows are projected from the original. The detail and editor use the same Demo AC, selected area, integration, switch state and rendered Activity entries. The original renders the screens unmodified and the paired draft is canceled.",
+    "baseline": {"revision": "4ba8191972423f667c3bc7ba718110ba669317ba", "coreArchiveSha256": "159c801d9e58abec6fa927d2494fac8b54a59a4134b1dc18b21fda851b3c14de"},
+    "candidate": {"revision": "0aac7e00ade98441efa9f4f78e8c890a84675d3b", "coreArchiveSha256": "d62425d88c72a036bb706b9409fa4dec0747ffcef5b22336e2ba4a63cf95fcad", "coreCohort": "sha256:2c371c95a7b6522cbf54e8cf72441e0a30e89a0128823493e36d41789b7f4276", "reproducibleCanonicalArchives": 5},
+    "matrix": {
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"}, "platform": "macOS ARM64, device pixel ratio 1",
+      "widthsCssPixels": [320, 360, 768, 1280], "heightCssPixels": 840, "themes": ["light", "dark"], "directions": ["ltr", "rtl"], "locale": "en-US",
+      "nativeDirection": "The stock visual hosts received matching direction attributes and legacy direction tokens without changing the displayed copy."
+    },
+    "wholeList": {
+      "pairs": 48, "matchedBoundsForACResult": 48, "documentedRequestsOutsideAssignedOrigins": 0,
+      "compactFramesWithFewerChangedPixels": 36, "desktopFramesWithUnchangedCounts": 12,
+      "wholeViewportChangedPixelsBeforeAndAfterByWidth": {"320": [107156, 22752], "360": [120636, 25680], "768": [244714, 44228], "1280": [46398, 46398]},
+      "chromium360Ltr": {"viewportPixelCount": 302400, "light": [10322, 2414], "dark": [10296, 2382]},
+      "change": "The pointer at the compact viewport edge hovers the last visible row. Integrated rows use the active text color at 4 percent opacity. Accepted selection uses the active primary color at the same opacity and takes precedence over hover. Actionable rows open through a secondary cell or use the existing named keyboard command. Row controls and explicitly prevented clicks retain their own behavior."
+    },
+    "wholeDetailAndEditor": {
+      "pairsPerPage": 48, "matchedEditorRectangles": 48, "editorInteriorsExact": 42, "editorFocusRestoredAfterCancel": 48,
+      "maximumChangedPercent": {"wholeDetail": 0.3497, "wholeEditor": 0.198},
+      "captureRecheck": "An initial Firefox dark 320 LTR stock frame omitted painted text throughout the editor and underlying detail despite existing DOM content. The final matrix accepts two identical viewport captures and checks that the original Area label has painted. The original outlier is retained independently. The final matrix observed no text-free editor frames."
+    },
+    "installedVerification": {"routes": ["list", "detail", "edit"], "browserEngines": 3, "bindings": ["React", "Vue", "Angular", "Svelte"], "ssr": ["Next.js", "Nuxt", "SvelteKit"], "checks": "Secondary-cell activation preserves the query after returning. Keyboard sends one request, projected controls stay independent, and veto and disabled behavior are covered."},
+    "supervisorIngress": {"journeys": 9, "hostWidthsCssPixels": [360, 768, 1280], "protectedAssetsPerJourney": 7, "checks": "A pointer opens the device through its numeric cell. The editor keeps its draft while the host sends Spanish, dark theme and RTL direction. Cancel returns to the detail. Returning to the list preserves the search and displays the dark hover color. Anonymous access returns HTTP 401 and the temporary route was removed."},
+    "sourceVerification": {"tests": 3150, "testFiles": 233, "fullyCoveredAuthoredFiles": 286, "coverageAllMetricsPercent": 100, "strictCheck": "passed"},
+    "receiptSha256": {
+      "list": "9ee9cf7f5755a55c39b4021c3a077ec5c1b5f331548d5c76bf197d08c03050e5",
+      "detailAndEditor": "e18bdfb0752e39f15c32a82816f461ad846590a56adae33f571bd10fe9c6d4f5",
+      "initialDetailAndEditor": "3af17fec64ccd6d100d3b7f75e54263c9bc40151390e906442c168cbd4a6b13e",
+      "installedBindings": "0b764af9ee26c8a76fa9bf2e512b585d2ec2075394613acbc472c15b2549022e",
+      "referenceChromium": "e0e86c30420eb98b9d58d2ad6d9edbff41b9ddcd1250e506f0cb0143d335f99a",
+      "referenceFirefox": "12f426cadec818b4bec4f9701e9349c585ae3c0199823db7be9e2bc04f14f451",
+      "referenceWebKit": "0545bbfa6740339d1b74cd217b7f4e678cd27243fdb7c707d1834bf28f3ac5e4",
+      "ssr": "ba8959cbf8df5c267651b1a32b4e30dd3204b30921554795299c5a59045ece88",
+      "ingress": "02903d4b7cf3b22fd1f4b4e6e9cb132f40990c938983940224a1f8679ef2f268",
+      "ingressBundle": "27f119964f863c378547f17d029e4d2282f87dfc90cf0164eb3536f52f0a9dbe"
+    },
+    "remaining": "The paired screens cover one selected device and one query. List rows for other integrations still have artwork and copy differences, including Backup and Met. The full frames retain paint differences. Wider device fixtures, physical mobiles and matching-revision remote CI remain open."
   },
   "installedRegistryDetailContextQualification": {
     "baselineRevision": "30331df7a85dd6a1f19ad5e61192ce4a57f1ed3e",
