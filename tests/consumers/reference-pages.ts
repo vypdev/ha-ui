@@ -1132,27 +1132,44 @@ async function exerciseStandaloneSidebar(page: Page, url: string) {
   assert.equal(await open.evaluate(element => element.matches(':focus')), true);
 }
 
-async function exerciseCompactQueryTouch(browser: Browser, url: string) {
-  const page = await browser.newPage({viewport: {width: 320, height: 760}, hasTouch: true});
+async function exerciseQueryTouch(browser: Browser, url: string, width: 320 | 1280) {
+  const page = await browser.newPage({viewport: {width, height: 760}, hasTouch: true});
   page.setDefaultTimeout(5000);
+  const compact = width === 320;
   try {
     for (const direction of ['ltr', 'rtl']) {
       await page.goto(`${url}?list=registry&dir=${direction}`);
       const input = page.getByRole('searchbox', {name: 'Search devices', exact: true});
       const clear = page.getByRole('button', {name: 'Clear search', exact: true});
+      const search = page.locator('vyp-ha-search-filters .search');
+      const toolbar = page.locator('vyp-ha-search-filters .toolbar');
+      const firstRow = page.locator('vyp-ha-data-table .data-row').first();
+      await firstRow.waitFor();
+      const rowTop = (await firstRow.boundingBox())!.y;
+      const toolbarHeight = (await toolbar.boundingBox())!.height;
       await input.fill('Hall');
       await clear.waitFor();
       await input.blur();
       const inputBox = (await input.boundingBox())!;
       const clearBox = (await clear.boundingBox())!;
+      assert.equal((await search.boundingBox())?.height, compact ? 40 : 32);
+      assert.equal(clearBox.height, compact ? 44 : 30);
+      assert.equal(clearBox.width, compact ? 32 : 26);
+      const gap = direction === 'ltr' ? clearBox.x - inputBox.x - inputBox.width : inputBox.x - clearBox.x - clearBox.width;
+      assert.equal(gap, compact ? 0 : 6);
+      assert.equal((await toolbar.boundingBox())?.height, toolbarHeight);
+      assert.equal((await firstRow.boundingBox())?.y, rowTop);
       const nearEnd = (box: typeof inputBox) => direction === 'ltr' ? box.x + box.width - 2 : box.x + 2;
       await page.touchscreen.tap(nearEnd(inputBox), inputBox.y + inputBox.height / 2);
       assert.equal(await input.inputValue(), 'Hall');
       assert.equal(await input.evaluate(node => node.matches(':focus')), true);
-      await page.touchscreen.tap(nearEnd(clearBox), clearBox.y + clearBox.height / 2);
+      const clearTapY = compact ? clearBox.y + clearBox.height / 2 : clearBox.y - 5;
+      await page.touchscreen.tap(nearEnd(clearBox), clearTapY);
       await clear.waitFor({state: 'hidden'});
       assert.equal(await input.inputValue(), '');
       assert.equal(await input.evaluate(node => node.matches(':focus')), true);
+      assert.equal((await toolbar.boundingBox())?.height, toolbarHeight);
+      assert.equal((await firstRow.boundingBox())?.y, rowTop);
     }
   } finally {
     await page.close();
@@ -1653,8 +1670,11 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
   });
   try {
     await exerciseStandalone(page, url);
-    const compactQueryTouch = ['chromium', 'webkit'].includes(browser.browserType().name());
-    if (compactQueryTouch) await exerciseCompactQueryTouch(browser, url);
+    const queryTouch = ['chromium', 'webkit'].includes(browser.browserType().name());
+    if (queryTouch) {
+      await exerciseQueryTouch(browser, url, 320);
+      await exerciseQueryTouch(browser, url, 1280);
+    }
     await exerciseStandaloneSidebar(page, url);
     await exerciseCompactReadings(page, url);
     await exerciseRegistryEditor(page, url);
@@ -1672,7 +1692,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     assert.deepEqual([...requestOrigins].sort(), [parent, new URL(url).origin].sort());
     const receipt = {production: true, engine: browser.browserType().name(), pages: ['list', 'detail', 'edit'], standalone: true, separatelyServedFrame: true, sameDocument: true,
       standaloneSidebar: {desktopWidths: [256, 56], keyboardCollapseAndExpand: true, stableFocus: true, accessibleLinkNames: true, fixedFooter: true, compactRtlDrawer: true},
-      ingressStyleSubpath: base, integratedTableToolbar: true, compactHeaderSearch: true, compactQueryTouch, searchFocusAndSelectionOnResize: true,
+      ingressStyleSubpath: base, integratedTableToolbar: true, compactHeaderSearch: true,
+      compactQueryTouch: queryTouch, wideQueryTouch: queryTouch, searchFocusAndSelectionOnResize: true,
       compactHeaderOverflow: {trailingSpace: 52, nativeTarget: 48, ltrAndRtl: true, tabOrder: true, keyboardClosureAndFocusReturn: true, appCommand: true},
       wideHeaderOverflow: {nativeTarget: 48, inlineEndInset: 12, breakpoint: [870, 871], singleVisibleCommand: true, closedOnBreakpointChange: true, wideSearchHeight: 32, wideRowHeight: 60, scrollableToolbar: true, appCommand: true},
       registrySectionNavigation: {routes: ['integrations', 'devices', 'entities', 'helpers'], breakpoint: [870, 871],

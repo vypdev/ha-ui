@@ -321,8 +321,25 @@ export class HaSearchFilters extends LitElement {
       :host([data-vyp-ha-table-toolbar]) .toolbar {flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;}
       :host([data-vyp-ha-table-toolbar]) .commands {flex: none; flex-wrap: nowrap;}
       :host([data-vyp-ha-table-toolbar]) .toggle {flex: none; white-space: nowrap;}
-      :host([data-vyp-ha-table-toolbar]) .search {flex-basis: 160px; min-inline-size: min-content;}
+      :host([data-vyp-ha-table-toolbar]) .search {
+        flex-basis: 160px; min-inline-size: min-content; min-block-size: 32px;
+        border-radius: var(--ha-border-radius-lg, 10px);
+      }
       :host([data-vyp-ha-table-toolbar]) .search input {padding-inline-end: var(--ha-space-2, 8px);}
+      :host([data-vyp-ha-table-toolbar]) .clear {position: relative; min-block-size: 30px;}
+      :host([data-vyp-ha-table-toolbar]) .clear::after {
+        content: ''; position: absolute; inset-block: -7px; inset-inline: 0;
+      }
+      @media (any-pointer: coarse) {
+        :host([data-vyp-ha-table-toolbar]) .clear {
+          /* Leave room for touch adjustment while keeping the glyph centered at its usual position. */
+          --_clear-touch-gap: 6px;
+          margin-inline-start: var(--_clear-touch-gap);
+          inline-size: calc(32px - var(--_clear-touch-gap));
+          padding-inline-end: calc(var(--ha-space-2, 8px) + var(--_clear-touch-gap));
+        }
+        :host([data-vyp-ha-table-toolbar]) .clear svg {pointer-events: none;}
+      }
       [data-table-dock] .toolbar {
         position: relative; display: grid;
         grid-template-columns: calc(var(--_pane-width) - 16px) auto minmax(160px, 1fr) max-content;
@@ -332,10 +349,6 @@ export class HaSearchFilters extends LitElement {
       [data-table-dock] ::slotted([slot=before-search]) {grid-column: 2; grid-row: 1;}
       [data-table-dock] .table-search .search {grid-column: 3;}
       [data-table-dock] .table-commands .commands {grid-column: 4;}
-      @media (pointer: fine) {
-        :host([data-vyp-ha-table-toolbar]) .search {min-block-size: 32px; border-radius: var(--ha-border-radius-lg, 10px);}
-        :host([data-vyp-ha-table-toolbar]) .clear {min-block-size: 30px;}
-      }
     }
     @container ((width <= 870px) and (not style(--ha-integrated-table-layout: wide))) {
       :host([data-vyp-ha-table-toolbar]) .toolbar {

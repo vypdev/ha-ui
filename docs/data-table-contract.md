@@ -119,7 +119,13 @@ Set `--ha-assist-chip-container-shape` on the table to match a host theme overri
 
 The integrated filter pane uses a modal up to 750 CSS px of available width. It opens as a bottom sheet in viewports up to 870 px wide or 500 px high. A narrower table inside a wider viewport opens a centered dialog. Above 750 px of available width, the pane docks in a 250 px leading column by default and the table adapts to the remaining width. Use the Filters button or Escape to close the docked pane. Expand a group to reach its options. When the pane changes presentation, it keeps the expanded group, accepted selections and the focused option when it is still available. The ready count is announced through the status region. Loading, empty and error messages remain visible.
 
-The compact search field stays 40 px high while typing and clearing. When the table starts an application shell page, enable `compactToolbar` on the shell to use the same search field in the compact page header. The input, its selection and focus persist while the container changes width. [Application shell contract](shell-contract.md)
+The search field stays 40 px high in compact layouts and 32 px high in wide
+layouts while typing and clearing. The wide Clear search button retains a
+44 px vertical hit area for touch. A 6 px gap separates its touch target from
+the text field and keeps the icon in its native position. When the table starts
+an application shell page, enable `compactToolbar` to use the same search field
+in the compact page header. The input, its selection and focus persist while
+the container changes width. [Application shell contract](shell-contract.md)
 
 Project one default-size IconButton or Menu into `search-action` to add a command beside the compact search field. The command comes after the search input and its clear button in keyboard order, before the table filters. Inside an application shell with `compactToolbar` enabled, the shell's breakpoint controls the table presentation. The wide layout puts page actions in the header and keeps the table controls on one horizontally scrollable row. React accepts a `searchAction` prop, Vue a `searchAction` slot, Svelte a `searchAction` snippet, and Angular the native `slot="search-action"` attribute.
 
