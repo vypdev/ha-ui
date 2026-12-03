@@ -77,6 +77,12 @@ Unequal frames differed by at most two pixels and three levels per color
 channel. The same plain HTML control reproduced the one-pixel change after
 pointer exit in all three modes. [Launch-mode evidence](evidence/native-ui-kit.json)
 
+A separate first-Tab comparison covered the root document and same-origin and
+cross-origin iframes. Headless Chromium matched all 24 first frames. Windowed
+Chromium matched 17 of 24, with at most one changed pixel per frame. The two
+iframe differences matched the original chip's own change after hover exit.
+All 24 windowed frames matched after pointer exit. [Frame evidence](evidence/native-ui-kit.json)
+
 At DPR 1, the document height affects the first-Tab result. In a 400 px
 viewport, paired 480 px documents matched on the first Tab across all the
 tested positions. Both the viewport and root captures matched. When the
@@ -116,7 +122,10 @@ Page Zoom with app widths of 320, 360 and 400 px. The matrix covered English,
 Spanish, LTR, RTL and both themes. Every journey preserved the draft and the
 vetoed removal, and the focus outline had at least 12 px of horizontal
 clearance. [Safari zoom evidence](evidence/native-ui-kit.json)
-Android Companion in the emulator passed the protected Ingress journey with
-touch, a visible virtual keyboard, retained draft text and a canceled removal.
-Companion on physical devices remains open for this family.
-Human VoiceOver is deferred.
+The official Android and iOS Companion apps passed protected Ingress journeys
+with trusted touch and visible software keyboard input in an emulator or
+simulator. The iOS journey retained the application draft and selected Filter
+Chip when it switched from English light LTR to Spanish dark RTL. The app
+vetoed the localized Input Chip removal and the status Badge remained inert.
+Physical Companion testing remains open. Human VoiceOver is deferred.
+[Companion evidence](evidence/native-ui-kit.json)

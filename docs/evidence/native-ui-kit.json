@@ -873,7 +873,7 @@
       ],
       "scenario": "Public chips and badges support inert status, selection and remove intents with accessible labels; not private select-only markup.",
       "status": "partial",
-      "evidence": "The installed Linux ARM64 matrix matched 156 Chip and 60 Badge frames across Chromium, Firefox and WebKit. Both complete installed production phases also passed their 180-second local limit. Eight supplemental first-Tab captures with full rasterization and eight default-raster keyboard reentry captures match their single original frames exactly. Default Chromium at DPR 1 matches the first Tab in the tested scrollable document. At the same density in a document that fits the viewport, all 16 first-Tab pairs match exactly with Mesa llvmpipe. Some SwiftShader frames still differ by one or two pixels. The independent density matrix matched all recorded first-Tab captures at DPR 1.25 and 2. Desktop zoom now covers 32 native 200% Chromium and Firefox journeys plus 24 native Safari journeys. Android Companion passed an emulator journey with touch and the virtual keyboard. See installedChipBadgeVisualExecution, chipFirstTabDocumentHeightQualification, chipNativeSafariZoomQualification and chipChromiumRenderersQualification. Matching-revision CI and physical mobile and Companion qualification remain open. VoiceOver is deferred."
+      "evidence": "The installed Linux ARM64 matrix matched 156 Chip and 60 Badge frames across Chromium, Firefox and WebKit. The first-Tab matrix across a root page and two iframe origins matched all 24 headless Chromium pairs. Windowed SwiftShader matched 17 first frames and all 24 after pointer exit. The two iframe differences each affect one pixel and match the original chip's own change after hover exit. The independent density matrix matched all recorded first-Tab captures at DPR 1.25 and 2. Desktop zoom covers 32 native 200% Chromium and Firefox journeys and 24 native Safari journeys. Android and iOS Companion passed authenticated Ingress journeys in an emulator or simulator with trusted touch and visible software keyboard input. See chipFirstTabAcrossFrames, chipChromiumRenderersQualification, chipNativeSafariZoomQualification and installedIosCompanionChipBadgeJourney. Hardware-accelerated Linux, final-revision CI and physical mobile and Companion qualification remain open. VoiceOver is deferred."
     },
     {
       "id": "HAUI-NativeKit-I46-C029",
@@ -1183,7 +1183,7 @@
       ],
       "scenario": "Real touch/virtual keyboard and Companion contexts receive explicit device/human evidence; absent execution stays pending and blocks the corresponding claim.",
       "status": "partial",
-      "evidence": "Official Android Companion opened genuine Supervisor Ingress in an Android 17 emulator. With the visible Android keyboard, the installed reference filtered to one result, opened the device and editor, showed required-name validation, canceled, saved a new name, and returned to the retained search. The ef009f0 bundle repeats the journey in English light LTR and Spanish dark RTL in WebView 158. The keyboard boundary is at the same physical y-coordinate in the stock editor and both reference appearances. The 4be20f2 package closes a clean editor on a downward swipe, preserves a draft entered with the native keyboard during the same swipe, and restores the opener and original value on explicit Cancel. The official iOS Companion simulator build opened the same protected production package, accepted native touch and simulator key input, and retained query and focus through presentation changes. The stock and package WKWebView searches both showed the keyboard accessory bar without visible keys. Physical Android and iOS Companion and the iOS Companion software keyboard remain pending. See androidCompanionIngressJourney, androidCompanionCurrentIngressQualification, registryEditorSheetTouchQualification and installedIosCompanionRegistryJourney."
+      "evidence": "Official Android Companion opened genuine Supervisor Ingress in an Android 17 emulator. With the visible Android keyboard, the installed reference filtered to one result, opened the device and editor, showed required-name validation, canceled, saved a new name, and returned to the retained search. The keyboard boundary matched the stock editor in both reference appearances. A downward swipe closed a clean editor and preserved a typed draft. Official iOS Companion passed the protected registry search and editor journey with native touch and simulator key input. The stock and installed WKWebView searches displayed the accessory bar. A separate iOS simulator journey entered draft text by tapping a visible software key in the protected Chip and Badge fixture and preserved the draft and selection through live appearance updates. Physical devices and an iOS Companion registry replay with visible software keys remain pending. See androidCompanionCurrentIngressQualification, registryEditorSheetTouchQualification, installedIosCompanionRegistryJourney and installedIosCompanionChipBadgeJourney."
     },
     {
       "id": "HAUI-NativeKit-I46-C059",
@@ -9420,7 +9420,7 @@
   "remainingLimits": [
     "Installed common primitives, application composition, HA presentation and context consumers have recorded evidence. Whole-page visual comparisons and final-revision acceptance remain open.",
     "The remaining native 200% zoom matrix includes Menu and Expansion, which already passed Spanish and dark at 320px in desktop Chrome. The independent stock textarea comparison is recorded for light and dark with Chromium paint residuals.",
-    "Physical touch, virtual keyboard and Companion evidence remain pending on Android and iOS. Both official Companion apps have authenticated Ingress journeys on the current package in an emulator or simulator. The Android keyboard was visible during its journey. In iOS Companion the simulator supplied native text input while visible software keys were absent for both the kit and the stock search. MobileSafari independently passed the visible iOS keyboard journey. VoiceOver is deferred at the user's request.",
+    "Physical touch, virtual keyboard and Companion evidence remain pending on Android and iOS. Both official Companion apps have authenticated Ingress journeys in an emulator or simulator. A visible software keyboard entered text in the Android registry and the iOS Chip and Badge fixture. The iOS Companion registry used simulator key input with the accessory bar visible; MobileSafari independently passed the registry search journey with visible software keys. VoiceOver is deferred at the user's request.",
     "No package publication, deployment or application adoption is asserted"
   ],
   "installedTextareaThemeComparison": {
@@ -14036,6 +14036,61 @@
     "assertions": "All 64 paired buttons have identical measured bounds and outline, visible keyboard focus and focused documents. The paired pages report no errors or requests outside their assigned origins. Unequal pixels occur at (28, 53), (810, 53) or (812, 53), with a maximum per-channel delta of 3. In the two SwiftShader profiles with partial raster enabled, both light plain HTML trials reproduce a one-pixel difference and both dark trials match.",
     "receiptSha256": "ad8c279150b1895e28cd251740088c0b18d76ae3d8809fb14d77f78cdf0e392b",
     "remaining": "SwiftShader at DPR 1 with partial raster enabled retains the first-Tab variation in the measured short document. Both available renderers use software and this Linux host exposes no GPU device. Hardware-accelerated Linux and final matching-revision remote qualification remain open. Existing strict comparisons remain in use."
+  },
+  "chipFirstTabAcrossFrames": {
+    "referenceFrontend": "20261028.8",
+    "originalSourceProvenanceSha256": "52c47356f793f44f47889f2565a1f8061fe6b85ce5f8f7a7fdabe33b59a19f7d",
+    "coreArchiveSha256": "32cbca5081fba28beb955c029e7a89b762d53b1aabbd754eef43f272272cfdb7",
+    "platform": "Linux ARM64, Chromium 156.0.8078.80, ANGLE SwiftShader 5.0.0, device pixel ratio 1",
+    "playwrightImageSha256": "f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+    "method": "Separate production fixtures compare the original and the extracted core archive using four Assist Chip variants, light and dark themes and a 320 or 960 by 400 CSS pixel control viewport. A trusted Tab enters the iframe directly from the host control in the same-origin and cross-origin cases. The root-page case tabs from the previous control in the document. Whole unmodified browser viewport images are captured with the pointer outside the control before and after a hover exit.",
+    "headless": {"enabledRasterAndCompositing": true, "firstTabExactByContext": {"rootPage": 8, "sameOriginFrame": 8, "crossOriginFrame": 8}, "afterPointerExitExact": 24, "nativeFramesChangedAfterPointerExit": 0},
+    "windowedXvfb": {"rasterAndCompositingReportedDisabledSoftware": true, "firstTabExactByContext": {"rootPage": 3, "sameOriginFrame": 7, "crossOriginFrame": 7}, "afterPointerExitExact": 24, "nativeFramesChangedAfterPointerExitByContext": {"rootPage": 8, "sameOriginFrame": 1, "crossOriginFrame": 1}, "maximumChangedPixelsPerFirstFrame": 1, "maximumChannelDelta": 3},
+    "assertions": "Every pair shares focus bounds, outline color, width, style and offset, and the same visible keyboard focus. Both first-frame iframe residuals equal the original's own change after pointer exit. The two plain HTML comparison cases per profile had exact first and hover-exit frames in this run. No page errors or requests outside assigned origins were observed.",
+    "receiptSha256": {"probe": "fcfcae89d7d7181ef250cf7f8ce861b1a360c85b27e33c9b50f0f69bf4dbbc29", "headless": "22c98b1000f8f776acf3acee920fed30ff12a800f85b2570cb8df1cc3557f421", "windowed": "abb166caf7cf7368c2b2c6264a51bd96cb1973660532ea8b31b9591de228bcfc"},
+    "remaining": "The first Tab retains a raster variation in some windowed software-rendered Chromium runs, including inside the iframes. Hardware-accelerated Linux and final-revision remote qualification remain open."
+  },
+  "installedIosCompanionChipBadgeJourney": {
+    "candidate": {"fixtureRevision": "f78c80ad4099d2973259ff64c55e5a9c01cd2134", "coreSourceRevision": "d69f0d7f8e0bdc04bf9832303df99423b1f4949b", "coreArchiveSha256": "32cbca5081fba28beb955c029e7a89b762d53b1aabbd754eef43f272272cfdb7"},
+    "environment": {
+      "device": "iPhone 18 Pro Simulator, iOS 27.2, device pixel ratio 3",
+      "officialCompanion": "2026.12.0, simulator bundle io.robbie.HomeAssistant.dev",
+      "sourceRevision": "fb2ed4d2c8fe3d58e346506896366354bee16c98",
+      "officialCiRun": "https://github.com/home-assistant/iOS/actions/runs/46364817405",
+      "officialCiArtifactId": 15353477756,
+      "simulatorArchiveSha256": "0be86cdd602b5c1b29f42f7cab2fb6b2c3deed40fa75cfeab70bdc8692056c4d",
+      "homeAssistant": "Home Assistant OS 18.4, Core 2026.11.3 / frontend 20261028.8, Supervisor 2026.11.0, isolated fixture"
+    },
+    "transport": {
+      "context": "The official app authenticated to the isolated lab and loaded the packed Chip and Badge fixture in the Supervisor Ingress iframe. A loopback observer checked protected response bytes before adding observation to the page.",
+      "matchingProtectedResponses": 14,
+      "distinctProtectedAssets": 9,
+      "iframeErrors": 0
+    },
+    "touchAndKeyboard": {
+      "initialFrameCssPixels": [402, 738],
+      "companionViewportBeforeKeyboardCssPixels": [402, 874],
+      "companionViewportWithVisibleKeyboardCssPixels": [402, 478],
+      "viewportScale": 1,
+      "draftFieldFontSizeCssPixels": 16,
+      "trustedInputType": "insertText",
+      "appearance": ["English light LTR", "Spanish dark RTL"],
+      "trustedControlTouches": 6,
+      "intents": {"assist": 1, "filter": 1, "remove": 1, "badge": 1, "formSubmissions": 0},
+      "assertions": "A trusted touch focused an application-owned draft field. Tapping the visible X key entered a lowercase letter. An app-accepted Filter touch set aria-pressed. A parent appearance update preserved the draft and selection, updated the removal name to Quitar Cocina and avoided horizontal overflow. Assist and the action badge emitted one request each. The Input Chip body issued no removal, the app rejected the independent remove request, and the status badge remained inert."
+    },
+    "cleanup": "The new Mobile App registration and protected fixture route were removed. The original registration set was verified. The observer and HID process stopped and the temporary iOS simulator was deleted.",
+    "receiptSha256": {
+      "assetManifest": "7e343ff3f0e5ecee7d5b590d7288d2b584b66b6ba7181ae12666f8d9b8392136",
+      "journey": "79bbd9e77c36d7859bf9ec5f1971f50fc8fa700c95a549e20477904980fefceb",
+      "keyboardCapture": "60baba5c73fd467c7d94c580744a774eca42db7a738a5c9f032f569c418bdf0b",
+      "darkRtlCapture": "9094a435fb983b8d48efafdb3be4c86154cd19586eea740f7fd8c837f35f2ee7",
+      "observedEvents": "60fb957928c12e36f0ed34d548bdbcf01b98eb154f9aa0d4c979357837a7d16f",
+      "protectedAssets": "f9a7cf98dc34360bfbe3b5f4eac59b891f197dc9ab70f587d96137d55cb27453",
+      "registrationCleanup": "a5e36097524d194df284c9fb9fa4ea7b9762665cf3b1036a1ca0f84cbfb2e74f",
+      "routeCleanup": "d99c6a956a5728937b7ec93d5267b075f8efcc57c38649f14dc487b64ec559c4"
+    },
+    "remaining": "Physical Companion and registry search and editor acceptance with the visible iOS Companion software keyboard remain open. The field in this fixture is application-owned."
   },
   "menuFocusHistory": {
     "referenceFrontend": "20261028.8",
