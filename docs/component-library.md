@@ -1083,8 +1083,10 @@ Applications can supply `registration.detail.activity` with timestamps in Unix
 milliseconds, subjects and display values, plus optional actor, context and
 status. The reference groups events by local date, scrolls within the card and
 opens a keyboard-accessible detail dialog. An optional `activityHref` links to
-the application's full activity history. The visual comparison uses recorded
-events from Home Assistant's Demo integration. [Activity comparison](evidence/native-ui-kit.json)
+the application's full activity history. The reference reproduces Home
+Assistant's fractional row placement while keeping the list in document flow.
+The visual comparison pairs the same recorded events at four widths in
+Chromium, Firefox and WebKit. [Activity comparison](evidence/native-ui-kit.json)
 
 | Path | Change |
 | --- | --- |

@@ -1007,7 +1007,7 @@
       ],
       "scenario": "Configuration list filters and actions navigate to a detail form with sections and back through app-owned routing using shipped components.",
       "status": "partial",
-      "evidence": "The production reference app exercises list search, area filters, row actions, detail cards and return routing with retained filters. The matched service fixture covers integration and Visit links, menus, related and configuration actions, disabled entity disclosures and the empty activity state. Across 72 comparisons, all 432 card rectangles and the responsive reading order matched. A later fixture used five recorded Demo switch events to match populated activity geometry in 24 comparisons and exercise date grouping, scrolling and detail focus. The registry return campaign matches native browser Back behavior and exercises the editor's Cancel and Save paths in installed reference pages. Integration-specific operations and complete screen raster parity remain open. See installedRegistryServiceDetail, registryActivityQualification and registryReturnQualification."
+      "evidence": "The production reference app exercises list search, area filters, row actions, detail cards and return routing with retained filters. The matched service fixture covers integration and Visit links, menus, related and configuration actions, disabled entity disclosures and the empty activity state. Across 72 comparisons, all 432 card rectangles and the responsive reading order matched. A later fixture used five recorded Demo switch events to match populated activity geometry in 24 comparisons and exercise date grouping, scrolling and detail focus. The Activity placement correction improved all 48 card captures with 20 or 23 matched events. Six Supervisor Ingress journeys preserved the open event, focus return and list query through a live appearance update and resize. The registry return campaign matches native browser Back behavior and exercises the editor's Cancel and Save paths in installed reference pages. Integration-specific operations and complete screen raster parity remain open. See installedRegistryServiceDetail, registryActivityQualification, registryActivityPlacementQualification and registryReturnQualification."
     },
     {
       "id": "HAUI-NativeKit-I46-C043",
@@ -13713,6 +13713,7 @@
       "mountedFallbackSlot": "d39f437c4e239951c5406dc32aa7ceb1cfdfd28064db8d22b5e3e7f78275587d",
       "mountedContentsWrapper": "d4a460b4ec7cbdf482fb4d3e8e8952dee9ab0606c004413e19c5e2f3b569f280"
     },
+    "laterRemoteFailure": {"run": "https://github.com/vypdev/ha-ui/actions/runs/47010960584", "revision": "c3a40514400d2712dd219a8571e107b6bd8571f9", "failedState": "chromium/light/assist-icon-focus", "installedPhasesPassed": 17, "installedPhasesFailed": 1, "observation": "The CI log identifies the first-Tab comparison and the whole-frame assertion. The failed screenshot pixels were unavailable in that log."},
     "remaining": "Initial Tab with default rasterization at DPR 1 can still differ by one or two pixels. Matching-revision remote CI and physical Android and iOS, including Companion and virtual keyboards, remain open."
   },
   "packedChipAndBadgeRecheck": {
@@ -13792,6 +13793,7 @@
     "priorRemote": {"run": "https://github.com/vypdev/ha-ui/actions/runs/46793035046", "installedPhasesPassed": 15, "installedPhasesFailed": 1, "failedState": "chromium/light/focus-first", "differingCoordinate": [35, 88], "originalRgb": [158, 158, 158], "installedRgb": [161, 161, 161], "alphaChanges": 0},
     "nativeKeyboardHistory": "Three fresh original-only runs each reproduced the remote candidate frame in full after End followed by Home. The first item was keyboard-focused and clear of hover. A separate set of three pointer-enter/exit sequences retained the initial native frame.",
     "policy": "The test captures the first Home state and two End then Home repetitions for Chromium focus-first in each theme. Chromium 156.0.8078.80 on Linux ARM64 can also use two retained originals for the dark case when the first fresh original matches one retained frame exactly. The candidate must match one complete original frame exactly.",
+    "laterRemoteFailure": {"run": "https://github.com/vypdev/ha-ui/actions/runs/47012707153", "revision": "f0b3244525f899dab955b1d64ccd64aa91160dd6", "failedState": "chromium/light/focus-first", "installedPhasesPassed": 17, "installedPhasesFailed": 1, "observation": "The CI log identifies the failed focus-first whole-frame assertion. The failed screenshot pixels were unavailable in that log."},
     "subsequentRemoteFailure": {"run": "https://github.com/vypdev/ha-ui/actions/runs/46806820132", "revision": "935ad06039dd6ce822c36b27c302a07aa71245d6", "failedState": "chromium/dark/focus-first", "differingCoordinate": [35, 88], "originalRgb": [139, 139, 139], "installedRgb": [144, 144, 144], "originalVariantCount": 3, "originalVariantsIdentical": true, "receiptSha256": "2854e7983df787bea9ea3c30010eb5ceba17e7f28a7664274cae0fd297944a7b"},
     "retainedDarkOriginals": {
       "source": "Unmodified HA 20261028.8 dropdown at 960 by 400 CSS pixels, DPR 1, dark theme and reduced motion. A single original-only page captured native focus after Home and again after real End and Home keystrokes with the same final visible keyboard focus and computed styles.",
@@ -14745,6 +14747,64 @@
       "responsiveDialog": "26434cbb6032404682480b6fdccf69e4e832cdd2f30485fb3d6150e4edee4a6a",
       "nativeIngress": "1c7516cfe930e6865fbba50ba20c7aee60519a6057514d8dc9cfaf5df7f1ed4c"
     }
+  },
+  "registryActivityPlacementQualification": {
+    "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8, the device Activity card with synthetic Demo AC events. Each pair uses the same event subjects, values and timestamps. The native icon path was checked in both directions. The original creates the RTL icons after the document is given RTL direction.",
+    "upstream": {
+      "activityEntry": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/logbook/ha-logbook-entry.ts", "sha256": "cbe266aa61822880c8f19c3e8d6182dec4cd29e37b37cbbfdc7a7f7c6d47a95e"},
+      "activityRenderer": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/logbook/ha-logbook-renderer.ts", "sha256": "0430121ecb7f6a53986cc88e3252b1cafd107f52fa330cc5738dd4af98c21c4c"},
+      "directionalIcon": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-icon-next.ts"
+    },
+    "baselineReferenceSource": "1c0b0f2bcc9ada0ad6e8d3b0951425bdcdb983e4",
+    "candidateReferenceSource": "f804d98a1ce55cf7e587d192ec4a93f3b3d1d7a6",
+    "verifiedPackageSource": "ceeaa6c52ab8996a45aa55d265dceceeb6f8375d",
+    "sharedCore": {"cohort": "sha256:3183f4c63e181ea995c9032658ac2ffd6aa6323633492f39a1132690c2b40db2", "archiveSha256": "935769e82297f71ce393e25d17ebafb994fdd00a0e43df2e10871814369300e4"},
+    "change": "Home Assistant positions its log entries using translations. The reference Activity rows retain their native buttons and list flow. A ResizeObserver measures the fractional placement relative to the feed and projects that fraction through a compensating position and transform. An untransformed list item supplies the geometry. The first row of each day measures from its section start to reflect the native date grouping. The observer stops on disposal.",
+    "matrix": {
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "widthsCssPixels": [320, 360, 768, 1280],
+      "heightCssPixels": 840,
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "locale": "en-US",
+      "pairs": 48,
+      "renderedEventCounts": [20, 23],
+      "firstEightRowRectanglesMatched": 384,
+      "exactActivityCropsBeforeAndAfter": [0, 12],
+      "activityCropsWithFewerChangedPixels": 48,
+      "activityChangedPixelsBeforeAndAfter": [101739, 4029],
+      "activityChangedPixelsBeforeAndAfterByEngine": {"Chromium": [43337, 460], "Firefox": [12120, 3302], "WebKit": [46282, 267]},
+      "wholeDeviceDetailChangedPixelsBeforeAndAfter": [170016, 86295],
+      "wholeDeviceEditorChangedPixelsBeforeAndAfter": [120014, 79386],
+      "desktopActivityChangedPixelRange": [0, 37],
+      "focusRestoredAfterClosingDeviceEditor": 48,
+      "pageErrors": 0,
+      "cropMethod": "After the detail and device editor captures, the browser scrolled the Activity card into view. The Activity crop includes whole CSS pixels inside its bounding rectangle."
+    },
+    "nativeIngress": {
+      "host": "Home Assistant OS 18.4, Core 2026.11.3, Supervisor 2026.11.0, ARM64",
+      "journeys": 6,
+      "hostWidthsCssPixels": [360, 1280],
+      "frameWidthsCssPixels": [360, 1024],
+      "protectedAssetsVerifiedBySha256PerJourney": 8,
+      "anonymousStatus": 401,
+      "assertions": "The first date heading changed height while the next button retained its measured layout and hitbox. The Activity dialog kept the same DOM instance and event through an English, light, LTR to Spanish, dark, RTL change and a viewport resize in both directions. Closing it restored focus to the activity row and returning to the list retained the query."
+    },
+    "verification": {"sourceTestsPassed": 3144, "typeCheck": "passed", "reproducibleArchives": 5, "compiledBindings": 4, "productionSsrShells": 3, "packedReferenceRegression": "Resizing the date heading recalculates the row transform from the measured preceding content while its hitbox remains aligned."},
+    "receiptSha256": {
+      "layoutProbe": "e458a348d1125099d4b16cce816947ea97180aadf23c46b93c7784c859308dec",
+      "chromium": "a31bcb98e5f4cd019450fa4e14937adb47660bd02520165ad314f47636e9f37c",
+      "firefox": "ccbaea22ec169b6d801c0fa044e7f3700dad41d902e6e10e5bca95643a391e7f",
+      "webkit": "4a32f6e054ba6a8a3f47cfad7a59fe883308413db2da6b618fcbd274023f2dec",
+      "ingressChromium": "c295f4ac4b134faffd7fa4e88e8bbd0ae3ad5004677a32448663efa3ad92aaf1",
+      "ingressFirefox": "8769df41833faf1c8af06cac7623559c810eddb7e86075a64d58c116e58d8dc6",
+      "ingressWebkit": "6318a391992b609171eb7c45ab5dc51530ecc227daa833cab9567125fe86623b",
+      "packedCohort": "d609ecc5efee392aad8b4598e498421ab90bcfe2694acaba445287662758f359",
+      "packedFrameworks": "53ff7c3c9f944b0daa428650be41632fe8bb4c98f027b8ac92432ba1e6667d57",
+      "packedSsr": "79172170ca1307de76897a298cfb466b9e8207f6f1b7734c7043d40de22a34cd"
+    },
+    "remaining": "Firefox at 320 CSS pixels retains paint differences in the first Activity row. The visual matrix uses one day of Demo activity. The installed reference exercises two dates and the current Ingress card. Physical touch, mobile Companion and the matching-revision remote pipeline remain open."
   },
   "registryColumnSizingQualification": {
     "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8, Devices in a disposable loopback-only Demo container. Each measurement starts with a fresh page at the target width and waits for integration data.",
