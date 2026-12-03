@@ -30,7 +30,9 @@ Set `presentation: 'adaptive'` to use the native configuration pattern. At width
 top corners and a scrollable body. The same modal and projected controls stay mounted
 when the viewport crosses the breakpoint, preserving focus and input. This presentation
 uses a plain Cancel button and the theme's `--ha-box-shadow-l` in both layouts.
-An explicit `--dialog-box-shadow` still takes precedence.
+An explicit `--dialog-box-shadow` still takes precedence. The sheet draws the
+shadow around the rectangular modal and applies the top corner radius, background
+and surface filter to its contents.
 An unguarded sheet shows a centered drag handle. A downward swipe from the header
 or the top of the body proposes `cancel`. Interactive controls and scrolled content
 retain their own gestures. An unacknowledged swipe returns the sheet to its resting

@@ -75,11 +75,16 @@ export class HaDialog extends LitElement {
    --sheet-radius:var(--ha-bottom-sheet-border-radius,var(--ha-dialog-border-radius,var(--ha-border-radius-2xl,20px)));
    inset:auto 0 0;margin:0 auto;min-height:0;
    max-height:min(var(--ha-bottom-sheet-max-height,90dvh),calc(100dvh - max(var(--safe-area-inset-top,0px),48px)));
+   border-radius:0;background:transparent;backdrop-filter:none;overflow:visible;transform:none;
+   transition:transform var(--vyp-ha-motion-duration,180ms) ease-out;
+  }
+  .surface{display:contents;}
+  dialog[data-sheet] .surface{
+   position:relative;display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden;
    border-radius:var(--sheet-radius) var(--sheet-radius) 0 0;
    background:var(--ha-bottom-sheet-surface-background,var(--vyp-ha-surface-raised,var(--ha-dialog-surface-background,var(--card-background-color,#fff))));
    backdrop-filter:var(--ha-bottom-sheet-surface-backdrop-filter,var(--ha-dialog-surface-backdrop-filter,none));
-   transform:none;padding:0 var(--safe-area-inset-right,0px) var(--safe-area-inset-bottom,0px) var(--safe-area-inset-left,0px);
-   transition:transform var(--vyp-ha-motion-duration,180ms) ease-out;
+   padding:0 var(--safe-area-inset-right,0px) var(--safe-area-inset-bottom,0px) var(--safe-area-inset-left,0px);
   }
   dialog[data-sheet]::backdrop{
    background:var(--ha-bottom-sheet-scrim-color,var(--mdc-dialog-scrim-color,transparent));
@@ -208,6 +213,7 @@ export class HaDialog extends LitElement {
    data-presentation=${state.presentation??nothing} ?autofocus=${state.initialFocus==='surface'} ?data-guard-dismiss=${state.guardDismiss}
    @cancel=${this.#cancel} @close=${this.#closed} @pointerdown=${this.#pointerDown} @pointercancel=${this.#pointerCancel} @click=${this.#click}
    @touchstart=${this.#startSheetSwipe} @touchmove=${this.#sheetSwipe.move} @touchend=${this.#sheetSwipe.finish} @touchcancel=${this.#sheetSwipe.reset}>
+   <div class="surface">
    <div class="sheet-handle" aria-hidden="true"></div>
    <header class="header" part="header"><vyp-ha-button class="close" part="close" .state=${buttonState({label:state.closeLabel,variant:'plain',iconOnly:true})}
     @ha-press-request=${(event:Event)=>this.#fromButton('close',state,event)}><svg slot="leading" viewBox="0 0 24 24" aria-hidden="true"><path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12Z"></path></svg></vyp-ha-button>
@@ -222,7 +228,8 @@ export class HaDialog extends LitElement {
     ${state.confirmLabel?html`<vyp-ha-button data-action="confirm" .disabled=${state.confirmDisabled}
      .state=${buttonState({label:state.confirmLabel,variant:state.confirmTone,loading:state.pending,loadingLabel:state.pendingLabel})}
      @ha-press-request=${(event:Event)=>this.#fromButton('confirm',state,event)}></vyp-ha-button>`:nothing}
-   </slot></footer></dialog>`;
+   </slot></footer>
+   </div></dialog>`;
  }
 }
 markComponent(HaDialog,'vyp-ha-dialog');
