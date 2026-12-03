@@ -491,16 +491,26 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   assert.equal(await activity.getByRole('list').count(), 2);
   assert.deepEqual(await activity.locator('.reference-activity-row time').evaluateAll(times => times.map(time => time.getAttribute('datetime'))),
     ['2026-10-28T12:00:00.000Z', '2026-10-28T11:50:00.000Z', '2026-10-27T16:00:00.000Z']);
+  const secondActivityRow = activity.locator('.reference-activity-row').nth(1);
+  const previousFraction = await secondActivityRow.evaluate(row => {
+    const feed = row.closest('.reference-registry-activity-feed')!;
+    const offset = row.parentElement!.getBoundingClientRect().top - feed.getBoundingClientRect().top - feed.clientTop + feed.scrollTop;
+    return offset - Math.round(offset);
+  });
   const dateHeading = activity.getByRole('heading', {level: 3}).first();
   await dateHeading.evaluate(heading => heading.style.lineHeight = '24.25px');
-  await page.waitForFunction(() => {
+  await page.waitForFunction(previousFraction => {
     const row = document.querySelectorAll<HTMLButtonElement>('.reference-activity-row')[1];
-    if (!row?.style.transform) return false;
-    const shift = new DOMMatrixReadOnly(getComputedStyle(row).transform).m42;
+    if (!row) return false;
+    const feed = row.closest('.reference-registry-activity-feed')!;
+    const shift = row.style.transform ? new DOMMatrixReadOnly(getComputedStyle(row).transform).m42 : 0;
     const anchor = row.parentElement!.getBoundingClientRect();
     const control = row.getBoundingClientRect();
-    return Math.abs(shift - .25) < .02 && Math.abs(control.top - anchor.top) < .02 && control.height === anchor.height;
-  });
+    const offset = anchor.top - feed.getBoundingClientRect().top - feed.clientTop + feed.scrollTop;
+    const fraction = offset - Math.round(offset);
+    return Math.abs(fraction - previousFraction) > .02 && Math.abs(shift - fraction) < .02
+      && Math.abs(control.top - anchor.top) < .02 && control.height === anchor.height;
+  }, previousFraction);
   await dateHeading.evaluate(heading => heading.style.removeProperty('line-height'));
   const activityRow = activity.locator('.reference-activity-row').first();
   await activityRow.press('Enter');
