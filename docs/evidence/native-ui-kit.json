@@ -14873,9 +14873,20 @@
       "matchedDesktopNavigation": {"pairs": 12, "exact": 10, "twoRemainingMaximumChannelDelta": 1, "twoRemainingChangedPixels": [1201, 19], "widthCssPixels": 256, "scope": "The standalone example receives the same stock title, navigation items, icons, counts and initials as the original for the entire 1280 pixel detail capture."}
     },
     "twoDayBehavior": {"journeys": 6, "events": 16, "days": 2, "widthsCssPixels": [320, 1280], "assertions": "Trusted wheel input pins each date heading in turn. The first heading clears the second. A click opens the intended event. Keyboard activation, resize, dismissal and focus return preserve that event and opener."},
+    "supervisorIngress": {
+      "sourceRevision": "27ad1a85341d61bf8aeb8c9762b17d8fbc6b7ea2",
+      "host": "Isolated Home Assistant OS 18.4, Core 2026.11.3, Supervisor 2026.11.0, ARM64",
+      "bundleSha256": {"html": "e5e23739ab86ecb01d9fb90329f97f3a5cbc378ebb2068d7e809f42b57dfb9dd", "script": "68fb242d27f8716a7842fe97dd81a0087ad8805e7d0a07647f7330ce9bd411f8", "style": "c57a574fa754959d2232de7928b30a2ea8ede4908ff7ef41d1c3896314e409be"},
+      "archiveSha256": "7b727a1f85ded45a26dce801f176506e0cbcbe4eaa403a40c462f4000ec0af98",
+      "journeys": 12, "hostWidthsCssPixels": [320, 360, 768, 1280], "observedIframeWidthsCssPixels": [320, 360, 768, 1024, 1280],
+      "anonymousStatus": 401, "protectedAssetsVerifiedBySha256PerJourney": 8, "pageErrors": 0,
+      "appearance": {"initial": "light, English, LTR", "updated": "dark, Spanish, RTL", "delivery": "The harness sends revisioned appearance messages through the real parent window and the installed app validates them"},
+      "assertions": "In each engine and host width the two date groups kept sticky headings in translated contexts. Increasing the first heading's height recalculated row placement without moving its hitbox relative to the list item. The same open event and dialog instance survived the appearance change and viewport resize. Closing restored keyboard focus and returning to the list restored the query. The temporary route was removed after verification.",
+      "receiptSha256": {"chromium": "36beec092c6f6f79b84e396b344ec9d8754f18a4a4fc73696bfcb7a43e69eb07", "firefox": "60fa6736e1fa8a089587ff5d7eae52581415845def8fa2b35109bad342217c26", "webkit": "5ed7725a34516208e817c047423a0560fa15907d30779421417087e9720e94b2", "cleanup": "cde89620a230ba5fc16574cb5b7c23ccb84573367e47020c614615c6c3e7d257"}
+    },
     "verification": {"strictTypeCheck": "passed", "installedReferencePages": "passed", "specificationCatalog": "passed"},
     "receiptSha256": {"chromium": "d6f68f19dc6469b7933c104be10d847416f6c7282f0197e38e1aa62534af5163", "firefox": "ebf2ee10e9b98fe9f689622a37eab9d849538959bfb01c51e37acf4ce66eac70", "webkit": "c784ec368d921e807b4c5707feece4d8937a54e397d0ef62f4639154645ad8ea", "regions": "a3c7a913b50f4ddbde95cd361752dc141af97e92ae3c59fe3998d72f74b2819e", "twoDayBehavior": "a76e7010b67b9c446fbba0032200ed258f912755138c362999b012f3ec73084e", "installedReferencePages": "c03bab6539eae72732df5218a681ec35e7c4548b429676749d9989fdc9dbe186"},
-    "remaining": "Small Activity paint differences in Chromium and WebKit, whole-screen detail and editor differences, exact-candidate Supervisor Ingress, physical touch, mobile Companion and matching-revision remote qualification remain open."
+    "remaining": "Small Activity paint differences in Chromium and WebKit, whole-screen detail and editor differences, physical touch, mobile Companion and matching-revision remote qualification remain open."
   },
   "registryColumnSizingQualification": {
     "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8, Devices in a disposable loopback-only Demo container. Each measurement starts with a fresh page at the target width and waits for integration data.",
