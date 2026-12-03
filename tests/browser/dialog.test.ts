@@ -100,6 +100,7 @@ test('a sheet swipe proposes controlled cancel and respects protected content an
   expect(grip.getAttribute('aria-hidden')).toBe('true');
   expect(grip.getBoundingClientRect().width).toBe(40);
   expect(grip.getBoundingClientRect().top-dialog.getBoundingClientRect().top).toBe(6);
+  expect(getComputedStyle(header).touchAction).toBe('pan-x pinch-zoom');
   expect(drag(dialog).defaultPrevented).toBe(false);
   expect(drag(input).defaultPrevented).toBe(false);
   scroller.scrollTop=40;
@@ -114,6 +115,7 @@ test('a sheet swipe proposes controlled cancel and respects protected content an
   expect(seen).toHaveLength(0);
   await host.updateComplete;
   expect(getComputedStyle(grip).display).toBe('none');
+  expect(getComputedStyle(header).touchAction).toBe('auto');
   expect(drag(header).defaultPrevented).toBe(false);
   host.state=dialogState({...host.state,guardDismiss:false});
   await host.updateComplete;

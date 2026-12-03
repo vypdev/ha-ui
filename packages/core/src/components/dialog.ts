@@ -86,6 +86,7 @@ export class HaDialog extends LitElement {
    backdrop-filter:var(--ha-bottom-sheet-scrim-backdrop-filter,var(--ha-dialog-scrim-backdrop-filter,var(--dialog-backdrop-filter,brightness(68%))));
   }
   dialog[data-sheet][data-dragging]{transform:translateY(var(--_sheet-offset,0px));transition:none;}
+  dialog[data-sheet]:not([data-guard-dismiss]) .header{touch-action:pan-x pinch-zoom;}
   .sheet-handle{display:none;}
   dialog[data-sheet]:not([data-guard-dismiss]) .sheet-handle{
    display:block;position:absolute;inset-block-start:6px;inset-inline:0;margin-inline:auto;
