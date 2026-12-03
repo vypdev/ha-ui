@@ -1379,7 +1379,14 @@ async function exerciseRegistryScroll(page: Page, parent: string, url: string) {
       await addDevice.waitFor();
       const actionBox = await addDevice.boundingBox();
       const queryBox = await query.boundingBox();
-      await body.hover({position: {x: 200, y: 120}});
+      await query.fill('Fixture device 62');
+      await table.locator('.data-row').nth(1).waitFor({state: 'detached'});
+      const bodyBox = (await body.boundingBox())!;
+      const rowBox = (await last.boundingBox())!;
+      const wheelY = Math.round((bodyBox.y + bodyBox.height + rowBox.y + rowBox.height) / 2);
+      assert.equal(bodyBox.y + bodyBox.height, height - 1);
+      assert.ok(wheelY > rowBox.y + rowBox.height);
+      await page.mouse.move(Math.round(bodyBox.x + bodyBox.width / 2), wheelY);
       await page.mouse.wheel(350, 0);
       await page.waitForFunction(() => {
         const scroll = document.querySelector('vyp-ha-data-table')?.shadowRoot?.querySelector('[part=scroll]');
@@ -1388,6 +1395,8 @@ async function exerciseRegistryScroll(page: Page, parent: string, url: string) {
       assert.deepEqual(await addDevice.boundingBox(), actionBox);
       assert.deepEqual(await query.boundingBox(), queryBox);
       await body.evaluate(element => element.scrollTo({left: 0, behavior: 'instant'}));
+      await query.fill('Fixture');
+      await table.locator('.data-row').nth(59).waitFor();
     }
     const before = (await query.boundingBox())!.y;
     await last.scrollIntoViewIfNeeded();
@@ -1907,7 +1916,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
         localizedIframe: true, isolatedSameDocumentRoutes: true},
       registryScroll: {rows: 62, widths: [320, 871, 1280], separateOriginIframe: true,
         onePageWithoutPager: true, fixedSearchAndNavigation: true, lastRowOpens: true,
-        wideBreakpointHorizontalScrollKeepsSearchAndAddDeviceFixed: true, wideBreakpointRestoresHeaderAndScroll: true,
+        horizontalScrollBelowOneResult: true, wideBreakpointHorizontalScrollKeepsSearchAndAddDeviceFixed: true,
+        wideBreakpointRestoresHeaderAndScroll: true,
         returnsFromEditorWithAcceptedSearchFiltersScrollAndFocus: true, emptyAfterSaveFocusesMain: true},
       registryColumns: {wideProportionalSizing: true, compactFixedBatteryWidth: 101, retainedHiddenColumn: true,
         metadataSearch: true, secondaryCellOpensDetailWithSearchRetained: true,

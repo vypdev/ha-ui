@@ -81,9 +81,14 @@ Set `pagination: 'auto'` to show the pager only when the current results span
 more than one page. Leave it unset to show the pager whenever results exist.
 Set `--ha-data-table-frame-max-height` to fit the table body and pager inside a
 bounded region. The body scrolls within that region and the pager stays visible.
-The existing `--ha-data-table-max-height` sets a separate limit for the body.
+Set `--ha-data-table-frame-height` when the table should fill a panel even with
+few rows. The body uses the available space and can scroll horizontally below
+the last result.
+The body still honors `--ha-data-table-max-height`. Set it to `none` when the
+frame sets the only height limit.
 The standalone and Ingress device registry example derives the frame limit
-from the viewport, toolbars and bottom navigation.
+from the viewport, toolbars and bottom navigation. The standalone desktop
+registry uses that limit as the table height.
 
 Read `table.scrollPosition` before leaving a route and assign the saved
 `{top, left}` after the table is connected and `updateComplete` resolves.

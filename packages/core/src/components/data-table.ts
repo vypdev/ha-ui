@@ -116,6 +116,7 @@ export class HaDataTable extends LitElement {
     .column-handle svg { pointer-events: none; }
     .frame {
       display: flex; flex-direction: column; box-sizing: border-box;
+      block-size: var(--ha-data-table-frame-height, auto);
       max-block-size: var(--ha-data-table-frame-max-height, none);
       background: var(--_table-surface); border: 1px solid var(--_table-border); border-radius: var(--ha-border-radius-sm, 4px);
     }
@@ -127,7 +128,7 @@ export class HaDataTable extends LitElement {
     }
     .frame > :is(.toolbar, .pagination) { flex: none; }
     .scroller {
-      min-block-size: 0; max-block-size: var(--ha-data-table-max-height, 640px); overflow: auto; overscroll-behavior: contain;
+      flex-grow: 1; min-block-size: 0; max-block-size: var(--ha-data-table-max-height, 640px); overflow: auto; overscroll-behavior: contain;
       --_table-header-position: sticky; --_table-header-size: auto; --_table-header-overflow: visible;
       --_table-header-clip: none; --_table-sort-display: inline-flex;
     }

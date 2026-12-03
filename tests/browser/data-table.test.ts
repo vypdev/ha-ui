@@ -650,6 +650,11 @@ test('keeps the pager available outside a bounded table body only when there are
   table.state = {...table.state!, rows: table.state!.rows.slice(0, 1)};
   await table.updateComplete;
   expect(table.shadowRoot!.querySelector('.pagination')).toBeNull();
+  table.style.setProperty('--ha-data-table-frame-max-height', '240px');
+  expect(frame.getBoundingClientRect().height).toBeLessThan(240);
+  table.style.setProperty('--ha-data-table-frame-height', '300px');
+  expect(frame.getBoundingClientRect().height).toBe(240);
+  expect(body.getBoundingClientRect().bottom).toBe(frame.getBoundingClientRect().bottom - 1);
 });
 
 test('aligns a fixed-width status column with flexible table tracks on desktop and reflows it on narrow hosts', async () => {

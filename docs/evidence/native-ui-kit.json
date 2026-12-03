@@ -17115,6 +17115,55 @@
       "widthSweepProgram": "fb684d74e946a477b65d1db1a9272280c92a7babeb1dec10a9930d4c7ea0806c"
     }
   },
+  "registryDesktopScrollSurfaceQualification": {
+    "requirements": ["HAUI-NativeKit-I46-C036", "HAUI-NativeKit-I46-C042", "HAUI-NativeKit-I46-C057"],
+    "reference": "Authenticated Home Assistant Core 2026.11.3 / frontend 20261028.8, with 30 synthetic registry records in the isolated lab.",
+    "upstream": "https://github.com/home-assistant/frontend/blob/20261028.8/src/layouts/hass-tabs-subpage-data-table.ts",
+    "baselineRevision": "1077d9daae4304388b04c4b2ffa5b83c5564644d",
+    "baselineCoreArchiveSha256": "742a815b5698abb7c771aba432d8336162299cea9403b64c4cb5a1524ba87af4",
+    "candidateCoreArchiveSha256": "000348a4a48d85f8a26f622a05b34834cbbc62ab777562053cd97b41e4e60829",
+    "candidateCohort": "sha256:5062a886b797624f08ed04f72983988a1acdcc5a03e64043ce8bec7909f51598",
+    "change": "The desktop standalone registry uses its existing viewport budget as the actual table frame height. The opt-in DataTable height token leaves any remaining space available to the scroll body. The separate maximum body height and viewport budget still apply.",
+    "trustedWheelAt871By840": {
+      "browserThemeDirectionCases": 12,
+      "engines": ["Chromium 156.0.8078.4", "Firefox 157.0", "WebKit 27.2"],
+      "themes": ["light", "dark"],
+      "pointYCssPixels": 560,
+      "scrollSurfaceBottomCssPixels": {"stock": 839, "baseline": 309, "candidate": 839},
+      "horizontalOffsetAtSingleSearchResultCssPixels": {"stock": [180, -180], "baseline": [0, 0], "candidate": [180, -180]},
+      "directionOrder": ["ltr", "rtl"],
+      "note": "The action and search field stay at their earlier bounds during this input. The installed reference test returns from the editor with the accepted filters, search and table focus."
+    },
+    "rasterMatrix": {
+      "widthsCssPixels": [360, 768, 871, 1280],
+      "pairedStages": 96,
+      "matchingRowOrderAndGeometry": 96,
+      "framesWithUnchangedDifferenceCount": 92,
+      "unchangedActionGlyphComparison": 96,
+      "observation": "Three Chromium captures have fewer changed pixels versus stock. Repeating the light 360 CSS pixel Chromium comparison reproduces eight changes in the curved search border with a one-level channel delta and identical resting frames. The comparison captures each view before wheel input."
+    },
+    "webkitShadow": {
+      "environment": "WebKit 27.2 on macOS ARM64, device pixel ratio 1, 871 by 840 CSS pixels, one result in light mode, both directions.",
+      "stockFullVersusDirectCropChangedPixels": [3093, 3093],
+      "installedFullVersusDirectCropChangedPixels": [0, 0],
+      "stockVersusInstalledDirectCropChangedPixels": [8, 8],
+      "stockFullVersusDirectCropWithShadowDisabledChangedPixels": [0, 0],
+      "observed": "The stock capture difference persisted with the scroll body hidden, scrollbar paint disabled, or action rail switched to absolute positioning at the same bounds. Adopting the stock rail position and stacking values in the kit preserved its initial result. The application shadow and stacking styles stay as shipped. The scope is automated captures. The host did not grant WindowServer capture access."
+    },
+    "installedReferencePages": {"engines": ["Chromium", "Firefox", "WebKit"], "pages": ["list", "detail", "edit"], "contexts": ["standalone", "separately served frame", "same document"], "externalRequests": 0},
+    "sourceVerification": {"workspaceCheck": "passed", "specificationCatalogValidator": "passed", "testsPassed": 3169, "testFilesPassed": 233, "authoredFilesCovered": 289, "coveragePercentInAllFourMetrics": 100},
+    "receiptSha256": {
+      "shadowAnalysis": "cbc661f9b15a4de87b21eab48cdb4d0d5ac4ffae3f422d3bd6838ff81f0694e2",
+      "shadowProbe": "27560511a57c46d7b88735f20e805d1db7ec33717a3da66bc2efa052b316a611",
+      "installedReferencePages": "686cd7d284faed983e827470d1ad4785582ba6c1886cba97b40e5974c911c1b8",
+      "stockAndInstalledMatrix": "ce574ef9dfa0b007b32ccdbda42c55084e62d002a1ac03688e583bf4af296efb",
+      "trustedWheelAndRasterAssertions": "5066415b80958762611a4eaee007de6c518c8db590cd466ff1f362280e9ec0e3",
+      "compactSearchReplay": "06fd063a3b786972c9370322fd42abfbe2bb8a71a62488baabc59e957b58e62d",
+      "sourceSuite": "1f7e7a0608fad451c595eae09ca5fde3c6e5b23dd1eaa994669cf35b39a5972f",
+      "coverage": "f780990d6f4b4daa726bba750ee0792098d549c9455071d171f9836a21de7992"
+    },
+    "remaining": "The stock WebKit viewport capture has a residual shadow difference. Whole-page visual agreement, physical iOS and Android including Companion, and matching-revision remote acceptance remain open."
+  },
   "registrySafariZoomHistoryAndFocusQualification": {
     "baselineRevision": "c9435cac7bcd325fdb8b9862177a1b121fb78b18",
     "coreArchiveSha256": "cb05226f0ad42f806e69349b5438336740488316ce581ebcc7f05f73b864a46d",
