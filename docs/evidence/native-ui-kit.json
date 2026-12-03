@@ -3,6 +3,13 @@
   "owningSpecification": "specs/native-ui-kit.md",
   "sddCommit": "2feaf293b2c1a7c3e6c48206e80e4c97dc8b077a",
   "sddSha256": "35b8c67adb9dad6824774de2921bc0e21aed082f8c9a433884ead0b61c883b71",
+  "linkedDesignChanges": [
+    {
+      "revision": "c2802390f9d43f3cdc586768c5c6a26d5a61c035",
+      "paths": {"packages/core/styles/fonts.css": "update", "packages/core/styles/fonts-roboto.css": "create"},
+      "contract": "docs/theme.md"
+    }
+  ],
   "status": "Implementation in progress; full native UI kit acceptance pending",
   "scope": "All nine approved milestones remain required; this record does not promote the proposed shared foundation capability.",
   "visualReference": {

@@ -172,8 +172,6 @@ Keep public contracts, foundation imports, token precedence, contexts, component
 | docs/visual-parity.md | update |
 | docs/textarea-contract.md | update |
 | packages/core/package.json | update |
-| packages/core/styles/fonts.css | update |
-| packages/core/styles/fonts-roboto.css | create |
 | packages/core/src/components/button.ts | update |
 | packages/core/src/components/select.ts | update |
 | packages/core/src/components/textarea.ts | update |
