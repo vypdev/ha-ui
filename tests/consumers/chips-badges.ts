@@ -60,8 +60,8 @@ async function badgeBehavior(page:Page,engine:string){
  const statusAX=engine==='chromium'?await nativeCompactAX(page,'.badge','image','Climate status'):null;
  return{inertStatus:true,namedIconOnlyStatus:true,actualNativeKeyboard:true,originalDIVKeyboardGapIntentionallyFixed:true,cancelableFrozenIntent:true,nativeAX,statusAX,...ownership};
 }
-export const exerciseInstalledChip=(root:string,consumer:string,browser:Browser,origin:string)=>exerciseInstalledTransient(root,consumer,browser,origin,'chip',(a,b,c,d,e)=>exerciseCompactVisual(a,b,c,d,e,'chip'),chipBehavior,exerciseChipFirstTab);
-export const exerciseInstalledBadge=(root:string,consumer:string,browser:Browser,origin:string)=>exerciseInstalledTransient(root,consumer,browser,origin,'badge',(a,b,c,d,e)=>exerciseCompactVisual(a,b,c,d,e,'badge'),badgeBehavior);
+export const exerciseInstalledChip=(root:string,consumer:string,browser:Browser)=>exerciseInstalledTransient(root,consumer,browser,'chip',(a,b,c,d,e)=>exerciseCompactVisual(a,b,c,d,e,'chip'),chipBehavior,exerciseChipFirstTab);
+export const exerciseInstalledBadge=(root:string,consumer:string,browser:Browser)=>exerciseInstalledTransient(root,consumer,browser,'badge',(a,b,c,d,e)=>exerciseCompactVisual(a,b,c,d,e,'badge'),badgeBehavior);
 export const qualifyPackedChip=(root:string)=>qualifyPackedTransient(root,'chip',exerciseInstalledChip);
 export const qualifyPackedBadge=(root:string)=>qualifyPackedTransient(root,'badge',exerciseInstalledBadge);
 

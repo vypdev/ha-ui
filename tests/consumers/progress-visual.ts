@@ -102,6 +102,6 @@ async function behavior(page: Page) {
 }
 
 export function qualifyPackedProgress(root: string) {
-  return qualifyPackedTransient(root, 'progress', (root, consumer, browser, origin) =>
-    exerciseInstalledTransient(root, consumer, browser, origin, 'progress', visual, behavior));
+  return qualifyPackedTransient(root, 'progress', (root, consumer, browser) =>
+    exerciseInstalledTransient(root, consumer, browser, 'progress', visual, behavior));
 }

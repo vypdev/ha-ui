@@ -145,9 +145,25 @@ async function exerciseCompactState(original:Page,candidate:Page,output:string,e
  },focusCapture?.kind==='first-tab-full-raster'?focusCapture.browser:undefined);
 }
 export async function exerciseCompactVisual(original:Page,candidate:Page,output:string,engine:string,theme:string,family:'chip'|'badge'){
- const receipts=[];
- for(const state of family==='chip'?chipVisualStates:badgeVisualStates)receipts.push(await exerciseCompactState(original,candidate,output,engine,theme,family,state));
- return receipts;
+  const states = family === 'chip' ? chipVisualStates : badgeVisualStates;
+  const capture = (state: CompactVisualState) => exerciseCompactState(original, candidate, output, engine, theme, family, state);
+  const isPassive = (state: CompactVisualState) => !state.focus && !state.hover && !state.pressed;
+  const receipts = [];
+  for (let index = 0; index < states.length; index++) {
+    const state = states[index];
+    const next = states[index + 1];
+    if (!next || !isPassive(state) || !isPassive(next)) {
+      receipts.push(await capture(state));
+      continue;
+    }
+    // Passive states have fresh, independent documents. Keep interactive histories sequential.
+    for (const result of await Promise.allSettled([capture(state), capture(next)])) {
+      if (result.status === 'rejected') throw result.reason;
+      receipts.push(result.value);
+    }
+    index++;
+  }
+  return receipts;
 }
 
 export async function exerciseChipFirstTab(original:Page,candidate:Page,output:string,engine:string,theme:string){

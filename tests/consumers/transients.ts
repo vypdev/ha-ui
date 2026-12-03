@@ -6,7 +6,7 @@ import {promisify} from 'node:util';
 import {execFile} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {parse,stringify} from 'yaml';
-import {build,preview,createServer,type PreviewServer} from 'vite';
+import {build,preview,type PreviewServer} from 'vite';
 import {chromium,firefox,webkit,type Browser,type Page} from 'playwright';
 import type {HaMenu} from '@vypdev/ha-ui/menu';
 import type {HaExpansion} from '@vypdev/ha-ui/expansion';
@@ -44,21 +44,37 @@ export type TransientFamily='menu'|'expansion'|'chip'|'badge'|'settings-row'|'pr
 type VisualExercise=(original:Page,candidate:Page,output:string,engine:string,theme:string)=>Promise<unknown[]>;
 type SupplementalVisualExercise=(original:Page,candidate:Page,output:string,engine:string,theme:string)=>Promise<unknown>;
 type BehaviorExercise=(page:Page,engine:string)=>Promise<unknown>;
+function previewOrigin(server: PreviewServer) {
+ const address = server.httpServer.address();
+ assert.ok(address && typeof address === 'object');
+ return 'http://127.0.0.1:' + address.port;
+}
 /** Shared lifecycle only; each family retains its own independent visual/behavior assertions. */
-export async function exerciseInstalledTransient(root:string,consumer:string,chromium:Browser,origin:string,family:TransientFamily,visual:VisualExercise,behavior:BehaviorExercise,supplementalVisual?:SupplementalVisualExercise){
+export async function exerciseInstalledTransient(root:string,consumer:string,chromium:Browser,family:TransientFamily,visual:VisualExercise,behavior:BehaviorExercise,supplementalVisual?:SupplementalVisualExercise){
  const fixture=join(consumer,family);await mkdir(fixture);
+ const candidateOutput = join(fixture, 'dist');
+ const candidateBase = '/' + family + '/dist/';
  for(const name of ['client.ts','index.html'])await writeFile(join(fixture,name),await readFile(resolve(root,'tests/consumers/fixtures',family,name)));
  await writeFile(join(fixture,'tsconfig.json'),JSON.stringify({compilerOptions:{target:'ES2024',module:'NodeNext',moduleResolution:'NodeNext',strict:true,skipLibCheck:false,noEmit:true,lib:['ES2024','DOM','DOM.Iterable'],types:[]},include:['client.ts']}));
- await promisify(execFile)(process.execPath,[resolve(root,'node_modules/typescript/bin/tsc'),'-p',join(fixture,'tsconfig.json')],{cwd:consumer});await build({root:fixture,configFile:false,base:'./',logLevel:'error',build:{outDir:join(fixture,'dist'),emptyOutDir:true}});await copyFile(resolve(root,'tooling/raster.mjs'),join(fixture,'dist/comparison-raster.mjs'));
- await mkdir(resolve(root,'build'),{recursive:true});const referenceOutput=await mkdtemp(resolve(root,'build/'+family+'-original-')),owned:Browser[]=[],isolated=process.platform==='darwin'?await isolatedMacFirefoxHome():null,receipts=[];let referenceServer:PreviewServer|undefined;
+ await promisify(execFile)(process.execPath,[resolve(root,'node_modules/typescript/bin/tsc'),'-p',join(fixture,'tsconfig.json')],{cwd:consumer});await build({root:fixture,configFile:false,base:'./',logLevel:'error',build:{outDir:candidateOutput,emptyOutDir:true}});await copyFile(resolve(root,'tooling/raster.mjs'),join(candidateOutput,'comparison-raster.mjs'));
+ await mkdir(resolve(root,'build'),{recursive:true});const referenceOutput=await mkdtemp(resolve(root,'build/'+family+'-original-')),owned:Browser[]=[],isolated=process.platform==='darwin'?await isolatedMacFirefoxHome():null,receipts=[];let referenceServer:PreviewServer|undefined,candidateServer:PreviewServer|undefined;
  try{
-  const referenceBuild=await buildOriginalControls(root,relative(root,referenceOutput)),provenance=JSON.parse(await readFile(join(referenceOutput,'source-provenance.json'),'utf8'));await writeFile(resolve(root,'test-results',family+'-original-provenance.json'),JSON.stringify(provenance,null,2)+'\n');referenceServer=await preview({configFile:false,base:'/',build:{outDir:referenceOutput},preview:{host:'127.0.0.1',port:0},logLevel:'error'});const address=referenceServer.httpServer.address();assert.ok(address&&typeof address==='object');const referenceOrigin='http://127.0.0.1:'+address.port,engines=[{name:'chromium',browser:chromium}];
+  const referenceBuild=await buildOriginalControls(root,relative(root,referenceOutput)),provenance=JSON.parse(await readFile(join(referenceOutput,'source-provenance.json'),'utf8'));await writeFile(resolve(root,'test-results',family+'-original-provenance.json'),JSON.stringify(provenance,null,2)+'\n');referenceServer=await preview({configFile:false,base:'/',build:{outDir:referenceOutput},preview:{host:'127.0.0.1',port:0},logLevel:'error'});
+  const referenceOrigin = previewOrigin(referenceServer);
+  candidateServer = await preview({configFile:false,base:candidateBase,build:{outDir:candidateOutput},preview:{host:'127.0.0.1',port:0},logLevel:'error'});
+  const origin = previewOrigin(candidateServer);
+  const candidateEntry = origin + candidateBase + 'index.html';
+  const response = await fetch(candidateEntry);
+  assert.equal(response.status, 200);
+  assert.ok(Buffer.from(await response.arrayBuffer()).equals(await readFile(join(candidateOutput, 'index.html'))),
+   'Serve the exact built HTML without development scripts');
+  const engines = [{name:'chromium',browser:chromium}];
   for(const[name,type]of [['firefox',firefox],['webkit',webkit]] as const){const browser=await type.launch(name==='firefox'&&isolated!==null?isolated.options:{});owned.push(browser);engines.push({name,browser});}
   for(const {name,browser}of engines){const original=await browser.newPage({viewport:{width:960,height:400},reducedMotion:'reduce'}),candidate=await browser.newPage({viewport:{width:960,height:400},reducedMotion:'reduce'}),errors:string[]=[],external:string[]=[];
    try{for(const[page,allowed]of [[original,referenceOrigin],[candidate,origin]] as const){page.on('pageerror',error=>errors.push(error.message));await page.route('**/*',async route=>{if(route.request().url().startsWith(allowed+'/'))await route.continue();else{external.push(route.request().url());await route.abort();}});}
     const visuals=[],supplementalVisuals=[],output=resolve(root,'test-results');
     for(const theme of ['light','dark']){
-     await original.goto(referenceOrigin+'/?family='+family+'&theme='+theme);await candidate.goto(origin+'/'+family+'/dist/index.html?theme='+theme);
+     await original.goto(referenceOrigin+'/?family='+family+'&theme='+theme);await candidate.goto(candidateEntry+'?theme='+theme);
      for(const page of [original,candidate])await page.waitForFunction(()=>document.body.dataset.ready==='true');
      visuals.push(...await visual(original,candidate,output,name,theme));
      if(supplementalVisual&&name==='chromium'&&process.platform==='linux')supplementalVisuals.push(await supplementalVisual(original,candidate,output,name,theme));
@@ -67,18 +83,23 @@ export async function exerciseInstalledTransient(root:string,consumer:string,chr
    }finally{await original.close();await candidate.close();}
   }
   assert.equal(receipts.length,3);await writeFile(resolve(root,'test-results/packed-'+family+'.json'),JSON.stringify({scope:family+': clean installed renderer versus independent unmodified originals. Whole-frame original comparison with explicit per-frame precision; native keyboard, actual Chromium AX, lifecycle and ownership. Human/device qualification remains pending.',receipts},null,2)+'\n');return receipts;
- }finally{for(const browser of owned)await browser.close();await isolated?.dispose();if(referenceServer)await new Promise<void>((done,reject)=>referenceServer!.httpServer.close(error=>error?reject(error):done()));await rm(referenceOutput,{recursive:true,force:true});}
+ }finally{
+  for(const browser of owned)await browser.close();
+  await isolated?.dispose();
+  for(const server of [referenceServer,candidateServer])if(server)await new Promise<void>((done,reject)=>server.httpServer.close(error=>error?reject(error):done()));
+  await rm(referenceOutput,{recursive:true,force:true});
+ }
 }
 /** Fresh frozen offline installation of the exact previously qualified core archive. */
-export async function qualifyPackedTransient(root:string,family:TransientFamily,exercise:(root:string,consumer:string,browser:Browser,origin:string)=>Promise<unknown>){
+export async function qualifyPackedTransient(root:string,family:TransientFamily,exercise:(root:string,consumer:string,browser:Browser)=>Promise<unknown>){
  const sha=(bytes:Buffer)=>createHash('sha256').update(bytes).digest('hex'),record=JSON.parse(await readFile(resolve(root,'test-results/packed-cohort.json'),'utf8'));assert.equal(record.reproducible,true);const sourceBytes=await readFile(resolve(root,'pnpm-lock.yaml'));assert.equal(sha(sourceBytes),record.sourceLockSha256);const source=parse(sourceBytes.toString()),manifest=JSON.parse(await readFile(resolve(root,'packages/core/package.json'),'utf8'));
  const archive=resolve(root,'test-results/packages/vypdev-ha-ui-'+manifest.version+'.tgz'),bytes=await readFile(archive),qualified=record.cohort.find((entry:{coordinate:string})=>entry.coordinate===manifest.name);assert.equal(sha(bytes),qualified.sha256);assert.equal(bytes.length,qualified.bytes);
- const scratch=await mkdtemp(join(tmpdir(),'ha-ui-'+family+'-installed-')),consumer=join(scratch,'consumer');await mkdir(consumer);let server:Awaited<ReturnType<typeof createServer>>|undefined,browser:Browser|undefined,passed=false;
+ const scratch=await mkdtemp(join(tmpdir(),'ha-ui-'+family+'-installed-')),consumer=join(scratch,'consumer');await mkdir(consumer);let browser:Browser|undefined,passed=false;
  try{
   const direct=source.importers['packages/core'].dependencies as Record<string,{specifier:string;version:string}>,runtime:Record<string,string>={},packages:Record<string,unknown>={},snapshots:Record<string,unknown>={};for(const[name,pin]of Object.entries(direct)){assert.equal(pin.specifier,manifest.dependencies[name]);runtime[name]=pin.version;}
   const pending=Object.entries(runtime).map(([name,version])=>name+'@'+version);for(const key of pending){if(Object.hasOwn(snapshots,key))continue;assert.ok(Object.hasOwn(source.packages,key)&&Object.hasOwn(source.snapshots,key));packages[key]=source.packages[key];snapshots[key]=source.snapshots[key];for(const[name,version]of Object.entries(source.snapshots[key].dependencies??{}))pending.push(name+'@'+String(version));}
   const installedArchive=join(scratch,'candidate.tgz');await writeFile(installedArchive,bytes);const specifier='file:'+installedArchive,version='file:'+relative(consumer,installedArchive).replaceAll('\\','/'),key=manifest.name+'@'+version;packages[key]={resolution:{integrity:'sha512-'+createHash('sha512').update(bytes).digest('base64'),tarball:version},version:manifest.version};snapshots[key]={dependencies:runtime};
   const frozen=stringify({lockfileVersion:source.lockfileVersion,settings:source.settings,importers:{'.':{dependencies:{[manifest.name]:{specifier,version},lit:{specifier:manifest.dependencies.lit,version:runtime.lit}}}},packages,snapshots});await writeFile(join(consumer,'package.json'),JSON.stringify({name:'installed-'+family+'-proof',private:true,type:'module',packageManager:'pnpm@10.34.0',dependencies:{[manifest.name]:specifier,lit:manifest.dependencies.lit}}));await writeFile(join(consumer,'pnpm-lock.yaml'),frozen);await writeFile(join(consumer,'pnpm-workspace.yaml'),stringify({packages:[],autoInstallPeers:false,cacheDir:join(scratch,'empty-cache')}));await promisify(execFile)('pnpm',['install','--frozen-lockfile','--offline','--ignore-scripts'],{cwd:consumer});assert.equal(await readFile(join(consumer,'pnpm-lock.yaml'),'utf8'),frozen);
-  server=await createServer({root:consumer,configFile:false,logLevel:'error',server:{host:'127.0.0.1',port:0}});await server.listen();const address=server.httpServer!.address();assert.ok(address&&typeof address==='object');browser=await chromium.launch();await exercise(root,consumer,browser,'http://127.0.0.1:'+address.port);passed=true;
- }finally{await browser?.close();await server?.close();if(passed)await rm(scratch,{recursive:true,force:true});else console.error('Failed installed '+family+' fixture retained at '+scratch);}
+  browser=await chromium.launch();await exercise(root,consumer,browser);passed=true;
+ }finally{await browser?.close();if(passed)await rm(scratch,{recursive:true,force:true});else console.error('Failed installed '+family+' fixture retained at '+scratch);}
 }

@@ -39,7 +39,7 @@ export async function exerciseSettingsVisual(original:Page,candidate:Page,output
  for(const state of settingsVisualStates)receipts.push(await exerciseSettingsState(original,candidate,output,engine,theme,state));
  return receipts;
 }
-export async function qualifyPackedSettings(root:string){return qualifyPackedTransient(root,'settings-row',(root,consumer,browser,origin)=>exerciseInstalledTransient(root,consumer,browser,origin,'settings-row',exerciseSettingsVisual,async(page)=>{
+export async function qualifyPackedSettings(root:string){return qualifyPackedTransient(root,'settings-row',(root,consumer,browser)=>exerciseInstalledTransient(root,consumer,browser,'settings-row',exerciseSettingsVisual,async(page)=>{
  await configure(page,false,{id:'behavior',description:true});
  const host=page.locator('#measured-settings-row'),button=host.getByRole('button',{name:'Edit',exact:true});await button.focus();assert.equal(await button.evaluate(e=>document.activeElement===e),true);await page.keyboard.press('Enter');return{projectedNativeKeyboard:true,scope:'Row paint only. Sections/actions and whole pages require their separate qualification.'};
 }));}

@@ -139,6 +139,6 @@ async function behavior(page: Page, engine: string) {
 }
 
 export function qualifyPackedSlider(root: string) {
-  return qualifyPackedTransient(root, 'slider', (root, consumer, browser, origin) =>
-    exerciseInstalledTransient(root, consumer, browser, origin, 'slider', visual, behavior));
+  return qualifyPackedTransient(root, 'slider', (root, consumer, browser) =>
+    exerciseInstalledTransient(root, consumer, browser, 'slider', visual, behavior));
 }

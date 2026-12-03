@@ -29,5 +29,5 @@ async function menuBehavior(page:Page,engine:string){
  const requests=JSON.parse((await page.locator('#fixture').getAttribute('data-requests'))!) as {reason:string}[];assert.ok(['keyboard','select','outside','blur'].every(reason=>requests.some(request=>request.reason===reason)));
  return{nativeAX,realArrowHomeEndTypeahead:true,nativeEnterAndSpace:true,openingAndSelectionCancellation:true,actualNavigation:true,outsideRetainsOutsideFocus:true,tabDoesNotTrap:true,disabledRetainsAcceptedOpen:true,realDocumentScroll:20,realShadowRootScroll:20,actualViewportResize:true,teardown};
 }
-export const exerciseInstalledMenu=(root:string,consumer:string,browser:Browser,origin:string)=>exerciseInstalledTransient(root,consumer,browser,origin,'menu',exerciseMenuVisual,menuBehavior);
+export const exerciseInstalledMenu=(root:string,consumer:string,browser:Browser)=>exerciseInstalledTransient(root,consumer,browser,'menu',exerciseMenuVisual,menuBehavior);
 export const qualifyPackedMenu=(root:string)=>qualifyPackedTransient(root,'menu',exerciseInstalledMenu);

@@ -86,6 +86,6 @@ async function behavior(page:Page){
 }
 
 export function qualifyPackedToast(root:string){
-  return qualifyPackedTransient(root,'toast',(root,consumer,browser,origin)=>
-    exerciseInstalledTransient(root,consumer,browser,origin,'toast',visual,behavior));
+  return qualifyPackedTransient(root,'toast',(root,consumer,browser)=>
+    exerciseInstalledTransient(root,consumer,browser,'toast',visual,behavior));
 }
