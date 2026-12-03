@@ -33,11 +33,12 @@ export class HaTextArea extends LitElement {
     :host(:focus-within) .label{color:var(--vyp-ha-primary,var(--primary-color,#00639c));}
     .field[data-disabled] .label{background:var(--vyp-ha-surface-disabled,var(--ha-color-form-background-disabled,#ccc));}
     .field[data-disabled] .control{background:var(--vyp-ha-surface-disabled,var(--ha-color-form-background-disabled,#ccc));opacity:.5;cursor:not-allowed;}.field[data-disabled] textarea{cursor:not-allowed;}
-    .field[data-invalid]:not([data-disabled]) .control::after{height:2px;background:var(--vyp-ha-danger,var(--ha-color-border-danger-normal,var(--error-color,#b3261e)));}
+    .field[data-invalid]:not([data-disabled]) .control::after{background:var(--vyp-ha-danger,var(--ha-color-border-danger-normal,var(--error-color,#b3261e)));}
     .field[data-invalid]:not([data-disabled]) .label{color:var(--vyp-ha-danger,var(--vyp-ha-invalid-label,var(--ha-color-fill-danger-loud-resting,var(--error-color,#b3261e))));}
     .error{color:var(--vyp-ha-danger,var(--ha-color-on-danger-quiet,var(--error-color,#b3261e)));}
-    .hint{min-width:0;margin:0 var(--ha-space-3,12px);font-size:var(--ha-font-size-s,12px);line-height:var(--ha-line-height-normal,1.6);color:var(--vyp-ha-text-secondary,var(--secondary-text-color,#5e5e5e));overflow-wrap:anywhere;}
-    .help,.error{padding-top:0;min-height:20px;}.error{font-weight:var(--ha-font-weight-normal,400);}
+    .hint{min-width:0;margin-inline-start:var(--ha-space-3,12px);font-size:var(--ha-font-size-s,12px);line-height:var(--ha-line-height-normal,1.6);color:var(--vyp-ha-text-secondary,var(--ha-color-text-secondary,var(--secondary-text-color,#5e5e5e)));overflow-wrap:anywhere;}
+    .field:has(textarea[required]) .hint,.help,.error{min-height:var(--ha-space-5,20px);}
+    .help,.error{display:flex;align-items:center;}.error{font-weight:var(--ha-font-weight-normal,400);}
     @media(prefers-reduced-motion:reduce){.control,.label{transition:none;}}
 
   `;

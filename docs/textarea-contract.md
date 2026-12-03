@@ -32,7 +32,7 @@ field.addEventListener('ha-value-request', event => {
 
 `TextAreaState` requires a nonempty accessible `label`. `description`, `placeholder`
 and `error` default to empty strings. `required` and `readOnly` default to false.
-`minLength` defaults to zero, `maxLength` to 16,384 and `rows` to three. Length limits
+`minLength` defaults to zero, `maxLength` to 16,384 and `rows` to four. Length limits
 must be safe integers from zero to 16,384 with minimum no greater than maximum.
 Rows must be an integer from two through twenty. Unknown state keys and malformed
 presentation text are rejected. `requiredMessage`, `tooShortMessage` and
@@ -112,12 +112,14 @@ Angular's forms module normally disables native form validation. Use `ngNativeVa
 for browser blocking, as in the maintained consumer, or guard persistence with the
 Angular form's validity. Displaying a validation message alone does not block saving.
 
-The `field`, `control`, `label`, `input`, `help` and `error` parts use the established
-HA/shared field color, surface, typography, border, radius and spacing tokens. Labels
-flow above the native textarea so long labels can wrap without covering text. Vertical
-resizing remains available, with no horizontal resizing. Forms/Text area catalog
-examples cover multiline Unicode, validation, disabled/read-only states and localized
-labels in light and dark themes.
+The `field`, `control`, `label`, `input`, `help` and `error` parts use the shared
+HA color, surface, typography, radius and spacing tokens. The label floats on focus,
+when the accepted value is nonempty or when a placeholder is visible. The error underline
+is 1 px at rest and 2 px on focus. Required controls reserve a hint row before validation.
+Help inherits `--ha-color-text-secondary` and accepts `--vyp-ha-text-secondary` as an
+explicit override. The default resize mode is `none`. Forms/Text area catalog examples
+cover multiline Unicode, validation, disabled and read-only states, and localized labels
+in light and dark themes.
 
 The maintained package and server consumers exercise the same packed cohort. Next.js,
 Nuxt and SvelteKit import the pure contract on the server and register/mount the

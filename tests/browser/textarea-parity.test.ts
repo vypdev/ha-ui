@@ -26,7 +26,21 @@ test('placeholder, disabled and invalid states match the independently captured 
  field.disabled=true;await field.updateComplete;expect(input.disabled).toBe(true);expect(getComputedStyle(surface).backgroundColor).toBe('rgb(204, 204, 204)');expect(getComputedStyle(surface).opacity).toBe('0.5');
  field.disabled=false;field.state=textAreaState({label:'Description',error:'Review this value'});await field.updateComplete;
  expect(getComputedStyle(label).color).toBe('rgb(220, 49, 70)');expect(field.shadowRoot!.getElementById('error')!.textContent).toBe('Review this value');
+ expect(getComputedStyle(surface,'::after').height).toBe('1px');
+ field.focus();expect(getComputedStyle(surface,'::after').height).toBe('2px');
+ field.blur();expect(getComputedStyle(surface,'::after').height).toBe('1px');
  field.readOnly=true;await field.updateComplete;expect(input.readOnly).toBe(true);expect(input.value).toBe('');
+});
+test('uses the HA hint color and reserves the required hint row in dark RTL',async()=>{
+ const {root,field,surface}=await mount({required:true},'','dark');
+ root.dir='rtl';
+ expect(field.getBoundingClientRect().height-surface.getBoundingClientRect().height).toBe(20);
+ field.state=textAreaState({label:'Description',description:'Use plain text'});await field.updateComplete;
+ const help=field.shadowRoot!.getElementById('help')!;
+ expect(getComputedStyle(help).color).toBe('rgb(204, 204, 204)');
+ expect(field.getBoundingClientRect().right-help.getBoundingClientRect().right).toBe(12);
+ field.style.setProperty('--vyp-ha-text-secondary','#abcdef');
+ expect(getComputedStyle(help).color).toBe('rgb(171, 205, 239)');
 });
 test.each(['none','vertical','horizontal','both'])('supports native %s resizing and explicit three rows without losing controlled editing',async resize=>{
  const {field,input,surface}=await mount({resize,rows:3},'First\n😀');expect(input.rows).toBe(3);expect(getComputedStyle(input).resize).toBe(resize);expect(surface.getBoundingClientRect().height).toBeCloseTo(99.1875,1);

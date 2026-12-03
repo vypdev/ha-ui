@@ -46,8 +46,8 @@
       "id": "textarea",
       "status": "partial",
       "scope": "Original floating-label/four-row/no-resize default, five resize modes and retained editing/forms contracts",
-      "completed": "Runtime/source/packed/SSR/engine checks pass",
-      "remaining": "Complete independent original dark-state comparison and human/device evidence"
+      "completed": "Runtime, source, packed, SSR and engine checks pass in their recorded cohorts. Independent light and dark comparisons now match default control and label geometry across 336 installed pairs, with 280 exact RGBA frames. See installedTextareaThemeComparison.",
+      "remaining": "Physical touch, virtual keyboard and Companion. Chromium retains paint differences of up to one level per color channel. Final-revision remote qualification stays open."
     },
     {
       "id": "primitives",
@@ -775,8 +775,8 @@
         "HAUI-I46-R5"
       ],
       "scenario": "Original HA textarea empty/filled/placeholder/focus/invalid/disabled/read-only in both themes matches floating-label and four-row geometry with loaded fonts.",
-      "status": "partial",
-      "evidence": "Independent original light-theme six-state metrics, source geometry/disabled/placeholder/errors/readonly tests pass; independent full dark-state comparison pending"
+      "status": "passed for current textarea increment",
+      "evidence": "Independent stock light and dark comparisons of the installed archive match all 336 default control, input and label rectangles, with matching underline paint and height. In 280 captures all RGBA pixels match. The others differ by at most one level per channel in Chromium. See installedTextareaThemeComparison for conditions and limits."
     },
     {
       "id": "HAUI-NativeKit-I46-C020",
@@ -1166,7 +1166,7 @@
       ],
       "scenario": "Independent HA references identify upstream revision/build, capture context, fonts, device scale, states and intentional differences; authored screenshots cannot be their own originals.",
       "status": "partial",
-      "evidence": "Pinned independent HA sources/fonts and original images identified. Switch, IconButton and Radio/RadioGroup add separate original/state/theme/engine comparisons with explicit native-target and semantic differences. Remaining families and textarea dark matrix stay pending. Tooltip adds 96 exact unmasked frames from 29 unmodified original source files, with no new raster exception. Menu adds96wholeframes; Expansion adds84wholeframes with exact/bounded counts derived from actual receipts and the unchanged explicit dark-border policy.33unmodifiedoriginalsources/36frozenintegrities; no masks or image edits."
+      "evidence": "Pinned independent HA sources, fonts and original images identified. Switch, IconButton and Radio/RadioGroup add original, state and engine comparisons with explicit native-target and semantic differences. Tooltip adds 96 exact unmasked frames from 29 unmodified original source files. Menu adds 96 frames and Expansion adds 84, with the recorded dark-border policy. The installed textarea adds 336 light and dark comparisons against stock HA. Further family captures and final-revision acceptance stay open."
     },
     {
       "id": "HAUI-NativeKit-I46-C058",
@@ -9412,10 +9412,62 @@
   },
   "remainingLimits": [
     "Installed common primitives, application composition, HA presentation and context consumers have recorded evidence. Whole-page visual comparisons and final-revision acceptance remain open.",
-    "Independent dark textarea originals and the remaining native 200% zoom matrix, including the new Menu/Expansion examples, remain pending; actual desktop Chrome320px Spanish/dark passed for both.",
+    "The remaining native 200% zoom matrix includes Menu and Expansion, which already passed Spanish and dark at 320px in desktop Chrome. The independent stock textarea comparison is recorded for light and dark with Chromium paint residuals.",
     "Physical touch, virtual keyboard and Companion evidence remain pending on Android and iOS. The Android emulator has a recorded Companion journey and a comparison with the stock editor while the keyboard is visible. VoiceOver is deferred at the user's request.",
     "No package publication, deployment or application adoption is asserted"
   ],
+  "installedTextareaThemeComparison": {
+    "reference": "Unmodified HA frontend 20261028.8 on Core 2026.11.3 in the disposable HAOS 18.4 lab. The device label dialog loaded the stock ha-textarea definition and was canceled. The suite mounted new textarea instances with fictional content under the active stock theme. Baseline and candidate were separate production Vite builds that imported only the unpacked core package for the measured control.",
+    "upstream": {
+      "textarea": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-textarea.ts",
+      "textareaGitBlob": "a0d4b0ffdd98c1574fbf88dc0ca08e45de1d52a5",
+      "inputMixin": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/input/wa-input-mixin.ts",
+      "inputMixinGitBlob": "fa2fc9c45409fbecd4d16195eb3ff1020e1443b6"
+    },
+    "baseline": {
+      "sourceRevision": "f5856dd1ce9357c5c5393a81f4e2cddcaf00218f",
+      "coreArchiveSha256": "f4f234c7739f79d718ee0064d5c2b60ef52f26f2f1122bf5fedb043d47f36d3b"
+    },
+    "candidate": {
+      "coreArchiveSha256": "6542a8ccb98b5232a53925c265b387295f92e12dfc3b07545c277dba705d4e6e",
+      "textareaSourceSha256": "e964545f722cd53414336ec65513b045f8fcde9c1d80fdb49904e4f5bca3d929",
+      "cohort": "sha256:b17e7202c6bcf258a5b4cf93e4b1d15791f77ef0e2784e82e219bcca5a1a4e3d"
+    },
+    "matrix": {
+      "platform": "macOS ARM64 at device pixel ratio 1",
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "viewportCssPixels": [1280, 840],
+      "controlWidthsCssPixels": [320, 400],
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "locale": "en-US text in both directions",
+      "typography": "Roboto loaded, 14px/1.6 input and 12px/1.6 hint",
+      "states": ["empty", "filled", "placeholder", "hover", "focus", "focus and hover", "invalid", "invalid and focused", "disabled", "disabled and hovered", "read-only", "help", "required", "wrapped help"],
+      "capture": "Screenshots include the whole field plus the surrounding background and up to three lines of help. Reduced motion is requested in both browsers. Focus uses Tab and the capture hides the caret. Comparison uses raw RGBA with no masks or tolerance.",
+      "pairsPerArchive": 336,
+      "identicalStockScreenshotsAcrossBaselineAndCandidateRuns": 336,
+      "exactWholeFramesBeforeAndAfter": [256, 280],
+      "darkExactWholeFramesBeforeAndAfter": [126, 140],
+      "candidateExactWholeFramesByEngine": {"Chromium": 56, "Firefox": 112, "WebKit": 112},
+      "pairsWithFewerChangedPixels": 33,
+      "pairsWithSameChangedPixelCount": 303,
+      "pairsWithMoreChangedPixels": 0,
+      "candidatePeakChannelDifferenceOnRemaining56Pairs": 1,
+      "matchingHostRectanglesBeforeAndAfter": [312, 336],
+      "matchingInputSurfaceAndLabelRectanglesEach": 336,
+      "matchingErrorUnderlineBeforeAndAfter": [24, 48],
+      "matchingVisibleHintInkBeforeAndAfter": [72, 96],
+      "pageErrors": 0,
+      "requestsOutsideAssignedOrigins": 0
+    },
+    "localVerification": {"tests": 3144, "files": 233, "authoredFilesFullyCovered": 286, "typescriptAndSvelteChecks": "passed"},
+    "receiptSha256": {
+      "baseline": "7930f2cc780c8cee237317da54f97b22c928d020f08c1cbd188c69540c3d398e",
+      "candidate": "7e0c87bd8db9ce240134ffcd220b48c5e160230d86c51598f9d7a79814653543",
+      "summary": "93ed7e584c3706a26f40dcc37cbe32ade9bd2ae303a1d8ab3729743ffa4f5049"
+    },
+    "remaining": "The pixel-level differences in Chromium include the disabled light surface, with candidate #e2e2e2 and original #e3e3e3 at matching computed background colors and opacity. Original mobile touch, physical virtual keyboards, Companion and matching-revision remote qualification remain open."
+  },
   "installedDisclosure": {
     "source": "Clean installed candidate; application controls panel visibility; no DOM-only AX approximation",
     "bindings": [

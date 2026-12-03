@@ -44,11 +44,14 @@ resizing does not accept a proposed value on the application's behalf.
 The existing `--ha-input-padding-bottom` hook remains supported; the more
 specific `--ha-textarea-padding-bottom` takes precedence and defaults to zero.
 
-[Independent original measurements](evidence/textarea-reference.json) identify
-the HA build and capture context. Surface measurements are canonical; an initial
-reference grid stretched some host boxes and is explicitly annotated. New SDK
-screenshots are separate candidate evidence. Device keyboard, assistive
-technology and Companion acceptance remain distinct checks.
+The installed component was compared against Home Assistant Core 2026.11.3 in
+Chromium, Firefox and WebKit. The light and dark captures cover 320 px and 400 px
+fields in LTR and RTL, including hover, focus, errors, disabled and read-only states,
+and short and wrapped help. Device keyboard and Companion verification remain open.
+[Installed comparison](evidence/native-ui-kit.json)
+
+An initial reference grid stretched some host boxes. The recorded surface dimensions
+identify the canonical early measurements. [Original measurements](evidence/textarea-reference.json)
 
 ## Observed desktop browser zoom
 
