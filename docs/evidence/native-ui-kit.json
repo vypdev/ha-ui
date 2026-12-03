@@ -1156,7 +1156,7 @@
       ],
       "scenario": "Chromium, Firefox and WebKit check 320/360/768/1280px, light/dark, EN/ES, RTL, 200% zoom, focus and scroll; report distinct cases separately from repeated matrix runs.",
       "status": "partial",
-      "evidence": "The color-picker revision passed 96 combinations through native Ingress at 100% zoom in Chromium, Firefox and WebKit, plus 32 each in Chromium Ingress and standalone at actual 200% tab zoom. The compact-reading revision passed 32 Firefox Ingress combinations at 200% zoom across 320/360/768/1280 CSS pixel host widths, English/Spanish, light/dark and LTR/RTL. All 32 verified required-field focus, trusted wheel scrolling, search retention and opener focus. Earlier receipts cover Firefox standalone and Chromium and Firefox same-document zoom. The compact-reading revision also adds Safari 200% evidence at 400 CSS pixels in native Ingress and same-document mounting. The installed drawer-scrim revision adds 72 native Safari journeys at 200 percent across 320, 360 and 400 CSS pixel app widths. Wider native Safari Page Zoom and physical-device tests remain open. See installedNativeIngressAndTabZoom, firefoxCurrentIngressPageZoom, safariCurrentPageZoom and safariCompactPageZoomAcrossContexts."
+      "evidence": "The color-picker revision passed 96 combinations through native Ingress at 100% zoom in Chromium, Firefox and WebKit, plus 32 each in Chromium Ingress and standalone at actual 200% tab zoom. The compact-reading revision passed 32 Firefox Ingress combinations at 200% zoom across 320/360/768/1280 CSS pixel host widths, English/Spanish, light/dark and LTR/RTL. All 32 verified required-field focus, trusted wheel scrolling, search retention and opener focus. Earlier receipts cover Firefox standalone and Chromium and Firefox same-document zoom. The installed drawer-scrim revision adds 72 native Safari journeys at 200 percent across 320, 360 and 400 CSS pixel app widths. The adaptive-shadow release adds 48 native Safari journeys at 768 and 1280 CSS pixel app widths in same-document, Ingress and standalone, eight additional journeys using the stock Ingress width, and one trusted Ingress journey. Physical-device tests and a 768 CSS pixel top-level Safari viewport for the same-document and standalone cases remain open. See installedNativeIngressAndTabZoom, firefoxCurrentIngressPageZoom, safariCurrentPageZoom, safariCompactPageZoomAcrossContexts and safariWidePageZoomAcrossContexts."
     },
     {
       "id": "HAUI-NativeKit-I46-C057",
@@ -15796,7 +15796,45 @@
       "trustedIngress": "e8dd99bb4982ea0874415d0b8c4d99a2ebfa9cabe079dfca107d0fc38df5203c",
       "protectedAssetManifest": "dcc1ec58e907f0c4b1a6fbe5530a87d82e711b4e3af92dc4f741319234c3f078"
     },
-    "remaining": "Safari Page Zoom at wider application sizes remains unmeasured on this build. Physical touch, mobile virtual keyboards, Companion, independent whole-page visual agreement and matching-revision remote CI remain open."
+    "remaining": "Safari Page Zoom at wider application sizes is recorded on the later adaptive-shadow archive in safariWidePageZoomAcrossContexts. Physical touch, mobile virtual keyboards, Companion, independent whole-page visual agreement and matching-revision remote CI remain open."
+  },
+  "safariWidePageZoomAcrossContexts": {
+    "sourceRevision": "d2829fcec3e03acca9651baa6981a3f471b0df1b",
+    "coreCohort": "sha256:bfcf2fc12a8085c0a71fdd46a8ebe10da18a0375da11642802814fb64d7753f2",
+    "coreArchiveSha256": "67fdf05109c4b969ce9ebe232b3a3071a62df9fc8ed40bf974ad0f8b2b6cea84",
+    "browser": "Desktop Safari 27.2 (22625.2.8.11.9) on macOS 27.2.1",
+    "zoomMethod": "Safari's View menu advanced five Zoom In steps from Actual Size in a private, full-screen window on the 2560 CSS pixel display. Native Page Zoom changed window widths from 2560 to 1280 CSS pixels and DPR from 2 to 4, with visualViewport.scale at 1. Single-tab viewport heights changed from 1015 to 507; with the tab bar they changed from 977 to 488 CSS pixels.",
+    "matrix": {
+      "contexts": ["same-document", "Supervisor Ingress", "standalone"],
+      "applicationWidthsCssPixels": [768, 1280],
+      "topLevelViewportWidthCssPixels": 1280,
+      "locale": ["en", "es"],
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "automatedJourneys": 48,
+      "routeVisits": 144,
+      "liveAppearanceChangesWithEditorOpen": 6,
+      "assertions": "List, detail and editor kept the current search, required-name validation focused the editor input, and Cancel restored opener focus. The editor body scrolled and the app, document and editor body reported zero horizontal overflow. All six live appearance changes preserved the entered draft and the same focused input."
+    },
+    "sameDocument": {"journeys": 16, "contentWidthsCssPixels": [768, 1280], "topLevelHeightCssPixels": 507, "dialog": "centered", "editorBodyScrollCssPixels": [20, 40], "isolation": "The second mount retained its original settings, then still filtered the list after the first mount was disposed."},
+    "standalone": {"journeys": 16, "contentWidthsCssPixels": [768, 1280], "topLevelHeightCssPixels": 488, "dialog": "bottom sheet", "editorBodyScrollCssPixels": [8, 28], "resourceRequests": "Only the fixture origin served resources. Both cases used the desktop breakpoint of the 1280 CSS pixel top-level viewport."},
+    "supervisorIngress": {
+      "host": "Home Assistant OS 18.4, Core 2026.11.3, Supervisor 2026.11.0, ARM64",
+      "protectedAssetsVerifiedBySha256": 8,
+      "anonymousStatus": 401,
+      "sizedFrame": {"journeys": 16, "frameWidthsCssPixels": [768, 1280], "topLevelHeightCssPixels": 488, "dialog": "bottom sheet", "editorBodyScrollCssPixels": [8, 28]},
+      "stockFrame": {"journeys": 8, "routeVisits": 24, "liveAppearanceChangesWithEditorOpen": 1, "frameWidthCssPixels": 1024, "topLevelHeightCssPixels": 507, "dialog": "centered", "editorBodyScrollCssPixels": [20, 40]},
+      "trustedStockFrameJourney": {"events": ["click", "keydown", "input", "wheel"], "validationObserved": true, "maximumEditorScrollCssPixels": 9, "assertions": "Native Safari input searched for Hall, opened the result and editor, cleared the name and submitted. The required-name message appeared with input focus. The wheel scrolled inside the editor, Escape restored Edit device focus, and the list retained Hall."}
+    },
+    "receiptSha256": {
+      "sameDocument": "4b22982ec09f8e9ae6653f0c832f19c9bb82a68155fe97b272b4c65708385d19",
+      "standalone": "4f91fbd5cd8e86a53ff704b1acaf3e45f3407db9887997968f831a8c602b7104",
+      "sizedIngressFrame": "b3d6e4ce0f4f455ba4d6e9e444eab553f9bbb6ac7c1ef1a69fce1d1363e1c7bb",
+      "stockIngressFrame": "3616e79ba2e4178fc465424c623a4acefa212a985ab65b2b69565739a57c487e",
+      "trustedIngress": "f40bb941d85ebb800e8d6c7e53f66ae2ca2aac7d77658e40c92d19c80e045f62",
+      "protectedAssetManifest": "478225ec4459ac8025882e3c1172b4403235a284040f05a5f655149d69625269"
+    },
+    "remaining": "The same-document and standalone width of 768 is a constrained application root in a 1280 CSS pixel browser viewport. The 768 CSS pixel media-query viewport in this run is covered inside Ingress. The wider three-context matrix used scripted in-page interactions, with trusted input recorded separately in the stock Ingress frame. Physical touch, virtual keyboards, Companion and matching-revision remote validation remain open."
   },
   "embeddedAndStandaloneTabZoom": {
     "candidate": "Two byte-identical packs of the core with the toast live-region containment fix. The standalone app was built from the production reference entry point. The same-document fixture mounted the same compiled components twice and supplied explicit, independent appearance snapshots and palettes.",
