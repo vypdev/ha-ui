@@ -1176,7 +1176,7 @@
       ],
       "scenario": "Real touch/virtual keyboard and Companion contexts receive explicit device/human evidence; absent execution stays pending and blocks the corresponding claim.",
       "status": "partial",
-      "evidence": "Official Android Companion opened genuine Supervisor Ingress in an Android 17 emulator. With the visible Android keyboard, the installed reference filtered to one result, opened the device and editor, showed required-name validation, canceled, saved a new name, and returned to the retained search. The keyboard obscured the footer in both the reference app and the stock Home Assistant editor in the same WebView. Physical Android and iOS Companion evidence remains pending. See androidCompanionIngressJourney."
+      "evidence": "Official Android Companion opened genuine Supervisor Ingress in an Android 17 emulator. With the visible Android keyboard, the installed reference filtered to one result, opened the device and editor, showed required-name validation, canceled, saved a new name, and returned to the retained search. The ef009f0 bundle repeats the journey in English light LTR and Spanish dark RTL in WebView 158. The keyboard boundary is at the same physical y-coordinate in the stock editor and both reference appearances. Physical Android and iOS Companion evidence remains pending. See androidCompanionIngressJourney and androidCompanionCurrentIngressQualification."
     },
     {
       "id": "HAUI-NativeKit-I46-C059",
@@ -14469,6 +14469,35 @@
     "screenshotSha256": {"list": "de06e5b620f213a4e2d87a904bf4207dd12232b6badf5387c19c44422024c8f0", "searchKeyboard": "8bc73fd2df78115bbcaf3bcfa9ae114401d4dd79cc8e8d8a18947f170047c42f", "detail": "db4044f521f612b44ec5cee0318d8f6a9c5272bddf94837ac78c60f4d0777995", "editorKeyboard": "dd1e232bef3921c8992ed7107b4496252be6d1e1228bb3dd10d7145f95bebae4", "requiredName": "f326d935fdad60f81cf5a7b391839e3c9e70427bcb9adbf6b9a5b1493d6d3cfe", "retainedFilter": "56b3bb2672b73f59d412febbe9f7eb2f12b234a5c585b2ec8a3786b4b4b500c1", "stockEditor": "6697297d0a651fb6f342d6bfee8d9fa3af2b306c491e37f7438d71997bcb3189", "stockEditorKeyboard": "45febc7e90e15ed85b1bdbfa26176bcf3fe36774ffa5709cd801ac2a4ed3af89"},
     "remaining": "Repeat touch, virtual keyboard and Companion qualification on physical Android and iOS devices."
   },
+  "androidCompanionCurrentIngressQualification": {
+    "testedApplicationSource": "ef009f0cfee744a9828478644a2fdc28d1761fac",
+    "coreCohort": "sha256:333029ccd6aaacc47c6d8be6e3ab5e7d363353d86d89e6d51d256beba0f39955",
+    "coreArchiveSha256": "70923630c91b26615a7b0a1ebc70ad5ea4894e0aa6419a583af734ed1e5cf0b7",
+    "companion": {"version": "2026.11.1-minimal", "release": "https://github.com/home-assistant/android/releases/tag/2026.11.1", "installedApkSha256": "28abf486cd489ae796c3b4072b2af42b3efdfd149cf82643e92f5ff7656e0215"},
+    "environment": {"device": "Pixel 7 emulator", "android": "17 (API 37)", "architecture": "ARM64", "webView": "158.0.8127.51", "screenPhysicalPixels": [1080, 2400], "densityDpi": 420, "orientation": "portrait"},
+    "supervisorIngress": {
+      "host": "Isolated Home Assistant OS 18.4, Core 2026.11.3, Supervisor 2026.11.0, ARM64",
+      "transport": "The official app navigates to the disposable Supervisor panel through the emulator's Android Debug Bridge reverse tunnel. The panel loads a temporary relative bootstrap and serves the production bundle through the same authenticated iframe.",
+      "bundleSha256": {"html": "062d70d3fedcb280389636ca5011fcdfd8015c67ebb8014515e222941df88640", "script": "8ac9d28c37b036cb80b0a512193b761085a6d5f348a107c22f1640d7b1acf9a3", "style": "c57a574fa754959d2232de7928b30a2ea8ede4908ff7ef41d1c3896314e409be"},
+      "protectedAssetsVerifiedBySha256PerAppearance": 8, "anonymousStatus": 401,
+      "browserProbeIframeWidthCssPixels": 411, "androidAssetLog": "The isolated addon served the corresponding JavaScript and stylesheet to Android WebView with HTTP 200."
+    },
+    "androidJourneys": {
+      "englishLightLtr": "Touch opens search and the Android input method types Workshop. The sole filtered result opens the registered-device detail. The name draft survives dismissing and reopening the keyboard. Cancel discards the draft. A second edit updates the synthetic device name and returns to the retained search. A touch scroll opens the Activity event and closes its detail, then returns to the same filtered result.",
+      "spanishDarkRtl": "Touch and the Android input method enter Hall. The sole filtered result opens the generic device. An empty display name is rejected, the Spanish error is visible and the Android keyboard returns to that input. Cancel preserves the original. The next draft survives keyboard dismissal and reopening and is discarded on Cancel. A final save updates the synthetic device name and returns to the retained search."
+    },
+    "keyboardComparison": {
+      "reference": "The stock editor for the Android emulator registry entry was opened in the same official app and closed with Cancel.",
+      "keyboardBackgroundOnsetPhysicalY": {"referenceEnglishEditor": 1517, "referenceSpanishValidation": 1517, "stockEditor": 1517},
+      "stockWebViewBottomPhysicalY": 1517,
+      "observation": "Reference buttons become visible after dismissing the Android keyboard. The stock accessibility bounds for Cancel and Update have zero height at the keyboard boundary while the keyboard is visible.",
+      "receiptSha256": {"stockBehavior": "55ccaf379dc45a6652e355ef8ca445465e747c709e1d1b92813026d2c8f78586", "screenBoundary": "3dc26096fba44f14401000dac699f1560f12f7653fa3224d25f5161c1382d983"},
+      "stockScreenshotSha256": "32155fa2a8382e362ec375ac2349c10ceb4c313b3e05391f5c3f98a334b93ec4"
+    },
+    "labCleanup": {"originalPanelIndexRestoredAndVerified": true, "temporaryRouteRemoved": true, "receiptSha256": "ad81d5f38b2783a6f69ec5e425082493120006e10b300a5ea042c5371a5e4924"},
+    "receiptSha256": {"nativeEnglish": "092627d57d9fc226f68b10ca74bc134105bc06fc91b12b243e4ba8da7b5ebc83", "nativeSpanish": "ada5d21525137d2b8199659fd35a39a38c78d325d7952ac19bc9113f267cebd7", "englishSearch": "d6e333c2487d15241480042872f3c09dd71517f146a3566e865e210c9981699e", "englishDraft": "92d1956c3befac400bdb6e68a65080be8cde1590916a8e1cafda388fc5999ea2", "englishSave": "8a60f54846441d65f0e22231d864c08842eeb6af57ab3609f42af8245b98f2af", "englishActivity": "1027f7bdf86525292b9d356c3269f47e80d4e145e05ab8be4d06e6fd6f159656", "spanishSearch": "c980d334d4fa2873a686eb16243cc1d8aa33b55c600a937a8a210bf8227de72a", "spanishValidation": "c972d51add42650374d154b0fd5bff3ebc66f63bcb70e2d157e8c776754966b6", "spanishDraft": "89b882cd910a6074c81ff4ed18b1d43d627cf924f43b7212248cdc94467332db", "spanishSave": "e0682e50e305b0bc02b70b9f77fb7ec92123a788d7f90e0bb0d08d9c060dbfbf"},
+    "remaining": "Physical Android and iOS Companion, physical virtual keyboards and matching-revision remote acceptance remain open."
+  },
   "compactReferenceReadings": {
     "baselineSource": "d8d3f70463fbdb780f14a18691035d0d88084696",
     "candidateCoreCohort": "sha256:0c65f5f8ef15d94b1a1fcbe4c583d228a7331f58061c4766268de6bc031876ea",
@@ -14932,6 +14961,7 @@
       "matchedDesktopNavigation": {"pairs": 12, "exact": 10, "twoRemainingMaximumChannelDelta": 1, "twoRemainingChangedPixels": [1201, 19], "widthCssPixels": 256, "scope": "The standalone example receives the same stock title, navigation items, icons, counts and initials as the original for the entire 1280 pixel detail capture."}
     },
     "twoDayBehavior": {"journeys": 6, "events": 16, "days": 2, "widthsCssPixels": [320, 1280], "assertions": "Trusted wheel input pins each date heading in turn. The first heading clears the second. A click opens the intended event. Keyboard activation, resize, dismissal and focus return preserve that event and opener."},
+    "remoteCI": {"sourceRevision": "27ad1a85341d61bf8aeb8c9762b17d8fbc6b7ea2", "run": "https://github.com/vypdev/ha-ui/actions/runs/47022145458", "conclusion": "success"},
     "supervisorIngress": {
       "sourceRevision": "27ad1a85341d61bf8aeb8c9762b17d8fbc6b7ea2",
       "host": "Isolated Home Assistant OS 18.4, Core 2026.11.3, Supervisor 2026.11.0, ARM64",
