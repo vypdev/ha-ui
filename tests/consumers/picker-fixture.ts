@@ -1,4 +1,4 @@
-import {areaPickerState, colorPickerState, entityPickerState, iconPickerState, type PickerIntent, type PickerState} from '@vypdev/ha-ui/picker-contracts';
+import {areaPickerState, colorPickerState, entityPickerState, genericPickerState, iconPickerState, type PickerIntent, type PickerState} from '@vypdev/ha-ui/picker-contracts';
 import type {PickerEvent} from '@vypdev/ha-ui/picker';
 
 export const installedPickers: readonly PickerState[] = [
@@ -12,6 +12,9 @@ export const installedPickers: readonly PickerState[] = [
   areaPickerState({label: 'Installed area picker', options: [{id: 'hall', label: 'Hall', description: 'Ground floor'}]}),
   iconPickerState({label: 'Installed icon picker', options: [{id: 'mdi:lamp', label: 'Lamp', iconPath: 'M3 3H21V18H3Z'}]}),
   colorPickerState({label: 'Installed color picker'}),
+  genericPickerState({label: 'Installed time zone', clearable: false, options: [
+    {id: 'Europe/Madrid', label: 'Madrid', description: 'Central European Time'},
+  ]}),
 ];
 
 export function guardInstalledPicker(event: PickerEvent): void {

@@ -78,6 +78,7 @@ export class HaPicker extends LitElement {
     }
     .trigger:focus-visible {outline: none;}
     .trigger:disabled {opacity: 1;}
+    [data-kind=generic] .field[data-disabled] .trigger > :is(.copy, svg) {opacity: .5;}
     .field:not([data-disabled]):hover {background: var(--ha-color-form-background-hover, var(--_surface));}
     .icon-button:hover:not(:disabled), .option:hover:not([aria-disabled=true]) {background: var(--_hover);}
     svg {display: block; inline-size: 24px; block-size: 24px; flex: none; fill: currentColor;}
@@ -157,6 +158,8 @@ export class HaPicker extends LitElement {
     .option[data-active]:not([aria-selected=true]) {
       background: var(--_row-highlight); border-radius: var(--ha-border-radius-sm, 4px);
     }
+    [data-kind=generic] .option[aria-disabled=true] {background: transparent;}
+    [data-kind=generic] .option[data-active]:not([aria-disabled=true]) {background: var(--_row-highlight); border-radius: 0;}
     .swatch {
       display: block; flex: none; box-sizing: border-box; inline-size: 20px; block-size: 20px;
       border: 1px solid var(--outline-color, var(--_divider)); border-radius: 50%;
@@ -399,7 +402,7 @@ export class HaPicker extends LitElement {
   #clear(event: Event): void {
     event.stopPropagation();
     const state = this.#state!;
-    if (state.disabled || state.required || state.value === null) return;
+    if (state.disabled || state.required || state.clearable === false || state.value === null) return;
     if (this.#request({kind: state.kind, value: null, reason: 'clear'})) {
       this.#close(false);
       this.focus({preventScroll: true});
@@ -423,12 +426,13 @@ export class HaPicker extends LitElement {
     if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) this.#close();
   }
 
-  #detail(option: PickerOption): string {
-    return [option.description, option.unavailable ? this.#state!.labels.unavailable : ''].filter(Boolean).join(' · ');
+  #detail(option: PickerOption, selectedGenericLabel = false): string {
+    return [selectedGenericLabel ? '' : option.description, option.unavailable ? this.#state!.labels.unavailable : ''].filter(Boolean).join(' · ');
   }
 
   #leading(option: PickerOption | undefined, id: string) {
     const kind = this.#state!.kind;
+    if (kind === 'generic') return option?.iconPath ? glyph(option.iconPath) : nothing;
     if (kind === 'color' && !option?.iconPath) {
       const color = pickerColorCss(option?.color ?? id);
       if (color !== undefined) return html`<span class="swatch" part="color-swatch" aria-hidden="true"
@@ -447,7 +451,7 @@ export class HaPicker extends LitElement {
       @mousedown=${(event: MouseEvent) => event.preventDefault()} @click=${() => this.#choose(option.id)}>
       ${this.#leading(option, option.id)}
       <span class="copy"><span>${option.label}</span>${detail ? html`<span class="detail" ?data-identifier=${detail === option.id}>${detail}</span>` : nothing}</span>
-      ${option.id === selected ? glyph(paths.check) : nothing}
+      ${option.id === selected && this.#state!.kind !== 'generic' ? glyph(paths.check) : nothing}
     </div>`;
   }
 
@@ -481,11 +485,11 @@ export class HaPicker extends LitElement {
   protected render() {
     const state = this.#state;
     if (!state) return nothing;
-    const {label, description, value, options, kind, labels, disabled, required, locale} = state;
+    const {label, description, value, options, kind, labels, disabled, required, clearable, locale} = state;
     const selection = value === null ? undefined : options.find(option => option.id === value);
     const hasColor = kind === 'color' && value !== null && pickerColorCss(value) !== undefined;
     const missing = value !== null && !selection && !hasColor;
-    const detail = selection ? this.#detail(selection) : missing ? labels.missing : '';
+    const detail = selection ? this.#detail(selection, kind === 'generic') : missing ? labels.missing : '';
     const topLabel = kind === 'entity';
     const requiredMark = required ? html` <span aria-hidden="true" class="required">*</span>` : nothing;
     const fieldLabel = html`${label}${requiredMark}`;
@@ -506,7 +510,7 @@ export class HaPicker extends LitElement {
             </span>
           </span>
         </button>
-        ${value !== null && !required && !disabled ? html`<button type="button" class="icon-button" aria-label=${labels.clear}
+        ${value !== null && !required && !disabled && clearable !== false ? html`<button type="button" class="icon-button" aria-label=${labels.clear}
           @click=${this.#clear}>${glyph(paths.close)}</button>` : nothing}
         <span class="arrow">${glyph(paths.expand)}</span>
       </div>

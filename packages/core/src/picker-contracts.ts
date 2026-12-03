@@ -2,7 +2,7 @@ import {interactiveRowState} from './interactive-row-contracts.js';
 import {presentationText} from './presentation-text.js';
 import {paletteOptions, pickerColorCss} from './picker-colors.js';
 
-export type PickerKind = 'entity' | 'area' | 'icon' | 'color';
+export type PickerKind = 'entity' | 'area' | 'icon' | 'color' | 'generic';
 
 export interface PickerOption {
   readonly id: string;
@@ -39,6 +39,7 @@ export interface PickerState<Kind extends PickerKind = PickerKind> {
   readonly labels: PickerLabels;
   readonly disabled: boolean;
   readonly required: boolean;
+  readonly clearable?: boolean;
 }
 
 export type PickerIntent = Readonly<{
@@ -62,13 +63,13 @@ const spanish: DefaultLabels = {
   placeholder: 'Seleccionar una opción', search: 'Buscar', clearSearch: 'Borrar búsqueda', clear: 'Borrar selección', close: 'Cerrar',
   empty: 'No hay opciones disponibles', noMatches: 'No hay coincidencias', unavailable: 'No disponible', missing: 'No está en la lista',
 };
-const identifiers: Record<PickerKind, RegExp> = {
+const identifiers: Record<Exclude<PickerKind, 'generic'>, RegExp> = {
   entity: /^[a-z0-9_]+\.[a-z0-9_]+$/u,
   area: /^[A-Za-z0-9_-]+$/u,
   icon: /^[A-Za-z0-9_-]+:[A-Za-z0-9_-]+$/u,
   color: /^(?:[a-z][a-z0-9_-]*|#[0-9a-f]{6})$/iu,
 };
-const stateKeys = ['label', 'description', 'locale', 'value', 'options', 'labels', 'disabled', 'required'];
+const stateKeys = ['label', 'description', 'locale', 'value', 'options', 'labels', 'disabled', 'required', 'clearable'];
 const validatedOptions = new WeakMap<object, PickerKind>();
 const colorOptions = [paletteOptions(false), paletteOptions(true)].map(options => entries('color', options));
 
@@ -93,12 +94,13 @@ function list<T>(raw: unknown, maximum: number, read: (entry: unknown) => T): re
 }
 
 function pickerKind(raw: unknown): PickerKind {
-  if (raw !== 'entity' && raw !== 'area' && raw !== 'icon' && raw !== 'color') throw new PickerInputError();
+  if (raw !== 'entity' && raw !== 'area' && raw !== 'icon' && raw !== 'color' && raw !== 'generic') throw new PickerInputError();
   return raw;
 }
 
 function id(kind: PickerKind, raw: unknown): string {
-  if (typeof raw !== 'string' || raw.length > 255 || !identifiers[kind].test(raw)) throw new PickerInputError();
+  if (typeof raw !== 'string' || raw.length > 255) throw new PickerInputError();
+  if (!(kind === 'generic' ? presentationText(raw, 255) : identifiers[kind].test(raw))) throw new PickerInputError();
   return raw;
 }
 
@@ -112,7 +114,7 @@ function flag(raw: unknown): boolean {
   return raw;
 }
 
-function pickerLabels(raw: unknown, isSpanish: boolean, kind: PickerKind): PickerLabels {
+function pickerLabels(raw: unknown, isSpanish: boolean, kind: PickerKind, title: string): PickerLabels {
   const defaults = isSpanish ? spanish : english;
   const color = kind === 'color';
   const keys = Object.keys(defaults);
@@ -120,7 +122,8 @@ function pickerLabels(raw: unknown, isSpanish: boolean, kind: PickerKind): Picke
   const values = record(raw, keys);
   const read = (key: keyof DefaultLabels) => label(Object.hasOwn(values, key) ? values[key] : defaults[key], 192);
   return Object.freeze({
-    placeholder: read('placeholder'), search: read('search'), clearSearch: read('clearSearch'), clear: read('clear'), close: read('close'),
+    placeholder: kind === 'generic' && !Object.hasOwn(values, 'placeholder') ? title : read('placeholder'),
+    search: read('search'), clearSearch: read('clearSearch'), clear: read('clear'), close: read('close'),
     empty: read('empty'),
     noMatches: color && !Object.hasOwn(values, 'noMatches')
       ? (isSpanish ? 'No se encontraron colores' : 'No matching colors found') : read('noMatches'),
@@ -156,7 +159,7 @@ function entries(kind: PickerKind, raw: unknown): readonly PickerOption[] {
 
 function parse<Kind extends PickerKind>(kind: Kind, raw: unknown): PickerState<Kind> {
   const {kind: supplied = kind, label: title, description = '', locale = 'en', value = null, options,
-    labels = {}, disabled = false, required = false} = record(raw, ['kind', ...stateKeys]);
+    labels = {}, disabled = false, required = false, clearable} = record(raw, ['kind', ...stateKeys]);
   if (supplied !== kind) throw new PickerInputError();
   let language: Intl.Locale;
   try {
@@ -166,10 +169,12 @@ function parse<Kind extends PickerKind>(kind: Kind, raw: unknown): PickerState<K
   }
   const isSpanish = language.language === 'es';
   const defaults = kind === 'color' ? colorOptions[Number(isSpanish)] : [];
+  const fieldLabel = label(title, 192);
   return Object.freeze({
-    kind, label: label(title, 192), description: label(description, 384, true), locale: language.toString(),
+    kind, label: fieldLabel, description: label(description, 384, true), locale: language.toString(),
     value: value === null ? null : id(kind, value), options: entries(kind, options === undefined ? defaults : options),
-    labels: pickerLabels(labels, isSpanish, kind), disabled: flag(disabled), required: flag(required),
+    labels: pickerLabels(labels, isSpanish, kind, fieldLabel), disabled: flag(disabled), required: flag(required),
+    ...(clearable === undefined ? {} : {clearable: flag(clearable)}),
   });
 }
 
@@ -182,6 +187,7 @@ export function entityPickerState(raw: unknown): PickerState<'entity'> {return p
 export function areaPickerState(raw: unknown): PickerState<'area'> {return parse('area', raw);}
 export function iconPickerState(raw: unknown): PickerState<'icon'> {return parse('icon', raw);}
 export function colorPickerState(raw: unknown): PickerState<'color'> {return parse('color', raw);}
+export function genericPickerState(raw: unknown): PickerState<'generic'> {return parse('generic', raw);}
 export {pickerColorCss} from './picker-colors.js';
 
 export function pickerIntent(raw: unknown): PickerIntent {

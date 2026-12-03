@@ -243,6 +243,18 @@ export async function exerciseFrameworkSettings(page:Page){
   await dialog.waitFor({state:'hidden'});
   await page.getByRole('button',{name:new RegExp('^'+label+' '+value,'u')}).waitFor();
  }
+ const regional=page.getByRole('button',{name:'Installed time zone',exact:true});
+ await regional.click();
+ const regionalDialog=page.getByRole('dialog',{name:'Installed time zone',exact:true});
+ const regionalSearch=regionalDialog.getByRole('combobox',{name:'Search',exact:true});
+ await regionalSearch.fill('Europe/Madrid');
+ await regionalDialog.getByRole('option',{name:'Madrid Central European Time',exact:true}).waitFor();
+ await regionalSearch.press('Enter');
+ await regionalDialog.waitFor({state:'hidden'});
+ const selectedTimeZone=page.getByRole('button',{name:'Installed time zone Madrid',exact:true});
+ await selectedTimeZone.waitFor();
+ assert.equal(await selectedTimeZone.locator('svg').count(),0);
+ assert.equal(await selectedTimeZone.evaluate(button=>button.parentElement!.querySelector('button.icon-button')===null),true);
  const presentation=page.locator('#installed-dashboard-presentation');
  const dashboardAction=presentation.locator('output[aria-label="Dashboard action"]');
  await presentation.getByRole('heading',{name:'Installed climate section',level:3}).waitFor();
@@ -266,5 +278,5 @@ export async function exerciseFrameworkSettings(page:Page){
  await toast.getByRole('status').getByText('Settings synced.',{exact:true}).waitFor();
  await toast.getByRole('button',{name:'Close settings notice',exact:true}).press('Space');
  await toast.locator('[part=toast]').waitFor({state:'hidden'});
- return{shellDrawerAndFocus:true,progressUnknownToKnown:true,sectionsResizeAndFocus:true,sectionsViewResizeAndDensePlacement:true,actualCompiledBinding:true,nativeForm:true,nativeKeyboard:true,acceptedValueAndFocusPreserved:true,runtimeSpanish:true,narrow320:true,teardownAndSingularRemount:true,numericControls:{nativeForm:true,negativeDecimal:true,sliderRtlAndEnd:true,controlledVeto:true,reset:true},dateField:{leapDay:true,draftAndVeto:true,nativeFormAndReset:true},dataTable:{sort:true,groups:true,pagination:true,selection:true,rowActionsAndVeto:true},searchFilters:{queryAndVeto:true,modalAndFocusReturn:true,checkedFilter:true,actionRecovery:true},pickers:{entity:true,area:true,icon:true,searchAndVeto:true,unavailable:true},dashboardPresentation:{tile:true,heading:true,units:true,actionVeto:true,independentFeature:true},dateRangeField:{partialDraft:true,controlledVeto:true,leapBoundary:true,nativeFormAndReset:true},timeField:{literalPrecision:true,invalidCorrection:true,controlledVeto:true,nativeReset:true},toastRecovery:true};
+ return{shellDrawerAndFocus:true,progressUnknownToKnown:true,sectionsResizeAndFocus:true,sectionsViewResizeAndDensePlacement:true,actualCompiledBinding:true,nativeForm:true,nativeKeyboard:true,acceptedValueAndFocusPreserved:true,runtimeSpanish:true,narrow320:true,teardownAndSingularRemount:true,numericControls:{nativeForm:true,negativeDecimal:true,sliderRtlAndEnd:true,controlledVeto:true,reset:true},dateField:{leapDay:true,draftAndVeto:true,nativeFormAndReset:true},dataTable:{sort:true,groups:true,pagination:true,selection:true,rowActionsAndVeto:true},searchFilters:{queryAndVeto:true,modalAndFocusReturn:true,checkedFilter:true,actionRecovery:true},pickers:{entity:true,area:true,icon:true,generic:true,searchAndVeto:true,unavailable:true},dashboardPresentation:{tile:true,heading:true,units:true,actionVeto:true,independentFeature:true},dateRangeField:{partialDraft:true,controlledVeto:true,leapBoundary:true,nativeFormAndReset:true},timeField:{literalPrecision:true,invalidCorrection:true,controlledVeto:true,nativeReset:true},toastRecovery:true};
 }

@@ -1,7 +1,7 @@
 import axe from 'axe-core';
 import {afterEach, expect, test, vi} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
-import {areaPickerState, colorPickerState, entityPickerState, iconPickerState, type PickerState} from '../../packages/core/src/picker-contracts.js';
+import {areaPickerState, colorPickerState, entityPickerState, genericPickerState, iconPickerState, type PickerState} from '../../packages/core/src/picker-contracts.js';
 import {HaPicker, opaquePickerColor, registerPicker} from '../../packages/core/src/components/picker.js';
 
 const iconPath = 'M2 3H22V18H2Z';
@@ -51,6 +51,37 @@ test('requires explicit registration, presents safe values and preserves accepte
   expect(() => {element.state = {...element.state!, value: '../bad'};}).toThrow('invalid_picker');
   expect(element.state?.value).toBe('light.cabinet');
   new HaPicker().focus();
+});
+
+test('generic fields keep secondary text in the results and hide clear independently of required state', async () => {
+  const state = genericPickerState({label: 'Time zone', options: [
+    {id: 'Europe/Madrid', label: 'Madrid', description: 'Central European Time'},
+    {id: 'US/Eastern', label: 'Eastern Time', iconPath, unavailable: true},
+  ]});
+  const element = await mount(state, 360, 800);
+  const root = element.shadowRoot!;
+  await expect.element(button('Time zone')).toBeVisible();
+  element.addEventListener('ha-picker-request', event => {element.state = {...element.state!, value: event.detail.value};});
+  await button('Time zone').click();
+  await userEvent.fill(search('Search'), 'Central European');
+  await expect.element(match('Madrid Central European Time')).toBeVisible();
+  await userEvent.keyboard('{Enter}');
+  await expect.element(button('Time zone Madrid')).toBeVisible();
+  expect(root.querySelector('.trigger svg')).toBeNull();
+  const clear = root.querySelector<HTMLButtonElement>('.icon-button')!;
+  element.state = {...element.state!, clearable: false};
+  clear.click();
+  expect(element.state?.value).toBe('Europe/Madrid');
+  await element.updateComplete;
+  expect(root.querySelector('.icon-button')).toBeNull();
+  await button('Time zone Madrid').click();
+  expect(root.querySelector('[aria-selected=true] svg')).toBeNull();
+  await userEvent.keyboard('{Escape}');
+  element.state = {...element.state!, value: 'US/Eastern'};
+  await expect.element(button('Time zone Eastern Time Unavailable')).toBeVisible();
+  expect(root.querySelector('.trigger path')?.getAttribute('d')).toBe(iconPath);
+  element.state = {...element.state!, disabled: true};
+  await expect.element(button('Time zone Eastern Time Unavailable')).toBeDisabled();
 });
 
 test('uses the HA field, search and row sizes in the compact sheet and desktop popup', async () => {

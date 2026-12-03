@@ -1,4 +1,4 @@
-# Entity, area, icon and color pickers
+# Generic, entity, area, icon and color pickers
 
 Import the theme and call `registerPicker()` from `@vypdev/ha-ui/picker` in the
 browser. React, Vue, Angular and Svelte expose `Picker` around
@@ -31,8 +31,9 @@ The value is an ID or `null`. If an accepted ID is missing from the current
 data, its literal identifier and a localized missing message stay visible.
 Unavailable options show their status and can still be selected. To prevent
 selection, set the option's `disabled` flag. Set `required` to hide the clear
-control, and `disabled` to disable the picker. Application forms can use the
-accepted state to decide whether to save.
+control and mark the selection as required. Set `clearable: false` to hide
+clear for an optional field, and `disabled` to disable the picker. Application
+forms can use the accepted state to decide whether to save.
 
 The UI emits a cancelable `ha-picker-request` with `kind`, `value` and
 `reason` (`select` or `clear`). React and Svelte call `onRequest` followed
@@ -67,6 +68,30 @@ to its resting position. A touch that starts in a scrolled list scrolls
 the list, and dismissing the sheet preserves the accepted selection.
 The application supplies the registry data and owns any Home Assistant
 operations.
+
+## Generic
+
+`genericPickerState` supports application-defined values such as IANA time
+zones, ISO country and currency codes, and language tags. Supply unique text
+IDs of up to 255 UTF-16 code units along with each localized option label.
+
+```ts
+const timeZone = genericPickerState({
+  label: 'Time zone',
+  value: 'Europe/Madrid',
+  clearable: false,
+  options: [
+    {id: 'Europe/Madrid', label: 'Madrid', description: 'Europe/Madrid', keywords: ['CET']},
+    {id: 'UTC', label: 'UTC'},
+  ],
+});
+```
+
+The empty field shows its label unless a placeholder is supplied. The closed
+field shows the accepted option's primary label. Supporting text remains in the
+search results. An option with `iconPath` shows its supplied icon. An unavailable
+selection still shows its status. The application supplies the lists and keeps
+the accepted value in its form model.
 
 ## Color
 

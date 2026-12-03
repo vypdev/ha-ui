@@ -83,6 +83,7 @@ export function pickerView(index: PickerIndex, value: string, custom?: PickerOpt
     else groups.set(option.group, [option]);
   }
   const rows: PickerRow[] = [], selectable: PickerOptionRow[] = [];
+  const detailedRowHeight = index.kind === 'color' || index.kind === 'generic' ? 65.6 : 64;
   let offset = 0, position = 0;
   for (const [group, options] of groups) {
     if (group) {
@@ -90,7 +91,7 @@ export function pickerView(index: PickerIndex, value: string, custom?: PickerOpt
       offset += 32;
     }
     for (const option of options) {
-      const row = {option, offset, height: option.description || option.unavailable ? (index.kind === 'color' ? 65.6 : 64) : 48, position: ++position};
+      const row = {option, offset, height: option.description || option.unavailable ? detailedRowHeight : 48, position: ++position};
       rows.push(row);
       if (!option.disabled) selectable.push(row);
       offset += row.height;

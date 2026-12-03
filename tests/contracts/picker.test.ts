@@ -1,5 +1,5 @@
 import {describe, expect, test} from 'vitest';
-import {areaPickerState, colorPickerState, entityPickerState, iconPickerState, PickerInputError, pickerColorCss, pickerIntent, pickerState} from '../../packages/core/src/picker-contracts.js';
+import {areaPickerState, colorPickerState, entityPickerState, genericPickerState, iconPickerState, PickerInputError, pickerColorCss, pickerIntent, pickerState} from '../../packages/core/src/picker-contracts.js';
 import {colorPickerOption, pickerIndex, pickerView, pickerWindow, type PickerOptionRow} from '../../packages/core/src/picker-view.js';
 
 const iconPath = 'M2 3H22V18H2Z';
@@ -72,6 +72,24 @@ describe('bounded data and typed intents', () => {
 function optionRows(index: ReturnType<typeof pickerIndex>, query: string): PickerOptionRow[] {
   return pickerView(index, query).rows.filter((row): row is PickerOptionRow => 'option' in row);
 }
+
+test('preserves application IDs and ordered supporting data for a generic picker', () => {
+  const state = genericPickerState({label: 'Zona horaria', locale: 'es', value: 'Europe/Madrid', clearable: false, options: [
+    {id: 'Europe/Madrid', label: 'Madrid', description: 'Hora central europea', keywords: ['CET']},
+    {id: 'UTC', label: 'UTC'},
+  ]});
+  expect(state).toMatchObject({kind: 'generic', clearable: false, labels: {placeholder: 'Zona horaria'}});
+  expect(pickerState(state).options).toBe(state.options);
+  expect(pickerIntent({kind: 'generic', reason: 'select', value: 'Europe/Madrid'}).value).toBe('Europe/Madrid');
+  const index = pickerIndex(state);
+  expect(optionRows(index, 'CET')).toMatchObject([{height: 65.6, option: {id: 'Europe/Madrid'}}]);
+  expect(optionRows(index, 'UTC')).toMatchObject([{height: 48, option: {id: 'UTC'}}]);
+  expect(genericPickerState({label: 'Country', clearable: true, labels: {placeholder: 'Choose'}})).toMatchObject({clearable: true, labels: {placeholder: 'Choose'}});
+  expect(() => genericPickerState({label: 'Country', clearable: 'false'})).toThrow(PickerInputError);
+  for (const id of ['', 'bad\nvalue', 'a'.repeat(256)]) {
+    expect(() => genericPickerState({label: 'Country', value: id})).toThrow(PickerInputError);
+  }
+});
 
 test('matches IDs, names, context and aliases with locale folding and stable group order', () => {
   const index = pickerIndex(entityPickerState({label: 'Entidad', locale: 'es', options}));

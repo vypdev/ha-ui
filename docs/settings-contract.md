@@ -40,6 +40,12 @@ Use a [RadioGroup with option cards](radio-contract.md#option-cards) for choices
 with supporting text, such as the regional unit system. The application supplies
 the available choices, accepted value and save behavior.
 
+Use the [generic Picker](picker-contract.md#generic) for searchable time zone,
+country, currency and language fields. Use `clearable: false` for an optional
+field that should keep its current selection until another option is chosen.
+The selected name appears in the closed field. Codes and translated names can
+appear as supporting text or search aliases in the picker.
+
 All three state records are frozen, reject unknown keys and bound their text.
 Section/row/action labels are limited to 256 code units; descriptions/errors to
 1,024. Updating a state preserves projected controls, values and focus. Hiding or

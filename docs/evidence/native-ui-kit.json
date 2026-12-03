@@ -10746,6 +10746,18 @@
     "receiptSha256": {"installedMatrix": "89ed4087e0298d1cf38651ac1cbbc15fba42da6a204a44c5c65a40d47f927e9f", "defaultRadioMatrix": "568ab3de5d47e0047be89cbb41fff05569e2cf38c6e08c71ae8b786ee3432948", "installedFrameworks": "049eb0939641cb464cd1a1ff3c73a82930259affec9c4c89fecfa57bdcd561a2", "desktopRecheck": "827c2905ac3407e98f281bde1d5a23ab11a03fbbb11e263d0ff7eb050dd8f251", "desktopGeometry": "8798d47e2d43b4519872454512f10241f43d77926c8dd9a9ee8fe77bf866d49e", "sourceSuite": "943d1ee52f206a9145abb06bf01ee32ae9bba9ef8eac276ac26c0593cb1af919", "coverageSummary": "f9513dfd0232d613318b4294fdbc7f2b89d380486309e494ca37ee67986c38f6"},
     "remaining": "The comparison covers the unit-system option cards. Other regional settings fields, acceptance in physical mobile and Companion and matching-head remote qualification remain open. No physical Android or iOS device was connected to the host."
   },
+  "regionalGenericPickerQualification": {
+    "case": "HAUI-NativeKit-I46-C040",
+    "reference": "Authenticated General settings at /config/general on isolated Home Assistant Core 2026.11.3 / frontend 20261028.8. Time zone, country, currency and language used the same local options and values as the installed fixture. The comparison set values in the test document and restored the lab locale afterwards.",
+    "upstream": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-generic-picker.ts",
+    "candidate": {"coreArchiveSha256": "d8f32f9299da7908ca97e6a1ef5131db0fe290adf3ac944d29c802c8308b7f9d", "cohort": "sha256:cf3b37b429597dd7ccd387b1cc34e064e913dca68dc5baadf35773c01d759df0", "pickerContractSha256": "6babd624e6e2180a06f74b13a8d6aa70d82ff7aa4cf1658916fafa6f76c57da2", "pickerViewSha256": "48cb4881302d7480ad3ab532ae2bea2959843786dc7b59afa8218b55aa3aa261", "pickerRendererSha256": "4da272e20893a04a7762df26275ef457ea51069a835810403640e30deaac17a9"},
+    "visualMatrix": {"platform": "macOS ARM64, device pixel ratio 1", "widthsCssPixels": [360, 1280], "heightCssPixels": 900, "themes": ["light", "dark"], "languagesAndDirections": ["English LTR", "Spanish with forced RTL"], "pairedFrames": 192, "matchingFieldLabelValueAndArrowBounds": 192, "exactSelectedImages": 96, "exactDisabledImages": 84, "remainingPaint": "The 12 disabled Chromium frames differ by at most three pixels and one color level per channel. Firefox and WebKit match every closed-field frame."},
+    "behavior": "Twenty-four searches in compact and desktop layouts returned the original primary and secondary text with equal result widths and a maximum row-height difference of 0.015625 CSS pixels. The installed picker accepted the expected choice and restored focus. React, Vue, Angular and Svelte clean-installed bindings verified a time-zone ID with a slash, the option description, and the closed field without a leading icon or clear button.",
+    "completeRegionalComposition": {"matchingCardAndControlGeometry": 6, "engines": ["Chromium", "Firefox", "WebKit"], "widthsCssPixels": [360, 1280], "context": "English LTR, light theme, standalone fixture built from the installed Card, Button, NumberField, RadioGroup and generic Picker.", "behavior": "Keyboard submission passed all six values to the fixture application. The original interface was used for geometry and paint without saving through Home Assistant.", "representativeChromium360Frame": {"width": 320, "height": 631, "changedPixels": 36, "maximumChannelDifference": 2}},
+    "sourceVerification": {"workspaceCheck": "passed", "sourceTestsPassed": 3169, "testFilesPassed": 233, "authoredFilesChecked": 289, "coveragePercentInAllFourMetrics": 100, "pinnedSdkCatalog": "passed"},
+    "receiptSha256": {"installedMatrix": "8aa6eba03c184c317b19b97be7c2b0088e9cd3f86e62eb238baf0306240bf0b5", "regionalComposition": "bc98a5a825391365536770c5318cb7b5d8a6a00eb71637e77bf3c8db0add4f15", "installedFrameworks": "36ad5967b23e3d3bfdea5a5eee00fcdd9632bf63c3c60fc92c23f633a329c6fe", "sourceSuite": "8aab97521b0ae910bf1ee607d6f272bbfaa009c2f66eee9bb7ab81d616498ace", "coverageSummary": "d5aeed52746ff961b03e8fc4c81002f5061740fce62139c8f9108c413d26d586"},
+    "remaining": "Full popup raster equality, alternate regional page states, physical mobile and Companion and matching-head remote qualification remain open."
+  },
   "nextRowListResearch": {
     "status": "Current interactive row/list C023 automated increment passed; settings-row and whole-sidebar composition remain pending.",
     "frontend": "20261028.8",
@@ -16861,6 +16873,14 @@
     "copilotReview": "neutral",
     "passed": ["Strict checks", "All four coverage metrics at 100 percent globally and per authored file", "Reproducible archives and installed core", "Three reference pages and independent registrations", "Four installed framework bindings", "Independent settings row and progress, slider and toast comparisons", "Next.js, Nuxt and SvelteKit production shells", "Chromium, Firefox and WebKit production component checks", "Full static catalog and pinned SDK validator"],
     "phaseMs": {"settingsRows": 36926.732, "progress": 32345.678, "slider": 38031.315, "toast": 26221.807}
+  },
+  "settingsCardRemoteRun": {
+    "revision": "ef3d1e335643fc628be8d6989877863255fe3136",
+    "run": "https://github.com/vypdev/ha-ui/actions/runs/47200124203",
+    "result": "failure",
+    "passed": ["Strict checks", "All four coverage metrics at 100 percent globally and per authored file", "Reproducible archives and installed core", "Three reference pages and independent registrations", "Four installed framework bindings", "Independent radio, radio group, Chip, Badge and settings row comparisons", "Installed progress, slider and toast comparisons"],
+    "timeoutsMs": {"menu": 180000, "expansion": 180000},
+    "remaining": "Menu and Expansion exhausted their existing phase deadlines. The run did not reach later production checks. The preceding full successful revision remains 1b19ba2."
   },
   "registryDesktopHeaderAndSurfaceQualification": {
     "reference": "Home Assistant Core 2026.11.3 / frontend 20261028.8 in the isolated lab. Stock and installed pages use the same 30 synthetic records, local badges, theme and Spanish locale. The lab locale was restored and read back.",

@@ -16,16 +16,16 @@ export const initialArgs: PickerArgs = {kind: 'entity', value: null, empty: fals
 
 const translations = {
   en: {
-    entity: 'Entity', area: 'Area', icon: 'Icon', color: 'Color', lamp: 'Desk lamp', power: 'Power meter', blind: 'Window shade',
+    entity: 'Entity', area: 'Area', icon: 'Icon', color: 'Color', generic: 'Time zone', lamp: 'Desk lamp', power: 'Power meter', blind: 'Window shade',
     hallway: 'Hallway', upstairs: 'Upstairs', kitchen: 'Kitchen', office: 'Study',
     selectEntity: 'Select an entity', selectArea: 'Select an area', selectIcon: 'Select an icon', selectColor: 'Select a color', details: 'Reference devices',
-    bulb: 'Light bulb', door: 'Door', sun: 'Sun',
+    bulb: 'Light bulb', door: 'Door', sun: 'Sun', mexicoCity: 'Mexico City',
   },
   es: {
-    entity: 'Entidad', area: 'Área', icon: 'Icono', color: 'Color', lamp: 'Lámpara de escritorio', power: 'Medidor de potencia', blind: 'Persiana',
+    entity: 'Entidad', area: 'Área', icon: 'Icono', color: 'Color', generic: 'Zona horaria', lamp: 'Lámpara de escritorio', power: 'Medidor de potencia', blind: 'Persiana',
     hallway: 'Recibidor', upstairs: 'Primera planta', kitchen: 'Cocina', office: 'Despacho',
     selectEntity: 'Seleccionar una entidad', selectArea: 'Seleccionar un área', selectIcon: 'Seleccionar un icono', selectColor: 'Seleccionar un color', details: 'Dispositivos de referencia',
-    bulb: 'Bombilla', door: 'Puerta', sun: 'Sol',
+    bulb: 'Bombilla', door: 'Puerta', sun: 'Sol', mexicoCity: 'Ciudad de México',
   },
 };
 
@@ -55,8 +55,13 @@ export function renderExample(controls: PickerArgs, context: {globals: Record<st
       {id: 'mdi:white-balance-sunny', label: t.sun, iconPath: glyphs.sun, keywords: ['weather']},
     ],
     color: undefined,
+    generic: [
+      {id: 'Europe/Madrid', label: 'Madrid', description: 'Europe/Madrid'},
+      {id: 'America/Mexico_City', label: t.mexicoCity, description: 'America/Mexico_City'},
+      {id: 'UTC', label: 'UTC'},
+    ],
   };
-  const placeholders = {entity: t.selectEntity, area: t.selectArea, icon: t.selectIcon, color: t.selectColor};
+  const placeholders = {entity: t.selectEntity, area: t.selectArea, icon: t.selectIcon, color: t.selectColor, generic: t.generic};
   return catalogExample(controls, (args, update) => {
     const state = pickerState({
       kind: args.kind, label: t[args.kind], value: args.value, disabled: args.disabled, locale,
