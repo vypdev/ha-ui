@@ -410,8 +410,8 @@ document.querySelector('main')!.append(form);`);
 
 // Every family consumes the same verified archives. A visual failure in one
 // family must still leave the other families' results available for review.
-function installedFamily(name:string, qualify:()=>Promise<unknown>){
-  test(name,{timeout:180_000},async()=>{
+function installedFamily(name:string, qualify:()=>Promise<unknown>, timeout=180_000){
+  test(name,{timeout},async()=>{
     assert.equal(installedCohortQualified,true,'The base phase must verify the installed archives first');
     await qualify();
   });
@@ -431,4 +431,4 @@ installedFamily('installed public badges match independent original HA and nativ
 installedFamily('installed settings rows match independent original HA without replacing projected controls',()=>qualifyPackedSettings(root));
 installedFamily('installed progress matches independent original HA and exposes controlled accessible values',()=>qualifyPackedProgress(root));
 installedFamily('installed sliders match independent original HA and preserve keyboard, pointer and form state',()=>qualifyPackedSlider(root));
-installedFamily('installed toasts match independent original HA and preserve live recovery and dismissal',()=>qualifyPackedToast(root));
+installedFamily('installed toasts match independent original HA and preserve live recovery and dismissal',()=>qualifyPackedToast(root),240_000);

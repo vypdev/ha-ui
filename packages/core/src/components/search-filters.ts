@@ -343,9 +343,10 @@ export class HaSearchFilters extends LitElement {
       :host([data-vyp-ha-table-toolbar]) .commands {flex: none; flex-wrap: nowrap;}
       :host([data-vyp-ha-table-toolbar]) .toggle {flex: none; white-space: nowrap;}
       :host([data-vyp-ha-table-toolbar]) .search {
-        flex-basis: 160px; min-inline-size: min-content; min-block-size: 32px;
-        border-radius: var(--ha-border-radius-lg, 10px);
+        flex-basis: 160px; min-inline-size: min-content; block-size: 32px; min-block-size: 32px;
+        border-radius: 10px;
       }
+      :host([data-vyp-ha-table-toolbar]) .search input {block-size: 100%;}
       :host([data-vyp-ha-table-toolbar]) .clear {position: relative; min-block-size: 30px;}
       :host([data-vyp-ha-table-toolbar]) .clear::after {
         content: ''; position: absolute; inset-block: -7px; inset-inline: 0;

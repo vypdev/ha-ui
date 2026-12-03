@@ -1246,7 +1246,11 @@ async function exerciseQueryTouch(browser: Browser, url: string, width: 320 | 87
       await input.blur();
       const inputBox = (await input.boundingBox())!;
       const clearBox = (await clear.boundingBox())!;
-      assert.equal((await search.boundingBox())?.height, compact ? 40 : 32);
+      assert.deepEqual(await search.evaluate(node => {
+        const style = getComputedStyle(node);
+        return [node.getBoundingClientRect().height, style.borderRadius];
+      }), compact ? [40, '8px'] : [32, '10px']);
+      assert.equal(inputBox.height, compact ? 38 : 30);
       assert.equal(clearBox.height, compact ? 44 : 30);
       assert.equal(clearBox.width, compact ? 32 : 26);
       const gap = direction === 'ltr' ? clearBox.x - inputBox.x - inputBox.width : inputBox.x - clearBox.x - clearBox.width;

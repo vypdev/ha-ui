@@ -16693,6 +16693,43 @@
     },
     "remaining": "The shadow at 871 CSS pixels still depends on the desktop scroll composition in WebKit. A diagnostic override of the table overflow reduces the discrepancy. Desktop parity with operational scrolling, other whole-screen differences, physical devices, Companion and matching-head remote acceptance remain open."
   },
+  "registryDesktopSearchLineBoxQualification": {
+    "reference": "Isolated Home Assistant Core 2026.11.3 / frontend 20261028.8. Stock and installed apps use the same 30 synthetic records and local brand assets. English uses LTR and Spanish uses forced RTL. The lab locale was restored and read back after each run.",
+    "baseline": {"revision": "32b00ab571f80d95067e993971a19f1ba168ae0c", "coreArchiveSha256": "cb05226f0ad42f806e69349b5438336740488316ce581ebcc7f05f73b864a46d"},
+    "candidate": {"searchFiltersSourceSha256": "522e962e657996ffd6ca80d75c0412da8f0ac8c3cc6f3e8505f2406a42b12d25", "installedJourneySourceSha256": "3fb363a83ea85a1dc118d4e0398d7327fc96844c1252bc916b4850942c27d800", "coreCohort": "sha256:282eae28fc8da9ddff5afd6a91b011e63c0f4dedf017670f9081affb3cfb5fe7", "reproducibleCoreArchiveSha256": "ce9a0a8098c3907244ceb68f8fd1fe274315fe92d62526de49555936d73f37e8"},
+    "change": "The desktop table search uses a 32 CSS pixel frame with a 10 pixel radius and the input fills its 30 pixel content box. A fixed frame height alone left the Chromium text one pixel too high. Setting only the input percentage height moved text in all three engines. The paired change resolves the stock text position with the same reduced-motion and font settings. Compact installed assertions verify the separate 40 pixel frame, 8 pixel radius and 38 pixel input.",
+    "matrix": {
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "engines": {"chromium": "156.0.8078.4", "firefox": "157.0", "webkit": "27.2"},
+      "viewportWidthsCssPixels": [360, 871, 1280],
+      "heightCssPixels": 840,
+      "themes": ["light", "dark"],
+      "stages": ["resting", "search"],
+      "configurations": 36,
+      "pairedVisualStages": 72,
+      "exactCandidateQueryTextCrops": 72,
+      "matchingFrameRadii": 72,
+      "matchingRowOrderAndGeometry": 72,
+      "improvedWholeFrames": 48,
+      "wholeFramePixelsChangedBeforeAndAfter": {"chromium": [54250, 39803], "firefox": [5693, 2869], "webkit": [39134, 36286]},
+      "chromiumQueryCropPixelsChangedBeforeAndAfter": [12232, 0],
+      "chromiumLight1280LtrWholeFrameBeforeAndAfter": {"resting": [1014, 169], "search": [1033, 209]},
+      "compactResidual": "The Chromium dark LTR resting and search frames each show six additional changed pixels at 360 CSS pixels. Their text and action crops still match the corresponding baseline counts."
+    },
+    "installedReferencePages": {"pages": ["list", "detail", "edit"], "engines": ["Chromium", "Firefox", "WebKit"], "contexts": ["standalone", "same document", "separately served frame"], "externalRequests": 0},
+    "sourceVerification": {"workspaceCheck": "passed", "targetedBrowserTestsPassed": 29},
+    "receiptSha256": {"englishInitialPartialRun": "d2a6c8ea65e98e1062572145ee649f4ee88d688affea843605dbb2d8b3aa3013", "englishRemainingConfigurations": "981333997f08b9f8d5fb4f123890482aee586ec8fba2f9534115b367be58e8e5", "spanishForcedRtl": "37ab5dcd5dc5c6faff7456ae4bc3292b3769b00b023e78e06c0455ad94004fa1", "isolatedSearchStyleProbe": "c863fe13d45d7372954348bd0f062d78540bf6935e8940e66fbe9a1f1ace9669", "installedReferencePages": "ed97cc09356ed3676869c6d23267d79b46a34c5b7eea99a06461f250df544ec0"},
+    "remaining": "The overall screen shows residual differences including the desktop WebKit action shadow. Physical touch, Companion and matching-head remote acceptance remain open."
+  },
+  "registryServiceWholePageObservation": {
+    "reference": "Home Assistant Core 2026.11.3 / frontend 20261028.8, Chromium 156.0.8078.4, 360 by 840 CSS pixels at device pixel ratio 1. The synthetic service is present in the stock registry. The installed projection contains the service, related links, one disabled control, five disabled sensors and an empty logbook.",
+    "coreArchiveSha256": "cb05226f0ad42f806e69349b5438336740488316ce581ebcc7f05f73b864a46d",
+    "wholeFramePixelsChanged": {"light": {"filteredList": 523, "detail": 30427, "editor": 7477}, "dark": {"filteredList": 543, "detail": 29122, "editor": 6212}},
+    "editorBoundsCssPixels": [0, 373.4375, 360, 466.5625],
+    "editorBehavior": "The projected and stock editor bounds match in both themes. Cancel returns focus to the opener in both applications.",
+    "scope": "The service title wraps to two lines in stock and truncates in the installed example. The example uses a different integration label and omits the stock logo and Configuration card. The frame counts include the different projected data and placement.",
+    "receiptSha256": "790808d4702805c3b9cf3fb148c1591775bde0f0e6d6e52f90f8242a926715a0"
+  },
   "registryDesktopHeaderAndSurfaceQualification": {
     "reference": "Home Assistant Core 2026.11.3 / frontend 20261028.8 in the isolated lab. Stock and installed pages use the same 30 synthetic records, local badges, theme and Spanish locale. The lab locale was restored and read back.",
     "upstream": ["https://github.com/home-assistant/frontend/blob/20261028.8/src/layouts/hass-tabs-subpage.ts", "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/data-table/ha-data-table.ts"],
@@ -18133,6 +18170,16 @@
     "remainingSteps": "Specification validation and evidence upload both succeeded. The job-level deadline was crossed during completion.",
     "jobTimeoutMinutes": 45,
     "policy": "The workflow has additional time for the complete job. Individual phases retain their existing deadlines and requirements. Final-revision remote acceptance remains pending."
+  },
+  "installedToastRemoteDeadline": {
+    "baselineRevision": "32b00ab571f80d95067e993971a19f1ba168ae0c",
+    "run": "https://github.com/vypdev/ha-ui/actions/runs/47180872253",
+    "installedPhasesPassed": 18,
+    "toastPhase": {"conclusion": "timed out", "elapsedMs": 192081, "deadlineMs": 180000},
+    "candidateToastDeadlineMs": 240000,
+    "otherInstalledFamilyDeadlineMs": 180000,
+    "localInstalledToast": {"platform": "macOS ARM64", "engines": ["Chromium 156.0.8078.4", "Firefox 157.0", "WebKit 27.2"], "phaseMs": 106875, "exactWholeFrames": 30, "assertions": "Live alert and status, vetoed recovery, keyboard recovery and dismissal pass in all three engines using the reproducible registry search candidate archive.", "receiptSha256": "843fef49cfd61c504ede8cebc2b493aa6e662cb947737211a1be6d08934d976f"},
+    "status": "The Toast phase needs matching-head remote acceptance. The candidate runs the same frame and native recovery assertions with a four-minute phase deadline."
   },
   "installedChipBadgeVisualExecution": {
     "baselineRevision": "6aea0c4268c440f9235f5fcd8f8b96e918760bc3",
