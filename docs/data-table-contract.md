@@ -28,6 +28,11 @@ table.addEventListener('ha-data-table-request', event => {
 
 Columns and row IDs are stable and unique. Cell values are literal text, finite numbers, booleans or null. Row and action icons are validated SVG paths. Rows and action labels can contain literal text such as markup. The renderer displays it as text. Sorting is stable, uses the supplied locale, and keeps missing values at the end. Groups are ordered by their values, with the current direction when sorted by the grouping column. A collapsed group keeps its header visible. Page numbers are zero-based in the model and one-based in the UI.
 
+In the integrated search toolbar, **Sort by** stays open when a column is chosen.
+Choosing it again switches direction. The selected column exposes its direction
+as an accessible description. Rows and the selected option follow the accepted
+`sort` state, including when a request is vetoed or accepted asynchronously.
+
 With an active grouping column, the Group by menu offers **Collapse all groups** and
 **Expand all groups**. Both send a cancelable `groups-toggle` request with `expanded`
 and the unique group keys from the supplied rows before pagination. A missing group

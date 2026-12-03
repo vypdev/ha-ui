@@ -19,6 +19,8 @@ vyp-ha-app-shell:has(.reference-device-list[data-reference-registry-list])::part
   padding-block-end: calc(80px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
   scroll-padding-block-end: 80px;
 }
+.reference-registry-status {display: inline-flex; vertical-align: middle;}
+.reference-registry-status svg {inline-size: 24px; block-size: 24px; fill: currentColor;}
 
 .reference-brand-dialog {--dialog-content-padding: 0;}
 

@@ -36,12 +36,17 @@ test('menu presentation accepts grouped items and a link-only navigation chevron
  }
 });
 test('menu choices snapshot one accepted checked command',()=>{
- const first={id:'area',label:'Area',checked:true},second={id:'none',label:'No grouping',checked:false};
+ const first={id:'area',label:'Area',description:'Ascending',checked:true},second={id:'none',label:'No grouping',checked:false};
  const state=menuState(input({items:[first,second]}));
  expect(state.items.map(item=>item.checked)).toEqual([true,false]);
+ expect(state.items[0].description).toBe('Ascending');
+ expect(state.items[1]).not.toHaveProperty('description');
  expect(menuState(state)).toEqual(state);
  for(const choices of [[{...first,checked:'true'}],[{...first,href:'#area'}],[first,{...second,checked:true}]]){
   invalid(()=>menuState(input({items:choices})));
+ }
+ for(const description of ['', 'Sort\norder', 'x'.repeat(257), 2]){
+  invalid(()=>menuState(input({items:[{...first,description}]})));
  }
 });
 test('vertical focus wraps and skips disabled entries without invoking or selecting anything',()=>{

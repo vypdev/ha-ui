@@ -64,6 +64,9 @@ commands expose `menuitemradio` and announce the accepted choice. At most one
 command can be checked. The application updates the checked state when it
 accepts a choice.
 
+An optional `description` adds up to 256 Unicode characters of accessible
+context to a menu item. The visible label and typeahead use `label`.
+
 `ha-menu-request` carries `{open, reason}`. Reasons are `trigger`, `keyboard`,
 `escape`, `outside`, `blur`, `select` and `unavailable`; opening is valid only for
 trigger or keyboard requests. `ha-menu-select` carries `{id, kind}` where kind

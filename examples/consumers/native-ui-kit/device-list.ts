@@ -9,6 +9,7 @@ import {createRegistryFilters} from './registry-filters.js';
 import {createRegistryLabelRows} from './registry-label-rows.js';
 
 // Material Design Icons 7.4.47 from Pictogrammers, Apache 2.0.
+const disabledPath = 'M12 2C17.5 2 22 6.5 22 12S17.5 22 12 22 2 17.5 2 12 6.5 2 12 2M12 4C10.1 4 8.4 4.6 7.1 5.7L18.3 16.9C19.3 15.5 20 13.8 20 12C20 7.6 16.4 4 12 4M16.9 18.3L5.7 7.1C4.6 8.4 4 10.1 4 12C4 16.4 7.6 20 12 20C13.9 20 15.6 19.4 16.9 18.3Z';
 const batteryPaths = {
   level: [
     "M14 20H6V6H14M14.67 4H13V2H7V4H5.33C4.6 4 4 4.6 4 5.33V20.67C4 21.4 4.6 22 5.33 22H14.67C15.4 22 16 21.4 16 20.67V5.33C16 4.6 15.4 4 14.67 4M21 7H19V13H21V8M21 15H19V17H21V15Z",
@@ -38,6 +39,10 @@ const batteryPaths = {
   ],
   binaryLow: "M13 14H11V8H13M13 18H11V16H13M16.7 4H15V2H9V4H7.3C6.6 4 6 4.6 6 5.3V20.6C6 21.4 6.6 22 7.3 22H16.6C17.3 22 17.9 21.4 17.9 20.7V5.3C18 4.6 17.4 4 16.7 4Z",
 };
+
+function validTimestamp(value: number | undefined): value is number {
+  return typeof value === 'number' && Number.isFinite(new Date(value).getTime());
+}
 
 function batteryValue(value: Device['battery']) {
   if (typeof value === 'boolean') return value;
@@ -169,6 +174,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
   const batteries = new Map<string, {element: HTMLSpanElement; signature: string}>();
   const parents = new Map<string, HTMLDivElement>();
   const parentCells = new Map<string, HTMLSpanElement>();
+  const metadataCells = new Map<string, HTMLElement>();
   let current: {devices: readonly Device[]; copy: Copy; locale: string; dark: boolean; direction: 'ltr' | 'rtl'};
 
   function updateIcons(devices: readonly Device[], dark: boolean) {
@@ -283,6 +289,60 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
     }
   }
 
+  function updateMetadata(devices: readonly Device[], copy: Copy, locale: string) {
+    const active = new Set<string>();
+    if (columnLayout) {
+      const {hidden} = columnLayout;
+      const year = new Date().getFullYear();
+      const time = {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'} as const;
+      const shortTime = new Intl.DateTimeFormat(locale, time);
+      const withYear = new Intl.DateTimeFormat(locale, {...time, year: 'numeric'});
+      for (const {id, registration} of devices) {
+        const timestamps = {created: registration?.createdAt, modified: registration?.modifiedAt};
+        for (const [key, value] of Object.entries(timestamps)) {
+          if (hidden.includes(key) || !validTimestamp(value)) continue;
+          const date = new Date(value), slot = `cell-${key}:${id}`;
+          active.add(slot);
+          let cell = metadataCells.get(slot) as HTMLTimeElement | undefined;
+          if (!cell) {
+            cell = document.createElement('time');
+            cell.slot = slot;
+            element.append(cell);
+            metadataCells.set(slot, cell);
+          }
+          cell.dateTime = date.toISOString();
+          cell.textContent = (date.getFullYear() === year ? shortTime : withYear).format(date);
+        }
+        if (registration?.enabled !== false || hidden.includes('status')) continue;
+        const slot = `cell-status:${id}`;
+        active.add(slot);
+        let icon = metadataCells.get(slot);
+        if (!icon) {
+          icon = document.createElement('span');
+          icon.className = 'reference-registry-status';
+          icon.slot = slot;
+          icon.tabIndex = 0;
+          icon.setAttribute('role', 'img');
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          const path = document.createElementNS(svg.namespaceURI, 'path');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('aria-hidden', 'true');
+          path.setAttribute('d', disabledPath);
+          svg.append(path);
+          icon.append(svg);
+          element.append(icon);
+          metadataCells.set(slot, icon);
+        }
+        icon.title = copy.registryDisabledFilter;
+        icon.setAttribute('aria-label', copy.registryDisabledFilter);
+      }
+    }
+    for (const [slot, cell] of metadataCells) if (!active.has(slot)) {
+      cell.remove();
+      metadataCells.delete(slot);
+    }
+  }
+
   function refresh(devices: readonly Device[], copy: Copy, locale: string, dark: boolean, direction: 'ltr' | 'rtl') {
     if (current && current.locale !== locale) collapsed = [];
     current = {devices, copy, locale, dark, direction};
@@ -310,7 +370,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
     const matches = entries.filter(({device, groupCells, parentName}) => {
       const searchTerms = [device.name, device.entityId, groupCells.area ?? copy.unassigned];
       if (registry) searchTerms.push(groupCells.integration ?? '', groupCells.floor ?? '', parentName ?? '',
-        device.registration?.model ?? '', device.registration?.manufacturer ?? '');
+        device.registration?.model ?? '', device.registration?.manufacturer ?? '', device.registration?.version ?? '');
       return searchTerms.some(value => value.toLocaleLowerCase(locale).includes(needle));
     });
     const filtered = matches.map(({device}) => device);
@@ -318,6 +378,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
       updateIcons(filtered, dark);
       updateBatteries(filtered, copy, locale);
       updateParents(matches, copy);
+      updateMetadata(filtered, copy, locale);
       labelRows?.update(filtered, getLabels(copy), copy.registryLabels, locale);
     }
     const searchTemplate = available.length === 1 ? copy.registrySearchOne : copy.registrySearchMany;
@@ -347,20 +408,30 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
           minWidth: 120, empty: 'blank', defaultHidden: true, projected: true},
         {id: 'manufacturer', label: copy.registryManufacturer, sortable: true, groupable: true, minWidth: 120},
         {id: 'model', label: copy.registryModel, sortable: true, minWidth: 120},
+        {id: 'firmware', label: copy.registryFirmware, sortable: true, minWidth: 120, empty: 'blank', defaultHidden: true},
         {id: 'battery', label: copy.registryBattery, sortable: true, numeric: true, showNarrow: true, projected: true, width: 101, narrowWidth: 101},
+        {id: 'created', label: copy.registryCreated, sortable: true, minWidth: 128, empty: 'blank', defaultHidden: true, projected: true},
+        {id: 'modified', label: copy.registryModified, sortable: true, minWidth: 128, empty: 'blank', defaultHidden: true, projected: true},
+        {id: 'status', label: copy.registryState, sortable: true, width: 80, defaultHidden: true, projected: true},
       ] : [{id: 'name', label: copy.name, sortable: true},
         {id: 'area', label: copy.area, sortable: true, groupable: true},
         {id: 'temperature', label: copy.temperature, numeric: true, showNarrow: true, width: 112,
           ...(selectionMode ? {} : {narrowWidth: 96})}],
-      rows: matches.map(({device, groupCells}) => ({
-        id: device.id, iconPath: temperaturePath, openable: true, actions: registry ? [] : [{id: 'edit', label: copy.edit}],
-        cells: registry ? {
-          name: device.name, ...groupCells, model: device.registration?.model || copy.registryUnknown,
-          battery: batteryValue(device.battery),
-        } : {name: device.name, area: groupCells.area, temperature: formatStateDisplay(stateDisplayState({
-          locale, state: device.temperature === null ? {kind: 'unavailable'} : {kind: 'number', value: device.temperature, unit: '°C'},
-        }))},
-      })),
+      rows: matches.map(({device, groupCells}) => {
+        const registration = device.registration;
+        return {
+          id: device.id, iconPath: temperaturePath, openable: true, actions: registry ? [] : [{id: 'edit', label: copy.edit}],
+          cells: registry ? {
+            name: device.name, ...groupCells, model: registration?.model || copy.registryUnknown, firmware: registration?.version || null,
+            battery: batteryValue(device.battery),
+            created: validTimestamp(registration?.createdAt) ? registration.createdAt : null,
+            modified: validTimestamp(registration?.modifiedAt) ? registration.modifiedAt : null,
+            status: registration?.enabled === false ? copy.registryDisabledFilter : null,
+          } : {name: device.name, area: groupCells.area, temperature: formatStateDisplay(stateDisplayState({
+            locale, state: device.temperature === null ? {kind: 'unavailable'} : {kind: 'number', value: device.temperature, unit: '°C'},
+          }))},
+        };
+      }),
     });
   }
 

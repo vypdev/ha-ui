@@ -6,6 +6,7 @@ export type MenuReason='trigger'|'keyboard'|'escape'|'outside'|'blur'|'select'|'
 export interface MenuItem {
  readonly id:string;
  readonly label:string;
+ readonly description?:string;
  readonly href:string|null;
  readonly disabled:boolean;
  readonly current:boolean;
@@ -32,14 +33,16 @@ export function menuState(raw:unknown):MenuState{
   const length=source.length,items:MenuItem[]=[];if(!Number.isSafeInteger(length)||length<1||length>256)throw new MenuInputError();
   for(let index=0;index<length;index++){
    if(!Object.hasOwn(source,index))throw new MenuInputError();
-   const {id,label:itemLabel,href,disabled:itemDisabled,current=false,checked,danger=false,iconPath,
+   const {id,label:itemLabel,description,href,disabled:itemDisabled,current=false,checked,danger=false,iconPath,
     separatorBefore=false,navigationChevron=false}=record(source[index],
-    ['id','label','href','disabled','current','checked','danger','iconPath','separatorBefore','navigationChevron'],['id','label']);
+    ['id','label','description','href','disabled','current','checked','danger','iconPath','separatorBefore','navigationChevron'],['id','label']);
    if(typeof danger!=='boolean'||typeof separatorBefore!=='boolean'||typeof navigationChevron!=='boolean')throw new MenuInputError();
    const item=interactiveRowState({id,label:itemLabel,href,disabled:itemDisabled,current,iconPath});
    if(navigationChevron&&item.href===null)throw new MenuInputError();
    if(checked!==undefined&&(typeof checked!=='boolean'||item.href!==null))throw new MenuInputError();
+   if(description!==undefined&&!presentationText(description,256))throw new MenuInputError();
    items.push(Object.freeze({id:item.id,label:item.label,href:item.href,disabled:item.disabled,current:item.current,danger,...(checked===undefined?{}:{checked}),
+    ...(description===undefined?{}:{description}),
     iconPath:item.iconPath,...(separatorBefore?{separatorBefore:true}:{}),...(navigationChevron?{navigationChevron:true}:{})}));
   }
   if(new Set(items.map(item=>item.id)).size!==length||items.filter(item=>item.current).length>1||items.filter(item=>item.checked).length>1)throw new MenuInputError();

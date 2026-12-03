@@ -902,6 +902,24 @@ async function exerciseDeviceRelationships(page: Page, url: string) {
   assert.equal(await table.getByRole('row').count(), 2);
   await query.fill('');
 
+  const sortBy = (column: string) => table.getByRole('button', {name: `Sort by ${column}`, exact: true});
+  const sortOption = (column: string) => table.getByRole('menuitemradio', {name: column, exact: true});
+  const orderedDevices = () => table.locator('.row-command').evaluateAll(rows => rows.map(row => row.textContent?.trim()));
+  await sortBy('Device').press('Enter');
+  for (const column of ['Firmware', 'Created', 'Modified', 'Status']) await sortOption(column).waitFor();
+  await sortOption('Created').click();
+  assert.equal(await sortOption('Created').getAttribute('aria-description'), 'Ascending');
+  assert.deepEqual(await orderedDevices(), ['Main hub', 'Child sensor', 'Via bridge']);
+  await sortOption('Created').press('Enter');
+  assert.equal(await sortOption('Created').getAttribute('aria-description'), 'Descending');
+  assert.deepEqual(await orderedDevices(), ['Child sensor', 'Main hub', 'Via bridge']);
+  await sortOption('Created').press('Escape');
+  assert.equal(await sortBy('Created').evaluate(button => button.matches(':focus')), true);
+  await query.fill('2.3.4');
+  await child.waitFor();
+  assert.deepEqual(await orderedDevices(), ['Child sensor']);
+  await query.fill('');
+
   const group = table.getByRole('button', {name: 'Group by', exact: true});
   const choice = (name: string) => page.getByRole('menuitemradio', {name, exact: true});
   const action = (name: string) => page.getByRole('menuitem', {name, exact: true});
@@ -932,15 +950,26 @@ async function exerciseDeviceRelationships(page: Page, url: string) {
   await table.getByRole('button', {name: 'Customize table', exact: true}).click();
   const columns = table.locator('vyp-ha-dialog.column-settings');
   await columns.getByRole('dialog', {name: 'Customize', exact: true}).waitFor();
-  await columns.getByRole('button', {name: 'Show column Floor', exact: true}).click();
-  await columns.getByRole('button', {name: 'Show column Parent device', exact: true}).click();
+  for (const column of ['Floor', 'Parent device', 'Firmware', 'Created', 'Modified', 'Status']) {
+    await columns.getByRole('button', {name: `Show column ${column}`, exact: true}).click();
+  }
   await columns.getByRole('button', {name: 'Done', exact: true}).click();
   await childRow.getByRole('cell', {name: 'Main hub', exact: true}).waitFor();
+  await childRow.getByRole('cell', {name: '2.3.4', exact: true}).waitFor();
+  await table.locator('time[slot="cell-created:child"][datetime="2025-02-02T12:00:00.000Z"]').waitFor();
+  await table.locator('time[slot="cell-modified:child"][datetime="2025-03-02T12:00:00.000Z"]').waitFor();
   await bridgeRow.getByRole('cell', {name: 'Basement', exact: true}).waitFor();
   assert.equal(await table.locator('span[slot="cell-parent:hub"]').textContent(), '');
 
   await table.getByRole('button', {name: 'Filters', exact: true}).click();
   const filters = page.getByRole('complementary', {name: 'Filters', exact: true});
+  await filters.getByRole('button', {name: 'Status', exact: true}).click();
+  const disabled = filters.getByRole('checkbox', {name: 'Disabled', exact: true});
+  await disabled.check();
+  const disabledRow = table.getByRole('row').filter({has: page.getByRole('button', {name: 'Disabled relay', exact: true})});
+  await disabledRow.getByRole('cell', {name: 'Disabled', exact: true}).waitFor();
+  await disabled.uncheck();
+  await disabledRow.waitFor({state: 'hidden'});
   await filters.getByRole('button', {name: 'Areas', exact: true}).click();
   await filters.getByRole('checkbox', {name: 'Machine room', exact: true}).check();
   await filters.getByRole('button', {name: 'Integrations', exact: true}).click();
@@ -1505,12 +1534,17 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
       const secondary = {id:'diagnostics-entry', domain:'diagnostics', label:'Diagnostics', href:'#diagnostics-entry',
         icon:{light:'./context-dark.svg', dark:'./context-light.svg'}};
       const devices = [
-        {id:'hub', name:'Main hub', entityId:'sensor.hub', area:'room', temperature:null, integrations:[]},
+        {id:'hub', name:'Main hub', entityId:'sensor.hub', area:'room', temperature:null, integrations:[],
+          registration:{kind:'device', originalName:'Main hub', model:'', manufacturer:'', version:'1.0', enabled:true, labels:[],
+            createdAt:Date.UTC(2025,0,1,12)}},
         {id:'bridge', name:'Via bridge', entityId:'sensor.bridge', area:null, viaDeviceId:'hub', temperature:null, integrations:[]},
         {id:'child', name:'Child sensor', entityId:'sensor.child', area:null, parentDeviceId:'hub', temperature:null,
           integrations:[secondary, primary], primaryIntegrationId:primary.id,
-          registration:{kind:'device', originalName:'Child sensor', model:'', manufacturer:'', version:'', enabled:true, labels:[],
+          registration:{kind:'device', originalName:'Child sensor', model:'', manufacturer:'', version:'2.3.4', enabled:true, labels:[],
+            createdAt:Date.UTC(2025,1,2,12), modifiedAt:Date.UTC(2025,2,2,12),
             detail:{menu:[], related:[], disabledControls:[], disabledSensors:[]}}},
+        {id:'disabled', name:'Disabled relay', entityId:'switch.disabled', area:null, temperature:null, integrations:[],
+          registration:{kind:'device', originalName:'Disabled relay', model:'', manufacturer:'', version:'', enabled:false, labels:[]}},
       ];
       const app = mountConfiguration(document.querySelector('#device-context'), {context:'embedded', deviceList:'registry',
         appearance:{version:1, revision:0, locale:'en', theme:'light'}, devices, save:async()=>{},

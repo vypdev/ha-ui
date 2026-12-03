@@ -375,7 +375,9 @@ test('combines the toolbar at desktop width and adapts to both a docked pane and
     {id: 'area', label: 'Area', mode: 'multiple', options: [{id: 'hall', label: 'Hall'}, {id: 'garage', label: 'Garage'}]},
   ], results: {phase: 'ready', count: 4}});
   const table = await mount({search, selectable: true}, 1024);
-  table.addEventListener('ha-data-table-request', event => {table.state = acceptView(table.state!, event.detail);});
+  table.addEventListener('ha-data-table-request', event => {
+    if (!event.defaultPrevented) table.state = acceptView(table.state!, event.detail);
+  });
   table.addEventListener('ha-search-filters-request', event => {
     const intent = event.detail;
     if (intent.kind === 'filter-pane') table.state = {...table.state!, search: {...search, filtersOpen: intent.open}};
@@ -434,9 +436,24 @@ test('combines the toolbar at desktop width and adapts to both a docked pane and
   expect(table.state?.groupBy).toBe('area');
   await expect.element(button('Group by Area')).toBeVisible();
   await click('Sort by');
-  await page.getByRole('menuitem', {name: 'Entity', exact: true}).click();
+  const sortEntity = page.getByRole('menuitemradio', {name: 'Entity', exact: true});
+  await sortEntity.click();
   expect(table.state?.sort?.column).toBe('name');
-  await expect.element(button('Sort by Entity')).toBeVisible();
+  const sorted = button('Sort by Entity');
+  await expect.element(sorted).toBeVisible();
+  await expect.element(sortEntity).toHaveAttribute('aria-checked', 'true');
+  await expect.element(sortEntity).toHaveAccessibleDescription('Ascending');
+  table.addEventListener('ha-data-table-request', event => event.preventDefault(), {capture: true, once: true});
+  await userEvent.keyboard('{Enter}');
+  await expect.element(sortEntity).toHaveAccessibleDescription('Ascending');
+  await userEvent.keyboard('{Enter}');
+  await expect.element(sortEntity).toHaveAccessibleDescription('Descending');
+  expect(sortEntity.element().matches(':focus')).toBe(true);
+  await userEvent.keyboard('{Space}');
+  await expect.element(sortEntity).toHaveAccessibleDescription('Ascending');
+  await userEvent.keyboard('{Escape}');
+  await expect.element(sortEntity).not.toBeInTheDocument();
+  await expect.poll(() => sorted.element().matches(':focus')).toBe(true);
   table.style.width = '780px';
   const searchFrame = searchRoot.querySelector('.search')!;
   expect(searchFrame.getBoundingClientRect().height).toBe(40);
@@ -474,7 +491,7 @@ test('combines the toolbar at desktop width and adapts to both a docked pane and
   const sortTrigger = button('Sort by Entity').element();
   expect(sortTrigger.getBoundingClientRect().right).toBeLessThanOrEqual(rail.getBoundingClientRect().right);
   await userEvent.keyboard('{Enter}');
-  await expect.element(page.getByRole('menuitem', {name: 'Entity · Ascending'})).toBeVisible();
+  await expect.element(sortEntity).toHaveAccessibleDescription('Ascending');
   await userEvent.keyboard('{Escape}');
 
   await click('Exit selection mode');

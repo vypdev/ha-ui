@@ -26,7 +26,7 @@ export interface DataTableColumnLayout {
   readonly hidden: readonly string[];
   readonly showIcons: boolean;
 }
-export type DataTableAction = Omit<MenuItem, 'href' | 'current' | 'checked'>;
+export type DataTableAction = Omit<MenuItem, 'href' | 'current' | 'checked' | 'description'>;
 export interface DataTableRow {
   readonly id: string;
   readonly cells: Readonly<Record<string, DataTableCell>>;

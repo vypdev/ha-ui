@@ -69,6 +69,9 @@ export interface DeviceRegistration {
   readonly manufacturer: string;
   readonly version: string;
   readonly enabled: boolean;
+  /** Registry timestamps in Unix milliseconds. */
+  readonly createdAt?: number;
+  readonly modifiedAt?: number;
   readonly labels: readonly string[];
   readonly detail?: RegistryDetail;
 }
@@ -238,6 +241,7 @@ const english = {
   registrySections: 'Devices and services', sectionDevices: 'Devices', integrations: 'Integrations', entities: 'Entities', helpers: 'Helpers',
   integrationColumn: 'Integration', entityColumn: 'Entity', deviceColumn: 'Device', exampleIntegration: 'Example integration',
   registryManufacturer: 'Manufacturer', registryModel: 'Model', registryBattery: 'Battery', registryUnknown: '<unknown>',
+  registryFirmware: 'Firmware', registryCreated: 'Created', registryModified: 'Modified',
   registryFloor: 'Floor', registryParentDevice: 'Parent device', registryGroupingNone: "Don't group",
   registryCollapseAll: 'Collapse all', registryExpandAll: 'Expand all',
   registryNoIntegration: 'No integration', registryPartOf: 'Part of', registryVia: 'Via',
@@ -288,6 +292,7 @@ const spanish: Copy = {
   registrySections: 'Dispositivos y servicios', sectionDevices: 'Dispositivos', integrations: 'Integraciones', entities: 'Entidades', helpers: 'Ayudantes',
   integrationColumn: 'Integración', entityColumn: 'Entidad', deviceColumn: 'Dispositivo', exampleIntegration: 'Integración de ejemplo',
   registryManufacturer: 'Fabricante', registryModel: 'Modelo', registryBattery: 'Batería', registryUnknown: '<desconocido>',
+  registryFirmware: 'Firmware', registryCreated: 'Creado', registryModified: 'Modificado',
   registryFloor: 'Planta', registryParentDevice: 'Dispositivo padre', registryGroupingNone: 'No agrupar',
   registryCollapseAll: 'Contraer todo', registryExpandAll: 'Expandir todo',
   registryNoIntegration: 'Sin integración', registryPartOf: 'Parte de', registryVia: 'A través de',

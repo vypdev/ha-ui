@@ -412,7 +412,8 @@ export class HaDataTable extends LitElement {
       }}></vyp-ha-checkbox>`;
   }
   #menu(key: string, label: string, items: readonly Partial<MenuItem>[], request: (id: string) => boolean, trigger: 'icon' | 'button', integrated = false) {
-    const placement = integrated && key === 'group' ? 'bottom-start' : 'bottom-end';
+    const placement = integrated ? 'bottom-start' : 'bottom-end';
+    const keepOpen = integrated && key === 'sort';
     return html`<vyp-ha-menu .state=${menuState({label, items, open: this.#openMenu === key, disabled: this.#state!.disabled, placement, trigger})}
       @ha-menu-request=${(event: MenuRequestEvent) => {
         event.stopPropagation();
@@ -422,7 +423,7 @@ export class HaDataTable extends LitElement {
       }}
       @ha-menu-select=${(event: MenuSelectEvent) => {
         event.stopPropagation();
-        if (!request(event.detail.id)) event.preventDefault();
+        if (!request(event.detail.id) || keepOpen) event.preventDefault();
       }}>${integrated ? html`<svg slot="trigger-trailing" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d=${paths.menuDown}></path></svg>` : nothing}</vyp-ha-menu>`;
   }
   #selectionTool(state: DataTableState, inSearch = false) {
@@ -480,6 +481,11 @@ export class HaDataTable extends LitElement {
     const options = (columnsToShow: readonly DataTableColumn[]) => columnsToShow.map(({id, label}) => ({id: 'column-' + id, label}));
     const grouping = options(groupable).map(item => ({...item, checked: item.id === `column-${groupBy}`}));
     const ungrouped = {id: 'none', label: labels.clearGrouping, checked: groupBy === null};
+    const sorting = options(sortable).map(item => {
+      const direction = sort && item.id === `column-${sort.column}` ? sort.direction : undefined;
+      if (integrated) return {...item, checked: direction !== undefined, description: direction && labels[direction]};
+      return direction === undefined ? item : {...item, label: `${item.label} · ${labels[direction]}`};
+    });
     return html`
       ${groupable.length ? this.#menu('group', groupColumn ? `${labels.groupBy}${separator}${groupColumn.label}` : labels.groupBy,
         [
@@ -488,8 +494,7 @@ export class HaDataTable extends LitElement {
           {id: 'expand-all', label: labels.expandAllGroups!, iconPath: paths.expandAll, disabled: groupBy === null},
         ], id => this.#chooseGroup(id), 'button', integrated) : nothing}
       ${sortable.length ? this.#menu('sort', sortColumn ? `${labels.sortBy}${separator}${sortColumn.label}` : labels.sortBy,
-        options(sortable).map(item => sort && item.id === `column-${sort.column}` ? {...item, label: `${item.label} · ${labels[sort.direction]}`} : item),
-        id => this.#sort(id.slice(7)), 'button', integrated) : nothing}
+        sorting, id => this.#sort(id.slice(7)), 'button', integrated) : nothing}
     `;
   }
   #header(state: DataTableState, selection: boolean, sizing: ReadonlyMap<string, string>) {
