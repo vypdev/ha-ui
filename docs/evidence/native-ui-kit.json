@@ -953,7 +953,7 @@
       ],
       "scenario": "Data table exposes sort, selection, groups, pagination, row actions and narrow presentation with stable keyboard semantics.",
       "status": "partial",
-      "evidence": "The shared table implements sorting, grouping, app-controlled selection, pagination and row actions. All four installed bindings exercise these controls, honor a row-action veto and preserve projected content through sorting and pagination. Native desktop column offsets and widths and the compact reading order were independently measured. The registry uses projected branding and battery cells. The 99% battery presentation matched all 24 native raster crops, and the renderer retains the raw numeric value for sorting. The table exposes its scroll position, and the reference registry restores it with focus when returning from another route. The installed reference opens a device from its battery cell and preserves the query on return. The integrated row uses the current theme's text and primary colors for the native translucent hover and selection. See registryBatteryQualification, registryReturnQualification and registryFullPageRowInteractionQualification. The native toolbar, grouping and sort measurements are recorded in registryToolbarAndFloatingRasterQualification and registrySortMenuQualification. Full visual equivalence and physical-device validation remain open."
+      "evidence": "The shared table implements sorting, grouping, app-controlled selection, pagination and row actions. All four installed bindings exercise these controls, honor a row-action veto and preserve projected content through sorting and pagination. Native desktop column offsets and widths and the compact reading order were independently measured. The registry uses projected branding and battery cells. The 99% battery presentation matched all 24 native raster crops, and the renderer retains the raw numeric value for sorting. The table exposes its scroll position, and the reference registry restores it with focus when returning from another route. The installed reference opens a device from its battery cell and preserves the query on return. The integrated row uses the current theme's text and primary colors for the native translucent hover and selection. See registryBatteryQualification, registryReturnQualification and registryFullPageRowInteractionQualification. The native toolbar, grouping and sort measurements are recorded in registryToolbarAndFloatingRasterQualification and registrySortMenuQualification. The current Spanish matrix with 63 synthetic devices matches visible row order and geometry in all 132 resting, query and filtered comparisons. See installedRegistrySearchInlineEndQualification. Full visual equivalence and physical-device validation remain open."
     },
     {
       "id": "HAUI-NativeKit-I46-C037",
@@ -963,7 +963,7 @@
       ],
       "scenario": "Search/filter/action pattern exposes query, clear, active filters, result count, loading/empty/error and typed intents without owning data fetch.",
       "status": "partial",
-      "evidence": "The shared renderer and all four installed bindings implement controlled search, filter groups, counts, result states and commands. The integrated table filter pane matches the native 750/751 px available-width transition, with accordion groups, an adaptive modal and dock geometry. All 42 modal rectangles and 18 dock widths and inline offsets matched the installed original. The four registry groups and floor hierarchy match the original's combined result counts and rows in three engines, including through Supervisor Ingress. Standalone SearchFilters and the ready count, IME, veto, retry and toolbar focus remain covered. See registrySearchPlaceholderQualification, installedFilterPaneQualification and installedRegistryFacetsQualification. The installedCompactQueryGeometryAndTouch comparison matches the populated query box and clear glyph in all 48 cases and verifies 12 paired coarse-pointer journeys. The installedWideQueryGeometryAndTouch comparison aligns the first row in 24 wide touch cases and verifies query focus and clear activation at the adjacent targets. The installedIosRegistrySearch comparison verifies native iOS keyboard handling, viewport scale and zoom. The installedAndroidCompanionRegistryJourney verifies touch input, the search targets, live appearance, editor cancellation and rotation. The installedIosCompanionRegistryJourney verifies touch and text input at scale 1, live appearance, clear and editor cancellation in the official simulator build. Full-page raster, final remote CI and physical-device acceptance remain pending."
+      "evidence": "The shared renderer and all four installed bindings implement controlled search, filter groups, counts, result states and commands. The integrated table filter pane matches the native 750/751 px available-width transition, with accordion groups, an adaptive modal and dock geometry. All 42 modal rectangles and 18 dock widths and inline offsets matched the installed original. The four registry groups and floor hierarchy match the original's combined result counts and rows in three engines, including through Supervisor Ingress. Standalone SearchFilters and the ready count, IME, veto, retry and toolbar focus remain covered. See registrySearchPlaceholderQualification, installedFilterPaneQualification and installedRegistryFacetsQualification. The installedCompactQueryGeometryAndTouch comparison matches the populated query box and clear glyph in all 48 cases and verifies 12 paired coarse-pointer journeys. The installedWideQueryGeometryAndTouch comparison aligns the first row in 24 wide touch cases and verifies query focus and clear activation at the adjacent targets. The installedRegistrySearchInlineEndQualification matches all 132 query input rectangles and placeholders with the original, including the corrected 871 CSS pixel width, and verifies the clear target with trusted touch. The installedIosRegistrySearch comparison verifies native iOS keyboard handling, viewport scale and zoom. The installedAndroidCompanionRegistryJourney verifies touch input, the search targets, live appearance, editor cancellation and rotation. The installedIosCompanionRegistryJourney verifies touch and text input at scale 1, live appearance, clear and editor cancellation in the official simulator build. Full-page raster, final remote CI and physical-device acceptance remain pending."
     },
     {
       "id": "HAUI-NativeKit-I46-C038",
@@ -15741,6 +15741,57 @@
       "cleanup": "05099b782e98dd0fa4cf3621341459e513458db349c640fa9c5fba28a57585b0"
     },
     "remaining": "Physical Android and iOS including the iOS Companion software keyboard, whole-page raster agreement and final remote acceptance remain open."
+  },
+  "installedRegistrySearchInlineEndQualification": {
+    "reference": "Home Assistant OS 18.4, Core 2026.11.3 / frontend 20261028.8 in the isolated lab. The harness projects the same 63 synthetic devices, two battery readings and five integrations with their ten light and dark brand assets into both installed reference builds. The original shows Spanish naturally in LTR. The RTL runs invert the original layout while retaining its Spanish strings. The original lab language preference was restored. The registry was read without changing its records.",
+    "baselineRevision": "0636179b1e79bbb963a15258305f17858d4572bf",
+    "baselineCoreArchiveSha256": "32cbca5081fba28beb955c029e7a89b762d53b1aabbd754eef43f272272cfdb7",
+    "coreCohort": "sha256:a59409b6529b9e228b2d17dd60977fdc2f74e696edf260902e181a5c61ee6ea7",
+    "coreArchiveSha256": "4baf1f891e0c12b66b9c2eaa9da1b6f6e0e0f566454f69455cf412cd75a36bf8",
+    "byteIdenticalAcrossTwoBuilds": true,
+    "sharedStylesSourceSha256": "52ac88d83592e5a817a2ee794ad81ce438be310034d9f840e9013c47e8e15155",
+    "installedRegressionSourceSha256": "cc638fc94eb29de4f327b1a82893cd487876f4e6629702c0b47b34712ff87",
+    "correction": "The integrated search reserves the native 8 CSS pixel trailing inset in the field frame. The clear target can use that inset. At the constrained 871 CSS pixel viewport the populated frame now grows by the native 24 CSS pixels, bringing the Chromium light LTR query width from 158 to 150 CSS pixels. On narrow and wide layouts the empty query ends 9 CSS pixels inside the frame including the border.",
+    "matrix": {
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "viewportWidthsCssPixels": [320, 360, 768, 871, 1280],
+      "viewportHeightCssPixels": 840,
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "pairedConfigurations": 60,
+      "listStages": {"restingPairs": 60, "lightQueryPairs": 60, "demoFilterPairsAt360": 12, "demoResults": 59},
+      "matchingVisibleRowOrderAndRectangles": 132,
+      "matchingPlaceholdersAndQueries": 132,
+      "matchingQueryInputRectanglesByStageBeforeAndAfter": {"resting": [0, 60], "lightQuery": [48, 60], "demoFilter": [0, 12]},
+      "populated871FrameChangedPixelsBeforeAndAfterAcrossTwelvePairs": [50267, 23204],
+      "chromium871LightLtrExample": {"queryWidthCssPixelsBeforeAndAfter": [158, 150], "wholeFrameChangedPixelsBeforeAndAfter": [3432, 1040]},
+      "largestRemainingViewportDifferencePercent": 0.69761,
+      "pageErrors": 0,
+      "requestsOutsideAssignedOrigins": 0
+    },
+    "installedRegression": "The reference pages pass in Chromium, Firefox and WebKit. The 871 CSS pixel case verifies field growth and input width. Chromium and WebKit exercise trusted touch with both directions at 320, 871 and 1280 CSS pixels. A touch near the query end focuses the input without clearing its value. The clear target then clears the query and returns focus. The previous core archive fails the empty trailing inset assertion with 1 CSS pixel instead of 9.",
+    "sourceVerification": {"tests": 3152, "testFiles": 233, "fullyCoveredAuthoredFiles": 286, "coverageAllMetricsPercent": 100, "strictCheck": "passed"},
+    "supervisorIngress": {
+      "journeys": 9,
+      "hostWidthsCssPixels": [360, 768, 1280],
+      "touchJourneys": 6,
+      "keyboardJourneys": 3,
+      "protectedAssetsPerJourney": 17,
+      "anonymousStatus": 401,
+      "assertions": "The protected iframe measures the trailing inset at 9 CSS pixels to three decimals. The query remains editable across live theme, locale and direction changes. The clear action restores input focus. The production list, detail and editor journey returns the accepted query. The verified temporary route was removed."
+    },
+    "receiptSha256": {
+      "visualMatrix": "bc4aa9199a405b90d71f0c528dcb995757fdd48c301d82f7e197a07b6e6224ba",
+      "previousPackageNegativeRegression": "24c4d29b0549070d13e14bdc02bc076c6a5ef2f0eeffc1979bd1674b5e695bc0",
+      "referenceChromium": "645071223d652a59cfa6cf2f66286d2cfca4de9f46c42d0726454702171cc4ee",
+      "referenceFirefox": "a28f88a5b155faf1a913df4898759820f6da1f8abcccbfa7eeffc8f48125f8df",
+      "referenceWebKit": "d6ab4cfb7b83e79372930de08c6cac864969bd08cb200d3e35d4a72accc3962c",
+      "ingress": "e505b866e27c26d57af13061914a195809e5d9638dad91f33f64ac848a5a3d06",
+      "ingressBundle": "7c23dac075122b34c318a50819dd749034186fcdd22757b394b643eb9dcf14bd",
+      "ingressCleanup": "2682e7ccf4ad382ca07b80129be4f80523d010beddd6f087ca1364e43abd03a7"
+    },
+    "remaining": "Whole-viewport differences remain, with the largest measured residual in WebKit light at 871 CSS pixels and RTL. Physical Android and iOS, Companion and matching-revision remote CI remain open. Local device discovery during this qualification found no reachable physical iOS or Android device."
   },
   "installedCompactQueryGeometryAndTouch": {
     "reference": "Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The stock Devices list and installed standalone production app use 63 demonstration records, the same search text Back Garden and the same visible Demo artwork. Test tabs use the same English strings and the corresponding direction. The stock renderer and styles supply the original controls.",

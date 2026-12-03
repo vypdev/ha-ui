@@ -155,7 +155,7 @@ export class HaSearchFilters extends LitElement {
       box-shadow: inset 0 0 0 120px color-mix(in srgb, currentColor 5%, transparent);
     }
     :host([data-vyp-ha-table-toolbar]) .search {
-      gap: 0; padding-inline-start: var(--ha-space-2, 8px); color: var(--primary-text-color, #141414);
+      gap: 0; padding-inline: var(--ha-space-2, 8px); color: var(--primary-text-color, #141414);
       border-color: var(--vyp-ha-border, var(--ha-color-border-neutral-quiet, var(--_divider)));
     }
     :host([data-vyp-ha-table-toolbar]) .search input {
@@ -180,7 +180,9 @@ export class HaSearchFilters extends LitElement {
       }
     }
     :host([data-vyp-ha-table-toolbar]) .clear {
+      /* Include the field's trailing inset in the clear target. */
       inline-size: 32px; padding-inline-end: var(--ha-space-2, 8px);
+      margin-inline-end: calc(-1 * var(--ha-space-2, 8px));
       color: var(--vyp-ha-text-secondary, var(--ha-color-text-secondary, var(--_secondary)));
     }
     :host([data-vyp-ha-table-toolbar]) input[type=search]::placeholder {
@@ -344,7 +346,6 @@ export class HaSearchFilters extends LitElement {
         flex-basis: 160px; min-inline-size: min-content; min-block-size: 32px;
         border-radius: var(--ha-border-radius-lg, 10px);
       }
-      :host([data-vyp-ha-table-toolbar]) .search input {padding-inline-end: var(--ha-space-2, 8px);}
       :host([data-vyp-ha-table-toolbar]) .clear {position: relative; min-block-size: 30px;}
       :host([data-vyp-ha-table-toolbar]) .clear::after {
         content: ''; position: absolute; inset-block: -7px; inset-inline: 0;

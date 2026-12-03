@@ -1201,7 +1201,7 @@ async function exerciseStandaloneSidebar(page: Page, url: string) {
   assert.equal(await open.evaluate(element => element.matches(':focus')), true);
 }
 
-async function exerciseQueryTouch(browser: Browser, url: string, width: 320 | 1280) {
+async function exerciseQueryTouch(browser: Browser, url: string, width: 320 | 871 | 1280) {
   const page = await browser.newPage({viewport: {width, height: 760}, hasTouch: true});
   page.setDefaultTimeout(5000);
   const compact = width === 320;
@@ -1216,6 +1216,12 @@ async function exerciseQueryTouch(browser: Browser, url: string, width: 320 | 12
       await firstRow.waitFor();
       const rowTop = (await firstRow.boundingBox())!.y;
       const toolbarHeight = (await toolbar.boundingBox())!.height;
+      assert.equal(await input.evaluate(node => {
+        const outer = node.closest('.search')!.getBoundingClientRect();
+        const inner = node.getBoundingClientRect();
+        const inset = node.matches(':dir(rtl)') ? inner.left - outer.left : outer.right - inner.right;
+        return Number(inset.toFixed(3));
+      }), 9);
       await input.fill('Hall');
       await clear.waitFor();
       await input.blur();
@@ -1522,9 +1528,19 @@ async function exerciseRegistryHeader(page: Page, url: string) {
   assert.equal(await search.inputValue(), '');
   await back.focus();
   await page.setViewportSize({width: 871, height: 760});
-  assert.ok((await page.locator('vyp-ha-search-filters .search').boundingBox())!.width > 160);
+  const searchFrame = page.locator('vyp-ha-search-filters .search');
+  const emptyFrameWidth = (await searchFrame.boundingBox())!.width;
+  assert.ok(emptyFrameWidth > 160);
   assert.equal((await page.getByRole('button', {name: 'Enter selection mode', exact: true}).boundingBox())?.width, 34);
   assert.equal(await back.evaluate(link => link.matches(':focus')), true);
+  const emptyInputWidth = (await search.boundingBox())!.width;
+  await search.fill('Hall');
+  const populatedFrameWidth = (await searchFrame.boundingBox())!.width;
+  const populatedInputWidth = (await search.boundingBox())!.width;
+  assert.equal(Number((populatedFrameWidth - emptyFrameWidth).toFixed(3)), 24);
+  assert.equal(Number((populatedInputWidth - emptyInputWidth).toFixed(3)), 0);
+  await search.fill('');
+  await back.focus();
   await page.setViewportSize({width: 360, height: 760});
   await assertCompactList(page, 52);
   assert.deepEqual(await leadOffset(back), [4, 3.5, 48, 48]);
@@ -1746,6 +1762,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     const queryTouch = ['chromium', 'webkit'].includes(browser.browserType().name());
     if (queryTouch) {
       await exerciseQueryTouch(browser, url, 320);
+      await exerciseQueryTouch(browser, url, 871);
       await exerciseQueryTouch(browser, url, 1280);
     }
     await exerciseStandaloneSidebar(page, url);
@@ -1766,9 +1783,9 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     const receipt = {production: true, engine: browser.browserType().name(), pages: ['list', 'detail', 'edit'], standalone: true, separatelyServedFrame: true, sameDocument: true,
       standaloneSidebar: {desktopWidths: [256, 56], keyboardCollapseAndExpand: true, stableFocus: true, accessibleLinkNames: true, fixedFooter: true, compactRtlDrawer: true},
       ingressStyleSubpath: base, integratedTableToolbar: true, compactHeaderSearch: true,
-      compactQueryTouch: queryTouch, wideQueryTouch: queryTouch, searchFocusAndSelectionOnResize: true,
+      compactQueryTouch: queryTouch, wideQueryTouch: queryTouch, wideBreakpointQueryTouch: queryTouch, searchFocusAndSelectionOnResize: true,
       compactHeaderOverflow: {trailingSpace: 52, nativeTarget: 48, ltrAndRtl: true, tabOrder: true, keyboardClosureAndFocusReturn: true, appCommand: true},
-      wideHeaderOverflow: {nativeTarget: 48, inlineEndInset: 12, breakpoint: [870, 871], singleVisibleCommand: true, closedOnBreakpointChange: true, wideSearchHeight: 32, wideRowHeight: 60, scrollableToolbar: true, appCommand: true},
+      wideHeaderOverflow: {nativeTarget: 48, inlineEndInset: 12, breakpoint: [870, 871], singleVisibleCommand: true, closedOnBreakpointChange: true, wideSearchHeight: 32, wideRowHeight: 60, scrollableToolbar: true, populatedSearchExpansionCssPixels: 24, appCommand: true},
       registrySectionNavigation: {routes: ['integrations', 'devices', 'entities', 'helpers'], breakpoint: [870, 871],
         reloadAndHistory: true, keyboardActivationPreservedFocus: true, stickyBottomBar: true,
         localizedIframe: true, isolatedSameDocumentRoutes: true},
