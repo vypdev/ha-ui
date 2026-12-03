@@ -472,6 +472,13 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   assert.equal(await causeRow.evaluate(row => row.matches(':focus')), true);
   assert.equal(await registry.locator(':scope > div:visible').count(), 1);
   await frame.getByRole('button', {name: 'Editar dispositivo', exact: true}).click();
+  const enabledSwitch = frame.getByRole('switch', {name: 'Habilitar dispositivo', exact: true});
+  await enabledSwitch.waitFor();
+  assert.equal(await enabledSwitch.getAttribute('aria-describedby'), 'help');
+  const enabledDescription = frame.locator('.reference-editor-fields .reference-registry-switch .reference-device-secondary');
+  assert.equal(await enabledDescription.textContent(),
+    'Los dispositivos y servicios deshabilitados no se mostrarán y las entidades que pertenecen a ellos también se deshabilitarán.');
+  assert.equal(await enabledDescription.evaluate(node => node.scrollWidth === node.clientWidth), true);
   const addLabel = frame.getByRole('button', {name: 'Añadir etiqueta', exact: true});
   await addLabel.click();
   const labelPicker = frame.getByRole('dialog', {name: 'Añadir etiqueta', exact: true});
@@ -1780,7 +1787,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
       registryEditor: {optionalAlias: true, labels: true, wrappedLabelsAt320: true, keyboardLabelRemoval: true,
         initialFocus: 'surface', switchLabelGapCssPixels: 23, decoratedLabelChipsAndOptions: true, compactLabelSheet: true,
         compactSwitch: {paintedTrackCssPixels: [48, 24], minimumTargetCssPixels: 44, keyboardToggleKeepsFocus: true},
-        localizedRtlSheetInIframe: true, enabled: true, discardDraft: true,
+        localizedRtlSheetInIframe: true, localizedSwitchCopy: true, enabled: true, discardDraft: true,
         createAndEditLabel: true, labelRegistryIndependentOfDeviceDraft: true, labelDialogFocusRestored: true, localizedLabelEditorInIframe: true,
         searchableLabelColor: true, localizedLabelColor: true, updatedLabelPaletteInIframe: true},
       registryDetail: {columnCounts: [3, 2, 1], sourceOrder: true, focusOnResize: true, links: true, menu: true,

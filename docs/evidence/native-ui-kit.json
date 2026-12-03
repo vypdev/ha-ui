@@ -1014,7 +1014,7 @@
       ],
       "scenario": "Configuration list filters and actions navigate to a detail form with sections and back through app-owned routing using shipped components.",
       "status": "partial",
-      "evidence": "The production reference app exercises list search, area filters, row actions, detail cards and return routing with retained filters. The matched service fixture covers integration and Visit links, menus, related and configuration actions, disabled entity disclosures and the empty activity state. Across 72 comparisons, all 432 card rectangles and the responsive reading order matched. The Activity placement correction improved all 48 card captures with 20 or 23 matched events. The adaptive event details matched all 48 dialog rectangles and preserved the selected event through live appearance and width changes in Supervisor Ingress. The causal chain adds 60 matched original comparisons and supports independent trace and entity actions with localized focus retention. The registry return campaign matches native browser Back behavior and exercises the editor's Cancel and Save paths. The standalone detail now matches the original scroll viewport and extent in 48 comparisons and retains the detail scroll on editor Cancel in three engines. All 144 toolbar glyph crops match. Integration-specific operations and complete screen raster parity remain open. See installedRegistryServiceDetail, registryActivityPlacementQualification, registryActivityDetailsQualification, registryActivityCauseChainQualification, registryReturnQualification and standaloneRegistryDetailViewportQualification."
+      "evidence": "The production reference app exercises list search, area filters, row actions, detail cards and return routing with retained filters. The matched service fixture covers integration and Visit links, menus, related and configuration actions, disabled entity disclosures and the empty activity state. Across 72 comparisons, all 432 card rectangles and the responsive reading order matched. The Activity placement correction improved all 48 card captures with 20 or 23 matched events. The adaptive event details matched all 48 dialog rectangles and preserved the selected event through live appearance and width changes in Supervisor Ingress. The causal chain adds 60 matched original comparisons and supports independent trace and entity actions with localized focus retention. The registry return campaign matches native browser Back behavior and exercises the editor's Cancel and Save paths. The standalone detail now matches the original scroll viewport and extent in 48 comparisons and retains the detail scroll on editor Cancel in three engines. All 144 toolbar glyph crops match. In the Spanish matrix, the localized Related copy also brought the Activity card to the native position in all 48 comparisons. Integration-specific operations and complete screen raster parity remain open. See localizedRegistryVisualQualification, installedRegistryServiceDetail, registryActivityPlacementQualification, registryActivityDetailsQualification, registryActivityCauseChainQualification, registryReturnQualification and standaloneRegistryDetailViewportQualification."
     },
     {
       "id": "HAUI-NativeKit-I46-C043",
@@ -1024,7 +1024,7 @@
       ],
       "scenario": "Edit/confirmation reference dialog handles validation, pending/error/retry, long content, focus trap and return in standalone and embedded layouts.",
       "status": "partial",
-      "evidence": "The production editor handles required-field feedback, guarded pending state, retry, draft retention, cancellation and restoring the opener. All 48 original and installed device dialog pairs matched the dimensions and the four row rectangles with the same draft. The adaptive label picker matched geometry in 60 compact and 24 desktop comparisons. Creation and editing add 72 paired dialogs with four matching field rectangles each. Three paired workflows show that a saved label survives discarding its device assignment. The label color picker matches the field, search, first option and its swatch in 48 comparisons. The adaptive editor matches the original shadow and scrim in 48 captures. The separately served iframe applies the correct shadow through appearance changes and retains draft and focus in three engines. The installed editor matches the handle in all 36 compact comparisons and protects a typed draft from swipe dismissal in Android Companion on an emulator. The current matrix matches all 48 original editor interior crops, including six corrected light WebKit sheet comparisons. Nine genuine Ingress journeys preserve the open editor, name draft and focus through a live appearance update, edit the switch draft by touch or keyboard and restore its accepted state after Cancel. See registryEditorSheetSwitchRasterQualification, registryEditorSheetTouchQualification and editorSheetPerimeterQualification. Full-page raster parity and physical-device validation remain pending. See installedEditorTranslucentField, installedAdaptiveEditorShadow, installedMatchedRegistryEditor, installedCompactRegistryLabelSheet, installedRegistryLabelManagement and installedRegistryLabelColorPicker."
+      "evidence": "The production editor handles required-field feedback, guarded pending state, retry, draft retention, cancellation and restoring the opener. All 48 original and installed device dialog pairs matched the dimensions and the four row rectangles with the same draft. The adaptive label picker matched geometry in 60 compact and 24 desktop comparisons. Creation and editing add 72 paired dialogs with four matching field rectangles each. Three paired workflows show that a saved label survives discarding its device assignment. The label color picker matches the field, search, first option and its swatch in 48 comparisons. The adaptive editor matches the original shadow and scrim in 48 captures. The separately served iframe applies the correct shadow through appearance changes and retains draft and focus in three engines. The installed editor matches the handle in all 36 compact comparisons and protects a typed draft from swipe dismissal in Android Companion on an emulator. The current matrix matches all 48 original editor interior crops, including six corrected light WebKit sheet comparisons. Nine genuine Ingress journeys preserve the open editor, name draft and focus through a live appearance update, edit the switch draft by touch or keyboard and restore its accepted state after Cancel. The Spanish matrix adds 48 exact interior crops. A separate Arabic RTL fixture matches all 24 dialog rectangles and 16 interiors with app-supplied translations. See localizedRegistryVisualQualification, registryEditorSheetSwitchRasterQualification, registryEditorSheetTouchQualification and editorSheetPerimeterQualification. Full-page raster parity and physical-device validation remain pending. See installedEditorTranslucentField, installedAdaptiveEditorShadow, installedMatchedRegistryEditor, installedCompactRegistryLabelSheet, installedRegistryLabelManagement and installedRegistryLabelColorPicker."
     },
     {
       "id": "HAUI-NativeKit-I46-C044",
@@ -16885,6 +16885,68 @@
       "ingressCleanup": "bf110ad085f3518106b56e224b94b0a030c0de5fee70e7616cdf8dbd34c9a0e1"
     },
     "remaining": "Whole-page differences, localized original editor captures, physical devices, Companion and matching-revision remote qualification remain open."
+  },
+  "localizedRegistryVisualQualification": {
+    "reference": "Home Assistant OS 18.4, Core 2026.11.3 / frontend 20261028.8 in the isolated lab. The comparison uses the registry test device, its selected area, integration branding, switch state and recorded activity. The original interface loads Spanish or Arabic from its own translation bundles. The lab user's original language preference is restored after each campaign and all editor drafts are canceled.",
+    "baselineRevision": "74f252c26a52ab3c9fa8d4376344d2b91fe8fad5",
+    "sharedCoreArchiveSha256": "32cbca5081fba28beb955c029e7a89b762d53b1aabbd754eef43f272272cfdb7",
+    "candidateCopySourceSha256": "5cd92a01b3ba3004b4ae4eab0048b4cb36fb3dd8133e24ec8129189f007c344a",
+    "installedRegressionSourceSha256": "4944933ad38107bc0a68b0f15fe6c212c194268e9e45720659bea787951ad718",
+    "translationSha256": {
+      "spanishCommon": "11c39c5cf619e516b0cc7eb7c14959e14b11443e600c3ef880c38d86d4e223e8",
+      "spanishConfiguration": "d9c0abe57fddc6d4983e06ab3883e06e360ef182ae0afdc55067ec5989c99a2d",
+      "arabicCommon": "83a0b2a26c5071193053552aebc80b6725f3e72dbb72c7df13ea27f884e62625",
+      "arabicConfiguration": "e1346f9e0a72660192cc5c4c60fec0034d27f61e005bf08920b04c674eda1c0b"
+    },
+    "matrix": {
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "widthsCssPixels": [320, 360, 768, 1280],
+      "heightCssPixels": 840,
+      "themes": ["light", "dark"],
+      "editorInteriorInsetCssPixels": 24
+    },
+    "spanish": {
+      "method": "The original loads Spanish with its natural LTR direction. A second set applies RTL to the original layouts with the same Spanish translations. The standalone app receives Spanish and the corresponding direction. Both consumer builds install the same archive.",
+      "correction": "The reference app uses the measured Spanish wording of the related section, its Add to action, and the device and service enable switch. At 320 CSS pixels the previous description made the dialog 22.390625 CSS pixels too short. At 360 CSS pixels the previous related text moved the following Activity card up by the same amount.",
+      "pairedConfigurations": 48,
+      "pairedConfigurationsUsingNativeLtr": 24,
+      "pairedConfigurationsUsingForcedRtl": 24,
+      "matchingDialogRectanglesBeforeAndAfter": [36, 48],
+      "matchingActivityCardRectanglesBeforeAndAfter": [24, 48],
+      "exactEditorInteriorsBeforeAndAfter": [0, 48],
+      "matchingAvailabilityDescriptionTextLineBoxesBeforeAndAfter": [0, 32],
+      "detailWholeFramesImproved": 48,
+      "editorWholeFramesImproved": 48,
+      "largestRemainingViewportDifferencePercent": {"detail": 0.19885, "editor": 0.14435},
+      "compactChromiumLightLtr360": {"detailChangedPixelsBeforeAndAfter": [27803, 3], "editorChangedPixelsBeforeAndAfter": [4783, 3]},
+      "restoredEditorOpenerFocus": 48,
+      "pageErrors": 0
+    },
+    "arabic": {
+      "method": "Home Assistant selects Arabic with native RTL. A separate production fixture supplies Arabic translations for the measured reference-app labels, passes locale ar and direction rtl and uses the existing Roboto stylesheet with platform font fallback. The shipped reference app retains its English and Spanish catalog.",
+      "pairedConfigurations": 24,
+      "matchingDialogRectangles": 24,
+      "matchingActivityCardRectangles": 24,
+      "matchingSwitchTrackRectangles": 24,
+      "exactEditorInteriors": 16,
+      "webKitEditorInteriorChangedPixelsPerCase": 50,
+      "webKitInteriorDifferenceRegion": "The Add label action.",
+      "largestRemainingViewportDifferencePercent": {"detail": 0.10324, "editor": 0.08123},
+      "restoredEditorOpenerFocus": 24,
+      "pageErrors": 0
+    },
+    "installedRegression": "Chromium, Firefox and WebKit pass the production list, detail and editor journeys. The separate-origin frame switches to Spanish RTL, opens the device editor and verifies the localized switch and accessible description with no horizontal overflow.",
+    "receiptSha256": {
+      "originalLocaleObservation": "dec0586788361bf0e5a978777e807aee69fda4f3ae02a2fdae43fd7894878de5",
+      "spanishMatrix": "c43f47be1ec225555fbfad61cdb456a6884c90fa946779fe14f9b39ff94852fa",
+      "arabicMatrix": "168be4ebc34fb3a8d12eb72ae2d687fc72c873c473e5733b0d748c2e1de724bf",
+      "arabicAppCopy": "f27914b3bcba31ebeaf62202deb82d203657992837b63b9e81a7496aa3c26ca4",
+      "referenceChromium": "50450d1f40f39ff4337fbb7bb7d11202af8241b09dfc44a846be1831580c6b2f",
+      "referenceFirefox": "4838f542115c6bb6f43d51d3fec678127022e10b923fd5fa3b9ef7d59aee1ca0",
+      "referenceWebKit": "6c8b52dbcc254595ee3af25f683cbcd9eb944325b14797b548519168fb1a7b77"
+    },
+    "remaining": "Whole-page differences, Arabic WebKit label-action paint, physical touch, visible software keyboard and Companion remain open. The localized pixel matrix covers the detail and editor of the matched test device. The installed browser journeys also cover the reference list."
   },
   "installedRegistryDeviceToolbar": {
     "baselineRevision": "69f08abe5b1180e7a529e38d19a9d30fdb0f77d5",
