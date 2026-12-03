@@ -689,8 +689,13 @@ test('aligns proportional registry columns and preserves a fixed compact track',
   expect(wide[3]).toBe(101);
   expect(widths('.data-row:first-child')).toEqual(wide);
   expect([...root.querySelectorAll('.data-row [data-fold]')].slice(0, 3).map(cell => cell.textContent)).toEqual(['', '7.5', '']);
+  const sortPath = () => root.querySelector('[aria-sort] .sort svg path')!.getAttribute('d');
+  table.state = {...table.state!, sort: {column: 'name', direction: 'ascending'}};
+  await table.updateComplete;
+  expect(sortPath()).toBe('M13,20H11V8L5.5,13.5L4.08,12.08L12,4.16L19.92,12.08L18.5,13.5L13,8V20Z');
   table.state = {...table.state!, sort: {column: 'name', direction: 'descending'}};
   await table.updateComplete;
+  expect(sortPath()).toBe('M11,4H13V16L18.5,10.5L19.92,11.92L12,19.84L4.08,11.92L5.5,10.5L11,16V4Z');
   const caption = root.querySelector('[aria-sort=descending] .sort span')!;
   expect(getComputedStyle(caption).fontSize).toBe('12px');
   expect(getComputedStyle(caption).insetInlineStart).toBe('24px');

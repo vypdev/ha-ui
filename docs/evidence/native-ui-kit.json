@@ -14372,6 +14372,19 @@
     "receiptSha256": {"defaultRaster": "1076f2109a6f86f640093a872fa446b139342542b389e5a08015fa99726882a6", "fullRaster": "225217ee22fdf435eb4e7f3b51d10a8016f73399d40f5cf3f79f2be97eac9b39", "comparisonProgram": "aee9f030bde108e3e32f312788588e1aa7d383f10a105704745666af41f30b61", "framebufferReader": "ed4f5ac29d80bb0a7ccac52f11c971ec0b3258f2e50ed6342724b9a4c4f728c7"},
     "remaining": "Exact first Tab with default partial rasterization in the measured Linux software-rendered window and hardware-accelerated Linux qualification remain open."
   },
+  "chipInstalledPhaseDeadlineQualification": {
+    "revision": "03cb847b4a48b0af70cc1b33706b865b8a3f2a5a",
+    "run": "https://github.com/vypdev/ha-ui/actions/runs/47211494956",
+    "oldDeadlineMs": 180000,
+    "newDeadlineMs": 240000,
+    "reportedTimeoutUtc": "2026-12-03T22:11:00.432Z",
+    "completedReceiptUtc": "2026-12-03T22:11:19.078Z",
+    "receiptWrittenAfterTimeoutMs": 18646,
+    "approximateElapsedWhenWritingReceiptMs": 198683,
+    "completedChecks": "The package test wrote 156 exact gated original comparisons across Chromium, Firefox and WebKit and completed the native keyboard, controlled-intent, accessibility and lifecycle checks. The receipt includes the supplemental Chromium first-Tab phases.",
+    "receiptSha256": "8dad4666516559e3ab911c2734b7d97d792fddbc9be5cb13b7cac036263aeceb",
+    "remaining": "Matching-head CI and default first-Tab paint in software-rendered Chromium at DPR 1 remain open."
+  },
   "chipLinuxRasterProviderQualification": {
     "revision": "1b19ba2adadd93783e9afdd2f981bbef881e7267",
     "referenceFrontend": "20261028.8",
@@ -16861,6 +16874,60 @@
     "editorBehavior": "The projected and stock editor bounds match in both themes. Cancel returns focus to the opener in both applications.",
     "scope": "In this baseline the service title wraps to two lines in stock and truncates in the installed example. The example uses a different integration label and omits the stock logo and Configuration card. The frame counts include the different projected data and placement. The later registryServiceHeaderAndEntityGroupsQualification measures the corrected header and category geometry with the projected stock brand artwork.",
     "receiptSha256": "790808d4702805c3b9cf3fb148c1591775bde0f0e6d6e52f90f8242a926715a0"
+  },
+  "registrySortIndicatorQualification": {
+    "requirements": ["HAUI-NativeKit-I46-C036", "HAUI-NativeKit-I46-C042", "HAUI-NativeKit-I46-C057"],
+    "reference": "Authenticated device list in the isolated Home Assistant Core 2026.11.3 / frontend 20261028.8, with 30 synthetic registry records.",
+    "source": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/data-table/ha-data-table.ts",
+    "baselineRevision": "03cb847b4a48b0af70cc1b33706b865b8a3f2a5a",
+    "baselineCoreArchiveSha256": "34c3f53ab51571f13dff13c6764234ced44777243339f74741d70ee9f0927ad5",
+    "candidateCoreArchiveSha256": "068738531cb241eb15dedb91e18fb0c141861cfcdc274e3418ebc176b89728c5",
+    "candidateCohort": "sha256:e6fd2c9cdd0d461d42820f18e6d07ed82e7cbf8bf860776df7a98143a68be01b",
+    "referenceListBaseline": {
+      "viewportsCssPixels": [360, 871, 1280],
+      "themes": ["light", "dark"],
+      "languageAndDirections": ["English LTR", "English with forced RTL"],
+      "states": ["resting", "searched"],
+      "fullFrames": 72,
+      "matchingVisibleRowOrderAndRectangles": 72,
+      "worstFullFrameByEngine": {"chromium": [1714, 731640], "firefox": [186, 302400], "webkit": [8448, 1075200]},
+      "largestResidual": "WebKit at 1280 CSS pixels in forced light RTL. Clipped cell text and the Back arrow contribute. The light desktop floating-action shadow also differs at 871 CSS pixels."
+    },
+    "webkitRtlCellProbe": {
+      "observed": "At 1280 CSS pixels, sampled clipped integration and model labels are one CSS pixel farther right in the installed table despite matching column widths. Unclipped neighbor text stays aligned.",
+      "representativeFullFrameChangedPixels": 8392,
+      "changedPixelsInIntegrationColumnBelowHeader": 6565,
+      "variants": "The pixel differences were identical under the original's computed tracking, reduced vertical cell padding and their combination. Adding template whitespace or an inline span also gave identical differences in the baseline package."
+    },
+    "sortIndicator": {
+      "viewportsCssPixels": [871, 1280],
+      "states": ["ascending", "descending"],
+      "comparisons": 48,
+      "matchingGeometryAndSvgPaths": 48,
+      "exactFramesBeforeAndAfter": [0, 36],
+      "maximumChangedPixelsBeforeAndAfter": [56, 21],
+      "maximumChannelDeltaBeforeAndAfter": [57, 5],
+      "perEngine": {"chromium": {"version": "156.0.8078.4", "exact": 4}, "firefox": {"version": "157.0", "exact": 16}, "webkit": {"version": "27.2", "exact": 16}},
+      "behavior": "After trusted Enter changes the sort, each comparison waits for the descending header and the actual sorted first row. Both packages preserve the visible row order and geometry relative to the original."
+    },
+    "backDirectionCheck": {
+      "observed": "The original initializes its Back path from the document direction. Forcing RTL on an English page after initialization retains its left-pointing icon.",
+      "source": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-icon-button-arrow-prev.ts",
+      "exactEnglishGlyphs": 6,
+      "exactArabicRtlGlyphs": 6,
+      "engines": ["Chromium", "Firefox", "WebKit"],
+      "widthsCssPixels": [360, 1280]
+    },
+    "sourceVerification": {"tests": 3169, "testFiles": 233, "authoredFiles": 289, "allFourCoverageMetricsPercent": 100},
+    "receiptSha256": {
+      "fullPageBaseline": "c1b61504c58aca689bf6affdbb40cb33d25117412cbd180ee82362add0aedff7",
+      "sortMatrix": "7203bc2fa9ec66a8d59fa5a2f06a9fadd8472f80591babd0a821ab2b56bceb0c",
+      "webkitRtlCellProbe": "2458b3d65a9bdeb0555dbaba354fd43e1f7c81c2f9134936f4472aed904938ad",
+      "webkitRtlInlineMarkupProbe": "c493b3362838eea1853932e3d2872c21449057c8a2745211932cae6106d88828",
+      "navigationDirection": "46f3d34799c5da0736485f1f8c5fcb092b27d6b8a3504e50a60449bc86c8464e",
+      "navigationDirectionFirefoxAndWebKit": "51c062ca7d69c76cc6e3e1098114a16df8ccb8c2dd080b08f48ef780a531c1cd"
+    },
+    "remaining": "The list still has whole-frame paint differences. The detail and editor, physical devices, Companion and the matching-head remote result need their own acceptance."
   },
   "registryServiceHeaderAndEntityGroupsQualification": {
     "reference": "Isolated Home Assistant Core 2026.11.3 / frontend 20261028.8. The stock and installed examples use the same synthetic service name, metadata, theme and decoded integration artwork. The installed projection contains the same one disabled control, five disabled sensors and active Configuration update entity.",
