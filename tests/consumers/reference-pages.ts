@@ -292,7 +292,20 @@ async function exerciseStandalone(page: Page, url: string) {
   await page.keyboard.press('Escape');
   await dialog.getByText('The changes could not be saved.', {exact: false}).waitFor();
   assert.equal(await name.inputValue(), renamed);
+  const pendingBack = await page.evaluateHandle(() => {
+    const nativeBack = history.back;
+    let requested = false;
+    history.back = () => { requested = true; };
+    return {
+      get requested() { return requested; },
+      resume() { history.back = nativeBack; history.back(); },
+    };
+  });
   await dialog.getByRole('button', {name: 'Retry save'}).click();
+  await page.waitForFunction(back => back.requested, pendingBack);
+  assert.equal(await surface.isVisible(), true, 'Keep the editor mounted while history returns to its opener');
+  await pendingBack.evaluate(back => back.resume());
+  await pendingBack.dispose();
   await dialog.waitFor({state: 'hidden'});
   await page.waitForURL(hallRoute);
   await page.getByRole('heading', {name: renamed, level: 1}).waitFor();
@@ -1858,7 +1871,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
         entityDialogAndFocusReturn: true, groupedRelatedLinks: true,
         activity: {datedGroups: true, narrowScroll: true, detailsAndFocusReturn: true, openOnResize: true, localizedRtl: true, empty: true,
           causeChain: true, independentTraceAndEntityActions: true, localizedTraceKeepsFocus: true}},
-      selection: true, filterRetention: true, validation: true, pendingAndRetry: true, restoredFocus: true,
+      selection: true, filterRetention: true, validation: true, pendingAndRetry: true, deferredHistoryTraversal: true, restoredFocus: true,
       narrowScrollingDialog: true, dynamicAppearance: true, adaptiveDialogShadowFollowsIframeTheme: true, isolatedDocument: true, externalRequests: 0};
     await writeFile(join(root, 'test-results/packed-reference-pages.json'), JSON.stringify(receipt, null, 2) + '\n');
   } finally {

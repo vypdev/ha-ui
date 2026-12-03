@@ -16751,6 +16751,25 @@
       "widthSweepProgram": "fb684d74e946a477b65d1db1a9272280c92a7babeb1dec10a9930d4c7ea0806c"
     }
   },
+  "registrySafariZoomHistoryAndFocusQualification": {
+    "baselineRevision": "c9435cac7bcd325fdb8b9862177a1b121fb78b18",
+    "coreArchiveSha256": "cb05226f0ad42f806e69349b5438336740488316ce581ebcc7f05f73b864a46d",
+    "browser": "Desktop Safari 27.2 (22625.2.8.11.9) on macOS, with native 200 percent Page Zoom applied in a private window.",
+    "reference": "The stock Home Assistant Core 2026.11.3 / frontend 20261028.8 Supervisor app renders the actual same-origin Ingress iframe. A loopback observer instruments the outer page. The protected bundle remains byte-identical to its manifest for all 17 assets, and an anonymous request returns HTTP 401.",
+    "observed": "The initial automated matrix passed 24 cases. A separate Spanish dark RTL journey with trusted inputs returned to the list but did not restore focus to the edit button after Cancel. With a first focus-only change, rapid automation could expose the detail before history.back completed. An immediate Back to devices could lose to the pending traversal and leave the next case on the detail route.",
+    "change": "The reference app keeps the editor mounted while history traverses to the detail entry. Repeated navigation during that interval awaits popstate. The reference app restores its own edit button when disposing the editor on return to the same device.",
+    "candidateSourcesSha256": {"main": "bcc091ab7d959607e6a0778330d82be3f60e02458ae7490bd9a29b77858307a2", "configuration": "cce1b6a8bdfb13ad14eacd64b549afdaec4c5e4d96b2260912ae5a67f4dd49d4"},
+    "candidateMatrix": {
+      "applicationWidthsCssPixels": [320, 360, 400], "applicationHeightCssPixels": 260,
+      "outerViewportAt100And200PercentCssPixels": [[1034, 600], [517, 300]], "devicePixelRatio": [2, 4], "visualViewportScale": 1,
+      "locales": ["en", "es"], "themes": ["light", "dark"], "directions": ["ltr", "rtl"], "completedJourneys": 24, "iframeLoads": 3,
+      "assertions": "Every journey reads the effective palette, opens and dismisses a viewport-contained sort menu, checks focus restoration, opens list, detail and editor, switches theme, locale and direction with the editor open, retains draft and input focus, scrolls the editor body, cancels and restores the edit button and returns to the list with AC retained. All four measured route states have zero horizontal overflow. Editor scroll reaches 255 to 300 CSS pixels. Matrix interactions are programmatic in native Safari."
+    },
+    "trustedIngressJourney": {"language": "es", "theme": "dark", "direction": "rtl", "viewportCssPixels": [400, 260], "events": ["click", "keydown", "input"], "editorScrollCssPixels": 236, "assertions": "The sort menu moves to the next command and Escape returns focus. Typing edits the name draft and keyboard traversal scrolls the editor. Cancel restores focus to Editar dispositivo. Back to devices preserves AC. A raw wheel event remains unverified.", "baselineChildHeightCssPixels": 236},
+    "localInstalledReferences": {"Chromium": "156.0.8078.4", "WebKit": "27.2", "pages": ["list", "detail", "edit"], "contexts": ["standalone", "separately served frame", "same document"], "externalRequests": 0, "historyRegression": "Hold the installed consumer's native history.back while retrying save. The editor must remain open until the held traversal resumes. On the baseline revision this assertion fails because the editor is already hidden.", "negativeControlReceiptSha256": "f3f393842be177c8443415740075fd3213778b2561816f47114e4a05ab32aa8a"},
+    "receiptSha256": {"baselineMatrix": "6cddcf273214dbb472179ac310f1a8a6893d1035369ebadbf3277edc958aa8c1", "baselineTrusted": "2bc308174983abea96632fa1b6b65369880d412e0b024d866d6b928ec96c1a26", "intermediateFocusOnly": "2e493de66f9eb11f577cfbd091655e46f9349e67fc578e1a7b3ebe0d62008008", "candidateMatrix": "122f6e654025235006d8fceeb663d8eb9a2c1cdab17959e9deced08222cc2823", "candidateTrusted": "86f6fe6834b47cce0835168f010be5c48bda6dfc6bbee93c5f68213d780965f7", "candidateAssetManifest": "b16ce558585d07c261740f8b33ae82188e4ef8146068f22f474d4ce3f29524fa", "candidateRunner": "23af75e7589a0421f7242dd66d65761916f66ae734d39063bdac31975db02585", "installedReferences": "b81ab5922d06c47253c8ecd0aa60797af4297cd1c4c6daf27c02c7b2e553147c"},
+    "remaining": "Independent whole-page rasters, physical mobile and Companion and matching-revision remote CI remain open."
+  },
   "registryDesktopScrollIngressQualification": {
     "revision": "056af3a89d701bf84116b16a2c2f3c210742ef89",
     "coreArchiveSha256": "cb05226f0ad42f806e69349b5438336740488316ce581ebcc7f05f73b864a46d",
@@ -18286,6 +18305,11 @@
       "packed-reference-pages.json": "d646ca24a53d02b2b5449e22f5fd8cdd83e319e3c7ea305b8edad8ddfc58e451"
     },
     "remaining": "Default first-Tab paint in software-rendered Chromium at DPR 1, hardware-accelerated windowed Linux and physical mobile and Companion remain open."
+  },
+  "storybookToastSettledContrast": {
+    "observedRemoteFailure": {"revision": "c9435cac7bcd325fdb8b9862177a1b121fb78b18", "run": "https://github.com/vypdev/ha-ui/actions/runs/47176718165", "story": "Feedback/Toast > Recovery", "testsPassed": 3159, "contrastRatio": 4.05, "requiredRatio": 4.5, "foreground": "#ffffff", "background": "#7e7e7e"},
+    "change": "The stories verify computed opacity after the Toast entrance animation, including recovery and reopening. The interaction and accessibility assertions continue to run and the shipped component retains its existing paint and animation.",
+    "localStorybookChromium": {"storiesPassed": 4, "axe": "passed", "sourceSha256": "7f816c86d3a956c8a2008ec7fed8e4a9fe7bd9c2d659c2b40a3bf78680f665b3"}
   },
   "catalogMultipleSelectRasterExecution": {
     "baselineRevision": "056af3a89d701bf84116b16a2c2f3c210742ef89",

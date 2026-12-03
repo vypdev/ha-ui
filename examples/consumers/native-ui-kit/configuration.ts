@@ -46,7 +46,7 @@ interface ConfigurationOptions {
   deviceBrands?: readonly DeviceBrand[];
   registryCatalog?: RegistryFilterCatalog;
   registryLabels?: readonly RegistryLabel[];
-  onNavigate?: (route: Route, replace: boolean) => void;
+  onNavigate?: (route: Route, replace: boolean) => boolean | void;
   onEntityToggle?: (deviceId: string, entityId: string, checked: boolean) => boolean;
   onDeviceToolbarAction?: (deviceId: string, actionId: string) => boolean | void;
   save: (next: Device, signal: AbortSignal) => Promise<void>;
@@ -217,7 +217,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   });
 
   function navigate(next: Route, replace = false, focusPage = true) {
-    options.onNavigate?.(next, replace);
+    if (options.onNavigate?.(next, replace) === false) return;
     show(next, focusPage);
   }
 
@@ -322,6 +322,12 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
         if (editor !== activeEditor || disposed) return;
         edit.focus({preventScroll: true});
         return activeEditor.open();
+      });
+    } else if (closeEditor && previous.kind === 'edit' && route.kind === 'detail' && previous.id === route.id) {
+      const id = route.id;
+      // The reference app owns this route transition, including focus after native dialog disposal.
+      void edit.updateComplete.then(() => {
+        if (!disposed && !editor && route.kind === 'detail' && route.id === id) edit.focus({preventScroll: true});
       });
     } else if (changedPage) {
       const position = route.kind === 'list' ? listScroll : undefined;

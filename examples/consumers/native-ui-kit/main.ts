@@ -8,6 +8,7 @@ const query = new URLSearchParams(location.search);
 const framed = window.parent !== window;
 const lifecycle = new AbortController();
 let failNextAttempt = query.get('simulate') === 'retry';
+let returningToOpener = false;
 
 const app = mountConfiguration(root, {
   context: framed ? 'ingress' : 'standalone',
@@ -19,12 +20,18 @@ const app = mountConfiguration(root, {
   route: parseRoute(location.hash),
   deviceList: query.get('list') === 'registry' ? 'registry' : undefined,
   onNavigate(next, replace) {
+    if (returningToOpener) return false;
     const destination = routeHref(next);
     if (location.hash === destination) return;
     const current = parseRoute(location.hash);
     const returnsToOpener = next.kind === 'detail' && current.kind === 'edit' && next.id === current.id
       && history.state?.openedFromDetail === true;
-    if (replace && returnsToOpener) {history.back(); return;}
+    if (replace && returnsToOpener) {
+      // Keep the editor mounted until popstate completes the traversal.
+      returningToOpener = true;
+      history.back();
+      return false;
+    }
     const openedFromDetail = next.kind === 'edit' && current.kind === 'detail' && next.id === current.id;
     if (replace) history.replaceState(null, '', destination);
     else history.pushState({openedFromDetail}, '', destination);
@@ -41,7 +48,10 @@ const app = mountConfiguration(root, {
   },
 });
 
-const readLocation = () => app.show(parseRoute(location.hash), true);
+const readLocation = () => {
+  returningToOpener = false;
+  app.show(parseRoute(location.hash), true);
+};
 window.addEventListener('popstate', readLocation, {signal: lifecycle.signal});
 window.addEventListener('hashchange', readLocation, {signal: lifecycle.signal});
 window.addEventListener('pagehide', event => {
