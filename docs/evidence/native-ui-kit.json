@@ -13001,7 +13001,34 @@
     "nativeLanguageCheck": "In Chromium the reference used the real Arabic and Hebrew preferences of the disposable test account. The component and day table both resolved to RTL. The physical-right divider stayed at 1 CSS pixel in both locales. Each stored preference was restored and read back after the measurement.",
     "verification": {"strictTypeCheck": "passed", "rangeBrowserTestsPassed": 8, "sourceTestsPassed": 3144, "fullyCoveredAuthoredFiles": 286, "specificationCatalog": "passed"},
     "receiptSha256": {"chromium": "a66b1caca1098c7e61c131d1820d83bb574b701a2998aa2f2d6feafc889971b4", "firefox": "72688b3faafe2c43ff025e15478483100bfe705b9783143eb69069894feb17ab", "webkit": "187de86c982a5a4edc72a9f4413ea581c910dd6c55fbcc31cf095673f753b93f", "nativeLanguages": "00b3533096e67c8eed5ad9d1f34c1cd1bd7089eb3a25277100ff5acd5708adfb"},
-    "remaining": "The synthetic English RTL fixture measures borders. Whole-panel comparison with genuinely localized Arabic and Hebrew, time-field paint, physical touch, virtual keyboards, Companion and matching-revision CI remain open."
+    "remaining": "The synthetic English RTL fixture measures borders. The subsequent dateRangeHistoryLocalizedQualification compares the genuinely localized panels. Some whole-panel and time-field paint, physical touch, virtual keyboards, Companion and matching-revision CI remain open."
+  },
+  "dateRangeHistoryLocalizedQualification": {
+    "referenceFrontend": "20261028.8",
+    "upstream": {
+      "timePeriod": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-base-time-input.ts#L346-L356",
+      "presetRow": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-list-item.ts#L20-L36"
+    },
+    "baselineSourceRevision": "991d6bbd4a07910a7e879f76cae42aad51c6b185",
+    "baselineCoreArchiveSha256": "a8aefbcdee2dc3978d6c6b3b4d3c6813dd8e4fe11cbe31a35f2731a464308448",
+    "candidateCoreArchiveSha256": "70923630c91b26615a7b0a1ebc70ad5ea4894e0aa6419a583af734ed1e5cf0b7",
+    "testedRawArchiveSha256": "b42b45f97d981831eea267e2a740ffa346426e7a06ac8e986d12d9e6bc8e7d22",
+    "candidateCohort": "sha256:333029ccd6aaacc47c6d8be6e3ab5e7d363353d86d89e6d51d256beba0f39955",
+    "scope": "The 12-hour picker uses AM and PM for its choices in genuine Arabic. The History preset rows match the original's 20 CSS pixel default text inset and accept the native list padding overrides. Hebrew uses a 24-hour picker under the reference profile.",
+    "measurement": {
+      "method": "Separate production installs receive the same dates, native first day of week, translated labels and ten preset values. The actual Arabic and Hebrew profile settings drive the unmodified stock frontend. The synthetic account preference is restored and read back. The stock capture includes the outer popover or sheet body. Comparison counts pixels over the common panel extent and reports geometry separately.",
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "widthsCssPixels": [360, 768, 1280], "heightCssPixels": 900, "themes": ["light", "dark"], "locales": ["ar", "he"],
+      "pairs": 36, "matchingMonthTitles": 36, "matchingDaySequences": 36, "matchingDayBoxes": 1260, "matchingPanelDimensions": 32, "matchingRelativeTableBounds": 32,
+      "matchingPresetRowTextAndPadding": 240, "matchingTimePeriodOptionsAndSelection": 36,
+      "cancelPreservedValueAndRestoredOpenerFocus": 36,
+      "panelChangedPixelsBeforeAndAfter": [287834, 275324], "timeRegionChangedPixelsBeforeAndAfter": [32093, 29695], "presetRegionChangedPixelsBeforeAndAfter": [123896, 112770],
+      "panelsWithFewerChangedPixels": 26, "panelsWithEqualChangedPixels": 6, "panelsWithMoreChangedPixels": 4,
+      "desktopHebrewRemainder": "The stock outer panel is about 474.85 CSS pixels wide in Chromium and WebKit at 1280px. The kit is 467 CSS pixels wide. In these four cases the matching inner text inset increases the whole-frame difference by 661 to 701 pixels. Firefox has the same 467px panel width in both runtimes."
+    },
+    "verification": {"strictTypeCheck": "passed", "sourceTestsPassed": 3145, "fullyCoveredAuthoredFiles": 286, "specificationCatalog": "passed"},
+    "receiptSha256": {"localizedPanel": "ed0d86a2756eaf677d0ddaf898332cab46d7b7fe222c6f7c7eff2fd34881e141"},
+    "remaining": "Desktop Hebrew panel width, whole-panel glyph and edge paint, physical touch, virtual keyboards, Companion and matching-revision CI remain open."
   },
   "dateRangeHistoryHoverComparison": {
     "reference": "Home Assistant Core 2026.11.3 and frontend 20261028.8. The harness mounted a second original ha-date-range-nav in the History panel to hold the synthetic selection independently of the active History navigation. Both controls used en-US and UTC with the clock fixed to 2026-12-02 and presets omitted. Each calendar received the corresponding layout direction.",
@@ -13758,7 +13785,18 @@
         "settledFirstTab": {"pairs": 40, "exactInitial": 1, "exactReentry": 40, "exactSecondReentry": 40, "receiptSha256": "c4f555933fbe9be0ab526ab840f1295a4b7e111ec8187d48205740e9258509ed"},
         "settledRestingAndFirstTab": {"pairs": 40, "exactInitial": 6, "exactReentry": 40, "exactSecondReentry": 40, "receiptSha256": "4e978d85b9e3e411f95e742900556c3ef34c89a9f8f54c3e599fda419ef1fb56"}
       },
-      "installed": {"exactChipFrames": 156, "exactBadgeFrames": 60, "exactSingleOriginalFullRasterFirstTab": 8, "exactSingleOriginalDefaultReentry": 8, "defaultFirstTabCaptureSha256Matches": 0, "defaultFirstTabCaptures": 8, "pageErrors": 0, "requestsOutsideAssignedOrigins": 0, "receiptSha256": {"chip": "190c99ad53cae8bac868cba64da840ca35376aa4379a89fe847b986733fa5307", "badge": "e04cbf98698a9cf6760674193b2e247ecf8d992e6fa6ea8da875a00c2d24e760"}}
+      "installed": {"exactChipFrames": 156, "exactBadgeFrames": 60, "exactSingleOriginalFullRasterFirstTab": 8, "exactSingleOriginalDefaultReentry": 8, "defaultFirstTabCaptureSha256Matches": 0, "defaultFirstTabCaptures": 8, "pageErrors": 0, "requestsOutsideAssignedOrigins": 0, "receiptSha256": {"chip": "190c99ad53cae8bac868cba64da840ca35376aa4379a89fe847b986733fa5307", "badge": "e04cbf98698a9cf6760674193b2e247ecf8d992e6fa6ea8da875a00c2d24e760"}},
+      "remote": {
+        "run": "https://github.com/vypdev/ha-ui/actions/runs/47020942228",
+        "sourceRevision": "13bf11b41a5da877a4c998315de32104dd3b61d1",
+        "conclusion": "success",
+        "coreArchiveSha256": "935769e82297f71ce393e25d17ebafb994fdd00a0e43df2e10871814369300e4",
+        "exactFrames": {"chip": 156, "badge": 60, "menu": 96},
+        "exactSingleOriginalFullRasterFirstTab": 8, "exactSingleOriginalDefaultReentry": 8,
+        "defaultFirstTabCaptureSha256Matches": 1, "defaultFirstTabCaptures": 8,
+        "menuRetainedOriginalAnchors": ["light", "dark"],
+        "receiptSha256": {"packedCohort": "f3395343a631072fa3aba3abdf8b830a196027badaa8d41301e7b650ad513778", "chip": "0edc99c4b508d5811e166a7f2d8486081f6c429b7110572ef855478914528f31", "badge": "36ff0236ac5df296fb63c1c3f8eb3b1e1065d00593385365d4e832df5e91d", "menu": "673faa282dc5d3a01b50296bfad0ed87d34f5fa845aebb01fa368"}
+      }
     },
     "remaining": "Initial Tab with default rasterization at DPR 1 can still differ by one or two pixels. Matching-revision remote CI and physical Android and iOS, including Companion and virtual keyboards, remain open."
   },

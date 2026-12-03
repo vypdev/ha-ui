@@ -1,6 +1,6 @@
 # Time field
 
-The time field edits hours and minutes in a group of native number inputs. Set `precision` to `second` or `millisecond` to add segments. The hour cycle follows `locale` or an explicit `clock` of `12` or `24`. In 12-hour mode the period has a separate selector. Keyboard focus selects the current number. The segments follow chronological order in either text direction.
+The time field edits hours and minutes in a group of native number inputs. Set `precision` to `second` or `millisecond` to add segments. The hour cycle follows `locale` or an explicit `clock` of `12` or `24`. The 12-hour selector displays `AM` and `PM` as Home Assistant does across locales. Keyboard focus selects the current number. The segments follow chronological order in either text direction.
 
 Set `placeholderLabels: true` to show the short segment captions inside empty inputs, as in the History range picker. Entered numbers remain vertically centered and each segment retains its accessible name.
 

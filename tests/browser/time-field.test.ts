@@ -84,7 +84,7 @@ test('commits typed edits once, corrects invalid drafts and preserves finer acce
   expect(field.checkValidity()).toBe(true);
 });
 
-test('chooses a localized time period before a blank hour and recovers after veto', async () => {
+test('chooses a time period before a blank hour and recovers after veto', async () => {
   const {field, form} = await mount(null, timeFieldState({...state, clock: 12, clearable: true, hideLabel: true}));
   field.style.setProperty('--card-background-color', '#242424');
   const picker = field.shadowRoot!.querySelector('vyp-ha-select')!.shadowRoot!.querySelector('.picker')!;
@@ -229,23 +229,26 @@ test('corrects malformed native drafts and clears the accepted value when all se
   expect(new FormData(form).get('start')).toBe('');
 });
 
+test('keeps the Home Assistant AM and PM labels in Arabic', async () => {
+  const {field} = await mount('13:01', timeFieldState({...state, locale: 'ar', clock: 12}));
+  field.dir = 'rtl';
+  const select = field.shadowRoot!.querySelector('vyp-ha-select')!;
+  expect(select.state.options).toMatchObject([{value: 'AM', label: 'AM'}, {value: 'PM', label: 'PM'}]);
+  expect(select.shadowRoot!.querySelector('[part=value]')!.textContent).toBe('PM');
+  expect(input(field, 'hour').value).toBe('1');
+});
+
 test('ignores stale clear clicks and unrelated picker requests', async () => {
-  const parts = vi.spyOn(Intl.DateTimeFormat.prototype, 'formatToParts').mockReturnValue([{type: 'hour', value: '12'}]);
-  try {
-    const {field} = await mount('08:01', timeFieldState({...state, clock: 12, clearable: true}));
-    const select = field.shadowRoot!.querySelector('vyp-ha-select')!;
-    expect(select.state.options).toMatchObject([{value: 'AM', label: 'AM'}, {value: 'PM', label: 'PM'}]);
-    const events = vi.fn();
-    field.addEventListener('ha-time-value-request', events);
-    select.dispatchEvent(new CustomEvent('ha-select-request', {detail: {value: 'unexpected', reason: 'change'}}));
-    const clear = field.shadowRoot!.querySelector<HTMLButtonElement>('.clear')!;
-    field.state = {...field.state, clearable: false};
-    clear.click();
-    expect(events).not.toHaveBeenCalled();
-    expect(field.value).toBe('08:01');
-  } finally {
-    parts.mockRestore();
-  }
+  const {field} = await mount('08:01', timeFieldState({...state, clock: 12, clearable: true}));
+  const select = field.shadowRoot!.querySelector('vyp-ha-select')!;
+  const events = vi.fn();
+  field.addEventListener('ha-time-value-request', events);
+  select.dispatchEvent(new CustomEvent('ha-select-request', {detail: {value: 'unexpected', reason: 'change'}}));
+  const clear = field.shadowRoot!.querySelector<HTMLButtonElement>('.clear')!;
+  field.state = {...field.state, clearable: false};
+  clear.click();
+  expect(events).not.toHaveBeenCalled();
+  expect(field.value).toBe('08:01');
 });
 
 test('surfaces unexpected DOM errors instead of turning them into validation messages', async () => {

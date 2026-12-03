@@ -92,6 +92,10 @@ export class HaDateRangeField extends LitElement {
       border-inline-end: 0;
       border-right: var(--ha-border-width-sm, 1px) solid var(--divider-color, #d5d5d5);
     }
+    .surface[data-toolbar] .preset {
+      padding-inline: var(--mdc-list-side-padding-left, var(--mdc-list-side-padding, 20px))
+        var(--mdc-list-side-padding-right, var(--mdc-list-side-padding, 20px));
+    }
     .surface[data-toolbar] .month-name { margin-inline-start: min(48px, 30%); }
     .month-body { min-block-size: 294px; }
     .month-body .day { position: relative; z-index: 1; }

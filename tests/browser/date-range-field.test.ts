@@ -125,6 +125,8 @@ test('uses the History toolbar order, logical anchoring and a tablet preset colu
   await click(field, '#trigger');
   expect(shadow(field).querySelector('dialog')?.dataset.mode).toBe('sheet');
   expect(shadow(field).querySelector('.presets')?.getBoundingClientRect().width).toBeCloseTo(231.4, 1);
+  const presetStyle = getComputedStyle(shadow(field).querySelector('.preset')!);
+  expect([presetStyle.paddingInlineStart, presetStyle.paddingInlineEnd]).toEqual(['20px', '20px']);
   await click(field, '.preset');
   expect(new FormData(form).get('window')).toBe(dateRangeFormValue(preset.value));
 

@@ -15,12 +15,7 @@ export type TimeFieldEvent = CustomEvent<TimeFieldIntent>;
 
 const segmentLabels = {hour: 'hh', minute: 'mm', second: 'ss', millisecond: 'ms'};
 const maximum = {hour: 23, minute: 59, second: 59, millisecond: 999};
-
-function periodOptions(locale: string) {
-  const formatter = new Intl.DateTimeFormat(locale, {hour: 'numeric', hourCycle: 'h12', timeZone: 'UTC'});
-  return (['AM', 'PM'] as const).map((value, index) => ({value, label:
-    formatter.formatToParts(Date.UTC(2000, 0, 1, index * 12)).find(part => part.type === 'dayPeriod')?.value ?? value}));
-}
+const periodOptions = [{value: 'AM', label: 'AM'}, {value: 'PM', label: 'PM'}] as const;
 
 /** A grouped, controlled civil time with native numeric editing and form ownership. */
 export class HaTimeField extends LitElement {
@@ -285,7 +280,7 @@ export class HaTimeField extends LitElement {
         ${state.precision === 'minute' ? nothing : html`${separator}${this.#segment('second', values, described, !!message)}`}
         ${state.precision !== 'millisecond' ? nothing : html`${separator}${this.#segment('millisecond', values, described, !!message)}`}
         ${clock === 24 ? nothing : html`<vyp-ha-select part="period" .state=${selectState({label: state.labels.period,
-          options: periodOptions(state.locale), clearable: false, mode: 'dropdown'})} .value=${this.value === null ? this.#emptyPeriod : values.period}
+          options: periodOptions, clearable: false, mode: 'dropdown'})} .value=${this.value === null ? this.#emptyPeriod : values.period}
           .disabled=${this.#inactive} @ha-select-request=${this.#period}></vyp-ha-select>`}
         ${state.clearable && !state.required && !this.#inactive && this.value !== null ? html`<button class="clear" part="clear" type="button"
           aria-label=${state.labels.clear} @click=${this.#clear}><svg viewBox="0 0 24 24" aria-hidden="true">
