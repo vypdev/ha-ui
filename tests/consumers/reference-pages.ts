@@ -472,6 +472,18 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   assert.notEqual(new URL(page.url()).origin, origin);
 }
 
+async function assertDeviceControlLayout(scope: Locator) {
+  const controls = scope.locator('.reference-registry-active-entities').first();
+  await controls.locator('vyp-ha-interactive-row [part=surface]').first().waitFor();
+  assert.deepEqual(await controls.evaluate(element => {
+    const list = getComputedStyle(element);
+    const row = element.querySelector('vyp-ha-interactive-row')!.shadowRoot!;
+    const surface = getComputedStyle(row.querySelector('[part=surface]')!);
+    const leading = getComputedStyle(row.querySelector('[part=leading]')!);
+    return [list.marginLeft, list.marginRight, surface.columnGap, leading.paddingInlineStart, leading.paddingInlineEnd];
+  }), ['8px', '16px', '16px', '8px', '8px']);
+}
+
 async function exerciseRegistryEditor(page: Page, url: string) {
   await page.setViewportSize({width: 1280, height: 900});
   await page.goto(url + '#/devices/workshop-sensor');
@@ -543,12 +555,7 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   await addSurface.waitFor({state: 'hidden'});
   assert.equal(await addTo.evaluate(button => button.matches(':focus')), true);
   const controls = registry.locator('vyp-ha-card').filter({has: page.getByRole('heading', {name: 'Controls', exact: true})});
-  const controlList = controls.locator('.reference-registry-active-entities');
-  assert.deepEqual(await controlList.evaluate(element => {
-    const list = getComputedStyle(element);
-    const surface = element.querySelector('vyp-ha-interactive-row')!.shadowRoot!.querySelector('[part=surface]')!;
-    return [list.marginInlineStart, list.marginInlineEnd, getComputedStyle(surface).columnGap];
-  }), ['16px', '16px', '24px']);
+  await assertDeviceControlLayout(controls);
   const reporting = controls.getByRole('switch', {name: 'Temperature reporting', exact: true});
   await reporting.waitFor();
   assert.equal(await reporting.isChecked(), true);
@@ -753,6 +760,7 @@ async function exerciseSameDocument(page: Page, url: string) {
   const registry = first.locator('.reference-registry-columns');
   await registry.getByRole('heading', {name: 'Actividad', exact: true}).waitFor();
   await registry.getByRole('heading', {name: 'Automatizaciones', exact: true}).waitFor();
+  await assertDeviceControlLayout(registry);
   const reporting = registry.getByRole('switch', {name: 'Temperature reporting', exact: true});
   await reporting.press('Space');
   assert.equal(await reporting.isChecked(), true);
