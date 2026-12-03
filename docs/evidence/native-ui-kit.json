@@ -14413,6 +14413,26 @@
     "receiptSha256": {"focusHistory": "5a2250a8797945d1e93ef5851543bfd844ddb6fa7c898549b7abbde6e2f98f5b", "traceControl": "6f4f0684db7a6c0af3ade449a5fe487ec9b911ec2e858e129c2f9f9c740047e6", "blinkPaintClips": "ee701eb54f9516ca161b95add2f05d0100c9c1846e36e2a7b024b6b5afdcaa87", "providerComparison": "ec95f881f2dd4d61ec6553f8cb6ab6c4bf789b54723325c783cb974a7cc7f89d", "mesaOneCopyRecheck": "2688c948ddd3f2ff716dd383c664c34bd7225279b37550b34eb0397d1cb8abb5", "mesaSoftwareComposition": "8c33fc59bbc399ff808fd5a0309f5bb8c8082ec81e0b70eb226e68e8b6273b53"},
     "remaining": "Direct first-Tab equality in default software-composited Chromium and on physical Linux graphics hardware remains open. This comparison qualifies the current packed control in measured browser configurations and retains the original strict visual acceptance policy."
   },
+  "chipChromiumAdjacentRepaintQualification": {
+    "requirements": ["HAUI-NativeKit-I46-C056", "HAUI-NativeKit-I46-C057"],
+    "revision": "446d928fa90cbed3b1c931399d0cf10defcb8295",
+    "fixture": "tests/consumers/fixtures/chip/chromium-focus-repro.html",
+    "reproducer": "tests/consumers/reproduce-chromium-focus.mjs",
+    "method": "A plain HTML button is focused with one trusted Tab after the previous button has programmatic focus. The pointer remains at (0, 0). The page then paints an adjacent rectangle at x=0, y=50, width=13, height=7. Both original viewport images have identical focus style, focused target and bounds. Each capture is compared at 960 by 400 CSS pixels and DPR 1.",
+    "observedPixel": {"position": [28, 53], "firstRgba": [156, 156, 156, 255], "afterRgba": [153, 153, 153, 255], "changedPixelsInOutline": 1, "peakChannelDelta": 3, "paintedNeighborPixels": 91},
+    "windowedLinuxArm64Chromium156_0_8078_80": {"renderer": "SwiftShader software rasterization and composition under Xvfb", "defaultLightOutlineChanges": [3, 4], "defaultDarkExact": [4, 4], "fullRasterExact": [8, 8]},
+    "headlessMacArm64Chromium156_0_8078_4": {"renderer": "SwiftShader software rasterization and composition", "defaultLightOutlineChanges": [3, 4], "defaultDarkExact": [4, 4], "fullRasterExact": [8, 8]},
+    "commandCapture": "Eight additional instrumented Linux captures changed only by the addition of a drawRect for the neighbor. The outline commands and replayed crop agreed exactly. Surface captures taken while profiling also kept the outline exact. The non-instrumented surface captures supplied the changed pixel.",
+    "receiptSha256": {
+      "reproducer": "182208f44824c80a356014fe94bc4b59731facdcf4f106836c9d683e15cf79bd",
+      "windowedLinux": "58c7f6c6564ad74d1761a6910217b6e71dc2f0ae15fca69dbcb4b1090dfa7cf7",
+      "headlessMac": "e9368c48e6bb137c2d10e76fa50454133f3386dd5bf5a2dbc0b09adc79b11356",
+      "linuxRepaintControls": "d6c7bfedf4abfda45a801f844ca031973ae523d8cc5fea5805c40d7d8071d852",
+      "macRepaintControls": "c372e7c1b490baab69cf057cfc03d1f35f0a86fc99faf23fe00db838fc664f5d",
+      "linuxPaintRecording": "a5b35e78c1d66f4b52e29722719a61e1044ad48db98d37dbc48b365393488eca"
+    },
+    "remaining": "Strict direct first-Tab equality under default Chromium settings and qualification on hardware-accelerated Linux remain open."
+  },
   "installedIosCompanionChipBadgeJourney": {
     "candidate": {"fixtureRevision": "f78c80ad4099d2973259ff64c55e5a9c01cd2134", "coreSourceRevision": "d69f0d7f8e0bdc04bf9832303df99423b1f4949b", "coreArchiveSha256": "32cbca5081fba28beb955c029e7a89b762d53b1aabbd754eef43f272272cfdb7"},
     "environment": {
@@ -14513,6 +14533,17 @@
       "receiptSha256": {"failure": "1700e530a29601c2548465dedf54ffbd23b8ad8b780d26722ed2e7b1aecc04bb", "freshDanger": "8db784c2fe56ba4416df5d0b1dc1f33b32b8ef5431e3b126eee2624fac4a51b5", "fullChromiumSequence": "89d6ad9dccb4d4d0007c02b0c1724f298542bd25ebed71f8911ac3812339f58a"}
     },
     "receiptSha256": {"originalOnly": "e737984ae0471e84a612b2ef11d358c1119ebdfa762a3610709278bb67bf2ce9", "installedMenu": "53a63b0237ae5fc5e1877b62548308c12f0f99a39d1e0089268d5c0ebaf7b441"}
+  },
+  "menuSettledFocusStyleQualification": {
+    "baselineRevision": "446d928fa90cbed3b1c931399d0cf10defcb8295",
+    "ciRun": "https://github.com/vypdev/ha-ui/actions/runs/47223166858",
+    "ciCoreArchiveSha256": "f2a699d4d3dc16619afba4a595ad0238c44a8d4d381dd639674410cd562a3324",
+    "originalProvenanceSha256": "52c47356f793f44f47889f2565a1f8061fe6b85ce5f8f7a7fdabe33b59a19f7d",
+    "failure": "In WebKit light scroll-to-last, the initial computed styles for native item 23 reported its previous transparent background. Both completed CI screenshots already had identical PNG bytes. Replaying the previous test against the exact compiled CI fixture reproduced the computed-style assertion.",
+    "change": "The visual test keeps its initial measurements for capture failure diagnostics. Geometry and paint assertions now read both menus after the existing exact, settled capture. The settled native and installed item both have a background of rgb(255, 222, 220), foreground of rgb(179, 5, 50), and menu scrollTop of 656 CSS pixels.",
+    "verification": {"scope": "Exact compiled CI fixture and pinned original on the CI Playwright ARM64 image, using its Node 26.13.0 runtime for the replay", "exactFrames": {"Chromium": 32, "Firefox": 32, "WebKit": 32}, "matchingGeometryAndComputedStyles": 96, "webkitLightFinalFrameSha256": "60094f680a370fe4b460ce6f79125acb374f22e565d5d65a320dadc841a06b04", "chipAndBadgeInstalledPhasesPassedInBaselineCi": true},
+    "receiptSha256": {"remoteFailure": "72f327c1cb8df7931c8f0696fec4bdb9cccee429640831599031b9cc4286d133", "baselineReplay": "1bb7898b59dcd097ab6585732a67b47d8d050dc9c3fa97a1f06fc00208ef21b1", "chromiumReplay": "290fec520d4ee805a2a9a70a72717b20e8460b0f27ab6f776489544ec9c33ea0", "firefoxReplay": "946c370ee08f5f882d3a299be24de45954df12fea7b63e8cd9ae12beb8ffd30d", "webkitReplay": "8bdb2ab9a6d75742af1eeea9cc763d2a51692dcbd1e01f9179d294c8f9d406ef"},
+    "remaining": "Matching-revision remote CI remains open."
   },
   "deviceDetailComposition": {
     "referenceFrontend": "20261028.8",

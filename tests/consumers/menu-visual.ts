@@ -67,7 +67,8 @@ export async function exerciseMenuVisual(original:Page,candidate:Page,output:str
  const receipts=[];
  for(const state of menuVisualStates){
   receipts.push(await isolatedTransientState(original,candidate,async(original,candidate)=>{
-  await configureVisualMenu(original,true,state);await configureVisualMenu(candidate,false,state);const reference=await measure(original,true),actual=await measure(candidate,false),label=engine+'/'+theme+'/'+state.id;
+  await configureVisualMenu(original,true,state);await configureVisualMenu(candidate,false,state);
+  const initial={reference:await measure(original,true),actual:await measure(candidate,false)},label=engine+'/'+theme+'/'+state.id;
   // Chromium can paint the same focused first item differently after returning
   // from the last item. Capture both native keyboard histories at exact precision.
   const renderOriginal=engine==='chromium'&&state.id==='focus-first'?()=>revisitFirstMenuItem(original):undefined;
@@ -77,7 +78,10 @@ export async function exerciseMenuVisual(original:Page,candidate:Page,output:str
       file:fileURLToPath(new URL('./reference/menu/'+name,import.meta.url)),
       capture:{frames:3,twoConsecutiveEqual:true,sha256},
     })):[];
-  const frames=await transientFrames(original,candidate,output,'menu',engine,theme,state.id,{reference,actual,originalFocusHistory},renderOriginal,false,retained);assert.equal(reference.registeredOriginal&&!reference.registeredSDK,true);assert.equal(actual.registeredSDK&&!actual.registeredOriginal,true);assert.deepEqual(actual.styles,reference.styles,label+' original effective paint');assert.equal(actual.items.length,reference.items.length);
+  const frames=await transientFrames(original,candidate,output,'menu',engine,theme,state.id,{...initial,originalFocusHistory},renderOriginal,false,retained);
+  // WebKit can expose the previous item paint while focus is scrolling the menu.
+  const reference=await measure(original,true),actual=await measure(candidate,false);
+  assert.equal(reference.registeredOriginal&&!reference.registeredSDK,true);assert.equal(actual.registeredSDK&&!actual.registeredOriginal,true);assert.deepEqual(actual.styles,reference.styles,label+' original effective paint');assert.equal(actual.items.length,reference.items.length);
   for(const key of ['x','y','width','height'] as const)assert.ok(Math.abs(actual.box[key]-reference.box[key])<=.1,label+' actual menu '+key);
   for(const [index,item]of actual.items.entries()){assert.equal(item.label,reference.items[index].label);assert.equal(item.disabled,reference.items[index].disabled);assert.deepEqual(item.styles,reference.items[index].styles,label+' item '+index);}
   assert.equal(actual.scrollWidth,actual.viewport,label+' document overflow');return{engine,theme,state:state.id,reference,actual,...frames,originalFocusHistory,policy:'Separate immutable-original and installed renderers. Every pixel must match one raw whole original frame exactly.'};

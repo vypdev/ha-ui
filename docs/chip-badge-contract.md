@@ -69,6 +69,15 @@ focused button and back to (0, 0). The ring keeps its geometry while the pixel
 changes from RGB (156, 156, 156) to (153, 153, 153). With full rasterization it
 keeps the same value through both captures. [HTML and CSS reproduction](../tests/consumers/fixtures/chip/chromium-focus-repro.html)
 
+The focused outline can also change when Chromium paints a nearby rectangle
+outside it. The standalone probe sends one trusted Tab and keeps focus and the
+pointer stationary across both captures. In the tested software-rendered Linux
+and macOS Chromium builds, three of four light runs per platform changed the
+same pixel. The light and dark outlines stayed exact with full rasterization.
+Run the probe with `node tests/consumers/reproduce-chromium-focus.mjs`. Add
+`--windowed` under Xvfb to use the Linux windowed configuration.
+[Adjacent repaint evidence](evidence/native-ui-kit.json)
+
 The first-Tab difference also appears in windowed Chromium. On Linux ARM64
 with software rasterization, Headless Shell matched 2 of 32 first frames,
 full headless Chromium matched 12 of 32, and windowed Chromium under Xvfb
