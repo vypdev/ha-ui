@@ -22,11 +22,12 @@ export function settingsSectionState(raw:unknown):SettingsSectionState{
 export interface FormRowState {
  readonly heading:string;readonly description:string;readonly error:string;
  readonly layout:'auto'|'inline'|'stacked';readonly slim:boolean;readonly threeLine:boolean;
+ readonly empty?:boolean;
 }
 export function formRowState(raw:unknown):FormRowState{
- const {heading,description='',error='',layout='auto',slim=false,threeLine=false}=source(raw,['heading','description','error','layout','slim','threeLine']);
+ const {heading,description='',error='',layout='auto',slim=false,threeLine=false,empty}=source(raw,['heading','description','error','layout','slim','threeLine','empty']);
  if(layout!=='auto'&&layout!=='inline'&&layout!=='stacked')invalid();
- return Object.freeze({heading:text(heading,256),description:text(description,1024,true),error:text(error,1024,true),layout,slim:flag(slim),threeLine:flag(threeLine)});
+ return Object.freeze({heading:text(heading,256),description:text(description,1024,true),error:text(error,1024,true),layout,slim:flag(slim),threeLine:flag(threeLine),...(empty===undefined?{}:{empty:flag(empty)})});
 }
 export interface PageActionsState {readonly label:string;readonly sticky:boolean;}
 export function pageActionsState(raw:unknown):PageActionsState{

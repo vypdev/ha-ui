@@ -51,13 +51,14 @@ export class HaFormRow extends LitElement{
    .row[data-auto] .content{display:contents;padding:0;}
    .row[data-auto][data-slim]{padding:0;}
   }
+  .row[data-empty] .content{display:none;}
  `];
  #state:FormRowState|undefined;
  get state():FormRowState|undefined{return this.#state;}
  set state(raw:FormRowState){const next=formRowState(raw),previous=this.#state;this.#state=next;this.requestUpdate('state',previous);}
  protected render(){
   const state=this.state;if(!state)return nothing;
-  return html`<div class="row" part="row" ?data-stacked=${state.layout==='stacked'} ?data-auto=${state.layout==='auto'} ?data-slim=${state.slim}>
+  return html`<div class="row" part="row" ?data-stacked=${state.layout==='stacked'} ?data-auto=${state.layout==='auto'} ?data-slim=${state.slim} ?data-empty=${state.empty===true}>
    <div class="prefix-wrap"><slot name="prefix"></slot><div class="body" part="body" ?data-two-line=${!!state.description&&!state.threeLine} ?data-three-line=${state.threeLine}>
     <div class="heading" part="heading">${state.heading}</div>${state.description?html`<div class="description" part="description">${state.description}</div>`:nothing}${state.error?html`<div class="error" part="error" role="alert">${state.error}</div>`:nothing}</div></div><div class="content" part="content"><slot></slot></div></div>`;
  }

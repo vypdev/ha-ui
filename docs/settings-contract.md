@@ -10,12 +10,14 @@ their paint to the same core.
 with a native heading (`h2` by default, configurable through `h6`). Content is
 projected through its default slot. Heading and description are literal text.
 
-`formRowState({heading, description?, error?, layout?, slim?, threeLine?})`
+`formRowState({heading, description?, error?, layout?, slim?, threeLine?, empty?})`
 places text beside a projected field. `layout: 'auto'` stacks content when the
 row's container is at most 500px wide. `'inline'` and `'stacked'` are explicit
 alternatives. A `prefix` slot supports an app-owned icon. Supporting text follows
 HA's 12px typography; two/three-line bodies occupy 72/104px including padding.
 Descriptions and headings wrap. Error text is visible and announces as an alert.
+Use `empty: true` for an informational row with no projected field. Its
+heading and description span the row, and the optional prefix remains visible.
 
 Each projected field must have its **own accessible label and error relation**.
 The row's text does not label a control across a shadow root. The row does not
@@ -54,7 +56,8 @@ theme persistence, Home Assistant runtime or household API is introduced.
 
 The [CI run at `1b19ba2`](https://github.com/vypdev/ha-ui/actions/runs/47194439832)
 passed the 54 independent settings-row comparisons, four installed bindings,
-three production SSR shells and full catalog. The [General settings card
-comparison](evidence/native-ui-kit.json) records the installed package against
-the original first card. The rest of the original General settings page and
-physical mobile and Companion checks remain pending.
+three production SSR shells and full catalog. The informational row adds 18
+exact comparisons with the original component across three engines and both
+themes. The [General settings evidence](evidence/native-ui-kit.json) also
+compares the installed package against the original first card. The remaining
+General settings sections, physical mobile and Companion checks are pending.

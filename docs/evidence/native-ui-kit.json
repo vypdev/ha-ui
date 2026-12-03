@@ -12720,6 +12720,35 @@
     "receiptSha256": {"visualMatrix": "dc14bb10be50a486659ac5bf13b60309f9415ca08dd07f7d7f167d79f7a4492f", "visualProgram": "11bbb31ccf9395fb2daf80e1d376e5a3048a36c7dba12c6f18e1f139d3523d6f", "installedFrameworks": "70741115bb861e12fae878c7273835c26c99c0d08175f6ecaecc6a73ac5ca051", "sourceSuite": "89f6d1b98008e6e0c534a5b74258c5ef0115b78a576360df065fff9056f7b52e", "coverageSummary": "f9e08c0c36d782802fae2bfbcf3324492b00d971fe9d4bec5aa52f6791b08d94"},
     "remaining": "The first complete card is qualified at rest. The other General settings sections, physical touch, and Companion remain pending. The baseline revision passed its full remote chain; the candidate needs its matching-head CI run."
   },
+  "informationalSettingsRowQualification": {
+    "requirement": "HAUI-NativeKit-I46-C040",
+    "reference": {
+      "frontend": "20261028.8",
+      "source": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-settings-row.ts",
+      "sha256": "9fb20d28532e9ac33ea004fe0be5ba5cb7eb01f6ecb1696e3620d997f440560f"
+    },
+    "candidate": {
+      "coreArchiveSha256": "34c3f53ab51571f13dff13c6764234ced44777243339f74741d70ee9f0927ad5",
+      "cohort": "sha256:d6900efcbacfee56e04fbafd4addba800e43fa070c0887a794c28c987c42823a",
+      "installation": "Two raw package archives were byte-identical. The fixture used the archive in a frozen offline install and served its production build."
+    },
+    "results": {
+      "originalAndInstalledFramesEqual": 72,
+      "existingRows": 54,
+      "informationalRows": 18,
+      "themes": ["light", "dark"],
+      "cases": ["wide LTR", "wide RTL", "stacked at a 320 CSS pixel viewport"],
+      "wideRowTextRegionCssPixels": 608,
+      "wideRowCssPixels": 640,
+      "compactRowTextRegionCssPixels": 224,
+      "compactRowCssPixels": 256,
+      "engines": {"chromium": "156.0.8078.4", "firefox": "157.0", "webkit": "27.2"}
+    },
+    "coverageScope": "The original row renders its empty state. All four source bindings exercise an informational row, then mount the named native field and retain its focus and value through a state update.",
+    "sourceVerification": {"tests": 3169, "testFiles": 233, "authoredFiles": 289, "allFourCoverageMetricsPercent": 100},
+    "receiptSha256": "44beaa4ea02ead42adbfc139457782da0f54cafdafee0c365318d5a4c40fc908",
+    "remaining": "The row comparison covers desktop browser engines and a compact viewport. Matching-head CI, whole-page raster agreement and physical mobile and Companion remain pending."
+  },
   "installedProgress": {
     "cohort": "sha256:4ba88190657dbdfacb97630b2507d59b0d1dce33c78f406478c7d8c0c0f2e00d",
     "status": "Installed comparison passed",
