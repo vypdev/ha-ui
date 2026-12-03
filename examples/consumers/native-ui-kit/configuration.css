@@ -758,12 +758,18 @@ vyp-ha-app-shell[data-reference-device-detail]::part(title) {
   padding: var(--ha-space-2, 8px) var(--ha-space-3, 12px);
 }
 
+.reference-activity-fields > div[hidden] { display: none; }
 .reference-activity-fields dd { max-inline-size: 60%; text-align: end; overflow-wrap: anywhere; }
 .reference-activity-transition > span { color: var(--secondary-text-color, #5e5e5e); }
-.reference-activity-transition > span:not([hidden]) { margin-inline-end: var(--ha-space-1, 4px); }
-.reference-activity-transition > span:nth-child(2) { display: inline-block; transform: scaleX(var(--scale-direction, 1)); }
+.reference-activity-transition > span:nth-child(2) {
+  display: inline-block;
+  padding-inline: var(--ha-space-1, 4px);
+  color: var(--disabled-color);
+  transform: scaleX(var(--scale-direction, 1));
+}
 .reference-activity-transition > span[hidden] { display: none; }
 .reference-activity-transition strong { font-weight: var(--ha-font-weight-medium, 500); }
+.reference-activity-transition[data-event] strong { font-weight: inherit; }
 .reference-activity-relative-time { display: block; }
 .reference-activity-relative-time, .reference-activity-entity-caption > div > :last-child:not(:first-child) {
   font-size: var(--ha-font-size-s, 12px);
@@ -781,10 +787,129 @@ vyp-ha-app-shell[data-reference-device-detail]::part(title) {
   font-weight: var(--ha-font-weight-medium, 500);
 }
 
-.reference-activity-cause { padding: var(--ha-space-3, 12px); }
-.reference-activity-cause p { margin: 0; overflow-wrap: anywhere; }
-.reference-activity-cause p + p:not([hidden]) { margin-block-start: var(--ha-space-1, 4px); }
-.reference-activity-cause p[hidden] + p:not([hidden]) { margin-block-start: 0; }
+.reference-activity-cause p { padding: var(--ha-space-3, 12px); margin: 0; overflow-wrap: anywhere; }
+
+.reference-activity-chain {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--primary-text-color);
+}
+
+.reference-activity-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--ha-space-3, 12px);
+  min-block-size: 56px;
+  padding: var(--ha-space-2, 8px) var(--ha-space-3, 12px);
+  box-sizing: border-box;
+}
+
+.reference-activity-step + .reference-activity-step::before {
+  position: absolute;
+  inset-block-start: -3px;
+  inset-inline-start: calc(var(--ha-space-3, 12px) + 11px);
+  border-inline: 5px solid transparent;
+  border-block-start: 6px solid var(--divider-color);
+  content: '';
+}
+
+.reference-activity-step-glyph {
+  position: relative;
+  display: grid;
+  flex: 0 0 32px;
+  place-items: center;
+  block-size: 32px;
+  border-radius: 50%;
+  background-color: var(--card-background-color);
+  color: var(--secondary-text-color);
+}
+
+.reference-activity-step-glyph::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: currentColor;
+  opacity: .15;
+  content: '';
+}
+
+.reference-activity-step-glyph > * { position: relative; }
+.reference-activity-step-glyph svg { inline-size: 18px; block-size: 18px; }
+.reference-activity-step-state-icon svg { display: inline-flex; vertical-align: middle; }
+.reference-activity-step-glyph[data-kind=run] {
+  border-radius: var(--ha-border-radius-md, 8px);
+  color: var(--logbook-category-automation-color, var(--light-blue-color));
+}
+.reference-activity-step-glyph[data-status=active] { color: var(--state-active-color); }
+.reference-activity-step-glyph[data-status=inactive] { color: var(--state-inactive-color); }
+.reference-activity-step-glyph[data-kind=user] > span {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 100%;
+  background-color: var(--light-primary-color);
+  border-radius: var(--ha-picture-border-radius, 50%);
+  color: var(--text-light-primary-color, var(--primary-text-color));
+  text-transform: uppercase;
+}
+.reference-activity-step-glyph[data-kind=user]::before { display: none; }
+
+.reference-activity-step-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.reference-activity-step-name {
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--ha-font-weight-medium, 500);
+  text-align: start;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reference-activity-step-destination { cursor: pointer; }
+.reference-activity-step-destination::after { position: absolute; inset: 0; content: ''; }
+.reference-activity-step:has(.reference-activity-step-destination:hover) {
+  background-color: rgba(var(--rgb-primary-text-color), .04);
+}
+.reference-activity-step-destination:focus-visible { outline: none; }
+.reference-activity-step:has(.reference-activity-step-destination:focus-visible) {
+  outline: 2px solid var(--primary-color);
+  outline-offset: -2px;
+}
+
+.reference-activity-step-content > span:not(.reference-activity-step-name),
+.reference-activity-step-trailing time {
+  color: var(--secondary-text-color);
+  font-size: var(--ha-font-size-s, 12px);
+}
+
+.reference-activity-step-trace {
+  position: relative;
+  align-self: flex-start;
+  color: var(--primary-color);
+  font-size: var(--ha-font-size-s, 12px);
+  text-decoration: none;
+}
+.reference-activity-step-trace:hover { text-decoration: underline; }
+.reference-activity-step-trailing { flex: none; max-inline-size: 46%; text-align: end; overflow-wrap: anywhere; }
+.reference-activity-step-trailing > * { display: block; }
+.reference-activity-step-trailing time { font-variant-numeric: tabular-nums; }
+.reference-activity-step > svg {
+  flex: 0 0 24px;
+  color: var(--secondary-text-color);
+  transform: scaleX(var(--scale-direction, 1));
+}
 
 .reference-registry-links [slot=trailing],
 .reference-registry-related-group [slot^=trailing-],

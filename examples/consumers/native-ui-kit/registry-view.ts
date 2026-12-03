@@ -5,8 +5,9 @@ import {dialogState} from '@vypdev/ha-ui/dialog-contracts';
 import {interactiveRowState, listState} from '@vypdev/ha-ui/interactive-row-contracts';
 import {menuState} from '@vypdev/ha-ui/menu-contracts';
 import {switchState} from '@vypdev/ha-ui/switch-contracts';
-import {localImage, type Copy, type DeviceRegistration, type RegistryActivityEntry, type RegistryArtwork, type RegistryDestination,
-  type RegistryDetail, type RegistryEntity, type RegistryIntegration, type RegistryRelation} from './model.js';
+import {localImage, type Copy, type DeviceRegistration, type RegistryActivityEntry, type RegistryActivityStep,
+  type RegistryArtwork, type RegistryDestination, type RegistryDetail, type RegistryEntity, type RegistryIntegration,
+  type RegistryRelation} from './model.js';
 
 const nextPath = 'M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z';
 const externalPath = 'M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3m-2 16H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2z';
@@ -168,6 +169,95 @@ function relativeActivityTime(when: number, locale: string) {
   return text[0].toLocaleUpperCase(locale) + text.slice(1);
 }
 
+function activityInitials(name: string) {
+  const words = name.trim().split(/\s+/u);
+  const first = Array.from(words[0])[0] ?? '';
+  return words.length === 1 ? first : first + (Array.from(words.at(-1)!)[0] ?? '');
+}
+
+function createActivityStep(document: Document, step: RegistryActivityStep, entity: RegistryEntity | undefined,
+  openEntity: (id: string) => void) {
+  const row = document.createElement('li');
+  row.className = 'reference-activity-step';
+  const glyph = document.createElement('span');
+  glyph.className = 'reference-activity-step-glyph';
+  glyph.dataset.kind = step.kind;
+  if (step.status) glyph.dataset.status = step.status;
+  glyph.setAttribute('aria-hidden', 'true');
+  if (step.kind === 'user') {
+    const initials = document.createElement('span');
+    initials.textContent = activityInitials(step.label);
+    glyph.append(initials);
+  } else {
+    const path = step.iconPath ?? entity?.iconPath;
+    if (path) {
+      const picture = icon(document, path);
+      if (step.kind === 'effect' && entity) {
+        const stateIcon = document.createElement('span');
+        stateIcon.className = 'reference-activity-step-state-icon';
+        stateIcon.append(picture);
+        glyph.append(stateIcon);
+      } else glyph.append(picture);
+    }
+  }
+
+  const content = document.createElement('div');
+  content.className = 'reference-activity-step-content';
+  const href = step.href ?? entity?.href;
+  let label: HTMLElement;
+  if (href) {
+    const link = document.createElement('a');
+    setLink(link, step.label, href);
+    label = link;
+  } else if (entity) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.addEventListener('click', () => openEntity(entity.id));
+    label = button;
+  } else label = document.createElement('span');
+  label.className = 'reference-activity-step-name';
+  label.textContent = step.label;
+  if (href || entity) label.classList.add('reference-activity-step-destination');
+  content.append(label);
+  if (step.description) {
+    const description = document.createElement('span');
+    description.textContent = step.description;
+    content.append(description);
+  }
+  const traceHref = step.traceHref;
+  const trace = traceHref ? document.createElement('a') : undefined;
+  if (trace) {
+    trace.className = 'reference-activity-step-trace';
+    content.append(trace);
+  }
+  row.append(glyph, content);
+
+  const when = step.when === undefined ? undefined : new Date(step.when);
+  const time = when && Number.isFinite(when.getTime()) ? document.createElement('time') : undefined;
+  if (step.value || time) {
+    const trailing = document.createElement('div');
+    trailing.className = 'reference-activity-step-trailing';
+    if (step.value) {
+      const value = document.createElement('span');
+      value.textContent = step.value;
+      trailing.append(value);
+    }
+    if (time) trailing.append(time);
+    row.append(trailing);
+  }
+  if (href || entity) row.append(icon(document, nextPath));
+  return {row, refresh(copy: Copy, formatTime: Intl.DateTimeFormat) {
+    if (time && when) {
+      time.dateTime = when.toISOString();
+      time.textContent = formatTime.format(when);
+    }
+    if (trace && traceHref) {
+      trace.textContent = copy.registryActivityTrace;
+      setLink(trace, copy.registryActivityTrace, traceHref);
+    }
+  }};
+}
+
 function createActivity(document: Document, container: HTMLElement, findEntity: (id: string) => RegistryEntity | undefined,
   openEntity: (id: string) => void) {
   const card = document.createElement('vyp-ha-card');
@@ -197,7 +287,7 @@ function createActivity(document: Document, container: HTMLElement, findEntity: 
   const causeHeading = document.createElement('h3');
   const cause = document.createElement('div');
   const description = document.createElement('p');
-  const actor = document.createElement('p');
+  const chain = document.createElement('ol');
   card.className = 'reference-registry-activity';
   more.className = 'reference-registry-more-activity';
   more.append(icon(document, nextPath));
@@ -223,7 +313,9 @@ function createActivity(document: Document, container: HTMLElement, findEntity: 
   summary.append(entityAction, caption, fields);
   causeHeading.className = 'reference-activity-cause-heading';
   cause.className = 'reference-activity-cause';
-  cause.append(description, actor);
+  chain.className = 'reference-activity-chain';
+  chain.setAttribute('role', 'list');
+  cause.append(description, chain);
   feed.append(empty);
   dialog.append(summary, causeHeading, cause);
   card.append(more, feed);
@@ -247,6 +339,7 @@ function createActivity(document: Document, container: HTMLElement, findEntity: 
     }
   });
   let selected: RegistryActivityEntry | undefined;
+  let steps: ReturnType<typeof createActivityStep>[] = [];
   let labels: Copy;
   let locale: string;
   entityAction.addEventListener('ha-row-request', event => {
@@ -260,8 +353,14 @@ function createActivity(document: Document, container: HTMLElement, findEntity: 
   }
   dialog.addEventListener('ha-dialog-request', event => {if (!event.defaultPrevented) close();});
   function show(entry: RegistryActivityEntry) {
+    if (selected !== entry) {
+      steps = (entry.causeChain ?? []).map(step => createActivityStep(document, step,
+        step.entityId ? findEntity(step.entityId) : undefined, openEntity));
+      chain.replaceChildren(...steps.map(step => step.row));
+    }
     selected = entry;
-    dialog.state = dialogState({title: labels.registryActivityDetails, presentation: 'adaptive', closeLabel: labels.close, cancelLabel: ''});
+    dialog.state = dialogState({title: labels.registryActivityDetails, presentation: 'adaptive', initialFocus: 'surface',
+      closeLabel: labels.close, cancelLabel: ''});
     const entity = entry.entity && findEntity(entry.entity.id);
     const subject = entry.subject.trim() || entity?.label || labels.registryActivityDetails;
     const iconPath = entry.entity?.iconPath ?? entity?.iconPath;
@@ -279,20 +378,25 @@ function createActivity(document: Document, container: HTMLElement, findEntity: 
       captionIcon.replaceChildren(...(iconPath ? [icon(document, iconPath)] : []));
       captionIcon.hidden = !iconPath;
     }
-    stateLabel.textContent = labels.registryActivityState;
+    stateRow.hidden = !entry.value;
+    stateValues.toggleAttribute('data-event', !!entry.category);
+    stateLabel.textContent = entry.category ? labels.registryActivityEvent : labels.registryActivityState;
     current.textContent = entry.value;
-    previous.textContent = entry.previousValue?.trim() || '';
+    const oldValue = entry.previousValue?.trim() ?? '';
+    previous.textContent = !entry.category && oldValue !== entry.value ? oldValue : '';
     previous.hidden = transition.hidden = !previous.textContent;
     timeLabel.textContent = labels.registryActivityTime;
     timestamp.dateTime = new Date(entry.when).toISOString();
     timestamp.textContent = new Intl.DateTimeFormat(locale, {dateStyle: 'long', timeStyle: 'medium'}).format(entry.when);
     relativeTime.textContent = relativeActivityTime(entry.when, locale);
     causeHeading.textContent = labels.registryActivityCause;
-    const context = entry.context?.trim(), actorName = entry.actor?.trim();
-    description.hidden = !context && !!actorName;
-    description.textContent = context || labels.registryActivityNoCause;
-    actor.hidden = !actorName;
-    actor.textContent = actorName ? `${labels.by} ${actorName}` : '';
+    description.hidden = steps.length > 0;
+    description.textContent = labels.registryActivityNoCause;
+    chain.hidden = !steps.length;
+    if (steps.length) {
+      const formatTime = new Intl.DateTimeFormat(locale, {hour: 'numeric', minute: '2-digit', second: '2-digit', fractionalSecondDigits: 3});
+      for (const step of steps) step.refresh(labels, formatTime);
+    }
     // Keep the open modal connected while responsive columns move its trigger.
     if (dialog.parentElement !== container) container.append(dialog);
     dialog.open = true;
@@ -351,12 +455,11 @@ function createActivity(document: Document, container: HTMLElement, findEntity: 
       supporting.append(context);
       if (entry.actor?.trim()) {
         const badge = document.createElement('span');
-        const initials = entry.actor.trim().split(/\s+/u).map(part => Array.from(part)[0]);
         badge.className = 'reference-activity-actor';
         badge.setAttribute('role', 'img');
         badge.setAttribute('aria-label', entry.actor);
         badge.title = entry.actor;
-        badge.textContent = initials.length === 1 ? initials[0] : initials[0] + initials.at(-1)!;
+        badge.textContent = activityInitials(entry.actor);
         supporting.append(badge);
       }
       supporting.append(time);

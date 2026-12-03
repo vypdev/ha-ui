@@ -35,6 +35,20 @@ export interface RegistryEntity {
 
 export type RegistryRelation = 'automation' | 'script' | 'scene';
 
+export interface RegistryActivityStep {
+  readonly kind: 'user' | 'origin' | 'run' | 'effect';
+  readonly label: string;
+  readonly description?: string;
+  readonly iconPath?: string;
+  readonly entityId?: string;
+  readonly href?: string;
+  readonly traceHref?: string;
+  readonly value?: string;
+  /** Unix time in milliseconds. */
+  readonly when?: number;
+  readonly status?: RegistryActivityEntry['status'];
+}
+
 export interface RegistryActivityEntry {
   /** Unix time in milliseconds. */
   readonly when: number;
@@ -46,6 +60,8 @@ export interface RegistryActivityEntry {
   readonly actor?: string;
   readonly status?: 'active' | 'inactive' | 'unavailable';
   readonly category?: 'automation' | 'integration';
+  /** The application's resolved cause path, ordered from origin to effect. */
+  readonly causeChain?: readonly RegistryActivityStep[];
 }
 
 export interface RegistryDetail {
@@ -173,7 +189,14 @@ export const initialDevices: readonly Device[] = [
         activity: [
           {when: Date.UTC(2026, 9, 28, 12, 0), subject: 'Temperature', value: '19.2 °C', previousValue: '18.4 °C',
             entity: {id: 'workshop-temperature', area: 'Workshop'}, context: 'Workshop'},
-          {when: Date.UTC(2026, 9, 28, 11, 50), subject: 'Temperature reporting', value: 'On', status: 'active', actor: 'Workshop operator'},
+          {when: Date.UTC(2026, 9, 28, 11, 50), subject: 'Temperature reporting', value: 'On', status: 'active', actor: 'Workshop operator',
+            causeChain: [
+              {kind: 'user', label: 'Workshop operator'},
+              {kind: 'run', label: 'Workshop temperature alert', iconPath: 'M12,2A2,2 0 0,1 14,4C14,4.74 13.6,5.39 13,5.73V7H14A7,7 0 0,1 21,14H22A1,1 0 0,1 23,15V18A1,1 0 0,1 22,19H21V20A2,2 0 0,1 19,22H5A2,2 0 0,1 3,20V19H2A1,1 0 0,1 1,18V15A1,1 0 0,1 2,14H3A7,7 0 0,1 10,7H11V5.73C10.4,5.39 10,4.74 10,4A2,2 0 0,1 12,2M7.5,13A2.5,2.5 0 0,0 5,15.5A2.5,2.5 0 0,0 7.5,18A2.5,2.5 0 0,0 10,15.5A2.5,2.5 0 0,0 7.5,13M16.5,13A2.5,2.5 0 0,0 14,15.5A2.5,2.5 0 0,0 16.5,18A2.5,2.5 0 0,0 19,15.5A2.5,2.5 0 0,0 16.5,13Z',
+                traceHref: 'https://www.home-assistant.io/docs/automation/troubleshooting/#traces'},
+              {kind: 'effect', label: 'Temperature reporting', description: 'Workshop', entityId: 'reporting',
+                value: 'On', when: Date.UTC(2026, 9, 28, 11, 50), status: 'active'},
+            ]},
           {when: Date.UTC(2026, 9, 27, 16, 0), subject: 'Workshop temperature alert', value: '18.4 °C', category: 'automation'},
         ],
       }}},
@@ -269,7 +292,8 @@ const english = {
   registryVisit: 'Visit', registryMenu: 'Menu', registryRelated: 'Related', registryAddTo: 'Add to…',
   registryActivity: 'Activity', registryMoreActivity: 'Show more activity', registryEmptyActivity: 'No activity found.',
   registryActivityDetails: 'Activity details',
-  registryActivityState: 'State', registryActivityTime: 'Time', registryActivityCause: 'What happened',
+  registryActivityState: 'State', registryActivityEvent: 'Event', registryActivityTime: 'Time', registryActivityCause: 'What happened',
+  registryActivityTrace: 'View trace',
   registryActivityNoCause: 'No cause was recorded for this activity.',
   registryShowLess: 'Show less', registryOneDisabled: '+1 disabled entity', registryDisabled: 'disabled entities',
   registryUpdate: 'Update', registryUpToDate: 'Up-to-date', registryUpdateAvailable: 'Update available',
@@ -322,7 +346,8 @@ const spanish: Copy = {
   registryVisit: 'Visitar', registryMenu: 'Menú', registryRelated: 'Relacionado', registryAddTo: 'Añadir a…',
   registryActivity: 'Actividad', registryMoreActivity: 'Ver más actividad', registryEmptyActivity: 'No se encontró actividad.',
   registryActivityDetails: 'Detalles de la actividad',
-  registryActivityState: 'Estado', registryActivityTime: 'Hora', registryActivityCause: 'Qué ocurrió',
+  registryActivityState: 'Estado', registryActivityEvent: 'Evento', registryActivityTime: 'Hora', registryActivityCause: 'Qué ocurrió',
+  registryActivityTrace: 'Ver traza',
   registryActivityNoCause: 'No se registró ninguna causa para esta actividad.',
   registryShowLess: 'Mostrar menos', registryOneDisabled: '+1 entidad desactivada', registryDisabled: 'entidades desactivadas',
   registryUpdate: 'Actualización', registryUpToDate: 'Al día', registryUpdateAvailable: 'Actualización disponible',

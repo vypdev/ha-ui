@@ -455,6 +455,19 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   await page.keyboard.press('Escape');
   await activityDetails.waitFor({state: 'hidden'});
   assert.equal(await activityRow.evaluate(row => row.matches(':focus') && getComputedStyle(row).direction === 'rtl'), true);
+  const causeRow = activity.locator('.reference-activity-row').nth(1);
+  await causeRow.press('Enter');
+  await activityDetails.waitFor();
+  const translatedTrace = activityDialog.getByRole('link', {name: 'Ver traza', exact: true});
+  await translatedTrace.focus();
+  await send({...snapshot, revision: 2, theme: 'light', locale: 'en', direction: 'ltr'});
+  const englishTrace = activityDialog.getByRole('link', {name: 'View trace', exact: true});
+  assert.equal(await englishTrace.evaluate(link => link.matches(':focus') && getComputedStyle(link).direction === 'ltr'), true);
+  await send({...snapshot, revision: 3});
+  assert.equal(await translatedTrace.evaluate(link => link.matches(':focus') && getComputedStyle(link).direction === 'rtl'), true);
+  await page.keyboard.press('Escape');
+  await activityDetails.waitFor({state: 'hidden'});
+  assert.equal(await causeRow.evaluate(row => row.matches(':focus')), true);
   assert.equal(await registry.locator(':scope > div:visible').count(), 1);
   await frame.getByRole('button', {name: 'Editar dispositivo', exact: true}).click();
   const addLabel = frame.getByRole('button', {name: 'Añadir etiqueta', exact: true});
@@ -490,8 +503,8 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   assert.equal(await addLabel.evaluate(button => button.matches(':focus')), true);
   const nightLabel = frame.getByRole('button', {name: 'Editar etiqueta Noche', exact: true});
   await nightLabel.focus();
-  await send({...snapshot, revision: 2, palette: {primary: '#112233'}});
-  await frame.locator('#configuration[data-appearance-revision="2"]').waitFor();
+  await send({...snapshot, revision: 4, palette: {primary: '#112233'}});
+  await frame.locator('#configuration[data-appearance-revision="4"]').waitFor();
   const nightChip = frame.locator('.reference-registry-labels [part=chip]').filter({hasText: 'Noche'});
   assert.equal(await nightChip.evaluate(chip => getComputedStyle(chip, '::before').backgroundColor), 'rgb(17, 34, 51)');
   assert.equal(await nightLabel.evaluate(button => button.matches(':focus')), true);
@@ -559,6 +572,7 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   assert.equal(await activityDetails.getAttribute('data-sheet'), null);
   await activityDialog.getByText('19.2 °C', {exact: true}).waitFor();
   await activityDialog.getByText('18.4 °C', {exact: true}).waitFor();
+  await activityDialog.getByText('No cause was recorded for this activity.', {exact: true}).waitFor();
   const temperature = activityDialog.getByRole('button', {name: 'Temperature', exact: true});
   await temperature.press('Enter');
   const temperatureDetails = registry.getByRole('dialog', {name: 'Temperature', exact: true});
@@ -577,11 +591,34 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   await page.setViewportSize({width: 1280, height: 900});
   await columns.nth(2).waitFor();
   await secondActivityRow.press('Enter');
-  await activityDialog.getByText('by Workshop operator', {exact: true}).waitFor();
-  assert.equal(await activityDialog.getByRole('button', {name: 'Temperature reporting', exact: true}).count(), 0);
+  assert.equal(await activityDetails.evaluate(surface => surface.matches(':focus')), true);
+  const causeSteps = activityDialog.getByRole('listitem');
+  assert.deepEqual(await causeSteps.locator('.reference-activity-step-name').allTextContents(),
+    ['Workshop operator', 'Workshop temperature alert', 'Temperature reporting']);
+  const trace = activityDialog.getByRole('link', {name: 'View trace', exact: true});
+  assert.equal(await trace.getAttribute('href'), 'https://www.home-assistant.io/docs/automation/troubleshooting/#traces');
+  await trace.evaluate(link => link.addEventListener('click', event => {
+    event.preventDefault();
+    link.dataset.activated = String(event.isTrusted);
+  }, {once: true}));
+  await trace.press('Enter');
+  assert.equal(await trace.getAttribute('data-activated'), 'true');
+  assert.equal(await registry.getByRole('dialog', {name: 'Temperature reporting', exact: true}).count(), 0);
+  const effect = causeSteps.getByRole('button', {name: 'Temperature reporting', exact: true});
+  await effect.press('Enter');
+  const effectDialog = registry.getByRole('dialog', {name: 'Temperature reporting', exact: true});
+  await effectDialog.waitFor();
+  await page.keyboard.press('Escape');
+  await effectDialog.waitFor({state: 'hidden'});
+  assert.equal(await effect.evaluate(button => button.matches(':focus')), true);
   await page.keyboard.press('Escape');
   await activityDetails.waitFor({state: 'hidden'});
   assert.equal(await secondActivityRow.evaluate(row => row.matches(':focus')), true);
+  const automationEvent = activity.locator('.reference-activity-row').last();
+  await automationEvent.press('Enter');
+  await activityDialog.getByText('Event', {exact: true}).waitFor();
+  await page.keyboard.press('Escape');
+  await activityDetails.waitFor({state: 'hidden'});
   assert.equal(await activity.getByRole('link', {name: 'Show more activity', exact: true}).getAttribute('href'),
     'https://www.home-assistant.io/integrations/logbook/');
   const menu = registry.getByRole('button', {name: 'Menu', exact: true});
@@ -1641,7 +1678,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
         toolbar: {adjacentIconTargets: 48, localizedRtl: true, groups: true, navigationChevron: true, commandVeto: true, restoresTriggerFocus: true},
         relatedDialog: true, disabledEntities: true, activeToggle: true, vetoedToggle: true,
         entityDialogAndFocusReturn: true, groupedRelatedLinks: true,
-        activity: {datedGroups: true, narrowScroll: true, detailsAndFocusReturn: true, openOnResize: true, localizedRtl: true, empty: true}},
+        activity: {datedGroups: true, narrowScroll: true, detailsAndFocusReturn: true, openOnResize: true, localizedRtl: true, empty: true,
+          causeChain: true, independentTraceAndEntityActions: true, localizedTraceKeepsFocus: true}},
       selection: true, filterRetention: true, validation: true, pendingAndRetry: true, restoredFocus: true,
       narrowScrollingDialog: true, dynamicAppearance: true, adaptiveDialogShadowFollowsIframeTheme: true, isolatedDocument: true, externalRequests: 0};
     await writeFile(join(root, 'test-results/packed-reference-pages.json'), JSON.stringify(receipt, null, 2) + '\n');
