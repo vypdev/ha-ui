@@ -358,7 +358,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
     const entries = available.map(device => {
       const location = projection?.location(device);
       const displayArea = location ? location.label : areaName(copy, device.area);
-      const integration = registry ? displayedDeviceIntegrations(device, copy).join(', ') || copy.registryNoIntegration : '';
+      const integration = registry ? displayedDeviceIntegrations(device, copy, catalog).join(', ') || copy.registryNoIntegration : '';
       const groupCells: Readonly<Record<string, string | null>> = {
         area: displayArea, floor: location?.floorName ?? null, integration, parent: location?.familyName ?? null,
         manufacturer: device.registration?.manufacturer || copy.registryUnknown,
@@ -395,7 +395,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
     });
     element.state = dataTableState({
       label: copy.devices, locale, primary: 'name', sort, groupBy, collapsed, page, pageSize: 100, pagination: 'auto',
-      search, columnLayout: columnLayout ?? {},
+      search, columnLayout: columnLayout ?? {}, iconColumn: registry,
       labels: registry ? {clearGrouping: copy.registryGroupingNone, collapseAllGroups: copy.registryCollapseAll,
         expandAllGroups: copy.registryExpandAll} : {},
       selectable: true, selectionMode, selected: [...selected],
@@ -419,8 +419,12 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
           ...(selectionMode ? {} : {narrowWidth: 96})}],
       rows: matches.map(({device, groupCells}) => {
         const registration = device.registration;
+        const primaryDomain = device.integrationIds?.[0];
+        let iconPath: string | null = temperaturePath;
+        if (registry && device.integrations) iconPath = orderedDeviceIntegrations(device)[0]?.iconPath ?? null;
+        else if (registry && device.integrationIds) iconPath = catalog?.integrations.find(entry => entry.id === primaryDomain)?.iconPath ?? null;
         return {
-          id: device.id, iconPath: temperaturePath, openable: true, actions: registry ? [] : [{id: 'edit', label: copy.edit}],
+          id: device.id, iconPath, openable: true, actions: registry ? [] : [{id: 'edit', label: copy.edit}],
           cells: registry ? {
             name: device.name, ...groupCells, model: registration?.model || copy.registryUnknown, firmware: registration?.version || null,
             battery: batteryValue(device.battery),

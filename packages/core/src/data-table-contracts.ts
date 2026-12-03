@@ -79,6 +79,7 @@ export interface DataTableState {
   readonly labels: DataTableLabels;
   readonly search?: SearchFiltersState;
   readonly columnLayout?: DataTableColumnLayout;
+  readonly iconColumn?: boolean;
 }
 
 export type DataTableIntent =
@@ -189,7 +190,7 @@ function actions(raw: unknown): readonly DataTableAction[] {
 const maxRows = 20_000;
 
 export function dataTableState(raw: unknown): DataTableState {
-  const data = record(raw, ['label', 'locale', 'columns', 'primary', 'rows', 'sort', 'groupBy', 'collapsed', 'page', 'pageSize', 'pagination', 'selected', 'selectionMode', 'selectable', 'disabled', 'labels', 'search', 'columnLayout']);
+  const data = record(raw, ['label', 'locale', 'columns', 'primary', 'rows', 'sort', 'groupBy', 'collapsed', 'page', 'pageSize', 'pagination', 'selected', 'selectionMode', 'selectable', 'disabled', 'labels', 'search', 'columnLayout', 'iconColumn']);
   const {locale = 'en-US', columns: source, rows = [], sort = null, groupBy = null, collapsed = [], selected = [],
     page = 0, pageSize = 25, pagination, selectionMode = false, selectable = false, disabled = false, labels = {}} = data;
   if (pagination !== undefined && pagination !== 'auto') throw new DataTableInputError();
@@ -250,6 +251,7 @@ export function dataTableState(raw: unknown): DataTableState {
     page: integer(page, 0, maxRows), pageSize: integer(pageSize, 1, 200), ...(pagination === undefined ? {} : {pagination}),
     selectionMode: flag(selectionMode), selectable: flag(selectable),
     disabled: flag(disabled), labels: Object.freeze(translated), ...(search === undefined ? {} : {search}),
+    ...(data.iconColumn === undefined ? {} : {iconColumn: flag(data.iconColumn)}),
     ...(data.columnLayout === undefined ? {} : {columnLayout: dataTableColumnLayout(data.columnLayout, {columns, primary})})});
 }
 

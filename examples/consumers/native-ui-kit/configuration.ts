@@ -359,7 +359,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
     }
     const integrations = new Map<string, number>();
     for (const device of devices) {
-      for (const label of new Set(displayedDeviceIntegrations(device, copy))) {
+      for (const label of new Set(displayedDeviceIntegrations(device, copy, options.registryCatalog))) {
         integrations.set(label, (integrations.get(label) ?? 0) + 1);
       }
     }

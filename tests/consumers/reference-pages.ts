@@ -953,6 +953,14 @@ async function exerciseDeviceRelationships(page: Page, url: string) {
   await thumbnail.evaluate(image => (image as HTMLImageElement).decode());
   assert.match((await thumbnail.getAttribute('src'))!, /context-light\.svg$/u);
   const query = table.getByRole('searchbox', {name: 'Search devices'});
+  await query.fill('Via bridge');
+  await bridgeRow.waitFor();
+  await child.waitFor({state: 'hidden'});
+  await table.getByRole('columnheader', {name: 'Icon', exact: true}).waitFor({state: 'attached'});
+  const emptyIcon = bridgeRow.locator('.icon-cell');
+  assert.equal((await emptyIcon.boundingBox())?.width, 64);
+  assert.equal(await emptyIcon.locator('svg').count(), 0);
+  assert.equal(await emptyIcon.locator('slot').evaluate((slot: HTMLSlotElement) => slot.assignedElements().length), 0);
   await query.fill('Diagnostics');
   await child.waitFor();
   assert.equal(await table.getByRole('row').count(), 2);
@@ -1021,9 +1029,14 @@ async function exerciseDeviceRelationships(page: Page, url: string) {
   const filters = page.getByRole('complementary', {name: 'Filters', exact: true});
   await filters.getByRole('button', {name: 'Status', exact: true}).click();
   const disabled = filters.getByRole('checkbox', {name: 'Disabled', exact: true});
+  const missingArtwork = page.waitForRequest(request => new URL(request.url()).pathname.endsWith('/catalog-missing.svg'));
   await disabled.check();
+  await missingArtwork;
   const disabledRow = table.getByRole('row').filter({has: page.getByRole('button', {name: 'Disabled relay', exact: true})});
   await disabledRow.getByRole('cell', {name: 'Disabled', exact: true}).waitFor();
+  await disabledRow.getByRole('cell', {name: 'Catalog integration', exact: true}).waitFor();
+  await table.locator('img[slot=icon-disabled]').waitFor({state: 'detached'});
+  await disabledRow.locator('.icon-cell svg').waitFor();
   await disabled.uncheck();
   await disabledRow.waitFor({state: 'hidden'});
   await filters.getByRole('button', {name: 'Areas', exact: true}).click();
@@ -1078,6 +1091,9 @@ async function exerciseDeviceRelationships(page: Page, url: string) {
   await page.getByRole('link', {name: 'Main hub', exact: true}).click();
   await page.getByRole('heading', {name: 'Main hub', level: 1, exact: true}).waitFor();
   assert.equal(await links.count(), 0);
+  await page.getByRole('button', {name: 'Volver a los dispositivos', exact: true}).click();
+  await thumbnail.evaluate(image => (image as HTMLImageElement).decode());
+  assert.match((await thumbnail.getAttribute('src'))!, /context-dark\.svg$/u);
 }
 
 async function exerciseStandaloneSidebar(page: Page, url: string) {
@@ -1604,12 +1620,14 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
           registration:{kind:'device', originalName:'Child sensor', model:'', manufacturer:'', version:'2.3.4', enabled:true, labels:[],
             createdAt:Date.UTC(2025,1,2,12), modifiedAt:Date.UTC(2025,2,2,12),
             detail:{menu:[], related:[], disabledControls:[], disabledSensors:[]}}},
-        {id:'disabled', name:'Disabled relay', entityId:'switch.disabled', area:null, temperature:null, integrations:[],
+        {id:'disabled', name:'Disabled relay', entityId:'switch.disabled', area:null, temperature:null, integrationIds:['legacy'],
+          integrationIcon:{light:'./catalog-missing.svg'},
           registration:{kind:'device', originalName:'Disabled relay', model:'', manufacturer:'', version:'', enabled:false, labels:[]}},
       ];
       const app = mountConfiguration(document.querySelector('#device-context'), {context:'embedded', deviceList:'registry',
         appearance:{version:1, revision:0, locale:'en', theme:'light'}, devices, save:async()=>{},
-        registryCatalog:{floors:[{id:'basement', label:'Basement'}], integrations:[], areas:[
+        registryCatalog:{floors:[{id:'basement', label:'Basement'}],
+          integrations:[{id:'legacy', label:'Catalog integration', iconPath:'M3 3H21V21H3Z'}], areas:[
           {id:'room', label:'Machine room', floorId:'basement', href:'#machine-room'},
           {id:'bay', label:'Service bay', href:'#service-bay'}]}});
       document.querySelector('#appearance').addEventListener('click',()=>app.updateAppearance({version:1, revision:1, locale:'es', direction:'rtl', theme:'dark'}));

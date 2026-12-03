@@ -197,6 +197,33 @@ test('projects a secondary cell without changing its numeric sort, slot identity
   expect(slot.textContent).toBe('7.5');
 });
 
+test('keeps projected and empty icon cells aligned without requiring a fallback glyph', async () => {
+  const table = await mount({iconColumn: true, columnLayout: {}, rows: [rows[1], rows[3]]});
+  const root = table.shadowRoot!;
+  const image = document.createElement('img');
+  image.slot = 'icon-light-10';
+  image.alt = '';
+  image.tabIndex = 0;
+  table.append(image);
+  const [projected, empty] = root.querySelectorAll<HTMLSlotElement>('.data-row .icon-cell slot');
+  expect(projected.assignedElements()).toEqual([image]);
+  expect(projected.parentElement?.inert).toBe(true);
+  expect(projected.parentElement?.getAttribute('aria-hidden')).toBe('true');
+  expect(empty.assignedElements()).toEqual([]);
+  expect(empty.querySelector('svg')).toBeNull();
+  expect(projected.closest('.icon-cell')?.getBoundingClientRect().width).toBe(64);
+  expect(empty.closest('.icon-cell')?.getBoundingClientRect().width).toBe(64);
+  await click('Customize table');
+  await expect.element(button('Hide column Icon')).toBeVisible();
+  await userEvent.keyboard('{Escape}');
+  table.state = dataTableState({...table.state!, rows: [rows[3]]});
+  await table.updateComplete;
+  expect(root.querySelector('.data-row .icon-cell')?.getBoundingClientRect().width).toBe(64);
+  table.state = {...table.state!, columnLayout: {...table.state!.columnLayout!, showIcons: false}};
+  await table.updateComplete;
+  expect(root.querySelector('.data-row .icon-cell')).toBeNull();
+});
+
 test('uses controlled checkboxes, ignores veto and keeps selection outside the visible page', async () => {
   const table = await mount({selectionMode: false, selectable: true, selected: ['door', 'offscreen'], pageSize: 2});
   const veto = (event: CustomEvent<DataTableIntent>) => {

@@ -394,9 +394,12 @@ export function orderedDeviceIntegrations(device: Device): readonly RegistryInte
   return [device.integrations[index], ...device.integrations.slice(0, index), ...device.integrations.slice(index + 1)];
 }
 
-export function displayedDeviceIntegrations(device: Device, copy: Copy): readonly string[] {
+export function displayedDeviceIntegrations(device: Device, copy: Copy, catalog?: RegistryFilterCatalog): readonly string[] {
   if (device.integrations) return orderedDeviceIntegrations(device).map(entry => entry.label);
-  return [device.integration ?? device.registration?.detail?.integration?.label ?? copy.exampleIntegration];
+  const label = device.integration ?? device.registration?.detail?.integration?.label;
+  if (label !== undefined) return [label];
+  if (device.integrationIds) return device.integrationIds.map(id => catalog?.integrations.find(item => item.id === id)?.label ?? id);
+  return [copy.exampleIntegration];
 }
 
 export function localImage(document: Document, source: string | undefined) {

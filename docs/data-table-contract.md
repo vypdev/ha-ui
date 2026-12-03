@@ -43,9 +43,11 @@ keys to `collapsed` and accepts expand by clearing `collapsed`. An application c
 keep other keys it owns when its supplied rows represent a filter or a server page.
 Override `labels.collapseAllGroups` and `labels.expandAllGroups` to customize the text.
 
-For a row with an `iconPath`, project an application-owned `<img alt="">` with
-`slot="icon-ROW_ID"` to show a 24 × 24 px integration mark. The path is the
-fallback when the image is absent. The slot is decorative and excluded from
+Set `iconColumn: true` to reserve the decorative icon column when rows can
+have no icon. Project an application-owned `<img alt="">` with
+`slot="icon-ROW_ID"` to show a 24 × 24 px integration mark. A row can supply
+`iconPath` as its fallback. An empty slot without a fallback leaves the cell
+blank. The slot is decorative and excluded from
 keyboard navigation. It follows the row ID through sorting, grouping and
 pagination. React, Vue, Angular and Svelte forward the slotted image as a
 child of `DataTable`. The app supplies and loads the image source.
@@ -53,10 +55,11 @@ child of `DataTable`. The app supplies and loads the image source.
 In Svelte, pass `slot` through a spread on the image to forward it as a native
 attribute, for example `<img {...{slot: 'icon-lamp'}} alt="" src={source} />`.
 
-The device registry reference accepts a same-origin light icon and an optional
-dark icon through `integrationIcon`. It selects the image from the current
-appearance, retries the light asset when the dark asset fails, and keeps the
-path fallback available.
+The device registry reference uses the primary integration's same-origin light
+and dark artwork. It retries the light asset when the dark asset fails and
+displays the supplied primary glyph or an empty cell when neither image loads.
+Apps that supply integration IDs can provide their display labels and fallback
+glyphs in the registry catalog.
 
 Set `projected: true` on a secondary column to render application-owned passive
 content inside the cell. Give a direct table child the slot name

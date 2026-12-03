@@ -42,6 +42,14 @@ test('preserves projection options for a value column and validates them as bool
   expect(() => dataTableState({label, columns: [{...columns[0], projected: 'true'}]})).toThrow('invalid_data_table');
 });
 
+test('reserves an explicit decorative icon column without requiring row paths', () => {
+  const state = dataTableState({label: 'Devices', columns: [{id: 'name', label: 'Name'}], rows: [], iconColumn: true});
+  expect(dataTableView(state)).toMatchObject({hasRowIcons: false, hasIcons: true});
+  expect(dataTableView(dataTableState({...state, iconColumn: false})).hasIcons).toBe(false);
+  expect(dataTableView(dataTableState({...state, columnLayout: {showIcons: false}})).hasIcons).toBe(false);
+  expect(() => dataTableState({...state, iconColumn: 'true'})).toThrow('invalid_data_table');
+});
+
 test('normalizes optional search state without changing the table-only model', () => {
   expect(dataTableState({label, columns})).not.toHaveProperty('search');
   const search = {label, searchLabel: 'Search entities', locale: 'es-es', query: 'Lamp'};

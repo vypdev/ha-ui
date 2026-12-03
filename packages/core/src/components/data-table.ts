@@ -468,7 +468,7 @@ export class HaDataTable extends LitElement {
       .state=${dialogState({title: copy.title, cancelLabel: '', closeLabel: copy.close})}
       @ha-dialog-request=${(event: Event) => {event.stopPropagation(); this.#closeColumns();}}>
       <ul class="column-options">
-        ${this.#view!.hasRowIcons || !showIcons ? html`<li class="column-option" ?data-hidden=${!showIcons}>
+        ${state.iconColumn || this.#view!.hasRowIcons || !showIcons ? html`<li class="column-option" ?data-hidden=${!showIcons}>
           <span>${state.labels.icon}</span>${visibleButton(state.labels.icon, showIcons, () => this.#changeLayout(layout, {...layout, showIcons: !showIcons}))}
         </li>` : nothing}
         ${repeat(options, id => id, id => {
@@ -551,8 +551,9 @@ export class HaDataTable extends LitElement {
     return html`<div role="row" class="row data-row" part="row" ?data-selected=${accepted} ?data-actionable=${actionable}
       @click=${actionable ? (event: MouseEvent) => this.#activateFromRow(event, row.id) : nothing}>
       ${selection ? html`<div class="cell selection" role="cell">${this.#checkbox(`${labels.selectRow} ${name}`, accepted, false, disabled || !row.selectable, row.id)}</div>` : nothing}
-      ${view.hasIcons ? html`<div class="cell icon-cell" role="cell">${row.iconPath ? html`
-        <span class="row-icon" aria-hidden="true" inert><slot name=${`icon-${row.id}`}>${icon(row.iconPath)}</slot></span>` : nothing}</div>` : nothing}
+      ${view.hasIcons ? html`<div class="cell icon-cell" role="cell">
+        <span class="row-icon" aria-hidden="true" inert><slot name=${`icon-${row.id}`}>${row.iconPath ? icon(row.iconPath) : nothing}</slot></span>
+      </div>` : nothing}
       ${repeat(columns, column => column.id, column => {
         const width = sizing.get(column.id) ?? nothing;
         if (column.id !== primary) {

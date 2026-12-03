@@ -59,7 +59,8 @@ export function dataTableView(state: DataTableState) {
   const selectionCount = selectable.filter(id => selected.has(id)).length;
   const hasRowIcons = rows.some(row => row.iconPath !== null);
   return {groups: visible, visibleRows, visibleColumns, page, pageCount, resultCount: rows.length, selectable, selected,
-    hasActions: rows.some(row => row.actions.length > 0), hasRowIcons, hasIcons: hasRowIcons && (columnLayout?.showIcons ?? true),
+    hasActions: rows.some(row => row.actions.length > 0), hasRowIcons,
+    hasIcons: (state.iconColumn === true || hasRowIcons) && (columnLayout?.showIcons ?? true),
     allSelected: selectable.length > 0 && selectionCount === selectable.length,
     someSelected: selectionCount > 0 && selectionCount < selectable.length};
 }
