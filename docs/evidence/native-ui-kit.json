@@ -15177,8 +15177,34 @@
       "assertions": "A touch two CSS pixels before the text field's inline end reaches the input and preserves the query. A second touch inside the clear target clears and restores input focus. The same journeys verify that the results reappear on both sides.",
       "chromiumDiagnosis": "The baseline and the intermediate package both routed the near-edge text touch to the clear command at 320 CSS pixels. A temporary display:none override on the browser's own search cancel pseudo-element restored the intended input target. The final package includes that rule."
     },
-    "remaining": "Chromium compact captures retain a text paint offset and desktop field paint still differs. Physical mobile, Companion and the matching-revision remote check remain open.",
+    "remaining": "The subsequent registryCompactSearchTextRaster records the Chromium compact text correction. Desktop field paint, physical mobile, Companion and the matching-revision remote check remain open.",
     "receiptSha256": {"Chromium": "83a42142750ad5b6c925a837b0b455879f7266ed73064cb7188e760621ec3c7a", "Firefox": "bcd500d1311d14d79a6eece9f4f42090dd1edc7719766835fb6eb7b3b9ced04f", "WebKit": "b1b8711b67a9f13b2814b1181ffe62e1a045e0fb84db250765a02f065a107c85", "ChromiumTouch": "6e93505a02e87978c03778ee7e83ada32dc5eb48abb5bd21599e8e3ac5a05e84", "WebKitTouch": "564a144e5f91ec3e63ec8c0bde86581a3ab02fa382591090e851b57dc6e54c45", "chromiumBaselineTap": "64498e6ed3c209b03ac84ae8045315c3c9cc1ee0dde4ab595584da12dff0fa82", "chromiumTapWithTemporaryOverride": "8c594ed5f34f4dd8c09e70e1ca98a5d454421ba165f8f2cd2f74e08f04b42138"}
+  },
+  "registryCompactSearchTextRaster": {
+    "referenceFrontend": "20261028.8",
+    "baselineSourceRevision": "9e284fb3b9327006a1bcb642b983f26328418804",
+    "baselineCoreArchiveSha256": "95da209cfd3eb0b60a95bd24e395e67319922dfadac3306774510e0b10b62dc3",
+    "candidateSourceRevision": "98cfe42acae0f1903ba54ed6327c9b9431b0b8ba",
+    "candidateCoreArchiveSha256": "d7c1c15eb15fa87d49361de914ad01e8ac6c6940ea56fc6ee686aac559a7e311",
+    "candidateCohort": "sha256:faa60cf26fc691495fc64146c67cc57b0d904b1c05b639296350e5c0907e5b00",
+    "change": "The compact table searchbox declares its block size as 100 percent of the field content, following the original's explicit input height. Chromium then aligns the painted text with the original while retaining the same DOM rectangle. The control keeps its native search semantics.",
+    "reference": "The Home Assistant OS laboratory's Devices screen and the production standalone reference both use the same 63 synthetic records and the Back Garden query. The harness applies LTR or RTL to the original and uses English text in both directions. Each side renders its original styles at capture time.",
+    "matrix": {
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "viewportWidthsCssPixels": [320, 360, 768, 1280], "viewportHeightCssPixels": 840,
+      "themes": ["light", "dark"], "directions": ["ltr", "rtl"], "pairs": 48,
+      "exactCompactSearchCropsBeforeAndAfter": [24, 36],
+      "exactCompactSearchCropsByEngine": {"Chromium": 12, "Firefox": 12, "WebKit": 12},
+      "chromiumCompactWholeViewportChangedPixelsBeforeAndAfter": [84540, 78540],
+      "unchangedDesktopRasterPairs": 12,
+      "identicalBaselineAndCandidateInputAndClearGlyphBounds": 48,
+      "acceptedKeyboardClearAndFocusReturn": 48,
+      "pageErrors": 0, "requestsOutsideAssignedOrigins": 0
+    },
+    "verification": {"focusedBrowserTestsPassed": 26, "sourceTestsPassed": 3146, "fullyCoveredAuthoredFiles": 286, "allFourCoverageMetricsPercent": 100, "strictTypeCheck": "passed"},
+    "receiptSha256": "246050e37028bdd400fdd61c2e56262e0eef7977e17773b417448453e10728a2",
+    "remaining": "The compact comparison covers a populated search box and its clear command. The surrounding toolbar and whole page, desktop field paint, physical devices and matching-revision remote checks need further qualification."
   },
   "registryFloatingActionQualification": {
     "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8 in the disposable loopback Demo instance. The Devices registry shows the native Add device button. Activating it opens Home Assistant's Select brand dialog.",
