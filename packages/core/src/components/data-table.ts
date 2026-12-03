@@ -410,8 +410,9 @@ export class HaDataTable extends LitElement {
         if (event.detail.reason === 'change' && !this.#select(rowId, event.detail.checked)) event.preventDefault();
       }}></vyp-ha-checkbox>`;
   }
-  #menu(key: string, label: string, items: readonly Partial<MenuItem>[], request: (id: string) => boolean, trigger: 'icon' | 'button', indicator = false) {
-    return html`<vyp-ha-menu .state=${menuState({label, items, open: this.#openMenu === key, disabled: this.#state!.disabled, placement: 'bottom-end', trigger})}
+  #menu(key: string, label: string, items: readonly Partial<MenuItem>[], request: (id: string) => boolean, trigger: 'icon' | 'button', integrated = false) {
+    const placement = integrated && key === 'group' ? 'bottom-start' : 'bottom-end';
+    return html`<vyp-ha-menu .state=${menuState({label, items, open: this.#openMenu === key, disabled: this.#state!.disabled, placement, trigger})}
       @ha-menu-request=${(event: MenuRequestEvent) => {
         event.stopPropagation();
         if (event.detail.open) this.#openMenu = key;
@@ -421,7 +422,7 @@ export class HaDataTable extends LitElement {
       @ha-menu-select=${(event: MenuSelectEvent) => {
         event.stopPropagation();
         if (!request(event.detail.id)) event.preventDefault();
-      }}>${indicator ? html`<svg slot="trigger-trailing" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d=${paths.menuDown}></path></svg>` : nothing}</vyp-ha-menu>`;
+      }}>${integrated ? html`<svg slot="trigger-trailing" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d=${paths.menuDown}></path></svg>` : nothing}</vyp-ha-menu>`;
   }
   #selectionTool(state: DataTableState, inSearch = false) {
     const {labels, selectable, selectionMode, disabled} = state;
