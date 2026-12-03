@@ -54,7 +54,7 @@
       "status": "partial",
       "scope": "All approved common public controls and four bindings",
       "completed": "Installed original comparisons cover Switch, IconButton, Radio/RadioGroup, InteractiveRow/List, Tooltip, Menu, Expansion, Chip, Badge, Progress, Slider and Toast. Number, Slider, Date, Time, Date range, Toast, Progress, Data table and Search/filters/actions are implemented in the four bindings.",
-      "remaining": "Outstanding independent control captures and the retained installed gate on the final revision. See chipKeyboardReentryQualification for exact Chromium/Linux keyboard reentry under default rasterization and the remaining first-Tab variation at DPR 1."
+      "remaining": "Outstanding independent control captures and the retained installed gate on the final revision. See chipKeyboardReentryQualification for exact Chromium/Linux keyboard reentry and chipChromiumLaunchModesQualification for the first-Tab variation at DPR 1 in headless and windowed Chromium."
     },
     {
       "id": "composition",
@@ -13866,6 +13866,25 @@
       "androidCompletedActionsImage": "18d2844909d42f044d1034abff1fc880e0cb584b6f1aaa1e5f9db6d419adf813"
     },
     "remaining": "Direct first-Tab raster at default Chromium settings, Safari page zoom, Companion on physical Android and iOS, and matching-revision remote CI remain open."
+  },
+  "chipChromiumLaunchModesQualification": {
+    "referenceFrontend": "20261028.8",
+    "originalSourceProvenanceSha256": "52c47356f793f44f47889f2565a1f8061fe6b85ce5f8f7a7fdabe33b59a19f7d",
+    "packedSource": "ef009f0cfee744a9828478644a2fdc28d1761fac",
+    "coreCohort": "sha256:333029ccd6aaacc47c6d8be6e3ab5e7d363353d86d89e6d51d256beba0f39955",
+    "coreArchiveSha256": "70923630c91b26615a7b0a1ebc70ad5ea4894e0aa6419a583af734ed1e5cf0b7",
+    "platform": "Linux ARM64, Node 24.20.0, Playwright Chromium 156.0.8078.80 and SwiftShader software rasterization",
+    "playwrightImageSha256": "f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+    "method": "Compare the unmodified original and clean installed core in fresh foreground contexts with one trusted Tab per page, the pointer outside the control, and default rasterization. Compare settled whole RGBA frames at 320 or 960 by 400 CSS pixels and DPR 1. Four Assist focus variants and two themes each run four times per browser mode. Each paired comparison also repeats the unmodified original in another fresh context.",
+    "profiles": [
+      {"launch": "Playwright Chromium Headless Shell", "pairs": 32, "exact": 2, "onePixel": 26, "twoPixels": 4, "exactRepeatOriginals": 32},
+      {"launch": "Full Chromium in headless mode", "pairs": 32, "exact": 12, "onePixel": 18, "twoPixels": 2, "exactRepeatOriginals": 32},
+      {"launch": "Full Chromium in an Xvfb window", "pairs": 32, "exact": 13, "onePixel": 17, "twoPixels": 2, "exactRepeatOriginals": 32}
+    ],
+    "assertions": "All compared original and installed buttons reported visible keyboard focus, equal computed outline and bounds, and a focused document. No page errors or requests outside the assigned origins occurred. All unequal pixels lay at (28, 53), (810, 53) or (812, 53), with a maximum per-channel delta of 3.",
+    "plainHtml": "In each mode all four light trials reproduced the (28, 53) pixel changing from RGB (156, 156, 156) to (153, 153, 153) when the pointer entered and left the already focused native button. All four dark trials per mode stayed exact. The computed outline and button bounds stayed equal throughout.",
+    "receiptSha256": "13ba2f0355255206851ff80e391e158b7ca7d82d164067d86e283043594189d3",
+    "remaining": "Default first-Tab paint at DPR 1 still differs in the measured Linux software-rendered modes. Hardware-accelerated windowed Linux was outside this run. The existing strict comparisons remain in use."
   },
   "menuFocusHistory": {
     "referenceFrontend": "20261028.8",

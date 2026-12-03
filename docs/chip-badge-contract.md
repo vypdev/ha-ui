@@ -69,6 +69,14 @@ focused button and back to (0, 0). The ring keeps its geometry while the pixel
 changes from RGB (156, 156, 156) to (153, 153, 153). With full rasterization it
 keeps the same value through both captures. [HTML and CSS reproduction](../tests/consumers/fixtures/chip/chromium-focus-repro.html)
 
+The first-Tab difference also appears in windowed Chromium. On Linux ARM64
+with software rasterization, Headless Shell matched 2 of 32 first frames,
+full headless Chromium matched 12 of 32, and windowed Chromium under Xvfb
+matched 13 of 32. The original matched a fresh repeat of itself in every case.
+Unequal frames differed by at most two pixels and three levels per color
+channel. The same plain HTML control reproduced the one-pixel change after
+pointer exit in all three modes. [Launch-mode evidence](evidence/native-ui-kit.json)
+
 The pinned [original chips](https://github.com/home-assistant/frontend/tree/20261028.8/src/components/chips)
 mutate filter selection before dispatch and remove their own host after an
 accepted removal. The SDK keeps those operations application-owned. The original

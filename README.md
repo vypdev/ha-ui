@@ -9,8 +9,10 @@ detail and editor using the public library.
 
 [Visual comparisons](docs/visual-parity.md) cover the recorded states against Home Assistant
 frontend `20261028.8`. Chromium, Firefox and WebKit exercise compiled consumers. Production
-Next.js, Nuxt and SvelteKit fixtures verify the server and client boundary. Whole-page visual
-comparison, physical-device and Companion tests, and final candidate qualification remain open.
+Next.js, Nuxt and SvelteKit fixtures verify the server and client boundary. The registry journey
+also passes through genuine Supervisor Ingress in the official Companion app on an Android 17
+emulator, including touch and the system keyboard. Full-page visual parity, physical Android
+and iOS, and CI on the final candidate remain open. [Qualification evidence](docs/evidence/native-ui-kit.json)
 
 The [public Storybook](https://vypdev.github.io/ha-ui/) and
 [npm preview `0.1.0-next.5`](https://www.npmjs.com/package/@vypdev/ha-ui/v/0.1.0-next.5) show the
