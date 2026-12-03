@@ -17882,6 +17882,36 @@
     },
     "remaining": "GitHub Actions acceptance for a revision containing the parameterized integrity cases."
   },
+  "installedPackageReferencePhaseQualification": {
+    "observedRemote": [
+      {"revision": "00aa9f2718d49f7dbbe901136348c167edc24413", "run": "https://github.com/vypdev/ha-ui/actions/runs/47126275465", "result": "Firefox and WebKit timed out in the separate compiled Storybook behavior suite after the package phase passed."},
+      {"revision": "7492d52f0fd544e601900dcb35791900a37d8367", "run": "https://github.com/vypdev/ha-ui/actions/runs/47129424850", "result": "The combined archive and installed core phase reached its 180-second limit."},
+      {"revision": "d984264253fe4973f5aba3aaa95a8e8db184a64d", "run": "https://github.com/vypdev/ha-ui/actions/runs/47130720404", "result": "All 3159 source tests passed. The combined phase reached its 180-second limit. Its retained artifacts show the three production reference pages finished with zero external requests. The coexistence receipt was absent."}
+    ],
+    "change": {
+      "source": "tests/consumers/packed.test.ts",
+      "sourceSha256": "ea735aa8e6c5ce0a41d353fbac5b4ec464c49b3a512f46fc8b1645c7df4e6215",
+      "phaseTimeoutMs": 180000,
+      "assertions": "The new phase runs the three production reference pages and the independent registration journeys against the already qualified core archive before framework acceptance. Both independent complete archive builds and all source, archive, installed consumer and browser assertions are retained."
+    },
+    "localMacOsArm64": {
+      "phasesPassed": 3,
+      "phaseDurationsMs": {"archivesAndCoreConsumers": 84587, "referencePagesAndCoexistence": 47059, "frameworkConsumersAndArchiveIdentity": 55451},
+      "referencePages": ["list", "detail", "edit"],
+      "coexistenceJourneys": 6,
+      "frameworks": ["React", "Vue", "Angular", "Svelte"]
+    },
+    "receiptSha256": {
+      "remote00aa9f2Failure": "6f2a9a068893f011dd92a0dac3a69d779b32d4f3284db244151844e9ad1a7246",
+      "remote7492d52Failure": "367a73cbc6be27645908e1a481a42fe0b3344b3fefbc87e679819e36d5ce9d39",
+      "remoteD984264Failure": "697c1b7d0d7c973efc08e014181651a7887c077d1f14ee8542c61b449b640a2d",
+      "remoteD984264ReferencePages": "1ffe6b08c43ab9ca365d426c3b4d7eb4323f7cba8b7a8359a3f5ffd24d0f0f2f",
+      "localPhases": "89fa940b892a85bcc7f31669551fbcc00cda11bf0f948425455d95dea898642d",
+      "localCoexistence": "6a67a2db7a1f41573f1b41db05e6918e6ce11f65736e5946b17f03abbe558128",
+      "localFrameworks": "1d15a120ef015ce529ede873a87ba3b76c256a5965e63d05040202ec41515ba9"
+    },
+    "remaining": "GitHub Actions acceptance for a revision containing the new phase, including the independent Storybook behavior and static catalog suites."
+  },
   "qualificationExecutionReliability": {
     "productRevision": "f10d5024617e21539a55df75dd718e6facd35dd1",
     "previousRemote": [
