@@ -1565,6 +1565,12 @@ async function exerciseRegistryAdd(page: Page, url: string) {
   await page.goto(url + '?list=registry&simulate=retry');
   const trigger = page.locator('.reference-add-device').getByRole('button', {name: 'Add device', exact: true});
   await trigger.waitFor();
+  const icon = page.locator('.reference-add-device svg[slot=leading]');
+  const iconSize = () => icon.evaluate(node => {
+    const {width, height} = node.getBoundingClientRect();
+    return [width, height];
+  });
+  assert.deepEqual(await iconSize(), [24, 24]);
   const offset = () => trigger.evaluate(button => {
     const box = button.getBoundingClientRect();
     return [innerWidth - box.right, innerHeight - box.bottom, box.height].map(value => Number(value.toFixed(3)));
@@ -1616,6 +1622,15 @@ async function exerciseRegistryAdd(page: Page, url: string) {
   await created.getByRole('cell', {name: 'Zigbee Home Automation', exact: true}).waitFor();
   assert.equal(await page.getByRole('button', {name: 'Discarded device', exact: true}).count(), 0);
 
+  for (const [width, bottomInset] of [[768, 84], [871, 16]]) {
+    await page.setViewportSize({width, height: 760});
+    await page.waitForFunction(inset => {
+      const bounds = document.querySelector('.reference-add-device')?.getBoundingClientRect();
+      return bounds && bounds.height === 48 && innerHeight - bounds.bottom === inset;
+    }, bottomInset);
+    assert.deepEqual(await iconSize(), [24, 24]);
+  }
+  await page.setViewportSize({width: 1280, height: 760});
   await page.goto(url + '?list=registry&locale=es&dir=rtl');
   await page.getByRole('button', {name: 'Añadir dispositivo', exact: true}).click();
   await page.getByRole('dialog', {name: 'Seleccionar marca', exact: true}).waitFor();
@@ -1798,7 +1813,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
       registrySurface: {matchesTable: true, listFillsWideAndCompactViewport: true, darkRtl: true, scopedAcrossNavigation: true,
         standaloneAndSeparateOriginFrame: true},
       registryHeader: {leadingLink: true, compactRtl: true, focusOnResize: true, resetInOverflow: true},
-      registryAdd: {compactAndWideOffsets: true, brandSearchAndKeyboard: true, localizedBrandChooser: true, cancelRestoresFocus: true,
+      registryAdd: {compactAndWideOffsets: true, projectedIconBoundsCssPixels: [24, 24], brandSearchAndKeyboard: true, localizedBrandChooser: true, cancelRestoresFocus: true,
         saveRetry: true, selectedBrandOnNewDevice: true, itemAddedToList: true},
       compactReadings: {widths: [320, 360, 411, 768], localizedSingleLineStatus: true, longRowName: true, containedSelection: true},
       registryEditor: {optionalAlias: true, labels: true, wrappedLabelsAt320: true, keyboardLabelRemoval: true,

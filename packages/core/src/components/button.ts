@@ -35,6 +35,7 @@ export class HaButton extends LitElement {
   button[data-leading=true] .surface{padding-inline-start:var(--ha-space-2,8px);}button[data-trailing=true] .surface{padding-inline-end:var(--vyp-ha-button-trailing-padding,var(--ha-space-2,8px));}
   .icon{display:inline-flex;flex:none;align-items:center;justify-content:center;width:var(--vyp-ha-button-icon-size,24px);height:var(--vyp-ha-button-icon-size,24px);pointer-events:none;}.leading{margin-inline-end:var(--ha-space-1,4px);}.trailing{margin-inline-start:var(--vyp-ha-button-trailing-gap,var(--ha-space-1,4px));}
   ::slotted(*){max-width:24px;max-height:24px;pointer-events:none;}
+  ::slotted(svg:not([width]):not([height])){width:var(--vyp-ha-button-icon-size,24px);height:var(--vyp-ha-button-icon-size,24px);}
   .label{min-width:0;box-sizing:border-box;display:inline-block;padding:var(--ha-space-1,4px) 0;overflow:var(--ha-button-label-overflow,hidden);text-overflow:ellipsis;white-space:normal;overflow-wrap:anywhere;line-height:var(--vyp-ha-button-label-line-height,inherit);}
   button[data-icon-only] .surface{width:var(--_height);height:var(--_height);padding:0;flex:none;}
   button[data-icon-only] .icon{margin:0;}

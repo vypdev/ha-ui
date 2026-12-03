@@ -973,7 +973,7 @@
       ],
       "scenario": "Standalone shell/header/sidebar/drawer works at desktop/tablet/phone widths, including keyboard overlay dismissal, scroll and focus return.",
       "status": "partial",
-      "evidence": "The standalone shell docks its sidebar above 870 px of container width and uses a modal drawer at 870 px or less. Home Assistant uses the same breakpoint for viewport width. The registry opts to show its Back link at both sizes and puts Reset view in the wide and compact overflow menus. The Back target and search field matched native bounds in 36 comparisons, including each browser's intrinsic width at 871 px. Installed tests cover retained input across width changes, keyboard dismissal, cancellation, focus return and teardown. Six genuine Ingress journeys also preserved focus and the search query while changing appearance and navigating. The floating action slot matched the native Add device button bounds in 36 comparisons and kept the final row above the button. The docked sidebar yields 84 exact full crops in 96 comparisons across two widths, both themes, both directions, expanded and collapsed modes, and two stock routes. Its separator and fixed group are exact in all 96. In 12 compact comparisons the title, row, badge and avatar geometry matched the original. Touch and keyboard tests covered projected-link focus restoration and controlled swipe dismissal. Twelve installed backdrop cases in both directions kept the tested background control inactive after dismissal. See installedDockedSidebarRaster, installedDrawerScrimAndLightDismiss, installedMobileDrawerGeometryAndSwipe, registryResponsiveToolbarQualification and registryFloatingActionQualification."
+      "evidence": "The standalone shell docks its sidebar above 870 px of container width and uses a modal drawer at 870 px or less. Home Assistant uses the same breakpoint for viewport width. The registry opts to show its Back link at both sizes and puts Reset view in the wide and compact overflow menus. The Back target and search field matched native bounds in 36 comparisons, including each browser's intrinsic width at 871 px. Installed tests cover retained input across width changes, keyboard dismissal, cancellation, focus return and teardown. Six genuine Ingress journeys also preserved focus and the search query while changing appearance and navigating. The floating action slot matched the native Add device button bounds in 36 comparisons and kept the final row above the button. The docked sidebar yields 84 exact full crops in 96 comparisons across two widths, both themes, both directions, expanded and collapsed modes, and two stock routes. Its separator and fixed group are exact in all 96. In 12 compact comparisons the title, row, badge and avatar geometry matched the original. Touch and keyboard tests covered projected-link focus restoration and controlled swipe dismissal. Twelve installed backdrop cases in both directions kept the tested background control inactive after dismissal. The floating action glyph matches the original in all 132 paired registry captures after correcting the zero-size icon in WebKit. See installedDockedSidebarRaster, installedDrawerScrimAndLightDismiss, installedMobileDrawerGeometryAndSwipe, registryResponsiveToolbarQualification, registryFloatingActionQualification and registryFloatingActionGlyphQualification."
     },
     {
       "id": "HAUI-NativeKit-I46-C039",
@@ -16311,6 +16311,61 @@
       "closedListBaseline": "308c873418a1eb8854cbf4bf3f01a85c8dc66f068554da11f6fe40f063a0e011"
     },
     "remaining": "The checked Area item and the whole open-menu frames retain paint differences. In the closed-list baseline, Chromium at 360 CSS pixels showed a one-pixel vertical text offset in Filters, Group by and Sort by. The Add device shadow halo accounted for 7597 of 9037 changed pixels in the corresponding dark LTR frame, mostly one level per color channel. Whole-screen acceptance, physical Android and iOS, and matching-revision remote CI remain open."
+  },
+  "registryFloatingActionGlyphQualification": {
+    "reference": "Home Assistant OS 18.4, Core 2026.11.3 / frontend 20261028.8 in the isolated lab. The original, prior and candidate registry builds use the same 63 synthetic devices, two battery readings and five integrations. The original uses Spanish with native LTR and forced RTL. The lab language preference was restored and registry records were read without modification.",
+    "baselineRevision": "2e537cfa4ab5a45e72704837f9049995570360ae",
+    "baselineCoreArchiveSha256": "4baf1f891e0c12b66b9c2eaa9da1b6f6e0e0f566454f69455cf412cd75a36bf8",
+    "candidateCoreArchiveSha256": "eb47e6a0a3d9be16e7e5e3edafd016f67d85c78138375e5a0bf54dac0b1a9354",
+    "candidateCoreCohort": "sha256:b6049a8a44e13d7b8b7dc6440dc6ead38a6b1902f8422086fcc8e09c5ec11517",
+    "byteIdenticalAcrossTwoBuilds": true,
+    "buttonSourceSha256": "eaca46fe73a3aa030cb8a90856aa4778f57720a0d506cb7ac2b8a7eef1b2a244",
+    "installedRegressionSourceSha256": "71927f5a219d1eb41a4bf9bd1251876322ad6306761f1cf397e4a4f78013f1b2",
+    "diagnosis": "The original button and candidate have matching button geometry. WebKit laid out the projected SVG at 0 by 0 CSS pixels without a declared size. The Button renderer now gives an SVG without width and height the existing icon size. The independent layer probe tried changes to compositing, shadow placement, SVG fill and decoration without restoring the missing glyph or matching the remaining shadow.",
+    "matrix": {
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "viewportWidthsCssPixels": [320, 360, 768, 871, 1280],
+      "viewportHeightCssPixels": 840,
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "pairedConfigurations": 60,
+      "listStages": {"restingPairs": 60, "queryPairs": 60, "filterPairsAt360": 12},
+      "matchingButtonRectangles": 132,
+      "matchingIconRectanglesAndExactIconCropsBeforeAndAfter": [88, 132],
+      "zeroSizeWebKitIconsBeforeCorrection": 44,
+      "matchingComputedButtonShadows": 132,
+      "webKit871LightRtlQuery": {"iconPixelsChangedBeforeAndAfter": [52, 0], "floatingActionRegionPixelsChangedBeforeAndAfter": [4232, 4180], "wholeFramePixelsChangedBeforeAndAfter": [5104, 5052]},
+      "wholeFramePixelVariations": "Two Chromium query frames had 8 and 9 additional changed pixels outside the floating action when compared with the original. The floating action crop did not regress in any case.",
+      "originalFramesRepeated": ["firefox-1280-dark-ltr", "webkit-320-dark-rtl"],
+      "replayMethod": "Both initial original frames rendered the 54 CSS pixel icon-only action before the expected Spanish label was available. Their receipts are retained. The final matrix uses fresh sessions for those cases after the original action exposes the Spanish name, and keeps the remaining paired cases from the first run.",
+      "pageErrors": 0
+    },
+    "installedRegression": "The three routes pass in Chromium, Firefox and WebKit. The reference app checks its projected SVG at 320, 768 and 871 CSS pixels. The previous core archive fails the real WebKit check with a 0 by 0 CSS pixel icon.",
+    "supervisorIngress": {
+      "journeys": 9,
+      "hostWidthsCssPixels": [360, 768, 1280],
+      "touchJourneys": 6,
+      "keyboardJourneys": 3,
+      "protectedAssetsPerJourney": 17,
+      "anonymousStatus": 401,
+      "assertions": "The Add device action keeps a 24 by 24 CSS pixel icon and a 48 CSS pixel target height after changing the appearance to Spanish dark RTL. Touch or Enter opens its brand chooser. Escape returns focus to the action and the search query is retained. The verified temporary route was removed."
+    },
+    "receiptSha256": {
+      "visualMatrix": "e3187ffe943992060f99b5f70942f0a443a5c5e7516fa5bcf0e4e1693b413474",
+      "initialMatrix": "dfe0fcb926ba4747c01b81fbdd1f1a8c49f19dbd461282a0d3b87305a3c76b4d",
+      "localizedReplay": "3ad65aac6b70dc450cf52cb8891b665e6bba22f60b4b0e9277762964a8025b96",
+      "layerProbeSource": "e10b6025be7578c4e0d0568c062249f83a352f1dd2c5c2d741496006406fbcbc",
+      "layerProbe": "2f10a4565465e4c5c824c8a55666adfa6a9ae4f27e5b2ee7ade86639f624c1dd",
+      "previousWebKitPackage": "f15f21357ffb47e7597f2c5613d06a0a49e347fa98b317af0e3e95c6e54a113b",
+      "referenceChromium": "1ffe6b08c43ab9ca365d426c3b4d7eb4323f7cba8b7a8359a3f5ffd24d0f0f2f",
+      "referenceFirefox": "389e94e35d9eb7ebc96ed556f69305607fc1b20a680fb2f701e4e2c73e604f7b",
+      "referenceWebKit": "e7260249cd3e1a8c775aff426374ccd905a820cb84da31f4558c79a98fa5e225",
+      "ingress": "f4d562e51db373291500644ea24677ffc171071dc2b080fb0c0a5f89d5e6fa2c",
+      "ingressBundle": "8e4074c6040040528d0d43d89e2aa4e72bcba45b26c40a2bfea2f4012a84efd9",
+      "ingressCleanup": "4c4c10f4a1df6c6cf2471f60c9f402dd2ff04762e04888e59933c2c9d2bc1ce6"
+    },
+    "remaining": "WebKit still paints the light floating-action shadow differently at 768 and 871 CSS pixels despite the same computed shadow. Whole-screen visual equivalence, physical devices, Companion and matching-revision remote CI remain open."
   },
   "registryToolbarAndFloatingRasterQualification": {
     "reference": "Home Assistant Core 2026.11.3 and frontend 20261028.8. Both sides used the same projected synthetic registry data. The closed-list comparison searched for Back Garden. Copy stayed in en-US and the native hosts received matching direction attributes and legacy direction tokens. The lab registry stayed unchanged.",
