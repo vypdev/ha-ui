@@ -50,6 +50,11 @@ export class HaDialog extends LitElement {
   .subtitle{font-size:var(--ha-font-size-m,14px);line-height:var(--ha-line-height-normal,1.6);color:var(--vyp-ha-text-secondary,var(--ha-dialog-header-subtitle-color,var(--secondary-text-color,#595959)));}
   .content-wrapper{position:relative;display:flex;flex-direction:column;flex:1 1 auto;min-height:0;}
   .body{min-height:0;flex:1 1 auto;overflow:auto;overscroll-behavior:contain;padding:var(--dialog-content-padding,0 var(--ha-space-6,24px) var(--ha-space-6,24px));}
+  /* WebKit needs containment on the scroller. Chromium paints translucent fields with the surface when the dialog contains chaining. */
+  @supports not (-webkit-hyphens:auto){
+   dialog{overscroll-behavior:contain;}
+   .body{overscroll-behavior:auto;}
+  }
   .content{display:flow-root;}
   .fade-top,.fade-bottom{position:absolute;inset-inline:0;height:var(--ha-space-2,8px);pointer-events:none;opacity:0;
    background:linear-gradient(to bottom,var(--ha-color-shadow-scrollable-fade,#00000014),transparent);
