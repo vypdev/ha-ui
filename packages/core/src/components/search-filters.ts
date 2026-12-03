@@ -353,6 +353,7 @@ export class HaSearchFilters extends LitElement {
         block-size: 40px;
         min-block-size: 40px;
       }
+      .table-search .search input {block-size: 100%;}
       .table-commands {
         box-sizing: border-box; display: flex; flex-wrap: nowrap; align-items: center;
         gap: var(--ha-space-4, 16px); min-block-size: 57px; padding: 6px 16px;
