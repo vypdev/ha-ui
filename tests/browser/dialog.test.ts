@@ -75,6 +75,70 @@ test('an adaptive modal becomes a bottom sheet while preserving the open draft a
  }finally{await page.viewport(1200,900);}
 });
 
+test('a sheet swipe proposes controlled cancel and respects protected content and dirty drafts',async()=>{
+ await page.viewport(360,740);
+ try{
+  const content=document.createElement('div'),input=document.createElement('input');
+  const scroller=document.createElement('div'),longBlock=document.createElement('div');
+  scroller.style.cssText='height:60px;overflow:auto';longBlock.style.height='300px';scroller.append(longBlock);
+  content.style.minHeight='900px';content.append(input,scroller);
+  const {host,opener,seen}=await mount({presentation:'adaptive'},content);
+  const dialog=surface(host),header=dialog.querySelector<HTMLElement>('header')!,grip=dialog.querySelector<HTMLElement>('.sheet-handle')!;
+  const body=dialog.querySelector<HTMLElement>('[part=body]')!;
+  const touch=(target:HTMLElement,type:string,y:number)=>{
+   const point=new Touch({identifier:1,target,clientX:180,clientY:y});
+   const event=new TouchEvent(type,{bubbles:true,composed:true,cancelable:true,touches:type==='touchend'?[]:[point],changedTouches:[point]});
+   target.dispatchEvent(event);return event;
+  };
+  const drag=(target:HTMLElement)=>{
+   const top=Math.floor(dialog.getBoundingClientRect().top);
+   touch(target,'touchstart',top+8);
+   return touch(target,'touchmove',top+160);
+  };
+  expect(drag(header).defaultPrevented).toBe(false);
+  await page.elementLocator(opener).click();
+  expect(grip.getAttribute('aria-hidden')).toBe('true');
+  expect(grip.getBoundingClientRect().width).toBe(40);
+  expect(grip.getBoundingClientRect().top-dialog.getBoundingClientRect().top).toBe(6);
+  expect(drag(dialog).defaultPrevented).toBe(false);
+  expect(drag(input).defaultPrevented).toBe(false);
+  scroller.scrollTop=40;
+  expect(drag(longBlock).defaultPrevented).toBe(false);
+  body.scrollTop=80;
+  expect(drag(content).defaultPrevented).toBe(false);
+  body.scrollTop=0;
+  expect(drag(header).defaultPrevented).toBe(true);
+  expect(dialog.hasAttribute('data-dragging')).toBe(true);
+  host.state=dialogState({...host.state,guardDismiss:true});
+  touch(header,'touchend',200);
+  expect(seen).toHaveLength(0);
+  await host.updateComplete;
+  expect(getComputedStyle(grip).display).toBe('none');
+  expect(drag(header).defaultPrevented).toBe(false);
+  host.state=dialogState({...host.state,guardDismiss:false});
+  await host.updateComplete;
+  expect(drag(content).defaultPrevented).toBe(true);
+  touch(content,'touchcancel',200);
+  expect(dialog.hasAttribute('data-dragging')).toBe(false);
+  expect(seen).toHaveLength(0);
+  const veto=(event:DialogRequestEvent)=>event.preventDefault();
+  host.addEventListener('ha-dialog-request',veto,{once:true});
+  expect(drag(header).defaultPrevented).toBe(true);
+  touch(header,'touchend',200);
+  expect(seen.map(event=>event.detail.action)).toEqual(['cancel']);
+  expect(seen[0].defaultPrevented).toBe(true);
+  expect(dialog.open).toBe(true);
+  expect(dialog.hasAttribute('data-dragging')).toBe(false);
+  host.addEventListener('ha-dialog-request',()=>{host.open=false;},{once:true});
+  expect(drag(header).defaultPrevented).toBe(true);
+  touch(header,'touchend',200);
+  await host.updateComplete;
+  expect(seen.map(event=>event.detail.action)).toEqual(['cancel','cancel']);
+  expect(dialog.open).toBe(false);
+  expect(document.activeElement).toBe(opener);
+ }finally{await page.viewport(1200,900);}
+});
+
 test('Escape, cancel and close emit distinct requests while an unacknowledged modal stays open',async()=>{
  const {host,opener,seen}=await mount();await page.elementLocator(opener).click();
  host.addEventListener('ha-dialog-request',event=>event.preventDefault());

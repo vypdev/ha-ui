@@ -306,11 +306,13 @@ export function createDeviceEditor(document: Document, original: Device, save: S
     labelEditor?.refresh(copy, locale);
     failure.state = feedbackState({kind: 'notice', tone: 'error', message: copy.failure});
     failure.hidden = !didFail;
+    const hasChanges = changed();
     element.state = dialogState({
       title: mode === 'add' ? copy.addDevice : original.name, presentation: 'adaptive', initialFocus: focusNameOnOpen ? 'auto' : 'surface',
       closeLabel: copy.close, cancelLabel: copy.cancel,
       confirmLabel: didFail ? copy.retry : mode === 'add' ? copy.addDevice : original.registration ? copy.update : copy.save,
-      pending: !!pending, pendingLabel: copy.saving, guardDismiss: !!pending, confirmDisabled: !changed(),
+      pending: !!pending, pendingLabel: copy.saving,
+      guardDismiss: !!pending || (!!original.registration && hasChanges), confirmDisabled: !hasChanges,
     });
   }
 

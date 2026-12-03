@@ -840,7 +840,13 @@ async function exerciseDeviceContext(page: Page, url: string) {
   const editor = page.locator('vyp-ha-dialog').filter({has: page.locator('form.reference-editor-fields')});
   await editor.getByRole('button', {name: 'Área Machine room', exact: true}).press('Enter');
   await page.getByRole('option', {name: 'Service bay', exact: true}).click();
-  await editor.getByRole('button', {name: 'Área Service bay', exact: true}).waitFor();
+  const updatedArea = editor.getByRole('button', {name: 'Área Service bay', exact: true});
+  await updatedArea.waitFor();
+  await page.setViewportSize({width: 768, height: 900});
+  await editor.locator('dialog[data-sheet][data-guard-dismiss]').waitFor();
+  assert.equal(await editor.locator('.sheet-handle').isVisible(), false);
+  await updatedArea.press('Escape');
+  await updatedArea.waitFor();
   await editor.getByRole('button', {name: 'Actualizar', exact: true}).click();
   await editor.waitFor({state: 'hidden'});
   await page.getByRole('link', {name: 'En Service bay', exact: true}).waitFor();

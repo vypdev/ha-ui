@@ -3,9 +3,9 @@ import {LitElement,css,html,nothing} from 'lit';
 import {buttonState} from '../button-contracts.js';
 import {dialogOpen,dialogRequestDetail,dialogState,type DialogAction,type DialogRequestDetail,type DialogState} from '../dialog-contracts.js';
 import {registerButton} from './button.js';
+import {SelectionSheetSwipe,selectionSheetViewport} from './selection-sheet.js';
 export type {DialogRequestDetail} from '../dialog-contracts.js';
 export type DialogRequestEvent=CustomEvent<DialogRequestDetail>;
-const adaptiveViewport='(max-width: 870px), (max-height: 500px)';
 
 function focusedElement(document:Document):HTMLElement|null {
  let focus=document.activeElement;
@@ -72,17 +72,32 @@ export class HaDialog extends LitElement {
   }
   dialog[data-sheet]{
    --surface-width:min(100%,var(--ha-bottom-sheet-max-width,100%));
-   --sheet-radius:var(--ha-bottom-sheet-border-radius,var(--ha-border-radius-2xl,20px));
+   --sheet-radius:var(--ha-bottom-sheet-border-radius,var(--ha-dialog-border-radius,var(--ha-border-radius-2xl,20px)));
    inset:auto 0 0;margin:0 auto;min-height:0;
    max-height:min(var(--ha-bottom-sheet-max-height,90dvh),calc(100dvh - max(var(--safe-area-inset-top,0px),48px)));
    border-radius:var(--sheet-radius) var(--sheet-radius) 0 0;
    background:var(--ha-bottom-sheet-surface-background,var(--vyp-ha-surface-raised,var(--ha-dialog-surface-background,var(--card-background-color,#fff))));
+   backdrop-filter:var(--ha-bottom-sheet-surface-backdrop-filter,var(--ha-dialog-surface-backdrop-filter,none));
    transform:none;padding:0 var(--safe-area-inset-right,0px) var(--safe-area-inset-bottom,0px) var(--safe-area-inset-left,0px);
+   transition:transform var(--vyp-ha-motion-duration,180ms) ease-out;
   }
+  dialog[data-sheet]::backdrop{
+   background:var(--ha-bottom-sheet-scrim-color,var(--mdc-dialog-scrim-color,transparent));
+   backdrop-filter:var(--ha-bottom-sheet-scrim-backdrop-filter,var(--ha-dialog-scrim-backdrop-filter,var(--dialog-backdrop-filter,brightness(68%))));
+  }
+  dialog[data-sheet][data-dragging]{transform:translateY(var(--_sheet-offset,0px));transition:none;}
+  .sheet-handle{display:none;}
+  dialog[data-sheet]:not([data-guard-dismiss]) .sheet-handle{
+   display:block;position:absolute;inset-block-start:6px;inset-inline:0;margin-inline:auto;
+   inline-size:40px;block-size:4px;border-radius:var(--ha-border-radius-md,8px);pointer-events:none;z-index:1;
+   background:var(--ha-bottom-sheet-handle-color,var(--divider-color,#d5d5d5));
+  }
+  @media(prefers-reduced-motion:reduce){dialog[data-sheet]{transition:none;}}
  `;
  #state=dialogState({title:'Dialog'});#open=false;#rendered:DialogState|null=null;
  #opener:HTMLElement|null=null;#scrimPointer=false;#footer=false;#resize:ResizeObserver|null=null;
  #adaptiveMedia:MediaQueryList|null=null;
+ #sheetSwipe=new SelectionSheetSwipe(()=>{if(!this.state.guardDismiss)this.#request('cancel');});
  get state():DialogState{return this.#state;}
  set state(raw:DialogState){const next=dialogState(raw),previous=this.#state;this.#state=next;this.requestUpdate('state',previous);}
  get open():boolean{return this.#open;}
@@ -94,9 +109,10 @@ export class HaDialog extends LitElement {
   if(!this.isConnected)return;
   const dialog=this.#dialog!;this.#rendered=this.state;
   if(!this.open){this.#closeModal();return;}
+  if(this.state.guardDismiss)this.#sheetSwipe.reset();
   if(this.state.presentation==='adaptive'){
    if(!this.#adaptiveMedia){
-    this.#adaptiveMedia=this.ownerDocument.defaultView!.matchMedia(adaptiveViewport);
+    this.#adaptiveMedia=this.ownerDocument.defaultView!.matchMedia(selectionSheetViewport);
     this.#adaptiveMedia.addEventListener('change',this.#placeSheet);
     this.#placeSheet();
    }
@@ -127,11 +143,23 @@ export class HaDialog extends LitElement {
   if(opener?.isConnected&&this.ownerDocument.activeElement===this.ownerDocument.body)opener.focus({preventScroll:true});
  }
  // Read the owning frame's current media state when reopened after an iframe resize.
- #placeSheet=():void=>{this.#dialog!.toggleAttribute('data-sheet',this.#adaptiveMedia!.matches);};
+ #placeSheet=():void=>{
+  if(!this.#dialog!.toggleAttribute('data-sheet',this.#adaptiveMedia!.matches))this.#sheetSwipe.reset();
+ };
  #stopAdaptive():void{
   if(!this.#adaptiveMedia)return;
   this.#adaptiveMedia.removeEventListener('change',this.#placeSheet);this.#adaptiveMedia=null;
-  this.#dialog!.removeAttribute('data-sheet');
+  this.#dialog!.removeAttribute('data-sheet');this.#sheetSwipe.reset();
+ }
+ #startSheetSwipe(event:TouchEvent):void{
+  const dialog=event.currentTarget as HTMLDialogElement;
+  if(!dialog.open||!dialog.hasAttribute('data-sheet')||this.state.guardDismiss)return;
+  const path=event.composedPath();
+  // The dialog also receives touches on its backdrop. Preserve nested dialogs and input gestures.
+  const targets=path.slice(0,path.indexOf(dialog));
+  if(!targets.length||targets.some(node=>node instanceof Element&&(node.scrollTop>0||
+   node.matches('dialog, a, button, input, select, textarea, summary, [contenteditable]:not([contenteditable=false]), [role=slider]'))))return;
+  this.#sheetSwipe.start(event,null);
  }
  #request(action:DialogAction,state=this.state):void {
   if(!this.isConnected||!this.open||state!==this.state||state!==this.#rendered)return;
@@ -176,8 +204,10 @@ export class HaDialog extends LitElement {
   const state=this.state;
   return html`<dialog part="dialog" role=${state.kind==='alert'?'alertdialog':nothing} aria-labelledby="dialog-title"
    aria-describedby=${state.description?'dialog-description':nothing} data-kind=${state.kind} data-width=${state.width}
-   data-presentation=${state.presentation??nothing} ?autofocus=${state.initialFocus==='surface'}
-   @cancel=${this.#cancel} @close=${this.#closed} @pointerdown=${this.#pointerDown} @pointercancel=${this.#pointerCancel} @click=${this.#click}>
+   data-presentation=${state.presentation??nothing} ?autofocus=${state.initialFocus==='surface'} ?data-guard-dismiss=${state.guardDismiss}
+   @cancel=${this.#cancel} @close=${this.#closed} @pointerdown=${this.#pointerDown} @pointercancel=${this.#pointerCancel} @click=${this.#click}
+   @touchstart=${this.#startSheetSwipe} @touchmove=${this.#sheetSwipe.move} @touchend=${this.#sheetSwipe.finish} @touchcancel=${this.#sheetSwipe.reset}>
+   <div class="sheet-handle" aria-hidden="true"></div>
    <header class="header" part="header"><vyp-ha-button class="close" part="close" .state=${buttonState({label:state.closeLabel,variant:'plain',iconOnly:true})}
     @ha-press-request=${(event:Event)=>this.#fromButton('close',state,event)}><svg slot="leading" viewBox="0 0 24 24" aria-hidden="true"><path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12Z"></path></svg></vyp-ha-button>
     <div class="heading"><h2 id="dialog-title" class="title" part="title">${state.title}</h2>${state.subtitle?html`<p class="subtitle" part="subtitle">${state.subtitle}</p>`:nothing}</div>
