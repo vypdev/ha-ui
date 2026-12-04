@@ -16827,6 +16827,41 @@
     "receiptSha256": {"native": "36e61aa5b15cc3a5f144c437d670e95b77f1e48ee614fd3ec7e40632289ea598", "raster": "c38abb2a3f2a87055f42aedd0f79471d282fc72f440c74aedfd1c8dedeb21744", "embedded": "1ba0a70a244f606d8e4548eb1e03052e3c01afc9b2be1c4d0112233b62921923", "ingress": "8ce009d485114afc9f37bed14ecd5476176d145d13e2a4f7b3f585d3285fdc44", "ingressDeployment": "8cb657173a6675b226ce1b04dae3c2f54d71dbbae9ea9fcd922527a7f89cd2d0"},
     "remaining": "Row integration artwork, compact toolbar and row paint still contribute to the remaining compact frame differences. Whole-screen detail and editor, broader locale and device comparisons, and matching-revision remote CI remain open."
   },
+  "deviceRegistryOpenMenuQualification": {
+    "baselineRevision": "d5e2b9f12d81dfb801ae839bfc85e1c7e794f6e1",
+    "reference": "Home Assistant Core 2026.11.3 / frontend 20261028.8. The disposable lab opened the service information and toolbar menus through the live registry. Captured actions were only inspected. The installed reference app received equivalent labels, icons, separators and navigation affordances with inert mock destinations.",
+    "referenceSources": {
+      "deviceActions": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/config/devices/ha-config-device-page.ts",
+      "menu": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-dropdown.ts",
+      "nextIcon": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-icon-next.ts"
+    },
+    "candidate": "The shared menu sets a zero focus outline offset for navigation targets and commands. The previous installed Chromium link used its browser default of one pixel. The reference app preserves the order within ordinary actions and warning actions and places warning items after ordinary overflow links.",
+    "comparison": {
+      "engines": ["Chromium 156.0.8078.4", "Firefox 157.0", "WebKit 27.2"],
+      "widthsCssPixels": [360, 1280],
+      "viewportHeightCssPixels": 840,
+      "themeModes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "locale": "en-US",
+      "openMenuComparisons": 48,
+      "matchedAnchorRelativeBounds": 48,
+      "matchedKeyboardFocusAndEscapeReturn": 48,
+      "exactRestingCrops": 31,
+      "exactFirstFocusCrops": 21,
+      "chromiumLtrFocusedToolbarChangedPixelsPerCropBefore": [950, 949, 950, 949],
+      "chromiumLtrFocusedToolbarChangedPixelsPerCropAfter": [3, 2, 3, 2],
+      "focusedSecondToolbarItemChangedPixelsAt360Ltr": {"Chromium": 1, "Firefox": 0, "WebKit": 5}
+    },
+    "limits": "RTL was applied to the already mounted English reference. The stock next icon chooses its direction at construction, so the 24 RTL toolbar crops retain the original right-pointing glyph. Outside that glyph's 24 by 24 pixel rectangle, each RTL toolbar crop differs by at most four pixels. The matrix uses desktop engines and viewport overrides.",
+    "receiptSha256": {
+      "nativeMenus": "8713fedd4fca19bff244180983838c6cf3d18860485582d95d42f277d3ac0546",
+      "installedComparison": "b24192e9b97dd83f1c921dfc8ca6d0e725754cab2988b374b9836f75537f6113",
+      "nativeSecondItem": "d91b591fc2eaf844b50b1aaa007c1b0703edccd8b26ec360560a66b900c42b52",
+      "installedSecondItem": "da5624c7db087120097a5749aec9f1215ee7e8f486e096e94701ff568bfa2f81",
+      "baselineCoreArchive": "adb15f4f53a8a3e41e7bcae51c1a3f7e788533f22f71a0dc51ccc3cd65aa3e38",
+      "candidateCoreArchive": "f4bbda0c66cb9488ba8709ac5f9bf98a46a6c34f546aac8e5024659d58a26fd0"
+    }
+  },
   "deviceRegistryActionQualification": {
     "baselineRevision": "05308c23c7ec57261b14af50dbd9d5373e89da40",
     "reference": "Home Assistant Core 2026.11.3 / frontend 20261028.8. The comparison reuses retained native device-detail captures of the synthetic Supervisor service.",

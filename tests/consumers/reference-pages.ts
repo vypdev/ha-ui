@@ -1004,6 +1004,8 @@ async function exerciseDeviceContext(page: Page, url: string) {
   const actionMenu = deviceActions.getByRole('button', {name: 'Menu', exact: true});
   await actionMenu.press('ArrowDown');
   const checkService = deviceActions.getByRole('menuitem', {name: 'Check service status', exact: true});
+  assert.deepEqual(await deviceActions.getByRole('menuitem').allTextContents(),
+    ['Check service status', 'Integration documentation', 'Remove fixture']);
   await checkService.press('Enter');
   assert.equal(await actionResult.textContent(), 'workshop-sensor:check:2');
   assert.equal(await checkService.evaluate(element => element.matches(':focus')), true);
@@ -1855,7 +1857,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
           {id:'docs', label:'Registry documentation', href:'#registry-documentation', navigationChevron:true},
           {id:'refresh', label:'Refresh entity metadata', separatorBefore:true},
         ], registration: {...sample.registration, detail: {brand, integration, menu, related, disabledControls: [], disabledSensors: [],
-          actions: [{id:'test', label:'Test connection'}, {id:'check', label:'Check service status'}],
+          actions: [{id:'remove', label:'Remove fixture', danger:true}, {id:'test', label:'Test connection'},
+            {id:'check', label:'Check service status'}],
           update: {href:'#app-update', available:true},
           entityGroups: {
             notify: {entities: [{id:'notify', label:'Send notice', href:'#notify'}]},

@@ -26,7 +26,7 @@ test('the actual native trigger controls the real menu and ArrowDown opens with 
 test('ArrowUp, arrows, Home and End wrap and skip disabled entries without activating them',async()=>{
  const{menu,selects}=await mount();trigger(menu).focus();await userEvent.keyboard('{ArrowUp}');await settled(menu);expect(active(menu)).toBe('last');await userEvent.keyboard('{ArrowDown}');await settled(menu);expect(active(menu)).toBe('one');await userEvent.keyboard('{ArrowDown}');await settled(menu);expect(active(menu)).toBe('link');await userEvent.keyboard('{ArrowUp}');await settled(menu);expect(active(menu)).toBe('one');await userEvent.keyboard('{End}');expect(active(menu)).toBe('last');await userEvent.keyboard('{Home}');expect(active(menu)).toBe('one');expect(selects).toEqual([]);expect(menu.shadowRoot!.querySelectorAll('[data-item][tabindex="0"]')).toHaveLength(1);
 });
-test('group separators stay out of roving focus and navigation chevrons follow direction',async()=>{
+test('menu links keep the native focus outline and directional chevrons across groups',async()=>{
  const {menu,selects}=await mount({open:true,items:[
   {id:'link',label:'Details',href:'#details',navigationChevron:true},
   {id:'reload',label:'Reload',separatorBefore:true},
@@ -44,6 +44,10 @@ test('group separators stay out of roving focus and navigation chevrons follow d
  expect(active(menu)).toBe('link');
  await userEvent.keyboard('{ArrowDown}');
  expect(active(menu)).toBe('reload');
+ await userEvent.keyboard('{Home}');
+ const link=surface(menu).querySelector<HTMLAnchorElement>('a')!;
+ expect(link.matches(':focus-visible')).toBe(true);
+ expect(getComputedStyle(link).outlineOffset).toBe('0px');
  expect(selects).toEqual([]);
 });
 test('typeahead handles accents, multi-character prefixes, repeats and expiry without selecting',async()=>{

@@ -57,8 +57,9 @@ the kit's controlled search component.
 
 For device details, pass ordered `registration.detail.actions` and handle
 commands in `onDeviceAction`. A Visit link leads when supplied. Otherwise
-the first action appears on the card, with the remaining actions and any
-`detail.menu` links in its overflow. Return `false` to keep the menu open
+the first ordinary action appears on the card. Actions flagged as dangerous
+follow ordinary actions. The remaining actions and any `detail.menu` links
+appear in its overflow. Return `false` to keep the menu open
 after a command. External Visit links open in a new tab.
 
 On the Workshop device, `Add label` can assign an existing label or open the

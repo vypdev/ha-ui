@@ -546,7 +546,7 @@ function createDeviceCommands(document: Document, onAction?: (deviceId: string, 
   let primaryCommand: RegistryAction | undefined;
 
   button.addEventListener('click', event => {
-    if (!event.defaultPrevented && primaryCommand) onAction?.(deviceId, primaryCommand.id);
+    if (!event.defaultPrevented && primaryCommand) onAction?.(deviceId, primaryCommand.id.slice('action-'.length));
   });
   menu.addEventListener('ha-menu-request', event => {
     if (!event.defaultPrevented && menu.state) menu.state = menuState({...menu.state, open: event.detail.open});
@@ -565,12 +565,14 @@ function createDeviceCommands(document: Document, onAction?: (deviceId: string, 
     element, reset,
     refresh(id: string, data: RegistryDetail, copy: Copy) {
       deviceId = id;
-      const actions = (data.actions ?? []).filter(action => action.href != null || onAction);
+      const actions = (data.actions ?? []).filter(action => action.href != null || onAction)
+        .map(action => ({...action, id: `action-${action.id}`}));
+      const ordered: RegistryAction[] = [...actions, ...listItems(data.menu)];
+      ordered.sort((left, right) => Number(!!left.danger) - Number(!!right.danger));
       const visit: RegistryAction | undefined = data.visitHref
         ? {id: 'visit', label: copy.registryVisit, href: data.visitHref, iconPath: settingsPath} : undefined;
-      const primary = visit ?? actions[0];
-      const overflow = visit ? actions : actions.slice(1);
-      const items = [...overflow.map(action => ({...action, id: `action-${action.id}`})), ...listItems(data.menu)];
+      const primary = visit ?? ordered.find(action => action.id.startsWith('action-'));
+      const items = ordered.filter(action => action !== primary);
       const href = primary?.href;
       primaryCommand = primary && href == null ? primary : undefined;
       button.hidden = !primaryCommand;

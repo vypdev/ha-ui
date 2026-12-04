@@ -77,7 +77,7 @@ export interface RegistryDetail {
   readonly brand?: string;
   readonly integration?: RegistryDestination & {readonly iconPath?: string};
   readonly visitHref?: string;
-  /** Ordered device actions. Visit leads when supplied, otherwise the first available action leads. */
+  /** Visit leads when supplied. Within the device actions, warnings follow ordinary actions. */
   readonly actions?: readonly RegistryAction[];
   readonly menu: readonly RegistryDestination[];
   readonly related: readonly RegistryDestination[];
