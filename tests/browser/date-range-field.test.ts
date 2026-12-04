@@ -106,16 +106,20 @@ test('uses the History toolbar order, logical anchoring and a tablet preset colu
   expect(trigger.getAttribute('aria-label')).not.toContain('2024');
 
   form.style.cssText = 'width:800px;margin-inline: auto';
+  form.style.setProperty('--ha-box-shadow-l', '0 0 3px rgb(1, 2, 3)');
   await click(field, '#trigger');
-  const surface = () => shadow(field).querySelector('.surface')!.getBoundingClientRect();
-  expect(surface().left).toBe(trigger.getBoundingClientRect().left);
-  expect(surface().top).toBe(trigger.getBoundingClientRect().bottom);
+  const surface = () => shadow(field).querySelector('.surface')!;
+  const surfaceShadow = () => getComputedStyle(surface()).boxShadow;
+  expect(surface().getBoundingClientRect().left).toBe(trigger.getBoundingClientRect().left);
+  expect(surface().getBoundingClientRect().top).toBe(trigger.getBoundingClientRect().bottom);
+  expect(surfaceShadow()).toBe('rgb(1, 2, 3) 0px 0px 3px 0px');
+  expect(getComputedStyle(shadow(field).querySelector('.month-name')!).lineHeight).toBe('22.4px');
   await userEvent.keyboard('{Escape}');
   expect(shadow(field).activeElement).toBe(trigger);
 
   field.dir = 'rtl';
   await click(field, '#trigger');
-  expect(surface().right).toBe(trigger.getBoundingClientRect().right);
+  expect(surface().getBoundingClientRect().right).toBe(trigger.getBoundingClientRect().right);
   const presetBorder = () => {
     const style = getComputedStyle(shadow(field).querySelector('.presets')!);
     return [style.borderLeftWidth, style.borderRightWidth, style.borderBottomWidth];
@@ -125,6 +129,7 @@ test('uses the History toolbar order, logical anchoring and a tablet preset colu
   await page.viewport(768, 900);
   await click(field, '#trigger');
   expect(shadow(field).querySelector('dialog')?.dataset.mode).toBe('sheet');
+  expect(surfaceShadow()).toBe('rgb(1, 2, 3) 0px 0px 3px 0px');
   expect(shadow(field).querySelector('.presets')?.getBoundingClientRect().width).toBeCloseTo(231.4, 1);
   const presetStyle = getComputedStyle(shadow(field).querySelector('.preset')!);
   expect([presetStyle.paddingInlineStart, presetStyle.paddingInlineEnd]).toEqual(['20px', '20px']);

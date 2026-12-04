@@ -69,6 +69,9 @@ export class HaDateRangeField extends LitElement {
     .toolbar-trigger:not(:disabled):hover { background: color-mix(in srgb, currentColor 8%, transparent); }
     .surface { inline-size: min(336px, var(--date-picker-available-width, 100%)); border-radius: var(--ha-border-radius-lg, 12px); }
     .surface[data-presets] { inline-size: min(481px, var(--date-picker-available-width, 100%)); }
+    .surface[data-toolbar] {
+      box-shadow: var(--dialog-box-shadow, var(--ha-box-shadow-l, 0 6px 12px -3px #0000001f, 0 16px 32px -6px #0003));
+    }
     [data-mode=anchored] .surface[data-toolbar] {
       inline-size: min(326px, var(--date-picker-available-width, 100%));
       border: 1px solid var(--ha-color-border-neutral-quiet, #e6e6e6);
@@ -108,7 +111,7 @@ export class HaDateRangeField extends LitElement {
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .surface[data-toolbar] .month-name { margin-inline-start: min(48px, 30%); }
+    .surface[data-toolbar] .month-name { margin-inline-start: min(48px, 30%); line-height: var(--ha-line-height-normal, 1.6); }
     .month-body { min-block-size: 294px; }
     .month-body .day { position: relative; z-index: 1; }
     .surface:not([data-toolbar]) .day[data-outside]:not([aria-pressed=true]) { color: var(--vyp-ha-text-secondary, var(--secondary-text-color, #595959)); }

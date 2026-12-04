@@ -20413,5 +20413,34 @@
     "validation": {"sourceTestsPassed": 3179, "coverageAllFourMetricsPercent": 100, "compiledCatalogBrowserTestsPassed": 4},
     "receiptSha256": {"installedMatrix": "7450026cb66ea134275835c9bdc784f354370577ce135ca3300456a32a7efa45", "compiledCatalogMatrix": "3fd9d27e9ad0a8a849a493eea5ef473fab5e9a59e8af7dfb4f94592354db9336", "coverage": "9a10270d808436c444331f8431892e24ff750138f6b2cc803aa4f52d409396e2"},
     "remaining": "The browser connection ended before recording a matched-theme native and installed panel raster comparison. Native and installed caption boxes differ by 0.25 CSS pixels in block position and 0.5 CSS pixels in height in the measured desktop samples. Physical-device checks remain open."
+  },
+  "historyRangePanelShadowAndMonthCaption": {
+    "reference": "The original History panel in Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. Both installed packages were compiled separately against the same timed range, native preset labels and first day of week. The laboratory's synthetic profile preference was restored and read back.",
+    "baselineRevision": "3bacbd57a34df45855c407124d5cf49a9c0e96e1",
+    "baselineCoreArchiveSha256": "f6202c10f4eab388048792fa8cc582819f374e41201f6d33f96d18c6328b4d60",
+    "candidateCoreArchiveSha256": "c0a2b4e3545d2805a119c641c19553e9e7a63ba74e1551c313dd9b6a55eda5a4",
+    "candidateCohort": "sha256:b78644f625d1e57b99c6b6c21ea8581ee1adc7429ec6d57336ad4fb995e0669b",
+    "archiveReproducedOnSecondPack": true,
+    "upstream": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/date-picker/ha-date-range-picker.ts",
+    "change": "The toolbar popover and sheet use the large Home Assistant shadow token. The month caption uses the inherited normal body line height of 1.6.",
+    "matrix": {
+      "contexts": 48,
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "locales": ["en", "es", "ar", "he"],
+      "themes": ["light", "dark"],
+      "viewportsCssPixels": [[360, 900], [1280, 900]],
+      "deviceScaleFactor": 1,
+      "matchingComputedShadowBeforeAndAfter": [0, 48],
+      "matchingMonthCaptionHeightAndYWithinPointElevenCssPixelsBeforeAndAfter": [0, 42],
+      "matchingPanelDimensionsBeforeAndAfter": [42, 42],
+      "changedCommonPanelPixelsBeforeAndAfter": [261805, 257693],
+      "changedHeadingPixelsBeforeAndAfter": [23667, 19398],
+      "changedTimeControlPixelsBeforeAndAfter": [32957, 32957],
+      "wholePanelCasesByPixelCount": {"improved": 15, "unchanged": 16, "worsened": 17},
+      "method": "The native pane and compiled panes use the same desktop crop origin. Pixel differences are measured over the common panel extent and retain antialiasing and edge pixels. The surrounding native History page and the standalone fixture provide different content behind the rounded corners. The harness asserts native and installed period choices, preset descriptors, and cancellation behavior."
+    },
+    "validation": {"sourceTestsPassed": 3179, "testFilesPassed": 233, "coverageAllFourMetricsPercent": 100, "compiledCatalogBrowserTestsPassed": 4},
+    "receiptSha256": {"matrix": "373c2b8eeb30e6aba7219ae159cfa2322b5aaa1ac5df729b5d2bc4e9f2e66ed4", "replay": "f89dab79398812007c62b6e62f3ef56353d16ca948d6307d11909029c7a1e2bb", "compiledCatalogMatrix": "a04bab8d1740c8ce3ee9a14cd16442dee00be257eeee02800c7a046ef01f8286", "coverage": "1edb70746cda20aae026c0a5d4fd4b7b37b66147de1485935fb935dce8ea4d49"},
+    "remaining": "The six Spanish desktop cases use a narrower installed panel and wrap the month caption. For example, Chromium measures 482.797 CSS pixels in the original and 474.313 CSS pixels in the installed panel. English and Arabic 12-hour fields retain text paint differences. Physical touch, virtual keyboards, Companion and full raster parity remain open."
   }
 }
