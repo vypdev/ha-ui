@@ -927,7 +927,12 @@ test('touch reorders movable columns, scrolls the dialog edge and respects appli
     await expect.poll(() => scroller.scrollTop).toBe(0);
     await touch('touchMove', edge);
     await expect.poll(() => scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop, {timeout: 3000}).toBeLessThanOrEqual(1);
-    await touch('touchMove', center(handle('extra-19')));
+    const lastRow = row('extra-19');
+    const list = lastRow.parentElement!;
+    // The preview translates rows. Aim at the last row's layout position before releasing.
+    const listTop = center(list).y - list.getBoundingClientRect().height / 2;
+    await touch('touchMove', {x: center(handle('extra-19')).x, y: listTop + lastRow.offsetTop + lastRow.offsetHeight / 2});
+    await expect.poll(() => lastRow.hasAttribute('data-touch-destination')).toBe(true);
     await touch('touchEnd');
     expect(intents).toHaveBeenCalledTimes(3);
     expect(order().indexOf('area')).toBeGreaterThan(order().indexOf('extra-19'));
