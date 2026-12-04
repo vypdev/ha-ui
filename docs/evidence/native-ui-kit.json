@@ -14456,6 +14456,113 @@
     "receiptSha256": {"focusHistory": "5a2250a8797945d1e93ef5851543bfd844ddb6fa7c898549b7abbde6e2f98f5b", "traceControl": "6f4f0684db7a6c0af3ade449a5fe487ec9b911ec2e858e129c2f9f9c740047e6", "blinkPaintClips": "ee701eb54f9516ca161b95add2f05d0100c9c1846e36e2a7b024b6b5afdcaa87", "providerComparison": "ec95f881f2dd4d61ec6553f8cb6ab6c4bf789b54723325c783cb974a7cc7f89d", "mesaOneCopyRecheck": "2688c948ddd3f2ff716dd383c664c34bd7225279b37550b34eb0397d1cb8abb5", "mesaSoftwareComposition": "8c33fc59bbc399ff808fd5a0309f5bb8c8082ec81e0b70eb226e68e8b6273b53"},
     "remaining": "Direct first-Tab equality in default software-composited Chromium and on physical Linux graphics hardware remains open. This comparison qualifies the current packed control in measured browser configurations and retains the original strict visual acceptance policy."
   },
+  "chipWindowedLinuxBrowserVersions": {
+    "revision": "8a8281d3e35c82b77dcafb010b2b579b2cdf535a",
+    "reference": "Pinned Home Assistant frontend 20261028.8, reproduced as an independent local fixture.",
+    "environment": "Linux ARM64, Xvfb at DPR 1, SwiftShader, 400 CSS pixel viewport height, trusted Tab and pointer input.",
+    "container": "mcr.microsoft.com/playwright@sha256:f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+    "fixtureSha256": {
+      "coreArchiveSha256": "12da80de4d994958fc9727f6c73197ff8fec6813322da26710440ec015e856a4",
+      "originalProvenanceSha256": "52c47356f793f44f47889f2565a1f8061fe6b85ce5f8f7a7fdabe33b59a19f7d",
+      "installedIndexSha256": "7db1d99e410348593f6369a5cce16db1d26eb020dd2341284a4f1aa453f2abea"
+    },
+    "comparisonsPerModeAndBrowser": 16,
+    "cases": "Four Assist variants in light and dark. Repeated with reversed order and a fresh original-versus-original control.",
+    "profiles": {
+      "pinned": {
+        "version": "156.0.8078.80",
+        "revision": "@fb096c0011f9d50f0a264a9376420cdea9c421e3",
+        "diagnosticNode": "v26.13.0",
+        "defaultExactPairs": {
+          "first": 1,
+          "afterRepaint": 12,
+          "afterPointerExit": 16,
+          "originalRepeat": 16
+        },
+        "defaultChangedPixelHistogram": {
+          "0": 1,
+          "1": 13,
+          "2": 2
+        },
+        "fullRasterExactPairs": {
+          "first": 16,
+          "afterRepaint": 16,
+          "afterPointerExit": 16,
+          "originalRepeat": 16
+        },
+        "rawReceiptSha256": {
+          "pinned-default-full-raster.json": "6608ba7e058535bea3e061416245fe1f9390cb7f48e858e56f1889616cf23be5",
+          "probe-pinned.json": "40b0024c5d5faac531e5d6c2f9a2b86b219a096ad54807640c276d607f77a1c6"
+        }
+      },
+      "stable": {
+        "version": "158.0.8127.107",
+        "revision": "@03768130ff041b65ae5b9ec12e4f1902756ffb44",
+        "diagnosticNode": "v26.13.0",
+        "defaultExactPairs": {
+          "first": 2,
+          "afterRepaint": 12,
+          "afterPointerExit": 16,
+          "originalRepeat": 16
+        },
+        "defaultChangedPixelHistogram": {
+          "0": 2,
+          "1": 12,
+          "2": 2
+        },
+        "fullRasterExactPairs": {
+          "first": 16,
+          "afterRepaint": 16,
+          "afterPointerExit": 16,
+          "originalRepeat": 16
+        },
+        "rawReceiptSha256": {
+          "stable-default-full-raster.json": "6bf456a142d62b1f94766baba610c71b7a5328ed690c016b4eeb2c2e63ac877e",
+          "probe-stable.json": "9825c447829a2292734305c7c58746034439752219cd9eccd9d0f402a9719dd5"
+        },
+        "download": {
+          "sha256": "18368baabebfa6cef247752a0c2778f431ed03c3940f64befea8b8fe2cee6d10",
+          "source": "https://storage.googleapis.com/chrome-for-testing-public/158.0.8127.107/linux-arm64/chrome-linux-arm64.zip"
+        }
+      },
+      "beta": {
+        "version": "160.0.8195.7",
+        "revision": "@1247e6224261a4f7bbb02bff4cd09d699abc590d",
+        "diagnosticNode": "v26.13.0",
+        "defaultExactPairs": {
+          "first": 4,
+          "afterRepaint": 13,
+          "afterPointerExit": 16,
+          "originalRepeat": 16
+        },
+        "defaultChangedPixelHistogram": {
+          "0": 4,
+          "1": 11,
+          "2": 1
+        },
+        "fullRasterExactPairs": {
+          "first": 16,
+          "afterRepaint": 16,
+          "afterPointerExit": 16,
+          "originalRepeat": 16
+        },
+        "rawReceiptSha256": {
+          "beta-default-full-raster.json": "b64a901a83b778c526a813894102f1a9e51ca45facefda25f05aa048d59d84bd",
+          "probe-beta.json": "909a8b908861cbe25de78c9fd37c924686182f2d7564271f3b2c7c93b6f4fb29"
+        },
+        "download": {
+          "sha256": "de1d03aa44209c0084497e83b0a896c3f1f93edfe5ec4d0c43acfd81a4406407",
+          "source": "https://storage.googleapis.com/chrome-for-testing-public/160.0.8195.7/linux-arm64/chrome-linux-arm64.zip"
+        }
+      }
+    },
+    "maxDefaultChangedPixels": 2,
+    "maxDefaultRgbLevelDifference": 3,
+    "alphaChanges": 0,
+    "plainHtmlControl": "An adjacent repaint changed the pixel at (28, 53) from RGB (156, 156, 156) to (153, 153, 153) in both light runs per browser. The dark runs and the full-raster runs retained their outline.",
+    "diagnosticSourceSha256": "64d61325c9879bd6ba6c987ba3fb1427d59ea3ca1779ba922728d0b316d7cc73",
+    "remaining": "Default first-Tab parity in software-rendered Chromium/Linux at DPR 1 remains open. This comparison does not cover physical Linux GPU rendering."
+  },
   "chipChromiumAdjacentRepaintQualification": {
     "requirements": ["HAUI-NativeKit-I46-C056", "HAUI-NativeKit-I46-C057"],
     "revision": "446d928fa90cbed3b1c931399d0cf10defcb8295",

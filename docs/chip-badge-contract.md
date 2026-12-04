@@ -76,8 +76,16 @@ pointer stationary across both captures. In the tested software-rendered Linux
 and macOS Chromium builds, three of four light runs per platform changed the
 same pixel. The light and dark outlines stayed exact with full rasterization.
 Run the probe with `node tests/consumers/reproduce-chromium-focus.mjs`. Add
-`--windowed` under Xvfb to use the Linux windowed configuration.
+`--windowed` under Xvfb to use the Linux windowed configuration. Pass
+`--executable /path/to/chrome` to test a specific build and record its revision.
 [Adjacent repaint evidence](evidence/native-ui-kit.json)
+
+The windowed Linux ARM64 comparison repeated the first Tab with the pinned
+Chromium and the tested Chrome for Testing Stable and Beta builds. The first
+frame matched in 1, 2 and 4 of 16 comparisons respectively. Every original
+matched its repeat. After pointer exit, all 48 original and installed pairs
+matched. The full-raster diagnostic also matched every pair on the first Tab.
+The default first-Tab variation remains open. [Browser version evidence](evidence/native-ui-kit.json)
 
 The first-Tab difference also appears in windowed Chromium. On Linux ARM64
 with software rasterization, Headless Shell matched 2 of 32 first frames,

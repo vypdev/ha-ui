@@ -1,11 +1,14 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
+import {parseArgs} from 'node:util';
 import {chromium} from 'playwright';
 import {rasterAgreement} from '../../tooling/raster.mjs';
 
 const html = await readFile(new URL('./fixtures/chip/chromium-focus-repro.html', import.meta.url), 'utf8');
 const viewport = {width: 960, height: 400};
-const windowed = process.argv.includes('--windowed');
+const {values: {windowed = false, executable}} = parseArgs({options: {
+  windowed: {type: 'boolean'}, executable: {type: 'string'},
+}});
 const windowArgs = ['--window-position=0,0', '--window-size=980,600'];
 // On Retina, windowed surface captures can use the screen scale even when emulation reports DPR 1.
 if (windowed && process.platform === 'darwin') windowArgs.push('--force-device-scale-factor=1');
@@ -93,15 +96,16 @@ const profiles = [];
 for (const partialRaster of [true, false]) {
   const args = [...windowArgs];
   if (!partialRaster) args.push('--disable-partial-raster');
-  const browser = await chromium.launch({headless: !windowed, args});
+  const browser = await chromium.launch({executablePath: executable, headless: !windowed, args});
   try {
     const session = await browser.newBrowserCDPSession();
     const {gpu} = await session.send('SystemInfo.getInfo');
+    const {revision} = await session.send('Browser.getVersion');
     const cases = [];
     for (let repetition = 0; repetition < 4; repetition++) {
       for (const theme of ['light', 'dark']) cases.push(await observe(browser, theme));
     }
-    profiles.push({version: browser.version(), partialRaster, args, renderer: gpu.auxAttributes?.glRenderer,
+    profiles.push({version: browser.version(), revision, partialRaster, args, renderer: gpu.auxAttributes?.glRenderer,
       rasterization: gpu.featureStatus?.rasterization, compositing: gpu.featureStatus?.gpu_compositing, cases});
   } finally {
     await browser.close();
