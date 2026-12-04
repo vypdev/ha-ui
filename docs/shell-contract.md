@@ -93,6 +93,9 @@ cannot activate an underlying control. On dismissal the modal returns focus
 from the drawer to the toggle, including when a projected navigation link has
 focus. Hidden or detached shells release the modal.
 The `drawer-trigger` part exposes the native toggle for page-level styling.
+When an accepted navigation closes the drawer and changes the page, the
+reference app awaits `shell.updateComplete` before focusing the destination.
+This lets the native dialog release the page for keyboard interaction.
 
 Supply `sidebarTitle` to give the standalone navigation a visible title and a
 scrolling body. The optional `sidebar-footer` slot holds a fixed group of links

@@ -20948,5 +20948,29 @@
       }
     },
     "remaining": "The CSS fixture qualifies geometry and keyboard state. The live dashboard editor, whole-page raster and physical Companion journeys require their own qualification."
+  },
+  "standaloneDrawerRouteFocus": {
+    "baselineRevision": "71793e7adc07f7166af2653421c60323e16d5600",
+    "coreArchiveSha256": "76fa37813dabafd46b5636f5ace3f48118873515adc4047efe63a0a66e7592b3",
+    "referenceAppSourceSha256": "0d6095709c67a6110de385a33f2572c85baa03f3038b9f54185491e704cd6585",
+    "browserTestSourceSha256": "4f0387304229c36fabf171e0cbc9ec08824b9e80ca4d6921993db3d8afdbe58c",
+    "baselineObservation": "At 320 CSS pixels, entering Integrations directly and activating Integration devices from the open drawer closed the dialog and changed the route. The destination content did not receive focus.",
+    "assertions": "The installed reference app focuses the new Devices page after removing the modal drawer. The Spanish RTL footer link keeps focus when the drawer docks at 871 CSS pixels. Escape still restores the drawer trigger. The list, detail and editor journeys ran in each engine.",
+    "engines": {
+      "Chromium": {"version": "156.0.8078.4", "receiptSha256": "a8110af407f204842da13a64f91fb8a4159b5194692cf5e0a12dcef47deb73ae"},
+      "Firefox": {"version": "157.0", "receiptSha256": "c0e7cac18c14bab9d5e257c950af5b8209e5ee23314e819613452af1500bc6ff"},
+      "WebKit": {"version": "27.2", "receiptSha256": "bc2c1ff40a9b21804f505e7e3955fcf1e877ef8aec38edd0b51fec9ecff13056"}
+    },
+    "sourceValidation": {"strictTypeCheck": "passed", "sourceTestsPassed": 3196, "testFilesPassed": 234, "coverageAllFourMetricsPercent": 100, "coverageSha256": "6f02c434f46037494d2e3475c8caf87bbc53da9be229574aad78e99d583fedaf"},
+    "scope": "Desktop browser runs with a compact CSS viewport and trusted keyboard input. Physical devices and Companion are separate acceptance checks."
+  },
+  "dockedSidebarSafeAreaGap": {
+    "referenceCss": "https://github.com/home-assistant/frontend/blob/20261028.8/src/layouts/home-assistant-main.ts#L189-L202",
+    "coreArchiveSha256": "76fa37813dabafd46b5636f5ace3f48118873515adc4047efe63a0a66e7592b3",
+    "browsers": ["Chromium", "Firefox", "WebKit"],
+    "mode": "LTR. An independent fixture applies the pinned dock width declarations. The left safe-area inset is synthetic.",
+    "atZeroInset": {"expandedCssPixels": {"fixture": 256, "installed": 256}, "collapsedCssPixels": {"fixture": 56, "installed": 56}},
+    "at32PixelInset": {"expandedCssPixels": {"fixture": 288, "installed": 256}, "collapsedCssPixels": {"fixture": 88, "installed": 56}},
+    "receiptSha256": "0e2ff9dc670313e290fae16e65c01707a117078a0dc08e6c068d92993a8e12f9"
   }
 }

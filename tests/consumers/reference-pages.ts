@@ -1344,6 +1344,26 @@ async function exerciseStandaloneSidebar(page: Page, url: string) {
   await page.keyboard.press('Escape');
   await drawer.waitFor({state: 'hidden'});
   assert.equal(await open.evaluate(element => element.matches(':focus')), true);
+
+  await open.press('Enter');
+  await drawer.waitFor();
+  const documentation = shell.getByRole('link', {name: 'Documentación', exact: true});
+  await documentation.focus();
+  await page.setViewportSize({width: 871, height: 680});
+  await sidebar.waitFor();
+  assert.equal(await documentation.evaluate(element => element.matches(':focus')), true);
+
+  await page.setViewportSize({width: 320, height: 680});
+  await page.goto(`${url}?list=registry#/integrations`);
+  const openRegistry = shell.getByRole('button', {name: 'Open navigation', exact: true});
+  await openRegistry.press('Enter');
+  const registryDrawer = shell.getByRole('dialog', {name: 'Integration settings', exact: true});
+  await registryDrawer.waitFor();
+  await shell.locator('vyp-ha-list[slot=sidebar]').getByRole('link', {name: 'Integration devices', exact: true}).press('Enter');
+  await registryDrawer.waitFor({state: 'detached'});
+  await page.getByRole('searchbox', {name: 'Search devices', exact: true}).waitFor();
+  assert.equal(new URL(page.url()).hash, '#/devices');
+  assert.equal(await shell.locator('.reference-configuration-content').evaluate(element => element.matches(':focus')), true);
 }
 
 async function exerciseQueryTouch(browser: Browser, url: string, width: 320 | 871 | 1280) {
@@ -2076,7 +2096,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     assert.deepEqual([...requestOrigins].sort(), [parent, new URL(url).origin].sort());
     const receipt = {production: true, engine: browser.browserType().name(), pages: ['list', 'detail', 'edit'], standalone: true, separatelyServedFrame: true, sameDocument: true,
       standaloneSidebar: {desktopWidths: [256, 56], keyboardCollapseAndExpand: true, stableFocus: true, accessibleLinkNames: true,
-        fixedFooter: true, compactRtlDrawer: true, initiallyUnpaintedCloseButton: true, keyboardRevealsCloseButton: true},
+        fixedFooter: true, compactRtlDrawer: true, initiallyUnpaintedCloseButton: true, keyboardRevealsCloseButton: true,
+        preservesFooterFocusWhenDocked: true, keyboardNavigationFocusesDestination: true},
       ingressStyleSubpath: base, integratedTableToolbar: true, compactHeaderSearch: true,
       compactQueryTouch: queryTouch, wideQueryTouch: queryTouch, wideBreakpointQueryTouch: queryTouch, searchFocusAndSelectionOnResize: true,
       compactHeaderOverflow: {trailingSpace: 52, nativeTarget: 48, ltrAndRtl: true, tabOrder: true, keyboardClosureAndFocusReturn: true, appCommand: true},

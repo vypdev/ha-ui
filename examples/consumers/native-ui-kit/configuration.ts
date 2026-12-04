@@ -346,7 +346,11 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
           }
         });
       } else if (focusPage) {
-        content.focus({preventScroll: true});
+        const destination = route;
+        // The modal drawer makes the destination inert until the shell finishes rendering.
+        void shell.updateComplete.then(() => {
+          if (!disposed && route === destination) content.focus({preventScroll: true});
+        });
       }
       if (focusPage && options.context === 'embedded') content.scrollIntoView({block: 'nearest'});
     }
