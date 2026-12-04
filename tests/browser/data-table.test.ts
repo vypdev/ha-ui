@@ -1,5 +1,5 @@
 import {afterEach, expect, test, vi} from 'vitest';
-import {page, userEvent} from 'vitest/browser';
+import {cdp, page, userEvent} from 'vitest/browser';
 import {dataTableState, type DataTableIntent, type DataTableState} from '../../packages/core/src/data-table-contracts.js';
 import {HaDataTable, registerDataTable} from '../../packages/core/src/components/data-table.js';
 import {searchFiltersState} from '../../packages/core/src/search-filters-contracts.js';
@@ -817,6 +817,94 @@ test('customizes visible columns, moves them by keyboard or drag, and restores d
   await click('Done');
   await expect.element(dialog).not.toBeInTheDocument();
   await expect.poll(() => root.activeElement?.getAttribute('aria-label')).toBe('Customize table');
+});
+
+test('touch reorders movable columns, scrolls the dialog edge and respects application control', async () => {
+  const extra = Array.from({length: 20}, (_, index) => ({id: `extra-${index}`, label: `Extra ${index}`}));
+  const table = await mount({rows: [], columns: [...columns, ...extra], columnLayout: {hidden: ['power']}}, 320);
+  const root = table.shadowRoot!;
+  const intents = vi.fn();
+  let veto = false;
+  table.addEventListener('ha-data-table-request', event => {
+    intents(event.detail);
+    if (veto) event.preventDefault();
+    else table.state = acceptView(table.state!, event.detail);
+  });
+  const settings = root.querySelector('vyp-ha-dialog.column-settings')!;
+  (settings as HTMLElement).style.setProperty('--ha-dialog-max-height', '380px');
+  await click('Customize table');
+  await expect.element(page.getByRole('dialog', {name: 'Customize'})).toBeVisible();
+  const scroller = settings.shadowRoot!.querySelector<HTMLElement>('[part=body]')!;
+  const row = (id: string) => settings.querySelector<HTMLElement>(`[data-column="${id}"]`)!;
+  const handle = (id: string) => row(id).querySelector('button.column-handle')!;
+  const center = (node: Element) => {
+    const box = node.getBoundingClientRect();
+    const frame = window.frameElement?.getBoundingClientRect();
+    return {x: box.x + box.width / 2 + (frame?.x ?? 0), y: box.y + box.height / 2 + (frame?.y ?? 0)};
+  };
+  const session = cdp();
+  const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd' | 'touchCancel', point?: {x: number; y: number}) =>
+    session.send('Input.dispatchTouchEvent', {type, touchPoints: point ? [point] : []});
+  const order = () => table.state!.columnLayout!.order;
+  const from = handle('area');
+  const target = handle('status');
+  const trusted = vi.fn();
+  from.addEventListener('pointerdown', event => trusted(event.isTrusted, (event as PointerEvent).pointerType));
+  await session.send('Emulation.setTouchEmulationEnabled', {enabled: true});
+  try {
+    await touch('touchStart', center(from));
+    await touch('touchEnd');
+    expect(trusted).toHaveBeenLastCalledWith(true, 'touch');
+    expect(intents).not.toHaveBeenCalled();
+
+    await touch('touchStart', center(from));
+    await touch('touchMove', center(target));
+    await expect.poll(() => row('status').hasAttribute('data-touch-destination')).toBe(true);
+    expect(order().slice(0, 3)).toEqual(['name', 'area', 'status']);
+    expect(from.dispatchEvent(new DragEvent('dragstart', {cancelable: true, dataTransfer: new DataTransfer()}))).toBe(false);
+    await touch('touchCancel');
+    await expect.poll(() => row('status').hasAttribute('data-touch-destination')).toBe(false);
+    expect(intents).not.toHaveBeenCalled();
+
+    const outside = {...center(target), x: center(scroller).x - scroller.clientWidth / 2 - 8};
+    for (const [label, point] of [['the pinned column', center(row('name'))], ['outside the dialog', outside]] as const) {
+      await touch('touchStart', center(from));
+      await touch('touchMove', point);
+      await touch('touchEnd');
+      expect(intents, label).not.toHaveBeenCalled();
+    }
+
+    veto = true;
+    await touch('touchStart', center(from));
+    await touch('touchMove', center(target));
+    await touch('touchEnd');
+    expect(intents).toHaveBeenCalledTimes(1);
+    expect(order().slice(0, 3)).toEqual(['name', 'area', 'status']);
+    veto = false;
+    await touch('touchStart', center(from));
+    await touch('touchMove', center(target));
+    await touch('touchEnd');
+    expect(intents).toHaveBeenCalledTimes(2);
+    expect(order().slice(0, 3)).toEqual(['name', 'status', 'area']);
+
+    const bounds = scroller.getBoundingClientRect();
+    const position = center(scroller);
+    const edge = {...position, y: position.y + bounds.height / 2 - 8};
+    await touch('touchStart', center(from));
+    await touch('touchMove', edge);
+    await expect.poll(() => scroller.scrollTop).toBeGreaterThan(48);
+    await touch('touchMove', {...position, y: position.y - bounds.height / 2 + 8});
+    await expect.poll(() => scroller.scrollTop).toBe(0);
+    await touch('touchMove', edge);
+    await expect.poll(() => scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop, {timeout: 3000}).toBeLessThanOrEqual(1);
+    await touch('touchMove', center(handle('extra-19')));
+    await touch('touchEnd');
+    expect(intents).toHaveBeenCalledTimes(3);
+    expect(order().indexOf('area')).toBeGreaterThan(order().indexOf('extra-19'));
+    expect(table.state!.columnLayout!.hidden).toEqual(['power']);
+  } finally {
+    await session.send('Emulation.setTouchEmulationEnabled', {enabled: false});
+  }
 });
 
 test('ignores stale column controls and closes customization when the app disables it', async () => {

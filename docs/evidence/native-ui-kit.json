@@ -20553,5 +20553,40 @@
       "fullRasterFrameMatrix": "2fe049e50c5eb82ed8f38f5878178eda04c5d4f9b875ff61d1fefa1617f9367e"
     },
     "remaining": "Strict default-raster equality for the first Tab at DPR 1 remains open in the software-rendered Linux captures. Hardware-accelerated windowed Linux and physical mobile and Companion qualification require separate runs."
+  },
+  "registryColumnTouchReorderQualification": {
+    "referenceFrontend": "20261028.8",
+    "referenceSource": {
+      "columnDialog": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/data-table/dialog-data-table-settings.ts",
+      "sortable": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-sortable.ts",
+      "columnDialogGitBlob": "4a474e9b148d0d31144f874ea943560c0c047ffc",
+      "sortableGitBlob": "582846d1da88335a1ed2a31155b688bb1b2e9d72"
+    },
+    "coreCohort": "sha256:6c66baa0a79e10b840eba9bc0ccec17d4410ea3ffefc0924a52950ac33e0a934",
+    "coreArchiveSha256": "3724a4051a1b086e73261d461d194f054d0aca21082b47fbbb403299d6f6b4d2",
+    "archiveReproducedOnSecondPack": true,
+    "implementation": "The column handle captures the primary touch pointer. The dialog highlights a valid destination and scrolls the options at either edge. A valid release requests a single controlled layout change and a canceled gesture clears the preview. The primary column stays first. Hidden columns are excluded from drag destinations. Keyboard and desktop drag still use the same controlled movement.",
+    "sourceBrowser": {
+      "testsPassed": 22, "coverageAllFourMetricsPercent": 100, "columnsInScrollCase": 24,
+      "assertions": "Trusted touch covers tap without reorder, cancellation, dropping on the pinned column and outside the dialog, veto, acceptance, and scrolling in both directions. The table keeps its existing order during the gesture and applies a move after the accepted release."
+    },
+    "installedReferencePages": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "pages": ["list", "detail", "edit"], "contexts": ["standalone", "same document", "separately served frame"],
+      "touchBrowser": "Chromium with a mobile viewport and trusted browser input",
+      "touchViewportCssPixels": [360, 760], "touchCases": ["en-ltr-light", "es-rtl-dark"],
+      "assertions": "The installed reference app opens Customize with touch. The visible destination changes during the drag. The primary column stays first. The accepted layout survives closing the dialog.",
+      "receiptSha256": {
+        "Chromium": "b94c72d7599b1d000b0a5a13243fceb7786c427afa5abd726d576add3de4fb42",
+        "Firefox": "85cea291aa9bec6c22d1915a71b67c8900f76262aff735d010c3e7b407e090f1",
+        "WebKit": "259fdedf241e97f25c194bae68620eb3410a0a7686edb2a1a51b8eedf37bc4f2"
+      }
+    },
+    "validation": {
+      "strictTypeCheck": "passed", "sourceTestsPassed": 3181, "testFilesPassed": 233,
+      "coveredAuthoredFiles": 289, "coverageAllFourMetricsPercent": 100,
+      "coverageReceiptSha256": "1365e4a10e2ed5b8f62407f754bb39c80cb6c2ea50f0fdd3a317ec9a2449cf"
+    },
+    "remaining": "Direct stock gesture raster parity, trusted touch drag in WebKit, physical Android and iOS, authenticated Companion touch, and matching-revision remote CI remain open."
   }
 }

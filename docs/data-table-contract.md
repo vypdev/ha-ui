@@ -160,7 +160,7 @@ from the structured filters and applies the text query to those results.
 
 ## Column customization
 
-Pass `columnLayout: {}` to enable the Customize table action with the declared column order and default visibility. The dialog keeps the primary column visible at the start, supports the row icon column, and lets users hide, show or reorder secondary columns. Drag a visible column by its handle or focus the handle and use Arrow Up and Arrow Down. A column with `defaultHidden: true` starts hidden. Restore defaults requests the declared initial layout and closes the dialog when the request is accepted.
+Pass `columnLayout: {}` to enable the Customize table action with the declared column order and default visibility. The dialog keeps the primary column visible at the start, supports the row icon column, and lets users hide, show or reorder secondary columns. Drag a visible column by its handle with a mouse or a finger, or focus the handle and use Arrow Up and Arrow Down. Touching the area near the top or bottom while dragging scrolls the list of columns. A column with `defaultHidden: true` starts hidden. Restore defaults requests the declared initial layout and closes the dialog when the request is accepted.
 
 The cancelable `column-layout` intent carries `layout.order`, `layout.hidden` and `layout.showIcons`. Apply the layout to `state` to accept the change. The application owns storage. When a saved layout is passed back to `dataTableState()`, removed columns are discarded and new columns use their declared default visibility. Sorting and grouping can still refer to hidden columns. The toolbar and column order apply in the wide and compact views.
 

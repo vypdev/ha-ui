@@ -16,6 +16,20 @@ import {markComponent, registerComponent} from './registration.js';
 
 export type DataTableEvent = CustomEvent<DataTableIntent>;
 
+interface ColumnTouchDrag {
+  pointer: number;
+  column: string;
+  handle: HTMLButtonElement;
+  list: HTMLUListElement;
+  scroller: HTMLElement;
+  startY: number;
+  x: number;
+  y: number;
+  moved: boolean;
+  target: HTMLElement | null;
+  frame: number;
+}
+
 const paths = {
   up: 'M12 4 5 11H10V20H14V11H19Z',
   down: 'M12 20 19 13H14V4H10V13H5Z',
@@ -112,8 +126,16 @@ export class HaDataTable extends LitElement {
     .column-option[data-hidden] > span { color: var(--disabled-text-color, #b3b3b3); }
     .column-option > span { grid-column: 2; }
     .column-option .icon-control { grid-column: 3; inline-size: 48px; block-size: 48px; color: var(--_table-secondary); }
-    .column-option .column-handle { grid-column: 1; cursor: grab; }
+    .column-option .column-handle {
+      grid-column: 1; cursor: grab; touch-action: none; user-select: none; -webkit-touch-callout: none;
+    }
     .column-handle svg { pointer-events: none; }
+    .column-option:has(.column-handle[data-dragging]), .column-option[data-touch-destination] {
+      box-shadow: inset 0 0 0 2px var(--primary-color, #03a9f4);
+      background: var(--ha-color-fill-primary-quiet-hover, #03a9f41a);
+      border-radius: var(--ha-border-radius-sm, 4px);
+    }
+    .column-handle[data-dragging] { cursor: grabbing; }
     .frame {
       display: flex; flex-direction: column; box-sizing: border-box;
       block-size: var(--ha-data-table-frame-height, auto);
@@ -282,6 +304,7 @@ export class HaDataTable extends LitElement {
   #openMenu: string | null = null;
   #columnsOpen = false;
   #dragColumn: string | null = null;
+  #touchDrag?: ColumnTouchDrag;
   #focused?: HTMLElement;
 
   get state(): DataTableState | undefined {return this.#state;}
@@ -289,6 +312,7 @@ export class HaDataTable extends LitElement {
     const next = dataTableState(raw), previous = this.#state;
     const focus = this.shadowRoot?.activeElement;
     if (focus instanceof HTMLElement) this.#focused = focus;
+    this.#clearColumnTouch();
     this.#state = next;
     this.#view = dataTableView(next);
     if (next.disabled || next.columnLayout === undefined) {
@@ -311,6 +335,7 @@ export class HaDataTable extends LitElement {
     this.shadowRoot?.querySelector<HTMLElement>('.scroller')?.scrollTo({top, left, behavior: 'instant'});
   }
   disconnectedCallback(): void {
+    this.#clearColumnTouch();
     super.disconnectedCallback();
     this.#openMenu = null;
     this.#columnsOpen = false;
@@ -365,6 +390,7 @@ export class HaDataTable extends LitElement {
   #closeColumns(): void {
     this.#columnsOpen = false;
     this.#dragColumn = null;
+    this.#clearColumnTouch();
     this.requestUpdate();
   }
   #changeLayout(previous: DataTableColumnLayout, layout: DataTableColumnLayout): boolean {
@@ -391,6 +417,7 @@ export class HaDataTable extends LitElement {
     if (destination !== undefined) this.#moveColumn(column, destination);
   }
   #startColumnDrag(event: DragEvent, column: string): void {
+    if (this.#touchDrag) {event.preventDefault(); return;}
     if (!event.dataTransfer) return;
     this.#dragColumn = column;
     event.dataTransfer.effectAllowed = 'move';
@@ -405,6 +432,72 @@ export class HaDataTable extends LitElement {
     const column = this.#dragColumn;
     this.#dragColumn = null;
     this.#moveColumn(column, destination);
+  }
+  #startColumnTouch(event: PointerEvent, column: string): void {
+    if (event.pointerType !== 'touch' || !event.isPrimary || this.#touchDrag || !this.#columnsOpen) return;
+    const handle = event.currentTarget as HTMLButtonElement;
+    const list = handle.closest('ul')!;
+    const scroller = list.closest('vyp-ha-dialog')!.shadowRoot!.querySelector<HTMLElement>('[part=body]')!;
+    handle.setPointerCapture(event.pointerId);
+    this.#touchDrag = {pointer: event.pointerId, column, handle, list, scroller, startY: event.clientY,
+      x: event.clientX, y: event.clientY, moved: false, target: null, frame: 0};
+  }
+  #updateColumnTouch(event: PointerEvent): void {
+    const drag = this.#touchDrag;
+    if (drag?.pointer !== event.pointerId) return;
+    drag.x = event.clientX;
+    drag.y = event.clientY;
+    if (!drag.moved && Math.abs(drag.y - drag.startY) >= 5) {
+      drag.moved = true;
+      drag.handle.setAttribute('data-dragging', '');
+    }
+    if (drag.moved && drag.frame === 0) this.#tickColumnTouch();
+  }
+  #columnTouchTarget(drag: ColumnTouchDrag): HTMLElement | null {
+    const viewport = drag.scroller.getBoundingClientRect();
+    if (drag.x < viewport.left || drag.x >= viewport.right || drag.y < viewport.top || drag.y >= viewport.bottom) return null;
+    for (const row of drag.list.querySelectorAll<HTMLElement>('[data-column]:has(.column-handle)')) {
+      const {top, bottom} = row.getBoundingClientRect();
+      if (row.dataset.column !== drag.column && drag.y >= top && drag.y < bottom) return row;
+    }
+    return null;
+  }
+  #tickColumnTouch = (): void => {
+    const drag = this.#touchDrag!;
+    drag.frame = 0;
+    const viewport = drag.scroller.getBoundingClientRect();
+    const acceleration = drag.y < viewport.top + 24 ? -12 : drag.y > viewport.bottom - 24 ? 12 : 0;
+    const previous = drag.scroller.scrollTop;
+    if (acceleration && drag.x >= viewport.left && drag.x < viewport.right && drag.y >= viewport.top && drag.y < viewport.bottom) {
+      drag.scroller.scrollTop += acceleration;
+    }
+    const target = this.#columnTouchTarget(drag);
+    if (drag.target !== target) {
+      drag.target?.removeAttribute('data-touch-destination');
+      target?.setAttribute('data-touch-destination', '');
+      drag.target = target;
+    }
+    if (drag.scroller.scrollTop !== previous) {
+      drag.frame = this.ownerDocument.defaultView!.requestAnimationFrame(this.#tickColumnTouch);
+    }
+  };
+  #finishColumnTouch(event: PointerEvent): void {
+    const drag = this.#touchDrag;
+    if (drag?.pointer !== event.pointerId) return;
+    drag.x = event.clientX;
+    drag.y = event.clientY;
+    const destination = event.type === 'pointerup' && drag.moved ? this.#columnTouchTarget(drag)?.dataset.column : undefined;
+    this.#clearColumnTouch();
+    if (destination !== undefined) this.#moveColumn(drag.column, destination);
+  }
+  #clearColumnTouch(): void {
+    const drag = this.#touchDrag;
+    if (!drag) return;
+    this.#touchDrag = undefined;
+    this.ownerDocument.defaultView!.cancelAnimationFrame(drag.frame);
+    drag.target?.removeAttribute('data-touch-destination');
+    drag.handle.removeAttribute('data-dragging');
+    if (drag.handle.hasPointerCapture(drag.pointer)) drag.handle.releasePointerCapture(drag.pointer);
   }
   #searchRequest(event: SearchFilterEvent): void {
     event.stopPropagation();
@@ -509,6 +602,9 @@ export class HaDataTable extends LitElement {
             ${movable ? html`<button class="icon-control column-handle" type="button" draggable="true" aria-label=${`${copy.move} ${label}`}
               aria-description=${copy.shortcut} aria-keyshortcuts="ArrowUp ArrowDown"
               @keydown=${(event: KeyboardEvent) => this.#moveKey(event, id)}
+              @pointerdown=${(event: PointerEvent) => this.#startColumnTouch(event, id)}
+              @pointermove=${this.#updateColumnTouch} @pointerup=${this.#finishColumnTouch}
+              @pointercancel=${this.#finishColumnTouch} @lostpointercapture=${this.#finishColumnTouch}
               @dragstart=${(event: DragEvent) => this.#startColumnDrag(event, id)} @dragend=${() => {this.#dragColumn = null;}}>${icon(paths.drag)}</button>` : nothing}
             <span>${label}</span>${visibleButton(label, isVisible, () => this.#changeLayout(layout, {...layout, hidden: isVisible ? [...hidden, id] : hidden.filter(key => key !== id)}), locked)}
           </li>`;

@@ -1394,6 +1394,58 @@ async function exerciseQueryTouch(browser: Browser, url: string, width: 320 | 87
   }
 }
 
+async function exerciseRegistryColumnTouch(browser: Browser, url: string) {
+  const page = await browser.newPage({viewport: {width: 360, height: 760}, hasTouch: true, isMobile: true});
+  page.setDefaultTimeout(5000);
+  const session = await page.context().newCDPSession(page);
+  const point = async (control: Locator) => {
+    const box = await control.boundingBox();
+    assert.ok(box);
+    return {x: box.x + box.width / 2, y: box.y + box.height / 2};
+  };
+  try {
+    for (const {locale, dir, theme, customize, dialogName, area, integration, done} of [
+      {locale: 'en', dir: 'ltr', theme: 'light', customize: 'Customize table', dialogName: 'Customize',
+        area: 'Move column Area', integration: 'Move column Integration', done: 'Done'},
+      {locale: 'es', dir: 'rtl', theme: 'dark', customize: 'Personalizar tabla', dialogName: 'Personalizar',
+        area: 'Mover columna Área', integration: 'Mover columna Integración', done: 'Hecho'},
+    ]) {
+      await page.goto(`${url}?list=registry&locale=${locale}&dir=${dir}&theme=${theme}`);
+      const table = page.locator('vyp-ha-data-table');
+      const opener = table.getByRole('button', {name: customize, exact: true});
+      await opener.waitFor();
+      await page.evaluate(async () => {await document.fonts.ready;});
+      await opener.scrollIntoViewIfNeeded();
+      await opener.tap();
+      const settings = table.locator('vyp-ha-dialog.column-settings');
+      const dialog = settings.getByRole('dialog', {name: dialogName, exact: true});
+      await dialog.waitFor();
+      const source = settings.getByRole('button', {name: area, exact: true});
+      const target = settings.getByRole('button', {name: integration, exact: true});
+      const order = () => table.evaluate(element =>
+        (element as import('@vypdev/ha-ui/data-table').HaDataTable).state!.columnLayout!.order);
+      const initialOrder = await order();
+      await source.evaluate(node => node.addEventListener('pointerdown', event => {
+        node.setAttribute('data-test-input', `${event.isTrusted}:${(event as PointerEvent).pointerType}`);
+      }, {once: true}));
+      await session.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [await point(source)]});
+      await session.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: [await point(target)]});
+      await settings.locator('[data-touch-destination]').filter({has: page.getByRole('button', {name: integration, exact: true})}).waitFor();
+      assert.equal(await source.getAttribute('data-test-input'), 'true:touch');
+      assert.deepEqual(await order(), initialOrder);
+      await session.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
+      const reordered = await order();
+      assert.equal(reordered[0], initialOrder[0]);
+      assert.ok(reordered.indexOf('area') > reordered.indexOf('integration'));
+      await settings.getByRole('button', {name: done, exact: true}).tap();
+      await dialog.waitFor({state: 'hidden'});
+      assert.deepEqual(await order(), reordered);
+    }
+  } finally {
+    await page.close();
+  }
+}
+
 async function assertRegistrySurface(scope: Page | FrameLocator) {
   const surface = scope.locator('vyp-ha-app-shell').locator('[part=main]');
   const frame = scope.locator('vyp-ha-data-table').locator('[part=frame]');
@@ -2005,6 +2057,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     await exerciseRegistryScroll(page, parent, url);
     await exerciseRegistryFacetFilters(page, url);
     await exerciseRegistryColumns(page, url);
+    const columnTouch = browser.browserType().name() === 'chromium';
+    if (columnTouch) await exerciseRegistryColumnTouch(browser, url);
     await exerciseRegistryHeader(page, url);
     await exerciseRegistryAdd(page, url);
     assert.deepEqual(errors, []);
@@ -2030,7 +2084,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
         returnsFromEditorWithAcceptedSearchFiltersScrollAndFocus: true, emptyAfterSaveFocusesMain: true},
       registryColumns: {wideProportionalSizing: true, compactFixedBatteryWidth: 101, retainedHiddenColumn: true,
         metadataSearch: true, secondaryCellOpensDetailWithSearchRetained: true,
-        searchPlaceholderUsesFilterCount: true, localizedSearchPlaceholder: true},
+        searchPlaceholderUsesFilterCount: true, localizedSearchPlaceholder: true,
+        trustedColumnReorderOnTouch: columnTouch ? ['en-ltr-light', 'es-rtl-dark'] : []},
       registrySearch: {crossColumnTerms: true, accentInsensitive: true, fuzzyFallback: true, emptyTableAndRecovery: true},
       registrySurface: {matchesTable: true, listFillsWideAndCompactViewport: true, darkRtl: true, scopedAcrossNavigation: true,
         standaloneAndSeparateOriginFrame: true},
