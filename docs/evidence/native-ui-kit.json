@@ -20668,5 +20668,39 @@
       "linuxCoverage": "6d3341f7ab29e281e1fc30526ad1c1426db00be6d52194278d78928b711d441c"
     },
     "remaining": "Matching-revision GitHub Actions acceptance remains open."
+  },
+  "registryColumnTouchDialogDismissal": {
+    "baselineRevision": "31071ca94ce1c6cbd0ef92e1716e40ec81bfcf91",
+    "failedRemoteCheck": "https://github.com/vypdev/ha-ui/actions/runs/47322994791/job/145006951801",
+    "baselineArchiveSha256": "103ce009a4ed9296ea24851fb3bbfb9ddb263b871f685e31ced53a37805667c7",
+    "coreCohort": "sha256:0170eafb9299bce7ce8d3fba5513da12fbb2a95ceee49c6f90a5b6a031b6d250",
+    "coreArchiveSha256": "b00c4c1a3f59ec53b2e7951f39fb57067c6b7ee5a9f8b85041b1d409ebfaf453",
+    "archiveReproducedOnSecondPack": true,
+    "touchReplay": {
+      "linuxArm64Image": "sha256:f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+      "viewportCssPixels": [360, 760], "cases": ["en-ltr-light", "es-rtl-dark"],
+      "linuxChromium": "156.0.8078.80", "linuxBaselineFirstTapClosed": [1, 20], "linuxCurrentFirstTapClosed": [40, 40],
+      "macOSChromium": "156.0.8078.4", "macOSBaselineFirstTapClosed": [16, 16], "macOSCurrentFirstTapClosed": [16, 16],
+      "assertions": "Trusted touch previews the new column position, commits it on release, and taps Done while retaining the accepted order. The Linux trace shows two fling starts and cancellations with tap suppression before the change. The same two traced scenarios close on the first tap after the change, with no fling or tap suppression recorded.",
+      "implementation": "The move handle cancels the native touch move while a single-finger drag is active beyond its movement threshold. The table still owns preview, edge scrolling and the drop."
+    },
+    "installedReferencePages": {
+      "pages": ["list", "detail", "edit"], "contexts": ["standalone", "same document", "separately served frame"],
+      "macOSBrowsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "receiptSha256": {
+        "Chromium": "b94c72d7599b1d000b0a5a13243fceb7786c427afa5abd726d576add3de4fb42",
+        "Firefox": "85cea291aa9bec6c22d1915a71b67c8900f76262aff735d010c3e7b407e090f1",
+        "WebKit": "259fdedf241e97f25c194bae68620eb3410a0a7686edb2a1a51b8eedf37bc4f2"
+      }
+    },
+    "sourceValidation": {"strictTypeCheck": "passed", "testFilesPassed": 233, "sourceTestsPassed": 3181, "coveredAuthoredFiles": 289, "coverageAllFourMetricsPercent": 100},
+    "receiptSha256": {
+      "linuxBaselineInput": "36ad908c69a3774e6f324c8283f3acbf21026d747e9c8bd61085f533d544a783",
+      "linuxCurrentInput": "ace940671eb959646246340f889e5676c2e154c43398e6e991a26aadf2d9a361",
+      "linuxBaselineTrace": "1344c89204b66c6475fd2d1ff0273faecb45610e38bdff064a4bc6064370f17b",
+      "linuxCurrentTrace": "52916bd4bbdde12153276be94f047e6a340c68129480c95469e9f433335ddde2",
+      "sourceCoverage": "9184be2ba76990650e32cadbb6452d10bbe26aa8a16e239e5de62c3fdea88a92"
+    },
+    "remaining": "Matching-revision remote CI, trusted drag in WebKit, physical Android and iOS, and authenticated Companion gesture acceptance remain open."
   }
 }

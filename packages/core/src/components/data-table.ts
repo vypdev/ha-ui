@@ -461,6 +461,13 @@ export class HaDataTable extends LitElement {
     }
     if (drag.moved && drag.frame === 0) this.#tickColumnTouch();
   }
+  #preventColumnTouchScroll(event: TouchEvent): void {
+    const drag = this.#touchDrag;
+    // Keep the drag from starting a native scroll gesture that consumes the next tap.
+    if (drag?.moved && drag.handle === event.currentTarget && event.touches.length === 1 && event.cancelable) {
+      event.preventDefault();
+    }
+  }
   #columnTouchTarget(drag: ColumnTouchDrag): HTMLElement | null {
     const viewport = drag.scroller.getBoundingClientRect();
     if (drag.x < viewport.left || drag.x >= viewport.right || drag.y < viewport.top || drag.y >= viewport.bottom) return null;
@@ -629,6 +636,7 @@ export class HaDataTable extends LitElement {
               @pointerdown=${(event: PointerEvent) => this.#startColumnTouch(event, id)}
               @pointermove=${this.#updateColumnTouch} @pointerup=${this.#finishColumnTouch}
               @pointercancel=${this.#finishColumnTouch} @lostpointercapture=${this.#finishColumnTouch}
+              @touchmove=${this.#preventColumnTouchScroll}
               @dragstart=${(event: DragEvent) => this.#startColumnDrag(event, id)} @dragend=${() => {this.#dragColumn = null;}}>${icon(paths.drag)}</button>` : nothing}
             <span>${label}</span>${visibleButton(label, isVisible, () => this.#changeLayout(layout, {...layout, hidden: isVisible ? [...hidden, id] : hidden.filter(key => key !== id)}), locked)}
           </li>`;
