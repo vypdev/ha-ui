@@ -52,12 +52,22 @@ test('horizontal wrapping retains one roving native target per enabled group',as
 test('option cards preserve accessible description, layout, native activation and accepted state',async()=>{
  const options=[{label:'Metric system',value:'metric',description:'Celsius and kilograms'},{label:'Disabled',value:'disabled',disabled:true},{label:'US customary',value:'customary',description:'Fahrenheit and pounds'}];
  const {group,form}=await mount({appearance:'cards',columns:2,options});group.dir='rtl';group.style.width='246px';group.defaultValue='metric';accept(group);await settled(group);
- const [metric,,customary]=radios(group),grid=group.shadowRoot!.querySelector('[part=radios]')!;
+ const [metric,unavailable,customary]=radios(group),grid=group.shadowRoot!.querySelector('[part=radios]')!;
  expect(getComputedStyle(grid).gridTemplateColumns).toBe('117px 117px');
  const target=page.getByRole('radio',{name:'Metric system',exact:true});await expect.element(target).toHaveAccessibleDescription('Celsius and kilograms');
  expect(input(metric).getBoundingClientRect().width).toBeGreaterThanOrEqual(44);
  expect(input(metric).getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
  expect(group.scrollWidth).toBe(246);expect(grid.parentElement!.hasAttribute('aria-orientation')).toBe(false);
+ const opacity=(radio:HaRadio,selector:string)=>getComputedStyle(radio.shadowRoot!.querySelector(selector)!).opacity;
+ expect(opacity(metric,'.card-content')).toBe('1');
+ expect(opacity(unavailable,'.card-content')).toBe('0.5');
+ group.disabled=true;await settled(group);
+ expect(input(metric).checked).toBe(true);
+ expect(opacity(metric,'.card-content')).toBe('0.5');
+ expect(opacity(metric,'[part=control]')).toBe('0.5');
+ expect(opacity(metric,'.copy')).toBe('1');
+ expect(entries(form)).toEqual([]);
+ group.disabled=false;await settled(group);
  metric.focus();await userEvent.keyboard('{ArrowRight}');await settled(group);expect(entries(form)).toEqual([['mode','customary']]);
  expect(customary.shadowRoot!.activeElement).toBe(input(customary));
  group.state=state({options});await settled(group);expect(customary.shadowRoot!.activeElement).toBe(input(customary));

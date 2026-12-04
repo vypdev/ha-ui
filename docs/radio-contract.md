@@ -100,7 +100,11 @@ native radio. Arrow keys, controlled requests, typed values and form semantics
 are shared with the other radio group appearances.
 
 The text card appearance follows the selector used in the regional settings for
-Home Assistant 20261028.8. [Upstream option cards](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-select-box.ts)
+Home Assistant 20261028.8. Disabling the group fades the indicator and copy
+together while retaining the accepted selection. The disabled indicator also
+keeps its own opacity layer, as in the original. The disabled cards match in
+Firefox and WebKit across the tested 360px and 1280px views and both themes.
+Chromium retains small raster differences. [Upstream option cards](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-select-box.ts) · [Comparison](evidence/native-ui-kit.json)
 
 ## Appearance and evidence
 

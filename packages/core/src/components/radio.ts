@@ -20,35 +20,35 @@ export class HaRadio extends LitElement {
   .input{position:absolute;inset:0;z-index:1;inline-size:100%;block-size:100%;min-inline-size:44px;min-block-size:44px;opacity:0;margin:0;padding:0;cursor:inherit;}
   .control{flex:0 0 auto;position:relative;display:inline-flex;align-items:center;justify-content:center;inline-size:var(--ha-radio-option-toggle-size,20px);block-size:var(--ha-radio-option-toggle-size,20px);margin:var(--ha-radio-option-control-margin,var(--ha-space-3,12px) var(--ha-space-2,8px) var(--ha-space-3,12px) var(--ha-space-3,12px));border:var(--ha-radio-option-border-width,var(--ha-border-width-md,2px)) var(--wa-form-control-border-style,solid) var(--ha-radio-option-border-color,var(--ha-color-border-neutral-normal,#989898));border-radius:50%;background:var(--ha-radio-option-background-color,var(--wa-form-control-background-color,transparent));color:transparent;transition:background var(--vyp-ha-motion-duration,var(--wa-transition-normal,250ms)),border-color var(--vyp-ha-motion-duration,var(--wa-transition-fast,150ms)),box-shadow var(--vyp-ha-motion-duration,var(--wa-transition-fast,150ms)),color var(--vyp-ha-motion-duration,var(--wa-transition-fast,150ms));transition-timing-function:var(--wa-transition-easing,ease);pointer-events:none;}
   .checked-icon{display:flex;inline-size:var(--ha-radio-option-toggle-size,20px);block-size:var(--ha-radio-option-toggle-size,20px);scale:var(--ha-radio-option-checked-icon-scale,.7);fill:currentColor;}
-  .input:not(:checked) ~ .control circle{opacity:0;}
-  .input:checked ~ .control{background:var(--ha-radio-option-checked-background-color,var(--ha-color-fill-primary-normal-resting,#dff3fc));color:var(--ha-radio-option-checked-icon-color,var(--ha-radio-option-active-color,var(--ha-color-fill-primary-loud-resting,#009ac7)));border-color:currentColor;}
+  label:has(>.input:not(:checked)) .control circle{opacity:0;}
+  label:has(>.input:checked) .control{background:var(--ha-radio-option-checked-background-color,var(--ha-color-fill-primary-normal-resting,#dff3fc));color:var(--ha-radio-option-checked-icon-color,var(--ha-radio-option-active-color,var(--ha-color-fill-primary-loud-resting,#009ac7)));border-color:currentColor;}
   label:not(.card):hover .input:not(:checked):not(:disabled) ~ .control{border-color:var(--ha-radio-option-border-color-hover,var(--ha-radio-option-border-color,var(--ha-color-border-neutral-loud,#5e5e5e)));background:var(--ha-radio-option-background-color-hover,var(--ha-color-fill-neutral-quiet-hover,#e6e6e6));}
-  .input:focus-visible ~ .control{outline:var(--vyp-ha-focus-ring,var(--wa-focus-ring,solid 2px #989898));outline-offset:var(--wa-focus-ring-offset,2px);}
+  label:has(>.input:focus-visible) .control{outline:var(--vyp-ha-focus-ring,var(--wa-focus-ring,solid 2px #989898));outline-offset:var(--wa-focus-ring-offset,2px);}
   .label{display:inline-flex;align-items:center;align-self:stretch;min-inline-size:0;overflow-wrap:anywhere;line-height:inherit;}
   .label.hidden{display:none;}label:has(.input:disabled){opacity:.5;cursor:not-allowed;}
   .required-marker::after{content:var(--ha-radio-required-marker,var(--ha-input-required-marker,"*"));}.required-marker{margin-inline-start:var(--ha-radio-required-marker-offset,.1rem);}
   .hint,.error{display:block;overflow-wrap:anywhere;margin-block-start:.5em;}
   .hint{color:var(--wa-form-control-hint-color,inherit);font-weight:var(--wa-form-control-hint-font-weight,inherit);line-height:var(--wa-form-control-hint-line-height,inherit);font-size:var(--wa-font-size-smaller,inherit);}
   .error{font-size:var(--ha-font-size-xs,10px);line-height:1.2;color:var(--vyp-ha-danger,var(--ha-color-on-danger-quiet,var(--error-color,#b3261e)));}
-  label.card{flex:1;min-inline-size:0;min-block-size:46px;gap:var(--ha-space-2,8px);padding:var(--ha-space-3,12px);
+  label.card{flex:1;min-inline-size:0;min-block-size:46px;padding:var(--ha-space-3,12px);
    border:1px solid var(--vyp-ha-border,var(--divider-color,#d5d5d5));border-radius:var(--ha-card-border-radius,var(--ha-border-radius-lg,12px));overflow:hidden;}
+  .card-content{display:flex;align-items:flex-start;position:relative;inline-size:100%;min-inline-size:0;gap:var(--ha-space-2,8px);}
   .card::before{content:'';position:absolute;inset:0;background:transparent;opacity:.2;pointer-events:none;
    transition:background var(--vyp-ha-motion-duration,180ms) ease-in-out,opacity var(--vyp-ha-motion-duration,180ms) ease-in-out;}
   @media(hover:hover){.card:hover::before{background:var(--divider-color,#d5d5d5);}}
   .card:has(.input:checked)::before{background:var(--vyp-ha-primary,var(--primary-color,#009ac7));}
   .card:has(.input:disabled){opacity:1;}
   .card:has(.input:disabled)::before{background:var(--disabled-color,#bdbdbd);opacity:.05;}
-  .card:has(.input:disabled) .copy{opacity:.5;}
-  .card .input:disabled ~ .control{opacity:.25;}
+  .card:has(.input:disabled) .card-content,.card:has(.input:disabled) .control{opacity:.5;}
   .card .control{margin:0;}
-  .card .copy{display:flex;flex:1;flex-direction:column;justify-content:center;gap:var(--ha-space-1,4px);min-inline-size:0;min-block-size:var(--ha-radio-option-toggle-size,20px);position:relative;}
+  .card .copy{display:flex;flex:1;flex-direction:column;justify-content:center;gap:var(--ha-space-1,4px);min-inline-size:0;min-block-size:var(--ha-radio-option-toggle-size,20px);}
   .card .label{display:block;color:var(--vyp-ha-text,var(--primary-text-color,#141414));font-weight:var(--ha-font-weight-normal,400);
    line-height:var(--ha-line-height-condensed,1.2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
   .card .label.hidden{display:none;}
   .card .hint{margin:0;color:var(--vyp-ha-text-secondary,var(--secondary-text-color,#5e5e5e));font-size:var(--ha-font-size-s,12px);
    line-height:var(--ha-line-height-condensed,1.2);font-weight:var(--ha-font-weight-normal,400);}
   @media(prefers-reduced-motion:reduce){.control,.card::before{transition-duration:0ms;}}
-  @media(forced-colors:active){.control{forced-color-adjust:none;border-color:ButtonText;}.input:checked ~ .control{color:Highlight;border-color:Highlight;background:Canvas;}.input:focus-visible ~ .control{outline-color:Highlight;}}
+  @media(forced-colors:active){.control{forced-color-adjust:none;border-color:ButtonText;}label:has(>.input:checked) .control{color:Highlight;border-color:Highlight;background:Canvas;}label:has(>.input:focus-visible) .control{outline-color:Highlight;}}
  `;
  static #members=new Set<HaRadio>();
  static #refresh():void{const visited=new Set<HaRadio>();for(const peer of HaRadio.#members){if(visited.has(peer))continue;const peers=peer.#peers();for(const member of peers){visited.add(member);member.#sync(peers);member.requestUpdate();}}}
@@ -122,8 +122,9 @@ export class HaRadio extends LitElement {
   const state=this.state,card=this._cardOption,validity=this.#validity(),message=(this.#showValidation||state.error||this.#customError)?validity.message:'',described=[state.description?'help':'',message?'error':''].filter(Boolean).join(' ');
   const label=html`<span id="label" class=${state.labelHidden?'label hidden':'label'} part="label">${state.label}${state.required?html`<span class="required-marker" aria-hidden="true"></span>`:nothing}</span>`;
   const hint=state.description?html`<span class="hint" id="help" part="hint">${state.description}</span>`:nothing;
+  const control=html`<span class="control" part="control" aria-hidden="true"><svg class="checked-icon" part="checked-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8"/></svg></span>`;
   return html`<label class=${card?'card':state.required?'required':''} part="row" for="control"><input class="input" id="control" type="radio" name="choice" part="input" ?required=${state.required} aria-checked=${String(this.checked)} aria-label=${state.labelHidden?state.label:nothing} aria-labelledby=${card?'label':nothing} aria-invalid=${String(!!message)} aria-describedby=${described||nothing} @change=${()=>this.#change(state)} @click=${this.#click} @keydown=${this.#key} @blur=${this.#reveal}>
-   <span class="control" part="control" aria-hidden="true"><svg class="checked-icon" part="checked-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8"/></svg></span>${card?html`<span class="copy">${label}${hint}</span>`:label}</label>
+   ${card?html`<span class="card-content">${control}<span class="copy">${label}${hint}</span></span>`:html`${control}${label}`}</label>
    ${card?nothing:hint}${message?html`<div class="error" id="error" part="error" aria-live="polite">${message}</div>`:nothing}`;
  }
 }

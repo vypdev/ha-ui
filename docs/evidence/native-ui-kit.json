@@ -10746,6 +10746,275 @@
     "receiptSha256": {"installedMatrix": "89ed4087e0298d1cf38651ac1cbbc15fba42da6a204a44c5c65a40d47f927e9f", "defaultRadioMatrix": "568ab3de5d47e0047be89cbb41fff05569e2cf38c6e08c71ae8b786ee3432948", "installedFrameworks": "049eb0939641cb464cd1a1ff3c73a82930259affec9c4c89fecfa57bdcd561a2", "desktopRecheck": "827c2905ac3407e98f281bde1d5a23ab11a03fbbb11e263d0ff7eb050dd8f251", "desktopGeometry": "8798d47e2d43b4519872454512f10241f43d77926c8dd9a9ee8fe77bf866d49e", "sourceSuite": "943d1ee52f206a9145abb06bf01ee32ae9bba9ef8eac276ac26c0593cb1af919", "coverageSummary": "f9513dfd0232d613318b4294fdbc7f2b89d380486309e494ca37ee67986c38f6"},
     "remaining": "The comparison covers the unit-system option cards. Other regional settings fields, acceptance in physical mobile and Companion and matching-head remote qualification remain open. No physical Android or iOS device was connected to the host."
   },
+  "regionalRadioDisabledLayerQualification": {
+    "cases": [
+      "HAUI-NativeKit-I46-C022",
+      "HAUI-NativeKit-I46-C040"
+    ],
+    "reference": "Unmodified Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The authenticated General settings unit-system control received a temporary disabled state in its own document.",
+    "upstream": {
+      "url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-select-box.ts",
+      "sha256": "c308eadeabcaa9a5b583df47754bf6368dfb2638b124e8cef605cf4bb62b235b"
+    },
+    "baseline": {
+      "revision": "8a8281d3e35c82b77dcafb010b2b579b2cdf535a",
+      "sha256": "12da80de4d994958fc9727f6c73197ff8fec6813322da26710440ec015e856a4",
+      "cohort": "sha256:03f6bc975c8f9803734b65f3c3dbc45e8850494df4c90118fd49210fbaf00ecd"
+    },
+    "candidate": {
+      "sha256": "9df185989f1fe4945276055b28064aa04548de84d803281ac0d23466d69d2f40",
+      "cohort": "sha256:544b5cae923022dcc5a65b506e0d90989c2ab980e840b55ac297714d67f0df33",
+      "radioSourceSha256": "91d656e3b3353838b55e07093733120eb898a43baacbdfc2e2ec02f188144a53"
+    },
+    "rendering": "The card groups the radio indicator and copy into a positioned content layer. The disabled card fades that layer, and the radio retains its own disabled opacity.",
+    "matrix": {
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "locale": "English",
+      "ltrAndRtlConfigurations": [
+        12,
+        6
+      ],
+      "ltrWidthsCssPixels": [
+        360,
+        1280
+      ],
+      "rtlWidthsCssPixels": [
+        360
+      ],
+      "widthAndThemeMethod": "Use the centered stock crop for Chromium at 360 CSS pixels so the fixed stock footer stays outside the card. Other LTR cases use the normal page position. RTL sets direction on the native controls and keeps the English strings.",
+      "matchingCardAndContentGeometry": 18,
+      "geometryToleranceCssPixels": 0.02,
+      "engines": {
+        "chromium": {
+          "version": "156.0.8078.4",
+          "measurements": [
+            {
+              "widthCssPixels": 360,
+              "theme": "light",
+              "disabledChangedPixelsBeforeAndAfter": [
+                365,
+                19
+              ],
+              "selectedChangedPixelsBeforeAndAfter": [
+                1,
+                1
+              ]
+            },
+            {
+              "widthCssPixels": 360,
+              "theme": "dark",
+              "disabledChangedPixelsBeforeAndAfter": [
+                76,
+                29
+              ],
+              "selectedChangedPixelsBeforeAndAfter": [
+                1,
+                1
+              ]
+            },
+            {
+              "widthCssPixels": 1280,
+              "theme": "light",
+              "disabledChangedPixelsBeforeAndAfter": [
+                378,
+                57
+              ],
+              "selectedChangedPixelsBeforeAndAfter": [
+                40,
+                41
+              ]
+            },
+            {
+              "widthCssPixels": 1280,
+              "theme": "dark",
+              "disabledChangedPixelsBeforeAndAfter": [
+                108,
+                70
+              ],
+              "selectedChangedPixelsBeforeAndAfter": [
+                37,
+                37
+              ]
+            }
+          ],
+          "rtlAt360": [
+            {
+              "theme": "light",
+              "disabledChangedPixels": 19,
+              "selectedChangedPixels": 0
+            },
+            {
+              "theme": "dark",
+              "disabledChangedPixels": 18,
+              "selectedChangedPixels": 0
+            }
+          ]
+        },
+        "firefox": {
+          "version": "157.0",
+          "measurements": [
+            {
+              "widthCssPixels": 360,
+              "theme": "light",
+              "disabledChangedPixelsBeforeAndAfter": [
+                397,
+                0
+              ],
+              "selectedChangedPixelsBeforeAndAfter": [
+                0,
+                0
+              ]
+            },
+            {
+              "widthCssPixels": 360,
+              "theme": "dark",
+              "disabledChangedPixelsBeforeAndAfter": [
+                72,
+                0
+              ],
+              "selectedChangedPixelsBeforeAndAfter": [
+                0,
+                0
+              ]
+            },
+            {
+              "widthCssPixels": 1280,
+              "theme": "light",
+              "disabledChangedPixelsBeforeAndAfter": [
+                397,
+                0
+              ],
+              "selectedChangedPixelsBeforeAndAfter": [
+                0,
+                0
+              ]
+            },
+            {
+              "widthCssPixels": 1280,
+              "theme": "dark",
+              "disabledChangedPixelsBeforeAndAfter": [
+                72,
+                0
+              ],
+              "selectedChangedPixelsBeforeAndAfter": [
+                0,
+                0
+              ]
+            }
+          ],
+          "rtlAt360": [
+            {
+              "theme": "light",
+              "disabledChangedPixels": 0,
+              "selectedChangedPixels": 0
+            },
+            {
+              "theme": "dark",
+              "disabledChangedPixels": 0,
+              "selectedChangedPixels": 0
+            }
+          ]
+        },
+        "webkit": {
+          "version": "27.2",
+          "measurements": [
+            {
+              "widthCssPixels": 360,
+              "theme": "light",
+              "disabledChangedPixelsBeforeAndAfter": [
+                180,
+                0
+              ],
+              "selectedChangedPixelsBeforeAndAfter": [
+                0,
+                0
+              ]
+            },
+            {
+              "widthCssPixels": 360,
+              "theme": "dark",
+              "disabledChangedPixelsBeforeAndAfter": [
+                96,
+                0
+              ],
+              "selectedChangedPixelsBeforeAndAfter": [
+                0,
+                0
+              ]
+            },
+            {
+              "widthCssPixels": 1280,
+              "theme": "light",
+              "disabledChangedPixelsBeforeAndAfter": [
+                180,
+                0
+              ],
+              "selectedChangedPixelsBeforeAndAfter": [
+                0,
+                0
+              ]
+            },
+            {
+              "widthCssPixels": 1280,
+              "theme": "dark",
+              "disabledChangedPixelsBeforeAndAfter": [
+                96,
+                0
+              ],
+              "selectedChangedPixelsBeforeAndAfter": [
+                0,
+                0
+              ]
+            }
+          ],
+          "rtlAt360": [
+            {
+              "theme": "light",
+              "disabledChangedPixels": 0,
+              "selectedChangedPixels": 0
+            },
+            {
+              "theme": "dark",
+              "disabledChangedPixels": 0,
+              "selectedChangedPixels": 0
+            }
+          ]
+        }
+      },
+      "disabledLtrChangedPixelsBeforeAndAfter": [
+        2417,
+        175
+      ],
+      "exactDisabledCropsAcrossBothDirections": 12,
+      "exactSelectedCropsAcrossBothDirections": 14
+    },
+    "regressionVerification": {
+      "sourceTestsPassed": 3177,
+      "testFilesPassed": 233,
+      "authoredFilesCovered": 289,
+      "allFourCoverageMetricsPercent": 100,
+      "workspaceChecks": "passed",
+      "unchangedClassicOriginalFramesExact": 150,
+      "compiledOfflineFrameworks": [
+        "React",
+        "Vue",
+        "Angular",
+        "Svelte"
+      ]
+    },
+    "receiptSha256": {
+      "baseline.json": "e90ab24c390673a40fbdb008241a326d9b7d1910640871aa901eb5d22cc8d808",
+      "candidate.json": "513c85b7ba1a4eab8402d8167fe9ffea8e4a1a4df20edd6778bb62612c4749d0",
+      "centered-baseline.json": "f8b6fd4cf9f09698c562811d3a8d828d34b31db52f66d21467e3e9f510d06863",
+      "centered-candidate.json": "98b39646f48bdda1ed7aa77a26058b73b07161688e5cc7866acf5c7a5a06e0db",
+      "rtl-candidate.json": "8af3d8024dbdd1264ae5953e07fbe49143d0d06e944f5d889d52a0186473fb84",
+      "default-parity.json": "568ab3de5d47e0047be89cbb41fff05569e2cf38c6e08c71ae8b786ee3432948",
+      "packed-frameworks.json": "7e74494f3222db4d2a2db32d1c1560371c3c5249b447cc10175251b842489945",
+      "full-source.log": "12eb36f9db12d16799b65a252a7654317338dd264402dda96b1e36df56e93ed4",
+      "check.log": "65f6a3a697df12646e67aa35f62295737587d2b1d248a1855424b700fe662bbb"
+    },
+    "remaining": "Chromium still shows small raster differences. The RTL comparison mirrors the English control. Physical touch, Companion and matching-revision remote acceptance remain open."
+  },
   "regionalGenericPickerQualification": {
     "case": "HAUI-NativeKit-I46-C040",
     "reference": "Authenticated General settings at /config/general on isolated Home Assistant Core 2026.11.3 / frontend 20261028.8. Time zone, country, currency and language used the same local options and values as the installed fixture. The comparison set values in the test document and restored the lab locale afterwards.",
