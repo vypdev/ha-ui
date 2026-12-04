@@ -1,4 +1,4 @@
-import {afterEach, describe, expect, it} from 'vitest';
+import {afterEach, describe, expect, it, vi} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
 import {registerAppShell} from '../../packages/core/src/components/shell.js';
 import {registerTabs} from '../../packages/core/src/components/tabs.js';
@@ -32,6 +32,36 @@ async function shell(context: 'standalone' | 'embedded', width: number) {
 }
 
 describe('application shell', () => {
+  it('updates the compact layout on window resize without a host resize observation', async () => {
+    const observe = vi.spyOn(ResizeObserver.prototype, 'observe').mockImplementation(() => {});
+    try {
+      const {host, base} = await shell('standalone', 1536);
+      host.state = {...base, compactToolbar: true, compactToolbarLeading: true, subpageNavigation: true};
+      await host.updateComplete;
+      const root = host.shadowRoot!;
+      expect(root.querySelector('[data-docked]')).not.toBeNull();
+
+      host.style.width = '768px';
+      window.dispatchEvent(new Event('resize'));
+      await expect.poll(() => root.querySelector('[data-docked]')).toBeNull();
+      expect(root.querySelector('[data-compact-leading]')).not.toBeNull();
+      expect(root.querySelector('.bottom-navigation')).not.toBeNull();
+
+      // The breakpoint measures the content box, including fractional widths.
+      host.style.cssText = 'box-sizing: border-box; width: 910.25px; padding-inline: 20px;';
+      window.dispatchEvent(new Event('resize'));
+      await expect.poll(() => root.querySelector('[data-docked]')).not.toBeNull();
+      expect(root.querySelector('.bottom-navigation')).toBeNull();
+
+      host.style.cssText = 'display: none';
+      window.dispatchEvent(new Event('resize'));
+      await expect.poll(() => root.querySelector('[data-docked]')).toBeNull();
+      expect(root.querySelector('.bottom-navigation')).not.toBeNull();
+    } finally {
+      observe.mockRestore();
+    }
+  });
+
   it('projects an embedded page and toolbar without rendering a second sidebar', async () => {
     const empty = document.createElement('vyp-ha-app-shell');
     document.body.append(empty);

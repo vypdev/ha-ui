@@ -1163,7 +1163,7 @@
       ],
       "scenario": "Chromium, Firefox and WebKit check 320/360/768/1280px, light/dark, EN/ES, RTL, 200% zoom, focus and scroll; report distinct cases separately from repeated matrix runs.",
       "status": "partial",
-      "evidence": "The color-picker revision passed 96 combinations through native Ingress at 100% zoom in Chromium, Firefox and WebKit, plus 32 each in Chromium Ingress and standalone at actual 200% tab zoom. The compact-reading revision passed 32 Firefox Ingress combinations at 200% zoom across 320/360/768/1280 CSS pixel host widths, English/Spanish, light/dark and LTR/RTL. All 32 verified required-field focus, trusted wheel scrolling, search retention and opener focus. Earlier receipts cover Firefox standalone and Chromium and Firefox same-document zoom. The installed drawer-scrim revision adds 72 native Safari journeys at 200 percent across 320, 360 and 400 CSS pixel app widths. The adaptive-shadow release adds 48 native Safari journeys at 768 and 1280 CSS pixel app widths in same-document, Ingress and standalone, eight additional journeys using the stock Ingress width, and one trusted Ingress journey. Physical-device tests and a 768 CSS pixel top-level Safari viewport for the same-document and standalone cases remain open. See installedNativeIngressAndTabZoom, firefoxCurrentIngressPageZoom, safariCurrentPageZoom, safariCompactPageZoomAcrossContexts and safariWidePageZoomAcrossContexts."
+      "evidence": "The color-picker revision passed 96 combinations through native Ingress at 100% zoom in Chromium, Firefox and WebKit, plus 32 each in Chromium Ingress and standalone at actual 200% tab zoom. The compact-reading revision passed 32 Firefox Ingress combinations at 200% zoom across 320/360/768/1280 CSS pixel host widths, English/Spanish, light/dark and LTR/RTL. All 32 verified required-field focus, trusted wheel scrolling, search retention and opener focus. Earlier receipts cover Firefox standalone and Chromium and Firefox same-document zoom. The installed drawer-scrim revision adds 72 native Safari journeys at 200 percent across 320, 360 and 400 CSS pixel app widths. The adaptive-shadow release adds 48 native Safari journeys at 768 and 1280 CSS pixel app widths in same-document, Ingress and standalone, eight additional journeys using the stock Ingress width, and one trusted Ingress journey. The shell viewport correction qualifies 16 journeys at a true 768 CSS pixel top-level viewport and actual Safari Page Zoom, including one additional standalone journey with trusted keyboard and click input. Physical-device tests remain open. See installedNativeIngressAndTabZoom, firefoxCurrentIngressPageZoom, safariCurrentPageZoom, safariCompactPageZoomAcrossContexts, safariWidePageZoomAcrossContexts and safariTopLevel768PageZoom."
     },
     {
       "id": "HAUI-NativeKit-I46-C057",
@@ -18404,6 +18404,31 @@
       "protectedAssetManifest": "dcc1ec58e907f0c4b1a6fbe5530a87d82e711b4e3af92dc4f741319234c3f078"
     },
     "remaining": "Safari Page Zoom at wider application sizes is recorded on the later adaptive-shadow archive in safariWidePageZoomAcrossContexts. Physical touch, mobile virtual keyboards, Companion, independent whole-page visual agreement and matching-revision remote CI remain open."
+  },
+  "safariTopLevel768PageZoom": {
+    "requirements": ["HAUI-NativeKit-I46-C056"],
+    "referenceAppRevision": "b7b08cdbfbcea0028ed8119bb0a0b2938268db21",
+    "coreCohort": "sha256:b09eac481af7f48ad2625c178de13843c4999020b5a947cef98e4800fabe5475",
+    "originalArchiveSha256": "f2a699d4d3dc16619afba4a595ad0238c44a8d4d381dd639674410cd562a3324",
+    "qualifiedArchiveSha256": "a45c34afa733b0489d81e3f7d0e92d98c3d0980666f74e91e13a6b964651c90b",
+    "browser": "Desktop Safari 27.2 (22625.2.8.11.9) on macOS 27.2.1",
+    "nativePageZoom": {"menuZoomInStepsFromActualSize": 5, "viewportBefore": [1536, 858], "viewportAfter": [768, 429], "dprBefore": 2, "dprAfter": 4, "visualViewportScale": 1, "topLevel": true, "reloadedBetweenZoomAndMatrix": false},
+    "originalFailure": "After an in-place zoom on the installed standalone registry, Safari reported a 768 CSS pixel viewport and shell. The desktop sidebar remained docked and compact navigation was absent after the eight-second check. The compact navigation was available when the original page loaded at the zoomed width.",
+    "correction": "The shell reads the live content-box width on viewport resize as well as host resize, and detaches the viewport listener on disconnect. The browser regression disables host observations and verifies desktop and compact navigation across the breakpoint.",
+    "matrix": {"contexts": ["same-document", "standalone"], "locale": ["en", "es"], "themes": ["light", "dark"], "directions": ["ltr", "rtl"], "scriptedJourneys": 16, "routeVisits": 48, "liveAppearanceChangesWithEditorOpen": 2, "editorBodyScrollCssPixels": [67, 87], "documentAndAppHorizontalOverflowCssPixels": 0},
+    "assertions": "All cases used the compact registry back action and bottom navigation. The list preserved search on return, the editor displayed a bottom sheet, required-name validation focused the localized input, and closing the editor restored opener focus. Both live appearance changes preserved the draft and focused input. Assets were loaded from the local fixture origin.",
+    "sameDocument": {"journeys": 8, "applicationRespectedHostFlow": true, "secondMountKeptItsOriginalAppearance": true, "secondMountRemainedUsableAfterDisposal": true, "palette": "The host supplied distinct background values for its light and dark themes."},
+    "standalone": {"journeys": 8, "entryPoint": "The installed reference application's own entry point and URL history.", "drawers": {"widthCssPixels": 256, "ltrStartCssPixels": 0, "rtlStartCssPixels": 512, "scrim": "rgba(0, 0, 0, 0.25)", "openerFocusRestored": true}},
+    "trustedStandaloneJourney": {"events": ["click", "keydown", "input"], "requiredNameFocused": true, "editorBodyScrollCssPixels": 55, "escapeReturnedFocus": true, "searchRetained": true},
+    "localVerification": {"testFiles": 233, "testsPassed": 3170, "authoredCoverageFiles": 289, "metricsPercent": {"lines": 100, "statements": 100, "branches": 100, "functions": 100}, "typeChecks": "passed", "specificationCatalog": "passed"},
+    "receiptSha256": {
+      "originalFailure": "4866bf643b3aea69542d286365b96a8cbbb6d0734d3a282af3cebc9dbcaf588c",
+      "bundle": "6a5a6212259521b976fef65743b54cb2f06d05e39f70e9d795d3b0bfd27fcc3a",
+      "sameDocument": "a9778b4b556bca6081efbc6ed7e64f0b217634bf1707dbb189d85b0688c23287",
+      "standalone": "762c9ea906007e378de8db8ca675d5c0d5bf8858b20d30b9266e5b1b522e06e4",
+      "standaloneTrusted": "863c91bd8d389cbb51e2e460d504f3613ab1f25f298b301937235e5f1ad1ad7e"
+    },
+    "remaining": "Authenticated Ingress zoom is covered by the earlier Safari receipts. Physical device and Companion acceptance and matching-revision remote verification remain open."
   },
   "safariWidePageZoomAcrossContexts": {
     "sourceRevision": "d2829fcec3e03acca9651baa6981a3f471b0df1b",

@@ -263,6 +263,7 @@ export class HaAppShell extends LitElement {
 
   #state: ShellState | undefined;
   #resize: ResizeObserver | undefined;
+  #viewport: Window | null = null;
   #measurement = 0;
   #compact = false;
   #drawerSwipe?: {start: DrawerTouch; last?: DrawerTouch};
@@ -278,19 +279,35 @@ export class HaAppShell extends LitElement {
 
   connectedCallback(): void {
     super.connectedCallback();
-    this.#compact = this.clientWidth <= NARROW_SHELL_WIDTH;
-    this.#resize = new ResizeObserver(entries => {
-      const compact = entries[0].contentRect.width <= NARROW_SHELL_WIDTH;
-      cancelAnimationFrame(this.#measurement);
-      this.#measurement = requestAnimationFrame(() => {
-        if (compact === this.#compact) return;
-        this.#compact = compact;
-        this.requestUpdate();
-      });
-    });
+    this.#viewport = this.ownerDocument.defaultView;
+    this.#compact = this.#measureCompact();
+    // Safari Page Zoom can change the CSS viewport without delivering a new host observation.
+    this.#viewport?.addEventListener('resize', this.#scheduleMeasurement);
+    this.#resize = new ResizeObserver(this.#scheduleMeasurement);
     this.#resize.observe(this);
     this.requestUpdate();
   }
+
+  #measureCompact(): boolean {
+    const style = getComputedStyle(this);
+    const width = Number.parseFloat(style.width);
+    if (!Number.isFinite(width)) return this.clientWidth <= NARROW_SHELL_WIDTH;
+    const horizontalInsets = style.boxSizing === 'border-box'
+      ? Number.parseFloat(style.paddingLeft) + Number.parseFloat(style.paddingRight)
+        + Number.parseFloat(style.borderLeftWidth) + Number.parseFloat(style.borderRightWidth)
+      : 0;
+    return width - horizontalInsets <= NARROW_SHELL_WIDTH;
+  }
+
+  #scheduleMeasurement = (): void => {
+    cancelAnimationFrame(this.#measurement);
+    this.#measurement = requestAnimationFrame(() => {
+      const compact = this.#measureCompact();
+      if (compact === this.#compact) return;
+      this.#compact = compact;
+      this.requestUpdate();
+    });
+  };
 
   attributeChangedCallback(name: string, previous: string | null, next: string | null): void {
     super.attributeChangedCallback(name, previous, next);
@@ -299,6 +316,8 @@ export class HaAppShell extends LitElement {
 
   disconnectedCallback(): void {
     this.#resize?.disconnect();
+    this.#viewport?.removeEventListener('resize', this.#scheduleMeasurement);
+    this.#viewport = null;
     cancelAnimationFrame(this.#measurement);
     this.#cancelDrawerSwipe();
     this.#clearBackdropPress();

@@ -79,6 +79,8 @@ host safe-area variables and browser safe-area insets.
 
 Standalone mode docks the sidebar above 870 px of available container width.
 At 870 px or less, it moves the same navigation into a native modal dialog.
+The shell remeasures the container when the viewport changes, including during
+browser page zoom, so mounted pages transition at the same breakpoint.
 The threshold matches Home Assistant's
 [narrow viewport](https://github.com/home-assistant/frontend/blob/20261028.8/src/layouts/home-assistant-main.ts#L52-L54).
 Changing the layout preserves the projected nodes. The application accepts
