@@ -28,6 +28,23 @@ test.each([true,false])('keeps RTL and doubled font size usable with clear=%s',a
  const {select}=await mount(288,clearable,true);select.style.setProperty('--ha-font-size-m','28px');containment(select);
  expect(getComputedStyle(select).direction).toBe('rtl');
 });
+test('separates the clear button from long RTL text and the caret, and wraps narrow menu options',async()=>{
+ const {select}=await mount(296,true,true);
+ const longOption='Frecuencia de actualización: '+ 'extraordinariamente'.repeat(10);
+ select.state=selectState({...select.state,label:'Frecuencia de actualización de los sensores de temperatura de la integración',
+  options:[{value:'10',label:longOption},{value:'30',label:'Actualizar cada treinta minutos'}]});
+ await select.updateComplete;
+ const root=select.shadowRoot!;
+ const box=(selector:string)=>root.querySelector(selector)!.getBoundingClientRect();
+ expect(box('.clear').right).toBeLessThanOrEqual(box('.trigger').left);
+ expect(box('.arrow').right).toBeLessThanOrEqual(box('.text').left);
+ expect(box('.clear').width).toBe(44);
+ await userEvent.click(root.querySelector<HTMLButtonElement>('.trigger')!);
+ const popup=root.querySelector<HTMLElement>('#options')!;
+ await expect.poll(()=>popup.matches(':popover-open')).toBe(true);
+ expect(popup.querySelector('[role=option]')!.getBoundingClientRect().height).toBeGreaterThan(40);
+ expect(popup.scrollWidth).toBe(popup.clientWidth);
+});
 test('explicitly tiny owned containers reflow the clear action and keep a text region',async()=>{
  const {select,form}=await mount(128);form.lastElementChild!.remove();containment(select);
  const trigger=select.shadowRoot!.querySelector('.trigger')!.getBoundingClientRect(),clear=select.shadowRoot!.querySelector('.clear')!.getBoundingClientRect();expect(clear.top).toBeGreaterThanOrEqual(trigger.bottom-.5);

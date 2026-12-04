@@ -742,8 +742,8 @@
         "HAUI-I46-R3"
       ],
       "scenario": "Empty/selected/required dropdown with long labels works in RTL, keyboard traversal and 200% zoom for both clear settings.",
-      "status": "partial",
-      "evidence": "RTL/long-label/clear source cases and retained keyboard journeys pass. Real desktop Chrome 200% zoom: Spanish default selector opens a contained menu, selects Compra with pointer, selects via Home/Enter and clears back to null. Long-label, RTL, alternate clear settings and other engines at real zoom remain pending."
+      "status": "passed for current selector increment",
+      "evidence": "The installed single picker passed 72 journeys at true 200 percent page zoom and 320/360 CSS pixel top-level widths. Each engine covered long Spanish labels in RTL, light/dark, empty/selected/required and both clear settings. Chromium and Firefox used trusted keys throughout. The macOS WebKit matrix exercised the same layout using pageZoom. Native Safari at both widths covered required-field validation and optional clearing with actual keyboard input. See installedSelectLongLabelPageZoom."
     },
     {
       "id": "HAUI-NativeKit-I46-C016",
@@ -18404,6 +18404,25 @@
       "protectedAssetManifest": "dcc1ec58e907f0c4b1a6fbe5530a87d82e711b4e3af92dc4f741319234c3f078"
     },
     "remaining": "Safari Page Zoom at wider application sizes is recorded on the later adaptive-shadow archive in safariWidePageZoomAcrossContexts. Physical touch, mobile virtual keyboards, Companion, independent whole-page visual agreement and matching-revision remote CI remain open."
+  },
+  "installedSelectLongLabelPageZoom": {
+    "requirements": ["HAUI-NativeKit-I46-C013", "HAUI-NativeKit-I46-C014", "HAUI-NativeKit-I46-C015", "HAUI-NativeKit-I46-C016"],
+    "baselineRevision": "fbba28c5b0a1ff8b15e6a9367108a5188828066c",
+    "baselineArchiveSha256": "a45c34afa733b0489d81e3f7d0e92d98c3d0980666f74e91e13a6b964651c90b",
+    "qualifiedCoreCohort": "sha256:66d8679c151c9d8a68957152206971b48f383184ac737929bea7f8e08571fa51",
+    "qualifiedArchiveSha256": "6c696d64c59e6ff98faf3bb7733b28b798883fe69bb6934314fe76fd69ffe3ca",
+    "bundleIndexSha256": "8f8f3bfff5a2212901569609bbe9b90f8f3043f3c5b5def4934d0c1d76d93841",
+    "originalInstalledPackageAt320": {"chromium": "156.0.8078.4", "arrowClearOverlapCssPixels": [6, 20], "hitTargetInsideOverlap": "clear", "listboxClientWidthCssPixels": 302, "listboxScrollWidthCssPixels": 458},
+    "correction": "The RTL clear action has its own 44 CSS pixel target beside the trigger. Narrower containers keep the clear action on a separate row. Long options wrap within the available popup width.",
+    "matrix": {"zoom": 2, "topLevelWidthsCssPixels": [320, 360], "baselineWidthsCssPixels": [640, 720], "locale": "es", "direction": "rtl", "themes": ["light", "dark"], "states": ["empty", "selected", "required"], "clearable": [false, true], "uniqueConfigurations": 24, "journeysAcrossEngines": 72, "trustedKeyboardJourneys": 48, "webKitScriptedJourneys": 24, "horizontalPopupOverflowCssPixels": 0},
+    "engines": {"chromium": "156.0.8078.4, browser tabs zoom and trusted Playwright keys", "firefox": "157.0, tabs zoom in a dedicated extension profile and trusted WebDriver BiDi keys", "webkit": "22625.2.8.11.9, WKWebView.pageZoom=2.0 and in-page control event assertions"},
+    "webKitZoomApi": "https://developer.apple.com/documentation/webkit/wkwebview/pagezoom",
+    "assertions": "All cases retained the full accessible label, wrapped the long options within the true viewport and kept the long label separate from the caret and clear action. The disabled option was skipped. Enter produced one typed form entry. Escape preserved the accepted value and trigger focus. Validation focused the empty required control and stopped submission. Optional clearing returned focus and emptied form data. The clear action remained unavailable on required controls under both settings.",
+    "nativeSafari": {"browser": "Desktop Safari 27.2 (22625.2.8.11.9)", "zoomInMenuSteps": 5, "dprBeforeAfter": [2, 4], "width320": "Trusted arrow keys skipped a disabled row. Enter selected the valid value, Escape preserved it, and native form submission succeeded after required validation focused the selector.", "width360": "Safari's Option-Tab reached the separate clear button. Enter cleared the optional selection and returned focus to the picker."},
+    "referenceRasters": {"evidence": "docs/evidence/ha-select-reference.json", "platform": "macOS ARM64", "count": 38, "geometryMatched": 38, "exactRGBA": 2, "comparisonProblems": 0, "scope": "Independent Home Assistant single-picker reference states at their original capture zoom. The existing per-state geometric and raster gates were applied."},
+    "localVerification": {"testFiles": 233, "testsPassed": 3171, "authoredCoverageFiles": 289, "metricsPercent": {"lines": 100, "statements": 100, "branches": 100, "functions": 100}, "typeChecks": "passed", "specificationCatalog": "passed"},
+    "receiptSha256": {"original": "5650ee4fe9345a675d110b535c3e7a028e387fa9870c7cd8e480125c3ff5d9ff", "fixture": "1dab11c57aa289b47641c3d7ee167bf6cfdc868ebd7a97b25fc35c855d2bb4f5", "chromium": "f1ca0ae6be78e6fecf48784182225fc75a2864cdb71b9fb4768acf644777f4d5", "firefox": "d0a6be96a6e507499ab6a71d6354246c5fa80a526061ce9c09ca626951412e7a", "webkit320": "feda3950664e7a3cbb54a5e764fec77a4731ef4fabf684724764e8c50b06dd1b", "webkit360": "6b917f084dafbebb849e3b96baf50c35b7a10efd9618b312d65789085f5efab0", "safari320Trusted": "e23804c067df9db367a34a31f50ff88f6e004cef42eb9d63b5df0ab1c238e7b4", "safari360Observed": "4a2524915cc4f89d394ece7e2116191e6fd941718ac1a8825dc9166102f7a70c", "originalVisualComparison": "4ab8e05bc0f09974bedcb6405fb32b0af8f1feca2ca1f4e66cf42e88f2b98b63"},
+    "remaining": "Physical mobile and Companion qualification and matching-revision remote acceptance remain open."
   },
   "safariTopLevel768PageZoom": {
     "requirements": ["HAUI-NativeKit-I46-C056"],

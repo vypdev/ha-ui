@@ -28,6 +28,9 @@ The single picker also accepts `clearable` (boolean, default true) and inert `cl
 (1..256 points, default Clear selection). Optional selections retain an explicit keyboard/pointer
 clear action; required, disabled and already empty controls omit that action. Applications localize
 the clear name alongside their label, description and validation messages.
+In right-to-left layouts the clear button sits beside the picker in its own 44 px space.
+It moves to a separate row in narrower containers. Long option labels wrap inside the open
+menu at the viewport edge.
 
 `mode` is `auto` (default), `dropdown` or `list`. Auto retains the existing size projection:
 single size 1 is a filled picker; larger sizes and multiple auto mode use the native `select`.
