@@ -182,6 +182,39 @@ test('sizes the History popover from preset labels and realigns it while open', 
   expect(new FormData(form).get('window')).toBe(dateRangeFormValue(seed));
 });
 
+test('fits a long localized month and keeps the History popover aligned as it changes', async () => {
+  await page.viewport(1280, 900);
+  const preset = {id: 'today', label: 'Hoy', value: seed};
+  const january = dates('2027-01-02', '2027-01-06');
+  const {field, form, trigger} = await mount({appearance: 'toolbar', presets: [preset]}, january);
+  form.style.cssText = 'width:min(640px,100%);margin-inline:auto;--ha-font-size-m:16px;--vyp-ha-font-family:Arial,sans-serif';
+  field.dir = 'rtl';
+  await click(field, '#trigger');
+  const surface = shadow(field).querySelector('.surface')!;
+  const caption = shadow(field).querySelector<HTMLElement>('.month-name')!;
+  const initialWidth = surface.getBoundingClientRect().width;
+  await click(field, '.month-navigation .directional:first-child');
+  expect(caption.textContent).toBe('diciembre de 2026');
+  expect(caption.scrollWidth).toBe(caption.clientWidth);
+  expect(surface.getBoundingClientRect().width).toBeGreaterThan(initialWidth);
+  await expect.poll(() => surface.getBoundingClientRect().right).toBeCloseTo(trigger.getBoundingClientRect().right, 1);
+
+  field.state = config({appearance: 'toolbar'});
+  await field.updateComplete;
+  expect(caption.scrollWidth).toBe(caption.clientWidth);
+  expect(surface.getBoundingClientRect().width).toBeGreaterThan(326);
+  await expect.poll(() => surface.getBoundingClientRect().right).toBeCloseTo(trigger.getBoundingClientRect().right, 1);
+
+  field.state = config({appearance: 'toolbar', presets: [preset]});
+  await field.updateComplete;
+  await page.viewport(360, 760);
+  const table = surface.querySelector('table')!;
+  await expect.poll(() => table.getBoundingClientRect().width).toBe(280);
+  await userEvent.keyboard('{Escape}');
+  expect(shadow(field).activeElement).toBe(trigger);
+  expect(new FormData(form).get('window')).toBe(dateRangeFormValue(january));
+});
+
 test('uses the History hover foreground for completed ranges and retains their fill', async () => {
   const {field, form} = await mount({appearance: 'toolbar'});
   field.style.setProperty('--primary-color', '#009ac7');

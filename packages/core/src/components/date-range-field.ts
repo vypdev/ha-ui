@@ -70,23 +70,34 @@ export class HaDateRangeField extends LitElement {
     .surface { inline-size: min(336px, var(--date-picker-available-width, 100%)); border-radius: var(--ha-border-radius-lg, 12px); }
     .surface[data-presets] { inline-size: min(481px, var(--date-picker-available-width, 100%)); }
     .surface[data-toolbar] {
+      --_date-range-preset-min-width: 141px;
       box-shadow: var(--dialog-box-shadow, var(--ha-box-shadow-l, 0 6px 12px -3px #0000001f, 0 16px 32px -6px #0003));
     }
     [data-mode=anchored] .surface[data-toolbar] {
-      inline-size: min(326px, var(--date-picker-available-width, 100%));
+      inline-size: max-content;
+      min-inline-size: min(326px, var(--date-picker-available-width, 100%));
+      max-inline-size: var(--date-picker-available-width, 100%);
       border: 1px solid var(--ha-color-border-neutral-quiet, #e6e6e6);
       border-radius: var(--ha-border-radius-3xl, 24px);
     }
     [data-mode=anchored] .surface[data-toolbar][data-presets] {
-      inline-size: max-content;
       min-inline-size: min(467px, var(--date-picker-available-width, 100%));
-      max-inline-size: var(--date-picker-available-width, 100%);
     }
+    [data-mode=anchored] .surface[data-toolbar] .range { flex: 1; min-inline-size: auto; max-inline-size: 100%; }
     [data-mode=anchored] .surface[data-toolbar][data-presets] .range {
-      /* Give the calendar a 300px intrinsic content width, plus its padding. */
+      max-inline-size: calc(100% - var(--_date-range-preset-min-width));
+    }
+    [data-mode=anchored] .surface[data-toolbar] :is(.month-body, .draft-error) {
+      /* Size the popover from the caption and presets. The day grid fits the resulting width. */
       contain: inline-size;
-      contain-intrinsic-inline-size: 300px;
-      flex-basis: calc(300px + 2 * var(--ha-space-3, 12px));
+    }
+    [data-mode=anchored] .surface[data-toolbar] .month-navigation { min-inline-size: 300px; }
+    [data-mode=anchored] .surface[data-toolbar] .month-navigation .icon { inline-size: 48px; max-inline-size: 16%; }
+    [data-mode=anchored] .surface[data-toolbar] .month-name {
+      margin-inline-start: 48px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     [data-mode=sheet] .surface { inline-size: 100%; border-radius: var(--ha-bottom-sheet-border-radius, 20px) var(--ha-bottom-sheet-border-radius, 20px) 0 0; }
     .picker { display: flex; min-block-size: 0; overflow: auto; overscroll-behavior: contain; }
@@ -98,7 +109,7 @@ export class HaDateRangeField extends LitElement {
     .range { box-sizing: border-box; flex: 1 1 336px; min-inline-size: 0; display: flex; flex-direction: column; padding: var(--ha-space-3, 12px); }
     .surface[data-toolbar] .presets {
       flex: 0 1 calc(30% + 1px);
-      min-inline-size: 141px;
+      min-inline-size: var(--_date-range-preset-min-width);
       /* Home Assistant's History presets keep their border on the physical right. */
       border-inline-end: 0;
       border-right: var(--ha-border-width-sm, 1px) solid var(--divider-color, #d5d5d5);
@@ -138,6 +149,10 @@ export class HaDateRangeField extends LitElement {
       .preset-chips { display: flex; gap: var(--ha-space-2, 8px); padding: var(--ha-space-3, 12px); overflow: auto; scrollbar-width: none; }
       .preset-chips vyp-ha-chip { flex: none; }
       .range { flex: none; }
+      [data-mode=anchored] .surface[data-toolbar] .range { flex: none; }
+      [data-mode=anchored] .surface[data-toolbar][data-presets] .range { max-inline-size: 100%; }
+      [data-mode=anchored] .surface[data-toolbar] .month-navigation { min-inline-size: 0; }
+      [data-mode=anchored] .surface[data-toolbar] .month-name { white-space: normal; }
     }
   `];
 
