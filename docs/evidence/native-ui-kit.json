@@ -20505,5 +20505,53 @@
     "validation": {"strictTypeCheck": "passed", "sourceTestsPassed": 3180, "testFilesPassed": 233, "coverageAllFourMetricsPercent": 100, "compiledCatalogBrowserTestsPassed": 4},
     "receiptSha256": {"nativeArchiveGeometry": "373c2b8eeb30e6aba7219ae159cfa2322b5aaa1ac5df729b5d2bc4e9f2e66ed4", "installedMatrix": "9cd77dafc782f77565b03ca9f2b5f6fafa351ae46884c6b73fb5ad8f0dd4fcbb", "standaloneJourneys": "5ccb65c6af1021cad180a0bc32351d70a83fb1260d9ce90f92217ce44edb1852", "replay": "0a5734a877a9d25eeed873867a444d8f84839b07ff008e42b0500df8b80be757", "interactionReplay": "1c076d692703a2837a8adcae8a0cd7500af687ea7736d79e02c47cbe4db34c56", "compiledCatalogMatrix": "a04bab8d1740c8ce3ee9a14cd16442dee00be257eeee02800c7a046ef01f8286", "compiledCatalogBundle": "cf852f71a983e53c947ec322bc8f98f2965116770c6f0d4e7b2dec63a316435c", "coverage": "1edb70746cda20aae026c0a5d4fd4b7b37b66147de1485935fb935dce8ea4d49"},
     "remaining": "The small English time-region raster differences, additional locale and browser screenshots, whole-panel pixel parity, physical touch, virtual keyboards and Companion acceptance remain open."
+  },
+  "chipFirstTabViewportExtentCurrentQualification": {
+    "referenceFrontend": "20261028.8",
+    "originalSourceProvenanceSha256": "52c47356f793f44f47889f2565a1f8061fe6b85ce5f8f7a7fdabe33b59a19f7d",
+    "packedSource": "78097d7835583c5199aaaae863c36885c30724a8",
+    "coreArchiveSha256": "770223ab65b6e996d2d4027df321605e6ee35ef1f140fc5dbff4db7998743d1c",
+    "installedFixtureIndexSha256": "e2324f25e7c2fef2e0092929494361f4b8942f54e512f6c830acbe5f26b7da61",
+    "platform": "Linux ARM64, Node 26.13.0, windowed Chromium 156.0.8078.80 in Xvfb with SwiftShader, DPR 1",
+    "chromiumRevision": "fb096c0011f9d50f0a264a9376420cdea9c421e3",
+    "playwrightImageSha256": "f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+    "method": "Each fresh page receives one trusted Tab with the pointer outside the control. Compare the entire viewport through a single CDP surface capture. Each original and installed pair has matching focus geometry and style in a focused document. The test verifies the assigned origins and reports zero page errors.",
+    "freshPair": {
+      "pairsPerRasterMode": 16, "defaultExact": 7, "defaultWithOneChangedPixel": 9, "fullRasterExact": 16,
+      "originalRepeatExactPerRasterMode": 16, "maximumRgbDifference": 3, "alphaDifferences": 0
+    },
+    "sameControlDocumentExtent": {
+      "documentScrollHeightsCssPixels": [400, 480], "viewportHeightCssPixels": 400, "viewportWidthsCssPixels": [320, 960],
+      "assertions": "Both fixtures hide scrollbars and stay at the top. Only the document extent below the visible viewport grows. Each viewport and complete computed button appearance stays equal.",
+      "pairsPerComparison": 16, "defaultOriginalDifferentAcrossHeights": 16, "defaultInstalledDifferentAcrossHeights": 10,
+      "defaultOriginalAndInstalledExactAt400": 10, "defaultOriginalAndInstalledExactAt480": 16,
+      "fullRasterExactInEveryComparison": 16, "changedCoordinatesCssPixels": [[28, 53], [810, 53], [812, 53]],
+      "maximumChangedPixels": 2, "maximumRgbDifference": 3, "alphaDifferences": 0
+    },
+    "plainHtmlDocumentExtent": {
+      "command": "node tests/consumers/reproduce-chromium-focus.mjs --windowed --compare-document-extent",
+      "pairsPerRasterMode": 8, "defaultLightPairsChangingOnePixel": 4, "defaultDarkPairsExact": 4, "fullRasterPairsExact": 8,
+      "coordinateCssPixels": [28, 53], "shortAndTallRgb": [[156, 156, 156], [153, 153, 153]]
+    },
+    "neighborPaintTiming": {
+      "exactPerRasterMode": 48,
+      "assertions": "The original Chip and plain button retain identical first-Tab captures when the same nearby or distant rectangle is already painted or is painted during previous focus, Tab keydown or target focus."
+    },
+    "frameMatrix": {
+      "methods": ["top-level", "same-origin-frame", "cross-origin-frame"], "pairsPerMethod": 8,
+      "defaultFirstTabExact": [8, 7, 6], "defaultAfterPointerExitExact": [8, 8, 8], "fullRasterFirstTabExact": [8, 8, 8],
+      "method": "This supplementary run uses repeated viewport captures to settle each first-Tab frame, followed by a separate pointer-exit capture."
+    },
+    "receiptSha256": {
+      "freshPair": "a276ca023483e547b5aba5e4668ed4c7695176ac3ae3a22b9c77c1ed6acf5511",
+      "sameControlExtent": "f8c5a54a0a710467e8f4f1c41183f53c85d1c78f7b6d6a684aa2c17f1da8af2f",
+      "plainHtmlExtent": "97ee051ada4ccd74067e5bdb2764d7a7200e70f5571d86674fc23cca27c6ac5a",
+      "standaloneExtentProbe": "c6e7794c8633c5a77def4fc27dbe7c355ce1857c980e05f93ee8768b4064bced",
+      "standaloneNeighborProbe": "3685a0a70e4e464112b1ade5b2e38ca1bcc87984699f255b366675c27166efdf",
+      "neighborPaintTiming": "a207d44ee3b6c203227b1c41c35102dd6c288123ebdf7bb48e72ebc478a7a10e",
+      "defaultFrameMatrix": "d6d96e92eabd455a9e964fd3812281113949b82fa10270a8a6d89777fbfe9fe1",
+      "fullRasterFrameMatrix": "2fe049e50c5eb82ed8f38f5878178eda04c5d4f9b875ff61d1fefa1617f9367e"
+    },
+    "remaining": "Strict default-raster equality for the first Tab at DPR 1 remains open in the software-rendered Linux captures. Hardware-accelerated windowed Linux and physical mobile and Companion qualification require separate runs."
   }
 }

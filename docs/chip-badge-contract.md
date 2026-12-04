@@ -83,6 +83,15 @@ browser raster scale and verify the resulting physical screenshot dimensions.
 The probe keeps the CSS viewport at 960 × 400.
 [Adjacent repaint evidence](evidence/native-ui-kit.json)
 
+Add `--compare-document-extent` to compare two fresh first-Tab captures with
+document heights of 400 and 480 CSS pixels, hidden scrollbars and the same
+960 × 400 viewport. Each capture receives one trusted Tab. The same light
+HTML button changed a single pixel at (28, 53) in all four Linux SwiftShader
+runs with default rasterization. All eight captures matched their counterpart
+with full rasterization. The original Home Assistant Chip also varied with
+document height while its viewport, bounds and focus style stayed equal.
+[First-Tab document extent evidence](evidence/native-ui-kit.json)
+
 The windowed Linux ARM64 comparison repeated the first Tab with the pinned
 Chromium and the tested Chrome for Testing Stable and Beta builds. The first
 frame matched in 1, 2 and 4 of 16 comparisons respectively. Every original
