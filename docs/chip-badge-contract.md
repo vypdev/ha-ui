@@ -78,6 +78,9 @@ same pixel. The light and dark outlines stayed exact with full rasterization.
 Run the probe with `node tests/consumers/reproduce-chromium-focus.mjs`. Add
 `--windowed` under Xvfb to use the Linux windowed configuration. Pass
 `--executable /path/to/chrome` to test a specific build and record its revision.
+Use `--device-scale-factor` with `1`, `1.25`, `1.5` or `2` to set the
+browser raster scale and verify the resulting physical screenshot dimensions.
+The probe keeps the CSS viewport at 960 × 400.
 [Adjacent repaint evidence](evidence/native-ui-kit.json)
 
 The windowed Linux ARM64 comparison repeated the first Tab with the pinned
@@ -86,6 +89,25 @@ frame matched in 1, 2 and 4 of 16 comparisons respectively. Every original
 matched its repeat. After pointer exit, all 48 original and installed pairs
 matched. The full-raster diagnostic also matched every pair on the first Tab.
 The default first-Tab variation remains open. [Browser version evidence](evidence/native-ui-kit.json)
+
+A repeat with the current packed core used Chromium's raster scale at 100%,
+125%, 150% and 200%. The CSS viewport stayed fixed for each case. Each scale
+included 16 comparisons across both themes, a long narrow label and RTL.
+
+| Raster scale | Exact on the first Tab | Exact after pointer exit | Most changed physical pixels on the first Tab |
+| --- | ---: | ---: | ---: |
+| 100% | 2 of 16 | 16 of 16 | 2 |
+| 125% | 7 of 16 | 16 of 16 | 51 |
+| 150% | 4 of 16 | 16 of 16 | 2 |
+| 200% | 4 of 16 | 16 of 16 | 2 |
+
+In all 47 unequal first-Tab pairs, the installed frame exactly matched the
+original's own frame after pointer exit. The focus bounds and computed outline
+matched throughout. In the 125% HTML-only control, painting a nearby rectangle
+changed up to 48 pixels of the focused outline while focus and the pointer
+stayed in place. All 48 scaled first-Tab pairs matched with full rasterization
+enabled for diagnosis. The default first-Tab difference and physical Linux
+GPU behavior remain open. [Raster scale evidence](evidence/native-ui-kit.json)
 
 The first-Tab difference also appears in windowed Chromium. On Linux ARM64
 with software rasterization, Headless Shell matched 2 of 32 first frames,

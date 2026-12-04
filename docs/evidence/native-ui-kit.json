@@ -20335,5 +20335,33 @@
       "monthCssPixels": [280, 294],
       "limits": "Browser-size emulation. Device touch and Companion remain pending."
     }
+  },
+  "chipChromiumDeviceScaleQualification": {
+    "revision": "e0ab928eba438eb3d86d1c4508f46149ed0384d1",
+    "coreArchiveSha256": "85113d7bc0335acb84ca0c857a743fffed6726dc3a48182787ef2ba664f00ac7",
+    "reference": "Home Assistant frontend 20261028.8, built independently from the pinned original sources",
+    "referenceProvenanceSha256": "52c47356f793f44f47889f2565a1f8061fe6b85ce5f8f7a7fdabe33b59a19f7d",
+    "browser": "Chromium 156.0.8078.80, Linux ARM64 under Xvfb with SwiftShader",
+    "imageSha256": "f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+    "diagnosticNode": "26.13.0",
+    "method": "Trusted first Tab and independent original repeat in separate local origins. Each CSS viewport used the stated browser raster scale. The full physical screenshot dimensions were verified for every frame. Focus and computed outline geometry remained equal. The fixture blocks external requests.",
+    "cssViewportWidths": [320, 960],
+    "cssViewportHeight": 400,
+    "defaultRaster": [
+      {"deviceScaleFactor": 1, "pairs": 16, "firstTabExact": 2, "afterAdjacentRepaintExact": 13, "afterPointerExitExact": 16, "maxFirstTabChangedPhysicalPixels": 2, "maxChannelDelta": 3},
+      {"deviceScaleFactor": 1.25, "pairs": 16, "firstTabExact": 7, "afterAdjacentRepaintExact": 14, "afterPointerExitExact": 16, "maxFirstTabChangedPhysicalPixels": 51, "maxChannelDelta": 3},
+      {"deviceScaleFactor": 1.5, "pairs": 16, "firstTabExact": 4, "afterAdjacentRepaintExact": 13, "afterPointerExitExact": 16, "maxFirstTabChangedPhysicalPixels": 2, "maxChannelDelta": 4},
+      {"deviceScaleFactor": 2, "pairs": 16, "firstTabExact": 4, "afterAdjacentRepaintExact": 13, "afterPointerExitExact": 16, "maxFirstTabChangedPhysicalPixels": 2, "maxChannelDelta": 4}
+    ],
+    "originalRepeatExact": 64,
+    "unequalFirstFramesMatchingExactOriginalAfterExit": 47,
+    "fullRasterDiagnostic": {"deviceScaleFactors": [1.25, 1.5, 2], "firstTabExact": 48, "pairs": 48},
+    "htmlControl": "At scale 1.25, a stationary focused native button changed up to 48 outline pixels after a nearby rectangle was painted. All 32 native outline repetitions stayed exact with full rasterization.",
+    "guardedFocusUpdateExperiment": "Suppressing unchanged Lit focus-state requests yielded 4 of 16 exact first frames at scale 1 and 0 of 16 at scale 1.25. The experiment was discarded.",
+    "receiptSha256": {
+      "comparison": "dae5eda76b7b62b59bbbcd390a338497145aaca3d09c99a2f1603b8707b41b3f",
+      "replayAndExamples": "ceba5d26fb92234a215847ed35cb0c6644ece22c9bbafa86f9d7d489eb8cf2b0"
+    },
+    "remaining": "The default Chromium first-Tab frame still differs. Physical Linux GPU behavior remains unverified. Full rasterization is a diagnostic configuration."
   }
 }
