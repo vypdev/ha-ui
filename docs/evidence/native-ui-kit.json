@@ -1183,7 +1183,7 @@
       ],
       "scenario": "Real touch/virtual keyboard and Companion contexts receive explicit device/human evidence; absent execution stays pending and blocks the corresponding claim.",
       "status": "partial",
-      "evidence": "Official Android Companion opened genuine Supervisor Ingress in an Android 17 emulator. With the visible Android keyboard, the installed reference filtered to one result, opened the device and editor, showed required-name validation, canceled, saved a new name, and returned to the retained search. The keyboard boundary matched the stock editor in both reference appearances. A downward swipe closed a clean editor and preserved a typed draft. Official iOS Companion passed the protected registry search and editor journey with native touch and simulator key input. The stock and installed WKWebView searches displayed the accessory bar. A separate iOS simulator journey entered draft text by tapping a visible software key in the protected Chip and Badge fixture and preserved the draft and selection through live appearance updates. The subsequent official iOS Companion registry replay used visible native keys with trusted input, matched the stock keyboard viewport transition, retained the query during live appearance and restored it after discarding a draft. Physical Android and iOS remain pending. See androidCompanionCurrentIngressQualification, registryEditorSheetTouchQualification, installedIosCompanionChipBadgeJourney and installedIosCompanionVisibleRegistryKeyboardJourney."
+      "evidence": "Official Android Companion opened genuine Supervisor Ingress in an Android 17 emulator. With the visible Android keyboard, the installed reference filtered to one result, opened the device and editor, showed required-name validation, canceled, saved a new name, and returned to the retained search. The keyboard boundary matched the stock editor in both reference appearances. A downward swipe closed a clean editor and preserved a typed draft. Both official Companion apps also recorded trusted input from a visible software key in the protected Chip and Badge fixture and preserved the draft and selection through live appearance updates. The official iOS Companion registry replay used visible native keys with trusted input, matched the stock keyboard viewport transition, retained the query during live appearance and restored it after discarding a draft. Physical Android and iOS remain pending. See androidCompanionCurrentIngressQualification, registryEditorSheetTouchQualification, installedAndroidCompanionChipBadgeJourney, installedIosCompanionChipBadgeJourney and installedIosCompanionVisibleRegistryKeyboardJourney."
     },
     {
       "id": "HAUI-NativeKit-I46-C059",
@@ -14469,6 +14469,56 @@
       "macWindowedReproducer": "ab042fc3357a6b195acd6094f9b9df15dab843b867a2532d8005d769b70ca263"
     },
     "remaining": "Strict direct first-Tab equality in default software-composited Linux and a matching test on physical Linux graphics hardware remain open."
+  },
+  "installedAndroidCompanionChipBadgeJourney": {
+    "requirements": ["HAUI-NativeKit-I46-C050", "HAUI-NativeKit-I46-C058"],
+    "candidate": {
+      "fixtureRunRevision": "ec02cf77d0080e3e4ee589c78bf1e38ae360a37e",
+      "coreSourceRevision": "100f14ca06f244e292b53263d7a890bbc1b5f3fa",
+      "coreArchiveSha256": "6c696d64c59e6ff98faf3bb7733b28b798883fe69bb6934314fe76fd69ffe3ca",
+      "fixtureSource": "The Android run built the same application-owned draft, Chip and Badge fixture previously exercised by the iOS simulator."
+    },
+    "environment": {
+      "device": "Isolated Pixel 7 emulator, Android 17 / API 37, ARM64, 1080 by 2400 physical pixels, 420 dpi",
+      "webView": "com.google.android.webview 145.0.7632.218",
+      "officialCompanion": "2026.11.1-minimal (version code 25506)",
+      "release": "https://github.com/home-assistant/android/releases/tag/2026.11.1",
+      "apkSha256": "28abf486cd489ae796c3b4072b2af42b3efdfd149cf82643e92f5ff7656e0215",
+      "signingCertificateSha256": "11194ba809b42ddf0e1a7dec6842a59c7ff1119c5482e95febffd5c6014daa5a",
+      "homeAssistant": "Lab Home Assistant OS 18.4, Core 2026.11.3 / frontend 20261028.8, Supervisor 2026.11.0"
+    },
+    "transport": {
+      "context": "The official app authenticated over an Android Debug Bridge reverse tunnel to the disposable Supervisor. The test observer selected the fixture inside the stock Ingress iframe, verified the protected response bodies before adding observation to the HTML, and published two allowlisted appearance snapshots from the parent.",
+      "matchingProtectedResponses": 13,
+      "distinctProtectedAssets": 8,
+      "iframeErrors": 0
+    },
+    "touchAndKeyboard": {
+      "initialFrameCssPixels": [412, 800],
+      "companionViewportBeforeKeyboardCssPixels": [412.19, 864.07],
+      "companionViewportWithVisibleKeyboardCssPixels": [412.19, 527.07],
+      "companionViewportAfterKeyboardCssPixels": [412.19, 864.07],
+      "iframeDevicePixelRatio": 2.625,
+      "iframeVisualViewportScale": 1,
+      "draftFieldFontSizeCssPixels": 16,
+      "trustedInputType": "insertText",
+      "appearance": ["English light LTR", "Spanish dark RTL"],
+      "trustedControlTouches": 6,
+      "intents": {"assist": 1, "filter": 1, "remove": 1, "badge": 1, "formSubmissions": 0},
+      "assertions": "A touch focused the draft. A tap on the visible Android X key appended a lowercase x. The app accepted the Filter Chip touch and retained both draft and selection on the live appearance change. The Input Chip body issued no removal. The dedicated Quitar Cocina button emitted one request, which the app vetoed while leaving the chip in place. The action Badge emitted one request and the status Badge remained inert. The measured iframe stayed within its horizontal viewport."
+    },
+    "cleanup": "Removed the emulator's Mobile App registration and verified the two original registrations. Removed the temporary route, emulator tunnel and observer.",
+    "receiptSha256": {
+      "assetManifest": "3e8986ae81179f59df3d21fd61c1a50758d9b4e6724a078fe23de77cc41b6926",
+      "journey": "2fec8208f52af0bf2748522f48b07ddfc7e1d712557664b1f231b5c29d6bfc03",
+      "keyboardCapture": "d05e2924dde5aaf620447220fd5701960cdb3ca5aa478c7474b33ff68da5c558",
+      "darkRtlCapture": "ac690f80d2ccf94beab3f8de45b1c148f70ab27c20a845ab243da832838cdfd0",
+      "observedEvents": "3896c47a7f93eb7d4a1fd75170da8ef56320ea343a2373540d30f7210595678a",
+      "protectedAssets": "08fc11eec539e8a0ac21a5cc9af884e0aad217e05d843a48b5d199186205d64b",
+      "registrationCleanup": "0bb8dab678979f276c142a5ba4125353f6bebbcbbd058ca0abd87c76de0cc22d",
+      "routeCleanup": "ee0470a8943aa23f64844eca4124ba8b5e6b2b47d63627ab34b69f17f2ea5985"
+    },
+    "remaining": "Physical Android and iOS Companion acceptance remains open."
   },
   "installedIosCompanionChipBadgeJourney": {
     "candidate": {"fixtureRevision": "f78c80ad4099d2973259ff64c55e5a9c01cd2134", "coreSourceRevision": "d69f0d7f8e0bdc04bf9832303df99423b1f4949b", "coreArchiveSha256": "32cbca5081fba28beb955c029e7a89b762d53b1aabbd754eef43f272272cfdb7"},

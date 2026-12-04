@@ -141,10 +141,11 @@ Page Zoom with app widths of 320, 360 and 400 px. The matrix covered English,
 Spanish, LTR, RTL and both themes. Every journey preserved the draft and the
 vetoed removal, and the focus outline had at least 12 px of horizontal
 clearance. [Safari zoom evidence](evidence/native-ui-kit.json)
-The official Android and iOS Companion apps passed protected Ingress journeys
-with trusted touch and visible software keyboard input in an emulator or
-simulator. The iOS journey retained the application draft and selected Filter
-Chip when it switched from English light LTR to Spanish dark RTL. The app
-vetoed the localized Input Chip removal and the status Badge remained inert.
+The official Android and iOS Companion apps passed the protected Chip and
+Badge Ingress journey in an emulator and simulator, respectively. In both
+apps, tapping a visible software key entered the draft text. The application
+retained the draft and the selected Filter Chip when the parent switched from
+English light LTR to Spanish dark RTL. Input Chip removal was vetoed and the
+status Badge remained inert.
 Physical Companion testing remains open. Human VoiceOver is deferred.
 [Companion evidence](evidence/native-ui-kit.json)
