@@ -59,7 +59,9 @@ the field. Area, icon and color fields show the label inside the field.
 Single-line options are 48 px high. Supporting text gives entity, area
 and icon rows 64 px, and color rows approximately 66 px.
 Wide viewports use an anchored surface that keeps its opening height
-when the list is filtered. At 870 CSS px or less, or below 501 CSS px of
+when the list is filtered. Near the viewport edge, the scrollable list
+fits within the visible part of that surface so every option can be reached.
+At 870 CSS px or less, or below 501 CSS px of
 height, the picker uses a bottom-sheet dialog with a 600 px width cap and
 at least 48 px above the sheet. The sheet handle, Escape and backdrop
 dismiss the dialog. A downward swipe from the handle or from the list at

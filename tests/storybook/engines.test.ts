@@ -56,14 +56,19 @@ async function serveStatic(build:string){
  return server;
 }
 
-test('the compiled component families retain behavior in Chromium, Firefox and WebKit',{timeout:240_000},async t=>{
+const engines={chromium,firefox,webkit};
+// Firefox can exceed 90 seconds for the full catalog on the self-hosted runner.
+const engineTimeout=120_000;
+const catalogTimeout=Object.keys(engines).length*engineTimeout+15_000;
+
+test('the compiled component families retain behavior in Chromium, Firefox and WebKit',{timeout:catalogTimeout},async t=>{
  const build=resolve(process.env.STORYBOOK_OUTPUT_DIR??'build/storybook');
  const server=await serveStatic(build);
  try{
   const address=server.address();assert.ok(address&&typeof address==='object');
   const origin='http://127.0.0.1:'+address.port;
   const evidence:({engine:string;version:string}&Record<string,unknown>)[]=[];
-  for(const [engine,launcher] of Object.entries({chromium,firefox,webkit}))await t.test(engine,{timeout:90_000},async()=>{
+  for(const [engine,launcher] of Object.entries(engines))await t.test(engine,{timeout:engineTimeout},async()=>{
    // Firefox 157 on macOS otherwise resolves the personal app-data directory (Playwright #42768).
    const isolated=engine==='firefox'&&process.platform==='darwin'?await isolatedMacFirefoxHome():null;
    let browser:Awaited<ReturnType<typeof launcher.launch>>|undefined;

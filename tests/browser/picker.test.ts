@@ -53,6 +53,33 @@ test('requires explicit registration, presents safe values and preserves accepte
   new HaPicker().focus();
 });
 
+test('keeps the anchored palette at its opening height and scrolls the last option into the viewport', async () => {
+  const element = await mount(colorPickerState({label: 'Color', labels: {placeholder: 'Color'}}), 1280, 840);
+  Object.assign(element.style, {position: 'fixed', top: '388px', left: '374px', inlineSize: '532px'});
+  const root = element.shadowRoot!;
+  await button('Color').click();
+  const surface = root.querySelector<HTMLElement>('.popup')!;
+  const searchInput = search('Search');
+  await expect.element(searchInput).toBeVisible();
+  const {top, height} = surface.getBoundingClientRect();
+  expect([top, height]).toEqual([444, 400]);
+
+  await userEvent.keyboard('{End}');
+  const active = root.getElementById(root.querySelector('input')!.getAttribute('aria-activedescendant')!)!;
+  expect(active.getBoundingClientRect().bottom).toBeLessThanOrEqual(840);
+  await userEvent.fill(searchInput, 'blue');
+  await expect.element(match('Blue')).toBeVisible();
+  expect(surface.getBoundingClientRect().height).toBe(400);
+
+  await userEvent.keyboard('{Escape}');
+  element.style.top = '630px';
+  await button('Color').click();
+  expect(surface.isConnected).toBe(false);
+  const flipped = root.querySelector<HTMLElement>('.popup')!;
+  expect(flipped.dataset.placement).toBe('top');
+  expect(flipped.getBoundingClientRect().bottom).toBe(630);
+});
+
 test('generic fields keep secondary text in the results and hide clear independently of required state', async () => {
   const state = genericPickerState({label: 'Time zone', options: [
     {id: 'Europe/Madrid', label: 'Madrid', description: 'Central European Time'},

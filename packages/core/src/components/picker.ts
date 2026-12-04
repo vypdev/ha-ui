@@ -97,9 +97,10 @@ export class HaPicker extends LitElement {
     }
     .panel:is(:popover-open,[open]) {display: flex; flex-direction: column;}
     .popup {
+      --_picker-popup-height: 500px;
       position: fixed; inset: auto; margin: 0; width: min(250px, calc(100vw - 16px));
       min-height: min(var(--_picker-open-height, 0px), var(--_selection-popup-available-height, 100dvh));
-      border: 1px solid var(--_divider);
+      border: 1px solid var(--wa-color-surface-border, var(--ha-color-border-neutral-quiet, var(--_divider)));
       border-radius: var(--ha-border-radius-md, 8px);
       box-shadow: var(--ha-box-shadow-m, 0 3px 16px rgb(0 0 0 / .24));
       overflow: hidden;
@@ -132,11 +133,16 @@ export class HaPicker extends LitElement {
       appearance: none; background: transparent; color: var(--vyp-ha-text, var(--primary-text-color, #141414));
       border: 0; outline: 0; padding: 0; padding-inline-end: 8px; min-inline-size: 0; flex: 1; align-self: stretch; font: inherit;
     }
-    .search input::placeholder {color: var(--_context); opacity: 1;}
+    .search input::placeholder {
+      color: var(--vyp-ha-field-placeholder, var(--ha-color-neutral-60, var(--_context)));
+      opacity: 1;
+    }
     .search input::-webkit-search-cancel-button {appearance: none;}
     .list {min-block-size: 0; overflow: auto; overscroll-behavior: contain;}
-    .popup .list {max-block-size: calc(min(70vh, 500px) - 70px);}
-    @media (max-height: 1000px) {.popup .list {max-block-size: calc(min(70vh, 400px) - 70px);}}
+    .popup .list {
+      max-block-size: calc(min(70vh, var(--_picker-popup-height), var(--_selection-popup-visible-height, 100dvh)) - 70px);
+    }
+    @media (max-height: 1000px) {.popup {--_picker-popup-height: 400px;}}
     dialog .list {flex: 1; padding-block-end: env(safe-area-inset-bottom, 0px);}
     .group-title {
       box-sizing: border-box; display: flex; align-items: center; padding-inline: 16px; height: 32px;
@@ -194,7 +200,7 @@ export class HaPicker extends LitElement {
   #state?: PickerState;
   #index?: PickerIndex;
   #view?: PickerView;
-  #popup = new SelectionPopup(this, () => this.#close());
+  #popup = new SelectionPopup(this, () => this.#close(), {preserveSurfaceHeight: true});
   #layout?: AbortController;
   #visibility?: ResizeObserver;
   #open = false;

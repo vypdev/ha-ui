@@ -15510,7 +15510,7 @@
       "storybookColorStoryBuilt": true,
       "productionSsr": ["Next.js", "Nuxt", "SvelteKit"]
     },
-    "remaining": "At 1280 by 840 the installed anchored panel is 388 or 390 CSS pixels high after clamping. The original shows a 400 pixel panel. The remaining paint differences include the search and active result. The subsequent installedNativeIngressAndTabZoom uses this same core archive. Full-screen comparison, physical devices and Companion remain open for the color picker.",
+    "remaining": "This archived cohort clipped the anchored panel to 388 or 390 CSS pixels at 1280 by 840. See installedRegistryPickerViewportQualification for the current geometry and remaining paint. The subsequent installedNativeIngressAndTabZoom uses this archived core package.",
     "receiptSha256": {
       "geometry": "7d591a4166c54d18f69461eb2cecf601de785c47a4044b5e20b90f906a9e44a4",
       "restingPanelCrops": "0ecc39cef965f68915e06ba37ba8b297a22b234710b403d996db9053558e3d0c",
@@ -15518,6 +15518,132 @@
       "packedReferencePages": "6a42170477be53716b8ad7d8b9603be51915bdb684475b1e8b4eb81150888cee",
       "packedFrameworks": "d3bd8e6cf10206f5c284138cb932feb935752265f296587a3600e5a5f1383b55",
       "packedSsr": "0219527725a74144ec4fce6fc6aae658bdb76df0bf4875ac6b639cd8b72afb1a"
+    }
+  },
+  "installedRegistryPickerViewportQualification": {
+    "cases": [
+      "HAUI-NativeKit-I46-C043",
+      "HAUI-NativeKit-I46-C048",
+      "HAUI-NativeKit-I46-C051",
+      "HAUI-NativeKit-I46-C056",
+      "HAUI-NativeKit-I46-C057"
+    ],
+    "baselineRevision": "4f10e07b08d8a85855eb8e6bd7d91e18798d66eb",
+    "baselineArchiveSha256": "0e46fc3e6d906fd754a06decaaaa3be46bfc3ec68a68cdbc4d3a77b1bd36ade3",
+    "candidateArchiveSha256": "1578c01aae305e9ef4f64fe59c3a6c569f2afbc68d176793717109924a27fdb5",
+    "candidateSourceSha256": {
+      "packages/core/src/cohort.ts": "7b8d0435e0dddf0e361f8af26c74a802fae8187374a1557fa8b763026cf88591",
+      "packages/core/src/components/picker.ts": "cd42cd0d1a2a360e9c24fbc23b1fed4af0ae46bcc068f192378441a783c55c0f",
+      "packages/core/src/components/selection-popup.ts": "63bb71fee6910391d934b2400732c4954714c215b1c8d27a0eecc87cd12f51ee",
+      "tests/browser/picker.test.ts": "f76bd017fe6733b4684881a5beb0733496864bac6033d77f68d9cface8364f7c"
+    },
+    "reference": {
+      "native": "Home Assistant Core 2026.11.3 / frontend 20261028.8 using the label editor of a synthetic service in a loopback HAOS guest.",
+      "source": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-generic-picker.ts",
+      "sourceHashes": {
+        "ha-picker-combo-box.ts": "b455a1d12ac721a6cce0a322e24df293698d5acd5b43aa643c7f0cbcdfa3c407",
+        "ha-input-search.ts": "c89538efd57e7141a06c13e57feb2779f1218c546b83fed147fd107e96a1452e",
+        "webawesome.tgz": "421bc6de6db3a4ee3878b38a7e6aa09e432638aa092796328b06d71191d99f9e"
+      }
+    },
+    "change": "The picker retains the native panel's opening height while filtering. Its scrolling list fits within the part of the panel visible on screen. The panel border and focused search placeholder use the Home Assistant theme tokens.",
+    "matrix": {
+      "viewportsCssPixels": [
+        [
+          320,
+          840
+        ],
+        [
+          768,
+          840
+        ],
+        [
+          1280,
+          840
+        ],
+        [
+          1280,
+          900
+        ]
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "directions": [
+        "ltr",
+        "rtl"
+      ],
+      "locale": "en-US. RTL applied to the native picker and modal hosts.",
+      "platform": "macOS ARM64 at device pixel ratio 1",
+      "engines": {
+        "chromium": "156.0.8078.4",
+        "firefox": "157.0",
+        "webkit": "27.2"
+      },
+      "installedComparisons": 48,
+      "exactPanelFieldAndSearchBoundsBeforeAndAfterFiltering": 48,
+      "maximumOptionAndSwatchDeltaCssPixels": 0.015625,
+      "matchingPlaceholderColors": 48,
+      "customAndNamedColorsWithCandidateFocusRestored": 48,
+      "baselinePanelHeightsAt1280x840": [
+        388,
+        390
+      ],
+      "stockAndCandidatePanelHeightAt1280x840": 400,
+      "normalizedCropHeightCssPixels": 181,
+      "comparedPixelsPerPhase": 4300560,
+      "changedPixelsBeforeAndAfter": {
+        "initial": [
+          30136,
+          1764
+        ],
+        "filtered": [
+          95307,
+          77959
+        ]
+      },
+      "exactUnfilteredCrops": 32,
+      "remainingFilteredPixelsInEmptyResultBand": 71516
+    },
+    "localVerification": {
+      "sourceTests": 3178,
+      "testFiles": 233,
+      "allFourCoverageMetricsPercent": 100,
+      "strictWorkspaceAndPinnedSpecCatalog": "passed",
+      "lastOptionVisibleAfterKeyboardEnd": "passed in Chromium at 1280 by 840",
+      "standalonePages": [
+        "list",
+        "detail",
+        "edit"
+      ],
+      "standaloneEngines": [
+        "Chromium",
+        "Firefox",
+        "WebKit"
+      ],
+      "installedBindings": [
+        "React",
+        "Vue",
+        "Angular",
+        "Svelte"
+      ],
+      "repeatedPackageBytesIdentical": true,
+      "compiledCatalogOnPinnedLinuxArm64Image": ["Chromium", "Firefox", "WebKit"],
+      "firefoxCatalogReplaySeconds": 44.31
+    },
+    "remaining": "The filtered crop retains differences in the empty-result row and the search clear control. Whole-page raster parity, a localized physical keyboard and Companion remain open for this picker.",
+    "receipts": {
+      "summary.json": "4e0fa4c9ea2d6f7094b170e817f858398ccb914e45534d6aa932791701db26b0",
+      "chromium-geometry.json.gz": "4341026aa23aae73fd0b9f237f0c9ba997c7a5ee48ae41f544e8951fdddbb775",
+      "firefox-geometry.json.gz": "d1a4db74d10f4eb4f9b16c8dd79537e87ebb20c9c297400cb15a88178ef59a1e",
+      "webkit-geometry.json.gz": "e5ec92ef1d91fc4937c8c836ac8af5ac5a6a116c97c8e188df05d369e81bff0e",
+      "reference-receipt.json.gz": "62d3376cddf3c885c80bc6bb014aa96ad2c1c1d8ebd317f5e2b64376b31cfe92",
+      "packed-frameworks.json.gz": "da40353616687539661429de46294e27f4943e684d5e6ebc0d1f31d26503f07e",
+      "coverage-summary.json.gz": "e49c070c34039c9d50ddf31f99ed9908a5e24378333200227022b15c6592acdc",
+      "linux-engine-matrix.json.gz": "268d8af40c5ba90bea653aebb54cea641ce87e7d2ad377d00de20286b7295e23",
+      "filtered-bands.json": "9cc2c51618afb6476a69cabff59eac069326367e76d4801fff66158d41d305e5",
+      "replay-sources.tar.gz": "308a1e2aaa52efed3a33d4aa4be7cbe2cca15a28298fb152ec34dcbfee925302"
     }
   },
   "installedNativeIngressAndTabZoom": {
