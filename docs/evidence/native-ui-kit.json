@@ -20363,5 +20363,32 @@
       "replayAndExamples": "ceba5d26fb92234a215847ed35cb0c6644ece22c9bbafa86f9d7d489eb8cf2b0"
     },
     "remaining": "The default Chromium first-Tab frame still differs. Physical Linux GPU behavior remains unverified. Full rasterization is a diagnostic configuration."
+  },
+  "calendarSelectedDayAndTimeGeometryQualification": {
+    "reference": "The local Home Assistant Calendar editor and History toolbar in Spanish with the dark theme. The date picker, range picker and event editor were cancelled without applying changes.",
+    "baselineRevision": "3c2ac939035f1efd24b5ad16ae6c328e9d1ba846",
+    "baselineCoreArchiveSha256": "85113d7bc0335acb84ca0c857a743fffed6726dc3a48182787ef2ba664f00ac7",
+    "candidateCoreArchiveSha256": "7bac06c98edb92cf6b7e2d51b469ceb816b27565e34e2bc2ae6410043f1fd25b",
+    "candidateCohort": "sha256:828074b295535582a1de864461e31c3ab0263193465314705100f3cafeabcbb0",
+    "archiveReproducedOnSecondPack": true,
+    "localReference": {
+      "selectedDate": {"filledAtRestAndOnHover": "rgb(0, 154, 199)", "foreground": "rgb(255, 255, 255)", "size": [40, 40]},
+      "unselectedDateHoverFill": "rgb(0, 46, 62)",
+      "sameDayHistoryRange": {"filledAtRestAndOnHover": "rgb(0, 154, 199)", "foregroundAtRest": "rgb(255, 255, 255)", "foregroundOnHover": "rgb(225, 225, 225)", "size": [40, 40]},
+      "historyNativeTimeInputs": {"numericSegments": 4, "size": [40, 48]}
+    },
+    "installed": {
+      "comparisonContexts": 24,
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "widthsCssPixels": [360, 960],
+      "themes": ["light", "dark"],
+      "locale": "es-ES",
+      "directions": ["ltr", "rtl"],
+      "assertions": "Both date selections keep their primary fill under real pointer hover. Completed History selections use the stock hover foreground, including same-day ranges. All 96 History numeric inputs measured 40 by 48 CSS pixels with a 4 pixel vertical inset, compared with 40 by 56 previously. Clicking the padding focuses the corresponding segment. Editing minutes and confirming with Enter preserves fractional seconds. Cancel restores focus and the accepted date or range.",
+      "network": "The previous and updated installed packages were built and served from separate loopback origins with external requests blocked."
+    },
+    "source": {"testsPassed": 3179, "testFilesPassed": 233, "authoredFilesFullyCovered": 286, "coverageAllFourMetricsPercent": 100},
+    "receiptSha256": {"matrix": "069f47fb2e942d866502d98fbb375bdf210582bf9b92c5a1b0b51c714733f315", "coverage": "9a10270d808436c444331f8431892e24ff750138f6b2cc803aa4f52d409396e2"},
+    "remaining": "Full open-panel raster parity and physical-device input remain open."
   }
 }

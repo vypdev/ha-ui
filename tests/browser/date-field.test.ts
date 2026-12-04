@@ -87,6 +87,31 @@ test('desktop popover keeps a tentative leap date until OK and returns focus', a
   expect(trigger.getAttribute('aria-expanded')).toBe('false');
 });
 
+test('keeps the selected date filled when the pointer rests on it', async () => {
+  const {field, form} = await mount({}, '2024-02-15');
+  field.style.setProperty('--primary-color', '#009ac7');
+  field.style.setProperty('--text-primary-color', '#ffffff');
+  field.style.setProperty('--ha-color-fill-primary-quiet-hover', '#002e3e');
+  const requests = vi.fn();
+  field.addEventListener('ha-date-value-request', requests);
+  await open(field);
+
+  const selected = day(field, '2024-02-15');
+  const adjacent = day(field, '2024-02-16');
+  await userEvent.hover(selected);
+  expect(selected.matches(':hover')).toBe(true);
+  expect(getComputedStyle(selected).backgroundColor).toBe('rgb(0, 154, 199)');
+  expect(getComputedStyle(selected).color).toBe('rgb(255, 255, 255)');
+
+  await userEvent.hover(adjacent);
+  expect(getComputedStyle(adjacent).backgroundColor).toBe('rgb(0, 46, 62)');
+  await userEvent.click(adjacent);
+  expect(adjacent.getAttribute('aria-pressed')).toBe('true');
+  expect(getComputedStyle(adjacent).backgroundColor).toBe('rgb(0, 154, 199)');
+  expect(new FormData(form).get('start')).toBe('2024-02-15');
+  expect(requests).not.toHaveBeenCalled();
+});
+
 test('keyboard moves across months and years, honors RTL and returns focus on Escape', async () => {
   const {field, trigger} = await mount({min: null, firstWeekday: 1}, '2024-01-31');
   field.dir = 'rtl';

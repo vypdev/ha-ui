@@ -177,10 +177,12 @@ test('sizes the History popover from preset labels and realigns it while open', 
   expect(new FormData(form).get('window')).toBe(dateRangeFormValue(seed));
 });
 
-test('uses the History hover foreground across the selected band while preserving single-day and field colors', async () => {
+test('uses the History hover foreground for completed ranges and retains their fill', async () => {
   const {field, form} = await mount({appearance: 'toolbar'});
+  field.style.setProperty('--primary-color', '#009ac7');
   field.style.setProperty('--primary-text-color', '#141414');
   field.style.setProperty('--text-primary-color', '#ffffff');
+  field.style.setProperty('--ha-color-fill-primary-quiet-hover', '#002e3e');
   await click(field, '#trigger');
 
   const outsideDay = button(field, '[data-date="2024-03-02"]');
@@ -202,14 +204,26 @@ test('uses the History hover foreground across the selected band while preservin
     const day = button(field, `td[data-band=${band}] .day`);
     await userEvent.hover(day);
     expect(getComputedStyle(day).color).toBe('rgb(20, 20, 20)');
+    expect(getComputedStyle(day).backgroundColor).toBe('rgb(0, 154, 199)');
   }
 
   await click(field, 'footer .cancel');
   field.value = dates('2024-02-29', '2024-02-29');
   await click(field, '#trigger');
   const singleDay = button(field, '[data-date="2024-02-29"]');
-  await userEvent.hover(singleDay);
   expect(getComputedStyle(singleDay).color).toBe('rgb(255, 255, 255)');
+  await userEvent.hover(singleDay);
+  expect(singleDay.matches(':hover')).toBe(true);
+  expect(getComputedStyle(singleDay).backgroundColor).toBe('rgb(0, 154, 199)');
+  expect(getComputedStyle(singleDay).color).toBe('rgb(20, 20, 20)');
+  expect(getComputedStyle(singleDay).borderTopLeftRadius).toBe('50%');
+
+  const partialDay = button(field, '[data-date="2024-02-27"]');
+  await userEvent.click(partialDay);
+  expect(button(field, 'footer .confirm').disabled).toBe(true);
+  expect(getComputedStyle(partialDay).backgroundColor).toBe('rgb(0, 154, 199)');
+  expect(getComputedStyle(partialDay).color).toBe('rgb(255, 255, 255)');
+  expect(new FormData(form).get('window')).toBe(dateRangeFormValue(field.value));
 
   await click(field, 'footer .cancel');
   field.state = config();

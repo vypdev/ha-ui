@@ -43,7 +43,11 @@ export class HaTimeField extends LitElement {
     .segments:has(#millisecond) { --_time-segment-count: 4; }
     .segments:has(vyp-ha-select) { --_time-period-width: 77px; }
     .segments:has(.clear) { --_time-clear-width: 36px; }
-    .segments .control { flex: 0 1 60px; min-inline-size: 0; inline-size: 60px; padding-inline: var(--ha-space-1, 4px); border-radius: 0; }
+    .segments .control {
+      flex: 0 1 60px; min-inline-size: 0; inline-size: 60px;
+      padding: var(--ha-space-1, 4px);
+      border-radius: 0;
+    }
     .segments .control:first-child { border-start-start-radius: var(--ha-border-radius-sm, 4px); padding-inline-start: var(--ha-space-4, 16px); }
     .segments .control:last-child { border-start-end-radius: var(--ha-border-radius-sm, 4px); padding-inline-end: var(--ha-space-4, 16px); }
     .segments .label { inset-inline: 0; padding-inline: inherit; text-align: center; }
@@ -52,7 +56,7 @@ export class HaTimeField extends LitElement {
     .segments .control:not(:focus-within)::after { height: 1px; background: var(--vyp-ha-border, var(--ha-color-border-neutral-loud, #5e5e5e)); }
     .segments .label { padding-top: var(--ha-space-5, 20px); font-size: var(--ha-font-size-m, 14px); }
     .segments .control:focus-within .label, .segments .control:has(input:not(:placeholder-shown)) .label { padding-top: var(--ha-space-3, 12px); font-size: var(--ha-font-size-xs, 10px); }
-    .segments input { text-align: center; appearance: textfield; }
+    .segments input { block-size: 100%; min-block-size: 0; text-align: center; appearance: textfield; }
     .segments[data-placeholder-labels] input { padding-block-start: 0; }
     .segments input::-webkit-inner-spin-button, .segments input::-webkit-outer-spin-button { appearance: none; margin: 0; }
     .separator, .clear { background: var(--_time-field-surface); border-block-end: 1px solid var(--vyp-ha-border, var(--ha-color-border-neutral-loud, #5e5e5e)); color: var(--vyp-ha-text-secondary, var(--secondary-text-color, #5e5e5e)); }
@@ -252,10 +256,15 @@ export class HaTimeField extends LitElement {
       this.requestUpdate();
     }
   }
+  #focusSegmentPadding(event: MouseEvent): void {
+    if (event.defaultPrevented || event.button !== 0 || event.target !== event.currentTarget) return;
+    event.preventDefault();
+    ((event.currentTarget as HTMLLabelElement).control as HTMLInputElement).focus();
+  }
   #segment(name: TimeFieldSegment, values: TimeFieldSegments, described: string, invalid: boolean) {
     const state = this.state;
-    return html`<div class="control" part="segment ${name}">
-      ${state.placeholderLabels ? nothing : html`<label class="label" for=${name} aria-hidden="true">${segmentLabels[name]}</label>`}
+    return html`<label class="control" part="segment ${name}" @mousedown=${this.#focusSegmentPadding}>
+      ${state.placeholderLabels ? nothing : html`<span class="label" aria-hidden="true">${segmentLabels[name]}</span>`}
       <input id=${name} type="number" inputmode="numeric" min="0" max=${maximum[name]} step="1"
         placeholder=${state.placeholderLabels ? segmentLabels[name] : ' '}
         .value=${this.#editing ? noChange : live(values[name])} aria-label=${state.labels[name]}
@@ -263,7 +272,7 @@ export class HaTimeField extends LitElement {
         ?required=${state.required} ?readonly=${state.readOnly} ?disabled=${this.disabled || this.#formDisabled}
         @focus=${(event: FocusEvent) => (event.currentTarget as HTMLInputElement).select()}
         @input=${this.#input} @change=${() => this.#commit()} @keydown=${this.#key}>
-    </div>`;
+    </label>`;
   }
   protected render() {
     const state = this.state, clock = timeFieldClock(state), values = timeFieldSegments(this.value, clock);

@@ -11,6 +11,7 @@ function change(control: HTMLInputElement, value: string) {
   control.dispatchEvent(new Event('change'));
 }
 async function mount(value: TimeFieldValue, options = state) {
+  registerTimeField();
   const form = document.createElement('form');
   const field = document.createElement('vyp-ha-time-field');
   field.name = 'start';
@@ -198,13 +199,23 @@ test('restores, resets, handles inherited disabled and read-only state, and subm
   expect(field.shadowRoot!.querySelector('#error')?.textContent).toBe('Enter a time.');
 });
 
-test('matches the 127 by 56 pixel minute group measured in the Home Assistant calendar', async () => {
+test('matches the Home Assistant time group and inset native inputs', async () => {
   const {field} = await mount('08:01', timeFieldState({label: 'Hora de inicio', locale: 'es-ES', hideLabel: true}));
   const box = field.shadowRoot!.querySelector('.segments')!.getBoundingClientRect();
   expect(box.width).toBe(127);
   expect(box.height).toBe(56);
   expect(field.shadowRoot!.querySelectorAll('input')).toHaveLength(2);
   expect(field.shadowRoot!.querySelector('vyp-ha-select')).toBeNull();
+  for (const id of ['hour', 'minute']) {
+    const digit = input(field, id).getBoundingClientRect();
+    expect([digit.width, digit.height, digit.top - box.top]).toEqual([40, 48, 4]);
+  }
+  field.state = timeFieldState({...field.state, placeholderLabels: true});
+  await field.updateComplete;
+  expect(input(field, 'minute').getBoundingClientRect().height).toBe(48);
+  const minuteSegment = input(field, 'minute').parentElement!;
+  await userEvent.click(minuteSegment, {position: {x: 20, y: 1}});
+  expect(field.shadowRoot?.activeElement).toBe(input(field, 'minute'));
   field.dir = 'rtl';
   expect(input(field, 'hour').getBoundingClientRect().left).toBeLessThan(input(field, 'minute').getBoundingClientRect().left);
 });

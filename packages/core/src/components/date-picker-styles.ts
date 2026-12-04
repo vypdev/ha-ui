@@ -56,7 +56,7 @@ export const datePickerStyles = css`
   button:focus-visible { outline: 2px solid var(--accent-color, var(--primary-color, #03a9f4)); outline-offset: -2px; }
   button:disabled { opacity: .5; cursor: not-allowed; }
   .icon { flex: none; display: grid; place-items: center; inline-size: min(48px, 16%); block-size: 48px; border-radius: 50%; }
-  .icon:not(:disabled):hover, .day:not(:disabled):hover { background-color: var(--ha-color-fill-primary-quiet-hover, #03a9f41a); }
+  .icon:not(:disabled):hover, .day:not(:disabled, [aria-pressed=true]):hover { background-color: var(--ha-color-fill-primary-quiet-hover, #03a9f41a); }
   :host(:dir(rtl)) .directional svg { transform: scaleX(-1); }
   .day { display: grid; place-items: center; margin-inline: auto; inline-size: min(100%, 32px); block-size: 32px; border-radius: 50%; line-height: normal; }
   .day:focus-visible { outline-offset: 2px; }

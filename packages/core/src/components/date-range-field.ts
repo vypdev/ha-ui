@@ -114,8 +114,7 @@ export class HaDateRangeField extends LitElement {
     .surface:not([data-toolbar]) .day[data-outside]:not([aria-pressed=true]) { color: var(--vyp-ha-text-secondary, var(--secondary-text-color, #595959)); }
     .surface[data-toolbar] .day[data-outside]:not([aria-pressed=true], :disabled) { opacity: var(--_vyp-ha-date-range-adjacent-day-opacity, .5); }
     td[data-band] .day { inline-size: 100%; block-size: 40px; border-radius: 0; }
-    td[data-band] .day[aria-pressed=true]:hover { background: var(--primary-color, #00639c); }
-    .surface[data-toolbar] td[data-band] .day[aria-pressed=true]:hover { color: var(--primary-text-color, #141414); }
+    .surface[data-toolbar][data-range-complete] .day[aria-pressed=true]:hover { color: var(--primary-text-color, #141414); }
     td[data-band=start] .day { border-start-start-radius: 50%; border-end-start-radius: 50%; }
     td[data-band=end] .day { border-start-end-radius: 50%; border-end-end-radius: 50%; }
     .times { display: flex; flex-direction: column; align-self: center; gap: var(--ha-space-2, 8px); max-inline-size: 100%; }
@@ -338,11 +337,13 @@ export class HaDateRangeField extends LitElement {
     const draft = this.#draft(picker);
     const {incomplete, outOfOrder, rangeUnderflow, rangeOverflow} = dateRangeValidity(draft, this.state);
     const message = outOfOrder ? labels.order : rangeUnderflow || rangeOverflow ? labels.bounds : '';
-    const canConfirm = draft.start !== null && draft.end !== null && message === '';
+    const completeRange = draft.start !== null && draft.end !== null;
+    const canConfirm = completeRange && message === '';
     const current = dateRangeFormValue(this.value);
     const selected = (preset: DateRangePreset) => dateRangeFormValue(preset.value) === current;
     return html`<dialog id="picker" part="dialog" data-mode=${picker.mode} aria-modal="true" aria-label=${labels.title}>
-      <div class="surface" part="surface" ?data-presets=${presets.length > 0} ?data-toolbar=${this.state.appearance === 'toolbar'}>
+      <div class="surface" part="surface" ?data-presets=${presets.length > 0}
+        ?data-toolbar=${this.state.appearance === 'toolbar'} ?data-range-complete=${completeRange}>
         ${picker.mode === 'sheet' ? html`<div class="handle" aria-hidden="true"></div>` : nothing}
         <div class="picker" part="picker">
           ${presets.length === 0 ? nothing : html`<div class="presets" part="presets" role="group" aria-label=${labels.presets}>
