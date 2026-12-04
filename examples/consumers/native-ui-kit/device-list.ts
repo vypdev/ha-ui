@@ -1,3 +1,4 @@
+import Fuse from 'fuse.js';
 import {dataTableState, type DataTableCell, type DataTableColumnLayout, type DataTableSort} from '@vypdev/ha-ui/data-table-contracts';
 import {formatStateDisplay, stateDisplayState} from '@vypdev/ha-ui/dashboard-contracts';
 import {dialogState} from '@vypdev/ha-ui/dialog-contracts';
@@ -42,6 +43,21 @@ const batteryPaths = {
 
 function validTimestamp(value: number | undefined): value is number {
   return typeof value === 'number' && Number.isFinite(new Date(value).getTime());
+}
+
+function filterRegistryEntries<Entry>(entries: readonly Entry[], query: string, fields: (entry: Entry) => readonly string[]) {
+  const normalize = (value: string) => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+  const needle = normalize(query.trim());
+  if (!needle) return entries;
+  const terms = needle.split(/\s+/u);
+  const searchable = entries.map(entry => ({entry, fields: fields(entry).map(normalize)}));
+  const exact = searchable.filter(row => terms.every(term => row.fields.some(field => field.includes(term))));
+  if (exact.length) return exact.map(row => row.entry);
+
+  const fuse = new Fuse(searchable, {keys: ['fields'], threshold: 0.2, ignoreLocation: true, shouldSort: false,
+    minMatchCharLength: terms.some(term => term.length === 1) ? 1 : 2});
+  const expression = terms.length === 1 ? terms[0]! : {$and: terms.map(term => ({fields: term}))};
+  return fuse.search(expression).map(({item}) => item.entry);
 }
 
 function batteryValue(value: Device['battery']) {
@@ -367,12 +383,14 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
     });
     const groupColumn = groupBy;
     groupsBeforeSearch = groupColumn === null ? [] : [...new Set(entries.map(({groupCells}) => groupCells[groupColumn] ?? null))];
-    const matches = entries.filter(({device, groupCells, parentName}) => {
-      const searchTerms = [device.name, device.entityId, groupCells.area ?? copy.unassigned];
-      if (registry) searchTerms.push(groupCells.integration ?? '', groupCells.floor ?? '', parentName ?? '',
-        device.registration?.model ?? '', device.registration?.manufacturer ?? '', device.registration?.version ?? '');
-      return searchTerms.some(value => value.toLocaleLowerCase(locale).includes(needle));
-    });
+    const matches = registry
+      ? filterRegistryEntries(entries, query, ({device, groupCells, parentName}) => [
+        device.name, groupCells.area ?? copy.unassigned, groupCells.integration ?? '',
+        groupCells.floor ?? '', parentName ?? '', device.registration?.model ?? '',
+        device.registration?.manufacturer ?? '', device.registration?.version ?? '',
+      ])
+      : entries.filter(({device, groupCells}) => [device.name, device.entityId, groupCells.area ?? copy.unassigned]
+        .some(value => value.toLocaleLowerCase(locale).includes(needle)));
     const filtered = matches.map(({device}) => device);
     if (registry) {
       updateIcons(filtered, dark);

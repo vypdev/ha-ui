@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {cp, mkdir, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import type {Browser, FrameLocator, Locator, Page} from 'playwright';
 import {build, preview} from 'vite';
 
@@ -1079,6 +1080,13 @@ async function exerciseDeviceRelationships(page: Page, url: string) {
   await thumbnail.evaluate(image => (image as HTMLImageElement).decode());
   assert.match((await thumbnail.getAttribute('src'))!, /context-light\.svg$/u);
   const query = table.getByRole('searchbox', {name: 'Search devices'});
+  const orderedDevices = () => table.locator('.row-command').evaluateAll(rows => rows.map(row => row.textContent?.trim()));
+  await query.fill('chíld   Diagnostics');
+  await child.waitFor();
+  assert.deepEqual(await orderedDevices(), ['Child sensor']);
+  await query.fill('sensorx Diagnotics');
+  await child.waitFor();
+  assert.deepEqual(await orderedDevices(), ['Child sensor']);
   await query.fill('Via bridge');
   await bridgeRow.waitFor();
   await child.waitFor({state: 'hidden'});
@@ -1094,7 +1102,6 @@ async function exerciseDeviceRelationships(page: Page, url: string) {
 
   const sortBy = (column: string) => table.getByRole('button', {name: `Sort by ${column}`, exact: true});
   const sortOption = (column: string) => table.getByRole('menuitemradio', {name: column, exact: true});
-  const orderedDevices = () => table.locator('.row-command').evaluateAll(rows => rows.map(row => row.textContent?.trim()));
   await sortBy('Device').press('Enter');
   for (const column of ['Firmware', 'Created', 'Modified', 'Status']) await sortOption(column).waitFor();
   await sortOption('Created').click();
@@ -1523,7 +1530,7 @@ async function exerciseRegistryFacetFilters(page: Page, url: string) {
   await query.fill('Fixture device 3');
   await table.getByRole('button', {name: 'Fixture device 3', exact: true}).waitFor();
   assert.equal(await query.getAttribute('placeholder'), 'Search 3 devices');
-  assert.equal(await table.locator('.data-row').count(), 1);
+  assert.deepEqual(await table.locator('.row-command').allTextContents(), ['Fixture device 3', 'Fixture device 63']);
   await activeFilters.click();
   await command('Show 3 results').waitFor();
   await command('Clear filters: Status').click();
@@ -1881,7 +1888,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     </script></html>`);
   const outDir = join(source, 'dist');
   const base = '/api/hassio_ingress/reference-pages/';
-  await build({root: source, configFile: false, base: './', logLevel: 'error', build: {
+  await build({root: source, configFile: false, base: './', logLevel: 'error',
+    resolve: {alias: {'fuse.js': fileURLToPath(import.meta.resolve('fuse.js'))}}, build: {
     outDir, rolldownOptions: {input: [join(source, 'index.html'), sameDocumentHtml, registryScrollHtml, registryDeviceContextHtml, registryDeviceRelationshipsHtml]},
   }});
   const server = await preview({root: source, configFile: false, base, build: {outDir}, logLevel: 'error', preview: {host: '127.0.0.1', port: 0}});
@@ -1940,6 +1948,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
       registryColumns: {wideProportionalSizing: true, compactFixedBatteryWidth: 101, retainedHiddenColumn: true,
         metadataSearch: true, secondaryCellOpensDetailWithSearchRetained: true,
         searchPlaceholderUsesFilterCount: true, localizedSearchPlaceholder: true},
+      registrySearch: {crossColumnTerms: true, accentInsensitive: true, fuzzyFallback: true},
       registrySurface: {matchesTable: true, listFillsWideAndCompactViewport: true, darkRtl: true, scopedAcrossNavigation: true,
         standaloneAndSeparateOriginFrame: true},
       registryHeader: {leadingLink: true, compactRtl: true, focusOnResize: true, resetInOverflow: true},

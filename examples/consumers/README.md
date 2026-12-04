@@ -49,6 +49,12 @@ retry. `?locale=es&theme=dark&dir=rtl` selects a Spanish, dark, right-to-left
 initial appearance. All devices and readings are sample data. Saved changes
 live in the current app instance and reset when it reloads.
 
+Open the device list with `?list=registry` to try the Home Assistant search
+behavior. All words must match across the device name and its searchable
+metadata. Search ignores accents and uses Fuse.js for typo tolerance when no
+exact result exists. The example applies this policy to its own data through
+the kit's controlled search component.
+
 On the Workshop device, `Add label` can assign an existing label or open the
 creation dialog with the search text as a suggested name. Activating a selected
 label opens its name, icon, color and description. Saving that dialog updates
