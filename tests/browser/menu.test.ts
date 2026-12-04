@@ -38,9 +38,12 @@ test('menu links keep the native focus outline and directional chevrons across g
  expect(divider.tabIndex).toBe(-1);
  expect(chevron.getAttribute('aria-hidden')).toBe('true');
  expect(chevron.getAttribute('focusable')).toBe('false');
- expect(getComputedStyle(chevron).transform).toBe('none');
+ const visiblePaths=()=>[...chevron.querySelectorAll('path')].filter(path=>getComputedStyle(path).display!=='none');
+ expect(visiblePaths().map(path=>path.getAttribute('data-direction'))).toEqual(['ltr']);
+ menu.lang='ar';
  menu.dir='rtl';
- expect(getComputedStyle(chevron).transform).toBe('matrix(-1, 0, 0, 1, 0, 0)');
+ expect(visiblePaths().map(path=>path.getAttribute('d'))).toEqual(['M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z']);
+ expect(getComputedStyle(chevron).transform).toBe('none');
  expect(active(menu)).toBe('link');
  await userEvent.keyboard('{ArrowDown}');
  expect(active(menu)).toBe('reload');

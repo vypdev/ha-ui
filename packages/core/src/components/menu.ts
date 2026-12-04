@@ -36,7 +36,7 @@ export class HaMenu extends LitElement {
   .separator{display:grid;align-items:center;flex:none;block-size:var(--ha-space-2,8px);}
   .separator::before{content:'';border-block-start:1px solid var(--wa-color-surface-border,var(--ha-color-border-neutral-quiet,#e6e6e6));}
   .navigation-chevron{flex:none;inline-size:24px;block-size:24px;margin-inline-start:.75em;fill:var(--ha-color-text-secondary,var(--secondary-text-color,#5e5e5e));}
-  .navigation-chevron:dir(rtl){transform:scaleX(-1);}
+  .navigation-chevron:dir(ltr) [data-direction=rtl],.navigation-chevron:dir(rtl) [data-direction=ltr]{display:none;}
  `;
  readonly #id='vyp-ha-menu-'+ ++HaMenu.#nextId;
  #state:MenuState|undefined;#triggerState:ButtonState|undefined;#active:string|null=null;#edge:'first'|'last'='first';#focusNeeded=false;#generation=0;
@@ -123,7 +123,12 @@ export class HaMenu extends LitElement {
   if(match!==null){this.#active=match;this.#focusItem();this.requestUpdate();}
  };
  #contents(item:MenuItem){
-  return html`${item.iconPath===null?nothing:html`<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d=${item.iconPath}></path></svg></span>`}<span class="label">${item.label}</span>${item.navigationChevron?html`<svg class="navigation-chevron" part="navigation-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"></path></svg>`:nothing}`;
+  // Material Design Icons by Pictogrammers, Apache 2.0. See packages/core/NOTICE.
+  const chevron=item.navigationChevron?html`<svg class="navigation-chevron" part="navigation-chevron"
+    viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path data-direction="ltr"
+      d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"></path><path data-direction="rtl"
+      d="M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z"></path></svg>`:nothing;
+  return html`${item.iconPath===null?nothing:html`<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d=${item.iconPath}></path></svg></span>`}<span class="label">${item.label}</span>${chevron}`;
  }
  protected render(){
   const state=this.#state;if(state===undefined)return nothing;

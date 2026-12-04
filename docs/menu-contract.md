@@ -57,7 +57,9 @@ fail with the bounded `invalid_menu` error.
 
 Set `separatorBefore: true` on an item to start a new visual group. The
 separator has no focus target. A link can set `navigationChevron: true` to
-show a decorative chevron that follows the current text direction.
+show a decorative chevron that follows the current text direction. Each
+direction uses its matching Material Design Icons path. The path follows
+direction changes while the menu stays open.
 
 For mutually exclusive commands, set `checked` to `true` or `false`. These
 commands expose `menuitemradio` and announce the accepted choice. At most one

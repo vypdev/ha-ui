@@ -16847,6 +16847,43 @@
     },
     "scope": "The two archives contain the same 494 files by path and SHA-256. The appearance regression uses desktop engines and a separately served synthetic iframe. Physical mobile, Companion and native Arabic menu acceptance remain separate."
   },
+  "nativeArabicDeviceRegistryMenus": {
+    "reference": "Isolated Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The disposable profile selected Arabic before new browser contexts navigated to the stock device registry. Each case verified Arabic in the frontend locale and document language, with RTL set by Home Assistant. The original profile preference was restored after the captures.",
+    "referenceSources": {
+      "language": "https://github.com/home-assistant/frontend/blob/20261028.8/src/state/translations-mixin.ts",
+      "nextIcon": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-icon-next.ts",
+      "deviceActions": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/config/devices/ha-config-device-page.ts"
+    },
+    "baselineRevision": "0dd21216020f05aa3b2bd9bf9fbbc3cb794ed502",
+    "candidate": "Menu displays the corresponding Material Design Icons chevron path for the inherited text direction. CSS switches the path when direction changes in an open menu and keeps the existing icon size and accessible content.",
+    "matrix": {
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "widthsCssPixels": [320, 360, 768, 1280],
+      "viewportHeightCssPixels": 840,
+      "themeModes": ["light", "dark"],
+      "platform": "macOS ARM64, device pixel ratio 1",
+      "pairedMenus": 48,
+      "matchedAnchorRelativeBounds": 48,
+      "matchedKeyboardFocusAndEscapeReturn": 48,
+      "matchedChevronFrames": 72,
+      "exactWholeMenuCropsBeforeAndAfter": {"resting": [26, 32], "firstFocus": [16, 22], "nextFocus": [16, 22]},
+      "exactWebKitToolbarCropsBeforeAndAfter": {"resting": [0, 6], "firstFocus": [0, 6], "nextFocus": [0, 6]},
+      "maxWebKitChevronChangedPixelsBeforeAndAfter": {"resting": [6, 0], "firstFocus": [5, 0], "nextFocus": [6, 0]},
+      "interiorExactCropsAfterExcludingEightPixelPerimeter": 144,
+      "maximumResidualPixelsAtPerimeter": 75
+    },
+    "fontControl": "The installed example used its ordinary Roboto stylesheet and platform fallback. Loading the optional Noto Arabic font in the Chromium 360 light toolbar comparison changed the menu width from 208.984375 to 227.65625 CSS pixels.",
+    "scope": "The installed reference app received equivalent Arabic item labels, icons and inert actions. The stock toolbar pointed left on entry. Earlier measurements with RTL applied after mounting the English page sampled a right-pointing icon. The Arabic comparison covers the open menu surfaces and keyboard input in desktop engines.",
+    "sourceVerification": {"tests": 3177, "testFiles": 233, "coverageAllMetricsPercent": 100},
+    "receiptSha256": {
+      "nativeMenus": "ed7ef6c9ec8201e1653c413ec3f600be25d8e10c002e737b98bf60f3aec54d68",
+      "installedComparison": "606730e215695de1578d4200578e6afe95978ab1bb08551a9b2c0ee817fa643a",
+      "chevronDiagnostic": "852db9f704ad9f0217f030a4710f5f6183154b235007c8ef147bc117aa3c6ff2",
+      "baselineCoreArchive": "6edf59dfc0b82f7f7884e88fbb7d8e22d07d9bb0668994289f0a6dcbe8975884",
+      "candidateCoreArchive": "12da80de4d994958fc9727f6c73197ff8fec6813322da26710440ec015e856a4",
+      "candidateMenuSource": "82b18a4c1328d028ce6d6960a7a10fd8bd60df46bb9c2cc4b34e46a2d3ba1c14"
+    }
+  },
   "deviceRegistryOpenMenuQualification": {
     "baselineRevision": "d5e2b9f12d81dfb801ae839bfc85e1c7e794f6e1",
     "reference": "Home Assistant Core 2026.11.3 / frontend 20261028.8. The disposable lab opened the service information and toolbar menus through the live registry. Captured actions were only inspected. The installed reference app received equivalent labels, icons, separators and navigation affordances with inert mock destinations.",
@@ -16872,7 +16909,7 @@
       "chromiumLtrFocusedToolbarChangedPixelsPerCropAfter": [3, 2, 3, 2],
       "focusedSecondToolbarItemChangedPixelsAt360Ltr": {"Chromium": 1, "Firefox": 0, "WebKit": 5}
     },
-    "limits": "RTL was applied to the already mounted English reference. The stock next icon chooses its direction at construction, so the 24 RTL toolbar crops retain the original right-pointing glyph. Outside that glyph's 24 by 24 pixel rectangle, each RTL toolbar crop differs by at most four pixels. The matrix uses desktop engines and viewport overrides.",
+    "limits": "RTL was applied to the already mounted English reference. The stock next icon chooses its direction at construction, so the 24 RTL toolbar crops retain the original right-pointing glyph. Outside that glyph's 24 by 24 pixel rectangle, each RTL toolbar crop differs by at most four pixels. See nativeArabicDeviceRegistryMenus for RTL at startup. The matrix uses desktop engines and viewport overrides.",
     "receiptSha256": {
       "nativeMenus": "8713fedd4fca19bff244180983838c6cf3d18860485582d95d42f277d3ac0546",
       "installedComparison": "b24192e9b97dd83f1c921dfc8ca6d0e725754cab2988b374b9836f75537f6113",
