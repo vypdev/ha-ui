@@ -8,3 +8,6 @@ export class Chip implements OnChanges,OnDestroy {
  readonly #stop=this.#renderer.listen(this.#host,'ha-chip-request',(event:ChipRequestEvent)=>{if(event.composedPath()[0]!==this.#host)return;const detail=chipIntent(event.detail);this.request.emit(event);if(!event.defaultPrevented)this.intent.emit(detail);});
  ngOnChanges():void{this.#renderer.setProperty(this.#host,'state',this.state);}ngOnDestroy():void{this.#stop();}
 }
+
+@Component({selector:'vyp-ha-chip-set',standalone:true,template:'<ng-content />'})
+export class ChipSet {}

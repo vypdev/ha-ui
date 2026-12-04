@@ -2,7 +2,8 @@ import '@vypdev/ha-ui/theme.css';
 import {afterEach, describe, expect, test, vi} from 'vitest';
 import {userEvent} from 'vitest/browser';
 import {chipState, badgeState, type ChipState, type BadgeState, type ChipIntent, type BadgeIntent} from '../../packages/core/src/chip-badge-contracts.js';
-import {registerChip, type HaChip, type ChipRequestEvent} from '../../packages/core/src/components/chip.js';
+import type {HaChip, ChipRequestEvent} from '../../packages/core/src/components/chip.js';
+import {registerChipSet} from '../../packages/core/src/components/chip-set.js';
 import {registerBadge, type HaBadge, type BadgeRequestEvent} from '../../packages/core/src/components/badge.js';
 export interface ChipBadgeOptions {
   kind: 'chip' | 'badge'; chip: ChipState; badge: BadgeState;
@@ -19,7 +20,7 @@ export const badgeModel = (patch: Record<string, unknown> = {}) => badgeState({i
 export function chipBadgeAdapterCases(mount: (target: HTMLElement, options: ChipBadgeOptions) => Promise<ChipBadgeMount>) {
   for (const kind of ['chip', 'badge'] as const) describe(kind, () => {
     let view: ChipBadgeMount | undefined;
-    const register = () => kind === 'chip' ? registerChip() : registerBadge();
+    const register = () => kind === 'chip' ? registerChipSet() : registerBadge();
     const eventName = kind === 'chip' ? 'ha-chip-request' : 'ha-badge-request';
     const expected = kind === 'chip' ? {id: 'room', kind: 'select', selected: true} : {id: 'climate'};
     async function attach(patch: Partial<ChipBadgeOptions> = {}) {
@@ -34,6 +35,12 @@ export function chipBadgeAdapterCases(mount: (target: HTMLElement, options: Chip
       expect(host.state).toEqual(kind === 'chip' ? chipModel() : badgeModel());
       expect(host.id).toBe('bound-compact'); expect(host.classList.contains('compact')).toBe(true); expect(host.lang).toBe('en'); expect(host.dir).toBe('ltr');
       await expect.element(native()).toHaveAccessibleName(kind === 'chip' ? 'Living room' : 'Climate 21 °C');
+      if (kind === 'chip') {
+        const group = host.parentElement as HTMLElement;
+        await expect.element(group).toHaveAccessibleName('Bound chips');
+        expect(group.getAttribute('role')).toBe('toolbar');
+        expect(host.tabIndex).toBe(0);
+      }
     });
     test('native activation observes then accepts exactly one frozen intent without optimistic state', async () => {
       register(); const order: string[] = [], observe = vi.fn(() => order.push('observe')), accept = vi.fn((_detail: ChipIntent | BadgeIntent) => order.push('accept'));

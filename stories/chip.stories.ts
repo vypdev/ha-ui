@@ -1,6 +1,6 @@
 import type {Meta,StoryObj} from '@storybook/web-components-vite';
 import {expect,waitFor} from 'storybook/test';
-import {initialArgs,renderExample,type Args} from './chip.example.js';
+import {initialArgs,renderExample,renderToolbar,type Args} from './chip.example.js';
 import type {HaChip} from '@vypdev/ha-ui/chip';
 const meta={title:'Primitives/Chip',component:'vyp-ha-chip',tags:['autodocs'],args:initialArgs,argTypes:{kind:{control:'select',options:['status','assist','filter','input']},last:{table:{disable:true}},removed:{table:{disable:true}}},parameters:{docs:{description:{component:'Public inert status, native command, controlled filter selection and independent localized removal. Applications accept selection and own collection removal; the renderer never changes either implicitly.'}}},render:renderExample} satisfies Meta<Args>;
 export default meta;type Story=StoryObj<Args>;
@@ -15,3 +15,4 @@ export const Disabled:Story={args:{disabled:true,selected:true}};
 export const Canceled:Story={args:{cancel:true},play:async({canvasElement})=>{const host=canvasElement.querySelector<HaChip>('vyp-ha-chip')!;await host.updateComplete;const before=canvasElement.querySelector('[role=status]')!.textContent;host.click();await waitFor(()=>expect(canvasElement.querySelector('[role=status]')!.textContent).not.toBe(before));expect(host.state!.selected).toBe(false);}};
 export const Rtl:Story={args:{kind:'input',rtl:true,icon:true}};
 export const SpanishDarkNarrow:Story={args:{kind:'input',longLabel:true,icon:true},globals:{locale:'es',theme:'dark',width:'narrow',motion:'reduced'}};
+export const Toolbar:Story={render:renderToolbar};

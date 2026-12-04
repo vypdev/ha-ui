@@ -56,6 +56,8 @@ export {default as Expansion} from './Expansion.svelte';
 export type {MenuProps,ExpansionProps} from './types.js';
 
 export {default as Chip} from './Chip.svelte';
+export {default as ChipSet} from './ChipSet.svelte';
+export type {ChipSetProps} from './types.js';
 
 export {default as Badge} from './Badge.svelte';
 

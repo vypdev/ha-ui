@@ -269,6 +269,10 @@
       "types": "./dist/components/chip.d.ts",
       "import": "./dist/components/chip.js"
     },
+    "./chip-set": {
+      "types": "./dist/components/chip-set.d.ts",
+      "import": "./dist/components/chip-set.js"
+    },
     "./badge": {
       "types": "./dist/components/badge.d.ts",
       "import": "./dist/components/badge.js"

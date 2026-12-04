@@ -186,13 +186,14 @@ createApp({setup(){
  visible.value?h(Expansion,{id:'bound-expansion',lang:spanish.value?'es':'en',state:expansionBindingModel(spanish.value,expanded.value,disabled.value),onExpandedRequest:observe,onExpandedChange:accept},{default:()=>h('input',{'aria-label':'Expansion draft',defaultValue:'Draft'}),leading:()=>h('span','+'),actions:()=>h(Button,{...nativeHostAttributes,state:buttonState({label:'Expansion secondary action'}),onPress:()=>secondary.value++})}):null]);
 }}).mount(expansionTarget);
 
-import {registerChip,type ChipRequestEvent} from '@vypdev/ha-ui/chip';
+import type {ChipRequestEvent} from '@vypdev/ha-ui/chip';
+import {registerChipSet} from '@vypdev/ha-ui/chip-set';
 import {registerBadge,type BadgeRequestEvent} from '@vypdev/ha-ui/badge';
 import type {ChipIntent} from '@vypdev/ha-ui/chip-badge-contracts';
 import {compactFilterModel,compactInputModel,compactBadgeModel} from './model.js';
-registerChip();registerBadge();
+registerChipSet();registerBadge();
 
-import {Chip,Badge} from '@vypdev/ha-ui-vue';
+import {Chip,ChipSet,Badge} from '@vypdev/ha-ui-vue';
 const compactTarget=document.createElement('section');document.body.append(compactTarget);
 createApp(defineComponent({setup(){
  const selected=ref(false),reject=ref(false),disabled=ref(false),visible=ref(true),spanish=ref(false),requests=ref(0),accepted=ref(0),removals=ref(0),badgeRequests=ref(0),badgeAccepted=ref(0);
@@ -200,7 +201,10 @@ createApp(defineComponent({setup(){
  return()=>h('section',{'data-vyp-ha-context':'standalone','data-vyp-ha-theme':spanish.value?'dark':'light'},[
  ...[['Compact selected',String(selected.value)],['Compact chip requests',String(requests.value)],['Compact chip accepted',String(accepted.value)],['Compact removals',String(removals.value)],['Compact badge requests',String(badgeRequests.value)],['Compact badge accepted',String(badgeAccepted.value)]].map(([label,value])=>h('output',{'aria-label':label},value)),
  ...[['Reject compact changes',()=>{reject.value=!reject.value;}],['Toggle compact disabled',()=>{disabled.value=!disabled.value;}],['Toggle compact components',()=>{visible.value=!visible.value;}],['Compact Spanish',()=>{spanish.value=!spanish.value;}]].map(([label,action])=>h('button',{type:'button',onClick:action as ()=>void},String(label))),
- visible.value?h('div',null,[h(Chip,{id:'bound-filter-chip',lang:spanish.value?'es':'en',state:compactFilterModel(spanish.value,selected.value,disabled.value),onRequest:observe,onIntent:accept}),h(Chip,{id:'bound-input-chip',lang:spanish.value?'es':'en',state:compactInputModel(spanish.value,disabled.value),onRequest:observe,onIntent:accept}),h(Badge,{id:'bound-badge',lang:spanish.value?'es':'en',state:compactBadgeModel(spanish.value,disabled.value),onPressRequest:badgeObserve,onPress:()=>{badgeAccepted.value++;}})]):null]);
+ visible.value?h('div',null,[h(ChipSet,{'aria-label':'Compact filters',dir:spanish.value?'rtl':'ltr'}, {default:()=>[
+  h(Chip,{id:'bound-filter-chip',lang:spanish.value?'es':'en',state:compactFilterModel(spanish.value,selected.value,disabled.value),onRequest:observe,onIntent:accept}),
+  h(Chip,{id:'bound-input-chip',lang:spanish.value?'es':'en',state:compactInputModel(spanish.value,disabled.value),onRequest:observe,onIntent:accept})]}),
+  h(Badge,{id:'bound-badge',lang:spanish.value?'es':'en',state:compactBadgeModel(spanish.value,disabled.value),onPressRequest:badgeObserve,onPress:()=>{badgeAccepted.value++;}})]):null]);
 }})).mount(compactTarget);
 
 import {settingsSectionState,formRowState,pageActionsState} from '@vypdev/ha-ui/settings-contracts';

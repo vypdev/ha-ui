@@ -49,6 +49,7 @@ export class HaChip extends LitElement {
     this.#state = next;
     this.setAttribute('data-vyp-ha-chip-kind', next.kind);
     this.toggleAttribute('data-vyp-ha-chip-selected', next.selected);
+    this.toggleAttribute('data-vyp-ha-chip-disabled', next.disabled);
     for (const control of this.shadowRoot?.querySelectorAll<HTMLButtonElement>('button') ?? []) control.disabled = next.disabled;
     this.requestUpdate('state', previous);
   }

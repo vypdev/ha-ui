@@ -221,20 +221,23 @@ class ExpansionFixture{
 }
 document.body.append(document.createElement('expansion-fixture'));void bootstrapApplication(ExpansionFixture);
 
-import {registerChip,type ChipRequestEvent} from '@vypdev/ha-ui/chip';
+import type {ChipRequestEvent} from '@vypdev/ha-ui/chip';
+import {registerChipSet} from '@vypdev/ha-ui/chip-set';
 import {registerBadge,type BadgeRequestEvent} from '@vypdev/ha-ui/badge';
 import type {ChipIntent} from '@vypdev/ha-ui/chip-badge-contracts';
 import {compactFilterModel,compactInputModel,compactBadgeModel} from './model.js';
-registerChip();registerBadge();
+registerChipSet();registerBadge();
 
-import {Chip,Badge} from '@vypdev/ha-ui-angular';
-@Component({selector:'compact-fixture',standalone:true,imports:[Chip,Badge],template:`
+import {Chip,ChipSet,Badge} from '@vypdev/ha-ui-angular';
+@Component({selector:'compact-fixture',standalone:true,imports:[Chip,ChipSet,Badge],template:`
 <section data-vyp-ha-context="standalone" [attr.data-vyp-ha-theme]="spanish()?'dark':'light'">
 <output aria-label="Compact selected">{{selected()}}</output><output aria-label="Compact chip requests">{{requests()}}</output><output aria-label="Compact chip accepted">{{accepted()}}</output><output aria-label="Compact removals">{{removals()}}</output><output aria-label="Compact badge requests">{{badgeRequests()}}</output><output aria-label="Compact badge accepted">{{badgeAccepted()}}</output>
 <button type="button" (click)="toggleReject()">Reject compact changes</button><button type="button" (click)="toggleDisabled()">Toggle compact disabled</button><button type="button" (click)="toggleVisible()">Toggle compact components</button><button type="button" (click)="toggleSpanish()">Compact Spanish</button>
 @if(visible()){
+<vyp-ha-chip-set aria-label="Compact filters" [attr.dir]="spanish()?'rtl':'ltr'">
 <vyp-ha-chip id="bound-filter-chip" [attr.lang]="spanish()?'es':'en'" [state]="filter()" (request)="observe($event)" (intent)="accept($event)"></vyp-ha-chip>
 <vyp-ha-chip id="bound-input-chip" [attr.lang]="spanish()?'es':'en'" [state]="input()" (request)="observe($event)" (intent)="accept($event)"></vyp-ha-chip>
+</vyp-ha-chip-set>
 <vyp-ha-badge id="bound-badge" [attr.lang]="spanish()?'es':'en'" [state]="badge()" (pressRequest)="badgeObserve($event)" (press)="badgeAccept()"></vyp-ha-badge>
 }</section>`})
 class CompactFixture{

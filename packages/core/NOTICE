@@ -237,11 +237,13 @@ Compact chip/badge paint adapts Home Assistant frontend20261028.8 (Apache-2.0):
 https://github.com/home-assistant/frontend/blob/20261028.8/src/components/chips/ha-chip-base.ts
 https://github.com/home-assistant/frontend/blob/20261028.8/src/components/chips/ha-filter-chip.ts
 https://github.com/home-assistant/frontend/blob/20261028.8/src/components/chips/ha-input-chip.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/chips/ha-chip-set.ts
 https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-badge.ts
 Modifications: frozen controlled data-only contracts; inert status; native sibling
 chip commands, accepted selection and explicit localized removal; native badge
 buttons; app-owned selection/removal and routing/operations. Label sizing derives
-from the HA font token rather than an unrelated app document root. Check/close
+from the HA font token rather than an unrelated app document root. The chip
+toolbar coordinates direct chips and restores each author's tab index on exit. Check/close
 SVG paths adapt the already-attributed Material Design Icons7.4.47 Apache-2.0
 source; full Apache licence is retained in LICENSES. No HA/WebAwesome runtime,
 entity lookup, authentication, household operation or persistence is imported.

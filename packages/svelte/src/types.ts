@@ -184,6 +184,7 @@ export interface ExpansionProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'c
 import type {ChipState,ChipIntent} from '@vypdev/ha-ui/chip-badge-contracts';
 import type {ChipRequestEvent} from '@vypdev/ha-ui/chip';
 export interface ChipProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'|'style'|'lang'|'dir'> {state:ChipState;onRequest?:(event:ChipRequestEvent)=>void;onIntent?:(detail:ChipIntent)=>void;}
+export interface ChipSetProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'|'style'|'lang'|'dir'|'aria-label'|'aria-labelledby'> {children?:Snippet;}
 
 import type {BadgeState,BadgeIntent} from '@vypdev/ha-ui/chip-badge-contracts';
 import type {BadgeRequestEvent} from '@vypdev/ha-ui/badge';

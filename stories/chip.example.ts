@@ -21,3 +21,23 @@ export const renderExample=(controls:Args,context:{globals:Record<string,unknown
   </section>`;
  });
 };
+
+export const renderToolbar=(controls:Args,context:{globals:Record<string,unknown>}):HTMLElement=>{
+ const settings=catalogSettings(context.globals),spanish=settings.locale==='es';
+ const label=spanish?'Filtros de zona':'Area filters';
+ return catalogExample(controls,(args,setArgs)=>{
+  const request=(event:ChipRequestEvent)=>{
+   const intent=chipIntent(event.detail);
+   if(intent.kind==='select')setArgs({...args,selected:intent.selected});
+   else if(intent.kind==='remove')setArgs({...args,removed:true});
+  };
+  return html`
+  <vyp-ha-chip-set aria-label=${label} dir=${args.rtl?'rtl':nothing}>
+   <vyp-ha-chip .state=${chipState({id:'living',kind:'filter',label:copy[settings.locale].label,selected:args.selected})}
+    @ha-chip-request=${request}></vyp-ha-chip>
+   <vyp-ha-chip .state=${chipState({id:'garden',kind:'filter',label:spanish?'Jardín':'Garden',disabled:true})}></vyp-ha-chip>
+   ${args.removed?nothing:html`<vyp-ha-chip .state=${chipState({id:'kitchen',kind:'input',label:spanish?'Cocina':'Kitchen',removeLabel:spanish?'Quitar cocina':'Remove kitchen'})}
+    @ha-chip-request=${request}></vyp-ha-chip>`}
+  </vyp-ha-chip-set>`;
+ });
+};

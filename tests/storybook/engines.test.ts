@@ -101,9 +101,15 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     const textArea=await exerciseCatalogTextAreas(page,origin,resolve('test-results'),engine);
     await visit(page,origin,'primitives-chip--default');await page.locator('vyp-ha-chip .primary').press('Space');await page.waitForFunction(()=>document.querySelector('vyp-ha-chip')!.state!.selected===false);
     await visit(page,origin,'primitives-chip--input');await page.getByRole('button',{name:'Remove Living room',exact:true}).press('Enter');await page.waitForFunction(()=>document.querySelector('vyp-ha-chip')===null);await page.getByRole('button',{name:'Restore chip',exact:true}).click();await page.locator('vyp-ha-chip .remove').waitFor();
+    await visit(page,origin,'primitives-chip--toolbar','&globals=locale:en;theme:light;motion:reduced');
+    const toolbar=page.getByRole('toolbar',{name:'Area filters'}), livingRoom=toolbar.getByRole('button',{name:'Living room',exact:true});
+    await livingRoom.press('End');const removal=toolbar.getByRole('button',{name:'Remove kitchen',exact:true});
+    assert.equal(await removal.evaluate(button=>button.matches(':focus')),true);
+    await page.keyboard.press('Enter');await removal.waitFor({state:'detached'});
+    assert.equal(await toolbar.locator(':scope > vyp-ha-chip[tabindex="0"]').count(),1);
     await visit(page,origin,'primitives-badge--default');assert.equal(await page.locator('vyp-ha-badge button,[role=button]').count(),0);
     await visit(page,origin,'primitives-badge--icon-only','&globals=locale:es;theme:dark;width:narrow;motion:reduced');await page.evaluate(()=>{const host=document.querySelector('vyp-ha-badge')!;host.setAttribute('data-native-requests','0');host.addEventListener('ha-badge-request',()=>host.setAttribute('data-native-requests',String(Number(host.getAttribute('data-native-requests'))+1)));});await page.getByRole('button',{name:'Detalles de la aplicación',exact:true}).press('Space');assert.equal(await page.locator('vyp-ha-badge').getAttribute('data-native-requests'),'1');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
-    const compact={nativeFilterKeyboard:true,applicationRemovalAndRestore:true,inertBadgeStatus:true,namedSpanishDarkBadgeKeyboard:true,noDocumentOverflow:true};
+    const compact={nativeFilterKeyboard:true,applicationRemovalAndRestore:true,chipSetToolbar:true,inertBadgeStatus:true,namedSpanishDarkBadgeKeyboard:true,noDocumentOverflow:true};
     await visit(page,origin,'composition-settings--default','&globals=locale:en;theme:light;motion:reduced');
     const settingsField=page.getByRole('textbox',{name:'Application name',exact:true});await settingsField.fill('Studio');await page.getByRole('button',{name:'Save',exact:true}).click();await page.getByRole('status').filter({hasText:'Preferences saved in this example.'}).waitFor();
     assert.deepEqual(await page.locator('form').evaluate(form=>[...new FormData(form as HTMLFormElement)]),[['application-name','Studio'],['notifications','on']]);

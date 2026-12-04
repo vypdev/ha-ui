@@ -144,6 +144,61 @@ async function exerciseCompactState(original:Page,candidate:Page,output:string,e
    return{engine,theme,state:state.id,reference:a,actual:b,...frames,originalFocusHistory,initialFocusFrames,policy:'Separate immutable original and clean installed runtimes. Every pixel must match one raw whole original frame exactly.'};
  },focusCapture?.kind==='first-tab-full-raster'?focusCapture.browser:undefined);
 }
+
+export async function exerciseChipSet(original:Page,candidate:Page,output:string,engine:string,theme:string,narrow:boolean){
+ return isolatedTransientState(original,candidate,async(reference,installed)=>{
+  async function prepare(page:Page,stock:boolean){
+   await transientView(page,{narrow,rtl:narrow});
+   await page.evaluate(async({stock,narrow})=>{
+    const definitions=[
+     {id:'living',kind:'filter',label:'Living room',disabled:false,removeLabel:''},
+     {id:'garden',kind:'assist',label:'Unavailable',disabled:true,removeLabel:''},
+     {id:'kitchen',kind:'input',label:'Kitchen sensors',disabled:false,removeLabel:'Remove kitchen sensors'},
+    ] as const;
+    const group=document.createElement(stock?'ha-chip-set':'vyp-ha-chip-set');
+    group.setAttribute('aria-label','Area filters');group.style.inlineSize='100%';
+    const children=definitions.map(({kind,label,id,disabled,removeLabel})=>{
+     const chip=document.createElement(stock?'ha-'+kind+'-chip':'vyp-ha-chip');chip.id=id;
+     if(stock){const native=chip as OriginalCompact;native.textContent=label;native.disabled=disabled;
+      if(removeLabel)native.setAttribute('aria-label-remove',removeLabel);}
+     else (chip as HaChip).state={id,label,kind,disabled,removeLabel,removeOnly:false,selected:false,iconPath:null};
+     return chip as OriginalCompact|HaChip;
+    });
+    group.append(...children);
+    const fixture=document.getElementById('fixture')!;
+    fixture.style.width=narrow?'min(240px,100%)':'min(480px,100%)';
+    fixture.replaceChildren(group);
+    const after=document.createElement('button');after.id='group-after';after.type='button';after.textContent='After toolbar';
+    after.style.cssText='position:fixed;left:4px;bottom:4px';fixture.after(after);
+    await Promise.all(children.map(chip=>chip.updateComplete));
+   },{stock,narrow});
+   const toolbar=page.getByRole('toolbar',{name:'Area filters'});
+   await toolbar.waitFor();
+   await page.waitForFunction(()=>['living','garden','kitchen'].map(id=>document.getElementById(id)!.tabIndex).join(',')==='0,-1,-1');
+   return toolbar.evaluate(group=>{
+    const list=[...group.children];const boxes=list.map(item=>{const b=item.getBoundingClientRect();return[b.x,b.y,b.width,b.height];});
+    const style=getComputedStyle(group);
+    return {boxes,gap:style.columnGap,wrap:style.flexWrap,direction:style.direction,rows:new Set(boxes.map(box=>box[1])).size};
+   });
+  }
+  const native=await prepare(reference,true),actual=await prepare(installed,false);
+  assert.deepEqual(actual,native);assert.equal(actual.rows,narrow?2:1);assert.equal(actual.gap,'8px');
+  const state=narrow?'narrow-rtl':'wide-ltr';
+  const frames=await transientFrames(reference,installed,output,'chip-set',engine,theme,state,{native,actual});
+  async function keyboard(page:Page){
+   const tab=engine==='webkit'&&process.platform==='darwin'?'Alt+Tab':'Tab';
+   const focus=async(selector:string)=>assert.equal(await page.locator(selector).evaluate(node=>node.matches(':focus')),true);
+   await page.locator('#before').focus();await page.keyboard.press(tab);await focus('#living .primary');
+   await page.keyboard.press(narrow?'ArrowLeft':'ArrowRight');await focus('#kitchen .primary');
+   await page.keyboard.press('End');await focus('#kitchen .remove');
+   await page.keyboard.press('Home');await focus('#living .primary');
+   await page.keyboard.press(tab);await focus('#group-after');
+  }
+  await keyboard(reference);await keyboard(installed);
+  return {engine,theme,state,component:'chip-set',native,actual,keyboard:true,...frames};
+ });
+}
+
 export async function exerciseCompactVisual(original:Page,candidate:Page,output:string,engine:string,theme:string,family:'chip'|'badge'){
   const states = family === 'chip' ? chipVisualStates : badgeVisualStates;
   const capture = (state: CompactVisualState) => exerciseCompactState(original, candidate, output, engine, theme, family, state);
@@ -163,6 +218,7 @@ export async function exerciseCompactVisual(original:Page,candidate:Page,output:
     }
     index++;
   }
+  if(family==='chip')for(const narrow of [false,true])receipts.push(await exerciseChipSet(original,candidate,output,engine,theme,narrow));
   return receipts;
 }
 

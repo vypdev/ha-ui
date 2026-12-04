@@ -195,6 +195,9 @@
       "@vypdev/ha-ui/chip": [
         "./packages/core/src/components/chip.ts"
       ],
+      "@vypdev/ha-ui/chip-set": [
+        "./packages/core/src/components/chip-set.ts"
+      ],
       "@vypdev/ha-ui/badge": [
         "./packages/core/src/components/badge.ts"
       ],

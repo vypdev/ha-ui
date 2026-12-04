@@ -37,7 +37,7 @@
  let notice=$state<'alert'|'status'|'closed'>('alert');
  function settingsSave(event:SubmitEvent){event.preventDefault();settingsSaved=JSON.stringify([...new FormData(event.currentTarget as HTMLFormElement)]);settingsSubmits++;}
 
- import {Chip,Badge} from '@vypdev/ha-ui-svelte';
+ import {Chip,ChipSet,Badge} from '@vypdev/ha-ui-svelte';
  import {compactFilterModel,compactInputModel,compactBadgeModel} from './model.js';
  import type {ChipRequestEvent} from '@vypdev/ha-ui/chip';
  import type {BadgeRequestEvent} from '@vypdev/ha-ui/badge';
@@ -242,7 +242,13 @@ import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
 <section data-vyp-ha-context="standalone" data-vyp-ha-theme={compactSpanish?'dark':'light'}>
 <output aria-label="Compact selected">{String(compactSelected)}</output><output aria-label="Compact chip requests">{compactRequests}</output><output aria-label="Compact chip accepted">{compactAccepted}</output><output aria-label="Compact removals">{compactRemovals}</output><output aria-label="Compact badge requests">{compactBadgeRequests}</output><output aria-label="Compact badge accepted">{compactBadgeAccepted}</output>
 <button type="button" onclick={()=>compactReject=!compactReject}>Reject compact changes</button><button type="button" onclick={()=>compactDisabled=!compactDisabled}>Toggle compact disabled</button><button type="button" onclick={()=>compactVisible=!compactVisible}>Toggle compact components</button><button type="button" onclick={()=>compactSpanish=!compactSpanish}>Compact Spanish</button>
-{#if compactVisible}<Chip id="bound-filter-chip" lang={compactSpanish?'es':'en'} state={compactFilterModel(compactSpanish,compactSelected,compactDisabled)} onRequest={compactObserve} onIntent={compactAccept}/><Chip id="bound-input-chip" lang={compactSpanish?'es':'en'} state={compactInputModel(compactSpanish,compactDisabled)} onRequest={compactObserve} onIntent={compactAccept}/><Badge id="bound-badge" lang={compactSpanish?'es':'en'} state={compactBadgeModel(compactSpanish,compactDisabled)} onPressRequest={compactBadgeObserve} onPress={()=>compactBadgeAccepted++}/>{/if}
+{#if compactVisible}
+ <ChipSet aria-label="Compact filters" dir={compactSpanish?'rtl':'ltr'}>
+  <Chip id="bound-filter-chip" lang={compactSpanish?'es':'en'} state={compactFilterModel(compactSpanish,compactSelected,compactDisabled)} onRequest={compactObserve} onIntent={compactAccept}/>
+  <Chip id="bound-input-chip" lang={compactSpanish?'es':'en'} state={compactInputModel(compactSpanish,compactDisabled)} onRequest={compactObserve} onIntent={compactAccept}/>
+ </ChipSet>
+ <Badge id="bound-badge" lang={compactSpanish?'es':'en'} state={compactBadgeModel(compactSpanish,compactDisabled)} onPressRequest={compactBadgeObserve} onPress={()=>compactBadgeAccepted++}/>
+{/if}
 </section>
 
 <section><button type="button" onclick={()=>settingsSpanish=!settingsSpanish}>Settings Spanish</button><button type="button" onclick={()=>settingsVisible=!settingsVisible}>Toggle settings components</button><output aria-label="Settings saved">{settingsSaved}</output><output aria-label="Settings submits">{settingsSubmits}</output>

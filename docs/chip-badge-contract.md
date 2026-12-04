@@ -182,8 +182,23 @@ The command appearance requires `kind: 'action'`. Set `--badge-color` to
 color the icon or the command. The default `appearance: 'pill'` supplies
 the 36 px dashboard badge.
 
-Soft-disabled/elevated/filled chips, arbitrary nested content, chip-set toolbar
-coordination, picture badges and HA entity presentation are outside this baseline.
+## Chip toolbar
+
+Call `registerChipSet()` from `@vypdev/ha-ui/chip-set` at the client boundary.
+It also registers the individual Chip. Place the chips directly inside
+`<vyp-ha-chip-set aria-label="Area filters">` or use `ChipSet` in React, Vue,
+Angular or Svelte. The group exposes a named toolbar and wraps its children at
+the available width with the Home Assistant spacing token.
+
+Tab enters at one enabled chip and leaves for the next control. Left and Right
+follow the reading direction and wrap around the group. Home and End reach the
+ends. An input chip keeps its separate remove command. Hidden, disabled and
+inert status chips are skipped. The group manages chip `tabindex` while mounted
+and restores the original attributes when the chips leave the toolbar. Selection
+and removal still use the existing application-owned `ha-chip-request` intent.
+
+Soft-disabled/elevated/filled chips, arbitrary nested content, picture badges
+and HA entity presentation are outside this baseline.
 The installed controls passed 32 desktop keyboard journeys with native 200%
 tab zoom in Chromium and Firefox, including a 320 px viewport and RTL.
 Desktop Safari passed 24 additional trusted keyboard journeys at native 200%

@@ -45,7 +45,7 @@ export {Tooltip} from './tooltip.js';
 export {Menu} from './menu.js';
 export {Expansion} from './expansion.js';
 
-export {Chip} from './chip.js';
+export {Chip, ChipSet} from './chip.js';
 
 export {Badge} from './badge.js';
 

@@ -68,9 +68,19 @@ export const qualifyPackedBadge=(root:string)=>qualifyPackedTransient(root,'badg
 /** Each selected adapter owns real application state; these journeys run against its clean compiled archive. */
 export async function exerciseFrameworkCompact(page:Page){
  const filter=page.locator('#bound-filter-chip .primary'),input=page.locator('#bound-input-chip .remove'),badge=page.locator('#bound-badge button');
+ const inputPrimary=page.locator('#bound-input-chip .primary');
+ const active=async(locator:typeof filter)=>assert.equal(await locator.evaluate(el=>el.matches(':focus')),true);
  const read=async(label:string)=>(await page.getByLabel(label,{exact:true}).textContent())!,click=async(label:string)=>page.getByRole('button',{name:label,exact:true}).click();
  const output=async(label:string,value:string)=>{await page.waitForFunction(({label,value})=>document.querySelector('[aria-label="'+label+'"]')!.textContent===value,{label,value});assert.equal(await read(label),value);};
  await filter.waitFor();await input.waitFor();await badge.waitFor();
+ const toolbar=page.getByRole('toolbar',{name:'Compact filters'});
+ assert.equal(await toolbar.locator(':scope > vyp-ha-chip[tabindex="0"]').count(),1);
+ await page.getByRole('button',{name:'Compact Spanish',exact:true}).focus();
+ await page.keyboard.press('Tab');await active(filter);
+ await page.keyboard.press('ArrowRight');await active(inputPrimary);
+ await page.keyboard.press('End');await active(input);
+ await page.keyboard.press('Home');await active(filter);
+ await page.keyboard.press('Tab');await active(badge);
  await filter.press('Enter');await page.waitForFunction(()=>document.querySelector('[aria-label="Compact selected"]')!.textContent==='true');assert.equal(await read('Compact chip requests'),'1');assert.equal(await read('Compact chip accepted'),'1');
  await click('Reject compact changes');await filter.press('Space');await output('Compact chip requests','2');assert.equal(await read('Compact chip requests'),'2');assert.equal(await read('Compact selected'),'true');assert.equal(await read('Compact chip accepted'),'1');
  await input.click();await output('Compact chip requests','3');assert.equal(await read('Compact chip requests'),'3');assert.equal(await read('Compact removals'),'0');assert.equal(await page.locator('#bound-input-chip').count(),1);
@@ -78,9 +88,10 @@ export async function exerciseFrameworkCompact(page:Page){
  await badge.press('Enter');await output('Compact badge accepted','1');assert.equal(await read('Compact badge requests'),'1');assert.equal(await read('Compact badge accepted'),'1');await click('Reject compact changes');await badge.press('Space');await output('Compact badge requests','2');assert.equal(await read('Compact badge requests'),'2');assert.equal(await read('Compact badge accepted'),'1');await click('Reject compact changes');
  await click('Toggle compact disabled');await page.waitForFunction(()=>document.querySelector<HaChip>('#bound-filter-chip')!.focusTarget!.disabled);await filter.evaluate(e=>(e as HTMLButtonElement).click());await badge.evaluate(e=>(e as HTMLButtonElement).click());assert.equal(await read('Compact chip requests'),'4');assert.equal(await read('Compact badge requests'),'2');await click('Toggle compact disabled');
  await click('Compact Spanish');await page.waitForFunction(()=>document.querySelector<HaChip>('#bound-filter-chip')!.state!.label==='Salón');assert.equal(await page.locator('#bound-filter-chip').getAttribute('lang'),'es');assert.equal(await input.getAttribute('aria-label'),'Quitar Salón');assert.ok((await badge.textContent())!.includes('Clima'));
+ assert.equal(await toolbar.getAttribute('dir'),'rtl');await filter.focus();await page.keyboard.press('ArrowLeft');await active(inputPrimary);
  const retained=await filter.elementHandle();assert.ok(retained);try{
   await click('Toggle compact components');await page.waitForFunction(()=>document.getElementById('bound-filter-chip')===null);await retained.evaluate(e=>(e as HTMLButtonElement).click());assert.equal(await read('Compact chip requests'),'4');assert.equal(await read('Compact badge requests'),'2');
   await click('Toggle compact components');await filter.waitFor();await filter.press('Enter');await page.waitForFunction(()=>document.querySelector('[aria-label="Compact selected"]')!.textContent==='false');assert.equal(await read('Compact chip requests'),'5');assert.equal(await read('Compact chip accepted'),'3');assert.equal(await retained.evaluate(e=>e.isConnected),false);
  }finally{await retained.dispose();}
- return{actualCompiledBinding:true,nativeKeyboard:true,acceptedSelection:true,canceledSelection:true,controlledLocalizedRemoval:true,nativeBadgeCommand:true,cancellationBeforeAcceptance:true,disabledSilent:true,runtimeSpanish:true,detachedSilent:true,singularRemount:true};
+ return{actualCompiledBinding:true,nativeKeyboard:true,chipSetRovingFocus:true,acceptedSelection:true,canceledSelection:true,controlledLocalizedRemoval:true,nativeBadgeCommand:true,cancellationBeforeAcceptance:true,disabledSilent:true,runtimeSpanish:true,detachedSilent:true,singularRemount:true};
 }

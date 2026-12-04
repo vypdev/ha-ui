@@ -1,9 +1,10 @@
 
-import {registerChip,type ChipRequestEvent} from '@vypdev/ha-ui/chip';
+import type {ChipRequestEvent} from '@vypdev/ha-ui/chip';
+import {registerChipSet} from '@vypdev/ha-ui/chip-set';
 import {registerBadge,type BadgeRequestEvent} from '@vypdev/ha-ui/badge';
 import type {ChipIntent} from '@vypdev/ha-ui/chip-badge-contracts';
 import {compactFilterModel,compactInputModel,compactBadgeModel} from './model.js';
-registerChip();registerBadge();
+registerChipSet();registerBadge();
 import {registerMenu} from '@vypdev/ha-ui/menu';
 import {registerExpansion} from '@vypdev/ha-ui/expansion';
 registerMenu();registerExpansion();

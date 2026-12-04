@@ -6,3 +6,7 @@ export const Chip=defineComponent({name:'HaUiChip',inheritAttrs:false,props:{sta
  const element=shallowRef<HaChip|null>(null),apply=()=>{element.value!.state=props.state;},handle=(event:ChipRequestEvent)=>{if(event.composedPath()[0]!==element.value)return;const detail=chipIntent(event.detail);emit('request',event);if(!event.defaultPrevented)emit('intent',detail);};
  onMounted(()=>{apply();element.value!.addEventListener('ha-chip-request',handle);});watch(()=>props.state,apply,{flush:'post'});onBeforeUnmount(()=>element.value!.removeEventListener('ha-chip-request',handle));return()=>h('vyp-ha-chip',{...nativeHostAttributes(attrs),ref:element});
 }});
+
+export const ChipSet=defineComponent({name:'HaUiChipSet',inheritAttrs:false,setup(_, {attrs,slots}){
+ return()=>h('vyp-ha-chip-set',nativeHostAttributes(attrs),slots.default?.());
+}});

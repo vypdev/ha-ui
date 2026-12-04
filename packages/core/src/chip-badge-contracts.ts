@@ -43,7 +43,7 @@ function record(raw: unknown, keys: readonly string[], required: readonly string
 }
 function identifier(id: unknown): string {return rowPressDetail({id, kind: 'action'}).id;}
 
-/** Literal compact presentation. Acceptance, collection removal and cross-chip focus stay app-owned. */
+/** Literal compact presentation. The application owns selection acceptance and collection removal. */
 export function chipState(raw: unknown): ChipState {
   return guard('invalid_chip', () => {
     const {id, label, kind = 'status', selected = false, disabled = false,

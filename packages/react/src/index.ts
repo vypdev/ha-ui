@@ -76,8 +76,8 @@ export type {MenuProps} from './menu.js';
 export {Expansion} from './expansion.js';
 export type {ExpansionProps} from './expansion.js';
 
-export {Chip} from './chip.js';
-export type {ChipProps} from './chip.js';
+export {Chip, ChipSet} from './chip.js';
+export type {ChipProps, ChipSetProps} from './chip.js';
 
 export {Badge} from './badge.js';
 export type {BadgeProps} from './badge.js';

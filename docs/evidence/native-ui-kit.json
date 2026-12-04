@@ -20891,5 +20891,31 @@
       "replay": "1762eb5ace9818605f6f5e35b64668d6a887d3593b11730e66160599f4c2553c"
     },
     "remaining": "Default first-Tab equality in a fitted root document and testing on physical Linux graphics hardware stay open."
+  },
+  "chipToolbarQualification": {
+    "referenceFrontend": "20261028.8",
+    "referenceSource": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/chips/ha-chip-set.ts",
+    "originalProvenanceSha256": "52c47356f793f44f47889f2565a1f8061fe6b85ce5f8f7a7fdabe33b59a19f7d",
+    "coreCohortSourceSha256": "3692996949baeb72cd3879b145b96593cff10c3fd54aba1be8308f741e86f431",
+    "packageSha256": {
+      "core": "4035124c4bda4a137969e9eb9e6881034d3b200782ac5cf387e88102d2153b78",
+      "angular": "c9d76f1e5b390dd4cdced214eb1e7febc389008f87e85bab0f5876aa77d692e2",
+      "react": "a3436ceea43089b9771e8dbe8cbe791d8c66a040a31cb29d16e95c160993b608",
+      "svelte": "64ee4b9716b564b66e05f15fc48f498b7a96c8a0d65d549e254b491153d2cf9e",
+      "vue": "306ef0d2a2347d7c4081f55be6ae463ee96c3a7655f8179a1c722eb840d4dd5f"
+    },
+    "independentOriginal": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "layouts": [{"viewportCssPixels": [960,400], "direction": "ltr", "rows": 1}, {"viewportCssPixels": [320,400], "direction": "rtl", "rows": 2}],
+      "themes": ["light", "dark"],
+      "wholeViewportRestFramesExact": [12,12],
+      "keyboardJourneysPassedPerRenderer": 12,
+      "assertions": "Independent pinned Home Assistant and the installed SDK render the same named toolbar, gap, wrapping and chip positions. Tab enters at one enabled chip and exits the toolbar. Directional navigation skips a disabled chip, End reaches the named removal button and Home returns to the first chip.",
+      "receiptSha256": "9ca4209e6d7eedcfc7b52757b862658bde940cc0612c63c04470ac079f8ebce6"
+    },
+    "compiledBindings": {"frameworks": ["Angular", "React", "Svelte", "Vue"], "browser": "Chromium 156.0.8078.4", "receiptSha256": "945a1f4646e46b75d0d7a482eada2241781c4ea6b34f3a375336526d50920bb5"},
+    "compiledCatalog": {"browsers": ["Chromium", "Firefox", "WebKit"], "testsPassed": 4, "story": "primitives-chip--toolbar", "receiptSha256": "1385e32e4d0cb420152db805a3a49bc088cc34eb508d89911c52f3267eb90a11"},
+    "sourceValidation": {"strictTypeCheck": "passed", "sourceTestsPassed": 3192, "testFilesPassed": 234, "coverageAllFourMetricsPercent": 100, "coverageSha256": "9e72f063e9f5bdbf21ce9bfb32aebe0104dea72ab1e4c8964ec58840e4dbbc5a"},
+    "remaining": "Focus-frame equality in fitted Linux documents, physical devices and the matching-revision workflow require separate qualification."
   }
 }

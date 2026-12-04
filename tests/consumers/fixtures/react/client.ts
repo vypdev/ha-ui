@@ -189,20 +189,24 @@ function ExpansionFixture(){
 }
 const expansionTarget=document.createElement('section');document.body.append(expansionTarget);createRoot(expansionTarget).render(createElement(StrictMode,null,createElement(ExpansionFixture)));
 
-import {registerChip,type ChipRequestEvent} from '@vypdev/ha-ui/chip';
+import type {ChipRequestEvent} from '@vypdev/ha-ui/chip';
+import {registerChipSet} from '@vypdev/ha-ui/chip-set';
 import {registerBadge,type BadgeRequestEvent} from '@vypdev/ha-ui/badge';
 import type {ChipIntent} from '@vypdev/ha-ui/chip-badge-contracts';
 import {compactFilterModel,compactInputModel,compactBadgeModel} from './model.js';
-registerChip();registerBadge();
+registerChipSet();registerBadge();
 
-import {Chip,Badge} from '@vypdev/ha-ui-react';
+import {Chip,ChipSet,Badge} from '@vypdev/ha-ui-react';
 function CompactFixture(){
  const[selected,setSelected]=useState(false),[reject,setReject]=useState(false),[disabled,setDisabled]=useState(false),[visible,setVisible]=useState(true),[spanish,setSpanish]=useState(false),[requests,setRequests]=useState(0),[accepted,setAccepted]=useState(0),[removals,setRemovals]=useState(0),[badgeRequests,setBadgeRequests]=useState(0),[badgeAccepted,setBadgeAccepted]=useState(0);
  const observe=(event:ChipRequestEvent)=>{setRequests(v=>v+1);if(reject)event.preventDefault();},accept=(detail:ChipIntent)=>{setAccepted(v=>v+1);if(detail.kind==='select')setSelected(detail.selected);if(detail.kind==='remove')setRemovals(v=>v+1);},badgeObserve=(event:BadgeRequestEvent)=>{setBadgeRequests(v=>v+1);if(reject)event.preventDefault();};
  return createElement('section',{'data-vyp-ha-context':'standalone','data-vyp-ha-theme':spanish?'dark':'light'},
  ...[['Compact selected',String(selected)],['Compact chip requests',String(requests)],['Compact chip accepted',String(accepted)],['Compact removals',String(removals)],['Compact badge requests',String(badgeRequests)],['Compact badge accepted',String(badgeAccepted)]].map(([label,value])=>createElement('output',{'aria-label':label,key:label},value)),
  ...[['Reject compact changes',()=>setReject(v=>!v)],['Toggle compact disabled',()=>setDisabled(v=>!v)],['Toggle compact components',()=>setVisible(v=>!v)],['Compact Spanish',()=>setSpanish(v=>!v)]].map(([label,action])=>createElement('button',{key:String(label),type:'button',onClick:action as ()=>void},String(label))),
- visible?createElement('div',null,createElement(Chip,{id:'bound-filter-chip',lang:spanish?'es':'en',state:compactFilterModel(spanish,selected,disabled),onRequest:observe,onIntent:accept}),createElement(Chip,{id:'bound-input-chip',lang:spanish?'es':'en',state:compactInputModel(spanish,disabled),onRequest:observe,onIntent:accept}),createElement(Badge,{id:'bound-badge',lang:spanish?'es':'en',state:compactBadgeModel(spanish,disabled),onPressRequest:badgeObserve,onPress:()=>setBadgeAccepted(v=>v+1)})):null);
+ visible?createElement('div',null,createElement(ChipSet,{'aria-label':'Compact filters',dir:spanish?'rtl':'ltr'},
+  createElement(Chip,{id:'bound-filter-chip',lang:spanish?'es':'en',state:compactFilterModel(spanish,selected,disabled),onRequest:observe,onIntent:accept}),
+  createElement(Chip,{id:'bound-input-chip',lang:spanish?'es':'en',state:compactInputModel(spanish,disabled),onRequest:observe,onIntent:accept})),
+  createElement(Badge,{id:'bound-badge',lang:spanish?'es':'en',state:compactBadgeModel(spanish,disabled),onPressRequest:badgeObserve,onPress:()=>setBadgeAccepted(v=>v+1)})):null);
 }
 const compactTarget=document.createElement('section');document.body.append(compactTarget);createRoot(compactTarget).render(createElement(StrictMode,null,createElement(CompactFixture)));
 
