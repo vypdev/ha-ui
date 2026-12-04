@@ -88,9 +88,13 @@ test('commits typed edits once, corrects invalid drafts and preserves finer acce
 test('chooses a time period before a blank hour and recovers after veto', async () => {
   const {field, form} = await mount(null, timeFieldState({...state, clock: 12, clearable: true, hideLabel: true}));
   field.style.setProperty('--card-background-color', '#242424');
+  field.style.setProperty('--ha-color-text-secondary', '#bfbfbf');
+  field.style.setProperty('--secondary-text-color', '#707070');
   const picker = field.shadowRoot!.querySelector('vyp-ha-select')!.shadowRoot!.querySelector('.picker')!;
+  const separator = field.shadowRoot!.querySelector('.separator')!;
   expect(getComputedStyle(picker).backgroundColor).toBe('rgb(36, 36, 36)');
-  expect(getComputedStyle(field.shadowRoot!.querySelector('.separator')!).backgroundColor).toBe('rgb(36, 36, 36)');
+  expect(getComputedStyle(separator).backgroundColor).toBe('rgb(36, 36, 36)');
+  expect(getComputedStyle(separator).color).toBe('rgb(191, 191, 191)');
   const period = page.getByRole('combobox', {name: 'Time period'});
   await userEvent.click(period);
   await userEvent.click(page.getByRole('option', {name: 'PM', exact: true}));
@@ -145,7 +149,11 @@ test('keeps both numeric segments editable beside the time period in a compact f
   const control = field.shadowRoot!.querySelector('[part=control]')!;
   const periodField = field.shadowRoot!.querySelector('vyp-ha-select')!;
   const period = periodField.getBoundingClientRect();
-  expect(control.getBoundingClientRect().width).toBe(204);
+  const periodLabel = periodField.shadowRoot!.querySelector('[part=value]')!;
+  const text = document.createRange();
+  text.selectNodeContents(periodLabel);
+  expect(period.width).toBeCloseTo(text.getBoundingClientRect().width + 64, 1);
+  expect(control.getBoundingClientRect().width).toBeCloseTo(period.width + 119, 1);
   expect(hour.width).toBeGreaterThan(32);
   expect(minute.width).toBeGreaterThan(32);
   expect(minute.right).toBeLessThanOrEqual(period.left);
@@ -157,6 +165,7 @@ test('keeps both numeric segments editable beside the time period in a compact f
   form.style.inlineSize = '180px';
   expect(control.getBoundingClientRect().width).toBe(180);
   expect(form.scrollWidth).toBe(form.clientWidth);
+  expect(periodLabel.scrollWidth).toBeLessThanOrEqual(periodLabel.clientWidth);
 });
 
 test('restores, resets, handles inherited disabled and read-only state, and submits accepted values', async () => {

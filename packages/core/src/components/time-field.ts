@@ -36,12 +36,14 @@ export class HaTimeField extends LitElement {
     .segments {
       display: flex; align-items: stretch; box-sizing: border-box; direction: ltr;
       max-inline-size: 100%; padding-inline-end: 3px; overflow: clip;
+      border-radius: var(--mdc-shape-small, var(--ha-border-radius-sm, 4px));
+      border-end-start-radius: 0; border-end-end-radius: 0;
       /* Use the intended segment widths before shrinking to the available space. */
-      inline-size: calc(60px + (var(--_time-segment-count, 2) - 1) * 64px + 3px + var(--_time-period-width, 0px) + var(--_time-clear-width, 0px));
+      inline-size: calc(60px + (var(--_time-segment-count, 2) - 1) * 64px + 3px + var(--_time-clear-width, 0px));
     }
     .segments:has(#second) { --_time-segment-count: 3; }
     .segments:has(#millisecond) { --_time-segment-count: 4; }
-    .segments:has(vyp-ha-select) { --_time-period-width: 77px; }
+    .segments:has(vyp-ha-select) { inline-size: max-content; }
     .segments:has(.clear) { --_time-clear-width: 36px; }
     .segments .control {
       flex: 0 1 60px; min-inline-size: 0; inline-size: 60px;
@@ -59,17 +61,19 @@ export class HaTimeField extends LitElement {
     .segments input { block-size: 100%; min-block-size: 0; text-align: center; appearance: textfield; }
     .segments[data-placeholder-labels] input { padding-block-start: 0; }
     .segments input::-webkit-inner-spin-button, .segments input::-webkit-outer-spin-button { appearance: none; margin: 0; }
-    .separator, .clear { background: var(--_time-field-surface); border-block-end: 1px solid var(--vyp-ha-border, var(--ha-color-border-neutral-loud, #5e5e5e)); color: var(--vyp-ha-text-secondary, var(--secondary-text-color, #5e5e5e)); }
-    .separator { display: grid; place-items: center; flex: 0 0 12px; margin-inline: -4px; pointer-events: none; }
+    .separator, .clear { background: var(--_time-field-surface); border-block-end: 1px solid var(--vyp-ha-border, var(--ha-color-border-neutral-loud, #5e5e5e)); color: var(--vyp-ha-text-secondary, var(--ha-color-text-secondary, var(--secondary-text-color, #5e5e5e))); }
+    .separator { display: grid; place-items: center; flex: none; inline-size: 12px; margin-inline: -4px; pointer-events: none; }
     vyp-ha-select {
-      flex: 0 1 85px; inline-size: 85px; margin-inline: calc(-1 * var(--ha-space-1, 4px)); padding: 0;
+      /* Keep the period readable while the numeric segments shrink. */
+      container-type: normal; flex: 0 0 auto; inline-size: max-content;
+      margin-inline: calc(-1 * var(--ha-space-1, 4px)); padding: 0;
       --vyp-ha-select-min-inline-size: 3em;
       --vyp-ha-surface: var(--_time-field-surface);
     }
     vyp-ha-select::part(label) { display: none; }
     vyp-ha-select::part(control) { border-radius: 0; }
-    vyp-ha-select::part(select) { padding-inline: var(--ha-space-4, 16px) var(--ha-space-2, 8px); gap: var(--ha-space-1, 4px); }
-    .clear { display: grid; place-items: center; flex: 0 0 36px; border: 0; border-block-end: 1px solid var(--vyp-ha-border, var(--ha-color-border-neutral-loud, #5e5e5e)); border-start-end-radius: var(--ha-border-radius-sm, 4px); cursor: pointer; }
+    vyp-ha-select::part(select) { padding-inline: var(--ha-space-4, 16px) var(--ha-space-2, 8px); gap: var(--ha-space-2, 8px); }
+    .clear { display: grid; place-items: center; flex: none; inline-size: 36px; border: 0; border-block-end: 1px solid var(--vyp-ha-border, var(--ha-color-border-neutral-loud, #5e5e5e)); border-start-end-radius: var(--ha-border-radius-sm, 4px); cursor: pointer; }
     .clear:focus-visible { outline: 2px solid var(--vyp-ha-primary, var(--primary-color, #00639c)); outline-offset: -2px; }
     .clear svg { width: 20px; height: 20px; fill: currentColor; }
     .field[data-disabled] .separator { opacity: .5; }

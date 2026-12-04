@@ -20470,5 +20470,40 @@
     "validation": {"strictTypeCheck": "passed", "sourceTestsPassed": 3180, "testFilesPassed": 233, "coverageAllFourMetricsPercent": 100, "compiledCatalogBrowserTestsPassed": 4},
     "receiptSha256": {"nativeArchiveGeometry": "373c2b8eeb30e6aba7219ae159cfa2322b5aaa1ac5df729b5d2bc4e9f2e66ed4", "installedMatrix": "4196f50fcd27128c26c9900ff06b484d49cf673a458771c90eee17cc364e87b9", "resizeLog": "f2cc3c2ff7441be48c7058a626f492f071198784969fad7491a413149bc086c6", "replay": "279503b0bd384c861cbe7200ce39f13bb1f4b2be259e98f58eaf479a88c75210", "compiledCatalogMatrix": "a04bab8d1740c8ce3ee9a14cd16442dee00be257eeee02800c7a046ef01f8286", "coverage": "1edb70746cda20aae026c0a5d4fd4b7b37b66147de1485935fb935dce8ea4d49"},
     "remaining": "Current package screenshots paired with the original panel, 12-hour text paint, physical touch, virtual keyboards and Companion acceptance remain open."
+  },
+  "historyTimePeriodIntrinsicWidthAndRaster": {
+    "reference": "The archived History time controls from Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The comparison uses the original control geometry and the two archived English desktop crops from historyRangePanelShadowAndMonthCaption.",
+    "baselineRevision": "1dba0e9d25cf6af9118967b06eaa57af3c2ed686",
+    "baselineCoreArchiveSha256": "775520921c2589e7faa88df0769f21f567c052d84380dff2230c3fc31a0ef36a",
+    "candidateCoreArchiveSha256": "770223ab65b6e996d2d4027df321605e6ee35ef1f140fc5dbff4db7998743d1c",
+    "candidateCohort": "sha256:a2b6813235f1c7724b90d54cbd5b2660fc42c5959c8015a9a352d0407eb28ae2",
+    "archiveReproducedOnSecondPack": true,
+    "upstream": {
+      "segmentsAndSeparator": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-base-time-input.ts#L450-L590",
+      "periodPicker": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-picker-field.ts"
+    },
+    "change": "The width of the AM/PM picker follows the selected label and the original spacing. The separator and clear action contribute their explicit widths to the intrinsic size in Chromium, Firefox and WebKit. Narrow forms reserve the period label space while numeric segments shrink. The time group uses the native top corners and the separator uses the Home Assistant secondary text token.",
+    "matrix": {
+      "contexts": 48,
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "locales": ["en", "es", "ar", "he"],
+      "themes": ["light", "dark"],
+      "viewportsCssPixels": [[360, 900], [1280, 900]],
+      "geometryToleranceCssPixels": 0.11,
+      "matchingTimeGroupWidthsBeforeAndAfter": [72, 96],
+      "matchingTimeGroupBoxesBeforeAndAfter": [60, 96],
+      "matchingNumericInputBoxesBeforeAndAfter": [168, 192],
+      "matchingTwelveHourGroupBoxesBeforeAndAfter": [12, 48],
+      "matchingTwentyFourHourGroupBoxesBeforeAndAfter": [48, 48],
+      "method": "Two separate compiled installs use the archived History range, direction, first weekday and preset labels. Geometry compares the numeric inputs and time groups. Pixel comparisons use the same 33456-pixel time region in each English desktop crop. The old package reproduces both archived installed time regions exactly. The new comparison uses the archived original and retains all RGBA differences."
+    },
+    "chromiumEnglishTimeRegion": {
+      "light": {"changedPixelsBeforeAndAfter": [840, 14], "maximumChannelDifferenceBeforeAndAfter": [59, 3]},
+      "dark": {"changedPixelsBeforeAndAfter": [912, 266], "maximumChannelDifferenceBeforeAndAfter": [70, 5]}
+    },
+    "standalone": {"journeysPassed": 9, "formWidthsCssPixels": [180, 220, 400], "assertions": "Both periods fit. Pointer and keyboard change the selected period. Editing minutes preserves fractional seconds and submits the accepted time. Clear returns focus to hours. The numeric segments stay in LTR order inside the Arabic RTL form."},
+    "validation": {"strictTypeCheck": "passed", "sourceTestsPassed": 3180, "testFilesPassed": 233, "coverageAllFourMetricsPercent": 100, "compiledCatalogBrowserTestsPassed": 4},
+    "receiptSha256": {"nativeArchiveGeometry": "373c2b8eeb30e6aba7219ae159cfa2322b5aaa1ac5df729b5d2bc4e9f2e66ed4", "installedMatrix": "9cd77dafc782f77565b03ca9f2b5f6fafa351ae46884c6b73fb5ad8f0dd4fcbb", "standaloneJourneys": "5ccb65c6af1021cad180a0bc32351d70a83fb1260d9ce90f92217ce44edb1852", "replay": "0a5734a877a9d25eeed873867a444d8f84839b07ff008e42b0500df8b80be757", "interactionReplay": "1c076d692703a2837a8adcae8a0cd7500af687ea7736d79e02c47cbe4db34c56", "compiledCatalogMatrix": "a04bab8d1740c8ce3ee9a14cd16442dee00be257eeee02800c7a046ef01f8286", "compiledCatalogBundle": "cf852f71a983e53c947ec322bc8f98f2965116770c6f0d4e7b2dec63a316435c", "coverage": "1edb70746cda20aae026c0a5d4fd4b7b37b66147de1485935fb935dce8ea4d49"},
+    "remaining": "The small English time-region raster differences, additional locale and browser screenshots, whole-panel pixel parity, physical touch, virtual keyboards and Companion acceptance remain open."
   }
 }
