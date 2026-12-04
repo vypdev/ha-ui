@@ -35,6 +35,7 @@ export class HaSections extends LitElement {
       grid-row: span max(1, var(--rows));
       overflow-wrap: anywhere;
     }
+    .cell[hidden] {display: none;}
     .sections:not([data-masonry]) .cell[data-sized] {
       --_tile-fixed-info-gap: 2px;
       --_tile-fixed-info-primary-min-height: var(--ha-space-8, 32px);
@@ -87,7 +88,7 @@ export class HaSections extends LitElement {
 
     const surface = this.renderRoot.querySelector<HTMLElement>('.sections')!;
     const gap = surface.querySelector<HTMLElement>('.row-gap')!;
-    const cells = Array.from(surface.querySelectorAll<HTMLElement>('.cell'));
+    const cells = Array.from(surface.querySelectorAll<HTMLElement>('.cell:not([hidden])'));
     this.#observer = new ResizeObserver(() => {
       // Placing cards changes the measured surface height. Write after observer delivery.
       cancelAnimationFrame(this.#placementFrame);
@@ -128,7 +129,7 @@ export class HaSections extends LitElement {
         aria-label=${label || nothing} ?data-masonry=${layout === 'masonry'} style=${styleMap({'--section-tracks': String(columns)})}>
         ${layout === 'masonry' ? html`<span aria-hidden="true" class="row-gap"></span>` : nothing}
         ${repeat(items, item => item.id, item => html`
-          <div class="cell" part="card" ?data-sized=${item.rows > 0} style=${styleMap({
+          <div class="cell" part="card" ?hidden=${item.hidden} ?data-sized=${item.rows > 0} style=${styleMap({
             '--columns': String(item.columns),
             '--compact-columns': String(item.compactColumns),
             '--rows': String(item.rows),
@@ -165,6 +166,7 @@ export class HaSectionsView extends LitElement {
     }
     .grid[data-dense] {grid-auto-flow: row dense;}
     .panel {grid-column: span var(--span); grid-row: span var(--rows); min-inline-size: 0; --_sections-view-track-limit: initial;}
+    .panel[hidden] {display: none;}
     .panel[data-single] {--_sections-view-track-limit: 12;}
     .measurement {position: absolute; inset: 0; overflow: hidden; visibility: hidden;}
     .metrics {inline-size: var(--ha-view-sections-column-min-width, 320px); block-size: var(--_column-gap);}
@@ -220,7 +222,7 @@ export class HaSectionsView extends LitElement {
 
   protected render() {
     const {items, layout, label, maxColumns} = this.state;
-    const total = items.reduce((sum, item) => sum + item.columns, 0);
+    const total = items.reduce((sum, item) => sum + (item.hidden ? 0 : item.columns), 0);
     const columns = Math.max(1, Math.min(this.#availableColumns, maxColumns, total));
     return html`
       <div class="measurement" aria-hidden="true"><div class="metrics"></div></div>
@@ -230,7 +232,7 @@ export class HaSectionsView extends LitElement {
         <div class="grid" part="grid" ?data-dense=${layout === 'dense'}>
           ${repeat(items, item => item.id, item => {
             const span = Math.min(item.columns, columns);
-            return html`<div class="panel" part="section" ?data-single=${span === 1}
+            return html`<div class="panel" part="section" ?hidden=${item.hidden} ?data-single=${span === 1}
               style=${styleMap({'--span': String(span), '--rows': String(item.rows)})}><slot name=${item.id}></slot></div>`;
           })}
         </div>

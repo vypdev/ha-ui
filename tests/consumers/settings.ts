@@ -33,6 +33,19 @@ export async function exerciseFrameworkSettings(page:Page){
  assert.equal(await sectionGrid.evaluate(grid=>getComputedStyle(grid).getPropertyValue('--tracks').trim()),'24');
  const projected=dashboard.getByRole('button',{name:'Import options',exact:true});
  await projected.focus();
+ const progressNode=await progress.elementHandle();assert.ok(progressNode);
+ const summary=sectionsView.getByText('Import summary',{exact:true});
+ const toggleDetails=page.getByRole('button',{name:'Toggle dashboard details',exact:true});
+ try{
+  await toggleDetails.evaluate(button=>(button as HTMLButtonElement).click());
+  await progress.waitFor({state:'hidden'});await summary.waitFor({state:'hidden'});
+  assert.equal(await progressNode.evaluate(node=>node.isConnected),true);
+  assert.equal(await sectionsView.locator('[part=section]').last().evaluate(node=>node.getBoundingClientRect().height),0);
+  assert.equal(await projected.evaluate(button=>button===document.activeElement),true);
+  await toggleDetails.evaluate(button=>(button as HTMLButtonElement).click());
+  await progress.waitFor();await summary.waitFor();
+  assert.equal(await progress.evaluate((node,initial)=>node===initial,progressNode),true);
+ }finally{await progressNode.dispose();}
  await dashboard.evaluate(host=>{host.style.width='320px';});
  await page.waitForFunction(()=>{
    const cells=document.querySelector('#bound-dashboard')!.shadowRoot!.querySelectorAll('[part=card]');
@@ -279,5 +292,5 @@ export async function exerciseFrameworkSettings(page:Page){
  await toast.getByRole('status').getByText('Settings synced.',{exact:true}).waitFor();
  await toast.getByRole('button',{name:'Close settings notice',exact:true}).press('Space');
  await toast.locator('[part=toast]').waitFor({state:'hidden'});
- return{shellDrawerAndFocus:true,progressUnknownToKnown:true,sectionsResizeAndFocus:true,sectionsViewResizeAndDensePlacement:true,actualCompiledBinding:true,nativeForm:true,nativeKeyboard:true,acceptedValueAndFocusPreserved:true,runtimeSpanish:true,narrow320:true,teardownAndSingularRemount:true,numericControls:{nativeForm:true,negativeDecimal:true,sliderRtlAndEnd:true,controlledVeto:true,reset:true},dateField:{leapDay:true,draftAndVeto:true,nativeFormAndReset:true},dataTable:{sort:true,groups:true,pagination:true,selection:true,rowActionsAndVeto:true},searchFilters:{queryAndVeto:true,modalAndFocusReturn:true,checkedFilter:true,actionRecovery:true},pickers:{entity:true,area:true,icon:true,customIcon:true,generic:true,searchAndVeto:true,unavailable:true},dashboardPresentation:{tile:true,heading:true,units:true,actionVeto:true,independentFeature:true},dateRangeField:{partialDraft:true,controlledVeto:true,leapBoundary:true,nativeFormAndReset:true},timeField:{literalPrecision:true,invalidCorrection:true,controlledVeto:true,nativeReset:true},toastRecovery:true};
+ return{shellDrawerAndFocus:true,progressUnknownToKnown:true,sectionsResizeAndFocus:true,sectionsVisibilityAndIdentity:true,sectionsViewResizeAndDensePlacement:true,actualCompiledBinding:true,nativeForm:true,nativeKeyboard:true,acceptedValueAndFocusPreserved:true,runtimeSpanish:true,narrow320:true,teardownAndSingularRemount:true,numericControls:{nativeForm:true,negativeDecimal:true,sliderRtlAndEnd:true,controlledVeto:true,reset:true},dateField:{leapDay:true,draftAndVeto:true,nativeFormAndReset:true},dataTable:{sort:true,groups:true,pagination:true,selection:true,rowActionsAndVeto:true},searchFilters:{queryAndVeto:true,modalAndFocusReturn:true,checkedFilter:true,actionRecovery:true},pickers:{entity:true,area:true,icon:true,customIcon:true,generic:true,searchAndVeto:true,unavailable:true},dashboardPresentation:{tile:true,heading:true,units:true,actionVeto:true,independentFeature:true},dateRangeField:{partialDraft:true,controlledVeto:true,leapBoundary:true,nativeFormAndReset:true},timeField:{literalPrecision:true,invalidCorrection:true,controlledVeto:true,nativeReset:true},toastRecovery:true};
 }

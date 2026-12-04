@@ -214,7 +214,7 @@ import {settingsSectionState,formRowState,pageActionsState} from '@vypdev/ha-ui/
 import {registerSettingsSection,registerFormRow,registerPageActions} from '@vypdev/ha-ui/settings';
 registerSettingsSection();registerFormRow();registerPageActions();
 
-import {sectionsState,progressState} from '@vypdev/ha-ui';
+import {progressState} from '@vypdev/ha-ui';
 import {registerSections,registerSectionsView} from '@vypdev/ha-ui/sections';
 import {registerProgress} from '@vypdev/ha-ui/progress';
 registerSections();registerSectionsView();registerProgress();
@@ -225,7 +225,7 @@ import {SettingsSection,FormRow,PageActions,Sections,SectionsView,Progress,AppSh
 import {dateFieldState,dateRangeFieldState,dateRangeValue,timeFieldState,numberFieldState,sliderState,toastState,type NumberFieldValue,type DateFieldValue,type TimeFieldValue,type DateRangeValue} from '@vypdev/ha-ui';
 import {registerDateField} from '@vypdev/ha-ui/date-field';
 import {registerHeading,registerStateDisplay,registerTile} from '@vypdev/ha-ui/dashboard';
-import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
+import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,installedSectionCards,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
 import {registerPicker} from '@vypdev/ha-ui/picker';
 import {installedPickers,acceptInstalledPicker,guardInstalledPicker} from './picker-fixture.js';
 import {registerSearchFilters} from '@vypdev/ha-ui/search-filters';
@@ -247,6 +247,7 @@ const startDateState=dateFieldState({label:'Installed start date',min:'2024-02-0
  const brightnessState=sliderState({label:'Installed brightness',step:5});
 function SettingsFixture(){
  const [dashboard,setDashboard]=useState(installedDashboard);
+ const [detailsHidden,setDetailsHidden]=useState(false);
  const [pickers,setPickers]=useState(installedPickers);
  const [search,setSearch]=useState(installedSearch);
  const [table,setTable]=useState(installedTable),[tableAction,setTableAction]=useState('');
@@ -259,11 +260,12 @@ function SettingsFixture(){
  const [notice,setNotice]=useState<'alert'|'status'|'closed'>('alert');
  const [spanish,setSpanish]=useState(false),[visible,setVisible]=useState(true),[name,setName]=useState('Kitchen'),[saved,setSaved]=useState(''),[submits,setSubmits]=useState(0);
  return createElement('section',null,createElement('button',{onClick:()=>setSpanish(!spanish)},'Settings Spanish'),createElement('button',{onClick:()=>setVisible(!visible)},'Toggle settings components'),createElement('output',{'aria-label':'Settings saved'},saved),createElement('output',{'aria-label':'Settings submits'},String(submits)),
+ createElement('button',{type:'button',onClick:()=>setDetailsHidden(hidden=>!hidden)},'Toggle dashboard details'),
  visible?createElement(AppShell,{id:'bound-shell',style:{width:320},state:shellState({title:'App workspace',context:'standalone',drawerOpen}),
   floatingActions:createElement('button',{type:'button'},'Installed floating action'),
   sidebar:createElement('a',{href:'#settings-pane'},'Settings page'),onIntent:detail=>setDrawerOpen(detail.open)}):null,
- visible?createElement(SectionsView,{id:'bound-sections-view',style:{width:800},state:installedSectionsView(spanish)},
-  createElement('div',{slot:'activity'},createElement(Sections,{id:'bound-dashboard',style:{width:500},state:sectionsState({label:'Installed dashboard',layout:'masonry',columns:24,items:[{id:'job',columns:12,compactColumns:12},{id:'controls',columns:12,compactColumns:12}]})},
+ visible?createElement(SectionsView,{id:'bound-sections-view',style:{width:800},state:installedSectionsView(spanish,detailsHidden)},
+  createElement('div',{slot:'activity'},createElement(Sections,{id:'bound-dashboard',style:{width:500},state:installedSectionCards(detailsHidden)},
    createElement('div',{slot:'job'},createElement(Progress,{state:progressState(spanish?{label:'Importación',value:3,max:4}:{label:'Import'})})),
    createElement('button',{slot:'controls',type:'button'},'Import options'))),
   createElement('div',{slot:'summary'},'Import summary')):null,

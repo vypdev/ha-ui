@@ -8,6 +8,7 @@ export interface SectionItem {
   readonly columns: number;
   readonly compactColumns: number;
   readonly rows: number;
+  readonly hidden?: boolean;
 }
 
 export interface SectionsState {
@@ -21,6 +22,7 @@ export interface SectionsViewItem {
   readonly id: string;
   readonly columns: number;
   readonly rows: number;
+  readonly hidden?: boolean;
 }
 
 export interface SectionsViewState {
@@ -55,6 +57,12 @@ function uniqueId(id: unknown, ids: Set<string>): id is string {
   return typeof id === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/u.test(id) && !ids.has(id);
 }
 
+function itemVisibility(hidden: unknown): {hidden?: boolean} {
+  if (hidden === undefined) return {};
+  if (typeof hidden !== 'boolean') throw new SectionsInputError();
+  return {hidden};
+}
+
 export function sectionsState(raw: unknown): SectionsState {
   const {items = [], layout = 'grid', label = '', columns: tracks = SECTION_COLUMNS} = record(raw, ['items', 'layout', 'label', 'columns']);
   if (!Array.isArray(items) || items.length > 128 || (layout !== 'grid' && layout !== 'masonry')
@@ -62,15 +70,15 @@ export function sectionsState(raw: unknown): SectionsState {
 
   const ids = new Set<string>();
   const entries = Array.from(items, item => {
-    const {id, columns = tracks, compactColumns, rows = 0} =
-      record(item, ['id', 'columns', 'compactColumns', 'rows']);
+    const {id, columns = tracks, compactColumns, rows = 0, hidden} =
+      record(item, ['id', 'columns', 'compactColumns', 'rows', 'hidden']);
     if (!uniqueId(id, ids)
       || !span(columns, 1, tracks) || !span(rows, 0, 24)) throw new SectionsInputError();
     const compact = compactColumns === undefined ? Math.min(columns, SECTION_COLUMNS) : compactColumns;
     if (!span(compact, 1, SECTION_COLUMNS)) throw new SectionsInputError();
 
     ids.add(id);
-    return Object.freeze({id, columns, compactColumns: compact, rows});
+    return Object.freeze({id, columns, compactColumns: compact, rows, ...itemVisibility(hidden)});
   });
   const normalized: SectionsState = {items: Object.freeze(entries), layout, label};
   return Object.freeze(tracks === SECTION_COLUMNS ? normalized : {...normalized, columns: tracks});
@@ -83,10 +91,10 @@ export function sectionsViewState(raw: unknown): SectionsViewState {
 
   const ids = new Set(['header', 'footer']);
   const entries = Array.from(items, item => {
-    const {id, columns = 1, rows = 1} = record(item, ['id', 'columns', 'rows']);
+    const {id, columns = 1, rows = 1, hidden} = record(item, ['id', 'columns', 'rows', 'hidden']);
     if (!uniqueId(id, ids) || !span(columns, 1, 128) || !span(rows, 1, 24)) throw new SectionsInputError();
     ids.add(id);
-    return Object.freeze({id, columns, rows});
+    return Object.freeze({id, columns, rows, ...itemVisibility(hidden)});
   });
   return Object.freeze({items: Object.freeze(entries), maxColumns, layout, label});
 }

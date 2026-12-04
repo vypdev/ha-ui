@@ -127,6 +127,41 @@ describe('Dashboard Sections', () => {
     expect(document.activeElement).toBe(focused);
     expect(host.querySelector('[slot="four"] button')).toBe(focused);
   });
+
+  it.each(['grid', 'masonry'] as const)('removes hidden cards from %s while retaining their controls and state', async layout => {
+    const host = await dashboard(layout);
+    const surface = host.shadowRoot!.querySelector('.sections')!;
+    const savedSlot = surface.querySelector('slot[name=one]');
+    const savedButton = host.querySelector<HTMLButtonElement>('[slot=one] button')!;
+    const focused = host.querySelector<HTMLButtonElement>('[slot=two] button')!;
+    savedButton.value = 'Draft';
+    focused.focus();
+    const setVisibility = async (...hidden: string[]) => {
+      host.state = sectionsState({layout, items: items.map(item => ({...item, hidden: hidden.includes(item.id)}))});
+      await host.updateComplete;
+    };
+
+    await setVisibility('one');
+    const visible = () => position(host).filter(cell => cell.width > 0);
+    expect(visible().map(({x,y})=>[x,y])).toEqual([[0,0],[304,0],[0,48]]);
+    await expect.element(page.getByRole('button', {name:'one', exact:true})).not.toBeInTheDocument();
+    expect(savedButton.isConnected).toBe(true);
+    expect(document.activeElement).toBe(focused);
+    await userEvent.keyboard('{Tab}');
+    expect(document.activeElement?.textContent).toBe('three');
+
+    host.dir = 'rtl';
+    host.style.width = '320px';
+    await expect.poll(()=>visible().map(({y})=>y)).toEqual([0,48,96]);
+    await setVisibility(...items.map(item=>item.id));
+    expect(visible()).toEqual([]);
+    expect(surface.getBoundingClientRect().height).toBe(0);
+    await setVisibility();
+    expect(surface.querySelector('slot[name=one]')).toBe(savedSlot);
+    expect(host.querySelector('[slot=one] button')).toBe(savedButton);
+    expect(savedButton.value).toBe('Draft');
+    await expect.element(page.getByRole('button',{name:'one',exact:true})).toBeVisible();
+  });
 });
 
 describe('Dashboard Sections view', () => {
@@ -211,5 +246,35 @@ describe('Dashboard Sections view', () => {
     view.style.inlineSize = '800px';
     await expect.poll(tracks).toBe('24');
     expect(position(section).map(({width}) => width)).toEqual([736]);
+  });
+
+  it('counts only visible sections when fitting columns and keeps the remaining section focused', async () => {
+    const view = document.createElement('vyp-ha-sections-view');
+    view.style.inlineSize = '800px';
+    const panels = [{id:'first'}, {id:'wide',columns:2,rows:2}];
+    const first = document.createElement('button'), wide = document.createElement('input');
+    first.slot='first';first.textContent='First panel';wide.slot='wide';wide.value='Draft';
+    view.append(first,wide); document.body.append(view);
+    const show = async (hidden:boolean) => {
+      view.state=sectionsViewState({layout:'dense',items:[panels[0],{...panels[1],hidden}]});
+      await view.updateComplete;
+    };
+    await show(false);
+    const grid=view.shadowRoot!.querySelector('[part=grid]')!;
+    const columns=()=>getComputedStyle(grid).gridTemplateColumns.split(' ').map(value=>Number.parseFloat(value));
+    await expect.poll(columns).toEqual([352,352]);
+    const projection=grid.querySelector('slot[name=wide]');
+    first.focus();
+    await show(true);
+    expect(columns()).toEqual([500]);
+    expect(grid.getBoundingClientRect().height).toBeCloseTo(first.getBoundingClientRect().height+48,5);
+    expect(document.activeElement).toBe(first);
+    expect(wide.isConnected).toBe(true);
+    await show(false);
+    expect(columns()).toEqual([352,352]);
+    expect(grid.querySelector('slot[name=wide]')).toBe(projection);
+    expect(wide.value).toBe('Draft');
+    await userEvent.keyboard('{Tab}');
+    expect(document.activeElement).toBe(wide);
   });
 });

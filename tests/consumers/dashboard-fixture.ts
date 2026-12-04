@@ -1,6 +1,6 @@
 import {headingState, stateDisplayState, tileState, type DashboardIntent} from '@vypdev/ha-ui/dashboard-contracts';
 import {badgeState} from '@vypdev/ha-ui/chip-badge-contracts';
-import {sectionsViewState} from '@vypdev/ha-ui/sections-contracts';
+import {sectionsState, sectionsViewState} from '@vypdev/ha-ui/sections-contracts';
 import type {TileEvent} from '@vypdev/ha-ui/dashboard';
 
 export const installedDashboardDisplay = stateDisplayState({locale: 'es', state: {kind: 'number', value: 21.5, unit: '°C', precision: 1}});
@@ -11,9 +11,14 @@ const installedDashboardTile = tileState({id: 'installed-temperature', label: 'I
 
 export const installedDashboard = {tile: installedDashboardTile, last: ''};
 
-export function installedSectionsView(spanish: boolean) {
+export function installedSectionsView(spanish: boolean, detailsHidden: boolean) {
   return sectionsViewState({label: spanish ? 'Panel instalado' : 'Installed sections view',
-    layout: spanish ? 'dense' : 'grid', items: [{id: 'activity', columns: 2}, {id: 'summary'}]});
+    layout: spanish ? 'dense' : 'grid', items: [{id: 'activity', columns: 2}, {id: 'summary', hidden: detailsHidden}]});
+}
+
+export function installedSectionCards(detailsHidden: boolean) {
+  return sectionsState({label: 'Installed dashboard', layout: 'masonry', columns: 24,
+    items: [{id: 'job', columns: 12, compactColumns: 12, hidden: detailsHidden}, {id: 'controls', columns: 12, compactColumns: 12}]});
 }
 
 export function guardInstalledDashboard(event: TileEvent): void {

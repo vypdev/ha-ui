@@ -4,8 +4,7 @@
  import {SettingsSection,FormRow,PageActions,Sections,SectionsView,Progress,AppShell,DataTable,SearchFilters,Picker,Heading,StateDisplay,Tile,DateField,DateRangeField,TimeField,NumberField,Slider,Toast} from '@vypdev/ha-ui-svelte';
  import {shellState} from '@vypdev/ha-ui/shell-contracts';
  let settingsDrawer=$state(false);
- import {sectionsState,progressState,dateFieldState,dateRangeFieldState,dateRangeValue,timeFieldState,numberFieldState,sliderState,toastState,type NumberFieldValue,type DateFieldValue,type TimeFieldValue,type DateRangeValue} from '@vypdev/ha-ui';
- const settingsDashboard=sectionsState({label:'Installed dashboard',layout:'masonry',columns:24,items:[{id:'job',columns:12,compactColumns:12},{id:'controls',columns:12,compactColumns:12}]});
+ import {progressState,dateFieldState,dateRangeFieldState,dateRangeValue,timeFieldState,numberFieldState,sliderState,toastState,type NumberFieldValue,type DateFieldValue,type TimeFieldValue,type DateRangeValue} from '@vypdev/ha-ui';
  import {settingsSectionState,formRowState,pageActionsState} from '@vypdev/ha-ui/settings-contracts';
  let settingsSpanish=$state(false),settingsVisible=$state(true),settingsName=$state('Kitchen'),settingsSaved=$state(''),settingsSubmits=$state(0);
  const setpointState=numberFieldState({label:'Installed setpoint',min:-10,max:35,step:0.25,required:true});
@@ -16,7 +15,8 @@
  import type {PickerIntent} from '@vypdev/ha-ui/picker-contracts';
  import {installedPickers,acceptInstalledPicker,guardInstalledPicker} from './picker-fixture.js';
  import type {DashboardIntent} from '@vypdev/ha-ui/dashboard-contracts';
- import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
+ import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,installedSectionCards,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
+ let detailsHidden=$state(false);
  let presentation=$state.raw(installedDashboard);
  function acceptDashboard(detail:DashboardIntent){presentation=acceptInstalledDashboard(presentation,detail);}
  let pickers=$state.raw(installedPickers);
@@ -252,15 +252,16 @@ import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
 </section>
 
 <section><button type="button" onclick={()=>settingsSpanish=!settingsSpanish}>Settings Spanish</button><button type="button" onclick={()=>settingsVisible=!settingsVisible}>Toggle settings components</button><output aria-label="Settings saved">{settingsSaved}</output><output aria-label="Settings submits">{settingsSubmits}</output>
+ <button type="button" onclick={()=>detailsHidden=!detailsHidden}>Toggle dashboard details</button>
  {#snippet shellSidebar()}<a href="#settings-pane">Settings page</a>{/snippet}
  {#snippet floatingAction()}<button type="button">Installed floating action</button>{/snippet}
  {#if settingsVisible}<AppShell id="bound-shell" style="width:320px" state={shellState({title:'App workspace',context:'standalone',drawerOpen:settingsDrawer})}
   sidebar={shellSidebar} floatingActions={floatingAction} onIntent={detail=>settingsDrawer=detail.open}/>{/if}
  {#snippet job()}<Progress state={progressState(settingsSpanish?{label:'Importación',value:3,max:4}:{label:'Import'})}/>{/snippet}
  {#snippet controls()}<button type="button">Import options</button>{/snippet}
- {#snippet activity()}<Sections id="bound-dashboard" style="width:500px" state={settingsDashboard} cards={{job,controls}}/>{/snippet}
+ {#snippet activity()}<Sections id="bound-dashboard" style="width:500px" state={installedSectionCards(detailsHidden)} cards={{job,controls}}/>{/snippet}
  {#snippet summary()}Import summary{/snippet}
- {#if settingsVisible}<SectionsView id="bound-sections-view" style="width:800px" state={installedSectionsView(settingsSpanish)} sections={{activity,summary}}/>{/if}
+ {#if settingsVisible}<SectionsView id="bound-sections-view" style="width:800px" state={installedSectionsView(settingsSpanish,detailsHidden)} sections={{activity,summary}}/>{/if}
 <form onsubmit={settingsSave}>{#if settingsVisible}<SettingsSection id="bound-settings" lang={settingsSpanish?'es':'en'} style="width:800px" state={settingsSectionState({heading:settingsSpanish?'Preferencias de integración':'Integration preferences',description:settingsSpanish?'Solo esta app':'This app only'})}><FormRow state={formRowState({heading:settingsSpanish?'Nombre para mostrar':'Display name',description:settingsName})}><input aria-label="Settings application name" name="application" bind:value={settingsName}/></FormRow><PageActions state={pageActionsState({label:settingsSpanish?'Acciones de preferencias':'Preference actions'})}><button type="submit">Save settings</button></PageActions></SettingsSection>{/if}</form>
 {#if settingsVisible}
  <form id="bound-numeric-form" dir={settingsSpanish?'rtl':'ltr'}>

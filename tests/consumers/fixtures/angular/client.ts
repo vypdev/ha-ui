@@ -252,7 +252,7 @@ import {settingsSectionState,formRowState,pageActionsState} from '@vypdev/ha-ui/
 import {registerSettingsSection,registerFormRow,registerPageActions} from '@vypdev/ha-ui/settings';
 registerSettingsSection();registerFormRow();registerPageActions();
 
-import {sectionsState,progressState} from '@vypdev/ha-ui';
+import {progressState} from '@vypdev/ha-ui';
 import {registerSections,registerSectionsView} from '@vypdev/ha-ui/sections';
 import {registerProgress} from '@vypdev/ha-ui/progress';
 registerSections();registerSectionsView();registerProgress();
@@ -265,7 +265,7 @@ import {registerDateField,type DateFieldEvent} from '@vypdev/ha-ui/date-field';
 import type {PickerIntent} from '@vypdev/ha-ui/picker-contracts';
 import type {DashboardIntent} from '@vypdev/ha-ui/dashboard-contracts';
 import {registerHeading,registerStateDisplay,registerTile} from '@vypdev/ha-ui/dashboard';
-import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
+import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,installedSectionCards,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
 import {registerPicker} from '@vypdev/ha-ui/picker';
 import {installedPickers,acceptInstalledPicker,guardInstalledPicker} from './picker-fixture.js';
 import {registerSearchFilters,type SearchFilterEvent} from '@vypdev/ha-ui/search-filters';
@@ -282,12 +282,13 @@ import {registerToast} from '@vypdev/ha-ui/toast';
 registerDateField();registerDateRangeField();registerDataTable();registerSearchFilters();registerPicker();registerHeading();registerStateDisplay();registerTile();registerTimeField();registerNumberField();registerSlider();registerToast();
 @Component({selector:'settings-fixture',standalone:true,imports:[SettingsSection,FormRow,PageActions,Sections,SectionsView,Progress,AppShell,DataTable,SearchFilters,Picker,Heading,StateDisplay,Tile,Badge,DateField,DateRangeField,TimeField,NumberField,Slider,Toast,ReactiveFormsModule],template:`
 <section><button type="button" (click)="spanish.set(!spanish())">Settings Spanish</button><button type="button" (click)="visible.set(!visible())">Toggle settings components</button><output aria-label="Settings saved">{{saved()}}</output><output aria-label="Settings submits">{{submits()}}</output>
+<button type="button" (click)="detailsHidden.set(!detailsHidden())">Toggle dashboard details</button>
 @if(visible()){<vyp-ha-app-shell id="bound-shell" style="width:320px" [state]="shell()" (intent)="drawerOpen.set($event.open)">
  <a slot="sidebar" href="#settings-pane">Settings page</a>
  <button type="button" slot="floating-actions">Installed floating action</button>
  </vyp-ha-app-shell>}
 @if(visible()){<vyp-ha-sections-view id="bound-sections-view" style="width:800px" [state]="dashboardView()">
- <vyp-ha-sections slot="activity" id="bound-dashboard" style="width:500px" [state]="dashboard">
+ <vyp-ha-sections slot="activity" id="bound-dashboard" style="width:500px" [state]="dashboard()">
  <div slot="job"><vyp-ha-progress [state]="progress()"></vyp-ha-progress></div>
  <button slot="controls" type="button">Import options</button>
  </vyp-ha-sections><div slot="summary">Import summary</div></vyp-ha-sections-view>}
@@ -355,8 +356,9 @@ class SettingsFixture{
  checkRange(event:DateRangeEvent){if(event.detail.value?.end.date==='2024-03-02')event.preventDefault();}
  checkBrightness(event:SliderEvent){if(event.detail.value===25)event.preventDefault();}
  readonly shell=computed(()=>shellState({title:'App workspace',context:'standalone',drawerOpen:this.drawerOpen()}));
- readonly dashboard=sectionsState({label:'Installed dashboard',layout:'masonry',columns:24,items:[{id:'job',columns:12,compactColumns:12},{id:'controls',columns:12,compactColumns:12}]});
- readonly dashboardView=computed(()=>installedSectionsView(this.spanish()));
+ readonly detailsHidden=signal(false);
+ readonly dashboard=computed(()=>installedSectionCards(this.detailsHidden()));
+ readonly dashboardView=computed(()=>installedSectionsView(this.spanish(),this.detailsHidden()));
  readonly progress=computed(()=>progressState(this.spanish()?{label:'Importación',value:3,max:4}:{label:'Import'}));
  readonly section=computed(()=>settingsSectionState({heading:this.spanish()?'Preferencias de integración':'Integration preferences',description:this.spanish()?'Solo esta app':'This app only'}));readonly row=computed(()=>formRowState({heading:this.spanish()?'Nombre para mostrar':'Display name',description:this.name()}));readonly actions=computed(()=>pageActionsState({label:this.spanish()?'Acciones de preferencias':'Preference actions'}));
  edit(event:Event){this.name.set((event.target as HTMLInputElement).value);}save(event:SubmitEvent){event.preventDefault();this.saved.set(JSON.stringify([...new FormData(event.currentTarget as HTMLFormElement)]));this.submits.update(v=>v+1);}

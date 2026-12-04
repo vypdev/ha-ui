@@ -211,7 +211,7 @@ import {settingsSectionState,formRowState,pageActionsState} from '@vypdev/ha-ui/
 import {registerSettingsSection,registerFormRow,registerPageActions} from '@vypdev/ha-ui/settings';
 registerSettingsSection();registerFormRow();registerPageActions();
 
-import {sectionsState,progressState} from '@vypdev/ha-ui';
+import {progressState} from '@vypdev/ha-ui';
 import {registerSections,registerSectionsView} from '@vypdev/ha-ui/sections';
 import {registerProgress} from '@vypdev/ha-ui/progress';
 registerSections();registerSectionsView();registerProgress();
@@ -224,7 +224,7 @@ import {registerDateField,type DateFieldEvent} from '@vypdev/ha-ui/date-field';
 import type {PickerIntent} from '@vypdev/ha-ui/picker-contracts';
 import type {DashboardIntent} from '@vypdev/ha-ui/dashboard-contracts';
 import {registerHeading,registerStateDisplay,registerTile} from '@vypdev/ha-ui/dashboard';
-import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
+import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,installedSectionCards,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
 import {registerPicker} from '@vypdev/ha-ui/picker';
 import {installedPickers,acceptInstalledPicker,guardInstalledPicker} from './picker-fixture.js';
 import {registerSearchFilters,type SearchFilterEvent} from '@vypdev/ha-ui/search-filters';
@@ -247,6 +247,7 @@ const startDateState=dateFieldState({label:'Installed start date',min:'2024-02-0
  const brightnessState=sliderState({label:'Installed brightness',step:5});
 const settingsTarget=document.createElement('section');document.body.append(settingsTarget);
 createApp(defineComponent({setup(){const drawerOpen=ref(false),spanish=ref(false),visible=ref(true),name=ref('Kitchen'),saved=ref(''),submits=ref(0);
+ const detailsHidden=ref(false);
  const dashboard=shallowRef(installedDashboard);
  const acceptDashboard=(intent:DashboardIntent)=>{dashboard.value=acceptInstalledDashboard(dashboard.value,intent);};
  const pickers=shallowRef(installedPickers);
@@ -258,11 +259,12 @@ createApp(defineComponent({setup(){const drawerOpen=ref(false),spanish=ref(false
  }
  const setpoint=ref<NumberFieldValue>(2.5),brightness=ref(35),date=ref<DateFieldValue>('2024-02-28'),time=ref<TimeFieldValue>('08:05:07.04'),range=ref<DateRangeValue>(defaultRange),notice=ref<'alert'|'status'|'closed'>('alert');return()=>h('section',[
  h('button',{onClick:()=>spanish.value=!spanish.value},'Settings Spanish'),h('button',{onClick:()=>visible.value=!visible.value},'Toggle settings components'),h('output',{'aria-label':'Settings saved'},saved.value),h('output',{'aria-label':'Settings submits'},String(submits.value)),
+ h('button',{type:'button',onClick:()=>{detailsHidden.value=!detailsHidden.value;}},'Toggle dashboard details'),
  visible.value?h(AppShell,{id:'bound-shell',style:{width:'320px'},state:shellState({title:'App workspace',context:'standalone',drawerOpen:drawerOpen.value}),
   onIntent:detail=>drawerOpen.value=detail.open},{sidebar:()=>h('a',{href:'#settings-pane'},'Settings page'),
    'floating-actions':()=>h('button',{type:'button'},'Installed floating action')}):null,
- visible.value?h(SectionsView,{id:'bound-sections-view',style:{width:'800px'},state:installedSectionsView(spanish.value)},{default:()=>[
-  h('div',{slot:'activity'},[h(Sections,{id:'bound-dashboard',style:{width:'500px'},state:sectionsState({label:'Installed dashboard',layout:'masonry',columns:24,items:[{id:'job',columns:12,compactColumns:12},{id:'controls',columns:12,compactColumns:12}]})},{default:()=>[
+ visible.value?h(SectionsView,{id:'bound-sections-view',style:{width:'800px'},state:installedSectionsView(spanish.value,detailsHidden.value)},{default:()=>[
+  h('div',{slot:'activity'},[h(Sections,{id:'bound-dashboard',style:{width:'500px'},state:installedSectionCards(detailsHidden.value)},{default:()=>[
   h('div',{slot:'job'},[h(Progress,{state:progressState(spanish.value?{label:'Importación',value:3,max:4}:{label:'Import'})})]),
   h('button',{slot:'controls',type:'button'},'Import options')]})]),h('div',{slot:'summary'},'Import summary')]}):null,
  h('form',{onSubmit:(event:SubmitEvent)=>{event.preventDefault();saved.value=JSON.stringify([...new FormData(event.currentTarget as HTMLFormElement)]);submits.value++;}},visible.value?[h(SettingsSection,{id:'bound-settings',lang:spanish.value?'es':'en',style:{width:'800px'},state:settingsSectionState({heading:spanish.value?'Preferencias de integración':'Integration preferences',description:spanish.value?'Solo esta app':'This app only'})},{default:()=>[

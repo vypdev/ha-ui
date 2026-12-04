@@ -20917,5 +20917,36 @@
     "compiledCatalog": {"browsers": ["Chromium", "Firefox", "WebKit"], "testsPassed": 4, "story": "primitives-chip--toolbar", "receiptSha256": "1385e32e4d0cb420152db805a3a49bc088cc34eb508d89911c52f3267eb90a11"},
     "sourceValidation": {"strictTypeCheck": "passed", "sourceTestsPassed": 3192, "testFilesPassed": 234, "coverageAllFourMetricsPercent": 100, "coverageSha256": "9e72f063e9f5bdbf21ce9bfb32aebe0104dea72ab1e4c8964ec58840e4dbbc5a"},
     "remaining": "Focus-frame equality in fitted Linux documents, physical devices and the matching-revision workflow require separate qualification."
+  },
+  "sectionsConditionalVisibility": {
+    "referenceFrontend": "20261028.8",
+    "referenceSources": {
+      "gridSection": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/lovelace/sections/hui-grid-section.ts", "blob": "740bd9a37250f2060fdeaa9647e2c4dcace0f125"},
+      "sectionsView": {"url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/lovelace/views/hui-sections-view.ts", "blob": "e8f9cb86a021856238db6a05f396670e093d6ab4"}
+    },
+    "baselineRevision": "0832a023c3f63d642b48cb8b62d9de3a8c7e5a3d",
+    "coreArchiveSha256": "76fa37813dabafd46b5636f5ace3f48118873515adc4047efe63a0a66e7592b3",
+    "coreCohortSourceSha256": "2d939ccfd4d94b920fa4e1d2e7eec64835660e284e2f0196b2375922c3218dbc",
+    "sourceValidation": {"strictTypeCheck": "passed", "sourceTestsPassed": 3196, "testFilesPassed": 234, "coverageAllFourMetricsPercent": 100, "coverageSha256": "cf7ef1776bdc48445c0d122928346f6a63813cd4be4a1aad7d3b2f1bcf0badfb"},
+    "installedBrowserMatrix": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "widthsCssPixels": [320,800], "directions": ["ltr", "rtl"],
+      "geometryMatches": {"cardGrid": [12,12], "viewGrid": [12,12], "viewDense": [12,12]},
+      "orderedMasonryJourneysPassed": 12,
+      "statesPerJourney": ["initial", "first hidden", "only second visible", "all hidden", "restored"],
+      "assertions": "Hidden content releases its layout space and column contribution. Visible controls retain focus while the application hides a sibling. Restored slots preserve their original control nodes. The CSS reference fixture uses the pinned native visibility, spacing and column-count rules with independent plain controls. Ordered masonry uses layout assertions against its documented positions.",
+      "receiptSha256": "fabe27aa8d015bd8099cf1a1bb1f71190c0a12b180c3122944238cb82c13b097",
+      "replaySha256": "407be749ca3cbc9a0fb1b2f6332f4d49dcd7619457057fc4d8e1b5c3a91216c7"
+    },
+    "installedBindings": {"frameworks": ["Angular", "React", "Svelte", "Vue"], "browser": "Chromium 156.0.8078.4", "receiptSha256": "ff9c561485cee12568cc0f8cb19e0281e321c74bab959d97784fc5e4b7b0e159"},
+    "installedReferencePages": {
+      "pages": ["list", "detail", "edit"],
+      "receiptSha256": {
+        "Chromium": "15ee1befaa217e061def997219dc397b284e1671072a875e6a4d6d0ae153bb03",
+        "Firefox": "171dc1a85bb1caad6479b63f9226ccd67b89b94b3c1570cb0d865431725f1ac2",
+        "WebKit": "4b186428f0d1e8ac215928f5b2ac8a04aa888361ce739de3cf470b11cbec49b8"
+      }
+    },
+    "remaining": "The CSS fixture qualifies geometry and keyboard state. The live dashboard editor, whole-page raster and physical Companion journeys require their own qualification."
   }
 }

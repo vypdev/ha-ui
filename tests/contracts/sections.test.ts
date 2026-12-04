@@ -23,7 +23,7 @@ describe('Sections state', () => {
       {items: [{id: 'dup'}, {id: 'dup'}]}, {items: [{id: 'x', columns: 13}]},
       {items: [{id: 'x', compactColumns: 0}]}, {items: [{id: 'x', rows: 25}]},
       {columns: 24, items: [{id: 'x', columns: 25}]}, {columns: 24, items: [{id: 'x', columns: 24, compactColumns: 13}]},
-      {items: [{id: 'x', columns: '6'}]}, {items: [{id: 'x', rows: 1.5}]},
+      {items: [{id: 'x', columns: '6'}]}, {items: [{id: 'x', rows: 1.5}]}, {items: [{id: 'x', hidden: 'true'}]},
     ]) {
       expect(() => sectionsState(raw)).toThrow(SectionsInputError);
     }
@@ -36,6 +36,17 @@ describe('Sections state', () => {
     expect(state.columns).toBe(24);
     expect(state.items.map(item => [item.columns, item.compactColumns])).toEqual([[24, 12], [18, 12], [6, 6]]);
     expect(sectionsState(state)).toEqual(state);
+  });
+
+  it('retains explicit visibility for cards and sections through normalization', () => {
+    const items = [{id: 'weather', hidden: true}, {id: 'climate', hidden: false}, {id: 'lights'}];
+    for (const create of [sectionsState, sectionsViewState]) {
+      const state = create({items});
+      expect(state.items.map(item => item.hidden)).toEqual([true, false, undefined]);
+      expect(Object.hasOwn(state.items[2], 'hidden')).toBe(false);
+      expect(create(state)).toEqual(state);
+      expect(() => create({items: [{id: 'bad', hidden: null}]})).toThrow(SectionsInputError);
+    }
   });
 });
 

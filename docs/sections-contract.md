@@ -40,6 +40,11 @@ its width or its content size changes. Projected controls keep their identity
 and focus when the layout changes. Remove an item from the state to remove
 its reserved space.
 
+Set `hidden: true` on a card item when its visibility depends on application
+state. The card gives up its space in either layout and leaves keyboard
+navigation while hidden. The same slot and card stay mounted, so making the
+card visible again restores its existing content state.
+
 Home Assistant's [Sections grid](https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/lovelace/sections/hui-grid-section.ts) supplies the base metrics.
 The ordered masonry mode uses the row span for the card's minimum height, then
 places cards by their measured heights and preserves reading
@@ -74,6 +79,8 @@ The view fits up to four section columns by default and centers them. Each
 column is normally 320–500 px wide. A narrow container uses a single column
 and reduces its side inset. Column count, row and column spans, and the set of
 rendered sections are app-owned. Omit an item to remove its section from view.
+Use `hidden: true` to keep a section mounted while excluding it from the grid
+and from the responsive column count.
 
 The default placement follows the item order. Set `layout: 'dense'` to let
 later sections fill earlier visual gaps, as in Home Assistant. The item order
