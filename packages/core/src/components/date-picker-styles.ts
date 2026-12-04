@@ -35,8 +35,11 @@ export const datePickerStyles = css`
   .handle { position: absolute; inset-block-start: 0; inset-inline: 0; display: grid; place-items: center; block-size: 16px; pointer-events: none; }
   .handle::before { content: ''; inline-size: 40px; block-size: 4px; background: rgba(var(--rgb-primary-text-color, 20, 20, 20), .12); border-radius: 2px; }
   header, footer, .month-navigation { box-sizing: border-box; display: flex; flex: none; align-items: center; }
-  header { gap: var(--ha-space-1, 4px); min-block-size: 68px; padding-inline: var(--ha-space-2, 8px) var(--ha-space-4, 16px); }
-  .heading { flex: 1; min-inline-size: 0; padding-block: 10px; }
+  header { min-block-size: 68px; padding-inline: var(--ha-space-1, 4px); }
+  header .icon { inline-size: var(--ha-icon-button-size, 48px); }
+  .heading { flex: 1; min-inline-size: 0; padding: 10px var(--ha-space-1, 4px); }
+  .header-actions { display: flex; flex: none; min-inline-size: var(--ha-space-2, 8px); }
+  @media (min-width: 450px) and (min-height: 500px) { header { padding-inline: var(--ha-space-2, 8px); } }
   h2, .year { margin: 0; overflow-wrap: anywhere; }
   h2 { font-size: var(--ha-dialog-header-title-font-size, var(--ha-font-size-xl, 20px)); font-weight: var(--ha-font-weight-medium, 500); line-height: 1.2; }
   .year { color: var(--vyp-ha-text-secondary, var(--secondary-text-color, #595959)); }
@@ -46,10 +49,10 @@ export const datePickerStyles = css`
     margin-block: var(--ha-space-4, 16px);
   }
   .month-navigation { min-block-size: 48px; margin-block-end: 14px; }
-  .month-name { flex: 1; min-inline-size: 0; font-weight: var(--ha-font-weight-medium, 500); margin-inline-start: min(48px, 15%); text-align: center; overflow-wrap: anywhere; }
+  .month-name { flex: 1; min-inline-size: 0; font-weight: var(--ha-font-weight-medium, 500); line-height: normal; margin-inline-start: min(48px, 15%); text-align: center; overflow-wrap: anywhere; }
   .month-body { min-block-size: calc(42px * 7); }
   table { box-sizing: border-box; inline-size: min(100%, 280px); table-layout: fixed; border-spacing: 0; margin-inline: auto; text-align: center; }
-  th { block-size: 31.5px; color: var(--disabled-text-color, #808080); font-weight: var(--ha-font-weight-bold, 700); }
+  th { block-size: 31.5px; color: var(--disabled-text-color, #808080); font-weight: var(--ha-font-weight-bold, 700); line-height: normal; }
   td { block-size: 42px; }
   th, td { padding: 0; }
   button { appearance: none; box-sizing: border-box; margin: 0; padding: 0; border: 0; outline: none; background: transparent; color: inherit; font: inherit; cursor: pointer; }

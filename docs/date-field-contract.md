@@ -21,3 +21,4 @@ The popover opens by click, Enter or Space. At widths of 870 CSS pixels or less,
 
 The source basis for the adaptive presentation and calendar geometry is the public Home Assistant frontend `20261028.8`. The [Calendar editor comparison](evidence/native-ui-kit.json) records the picker and grid measurements in Chromium, Firefox and WebKit, along with the remaining raster and physical touch coverage.
 The selected day retains its primary fill under pointer hover, including after changing the draft. An unselected day uses the quiet hover fill.
+The default confirmation label is `OK` in English and Spanish. Pass `labels.confirm` to supply application copy.

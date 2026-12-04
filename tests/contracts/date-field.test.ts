@@ -17,7 +17,8 @@ describe('civil date contract', () => {
       labels: {clear: 'Vaciar'}});
     expect(Object.isFrozen(text) && Object.isFrozen(text.labels)).toBe(true);
     expect(text).toMatchObject({locale: 'es-ES', min: null, max: '2024-03-01', today: '2024-03-01', firstWeekday: 0,
-      labels: {today: 'Hoy', clear: 'Vaciar'}});
+      labels: {today: 'Hoy', clear: 'Vaciar', confirm: 'OK'}});
+    expect(state({locale: 'es-ES', labels: {confirm: 'Aceptar'}}).labels.confirm).toBe('Aceptar');
     expect(state()).toMatchObject({locale: 'en-US', min: '1970-01-01', labels: {confirm: 'OK'}});
   });
   test.each([null, [], 4, {label: ''}, {label: 'Start', locale: 'not_a_locale'}, {label: 'Start', locale: 1},

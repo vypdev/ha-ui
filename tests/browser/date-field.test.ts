@@ -151,6 +151,8 @@ test('narrow mode uses a bottom sheet with draft, veto, cancel and clear recover
   expect(handle.getBoundingClientRect().top).toBe(surface.top);
   expect(root(field).querySelector('header')!.getBoundingClientRect().top).toBe(surface.top);
   expect(getComputedStyle(handle, '::before').width).toBe('40px');
+  const narrowTitle = root(field).querySelector('h2')!.getBoundingClientRect();
+  expect([narrowTitle.left - surface.left, surface.right - narrowTitle.right]).toEqual([56, 56]);
   expect(active(field)).toBe('2024-02-15');
   await click(field, '.confirm');
   expect(field.value).toBeNull();
@@ -238,6 +240,7 @@ test('reconciles an external update while open and closes on removal', async () 
 test('matches the measured desktop dialog geometry when launched from a dialog', async () => {
   await page.viewport(1280, 900);
   registerDialog();
+  registerDateField();
   const parent = document.createElement('vyp-ha-dialog');
   parent.state = dialogState({title: 'Add event'});
   const field = document.createElement('vyp-ha-date-field');
@@ -257,12 +260,19 @@ test('matches the measured desktop dialog geometry when launched from a dialog',
   expect(surface.width).toBe(320);
   expect(surface.height).toBe(525);
   expect(surface.y + surface.height / 2).toBeCloseTo(dialog.clientHeight / 2);
+  const title = () => root(field).querySelector('h2')!.getBoundingClientRect();
+  expect([title().left - surface.left, surface.right - title().right]).toEqual([60, 20]);
+  expect(getComputedStyle(root(field).querySelector('.month-name')!).lineHeight).toBe('normal');
+  expect(getComputedStyle(root(field).querySelector('th')!).lineHeight).toBe('normal');
+  expect(root(field).querySelector('.confirm')?.textContent).toBe('OK');
   expect(root(field).querySelector('.month-body')!.getBoundingClientRect().height).toBe(294);
   expect(root(field).querySelector('thead')!.getBoundingClientRect().height).toBe(31.5);
   expect(root(field).querySelector('th')?.textContent).toBe('L');
   expect(day(field, '2026-11-30')).toBeNull();
   expect(day(field, '2026-12-01').getBoundingClientRect().width).toBe(40);
   expect(day(field, '2026-12-02').getBoundingClientRect().width).toBe(32);
+  field.dir = 'rtl';
+  expect([surface.right - title().right, title().left - surface.left]).toEqual([60, 20]);
   await click(field, '[aria-label="Cerrar"]');
   expect(parent.shadowRoot?.querySelector('dialog')?.open).toBe(true);
   expect(root(field).activeElement).toBe(input(field));

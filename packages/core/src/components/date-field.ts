@@ -222,7 +222,9 @@ export class HaDateField extends LitElement {
             ${selected === null ? nothing : html`<p class="year">${formatter(locale, {year: 'numeric'}).format(selected)}</p>`}
             <h2 id="picker-title">${selected === null ? labels.title : formatter(locale, {year: 'numeric', month: 'short', day: 'numeric'}).format(selected)}</h2>
           </div>
-          ${clearable ? html`<button type="button" class="icon" aria-label=${labels.clear} @click=${() => this.#finish(null)}>${icon('clear')}</button>` : nothing}
+          <div class="header-actions">
+            ${clearable ? html`<button type="button" class="icon" aria-label=${labels.clear} @click=${() => this.#finish(null)}>${icon('clear')}</button>` : nothing}
+          </div>
         </header>
         <div class="calendar" part="calendar">
           <div class="divider" role="separator"></div>

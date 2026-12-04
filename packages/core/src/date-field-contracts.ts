@@ -65,7 +65,7 @@ const labelsEn: DatePickerLabels = Object.freeze({title: 'Select date', close: '
   previous: 'Previous month', next: 'Next month', today: 'Today', cancel: 'Cancel', confirm: 'OK',
   required: 'Select a date.', bounds: 'Select a date within the allowed range.'});
 const labelsEs: DatePickerLabels = Object.freeze({title: 'Seleccionar fecha', close: 'Cerrar', clear: 'Borrar',
-  previous: 'Mes anterior', next: 'Mes siguiente', today: 'Hoy', cancel: 'Cancelar', confirm: 'Aceptar',
+  previous: 'Mes anterior', next: 'Mes siguiente', today: 'Hoy', cancel: 'Cancelar', confirm: 'OK',
   required: 'Selecciona una fecha.', bounds: 'Selecciona una fecha dentro del intervalo permitido.'});
 
 export function dateFieldValue(raw: unknown): DateFieldValue {

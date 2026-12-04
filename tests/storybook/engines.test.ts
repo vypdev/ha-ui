@@ -177,7 +177,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     await page.keyboard.press('ArrowLeft');
     await page.keyboard.press('Enter');
     assert.equal(await calendar.locator('[data-date="2024-03-01"]').getAttribute('aria-pressed'),'true');
-    await calendar.getByRole('button',{name:'Aceptar',exact:true}).click();
+    await calendar.getByRole('button',{name:'OK',exact:true}).click();
     await calendar.waitFor({state:'hidden'});
     await page.getByRole('button',{name:'Guardar fecha',exact:true}).click();
     await page.getByText('2024-03-01',{exact:true}).waitFor();

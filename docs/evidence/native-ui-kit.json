@@ -20390,5 +20390,28 @@
     "source": {"testsPassed": 3179, "testFilesPassed": 233, "authoredFilesFullyCovered": 286, "coverageAllFourMetricsPercent": 100},
     "receiptSha256": {"matrix": "069f47fb2e942d866502d98fbb375bdf210582bf9b92c5a1b0b51c714733f315", "coverage": "9a10270d808436c444331f8431892e24ff750138f6b2cc803aa4f52d409396e2"},
     "remaining": "Full open-panel raster parity and physical-device input remain open."
+  },
+  "datePickerHeaderAndConfirmationQualification": {
+    "baselineRevision": "407f5d8f70b53a7fedaa8800009e851269d99cba",
+    "baselineCoreArchiveSha256": "7bac06c98edb92cf6b7e2d51b469ceb816b27565e34e2bc2ae6410043f1fd25b",
+    "candidateCoreArchiveSha256": "f6202c10f4eab388048792fa8cc582819f374e41201f6d33f96d18c6328b4d60",
+    "archiveReproducedOnSecondPack": true,
+    "reference": "The local Home Assistant Calendar editor, nested Start date picker in es-ES with a 1719 by 905 CSS pixel viewport and device pixel ratio 2. The event was never submitted.",
+    "upstreamHeader": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-dialog-header.ts",
+    "nativeDesktop": {"panel": [320, 525], "headerHeight": 68, "titleInlineInsets": [60, 20], "monthCaptionRect": [96, 116.75, 128, 16.5], "tableRect": [20, 163, 280, 241.5], "monthAndWeekdayLineHeight": "normal", "footerActions": ["Cancelar", "OK"]},
+    "installedDesktopChromium": {
+      "previous": {"titleInlineInsets": [59.36, 16], "monthCaptionRect": [96, 113.8, 128, 22.39], "monthAndWeekdayLineHeight": "22.4px", "confirmLabel": "Aceptar"},
+      "updated": {"titleInlineInsets": [60, 20], "monthCaptionRect": [96, 117, 128, 16], "monthAndWeekdayLineHeight": "normal", "confirmLabel": "OK"}
+    },
+    "installedMatrix": {
+      "pairedContexts": 48,
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "viewportsCssPixels": [[360, 760], [768, 900], [1280, 900], [960, 480]],
+      "themeAndDirectionPairs": ["light LTR", "dark RTL"],
+      "assertions": "The logical header insets match the original media rules with and without a clear action. The panel, grid and selected-day geometry stayed equal between installed revisions in all contexts. Cancel preserves the accepted date and returns focus. OK applies the accepted draft."
+    },
+    "validation": {"sourceTestsPassed": 3179, "coverageAllFourMetricsPercent": 100, "compiledCatalogBrowserTestsPassed": 4},
+    "receiptSha256": {"installedMatrix": "7450026cb66ea134275835c9bdc784f354370577ce135ca3300456a32a7efa45", "compiledCatalogMatrix": "3fd9d27e9ad0a8a849a493eea5ef473fab5e9a59e8af7dfb4f94592354db9336", "coverage": "9a10270d808436c444331f8431892e24ff750138f6b2cc803aa4f52d409396e2"},
+    "remaining": "The browser connection ended before recording a matched-theme native and installed panel raster comparison. Native and installed caption boxes differ by 0.25 CSS pixels in block position and 0.5 CSS pixels in height in the measured desktop samples. Physical-device checks remain open."
   }
 }
