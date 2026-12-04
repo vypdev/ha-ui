@@ -360,7 +360,6 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
   }
 
   function refresh(devices: readonly Device[], copy: Copy, locale: string, dark: boolean, direction: 'ltr' | 'rtl') {
-    if (current && current.locale !== locale) collapsed = [];
     current = {devices, copy, locale, dark, direction};
     headerActions.hidden = false;
     for (const menu of [searchMenu, headerMenu]) {
@@ -379,10 +378,18 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
         area: displayArea, floor: location?.floorName ?? null, integration, parent: location?.familyName ?? null,
         manufacturer: device.registration?.manufacturer || copy.registryUnknown,
       };
-      return {device, groupCells, parentName: location?.parentName};
+      const groupKeys: Readonly<Record<string, DataTableCell>> = location ? {
+        area: location.areaKey, floor: location.floorKey,
+        integration: integration === copy.exampleIntegration ? null : integration === copy.registryNoIntegration ? '' : integration,
+        manufacturer: groupCells.manufacturer === copy.registryUnknown ? null : groupCells.manufacturer,
+      } : {area: device.area};
+      return {device, groupCells, groupKeys, parentName: location?.parentName};
     });
     const groupColumn = groupBy;
-    groupsBeforeSearch = groupColumn === null ? [] : [...new Set(entries.map(({groupCells}) => groupCells[groupColumn] ?? null))];
+    groupsBeforeSearch = groupColumn === null ? [] : [...new Set(entries.map(({groupCells, groupKeys}) => {
+      const key = groupKeys[groupColumn];
+      return key === undefined ? groupCells[groupColumn] ?? null : key;
+    }))];
     const matches = registry
       ? filterRegistryEntries(entries, query, ({device, groupCells, parentName}) => [
         device.name, groupCells.area ?? copy.unassigned, groupCells.integration ?? '',
@@ -435,14 +442,14 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
         {id: 'area', label: copy.area, sortable: true, groupable: true},
         {id: 'temperature', label: copy.temperature, numeric: true, showNarrow: true, width: 112,
           ...(selectionMode ? {} : {narrowWidth: 96})}],
-      rows: matches.map(({device, groupCells}) => {
+      rows: matches.map(({device, groupCells, groupKeys}) => {
         const registration = device.registration;
         const primaryDomain = device.integrationIds?.[0];
         let iconPath: string | null = temperaturePath;
         if (registry && device.integrations) iconPath = orderedDeviceIntegrations(device)[0]?.iconPath ?? null;
         else if (registry && device.integrationIds) iconPath = catalog?.integrations.find(entry => entry.id === primaryDomain)?.iconPath ?? null;
         return {
-          id: device.id, iconPath, openable: true, actions: registry ? [] : [{id: 'edit', label: copy.edit}],
+          id: device.id, iconPath, groupKeys, openable: true, actions: registry ? [] : [{id: 'edit', label: copy.edit}],
           cells: registry ? {
             name: device.name, ...groupCells, model: registration?.model || copy.registryUnknown, firmware: registration?.version || null,
             battery: batteryValue(device.battery),

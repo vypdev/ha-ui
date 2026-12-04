@@ -80,7 +80,8 @@ test('explicit registration, desktop sorting, grouped keyboard controls and pagi
 
 test('proposes group expansion across every page and keeps a vetoed command open', async () => {
   const search = searchFiltersState({label: 'Devices', searchLabel: 'Search devices'});
-  const table = await mount({search, pageSize: 2}, 360);
+  const keyedRows = rows.map(row => row.cells.area === 'Hall' ? {...row, groupKeys: {area: 'entrance'}} : row);
+  const table = await mount({rows: keyedRows, search, pageSize: 2}, 360);
   const requests: DataTableIntent[] = [];
   let veto = true;
   table.addEventListener('ha-data-table-request', event => {
@@ -105,20 +106,21 @@ test('proposes group expansion across every page and keeps a vetoed command open
     .toBeCloseTo(button('Group by Area').element().getBoundingClientRect().left);
   await expect.element(page.getByRole('separator')).toBeVisible();
   await userEvent.click(collapse);
-  expect(requests.at(-1)).toEqual({kind: 'groups-toggle', groups: ['Hall', 'Garage', null], expanded: false});
+  expect(requests.at(-1)).toEqual({kind: 'groups-toggle', groups: ['entrance', 'Garage', null], expanded: false});
   expect(table.state!.collapsed).toEqual([]);
   await expect.element(collapse).toBeVisible();
 
   veto = false;
   await userEvent.click(collapse);
-  expect(table.state!.collapsed).toEqual(['Hall', 'Garage', null]);
+  expect(table.state!.collapsed).toEqual(['entrance', 'Garage', null]);
+  await expect.element(button('Expand group Hall 2')).toBeVisible();
   await expect.element(collapse).not.toBeInTheDocument();
   await expect.poll(() => button('Group by Area').element().matches(':focus')).toBe(true);
   await click('Next page');
   await expect.element(button(/^Expand group Ungrouped /)).toBeVisible();
   await click('Group by Area');
   await userEvent.click(expand);
-  expect(requests.at(-1)).toEqual({kind: 'groups-toggle', groups: ['Hall', 'Garage', null], expanded: true});
+  expect(requests.at(-1)).toEqual({kind: 'groups-toggle', groups: ['entrance', 'Garage', null], expanded: true});
   expect(table.state!.collapsed).toEqual([]);
   expect(table.state!.page).toBe(0);
   await expect.element(button('Entry')).toBeVisible();

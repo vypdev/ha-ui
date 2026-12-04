@@ -30,6 +30,7 @@ export type DataTableAction = Omit<MenuItem, 'href' | 'current' | 'checked' | 'd
 export interface DataTableRow {
   readonly id: string;
   readonly cells: Readonly<Record<string, DataTableCell>>;
+  readonly groupKeys?: Readonly<Record<string, DataTableCell>>;
   readonly actions: readonly DataTableAction[];
   readonly iconPath: string | null;
   readonly openable: boolean;
@@ -171,6 +172,11 @@ function cell(raw: unknown): DataTableCell {
   if (presentationText(raw, 512, true)) return raw;
   throw new DataTableInputError();
 }
+function columnValues(raw: unknown, ids: readonly string[]): Readonly<Record<string, DataTableCell>> {
+  const values: Record<string, DataTableCell> = Object.create(null);
+  for (const [key, value] of Object.entries(record(raw, ids))) values[key] = cell(value);
+  return Object.freeze(values);
+}
 function direction(raw: unknown): DataTableDirection {
   if (raw !== 'ascending' && raw !== 'descending') throw new DataTableInputError();
   return raw;
@@ -216,18 +222,18 @@ export function dataTableState(raw: unknown): DataTableState {
   const {primary: primaryColumn = ids[0]} = data;
   const primary = identifier(primaryColumn);
   if (!ids.includes(primary)) throw new DataTableInputError();
+  const groupable = columns.filter(column => column.groupable).map(column => column.id);
   const rowList = list(rows, maxRows, rawRow => {
-    const {id, cells, actions: commands = [], iconPath: icon = null, openable = false, selectable: rowSelectable = true} =
-      record(rawRow, ['id', 'cells', 'actions', 'iconPath', 'openable', 'selectable']);
+    const {id, cells, groupKeys, actions: commands = [], iconPath: icon = null, openable = false, selectable: rowSelectable = true} =
+      record(rawRow, ['id', 'cells', 'groupKeys', 'actions', 'iconPath', 'openable', 'selectable']);
     const rowId = identifier(id);
     let iconPath: string | null = null;
     if (icon !== null) {
       try {iconPath = interactiveRowState({id: rowId, label: rowId, iconPath: icon}).iconPath;}
       catch {throw new DataTableInputError();}
     }
-    const values: Record<string, DataTableCell> = Object.create(null);
-    for (const [key, value] of Object.entries(record(cells, ids))) values[key] = cell(value);
-    return Object.freeze({id: rowId, cells: Object.freeze(values), actions: actions(commands), iconPath,
+    return Object.freeze({id: rowId, cells: columnValues(cells, ids),
+      ...(groupKeys === undefined ? {} : {groupKeys: columnValues(groupKeys, groupable)}), actions: actions(commands), iconPath,
       openable: flag(openable), selectable: flag(rowSelectable)});
   });
   unique(rowList.map(row => row.id));
@@ -239,7 +245,7 @@ export function dataTableState(raw: unknown): DataTableState {
     sortState = Object.freeze({column: id, direction: direction(order)});
   }
   const group = groupBy === null ? null : identifier(groupBy);
-  if (group !== null && !columns.some(candidate => candidate.id === group && candidate.groupable)) throw new DataTableInputError();
+  if (group !== null && !groupable.includes(group)) throw new DataTableInputError();
   const translated = {...(local.language === 'es' ? labelsEs : labelsEn)};
   for (const [key, value] of Object.entries(record(labels, Object.keys(translated)))) translated[key as keyof DataTableLabels] = string(value, 96);
   let search: SearchFiltersState | undefined;

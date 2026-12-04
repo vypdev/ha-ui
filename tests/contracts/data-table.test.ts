@@ -117,6 +117,29 @@ test('reconciles an accepted column layout and keeps the primary column pinned',
   expect(() => dataTableState({label, columns: [{...columns[0], defaultHidden: 1}]})).toThrow('invalid_data_table');
 });
 
+test('keeps collapsed groups keyed independently from localized labels', () => {
+  const grouped = dataTableState({label, columns, groupBy: 'area', collapsed: ['hall'], rows: [
+    {id: 'one', cells: {name: 'Switch', area: 'Hall'}, groupKeys: {area: 'hall'}},
+    {id: 'two', cells: {name: 'Fan', area: 'Hall'}, groupKeys: {area: 'other-hall'}},
+    {id: 'three', cells: {name: 'Sensor', area: 'Unassigned'}, groupKeys: {area: null}},
+    {id: 'four', cells: {name: 'Bell', area: 'Garage'}, groupKeys: {}},
+  ]});
+  expect(dataTableState(grouped)).toEqual(grouped);
+  expect(Object.isFrozen(grouped.rows[0].groupKeys)).toBe(true);
+  expect(dataTableView(grouped).groups).toMatchObject([
+    {key: 'Garage', label: 'Garage', collapsed: false},
+    {key: 'hall', label: 'Hall', collapsed: true, rows: []},
+    {key: 'other-hall', label: 'Hall', collapsed: false, rows: [{id: 'two'}]},
+    {key: null, label: 'Unassigned', collapsed: false},
+  ]);
+  const localized = dataTableState({...grouped, locale: 'es', rows: grouped.rows.map(item => item.id === 'one'
+    ? {...item, cells: {...item.cells, area: 'Entrada'}} : item)});
+  expect(dataTableView(localized).groups[0]).toMatchObject({key: 'hall', label: 'Entrada', collapsed: true, rows: []});
+  for (const groupKeys of [{name: 'not-groupable'}, {missing: 'unknown-column'}, {area: Number.NaN}]) {
+    expect(() => dataTableState({...grouped, rows: [{...grouped.rows[0], groupKeys}]})).toThrow('invalid_data_table');
+  }
+});
+
 test('projects stable natural sort, grouped pagination, collapsed groups and visible selection', () => {
   const rows = [row, {id: 'door', cells: {name: 'Door 10', area: 'Garage', power: 10}, selectable: false},
     {id: 'door2', cells: {name: 'Door 2', area: 'Garage', power: false}},

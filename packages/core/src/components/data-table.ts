@@ -5,7 +5,7 @@ import {buttonState} from '../button-contracts.js';
 import {checkboxState} from '../checkbox-contracts.js';
 import {dataTableColumnLayout, dataTableIntent, dataTableState, type DataTableCell, type DataTableColumn, type DataTableColumnLayout, type DataTableIntent,
   type DataTableRow, type DataTableState} from '../data-table-contracts.js';
-import {dataTableView, type DataTableGroup} from '../data-table-view.js';
+import {dataTableGroupKey, dataTableView, type DataTableGroup} from '../data-table-view.js';
 import {dialogState} from '../dialog-contracts.js';
 import {menuState, type MenuItem} from '../menu-contracts.js';
 import {registerCheckbox, type CheckboxChangeEvent} from './checkbox.js';
@@ -343,7 +343,7 @@ export class HaDataTable extends LitElement {
     if (id !== 'collapse-all' && id !== 'expand-all') return this.#group(id === 'none' ? null : id.slice(7));
     const {groupBy, rows} = this.#state!;
     if (groupBy === null) return false;
-    const groups = [...new Set(rows.map(row => row.cells[groupBy] ?? null))];
+    const groups = [...new Set(rows.map(row => dataTableGroupKey(row, groupBy)))];
     return this.#request({kind: 'groups-toggle', groups, expanded: id === 'expand-all'});
   }
   #selectionMode(): void {
@@ -601,7 +601,7 @@ export class HaDataTable extends LitElement {
   }
   #groupHeader(group: DataTableGroup, numbers: Intl.NumberFormat) {
     const {labels, disabled} = this.#state!;
-    const label = group.key === null || group.key === '' ? labels.noGroup : this.#text(group.key, numbers);
+    const label = group.label === null || group.label === '' ? labels.noGroup : this.#text(group.label, numbers);
     const count = numbers.format(group.count);
     return html`<div class="row group" part="group" role="row"><div class="cell" role="rowheader">
       <button class="group-control" type="button" aria-expanded=${String(!group.collapsed)}

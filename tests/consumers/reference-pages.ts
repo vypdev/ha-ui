@@ -532,6 +532,26 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   assert.equal(await nightChip.evaluate(chip => getComputedStyle(chip, '::before').backgroundColor), 'rgb(17, 34, 51)');
   assert.equal(await nightLabel.evaluate(button => button.matches(':focus')), true);
   await frame.getByRole('button', {name: 'Cancelar', exact: true}).click();
+
+  await frame.getByRole('button', {name: 'Volver a los dispositivos', exact: true}).click();
+  await send({...snapshot, revision: 5, theme: 'light', locale: 'en', direction: 'ltr'});
+  await frame.getByRole('button', {name: 'Group by', exact: true}).click();
+  await frame.getByRole('menuitemradio', {name: 'Area', exact: true}).click();
+  await frame.getByRole('button', {name: 'Collapse group Workshop 1', exact: true}).press('Enter');
+  const workshop = frame.getByRole('button', {name: 'Workshop temperature sensor', exact: true});
+  await workshop.waitFor({state: 'hidden'});
+  await hall.click();
+  await opener.click();
+  await input.fill('Draft in grouped iframe');
+  await send({...snapshot, revision: 6});
+  assert.equal(await translatedInput.inputValue(), 'Draft in grouped iframe');
+  await dialog.getByRole('button', {name: 'Cancelar'}).click();
+  await frame.getByRole('button', {name: 'Volver a los dispositivos', exact: true}).click();
+  const collapsedWorkshop = frame.getByRole('button', {name: 'Expandir grupo Taller 1', exact: true});
+  assert.equal(await collapsedWorkshop.getAttribute('aria-expanded'), 'false');
+  await workshop.waitFor({state: 'hidden'});
+  await collapsedWorkshop.press('Enter');
+  await workshop.waitFor();
   assert.notEqual(new URL(page.url()).origin, origin);
 }
 
@@ -917,8 +937,18 @@ async function exerciseSameDocument(page: Page, url: string) {
   await first.getByText('No helpers configured', {exact: true}).waitFor();
   assert.equal(await second.getByRole('link', {name: 'Devices', exact: true}).getAttribute('aria-current'), 'page');
   await first.getByRole('link', {name: 'Devices', exact: true}).click();
+  for (const scope of [first, second]) {
+    await scope.getByRole('button', {name: 'Group by', exact: true}).click();
+    await scope.getByRole('menuitemradio', {name: 'Area', exact: true}).click();
+  }
+  await first.getByRole('button', {name: 'Collapse group Workshop 1', exact: true}).press('Enter');
+  await page.locator('#update').evaluate(button => (button as HTMLButtonElement).click());
+  const foldedGroup = first.getByRole('button', {name: 'Expandir grupo Taller 1', exact: true});
+  assert.equal(await foldedGroup.evaluate(button => button.matches(':focus') && button.getAttribute('aria-expanded') === 'false'), true);
+  await second.getByRole('button', {name: 'Collapse group Workshop 1', exact: true}).waitFor();
+  assert.equal(await second.getByRole('button', {name: 'Workshop temperature sensor', exact: true}).isVisible(), true);
+  await foldedGroup.press('Enter');
   await first.getByRole('button', {name: device, exact: true}).click();
-  await page.getByRole('button', {name: 'Change appearance'}).click();
   await first.getByRole('heading', {name: 'Identificación'}).waitFor();
   assert.equal(await first.getAttribute('dir'), 'rtl');
   assert.equal(await second.getAttribute('dir'), 'ltr');
@@ -1704,6 +1734,14 @@ async function exerciseRegistryHeader(page: Page, url: string) {
   await translated.waitFor();
   assert.deepEqual(await leadOffset(translated), [4, 3.5, 48, 48]);
   await assertCompactList(page, 52);
+
+  await page.goto(url + '?list=registry');
+  await page.getByRole('button', {name: 'Group by', exact: true}).press('Enter');
+  await page.getByRole('menuitemradio', {name: 'Integration', exact: true}).click();
+  const exampleIntegration = page.getByRole('button', {name: 'Collapse group Example integration 3', exact: true});
+  await exampleIntegration.press('Enter');
+  await page.getByRole('button', {name: 'Expand group Example integration 3', exact: true}).waitFor();
+  assert.equal(await page.locator('.data-row').count(), 0);
 }
 
 async function exerciseRegistryAdd(page: Page, url: string) {
@@ -1973,6 +2011,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
       registrySectionNavigation: {routes: ['integrations', 'devices', 'entities', 'helpers'], breakpoint: [870, 871],
         reloadAndHistory: true, keyboardActivationPreservedFocus: true, stickyBottomBar: true,
         localizedIframe: true, isolatedSameDocumentRoutes: true},
+      localizedTableGrouping: {iframeCollapseAfterEditorUpdate: true, sameDocumentCollapseAndFocus: true, otherInstanceUnaffected: true,
+        standaloneKeepsOneGroupForSameIntegration: true},
       registryScroll: {rows: 62, widths: [320, 871, 1280], separateOriginIframe: true,
         onePageWithoutPager: true, fixedSearchAndNavigation: true, lastRowOpens: true,
         horizontalScrollBelowOneResult: true, framedViewportHeight: 680, framedHorizontalScrollBelowOneResult: true,

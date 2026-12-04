@@ -114,6 +114,8 @@ export function createRegistryFilters(catalog: RegistryFilterCatalog | undefined
       const label = effectiveArea === null ? viaLabel : locations.get(effectiveArea)?.label ?? effectiveArea;
       return {
         label: label ?? null,
+        areaKey: effectiveArea !== null ? `area:${effectiveArea}` : via ? `via:${via.id}` : null,
+        floorKey: floorId && floorNames.has(floorId) ? floorId : null,
         floorName: floorId ? floorNames.get(floorId) ?? null : null,
         parentName: parent?.name,
         familyName: parent?.name ?? (parents.has(device.id) ? device.name : null),

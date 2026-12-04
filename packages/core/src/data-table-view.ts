@@ -2,6 +2,7 @@ import type {DataTableCell, DataTableRow, DataTableState} from './data-table-con
 
 export interface DataTableGroup {
   readonly key: DataTableCell;
+  readonly label: DataTableCell;
   readonly count: number;
   readonly collapsed: boolean;
   readonly rows: readonly DataTableRow[];
@@ -21,6 +22,11 @@ function compareCells(a: DataTableCell, b: DataTableCell, collator: Intl.Collato
   return order * collator.compare(String(a), String(b));
 }
 
+export function dataTableGroupKey(row: DataTableRow, column: string): DataTableCell {
+  const key = row.groupKeys?.[column];
+  return key === undefined ? row.cells[column] ?? null : key;
+}
+
 /** Derive display order from accepted state without mutating data or issuing requests. */
 export function dataTableView(state: DataTableState) {
   const {rows, sort, groupBy, pageSize, locale, columns, columnLayout} = state;
@@ -29,15 +35,17 @@ export function dataTableView(state: DataTableState) {
   const collator = new Intl.Collator(locale, {numeric: true, sensitivity: 'base'});
   const ordered = sort === null ? rows : [...rows].sort((a, b) =>
     compareCells(a.cells[sort.column] ?? null, b.cells[sort.column] ?? null, collator, sort.direction === 'descending'));
-  const byGroup = new Map<DataTableCell, DataTableRow[]>();
+  const byGroup = new Map<DataTableCell, {label: DataTableCell; items: DataTableRow[]}>();
   for (const row of ordered) {
-    const group = groupBy === null ? null : row.cells[groupBy] ?? null;
-    if (byGroup.has(group)) byGroup.get(group)!.push(row);
-    else byGroup.set(group, [row]);
+    const key = groupBy === null ? null : dataTableGroupKey(row, groupBy);
+    const group = byGroup.get(key);
+    if (group) group.items.push(row);
+    else byGroup.set(key, {label: groupBy === null ? null : row.cells[groupBy] ?? null, items: [row]});
   }
   const collapsed = new Set(state.collapsed);
-  const groups = [...byGroup].sort(([a], [b]) => compareCells(a, b, collator, sort?.column === groupBy && sort.direction === 'descending'))
-    .map(([key, items]) => ({key, items, collapsed: groupBy !== null && collapsed.has(key)}));
+  const descending = sort?.column === groupBy && sort.direction === 'descending';
+  const groups = [...byGroup].sort(([, a], [, b]) => compareCells(a.label, b.label, collator, descending))
+    .map(([key, group]) => ({key, ...group, collapsed: groupBy !== null && collapsed.has(key)}));
   // A collapsed group keeps its header on a page without reserving slots for hidden rows.
   const slots = groups.reduce((total, group) => total + (group.collapsed ? 1 : group.items.length), 0);
   const pageCount = Math.max(1, Math.ceil(slots / pageSize));
@@ -45,10 +53,10 @@ export function dataTableView(state: DataTableState) {
   const first = page * pageSize, end = first + pageSize;
   let cursor = 0;
   const visible: DataTableGroup[] = [];
-  for (const {key, items, collapsed: hidden} of groups) {
+  for (const {key, label, items, collapsed: hidden} of groups) {
     const next = cursor + (hidden ? 1 : items.length);
     if (next > first && cursor < end) {
-      visible.push({key, count: items.length, collapsed: hidden,
+      visible.push({key, label, count: items.length, collapsed: hidden,
         rows: hidden ? [] : items.slice(Math.max(0, first - cursor), end - cursor)});
     }
     cursor = next;
