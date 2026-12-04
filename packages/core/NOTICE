@@ -322,8 +322,9 @@ Registry picker layout and behavior reference Home Assistant frontend
 ha-picker-combo-box and the entity, area and icon picker specializations at
 https://github.com/home-assistant/frontend/tree/20261028.8/src/components.
 The kit uses native dialogs, a local scroll window, caller-supplied path data
-and controlled selection requests. The fallback area texture-box path is the
-attributed Material Design Icons 7.4.47 glyph. Other fallback glyphs are authored locally.
+and controlled selection requests. The texture-box, magnify, minus-box-outline
+and close paths use the attributed Material Design Icons 7.4.47 glyphs.
+Other fallback glyphs are authored locally.
 
 Dashboard presentation layout and unit spacing reference Home Assistant
 frontend 20261028.8 (Apache License, Version 2.0), specifically the tile

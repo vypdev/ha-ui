@@ -15632,7 +15632,7 @@
       "compiledCatalogOnPinnedLinuxArm64Image": ["Chromium", "Firefox", "WebKit"],
       "firefoxCatalogReplaySeconds": 44.31
     },
-    "remaining": "The filtered crop retains differences in the empty-result row and the search clear control. Whole-page raster parity, a localized physical keyboard and Companion remain open for this picker.",
+    "remaining": "This archived cohort recorded differences in the filtered status row and clear control. See installedRegistryPickerEmptyStatusQualification for their current paint and interaction evidence.",
     "receipts": {
       "summary.json": "4e0fa4c9ea2d6f7094b170e817f858398ccb914e45534d6aa932791701db26b0",
       "chromium-geometry.json.gz": "4341026aa23aae73fd0b9f237f0c9ba997c7a5ee48ae41f544e8951fdddbb775",
@@ -15644,6 +15644,128 @@
       "linux-engine-matrix.json.gz": "268d8af40c5ba90bea653aebb54cea641ce87e7d2ad377d00de20286b7295e23",
       "filtered-bands.json": "9cc2c51618afb6476a69cabff59eac069326367e76d4801fff66158d41d305e5",
       "replay-sources.tar.gz": "308a1e2aaa52efed3a33d4aa4be7cbe2cca15a28298fb152ec34dcbfee925302"
+    }
+  },
+  "installedRegistryPickerEmptyStatusQualification": {
+    "cases": [
+      "HAUI-NativeKit-I46-C043",
+      "HAUI-NativeKit-I46-C048",
+      "HAUI-NativeKit-I46-C051",
+      "HAUI-NativeKit-I46-C054",
+      "HAUI-NativeKit-I46-C056",
+      "HAUI-NativeKit-I46-C057"
+    ],
+    "baselineRevision": "00e0168c005dc81bee94759ccfecd9264472eab6",
+    "baselineArchiveSha256": "1578c01aae305e9ef4f64fe59c3a6c569f2afbc68d176793717109924a27fdb5",
+    "candidateArchiveSha256": "85113d7bc0335acb84ca0c857a743fffed6726dc3a48182787ef2ba664f00ac7",
+    "candidateSourceSha256": {
+      "packages/core/src/cohort.ts": "191d0f4f67ed1cf4f674088a951e6b78e86f1c88322680e5e932dd3592ae8647",
+      "packages/core/src/components/picker.ts": "ad50f0f8f2e2409131879e9474dacb5e74acae7893aa7d5b6bdb4e6451c462f3",
+      "packages/core/src/picker-contracts.ts": "e2231344ab107cd5df996af77d0e740359d33926414fd7b9c123fa1d7bc667d8",
+      "packages/core/NOTICE": "d2f307a24a9ce3584b5d00795c523b6eb3ae49770b158b2b2f0dbb231917b1ad",
+      "tests/browser/picker.test.ts": "95159ffbd876f2079c5e72db4f187cd827131b895b38281e8ad8f61b27523f06",
+      "tests/contracts/picker.test.ts": "4d93ccde6ffaf8d89e20280ed83e1502ddc6533e69ecdf31678116c82f32eeef",
+      "tests/consumers/frameworks.ts": "242bf70df4c46006a877639f48892f4a9126dbf0a432ae0d315f6b6314fde82c"
+    },
+    "reference": {
+      "native": "Home Assistant Core 2026.11.3 / frontend 20261028.8, using a synthetic registry service and the New Label dialog in a loopback HAOS guest.",
+      "source": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-picker-combo-box.ts",
+      "spanishTranslationAssetSha256": "11c39c5cf619e516b0cc7eb7c14959e14b11443e600c3ef880c38d86d4e223e8"
+    },
+    "change": "The shared picker reports an empty catalog separately from an unmatched query. The non-selectable notice has the native leading glyph, text color and row spacing. The clear command uses the native 24 px footprint and keeps search focus during activation. A valid custom color remains available below the notice.",
+    "matrix": {
+      "viewportsCssPixels": [
+        [
+          320,
+          840
+        ],
+        [
+          360,
+          840
+        ],
+        [
+          768,
+          840
+        ],
+        [
+          1280,
+          840
+        ],
+        [
+          1280,
+          900
+        ]
+      ],
+      "platform": "macOS ARM64 at device pixel ratio 1",
+      "engines": {
+        "chromium": "156.0.8078.4",
+        "firefox": "157.0",
+        "webkit": "27.2"
+      },
+      "englishPairs": 60,
+      "englishSettings": "Light and dark in LTR and RTL. RTL applied to the native picker and modal hosts.",
+      "spanishPairs": 6,
+      "spanishSettings": "Actual Spanish profile at 320 by 840 and 1280 by 840 in light LTR. Original profile restored.",
+      "noticeAndClearBoundsExact": 66,
+      "matchingNoticeText": 66,
+      "clearRestoresSearchFocus": 66,
+      "validCustomColorAndBlueSelection": 66,
+      "normalizedFilteredCropHeightCssPixels": 181,
+      "filteredCropPixelsBeforeAndAfter": [
+        109599,
+        6438
+      ],
+      "noticePixelsBeforeAndAfter": [
+        100937,
+        2276
+      ],
+      "pairsWithFewerChangedFilteredPixels": 66,
+      "exactFilteredCrops": 24,
+      "exactNoticeRegions": 44
+    },
+    "webkitPointerFocus": {
+      "priorVariantArchiveSha256": "f6cb52c24414da8d71dd2dc5689cda54754ae6a5f4b6ab2f4607bc22ecfc3988",
+      "observedFailure": "At 1280 by 840 a pointer press on the clear icon moved focus from the search input to the surrounding editor before click. The anchored popover closed.",
+      "repair": "Pointer activation preserves input focus during the clear command. The installed final package retains the open surface and clears the query in all 66 journeys."
+    },
+    "localVerification": {
+      "sourceTests": 3178,
+      "testFiles": 233,
+      "allFourCoverageMetricsPercent": 100,
+      "strictWorkspaceAndPinnedSpecCatalog": "passed",
+      "compiledInstalledBindings": [
+        "React",
+        "Vue",
+        "Angular",
+        "Svelte"
+      ],
+      "installedBindingAssertions": [
+        "status for an unmatched query",
+        "keyboard clear and focus return",
+        "controlled custom color selection"
+      ],
+      "standalonePages": [
+        "list",
+        "detail",
+        "edit"
+      ],
+      "standaloneEngines": [
+        "Chromium",
+        "Firefox",
+        "WebKit"
+      ],
+      "repeatedPackageBytesIdentical": true
+    },
+    "remaining": "Small raster differences remain in filtered frames. The kit offers custom results for valid opaque colors. Whole-page raster parity, physical-device touch and virtual keyboard behavior, and Companion acceptance remain open.",
+    "receipts": {
+      "summary.json": "f3ea3c00949847b7de5014aa77377181fc5efecfeccecb23d8981d8130422ff3",
+      "webkit-focus-before.json": "1690fb489889564ec85dee6bde1ee919f0f0b88f4490ef6a1ff2d838debac855",
+      "native-es-receipt.json": "f67a81fb5c20aec81d3de0a9c4b617063db9fc34ab3d3d6cdee21a777115b86f",
+      "reference-receipt.json.gz": "7a094691c226853528f2b84cc9a7dbdc326e3437fda592affa8b25af0f9b32df",
+      "packed-frameworks.json.gz": "511af3adfaa584612336b39e50c359b62a9587f172e9e353988ee3da100dcda3",
+      "coverage-summary.json.gz": "bff299f3093e6ab4adbe249ba9e7c08750fdbf8a05909e20fef0b8e3feb2bbee",
+      "replay-sources.tar.gz": "f94a2e018f7982baf685e53c78174da76724fcf8ad9ce0cda22b01910f9e50e3",
+      "spanish-matrix-restored.json": "77dea6fe24709c0ea92d560690843b459620733f75f9f1dc3e08d3fe0a5f3009"
     }
   },
   "installedNativeIngressAndTabZoom": {

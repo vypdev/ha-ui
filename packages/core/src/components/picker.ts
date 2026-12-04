@@ -16,6 +16,7 @@ const paths = {
   icon: 'M12 3 21 12 12 21 3 12ZM12 6 6 12 12 18 18 12Z',
   color: 'M12 3C7 3 3 6.7 3 11.5S7 20 12 20H13.5A1.5 1.5 0 0 0 15 18.5V17A1.5 1.5 0 0 1 16.5 15.5H18A3 3 0 0 0 21 12.5C21 7 17 3 12 3M7 12A1.5 1.5 0 1 1 7 9A1.5 1.5 0 0 1 7 12M10 8A1.5 1.5 0 1 1 10 5A1.5 1.5 0 0 1 10 8M15 8A1.5 1.5 0 1 1 15 5A1.5 1.5 0 0 1 15 8M18 12A1.5 1.5 0 1 1 18 9A1.5 1.5 0 0 1 18 12Z',
   search: 'M9.5 3A6.5 6.5 0 0 1 16 9.5C16 11.11 15.41 12.59 14.44 13.73L14.71 14H15.5L20.5 19L19 20.5L14 15.5V14.71L13.73 14.44C12.59 15.41 11.11 16 9.5 16A6.5 6.5 0 0 1 3 9.5A6.5 6.5 0 0 1 9.5 3M9.5 5C7 5 5 7 5 9.5C5 12 7 14 9.5 14C12 14 14 12 14 9.5C14 7 12 5 9.5 5Z',
+  empty: 'M19 19V5H5V19H19M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5C3 3.89 3.9 3 5 3H19M17 11V13H7V11H17Z',
   close: 'M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z',
   expand: 'M7 10L12 15L17 10H7Z',
   check: 'M4 12 9 17 20 6 21.4 7.4 9 19.8 2.6 13.4Z',
@@ -127,7 +128,10 @@ export class HaPicker extends LitElement {
     }
     dialog .search {margin-inline: 16px;}
     .search svg {inline-size: 18px; block-size: 18px;}
-    .search-clear {display: grid; place-items: center; inline-size: 36px; block-size: 36px; flex: none; border-radius: 50%;}
+    .search-clear {
+      display: grid; place-items: center; inline-size: 24px; block-size: 24px; flex: none;
+      margin-inline-end: var(--ha-space-2, 8px); color: var(--_context); border-radius: 50%;
+    }
     .search:focus-within {border-color: var(--_focus);}
     .search input {
       appearance: none; background: transparent; color: var(--vyp-ha-text, var(--primary-text-color, #141414));
@@ -178,14 +182,15 @@ export class HaPicker extends LitElement {
       background: var(--ha-bottom-sheet-scrim-color, var(--mdc-dialog-scrim-color, transparent));
       backdrop-filter: var(--ha-bottom-sheet-scrim-backdrop-filter, var(--ha-dialog-scrim-backdrop-filter, var(--dialog-backdrop-filter, brightness(68%))));
     }
-    .no-color-results {
+    .empty {
       box-sizing: border-box; display: flex; align-items: center; flex: none; min-block-size: 48px;
-      margin: 0; padding-inline: var(--ha-space-4, 16px); color: var(--_context); overflow-wrap: anywhere;
+      margin: 0; padding-inline: var(--ha-space-4, 16px); gap: var(--ha-space-4, 16px);
+      line-height: var(--ha-line-height-normal, 1.6); overflow-wrap: anywhere;
     }
+    .empty > svg {color: var(--_context);}
     @media (prefers-color-scheme: dark) {
       :host {--_row-highlight: var(--ha-color-fill-neutral-normal-hover, var(--_hover));}
     }
-    .empty {margin: 0; padding: 20px 16px; color: var(--_context); overflow-wrap: anywhere;}
     .sheet-close {
       position: absolute; inset-block-start: -28px; left: 50%; translate: -50% 0;
       inline-size: 56px; block-size: 44px; display: grid; place-items: end center; padding-block-end: 6px;
@@ -466,6 +471,7 @@ export class HaPicker extends LitElement {
     const shown = pickerWindow(view, this.#scroll, this.#height);
     const active = view.selectable[this.#active];
     const first = shown[0], last = shown[shown.length - 1];
+    const searching = this.#query.trim() !== '';
     return html`
       ${this.#compact ? html`<button class="sheet-close" type="button" aria-label=${state.labels.close} @click=${() => this.#close()}></button>` : nothing}
       <div class="search" part="search">
@@ -476,15 +482,18 @@ export class HaPicker extends LitElement {
           aria-label=${state.labels.search} placeholder=${state.labels.search} @input=${this.#search}
           @compositionend=${this.#search} @keydown=${this.#key}>
         ${this.#query ? html`<button class="search-clear" type="button" aria-label=${state.labels.clearSearch}
-          @click=${this.#resetSearch}>${glyph(paths.close)}</button>` : nothing}
+          @mousedown=${(event: MouseEvent) => event.preventDefault()} @click=${this.#resetSearch}>${glyph(paths.close)}</button>` : nothing}
       </div>
-      ${view.noMatchesBeforeCustom ? html`<p class="no-color-results" role="status">${state.labels.noMatches}</p>` : nothing}
+      ${view.noMatchesBeforeCustom || !first ? html`<p class="empty" role="status">
+        ${glyph(searching ? paths.search : paths.empty)}
+        <span>${searching ? state.labels.noMatches : state.labels.empty}</span>
+      </p>` : nothing}
       ${first ? html`<div class="list" part="list" id="picker-options" role="listbox" aria-label=${state.label} @scroll=${this.#onScroll}>
         <div aria-hidden="true" style=${styleMap({blockSize: `${first.offset}px`})}></div>
         ${repeat(shown, row => 'group' in row ? `group/${row.group}` : `option/${row.option.id}`,
           row => this.#paint(row, state.value, active, view.count))}
         <div aria-hidden="true" style=${styleMap({blockSize: `${Math.max(0, view.height - last.offset - last.height)}px`})}></div>
-      </div>` : html`<p class="empty" role="status">${state.options.length ? state.labels.noMatches : state.labels.empty}</p>`}
+      </div>` : nothing}
     `;
   }
 

@@ -136,6 +136,24 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
       const card=await measure('card',()=>exerciseFrameworkCard(page,root,framework));
       const layout=await measure('layout',()=>exerciseFrameworkLayout(page,root,framework));
       const feedback=await measure('feedback',()=>exerciseFrameworkFeedback(page,root,framework));
+      const colorPicker=await measure('colorPicker',async()=>{
+        const trigger=page.getByRole('button',{name:/^Installed color picker/u});
+        await trigger.click();
+        const palette=page.getByRole('dialog',{name:'Installed color picker',exact:true});
+        const search=palette.getByRole('combobox',{name:'Search',exact:true});
+        await search.fill('transparent');
+        await palette.getByRole('status').filter({hasText:'No matching colors found'}).waitFor();
+        assert.equal(await palette.getByRole('option').count(),0);
+        await palette.getByRole('button',{name:'Clear search',exact:true}).press('Enter');
+        assert.equal(await search.inputValue(),'');
+        assert.equal(await search.evaluate(input=>input.matches(':focus')),true);
+        await search.fill('rgb(34, 51, 68)');
+        await palette.getByRole('option',{name:/Custom color.*rgb/u}).waitFor();
+        await search.press('Enter');
+        await palette.waitFor({state:'hidden'});
+        await page.getByRole('button',{name:'Installed color picker #223344',exact:true}).waitFor();
+        return {emptyStatus:true,clearRestoresFocus:true,controlledCustomColor:true};
+      });
       const navigationIcons=await assertBoundNavigationIcons(page);
       const nestedSelection=await page.locator('vyp-ha-tabs').evaluate(async host=>{
         const nested=document.createElement('vyp-ha-tabs');let bubbled=0;
@@ -207,7 +225,7 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
       }finally{await notePage.close();}
       assert.deepEqual(errors,[]);
       console.log('Packed '+framework+' compiler, bindings and real Chromium lifecycle passed in '+Math.round(performance.now()-started)+'ms');
-      return {framework,timingsMs,compiled:true,frozenOfflineInstall:true,noForeignFramework:true,candidateArchives,props:true,events:true,slots:true,disabled:true,runtimeSpanishAndTheme:true,keyboard:true,teardownAndRemount:true,nativeHostAttributes,navigationIcons,nestedSelectionIsolated:true,textArea,textField,button,disclosure,select,checkbox,binarySwitch,iconButton,radio,interactiveList,tooltip,transients,compact,settings,dialog,card,layout,feedback,browser:browser.version(),errors};
+      return {framework,timingsMs,compiled:true,frozenOfflineInstall:true,noForeignFramework:true,candidateArchives,props:true,events:true,slots:true,disabled:true,runtimeSpanishAndTheme:true,keyboard:true,teardownAndRemount:true,nativeHostAttributes,navigationIcons,nestedSelectionIsolated:true,textArea,textField,button,disclosure,select,checkbox,binarySwitch,iconButton,radio,interactiveList,tooltip,transients,compact,settings,dialog,card,layout,feedback,colorPicker,browser:browser.version(),errors};
     } finally {await page.close();await server.close();}
   };
   // Separate browser processes keep the two real keyboard and focus journeys isolated.

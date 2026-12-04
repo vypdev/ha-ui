@@ -135,7 +135,7 @@ test('color picker supplies localized theme aliases and admits only opaque liter
   const state = colorPickerState({label: 'Color', locale: 'es'});
   expect(state.options).toHaveLength(25);
   expect(state.options[0]).toMatchObject({id: 'primary', label: 'Primario', color: 'primary'});
-  expect(state.labels).toMatchObject({customColor: 'Color personalizado', noMatches: 'No se encontraron colores'});
+  expect(state.labels).toMatchObject({customColor: 'Color personalizado', noMatches: 'No se encontraron colores coincidentes'});
   expect(colorPickerState({label: 'Color'}).labels.noMatches).toBe('No matching colors found');
   expect(colorPickerState({label: 'Color', labels: {customColor: 'New color', noMatches: 'Try a color'}, options: []}).labels)
     .toMatchObject({customColor: 'New color', noMatches: 'Try a color'});

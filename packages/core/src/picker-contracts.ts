@@ -126,7 +126,7 @@ function pickerLabels(raw: unknown, isSpanish: boolean, kind: PickerKind, title:
     search: read('search'), clearSearch: read('clearSearch'), clear: read('clear'), close: read('close'),
     empty: read('empty'),
     noMatches: color && !Object.hasOwn(values, 'noMatches')
-      ? (isSpanish ? 'No se encontraron colores' : 'No matching colors found') : read('noMatches'),
+      ? (isSpanish ? 'No se encontraron colores coincidentes' : 'No matching colors found') : read('noMatches'),
     unavailable: read('unavailable'), missing: read('missing'),
     ...(color ? {customColor: label(values.customColor ?? (isSpanish ? 'Color personalizado' : 'Custom color'), 192)} : {}),
   });

@@ -53,6 +53,7 @@ and connects the active option to the search input. Arrow keys move between
 available options. Home and End reach the first and last available options.
 Enter selects and Escape closes. Clearing the search leaves the accepted
 selection in place and returns focus to the search input.
+An empty catalog and a query with zero matches show distinct status messages.
 
 The field uses a 56 px minimum height. Entity fields show the label above
 the field. Area, icon and color fields show the label inside the field.
@@ -107,7 +108,8 @@ Enter an opaque browser-supported CSS color in the search to preview and
 select it. The picker sends a canonical six-digit sRGB identifier in the
 existing request. The accepted custom color remains available when the
 picker is reopened. The result uses literal supporting text and a
-decorative circular swatch.
+decorative circular swatch. A valid custom color stays selectable below the
+status message when no preset matches.
 
 The interaction and layout reference is Home Assistant frontend 20261028.8.
 [Shared picker](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-generic-picker.ts),
