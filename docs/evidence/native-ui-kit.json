@@ -17322,6 +17322,220 @@
     },
     "limits": "The visual claims cover icon contours on the retained light-theme captures. The smoke tests exercise standalone and embedded app behavior with a synthetic command handler."
   },
+  "registryEmptyResultsQualification": {
+    "cases": [
+      "HAUI-NativeKit-I46-C036",
+      "HAUI-NativeKit-I46-C042",
+      "HAUI-NativeKit-I46-C056",
+      "HAUI-NativeKit-I46-C057"
+    ],
+    "reference": "Unmodified Home Assistant Core 2026.11.3 / frontend 20261028.8 in the isolated lab. Thirty synthetic registry records were read and supplied to the production fixtures. At 1280 px the fixtures also received the original sidebar title, links, icons, counts and initials.",
+    "upstream": {
+      "url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/data-table/ha-data-table.ts",
+      "sha256": "09894da3e83eecc938dc44c9e4699848c2f960ebfa219ef4039be184154fd2a2"
+    },
+    "baselineRevision": "35ce71c87a840ea8b850b626ab9f43ebb0dba45c",
+    "archives": [
+      {
+        "archive": "9df185989f1fe4945276055b28064aa04548de84d803281ac0d23466d69d2f40",
+        "revision": "35ce71c"
+      },
+      {
+        "archive": "0e46fc3e6d906fd754a06decaaaa3be46bfc3ec68a68cdbc4d3a77b1bd36ade3",
+        "revision": null
+      }
+    ],
+    "candidateSourceSha256": {
+      "packages/core/src/cohort.ts": "d8e4dd0f6a6fd8377b8c14668c0112658a316cdb1bb41a7dbcfeac4fbcd669c4",
+      "packages/core/src/components/data-table.ts": "352e7ecc48b3d1823971455ef17dedf48cbe1deed3ff9b708217ddadc1def050",
+      "packages/core/src/components/search-filters.ts": "7f371f384fe1cd1fa1b59312d9c9dc5be99a2bad0287c371ba7953bbedb15589",
+      "packages/core/src/data-table-view.ts": "3e82e41e8e5c545a18c8070de70df8464e68353b7f260543d993b39ba5adea45",
+      "examples/consumers/native-ui-kit/device-list.ts": "c0742f364c16b776b4f67261661c62c36edf1028009999adccbaafaf4f09a817",
+      "examples/consumers/native-ui-kit/model.ts": "72718c660514b65672b2df59e9451b63cddf744cd84c3fe4fbe963d4089e1416"
+    },
+    "fixtureSha256": "6b9b12cd3cbb19cf86b35214680fd2309eca3bd6814cbe257e1203717eddbb2d",
+    "syntheticDeviceCount": 30,
+    "change": "The integrated empty phase displays a centered table row with the supplied message and keeps the responsive header. A separate visually hidden status announces the result. The application preserves the query and accepted rows. Existing filters remain available.",
+    "matrix": {
+      "host": "macOS ARM64, device pixel ratio 1, CSS viewport height 840",
+      "englishPairs": 48,
+      "spanishPairs": 6,
+      "englishWidthsCssPixels": [
+        320,
+        360,
+        768,
+        1280
+      ],
+      "englishThemes": [
+        "light",
+        "dark"
+      ],
+      "englishDirections": [
+        "ltr",
+        "rtl"
+      ],
+      "spanishWidthsCssPixels": [
+        360,
+        1280
+      ],
+      "spanishThemes": [
+        "light"
+      ],
+      "spanishDirections": [
+        "ltr"
+      ],
+      "directionMethod": "English RTL applies direction to the stock visual hosts. Spanish switches the actual native profile language and verifies restoration.",
+      "pairsWithMatchingEmptyRowGeometry": 54,
+      "widePairsWithMatchingHeaderGeometry": 15,
+      "maximumNoticeTextBoundDeltaCssPixels": 0.015625,
+      "wholeEmptyScreensWithFewerChangedPixels": 54,
+      "noExternalRequestsInComparisons": true,
+      "pageErrors": 0,
+      "queriesWithIdenticalResultOrderIncludingRecovery": 162,
+      "beforeAndAfterChangedPixels": {
+        "whole": [
+          189283,
+          10312
+        ],
+        "main": [
+          188237,
+          9266
+        ],
+        "notice": [
+          52165,
+          3960
+        ]
+      },
+      "exactNoticeInteriors": 16,
+      "engines": {
+        "chromium": {
+          "version": "156.0.8078.4",
+          "en-US": {
+            "pairs": 16,
+            "noticePixelsBeforeAndAfter": [
+              14560,
+              3624
+            ],
+            "wholePixelsBeforeAndAfter": [
+              50871,
+              6609
+            ],
+            "exactNoticePairs": 4
+          },
+          "es-ES": {
+            "pairs": 2,
+            "noticePixelsBeforeAndAfter": [
+              2868,
+              0
+            ],
+            "wholePixelsBeforeAndAfter": [
+              9859,
+              148
+            ],
+            "exactNoticePairs": 2
+          }
+        },
+        "firefox": {
+          "version": "157.0",
+          "en-US": {
+            "pairs": 16,
+            "noticePixelsBeforeAndAfter": [
+              14468,
+              64
+            ],
+            "wholePixelsBeforeAndAfter": [
+              49025,
+              1104
+            ],
+            "exactNoticePairs": 0
+          },
+          "es-ES": {
+            "pairs": 2,
+            "noticePixelsBeforeAndAfter": [
+              2858,
+              12
+            ],
+            "wholePixelsBeforeAndAfter": [
+              9735,
+              40
+            ],
+            "exactNoticePairs": 0
+          }
+        },
+        "webkit": {
+          "version": "27.2",
+          "en-US": {
+            "pairs": 16,
+            "noticePixelsBeforeAndAfter": [
+              14544,
+              260
+            ],
+            "wholePixelsBeforeAndAfter": [
+              55996,
+              2211
+            ],
+            "exactNoticePairs": 8
+          },
+          "es-ES": {
+            "pairs": 2,
+            "noticePixelsBeforeAndAfter": [
+              2867,
+              0
+            ],
+            "wholePixelsBeforeAndAfter": [
+              13797,
+              200
+            ],
+            "exactNoticePairs": 2
+          }
+        }
+      }
+    },
+    "localVerification": {
+      "sourceTestsPassed": 3177,
+      "testFilesPassed": 233,
+      "allFourCoverageMetricsPercent": 100,
+      "strictWorkspaceCheck": "passed",
+      "pinnedSpecCatalog": "passed",
+      "productionReferencePages": [
+        "list",
+        "detail",
+        "edit"
+      ],
+      "referenceContexts": [
+        "standalone",
+        "same document",
+        "separately served frame"
+      ],
+      "referencePageEngines": [
+        "Chromium",
+        "Firefox",
+        "WebKit"
+      ],
+      "offlineInstalledFrameworks": [
+        "React",
+        "Vue",
+        "Angular",
+        "Svelte"
+      ],
+      "pairedReproducibleCoreArchives": 2
+    },
+    "receiptSha256": {
+      "chromium-receipt.json": "e0b33b39bfc5b14fe2850cc41cc0b62ec599c527adc09ced79a92b19d7cedbab",
+      "firefox-receipt.json": "d939882b670a022c7e01b3d97a3253c957d21d7e199d47802f09dc658516b006",
+      "webkit-receipt.json": "db806b3c4f8bff90e8b5f007e631299aec46e4e290e769c3ab4faff24b1e0d85",
+      "es-chromium-receipt.json": "bae4af65ebf465a55447296a749f8ac3d92aa08a305bf2652b69ca4539066dcf",
+      "es-firefox-receipt.json": "9edcf143c6fd5c8cf886d77b77c883524731a6acc6ea68bed807681a9ccb4bcd",
+      "es-webkit-receipt.json": "1684e728ff3e748544faffbcc70844517b6ad5ebb497547ba5300cc0318fa88f",
+      "reference-receipt.json": "2d2c7907b7b60afe61b4ee138e675361807de08df78782474d0d6a9cdcc96acb",
+      "spanish.json": "445398610d4f1de3581c92c82f18c0e09bcf84e73598565b657d76c5fe41ff46",
+      "spanish-matrix-restored.json": "77dea6fe24709c0ea92d560690843b459620733f75f9f1dc3e08d3fe0a5f3009",
+      "check-final.log": "65f6a3a697df12646e67aa35f62295737587d2b1d248a1855424b700fe662bbb",
+      "full-source.log": "8b2669147b5f49882ad3a4fc57181783c6857607c9c57c4fde5a1a8d82a35c0b",
+      "packed-frameworks.json": "3e31880bec39e3f634bdbbe65051a4843710e7f97f9ebb006d03cba4237d48c6"
+    },
+    "remaining": "The notice and whole frame retain engine-dependent paint differences. This campaign compares the list and the ordered results before and after the empty state. Independent whole detail and editor equality, physical touch, Companion and matching-revision remote acceptance remain open."
+  },
   "deviceRegistrySearchQualification": {
     "baselineRevision": "01f2976e7414865e51c824080cbd41961e94c77b",
     "reference": "Home Assistant Core 2026.11.3 / frontend 20261028.8 in the isolated HAOS 18.4 lab. A normal input event drove the stock device registry. The harness waited for the native filter worker to publish the current request before reading the ordered names.",

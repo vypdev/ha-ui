@@ -333,7 +333,7 @@ export class HaSearchFilters extends LitElement {
       }
       .pane-handle {display: none;}
     }
-    :host([data-vyp-ha-table-toolbar]) .status[data-ready] {
+    :host([data-vyp-ha-table-toolbar]) .status:is([data-ready], [data-empty]) {
       position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden;
       clip-path: inset(50%); padding: 0; white-space: nowrap;
     }
@@ -755,11 +755,11 @@ export class HaSearchFilters extends LitElement {
         </div>` : [filter, commands]}
       </div>
       <p class=${resultText ? 'status has-text' : 'status'} part="result-status" role="status" aria-atomic="true"
-        ?data-ready=${results.phase === 'ready'} ?data-error=${results.phase === 'error'}>${resultText}</p>
+        ?data-ready=${results.phase === 'ready'} ?data-empty=${results.phase === 'empty'} ?data-error=${results.phase === 'error'}>${resultText}</p>
       <div class="workspace" ?data-docked=${docked}>
         ${docked ? html`<aside id="filter-panel" aria-labelledby="filter-title">${this.#panel(active, count, tableToolbar)}</aside>` : nothing}
         <div class="results" part="results" aria-busy=${results.phase === 'loading'}>
-          <div class="projected" ?hidden=${results.phase !== 'ready'}><slot></slot></div>
+          <div class="projected" ?hidden=${results.phase !== 'ready' && !(tableToolbar && results.phase === 'empty')}><slot></slot></div>
           ${results.phase === 'error' && results.retryLabel ? html`<button type="button" ?disabled=${disabled}
             @click=${() => this.#request({kind: 'retry'})}>${results.retryLabel}</button>` : nothing}
         </div>

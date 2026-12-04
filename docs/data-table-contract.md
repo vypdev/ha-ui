@@ -128,6 +128,11 @@ Set `--ha-assist-chip-container-shape` on the table to match a host theme overri
 
 The integrated filter pane uses a modal up to 750 CSS px of available width. It opens as a bottom sheet in viewports up to 870 px wide or 500 px high. A narrower table inside a wider viewport opens a centered dialog. Above 750 px of available width, the pane docks in a 250 px leading column by default and the table adapts to the remaining width. Use the Filters button or Escape to close the docked pane. Expand a group to reach its options. When the pane changes presentation, it keeps the expanded group, accepted selections and the focused option when it is still available. The ready count is announced through the status region. Loading, empty and error messages remain visible.
 
+An `empty` search result keeps the table and its responsive header in place.
+The table puts the supplied message in a centered row and announces it through
+the search status region. Previously supplied data stays in application state.
+Typing a query with matches restores the rows without moving focus from search.
+
 The search field stays 40 px high in compact layouts and 32 px high in wide
 layouts while typing and clearing. The wide Clear search button retains a
 44 px vertical hit area for touch. A 6 px gap separates its touch target from

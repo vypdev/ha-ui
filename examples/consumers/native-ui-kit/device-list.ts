@@ -408,6 +408,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
     }
     const searchTemplate = available.length === 1 ? copy.registrySearchOne : copy.registrySearchMany;
     const placeholder = registry ? searchTemplate.replace('{count}', new Intl.NumberFormat(locale).format(available.length)) : undefined;
+    const emptyMessage = registry ? (available.length ? copy.registryNoRows : copy.registryNoData) : copy.noResults;
     const search = searchFiltersState({
       label: copy.devices, searchLabel: copy.search, locale, query, filtersOpen: panelOpen,
       placeholder,
@@ -416,7 +417,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
       groups: projection?.groups ?? [{id: 'area', label: copy.area, mode: 'multiple', selected: selectedAreas,
         options: [...areas, 'unassigned'].map(id => ({id, label: areaName(copy, id === 'unassigned' ? null : id)}))}],
       actions: registry ? [] : [{id: 'reset', label: copy.reset}],
-      results: filtered.length ? {phase: 'ready', count: filtered.length} : {phase: 'empty', message: copy.noResults},
+      results: filtered.length ? {phase: 'ready', count: filtered.length} : {phase: 'empty', message: emptyMessage},
     });
     element.state = dataTableState({
       label: copy.devices, locale, primary: 'name', sort, groupBy, collapsed, page, pageSize: 100, pagination: 'auto',

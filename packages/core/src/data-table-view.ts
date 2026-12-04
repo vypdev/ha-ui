@@ -32,8 +32,9 @@ export function dataTableView(state: DataTableState) {
   const {rows, sort, groupBy, pageSize, locale, columns, columnLayout} = state;
   const visibleColumns = columnLayout === undefined ? columns
     : columnLayout.order.filter(id => !columnLayout.hidden.includes(id)).map(id => columns.find(column => column.id === id)!);
+  const resultRows = state.search?.results.phase === 'empty' ? [] : rows;
   const collator = new Intl.Collator(locale, {numeric: true, sensitivity: 'base'});
-  const ordered = sort === null ? rows : [...rows].sort((a, b) =>
+  const ordered = sort === null ? resultRows : [...resultRows].sort((a, b) =>
     compareCells(a.cells[sort.column] ?? null, b.cells[sort.column] ?? null, collator, sort.direction === 'descending'));
   const byGroup = new Map<DataTableCell, {label: DataTableCell; items: DataTableRow[]}>();
   for (const row of ordered) {
@@ -66,7 +67,7 @@ export function dataTableView(state: DataTableState) {
   const selected = new Set(state.selected);
   const selectionCount = selectable.filter(id => selected.has(id)).length;
   const hasRowIcons = rows.some(row => row.iconPath !== null);
-  return {groups: visible, visibleRows, visibleColumns, page, pageCount, resultCount: rows.length, selectable, selected,
+  return {groups: visible, visibleRows, visibleColumns, page, pageCount, resultCount: resultRows.length, selectable, selected,
     hasActions: rows.some(row => row.actions.length > 0), hasRowIcons,
     hasIcons: (state.iconColumn === true || hasRowIcons) && (columnLayout?.showIcons ?? true),
     allSelected: selectable.length > 0 && selectionCount === selectable.length,

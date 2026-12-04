@@ -1154,6 +1154,13 @@ async function exerciseDeviceRelationships(page: Page, url: string) {
   await query.fill('Diagnostics');
   await child.waitFor();
   assert.equal(await table.getByRole('row').count(), 2);
+  await query.fill('zzzzzzzz-no-registry-matches');
+  await table.getByRole('cell', {name: 'No rows matching current filters', exact: true}).waitFor();
+  await table.getByRole('columnheader', {name: 'Device', exact: true}).waitFor();
+  assert.deepEqual(await orderedDevices(), []);
+  assert.equal(await query.evaluate(input => input.matches(':focus')), true);
+  await query.fill('Diagnostics');
+  await child.waitFor();
   await query.fill('');
 
   const sortBy = (column: string) => table.getByRole('button', {name: `Sort by ${column}`, exact: true});
@@ -1532,7 +1539,9 @@ async function exerciseRegistryScroll(page: Page, parent: string, url: string) {
       await scope.getByRole('button', {name: 'Back to devices', exact: true}).press('Enter');
       await query.waitFor();
       assert.equal(await query.inputValue(), 'Fixture device 62');
-      await body.waitFor({state: 'hidden'});
+      await body.getByRole('cell', {name: 'No rows matching current filters', exact: true}).waitFor();
+      assert.equal(await body.isVisible(), true);
+      assert.equal(await body.locator('.data-row').count(), 0);
       assert.equal(await scope.getByRole('main').evaluate(element => element.matches(':focus')), true);
     }
   }
@@ -2022,7 +2031,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
       registryColumns: {wideProportionalSizing: true, compactFixedBatteryWidth: 101, retainedHiddenColumn: true,
         metadataSearch: true, secondaryCellOpensDetailWithSearchRetained: true,
         searchPlaceholderUsesFilterCount: true, localizedSearchPlaceholder: true},
-      registrySearch: {crossColumnTerms: true, accentInsensitive: true, fuzzyFallback: true},
+      registrySearch: {crossColumnTerms: true, accentInsensitive: true, fuzzyFallback: true, emptyTableAndRecovery: true},
       registrySurface: {matchesTable: true, listFillsWideAndCompactViewport: true, darkRtl: true, scopedAcrossNavigation: true,
         standaloneAndSeparateOriginFrame: true},
       registryHeader: {leadingLink: true, compactRtl: true, focusOnResize: true, resetInOverflow: true},

@@ -629,9 +629,24 @@ test('combines the toolbar at desktop width and adapts to both a docked pane and
   expect(clearGlyph.left + clearGlyph.width / 2).toBe(clearBounds.left + 12);
   expect(firstRow.getBoundingClientRect().top).toBe(rail.getBoundingClientRect().bottom);
 
-  table.state = {...table.state!, search: {...search, results: {phase: 'empty', message: 'No matches'}}};
+  (queryInput as HTMLInputElement).focus();
+  table.state = {...table.state!, search: {...search, query: 'No matches', results: {phase: 'empty', message: 'No matches'}}};
   await expect.poll(() => status.textContent).toBe('No matches');
-  expect(getComputedStyle(status).clipPath).toBe('none');
+  expect(getComputedStyle(status).clipPath).toBe('inset(50%)');
+  const empty = page.getByRole('cell', {name: 'No matches'});
+  await expect.element(empty).toBeVisible();
+  expect(empty.element().parentElement!.getBoundingClientRect().height).toBe(72);
+  expect(root.querySelector('.data-row')).toBeNull();
+  expect(table.state!.rows).toHaveLength(4);
+  expect(searchRoot.activeElement).toBe(queryInput);
+
+  table.style.width = '900px';
+  await expect.element(button('Entity')).toBeVisible();
+  expect(empty.element().parentElement!.getBoundingClientRect().height).toBe(60);
+  table.state = {...table.state!, search};
+  await expect.element(empty).not.toBeInTheDocument();
+  await expect.element(button('Lamp 2')).toBeVisible();
+  expect(searchRoot.activeElement).toBe(queryInput);
 });
 
 test('keeps the pager available outside a bounded table body only when there are more pages', async () => {

@@ -121,7 +121,7 @@ export class HaDataTable extends LitElement {
       background: var(--_table-surface); border: 1px solid var(--_table-border); border-radius: var(--ha-border-radius-sm, 4px);
     }
     .frame[data-integrated] { border-radius: 0; border-inline: 0; border-block-start: 0; container-type: inline-size; }
-    .frame[data-integrated] .data-row {
+    .frame[data-integrated] :is(.data-row, .empty-row) {
       font-size: var(--ha-data-table-compact-font-size, .875em);
       line-height: var(--ha-line-height-condensed, 1.2);
       letter-spacing: var(--ha-data-table-row-letter-spacing, .0178571429em);
@@ -222,6 +222,11 @@ export class HaDataTable extends LitElement {
     .group-control svg { flex: none; }
     .count { color: var(--_table-secondary); }
     .empty { color: var(--_table-secondary); padding: 24px 16px; }
+    .empty-row {
+      display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+      min-block-size: var(--data-table-row-height, 60px); padding-inline: var(--ha-space-4, 16px);
+      text-align: center; overflow-wrap: anywhere;
+    }
     .pagination { justify-content: flex-end; padding: 6px 12px; color: var(--_table-secondary); }
     .icon-control { display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 50%; }
     .icon-control:hover:not(:disabled) { background: var(--ha-color-fill-neutral-quiet-hover, rgba(var(--rgb-primary-text-color, 20, 20, 20), .04)); }
@@ -254,9 +259,10 @@ export class HaDataTable extends LitElement {
       .frame[data-integrated][data-flex-columns] [data-column] {
         min-inline-size: 0; padding-inline: var(--ha-space-2, 8px);
       }
-      .frame[data-integrated] .data-row {
+      .frame[data-integrated] :is(.data-row, .empty-row) {
         min-block-size: var(--ha-data-table-narrow-row-height, 72px);
       }
+      .empty-row { padding-inline: var(--ha-space-2, 8px); }
       .frame[data-integrated] .cell[data-fold] { display: none; }
       .frame[data-integrated] .data-row .cell[data-numeric] {
         padding-inline: var(--ha-space-2, 8px); overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
@@ -614,6 +620,7 @@ export class HaDataTable extends LitElement {
     const state = this.#state, view = this.#view;
     if (state === undefined || view === undefined) return nothing;
     const {labels, locale, primary, groupBy, disabled, search, columnLayout} = state;
+    const emptyMessage = search?.results.phase === 'empty' ? search.results.message : labels.empty;
     const columns = view.visibleColumns;
     const copy = columnSettingsCopy[locale.split('-')[0] === 'es' ? 'es' : 'en'];
     const selection = state.selectable && state.selectionMode;
@@ -652,8 +659,11 @@ export class HaDataTable extends LitElement {
             ${groupBy === null ? nothing : this.#groupHeader(group, numbers)}
             ${repeat(group.rows, row => row.id, row => this.#row(row, selection, numbers, sizing))}
           </div>`)}
+          ${search && view.resultCount === 0 ? html`<div role="rowgroup"><div class="empty-row" role="row">
+            <div part="empty" role="cell">${emptyMessage}</div>
+          </div></div>` : nothing}
         </div>
-        ${view.resultCount === 0 ? html`<div class="empty" part="empty" role="status">${labels.empty}</div>` : nothing}
+        ${search === undefined && view.resultCount === 0 ? html`<div class="empty" part="empty" role="status">${labels.empty}</div>` : nothing}
       </div>
       ${view.resultCount > 0 && (state.pagination === undefined || view.pageCount > 1) ? html`<div class="pagination" part="pagination">
         <span role="status">${labels.page} ${numbers.format(view.page + 1)} ${labels.pageOf} ${numbers.format(view.pageCount)}</span>
