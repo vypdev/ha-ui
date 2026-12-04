@@ -21002,5 +21002,33 @@
     "localVerification": {"command": "pnpm test", "compiledPackagesPresent": false, "freshViteCache": true, "sourceTestsPassed": 3197, "testFilesPassed": 234, "receiptSha256": "ef06010f09e8381b25c5a756216cfe4d8fc4ef133206dedfe686f0abb962b040"},
     "staticCatalog": {"publishedStories": 297, "publishedDocsPages": 36, "toolbarStory": "primitives-chip--toolbar", "accessibilityCases": 1016},
     "compiledEngineMatrix": {"browsers": ["Chromium", "Firefox", "WebKit"], "testsPassed": 4, "receiptSha256": "b9cf366df1c06e4ef4b17c0e51204b97981bd21a8fe9b5b3b4d67b411157ae64"}
+  },
+  "chipTrailingActionFocus": {
+    "baselineRevision": "08bcaaf8857f84f46305b5eba222ea71002472a5",
+    "baselineCoreArchiveSha256": "4f676a88b96b9fdae2706e2127795da2d5ef8fc78fb6c6976e112f8199032403",
+    "coreArchiveSha256": "dc55bd23e1e715edb1db16ceb7a93b8f6f8c7ea30ab0e0e4de42a5d8848acd32",
+    "coreCohortSourceSha256": "27e8c2f24e5cd26d52bee74f792dbf712d0a6900e0129e8638cbd62e3d63a840",
+    "installedBehavior": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "method": "Focus the remove button on a mounted input Chip. Accept an Assist state on the same host, then use a trusted keyboard Tab from the preceding control.",
+      "baseline": {"Chromium": {"primaryTabIndex": 0, "primaryFocused": true}, "Firefox": {"primaryTabIndex": -1, "primaryFocused": false}, "WebKit": {"primaryTabIndex": -1, "primaryFocused": false}},
+      "corrected": {"primaryTabIndex": 0, "primaryFocused": true, "primaryFocusUpdateRequests": 0},
+      "receiptSha256": "7ea9750ab4f899284cea383938b6c96471af76800a5bdcd2a75fa6c5d427ba5d"
+    },
+    "installedBindings": {"frameworks": ["Angular", "React", "Svelte", "Vue"], "receiptSha256": "cf137c7e1815c96c7f25c2b6458d082641f3283926fd04dca8eb138a13098437"},
+    "installedVisualMatrix": {"browsers": ["Chromium", "Firefox", "WebKit"], "exactWholeFrames": {"Chip": [156,156], "ChipSet": [12,12], "Badge": [60,60]}, "receiptSha256": "3419f3a7b914823e525ca35678e93336073137f34f570a75931df1ae568e5b65"},
+    "installedReferencePages": {"pages": ["list", "detail", "edit"], "receiptSha256": {"Chromium": "a8110af407f204842da13a64f91fb8a4159b5194692cf5e0a12dcef47deb73ae", "Firefox": "c0e7cac18c14bab9d5e257c950af5b8209e5ee23314e819613452af1500bc6ff", "WebKit": "bc2c1ff40a9b21804f505e7e3955fcf1e877ef8aec38edd0b51fec9ecff13056"}},
+    "sourceValidation": {"strictTypeCheck": "passed", "sourceTestsPassed": 3198, "testFilesPassed": 234, "coverageAllFourMetricsPercent": 100, "coverageSha256": "211eb27b7d91fce65cd7313a6c6c9c8b0e2c57b088e826a41a11296d45009983"},
+    "linuxFirstTab": {
+      "browser": "Windowed Chromium 156.0.8078.80 with Xvfb and software SwiftShader on Linux ARM64 at DPR 1",
+      "originalProvenanceSha256": "52c47356f793f44f47889f2565a1f8061fe6b85ce5f8f7a7fdabe33b59a19f7d",
+      "method": "The original, previous package and corrected package use separate origins and fresh pages with a 400 CSS pixel viewport. Four Assist variants run in each theme twice. Each page receives a trusted Tab before its first direct surface capture.",
+      "defaultFittedDocumentExact": {"originalAgainstPrevious": [11,16], "originalAgainstCorrected": [7,16], "maximumCorrectedChangedPixels": 2, "maximumCorrectedRgbDelta": 3},
+      "defaultScrollableDocumentExact": {"originalAgainstPrevious": [16,16], "originalAgainstCorrected": [16,16]},
+      "fullRasterFirstTabExact": [32,32],
+      "afterPointerExitExactPerRasterMode": [32,32],
+      "receiptSha256": "e3e4484fc899b514f287e0516b6c36bbfb96cd812f3ce7f896b23ffd6870ebef"
+    },
+    "remaining": "Strict default first-Tab parity for a fitted root in Chromium/Linux and physical device qualification remain open."
   }
 }

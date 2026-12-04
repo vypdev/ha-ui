@@ -65,6 +65,23 @@ test('remove-only input exposes its explicit localized button without a primary 
   await userEvent.keyboard('{Enter}'); expect(requests.at(-1)!.detail).toEqual({id: 'room', kind: 'remove'}); chip.click(); expect(requests).toHaveLength(2);
   remove(chip).dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowRight', bubbles: true})); expect(remove(chip).matches(':focus')).toBe(true);
 });
+test('the primary command stays in the tab order when accepted state removes the focused trailing button', async () => {
+  const {chip} = await mount({kind: 'input', removeLabel: 'Quitar Salón'});
+  const before = document.createElement('button');
+  chip.before(before);
+  chip.focus({trailing: true});
+  await chip.updateComplete;
+  expect(remove(chip).matches(':focus')).toBe(true);
+  expect(primary(chip).tabIndex).toBe(-1);
+
+  chip.state = state({kind: 'assist'});
+  await chip.updateComplete;
+  expect(chip.shadowRoot!.querySelector('.remove')).toBeNull();
+  expect(primary(chip).tabIndex).toBe(0);
+  before.focus();
+  await userEvent.keyboard('{Tab}');
+  expect(primary(chip).matches(':focus')).toBe(true);
+});
 test('disabled and superseded native targets cannot emit stale intents before rendering', async () => {
   const {chip, requests} = await mount({kind: 'assist'}), native = primary(chip), previous = chip.state;
   expect(() => {chip.state = {...chip.state!, label: ''};}).toThrow(ChipBadgeInputError); expect(chip.state).toBe(previous);

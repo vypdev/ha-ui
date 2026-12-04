@@ -42,7 +42,6 @@ export class HaChip extends LitElement {
   `;
   #state: ChipState | undefined;
   #rendered: ChipState | undefined;
-  #trailingFocused = false;
   get state(): ChipState | undefined {return this.#state;}
   set state(raw: ChipState) {
     const next = chipState(raw), previous = this.#state;
@@ -63,7 +62,7 @@ export class HaChip extends LitElement {
   blur(): void {(this.shadowRoot?.activeElement as HTMLElement | null)?.blur();}
   click(): void {this.focusTarget?.click();}
   connectedCallback(): void {super.connectedCallback(); this.requestUpdate();}
-  disconnectedCallback(): void {this.#rendered = undefined; this.#trailingFocused = false; super.disconnectedCallback();}
+  disconnectedCallback(): void {this.#rendered = undefined; super.disconnectedCallback();}
   protected updated(): void {this.#rendered = this.#state;}
   #request(event: MouseEvent, state: ChipState, kind: 'press' | 'select' | 'remove'): void {
     if (event.defaultPrevented) return;
@@ -72,8 +71,7 @@ export class HaChip extends LitElement {
     const detail = chipIntent(kind === 'select' ? {id: state.id, kind, selected: !state.selected} : {id: state.id, kind});
     if (!this.dispatchEvent(new CustomEvent('ha-chip-request', {detail, bubbles: true, composed: true, cancelable: true}))) event.preventDefault();
   }
-  #focus = (event: FocusEvent): void => {this.#trailingFocused = (event.currentTarget as Element).classList.contains('remove'); this.requestUpdate();};
-  #blur = (): void => {this.#trailingFocused = false; this.requestUpdate();};
+  #trailingFocusChanged = (): void => {this.requestUpdate();};
   #key = (event: KeyboardEvent): void => {
     if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey
       || this.#state?.disabled || event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
@@ -86,11 +84,14 @@ export class HaChip extends LitElement {
   #icon(path: string) {return html`<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d=${path}></path></svg></span>`;}
   protected render() {
     const state = this.#state; if (!state) return nothing;
+    // Browsers can omit blur when a state change removes the focused button.
+    const trailingFocused = state.kind === 'input' && !state.disabled
+      && this.shadowRoot?.activeElement?.classList.contains('remove');
     const path = state.kind === 'filter' && state.selected ? 'M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z' : state.iconPath;
     const content = html`${path === null ? nothing : this.#icon(path)}<span class="label" part="label">${state.label}</span>`;
     return html`<div class="container ${state.kind} ${state.selected ? 'selected' : ''} ${state.disabled ? 'disabled' : ''} ${path === null ? '' : 'has-icon'}" part="surface" @keydown=${this.#key}>
-      ${state.kind === 'status' || state.removeOnly ? html`<span class="content">${content}</span>` : html`<button class="button primary" part="primary" type="button" ?disabled=${state.disabled} aria-pressed=${state.kind === 'filter' ? String(state.selected) : nothing} tabindex=${this.#trailingFocused ? -1 : 0} @focus=${this.#focus} @blur=${this.#blur} @click=${(event: MouseEvent) => this.#request(event, state, state.kind === 'filter' ? 'select' : 'press')}>${content}</button>`}
-      ${state.kind === 'input' ? html`<button class="button remove" part="remove-button" type="button" ?disabled=${state.disabled} aria-label=${state.removeLabel} tabindex=${state.removeOnly ? 0 : -1} @focus=${this.#focus} @blur=${this.#blur} @click=${(event: MouseEvent) => this.#request(event, state, 'remove')}>${this.#icon('M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z')}</button>` : nothing}
+      ${state.kind === 'status' || state.removeOnly ? html`<span class="content">${content}</span>` : html`<button class="button primary" part="primary" type="button" ?disabled=${state.disabled} aria-pressed=${state.kind === 'filter' ? String(state.selected) : nothing} tabindex=${trailingFocused ? -1 : 0} @click=${(event: MouseEvent) => this.#request(event, state, state.kind === 'filter' ? 'select' : 'press')}>${content}</button>`}
+      ${state.kind === 'input' ? html`<button class="button remove" part="remove-button" type="button" ?disabled=${state.disabled} aria-label=${state.removeLabel} tabindex=${state.removeOnly ? 0 : -1} @focus=${this.#trailingFocusChanged} @blur=${this.#trailingFocusChanged} @click=${(event: MouseEvent) => this.#request(event, state, 'remove')}>${this.#icon('M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z')}</button>` : nothing}
     </div>`;
   }
 }

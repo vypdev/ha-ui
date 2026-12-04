@@ -21,6 +21,8 @@ and cancelable. Selection never mutates accepted state and removal never deletes
 the host. The application owns the next state, collection changes and resulting
 focus between chips. Logical horizontal arrows move between the native primary
 and remove buttons; Tab exits that pair. Both buttons have `type="button"`.
+If the accepted state removes the trailing action from a mounted chip, its
+primary command becomes available again in the tab order.
 
 `badgeState` contains literal `id`, `value`, optional `label`, `kind: 'status'`
 or `'action'`, `disabled`, `iconOnly`, `accessibleLabel` and `iconPath`.
