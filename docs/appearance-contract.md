@@ -69,7 +69,12 @@ reads the document's language, direction, color scheme and reduced motion,
 font scale and seven supported palette variables. It starts at revision 1
 and publishes only when the resolved appearance changes. This leaves revision
 0 available for the integration's initial snapshot. You can also publish your
-own snapshots in ascending revision order.
+own snapshots in ascending revision order. A `data-vyp-ha-theme` value of
+`light`, `dark`, or `system` takes precedence. Otherwise the observer resolves
+the root's computed CSS `color-scheme`, using the document's color-scheme
+metadata when CSS leaves it at `normal`. A list offering both light and dark
+follows the host preference. Changes to styles in the document head and
+completion of linked stylesheets trigger a new reading.
 
 The publisher and receiver check the configured HTTP(S) origin and exact
 window. The frame requests the latest snapshot on startup, including after a

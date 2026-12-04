@@ -197,4 +197,67 @@ describe('application appearance', () => {
     await nextFrame();
     expect(announce).toHaveBeenCalledTimes(5);
   });
+
+  it('resolves explicit, computed and metadata color schemes against the host preference', async () => {
+    const frame = document.createElement('iframe');
+    document.body.append(frame);
+    const host = frame.contentDocument!;
+    const preference = Object.assign(new EventTarget(), {matches: false});
+    vi.spyOn(host.defaultView!, 'matchMedia').mockImplementation(query => (query.includes('dark') ? preference :
+      Object.assign(new EventTarget(), {matches: false})) as unknown as MediaQueryList);
+    const meta = host.createElement('meta');
+    meta.name = 'Color-Scheme';
+    meta.content = 'only light';
+    const sheet = host.createElement('style');
+    const rules = host.createTextNode(':root { color-scheme: only dark; }');
+    sheet.append(rules);
+    host.head.append(meta, sheet);
+    const root = host.documentElement;
+    const announce = vi.fn();
+    const stop = observeDocumentAppearance(host, announce);
+    const currentTheme = () => announce.mock.lastCall?.[0].theme;
+    try {
+      expect(currentTheme()).toBe('dark');
+      root.dataset.vypHaTheme = 'light';
+      await expect.poll(currentTheme).toBe('light');
+      root.dataset.vypHaTheme = 'system';
+      preference.matches = true;
+      preference.dispatchEvent(new Event('change'));
+      await expect.poll(currentTheme).toBe('dark');
+      preference.matches = false;
+      preference.dispatchEvent(new Event('change'));
+      await expect.poll(currentTheme).toBe('light');
+      delete root.dataset.vypHaTheme;
+      await expect.poll(currentTheme).toBe('dark');
+
+      rules.data = ':root { color-scheme: dark light; }';
+      await expect.poll(currentTheme).toBe('light');
+      preference.matches = true;
+      preference.dispatchEvent(new Event('change'));
+      await expect.poll(currentTheme).toBe('dark');
+
+      sheet.media = 'not all';
+      await expect.poll(currentTheme).toBe('light');
+      meta.content = 'light dark';
+      await expect.poll(currentTheme).toBe('dark');
+
+      const link = host.createElement('link');
+      const stylesheetUrl = URL.createObjectURL(new Blob([':root { color-scheme: only light; }'], {type: 'text/css'}));
+      try {
+        // Capture runs for other resource events in the head as well.
+        meta.dispatchEvent(new Event('load'));
+        host.head.append(link);
+        link.dispatchEvent(new Event('load'));
+        link.rel = 'stylesheet';
+        link.href = stylesheetUrl;
+        await expect.poll(currentTheme).toBe('light');
+        root.dataset.vypHaTheme = 'dark';
+        await expect.poll(currentTheme).toBe('dark');
+      } finally {
+        URL.revokeObjectURL(stylesheetUrl);
+      }
+    } finally {
+      stop();
+    }
+  });
 });

@@ -102,6 +102,12 @@ export function receiveFrameAppearance(window: Window, origin: string, accept: (
   return () => window.removeEventListener('message', receive);
 }
 
+function resolveColorScheme(value: string, preferred: 'light' | 'dark'): 'light' | 'dark' | undefined {
+  const schemes = value.toLowerCase().split(/\s+/u);
+  if (schemes.includes(preferred)) return preferred;
+  return schemes.find(scheme => scheme === 'light' || scheme === 'dark');
+}
+
 /** Report allowlisted appearance from the app's own host document. */
 export function observeDocumentAppearance(document: Document, accept: (snapshot: AppearanceSnapshot) => void): () => void {
   const window = document.defaultView;
@@ -116,8 +122,16 @@ export function observeDocumentAppearance(document: Document, accept: (snapshot:
 
   function read() {
     const style = window!.getComputedStyle(root);
-    const scheme = root.dataset.vypHaTheme ?? document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]')?.content.trim();
-    const theme = scheme === 'light' || scheme === 'dark' ? scheme : dark.matches ? 'dark' : 'light';
+    const preferred = dark.matches ? 'dark' : 'light';
+    const explicit = root.dataset.vypHaTheme;
+    let theme = preferred;
+    if (explicit === 'light' || explicit === 'dark') theme = explicit;
+    else if (explicit !== 'system') {
+      const scheme = style.colorScheme === 'normal'
+        ? document.querySelector<HTMLMetaElement>('meta[name="color-scheme" i]')?.content ?? ''
+        : style.colorScheme;
+      theme = resolveColorScheme(scheme, preferred) ?? preferred;
+    }
     const direction = root.dir === 'ltr' || root.dir === 'rtl' ? root.dir : style.direction === 'rtl' ? 'rtl' : 'ltr';
     const motion = root.dataset.vypHaMotion === 'reduced' || reduced.matches ? 'reduced' : 'system';
     if (root.lang.length <= 48) {
@@ -143,14 +157,20 @@ export function observeDocumentAppearance(document: Document, accept: (snapshot:
     window.cancelAnimationFrame(request);
     request = window.requestAnimationFrame(read);
   };
+  const stylesheetLoaded = (event: Event) => {
+    if (event.target instanceof window.HTMLLinkElement && event.target.sheet) schedule();
+  };
   read();
   const observer = new window.MutationObserver(schedule);
   observer.observe(root, {attributes: true, attributeFilter: ['class', 'style', 'lang', 'dir', 'data-vyp-ha-theme', 'data-vyp-ha-motion']});
-  observer.observe(document.head, {subtree: true, childList: true, attributes: true, attributeFilter: ['content', 'name']});
+  observer.observe(document.head, {subtree: true, childList: true, characterData: true, attributes: true,
+    attributeFilter: ['content', 'name', 'rel', 'href', 'media', 'disabled']});
+  document.head.addEventListener('load', stylesheetLoaded, true);
   dark.addEventListener('change', schedule);
   reduced.addEventListener('change', schedule);
   return () => {
     observer.disconnect();
+    document.head.removeEventListener('load', stylesheetLoaded, true);
     window.cancelAnimationFrame(request);
     dark.removeEventListener('change', schedule);
     reduced.removeEventListener('change', schedule);
