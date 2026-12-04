@@ -9,8 +9,12 @@ import {chromium} from 'playwright';
 import {verifyOriginalControls,buildOriginalControls,checkOriginalControls} from '../tooling/original-controls.mjs';
 const root=process.cwd(),owned=[];
 afterEach(async()=>{for(const path of owned.splice(0))await rm(path,{recursive:true,force:true});});
-async function fixture(){
+async function fixtureRoot(){
  const target=await mkdtemp(join(tmpdir(),'ha-ui-original-control-'));owned.push(target);
+ return target;
+}
+async function fixture(){
+ const target=await fixtureRoot();
  await cp(join(root,'tests/original-controls'),join(target,'tests/original-controls'),{recursive:true,filter:path=>!path.includes('node_modules')&&!path.includes('/.vite')});
  await symlink(join(root,'tests/original-controls/node_modules'),join(target,'tests/original-controls/node_modules'),'dir');
  const noto='stories/assets/NotoSansArabic-Regular.ttf';await mkdir(dirname(join(target,noto)),{recursive:true});await cp(join(root,noto),join(target,noto));
@@ -37,14 +41,21 @@ test.each(['compiler','source','lock','patch','package','font'])(
   await expect(verifyOriginalControls(target)).rejects.toThrow('original_reference_'+kind+'_changed');
  });
 test('rejects traversal and unrelated source roots before reading them',async()=>{
- const target=await fixture(),manifestPath=join(target,'tests/original-controls/manifest.json'),originalManifest=await readFile(manifestPath);
- // Only manifest fields change in these cases. Restore exact bytes between
- // probes instead of copying the complete reference/font tree seven times.
+ const target=await fixtureRoot(),reference=join(target,'tests/original-controls');
+ const manifestPath=join(reference,'manifest.json'),originalManifest=await readFile(join(root,'tests/original-controls/manifest.json'),'utf8');
+ await mkdir(reference,{recursive:true});
+ // The fixture contains only the manifest, so every path must be checked before asset I/O.
+ const rejectPath=async update=>{
+  const manifest=JSON.parse(originalManifest);
+  update(manifest);
+  await writeFile(manifestPath,JSON.stringify(manifest));
+  await expect(verifyOriginalControls(target)).rejects.toThrow('invalid_original_reference_path');
+ };
  for(const path of ['other.ts','upstream/../private.ts','upstream//private.ts','upstream/./private.ts','upstream/\\private.ts']){
-  await writeFile(manifestPath,originalManifest);await changeManifest(target,x=>x.sources[0].path=path);await expect(verifyOriginalControls(target)).rejects.toThrow('invalid_original_reference_path');
+  await rejectPath(manifest=>{manifest.sources[0].path=path;});
  }
- await writeFile(manifestPath,originalManifest);await changeManifest(target,x=>x.patches[0].path='other');await expect(verifyOriginalControls(target)).rejects.toThrow('invalid_original_reference_path');
- await writeFile(manifestPath,originalManifest);await changeManifest(target,x=>x.fonts[0].source='other');await expect(verifyOriginalControls(target)).rejects.toThrow('invalid_original_reference_path');
+ await rejectPath(manifest=>{manifest.patches[0].path='other';});
+ await rejectPath(manifest=>{manifest.fonts[0].source='other';});
 });
 test('rejects output outside build and changed originals before creating reference output',async()=>{
  await expect(buildOriginalControls(root,'../outside')).rejects.toThrow('invalid_original_reference_output');

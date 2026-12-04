@@ -20632,5 +20632,41 @@
       "coverage": "d8ece7ccb7dd5e474a7a411ec58603c76104de88e5975fccbbc0ad8604340458"
     },
     "remaining": "The full native dialog raster, trusted touch drag in WebKit, physical Android and iOS, authenticated Companion input, and matching-revision remote CI remain open."
+  },
+  "linuxPointerIsolationAndOriginalManifestQualification": {
+    "baselineRevision": "eac0e8e03695daf4b7b6f52c8966129c0212a451",
+    "priorRemoteFailures": {
+      "pointerRun": "https://github.com/vypdev/ha-ui/actions/runs/47318352127/job/144991094964",
+      "pointerAssertionsFailed": {"buttonHover": 16, "tileIconHover": 1},
+      "manifestRun": "https://github.com/vypdev/ha-ui/actions/runs/47315685033/job/144981996777",
+      "manifestAssertion": "The case covering traversal and unrelated source roots hit its 5000 ms deadline."
+    },
+    "browserProbe": {
+      "linuxArm64Image": "sha256:f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+      "linuxChromium": "156.0.8078.80", "macOSChromium": "156.0.8078.4",
+      "linuxHoverBeforeDuringAndAfterEmulation": [true, false, false],
+      "macOSHoverBeforeDuringAndAfterEmulation": [true, false, true],
+      "linuxHoverBeforeDuringAndAfterDirectInput": [true, true, true],
+      "linuxHoverPaintAfterEmulation": "rgb(0, 0, 0)",
+      "linuxHoverPaintAfterDirectInput": "rgb(0, 115, 145)",
+      "trustedTouchPointerEventsInEachLinuxVariant": 3,
+      "assertions": "Fresh desktop contexts dispatch the same touch sequence and then move the mouse over a button whose hover paint depends on the hover media query. The original source column test now sends touch input directly and checks the desktop pointer capabilities before and after the gesture."
+    },
+    "manifestVerification": "The verifier checks every declared asset path before reading any referenced asset. A manifest-only fixture verifies five source path cases and rejects both an unrelated patch path and an unsupported font source. The validation suite still checks source, lock, patch and font hashes and installed dependency versions.",
+    "linuxArm64Validation": {
+      "node": "24.20.0", "pnpm": "10.34.0", "typeCheck": "passed",
+      "targetedFilesPassed": 4, "targetedTestsPassed": 126,
+      "sourceTestFilesPassed": 233, "sourceTestsPassed": 3181, "coveredAuthoredFiles": 289,
+      "coverageAllFourMetricsPercent": 100
+    },
+    "receiptSha256": {
+      "linuxPointerProbe": "9aeba13c305eb4049bd7d558405637fba547600b1639fd1044affd8580a67124",
+      "macOSPointerProbe": "699bc29d80f42d0a5c44136726dba128c39855e530ff67c7dc54f3738469b956",
+      "manifestFixture": "9661eae7b6f158270fed51a26aef4601a0555716dd742bfe0fc608906020ced1",
+      "macOSTouchTest": "b2ec9bf83f7fc8ac9d862d345dca19d7633c318d600a1d2859d142e0c3fd7cb5",
+      "linuxSourceValidation": "45830164ef770c187dd0eed6b8333d4a2004e8fb150ab7b1c591179f2c841d4f",
+      "linuxCoverage": "6d3341f7ab29e281e1fc30526ad1c1426db00be6d52194278d78928b711d441c"
+    },
+    "remaining": "Matching-revision GitHub Actions acceptance remains open."
   }
 }

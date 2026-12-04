@@ -23,22 +23,34 @@ export async function verifyOriginalControls(root){
  if(!manifest||manifest.format!==1||manifest.frontend!=='20261028.8'||!Array.isArray(manifest.sources)||manifest.sources.length!==45||!Array.isArray(manifest.fonts)||manifest.fonts.length!==3||!Array.isArray(manifest.patches)||manifest.patches.length!==1||!manifest.packages||Object.keys(manifest.packages).length!==5||!manifest.compiler)throw new Error('invalid_original_reference_manifest');
  const accepted=/** @type {OriginalManifest} */ (manifest);
  if(accepted.compiler.typescript!==ts.version)throw new Error('original_reference_compiler_changed');
- for(const source of accepted.sources){
+ const sources=accepted.sources.map(source=>{
   if(!source.path.startsWith('upstream/'))throw new Error('invalid_original_reference_path');
-  if(digest(await readFile(sourcePath(reference,source.path)))!==source.sha256)throw new Error('original_reference_source_changed');
+  return {file:sourcePath(reference,source.path),sha256:source.sha256};
+ });
+ const patches=accepted.patches.map(patch=>{
+  if(patch.path!=='patches/tinykeys@4.0.1.patch')throw new Error('invalid_original_reference_path');
+  return {file:sourcePath(reference,patch.path),sha256:patch.sha256};
+ });
+ const packages=Object.entries(accepted.packages).map(([name,version])=>({
+  file:sourcePath(reference,'node_modules/'+name+'/package.json'),version,
+ }));
+ const fonts=accepted.fonts.map(font=>{
+  if(font.source!=='reference'&&font.source!=='repository')throw new Error('invalid_original_reference_path');
+  return {file:sourcePath(font.source==='reference'?reference:root,font.path),sha256:font.sha256};
+ });
+ for(const {file,sha256} of sources){
+  if(digest(await readFile(file))!==sha256)throw new Error('original_reference_source_changed');
  }
  if(digest(await readFile(resolve(reference,'pnpm-lock.yaml')))!==accepted.lockSha256)throw new Error('original_reference_lock_changed');
- for(const patch of accepted.patches){
-  if(patch.path!=='patches/tinykeys@4.0.1.patch')throw new Error('invalid_original_reference_path');
-  if(digest(await readFile(sourcePath(reference,patch.path)))!==patch.sha256)throw new Error('original_reference_patch_changed');
+ for(const {file,sha256} of patches){
+  if(digest(await readFile(file))!==sha256)throw new Error('original_reference_patch_changed');
  }
- for(const [name,version] of Object.entries(accepted.packages)){
-  const installed=JSON.parse(await readFile(sourcePath(reference,'node_modules/'+name+'/package.json'),'utf8'));
+ for(const {file,version} of packages){
+  const installed=JSON.parse(await readFile(file,'utf8'));
   if(installed.version!==version)throw new Error('original_reference_package_changed');
  }
- for(const font of accepted.fonts){
-  if(font.source!=='reference'&&font.source!=='repository')throw new Error('invalid_original_reference_path');
-  if(digest(await readFile(sourcePath(font.source==='reference'?reference:root,font.path)))!==font.sha256)throw new Error('original_reference_font_changed');
+ for(const {file,sha256} of fonts){
+  if(digest(await readFile(file))!==sha256)throw new Error('original_reference_font_changed');
  }
  return accepted;
 }

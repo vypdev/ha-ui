@@ -843,8 +843,13 @@ test('touch reorders movable columns, scrolls the dialog edge and respects appli
     return {x: box.x + box.width / 2 + (frame?.x ?? 0), y: box.y + box.height / 2 + (frame?.y ?? 0)};
   };
   const session = cdp();
-  const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd' | 'touchCancel', point?: {x: number; y: number}) =>
-    session.send('Input.dispatchTouchEvent', {type, touchPoints: point ? [point] : []});
+  let touchInProgress = false;
+  const touch = async (type: 'touchStart' | 'touchMove' | 'touchEnd' | 'touchCancel', point?: {x: number; y: number}) => {
+    await session.send('Input.dispatchTouchEvent', {type, touchPoints: point ? [point] : []});
+    touchInProgress = type === 'touchStart' || type === 'touchMove';
+  };
+  const pointerCapabilities = () => [matchMedia('(hover: hover)').matches, matchMedia('(pointer: fine)').matches, navigator.maxTouchPoints];
+  const initialCapabilities = pointerCapabilities();
   const order = () => table.state!.columnLayout!.order;
   const from = handle('area');
   const target = handle('status');
@@ -855,7 +860,6 @@ test('touch reorders movable columns, scrolls the dialog edge and respects appli
     trusted(event.isTrusted, event.pointerType);
     pointerId = event.pointerId;
   });
-  await session.send('Emulation.setTouchEmulationEnabled', {enabled: true});
   try {
     await touch('touchStart', center(from));
     await touch('touchEnd');
@@ -929,8 +933,9 @@ test('touch reorders movable columns, scrolls the dialog edge and respects appli
     expect(order().indexOf('area')).toBeGreaterThan(order().indexOf('extra-19'));
     expect(table.state!.columnLayout!.hidden).toEqual(['power']);
   } finally {
-    await session.send('Emulation.setTouchEmulationEnabled', {enabled: false});
+    if (touchInProgress) await touch('touchCancel');
   }
+  expect(pointerCapabilities()).toEqual(initialCapabilities);
 });
 
 test('ignores stale column controls and closes customization when the app disables it', async () => {
