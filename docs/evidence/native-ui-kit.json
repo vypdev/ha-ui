@@ -14433,6 +14433,43 @@
     },
     "remaining": "Strict direct first-Tab equality under default Chromium settings and qualification on hardware-accelerated Linux remain open."
   },
+  "chipChromiumPlatformRasterQualification": {
+    "requirements": ["HAUI-NativeKit-I46-C056", "HAUI-NativeKit-I46-C057"],
+    "coreSourceRevision": "100f14ca06f244e292b53263d7a890bbc1b5f3fa",
+    "coreArchiveSha256": "6c696d64c59e6ff98faf3bb7733b28b798883fe69bb6934314fe76fd69ffe3ca",
+    "originalFrontend": "20261028.8",
+    "originalProvenanceSha256": "52c47356f793f44f47889f2565a1f8061fe6b85ce5f8f7a7fdabe33b59a19f7d",
+    "installedFixtureIndexSha256": "be4b49e696da9239a6252f6c4cadaed10033be38b609a5fdaf1f05431f3c1d9d",
+    "method": "The original and installed fixtures ran on separate loopback origins. Each profile tested four Assist states covering text, an icon, a narrow long label and right-to-left layout in light and dark themes. Two repetitions reversed the order of the origins, for 16 pairs per profile. Fresh contexts used one trusted Tab. Raw surface captures at widths of 320 or 960 CSS pixels were compared at first focus, after a 91-pixel neighboring repaint, and after the pointer entered and left the button. Focus and computed outline geometry agreed throughout.",
+    "windowedMacArm64": {
+      "browsers": ["Chromium 156.0.8078.4", "Chrome 158.0.8127.108"],
+      "appleM2ProMetal": {"viewportDevicePixelRatios": [1, 2], "exactPairsAtEveryStage": [64, 64]},
+      "swiftShader": {"viewportDevicePixelRatios": [1], "exactPairsAtEveryStage": [32, 32]},
+      "plainButtonChangesOutsideNeighbor": [0, 24],
+      "focusRasterDecoderCalls": {"bundledMetal": 4, "bundledSwiftShader": 10, "stableMetal": 12}
+    },
+    "windowedLinuxArm64": {
+      "browser": "Chromium 156.0.8078.80",
+      "container": "mcr.microsoft.com/playwright@sha256:f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+      "renderer": "SwiftShader under Xvfb with software rasterization and composition, default partial raster, device pixel ratio 1",
+      "directFirstTab": {"exactPairs": [6, 16], "maximumChangedPixels": 2, "maximumChannelDelta": 3},
+      "afterNeighborRepaint": {"exactPairs": [13, 16], "maximumChangedPixels": 2, "maximumChannelDelta": 2},
+      "afterPointerExit": {"exactPairs": [16, 16], "maximumChangedPixels": 0, "maximumChannelDelta": 0},
+      "plainButtonChangesOutsideNeighbor": [2, 4],
+      "plainButtonPixel": {"position": [28, 53], "lightFirstRgba": [156, 156, 156, 255], "lightAfterNeighborRgba": [153, 153, 153, 255], "darkRgbaThroughout": [149, 149, 149, 255]}
+    },
+    "retinaCapture": "On the tested Retina display, an emulated 960 by 400 CSS viewport at device pixel ratio 1 could still produce a 1920 by 800 windowed surface capture. The single-pixel reproducer now sets the macOS window scale to 1 and verifies PNG dimensions before sampling. The comparison also separately ran at native device pixel ratio 2.",
+    "receiptSha256": {
+      "bundledMac": "66027b8d9da639d1bf03798594da49e381d31eac43c30f8b75c4bb4c609516da",
+      "stableMac": "708b9cfa61e0415f5446b59e540fbd905dd272df2a054c0db47a0f3edbe08a92",
+      "linux": "8576c09ff65a20f3622d82d2bc3d33174a42aad1cc9ed3f5483f14b687f7dc4e",
+      "verifiedComparison": "8a8c550b89d312c81a9e9480c564b4f92272f76b136b8b08f517c90c9b814da5",
+      "providerTrace": "3b844284e4dfceaa289aac6a9b5fd996c21f77a7b6e957b49619bbd4c8d88f80",
+      "retinaCapture": "2fbdcf0d2cd0f57d717c778cecc6ed84c000e997a41cb10c0390281bfc58753b",
+      "macWindowedReproducer": "ab042fc3357a6b195acd6094f9b9df15dab843b867a2532d8005d769b70ca263"
+    },
+    "remaining": "Strict direct first-Tab equality in default software-composited Linux and a matching test on physical Linux graphics hardware remain open."
+  },
   "installedIosCompanionChipBadgeJourney": {
     "candidate": {"fixtureRevision": "f78c80ad4099d2973259ff64c55e5a9c01cd2134", "coreSourceRevision": "d69f0d7f8e0bdc04bf9832303df99423b1f4949b", "coreArchiveSha256": "32cbca5081fba28beb955c029e7a89b762d53b1aabbd754eef43f272272cfdb7"},
     "environment": {

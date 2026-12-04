@@ -6,6 +6,9 @@ import {rasterAgreement} from '../../tooling/raster.mjs';
 const html = await readFile(new URL('./fixtures/chip/chromium-focus-repro.html', import.meta.url), 'utf8');
 const viewport = {width: 960, height: 400};
 const windowed = process.argv.includes('--windowed');
+const windowArgs = ['--window-position=0,0', '--window-size=980,600'];
+// On Retina, windowed surface captures can use the screen scale even when emulation reports DPR 1.
+if (windowed && process.platform === 'darwin') windowArgs.push('--force-device-scale-factor=1');
 const settle = page => page.evaluate(() => new Promise(resolve => {
   requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 }));
@@ -38,9 +41,15 @@ async function observe(browser, theme) {
       window.readRepaintInput = () => input;
     }, theme);
     const session = await page.context().newCDPSession(page);
-    const capture = async () => (await session.send('Page.captureScreenshot', {
-      format: 'png', fromSurface: true, captureBeyondViewport: false,
-    })).data;
+    const capture = async () => {
+      const {data} = await session.send('Page.captureScreenshot', {
+        format: 'png', fromSurface: true, captureBeyondViewport: false,
+      });
+      const png = Buffer.from(data, 'base64');
+      assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [viewport.width, viewport.height],
+        'Expected one captured pixel per CSS pixel');
+      return data;
+    };
     await page.mouse.move(0, 0);
     await page.locator('#previous').focus();
     await settle(page);
@@ -82,7 +91,7 @@ async function observe(browser, theme) {
 
 const profiles = [];
 for (const partialRaster of [true, false]) {
-  const args = ['--window-position=0,0', '--window-size=980,600'];
+  const args = [...windowArgs];
   if (!partialRaster) args.push('--disable-partial-raster');
   const browser = await chromium.launch({headless: !windowed, args});
   try {
@@ -92,7 +101,7 @@ for (const partialRaster of [true, false]) {
     for (let repetition = 0; repetition < 4; repetition++) {
       for (const theme of ['light', 'dark']) cases.push(await observe(browser, theme));
     }
-    profiles.push({version: browser.version(), partialRaster, renderer: gpu.auxAttributes?.glRenderer,
+    profiles.push({version: browser.version(), partialRaster, args, renderer: gpu.auxAttributes?.glRenderer,
       rasterization: gpu.featureStatus?.rasterization, compositing: gpu.featureStatus?.gpu_compositing, cases});
   } finally {
     await browser.close();
