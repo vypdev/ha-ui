@@ -20972,5 +20972,35 @@
     "atZeroInset": {"expandedCssPixels": {"fixture": 256, "installed": 256}, "collapsedCssPixels": {"fixture": 56, "installed": 56}},
     "at32PixelInset": {"expandedCssPixels": {"fixture": 288, "installed": 256}, "collapsedCssPixels": {"fixture": 88, "installed": 56}},
     "receiptSha256": "0e2ff9dc670313e290fae16e65c01707a117078a0dc08e6c068d92993a8e12f9"
+  },
+  "dockedSidebarSafeAreaQualification": {
+    "baselineRevision": "0c3f071ee2626fcbde57756a5b449b51e9dff71a",
+    "referenceFrontend": "20261028.8",
+    "referenceBlobs": {"layout": "654b4f80c3814cbe64fc7a56f329e221f6bae16a", "drawer": "2bc8823a80e922a08649d6d274815b7b10ecddfa", "sidebar": "5bdc5bcb6cf510b19cfcbd36431081e45297ea01"},
+    "coreArchiveSha256": "4f676a88b96b9fdae2706e2127795da2d5ef8fc78fb6c6976e112f8199032403",
+    "coreCohortSourceSha256": "f085ebc0192eeaa4a0d22fa638b649f1e65fcf36980af4afce92fc5620f32eb6",
+    "installedGeometry": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "viewportWidthsCssPixels": [871, 1280],
+      "directions": ["ltr", "rtl"],
+      "densities": ["expanded", "collapsed"],
+      "physicalInsetsCssPixels": [[0, 0], [32, 9], [0, 32]],
+      "matchingCases": [72, 72],
+      "assertions": "Dock width, page width, common edge, title padding and the navigation and footer boxes match the independent fixture of pinned CSS. The mounted link retains focus as the insets change.",
+      "receiptSha256": "ea65fa5f53b3fac6020645c468d3463561285a998db03c719cb8feee5d3c1c30"
+    },
+    "sourceContract": "At the compact threshold the dialog keeps its configured base width and its existing logical start inset. Explicit total widths and custom expanded and collapsed base widths are exercised.",
+    "installedBindings": {"frameworks": ["Angular", "React", "Svelte", "Vue"], "receiptSha256": "8ea4247e4bed8489e3b8603d233e539d355e0605f4359cab437fb1ea9d0c9f6c"},
+    "installedReferencePages": {"pages": ["list", "detail", "edit"], "receiptSha256": {"Chromium": "a8110af407f204842da13a64f91fb8a4159b5194692cf5e0a12dcef47deb73ae", "Firefox": "c0e7cac18c14bab9d5e257c950af5b8209e5ee23314e819613452af1500bc6ff", "WebKit": "bc2c1ff40a9b21804f505e7e3955fcf1e877ef8aec38edd0b51fec9ecff13056"}},
+    "sourceValidation": {"strictTypeCheck": "passed", "sourceTestsPassed": 3197, "testFilesPassed": 234, "coverageAllFourMetricsPercent": 100, "coverageSha256": "24c76a2482475882c58ec74fc4c6099ac7b014c39b4c9d8c4f5dc458c10c9e24"},
+    "scope": "Desktop browser runs with synthetic safe-area values. Physical device and Companion verification remains open."
+  },
+  "chipSetCleanStorybookSource": {
+    "baselineCI": "https://github.com/vypdev/ha-ui/actions/runs/47338019418/job/145058279931",
+    "baselineFailure": "The Storybook preview could not resolve the ChipSet package entry point during source tests before a package build.",
+    "correction": "The Vitest alias resolves the preview import to the ChipSet source, alongside the other browser component aliases.",
+    "localVerification": {"command": "pnpm test", "compiledPackagesPresent": false, "freshViteCache": true, "sourceTestsPassed": 3197, "testFilesPassed": 234, "receiptSha256": "ef06010f09e8381b25c5a756216cfe4d8fc4ef133206dedfe686f0abb962b040"},
+    "staticCatalog": {"publishedStories": 297, "publishedDocsPages": 36, "toolbarStory": "primitives-chip--toolbar", "accessibilityCases": 1016},
+    "compiledEngineMatrix": {"browsers": ["Chromium", "Firefox", "WebKit"], "testsPassed": 4, "receiptSha256": "b9cf366df1c06e4ef4b17c0e51204b97981bd21a8fe9b5b3b4d67b411157ae64"}
   }
 }

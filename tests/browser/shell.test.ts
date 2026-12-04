@@ -78,6 +78,62 @@ describe('application shell', () => {
     expect(() => registerAppShell({get: () => class extends HTMLElement {}} as unknown as CustomElementRegistry)).toThrow();
   });
 
+  it('reserves the physical left safe area in the docked sidebar and preserves the compact drawer width', async () => {
+    const {host, base} = await shell('standalone', 871);
+    const footer = document.createElement('a');
+    footer.slot = 'sidebar-footer';
+    footer.href = '#documentation';
+    footer.textContent = 'Documentation';
+    host.append(footer);
+    host.state = {...base, sidebarTitle: 'Workspace'};
+    await host.updateComplete;
+    const root = host.shadowRoot!;
+    const dock = root.querySelector('aside')!;
+    const heading = dock.querySelector<HTMLElement>('[part=sidebar-heading]')!;
+    const main = root.querySelector<HTMLElement>('[part=main]')!;
+    const navigation = dock.querySelector('nav')!;
+    const dockFooter = dock.querySelector<HTMLElement>('[part=sidebar-footer]')!;
+    const geometry = () => {
+      const {left, right, width} = dock.getBoundingClientRect();
+      const {left: mainLeft, right: mainRight} = main.getBoundingClientRect();
+      return {
+        width,
+        mainBoundary: host.dir === 'rtl' ? mainRight - left : mainLeft - right,
+        navigationInset: navigation.getBoundingClientRect().left - left,
+        footerInset: dockFooter.getBoundingClientRect().left - left,
+        titlePadding: getComputedStyle(heading).paddingInlineStart,
+      };
+    };
+    expect(geometry()).toEqual({width: 256, mainBoundary: 0, navigationInset: 0, footerInset: 0, titlePadding: '4px'});
+    host.style.setProperty('--safe-area-inset-left', '32px');
+    host.style.setProperty('--safe-area-inset-right', '9px');
+    expect(geometry()).toEqual({width: 288, mainBoundary: 0, navigationInset: 32, footerInset: 32, titlePadding: '36px'});
+
+    host.dir = 'rtl';
+    expect(geometry()).toEqual({width: 288, mainBoundary: 0, navigationInset: 33, footerInset: 33, titlePadding: '36px'});
+    host.state = {...host.state!, sidebarCollapsed: true};
+    await host.updateComplete;
+    expect(geometry().width).toBe(88);
+    host.style.setProperty('--ha-sidebar-collapsed-width', '60px');
+    expect(geometry().width).toBe(92);
+    host.style.setProperty('--ha-sidebar-width', '310px');
+    expect(geometry().width).toBe(92);
+
+    host.state = {...host.state!, sidebarCollapsed: false};
+    await host.updateComplete;
+    expect(geometry().width).toBe(310);
+    host.style.removeProperty('--ha-sidebar-width');
+    host.style.setProperty('--ha-sidebar-expanded-width', '264px');
+    expect(geometry().width).toBe(296);
+
+    host.style.width = '870px';
+    host.state = {...host.state!, drawerOpen: true};
+    await expect.poll(() => root.querySelector('dialog')?.matches(':modal')).toBe(true);
+    const drawer = root.querySelector('dialog')!;
+    expect(drawer.getBoundingClientRect().width).toBe(264);
+    expect(getComputedStyle(drawer.querySelector<HTMLElement>('.sidebar-layout')!).paddingInlineStart).toBe('9px');
+  });
+
   it('keeps named sidebar links, a fixed footer and the caller-owned control in the rail and drawer', async () => {
     registerList();
     const {host, base, sidebar} = await shell('standalone', 1080);

@@ -101,6 +101,12 @@ Supply `sidebarTitle` to give the standalone navigation a visible title and a
 scrolling body. The optional `sidebar-footer` slot holds a fixed group of links
 or commands. The app can place a toggle in `sidebar-control` and update
 `sidebarCollapsed` to switch the docked navigation between 256 px and 56 px.
+Both docked widths include the physical left safe-area inset, following Home
+Assistant's layout in either reading direction. The dock uses
+`--safe-area-inset-left` with the browser inset as a fallback. Set
+`--ha-sidebar-expanded-width` and `--ha-sidebar-collapsed-width` for custom base
+widths. An explicit `--ha-sidebar-width` gives the expanded dock its total
+width, including any inset accounted for by the host.
 The compact modal drawer displays the full labels, a title inset by 20 px, and
 the close control by default. Set `drawerCloseButton: 'focus-visible'` to match
 the Home Assistant drawer heading at rest. The title receives initial focus,

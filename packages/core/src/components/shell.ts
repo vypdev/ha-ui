@@ -33,12 +33,17 @@ export class HaAppShell extends LitElement {
       color: var(--vyp-ha-text, var(--primary-text-color, #141414));
       font: var(--ha-font-weight-normal, 400) var(--ha-font-size-m, 14px)/var(--ha-line-height-normal, 1.6)
         var(--vyp-ha-font-family, var(--ha-font-family-body, Roboto, sans-serif));
-      --_sidebar: var(--ha-sidebar-width, var(--ha-sidebar-expanded-width, 256px));
+      --_sidebar-expanded-width: var(--ha-sidebar-expanded-width, 256px);
+      --_sidebar-safe-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
     }
     :host([hidden]) {display: none;}
-    .shell[data-docked] {display: grid; grid-template-columns: minmax(0, var(--_sidebar)) minmax(0, 1fr);}
+    .shell[data-docked] {
+      display: grid;
+      --_sidebar: var(--ha-sidebar-width, calc(var(--_sidebar-expanded-width) + var(--_sidebar-safe-left)));
+      grid-template-columns: minmax(0, var(--_sidebar)) minmax(0, 1fr);
+    }
     .shell[data-sidebar-collapsed] {
-      --_sidebar: var(--ha-sidebar-collapsed-width, 56px);
+      --_sidebar: calc(var(--ha-sidebar-collapsed-width, 56px) + var(--_sidebar-safe-left));
     }
     .shell[data-sidebar-collapsed] > .sidebar {
       --vyp-ha-sidebar-label-clip: inset(50%);
@@ -202,7 +207,9 @@ export class HaAppShell extends LitElement {
       /* Composite the translucent divider over the page, like HA's docked drawer. */
       will-change: opacity;
     }
-    dialog[open] {inline-size: min(var(--_sidebar), 90vw);}
+    /* Home Assistant's dock uses the physical left inset in either reading direction. */
+    aside.sidebar :is(nav, .sidebar-footer) {margin-left: var(--_sidebar-safe-left);}
+    dialog[open] {inline-size: min(var(--ha-sidebar-width, var(--_sidebar-expanded-width)), 90vw);}
     dialog:modal {
       position: fixed; inset-block: 0; inset-inline: 0 auto; touch-action: pan-y pinch-zoom;
       border-inline-end-color: transparent;
@@ -210,6 +217,7 @@ export class HaAppShell extends LitElement {
     }
     dialog::backdrop {background: var(--ha-dialog-scrim-color, var(--wa-color-overlay-modal, #00000040));}
     .drawer-title {border-block-end: 1px solid var(--divider-color, #e0e0e0); font-size: var(--ha-font-size-xl, 20px);}
+    aside.sidebar .drawer-title {padding-inline-start: calc(var(--ha-space-4, 16px) + var(--_sidebar-safe-left));}
     .drawer-title span {min-inline-size: 0; flex: 1; overflow-wrap: anywhere;}
     .sidebar-layout {
       display: flex; flex-direction: column; block-size: 100%; min-block-size: 0;
@@ -229,6 +237,7 @@ export class HaAppShell extends LitElement {
       font-weight: var(--ha-font-weight-normal, 400);
       line-height: var(--ha-line-height-condensed, 1.2);
     }
+    aside.sidebar .sidebar-layout .drawer-title {padding-inline-start: calc(var(--ha-space-1, 4px) + var(--_sidebar-safe-left));}
     .sidebar-layout nav {min-block-size: 0; flex: 1; overflow: auto; overscroll-behavior: contain;}
     .sidebar-footer {flex: none; max-block-size: 50%; overflow: auto; overscroll-behavior: contain;}
     .sidebar-layout .dismiss {color: var(--sidebar-icon-color, var(--secondary-text-color, #595959));}
