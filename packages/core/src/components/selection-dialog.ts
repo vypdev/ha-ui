@@ -1,5 +1,5 @@
 import type {ReactiveController,ReactiveControllerHost} from 'lit';
-import {selectionScrollRoots} from './selection-events.js';
+import {selectionAncestors,selectionScrollRoots} from './selection-events.js';
 import {selectionSheetViewport,type SelectionSheetSwipe} from './selection-sheet.js';
 /** Native modal focus/inertness with a separately positioned painted picker body. */
 export class SelectionDialog implements ReactiveController {
@@ -24,6 +24,12 @@ export class SelectionDialog implements ReactiveController {
    viewport?.addEventListener('scroll',this.position,options);
   }
   for(const root of selectionScrollRoots(anchor))root.addEventListener('scroll',this.position,options);
+  // An appearance update can move an anchor without resizing the viewport or popup.
+  const direction=new MutationObserver(this.position);
+  for(const node of selectionAncestors(anchor)){
+   if(node instanceof Element)direction.observe(node,{attributeFilter:['dir']});
+  }
+  listeners.signal.addEventListener('abort',()=>direction.disconnect(),{once:true});
   dialog.addEventListener('cancel',event=>{event.preventDefault();this.dismiss();},options);
   dialog.addEventListener('click',event=>{if(event.target===dialog){event.preventDefault();this.dismiss();}},options);
   dialog.addEventListener('close',()=>{if(!dialog.open)this.dismiss();},options);

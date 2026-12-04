@@ -1,6 +1,7 @@
 import {afterEach, expect, test, vi} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
 import '../../packages/core/styles/theme.css';
+import {mountAppearance} from '../../packages/core/src/appearance.js';
 import {type DateRangeValue, dateRangeFieldState, dateRangeFormValue, dateRangeValue} from '../../packages/core/src/date-range-field-contracts.js';
 import {type HaDateRangeField, registerDateRangeField} from '../../packages/core/src/components/date-range-field.js';
 
@@ -146,6 +147,25 @@ test('uses the History toolbar order, logical anchoring and a tablet preset colu
   expect(row.querySelectorAll('button')).toHaveLength(1);
   await click(field, '#trigger');
   expect(getComputedStyle(shadow(field).querySelector('.picker')!).paddingBlockStart).toBe('0px');
+});
+
+test('realigns the open History popover when its host changes reading direction', async () => {
+  const {field, form, trigger} = await mount({appearance: 'toolbar'});
+  form.style.cssText = 'width:640px;margin-inline:auto;display:flex;justify-content:center';
+  const current = {version: 1, revision: 0, locale: 'en', theme: 'light', direction: 'ltr'};
+  const appearance = mountAppearance(form, 'embedded', current);
+  await click(field, '#trigger');
+  const dialog = shadow(field).querySelector('dialog')!;
+  const surface = dialog.querySelector('.surface')!;
+  const active = shadow(field).activeElement;
+  expect(surface.getBoundingClientRect().left).toBeCloseTo(trigger.getBoundingClientRect().left, 3);
+
+  appearance.update({...current, revision: 1, direction: 'rtl'});
+  await expect.poll(() => surface.getBoundingClientRect().right - trigger.getBoundingClientRect().right).toBeCloseTo(0, 3);
+  appearance.update({...current, revision: 2});
+  await expect.poll(() => surface.getBoundingClientRect().left - trigger.getBoundingClientRect().left).toBeCloseTo(0, 3);
+  expect(dialog.open).toBe(true);
+  expect(shadow(field).activeElement).toBe(active);
 });
 
 test('sizes the History popover from preset labels and realigns it while open', async () => {

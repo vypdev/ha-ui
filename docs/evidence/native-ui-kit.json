@@ -20684,6 +20684,12 @@
       "assertions": "Trusted touch previews the new column position, commits it on release, and taps Done while retaining the accepted order. The Linux trace shows two fling starts and cancellations with tap suppression before the change. The same two traced scenarios close on the first tap after the change, with no fling or tap suppression recorded.",
       "implementation": "The move handle cancels the native touch move while a single-finger drag is active beyond its movement threshold. The table still owns preview, edge scrolling and the drop."
     },
+    "firstCorrectedRemoteReferencePages": {
+      "run": "https://github.com/vypdev/ha-ui/actions/runs/47326818126/job/145019981674",
+      "revision": "271cebebfde46df84548149a5c6e295a2981768d",
+      "receiptSha256": "b94c72d7599b1d000b0a5a13243fceb7786c427afa5abd726d576add3de4fb42",
+      "trustedTouchCases": ["en-ltr-light", "es-rtl-dark"]
+    },
     "installedReferencePages": {
       "pages": ["list", "detail", "edit"], "contexts": ["standalone", "same document", "separately served frame"],
       "macOSBrowsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
@@ -20702,5 +20708,38 @@
       "sourceCoverage": "9184be2ba76990650e32cadbb6452d10bbe26aa8a16e239e5de62c3fdea88a92"
     },
     "remaining": "Matching-revision remote CI, trusted drag in WebKit, physical Android and iOS, and authenticated Companion gesture acceptance remain open."
+  },
+  "historyRangeAnchoringDuringAppearanceUpdates": {
+    "referenceFrontend": "20261028.8",
+    "referenceSource": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/date-picker/ha-date-range-picker.ts",
+    "baselineRevision": "271cebebfde46df84548149a5c6e295a2981768d",
+    "baselineArchiveSha256": "b00c4c1a3f59ec53b2e7951f39fb57067c6b7ee5a9f8b85041b1d409ebfaf453",
+    "coreCohort": "sha256:8508a40d56920241d9966255dd6e6de1ccfeaf704361905bf3ef45cb2f39f8dd",
+    "coreArchiveSha256": "e7d56e97f622546acad3c5f90f7e5ae2faba70b97cc9a0aa5f61f8ddc74d374f",
+    "archiveReproducedOnSecondPack": true,
+    "installedBrowserProbe": {
+      "macOSBrowsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "viewportCssPixels": [1280, 900], "layouts": ["centered toolbar", "start-aligned toolbar"],
+      "contexts": ["same document", "standalone", "cross-origin iframe"],
+      "maximumAbsoluteAnchorOffsetCssPixels": {"before": 248.00001525878906, "after": 0.000030517578125},
+      "alignedAfterAppearanceUpdate": {"before": [0, 18], "after": [18, 18]},
+      "focusedDayPreserved": [18, 18],
+      "iframeTransport": "A publisher and receiver on separate loopback origins deliver the appearance snapshot while the child dialog is open.",
+      "assertions": "The anchored picker follows changes to the direction of its rendered ancestors while preserving the open dialog and focus. Reopening provides an independent alignment check. The browser regression also turns the direction back to LTR while the dialog is open."
+    },
+    "installedReferencePages": {
+      "pages": ["list", "detail", "edit"],
+      "receiptSha256": {
+        "Chromium": "b94c72d7599b1d000b0a5a13243fceb7786c427afa5abd726d576add3de4fb42",
+        "Firefox": "85cea291aa9bec6c22d1915a71b67c8900f76262aff735d010c3e7b407e090f1",
+        "WebKit": "259fdedf241e97f25c194bae68620eb3410a0a7686edb2a1a51b8eedf37bc4f2"
+      }
+    },
+    "sourceValidation": {"strictTypeCheck": "passed", "testFilesPassed": 233, "sourceTestsPassed": 3182, "coveredAuthoredFiles": 289, "coverageAllFourMetricsPercent": 100},
+    "receiptSha256": {
+      "baseline": "448192976ca9fd8c0368669b0cea2c474b1d1906ab514cf77c283b8920d4e4dc",
+      "corrected": "ad437495865507beab33da597269a8a9b01170a5c91b9c76a868186ed29b1550",
+      "sourceCoverage": "90adfc1e0f6e19a0ac07a65ce284162895af52db7763d35a06d3d793dfb3a64c"
+    }
   }
 }
