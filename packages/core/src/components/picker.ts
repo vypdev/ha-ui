@@ -3,7 +3,7 @@ import {repeat} from 'lit/directives/repeat.js';
 import {styleMap} from 'lit/directives/style-map.js';
 import {pickerColorCss, pickerIntent, pickerState, type PickerIntent, type PickerOption, type PickerState} from '../picker-contracts.js';
 import {opaqueCssColor as opaquePickerColor} from '../opaque-css-color.js';
-import {colorPickerOption, pickerIndex, pickerView, pickerWindow, type PickerIndex, type PickerOptionRow, type PickerRow, type PickerView} from '../picker-view.js';
+import {colorPickerOption, customIconOption, pickerIndex, pickerView, pickerWindow, type PickerIndex, type PickerOptionRow, type PickerRow, type PickerView} from '../picker-view.js';
 import {markComponent, registerComponent} from './registration.js';
 import {SelectionPopup} from './selection-popup.js';
 import {SelectionSheetSwipe, selectionSheetViewport} from './selection-sheet.js';
@@ -223,11 +223,10 @@ export class HaPicker extends LitElement {
     const state = pickerState(raw);
     const previous = this.#state;
     this.#state = state;
-    if (!previous || previous.options !== state.options || previous.locale !== state.locale || previous.kind !== state.kind
-      || (state.kind === 'color' && previous.value !== state.value)) {
-      this.#index = pickerIndex(state);
-      if (this.#open) this.#filter(this.#query);
-    }
+    const rebuildIndex = !previous || previous.options !== state.options || previous.locale !== state.locale || previous.kind !== state.kind
+      || (state.kind === 'color' && previous.value !== state.value);
+    if (rebuildIndex) this.#index = pickerIndex(state);
+    if (this.#open && (rebuildIndex || previous!.allowCustomValue !== state.allowCustomValue)) this.#filter(this.#query);
     if (state.disabled && this.#open) this.#close();
     this.requestUpdate('state', previous);
   }
@@ -331,7 +330,8 @@ export class HaPicker extends LitElement {
 
   #filter(query: string): void {
     this.#query = query;
-    this.#view = pickerView(this.#index!, query, this.#customColor(query));
+    const custom = this.#state!.allowCustomValue ? customIconOption(this.#index!, query) : this.#customColor(query);
+    this.#view = pickerView(this.#index!, query, custom);
     this.#active = -1;
     this.#scroll = 0;
     this.#syncScroll = true;
@@ -444,6 +444,9 @@ export class HaPicker extends LitElement {
   #leading(option: PickerOption | undefined, id: string) {
     const kind = this.#state!.kind;
     if (kind === 'generic') return option?.iconPath ? glyph(option.iconPath) : nothing;
+    if (kind === 'icon' && this.#state!.allowCustomValue && !option?.iconPath) {
+      return html`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"></svg>`;
+    }
     if (kind === 'color' && !option?.iconPath) {
       const color = pickerColorCss(option?.color ?? id);
       if (color !== undefined) return html`<span class="swatch" part="color-swatch" aria-hidden="true"
@@ -476,7 +479,7 @@ export class HaPicker extends LitElement {
       ${this.#compact ? html`<button class="sheet-close" type="button" aria-label=${state.labels.close} @click=${() => this.#close()}></button>` : nothing}
       <div class="search" part="search">
         ${glyph(paths.search)}
-        <input type="search" role="combobox" autocomplete="off" spellcheck="false" maxlength="192" aria-expanded=${view.count > 0}
+        <input type="search" role="combobox" autocomplete="off" spellcheck="false" maxlength=${state.allowCustomValue ? 255 : 192} aria-expanded=${view.count > 0}
           aria-autocomplete="list" aria-controls=${view.count ? 'picker-options' : nothing}
           aria-activedescendant=${active && shown.includes(active) ? `option-${active.position}` : nothing}
           aria-label=${state.labels.search} placeholder=${state.labels.search} @input=${this.#search}
@@ -500,10 +503,10 @@ export class HaPicker extends LitElement {
   protected render() {
     const state = this.#state;
     if (!state) return nothing;
-    const {label, description, value, options, kind, labels, disabled, required, clearable, locale} = state;
+    const {label, description, value, options, kind, labels, disabled, required, clearable, allowCustomValue, locale} = state;
     const selection = value === null ? undefined : options.find(option => option.id === value);
     const hasColor = kind === 'color' && value !== null && pickerColorCss(value) !== undefined;
-    const missing = value !== null && !selection && !hasColor;
+    const missing = value !== null && !selection && !hasColor && !allowCustomValue;
     const detail = selection ? this.#detail(selection, kind === 'generic') : missing ? labels.missing : '';
     const topLabel = kind === 'entity';
     const requiredMark = required ? html` <span aria-hidden="true" class="required">*</span>` : nothing;

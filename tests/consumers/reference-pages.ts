@@ -516,6 +516,12 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   await labelName.waitFor();
   assert.equal(await labelName.inputValue(), 'Noche');
   assert.equal(await labelName.evaluate(input => input.matches(':focus') && getComputedStyle(input).direction === 'rtl'), true);
+  await labelEditor.getByRole('button', {name: 'Icono', exact: true}).click();
+  const localizedIcons = labelEditor.getByRole('dialog', {name: 'Icono', exact: true});
+  const iconSearch = localizedIcons.getByRole('combobox', {name: 'Buscar | Añadir valor personalizado', exact: true});
+  await iconSearch.fill('local:night-lamp');
+  await iconSearch.press('Enter');
+  await labelEditor.getByRole('button', {name: 'Icono local:night-lamp', exact: true}).waitFor();
   await labelEditor.getByRole('button', {name: 'Color', exact: true}).click();
   const localizedColors = labelEditor.getByRole('dialog', {name: 'Color', exact: true});
   await localizedColors.getByRole('combobox', {name: 'Buscar', exact: true}).fill('primario');
@@ -525,6 +531,10 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   await labelEditor.waitFor({state: 'detached'});
   assert.equal(await addLabel.evaluate(button => button.matches(':focus')), true);
   const nightLabel = frame.getByRole('button', {name: 'Editar etiqueta Noche', exact: true});
+  await nightLabel.click();
+  await labelEditor.getByRole('button', {name: 'Icono local:night-lamp', exact: true}).waitFor();
+  await labelEditor.getByRole('button', {name: 'Cancelar', exact: true}).click();
+  await labelEditor.waitFor({state: 'detached'});
   await nightLabel.focus();
   await send({...snapshot, revision: 4, palette: {primary: '#112233'}});
   await frame.locator('#configuration[data-appearance-revision="4"]').waitFor();
@@ -2098,7 +2108,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
         compactSwitch: {paintedTrackCssPixels: [48, 24], minimumTargetCssPixels: 44, keyboardToggleKeepsFocus: true},
         localizedRtlSheetInIframe: true, localizedSwitchCopy: true, enabled: true, discardDraft: true,
         createAndEditLabel: true, labelRegistryIndependentOfDeviceDraft: true, labelDialogFocusRestored: true, localizedLabelEditorInIframe: true,
-        searchableLabelColor: true, localizedLabelColor: true, updatedLabelPaletteInIframe: true},
+        localizedCustomLabelIcon: true, searchableLabelColor: true, localizedLabelColor: true, updatedLabelPaletteInIframe: true},
       registryDetail: {columnCounts: [3, 2, 1], sourceOrder: true, focusOnResize: true, links: true, menu: true,
         detailToolbarTitle: {widths: [360, 768], headerHeight: 56, lines: [2, 1], rtl: true},
         additionalEntityCategories: {localized: true, nativeOrder: true, controlledSwitch: true, detailAndFocusReturn: true,

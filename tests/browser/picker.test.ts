@@ -398,6 +398,53 @@ test('virtualizes large icon catalogs and keeps the ARIA active row mounted duri
   expect(persist).not.toHaveBeenCalled();
 });
 
+test('accepts a bounded custom icon as an app-owned value and preserves focus on veto', async () => {
+  const config = {label: 'Icon', value: 'mdi:home', options: [
+    {id: 'mdi:home', label: 'Home', iconPath},
+    {id: 'mdi:lock', label: 'Lock', iconPath, disabled: true},
+  ]};
+  const state = iconPickerState({...config, allowCustomValue: true});
+  const element = await mount(state);
+  const request = vi.fn();
+  const fetch = vi.spyOn(window, 'fetch');
+  let veto = true;
+  element.addEventListener('ha-picker-request', event => {
+    request(event.detail);
+    if (veto) event.preventDefault();
+    else element.state = {...state, value: event.detail.value};
+  });
+  await trigger('Icon').click();
+  const input = search('Search | Add custom value');
+  await userEvent.fill(input, 'mdi:<svg>');
+  await expect.element(page.getByRole('status')).toHaveTextContent('No matching options');
+  await userEvent.keyboard('{Enter}');
+  expect(request).not.toHaveBeenCalled();
+  await userEvent.fill(input, 'mdi:lock');
+  await expect.element(match('Lock')).toHaveAttribute('aria-disabled', 'true');
+  expect(element.shadowRoot!.querySelectorAll('[role=option]')).toHaveLength(1);
+  await userEvent.keyboard('{Enter}');
+  expect(request).not.toHaveBeenCalled();
+
+  await userEvent.fill(input, 'local:porch');
+  await expect.element(match('local:porch')).toBeVisible();
+  await expect.element(page.getByRole('status')).not.toBeInTheDocument();
+  await userEvent.keyboard('{Enter}');
+  expect(element.state!.value).toBe('mdi:home');
+  expect(element.shadowRoot!.activeElement).toBe(input.element());
+
+  element.state = iconPickerState({...config, options: state.options, allowCustomValue: false});
+  await expect.element(match('local:porch')).not.toBeInTheDocument();
+  element.state = state;
+  await expect.element(match('local:porch')).toBeVisible();
+  veto = false;
+  await userEvent.keyboard('{Enter}');
+  await expect.element(popup('Icon')).not.toBeInTheDocument();
+  await expect.element(trigger('Icon')).toHaveAccessibleName('Icon local:porch');
+  expect(element.shadowRoot!.activeElement).toBe(trigger('Icon').element());
+  expect(request.mock.calls).toEqual(Array.from({length: 2}, () => [{kind: 'icon', reason: 'select', value: 'local:porch'}]));
+  expect(fetch).not.toHaveBeenCalled();
+});
+
 test('closes anchored panels when focus leaves and keeps the accepted value or composed query intact', async () => {
   const element = await mount(entity({value: 'sensor.meter'}));
   const root = element.shadowRoot!;

@@ -40,6 +40,7 @@ export interface PickerState<Kind extends PickerKind = PickerKind> {
   readonly disabled: boolean;
   readonly required: boolean;
   readonly clearable?: boolean;
+  readonly allowCustomValue?: boolean;
 }
 
 export type PickerIntent = Readonly<{
@@ -69,7 +70,7 @@ const identifiers: Record<Exclude<PickerKind, 'generic'>, RegExp> = {
   icon: /^[A-Za-z0-9_-]+:[A-Za-z0-9_-]+$/u,
   color: /^(?:[a-z][a-z0-9_-]*|#[0-9a-f]{6})$/iu,
 };
-const stateKeys = ['label', 'description', 'locale', 'value', 'options', 'labels', 'disabled', 'required', 'clearable'];
+const stateKeys = ['label', 'description', 'locale', 'value', 'options', 'labels', 'disabled', 'required', 'clearable', 'allowCustomValue'];
 const validatedOptions = new WeakMap<object, PickerKind>();
 const colorOptions = [paletteOptions(false), paletteOptions(true)].map(options => entries('color', options));
 
@@ -98,6 +99,10 @@ function pickerKind(raw: unknown): PickerKind {
   return raw;
 }
 
+export function isIconPickerIdentifier(value: string): boolean {
+  return value.length <= 255 && identifiers.icon.test(value);
+}
+
 function id(kind: PickerKind, raw: unknown): string {
   if (typeof raw !== 'string' || raw.length > 255) throw new PickerInputError();
   if (!(kind === 'generic' ? presentationText(raw, 255) : identifiers[kind].test(raw))) throw new PickerInputError();
@@ -114,7 +119,7 @@ function flag(raw: unknown): boolean {
   return raw;
 }
 
-function pickerLabels(raw: unknown, isSpanish: boolean, kind: PickerKind, title: string): PickerLabels {
+function pickerLabels(raw: unknown, isSpanish: boolean, kind: PickerKind, title: string, customIcon: boolean): PickerLabels {
   const defaults = isSpanish ? spanish : english;
   const color = kind === 'color';
   const keys = Object.keys(defaults);
@@ -123,7 +128,9 @@ function pickerLabels(raw: unknown, isSpanish: boolean, kind: PickerKind, title:
   const read = (key: keyof DefaultLabels) => label(Object.hasOwn(values, key) ? values[key] : defaults[key], 192);
   return Object.freeze({
     placeholder: kind === 'generic' && !Object.hasOwn(values, 'placeholder') ? title : read('placeholder'),
-    search: read('search'), clearSearch: read('clearSearch'), clear: read('clear'), close: read('close'),
+    search: customIcon && !Object.hasOwn(values, 'search')
+      ? (isSpanish ? 'Buscar | Añadir valor personalizado' : 'Search | Add custom value') : read('search'),
+    clearSearch: read('clearSearch'), clear: read('clear'), close: read('close'),
     empty: read('empty'),
     noMatches: color && !Object.hasOwn(values, 'noMatches')
       ? (isSpanish ? 'No se encontraron colores coincidentes' : 'No matching colors found') : read('noMatches'),
@@ -159,8 +166,8 @@ function entries(kind: PickerKind, raw: unknown): readonly PickerOption[] {
 
 function parse<Kind extends PickerKind>(kind: Kind, raw: unknown): PickerState<Kind> {
   const {kind: supplied = kind, label: title, description = '', locale = 'en', value = null, options,
-    labels = {}, disabled = false, required = false, clearable} = record(raw, ['kind', ...stateKeys]);
-  if (supplied !== kind) throw new PickerInputError();
+    labels = {}, disabled = false, required = false, clearable, allowCustomValue} = record(raw, ['kind', ...stateKeys]);
+  if (supplied !== kind || (allowCustomValue !== undefined && kind !== 'icon')) throw new PickerInputError();
   let language: Intl.Locale;
   try {
     language = new Intl.Locale(label(locale, 48));
@@ -173,8 +180,9 @@ function parse<Kind extends PickerKind>(kind: Kind, raw: unknown): PickerState<K
   return Object.freeze({
     kind, label: fieldLabel, description: label(description, 384, true), locale: language.toString(),
     value: value === null ? null : id(kind, value), options: entries(kind, options === undefined ? defaults : options),
-    labels: pickerLabels(labels, isSpanish, kind, fieldLabel), disabled: flag(disabled), required: flag(required),
+    labels: pickerLabels(labels, isSpanish, kind, fieldLabel, allowCustomValue === true), disabled: flag(disabled), required: flag(required),
     ...(clearable === undefined ? {} : {clearable: flag(clearable)}),
+    ...(allowCustomValue === undefined ? {} : {allowCustomValue: flag(allowCustomValue)}),
   });
 }
 

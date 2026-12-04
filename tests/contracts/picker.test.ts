@@ -1,6 +1,6 @@
 import {describe, expect, test} from 'vitest';
 import {areaPickerState, colorPickerState, entityPickerState, genericPickerState, iconPickerState, PickerInputError, pickerColorCss, pickerIntent, pickerState} from '../../packages/core/src/picker-contracts.js';
-import {colorPickerOption, pickerIndex, pickerView, pickerWindow, type PickerOptionRow} from '../../packages/core/src/picker-view.js';
+import {colorPickerOption, customIconOption, pickerIndex, pickerView, pickerWindow, type PickerOptionRow} from '../../packages/core/src/picker-view.js';
 
 const iconPath = 'M2 3H22V18H2Z';
 const options = [
@@ -157,4 +157,34 @@ test('a custom swatch cannot duplicate a matching configured color', () => {
   expect(view.count).toBe(1);
   expect(view.selectable[0].option.label).toBe('Aquarium');
   expect(view.noMatchesBeforeCustom).toBeUndefined();
+});
+
+test('carries the icon-only custom value policy through immutable state', () => {
+  const state = iconPickerState({label: 'Icono', locale: 'es', allowCustomValue: true, value: 'local:porch'});
+  expect(state).toMatchObject({allowCustomValue: true, labels: {search: 'Buscar | Añadir valor personalizado'}});
+  expect(pickerState(state)).toEqual(state);
+  expect(iconPickerState({label: 'Icon', allowCustomValue: true}).labels.search).toBe('Search | Add custom value');
+  expect(iconPickerState({label: 'Icon', allowCustomValue: false}).labels.search).toBe('Search');
+  expect(iconPickerState({label: 'Icon', allowCustomValue: true, labels: {search: 'Find icon'}}).labels.search).toBe('Find icon');
+  expect(() => iconPickerState({label: 'Icon', allowCustomValue: 'true'})).toThrow(PickerInputError);
+  expect(() => areaPickerState({label: 'Area', allowCustomValue: true})).toThrow(PickerInputError);
+});
+
+test('lists a valid custom icon after supplied matches without replacing disabled choices', () => {
+  const index = pickerIndex(iconPickerState({label: 'Icon', options: [
+    {id: 'local:front', label: 'Front', keywords: ['local:porch']},
+    {id: 'local:garage', label: 'Garage', group: 'Outside', keywords: ['local:porch']},
+    {id: 'mdi:lamp', label: 'Lamp', disabled: true},
+  ]}));
+  const custom = customIconOption(index, '  local:porch  ');
+  expect(custom).toMatchObject({id: 'local:porch', label: 'local:porch', iconPath: null});
+  const available = pickerView(index, 'local:porch', custom);
+  expect(available.selectable.map(row => row.option.id)).toEqual(['local:front', 'local:garage', 'local:porch']);
+  expect(available.count).toBe(3);
+  expect(pickerView(index, 'local:attic', customIconOption(index, 'local:attic')).noMatchesBeforeCustom).toBeUndefined();
+  expect(customIconOption(index, 'MDI:LAMP')).toBeUndefined();
+  expect(customIconOption(index, 'local:' + 'a'.repeat(249))?.id).toHaveLength(255);
+  for (const invalid of ['', 'porch', 'mdi:<svg>', 'http://example.test', 'local:' + 'a'.repeat(250)]) {
+    expect(customIconOption(index, invalid)).toBeUndefined();
+  }
 });

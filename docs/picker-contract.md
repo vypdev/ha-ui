@@ -48,6 +48,13 @@ if you want a preview. This accepts the kit's bounded SVG path grammar.
 The renderer places that string in the `d` attribute of a decorative path.
 All labels are literal text.
 
+For editors that accept custom icon identifiers, use
+`iconPickerState({label: 'Icon', allowCustomValue: true, options})`.
+Typing an unlisted prefixed identifier such as `local:porch` adds it to the
+search results. The usual cancelable selection request carries that identifier.
+The accepted value stays visible as a literal identifier. Supply a local
+`iconPath` in the option catalog when the application has a preview for it.
+
 The picker accepts up to 15,000 supplied entries, renders a scroll window,
 and connects the active option to the search input. Arrow keys move between
 available options. Home and End reach the first and last available options.

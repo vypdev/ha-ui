@@ -20784,5 +20784,42 @@
       "sourceCoverage": "90adfc1e0f6e19a0ac07a65ce284162895af52db7763d35a06d3d793dfb3a64c"
     },
     "remaining": "Default first-Tab equality in every non-scrolling document in software-rendered Chromium, hardware-accelerated Linux and final matching-revision remote acceptance remain open."
+  },
+  "customLabelIcons": {
+    "referenceFrontend": "20261028.8",
+    "referenceSource": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-icon-picker.ts",
+    "referenceSourceBlob": "db87000a538fb49a38395ddda4ac6c21bcff55ca",
+    "cohortSourceSha256": "c94291f28c4c1891bf21643ab03800ec8b23b9f12c9784c392fcbbe75d1b5a47",
+    "archiveSha256": {
+      "core": "44739f642d653a95720b5ebcf71b1668bd4d52362d9b04d19de850a53a0a90dc",
+      "angular": "8411bf58c33decfd5d8103defe1bc91e981229f3adbd4be5e330b1da992d0602",
+      "react": "ed97764c5cef3a03a6cc4b94889a51d2f69afbff4294d888d95f3d471528a2f6",
+      "svelte": "7cfad346fcdd419269754ab81b15618bb27a33bae0ec822e18dae029418ac114",
+      "vue": "c9d43442bf2cb79bc18730d9f2e3bfc8109abd93d17211023d4e1dd01a92f49d"
+    },
+    "behavior": "The label editor opts into the native custom-value flow. The SDK accepts prefixed identifiers, retains disabled catalog choices, dispatches the same cancelable intent and uses only caller-supplied paths for custom previews.",
+    "sourceValidation": {"testFilesPassed": 233, "sourceTestsPassed": 3186, "coverageAllFourMetricsPercent": 100, "coverageSha256": "a7215307df4b915a6d697dff4e99fc28055af988035d4683c50721ab54cc0f98"},
+    "installedBindings": {"frameworks": ["Angular", "React", "Svelte", "Vue"], "browser": "Chromium 156.0.8078.4", "receiptSha256": "b1cb30ac8d3690581c64f98491cb59d2d586381a564778e0cf770f74320c37d5"},
+    "installedReferencePages": {
+      "pages": ["list", "detail", "edit"],
+      "customIconJourney": "Selection, save and reopen the same identifier in the Spanish RTL editor in a cross-origin frame.",
+      "receiptSha256": {
+        "Chromium 156.0.8078.4": "15ee1befaa217e061def997219dc397b284e1671072a875e6a4d6d0ae153bb03",
+        "Firefox 157.0": "171dc1a85bb1caad6479b63f9226ccd67b89b94b3c1570cb0d865431725f1ac2",
+        "WebKit 27.2": "4b186428f0d1e8ac215928f5b2ac8a04aa888361ce739de3cf470b11cbec49b8"
+      }
+    },
+    "remaining": "Whole-frame visual comparison of the custom result against stock Home Assistant and the physical device journey remain open."
+  },
+  "packedMenuExecutionBudget": {
+    "sourceRevision": "271cebebfde46df84548149a5c6e295a2981768d",
+    "workflowJob": "https://github.com/vypdev/ha-ui/actions/runs/47326818126/job/145019981674",
+    "workflowArtifact": "https://github.com/vypdev/ha-ui/actions/runs/47326818126/artifacts/15839618819",
+    "menuReceiptSha256": "08bfc47771b5f1893ce3ba2286c7eb8985dd90e089ed8da3818b6cba8fd90c4d",
+    "menuFrameComparisons": 96,
+    "menuDeadlineMilliseconds": {"previous": 180000, "current": 360000},
+    "otherPassedFamilies": {"chipFrameComparisons": 156, "badgeFrameComparisons": 60},
+    "observed": "The menu case was canceled by its test deadline. The runner subsequently emitted the complete three-engine menu receipt. The test-specific deadline covers the same visual and native interaction assertions.",
+    "remaining": "The new deadline requires a complete matching-revision run."
   }
 }

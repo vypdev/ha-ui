@@ -424,7 +424,8 @@ installedFamily('installed radio groups match original HA in three engines',()=>
 installedFamily('installed interactive rows match independent original HA in three engines',()=>qualifyPackedInteractiveList(root,'interactive-row'));
 installedFamily('installed interactive lists match independent original HA in three engines',()=>qualifyPackedInteractiveList(root,'list'));
 installedFamily('installed tooltip matches independent original HA and native descriptions in three engines',()=>qualifyPackedTooltip(root));
-installedFamily('installed menu matches independent HA command/link surfaces and native focus in three engines',()=>qualifyPackedMenu(root));
+// Run 47326818126 produced the full menu receipt after the shared three-minute deadline.
+installedFamily('installed menu matches independent HA command/link surfaces and native focus in three engines',()=>qualifyPackedMenu(root),360_000);
 installedFamily('installed expansion matches independent HA surfaces with a real controlled native disclosure',()=>qualifyPackedExpansion(root));
 installedFamily('installed public chips match independent original HA and controlled native intents',()=>qualifyPackedChip(root),240_000);
 installedFamily('installed public badges match independent original HA and native command/status semantics',()=>qualifyPackedBadge(root));

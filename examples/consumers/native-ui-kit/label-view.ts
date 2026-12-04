@@ -40,7 +40,7 @@ export function createLabelEditor(
     name.state = textFieldState({label: copy.labelName, maxLength: 256, required: true, validateOnBlur: false,
       requiredMessage: copy.requiredName, error: invalidName ? copy.invalidLabelName : duplicate ? copy.duplicateLabel : ''});
     if (name.value !== draft.name) name.value = draft.name;
-    icon.state = iconPickerState({label: copy.labelIcon, value: draft.icon, locale,
+    icon.state = iconPickerState({label: copy.labelIcon, value: draft.icon, locale, allowCustomValue: true,
       labels: {placeholder: copy.labelIcon, close: copy.close},
       options: registryLabelIcons.map(option => ({...option, label: option.id}))});
     color.state = colorPickerState({label: copy.labelColor, value: draft.color, locale, labels: {placeholder: copy.labelColor}});
