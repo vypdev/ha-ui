@@ -16,6 +16,7 @@ import {registerGrid,registerRow} from '../../packages/core/src/components/layou
 import {registerFeedback} from '../../packages/core/src/components/feedback.js';
 import {registerTabs} from '../../packages/core/src/components/tabs.js';
 import {registerDialog} from '../../packages/core/src/components/dialog.js';
+import {mountAppearance} from '../../packages/core/src/appearance.js';
 
 afterEach(()=>document.body.replaceChildren());
 function root(context='standalone',appearance='light',profile='ha'){
@@ -42,6 +43,28 @@ test('consumer hooks override versioned defaults and adjacent subtrees stay inde
  expect(getComputedStyle(surface(second)).backgroundColor).toBe('rgb(0, 154, 199)');
  a.dataset.vypHaTheme='dark';expect(getComputedStyle(a).backgroundColor).toBe('rgb(17, 17, 17)');expect(getComputedStyle(surface(first)).backgroundColor).toBe('rgb(80, 30, 140)');
  expect(getComputedStyle(b).getPropertyValue('--vyp-ha-primary')).toBe('');
+});
+test('applies HA scrollbars to the standalone root while respecting embedded scrolling',()=>{
+ const section=root();
+ const documentRoot=document.documentElement;
+ const width=getComputedStyle(documentRoot).scrollbarWidth;
+ const snapshot={version:1,revision:0,locale:'en',theme:'light'};
+ const inspect=(element:HTMLElement)=>{
+  const {scrollbarWidth,scrollbarColor}=getComputedStyle(element);
+  return [scrollbarWidth,scrollbarColor];
+ };
+ expect(getComputedStyle(documentRoot).scrollbarWidth).toBe(width);
+ expect(inspect(section)).toEqual(['thin','rgb(194, 194, 194) rgba(0, 0, 0, 0)']);
+ section.dataset.vypHaContext='embedded';
+ expect(inspect(section)).toEqual(inspect(documentRoot));
+
+ const appearance=mountAppearance(documentRoot,'standalone',snapshot);
+ try{
+  expect(inspect(documentRoot)).toEqual(['thin','rgb(194, 194, 194) rgba(0, 0, 0, 0)']);
+  appearance.update({...snapshot,revision:1,theme:'dark'});
+  expect(inspect(documentRoot)).toEqual(['thin','rgb(110, 110, 110) rgba(0, 0, 0, 0)']);
+ }finally{appearance.dispose();}
+ expect(getComputedStyle(documentRoot).scrollbarWidth).toBe(width);
 });
 test('role and body font aliases and size scale reach every public family consistently',async()=>{
  registerField();registerTextArea();registerSelect();registerCheckbox();registerCard();registerGrid();registerRow();registerFeedback();registerTabs();registerDialog();

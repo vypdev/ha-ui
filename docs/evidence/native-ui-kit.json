@@ -20741,5 +20741,48 @@
       "corrected": "ad437495865507beab33da597269a8a9b01170a5c91b9c76a868186ed29b1550",
       "sourceCoverage": "90adfc1e0f6e19a0ac07a65ce284162895af52db7763d35a06d3d793dfb3a64c"
     }
+  },
+  "standaloneScrollbarAndChipFirstTab": {
+    "referenceFrontend": "20261028.8",
+    "referenceSource": "https://github.com/home-assistant/frontend/blob/20261028.8/src/resources/theme/main.globals.ts",
+    "baselineRevision": "d40d503c7ebfeddfa8a33bf5d84f7dafad9f173c",
+    "baselineArchiveSha256": "e7d56e97f622546acad3c5f90f7e5ae2faba70b97cc9a0aa5f61f8ddc74d374f",
+    "coreArchiveSha256": "9fb73dc21946faa6d50f70074f0aa28138d7351bbf8ec60592be2ad36e66e3e4",
+    "archiveReproducedOnSecondPack": true,
+    "method": "Home Assistant's independent original and the installed SDK render the same room preferences below four Chip keyboard-focus states. Chromium 156.0.8078.80 on Linux ARM64 captures the entire viewport at DPR 1 and default rasterization. Separate origins, fresh contexts and one trusted Tab per page are retained. The test verifies both the rendered geometry and the actual scrollbar style.",
+    "scrollableDocument": {
+      "viewportCssPixels": [[320,400],[960,400]], "themes": ["light","dark"],
+      "windowedScrollbarGutterCssPixels": {"ha": 10, "before": 15, "after": 10},
+      "windowedLongChipWidthCssPixels": {"ha": 246, "before": 241, "after": 246},
+      "windowedChangedWholeFramePixelsBefore": {"minimum": 7154, "maximum": 14854},
+      "windowedExactFrames": {"before": [0,8], "after": [8,8]},
+      "headlessExactFramesAfter": [8,8]
+    },
+    "documentsWithoutScroll": {
+      "initialWindowedExactAfter": {"defaultRaster": [8,8], "fullRaster": [8,8]},
+      "repeatedWindowedExactAfter": [28,32],
+      "repeatedHeadlessExactAfter": [9,16],
+      "windowedFirstTabByContext": {"topLevel": [7,8], "sameOriginFrame": [8,8], "crossOriginFrame": [6,8]},
+      "afterPointerExitByContext": {"topLevel": [8,8], "sameOriginFrame": [8,8], "crossOriginFrame": [8,8]},
+      "maximumChangedPixelsOnFirstTab": {"windowed": 1, "headless": 2}
+    },
+    "rasterIsolation": {
+      "baselineDefaultExact": [6,8], "baselineFullRasterExact": [8,8],
+      "baselineExactWithDiagnosticTileSizes": {"64x64": [7,8], "256x256": [8,8], "512x512": [7,8], "128x512": [7,8], "512x128": [8,8]},
+      "assertions": "Different Chromium tile settings change the result without changing the controls or their computed outline. These profiles diagnose raster behavior independently of the theme correction."
+    },
+    "sourceValidation": {"strictTypeCheck": "passed", "sourceTestsPassed": 3183, "testFilesPassed": 233, "coveredAuthoredFiles": 289, "coverageAllFourMetricsPercent": 100},
+    "receiptSha256": {
+      "windowedBefore": "ae3752da70131ea3b138388424dccaf3b614852ee52407158f5ddf8669a00a50",
+      "windowedAfter": "8161a8d75c6dcd04469bd2081e3abba7e7a90bb4ebbf1752dba7e18d2c968117",
+      "headlessAfter": "f34e4ccb55ae54bea7fedd4382f1abced6cc0bf74cc6d2a943288559fa80a95a",
+      "initialWindowedFitAfter": "2da2c4f0bea40983e31c55a4186b3686d8d99aabf4223a0ead45df91762f3bd1",
+      "repeatedWindowedFit": "a2e76cd4c81879bbddb0f000815f824003113863a4eef06e5a13e31d58457db8",
+      "repeatedHeadlessFit": "2f469a44e3adeb37969ebef65b74b14b94a4c2bdbc2a6641d39acc8d07097be5",
+      "windowedFrames": "5bf509080b4ef8e363f902f8b6f99a00fd499ce649124992ed3068454063941a",
+      "tileProfiles": "24eaf5eb4f9e843665d7a5e5debc8d8a5427825887dc55b146f32f7863782cb8",
+      "sourceCoverage": "90adfc1e0f6e19a0ac07a65ce284162895af52db7763d35a06d3d793dfb3a64c"
+    },
+    "remaining": "Default first-Tab equality in every non-scrolling document in software-rendered Chromium, hardware-accelerated Linux and final matching-revision remote acceptance remain open."
   }
 }

@@ -5,6 +5,12 @@
   },
   "sources": [
     {
+      "source": "https://github.com/home-assistant/frontend/blob/20261028.8/src/resources/theme/main.globals.ts",
+      "sha256": "231bfdd78598ef17e4eae09a2acba26fccd3b2d1becae96004142fcaec7d2aa2",
+      "bytes": 2866,
+      "purpose": "Document scrollbar width, track, rounded thumb and theme color alias"
+    },
+    {
       "source": "https://github.com/home-assistant/frontend/blob/20261028.8/src/resources/theme/core.globals.ts",
       "sha256": "1f78b0d154c83849b612e2e04b9320dbb9b098a8957f0752debda5c40a489601",
       "bytes": 1835

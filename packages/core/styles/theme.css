@@ -1266,6 +1266,14 @@
   --_vyp-ha-number-unit-gap: var(--wa-form-control-padding-inline);
   color-scheme: light;
   background: var(--primary-background-color);
+  scrollbar-color: var(--scrollbar-thumb-color) transparent;
+  scrollbar-width: thin;
+}
+:where([data-vyp-ha-context="standalone"])::-webkit-scrollbar { width: 0.4rem; height: 0.4rem; }
+:where([data-vyp-ha-context="standalone"])::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: var(--ha-border-radius-sm);
+  background: var(--scrollbar-thumb-color);
 }
 /* The pinned HA dark theme drops the numeric input's unit gap. Keep the shared WA spacing token valid. */
 :where([data-vyp-ha-context="standalone"][data-vyp-ha-theme="dark"]) { --_vyp-ha-number-unit-gap: 0px; color-scheme: dark; }

@@ -23,6 +23,11 @@ Nested standalone roots can choose different themes. The sheet has no document
 reset, viewport sizing, direction reset, navigation, scroll lock or persistence.
 Use ordinary `dir` and `lang` attributes on each owned root.
 
+A scrolling standalone root uses the pinned HA scrollbar width and theme color.
+Apply the standalone attributes to `html` when the application owns document
+scrolling. Apply them to the scroll container when the page owns a separate
+scrolling region.
+
 For a same-document integration, use `data-vyp-ha-context="embedded"`. It inherits
 host tokens and does not replace the host palette. Import `theme.css` for root
 font and color presentation. Leave font registration to the host when HA already supplies it.
