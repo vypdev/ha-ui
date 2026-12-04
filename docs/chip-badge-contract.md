@@ -99,6 +99,16 @@ matched its repeat. After pointer exit, all 48 original and installed pairs
 matched. The full-raster diagnostic also matched every pair on the first Tab.
 The default first-Tab variation remains open. [Browser version evidence](evidence/native-ui-kit.json)
 
+A later installed-package run compared the whole viewport after the first Tab
+on Linux in windowed and headless Chromium. With default rasterization, each
+launch matched 8 of 8 original frames in a scrollable document, 8 of 8 inside
+a container whose content fit and 8 of 8 inside a container with vertical
+overflow. A fitted root document still differed by one or two pixels in all
+eight variants per launch. Extending the document beneath the viewport made
+the original Chip itself change those pixels while preserving its measured
+outline and position. The full-raster diagnostic matched all 64 pairs. Physical
+Linux GPU testing remains open. [Scroll container evidence](evidence/native-ui-kit.json)
+
 A repeat with the current packed core used Chromium's raster scale at 100%,
 125%, 150% and 200%. The CSS viewport stayed fixed for each case. Each scale
 included 16 comparisons across both themes, a long narrow label and RTL.

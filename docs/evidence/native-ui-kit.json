@@ -20860,5 +20860,36 @@
       "sourceCoverage": "2020c72296d27bc5dba705e36dd0b219f83ad19d38efd2c5f5b68d94ba902056"
     },
     "remaining": "Whole-panel visual equality, virtual keyboard and physical Companion journeys require separate checks."
+  },
+  "chipFirstTabScrollportTopology": {
+    "sourceRevision": "bd4b6a1e80e16112ad99b24f0ae0d80766c011ae",
+    "coreArchiveSha256": "3e9f0fc7d454e6b2eddcfa968a9668f738b1694d3b026207cb17cfef247db17b",
+    "referenceFrontend": "20261028.8",
+    "originalProvenanceSha256": "52c47356f793f44f47889f2565a1f8061fe6b85ce5f8f7a7fdabe33b59a19f7d",
+    "installedFixtureIndexSha256": "1cdc6f2458349e3f9a3d5471f69dd8f45a561fdda3bd21641de646e18457777c",
+    "environment": "Chromium 156.0.8078.80 on Linux ARM64, ANGLE SwiftShader with software rasterization and compositing. Chromium and Chromium Headless Shell use DPR 1 and 320 or 960 by 400 CSS pixel viewports.",
+    "imageSha256": "f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+    "method": "Separate loopback origins independently render all four Assist focus variants in both themes. Every fresh foreground page receives one trusted Tab. Full decoded RGBA frames are compared. Root scrollbars are hidden in all four contexts. The windowed and headless profiles apply the same placement rules, with the pointer outside the control. The original component source and paint rules are pinned.",
+    "defaultRasterExactWholeFrames": {
+      "windowed": {"rootFit": [0,8], "rootScroll": [8,8], "innerFit": [8,8], "innerScroll": [8,8]},
+      "headless": {"rootFit": [0,8], "rootScroll": [8,8], "innerFit": [8,8], "innerScroll": [8,8]}
+    },
+    "fullRasterDiagnosticExactWholeFrames": {"windowed": [32,32], "headless": [32,32]},
+    "geometryAndPaint": {
+      "rootScrollHeightsCssPixels": [400,480],
+      "innerClientAndScrollHeightsCssPixels": [[240,240],[240,328]],
+      "rootFitMaximumChangedPixels": 2,
+      "rootFitMaximumChannelDelta": 3,
+      "originalRootExtentChangedFramesWithDefaultRaster": {"windowed": [8,8], "headless": [8,8]},
+      "originalInnerExtentExactFramesWithDefaultRaster": {"windowed": [8,8], "headless": [8,8]},
+      "assertions": "All comparisons use identical focused button bounds, computed focus outline and keyboard focus state across both renderers and all four placements. Both document and inner scroll offsets were zero. There were zero browser errors and zero requests outside the assigned loopback origin."
+    },
+    "receiptSha256": {
+      "windowed": "5ed42d03685564909776ee12e2e82de8e74b1679ef77b3b389d64ee1dc549621",
+      "headless": "17f2e76d871093baa1487d573fceeed9a46c461c52ef7a62d0f2fd22b9d6de07",
+      "summary": "aa1ef88831676ff819bc741e56e4b4790a97fedf35b0baed1eb9052aabd7f428",
+      "replay": "1762eb5ace9818605f6f5e35b64668d6a887d3593b11730e66160599f4c2553c"
+    },
+    "remaining": "Default first-Tab equality in a fitted root document and testing on physical Linux graphics hardware stay open."
   }
 }
