@@ -19,8 +19,9 @@ export interface RegistryIntegration extends RegistryDestination {
   readonly logo?: RegistryArtwork;
 }
 
-export type RegistryToolbarItem = Pick<MenuItem, 'id' | 'label'> &
+export type RegistryAction = Pick<MenuItem, 'id' | 'label'> &
   Partial<Pick<MenuItem, 'href' | 'iconPath' | 'disabled' | 'danger' | 'separatorBefore' | 'navigationChevron'>>;
+export type RegistryToolbarItem = RegistryAction;
 
 export interface RegistryEntity {
   readonly id: string;
@@ -76,6 +77,8 @@ export interface RegistryDetail {
   readonly brand?: string;
   readonly integration?: RegistryDestination & {readonly iconPath?: string};
   readonly visitHref?: string;
+  /** Ordered device actions. Visit leads when supplied, otherwise the first available action leads. */
+  readonly actions?: readonly RegistryAction[];
   readonly menu: readonly RegistryDestination[];
   readonly related: readonly RegistryDestination[];
   readonly relatedItems?: Readonly<Partial<Record<RegistryRelation, readonly RegistryDestination[]>>>;
@@ -84,7 +87,7 @@ export interface RegistryDetail {
   readonly entityGroups?: Readonly<Partial<Record<RegistryAdditionalEntityCategory, RegistryEntityGroup>>>;
   readonly disabledControls: readonly RegistryDestination[];
   readonly disabledSensors: readonly RegistryDestination[];
-  readonly update?: {readonly href: string; readonly available: boolean};
+  readonly update?: {readonly href: string; readonly available: boolean; readonly iconPath?: string};
   readonly activityHref?: string;
   readonly activity?: readonly RegistryActivityEntry[];
 }

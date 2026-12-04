@@ -5,14 +5,16 @@ import {dialogState} from '@vypdev/ha-ui/dialog-contracts';
 import {interactiveRowState, listState} from '@vypdev/ha-ui/interactive-row-contracts';
 import {menuState} from '@vypdev/ha-ui/menu-contracts';
 import {switchState} from '@vypdev/ha-ui/switch-contracts';
-import {localImage, registryAdditionalEntityCategories, registryEntityLocation, type Copy, type DeviceRegistration, type RegistryActivityEntry, type RegistryActivityStep,
+import {localImage, registryAdditionalEntityCategories, registryEntityLocation, type Copy, type DeviceRegistration, type RegistryAction, type RegistryActivityEntry, type RegistryActivityStep,
   type RegistryArtwork, type RegistryDestination, type RegistryDetail, type RegistryEntity, type RegistryIntegration,
   type RegistryRelation} from './model.js';
 
 const nextPath = 'M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z';
-const externalPath = 'M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3m-2 16H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2z';
-const settingsPath = 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8m9.4 4c0 .41-.03.82-.1 1.22l2.08 1.63-2 3.46-2.45-.98c-.63.48-1.3.88-2.04 1.18L16.52 21h-4l-.37-2.49c-.74-.3-1.41-.7-2.04-1.18l-2.45.98-2-3.46 2.08-1.63a7.84 7.84 0 0 1 0-2.44L5.66 9.15l2-3.46 2.45.98c.63-.48 1.3-.88 2.04-1.18L12.52 3h4l.37 2.49c.74.3 1.41.7 2.04 1.18l2.45-.98 2 3.46-2.08 1.63c.07.4.1.81.1 1.22z';
-const packagePath = 'M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm2 0v1h14V5zm1 10v3h6v-3z';
+// Material Design Icons 7.4.47 from Pictogrammers, Apache 2.0.
+const externalPath = 'M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z';
+const settingsPath = 'M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.67 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z';
+const packagePath = 'M5.12,5H18.87L17.93,4H5.93L5.12,5M20.54,5.23C20.83,5.57 21,6 21,6.5V19A2,2 0 0,1 19,21H5A2,2 0 0,1 3,19V6.5C3,6 3.17,5.57 3.46,5.23L4.84,3.55C5.12,3.21 5.53,3 6,3H18C18.47,3 18.88,3.21 19.15,3.55L20.54,5.23M6,18H12V15H6V18Z';
+const packageUpdatePath = 'M20.54,5.23C20.83,5.57 21,6 21,6.5V19A2,2 0 0,1 19,21H5A2,2 0 0,1 3,19V6.5C3,6 3.17,5.57 3.46,5.23L4.84,3.55C5.12,3.21 5.53,3 6,3H18C18.47,3 18.88,3.21 19.15,3.55L20.54,5.23M5.12,5H18.87L17.93,4H5.93L5.12,5M12,9.5L6.5,15H10V17H14V15H17.5L12,9.5Z';
 const plusPath = 'M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z';
 let disclosureId = 0;
 
@@ -531,8 +533,87 @@ function createActivity(document: Document, container: HTMLElement, findEntity: 
   };
 }
 
+function createDeviceCommands(document: Document, onAction?: (deviceId: string, actionId: string) => boolean | void) {
+  const element = document.createElement('div');
+  element.className = 'reference-registry-commands';
+  const link = document.createElement('a');
+  const button = document.createElement('button');
+  button.type = 'button';
+  link.className = button.className = 'reference-registry-primary';
+  const menu = document.createElement('vyp-ha-menu');
+  element.append(link, button, menu);
+  let deviceId: string;
+  let primaryCommand: RegistryAction | undefined;
+
+  button.addEventListener('click', event => {
+    if (!event.defaultPrevented && primaryCommand) onAction?.(deviceId, primaryCommand.id);
+  });
+  menu.addEventListener('ha-menu-request', event => {
+    if (!event.defaultPrevented && menu.state) menu.state = menuState({...menu.state, open: event.detail.open});
+  });
+  menu.addEventListener('ha-menu-select', event => {
+    if (event.defaultPrevented || event.detail.kind !== 'action') return;
+    if (onAction?.(deviceId, event.detail.id.slice('action-'.length)) === false) event.preventDefault();
+  });
+
+  function reset() {
+    if (menu.state?.open) menu.state = menuState({...menu.state, open: false});
+    primaryCommand = undefined;
+  }
+
+  return {
+    element, reset,
+    refresh(id: string, data: RegistryDetail, copy: Copy) {
+      deviceId = id;
+      const actions = (data.actions ?? []).filter(action => action.href != null || onAction);
+      const visit: RegistryAction | undefined = data.visitHref
+        ? {id: 'visit', label: copy.registryVisit, href: data.visitHref, iconPath: settingsPath} : undefined;
+      const primary = visit ?? actions[0];
+      const overflow = visit ? actions : actions.slice(1);
+      const items = [...overflow.map(action => ({...action, id: `action-${action.id}`})), ...listItems(data.menu)];
+      const href = primary?.href;
+      primaryCommand = primary && href == null ? primary : undefined;
+      button.hidden = !primaryCommand;
+      button.disabled = !!primary?.disabled;
+      link.hidden = href == null;
+      if (primary && href != null && !primary.disabled) setLink(link, primary.label, href);
+      else link.removeAttribute('href');
+      if (href != null && primary?.disabled) {
+        link.setAttribute('role', 'link');
+        link.setAttribute('aria-disabled', 'true');
+        link.setAttribute('aria-label', primary.label);
+      } else {
+        link.removeAttribute('role');
+        link.removeAttribute('aria-disabled');
+      }
+      if (visit && link.href && new URL(link.href).origin !== document.defaultView!.location.origin) {
+        link.target = '_blank';
+        link.rel = 'noreferrer';
+      } else {
+        link.removeAttribute('target');
+        link.removeAttribute('rel');
+      }
+      if (primary) {
+        const control = href == null ? button : link;
+        const label = document.createElement('span');
+        label.textContent = primary.label;
+        const leading = primary.iconPath ? [icon(document, primary.iconPath)] : [];
+        const trailing = visit ? [icon(document, externalPath)] : [];
+        control.replaceChildren(...leading, label, ...trailing);
+        control.toggleAttribute('data-danger', !!primary.danger);
+      }
+      menu.hidden = !items.length;
+      element.hidden = !primary && !items.length;
+      if (items.length) menu.state = menuState({label: copy.registryMenu, items,
+        open: menu.state?.open ?? false, placement: 'bottom-end'});
+      else if (menu.state?.open) menu.state = menuState({...menu.state, open: false});
+    },
+  };
+}
+
 /** Device and service registry composition over the shipped cards, rows, menu and modal. */
-export function createRegistryView(document: Document, identity: HTMLElement, toggle: (id: string, checked: boolean) => void) {
+export function createRegistryView(document: Document, identity: HTMLElement, toggle: (id: string, checked: boolean) => void,
+  onDeviceAction?: (deviceId: string, actionId: string) => boolean | void) {
   const element = document.createElement('div');
   element.className = 'reference-registry-columns';
   element.hidden = true;
@@ -541,19 +622,10 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
 
   const links = document.createElement('div');
   const integrations = new Map<string, {row: HTMLElementTagNameMap['vyp-ha-interactive-row']; paint: ReturnType<typeof createRegistryArtwork>}>();
-  const commands = document.createElement('div');
-  const visit = document.createElement('a');
-  const visitLabel = document.createElement('span');
-  const menu = document.createElement('vyp-ha-menu');
+  const commands = createDeviceCommands(document, onDeviceAction);
   links.slot = 'actions';
   links.className = 'reference-registry-links';
-  commands.className = 'reference-registry-commands';
-  visit.append(icon(document, settingsPath), visitLabel, icon(document, externalPath));
-  commands.append(visit, menu);
-  links.append(commands);
-  menu.addEventListener('ha-menu-request', event => {
-    if (!event.defaultPrevented && menu.state) menu.state = menuState({...menu.state, open: event.detail.open});
-  });
+  links.append(commands.element);
 
   function refreshIntegrations(entries: readonly RegistryIntegration[], dark: boolean) {
     const active = new Set(entries.map(entry => entry.id));
@@ -688,7 +760,7 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
   observer.observe(element);
 
   function reset() {
-    if (menu.state?.open) menu.state = menuState({...menu.state, open: false});
+    commands.reset();
     addDialog.open = false;
     entityDialog.open = false;
     selectedEntity = undefined;
@@ -708,13 +780,7 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
       if (!count) place(1);
       if (links.parentElement !== identity) identity.append(links);
       refreshIntegrations(entries, dark);
-      visit.hidden = !data.visitHref;
-      if (data.visitHref) setLink(visit, copy.registryVisit, data.visitHref);
-      visitLabel.textContent = copy.registryVisit;
-      menu.hidden = !data.menu.length;
-      commands.hidden = visit.hidden && menu.hidden;
-      if (data.menu.length) menu.state = menuState({label: copy.registryMenu, items: listItems(data.menu),
-        open: menu.state?.open ?? false, placement: 'bottom-end'});
+      commands.refresh(id, data, copy);
       const hasCategorizedEntities = extraGroups.some(({category}) => {
         const group = data.entityGroups?.[category];
         return group?.entities?.length || group?.disabledEntities?.length;
@@ -726,7 +792,7 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
       if (data.update) {
         const updateState = data.update.available ? copy.registryUpdateAvailable : copy.registryUpToDate;
         update.state = interactiveRowState({id: 'update', label: copy.registryUpdate, description: updateState,
-          href: data.update.href, iconPath: packagePath});
+          href: data.update.href, iconPath: data.update.iconPath ?? (data.update.available ? packageUpdatePath : packagePath)});
         update.toggleAttribute('data-update-available', data.update.available);
         updateStatus.textContent = updateState;
       }

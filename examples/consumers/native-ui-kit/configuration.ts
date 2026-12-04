@@ -48,6 +48,7 @@ interface ConfigurationOptions {
   registryLabels?: readonly RegistryLabel[];
   onNavigate?: (route: Route, replace: boolean) => boolean | void;
   onEntityToggle?: (deviceId: string, entityId: string, checked: boolean) => boolean;
+  onDeviceAction?: (deviceId: string, actionId: string) => boolean | void;
   onDeviceToolbarAction?: (deviceId: string, actionId: string) => boolean | void;
   save: (next: Device, signal: AbortSignal) => Promise<void>;
 }
@@ -153,7 +154,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   const list = createDeviceList(document, navigate, options.deviceList, options.registryCatalog, labelRegistry.get);
   let listScroll: typeof list.element.scrollPosition | undefined;
   shell.append(list.headerActions);
-  const detail = createDeviceDetail(document, toggleEntity, navigate, options.registryCatalog);
+  const detail = createDeviceDetail(document, toggleEntity, navigate, options.registryCatalog, options.onDeviceAction);
   const overview = document.createElement('vyp-ha-data-table');
   const helpers = document.createElement('vyp-ha-feedback');
 

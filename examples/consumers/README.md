@@ -55,6 +55,12 @@ metadata. Search ignores accents and uses Fuse.js for typo tolerance when no
 exact result exists. The example applies this policy to its own data through
 the kit's controlled search component.
 
+For device details, pass ordered `registration.detail.actions` and handle
+commands in `onDeviceAction`. A Visit link leads when supplied. Otherwise
+the first action appears on the card, with the remaining actions and any
+`detail.menu` links in its overflow. Return `false` to keep the menu open
+after a command. External Visit links open in a new tab.
+
 On the Workshop device, `Add label` can assign an existing label or open the
 creation dialog with the search text as a suggested name. Activating a selected
 label opens its name, icon, color and description. Saving that dialog updates

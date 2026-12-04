@@ -120,7 +120,7 @@ function createRegistrationFields(document: Document, change: (value: Partial<Pi
 }
 
 export function createDeviceDetail(document: Document, toggle: (id: string, checked: boolean) => void,
-  navigate: (route: Route) => void, catalog?: RegistryFilterCatalog) {
+  navigate: (route: Route) => void, catalog?: RegistryFilterCatalog, onDeviceAction?: (deviceId: string, actionId: string) => boolean | void) {
   const element = document.createElement('div');
   element.className = 'reference-device-detail';
   const entity = document.createElement('div');
@@ -140,7 +140,7 @@ export function createDeviceDetail(document: Document, toggle: (id: string, chec
   grid.className = 'reference-device-cards';
   grid.state = gridState({columns: 3, minColumnWidth: 320});
   const identity = document.createElement('vyp-ha-card');
-  const registryView = createRegistryView(document, identity, toggle);
+  const registryView = createRegistryView(document, identity, toggle, onDeviceAction);
   const current = document.createElement('vyp-ha-card');
   const maintenance = document.createElement('vyp-ha-card');
   const currentReading = document.createElement('vyp-ha-tile');

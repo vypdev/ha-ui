@@ -365,7 +365,7 @@ vyp-ha-app-shell[data-reference-device-detail] > .reference-configuration-conten
   border-block-start: 1px solid var(--divider-color, #d5d5d5);
 }
 
-.reference-registry-commands > a,
+.reference-registry-primary,
 .reference-registry-more-activity {
   display: inline-flex;
   align-items: center;
@@ -378,12 +378,31 @@ vyp-ha-app-shell[data-reference-device-detail] > .reference-configuration-conten
   text-decoration: none;
 }
 
-.reference-registry-commands > a:hover,
+.reference-registry-primary {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: var(--ha-font-weight-action, 500);
+  text-align: start;
+  cursor: pointer;
+}
+
+.reference-registry-primary[data-danger] {
+  color: var(--error-color, #db4437);
+}
+
+.reference-registry-primary:is(:disabled, [aria-disabled=true]) {
+  opacity: .5;
+  cursor: default;
+}
+
+.reference-registry-primary:hover:not(:disabled, [aria-disabled=true]),
 .reference-registry-more-activity:hover {
   background: var(--ha-color-fill-primary-quiet-hover, #e6f6fe);
 }
 
-.reference-registry-commands > a:focus-visible,
+.reference-registry-primary:focus-visible,
 .reference-registry-more-activity:focus-visible,
 .reference-registry-entity-group button:focus-visible {
   outline: var(--vyp-ha-focus-ring, var(--wa-focus-ring, solid 2px #989898));
@@ -397,6 +416,7 @@ vyp-ha-app-shell[data-reference-device-detail] > .reference-configuration-conten
 
 .reference-registry-update {
   --vyp-ha-row-icon-color: var(--state-icon-color, #44739e);
+  --vyp-ha-row-meta-color: var(--primary-text-color, #212121);
   --vyp-ha-row-gap: var(--ha-space-6, 24px);
 }
 

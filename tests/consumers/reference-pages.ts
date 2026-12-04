@@ -563,6 +563,9 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   assert.deepEqual(await titles(), ['Device info', 'Related', 'Controls', 'Sensors', 'Configuration', 'Activity']);
   const integration = registry.getByRole('link', {name: 'Example integration', exact: true});
   assert.equal(await integration.getAttribute('href'), 'https://www.home-assistant.io/integrations/sensor/');
+  const visit = registry.getByRole('link', {name: 'Visit', exact: true});
+  assert.equal(await visit.getAttribute('target'), '_blank');
+  assert.equal(await visit.getAttribute('rel'), 'noreferrer');
   await registry.locator('span[slot=trailing]').filter({hasText: /^Up-to-date$/u}).waitFor();
   const activity = registry.locator('.reference-registry-activity');
   assert.equal(await activity.getByRole('list').count(), 2);
@@ -994,10 +997,31 @@ async function exerciseDeviceContext(page: Page, url: string) {
   await command.waitFor({state: 'hidden'});
   assert.equal(await overflow.evaluate(element => element.matches(':focus')), true);
 
+  const deviceActions = page.locator('.reference-registry-commands');
+  await deviceActions.getByRole('button', {name: 'Test connection', exact: true}).press('Enter');
+  const actionResult = page.locator('#device-action-result');
+  assert.equal(await actionResult.textContent(), 'workshop-sensor:test:1');
+  const actionMenu = deviceActions.getByRole('button', {name: 'Menu', exact: true});
+  await actionMenu.press('ArrowDown');
+  const checkService = deviceActions.getByRole('menuitem', {name: 'Check service status', exact: true});
+  await checkService.press('Enter');
+  assert.equal(await actionResult.textContent(), 'workshop-sensor:check:2');
+  assert.equal(await checkService.evaluate(element => element.matches(':focus')), true);
+  assert.equal(await deviceActions.getByRole('menuitem', {name: 'Integration documentation', exact: true})
+    .getAttribute('href'), 'https://www.home-assistant.io/docs/');
+  await checkService.press('Enter');
+  assert.equal(await actionResult.textContent(), 'workshop-sensor:check:3');
+  await checkService.waitFor({state: 'hidden'});
+  assert.equal(await actionMenu.evaluate(element => element.matches(':focus')), true);
+
   const cards = page.locator('.reference-registry-entity-group:visible');
   const categoryTitles = () => cards.evaluateAll(items => items.map(card => card.shadowRoot!.querySelector('[part=heading]')!.textContent));
   assert.deepEqual(await categoryTitles(), ['Notifiers', 'Events', 'Assist', 'Configuration', 'Diagnostic']);
   const configuration = cards.filter({has: page.getByRole('heading', {name: 'Configuration', exact: true})});
+  const update = configuration.getByRole('link', {name: 'Update', exact: true});
+  assert.equal(await update.getAttribute('href'), '#app-update');
+  assert.equal(await update.getAttribute('aria-describedby'), 'description');
+  assert.equal(await configuration.locator('.reference-registry-update [slot=trailing]').textContent(), 'Update available');
   const preference = configuration.getByRole('switch', {name: 'Use local discovery', exact: true});
   await preference.waitFor();
   assert.equal(await preference.isChecked(), true);
@@ -1820,7 +1844,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
   }
   await writeFile(registryDeviceContextHtml, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Device context</title>
     <meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0}</style>
-    <button id="appearance">Change appearance</button><output id="result"></output><output id="entity-result"></output><div id="device-context"></div><script type="module">
+    <button id="appearance">Change appearance</button><output id="result"></output><output id="entity-result"></output><output id="device-action-result"></output><div id="device-context"></div><script type="module">
       import '@vypdev/ha-ui/fonts.css';
       import {mountConfiguration} from './configuration.ts';
       import {initialDevices, registryAreaPath} from './model.ts';
@@ -1831,6 +1855,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
           {id:'docs', label:'Registry documentation', href:'#registry-documentation', navigationChevron:true},
           {id:'refresh', label:'Refresh entity metadata', separatorBefore:true},
         ], registration: {...sample.registration, detail: {brand, integration, menu, related, disabledControls: [], disabledSensors: [],
+          actions: [{id:'test', label:'Test connection'}, {id:'check', label:'Check service status'}],
+          update: {href:'#app-update', available:true},
           entityGroups: {
             notify: {entities: [{id:'notify', label:'Send notice', href:'#notify'}]},
             event: {entities: [{id:'event', label:'Discovery event', href:'#event'}]},
@@ -1840,6 +1866,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
             diagnostic: {entities: [{id:'diagnostic', label:'Response time', state:{kind:'number', value:35, unit:'ms', precision:null}}]},
           }}}};
       let attempts = 0;
+      let actionAttempts = 0;
       const app = mountConfiguration(document.querySelector('#device-context'), {context:'embedded', deviceList:'registry',
         appearance:{version:1, revision:0, locale:'en', theme:'light'}, route:{kind:'detail', id:device.id}, devices:[device], save:async()=>{},
         onEntityToggle:(deviceId, entityId, checked)=>{
@@ -1849,6 +1876,10 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
         onDeviceToolbarAction:(deviceId, actionId)=>{
           document.querySelector('#result').textContent = [deviceId, actionId, ++attempts].join(':');
           return attempts > 1;
+        },
+        onDeviceAction:(deviceId, actionId)=>{
+          document.querySelector('#device-action-result').textContent = [deviceId, actionId, ++actionAttempts].join(':');
+          return actionId !== 'check' || actionAttempts > 2;
         },
         registryCatalog:{floors:[], integrations:[], areas:[{id:'room', label:'Machine room', href:'#machine-room', iconPath:registryAreaPath},
           {id:'bay', label:'Service bay', href:'#service-bay'}]}});
