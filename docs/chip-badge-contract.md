@@ -23,9 +23,10 @@ focus between chips. Logical horizontal arrows move between the native primary
 and remove buttons; Tab exits that pair. Both buttons have `type="button"`.
 
 `badgeState` contains literal `id`, `value`, optional `label`, `kind: 'status'`
-or `'action'`, `disabled`, `iconOnly`, `accessibleLabel` and `iconPath`. It does
-not interpret entities, units or localization. Status is inert; action uses a
-native button. Icon-only presentation requires both a decorative path and an
+or `'action'`, `disabled`, `iconOnly`, `accessibleLabel` and `iconPath`.
+The app supplies the formatted text. The value follows the badge's inherited
+text direction, as in Home Assistant. Status is inert. Action uses a native
+button. Icon-only presentation requires both a decorative path and an
 explicit accessible name. A text badge derives its name from visible content.
 `ha-badge-request` carries frozen `{id}` with the same cancelable event boundary.
 Malformed records produce `invalid_badge` without replacing the accepted state.

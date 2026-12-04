@@ -189,7 +189,10 @@ export function formatStateDisplay(raw: StateDisplayState): string {
     case 'unavailable': return labels[state.kind];
     case 'number': {
       const {value, unit, precision} = state;
-      const digits = precision === null ? undefined : {minimumFractionDigits: precision, maximumFractionDigits: precision};
+      const digits = precision === null
+        // A JavaScript number needs at most 17 significant decimal digits to retain its value.
+        ? {maximumSignificantDigits: 17}
+        : {minimumFractionDigits: precision, maximumFractionDigits: precision};
       const amount = new Intl.NumberFormat(locale, digits).format(value);
       if (!unit) return amount;
       const blank = unit === '°' || (unit === '%' && !percentWithBlank.has(new Intl.Locale(locale).language)) ? '' : '\u00a0';

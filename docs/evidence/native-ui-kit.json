@@ -13205,6 +13205,49 @@
       "completeCrops": "c127832ac133ec0bb753585f977b075bc559beda4d6600935d9df9628b6d2d9c"
     }
   },
+  "installedDashboardReadingPrecisionQualification": {
+    "requirements": ["HAUI-NativeKit-I46-C047", "HAUI-NativeKit-I46-C056", "HAUI-NativeKit-I46-C057"],
+    "reference": {
+      "frontend": "20261028.8",
+      "revision": "1ea5f1ab4f487eee3e4042099d3bc8806e0c68fa",
+      "originalControlsProvenanceSha256": "52c47356f793f44f47889f2565a1f8061fe6b85ce5f8f7a7fdabe33b59a19f7d",
+      "formatterSha256": "d35e7f6ebcd631ba1cc24685ac29329da39a8756cca605ef8e727588df7ada02",
+      "tileInfoSha256": "beb54dc5a346b80059de403b4371e4586c7a9b6b32911575c07b260257027b5e",
+      "method": "The original tag's formatter receives decimal state strings and the Language number format. Unmodified original Badge and tile-info render the resulting strings. The equivalent installed fixture receives finite numeric values and caller-supplied precision where applicable. Literal Badge cases use identical strings."
+    },
+    "candidate": {
+      "baselineArchiveSourceRevision": "100f14ca06f244e292b53263d7a890bbc1b5f3fa",
+      "baselineArchiveSha256": "6c696d64c59e6ff98faf3bb7733b28b798883fe69bb6934314fe76fd69ffe3ca",
+      "coreCohort": "sha256:1d975e586c344ba6246d80fbf702fc71739a172bcd6175b77e2f07343b736f63",
+      "directCoreArchiveSha256": "4718f35489afd5e6627d1e3a8f8161a9eb526a0b3ea4c13e09877b7978e9392a",
+      "canonicalCoreArchiveSha256": "adb15f4f53a8a3e41e7bcae51c1a3f7e788533f22f71a0dc51ccc3cd65aa3e38",
+      "matchingPackageMembersAcrossEncodings": 494,
+      "installedFixtureIndexSha256": "6b5d94eb8b5e0d61f1c8dabe15632c326e94b0d40a26626f17568170959bf0cf",
+      "change": "Without supplied precision, the formatter preserves the finite application value with up to 17 significant decimal digits. Explicit precision still controls decimal rounding and trailing zeros."
+    },
+    "matrix": {
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "viewportWidthsCssPixels": [320, 960],
+      "themes": ["light", "dark"],
+      "matchingEffectivePageBackgrounds": {"light": "rgb(250, 250, 250)", "dark": "rgb(17, 17, 17)"},
+      "localeDirections": ["en/ltr", "es/ltr", "es/rtl", "de/rtl", "ar/rtl", "ar-u-nu-latn/rtl", "ar-u-nu-arab/rtl"],
+      "distinctInputs": {"numeric": 12, "literal": 3},
+      "configurationsPerEngine": 28,
+      "numericPairs": 1008,
+      "numericTextDifferencesBefore": 336,
+      "numericTextDifferencesAfter": 0,
+      "literalPairs": 252,
+      "badgeAndTileHorizontalGlyphOrderDifferencesAfter": 0,
+      "observations": "The older archive showed 0.0007 W as 0.001 W and collapsed negative microamp readings to signed zero. The corrected archive matches the original formatted value and horizontal glyph order. Both stock and installed Badge put the percent and temperature units to the left of the digits in the tested RTL literal examples. Standalone StateDisplay retains its documented inline directional isolation."
+    },
+    "localQualification": "The full source suite passed 3176 tests with complete coverage. Strict typing passed. The installed core, three reference pages, independent registrations and React, Vue, Angular and Svelte consumers passed using the five reproducible archives.",
+    "receiptSha256": {
+      "before": "076c1c0afd918fffc05731b4f570a59ab42c45778d3a0f4040fb5e8f193c2a80",
+      "after": "5784e94a9bcbcb399facaa56a493b909f5a2ccba08002eb8dd7857e4fbea0452",
+      "verified": "751803ad671749eced45a883ca178a14d0d17e576143eec8c6f1148ddf571f24"
+    },
+    "remaining": "The comparison covers formatting and horizontal text order. Full tile and whole-page raster parity, device-specific state formatting and physical Companion acceptance require separate evidence."
+  },
   "compiledAppearanceOrigins": {
     "reproduced": "The development server reloaded the top page after its initial navigation. An isolated replay failed once in four attempts when the top execution context was destroyed. The packed run independently timed out while waiting for revision 3 after creating the cross-origin frame.",
     "correction": "The parent and iframe each serve the built appearance fixture from an independent static origin. Verification still exercises isolated state, rejects another window, rejects stale or malformed revisions and disposes the appearance scope.",

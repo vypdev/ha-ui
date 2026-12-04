@@ -65,9 +65,11 @@ availability and owns routing and device operations.
 
 `StateDisplay` and the tile use the same formatter, which is also exported
 as `formatStateDisplay`. Supply a finite number, literal text, a boolean,
-or an unknown or unavailable state. Precision is optional and affects
-only the displayed number. The formatter uses the locale for digits,
-decimal separators and the space before a percent sign. Degrees join
+or an unknown or unavailable state. Without an explicit precision, the
+formatter preserves the numeric reading, including small nonzero values.
+Supply `precision` to round to a fixed number of decimal places or retain
+trailing zeros. The formatter uses the locale for digits, decimal separators
+and the space before a percent sign. Degrees join
 directly and other units use a nonbreaking space. Tiles display the value
 and unit in the tile's reading direction. The application supplies
 the value and its unit. English and Spanish availability and binary labels
