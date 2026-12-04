@@ -265,11 +265,11 @@ export class HaTimeField extends LitElement {
     event.preventDefault();
     ((event.currentTarget as HTMLLabelElement).control as HTMLInputElement).focus();
   }
-  #segment(name: TimeFieldSegment, values: TimeFieldSegments, described: string, invalid: boolean) {
+  #segment(name: TimeFieldSegment, values: TimeFieldSegments, described: string, invalid: boolean, maximumValue = maximum[name]) {
     const state = this.state;
     return html`<label class="control" part="segment ${name}" @mousedown=${this.#focusSegmentPadding}>
       ${state.placeholderLabels ? nothing : html`<span class="label" aria-hidden="true">${segmentLabels[name]}</span>`}
-      <input id=${name} type="number" inputmode="numeric" min="0" max=${maximum[name]} step="1"
+      <input id=${name} type="number" inputmode="numeric" min="0" max=${maximumValue} step="1"
         placeholder=${state.placeholderLabels ? segmentLabels[name] : ' '}
         .value=${this.#editing ? noChange : live(values[name])} aria-label=${state.labels[name]}
         aria-invalid=${String(invalid)} aria-describedby=${described || nothing}
@@ -289,7 +289,7 @@ export class HaTimeField extends LitElement {
       ${state.hideLabel ? nothing : html`<span class="group-label" part="label">${state.label}</span>`}
       <div class="segments" part="control" ?data-placeholder-labels=${state.placeholderLabels} role="group"
         aria-label=${state.label} aria-describedby=${described || nothing}>
-        ${this.#segment('hour', values, described, !!message)}${separator}${this.#segment('minute', values, described, !!message)}
+        ${this.#segment('hour', values, described, !!message, clock === 12 ? 12 : maximum.hour)}${separator}${this.#segment('minute', values, described, !!message)}
         ${state.precision === 'minute' ? nothing : html`${separator}${this.#segment('second', values, described, !!message)}`}
         ${state.precision !== 'millisecond' ? nothing : html`${separator}${this.#segment('millisecond', values, described, !!message)}`}
         ${clock === 24 ? nothing : html`<vyp-ha-select part="period" .state=${selectState({label: state.labels.period,

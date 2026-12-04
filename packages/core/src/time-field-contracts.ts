@@ -190,7 +190,7 @@ export function timeFieldEdit(accepted: TimeFieldValue, state: TimeFieldState, s
   const hour = segment(segments.hour, 23), minute = segment(segments.minute, 59);
   const second = segment(segments.second, 59), millisecond = segment(segments.millisecond, 999);
   let canonicalHour = hour;
-  if (clock === 12 && hour >= 1 && hour <= 12) canonicalHour = hour % 12 + (segments.period === 'PM' ? 12 : 0);
+  if (clock === 12 && hour <= 12) canonicalHour = hour % 12 + (segments.period === 'PM' ? 12 : 0);
   if (clock === 12 && segments.period !== 'AM' && segments.period !== 'PM') throw new TimeFieldInputError();
   const previous = accepted === null ? null : timeFieldParts(accepted);
   if (previous?.hour === canonicalHour && previous.minute === minute && previous.second === second && previous.millisecond === millisecond) return accepted;

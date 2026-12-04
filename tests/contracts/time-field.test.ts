@@ -65,6 +65,8 @@ test('mapping between hour cycles preserves accepted precision and normalizes ed
   expect(midnight).toEqual({hour: '12', minute: '02', second: '00', millisecond: '000', period: 'AM'});
   expect(evening).toEqual({hour: '5', minute: '05', second: '07', millisecond: '040', period: 'PM'});
   expect(timeFieldEdit('17:05:07.04', american, {...evening, hour: '16'})).toBe('16:05:07.04');
+  expect(timeFieldEdit('17:05:07.04', american, {...evening, hour: '0'})).toBe('12:05:07.04');
+  expect(timeFieldEdit(null, american, {...timeFieldSegments(null, 12), minute: '5', period: 'PM'})).toBe('12:05');
   expect(timeFieldEdit('17:05:07.04', american, {...evening, millisecond: '48'})).toBe('17:05:07.048');
   expect(timeFieldEdit('17:05:07.04', american, evening)).toBe('17:05:07.04');
   expect(timeFieldEdit(null, american, {...midnight, period: 'PM'})).toBe('12:02');

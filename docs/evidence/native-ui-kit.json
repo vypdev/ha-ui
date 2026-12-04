@@ -20821,5 +20821,44 @@
     "otherPassedFamilies": {"chipFrameComparisons": 156, "badgeFrameComparisons": 60},
     "observed": "The menu case was canceled by its test deadline. The runner subsequently emitted the complete three-engine menu receipt. The test-specific deadline covers the same visual and native interaction assertions.",
     "remaining": "The new deadline requires a complete matching-revision run."
+  },
+  "timeFieldClockBoundary": {
+    "referenceFrontend": "20261028.8",
+    "referenceSources": {
+      "spinbuttonMaximum": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-base-time-input.ts#L433-L444",
+      "periodNormalization": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-time-input.ts#L95-L136"
+    },
+    "baselineRevision": "21195ff1b28ffccee5bd97b841586d27661c6533",
+    "baselineCoreArchiveSha256": "44739f642d653a95720b5ebcf71b1668bd4d52362d9b04d19de850a53a0a90dc",
+    "coreArchiveSha256": "3e9f0fc7d454e6b2eddcfa968a9668f738b1694d3b026207cb17cfef247db17b",
+    "archiveReproducedOnSecondPack": true,
+    "standaloneKeyboard": {
+      "contextsPerArchive": 9,
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "formWidthsCssPixels": [180, 220, 400],
+      "locales": ["en", "ar"],
+      "noonAfterArrowUp": {"baseline": "13:05:07.04", "corrected": "12:05:07.04"},
+      "enteredZeroWithPm": {"baseline": "00:05:07.04", "corrected": "12:05:07.04"},
+      "direct24HourEntryWithFractionalPrecisionPreserved": [9, 9]
+    },
+    "installedHistory": {
+      "contexts": 48,
+      "widthsCssPixels": [360, 1280],
+      "locales": ["en", "es", "ar", "he"],
+      "themes": ["light", "dark"],
+      "hourBounds": {"max12": 48, "max23": 48},
+      "matchingTimeGroupBoxesWithinPointElevenCssPixels": [48, 48],
+      "method": "Replayed the installed History range control with archived native settings and geometry. Both hour groups in each open panel use the original clock limit. Keyboard cancellation preserves the accepted range and returns focus.",
+      "retainedChromiumEnglishTimeRegion": {"lightChangedPixels": 14, "darkChangedPixels": 266, "pixelsPerRegion": 33456}
+    },
+    "sourceValidation": {"strictTypeCheck": "passed", "sourceTestsPassed": 3187, "testFilesPassed": 233, "coverageAllFourMetricsPercent": 100},
+    "receiptSha256": {
+      "previousStandalone": "d78e97ded33990fe66f708c75bfdbcc6b40e9f34aacc2af5e95e513332577454",
+      "correctedStandalone": "4c6e3e83f0fe0da9faf0b383ded0b85a53b8599315f5f215511a530490407aed",
+      "archivedNativeHistory": "373c2b8eeb30e6aba7219ae159cfa2322b5aaa1ac5df729b5d2bc4e9f2e66ed4",
+      "installedHistory": "af1bcc58fc5266d41e75dacf0cc4bed078e8d7f88fd0569a7b6fc8354a9d6471",
+      "sourceCoverage": "2020c72296d27bc5dba705e36dd0b219f83ad19d38efd2c5f5b68d94ba902056"
+    },
+    "remaining": "Whole-panel visual equality, virtual keyboard and physical Companion journeys require separate checks."
   }
 }

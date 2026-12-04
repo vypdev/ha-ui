@@ -121,6 +121,11 @@ test('chooses a time period before a blank hour and recovers after veto', async 
   await field.updateComplete;
   expect(field.value).toBe(null);
   expect(field.shadowRoot?.activeElement).toBe(input(field, 'hour'));
+  await userEvent.click(period);
+  await userEvent.click(page.getByRole('option', {name: 'PM', exact: true}));
+  change(input(field, 'minute'), '5');
+  await field.updateComplete;
+  expect(new FormData(form).get('start')).toBe('12:05');
 });
 
 test('centers numbers over placeholder captions and leaves the time period readable', async () => {
@@ -138,6 +143,28 @@ test('centers numbers over placeholder captions and leaves the time period reada
   const period = root.querySelector('vyp-ha-select')!.shadowRoot!.querySelector('[part=value]')!;
   expect(period.textContent).toBe('AM');
   expect(period.scrollWidth).toBeLessThanOrEqual(period.clientWidth);
+});
+
+test('bounds keyboard stepping to the displayed clock while retaining direct 24-hour entry', async () => {
+  const {field, form} = await mount('12:05', timeFieldState({...state, clock: 12}));
+  accept(field);
+  const requests = vi.fn();
+  field.addEventListener('ha-time-value-request', requests);
+  const hour = input(field, 'hour');
+  expect(hour.max).toBe('12');
+  hour.focus();
+  await userEvent.keyboard('{ArrowUp}');
+  expect(hour.value).toBe('12');
+  expect(new FormData(form).get('start')).toBe('12:05');
+  expect(requests).not.toHaveBeenCalled();
+  await userEvent.keyboard('{ControlOrMeta>}a{/ControlOrMeta}16{Enter}');
+  await field.updateComplete;
+  expect(hour.value).toBe('4');
+  expect(new FormData(form).get('start')).toBe('16:05');
+  field.state = state;
+  await field.updateComplete;
+  expect(hour.max).toBe('23');
+  expect(hour.value).toBe('16');
 });
 
 test('keeps both numeric segments editable beside the time period in a compact form', async () => {
