@@ -20588,5 +20588,49 @@
       "coverageReceiptSha256": "1365e4a10e2ed5b8f62407f754bb39c80cb6c2ea50f0fdd3a317ec9a2449cf"
     },
     "remaining": "Direct stock gesture raster parity, trusted touch drag in WebKit, physical Android and iOS, authenticated Companion touch, and matching-revision remote CI remain open."
+  },
+  "registryColumnTouchPreviewQualification": {
+    "referenceFrontend": "20261028.8",
+    "referenceSource": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-sortable.ts",
+    "upstreamGitBlobs": {
+      "haSortable": "582846d1da88335a1ed2a31155b688bb1b2e9d72",
+      "sortableLoader": "6db53f0117707d100ba391d6a367059e315e0ab1",
+      "eventHelper": "3fe1f5103a5fde8d304fd538ef20d801ad56d6b4"
+    },
+    "upstreamSortableVersion": "1.15.7",
+    "upstreamSortableTarballSha256": "66cbfc8fa18860783584fe0c346baf6cbf3399da72d23d21053425ba232abed4",
+    "baselineRevision": "73258c35d767372cc0cfb8d122035b73ab04d3fa",
+    "baselineCoreArchiveSha256": "3724a4051a1b086e73261d461d194f054d0aca21082b47fbbb403299d6f6b4d2",
+    "coreCohort": "sha256:b700d6f4a2ca9e50afc0d93f96e07e3de03762b803807bfb8324c5ad7c07f8de",
+    "coreArchiveSha256": "103ce009a4ed9296ea24851fb3bbfb9ddb263b871f685e31ced53a37805667c7",
+    "archiveReproducedOnSecondPack": true,
+    "method": "The original HA sortable module, its native loader and the pinned dependency run in a local fixture with representative column names and 48 px rows. Two independent installed archives run in the SDK dialog fixture. Chromium 156.0.8078.4 sends trusted touch at 360 by 760 CSS pixels and DPR 1 in light and dark. Absolute positions and ghost paint use the rendered DOM. The held frame is captured after the drag animation settles.",
+    "visualPreview": {
+      "themes": ["light", "dark"], "sourceRow": "Area", "destinationRow": "Integration",
+      "sourceRowStartYCssPixels": 124,
+      "heldSourceRowYCssPixels": {"originalSortable": 172, "baselineArchive": 124, "currentArchive": 172},
+      "currentAndOriginalHeldOrder": ["Device", "Integration", "Area"],
+      "currentAndOriginalGhost": {"opacity": 0.4, "fill": "rgba(0, 154, 199, 0.25)", "outerShadowRgb": [0, 154, 199], "shadowSpreadCssPixels": 2},
+      "layoutRequestsBeforeRelease": 0, "layoutRequestsOnRelease": 1,
+      "installedWholeFrameEqualityWithBaseline": {"atRest": [true, true], "afterRelease": [true, true]},
+      "assertions": "The table keeps the accepted order while the dialog previews the proposed move. Source browser tests also verify moving upward, cancellation, loss of pointer capture, application veto and edge scrolling."
+    },
+    "installedReferencePages": {
+      "pages": ["list", "detail", "edit"], "contexts": ["standalone", "same document", "separately served frame"],
+      "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "chromiumTouchCases": ["en-ltr-light", "es-rtl-dark"],
+      "receiptSha256": {
+        "Chromium": "b94c72d7599b1d000b0a5a13243fceb7786c427afa5abd726d576add3de4fb42",
+        "Firefox": "85cea291aa9bec6c22d1915a71b67c8900f76262aff735d010c3e7b407e090f1",
+        "WebKit": "259fdedf241e97f25c194bae68620eb3410a0a7686edb2a1a51b8eedf37bc4f2"
+      }
+    },
+    "validation": {"strictTypeCheck": "passed", "sourceTestsPassed": 3181, "testFilesPassed": 233, "coveredAuthoredFiles": 289, "coverageAllFourMetricsPercent": 100},
+    "receiptSha256": {
+      "originalSortable": "d085b1a6eac47fabbb42e33f78e9021852d03053d49a128fb40462de4ce0de49",
+      "installedBeforeAndAfter": "d3f5c5b5f31b3fbbec812c3829d4e3a4b6d0c6fc49f3c436ea316a3c1a673039",
+      "coverage": "d8ece7ccb7dd5e474a7a411ec58603c76104de88e5975fccbbc0ad8604340458"
+    },
+    "remaining": "The full native dialog raster, trusted touch drag in WebKit, physical Android and iOS, authenticated Companion input, and matching-revision remote CI remain open."
   }
 }

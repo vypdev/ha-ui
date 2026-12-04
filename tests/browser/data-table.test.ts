@@ -849,7 +849,12 @@ test('touch reorders movable columns, scrolls the dialog edge and respects appli
   const from = handle('area');
   const target = handle('status');
   const trusted = vi.fn();
-  from.addEventListener('pointerdown', event => trusted(event.isTrusted, (event as PointerEvent).pointerType));
+  let pointerId = -1;
+  from.addEventListener('pointerdown', pointer => {
+    const event = pointer as PointerEvent;
+    trusted(event.isTrusted, event.pointerType);
+    pointerId = event.pointerId;
+  });
   await session.send('Emulation.setTouchEmulationEnabled', {enabled: true});
   try {
     await touch('touchStart', center(from));
@@ -858,12 +863,27 @@ test('touch reorders movable columns, scrolls the dialog edge and respects appli
     expect(intents).not.toHaveBeenCalled();
 
     await touch('touchStart', center(from));
+    const fromTop = row('area').getBoundingClientRect().top;
+    const targetTop = row('status').getBoundingClientRect().top;
     await touch('touchMove', center(target));
     await expect.poll(() => row('status').hasAttribute('data-touch-destination')).toBe(true);
+    await expect.poll(() => row('area').getBoundingClientRect().top).toBe(targetTop);
+    await expect.poll(() => row('status').getBoundingClientRect().top).toBe(fromTop);
     expect(order().slice(0, 3)).toEqual(['name', 'area', 'status']);
     expect(from.dispatchEvent(new DragEvent('dragstart', {cancelable: true, dataTransfer: new DataTransfer()}))).toBe(false);
     await touch('touchCancel');
     await expect.poll(() => row('status').hasAttribute('data-touch-destination')).toBe(false);
+    expect(row('area').getBoundingClientRect().top).toBe(fromTop);
+    expect(intents).not.toHaveBeenCalled();
+
+    await touch('touchStart', center(from));
+    const destination = center(target);
+    await touch('touchMove', destination);
+    await expect.poll(() => from.hasPointerCapture(pointerId)).toBe(true);
+    from.releasePointerCapture(pointerId);
+    await touch('touchMove', {...destination, y: destination.y + 2});
+    await expect.poll(() => row('area').getBoundingClientRect().top).toBe(fromTop);
+    await touch('touchEnd');
     expect(intents).not.toHaveBeenCalled();
 
     const outside = {...center(target), x: center(scroller).x - scroller.clientWidth / 2 - 8};
@@ -886,6 +906,12 @@ test('touch reorders movable columns, scrolls the dialog edge and respects appli
     await touch('touchEnd');
     expect(intents).toHaveBeenCalledTimes(2);
     expect(order().slice(0, 3)).toEqual(['name', 'status', 'area']);
+
+    await touch('touchStart', center(from));
+    await touch('touchMove', center(target));
+    await expect.poll(() => row('area').getBoundingClientRect().top).toBe(fromTop);
+    await touch('touchCancel');
+    expect(intents).toHaveBeenCalledTimes(2);
 
     const bounds = scroller.getBoundingClientRect();
     const position = center(scroller);

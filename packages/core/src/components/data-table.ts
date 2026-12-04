@@ -20,6 +20,7 @@ interface ColumnTouchDrag {
   pointer: number;
   column: string;
   handle: HTMLButtonElement;
+  row: HTMLElement;
   list: HTMLUListElement;
   scroller: HTMLElement;
   startY: number;
@@ -27,6 +28,7 @@ interface ColumnTouchDrag {
   y: number;
   moved: boolean;
   target: HTMLElement | null;
+  displaced: HTMLElement[];
   frame: number;
 }
 
@@ -118,7 +120,7 @@ export class HaDataTable extends LitElement {
       .table-tools { gap: var(--ha-space-4, 16px); }
     }
     .column-settings { --dialog-content-padding: var(--ha-space-2, 8px); }
-    .column-options { list-style: none; margin: 0; padding: 0; }
+    .column-options { position: relative; list-style: none; margin: 0; padding: 0; }
     .column-option {
       display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center;
       min-block-size: 48px; column-gap: var(--ha-space-2, 8px); overflow-wrap: anywhere;
@@ -130,10 +132,14 @@ export class HaDataTable extends LitElement {
       grid-column: 1; cursor: grab; touch-action: none; user-select: none; -webkit-touch-callout: none;
     }
     .column-handle svg { pointer-events: none; }
-    .column-option:has(.column-handle[data-dragging]), .column-option[data-touch-destination] {
-      box-shadow: inset 0 0 0 2px var(--primary-color, #03a9f4);
-      background: var(--ha-color-fill-primary-quiet-hover, #03a9f41a);
+    .column-option:has(.column-handle[data-dragging]) {
+      box-shadow: 0 0 0 2px var(--primary-color, #03a9f4);
+      background: rgba(var(--rgb-primary-color, 3, 169, 244), .25);
       border-radius: var(--ha-border-radius-sm, 4px);
+      opacity: .4;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .column-options[data-touch-preview] .column-option { transition: translate var(--vyp-ha-motion-duration, 150ms); }
     }
     .column-handle[data-dragging] { cursor: grabbing; }
     .frame {
@@ -436,11 +442,12 @@ export class HaDataTable extends LitElement {
   #startColumnTouch(event: PointerEvent, column: string): void {
     if (event.pointerType !== 'touch' || !event.isPrimary || this.#touchDrag || !this.#columnsOpen) return;
     const handle = event.currentTarget as HTMLButtonElement;
-    const list = handle.closest('ul')!;
+    const row = handle.closest('li')!;
+    const list = row.closest('ul')!;
     const scroller = list.closest('vyp-ha-dialog')!.shadowRoot!.querySelector<HTMLElement>('[part=body]')!;
     handle.setPointerCapture(event.pointerId);
-    this.#touchDrag = {pointer: event.pointerId, column, handle, list, scroller, startY: event.clientY,
-      x: event.clientX, y: event.clientY, moved: false, target: null, frame: 0};
+    this.#touchDrag = {pointer: event.pointerId, column, handle, row, list, scroller, startY: event.clientY,
+      x: event.clientX, y: event.clientY, moved: false, target: null, displaced: [], frame: 0};
   }
   #updateColumnTouch(event: PointerEvent): void {
     const drag = this.#touchDrag;
@@ -450,17 +457,37 @@ export class HaDataTable extends LitElement {
     if (!drag.moved && Math.abs(drag.y - drag.startY) >= 5) {
       drag.moved = true;
       drag.handle.setAttribute('data-dragging', '');
+      drag.list.setAttribute('data-touch-preview', '');
     }
     if (drag.moved && drag.frame === 0) this.#tickColumnTouch();
   }
   #columnTouchTarget(drag: ColumnTouchDrag): HTMLElement | null {
     const viewport = drag.scroller.getBoundingClientRect();
     if (drag.x < viewport.left || drag.x >= viewport.right || drag.y < viewport.top || drag.y >= viewport.bottom) return null;
+    const y = drag.y - drag.list.getBoundingClientRect().top;
     for (const row of drag.list.querySelectorAll<HTMLElement>('[data-column]:has(.column-handle)')) {
-      const {top, bottom} = row.getBoundingClientRect();
-      if (row.dataset.column !== drag.column && drag.y >= top && drag.y < bottom) return row;
+      // The drop position is based on layout even while the preview translates rows.
+      if (row !== drag.row && y >= row.offsetTop && y < row.offsetTop + row.offsetHeight) return row;
     }
     return null;
+  }
+  #previewColumnTouch(drag: ColumnTouchDrag, target: HTMLElement | null): void {
+    for (const row of drag.displaced) row.style.removeProperty('translate');
+    drag.displaced = [];
+    drag.target?.removeAttribute('data-touch-destination');
+    drag.target = target;
+    if (!target) return;
+    target.setAttribute('data-touch-destination', '');
+    const items = [...drag.list.querySelectorAll<HTMLElement>('.column-option')];
+    const from = items.indexOf(drag.row), to = items.indexOf(target);
+    const movingDown = from < to;
+    const spacing = drag.row.offsetHeight;
+    const dropTop = target.offsetTop + (movingDown ? target.offsetHeight - spacing : 0);
+    drag.displaced = items.slice(Math.min(from, to), Math.max(from, to) + 1);
+    for (const row of drag.displaced) {
+      const shift = row === drag.row ? dropTop - drag.row.offsetTop : movingDown ? -spacing : spacing;
+      row.style.translate = `0 ${shift}px`;
+    }
   }
   #tickColumnTouch = (): void => {
     const drag = this.#touchDrag!;
@@ -472,11 +499,7 @@ export class HaDataTable extends LitElement {
       drag.scroller.scrollTop += acceleration;
     }
     const target = this.#columnTouchTarget(drag);
-    if (drag.target !== target) {
-      drag.target?.removeAttribute('data-touch-destination');
-      target?.setAttribute('data-touch-destination', '');
-      drag.target = target;
-    }
+    if (drag.target !== target) this.#previewColumnTouch(drag, target);
     if (drag.scroller.scrollTop !== previous) {
       drag.frame = this.ownerDocument.defaultView!.requestAnimationFrame(this.#tickColumnTouch);
     }
@@ -495,7 +518,8 @@ export class HaDataTable extends LitElement {
     if (!drag) return;
     this.#touchDrag = undefined;
     this.ownerDocument.defaultView!.cancelAnimationFrame(drag.frame);
-    drag.target?.removeAttribute('data-touch-destination');
+    drag.list.removeAttribute('data-touch-preview');
+    this.#previewColumnTouch(drag, null);
     drag.handle.removeAttribute('data-dragging');
     if (drag.handle.hasPointerCapture(drag.pointer)) drag.handle.releasePointerCapture(drag.pointer);
   }
