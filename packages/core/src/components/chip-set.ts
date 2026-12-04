@@ -2,6 +2,8 @@ import {LitElement, css, html} from 'lit';
 import {registerChip, type HaChip} from './chip.js';
 import {markComponent, registerComponent} from './registration.js';
 
+export type {ChipRequestEvent, HaChip} from './chip.js';
+
 const tabStops = new WeakMap<HaChip, {owner: HaChipSet; original: string | null}>();
 const navigationKeys = new Set(['ArrowLeft', 'ArrowRight', 'Home', 'End']);
 
