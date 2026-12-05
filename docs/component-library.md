@@ -942,6 +942,16 @@ public examples. Source-only prototype results do not qualify these new paths.
 | tests/browser/chip-badge-example.test.ts | create |
 | docs/evidence/ha-chip-badge-reference.json | create |
 
+### Android WebView controls
+
+The installed Core was exercised in Android 17 using Android System WebView
+157 and the onscreen keyboard. The form submitted the expected number, time,
+leap date, date range with an optional start time, and slider value. The
+progress fill followed the slider from 25% to 75%. In the registry, changing
+area filters preserved the keyboard-entered search, and the matching table row
+opened the device details. The embedded editor saved with the keyboard open,
+returned focus to Edit, and displayed the success toast.
+[Android WebView evidence](evidence/native-ui-kit.json)
 
 ### Settings composition increment (C040, partial)
 

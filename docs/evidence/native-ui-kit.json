@@ -21136,6 +21136,28 @@
     "receiptSha256": {"baselineMetrics": "7df73f4c04b2a0cc2315db73eaa09265f73d2cd69b930bafee6ccde7e4217c3e", "updatedMetrics": "1f10e1260b5507aa4f8b967d497d8ce1b2133919fd9ee7de91e783fb7b971b75", "sameOriginBefore": "6c1aaabab778c8ea8bd9396fcb944053c2a3b97f042f63796ff103ee98ba149f", "sameOriginAfter": "4fdc0c02c171a36b18904739f85eb13a3a49dbbee9753fb2c26ceb394a405d23", "separateOriginBefore": "7762482f760d61a0397ec445e074d37495e2b2dd93dbe988f148d16b4e378f14", "separateOriginAfter": "3859b0b98996e9c23c9bc5e71f5d55ceee16b9ea762f88f3010aa103235da8cc"},
     "remaining": "Authenticated Supervisor Ingress on the updated package, Android and iOS hardware, and Companion browser views remain separate verification runs."
   },
+  "androidWebViewNativeControls": {
+    "sourceRevision": "ce3e738bc2d09910050613e1752cd293ffc4c804",
+    "coreArchiveSha256": "408a7b042d09a5b19e945b3efb8fa0569e882039b4d0bbfacf5de40414d72ed9",
+    "coreSourceFingerprint": "sha256:58c0634547625328d18f6b29b0e7dc54872cd545131d0e1c1b04fb93560a39ac",
+    "registryFixtureIndexSha256": "348023a5bd057a9d9e04ad1ea74ee930dc3175303b98cb0775c280ecb830fc71",
+    "environment": "Android 17 Medium Phone emulator at 1080 by 2400 pixels and DPR 2.625, Android System WebView 157.0.8103.50 in a temporary native Activity with adjustResize. The Activity loads the installed Core and fictional data from the host loopback gateway.",
+    "method": "Tap the Android onscreen keyboard and the WebView controls. Compare trusted input, accepted values and native FormData, and inspect settled native screenshots. The test form uses the public component entries and acknowledges their requests. The registry uses the unmodified example consumer.",
+    "controls": {
+      "number": "An incomplete negative sign is invalid and leaves the submitted field empty. The decimal keyboard commits -2.25 with the configured 0.25 step and degree unit.",
+      "time": "The native number keyboard changes the selected minute segment. Moving to the date picker commits 08:12.",
+      "date": "A disabled day and the selection of February 29 do not prematurely change FormData. OK commits 2024-02-29 and restores focus to Start date.",
+      "dateRange": "The calendar and hour draft stays out of FormData until confirmation. The Android keyboard enters 9 in the range's start hour. Select is fully visible at the reduced height and commits 2024-02-29 09:00 through 2024-03-02 with no end time, then restores focus to the range trigger.",
+      "slider": "A trusted touch drag moves the accepted value from 25 to 75. The native form submits 75 with the four other edited values.",
+      "progress": "The fill follows the slider from 25% to 75%. At fixed screenshot row 1178, columns 450 and 700 move from the track color to the same fill color as column 100. Columns 880 and 950 stay track-colored.",
+      "table": "The standalone registry shows three devices before filtering. The matching row opens Workshop temperature sensor after applying the filter.",
+      "searchFiltersActions": "The onscreen keyboard enters Work and reduces the visible rows from three to one. Hall removes the match and Workshop restores it. Closing the panel preserves Work, reports one active filter, and returns focus to Filters.",
+      "toast": "A touch on Update saves the typed name in the embedded editor while the keyboard is open. The detail screen renders the changed name and the success toast. DOM observations confirm the editor closes and focus returns to Edit device."
+    },
+    "framedViewportCssHeight": {"hostBeforeAndDuringKeyboard": [866.29,553.9], "frameBeforeAndDuringKeyboard": [826.29,513.9], "footerBottomInsideFrameWithKeyboard": 513.9},
+    "receiptSha256": {"formObservations": "f464ba2e09d187b6e775c42fa617f34af438e3d10c077ea24ec730f907ccc538", "registryObservations": "068fa04319c5dc6c195fd059c3cad603c689b0a5129fac7d5a6b8ae3a597ba4a", "toastReplayObservations": "12347be42eb39cb7fc8e231aec68cf5d331d442f884346fb0917c15f4df78416", "submittedForm": "6b9f1b7cc42f63907ef92605964f5f84425e06ecb5cadfb13c134b12b8c73a0c", "rangeKeyboard": "66a6f996227a2b3f2c9e66caccfa92359216b640ef12ceeb2917a366963f03a0", "appliedFilter": "d55db533d82dbaae727d06795ec33870234b8d6d35ab3be73fb975d9e45b7597", "visibleToast": "45b03802d9bbef0ca603e30f2d2fece0f88a9153232b5e08b1d5971ccbe2e83d"},
+    "remaining": "Updated-package acceptance in authenticated Companion and Supervisor Ingress, physical Android and iOS, and pixel-by-pixel mobile comparison remain separate runs."
+  },
   "chipFirstTabRoundedBorderProbe": {
     "coreSourceRevision": "16985fa74b893bae1afaaeccbe1e7132b9862496",
     "comparisonRevision": "23bf95fe935c9aef1428485414af9e0d5b3b36f2",
