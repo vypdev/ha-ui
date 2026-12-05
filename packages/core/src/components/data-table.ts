@@ -303,7 +303,7 @@ export class HaDataTable extends LitElement {
       .frame[data-integrated] .summary { display: block; margin-block-start: 2px; }
     }
     /* Plain text keeps its ellipsis without a scrollable cell. */
-    .frame[data-flex-columns] .data-row .cell[data-text-cell] { overflow: clip; }
+    .frame[data-flex-columns] .data-row .cell[data-text-cell]:dir(ltr) { overflow: clip; }
   `;
 
   #state?: DataTableState;

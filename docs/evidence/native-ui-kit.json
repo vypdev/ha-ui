@@ -21269,6 +21269,18 @@
     "productionChecks": "The installed reference exercises the same Core, styles and row geometry as sourceRevision. The Linux browser matrix and installed package checks for that revision passed in GitHub Actions run 47546698992. Device availability checks found zero connected Android or iOS devices.",
     "receiptSha256": {"list": "617d47bd2496370b274291816707efff8cb9e95a6dd1b3262503d6deabd3b8ae", "detailAndEditor": "50892e921c9731970deac901be1fd1e509aec08aaab66c4c857c66f20cf95ed6", "webkitPlainTextProbe": "43d7f7022bbc8a1d809b5376d3ebe160106fc9e97c0042f1d272b92ad82d0488"}
   },
+  "registryNativeRtlTextClipping": {
+    "baselineRevision": "25f1abf72d7cea8f6b201f3fe749e2ab56c7f221",
+    "candidateCoreArchiveSha256": "12448c4744f01850629de3b73016d08b2e8b87db20223b6fedcfd82fc82f12bb",
+    "candidateCohort": "sha256:5f79a6db998df35521c5b3684c63cb48b62bd9fc767f1b0db35f33ce6a4dc63f",
+    "candidateIndexSha256": "5778a4723591ae55a98d893114d980496823a405da297826b76a76a682c886de",
+    "reference": "Home Assistant Core 2026.11.3 / frontend 20261028.8 in a fresh loopback-only container with three synthetic Demo devices. The disposable profile selected its language before each group of fresh browser contexts. Home Assistant applied Arabic RTL or English LTR from startup. Both runtimes rendered the same Latin manufacturer and model strings and waited for their actual Roboto font to load.",
+    "change": "Plain secondary data-table cells with proportional columns use the native Home Assistant hidden overflow in RTL. LTR cells retain clip overflow. The wheel scrolls the table in both directions.",
+    "matrix": {"engines": ["Chromium 156.0.8078.4", "Firefox 157.0", "WebKit 27.2"], "widthsCssPixels": [1024, 1280, 1440], "heightCssPixels": 840, "themes": ["light", "dark"], "views": 36, "states": ["initial", "filtered", "single result", "multiple results restored"], "textRanges": 720, "matchedRegistryTextRangesBeforeAndAfter": [698, 720], "unmatchedNativeCellScrollOffsetsBeforeAndAfter": [22, 0], "coordinatePrecisionCssPixels": 0.02, "trustedHorizontalWheelCases": 6, "pageErrors": 0},
+    "pixelComparisons": {"nativeArabicWebKit1280Light": {"manufacturerChangedPixelsBeforeAndAfter": [755, 0], "modelChangedPixelsBeforeAndAfter": [714, 0]}, "archivedEnglishWithForcedRtlWebKit1280": {"lightWholeFrameChangedPixelsBeforeAndAfter": [1888, 411], "darkWholeFrameChangedPixelsBeforeAndAfter": [1816, 369]}, "archivedRegistryScope": "Among 48 archived whole frames, 10 had lower difference counts, 37 matched the previous counts, and one Chromium dark LTR frame had 15 additional differences. Repeating that LTR frame returned 1390 on the baseline and 1385 on the candidate. The rule applies only to RTL, and the fresh LTR cell ranges match the stock table."},
+    "verification": {"sourceTestsPassed": 3204, "sourceTestFilesPassed": 234, "fullyCoveredAuthoredFiles": 288, "allFourCoverageMetricsPercent": 100, "sourceTypeCheck": "passed"},
+    "receiptSha256": {"baseline": "1c8da06b05e4e37cb89bc20842f8071a62d2176b74d107b5da17b497973af2ff", "installed": "c0fc762b54537aae60cf737bfcfad380ff7a570432ae24192f45b50e6ec53fec", "wheel": "7aad544f53f3076fd4441eeb0eabb044ecff00ddfa42b4b4255d04bd41c5ef15", "archivedList": "2a817eb6601febbf454e107f797602f83e59d9c011e1fabc9403b3fb51fdd666"}
+  },
   "currentRegistryDetailAndEditorComparison": {
     "baselineRevision": "d59566174374677ca8a17f4f0eda9856dc47f15d",
     "installedCoreArchiveSha256": "aa32f62b2beef92828ca33f2447c3dd648084c130387b7ce3a3fddf544f6e1f8",

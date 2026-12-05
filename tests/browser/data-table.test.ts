@@ -751,6 +751,12 @@ test('aligns proportional registry columns and preserves a fixed compact track',
   expect(textCell.scrollLeft).toBe(0);
   const projectedCell = root.querySelector('slot[name="cell-status:light"]')!.parentElement!;
   expect(getComputedStyle(projectedCell).overflowX).toBe('hidden');
+  table.dir = 'rtl';
+  expect(getComputedStyle(textCell).overflowX).toBe('hidden');
+  expect(getComputedStyle(textCell).textOverflow).toBe('ellipsis');
+  expect(page.getByRole('cell', {name: longArea, exact: true}).element()).toBe(textCell);
+  table.dir = 'ltr';
+  expect(getComputedStyle(textCell).overflowX).toBe('clip');
   const sortPath = () => root.querySelector('[aria-sort] .sort svg path')!.getAttribute('d');
   table.state = {...table.state!, sort: {column: 'name', direction: 'ascending'}};
   await table.updateComplete;
