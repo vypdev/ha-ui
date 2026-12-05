@@ -21009,7 +21009,44 @@
         "WebKit 27.2": "4b186428f0d1e8ac215928f5b2ac8a04aa888361ce739de3cf470b11cbec49b8"
       }
     },
-    "remaining": "Whole-frame visual comparison of the custom result against stock Home Assistant and the physical device journey remain open."
+    "followUp": "nativeCustomIconPickerPresentation",
+    "remaining": "Whole-frame visual equality and the physical device journey remain open."
+  },
+  "nativeCustomIconPickerPresentation": {
+    "referenceCore": "2026.11.3",
+    "referenceFrontend": "20261028.8",
+    "referenceSources": {
+      "iconPicker": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-icon-picker.ts",
+      "bottomSheetBackdrop": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-bottom-sheet.ts#L403-L415"
+    },
+    "baselineRevision": "930fa61c41f0ada04c3298d31d4aae2d6e1de3d1",
+    "baselineCoreArchiveSha256": "12448c4744f01850629de3b73016d08b2e8b87db20223b6fedcfd82fc82f12bb",
+    "candidateCoreArchiveSha256": "356a2185e2716c0a5a4ca1edd3180d18555697d8accbfee7e9d16bc004f22264",
+    "candidateCohort": "sha256:945f5bdc6c81ec2c683b79fc03780558d59d8312a13194387686b8ddb2d42fb8",
+    "archiveReproducedOnSecondPack": true,
+    "method": "A disposable stock Home Assistant instance renders its actual icon picker on an isolated surface. The independent installed fixture uses the same dimensions, background, font, and directions. Real browser input opens the picker, types an unregistered identifier, moves with ArrowDown, and presses Enter. The pair is compared with raw decoded RGBA and exact text ranges. The app supplies the Arabic search copy, and the package supplies the English and Spanish search copy.",
+    "matrix": {"pairsPerArchive": 54, "browsers": ["Chromium 156.0.8078.4", "Firefox 157.0", "WebKit 27.2"], "viewportsCssPixels": [[1280, 900], [360, 800], [1280, 480]], "themes": ["light", "dark"], "locales": ["en", "es", "ar"], "pageErrors": 0},
+    "results": {
+      "matchingSearchLabelsBeforeAndAfter": [18, 54],
+      "matchedAcceptedTextRangesBeforeAndAfter": [0, 54],
+      "acceptedTextHorizontalOffsetCssPixelsBeforeAndAfter": [24, 0],
+      "acceptedValueAndReturnedFocusInCandidate": [54, 54],
+      "matchingComputedCompactBackdropsInCandidate": [36, 36],
+      "exactResultRowsBeforeAndAfter": [0, 45],
+      "exactAcceptedFieldCropsBeforeAndAfter": [0, 36],
+      "maximumResidualPixelsInResultRowAndAcceptedField": [12, 8],
+      "maximumResidualChannelDeltaInResultRowAndAcceptedField": 1,
+      "wholeResultFrameChangedPixelsBeforeAndAfter": [5000832, 553748],
+      "webkit1280x480EnglishLightChangedPixelsBeforeAndAfter": [361410, 12290]
+    },
+    "sourceValidation": {"typeCheck": "passed", "sourceTestsPassed": 3204, "testFilesPassed": 234, "fullyCoveredAuthoredFiles": 288, "allFourCoverageMetricsPercent": 100},
+    "receiptSha256": {
+      "baselineGzip": "3ba59f1a807b795b72533877afd6938c5be3a0e21b249d8e418073409aebfe86",
+      "candidateGzip": "daba434714b02e6fc27285434b642d4c9a9d7ef4c62f85a59a62762c6a541075",
+      "visualSummary": "3761bb511878a411a89a6786b35aaaf40ba5626fb5da1eb764838c3afdbc0d72",
+      "sourceCoverage": "a6323a3f966af2b58d6d5e70826428958198559e8d8f6bd55df5841dcf5b9a24"
+    },
+    "remaining": "Whole-frame differences remain in the measured fixture. Real mobile hardware and Companion remain separate acceptance checks."
   },
   "packedMenuExecutionBudget": {
     "sourceRevision": "271cebebfde46df84548149a5c6e295a2981768d",

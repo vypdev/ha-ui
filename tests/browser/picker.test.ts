@@ -414,7 +414,7 @@ test('accepts a bounded custom icon as an app-owned value and preserves focus on
     else element.state = {...state, value: event.detail.value};
   });
   await trigger('Icon').click();
-  const input = search('Search | Add custom value');
+  const input = search('Search | Add custom item');
   await userEvent.fill(input, 'mdi:<svg>');
   await expect.element(page.getByRole('status')).toHaveTextContent('No matching options');
   await userEvent.keyboard('{Enter}');
@@ -427,6 +427,7 @@ test('accepts a bounded custom icon as an app-owned value and preserves focus on
 
   await userEvent.fill(input, 'local:porch');
   await expect.element(match('local:porch')).toBeVisible();
+  expect(match('local:porch').element().firstElementChild!.getBoundingClientRect().width).toBe(0);
   await expect.element(page.getByRole('status')).not.toBeInTheDocument();
   await userEvent.keyboard('{Enter}');
   expect(element.state!.value).toBe('mdi:home');
@@ -440,6 +441,7 @@ test('accepts a bounded custom icon as an app-owned value and preserves focus on
   await userEvent.keyboard('{Enter}');
   await expect.element(popup('Icon')).not.toBeInTheDocument();
   await expect.element(trigger('Icon')).toHaveAccessibleName('Icon local:porch');
+  expect(trigger('Icon').element().firstElementChild!.getBoundingClientRect().width).toBe(0);
   expect(element.shadowRoot!.activeElement).toBe(trigger('Icon').element());
   expect(request.mock.calls).toEqual(Array.from({length: 2}, () => [{kind: 'icon', reason: 'select', value: 'local:porch'}]));
   expect(fetch).not.toHaveBeenCalled();
@@ -490,6 +492,13 @@ test('recognizes all backdrop edges and releases hidden modal surfaces', async (
     target.dispatchEvent(new MouseEvent('click', {bubbles: true, clientX, clientY}));
   };
   await trigger('Entidad').click();
+  const backdrop = () => getComputedStyle(ready(), '::backdrop');
+  expect(backdrop().backgroundColor).toBe('rgba(0, 0, 0, 0)');
+  expect(backdrop().backdropFilter).toBe('brightness(0.68)');
+  element.style.setProperty('--ha-bottom-sheet-scrim-color', '#123456');
+  element.style.setProperty('--ha-bottom-sheet-scrim-backdrop-filter', 'blur(2px)');
+  expect(backdrop().backgroundColor).toBe('rgb(18, 52, 86)');
+  expect(backdrop().backdropFilter).toBe('blur(2px)');
   const {left, top, right, bottom} = ready().getBoundingClientRect();
   const x = (left + right) / 2, y = (top + bottom) / 2;
   send(ready().querySelector<HTMLElement>('.search')!, x, y);

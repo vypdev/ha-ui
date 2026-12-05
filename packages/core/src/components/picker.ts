@@ -118,7 +118,10 @@ export class HaPicker extends LitElement {
     }
     dialog.panel[data-dragging] {transition: none;}
     @media (prefers-reduced-motion: reduce) {dialog.panel {transition: none;}}
-    dialog::backdrop {background: var(--ha-dialog-scrim-color, rgb(0 0 0 / .32));}
+    dialog::backdrop {
+      background: var(--ha-bottom-sheet-scrim-color, var(--mdc-dialog-scrim-color, transparent));
+      backdrop-filter: var(--ha-bottom-sheet-scrim-backdrop-filter, var(--ha-dialog-scrim-backdrop-filter, var(--dialog-backdrop-filter, brightness(68%))));
+    }
     .search {
       box-sizing: border-box; align-items: center; display: flex; gap: 4px; block-size: 40px;
       margin: 16px 12px 12px; padding-inline-start: 8px;
@@ -177,10 +180,6 @@ export class HaPicker extends LitElement {
     }
     [data-kind=color] dialog.panel {
       background: var(--ha-bottom-sheet-surface-background, var(--_surface));
-    }
-    [data-kind=color] dialog::backdrop {
-      background: var(--ha-bottom-sheet-scrim-color, var(--mdc-dialog-scrim-color, transparent));
-      backdrop-filter: var(--ha-bottom-sheet-scrim-backdrop-filter, var(--ha-dialog-scrim-backdrop-filter, var(--dialog-backdrop-filter, brightness(68%))));
     }
     .empty {
       box-sizing: border-box; display: flex; align-items: center; flex: none; min-block-size: 48px;
@@ -445,7 +444,7 @@ export class HaPicker extends LitElement {
     const kind = this.#state!.kind;
     if (kind === 'generic') return option?.iconPath ? glyph(option.iconPath) : nothing;
     if (kind === 'icon' && this.#state!.allowCustomValue && !option?.iconPath) {
-      return html`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"></svg>`;
+      return html`<span aria-hidden="true"></span>`;
     }
     if (kind === 'color' && !option?.iconPath) {
       const color = pickerColorCss(option?.color ?? id);

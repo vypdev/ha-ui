@@ -161,9 +161,9 @@ test('a custom swatch cannot duplicate a matching configured color', () => {
 
 test('carries the icon-only custom value policy through immutable state', () => {
   const state = iconPickerState({label: 'Icono', locale: 'es', allowCustomValue: true, value: 'local:porch'});
-  expect(state).toMatchObject({allowCustomValue: true, labels: {search: 'Buscar | Añadir valor personalizado'}});
+  expect(state).toMatchObject({allowCustomValue: true, labels: {search: 'Buscar | Añadir elemento personalizado'}});
   expect(pickerState(state)).toEqual(state);
-  expect(iconPickerState({label: 'Icon', allowCustomValue: true}).labels.search).toBe('Search | Add custom value');
+  expect(iconPickerState({label: 'Icon', allowCustomValue: true}).labels.search).toBe('Search | Add custom item');
   expect(iconPickerState({label: 'Icon', allowCustomValue: false}).labels.search).toBe('Search');
   expect(iconPickerState({label: 'Icon', allowCustomValue: true, labels: {search: 'Find icon'}}).labels.search).toBe('Find icon');
   expect(() => iconPickerState({label: 'Icon', allowCustomValue: 'true'})).toThrow(PickerInputError);

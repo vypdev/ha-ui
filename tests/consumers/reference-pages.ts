@@ -529,7 +529,7 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   assert.equal(await labelName.evaluate(input => input.matches(':focus') && getComputedStyle(input).direction === 'rtl'), true);
   await labelEditor.getByRole('button', {name: 'Icono', exact: true}).click();
   const localizedIcons = labelEditor.getByRole('dialog', {name: 'Icono', exact: true});
-  const iconSearch = localizedIcons.getByRole('combobox', {name: 'Buscar | Añadir valor personalizado', exact: true});
+  const iconSearch = localizedIcons.getByRole('combobox', {name: 'Buscar | Añadir elemento personalizado', exact: true});
   await iconSearch.fill('local:night-lamp');
   await iconSearch.press('Enter');
   await labelEditor.getByRole('button', {name: 'Icono local:night-lamp', exact: true}).waitFor();

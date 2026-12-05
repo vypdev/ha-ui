@@ -129,7 +129,7 @@ function pickerLabels(raw: unknown, isSpanish: boolean, kind: PickerKind, title:
   return Object.freeze({
     placeholder: kind === 'generic' && !Object.hasOwn(values, 'placeholder') ? title : read('placeholder'),
     search: customIcon && !Object.hasOwn(values, 'search')
-      ? (isSpanish ? 'Buscar | Añadir valor personalizado' : 'Search | Add custom value') : read('search'),
+      ? (isSpanish ? 'Buscar | Añadir elemento personalizado' : 'Search | Add custom item') : read('search'),
     clearSearch: read('clearSearch'), clear: read('clear'), close: read('close'),
     empty: read('empty'),
     noMatches: color && !Object.hasOwn(values, 'noMatches')

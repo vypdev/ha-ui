@@ -52,8 +52,13 @@ For editors that accept custom icon identifiers, use
 `iconPickerState({label: 'Icon', allowCustomValue: true, options})`.
 Typing an unlisted prefixed identifier such as `local:porch` adds it to the
 search results. The usual cancelable selection request carries that identifier.
-The accepted value stays visible as a literal identifier. Supply a local
-`iconPath` in the option catalog when the application has a preview for it.
+The identifier stays visible in the result and after selection. When no
+preview path is available, both use the same text inset as Home Assistant.
+Supply a local `iconPath` in the option catalog to show a preview.
+
+In its compact layout the picker uses the Home Assistant bottom sheet backdrop.
+Theme it with `--ha-bottom-sheet-scrim-color` and
+`--ha-bottom-sheet-scrim-backdrop-filter`.
 
 The picker accepts up to 15,000 supplied entries, renders a scroll window,
 and connects the active option to the search input. Arrow keys move between
