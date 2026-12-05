@@ -5,6 +5,7 @@ import {pickerColorCss, pickerIntent, pickerState, type PickerIntent, type Picke
 import {opaqueCssColor as opaquePickerColor} from '../opaque-css-color.js';
 import {colorPickerOption, customIconOption, pickerIndex, pickerView, pickerWindow, type PickerIndex, type PickerOptionRow, type PickerRow, type PickerView} from '../picker-view.js';
 import {markComponent, registerComponent} from './registration.js';
+import {scrollFadeStyles, updateScrollFades} from './scroll-fades.js';
 import {SelectionPopup} from './selection-popup.js';
 import {SelectionSheetSwipe, selectionSheetViewport} from './selection-sheet.js';
 
@@ -150,12 +151,15 @@ export class HaPicker extends LitElement {
       color: var(--vyp-ha-field-placeholder, var(--ha-color-neutral-60, var(--_context)));
       opacity: 1;
     }
-    .list {min-block-size: 0; overflow: auto; overscroll-behavior: contain;}
-    .popup .list {
+    .list-wrapper {position: relative; display: flex; flex-direction: column; min-block-size: 0;}
+    .list {flex: 1; min-block-size: 0; overflow: auto; overscroll-behavior: contain;}
+    .popup .list-wrapper {
       max-block-size: calc(min(70vh, var(--_picker-popup-height), var(--_selection-popup-visible-height, 100dvh)) - 70px);
     }
     @media (max-height: 1000px) {.popup {--_picker-popup-height: 400px;}}
-    dialog .list {flex: 1; padding-block-end: env(safe-area-inset-bottom, 0px);}
+    dialog .list-wrapper {flex: 1;}
+    dialog .list {padding-block-end: env(safe-area-inset-bottom, 0px);}
+    ${scrollFadeStyles}
     .group-title {
       box-sizing: border-box; display: flex; align-items: center; padding-inline: 16px; height: 32px;
       color: var(--_context); font-weight: var(--ha-font-weight-medium, 500);
@@ -212,6 +216,7 @@ export class HaPicker extends LitElement {
   #popup = new SelectionPopup(this, () => this.#close(), {preserveSurfaceHeight: true});
   #layout?: AbortController;
   #visibility?: ResizeObserver;
+  #observedList: HTMLElement | null = null;
   #open = false;
   #compact = false;
   #query = '';
@@ -270,7 +275,8 @@ export class HaPicker extends LitElement {
     this.#compact = media.matches;
     this.#layout = new AbortController();
     this.#visibility = new ResizeObserver(entries => {
-      if (entries[0].contentRect.width === 0) this.#close(false);
+      if (entries.some(({target, contentRect}) => target === this && contentRect.width === 0)) this.#close(false);
+      else this.#syncViewport();
     });
     this.#visibility.observe(this);
     media.addEventListener('change', event => {
@@ -299,6 +305,7 @@ export class HaPicker extends LitElement {
     this.#open = false;
     this.#layout?.abort();
     this.#visibility?.disconnect();
+    this.#observedList = null;
     this.#closeSurface();
     if (restore && inside) this.focus({preventScroll: true});
     this.requestUpdate();
@@ -322,14 +329,25 @@ export class HaPicker extends LitElement {
     const input = this.#input;
     if (input.value !== this.#query && this.#syncScroll) input.value = this.#query;
     const list = this.#list;
-    if (list) {
-      if (this.#syncScroll) list.scrollTop = this.#scroll;
-      if (list.clientHeight > 0 && list.clientHeight !== this.#height) {
-        this.#height = list.clientHeight;
-        this.requestUpdate();
-      }
+    if (list !== this.#observedList) {
+      if (this.#observedList) this.#visibility!.unobserve(this.#observedList);
+      this.#observedList = list;
+      if (list) this.#visibility!.observe(list);
     }
+    if (list && this.#syncScroll) list.scrollTop = this.#scroll;
     this.#syncScroll = false;
+    this.#syncViewport();
+  }
+
+  #syncViewport(): void {
+    const list = this.#observedList;
+    if (!list) return;
+    const height = list.clientHeight;
+    if (height > 0 && height !== this.#height) {
+      this.#height = height;
+      this.requestUpdate();
+    }
+    updateScrollFades(list);
   }
 
   #filter(query: string): void {
@@ -495,11 +513,14 @@ export class HaPicker extends LitElement {
         ${glyph(searching ? paths.search : paths.empty)}
         <span>${searching ? state.labels.noMatches : state.labels.empty}</span>
       </p>` : nothing}
-      ${first ? html`<div class="list" part="list" id="picker-options" role="listbox" aria-label=${state.label} @scroll=${this.#onScroll}>
-        <div aria-hidden="true" style=${styleMap({blockSize: `${first.offset}px`})}></div>
-        ${repeat(shown, row => 'group' in row ? `group/${row.group}` : `option/${row.option.id}`,
-          row => this.#paint(row, state.value, active, view.count))}
-        <div aria-hidden="true" style=${styleMap({blockSize: `${Math.max(0, view.height - last.offset - last.height)}px`})}></div>
+      ${first ? html`<div class="list-wrapper scroll-fades">
+        <div class="list" part="list" id="picker-options" role="listbox" aria-label=${state.label} @scroll=${this.#onScroll}>
+          <div aria-hidden="true" style=${styleMap({blockSize: `${first.offset}px`})}></div>
+          ${repeat(shown, row => 'group' in row ? `group/${row.group}` : `option/${row.option.id}`,
+            row => this.#paint(row, state.value, active, view.count))}
+          <div aria-hidden="true" style=${styleMap({blockSize: `${Math.max(0, view.height - last.offset - last.height)}px`})}></div>
+        </div>
+        <div class="fade-top" aria-hidden="true"></div><div class="fade-bottom" aria-hidden="true"></div>
       </div>` : nothing}
     `;
   }

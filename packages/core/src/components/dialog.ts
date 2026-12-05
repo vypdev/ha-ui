@@ -3,6 +3,7 @@ import {LitElement,css,html,nothing} from 'lit';
 import {buttonState} from '../button-contracts.js';
 import {dialogOpen,dialogRequestDetail,dialogState,type DialogAction,type DialogRequestDetail,type DialogState} from '../dialog-contracts.js';
 import {registerButton} from './button.js';
+import {scrollFadeStyles,updateScrollFades} from './scroll-fades.js';
 import {SelectionSheetSwipe,selectionSheetViewport} from './selection-sheet.js';
 export type {DialogRequestDetail} from '../dialog-contracts.js';
 export type DialogRequestEvent=CustomEvent<DialogRequestDetail>;
@@ -88,12 +89,7 @@ export class HaDialog extends LitElement {
    .body{overscroll-behavior:auto;}
   }
   .content{display:flow-root;}
-  .fade-top,.fade-bottom{position:absolute;inset-inline:0;height:var(--ha-space-2,8px);pointer-events:none;opacity:0;
-   background:linear-gradient(to bottom,var(--ha-color-shadow-scrollable-fade,#00000014),transparent);
-   transition:opacity var(--vyp-ha-motion-duration,180ms) ease-in-out;}
-  .fade-top{inset-block-start:0;}.fade-bottom{inset-block-end:0;transform:rotate(180deg);}
-  .content-wrapper[data-top] .fade-top,.content-wrapper[data-bottom] .fade-bottom{opacity:1;}
-  @media(prefers-reduced-motion:reduce){.fade-top,.fade-bottom{transition:none;}}
+  ${scrollFadeStyles}
   .footer{display:flex;justify-content:flex-end;flex-wrap:wrap;align-items:center;flex:none;gap:var(--ha-space-3,12px);padding:10px var(--ha-space-4,16px) 14px;}
   .footer[hidden]{display:none;}.footer slot{display:contents;}
   ::slotted(div[slot=footer]){display:flex;flex-wrap:wrap;align-items:center;gap:var(--ha-space-3,12px);}
@@ -256,10 +252,8 @@ export class HaDialog extends LitElement {
  }
  #syncScroll=():void=>{
   const dialog=this.#dialog;if(!dialog?.open)return;
-  const body=dialog.querySelector<HTMLElement>('.body')!,wrapper=body.parentElement!;
-  const offset=Number.parseFloat(getComputedStyle(body).getPropertyValue('--safe-area-inset-bottom'))||0;
-  wrapper.toggleAttribute('data-top',body.scrollTop>4);
-  wrapper.toggleAttribute('data-bottom',body.scrollHeight-body.clientHeight>body.scrollTop+offset+4);
+  const body=dialog.querySelector<HTMLElement>('.body')!;
+  updateScrollFades(body);
   dialog.querySelector('.header')!.toggleAttribute('data-scrolled',body.scrollTop>0);
  };
  protected render(){
@@ -275,7 +269,7 @@ export class HaDialog extends LitElement {
     @ha-press-request=${(event:Event)=>this.#fromButton('close',state,event)}><svg slot="leading" viewBox="0 0 24 24" aria-hidden="true"><path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12Z"></path></svg></vyp-ha-button>
     <div class="heading"><h2 id="dialog-title" class="title" part="title">${state.title}</h2>${state.subtitle?html`<p class="subtitle" part="subtitle">${state.subtitle}</p>`:nothing}</div>
    </header>
-   <div class="content-wrapper"><div class="body" part="body" @scroll=${this.#syncScroll}><div class="content">
+   <div class="content-wrapper scroll-fades"><div class="body" part="body" @scroll=${this.#syncScroll}><div class="content">
     ${state.description?html`<p id="dialog-description" class="description">${state.description}</p>`:nothing}<slot></slot>
    </div></div><div class="fade-top" aria-hidden="true"></div><div class="fade-bottom" aria-hidden="true"></div></div>
    <footer class="footer" part="footer" ?hidden=${!this.#footer&&!state.cancelLabel&&!state.confirmLabel}><slot name="footer" @slotchange=${this.#slotChanged}>

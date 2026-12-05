@@ -420,6 +420,38 @@ test('virtualizes large icon catalogs and keeps the ARIA active row mounted duri
   expect(persist).not.toHaveBeenCalled();
 });
 
+test('shows scroll fades only where options can be reached beyond the visible list', async () => {
+  const options = Array.from({length: 16}, (_, index) => ({
+    id: `example-${index}`, label: index === 3 ? 'Unique filter needle' : `Example entry ${index}`,
+  }));
+  const element = await mount(genericPickerState({label: 'Item', options}), 360, 800);
+  const root = element.shadowRoot!;
+  await button('Item').click();
+  const list = root.querySelector<HTMLElement>('[part=list]')!;
+  const wrapper = list.parentElement!;
+  const fades = () => [wrapper.hasAttribute('data-top'), wrapper.hasAttribute('data-bottom')];
+  await expect.poll(fades).toEqual([false, true]);
+  const overlay = wrapper.querySelector('.fade-bottom')!;
+  expect(overlay.getAttribute('aria-hidden')).toBe('true');
+  expect(getComputedStyle(overlay).pointerEvents).toBe('none');
+  expect(overlay.getBoundingClientRect().height).toBe(8);
+
+  list.scrollTop = 24;
+  await expect.poll(fades).toEqual([true, true]);
+  list.scrollTop = list.scrollHeight;
+  await expect.poll(fades).toEqual([true, false]);
+  await userEvent.fill(search('Search'), 'Unique filter needle');
+  await expect.element(match('Unique filter needle')).toBeVisible();
+  await expect.poll(fades).toEqual([false, false]);
+  await button('Clear search').click();
+  await expect.poll(fades).toEqual([false, true]);
+
+  await page.viewport(360, 920);
+  await expect.poll(fades).toEqual([false, false]);
+  await page.viewport(360, 800);
+  await expect.poll(fades).toEqual([false, true]);
+});
+
 test('accepts a bounded custom icon as an app-owned value and preserves focus on veto', async () => {
   const config = {label: 'Icon', value: 'mdi:home', options: [
     {id: 'mdi:home', label: 'Home', iconPath},

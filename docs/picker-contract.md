@@ -68,6 +68,8 @@ selection in place and returns focus to the search input.
 An empty catalog and a query with zero matches show distinct status messages.
 The 40 px search control uses the same text inset and clear target in both
 reading directions as the Home Assistant picker.
+The list shows a short fade at an edge when more options are available in
+that direction. The fades update when the list scrolls, filters or resizes.
 
 The field uses a 56 px minimum height. Entity fields show the label above
 the field. Area, icon and color fields show the label inside the field.

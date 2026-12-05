@@ -21083,7 +21083,33 @@
       "arabicFontReplay": "b58d9da58f4f744a9d93e7f1f2cca3ddcfeac4aef5d423247971b1041a8208d0",
       "sourceCoverage": "a6323a3f966af2b58d6d5e70826428958198559e8d8f6bd55df5841dcf5b9a24"
     },
-    "remaining": "The whole-frame captures still differ, including a bottom fade painted by the native virtual list in the filtered fixture. The touch replay uses desktop browsers with touch input; real mobile hardware and Companion remain open."
+    "followUp": "nativePickerListFades",
+    "remaining": "The whole-frame captures still differ. The touch replay uses desktop browsers with touch input. Real mobile hardware and Companion remain open."
+  },
+  "nativePickerListFades": {
+    "referenceCore": "2026.11.3",
+    "referenceFrontend": "20261028.8",
+    "referenceFade": "https://github.com/home-assistant/frontend/blob/20261028.8/src/mixins/scrollable-fade-mixin.ts",
+    "referencePicker": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-picker-combo-box.ts",
+    "baselineRevision": "647f9ec89f0fe334173ec1ba56e06051ea23ab1f",
+    "baselineCoreArchiveSha256": "f9c0a1296d2b3c5fe4bc1a64091a3e956b5831f22c279f1bffb24c1a75537b8a",
+    "candidateCoreArchiveSha256": "21a440a4c51d6bdfda06272503556563951169ad5e379a00b4405fda01beafdf",
+    "candidateCohort": "sha256:b48701f207bc48e1ac2e27ac4b84e487941a83964af4b2425285c6cf4c7aacbb",
+    "archiveReproducedOnSecondPack": true,
+    "matrix": {"pairsPerArchive": 72, "browsers": ["Chromium 156.0.8078.4", "Firefox 157.0", "WebKit 27.2"], "viewportsCssPixels": [[1280, 900], [360, 800], [1280, 480]], "themes": ["light", "dark"], "locales": ["en", "ar"], "matchingCatalogSizes": [6, 40], "pageErrors": 0},
+    "results": {"comparedListStates": 288, "matchedNativeFadeVisibility": 252, "matchingComputedGradients": [576, 576], "matchingVisibleFadeRectangles": [144, 144], "visibleFadeCropSamples": 12, "changedPixelsInSampleCropsBeforeAndAfter": [40857, 3795], "acceptedSelectionAndRestoredFocus": [72, 72]},
+    "filterRecalculation": "The installed picker recalculates both fades after filtering and clearing. In 36 of 36 long-catalog clear captures Home Assistant had overflow and retained its hidden bottom fade. The installed picker immediately showed the bottom fade.",
+    "filteredCustomIcon": "In six additional light-theme comparisons, each install accepted the same custom icon by keyboard and the result row matched exactly. Home Assistant retained its visible bottom shade after the list shrank from an overflowing catalog to one custom result. The installed picker hid both fades when its rendered list fit.",
+    "sourceValidation": {"typeCheck": "passed", "sourceTestsPassed": 3205, "testFilesPassed": 234, "fullyCoveredAuthoredFiles": 289, "allFourCoverageMetricsPercent": 100},
+    "receiptSha256": {
+      "baselineGzip": "fc2659d5f461cda62be4bb25833f4d1bae8f4b465fb3e7ff65e09fb5ce0e803a",
+      "candidateGzip": "428119d719ae8b5be2f1879a5019b4805c16a33dead2b6e4c490d4101e68ef0f",
+      "visualSummary": "65d8f69826c2f95923c94e822b5e9d01d1e9284f4a9b92c740aa3a5d7c66bc0f",
+      "customIconGzip": "25ac563fa8c08453d5f43e7b73c59924f20f64f3ad820cfe0bba93fd68cf6e2c",
+      "nabuOpen": "502f11bc45e015b7676a675f8632f1ed0d34c65f4f243262a5aecb4312ce5436",
+      "sourceCoverage": "d0fa1b0d1472db2daa12facaf361077f20167a00311295ab3e1fed5cfada7ba6"
+    },
+    "remaining": "Whole-frame pixel equality, physical mobile and Companion remain open. Stock also paints a 1 CSS pixel list divider while scrolled and has a larger compact-list trailing extent in this fixture."
   },
   "packedMenuExecutionBudget": {
     "sourceRevision": "271cebebfde46df84548149a5c6e295a2981768d",
