@@ -263,7 +263,10 @@ test('matches the measured desktop dialog geometry when launched from a dialog',
   const title = () => root(field).querySelector('h2')!.getBoundingClientRect();
   expect([title().left - surface.left, surface.right - title().right]).toEqual([60, 20]);
   expect(getComputedStyle(root(field).querySelector('.month-name')!).lineHeight).toBe('normal');
-  expect(getComputedStyle(root(field).querySelector('th')!).lineHeight).toBe('normal');
+  const weekdayStyle = getComputedStyle(root(field).querySelector('th')!);
+  expect(weekdayStyle.lineHeight).toBe('normal');
+  expect(weekdayStyle.boxSizing).toBe('border-box');
+  expect([weekdayStyle.paddingBlockStart, weekdayStyle.paddingBlockEnd]).toEqual(['1px', '1px']);
   expect(root(field).querySelector('.confirm')?.textContent).toBe('OK');
   expect(root(field).querySelector('.month-body')!.getBoundingClientRect().height).toBe(294);
   expect(root(field).querySelector('thead')!.getBoundingClientRect().height).toBe(31.5);

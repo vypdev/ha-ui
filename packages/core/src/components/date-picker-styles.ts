@@ -52,9 +52,8 @@ export const datePickerStyles = css`
   .month-name { flex: 1; min-inline-size: 0; font-weight: var(--ha-font-weight-medium, 500); line-height: normal; margin-inline-start: min(48px, 15%); text-align: center; overflow-wrap: anywhere; }
   .month-body { min-block-size: calc(42px * 7); }
   table { box-sizing: border-box; inline-size: min(100%, 280px); table-layout: fixed; border-spacing: 0; margin-inline: auto; text-align: center; }
-  th { block-size: 31.5px; color: var(--disabled-text-color, #808080); font-weight: var(--ha-font-weight-bold, 700); line-height: normal; }
-  td { block-size: 42px; }
-  th, td { padding: 0; }
+  th { box-sizing: border-box; block-size: 31.5px; padding: 1px 0; color: var(--disabled-text-color, #808080); font-weight: var(--ha-font-weight-bold, 700); line-height: normal; }
+  td { block-size: 42px; padding: 0; }
   button { appearance: none; box-sizing: border-box; margin: 0; padding: 0; border: 0; outline: none; background: transparent; color: inherit; font: inherit; cursor: pointer; }
   button:focus-visible { outline: 2px solid var(--accent-color, var(--primary-color, #03a9f4)); outline-offset: -2px; }
   button:disabled { opacity: .5; cursor: not-allowed; }

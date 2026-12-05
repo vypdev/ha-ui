@@ -20522,6 +20522,36 @@
     "receiptSha256": {"installedMatrix": "7450026cb66ea134275835c9bdc784f354370577ce135ca3300456a32a7efa45", "compiledCatalogMatrix": "3fd9d27e9ad0a8a849a493eea5ef473fab5e9a59e8af7dfb4f94592354db9336", "coverage": "9a10270d808436c444331f8431892e24ff750138f6b2cc803aa4f52d409396e2"},
     "remaining": "The browser connection ended before recording a matched-theme native and installed panel raster comparison. Native and installed caption boxes differ by 0.25 CSS pixels in block position and 0.5 CSS pixels in height in the measured desktop samples. Physical-device checks remain open."
   },
+  "datePickerFontAndWeekdayGeometryQualification": {
+    "reference": "Cally 0.9.2 with Home Assistant 20261028.8 calendar slots and unmodified date-picker styles. The fixture supplies the normal line height measured in the native dialog and reserves the original 48 px boxes for the navigation icons. The public date-field entry renders the installed calendar.",
+    "upstream": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/date-picker/styles.ts",
+    "upstreamStyleSha256": "63581100ced97e883686d093bb4e8532ce0747f01861bdb861ad286ca5442cb7",
+    "baselineArchiveSha256": "6728e6cbb80d3e566440f3117c3ec9efc071d0654a981121b54ce2bbbde2c532",
+    "candidateArchiveSha256": "3acb3ecfd0e97f839602f4c23036a73a2adc392aa28d85565341aa8e72ec835a",
+    "candidateCohort": "sha256:5a98270a80f1a8967b93611f39940e69aca6dd905544e19c5a0407978eacb938",
+    "matrix": {
+      "platform": "macOS ARM64",
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "viewportsCssPixels": [[360, 840], [1280, 840]],
+      "devicePixelRatios": [1, 2],
+      "locales": ["es-ES", "en-US", "ar"],
+      "themesAndDirections": [["light", "ltr"], ["dark", "ltr"], ["dark", "rtl"]],
+      "pairsPerArchive": 48,
+      "matchingCaptionTextGeometryWithBundledFonts": 48,
+      "matchingCaptionTextGeometryWithoutBundledFonts": 0,
+      "exactCaptionRastersWithBundledFonts": 40,
+      "maximumResidualCaptionChannelDifference": 1,
+      "matchingGridAndSelectedDayGeometryBeforeAndAfter": [44, 48],
+      "firefoxArabicWeekdayHeightBeforeAndAfterCssPixels": [31.5, 33]
+    },
+    "change": "The weekday cells use the same one-pixel vertical padding and border-box minimum as the original. The cells grow to fit the Arabic line metrics in Firefox. The selected date moves down by 1.5 CSS pixels and aligns with the original in all four Firefox Arabic cases. The other measured grid geometries and the caption rasters are identical across the two packages.",
+    "validation": {"focusedDateAndRangeBrowserTestsPassed": 24, "strictTypeCheck": "passed"},
+    "receiptSha256": {
+      "baseline": "7dcb6f7a0d2500a37590ed97bfd8b1672383897f17c84f124ed17aa5c1abefb6",
+      "candidate": "17fd2df71d1dd30342289a409fec1a890a9007123307818aebacd283676d56fb"
+    },
+    "scope": "The comparison covers isolated month captions and grid geometry. The previously observed live native dialog caption, full panel raster and physical devices still require separate qualification."
+  },
   "historyRangePanelShadowAndMonthCaption": {
     "reference": "The original History panel in Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. Both installed packages were compiled separately against the same timed range, native preset labels and first day of week. The laboratory's synthetic profile preference was restored and read back.",
     "baselineRevision": "3bacbd57a34df45855c407124d5cf49a9c0e96e1",
