@@ -1,0 +1,126 @@
+# Generic, entity, area, icon and color pickers
+
+Import the theme and call `registerPicker()` from `@vypdev/ha-ui/picker` in the
+browser. React, Vue, Angular and Svelte expose `Picker` around
+`<vyp-ha-picker>`. Use the pure package root or `@vypdev/ha-ui/picker-contracts`
+to prepare this state on the server.
+
+```ts
+const state = entityPickerState({
+  label: 'Entity',
+  value: 'sensor.energy',
+  options: [{
+    id: 'sensor.energy',
+    label: 'Energy meter',
+    description: 'Utility room',
+    group: 'Meters',
+    keywords: ['consumption'],
+  }],
+});
+```
+
+Use `areaPickerState` for area IDs such as `utility_room` and `iconPickerState`
+for prefixed names such as `mdi:lightbulb`. `pickerState` accepts a `kind`
+discriminant and the same fields. Entity IDs use the `domain.object_id` form.
+Each entry must have a unique ID. Supply translated labels and descriptions
+with the current `locale`. Stock interface messages are provided in English
+and Spanish and can be overridden with `labels`. Use `labels.clearSearch`
+for the accessible name of the search reset button.
+
+The value is an ID or `null`. If an accepted ID is missing from the current
+data, its literal identifier and a localized missing message stay visible.
+Unavailable options show their status and can still be selected. To prevent
+selection, set the option's `disabled` flag. Set `required` to hide the clear
+control and mark the selection as required. Set `clearable: false` to hide
+clear for an optional field, and `disabled` to disable the picker. Application
+forms can use the accepted state to decide whether to save.
+
+The UI emits a cancelable `ha-picker-request` with `kind`, `value` and
+`reason` (`select` or `clear`). React and Svelte call `onRequest` followed
+by `onIntent` if the event was accepted. Vue and Angular expose `request`
+and `intent`. A canceled selection keeps the picker open. Update state
+after accepting a request.
+
+The search compares identifiers, labels, descriptions, groups and keywords.
+It ignores case and diacritics and prefers exact matches. Icon search also
+matches a name without its namespace. Supply a local 24-unit `iconPath`
+if you want a preview. This accepts the kit's bounded SVG path grammar.
+The renderer places that string in the `d` attribute of a decorative path.
+All labels are literal text.
+
+For editors that accept custom icon identifiers, use
+`iconPickerState({label: 'Icon', allowCustomValue: true, options})`.
+Typing an unlisted prefixed identifier such as `local:porch` adds it to the
+search results. The usual cancelable selection request carries that identifier.
+The accepted value stays visible as a literal identifier. Supply a local
+`iconPath` in the option catalog when the application has a preview for it.
+
+The picker accepts up to 15,000 supplied entries, renders a scroll window,
+and connects the active option to the search input. Arrow keys move between
+available options. Home and End reach the first and last available options.
+Enter selects and Escape closes. Clearing the search leaves the accepted
+selection in place and returns focus to the search input.
+An empty catalog and a query with zero matches show distinct status messages.
+
+The field uses a 56 px minimum height. Entity fields show the label above
+the field. Area, icon and color fields show the label inside the field.
+Single-line options are 48 px high. Supporting text gives entity, area
+and icon rows 64 px, and color rows approximately 66 px.
+Wide viewports use an anchored surface that keeps its opening height
+when the list is filtered. Near the viewport edge, the scrollable list
+fits within the visible part of that surface so every option can be reached.
+At 870 CSS px or less, or below 501 CSS px of
+height, the picker uses a bottom-sheet dialog with a 600 px width cap and
+at least 48 px above the sheet. The sheet handle, Escape and backdrop
+dismiss the dialog. A downward swipe from the handle or from the list at
+its top also closes the sheet. Short or canceled drags return the sheet
+to its resting position. A touch that starts in a scrolled list scrolls
+the list, and dismissing the sheet preserves the accepted selection.
+The application supplies the registry data and owns any Home Assistant
+operations.
+
+## Generic
+
+`genericPickerState` supports application-defined values such as IANA time
+zones, ISO country and currency codes, and language tags. Supply unique text
+IDs of up to 255 UTF-16 code units along with each localized option label.
+
+```ts
+const timeZone = genericPickerState({
+  label: 'Time zone',
+  value: 'Europe/Madrid',
+  clearable: false,
+  options: [
+    {id: 'Europe/Madrid', label: 'Madrid', description: 'Europe/Madrid', keywords: ['CET']},
+    {id: 'UTC', label: 'UTC'},
+  ],
+});
+```
+
+The empty field shows its label unless a placeholder is supplied. The closed
+field shows the accepted option's primary label. Supporting text remains in the
+search results. An option with `iconPath` shows its supplied icon. An unavailable
+selection still shows its status. The application supplies the lists and keeps
+the accepted value in its form model.
+
+## Color
+
+`colorPickerState({label: 'Color', value: 'primary'})` supplies the named Home
+Assistant palette in English or Spanish. Preset IDs remain stable as theme
+variables change. A color option can provide a palette alias or a six-digit
+hexadecimal `color` and an optional icon. Pass `options` to supply a separate
+palette.
+
+Enter an opaque browser-supported CSS color in the search to preview and
+select it. The picker sends a canonical six-digit sRGB identifier in the
+existing request. The accepted custom color remains available when the
+picker is reopened. The result uses literal supporting text and a
+decorative circular swatch. A valid custom color stays selectable below the
+status message when no preset matches.
+
+The interaction and layout reference is Home Assistant frontend 20261028.8.
+[Shared picker](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-generic-picker.ts),
+[entity picker](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/entity/ha-entity-picker.ts),
+[area picker](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-area-picker.ts),
+[icon picker](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-icon-picker.ts) and
+[color picker](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-color-picker.ts).

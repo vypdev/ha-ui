@@ -1,0 +1,16 @@
+import type {Meta,StoryObj} from '@storybook/web-components-vite';
+import {expect,waitFor} from 'storybook/test';
+import {initialArgs,renderExample,type Args} from './tooltip.example.js';
+import type {HaTooltip} from '@vypdev/ha-ui/tooltip';
+import type {HaButton} from '@vypdev/ha-ui/button';
+const meta={title:'Overlays/Tooltip',component:'vyp-ha-tooltip',tags:['autodocs'],args:initialArgs,argTypes:{last:{table:{disable:true}}},parameters:{docs:{description:{component:'Supplementary help for an already named control. The app accepts visibility requests; the shared core owns native descriptions, hover/focus timing and top-layer positioning.'}}},render:renderExample} satisfies Meta<Args>;
+export default meta;type Story=StoryObj<Args>;
+const open:NonNullable<Story['play']>=async({canvasElement})=>{const tooltip=canvasElement.querySelector<HaTooltip>('vyp-ha-tooltip')!,button=canvasElement.querySelector<HaButton>('vyp-ha-button')!;await tooltip.updateComplete;await button.updateComplete;button.focus();await waitFor(()=>expect(tooltip.descriptionElement.matches(':popover-open')).toBe(true));};
+export const Default:Story={};
+export const Open:Story={play:open};
+export const LongHelp:Story={args:{longHelp:true},play:open};
+export const Bottom:Story={args:{placement:'bottom-start'},play:open};
+export const Disabled:Story={args:{disabled:true}};
+export const Canceled:Story={args:{cancel:true},play:async({canvasElement})=>{const tooltip=canvasElement.querySelector<HaTooltip>('vyp-ha-tooltip')!,button=canvasElement.querySelector<HaButton>('vyp-ha-button')!;await tooltip.updateComplete;await button.updateComplete;button.focus();await waitFor(()=>expect(canvasElement.querySelector('[role=status]')!.textContent).not.toBe('Ready.'));expect(tooltip.descriptionElement.matches(':popover-open')).toBe(false);}};
+export const Rtl:Story={args:{rtl:true,placement:'bottom-end'},play:open};
+export const SpanishDarkNarrow:Story={args:{longHelp:true},globals:{locale:'es',theme:'dark',width:'narrow',motion:'reduced'},play:open};

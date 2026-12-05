@@ -1,0 +1,190 @@
+import {describe, expect, test} from 'vitest';
+import {areaPickerState, colorPickerState, entityPickerState, genericPickerState, iconPickerState, PickerInputError, pickerColorCss, pickerIntent, pickerState} from '../../packages/core/src/picker-contracts.js';
+import {colorPickerOption, customIconOption, pickerIndex, pickerView, pickerWindow, type PickerOptionRow} from '../../packages/core/src/picker-view.js';
+
+const iconPath = 'M2 3H22V18H2Z';
+const options = [
+  {id: 'sensor.energy', label: 'Consumo', description: 'Contador principal', group: 'Cocina', keywords: ['Vatios']},
+  {id: 'light.cabinet', label: 'Luz del armario', group: 'Cocina', disabled: true},
+  {id: 'sensor.office', label: 'Energía', group: 'Despacho', iconPath, unavailable: true},
+  {id: 'sensor.other', label: 'Otra lectura'},
+];
+
+test('builds immutable typed state and structurally reuses certified option arrays', () => {
+  const state = entityPickerState({label: 'Entidad', description: 'Elige una entidad', locale: 'es-es', value: 'sensor.energy', options});
+  expect(state).toMatchObject({
+    kind: 'entity', label: 'Entidad', locale: 'es-ES', value: 'sensor.energy',
+    labels: {search: 'Buscar', unavailable: 'No disponible'}, disabled: false, required: false,
+  });
+  expect(state.options[2]).toMatchObject({id: 'sensor.office', iconPath, unavailable: true});
+  expect(state.options[3]).toMatchObject({description: '', group: '', keywords: [], iconPath: null});
+  expect(pickerState(state)).toEqual(state);
+  expect(entityPickerState({...state, value: 'sensor.unknown'}).options).toBe(state.options);
+  expect(entityPickerState({...state, value: 'sensor.unknown'}).value).toBe('sensor.unknown');
+  for (const entry of [state, state.labels, state.options, state.options[0], state.options[0].keywords]) expect(Object.isFrozen(entry)).toBe(true);
+  expect(areaPickerState({label: 'Area', labels: {placeholder: 'Choose a room'}, options: [{id: 'garden', label: 'Garden'}]})).toMatchObject({
+    kind: 'area', labels: {placeholder: 'Choose a room', search: 'Search'}, options: [{id: 'garden'}],
+  });
+  expect(iconPickerState({label: 'Icon', value: 'mdi:lamp'}).value).toBe('mdi:lamp');
+  expect(() => areaPickerState(state)).toThrow(PickerInputError);
+});
+
+describe('bounded data and typed intents', () => {
+  test.each([
+    null, [], {}, {...{kind: 'entity', label: 'Entity'}, get options() {throw Error('must not read');}},
+    {kind: 'device', label: 'Device'}, {kind: 'area', label: '', options: []},
+    {kind: 'area', label: 'Area', options: [undefined]}, {kind: 'area', label: 'Area', options: Array(1)},
+    {kind: 'area', label: 'Area', options: Array(15_001)},
+    {kind: 'area', label: 'Area', options: Object.defineProperty([], 0, {get() {throw Error('must not read');}})},
+    {kind: 'entity', label: 'Entity', locale: 'es_ES'}, {kind: 'area', label: 'Area', value: 1},
+    {kind: 'entity', label: 'Entity', value: 'a'.repeat(256)},
+    {kind: 'area', label: 'Area', labels: {search: '\ud800'}},
+    {kind: 'area', label: 'Area', labels: {typo: 'No'}},
+    {kind: 'area', label: 'Area', disabled: 'false'},
+    {kind: 'area', label: 'Area', [Symbol('field')]: true},
+    {kind: 'area', label: 'Area', options: [{id: 'garden', label: 'Garden'}, {id: 'garden', label: 'Duplicate'}]},
+    {kind: 'area', label: 'Area', options: [{id: 'garden', label: 'Garden', iconPath: 'javascript:alert(1)'}]},
+    {kind: 'area', label: 'Area', options: [{id: 'garden', label: 'Garden', keywords: Array(17).fill('X')}]},
+    {kind: 'entity', label: 'Entity', options: [{id: '../root', label: '<b>Inert</b>'}]},
+  ])('rejects invalid picker records', value => {
+    expect(() => pickerState(value)).toThrow(PickerInputError);
+  });
+
+  test.each([
+    {kind: 'entity', reason: 'select', value: 'sensor.energy'},
+    {kind: 'area', reason: 'clear', value: null},
+    {kind: 'icon', reason: 'select', value: 'mdi:lamp'},
+  ])('normalizes $kind $reason', raw => {
+    const intent = pickerIntent(raw);
+    expect(intent).toEqual(raw);
+    expect(Object.isFrozen(intent)).toBe(true);
+  });
+
+  test.each([
+    {kind: 'entity', reason: 'clear', value: 'sensor.energy'},
+    {kind: 'entity', reason: 'open', value: null},
+    {kind: 'icon', reason: 'select', value: 'svg tag'},
+  ])('rejects malformed or contradictory requests', raw => {
+    expect(() => pickerIntent(raw)).toThrow(PickerInputError);
+  });
+});
+
+function optionRows(index: ReturnType<typeof pickerIndex>, query: string): PickerOptionRow[] {
+  return pickerView(index, query).rows.filter((row): row is PickerOptionRow => 'option' in row);
+}
+
+test('preserves application IDs and ordered supporting data for a generic picker', () => {
+  const state = genericPickerState({label: 'Zona horaria', locale: 'es', value: 'Europe/Madrid', clearable: false, options: [
+    {id: 'Europe/Madrid', label: 'Madrid', description: 'Hora central europea', keywords: ['CET']},
+    {id: 'UTC', label: 'UTC'},
+  ]});
+  expect(state).toMatchObject({kind: 'generic', clearable: false, labels: {placeholder: 'Zona horaria'}});
+  expect(pickerState(state).options).toBe(state.options);
+  expect(pickerIntent({kind: 'generic', reason: 'select', value: 'Europe/Madrid'}).value).toBe('Europe/Madrid');
+  const index = pickerIndex(state);
+  expect(optionRows(index, 'CET')).toMatchObject([{height: 65.6, option: {id: 'Europe/Madrid'}}]);
+  expect(optionRows(index, 'UTC')).toMatchObject([{height: 48, option: {id: 'UTC'}}]);
+  expect(genericPickerState({label: 'Country', clearable: true, labels: {placeholder: 'Choose'}})).toMatchObject({clearable: true, labels: {placeholder: 'Choose'}});
+  expect(() => genericPickerState({label: 'Country', clearable: 'false'})).toThrow(PickerInputError);
+  for (const id of ['', 'bad\nvalue', 'a'.repeat(256)]) {
+    expect(() => genericPickerState({label: 'Country', value: id})).toThrow(PickerInputError);
+  }
+});
+
+test('matches IDs, names, context and aliases with locale folding and stable group order', () => {
+  const index = pickerIndex(entityPickerState({label: 'Entidad', locale: 'es', options}));
+  const view = pickerView(index, '');
+  expect(view).toMatchObject({count: 4, height: 288, rows: [
+    {group: 'Cocina', offset: 0}, {option: {id: 'sensor.energy'}, position: 1, offset: 32, height: 64},
+    {option: {id: 'light.cabinet'}, position: 2, offset: 96, height: 48},
+    {group: 'Despacho', offset: 144}, {option: {id: 'sensor.office'}, position: 3, offset: 176, height: 64},
+    {option: {id: 'sensor.other'}, position: 4, offset: 240, height: 48},
+  ]});
+  expect(view.selectable.map(row => row.position)).toEqual([1, 3, 4]);
+  expect(optionRows(index, '  ENERGIA  ').map(row => row.option.id)).toEqual(['sensor.office']);
+  expect(optionRows(index, 'vatios cocina').map(row => row.option.id)).toEqual(['sensor.energy']);
+  expect(optionRows(index, 'sensor').map(row => row.option.id)).toEqual(['sensor.energy', 'sensor.office', 'sensor.other']);
+  expect(optionRows(index, 'armario').map(row => row.option.id)).toEqual(['light.cabinet']);
+  expect(optionRows(index, 'no match')).toEqual([]);
+});
+
+test('prioritizes exact icon identifiers and names before partial identifiers and aliases', () => {
+  const index = pickerIndex(iconPickerState({label: 'Icono', options: [
+    {id: 'mdi:home-assistant', label: 'Assistant'},
+    {id: 'mdi:lamp', label: 'Lamp', keywords: ['Home assistant']},
+    {id: 'mdi:assistant', label: 'Home assistant'},
+    {id: 'mdi:home', label: 'Home'},
+  ]}));
+  expect(optionRows(index, 'mdi:home-assistant').map(row => row.option.id)).toEqual(['mdi:home-assistant']);
+  expect(optionRows(index, 'Home assistant').map(row => row.option.id)).toEqual(['mdi:assistant', 'mdi:home-assistant', 'mdi:lamp']);
+  expect(optionRows(index, 'home').map(row => row.option.id)).toEqual(['mdi:home', 'mdi:assistant', 'mdi:home-assistant', 'mdi:lamp']);
+});
+
+test('uses a bounded window even for an installed icon registry with thousands of entries', () => {
+  const state = iconPickerState({label: 'Icon', options: Array.from({length: 8_000}, (_, i) => ({id: `mdi:icon-${i}`, label: `Icon ${i}`}))});
+  const view = pickerView(pickerIndex(state), '');
+  expect(view.count).toBe(8_000);
+  expect(pickerWindow(view, 0, 336)).toHaveLength(10);
+  const middle = pickerWindow(view, 4_000 * 48, 336);
+  expect(middle).toHaveLength(13);
+  expect(middle[0]).toMatchObject({position: 3998});
+  expect(pickerWindow(view, view.height * 2, 336)).toEqual([]);
+});
+
+test('color picker supplies localized theme aliases and admits only opaque literal swatches', () => {
+  const state = colorPickerState({label: 'Color', locale: 'es'});
+  expect(state.options).toHaveLength(25);
+  expect(state.options[0]).toMatchObject({id: 'primary', label: 'Primario', color: 'primary'});
+  expect(state.labels).toMatchObject({customColor: 'Color personalizado', noMatches: 'No se encontraron colores coincidentes'});
+  expect(colorPickerState({label: 'Color'}).labels.noMatches).toBe('No matching colors found');
+  expect(colorPickerState({label: 'Color', labels: {customColor: 'New color', noMatches: 'Try a color'}, options: []}).labels)
+    .toMatchObject({customColor: 'New color', noMatches: 'Try a color'});
+  expect(colorPickerState({...state, value: '#f0a100'}).options).toBe(state.options);
+  expect(pickerColorCss('primary')).toBe('var(--primary-color)');
+  expect(pickerColorCss('#005a64')).toBe('#005a64');
+  expect(pickerColorCss('var(--background)')).toBeUndefined();
+  for (const color of ['var(--red-color)', 'url(https://example.test)', '#1234', null, 23]) {
+    expect(() => colorPickerState({label: 'Color', options: [{id: 'alarm', label: 'Alarm', color}]})).toThrow(PickerInputError);
+  }
+  expect(() => areaPickerState({label: 'Area', options: [{id: 'office', label: 'Office', color: 'red'}]})).toThrow(PickerInputError);
+  expect(pickerIntent({kind: 'color', reason: 'select', value: '#005a64'})).toEqual({kind: 'color', reason: 'select', value: '#005a64'});
+  expect(pickerIntent({kind: 'color', reason: 'clear', value: null})).toEqual({kind: 'color', reason: 'clear', value: null});
+});
+
+test('a custom swatch cannot duplicate a matching configured color', () => {
+  const index = pickerIndex(colorPickerState({label: 'Color', options: [{id: '#00ffff', label: 'Aquarium'}]}));
+  const view = pickerView(index, 'aqua', colorPickerOption('#00ffff', 'Custom color', 'aqua'));
+  expect(view.count).toBe(1);
+  expect(view.selectable[0].option.label).toBe('Aquarium');
+  expect(view.noMatchesBeforeCustom).toBeUndefined();
+});
+
+test('carries the icon-only custom value policy through immutable state', () => {
+  const state = iconPickerState({label: 'Icono', locale: 'es', allowCustomValue: true, value: 'local:porch'});
+  expect(state).toMatchObject({allowCustomValue: true, labels: {search: 'Buscar | Añadir valor personalizado'}});
+  expect(pickerState(state)).toEqual(state);
+  expect(iconPickerState({label: 'Icon', allowCustomValue: true}).labels.search).toBe('Search | Add custom value');
+  expect(iconPickerState({label: 'Icon', allowCustomValue: false}).labels.search).toBe('Search');
+  expect(iconPickerState({label: 'Icon', allowCustomValue: true, labels: {search: 'Find icon'}}).labels.search).toBe('Find icon');
+  expect(() => iconPickerState({label: 'Icon', allowCustomValue: 'true'})).toThrow(PickerInputError);
+  expect(() => areaPickerState({label: 'Area', allowCustomValue: true})).toThrow(PickerInputError);
+});
+
+test('lists a valid custom icon after supplied matches without replacing disabled choices', () => {
+  const index = pickerIndex(iconPickerState({label: 'Icon', options: [
+    {id: 'local:front', label: 'Front', keywords: ['local:porch']},
+    {id: 'local:garage', label: 'Garage', group: 'Outside', keywords: ['local:porch']},
+    {id: 'mdi:lamp', label: 'Lamp', disabled: true},
+  ]}));
+  const custom = customIconOption(index, '  local:porch  ');
+  expect(custom).toMatchObject({id: 'local:porch', label: 'local:porch', iconPath: null});
+  const available = pickerView(index, 'local:porch', custom);
+  expect(available.selectable.map(row => row.option.id)).toEqual(['local:front', 'local:garage', 'local:porch']);
+  expect(available.count).toBe(3);
+  expect(pickerView(index, 'local:attic', customIconOption(index, 'local:attic')).noMatchesBeforeCustom).toBeUndefined();
+  expect(customIconOption(index, 'MDI:LAMP')).toBeUndefined();
+  expect(customIconOption(index, 'local:' + 'a'.repeat(249))?.id).toHaveLength(255);
+  for (const invalid of ['', 'porch', 'mdi:<svg>', 'http://example.test', 'local:' + 'a'.repeat(250)]) {
+    expect(customIconOption(index, invalid)).toBeUndefined();
+  }
+});

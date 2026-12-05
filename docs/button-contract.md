@@ -92,3 +92,51 @@ projections release their spacing after updates and reconnects.
 The OS reduced-motion preference bounds surface transitions to at most 1ms, following
 HA's effective reduced duration; an explicit zero-duration host token remains zero.
 Spinner motion stops completely. The compiled gate verifies this outside catalog styles.
+
+## Controlled disclosure
+
+The optional `expanded: boolean | null` and `controlsId: string` state members
+add disclosure semantics without changing controlled `pressed` state. The factory
+normalizes omitted members to `null` and `''`; existing manually typed states can
+omit them. Supply `expanded` and a nonempty `controlsId` together. The identifier
+is inert, at most 128 Unicode points, and contains no whitespace or control
+characters. It is an ID, not a CSS selector. Invalid pairs raise the same bounded
+`invalid_button` diagnostic before accepted state changes.
+
+```ts
+const panel = document.querySelector<HTMLElement>('#integration-details')!;
+button.state = buttonState({
+  label: 'Integration details', expanded: false, controlsId: panel.id,
+});
+button.addEventListener('ha-press-request', event => {
+  if (event.defaultPrevented) return;
+  const expanded = !button.state.expanded;
+  button.state = buttonState({...button.state, expanded});
+  panel.hidden = !expanded;
+});
+```
+
+The native focusable button exposes `aria-expanded` and an
+`ariaControlsElements` reference to the actual panel in the host's owning
+Document or ShadowRoot. The application supplies a unique ID in that tree.
+The component does not copy an outer-tree ID into its internal shadow scope.
+Late insertion, replacement and ID changes update the reference; removing or
+unmounting clears it. An unresolved ID has no target until a matching panel
+exists. Moving the host into another tree resolves only that tree's target.
+
+The application owns panel visibility, focus movement and contents. Canceling a
+request prevents its accepted callback; loading/disabled states retain the
+relation and block activation. State updates emit no extra request. React, Vue,
+Angular and Svelte receive these same members through their existing `state`
+prop/input and use their accepted `onPress`/`press` callback to supply new state.
+They add no independent disclosure controller.
+
+This feature requires native ARIA element-reference reflection. Invoking
+disclosure without it throws `button_disclosure_requires_element_reflection`
+before replacing accepted state; ordinary commands and toggles remain available.
+The qualified engine versions are recorded in the native-kit evidence, rather
+than an inferred promise for older browsers. Chromium qualification also checks
+the actual AX `controls` related node against the external panel's DOM backend
+identity; DOM attributes alone do not establish that relation. A collapsed hidden
+panel can be omitted from an engine's exposed AX tree while the live element
+reference remains valid. Human assistive-technology qualification stays separate.

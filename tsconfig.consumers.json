@@ -6,6 +6,7 @@
     "allowImportingTsExtensions": true
   },
   "include": [
+    "examples/consumers/native-ui-kit/**/*.ts",
     "tests/consumers/**/*.ts",
     "tests/storybook/**/*.ts"
   ],

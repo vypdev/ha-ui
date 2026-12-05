@@ -1,8 +1,8 @@
 import {afterEach,expect,test,vi} from 'vitest';
 import {page,userEvent} from 'vitest/browser';
 import {selectState,type SelectState,type SelectSelection} from '../../packages/core/src/select-contracts.js';
-import {registerSelect,type HaSelect,type SelectValueEvent} from '../../packages/core/src/components/select.js';
-export interface SelectOptions {state:SelectState;value:SelectSelection;defaultValue?:SelectSelection;name?:string;disabled?:boolean;form?:string;onValueRequest?:(event:SelectValueEvent)=>void;onValueChange?:(value:SelectSelection)=>void;}
+import {registerSelect,type HaSelect,type SelectActionEvent,type SelectValueEvent} from '../../packages/core/src/components/select.js';
+export interface SelectOptions {state:SelectState;value:SelectSelection;defaultValue?:SelectSelection;name?:string;disabled?:boolean;form?:string;onValueRequest?:(event:SelectValueEvent)=>void;onValueChange?:(value:SelectSelection)=>void;onActionRequest?:(event:SelectActionEvent)=>void;}
 export interface SelectMount {host:HaSelect;update(patch:Partial<SelectOptions>):Promise<void>;unmount():Promise<void>;}
 export const selectModel=(patch:Record<string,unknown>={})=>selectState({label:'Category',options:[{value:1,label:'One'},{value:'1',label:'String one'},{value:false,label:'Other'}],...patch});
 export const selectControl=(host:HaSelect)=>host.shadowRoot!.querySelector<HTMLSelectElement|HTMLButtonElement>('#control')!;
@@ -56,5 +56,29 @@ export function selectAdapterCases(mount:(target:HTMLElement,options:SelectOptio
  });
  test('a canceled chip dropdown request never updates its framework model',async()=>{
   registerSelect();const change=vi.fn(),cancel=vi.fn((event:SelectValueEvent)=>event.preventDefault()),{host}=await attach({state:selectModel({multiple:true,mode:'dropdown'}),value:[1],onValueRequest:cancel,onValueChange:change});await settle();const owner=page.elementLocator(host);await owner.getByRole('button',{name:'Category',exact:true}).click();await owner.getByRole('option',{name:'Other',exact:true}).click();expect(cancel).toHaveBeenCalledTimes(1);expect(change).not.toHaveBeenCalled();expect(host.value).toEqual([1]);await expect.element(owner.getByRole('button',{name:'Remove One',exact:true})).toBeVisible();
+ });
+ test('app-owned actions use the original request and leave the controlled value untouched',async()=>{
+  registerSelect();
+  const action=vi.fn((event:SelectActionEvent)=>event.preventDefault()),change=vi.fn();
+  const {host,update}=await attach({state:selectModel({multiple:true,mode:'dropdown',editChipLabel:'Edit',
+   createOption:{label:'New option'}}),value:[1],onActionRequest:action,onValueChange:change});
+  await settle();
+  const scope=page.elementLocator(host);
+  await scope.getByRole('button',{name:'Edit One',exact:true}).click();
+  expect(action.mock.calls[0][0].detail).toEqual({kind:'edit',value:1});
+  expect(action.mock.calls[0][0].defaultPrevented).toBe(true);
+  await scope.getByRole('button',{name:'Category',exact:true}).click();
+  await scope.getByRole('option',{name:'New option',exact:true}).click();
+  expect(action.mock.calls[1][0].detail).toEqual({kind:'create',query:''});
+  const nested=document.createElement('span');
+  host.append(nested);
+  nested.dispatchEvent(new CustomEvent('ha-select-action-request',{bubbles:true,composed:true,detail:{kind:'edit',value:1}}));
+  expect(action).toHaveBeenCalledTimes(2);
+  await update({onActionRequest:undefined});
+  await settle();
+  await scope.getByRole('button',{name:'Edit One',exact:true}).click();
+  expect(action).toHaveBeenCalledTimes(2);
+  expect(change).not.toHaveBeenCalled();
+  expect(host.value).toEqual([1]);
  });
 }

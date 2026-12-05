@@ -1,0 +1,995 @@
+{
+  "reference": {
+    "haCoreObserved": "2026.11.3",
+    "frontend": "20261028.8",
+    "manifest": "tests/original-controls/manifest.json",
+    "originalSources": 29,
+    "frozenRegistryIntegrities": 35,
+    "tooltipSha256": "3a6833197f8536684b6ea7d78aecabc6ad14788c5384926c3d003570a34e92ed",
+    "sourceBytesUnmodified": true,
+    "strictTypecheck": true,
+    "skipLibCheck": false,
+    "compilerOnlyAnnotation": {
+      "file": "upstream/common/dom/compare-node-order.ts",
+      "sha256": "5e075ac131003713320a36f69c8c89f08bb8912554b4eb9b107ccbd4b336d73b",
+      "before": "const parent = cur.parentNode;",
+      "after": "const parent: ParentNode | null = cur.parentNode;",
+      "reason": "HA disables noImplicitAny; stricter TS6 inference reports TS7022. A hash-bound compiler-host annotation breaks the inference cycle; exact emitted JavaScript equivalence is required. Runtime builds always consume the unchanged original file."
+    }
+  },
+  "scope": "C025 controlled Tooltip and owned transient positioning, four thin bindings. Remaining primitives and all nine native-kit milestones stay required.",
+  "status": "Current automated installed/source/catalog increment passed; human/device limits remain explicit.",
+  "source": {
+    "componentCohort": {
+      "protocol": 1,
+      "fingerprint": "sha256:1c69b42b5fe6c21cba808ef71aea19ddcbd6885ce758b482295423bb203cb032",
+      "version": "0.1.0-next.5"
+    },
+    "stateAtQualification": "Uncommitted working tree on the exact Action-managed issue46 branch. Source/archive hashes bind this receipt without a self-referential commit claim.",
+    "archives": [
+      {
+        "coordinate": "@vypdev/ha-ui",
+        "version": "0.1.0-next.5",
+        "sha256": "b0b04e8eb478d6cc92874a8d107a2741abc93f2c405a8f10a7f5f4631be23329",
+        "bytes": 695470
+      },
+      {
+        "coordinate": "@vypdev/ha-ui-angular",
+        "version": "0.1.0-next.5",
+        "sha256": "7e33bd7f9bddde76382cd68ac738a46379017a39740cc3875c983270212df1b7",
+        "bytes": 18913
+      },
+      {
+        "coordinate": "@vypdev/ha-ui-react",
+        "version": "0.1.0-next.5",
+        "sha256": "f4b2f4b2bd85ef3583f4214c6e89272483ba48af4cff2723c38b070e98ab8aa2",
+        "bytes": 20565
+      },
+      {
+        "coordinate": "@vypdev/ha-ui-svelte",
+        "version": "0.1.0-next.5",
+        "sha256": "284c461c7fe3ca90d350d0e7e104290b0f31f36fe5f183612cf9b677e8c2725c",
+        "bytes": 8940
+      },
+      {
+        "coordinate": "@vypdev/ha-ui-vue",
+        "version": "0.1.0-next.5",
+        "sha256": "35b6b7321d23863d83d3e8e1ae003d79b30d0150bcdae5af500a3b87c6db2973",
+        "bytes": 20442
+      }
+    ]
+  },
+  "nativeComparison": {
+    "sourceIndependentPages": true,
+    "engines": 3,
+    "themes": 2,
+    "statesPerTheme": 16,
+    "exactWholeFrames": 96,
+    "rgbaPolicy": "All raw unmasked whole frames exact, including shadow; no mask, resampling, pixel edits or new tolerance.",
+    "geometry": "Twelve physical placements with RTL start/end, long help, fractional scale, actual focus and narrow hover opening.",
+    "naturalScroll": "Real 20px scroll inside an application ShadowRoot repositions the popup by 20px in all three engines; actual element-description relation remains owned."
+  },
+  "intentionalCandidateDifferences": [
+    "Native trigger keeps its existing primary name and receives help as an actual description. The independently observed original instead replaced the name through aria-labelledby and had no description.",
+    "Accepted visibility and cancellation remain application-owned. No HA connection, storage, transport or private runtime is imported.",
+    "Modern native element-reference reflection is required for actual controls inside nested ShadowRoots. Unsupported explicit targets fail with a bounded error.",
+    "The pointer bridge across the eight-pixel gap preserves help without creating an invisible overlay. Native press/Escape suppress reopening until the trigger is left."
+  ],
+  "originalNativeAX": {
+    "scope": "Read-only unmodified pinned HA Tooltip/WebAwesome original; not SDK behavior or human AT qualification.",
+    "name": "Additional information",
+    "description": null,
+    "role": "button",
+    "properties": [
+      {
+        "name": "invalid",
+        "value": {
+          "type": "token",
+          "value": "false"
+        }
+      },
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "focused",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 18,
+              "idref": "measured-tooltip",
+              "text": "Additional information"
+            }
+          ]
+        }
+      }
+    ],
+    "dom": {
+      "visibleText": "More information",
+      "labelledby": "measured-tooltip",
+      "describedby": null
+    }
+  },
+  "effectiveOriginalPaint": {
+    "font": "14px / 16.8px Roboto, Noto, sans-serif",
+    "weight": 400,
+    "padding": "3.5px 7px",
+    "radiusPx": 8,
+    "arrow": false,
+    "notes": "Measured effective dependency paint; declared HA tooltip padding/font-weight variables are not consumed by those original rules. Fitting popups retain overflow:visible. Conditional scrolling and serialized CSS sizing avoid one-channel glyph paint drift without a comparator exception."
+  },
+  "contrast": {
+    "directMeasurement": [
+      {
+        "engine": "chromium",
+        "states": [
+          {
+            "theme": "light",
+            "profile": "ha",
+            "foreground": "rgb(20, 20, 20)",
+            "background": "rgb(255, 255, 255)",
+            "opacity": "1",
+            "ratio": 18.422536070011546
+          },
+          {
+            "theme": "light",
+            "profile": "accessible",
+            "foreground": "rgb(20, 20, 20)",
+            "background": "rgb(255, 255, 255)",
+            "opacity": "1",
+            "ratio": 18.422536070011546
+          },
+          {
+            "theme": "dark",
+            "profile": "ha",
+            "foreground": "rgb(225, 225, 225)",
+            "background": "rgb(32, 32, 32)",
+            "opacity": "1",
+            "ratio": 12.459564358212223
+          },
+          {
+            "theme": "dark",
+            "profile": "accessible",
+            "foreground": "rgb(225, 225, 225)",
+            "background": "rgb(32, 32, 32)",
+            "opacity": "1",
+            "ratio": 12.459564358212223
+          }
+        ]
+      },
+      {
+        "engine": "firefox",
+        "states": [
+          {
+            "theme": "light",
+            "profile": "ha",
+            "foreground": "rgb(20, 20, 20)",
+            "background": "rgb(255, 255, 255)",
+            "opacity": "1",
+            "ratio": 18.422536070011546
+          },
+          {
+            "theme": "light",
+            "profile": "accessible",
+            "foreground": "rgb(20, 20, 20)",
+            "background": "rgb(255, 255, 255)",
+            "opacity": "1",
+            "ratio": 18.422536070011546
+          },
+          {
+            "theme": "dark",
+            "profile": "ha",
+            "foreground": "rgb(225, 225, 225)",
+            "background": "rgb(32, 32, 32)",
+            "opacity": "1",
+            "ratio": 12.459564358212223
+          },
+          {
+            "theme": "dark",
+            "profile": "accessible",
+            "foreground": "rgb(225, 225, 225)",
+            "background": "rgb(32, 32, 32)",
+            "opacity": "1",
+            "ratio": 12.459564358212223
+          }
+        ]
+      },
+      {
+        "engine": "webkit",
+        "states": [
+          {
+            "theme": "light",
+            "profile": "ha",
+            "foreground": "rgb(20, 20, 20)",
+            "background": "rgb(255, 255, 255)",
+            "opacity": "1",
+            "ratio": 18.422536070011546
+          },
+          {
+            "theme": "light",
+            "profile": "accessible",
+            "foreground": "rgb(20, 20, 20)",
+            "background": "rgb(255, 255, 255)",
+            "opacity": "1",
+            "ratio": 18.422536070011546
+          },
+          {
+            "theme": "dark",
+            "profile": "ha",
+            "foreground": "rgb(225, 225, 225)",
+            "background": "rgb(32, 32, 32)",
+            "opacity": "1",
+            "ratio": 12.459564358212223
+          },
+          {
+            "theme": "dark",
+            "profile": "accessible",
+            "foreground": "rgb(225, 225, 225)",
+            "background": "rgb(32, 32, 32)",
+            "opacity": "1",
+            "ratio": 12.459564358212223
+          }
+        ]
+      }
+    ],
+    "staticChecker": [
+      {
+        "story": "overlays-tooltip--default",
+        "locale": "en",
+        "theme": "light",
+        "width": 360,
+        "a11yViolations": 0,
+        "a11yIncomplete": []
+      },
+      {
+        "story": "overlays-tooltip--open",
+        "locale": "en",
+        "theme": "light",
+        "width": 360,
+        "a11yViolations": 0,
+        "a11yIncomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "story": "overlays-tooltip--long-help",
+        "locale": "en",
+        "theme": "light",
+        "width": 360,
+        "a11yViolations": 0,
+        "a11yIncomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "story": "overlays-tooltip--default",
+        "locale": "en",
+        "theme": "light",
+        "width": 960,
+        "a11yViolations": 0,
+        "a11yIncomplete": []
+      },
+      {
+        "story": "overlays-tooltip--open",
+        "locale": "en",
+        "theme": "light",
+        "width": 960,
+        "a11yViolations": 0,
+        "a11yIncomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "story": "overlays-tooltip--long-help",
+        "locale": "en",
+        "theme": "light",
+        "width": 960,
+        "a11yViolations": 0,
+        "a11yIncomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "story": "overlays-tooltip--default",
+        "locale": "en",
+        "theme": "dark",
+        "width": 360,
+        "a11yViolations": 0,
+        "a11yIncomplete": []
+      },
+      {
+        "story": "overlays-tooltip--open",
+        "locale": "en",
+        "theme": "dark",
+        "width": 360,
+        "a11yViolations": 0,
+        "a11yIncomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "story": "overlays-tooltip--long-help",
+        "locale": "en",
+        "theme": "dark",
+        "width": 360,
+        "a11yViolations": 0,
+        "a11yIncomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "story": "overlays-tooltip--default",
+        "locale": "en",
+        "theme": "dark",
+        "width": 960,
+        "a11yViolations": 0,
+        "a11yIncomplete": []
+      },
+      {
+        "story": "overlays-tooltip--open",
+        "locale": "en",
+        "theme": "dark",
+        "width": 960,
+        "a11yViolations": 0,
+        "a11yIncomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "story": "overlays-tooltip--long-help",
+        "locale": "en",
+        "theme": "dark",
+        "width": 960,
+        "a11yViolations": 0,
+        "a11yIncomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "story": "overlays-tooltip--default",
+        "locale": "es",
+        "theme": "light",
+        "width": 360,
+        "a11yViolations": 0,
+        "a11yIncomplete": []
+      },
+      {
+        "story": "overlays-tooltip--open",
+        "locale": "es",
+        "theme": "light",
+        "width": 360,
+        "a11yViolations": 0,
+        "a11yIncomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "story": "overlays-tooltip--long-help",
+        "locale": "es",
+        "theme": "light",
+        "width": 360,
+        "a11yViolations": 0,
+        "a11yIncomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "story": "overlays-tooltip--default",
+        "locale": "es",
+        "theme": "light",
+        "width": 960,
+        "a11yViolations": 0,
+        "a11yIncomplete": []
+      },
+      {
+        "story": "overlays-tooltip--open",
+        "locale": "es",
+        "theme": "light",
+        "width": 960,
+        "a11yViolations": 0,
+        "a11yIncomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "story": "overlays-tooltip--long-help",
+        "locale": "es",
+        "theme": "light",
+        "width": 960,
+        "a11yViolations": 0,
+        "a11yIncomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "story": "overlays-tooltip--default",
+        "locale": "es",
+        "theme": "dark",
+        "width": 360,
+        "a11yViolations": 0,
+        "a11yIncomplete": []
+      },
+      {
+        "story": "overlays-tooltip--open",
+        "locale": "es",
+        "theme": "dark",
+        "width": 360,
+        "a11yViolations": 0,
+        "a11yIncomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "story": "overlays-tooltip--long-help",
+        "locale": "es",
+        "theme": "dark",
+        "width": 360,
+        "a11yViolations": 0,
+        "a11yIncomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "story": "overlays-tooltip--default",
+        "locale": "es",
+        "theme": "dark",
+        "width": 960,
+        "a11yViolations": 0,
+        "a11yIncomplete": []
+      },
+      {
+        "story": "overlays-tooltip--open",
+        "locale": "es",
+        "theme": "dark",
+        "width": 960,
+        "a11yViolations": 0,
+        "a11yIncomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "story": "overlays-tooltip--long-help",
+        "locale": "es",
+        "theme": "dark",
+        "width": 960,
+        "a11yViolations": 0,
+        "a11yIncomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ]
+      }
+    ],
+    "interpretation": "All recorded violations are zero. Color-contrast bgOverlap incompletes remain visible and are not an AA pass. Actual opaque foreground/background colors independently measure >=4.5 in both themes and profiles. Human conformance is not inferred."
+  },
+  "sourceQualification": {
+    "testFiles": 154,
+    "tests": 2355,
+    "runtimeFiles": 151,
+    "fullyCoveredFiles": 148,
+    "emptyFiles": 3,
+    "coverage": {
+      "lines": {
+        "total": 2768,
+        "covered": 2768,
+        "skipped": 0,
+        "pct": 100
+      },
+      "statements": {
+        "total": 6110,
+        "covered": 6110,
+        "skipped": 0,
+        "pct": 100
+      },
+      "functions": {
+        "total": 1512,
+        "covered": 1512,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 4040,
+        "covered": 4040,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branchesTrue": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 100
+      }
+    }
+  },
+  "installedBindings": [
+    {
+      "framework": "react",
+      "compiled": true,
+      "frozenOfflineInstall": true,
+      "candidateArchives": [
+        {
+          "file": "file:../pack-1/vypdev-ha-ui-react-0.1.0-next.5.tgz",
+          "sha256": "f4b2f4b2bd85ef3583f4214c6e89272483ba48af4cff2723c38b070e98ab8aa2"
+        },
+        {
+          "file": "file:../pack-1/vypdev-ha-ui-0.1.0-next.5.tgz",
+          "sha256": "b0b04e8eb478d6cc92874a8d107a2741abc93f2c405a8f10a7f5f4631be23329"
+        }
+      ],
+      "tooltip": {
+        "actualCompiledBinding": true,
+        "projectedShippedNativeButton": true,
+        "descriptionRelation": true,
+        "singularFocusAndEscape": true,
+        "controlledVisibility": true,
+        "cancellation": true,
+        "disabled": true,
+        "teardownAndRemount": true,
+        "spanish": true,
+        "chromiumAX": {
+          "actualNativeBackendNode": true,
+          "role": "button",
+          "name": "Abrir preferencias",
+          "description": "Ayuda adicional de la aplicación",
+          "relatedNodes": 1
+        }
+      },
+      "errors": []
+    },
+    {
+      "framework": "vue",
+      "compiled": true,
+      "frozenOfflineInstall": true,
+      "candidateArchives": [
+        {
+          "file": "file:../pack-1/vypdev-ha-ui-vue-0.1.0-next.5.tgz",
+          "sha256": "35b6b7321d23863d83d3e8e1ae003d79b30d0150bcdae5af500a3b87c6db2973"
+        },
+        {
+          "file": "file:../pack-1/vypdev-ha-ui-0.1.0-next.5.tgz",
+          "sha256": "b0b04e8eb478d6cc92874a8d107a2741abc93f2c405a8f10a7f5f4631be23329"
+        }
+      ],
+      "tooltip": {
+        "actualCompiledBinding": true,
+        "projectedShippedNativeButton": true,
+        "descriptionRelation": true,
+        "singularFocusAndEscape": true,
+        "controlledVisibility": true,
+        "cancellation": true,
+        "disabled": true,
+        "teardownAndRemount": true,
+        "spanish": true,
+        "chromiumAX": {
+          "actualNativeBackendNode": true,
+          "role": "button",
+          "name": "Abrir preferencias",
+          "description": "Ayuda adicional de la aplicación",
+          "relatedNodes": 1
+        }
+      },
+      "errors": []
+    },
+    {
+      "framework": "angular",
+      "compiled": true,
+      "frozenOfflineInstall": true,
+      "candidateArchives": [
+        {
+          "file": "file:../pack-1/vypdev-ha-ui-angular-0.1.0-next.5.tgz",
+          "sha256": "7e33bd7f9bddde76382cd68ac738a46379017a39740cc3875c983270212df1b7"
+        },
+        {
+          "file": "file:../pack-1/vypdev-ha-ui-0.1.0-next.5.tgz",
+          "sha256": "b0b04e8eb478d6cc92874a8d107a2741abc93f2c405a8f10a7f5f4631be23329"
+        }
+      ],
+      "tooltip": {
+        "actualCompiledBinding": true,
+        "projectedShippedNativeButton": true,
+        "descriptionRelation": true,
+        "singularFocusAndEscape": true,
+        "controlledVisibility": true,
+        "cancellation": true,
+        "disabled": true,
+        "teardownAndRemount": true,
+        "spanish": true,
+        "chromiumAX": {
+          "actualNativeBackendNode": true,
+          "role": "button",
+          "name": "Abrir preferencias",
+          "description": "Ayuda adicional de la aplicación",
+          "relatedNodes": 1
+        }
+      },
+      "errors": []
+    },
+    {
+      "framework": "svelte",
+      "compiled": true,
+      "frozenOfflineInstall": true,
+      "candidateArchives": [
+        {
+          "file": "file:../pack-1/vypdev-ha-ui-svelte-0.1.0-next.5.tgz",
+          "sha256": "284c461c7fe3ca90d350d0e7e104290b0f31f36fe5f183612cf9b677e8c2725c"
+        },
+        {
+          "file": "file:../pack-1/vypdev-ha-ui-0.1.0-next.5.tgz",
+          "sha256": "b0b04e8eb478d6cc92874a8d107a2741abc93f2c405a8f10a7f5f4631be23329"
+        }
+      ],
+      "tooltip": {
+        "actualCompiledBinding": true,
+        "projectedShippedNativeButton": true,
+        "descriptionRelation": true,
+        "singularFocusAndEscape": true,
+        "controlledVisibility": true,
+        "cancellation": true,
+        "disabled": true,
+        "teardownAndRemount": true,
+        "spanish": true,
+        "chromiumAX": {
+          "actualNativeBackendNode": true,
+          "role": "button",
+          "name": "Abrir preferencias",
+          "description": "Ayuda adicional de la aplicación",
+          "relatedNodes": 1
+        }
+      },
+      "errors": []
+    }
+  ],
+  "remaining": [
+    "Human VoiceOver, hardware touch, virtual keyboard and Companion remain pending.",
+    "The observed desktop 200% example does not qualify every future page, browser or device.",
+    "Publication/deployment and actual application adoption are not asserted.",
+    "Menu, Expansion and ten other approved common primitive cases remain required, as do the other native-kit milestones."
+  ],
+  "realBrowserZoom": {
+    "method": "Native Chrome zoom popover with observed 125/150/175/200% values; no CSS zoom, device emulation or viewport override. Reset button visibly restored 100%.",
+    "story": "overlays-tooltip--spanish-dark-narrow",
+    "locale": "es",
+    "theme": "dark",
+    "catalogWidth": "narrow",
+    "reducedMotion": true,
+    "actualZoomPercent": 200,
+    "dpr": 4,
+    "iframeViewport": [
+      564,
+      130
+    ],
+    "popup": {
+      "x": 70.7265625,
+      "y": 14.21875,
+      "width": 235.83984375,
+      "height": 107.78125
+    },
+    "allHelpVisible": true,
+    "helpText": "Aplica las preferencias a esta aplicación. Las demás aplicaciones conservan sus propios ajustes. Puedes volver a consultar estas preferencias en cualquier momento.",
+    "actualNativeButtonName": "Guardar cambios",
+    "focusRetainedAfterEscape": true,
+    "escapeClosedTooltip": true,
+    "enterClosedTooltip": true,
+    "primaryActionStatus": "Cambios guardados.",
+    "paint": {
+      "foreground": "rgb(225, 225, 225)",
+      "background": "rgb(32, 32, 32)",
+      "font": "14px / 16.8px Roboto, Noto, sans-serif"
+    },
+    "accessibilityAddon": {
+      "violations": 0,
+      "passes": 23,
+      "inconclusive": 1,
+      "incompleteRule": "color-contrast",
+      "reason": "bgOverlap: background could not be determined because it partially overlaps other elements",
+      "blanketContrastPassClaimed": false
+    },
+    "restoredZoomPercent": 100,
+    "restoredDpr": 2,
+    "restoredIframeViewport": [
+      1428,
+      600
+    ],
+    "deliverableTab": "1082214790",
+    "supersededOwnedTabClosed": "1082214785",
+    "limits": "Observed desktop Chrome example only. Human VoiceOver, real touch, virtual keyboard, Companion and full future zoom matrix remain pending.",
+    "componentCohort": "sha256:1c69b42b5fe6c21cba808ef71aea19ddcbd6885ce758b482295423bb203cb032"
+  },
+  "stateReceipts": {
+    "scope": "C025 Tooltip: independent unmodified originals and clean installed renderer; exact full-frame pixels; actual Chromium native AX and three-engine description ownership/keyboard/viewport/teardown. Manual/device qualification remains pending.",
+    "receipts": [
+      {
+        "engine": "chromium",
+        "version": "156.0.8078.4",
+        "referenceBuild": {
+          "directory": "build/tooltip-original-abUcH8",
+          "frontend": "20261028.8",
+          "sources": 29,
+          "lockSha256": "f7450af3ef5fa850e32e2ffa4807a3a1527b03eb39aceabfc69399b3ad2deec3"
+        },
+        "provenance": {
+          "$ref": "#/sharedValues/b3093c25c95855ca9336379aab4f038e35cf66c03b5ff5666c558a00f13db02b"
+        },
+        "visuals": [
+          {"engine":"chromium","theme":"light","state":"top","reference":{"$ref":"#/sharedValues/72bb33ff54cb47a8368746f12235176b15d07294e93d5fd9e923160d1a1b1874"},"actual":{"$ref":"#/sharedValues/8296168a5dbc5aee3bf8c9778651759ca82c6a233345fe3daa246e84270d7359"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"95462c3416dc57a46fd17fb26a361d2a2b3b1b504b576765120dc782a40b61de"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"95462c3416dc57a46fd17fb26a361d2a2b3b1b504b576765120dc782a40b61de"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"light","state":"top-start","reference":{"box":{"x":413.015625,"y":98.1875,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":413.015625,"y":98.1875,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"1b2bef7ac70a947f7979219141f9c83dba42972acd224bf02f167b6f9e76983c"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"1b2bef7ac70a947f7979219141f9c83dba42972acd224bf02f167b6f9e76983c"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"light","state":"top-end","reference":{"box":{"x":394.234375,"y":98.1875,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":394.234375,"y":98.1875,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"4fefa14e9a21be0ca869137c500ba3bff6798d9dabdcd85fd961df3d1ae7d143"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"4fefa14e9a21be0ca869137c500ba3bff6798d9dabdcd85fd961df3d1ae7d143"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"light","state":"bottom","reference":{"box":{"x":403.625,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":403.625,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"a0750a15ae777454c444ef6a84fe22f4d95d191fac838eb178ffe28f7301fae3"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"a0750a15ae777454c444ef6a84fe22f4d95d191fac838eb178ffe28f7301fae3"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"light","state":"bottom-start","reference":{"box":{"x":413.015625,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":413.015625,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"a6270d1e731096b9af8f2602533c1429ff8f07af3926270ff86ceee4bf6e3b88"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"a6270d1e731096b9af8f2602533c1429ff8f07af3926270ff86ceee4bf6e3b88"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"light","state":"bottom-end","reference":{"box":{"x":394.234375,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":394.234375,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"6117ec225ee191ba55b011ad348b5b835e85d0507cfad38520f6ad8c74106c44"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"6117ec225ee191ba55b011ad348b5b835e85d0507cfad38520f6ad8c74106c44"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"light","state":"left","reference":{"box":{"x":252.265625,"y":138.09375,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":252.265625,"y":138.09375,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"f2b981b23570a1375deb7548065cd6cd2c57c364fe11e3d147616b08fe1c5807"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"f2b981b23570a1375deb7548065cd6cd2c57c364fe11e3d147616b08fe1c5807"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"light","state":"left-start","reference":{"box":{"x":252.265625,"y":130,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":252.265625,"y":130,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"a4ad44852649934fe5312f0df7893fc590bc18e48f9cb8b3bd7d6baeb9ccc2ae"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"a4ad44852649934fe5312f0df7893fc590bc18e48f9cb8b3bd7d6baeb9ccc2ae"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"light","state":"left-end","reference":{"box":{"x":252.265625,"y":146.1875,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":252.265625,"y":146.1875,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"554e3d55350a962ffc64bbf9a512750dfb2e1a7e1d62969fececc6d7dffb94ba"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"554e3d55350a962ffc64bbf9a512750dfb2e1a7e1d62969fececc6d7dffb94ba"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"light","state":"right","reference":{"box":{"x":554.984375,"y":138.09375,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":554.984375,"y":138.09375,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"740ba531b2d85e48892613df7af57ae154c171e1d337794a78ccab51c34e4923"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"740ba531b2d85e48892613df7af57ae154c171e1d337794a78ccab51c34e4923"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"light","state":"right-start","reference":{"box":{"x":554.984375,"y":130,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":554.984375,"y":130,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"2a4356986d678cda57dacb35c138cb5c96e1d33d3609078ecb6e3347427ff6ab"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"2a4356986d678cda57dacb35c138cb5c96e1d33d3609078ecb6e3347427ff6ab"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"light","state":"right-end","reference":{"box":{"x":554.984375,"y":146.1875,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":554.984375,"y":146.1875,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"4c82e9b1868a0f584e584e3cdda9d2c1ec8629da1a14abaee49847b11abc57eb"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"4c82e9b1868a0f584e584e3cdda9d2c1ec8629da1a14abaee49847b11abc57eb"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"light","state":"long-rtl","reference":{"box":{"x":413.015625,"y":47.8125,"width":235.828125,"height":74.1875},"text":"Información adicional para revisar las preferencias de esta aplicación y mantener los ajustes de las demás aplicaciones.","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":413.015625,"y":47.8125,"width":235.828125,"height":74.1875},"text":"Información adicional para revisar las preferencias de esta aplicación y mantener los ajustes de las demás aplicaciones.","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"456e067f89a5724f0aeca1107e66a10285162f79a20ace50edea590106ff83d2"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"456e067f89a5724f0aeca1107e66a10285162f79a20ace50edea590106ff83d2"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"light","state":"scaled","reference":{"box":{"x":384.515625,"y":178,"width":190.9375,"height":29.75},"text":"Additional information","styles":{"$ref":"#/sharedValues/52fd95c3218c838989a3364b01cdf6480e1270abaf45b05fe3129cf0225c9295"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":384.515625,"y":178,"width":190.9375,"height":29.75},"text":"Additional information","styles":{"$ref":"#/sharedValues/52fd95c3218c838989a3364b01cdf6480e1270abaf45b05fe3129cf0225c9295"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"9ea280de5e06d71254d3faa91b5c7fb19e4fd72aed25d6e8dce99ff40510456c"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"9ea280de5e06d71254d3faa91b5c7fb19e4fd72aed25d6e8dce99ff40510456c"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"light","state":"focus-open","reference":{"$ref":"#/sharedValues/72bb33ff54cb47a8368746f12235176b15d07294e93d5fd9e923160d1a1b1874"},"actual":{"$ref":"#/sharedValues/8296168a5dbc5aee3bf8c9778651759ca82c6a233345fe3daa246e84270d7359"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"5fd500e43661580c11518669f1dc8b4432de938313dfec995c802f0afd6155e8"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"5fd500e43661580c11518669f1dc8b4432de938313dfec995c802f0afd6155e8"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"light","state":"hover-open-narrow","reference":{"box":{"x":83.625,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":320,"viewport":320,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":83.625,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":320,"viewport":320,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"05f9bd0c44dc5266a6922f9f791eab02d4a03a8471450b55b00c268b41465885"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"05f9bd0c44dc5266a6922f9f791eab02d4a03a8471450b55b00c268b41465885"},"pixels":{"$ref":"#/sharedValues/bf4ab2ec122c7ecb49a63d9c846b2e62b1f48ef17d763ab0fa83eeb2bf7b017d"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"dark","state":"top","reference":{"$ref":"#/sharedValues/9e7bc5c904a74b92f27017f0f5385fc3f2eb56e2e43a57e57904c181007be7ee"},"actual":{"$ref":"#/sharedValues/7eb01609fcd010638fbbf0d48209b91ff7016e1bd85aa85b13d37c90989d5d74"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"696a84252a005e7c5f141977776f472fd1b8a164679e3c5078dd2d07cc032270"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"696a84252a005e7c5f141977776f472fd1b8a164679e3c5078dd2d07cc032270"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"dark","state":"top-start","reference":{"box":{"x":413.015625,"y":98.1875,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":413.015625,"y":98.1875,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"f8d8831a28f2f5dcc63c3c7b5504d7040cecf5b56dd69cc6af11141c01f2129c"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"f8d8831a28f2f5dcc63c3c7b5504d7040cecf5b56dd69cc6af11141c01f2129c"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"dark","state":"top-end","reference":{"box":{"x":394.234375,"y":98.1875,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":394.234375,"y":98.1875,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"350866d802f00133c9a306731d9ebc82e3259d6024abae22befd79eba0c1d03b"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"350866d802f00133c9a306731d9ebc82e3259d6024abae22befd79eba0c1d03b"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"dark","state":"bottom","reference":{"box":{"x":403.625,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":403.625,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"1a28b2048ca887a2c0258b8239e4512b2914c3e562b9761befdca659b4b5bcbf"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"1a28b2048ca887a2c0258b8239e4512b2914c3e562b9761befdca659b4b5bcbf"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"dark","state":"bottom-start","reference":{"box":{"x":413.015625,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":413.015625,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"9198d388542d71ea39782ac70a928c9533240ed2f1223b7d42392708fb877a29"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"9198d388542d71ea39782ac70a928c9533240ed2f1223b7d42392708fb877a29"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"dark","state":"bottom-end","reference":{"box":{"x":394.234375,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":394.234375,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"515f99fed179a5b95c6f79db822e32547d2e034989359d20e08e28c7796a2150"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"515f99fed179a5b95c6f79db822e32547d2e034989359d20e08e28c7796a2150"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"dark","state":"left","reference":{"box":{"x":252.265625,"y":138.09375,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":252.265625,"y":138.09375,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"ea76ba899ec3656887461f2101aa6d2704544838eccc9023c2fdd98dbd591b41"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"ea76ba899ec3656887461f2101aa6d2704544838eccc9023c2fdd98dbd591b41"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"dark","state":"left-start","reference":{"box":{"x":252.265625,"y":130,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":252.265625,"y":130,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"43624a407b59c39df3129cca86f6ad0ce8a5c7cbf2f24b15da9000d6dd6a8541"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"43624a407b59c39df3129cca86f6ad0ce8a5c7cbf2f24b15da9000d6dd6a8541"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"dark","state":"left-end","reference":{"box":{"x":252.265625,"y":146.1875,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":252.265625,"y":146.1875,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"ce7e67c80796b2ea073bed9b65d277bc72690a75d457cdb8b4408179a4631a58"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"ce7e67c80796b2ea073bed9b65d277bc72690a75d457cdb8b4408179a4631a58"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"dark","state":"right","reference":{"box":{"x":554.984375,"y":138.09375,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":554.984375,"y":138.09375,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"c14c270ae1ebcbfd1c52a61b9721fa6a619a4bf60c8dd804e659e75db44f3391"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"c14c270ae1ebcbfd1c52a61b9721fa6a619a4bf60c8dd804e659e75db44f3391"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"dark","state":"right-start","reference":{"box":{"x":554.984375,"y":130,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":554.984375,"y":130,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"151131664bfbeedf4e69ed7ce653cbb18f259bf6e0f31dde50f252f5c1a1fb48"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"151131664bfbeedf4e69ed7ce653cbb18f259bf6e0f31dde50f252f5c1a1fb48"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"dark","state":"right-end","reference":{"box":{"x":554.984375,"y":146.1875,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":554.984375,"y":146.1875,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"4148f4118a114017a7bc090154633ba6d453125b8ab551ce1a440963e7c73e39"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"4148f4118a114017a7bc090154633ba6d453125b8ab551ce1a440963e7c73e39"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"dark","state":"long-rtl","reference":{"box":{"x":413.015625,"y":47.8125,"width":235.828125,"height":74.1875},"text":"Información adicional para revisar las preferencias de esta aplicación y mantener los ajustes de las demás aplicaciones.","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":413.015625,"y":47.8125,"width":235.828125,"height":74.1875},"text":"Información adicional para revisar las preferencias de esta aplicación y mantener los ajustes de las demás aplicaciones.","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"7a27786022087fd596a0f3a4832b194b4d81938be702fb404011a4e68481bce1"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"7a27786022087fd596a0f3a4832b194b4d81938be702fb404011a4e68481bce1"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"dark","state":"scaled","reference":{"box":{"x":384.515625,"y":178,"width":190.9375,"height":29.75},"text":"Additional information","styles":{"$ref":"#/sharedValues/63b79a022e9d7dea44fd9521c012f549a2fbbd465dcf832bdfe4defa21e317b9"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":384.515625,"y":178,"width":190.9375,"height":29.75},"text":"Additional information","styles":{"$ref":"#/sharedValues/63b79a022e9d7dea44fd9521c012f549a2fbbd465dcf832bdfe4defa21e317b9"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"52c947046fbc5868947935fa5f3a82b0e28032d6ee033fb6e9b24330575db362"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"52c947046fbc5868947935fa5f3a82b0e28032d6ee033fb6e9b24330575db362"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"dark","state":"focus-open","reference":{"$ref":"#/sharedValues/9e7bc5c904a74b92f27017f0f5385fc3f2eb56e2e43a57e57904c181007be7ee"},"actual":{"$ref":"#/sharedValues/7eb01609fcd010638fbbf0d48209b91ff7016e1bd85aa85b13d37c90989d5d74"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"b2ec712feed8ecf0a74066bdad65175e029a9833de415202fff88aafbf1972a4"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"b2ec712feed8ecf0a74066bdad65175e029a9833de415202fff88aafbf1972a4"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"chromium","theme":"dark","state":"hover-open-narrow","reference":{"box":{"x":83.625,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":320,"viewport":320,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":83.625,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":320,"viewport":320,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"f9045aafc1574bc3969509805bcd861d6cdc53662dece971eb28f35f54534e21"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"f9045aafc1574bc3969509805bcd861d6cdc53662dece971eb28f35f54534e21"},"pixels":{"$ref":"#/sharedValues/bf4ab2ec122c7ecb49a63d9c846b2e62b1f48ef17d763ab0fa83eeb2bf7b017d"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."}
+        ],
+        "behavior": {
+          "focusRequestsOnce": true,
+          "escapeRetainsFocus": true,
+          "disabledDoesNotOpen": true,
+          "shadow": {
+            "open": true,
+            "sameNative": true,
+            "actualDescription": true,
+            "name": "More application help"
+          },
+          "chromiumAX": {
+            "actualNativeBackendNode": true,
+            "role": "button",
+            "name": "More information",
+            "description": "Additional information",
+            "relatedNodes": 1
+          },
+          "nativeShadowAX": {
+            "actualNativeBackendNode": true,
+            "role": "button",
+            "name": "More application help",
+            "description": "Actual native Shadow DOM help",
+            "relatedNodes": 1
+          },
+          "contrast": {
+            "$ref": "#/sharedValues/9079ca67749770981bb439f8e5755e8360757252906746544a7d527d886cccb2"
+          },
+          "actualViewportResize": true,
+          "shadowScroll": {
+            "actualNativeScroll": 20,
+            "open": true,
+            "actualDescription": true,
+            "visible": true,
+            "delta": 20,
+            "naturalNonComposedEvent": true
+          },
+          "teardown": {
+            "closed": true,
+            "released": true
+          }
+        },
+        "errors": [],
+        "external": []
+      },
+      {
+        "engine": "firefox",
+        "version": "157.0",
+        "referenceBuild": {
+          "directory": "build/tooltip-original-abUcH8",
+          "frontend": "20261028.8",
+          "sources": 29,
+          "lockSha256": "f7450af3ef5fa850e32e2ffa4807a3a1527b03eb39aceabfc69399b3ad2deec3"
+        },
+        "provenance": {
+          "$ref": "#/sharedValues/b3093c25c95855ca9336379aab4f038e35cf66c03b5ff5666c558a00f13db02b"
+        },
+        "visuals": [
+          {"engine":"firefox","theme":"light","state":"top","reference":{"$ref":"#/sharedValues/3cf5fae67b9467ad17ae5141837275841b05a32a45c1bdd3e1e2f8de254519fd"},"actual":{"$ref":"#/sharedValues/1fc0b5b449e177813f2c1af80b0a7582dc7570afa196d7554ba91ad06608b7dd"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"02399b1b07b4574a393e0fc5381931e9771e1743bb7cff036a943e98497ec977"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"02399b1b07b4574a393e0fc5381931e9771e1743bb7cff036a943e98497ec977"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"light","state":"top-start","reference":{"box":{"x":413.0333251953125,"y":98.19999694824219,"width":152.7333221435547,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":413.0333251953125,"y":98.19999694824219,"width":152.7333221435547,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"e111a43e6f8ddab866640a03d42b1065486032b5a2adea127578ae77897fa718"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"e111a43e6f8ddab866640a03d42b1065486032b5a2adea127578ae77897fa718"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"light","state":"top-end","reference":{"box":{"x":394.23333740234375,"y":98.19999694824219,"width":152.7333221435547,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":394.23333740234375,"y":98.19999694824219,"width":152.7333221435547,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"b9185626545abd8a035e725c3f69eb8a3efe6c7c44a167f6b30a9b498f178597"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"b9185626545abd8a035e725c3f69eb8a3efe6c7c44a167f6b30a9b498f178597"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"light","state":"bottom","reference":{"box":{"x":403.6333312988281,"y":178,"width":152.73333740234375,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":403.6333312988281,"y":178,"width":152.73333740234375,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"c69a57bf74430c43b2944c1aee3fa657a5c158dd76270ef5f31c990c0bdab0cc"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"c69a57bf74430c43b2944c1aee3fa657a5c158dd76270ef5f31c990c0bdab0cc"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"light","state":"bottom-start","reference":{"box":{"x":413.0333251953125,"y":178,"width":152.7333221435547,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":413.0333251953125,"y":178,"width":152.7333221435547,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"793433e2c9d315faa03f72e408633c9466f54ce84cee322f700f35c065aa416f"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"793433e2c9d315faa03f72e408633c9466f54ce84cee322f700f35c065aa416f"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"light","state":"bottom-end","reference":{"box":{"x":394.23333740234375,"y":178,"width":152.7333221435547,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":394.23333740234375,"y":178,"width":152.7333221435547,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"31a8b0af217f4bdb01c7994817dee36e08c7d5d03f2980b38056e3923774a29f"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"31a8b0af217f4bdb01c7994817dee36e08c7d5d03f2980b38056e3923774a29f"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"light","state":"left","reference":{"box":{"x":252.3000030517578,"y":138.10000610351562,"width":152.73333740234375,"height":23.79998779296875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":252.3000030517578,"y":138.10000610351562,"width":152.73333740234375,"height":23.79998779296875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"7d49cb656674870e3fc94cc9541118cc7fdd2b620ca62b789daa0922978a8717"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"7d49cb656674870e3fc94cc9541118cc7fdd2b620ca62b789daa0922978a8717"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"light","state":"left-start","reference":{"box":{"x":252.3000030517578,"y":130,"width":152.73333740234375,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":252.3000030517578,"y":130,"width":152.73333740234375,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"b7a3d024bdb928179a1032582f8b0c363abe96922247b1da911be2fa89b38688"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"b7a3d024bdb928179a1032582f8b0c363abe96922247b1da911be2fa89b38688"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"light","state":"left-end","reference":{"box":{"x":252.3000030517578,"y":146.1999969482422,"width":152.73333740234375,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":252.3000030517578,"y":146.1999969482422,"width":152.73333740234375,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"821ad5989b4c78f2a81941d0c3063ea7d8d3d1925236f7cafdb6e6fcc4998c17"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"821ad5989b4c78f2a81941d0c3063ea7d8d3d1925236f7cafdb6e6fcc4998c17"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"light","state":"right","reference":{"box":{"x":554.9666748046875,"y":138.10000610351562,"width":152.73333740234375,"height":23.79998779296875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":554.9666748046875,"y":138.10000610351562,"width":152.73333740234375,"height":23.79998779296875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"55ec6027d54125526ed1f45fe69d07c01f69c6795bba93c23389903d207d855d"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"55ec6027d54125526ed1f45fe69d07c01f69c6795bba93c23389903d207d855d"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"light","state":"right-start","reference":{"box":{"x":554.9666748046875,"y":130,"width":152.73333740234375,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":554.9666748046875,"y":130,"width":152.73333740234375,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"419ffdf51af60c300ecfe4c4fbbfa0020a7e06e028e31238555adeff9d3fba9a"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"419ffdf51af60c300ecfe4c4fbbfa0020a7e06e028e31238555adeff9d3fba9a"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"light","state":"right-end","reference":{"box":{"x":554.9666748046875,"y":146.1999969482422,"width":152.73333740234375,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":554.9666748046875,"y":146.1999969482422,"width":152.73333740234375,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"52f22882832d82cf7284e6596d1768dd189757a41eeecf993c670559793e8b2d"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"52f22882832d82cf7284e6596d1768dd189757a41eeecf993c670559793e8b2d"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"light","state":"long-rtl","reference":{"box":{"x":413.0333251953125,"y":47.80000305175781,"width":236,"height":74.19999694824219},"text":"Información adicional para revisar las preferencias de esta aplicación y mantener los ajustes de las demás aplicaciones.","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":413.0333251953125,"y":47.80000305175781,"width":236,"height":74.19999694824219},"text":"Información adicional para revisar las preferencias de esta aplicación y mantener los ajustes de las demás aplicaciones.","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"ec474c742ef3020d18f783e4f167bc7c585d0b210a10dac65b2f6dbb7d35bd43"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"ec474c742ef3020d18f783e4f167bc7c585d0b210a10dac65b2f6dbb7d35bd43"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"light","state":"scaled","reference":{"box":{"x":384.5333251953125,"y":178,"width":190.93331909179688,"height":29.76666259765625},"text":"Additional information","styles":{"$ref":"#/sharedValues/52fd95c3218c838989a3364b01cdf6480e1270abaf45b05fe3129cf0225c9295"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":384.5333251953125,"y":178,"width":190.93331909179688,"height":29.76666259765625},"text":"Additional information","styles":{"$ref":"#/sharedValues/52fd95c3218c838989a3364b01cdf6480e1270abaf45b05fe3129cf0225c9295"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"1e33ff93a5c11746cd33fb7653c21e1e3cb2c78ed45e90ea3bae161dcb0a1fe4"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"1e33ff93a5c11746cd33fb7653c21e1e3cb2c78ed45e90ea3bae161dcb0a1fe4"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"light","state":"focus-open","reference":{"$ref":"#/sharedValues/3cf5fae67b9467ad17ae5141837275841b05a32a45c1bdd3e1e2f8de254519fd"},"actual":{"$ref":"#/sharedValues/1fc0b5b449e177813f2c1af80b0a7582dc7570afa196d7554ba91ad06608b7dd"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"3ef1dc69977a7da9d9fda1bdc6cdb9d0cbc99f0989c6af0d7a9c0d9c2d1a5e8e"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"3ef1dc69977a7da9d9fda1bdc6cdb9d0cbc99f0989c6af0d7a9c0d9c2d1a5e8e"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"light","state":"hover-open-narrow","reference":{"box":{"x":83.63333129882812,"y":178,"width":152.73333740234375,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":320,"viewport":320,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":83.63333129882812,"y":178,"width":152.73333740234375,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":320,"viewport":320,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"de94973ad59f7eabdd805a49ca71db345834fbbbef17a7d624d592b0424d3951"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"de94973ad59f7eabdd805a49ca71db345834fbbbef17a7d624d592b0424d3951"},"pixels":{"$ref":"#/sharedValues/bf4ab2ec122c7ecb49a63d9c846b2e62b1f48ef17d763ab0fa83eeb2bf7b017d"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"dark","state":"top","reference":{"$ref":"#/sharedValues/5762fe4d4a2375f683cc93e2f29f2cf472727f7cd0e3d8d795349aaf069b4794"},"actual":{"$ref":"#/sharedValues/fa9eca51a85f638853320a4c426d17403787a46ebae11548bbd986a97a5e0a33"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"4c8d8f11e721303055cd5db5128cef3ef9d0660916de8a9ad1f80cb40b8e26a2"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"4c8d8f11e721303055cd5db5128cef3ef9d0660916de8a9ad1f80cb40b8e26a2"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"dark","state":"top-start","reference":{"box":{"x":413.0333251953125,"y":98.19999694824219,"width":152.7333221435547,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":413.0333251953125,"y":98.19999694824219,"width":152.7333221435547,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"20e93eb9f78e004160613d28a38423b9eb936907e0ddea8d57019b5fe49d3d52"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"20e93eb9f78e004160613d28a38423b9eb936907e0ddea8d57019b5fe49d3d52"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"dark","state":"top-end","reference":{"box":{"x":394.23333740234375,"y":98.19999694824219,"width":152.7333221435547,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":394.23333740234375,"y":98.19999694824219,"width":152.7333221435547,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"a4274322193ca33f00eb2cf90f09194178f849c2ae948497f201e4fe22957ba9"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"a4274322193ca33f00eb2cf90f09194178f849c2ae948497f201e4fe22957ba9"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"dark","state":"bottom","reference":{"box":{"x":403.6333312988281,"y":178,"width":152.73333740234375,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":403.6333312988281,"y":178,"width":152.73333740234375,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"18aacb4950a13e2fbbc0da7861760c9ab9a0192faa89abee1de1f318faa881bd"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"18aacb4950a13e2fbbc0da7861760c9ab9a0192faa89abee1de1f318faa881bd"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"dark","state":"bottom-start","reference":{"box":{"x":413.0333251953125,"y":178,"width":152.7333221435547,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":413.0333251953125,"y":178,"width":152.7333221435547,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"3d1d6f63f8dde6748fc781f989f0bd080ddafc664c76727fa8e644602d309e29"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"3d1d6f63f8dde6748fc781f989f0bd080ddafc664c76727fa8e644602d309e29"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"dark","state":"bottom-end","reference":{"box":{"x":394.23333740234375,"y":178,"width":152.7333221435547,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":394.23333740234375,"y":178,"width":152.7333221435547,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"2b20bfe730fa16be866e327d9f258adde27ebd74b41e2344cc7f4fc1336404e7"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"2b20bfe730fa16be866e327d9f258adde27ebd74b41e2344cc7f4fc1336404e7"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"dark","state":"left","reference":{"box":{"x":252.3000030517578,"y":138.10000610351562,"width":152.73333740234375,"height":23.79998779296875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":252.3000030517578,"y":138.10000610351562,"width":152.73333740234375,"height":23.79998779296875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"d7d30ca7416177400139dbb4a783be0b61e393f25b3fdc31b6df17559bb1a60e"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"d7d30ca7416177400139dbb4a783be0b61e393f25b3fdc31b6df17559bb1a60e"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"dark","state":"left-start","reference":{"box":{"x":252.3000030517578,"y":130,"width":152.73333740234375,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":252.3000030517578,"y":130,"width":152.73333740234375,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"b26b79b98b98043be7a816ebd65295cbe7629d0684596afc89a900c930ebd48c"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"b26b79b98b98043be7a816ebd65295cbe7629d0684596afc89a900c930ebd48c"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"dark","state":"left-end","reference":{"box":{"x":252.3000030517578,"y":146.1999969482422,"width":152.73333740234375,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":252.3000030517578,"y":146.1999969482422,"width":152.73333740234375,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"44a6611b3c5beea9d4f6932aed322bdfc9b8d8a4455746056a9a6303cdfc8d9c"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"44a6611b3c5beea9d4f6932aed322bdfc9b8d8a4455746056a9a6303cdfc8d9c"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"dark","state":"right","reference":{"box":{"x":554.9666748046875,"y":138.10000610351562,"width":152.73333740234375,"height":23.79998779296875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":554.9666748046875,"y":138.10000610351562,"width":152.73333740234375,"height":23.79998779296875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"a19d1ce55e4f391e125ef2c213ead4c7e4328ac86e8ab384d1f1009c850349dc"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"a19d1ce55e4f391e125ef2c213ead4c7e4328ac86e8ab384d1f1009c850349dc"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"dark","state":"right-start","reference":{"box":{"x":554.9666748046875,"y":130,"width":152.73333740234375,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":554.9666748046875,"y":130,"width":152.73333740234375,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"41f9759d90669fc3679ec1a67dbf00a6cf8d70e5eb07a5bb9e5190d9a080320e"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"41f9759d90669fc3679ec1a67dbf00a6cf8d70e5eb07a5bb9e5190d9a080320e"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"dark","state":"right-end","reference":{"box":{"x":554.9666748046875,"y":146.1999969482422,"width":152.73333740234375,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":554.9666748046875,"y":146.1999969482422,"width":152.73333740234375,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"633aa6705390664095407c629aa0587f92176034109dc1212eb542f13b823cdf"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"633aa6705390664095407c629aa0587f92176034109dc1212eb542f13b823cdf"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"dark","state":"long-rtl","reference":{"box":{"x":413.0333251953125,"y":47.80000305175781,"width":236,"height":74.19999694824219},"text":"Información adicional para revisar las preferencias de esta aplicación y mantener los ajustes de las demás aplicaciones.","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":413.0333251953125,"y":47.80000305175781,"width":236,"height":74.19999694824219},"text":"Información adicional para revisar las preferencias de esta aplicación y mantener los ajustes de las demás aplicaciones.","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"d21ff2150723cfe36551dc2a77beb1d28ba6daa906f38fcfdc061bbad340e5b8"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"d21ff2150723cfe36551dc2a77beb1d28ba6daa906f38fcfdc061bbad340e5b8"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"dark","state":"scaled","reference":{"box":{"x":384.5333251953125,"y":178,"width":190.93331909179688,"height":29.76666259765625},"text":"Additional information","styles":{"$ref":"#/sharedValues/63b79a022e9d7dea44fd9521c012f549a2fbbd465dcf832bdfe4defa21e317b9"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":384.5333251953125,"y":178,"width":190.93331909179688,"height":29.76666259765625},"text":"Additional information","styles":{"$ref":"#/sharedValues/63b79a022e9d7dea44fd9521c012f549a2fbbd465dcf832bdfe4defa21e317b9"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"609f37c7878bbf396d79468f0888a8f4aa97c8c8c22eeb5ebe84dcb887584cf4"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"609f37c7878bbf396d79468f0888a8f4aa97c8c8c22eeb5ebe84dcb887584cf4"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"dark","state":"focus-open","reference":{"$ref":"#/sharedValues/5762fe4d4a2375f683cc93e2f29f2cf472727f7cd0e3d8d795349aaf069b4794"},"actual":{"$ref":"#/sharedValues/fa9eca51a85f638853320a4c426d17403787a46ebae11548bbd986a97a5e0a33"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"449cc3142aabb0640491ba7ca5e98257c38893b5a125e068f544c8c4b5281560"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"449cc3142aabb0640491ba7ca5e98257c38893b5a125e068f544c8c4b5281560"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"firefox","theme":"dark","state":"hover-open-narrow","reference":{"box":{"x":83.63333129882812,"y":178,"width":152.73333740234375,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":320,"viewport":320,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},"actual":{"box":{"x":83.63333129882812,"y":178,"width":152.73333740234375,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":320,"viewport":320,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"76059139ebfd6b924b077e5912725f4a5c4ead179adc986b3912df564768eb6b"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"76059139ebfd6b924b077e5912725f4a5c4ead179adc986b3912df564768eb6b"},"pixels":{"$ref":"#/sharedValues/bf4ab2ec122c7ecb49a63d9c846b2e62b1f48ef17d763ab0fa83eeb2bf7b017d"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."}
+        ],
+        "behavior": {
+          "$ref": "#/sharedValues/f7f56e46230b626626ddfed64dd964003ab44ff4636da9f74494b59c435c8812"
+        },
+        "errors": [],
+        "external": []
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "referenceBuild": {
+          "directory": "build/tooltip-original-abUcH8",
+          "frontend": "20261028.8",
+          "sources": 29,
+          "lockSha256": "f7450af3ef5fa850e32e2ffa4807a3a1527b03eb39aceabfc69399b3ad2deec3"
+        },
+        "provenance": {
+          "$ref": "#/sharedValues/b3093c25c95855ca9336379aab4f038e35cf66c03b5ff5666c558a00f13db02b"
+        },
+        "visuals": [
+          {"engine":"webkit","theme":"light","state":"top","reference":{"box":{"x":403.625,"y":98.203125,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto-Regular","weight":"normal"},{"family":"Roboto","weight":"500"},{"family":"Roboto-Medium","weight":"normal"},{"family":"Noto","weight":"400"}]},"actual":{"$ref":"#/sharedValues/3854f8e0ffb347a635b6c593554932535fce18d19c8151aa89336a7b00920881"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"9a08bff3845c9592add1b604a5d044602a8d3e2c39d7dfc4cc1606b344a4eb9b"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"9a08bff3845c9592add1b604a5d044602a8d3e2c39d7dfc4cc1606b344a4eb9b"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"light","state":"top-start","reference":{"box":{"x":413.015625,"y":98.203125,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"box":{"x":413.015625,"y":98.203125,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"1a51fa530e4171bdad6c6fb6aa3342b399684f16b060e13058395c4c70b6ab08"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"1a51fa530e4171bdad6c6fb6aa3342b399684f16b060e13058395c4c70b6ab08"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"light","state":"top-end","reference":{"box":{"x":394.234375,"y":98.203125,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"box":{"x":394.234375,"y":98.203125,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"26f30353d2ab8066f23ad01e5ce590bd04d687f7c956d5d6dcc6d9d800be26f4"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"26f30353d2ab8066f23ad01e5ce590bd04d687f7c956d5d6dcc6d9d800be26f4"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"light","state":"bottom","reference":{"box":{"x":403.625,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"box":{"x":403.625,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"9ebfa66bdc4860d68b7983ac28a58abbeed82ad934d978e92031426cf6e81761"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"9ebfa66bdc4860d68b7983ac28a58abbeed82ad934d978e92031426cf6e81761"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"light","state":"bottom-start","reference":{"box":{"x":413.015625,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"box":{"x":413.015625,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"14091c2b59db5af3234afbd35f20ca42ded65f0b4851e0e93b324da5b0c895f1"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"14091c2b59db5af3234afbd35f20ca42ded65f0b4851e0e93b324da5b0c895f1"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"light","state":"bottom-end","reference":{"box":{"x":394.234375,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"box":{"x":394.234375,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"7be096fa429fb0c491726cbc2711b30e3db1ac334be5e0cb3d42654b03e61c05"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"7be096fa429fb0c491726cbc2711b30e3db1ac334be5e0cb3d42654b03e61c05"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"light","state":"left","reference":{"box":{"x":252.265625,"y":138.09375,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"box":{"x":252.265625,"y":138.09375,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"9ba48d33d72b2e7d76e6077c47311d9c44c7f23d04eedd90b173928683295823"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"9ba48d33d72b2e7d76e6077c47311d9c44c7f23d04eedd90b173928683295823"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"light","state":"left-start","reference":{"box":{"x":252.265625,"y":130,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"box":{"x":252.265625,"y":130,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"da084097f2c87c8fde655abf5fd4ccb39c46ba715712c1ca045d4b0fde9c5fa3"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"da084097f2c87c8fde655abf5fd4ccb39c46ba715712c1ca045d4b0fde9c5fa3"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"light","state":"left-end","reference":{"box":{"x":252.265625,"y":146.203125,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"box":{"x":252.265625,"y":146.203125,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"1a5eb3fbd5d263e47a5ab1e07915426b678821a43014209a5e3d89b37a63c241"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"1a5eb3fbd5d263e47a5ab1e07915426b678821a43014209a5e3d89b37a63c241"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"light","state":"right","reference":{"box":{"x":554.984375,"y":138.09375,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"box":{"x":554.984375,"y":138.09375,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"949382221984f6ee54d1fbac7a7f5e5d7e072c2c4633029029ac471e98aa97d9"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"949382221984f6ee54d1fbac7a7f5e5d7e072c2c4633029029ac471e98aa97d9"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"light","state":"right-start","reference":{"box":{"x":554.984375,"y":130,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"box":{"x":554.984375,"y":130,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"92e7cd3f85b4791547ae36a266063c58f9fd4ddfaa3c58f9a5ce4b598edfa6a4"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"92e7cd3f85b4791547ae36a266063c58f9fd4ddfaa3c58f9a5ce4b598edfa6a4"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"light","state":"right-end","reference":{"box":{"x":554.984375,"y":146.203125,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"box":{"x":554.984375,"y":146.203125,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"90737dbe3d459421dafe5f9d4bb9f126947d0497f55c085601691d7bf752e2b5"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"90737dbe3d459421dafe5f9d4bb9f126947d0497f55c085601691d7bf752e2b5"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"light","state":"long-rtl","reference":{"box":{"x":413.015625,"y":47.8125,"width":235.828125,"height":74.1875},"text":"Información adicional para revisar las preferencias de esta aplicación y mantener los ajustes de las demás aplicaciones.","styles":{"$ref":"#/sharedValues/2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"box":{"x":413.015625,"y":47.8125,"width":235.828125,"height":74.1875},"text":"Información adicional para revisar las preferencias de esta aplicación y mantener los ajustes de las demás aplicaciones.","styles":{"$ref":"#/sharedValues/2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"adeedd3409ad460d1fe89de1e8d1d92c965f7439cdd0260b7ba69df8ceb977c1"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"adeedd3409ad460d1fe89de1e8d1d92c965f7439cdd0260b7ba69df8ceb977c1"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"light","state":"scaled","reference":{"box":{"x":384.53125,"y":178,"width":190.9375,"height":29.75},"text":"Additional information","styles":{"$ref":"#/sharedValues/52fd95c3218c838989a3364b01cdf6480e1270abaf45b05fe3129cf0225c9295"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"box":{"x":384.53125,"y":178,"width":190.9375,"height":29.75},"text":"Additional information","styles":{"$ref":"#/sharedValues/52fd95c3218c838989a3364b01cdf6480e1270abaf45b05fe3129cf0225c9295"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"3b960320c9fff82f2f6ed1359708e93ccd3942ece547caecef56e52335df7fe4"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"3b960320c9fff82f2f6ed1359708e93ccd3942ece547caecef56e52335df7fe4"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"light","state":"focus-open","reference":{"box":{"x":403.625,"y":98.203125,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"$ref":"#/sharedValues/3854f8e0ffb347a635b6c593554932535fce18d19c8151aa89336a7b00920881"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"c2fc770ae0444451e4b5035661922df2cfa14e07cce06296134025ba93f0ded0"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"c2fc770ae0444451e4b5035661922df2cfa14e07cce06296134025ba93f0ded0"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"light","state":"hover-open-narrow","reference":{"box":{"x":83.625,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":320,"viewport":320,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"box":{"x":83.625,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":320,"viewport":320,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"208e32f80fa12950286afd590e74101f2d7696a223561ab432a09439ada545a5"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"208e32f80fa12950286afd590e74101f2d7696a223561ab432a09439ada545a5"},"pixels":{"$ref":"#/sharedValues/bf4ab2ec122c7ecb49a63d9c846b2e62b1f48ef17d763ab0fa83eeb2bf7b017d"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"dark","state":"top","reference":{"box":{"x":403.625,"y":98.203125,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto-Regular","weight":"normal"},{"family":"Roboto","weight":"500"},{"family":"Roboto-Medium","weight":"normal"},{"family":"Noto","weight":"400"}]},"actual":{"$ref":"#/sharedValues/8aec3bb49d0e96c0cbd4a46a4608b1d09754718db6e143e163d75229750f06aa"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"1014c2001618cc10518addd4a26ddf4db7134c934c7b5b6c8e5ea7536e4451ae"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"1014c2001618cc10518addd4a26ddf4db7134c934c7b5b6c8e5ea7536e4451ae"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"dark","state":"top-start","reference":{"box":{"x":413.015625,"y":98.203125,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"box":{"x":413.015625,"y":98.203125,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"564acbf79611e224f35f7626c30403bc9c6ec4a577cff2c9cef22326f6a7f90b"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"564acbf79611e224f35f7626c30403bc9c6ec4a577cff2c9cef22326f6a7f90b"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"dark","state":"top-end","reference":{"box":{"x":394.234375,"y":98.203125,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"box":{"x":394.234375,"y":98.203125,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"3f93c3e61f5e09d4a9cc53d9e7beca838bf31d4984e26735b220454588218d55"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"3f93c3e61f5e09d4a9cc53d9e7beca838bf31d4984e26735b220454588218d55"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"dark","state":"bottom","reference":{"box":{"x":403.625,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"box":{"x":403.625,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"180793bda272003edb8314a8a9a056d01a1b44e908fa3458cbb9b79fc7d9cdc2"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"180793bda272003edb8314a8a9a056d01a1b44e908fa3458cbb9b79fc7d9cdc2"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"dark","state":"bottom-start","reference":{"box":{"x":413.015625,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"box":{"x":413.015625,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"a7625465c2d4fef3d4f82a906a98531643f6f241e71e3f777d708d147d560eda"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"a7625465c2d4fef3d4f82a906a98531643f6f241e71e3f777d708d147d560eda"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"dark","state":"bottom-end","reference":{"box":{"x":394.234375,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"box":{"x":394.234375,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"ec5ed96fca4f4b1c71376d6f708379696494c54bd2a19b1fa9d19caf3f0b5e15"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"ec5ed96fca4f4b1c71376d6f708379696494c54bd2a19b1fa9d19caf3f0b5e15"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"dark","state":"left","reference":{"box":{"x":252.265625,"y":138.09375,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"box":{"x":252.265625,"y":138.09375,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"fddff1b7b1c6a8b75fcc13a2470b2c4f3f0dfe4e907ae8887205509116529405"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"fddff1b7b1c6a8b75fcc13a2470b2c4f3f0dfe4e907ae8887205509116529405"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"dark","state":"left-start","reference":{"box":{"x":252.265625,"y":130,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"box":{"x":252.265625,"y":130,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"fe47a2dac1d312c131c1516143e869f657e3d897ff619ee758ee098ee0d04c6b"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"fe47a2dac1d312c131c1516143e869f657e3d897ff619ee758ee098ee0d04c6b"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"dark","state":"left-end","reference":{"box":{"x":252.265625,"y":146.203125,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"box":{"x":252.265625,"y":146.203125,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"36aabaf671a275a5490f0a0ae8325971fd9081e756aeb4381d2601d556b8f0c1"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"36aabaf671a275a5490f0a0ae8325971fd9081e756aeb4381d2601d556b8f0c1"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"dark","state":"right","reference":{"box":{"x":554.984375,"y":138.09375,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"box":{"x":554.984375,"y":138.09375,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"91d4c9a6d72eb33969dde8f1077fb3cf14dc1698780aad1802e9f896698f05b4"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"91d4c9a6d72eb33969dde8f1077fb3cf14dc1698780aad1802e9f896698f05b4"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"dark","state":"right-start","reference":{"box":{"x":554.984375,"y":130,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"box":{"x":554.984375,"y":130,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"ca3d4fcdd74690965c9632ccfa2ceb02ed47c0e73b65f1c186dd26cdccdf77ea"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"ca3d4fcdd74690965c9632ccfa2ceb02ed47c0e73b65f1c186dd26cdccdf77ea"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"dark","state":"right-end","reference":{"box":{"x":554.984375,"y":146.203125,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"box":{"x":554.984375,"y":146.203125,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"1fd9cf5a2cedb2eeb24619ea757c29561180ac52c241d7c2a90b258aa3eca77c"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"1fd9cf5a2cedb2eeb24619ea757c29561180ac52c241d7c2a90b258aa3eca77c"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"dark","state":"long-rtl","reference":{"box":{"x":413.015625,"y":47.8125,"width":235.828125,"height":74.1875},"text":"Información adicional para revisar las preferencias de esta aplicación y mantener los ajustes de las demás aplicaciones.","styles":{"$ref":"#/sharedValues/a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"box":{"x":413.015625,"y":47.8125,"width":235.828125,"height":74.1875},"text":"Información adicional para revisar las preferencias de esta aplicación y mantener los ajustes de las demás aplicaciones.","styles":{"$ref":"#/sharedValues/a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"55a05b40e010f900a58e0091f3baf2cd87ac1018e8e3c08d569cab077f52ad95"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"55a05b40e010f900a58e0091f3baf2cd87ac1018e8e3c08d569cab077f52ad95"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"dark","state":"scaled","reference":{"box":{"x":384.53125,"y":178,"width":190.9375,"height":29.75},"text":"Additional information","styles":{"$ref":"#/sharedValues/63b79a022e9d7dea44fd9521c012f549a2fbbd465dcf832bdfe4defa21e317b9"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"box":{"x":384.53125,"y":178,"width":190.9375,"height":29.75},"text":"Additional information","styles":{"$ref":"#/sharedValues/63b79a022e9d7dea44fd9521c012f549a2fbbd465dcf832bdfe4defa21e317b9"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"832b452c91597fe7fca9857072328968e470230d824b0b18a820ce5dfeb5b70d"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"832b452c91597fe7fca9857072328968e470230d824b0b18a820ce5dfeb5b70d"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"dark","state":"focus-open","reference":{"box":{"x":403.625,"y":98.203125,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"$ref":"#/sharedValues/8aec3bb49d0e96c0cbd4a46a4608b1d09754718db6e143e163d75229750f06aa"},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"f3c9ed33ca2763563fe48e6258fbd0a79b2039d647d69b38ef8e01166adf4b54"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"f3c9ed33ca2763563fe48e6258fbd0a79b2039d647d69b38ef8e01166adf4b54"},"pixels":{"$ref":"#/sharedValues/0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."},
+          {"engine":"webkit","theme":"dark","state":"hover-open-narrow","reference":{"box":{"x":83.625,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":320,"viewport":320,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"actual":{"box":{"x":83.625,"y":178,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":320,"viewport":320,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},"originalImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"eed497f161b6709008736c14d2f5b0959a857567e045d9f35395a5fbc87d2aab"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"eed497f161b6709008736c14d2f5b0959a857567e045d9f35395a5fbc87d2aab"},"pixels":{"$ref":"#/sharedValues/bf4ab2ec122c7ecb49a63d9c846b2e62b1f48ef17d763ab0fa83eeb2bf7b017d"},"context":"Separate original and installed runtimes; common authored native trigger/page context only; popup paint untouched. Whole raw HTML viewport, including shadow; no mask, resampling or new tolerance."}
+        ],
+        "behavior": {
+          "$ref": "#/sharedValues/f7f56e46230b626626ddfed64dd964003ab44ff4636da9f74494b59c435c8812"
+        },
+        "errors": [],
+        "external": []
+      }
+    ]
+  },
+  "evidenceEncoding": {
+    "format": "local-json-pointer-shared-values-v1",
+    "expandedDocumentSha256": "70beb7636af368dc92e1de13f5aac7d9833104181a1d62aecee1483c7146b473",
+    "expandedCanonicalSha256": "4bed2f4c2203ae5fd480b53a712d6db989193c9903ac6a96b03a7c966a6386aa",
+    "expandedSerialization": "Python json.dumps(value,ensure_ascii=False,indent=2) plus final newline; recursively expand only stateReceipts local JSON pointers and omit evidenceEncoding/sharedValues.",
+    "recordsPreserved": 96,
+    "lossless": true
+  },
+  "sharedValues": {
+    "01f32a724a2543bb28a05db84f0c1801178b51633bb2979a064971ad4914fdc9": [{"path":"upstream/common/dom/fire_event.ts","sha256":"4c1eeb90aefcd6949e3bebaf9501d45780db2f083aaebaca4d0e7ddeb6bfcf75","bytes":3252},{"path":"upstream/common/style/derived-css-vars.ts","sha256":"b508e20c14b595a8e2cf72c7cceaea3fa3ed55f71bbe8581b40ce85aa325698b","bytes":3077},{"path":"upstream/components/ha-button.ts","sha256":"3771bd28bd1fdb30d7ec723ada50e66cc53686103850135104d99021cb2e3d91","bytes":9725},{"path":"upstream/components/ha-icon-button.ts","sha256":"e1b16ce34fe16bc8a2958808a14e9c816b47f7b8364fd5633151c69aa25baba9","bytes":3416},{"path":"upstream/components/ha-svg-icon.ts","sha256":"daa493db11dfd8a0dee3ee3b0a91a8225f4df3e90f58a93807dfb5dfdb92e318","bytes":1705},{"path":"upstream/components/ha-switch.ts","sha256":"9342227bcba290e14183474ee35ed493807bb0fd8eaa4d9736be30a61905fa4b","bytes":9628},{"path":"upstream/data/haptics.ts","sha256":"457e6292f322198f0303628a6d05035a5d38329bb33cb3dd6bd4127decd571bf","bytes":861},{"path":"upstream/resources/theme/color/color.globals.ts","sha256":"7ff3e8ec43a1f71511e4e009199233054a60ff9380bc3554aaa207029f72c905","bytes":17624},{"path":"upstream/resources/theme/color/core.globals.ts","sha256":"a85f5888bd2f8b3b64b8c6a39dbe9346ce0894b4e6722e0a6167521e10d37b28","bytes":2879},{"path":"upstream/resources/theme/color/semantic.globals.ts","sha256":"25a35136e5598fc13eae7a1f7d41c2e13bbc83e0b4d0b633a9f8be386afa9de4","bytes":14603},{"path":"upstream/resources/theme/color/wa.globals.ts","sha256":"d521dbdddbd8b45ce08a33678ae38627911f2b2d870cc823639a5088070b31ad","bytes":4204},{"path":"upstream/resources/theme/core.globals.ts","sha256":"1f78b0d154c83849b612e2e04b9320dbb9b098a8957f0752debda5c40a489601","bytes":1835},{"path":"upstream/resources/theme/main.globals.ts","sha256":"231bfdd78598ef17e4eae09a2acba26fccd3b2d1becae96004142fcaec7d2aa2","bytes":2866},{"path":"upstream/resources/theme/semantic.globals.ts","sha256":"164905edf766aa37a2ab7705a77fef6251fa5c888f54f6bdc2619962fb6cab5a","bytes":971},{"path":"upstream/resources/theme/typography.globals.ts","sha256":"d2626552836a43d85e584479841f428b3be587ba98a721cd1d3f8b4c8a68b9c6","bytes":1998},{"path":"upstream/resources/theme/wa.globals.ts","sha256":"f2f3e3da62321a0d494ae8ee3a8b63b74057fc9512667d58deafc73c7097cdbf","bytes":2185},{"path":"upstream/components/radio/ha-radio-group.ts","sha256":"0ba78fce991fbc91ee59d9073bd7407a9044927270659d1ed349d10a5723abc9"},{"path":"upstream/components/radio/ha-radio-option.ts","sha256":"407d3099d656b2f8d3daf698714027de7ff9800af5c8fb6d5955f589e0e2875e"},{"path":"upstream/components/item/ha-row-item.ts","sha256":"6a7ff6370bc202a0c522bebfd198093df18ec41a816cc9333c8f8bda299390dd","bytes":6215},{"path":"upstream/components/item/ha-list-item-base.ts","sha256":"6ad11804eac54a4d0614ea047a7496f907b17ae02799dbe543d78fad536cee97","bytes":5045},{"path":"upstream/components/item/ha-list-item-button.ts","sha256":"e7e61c4f05e007b77a278c18825bc56defc274d7df5e6723440031ef449179da","bytes":3106},{"path":"upstream/components/list/ha-list-base.ts","sha256":"20d1b1b4f4ffd037ecb3515e554ae40e9af40679e7fe3b427a5381e4887e6c42","bytes":13950},{"path":"upstream/components/list/ha-list-nav.ts","sha256":"d9d6dfad75d3f75f462b46882775343103aefd8fd8ae1dd3e839af20428a21b8","bytes":1344},{"path":"upstream/components/list/types.ts","sha256":"dd73ca93059a19066f91f1785652b06878cda03879488b28d9dee9162ff640a8","bytes":969},{"path":"upstream/components/ha-ripple.ts","sha256":"b95af0bb3237f1ec6dfab869f12d31edb4a33337eb37d582be3bdc1368cbf196","bytes":10729},{"path":"upstream/common/dom/compare-node-order.ts","sha256":"5e075ac131003713320a36f69c8c89f08bb8912554b4eb9b107ccbd4b336d73b","bytes":1551},{"path":"upstream/resources/styles.ts","sha256":"9b118b138a9f8655391e88df21450fa0c1adb1b49b3721f93b552b37cc05af42","bytes":6556},{"path":"upstream/components/ha-settings-row.ts","sha256":"9fb20d28532e9ac33ea004fe0be5ba5cb7eb01f6ecb1696e3620d997f440560f","bytes":4342},{"path":"upstream/components/ha-tooltip.ts","sha256":"3a6833197f8536684b6ea7d78aecabc6ad14788c5384926c3d003570a34e92ed"}],
+    "0f1c4add3f33ca28de1962a73428f564a46f69b1b7efd52c368783e5b5b5a96e": {"pixels":384000,"changedPixels":0,"peakChannelDelta":0,"meanChannelDelta":0,"changedFraction":0,"alphaChanges":0,"exact":true,"accepted":true},
+    "1cba3da83f1755860c12688592b8546f8e4099770d012f01417d03a93617e7e9": [{"$ref":"#/sharedValues/f4717b6f51ed8e0ef75788e6e240a4feb1cb793794e589431a6591286f29834e"}],
+    "1fc0b5b449e177813f2c1af80b0a7582dc7570afa196d7554ba91ad06608b7dd": {"box":{"x":403.6333312988281,"y":98.19999694824219,"width":152.73333740234375,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},
+    "2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380": {"fontFamily":"Roboto, Noto, sans-serif","fontSize":"14px","fontWeight":"400","lineHeight":"16.8px","padding":"3.5px 7px","borderWidth":"0px","borderRadius":"8px","background":"rgb(32, 32, 32)","color":"rgb(225, 225, 225)","shadow":"rgba(0, 0, 0, 0.35) 0px 3px 6px -1px, rgba(0, 0, 0, 0.45) 0px 8px 16px -2px","boxSizing":"border-box"},
+    "2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457": {"fontFamily":"Roboto, Noto, sans-serif","fontSize":"14px","fontWeight":"400","lineHeight":"16.800001px","padding":"3.5px 7px","borderWidth":"0px","borderRadius":"8px","background":"rgb(255, 255, 255)","color":"rgb(20, 20, 20)","shadow":"rgba(0, 0, 0, 0.1) 0px 3px 6px -1px, rgba(0, 0, 0, 0.15) 0px 8px 16px -2px","boxSizing":"border-box"},
+    "3854f8e0ffb347a635b6c593554932535fce18d19c8151aa89336a7b00920881": {"box":{"x":403.625,"y":98.203125,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2d93b7b0baa5c3fe99f20ad94fb7097d6dc8439ca3e97795c417d818025dd457"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},
+    "3976c216f0f3c7f7fdd82a28a48eceaabd0ee2dc6f48e743e463f73fb096a5bf": [{"source":"reference","path":"node_modules/roboto-fontface/fonts/roboto/Roboto-Regular.woff2","sha256":"47107401d0adb375ab9aa167f9d62489a849d510e740a307b5a4db60e5db3562"},{"source":"reference","path":"node_modules/roboto-fontface/fonts/roboto/Roboto-Medium.woff2","sha256":"96025fe9db6578d8bc7f4b8be739750b1490e07221c2b1f16acde2ea7669cedf"},{"source":"repository","path":"stories/assets/NotoSansArabic-Regular.ttf","sha256":"bdff3e5659d67e67def05b33f749683b9376ae819d65d3dd62ac4640b3aaef48"}],
+    "3cf5fae67b9467ad17ae5141837275841b05a32a45c1bdd3e1e2f8de254519fd": {"box":{"x":403.6333312988281,"y":98.19999694824219,"width":152.73333740234375,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},
+    "52fd95c3218c838989a3364b01cdf6480e1270abaf45b05fe3129cf0225c9295": {"fontFamily":"Roboto, Noto, sans-serif","fontSize":"17.5px","fontWeight":"400","lineHeight":"21px","padding":"4.375px 8.75px","borderWidth":"0px","borderRadius":"8px","background":"rgb(255, 255, 255)","color":"rgb(20, 20, 20)","shadow":"rgba(0, 0, 0, 0.1) 0px 3px 6px -1px, rgba(0, 0, 0, 0.15) 0px 8px 16px -2px","boxSizing":"border-box"},
+    "5762fe4d4a2375f683cc93e2f29f2cf472727f7cd0e3d8d795349aaf069b4794": {"box":{"x":403.6333312988281,"y":98.19999694824219,"width":152.73333740234375,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"\"Roboto\"","weight":"400"},{"family":"\"Roboto\"","weight":"500"},{"family":"Noto","weight":"400"}]},
+    "62bca1fd996f79af63e89df474bc2fd9eb6e880340803da62fa6bc0e3fc02dd3": {"typescript":"6.0.3","experimentalDecorators":true,"useDefineForClassFields":false,"litDecoratorSpecifierAlias":"lit/decorators => lit/decorators.js","declarationAliases":{"$ref":"#/sharedValues/b916f86c32e13848b7332159693a49191d705288d9e714538249e9836235c267"},"litDirectiveSpecifierAlias":"lit/directives/if-defined => lit/directives/if-defined.js","compilerOnlyAnnotation":{"$ref":"#/sharedValues/f97aa1debd5032e82db5bc442bd4a16dce8dca888bd871d0e081ec87b60ce4e5"}},
+    "63b79a022e9d7dea44fd9521c012f549a2fbbd465dcf832bdfe4defa21e317b9": {"fontFamily":"Roboto, Noto, sans-serif","fontSize":"17.5px","fontWeight":"400","lineHeight":"21px","padding":"4.375px 8.75px","borderWidth":"0px","borderRadius":"8px","background":"rgb(32, 32, 32)","color":"rgb(225, 225, 225)","shadow":"rgba(0, 0, 0, 0.35) 0px 3px 6px -1px, rgba(0, 0, 0, 0.45) 0px 8px 16px -2px","boxSizing":"border-box"},
+    "72bb33ff54cb47a8368746f12235176b15d07294e93d5fd9e923160d1a1b1874": {"box":{"x":403.625,"y":98.1875,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},
+    "760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1": {"fontFamily":"Roboto, Noto, sans-serif","fontSize":"14px","fontWeight":"400","lineHeight":"16.8px","padding":"3.5px 7px","borderWidth":"0px","borderRadius":"8px","background":"rgb(255, 255, 255)","color":"rgb(20, 20, 20)","shadow":"rgba(0, 0, 0, 0.1) 0px 3px 6px -1px, rgba(0, 0, 0, 0.15) 0px 8px 16px -2px","boxSizing":"border-box"},
+    "7eb01609fcd010638fbbf0d48209b91ff7016e1bd85aa85b13d37c90989d5d74": {"box":{"x":403.625,"y":98.1875,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},
+    "8296168a5dbc5aee3bf8c9778651759ca82c6a233345fe3daa246e84270d7359": {"box":{"x":403.625,"y":98.1875,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/760fbac37020037e38ba0109c5dc83ecee8efd441d7031b319a67340fa06e4a1"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},
+    "8aec3bb49d0e96c0cbd4a46a4608b1d09754718db6e143e163d75229750f06aa": {"box":{"x":403.625,"y":98.203125,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]},
+    "9079ca67749770981bb439f8e5755e8360757252906746544a7d527d886cccb2": [{"theme":"light","profile":"ha","foreground":"rgb(20, 20, 20)","background":"rgb(255, 255, 255)","opacity":"1","ratio":18.422536070011546},{"theme":"light","profile":"accessible","foreground":"rgb(20, 20, 20)","background":"rgb(255, 255, 255)","opacity":"1","ratio":18.422536070011546},{"theme":"dark","profile":"ha","foreground":"rgb(225, 225, 225)","background":"rgb(32, 32, 32)","opacity":"1","ratio":12.459564358212223},{"theme":"dark","profile":"accessible","foreground":"rgb(225, 225, 225)","background":"rgb(32, 32, 32)","opacity":"1","ratio":12.459564358212223}],
+    "9e7bc5c904a74b92f27017f0f5385fc3f2eb56e2e43a57e57904c181007be7ee": {"box":{"x":403.625,"y":98.1875,"width":152.75,"height":23.796875},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":true,"sdkRegistered":false,"nativeDescription":false,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"},{"family":"Noto","weight":"400"}]},
+    "a3530cecc50046e02efe9b01883f6753e8495ac097f3b2981d14b494d8965c61": {"packageManager":"pnpm10.34.0","node":"24.20.0","packages":{"$ref":"#/sharedValues/b6fdbf76e35786e3673754ae849037f5e16180354502c1d40c4f4dd299532ef8"},"allRegistryIntegritiesMatchOfficialHaLock":true,"officialLock":{"url":"https://github.com/home-assistant/frontend/blob/20261028.8/pnpm-lock.yaml","sha256":"0656be1994b4a28a00e7f985036566e8b8390c27059d7b406feb9801e24c286b","yamlDocument":2,"verifiedPackages":35}},
+    "a836a5b337f48cb0be944e0698d1aa49875f90f48a3b7e24dffa61da1266dac2": {"fontFamily":"Roboto, Noto, sans-serif","fontSize":"14px","fontWeight":"400","lineHeight":"16.800001px","padding":"3.5px 7px","borderWidth":"0px","borderRadius":"8px","background":"rgb(32, 32, 32)","color":"rgb(225, 225, 225)","shadow":"rgba(0, 0, 0, 0.35) 0px 3px 6px -1px, rgba(0, 0, 0, 0.45) 0px 8px 16px -2px","boxSizing":"border-box"},
+    "b3093c25c95855ca9336379aab4f038e35cf66c03b5ff5666c558a00f13db02b": {"format":1,"frontend":"20261028.8","haCoreObserved":"2026.11.3","upstream":"https://github.com/home-assistant/frontend/tree/20261028.8","sources":{"$ref":"#/sharedValues/01f32a724a2543bb28a05db84f0c1801178b51633bb2979a064971ad4914fdc9"},"lockSha256":"f7450af3ef5fa850e32e2ffa4807a3a1527b03eb39aceabfc69399b3ad2deec3","packages":{"@home-assistant/webawesome":"3.14.0-ha.2","lit":"3.3.3","roboto-fontface":"0.10.0","tinykeys":"4.0.1"},"originalDependencyIntegrities":{"$ref":"#/sharedValues/a3530cecc50046e02efe9b01883f6753e8495ac097f3b2981d14b494d8965c61"},"fonts":{"$ref":"#/sharedValues/3976c216f0f3c7f7fdd82a28a48eceaabd0ee2dc6f48e743e463f73fb096a5bf"},"compiler":{"$ref":"#/sharedValues/62bca1fd996f79af63e89df474bc2fd9eb6e880340803da62fa6bc0e3fc02dd3"},"scope":"Independent reference runtime only. No HA authentication, server connection or SDK component renderer.","patches":{"$ref":"#/sharedValues/1cba3da83f1755860c12688592b8546f8e4099770d012f01417d03a93617e7e9"}},
+    "b6fdbf76e35786e3673754ae849037f5e16180354502c1d40c4f4dd299532ef8": ["@ctrl/tinycolor@4.1.0","@floating-ui/core@1.8.0","@floating-ui/dom@1.8.0","@floating-ui/utils@0.2.12","@home-assistant/webawesome@3.14.0-ha.2","@konnorr/qr-creator@1.1.0","@lit-labs/ssr-client@1.1.8","@lit-labs/ssr-dom-shim@1.6.0","@lit-labs/ssr@4.1.0","@lit/context@1.1.6","@lit/react@1.0.8","@lit/reactive-element@2.1.2","@parse5/tools@0.3.0","@shoelace-style/animations@1.2.0","@shoelace-style/localize@3.2.3","@types/trusted-types@2.0.7","composed-offset-position@0.0.6","data-uri-to-buffer@4.0.1","enhanced-resolve@5.26.0","entities@6.0.1","fetch-blob@3.2.0","formdata-polyfill@4.0.10","graceful-fs@4.2.11","lit-element@4.2.2","lit-html@3.3.3","lit@3.3.3","marked@11.2.0","nanoid@5.1.16","node-domexception@1.0.0","node-fetch@3.3.2","parse5@7.3.0","roboto-fontface@0.10.0","tapable@2.3.3","web-streams-polyfill@3.3.3","tinykeys@4.0.1"],
+    "b916f86c32e13848b7332159693a49191d705288d9e714538249e9836235c267": ["Extensionless HA Switch import resolves to the same public switch.d.ts","Scroll-lock CSS module is explicitly typed as the actual Lit CSSResult","Extensionless HA Button import resolves to the same public button.d.ts","Extensionless HA list slot import resolves to the same public internal/slot.d.ts","Extensionless HA class-map import resolves to the same public Lit directive declaration"],
+    "bf4ab2ec122c7ecb49a63d9c846b2e62b1f48ef17d763ab0fa83eeb2bf7b017d": {"pixels":128000,"changedPixels":0,"peakChannelDelta":0,"meanChannelDelta":0,"changedFraction":0,"alphaChanges":0,"exact":true,"accepted":true},
+    "f4717b6f51ed8e0ef75788e6e240a4feb1cb793794e589431a6591286f29834e": {"path":"patches/tinykeys@4.0.1.patch","sha256":"cdc7ece96d53357d38ff3c124a2553f86e3a5dc333d641d223eb6f07e28275f0","upstream":"https://github.com/home-assistant/frontend/blob/20261028.8/patches/tinykeys@4.0.1.patch"},
+    "f7f56e46230b626626ddfed64dd964003ab44ff4636da9f74494b59c435c8812": {"focusRequestsOnce":true,"escapeRetainsFocus":true,"disabledDoesNotOpen":true,"shadow":{"open":true,"sameNative":true,"actualDescription":true,"name":"More application help"},"chromiumAX":null,"nativeShadowAX":null,"contrast":{"$ref":"#/sharedValues/9079ca67749770981bb439f8e5755e8360757252906746544a7d527d886cccb2"},"actualViewportResize":true,"shadowScroll":{"actualNativeScroll":20,"open":true,"actualDescription":true,"visible":true,"delta":20,"naturalNonComposedEvent":true},"teardown":{"closed":true,"released":true}},
+    "f97aa1debd5032e82db5bc442bd4a16dce8dca888bd871d0e081ec87b60ce4e5": {"file":"upstream/common/dom/compare-node-order.ts","sha256":"5e075ac131003713320a36f69c8c89f08bb8912554b4eb9b107ccbd4b336d73b","before":"const parent = cur.parentNode;","after":"const parent: ParentNode | null = cur.parentNode;","reason":"HA disables noImplicitAny; stricter TS6 inference reports TS7022. A hash-bound compiler-host annotation breaks the inference cycle; exact emitted JavaScript equivalence is required. Runtime builds always consume the unchanged original file."},
+    "fa9eca51a85f638853320a4c426d17403787a46ebae11548bbd986a97a5e0a33": {"box":{"x":403.6333312988281,"y":98.19999694824219,"width":152.73333740234375,"height":23.800003051757812},"text":"Additional information","styles":{"$ref":"#/sharedValues/2168b1da7393db7448cbe3a75eefe8b2208dd6c6b1e382451ea2d23fe9abb380"},"originalRegistered":false,"sdkRegistered":true,"nativeDescription":true,"scrollWidth":960,"viewport":960,"loadedFonts":[{"family":"Roboto","weight":"400"},{"family":"Roboto","weight":"500"}]}
+  }
+}

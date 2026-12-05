@@ -1,3 +1,5 @@
+import type {SectionsState, SectionsViewState} from '@vypdev/ha-ui/sections-contracts';
+import type {HaSections, HaSectionsView} from '@vypdev/ha-ui/sections';
 import {defineComponent,h,onMounted,shallowRef,watch,type PropType} from 'vue';
 import type {GridState,RowState} from '@vypdev/ha-ui/layout-contracts';
 import type {HaGrid,HaRow} from '@vypdev/ha-ui/layout';
@@ -23,4 +25,24 @@ export const Grid=defineComponent({
   const ref=useHost<HaGrid,GridState>(()=>props.state);
   return()=>h('vyp-ha-grid',{...nativeHostAttributes(attrs),ref},slots.default?.());
  },
+});
+
+export const Sections = defineComponent({
+  name: 'HaUiSections',
+  inheritAttrs: false,
+  props: {state: {type: Object as PropType<SectionsState>, required: true}},
+  setup(props, {attrs, slots}) {
+    const ref = useHost<HaSections, SectionsState>(() => props.state);
+    return () => h('vyp-ha-sections', {...nativeHostAttributes(attrs), ref}, slots.default?.());
+  },
+});
+
+export const SectionsView = defineComponent({
+  name: 'HaUiSectionsView',
+  inheritAttrs: false,
+  props: {state: {type: Object as PropType<SectionsViewState>, required: true}},
+  setup(props, {attrs, slots}) {
+    const ref = useHost<HaSectionsView, SectionsViewState>(() => props.state);
+    return () => h('vyp-ha-sections-view', {...nativeHostAttributes(attrs), ref}, slots.default?.());
+  },
 });

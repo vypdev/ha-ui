@@ -24,3 +24,13 @@ export const renderVariants:NonNullable<Meta<Args>['render']>=(_controls,context
  const copy=catalogCopy[catalogSettings(context.globals).locale];
  return html`<section class="example-form"><h2>${copy.buttonVariants}</h2><div class="example-actions">${(['primary','neutral','danger','success','warning','plain','outlined','filled'] as const).map(variant=>html`<vyp-ha-button .state=${buttonState({label:copy.submit+' / '+variant,variant})}></vyp-ha-button>`)}</div></section>`;
 };
+
+/** Each rendered example owns its panel identity and accepted expansion state. */
+export const renderDisclosure:NonNullable<Meta<Args>['render']>=(_controls,context)=>{
+ const copy=catalogCopy[catalogSettings(context.globals).locale],id='details-'+crypto.randomUUID();
+ return catalogExample({expanded:false},(args,setArgs)=>html`<section class="example-form">
+  <vyp-ha-button .state=${buttonState({label:copy.settings,expanded:args.expanded,controlsId:id})}
+   @ha-press-request=${(event:ButtonPressEvent)=>{if(!event.defaultPrevented)setArgs({expanded:!args.expanded});}}></vyp-ha-button>
+  <section id=${id} aria-label=${copy.settings} ?hidden=${!args.expanded}><p>${copy.panelOverview}</p></section>
+ </section>`);
+};

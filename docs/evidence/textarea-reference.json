@@ -1,0 +1,382 @@
+{
+  "context": "Synthetic original components; body typography 14px/1.6; no household actions; original rest-state host measurements precede align-items:start correction (host Grid stretch corrected in focus snapshot)",
+  "elements": [
+    {
+      "base": {
+        "background": "rgb(243, 243, 243)",
+        "border": "0px none rgb(20, 20, 20)",
+        "borderRadius": "4px 4px 0px 0px",
+        "color": "rgb(20, 20, 20)",
+        "font": "14px / 22.4px Roboto, Noto, sans-serif",
+        "height": 121.59375,
+        "opacity": "1",
+        "padding": "24px 0px 8px",
+        "resize": "none",
+        "width": 400
+      },
+      "host": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(20, 20, 20)",
+        "borderRadius": "0px",
+        "color": "rgb(20, 20, 20)",
+        "font": "14px / 22.4px Roboto, Noto, sans-serif",
+        "height": 121.59375,
+        "opacity": "1",
+        "padding": "0px",
+        "resize": "none",
+        "width": 400
+      },
+      "id": "empty",
+      "label": {
+        "background": "rgb(243, 243, 243)",
+        "border": "0px none rgb(94, 94, 94)",
+        "borderRadius": "0px",
+        "color": "rgb(94, 94, 94)",
+        "font": "14px / 16.8px Roboto, Noto, sans-serif",
+        "height": 32.796875,
+        "opacity": "1",
+        "padding": "16px 12px 0px",
+        "resize": "none",
+        "width": 392
+      },
+      "native": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(20, 20, 20)",
+        "borderRadius": "0px",
+        "color": "rgb(20, 20, 20)",
+        "font": "14px / 22.4px Roboto, Noto, sans-serif",
+        "height": 89.59375,
+        "opacity": "1",
+        "padding": "0px 16px",
+        "resize": "none",
+        "width": 400
+      },
+      "value": ""
+    },
+    {
+      "base": {
+        "background": "rgb(243, 243, 243)",
+        "border": "0px none rgb(20, 20, 20)",
+        "borderRadius": "4px 4px 0px 0px",
+        "color": "rgb(20, 20, 20)",
+        "font": "14px / 22.4px Roboto, Noto, sans-serif",
+        "height": 121.59375,
+        "opacity": "1",
+        "padding": "24px 0px 8px",
+        "resize": "none",
+        "width": 400
+      },
+      "host": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(20, 20, 20)",
+        "borderRadius": "0px",
+        "color": "rgb(20, 20, 20)",
+        "font": "14px / 22.4px Roboto, Noto, sans-serif",
+        "height": 121.59375,
+        "opacity": "1",
+        "padding": "0px",
+        "resize": "none",
+        "width": 400
+      },
+      "id": "filled",
+      "label": {
+        "background": "rgb(243, 243, 243)",
+        "border": "0px none rgb(94, 94, 94)",
+        "borderRadius": "0px",
+        "color": "rgb(94, 94, 94)",
+        "font": "10px / 12px Roboto, Noto, sans-serif",
+        "height": 20,
+        "opacity": "1",
+        "padding": "8px 12px 0px",
+        "resize": "none",
+        "width": 392
+      },
+      "native": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(20, 20, 20)",
+        "borderRadius": "0px",
+        "color": "rgb(20, 20, 20)",
+        "font": "14px / 22.4px Roboto, Noto, sans-serif",
+        "height": 89.59375,
+        "opacity": "1",
+        "padding": "0px 16px",
+        "resize": "none",
+        "width": 400
+      },
+      "value": "Fictional description\nSecond line"
+    },
+    {
+      "base": {
+        "background": "rgb(243, 243, 243)",
+        "border": "0px none rgb(20, 20, 20)",
+        "borderRadius": "4px 4px 0px 0px",
+        "color": "rgb(20, 20, 20)",
+        "font": "14px / 22.4px Roboto, Noto, sans-serif",
+        "height": 121.59375,
+        "opacity": "1",
+        "padding": "24px 0px 8px",
+        "resize": "none",
+        "width": 400
+      },
+      "host": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(20, 20, 20)",
+        "borderRadius": "0px",
+        "color": "rgb(20, 20, 20)",
+        "font": "14px / 22.4px Roboto, Noto, sans-serif",
+        "height": 121.59375,
+        "opacity": "1",
+        "padding": "0px",
+        "resize": "none",
+        "width": 400
+      },
+      "id": "placeholder",
+      "label": {
+        "background": "rgb(243, 243, 243)",
+        "border": "0px none rgb(94, 94, 94)",
+        "borderRadius": "0px",
+        "color": "rgb(94, 94, 94)",
+        "font": "10px / 12px Roboto, Noto, sans-serif",
+        "height": 20,
+        "opacity": "1",
+        "padding": "8px 12px 0px",
+        "resize": "none",
+        "width": 392
+      },
+      "native": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(20, 20, 20)",
+        "borderRadius": "0px",
+        "color": "rgb(20, 20, 20)",
+        "font": "14px / 22.4px Roboto, Noto, sans-serif",
+        "height": 89.59375,
+        "opacity": "1",
+        "padding": "0px 16px",
+        "resize": "none",
+        "width": 400
+      },
+      "value": ""
+    },
+    {
+      "base": {
+        "background": "rgb(204, 204, 204)",
+        "border": "0px none rgb(20, 20, 20)",
+        "borderRadius": "4px 4px 0px 0px",
+        "color": "rgb(20, 20, 20)",
+        "font": "14px / 22.4px Roboto, Noto, sans-serif",
+        "height": 121.59375,
+        "opacity": "0.5",
+        "padding": "24px 0px 8px",
+        "resize": "none",
+        "width": 400
+      },
+      "host": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(20, 20, 20)",
+        "borderRadius": "0px",
+        "color": "rgb(20, 20, 20)",
+        "font": "14px / 22.4px Roboto, Noto, sans-serif",
+        "height": 121.59375,
+        "opacity": "1",
+        "padding": "0px",
+        "resize": "none",
+        "width": 400
+      },
+      "id": "disabled",
+      "label": {
+        "background": "rgb(204, 204, 204)",
+        "border": "0px none rgb(94, 94, 94)",
+        "borderRadius": "0px",
+        "color": "rgb(94, 94, 94)",
+        "font": "10px / 12px Roboto, Noto, sans-serif",
+        "height": 20,
+        "opacity": "1",
+        "padding": "8px 12px 0px",
+        "resize": "none",
+        "width": 392
+      },
+      "native": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(20, 20, 20)",
+        "borderRadius": "0px",
+        "color": "rgb(20, 20, 20)",
+        "font": "14px / 22.4px Roboto, Noto, sans-serif",
+        "height": 89.59375,
+        "opacity": "1",
+        "padding": "0px 16px",
+        "resize": "none",
+        "width": 400
+      },
+      "value": "Unavailable example"
+    },
+    {
+      "base": {
+        "background": "rgb(243, 243, 243)",
+        "border": "0px none rgb(20, 20, 20)",
+        "borderRadius": "4px 4px 0px 0px",
+        "color": "rgb(20, 20, 20)",
+        "font": "14px / 22.4px Roboto, Noto, sans-serif",
+        "height": 121.59375,
+        "opacity": "1",
+        "padding": "24px 0px 8px",
+        "resize": "none",
+        "width": 400
+      },
+      "host": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(20, 20, 20)",
+        "borderRadius": "0px",
+        "color": "rgb(20, 20, 20)",
+        "font": "14px / 22.4px Roboto, Noto, sans-serif",
+        "height": 141.59375,
+        "opacity": "1",
+        "padding": "0px",
+        "resize": "none",
+        "width": 400
+      },
+      "id": "readonly",
+      "label": {
+        "background": "rgb(243, 243, 243)",
+        "border": "0px none rgb(94, 94, 94)",
+        "borderRadius": "0px",
+        "color": "rgb(94, 94, 94)",
+        "font": "10px / 12px Roboto, Noto, sans-serif",
+        "height": 20,
+        "opacity": "1",
+        "padding": "8px 12px 0px",
+        "resize": "none",
+        "width": 392
+      },
+      "native": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(20, 20, 20)",
+        "borderRadius": "0px",
+        "color": "rgb(20, 20, 20)",
+        "font": "14px / 22.4px Roboto, Noto, sans-serif",
+        "height": 89.59375,
+        "opacity": "1",
+        "padding": "0px 16px",
+        "resize": "none",
+        "width": 400
+      },
+      "value": "Readable example"
+    },
+    {
+      "base": {
+        "background": "rgb(243, 243, 243)",
+        "border": "0px none rgb(20, 20, 20)",
+        "borderRadius": "4px 4px 0px 0px",
+        "color": "rgb(20, 20, 20)",
+        "font": "14px / 22.4px Roboto, Noto, sans-serif",
+        "height": 121.59375,
+        "opacity": "1",
+        "padding": "24px 0px 8px",
+        "resize": "none",
+        "width": 400
+      },
+      "host": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(20, 20, 20)",
+        "borderRadius": "0px",
+        "color": "rgb(20, 20, 20)",
+        "font": "14px / 22.4px Roboto, Noto, sans-serif",
+        "height": 141.59375,
+        "opacity": "1",
+        "padding": "0px",
+        "resize": "none",
+        "width": 400
+      },
+      "id": "invalid",
+      "label": {
+        "background": "rgb(243, 243, 243)",
+        "border": "0px none rgb(220, 49, 70)",
+        "borderRadius": "0px",
+        "color": "rgb(220, 49, 70)",
+        "font": "10px / 12px Roboto, Noto, sans-serif",
+        "height": 20,
+        "opacity": "1",
+        "padding": "8px 12px 0px",
+        "resize": "none",
+        "width": 392
+      },
+      "native": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(20, 20, 20)",
+        "borderRadius": "0px",
+        "color": "rgb(20, 20, 20)",
+        "font": "14px / 22.4px Roboto, Noto, sans-serif",
+        "height": 89.59375,
+        "opacity": "1",
+        "padding": "0px 16px",
+        "resize": "none",
+        "width": 400
+      },
+      "value": "Fictional value"
+    }
+  ],
+  "fontsReady": "loaded",
+  "reference": {
+    "frontend": "20261028.8",
+    "core": "2026.11.3",
+    "typography": "14px/1.6 Roboto, loaded",
+    "capture": "Synthetic original ha-textarea in local HA; six states; no persistence",
+    "canonicalSurfaceHeight": 121.59375,
+    "defaultRows": 4,
+    "defaultResize": "none",
+    "source": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-textarea.ts"
+  },
+  "viewport": {
+    "height": 996,
+    "width": 1728
+  },
+  "focusSnapshot": [
+    {
+      "focused": true,
+      "hostHeight": 121.59375,
+      "id": "empty",
+      "labelColor": "rgb(0, 154, 199)",
+      "labelFont": "10px / 12px Roboto, Noto, sans-serif",
+      "labelPadding": "8px 12px 0px"
+    },
+    {
+      "focused": false,
+      "hostHeight": 121.59375,
+      "id": "filled",
+      "labelColor": "rgb(94, 94, 94)",
+      "labelFont": "10px / 12px Roboto, Noto, sans-serif",
+      "labelPadding": "8px 12px 0px"
+    },
+    {
+      "focused": false,
+      "hostHeight": 121.59375,
+      "id": "placeholder",
+      "labelColor": "rgb(94, 94, 94)",
+      "labelFont": "10px / 12px Roboto, Noto, sans-serif",
+      "labelPadding": "8px 12px 0px"
+    },
+    {
+      "focused": false,
+      "hostHeight": 121.59375,
+      "id": "disabled",
+      "labelColor": "rgb(94, 94, 94)",
+      "labelFont": "10px / 12px Roboto, Noto, sans-serif",
+      "labelPadding": "8px 12px 0px"
+    },
+    {
+      "focused": false,
+      "hostHeight": 121.59375,
+      "id": "readonly",
+      "labelColor": "rgb(94, 94, 94)",
+      "labelFont": "10px / 12px Roboto, Noto, sans-serif",
+      "labelPadding": "8px 12px 0px"
+    },
+    {
+      "focused": false,
+      "hostHeight": 141.59375,
+      "id": "invalid",
+      "labelColor": "rgb(220, 49, 70)",
+      "labelFont": "10px / 12px Roboto, Noto, sans-serif",
+      "labelPadding": "8px 12px 0px"
+    }
+  ]
+}

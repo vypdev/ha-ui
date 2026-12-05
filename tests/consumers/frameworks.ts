@@ -1,3 +1,12 @@
+import {exerciseFrameworkSettings} from './settings.ts';
+import {exerciseFrameworkCompact} from './chips-badges.ts';
+import {exerciseFrameworkTooltip} from './tooltips.ts';
+import {exerciseFrameworkTransients} from './transients.ts';
+import {exerciseFrameworkInteractiveList} from './interactive-lists.ts';
+import {exerciseFrameworkRadio} from './radios.ts';
+import {exerciseFrameworkIconButton} from './icon-buttons.ts';
+import {exerciseFrameworkSwitch} from './switches.ts';
+import {exerciseFrameworkDisclosure} from './framework-disclosure.ts';
 import {exerciseFrameworkTextArea} from './textareas.ts';
 import {exerciseFrameworkFeedback} from './feedback.ts';
 import {exerciseFrameworkLayout} from './layouts.ts';
@@ -28,10 +37,15 @@ import type {HaTabs} from '@vypdev/ha-ui/tabs';
 const execute=promisify(execFile);
 export async function exerciseFrameworks(root:string,scratch:string,browser:Browser) {
   const sourceLock=parse(await readFile(join(root,'pnpm-lock.yaml'),'utf8'));
-  const results=[];
-  for (const framework of ['react','vue','angular','svelte']) {
+  const frameworks=['react','vue','angular','svelte'];
+  const prepare=async(framework:string)=>{
+    const started=performance.now();
     const folder=join(scratch,'consumer-'+framework);
     await cp(join(root,'tests/consumers/fixtures',framework),folder,{recursive:true});
+    await cp(join(root,'tests/consumers/data-table-fixture.ts'),join(folder,'data-table-fixture.ts'));
+    await cp(join(root,'tests/consumers/search-filters-fixture.ts'),join(folder,'search-filters-fixture.ts'));
+    await cp(join(root,'tests/consumers/picker-fixture.ts'),join(folder,'picker-fixture.ts'));
+    await cp(join(root,'tests/consumers/dashboard-fixture.ts'),join(folder,'dashboard-fixture.ts'));
     await fixtureFonts(root,folder);
     const lock=parse(await readFile(join(folder,'pnpm-lock.yaml'),'utf8'));
     const candidateArchives=[];
@@ -64,6 +78,21 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
     const compiler=framework==='svelte'?join(root,'node_modules/svelte-check/bin/svelte-check'):framework==='angular'?join(root,'node_modules/@angular/compiler-cli/bundles/src/bin/ngc.js'):join(folder,'node_modules/typescript/bin/tsc');
     const args=framework==='svelte'?['--tsconfig','tsconfig.json']:['-p','tsconfig.json'];
     await execute(process.execPath,[compiler,...args],{cwd:folder});
+    console.log('Prepared installed '+framework+' and strict compiler in '+Math.round(performance.now()-started)+'ms');
+    return{framework,folder,candidateArchives};
+  };
+  // Frozen offline inputs and compiler outputs are independent per consumer.
+  const prepared:Awaited<ReturnType<typeof prepare>>[]=[];
+  for(let offset=0;offset<frameworks.length;offset+=2){
+    const batch=await Promise.allSettled(frameworks.slice(offset,offset+2).map(prepare));
+    const failed=batch.find(result=>result.status==='rejected');
+    if(failed?.status==='rejected')throw failed.reason;
+    for(const result of batch)if(result.status==='fulfilled')prepared.push(result.value);
+  }
+  const exercise=async({framework,folder,candidateArchives}:typeof prepared[number],browser:Browser)=>{
+    const started=performance.now();
+    const timingsMs:Record<string,number>={};
+    const measure=async<T>(name:string,run:()=>Promise<T>):Promise<T>=>{const before=performance.now();try{return await run();}finally{timingsMs[name]=performance.now()-before;}};
     const plugins:Plugin[]=framework==='angular'?[{
       name:'official-angular-linker',enforce:'pre',
       async transform(code,id) {
@@ -90,14 +119,41 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
         assert.deepEqual([...new Set(nativeHostAttributes.map(row=>row.tag))].sort(),['vyp-ha-tabs','vyp-ha-field','vyp-ha-button','vyp-ha-select','vyp-ha-checkbox'].sort());
         for(const row of nativeHostAttributes){assert.equal(row.title,'Vue host attributes');assert.equal(row.description,'Installed Vue host attributes');assert.equal(row.proof,'forwarded');assert.equal(row.hidden,'none');assert.ok(row.visibleHeight>0);assert.deepEqual(row.whileHidden,row.before);}
       }
-      const textField=await exerciseField(page);
-      const button=await exerciseFrameworkButton(page,root,framework);
-      const select=await exerciseFrameworkSelect(page,root,framework);
-      const checkbox=await exerciseFrameworkCheckbox(page,root,framework);
-      const dialog=await exerciseFrameworkDialog(page,root,framework);
-      const card=await exerciseFrameworkCard(page,root,framework);
-      const layout=await exerciseFrameworkLayout(page,root,framework);
-      const feedback=await exerciseFrameworkFeedback(page,root,framework);
+      const textField=await measure('textField',()=>exerciseField(page));
+      const button=await measure('button',()=>exerciseFrameworkButton(page,root,framework));
+      const disclosure=await measure('disclosure',()=>exerciseFrameworkDisclosure(page));
+      const select=await measure('select',()=>exerciseFrameworkSelect(page,root,framework));
+      const checkbox=await measure('checkbox',()=>exerciseFrameworkCheckbox(page,root,framework));
+      const binarySwitch=await measure('binarySwitch',()=>exerciseFrameworkSwitch(page));
+      const iconButton=await measure('iconButton',()=>exerciseFrameworkIconButton(page));
+      const radio=await measure('radio',()=>exerciseFrameworkRadio(page));
+      const interactiveList=await measure('interactiveList',()=>exerciseFrameworkInteractiveList(page));
+      const tooltip=await measure('tooltip',()=>exerciseFrameworkTooltip(page));
+      const transients=await measure('transients',()=>exerciseFrameworkTransients(page));
+      const compact=await measure('compact',()=>exerciseFrameworkCompact(page));
+      const settings=await measure('settings',()=>exerciseFrameworkSettings(page));
+      const dialog=await measure('dialog',()=>exerciseFrameworkDialog(page,root,framework));
+      const card=await measure('card',()=>exerciseFrameworkCard(page,root,framework));
+      const layout=await measure('layout',()=>exerciseFrameworkLayout(page,root,framework));
+      const feedback=await measure('feedback',()=>exerciseFrameworkFeedback(page,root,framework));
+      const colorPicker=await measure('colorPicker',async()=>{
+        const trigger=page.getByRole('button',{name:/^Installed color picker/u});
+        await trigger.click();
+        const palette=page.getByRole('dialog',{name:'Installed color picker',exact:true});
+        const search=palette.getByRole('combobox',{name:'Search',exact:true});
+        await search.fill('transparent');
+        await palette.getByRole('status').filter({hasText:'No matching colors found'}).waitFor();
+        assert.equal(await palette.getByRole('option').count(),0);
+        await palette.getByRole('button',{name:'Clear search',exact:true}).press('Enter');
+        assert.equal(await search.inputValue(),'');
+        assert.equal(await search.evaluate(input=>input.matches(':focus')),true);
+        await search.fill('rgb(34, 51, 68)');
+        await palette.getByRole('option',{name:/Custom color.*rgb/u}).waitFor();
+        await search.press('Enter');
+        await palette.waitFor({state:'hidden'});
+        await page.getByRole('button',{name:'Installed color picker #223344',exact:true}).waitFor();
+        return {emptyStatus:true,clearRestoresFocus:true,controlledCustomColor:true};
+      });
       const navigationIcons=await assertBoundNavigationIcons(page);
       const nestedSelection=await page.locator('vyp-ha-tabs').evaluate(async host=>{
         const nested=document.createElement('vyp-ha-tabs');let bubbled=0;
@@ -125,7 +181,7 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
       assert.equal(await page.getByLabel('Selection events').textContent(),'1');
       await page.getByRole('button',{name:'Toggle disabled',exact:true}).click();
       await page.getByRole('tab',{name:'Resumen',exact:true}).focus();await page.keyboard.press('End');await page.keyboard.press('Enter');
-      await page.waitForFunction(()=>document.querySelector('output')!.textContent==='2');
+      await page.waitForFunction(()=>document.querySelector('output[aria-label="Selection events"]')!.textContent==='2');
       const retained=await page.locator('vyp-ha-tabs').elementHandle();assert.ok(retained);
       await page.getByRole('button',{name:'Toggle component',exact:true}).click();
       await page.locator('vyp-ha-tabs').waitFor({state:'detached'});
@@ -133,9 +189,9 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
       assert.equal(await page.getByLabel('Selection events').textContent(),'2','Unmounted adapter must not invoke a retained callback');
       await page.getByRole('button',{name:'Toggle component',exact:true}).click();
       await page.getByRole('tab',{name:'Resumen',exact:true}).click();
-      await page.waitForFunction(()=>document.querySelector('output')!.textContent==='3');
+      await page.waitForFunction(()=>document.querySelector('output[aria-label="Selection events"]')!.textContent==='3');
       await page.getByRole('tab',{name:'Tareas',exact:true}).click();
-      await page.waitForFunction(()=>document.querySelector('output')!.textContent==='4');
+      await page.waitForFunction(()=>document.querySelector('output[aria-label="Selection events"]')!.textContent==='4');
       await page.getByRole('button',{name:'Add task',exact:true}).waitFor({state:'visible'});
       await mkdir(join(root,'test-results'),{recursive:true});
       await page.locator('vyp-ha-tabs').screenshot({path:join(root,'test-results','packed-'+framework+'-dark-es.png')});
@@ -168,9 +224,23 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
         await notePage.locator('vyp-ha-textarea').screenshot({path:join(root,'test-results','packed-'+framework+'-textarea-dark-es-390.png')});
       }finally{await notePage.close();}
       assert.deepEqual(errors,[]);
-      results.push({framework,compiled:true,frozenOfflineInstall:true,noForeignFramework:true,candidateArchives,props:true,events:true,slots:true,disabled:true,runtimeSpanishAndTheme:true,keyboard:true,teardownAndRemount:true,nativeHostAttributes,navigationIcons,nestedSelectionIsolated:true,textArea,textField,button,select,checkbox,dialog,card,layout,feedback,browser:browser.version(),errors});
-      console.log('Packed '+framework+' compiler, bindings and real Chromium lifecycle passed');
+      console.log('Packed '+framework+' compiler, bindings and real Chromium lifecycle passed in '+Math.round(performance.now()-started)+'ms');
+      return {framework,timingsMs,compiled:true,frozenOfflineInstall:true,noForeignFramework:true,candidateArchives,props:true,events:true,slots:true,disabled:true,runtimeSpanishAndTheme:true,keyboard:true,teardownAndRemount:true,nativeHostAttributes,navigationIcons,nestedSelectionIsolated:true,textArea,textField,button,disclosure,select,checkbox,binarySwitch,iconButton,radio,interactiveList,tooltip,transients,compact,settings,dialog,card,layout,feedback,colorPicker,browser:browser.version(),errors};
     } finally {await page.close();await server.close();}
+  };
+  // Separate browser processes keep the two real keyboard and focus journeys isolated.
+  const second=await browser.browserType().launch();
+  try{
+    const results=[];
+    for(let offset=0;offset<prepared.length;offset+=2){
+      const batch=await Promise.allSettled(prepared.slice(offset,offset+2).map((fixture,index)=>
+        exercise(fixture,index===0?browser:second)));
+      const failed=batch.find(result=>result.status==='rejected');
+      if(failed?.status==='rejected')throw failed.reason;
+      for(const result of batch)if(result.status==='fulfilled')results.push(result.value);
+    }
+    return results;
+  }finally{
+    await second.close();
   }
-  return results;
 }

@@ -191,7 +191,10 @@ commit `1b2b7e5c6ce3ab4d50681c854892325530084c35`. The file SHA-256 is
 The [original SIL Open Font License 1.1](../LICENSES/Noto-Sans-Arabic-OFL-1.1.txt)
 is shipped with the catalog. The reference harness maps these bytes to the existing Noto
 fallback for Arabic code points in both original and candidate captures. This holds browser
-font input constant across runners. The SDK packages do not ship or fetch this font.
+font input constant across runners. The core package includes this face for consumers of
+`fonts.css`. The separate `fonts-roboto.css` stylesheet registers the four Roboto faces and
+leaves Arabic fallback to the browser. The installed Arabic sidebar comparison uses that
+stylesheet to reproduce the stock font selection. [Appearance contract](theme.md)
 
 ## Measured HA feedback
 

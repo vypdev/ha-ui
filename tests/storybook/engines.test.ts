@@ -1,10 +1,8 @@
+import type {HaDataTable} from '@vypdev/ha-ui/data-table';
 import assert from 'node:assert/strict';
-import {mkdir,mkdtemp,readdir,readFile,rm,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {createServer} from 'node:http';
-import {extname,join,resolve,sep} from 'node:path';
-import {tmpdir} from 'node:os';
-import {execFile} from 'node:child_process';
-import {promisify} from 'node:util';
+import {extname,resolve,sep} from 'node:path';
 import test from 'node:test';
 import {chromium,firefox,webkit,type Page} from 'playwright';
 import {exerciseInstalledCard} from '../consumers/cards.ts';
@@ -19,6 +17,7 @@ import {exerciseInstalledSelect} from '../consumers/selects.ts';
 import {exerciseCatalogForms} from './form-lifecycle.ts';
 import {waitForCatalogStory} from './lifecycle.ts';
 import {exerciseCatalogTextAreas} from './textareas.ts';
+import {isolatedMacFirefoxHome} from '../consumers/browser-environment.ts';
 
 async function visit(page:Page,origin:string,story:string,globals=''){
  await page.goto(origin+'/ha-ui/iframe.html?id='+story+'&viewMode=story'+globals);
@@ -57,31 +56,24 @@ async function serveStatic(build:string){
  return server;
 }
 
-async function isolatedMacFirefoxHome(){
- const ownedHome=await mkdtemp(join(tmpdir(),'ha-ui-firefox-home-'));
- return{env:{...process.env,CFFIXED_USER_HOME:ownedHome},dispose:async()=>{
-  // macOS adds deny-delete ACLs to its synthetic standard folders. Never follow links.
-  const directories=[ownedHome];
-  for(const directory of directories)for(const entry of await readdir(directory,{withFileTypes:true}))
-   if(entry.isDirectory())directories.push(join(directory,entry.name));
-  for(const directory of directories.reverse())await promisify(execFile)('/bin/chmod',['-N',directory]);
-  await rm(ownedHome,{recursive:true});
- }};
-}
+const engines={chromium,firefox,webkit};
+// Firefox can exceed 90 seconds for the full catalog on the self-hosted runner.
+const engineTimeout=120_000;
+const catalogTimeout=Object.keys(engines).length*engineTimeout+15_000;
 
-test('the compiled component families retain behavior in Chromium, Firefox and WebKit',{timeout:240_000},async t=>{
+test('the compiled component families retain behavior in Chromium, Firefox and WebKit',{timeout:catalogTimeout},async t=>{
  const build=resolve(process.env.STORYBOOK_OUTPUT_DIR??'build/storybook');
  const server=await serveStatic(build);
  try{
   const address=server.address();assert.ok(address&&typeof address==='object');
   const origin='http://127.0.0.1:'+address.port;
   const evidence:({engine:string;version:string}&Record<string,unknown>)[]=[];
-  for(const [engine,launcher] of Object.entries({chromium,firefox,webkit}))await t.test(engine,{timeout:90_000},async()=>{
+  for(const [engine,launcher] of Object.entries(engines))await t.test(engine,{timeout:engineTimeout},async()=>{
    // Firefox 157 on macOS otherwise resolves the personal app-data directory (Playwright #42768).
    const isolated=engine==='firefox'&&process.platform==='darwin'?await isolatedMacFirefoxHome():null;
    let browser:Awaited<ReturnType<typeof launcher.launch>>|undefined;
    try{
-    browser=await launcher.launch(isolated===null?{}:{env:isolated.env});
+    browser=await launcher.launch(isolated===null?{}:isolated.options);
     const page=await browser.newPage({viewport:{width:360,height:760},reducedMotion:'reduce'});
     const errors:string[]=[],external:string[]=[],badAssets:string[]=[];
     page.on('pageerror',error=>errors.push(error.message));
@@ -107,8 +99,289 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     await visit(page,origin,'feedback-status--default');
     const feedback=await exerciseInstalledFeedback(page);
     const textArea=await exerciseCatalogTextAreas(page,origin,resolve('test-results'),engine);
+    await visit(page,origin,'primitives-chip--default');await page.locator('vyp-ha-chip .primary').press('Space');await page.waitForFunction(()=>document.querySelector('vyp-ha-chip')!.state!.selected===false);
+    await visit(page,origin,'primitives-chip--input');await page.getByRole('button',{name:'Remove Living room',exact:true}).press('Enter');await page.waitForFunction(()=>document.querySelector('vyp-ha-chip')===null);await page.getByRole('button',{name:'Restore chip',exact:true}).click();await page.locator('vyp-ha-chip .remove').waitFor();
+    await visit(page,origin,'primitives-chip--toolbar','&globals=locale:en;theme:light;motion:reduced');
+    const toolbar=page.getByRole('toolbar',{name:'Area filters'}), livingRoom=toolbar.getByRole('button',{name:'Living room',exact:true});
+    await livingRoom.press('End');const removal=toolbar.getByRole('button',{name:'Remove kitchen',exact:true});
+    assert.equal(await removal.evaluate(button=>button.matches(':focus')),true);
+    await page.keyboard.press('Enter');await removal.waitFor({state:'detached'});
+    assert.equal(await toolbar.locator(':scope > vyp-ha-chip[tabindex="0"]').count(),1);
+    await visit(page,origin,'primitives-badge--default');assert.equal(await page.locator('vyp-ha-badge button,[role=button]').count(),0);
+    await visit(page,origin,'primitives-badge--icon-only','&globals=locale:es;theme:dark;width:narrow;motion:reduced');await page.evaluate(()=>{const host=document.querySelector('vyp-ha-badge')!;host.setAttribute('data-native-requests','0');host.addEventListener('ha-badge-request',()=>host.setAttribute('data-native-requests',String(Number(host.getAttribute('data-native-requests'))+1)));});await page.getByRole('button',{name:'Detalles de la aplicación',exact:true}).press('Space');assert.equal(await page.locator('vyp-ha-badge').getAttribute('data-native-requests'),'1');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    const compact={nativeFilterKeyboard:true,applicationRemovalAndRestore:true,chipSetToolbar:true,inertBadgeStatus:true,namedSpanishDarkBadgeKeyboard:true,noDocumentOverflow:true};
+    await visit(page,origin,'composition-settings--default','&globals=locale:en;theme:light;motion:reduced');
+    const settingsField=page.getByRole('textbox',{name:'Application name',exact:true});await settingsField.fill('Studio');await page.getByRole('button',{name:'Save',exact:true}).click();await page.getByRole('status').filter({hasText:'Preferences saved in this example.'}).waitFor();
+    assert.deepEqual(await page.locator('form').evaluate(form=>[...new FormData(form as HTMLFormElement)]),[['application-name','Studio'],['notifications','on']]);
+    await visit(page,origin,'composition-settings--narrow','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
+    await page.getByRole('textbox',{name:'Nombre de la aplicación',exact:true}).waitFor();
+    assert.equal(await page.locator('vyp-ha-form-row').first().evaluate(host=>getComputedStyle(host.shadowRoot!.querySelector('.row')!).flexDirection),'column');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    const settings={nativeControlledField:true,nativeFormSubmission:true,narrow320:true,localizedSpanishDark:true};
+
+    await visit(page,origin,'feedback-progress--indeterminate','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
+    const bar=page.getByRole('progressbar',{name:'Progreso de importación',exact:true});
+    assert.equal(await bar.getAttribute('aria-valuenow'),null);
+    assert.deepEqual(await bar.evaluate(track=>{
+      const fill=track.querySelector<HTMLElement>('.indicator')!;
+      return [getComputedStyle(fill).animationName,fill.offsetWidth===(track as HTMLElement).offsetWidth];
+    }),['none',true]);
+    await visit(page,origin,'composition-sections--narrow','&globals=locale:es;theme:dark;width:narrow');
+    const dashboard=page.getByRole('region',{name:'Resumen del hogar',exact:true});
+    await dashboard.waitFor();
+    await page.locator('vyp-ha-sections').getByRole('heading',{name:'Iluminación',exact:true}).waitFor();
+    assert.equal(await dashboard.locator('.cell[part=card]').count(),4);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    assert.equal(await dashboard.locator('.cell[part=card]').first().evaluate(cell=>cell.getBoundingClientRect().width),await dashboard.evaluate(region=>region.getBoundingClientRect().width));
+    await visit(page,origin,'composition-sections--double-width','&globals=locale:es;theme:dark');
+    const double = page.locator('vyp-ha-sections');
+    const tracks = double.locator('[part=sections]');
+    await double.evaluate(host => {host.style.inlineSize = '600px';});
+    assert.equal(await tracks.evaluate(grid => getComputedStyle(grid).getPropertyValue('--tracks').trim()), '24');
+    await double.evaluate(host => {host.style.inlineSize = '320px'; host.setAttribute('dir', 'rtl');});
+    assert.equal(await tracks.evaluate(grid => getComputedStyle(grid).getPropertyValue('--tracks').trim()), '12');
+    assert.deepEqual(await double.getByRole('heading', {level: 3}).allTextContents(), ['Clima', 'Iluminación', 'Energía', 'Entrada']);
+    await visit(page,origin,'composition-sections--dashboard','&globals=locale:es;theme:dark;width:narrow');
+    const sectionsView=page.locator('vyp-ha-sections-view');
+    const sectionsRegion=sectionsView.getByRole('region',{name:'Resumen del hogar',exact:true});
+    await sectionsView.getByText('3 luces encendidas',{exact:true}).waitFor();
+    assert.equal(await sectionsRegion.locator('[part=section]').count(),4);
+    assert.equal(await sectionsRegion.evaluate(region=>getComputedStyle(region).getPropertyValue('--columns').trim()),'1');
+    await visit(page,origin,'composition-application-shell--narrow','&globals=locale:es;theme:light;width:narrow');
+    const drawerButton=page.getByRole('button',{name:'Abrir menú',exact:true});
+    await drawerButton.click();
+    const modal=page.getByRole('dialog',{name:'Navegación',exact:true});
+    await modal.waitFor();
+    assert.equal(await modal.evaluate(dialog=>dialog.matches(':modal')),true);
+    await page.keyboard.press('Escape');
+    await modal.waitFor({state:'hidden'});
+    assert.equal(await drawerButton.getAttribute('aria-expanded'),'false');
+    await visit(page,origin,'composition-application-shell--embedded');
+    assert.equal(await page.locator('vyp-ha-app-shell').getByRole('navigation').count(),0);
+    const nativeDashboard={staticUnknownProgress:true,spanReflow:true,doubleWidthDesktopAndCompactRtl:true,localizedSpanishDark:true,modalAndEmbeddedShell:true};
+
+    await visit(page,origin,'forms-number-field--default','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
+    const spinbutton=page.getByRole('spinbutton',{name:'Temperatura objetivo',exact:true});
+    assert.equal(await spinbutton.inputValue(),'21.5');
+    await spinbutton.press('ArrowUp');
+    await spinbutton.press('ArrowUp');
+    assert.equal(await spinbutton.inputValue(),'22.5');
+    await page.getByRole('button',{name:'Guardar temperatura',exact:true}).click();
+    await page.getByText('22,5 °C',{exact:true}).waitFor();
+    await page.getByRole('button',{name:'Restablecer temperatura',exact:true}).click();
+    await page.waitForFunction(()=>document.querySelector('vyp-ha-number-field')?.shadowRoot?.querySelector('input')?.valueAsNumber===21.5);
+    assert.equal(await spinbutton.inputValue(),'21.5');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    const numberField={nativeStep:true,nativeFormSubmission:true,nativeReset:true,localizedSpanishDark:true};
+
+    await visit(page,origin,'forms-date-field--right-to-left','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
+    const date=page.getByRole('combobox',{name:'Fecha de inicio',exact:true});
+    assert.equal(await date.inputValue(),'29/2/2024');
+    await date.press('Enter');
+    const calendar=page.getByRole('dialog');
+    await calendar.waitFor();
+    assert.equal(await calendar.getAttribute('data-mode'),'sheet');
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('Enter');
+    assert.equal(await calendar.locator('[data-date="2024-03-01"]').getAttribute('aria-pressed'),'true');
+    await calendar.getByRole('button',{name:'OK',exact:true}).click();
+    await calendar.waitFor({state:'hidden'});
+    await page.getByRole('button',{name:'Guardar fecha',exact:true}).click();
+    await page.getByText('2024-03-01',{exact:true}).waitFor();
+    await page.getByRole('button',{name:'Restablecer fecha',exact:true}).click();
+    await page.waitForFunction(()=>document.querySelector('vyp-ha-date-field')?.shadowRoot?.querySelector('input')?.value==='28/2/2024');
+    await page.setViewportSize({width:960,height:900});
+    await date.press('Space');
+    await calendar.waitFor();
+    assert.equal(await calendar.getAttribute('data-mode'),'anchored');
+    await page.keyboard.press('Escape');
+    await calendar.waitFor({state:'hidden'});
+    assert.equal(await date.evaluate(input=>input.getRootNode() instanceof ShadowRoot&&(input.getRootNode() as ShadowRoot).activeElement===input),true);
+    await page.setViewportSize({width:360,height:760});
+    const dateField={localizedSpanishDark:true,leapBoundary:true,rtlKeys:true,nativeFormAndReset:true,modes:['sheet','anchored'],focusRestored:true};
+
+    await visit(page,origin,'forms-time-field--milliseconds','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
+    const time=page.getByRole('group',{name:'Hora de inicio',exact:true});
+    const minutes=time.getByRole('spinbutton',{name:'Minutos',exact:true});
+    const milliseconds=time.getByRole('spinbutton',{name:'Milisegundos',exact:true});
+    assert.equal(await milliseconds.inputValue(),'070');
+    await minutes.fill('61');
+    await minutes.press('Enter');
+    assert.equal(await minutes.getAttribute('aria-invalid'),'true');
+    await minutes.fill('15');
+    await minutes.press('Enter');
+    await page.waitForFunction(()=>new FormData(document.querySelector('form')!).get('time')==='17:15:59.07');
+    await page.getByRole('button',{name:'Guardar hora',exact:true}).click();
+    await page.getByText('17:15:59.07',{exact:true}).waitFor();
+    await page.getByRole('button',{name:'Restablecer hora',exact:true}).click();
+    await page.waitForFunction(()=>new FormData(document.querySelector('form')!).get('time')==='08:05');
+    const timeField={nativeSpinbuttons:true,localizedSpanishDark:true,invalidCorrection:true,literalPrecision:true,nativeFormAndReset:true};
+
+    await visit(page,origin,'forms-date-range--timed-range','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
+    const range=page.locator('vyp-ha-date-range-field');
+    const rangeTrigger=range.locator('#trigger');
+    const rangeDialog=range.getByRole('dialog',{name:'Seleccionar intervalo de fechas'});
+    assert.equal(await rangeDialog.getAttribute('data-mode'),'sheet');
+    assert.ok(await rangeDialog.locator('.preset-chips').isVisible());
+    const startMinutes=rangeDialog.getByRole('group',{name:'Tiempo desde',exact:true}).getByRole('spinbutton',{name:'Minutos',exact:true});
+    await startMinutes.fill('61');
+    await startMinutes.press('Enter');
+    assert.equal(await startMinutes.getAttribute('aria-invalid'),'true');
+    await startMinutes.fill('20');
+    await startMinutes.press('Enter');
+    await rangeDialog.getByRole('button',{name:'Seleccionar',exact:true}).click();
+    await rangeDialog.waitFor({state:'hidden'});
+    await page.waitForFunction(()=>JSON.parse(String(new FormData(document.querySelector('form')!).get('window'))).start.time==='08:20');
+    assert.ok(await rangeTrigger.evaluate(control=>(control.getRootNode() as ShadowRoot).activeElement===control));
+    await page.setViewportSize({width:960,height:900});
+    await rangeTrigger.press('Enter');
+    assert.equal(await rangeDialog.getAttribute('data-mode'),'anchored');
+    assert.ok(await rangeDialog.locator('.preset-list').isVisible());
+    await rangeDialog.getByRole('button',{name:'Solo hoy',exact:true}).click();
+    await rangeDialog.waitFor({state:'hidden'});
+    await page.waitForFunction(()=>JSON.parse(String(new FormData(document.querySelector('form')!).get('window'))).start.date==='2024-02-29');
+    await page.getByRole('button',{name:'Restablecer intervalo',exact:true}).click();
+    await page.waitForFunction(()=>JSON.parse(String(new FormData(document.querySelector('form')!).get('window'))).start.time==='08:05');
+    await page.setViewportSize({width:360,height:760});
+    const dateRangeField={modes:['sheet','anchored'],localizedSpanishDark:true,presetListAndChips:true,timeCorrection:true,nativeFormAndReset:true,focusRestored:true};
+
+    await visit(page,origin,'tables-data-table--compact','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
+    const table=page.getByRole('table',{name:'Dispositivos de la integración',exact:true});
+    assert.equal(await table.getByRole('columnheader',{name:'Área',exact:true}).count(),0);
+    assert.equal(await table.locator('.row.header').evaluate(row=>row.getBoundingClientRect().height),57);
+    assert.equal(await table.locator('.data-row').first().evaluate(row=>row.getBoundingClientRect().height),72);
+    await page.getByRole('button',{name:'Ordenar por',exact:true}).press('Enter');
+    await page.getByRole('menuitem',{name:'Entidad',exact:true}).click();
+    await table.locator('[aria-sort=ascending]').waitFor();
+    await page.getByRole('button',{name:'Acceder al modo de selección',exact:true}).click();
+    const plug=table.getByRole('checkbox',{name:'Seleccionar Smart plug',exact:true});
+    await plug.press('Space');
+    await page.waitForFunction(()=>document.querySelector<HaDataTable>('vyp-ha-data-table')?.state?.selected.includes('plug'));
+    await page.getByRole('button',{name:'Página siguiente',exact:true}).click();
+    await page.getByText('Página 2 de 2',{exact:true}).waitFor();
+    await page.getByRole('button',{name:'Página anterior',exact:true}).click();
+    await plug.waitFor();
+    assert.equal(await plug.isChecked(),true);
+    const rowActions=table.getByRole('button',{name:'Acciones · Smart plug',exact:true});
+    await rowActions.click();
+    await page.getByRole('menuitem',{name:'Detalles',exact:true}).click();
+    await page.getByText('plug · details',{exact:true}).waitFor();
+    const dataTable={compactGeometry:true,localizedSpanishDark:true,sortMenu:true,groupedPages:true,keyboardSelection:true,rowAction:true};
+
+    await visit(page,origin,'tables-search-and-filters--open','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
+    const filterDialog=page.getByRole('dialog',{name:'Filtros',exact:true});
+    await filterDialog.waitFor();
+    assert.equal(await filterDialog.evaluate(dialog=>dialog.matches(':modal')&&getComputedStyle(dialog).direction==='rtl'),true);
+    await filterDialog.getByRole('button',{name:'Quitar filtros',exact:true}).click();
+    await filterDialog.getByRole('button',{name:'Cerrar',exact:true}).press('Escape');
+    await filterDialog.waitFor({state:'hidden'});
+    const filters=page.getByRole('button',{name:'Filtros',exact:true});
+    assert.equal(await filters.evaluate(button=>button.matches(':focus')),true);
+    const search=page.getByRole('searchbox',{name:'Buscar dispositivos',exact:true});
+    await search.fill('Lámpara');
+    await page.getByText('1 resultado',{exact:true}).waitFor();
+    const results=page.getByRole('table',{name:'Dispositivos de la integración',exact:true});
+    await results.getByRole('button',{name:'Lámpara',exact:true}).click();
+    const lastAction=page.locator('output[aria-label="Última acción"]');
+    await lastAction.filter({hasText:'Lámpara'}).waitFor();
+    await search.press('Escape');
+    assert.equal(await search.inputValue(),'');
+    await filters.click();
+    await filterDialog.getByRole('checkbox',{name:'Despacho',exact:true}).press('Space');
+    await filterDialog.getByRole('button',{name:'Mostrar resultados (1)',exact:true}).click();
+    await results.getByRole('button',{name:'Ventilador',exact:true}).waitFor();
+    await page.getByRole('button',{name:'Añadir dispositivo',exact:true}).click();
+    await lastAction.filter({hasText:'Añadir dispositivo'}).waitFor();
+    await page.setViewportSize({width:960,height:900});
+    await visit(page,origin,'tables-search-and-filters--open','&globals=locale:es;theme:dark;width:wide;motion:reduced');
+    await page.getByRole('complementary',{name:'Filtros',exact:true}).waitFor();
+    assert.equal(await filterDialog.count(),0);
+    const searchFilters={spanishDarkAndRtl:true,narrowModalAndFocusReturn:true,dockedPanel:true,searchAndClear:true,filterAndResult:true,actions:true};
+
+    await visit(page,origin,'home-assistant-pickers--entity','&globals=locale:es;theme:dark;width:wide;motion:reduced');
+    const entityTrigger=page.getByRole('button',{name:/^Entidad /});
+    await entityTrigger.click();
+    const entityPanel=page.getByRole('dialog',{name:'Entidad',exact:true});
+    assert.equal(await entityPanel.evaluate(panel=>panel.matches(':popover-open')),true);
+    const entitySearch=entityPanel.getByRole('combobox',{name:'Buscar',exact:true});
+    await entitySearch.fill('persiana');
+    await entityPanel.getByRole('option',{name:/Persiana.*No disponible/}).waitFor();
+    await entitySearch.press('Enter');
+    await entityPanel.waitFor({state:'hidden'});
+    await page.getByRole('button',{name:/^Entidad Persiana/}).waitFor();
+    assert.equal(await entityTrigger.evaluate(button=>button.matches(':focus')),true);
+    await page.setViewportSize({width:360,height:760});
+    await visit(page,origin,'home-assistant-pickers--area','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
+    await page.getByRole('button',{name:/^Área Cocina/}).click();
+    const areaPanel=page.getByRole('dialog',{name:'Área',exact:true});
+    assert.equal(await areaPanel.evaluate(panel=>panel.matches(':modal')&&getComputedStyle(panel).direction==='rtl'),true);
+    assert.equal(await areaPanel.getByRole('option',{name:'Despacho',exact:true}).getAttribute('aria-disabled'),'true');
+    await areaPanel.getByRole('combobox',{name:'Buscar',exact:true}).press('Escape');
+    await areaPanel.waitFor({state:'hidden'});
+    await visit(page,origin,'home-assistant-pickers--icon','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
+    await page.getByRole('button',{name:/^Icono Bombilla/}).click();
+    const iconPanel=page.getByRole('dialog',{name:'Icono',exact:true});
+    const iconSearch=iconPanel.getByRole('combobox',{name:'Buscar',exact:true});
+    await iconSearch.fill('weather');
+    assert.match(await iconPanel.getByRole('option',{name:'Sol',exact:true}).locator('path').getAttribute('d')??'',/^M/u);
+    await iconSearch.press('Enter');
+    await page.getByRole('button',{name:/^Icono Sol/}).waitFor();
+    const pickers={localizedEntity:true,unavailableStatus:true,rtlAreaSheet:true,disabledArea:true,iconAliasAndSafePath:true};
+
+    const dashboardGlobals='&globals=locale:es;theme:dark;width:narrow;motion:reduced';
+    await visit(page,origin,'home-assistant-dashboard-presentation--horizontal',dashboardGlobals);
+    const climate=page.getByRole('heading',{name:'Climatización',level:2});
+    assert.equal(await climate.evaluate(element=>getComputedStyle(element).fontSize),'16px');
+    const temperature=page.getByRole('article',{name:'Temperatura interior'});
+    assert.equal(await temperature.evaluate(element=>element.getBoundingClientRect().height),56);
+    assert.equal(await temperature.locator('.icon-shape').evaluate(element=>element.getBoundingClientRect().width),36);
+    assert.equal(await temperature.locator('bdi').textContent(),'21,5 °C');
+    await visit(page,origin,'home-assistant-dashboard-presentation--unavailable',dashboardGlobals);
+    assert.equal(await temperature.getAttribute('data-unavailable'),'');
+    assert.equal(await temperature.locator('bdi').textContent(),'No disponible');
+    await visit(page,origin,'home-assistant-dashboard-presentation--right-to-left',dashboardGlobals);
+    assert.equal(await temperature.evaluate(element=>getComputedStyle(element).direction),'rtl');
+    assert.equal(await temperature.getAttribute('data-vertical'),'');
+    await visit(page,origin,'home-assistant-dashboard-presentation--interactive',dashboardGlobals);
+    const result=page.locator('output[aria-label="Última acción"]');
+    const toggleTile=page.getByRole('button',{name:/^Temperatura interior /});
+    assert.equal(await toggleTile.getAttribute('aria-pressed'),'true');
+    await toggleTile.press('Enter');
+    await result.filter({hasText:'Detalles'}).waitFor();
+    assert.equal(await toggleTile.getAttribute('aria-pressed'),'false');
+    await page.getByRole('button',{name:'Ajustar temperatura',exact:true}).click();
+    await result.filter({hasText:'Ajustar temperatura'}).waitFor();
+    assert.equal(await temperature.getAttribute('data-active'),'');
+    await page.getByRole('button',{name:'Opciones',exact:true}).press('Space');
+    await result.filter({hasText:'Opciones'}).waitFor();
+    assert.equal(await toggleTile.getAttribute('aria-pressed'),'false');
+    const dashboardPresentation={tileGeometry:true,localizedUnits:true,unavailable:true,rtlVertical:true,nativeIndependentActions:true};
+
+    await visit(page,origin,'forms-slider--right-to-left','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
+    const slider=page.getByRole('slider',{name:'Brillo',exact:true});
+    assert.equal(await slider.inputValue(),'65');
+    await slider.press('ArrowRight');
+    assert.equal(await slider.inputValue(),'60');
+    await slider.press('Home');
+    assert.equal(await slider.inputValue(),'0');
+    await slider.press('End');
+    assert.equal(await slider.inputValue(),'100');
+    await page.getByRole('button',{name:'Restablecer brillo',exact:true}).click();
+    await page.waitForFunction(()=>new FormData(document.querySelector('form')!).get('brightness')==='50');
+    const sliderField={nativeRtlKeys:true,homeEnd:true,nativeReset:true};
+
+    await visit(page,origin,'feedback-toast--viewport','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
+    const notice=page.locator('vyp-ha-toast');
+    await notice.getByRole('status').getByText('Ajustes guardados.',{exact:true}).waitFor();
+    assert.equal(await notice.locator('[part=toast]').evaluate(panel=>panel.matches(':popover-open')),true);
+    await notice.getByRole('button',{name:'Cerrar aviso',exact:true}).press('Space');
+    await notice.locator('[part=toast]').waitFor({state:'hidden'});
+    await page.getByRole('button',{name:'Mostrar aviso',exact:true}).press('Enter');
+    await notice.getByRole('status').getByText('Ajustes guardados.',{exact:true}).waitFor();
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    const toastNotice={nativeTopLayer:true,spanish:true,keyboardCloseAndReopen:true};
+
     assert.deepEqual({errors,external,badAssets},{errors:[],external:[],badAssets:[]});
-    evidence.push({engine,version:browser.version(),panels,overflow,forms,implicitSubmit,decimalField,textArea,checkbox,select,dialog,card,layout,feedback,errors,external,badAssets});
+    evidence.push({engine,version:browser.version(),panels,overflow,forms,implicitSubmit,decimalField,textArea,checkbox,select,dialog,card,layout,feedback,compact,settings,nativeDashboard,numberField,dateField,dateRangeField,dataTable,searchFilters,pickers,dashboardPresentation,timeField,sliderField,toastNotice,errors,external,badAssets});
    }finally{await browser?.close();await isolated?.dispose();}
   });
   assert.equal(evidence.length,3,'Every supported browser family must pass');

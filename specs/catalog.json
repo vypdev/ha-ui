@@ -7,12 +7,13 @@
       "status": "proposed",
       "scope": "One DOM component implementation with React, Vue, Angular and Svelte adapters, direct Lit/DOM use, shared Storybook and verified Gateway/Domus adoption. Partial source; no complete capability or release accepted.",
       "owner": "vypdev maintainers; Efrain Espada (accountable product/publication owner)",
-      "lastVerified": "2026-11-05",
+      "lastVerified": "2026-11-30",
       "specs": [
         "specs/shared-ui-foundation.md",
         "specs/shared-ui-framework-delivery.md",
         "specs/numeric-text-field.md",
-        "specs/multiline-textarea.md"
+        "specs/multiline-textarea.md",
+        "specs/native-ui-kit.md"
       ],
       "workflows": [
         ".github/workflows/copilot_issue.yml",
@@ -45,7 +46,10 @@
         "packages/core/src/components/feedback.ts",
         "packages/core/src/feedback-contracts.ts",
         "packages/core/src/textarea-contracts.ts",
-        "packages/core/src/components/textarea.ts"
+        "packages/core/src/components/textarea.ts",
+        "packages/core/styles/theme.css",
+        "packages/core/styles/fonts.css",
+        "packages/core/styles/fonts-roboto.css"
       ],
       "code": [
         "packages/core/src/contracts.ts",
@@ -139,7 +143,17 @@
         "packages/svelte/src/TextArea.svelte",
         "packages/vue/src/text-area.ts",
         "stories/textarea.example.ts",
-        "stories/textarea.stories.ts"
+        "stories/textarea.stories.ts",
+        "packages/core/src/cohort.ts",
+        "packages/core/src/components/registration.ts",
+        "tooling/component-cohort.mjs",
+        "packages/core/styles/theme.css",
+        "packages/core/styles/fonts.css",
+        "packages/core/styles/fonts-roboto.css",
+        "packages/core/styles/theme.d.ts",
+        "packages/core/styles/fonts.d.ts",
+        "tooling/theme-assets.mjs",
+        "tooling/original-controls.mjs"
       ],
       "tests": [
         "tests/contracts/core.test.ts",
@@ -357,7 +371,46 @@
         "tests/consumers/lit-textarea-client.ts",
         "tests/consumers/textareas.ts",
         "tests/contracts/textarea.test.ts",
-        "tests/storybook/textareas.ts"
+        "tests/storybook/textareas.ts",
+        "tests/component-cohort.test.mjs",
+        "tests/contracts/component-registration.test.ts",
+        "tests/consumers/coexistence.ts",
+        "tests/consumers/fixtures/coexistence/client.ts",
+        "tests/consumers/fixtures/coexistence/index.html",
+        "tests/consumers/browser-environment.ts",
+        "tests/theme-assets.test.mjs",
+        "tests/browser/theme.test.ts",
+        "tests/consumers/foundation.ts",
+        "tests/browser/select-containment.test.ts",
+        "tests/browser/textarea-parity.test.ts",
+        "tests/browser/button-disclosure.test.ts",
+        "tests/consumers/framework-disclosure.ts",
+        "tests/consumers/disclosure.ts",
+        "tests/theme-assets-generator.test.mjs",
+        "tests/original-controls/package.json",
+        "tests/original-controls/pnpm-workspace.yaml",
+        "tests/original-controls/pnpm-lock.yaml",
+        "tests/original-controls/.npmrc",
+        "tests/original-controls/tsconfig.json",
+        "tests/original-controls/assets.d.ts",
+        "tests/original-controls/index.html",
+        "tests/original-controls/entry.ts",
+        "tests/original-controls/fixture.css",
+        "tests/original-controls/manifest.json",
+        "tests/original-controls/upstream/common/dom/fire_event.ts",
+        "tests/original-controls/upstream/common/style/derived-css-vars.ts",
+        "tests/original-controls/upstream/components/ha-switch.ts",
+        "tests/original-controls/upstream/data/haptics.ts",
+        "tests/original-controls/upstream/resources/theme/color/color.globals.ts",
+        "tests/original-controls/upstream/resources/theme/color/core.globals.ts",
+        "tests/original-controls/upstream/resources/theme/color/semantic.globals.ts",
+        "tests/original-controls/upstream/resources/theme/color/wa.globals.ts",
+        "tests/original-controls/upstream/resources/theme/core.globals.ts",
+        "tests/original-controls/upstream/resources/theme/main.globals.ts",
+        "tests/original-controls/upstream/resources/theme/semantic.globals.ts",
+        "tests/original-controls/upstream/resources/theme/typography.globals.ts",
+        "tests/original-controls/upstream/resources/theme/wa.globals.ts",
+        "tests/original-controls.test.mjs"
       ],
       "documentation": [
         "README.md",
@@ -395,7 +448,20 @@
         "docs/migration.md",
         "examples/consumers/README.md",
         "docs/textarea-contract.md",
-        "docs/evidence/multiline-textarea.json"
+        "docs/evidence/multiline-textarea.json",
+        "docs/component-cohort.md",
+        "docs/evidence/native-ui-kit.json",
+        "docs/theme.md",
+        "docs/evidence/theme-reference.json",
+        "docs/native-controls.md",
+        "docs/evidence/textarea-reference.json",
+        "packages/core/LICENSES/Roboto-Apache-2.0.txt",
+        "packages/core/LICENSES/Noto-Sans-Arabic-OFL-1.1.txt",
+        "tests/original-controls/README.md",
+        "tests/original-controls/NOTICE",
+        "tests/original-controls/LICENSES/Home-Assistant-Apache-2.0.txt",
+        "tests/original-controls/LICENSES/Noto-Sans-Arabic-OFL-1.1.txt",
+        "docs/evidence/ha-switch-reference.json"
       ],
       "readiness": {
         "status": "draft",
@@ -406,7 +472,7 @@
           "Storybook Pages delivery and human UX review",
           "Actual Gateway and Domus adoption"
         ],
-        "implementationEvidence": "Partial: navigation/panels, field, button, typed single/multiple select and boolean checkbox have four real bindings and compiled packed consumers. The60-story catalog has128 accessibility combinations; original HA navigation/overflow/button/filled-field comparisons are recorded separately. The full SSR/browser matrix, remaining families/select calibration, publication/hosting and both application adoptions remain required."
+        "implementationEvidence": "The native-kit preview implements the approved common controls, page composition, HA presentation components and context bridges. Product CI at 632fbd6 passed 3199 source tests with full coverage, installed core and four bindings, production SSR, three browser engines, three reference pages and the original catalog validator. The evidence records independent visual differences and outstanding checks for the full 61-case inventory. Remaining gates include exact first-Tab Chip paint on windowed Chromium/Linux, whole-page visual agreement, physical device and Companion checks, the Copilot assessment, publication and adoption. See docs/evidence/native-ui-kit.json."
       }
     }
   ]

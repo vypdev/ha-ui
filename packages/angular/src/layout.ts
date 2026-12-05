@@ -1,3 +1,5 @@
+import type {SectionsState, SectionsViewState} from '@vypdev/ha-ui/sections-contracts';
+import type {HaSections, HaSectionsView} from '@vypdev/ha-ui/sections';
 import {Component,ElementRef,Input,Renderer2,inject,type OnChanges} from '@angular/core';
 import type {GridState,RowState} from '@vypdev/ha-ui/layout-contracts';
 import type {HaGrid,HaRow} from '@vypdev/ha-ui/layout';
@@ -14,4 +16,26 @@ export class Grid implements OnChanges {
  readonly #host=inject<ElementRef<HaGrid>>(ElementRef).nativeElement;
  readonly #renderer=inject(Renderer2);
  ngOnChanges():void{this.#renderer.setProperty(this.#host,'state',this.state);}
+}
+
+@Component({selector: 'vyp-ha-sections', standalone: true, template: '<ng-content />'})
+export class Sections implements OnChanges {
+  @Input({required: true}) state!: SectionsState;
+  readonly #host = inject<ElementRef<HaSections>>(ElementRef).nativeElement;
+  readonly #renderer = inject(Renderer2);
+
+  ngOnChanges(): void {
+    this.#renderer.setProperty(this.#host, 'state', this.state);
+  }
+}
+
+@Component({selector: 'vyp-ha-sections-view', standalone: true, template: '<ng-content />'})
+export class SectionsView implements OnChanges {
+  @Input({required: true}) state!: SectionsViewState;
+  readonly #host = inject<ElementRef<HaSectionsView>>(ElementRef).nativeElement;
+  readonly #renderer = inject(Renderer2);
+
+  ngOnChanges(): void {
+    this.#renderer.setProperty(this.#host, 'state', this.state);
+  }
 }

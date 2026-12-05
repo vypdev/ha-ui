@@ -1,0 +1,16 @@
+import type {Meta,StoryObj} from '@storybook/web-components-vite';
+import {expect,waitFor} from 'storybook/test';
+import {initialArgs,renderExample,type Args} from './expansion.example.js';
+import type {HaExpansion} from '@vypdev/ha-ui/expansion';
+const meta={title:'Surfaces/Expansion',component:'vyp-ha-expansion',tags:['autodocs'],args:initialArgs,argTypes:{last:{table:{disable:true}}},parameters:{docs:{description:{component:'A controlled native disclosure and real named region. Collapsing keeps application content and form values, removes it from navigation and safely returns owned focus. Secondary actions stay independent.'}}},render:renderExample} satisfies Meta<Args>;
+export default meta;type Story=StoryObj<Args>;
+const open:NonNullable<Story['play']>=async({canvasElement})=>{const host=canvasElement.querySelector<HaExpansion>('vyp-ha-expansion')!;await host.updateComplete;host.shadowRoot!.querySelector<HTMLButtonElement>('.summary')!.click();await waitFor(()=>expect(host.state!.expanded).toBe(true));};
+export const Default:Story={};
+export const Expanded:Story={play:open};
+export const Outlined:Story={args:{outlined:true},play:open};
+export const WithActions:Story={args:{actions:true,leading:true},play:open};
+export const LeftChevron:Story={args:{leftChevron:true},play:open};
+export const Disabled:Story={args:{disabled:true}};
+export const Canceled:Story={args:{cancel:true},play:async({canvasElement})=>{const host=canvasElement.querySelector<HaExpansion>('vyp-ha-expansion')!;await host.updateComplete;host.shadowRoot!.querySelector<HTMLButtonElement>('.summary')!.click();await waitFor(()=>expect(canvasElement.querySelector('[role=status]')!.textContent).not.toBe('Ready.'));expect(host.state!.expanded).toBe(false);}};
+export const Rtl:Story={args:{rtl:true,actions:true},play:open};
+export const SpanishDarkNarrow:Story={args:{longLabel:true,outlined:true},globals:{locale:'es',theme:'dark',width:'narrow',motion:'reduced'},play:open};

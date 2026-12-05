@@ -42,6 +42,17 @@ test('renders inert label/help/placeholder/error text and connects accessible de
   expect(field.shadowRoot!.getElementById('error')!.textContent).toBe('Review <b>this</b>');
   field.state=model();await field.updateComplete;expect(input(field).hasAttribute('aria-describedby')).toBe(false);expect(input(field).getAttribute('aria-invalid')).toBe('false');
 });
+test('can defer presentation of a required error until form validation',async()=>{
+  const {field,form}=await mount({required:true,validateOnBlur:false});
+  field.focus();field.blur();await field.updateComplete;
+  expect(input(field).required).toBe(true);
+  expect(field.validity.valueMissing).toBe(true);
+  expect(field.shadowRoot!.getElementById('error')).toBeNull();
+  field.addEventListener('invalid',event=>event.preventDefault());
+  expect(form.checkValidity()).toBe(false);
+  await field.updateComplete;
+  expect(field.shadowRoot!.getElementById('error')!.textContent).toBe('Enter a value.');
+});
 test('updates the native decimal hint without changing focused controlled text or form data',async()=>{
   const {field,form}=await mount();
   const control=input(field);

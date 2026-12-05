@@ -1,0 +1,16 @@
+import type {Meta,StoryObj} from '@storybook/web-components-vite';
+import {expect,waitFor} from 'storybook/test';
+import {initialArgs,renderExample,type Args} from './menu.example.js';
+import type {HaMenu} from '@vypdev/ha-ui/menu';
+import type {HaButton} from '@vypdev/ha-ui/button';
+const meta={title:'Overlays/Menu',component:'vyp-ha-menu',tags:['autodocs'],args:initialArgs,argTypes:{selected:{table:{disable:true}},last:{table:{disable:true}}},parameters:{docs:{description:{component:'An application-owned command/link menu with a native shared trigger, keyboard navigation, typeahead and focus return. The app accepts visibility and selection requests.'}}},render:renderExample} satisfies Meta<Args>;
+export default meta;type Story=StoryObj<Args>;
+const open:NonNullable<Story['play']>=async({canvasElement})=>{const host=canvasElement.querySelector<HaMenu>('vyp-ha-menu')!;await host.updateComplete;const trigger=host.shadowRoot!.querySelector<HaButton>('[data-trigger]')!;await trigger.updateComplete;trigger.click();await waitFor(()=>expect(host.shadowRoot!.querySelector('[role=menu]')!.closest('[popover]')!.matches(':popover-open')).toBe(true));};
+export const Default:Story={};
+export const Open:Story={play:open};
+export const ButtonTrigger:Story={args:{trigger:'button'},play:open};
+export const LongLabel:Story={args:{longLabel:true},play:open};
+export const Disabled:Story={args:{disabled:true}};
+export const Canceled:Story={args:{cancel:true},play:async({canvasElement})=>{const host=canvasElement.querySelector<HaMenu>('vyp-ha-menu')!;await host.updateComplete;const trigger=host.shadowRoot!.querySelector<HaButton>('[data-trigger]')!;await trigger.updateComplete;trigger.click();await waitFor(()=>expect(canvasElement.querySelector('[role=status]')!.textContent).not.toBe('Ready.'));expect(host.state!.open).toBe(false);}};
+export const Rtl:Story={args:{rtl:true},play:open};
+export const SpanishDarkNarrow:Story={args:{longLabel:true},globals:{locale:'es',theme:'dark',width:'narrow',motion:'reduced'},play:open};

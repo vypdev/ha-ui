@@ -1,3 +1,4 @@
+import {markComponent,registerComponent} from './registration.js';
 import {LitElement,css,html,nothing} from 'lit';
 import {ButtonInputError,buttonState,buttonType,buttonName,buttonValue,type ButtonState,type ButtonType,type ButtonPressDetail} from '../button-contracts.js';
 export type {ButtonPressDetail} from '../button-contracts.js';
@@ -14,7 +15,7 @@ export class HaButton extends LitElement {
  static get observedAttributes(){return [...super.observedAttributes,'form'];}
  // HA/Web Awesome visible geometry with a separate native 44px hit target; see NOTICE.
  static styles=css`
-  :host{display:inline-block;max-width:100%;font:var(--ha-font-weight-medium,500) var(--ha-font-size-m,14px)/1 var(--vyp-ha-font-family,var(--primary-font-family,Roboto,Noto,sans-serif));}
+  :host{display:inline-block;max-width:100%;font:var(--ha-font-weight-medium,500) var(--ha-font-size-m,14px)/1 var(--vyp-ha-font-family,var(--ha-font-family-action,var(--ha-font-family-body,var(--primary-font-family,Roboto,Noto,sans-serif))));}
     :host([hidden]){display:none;}
   button{--_height:var(--vyp-ha-button-height,var(--ha-button-height,var(--button-height,40px)));--_padding:var(--vyp-ha-button-padding,var(--ha-space-4,16px));
     --_fill:var(--vyp-ha-surface,transparent);--_text:var(--vyp-ha-text,var(--ha-color-on-neutral-quiet,var(--primary-text-color,#5e5e5e)));--_border:var(--vyp-ha-border,var(--wa-color-neutral-border-loud,var(--ha-color-fill-neutral-loud-resting,var(--divider-color,#5e5e5e))));
@@ -31,10 +32,11 @@ export class HaButton extends LitElement {
   button[data-size=small]{--_height:var(--vyp-ha-button-height,var(--ha-button-height,var(--button-height,32px)));--_padding:var(--vyp-ha-button-padding,var(--ha-space-3,12px));}
   button[data-size=large]{--_height:var(--vyp-ha-button-height,var(--ha-button-height,var(--button-height,48px)));font-size:var(--ha-font-size-l,16px);}
   button[data-size=extra-large]{--_height:var(--vyp-ha-button-height,var(--ha-button-height,var(--button-height,56px)));font-size:var(--ha-font-size-l,16px);}
-  button[data-leading=true] .surface{padding-inline-start:var(--ha-space-2,8px);}button[data-trailing=true] .surface{padding-inline-end:var(--ha-space-2,8px);}
-  .icon{display:inline-flex;flex:none;align-items:center;justify-content:center;width:24px;height:24px;pointer-events:none;}.leading{margin-inline-end:var(--ha-space-1,4px);}.trailing{margin-inline-start:var(--ha-space-1,4px);}
+  button[data-leading=true] .surface{padding-inline-start:var(--ha-space-2,8px);}button[data-trailing=true] .surface{padding-inline-end:var(--vyp-ha-button-trailing-padding,var(--ha-space-2,8px));}
+  .icon{display:inline-flex;flex:none;align-items:center;justify-content:center;width:var(--vyp-ha-button-icon-size,24px);height:var(--vyp-ha-button-icon-size,24px);pointer-events:none;}.leading{margin-inline-end:var(--ha-space-1,4px);}.trailing{margin-inline-start:var(--vyp-ha-button-trailing-gap,var(--ha-space-1,4px));}
   ::slotted(*){max-width:24px;max-height:24px;pointer-events:none;}
-  .label{min-width:0;box-sizing:border-box;display:inline-block;padding:var(--ha-space-1,4px) 0;overflow:var(--ha-button-label-overflow,hidden);text-overflow:ellipsis;white-space:normal;overflow-wrap:anywhere;}
+  ::slotted(svg:not([width]):not([height])){width:var(--vyp-ha-button-icon-size,24px);height:var(--vyp-ha-button-icon-size,24px);}
+  .label{min-width:0;box-sizing:border-box;display:inline-block;padding:var(--ha-space-1,4px) 0;overflow:var(--ha-button-label-overflow,hidden);text-overflow:ellipsis;white-space:normal;overflow-wrap:anywhere;line-height:var(--vyp-ha-button-label-line-height,inherit);}
   button[data-icon-only] .surface{width:var(--_height);height:var(--_height);padding:0;flex:none;}
   button[data-icon-only] .icon{margin:0;}
   button[data-icon-only][data-leading=true][data-trailing=true] .surface{width:auto;min-width:var(--_height);padding:0 var(--ha-space-2,8px);}
@@ -48,23 +50,24 @@ export class HaButton extends LitElement {
   button:not(:disabled)[aria-busy=true]{cursor:wait;}button[aria-pressed=true] .surface{box-shadow:inset 0 0 0 2px currentColor;}
   button[aria-busy=true] .label,button[aria-busy=true] .icon{opacity:0;}
   .spinner{position:absolute;box-sizing:border-box;width:1em;height:1em;left:calc(50% - .5em);top:calc(50% - .5em);}
-  .spinner svg{display:block;width:100%;height:100%;animation:vyp-ha-spin var(--vyp-ha-motion-duration,2s) linear infinite;}
+  .spinner svg{display:block;width:100%;height:100%;animation:vyp-ha-spin var(--vyp-ha-motion-duration,2s) linear infinite;animation-play-state:var(--vyp-ha-animation-play-state,running);}
   .spinner circle{--_circumference:calc((1em - 2px)*3.14159);cx:.5em;cy:.5em;r:calc(.5em - 1px);fill:none;stroke-width:2px;}
-  .track{stroke:color-mix(in oklab,currentColor,transparent 90%);}.indicator{stroke:currentColor;stroke-linecap:round;stroke-dasharray:calc(.597*var(--_circumference)),calc(.796*var(--_circumference));stroke-dashoffset:calc(-.04*var(--_circumference));animation:vyp-ha-dash var(--vyp-ha-motion-duration,1.5s) ease-in-out infinite;}
+  .track{stroke:color-mix(in oklab,currentColor,transparent 90%);}.indicator{stroke:currentColor;stroke-linecap:round;stroke-dasharray:calc(.597*var(--_circumference)),calc(.796*var(--_circumference));stroke-dashoffset:calc(-.04*var(--_circumference));animation:vyp-ha-dash var(--vyp-ha-motion-duration,1.5s) ease-in-out infinite;animation-play-state:var(--vyp-ha-animation-play-state,running);}
   @keyframes vyp-ha-spin{to{transform:rotate(360deg);}}@keyframes vyp-ha-dash{0%{stroke-dasharray:calc(.008*var(--_circumference)),calc(1.194*var(--_circumference));stroke-dashoffset:0;}50%{stroke-dasharray:calc(.716*var(--_circumference)),calc(1.194*var(--_circumference));stroke-dashoffset:calc(-.278*var(--_circumference));}100%{stroke-dasharray:calc(.716*var(--_circumference)),calc(1.194*var(--_circumference));stroke-dashoffset:calc(-.987*var(--_circumference));}}
   @media(prefers-reduced-motion:reduce){.surface{transition-duration:min(var(--vyp-ha-motion-duration,1ms),1ms);}.spinner svg,.indicator{animation:none;}}
   [hidden]{display:none!important;}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;}
  `;
  #internals=this.attachInternals();#state=buttonState({label:'Action'});#type:ButtonType='button';#name='';#value='';#disabled=false;#formDisabled=false;#formNoValidate=false;
+ #disclosureObserver=new MutationObserver(()=>this.#syncDisclosure());
  #proxy:HTMLButtonElement|null=null;#connection=0;#fromAttribute=false;#restoringAttribute=false;
  #leading=false;#trailing=false;
  readonly #proxyClick=(event:MouseEvent)=>this.#activate(event,true);
  connectedCallback():void{
   super.connectedCallback();this.#connection++;
   if(this.#proxy===null){const proxy=document.createElement('button');proxy.hidden=true;proxy.tabIndex=-1;proxy.slot='native-submitter';proxy.setAttribute('aria-hidden','true');proxy.addEventListener('click',this.#proxyClick);this.#proxy=proxy;this.append(proxy);}
-  this.#sync();
+  this.#sync();this.#watchDisclosure();
  }
- disconnectedCallback():void{super.disconnectedCallback();this.#connection++;}
+ disconnectedCallback():void{super.disconnectedCallback();this.#connection++;this.#disclosureObserver.disconnect();this.#syncDisclosure();}
  attributeChangedCallback(name:string,previous:string|null,next:string|null):void{
   if(this.#restoringAttribute)return;
   try{if(name==='type')buttonType(next??'button');else if(name==='name')buttonName(next??'');else if(name==='value')buttonValue(next??'');}
@@ -72,7 +75,11 @@ export class HaButton extends LitElement {
   this.#fromAttribute=true;super.attributeChangedCallback(name,previous,next);this.#fromAttribute=false;if(name==='form')this.#sync();
  }
  get state():ButtonState{return this.#state;}
- set state(raw:ButtonState){const next=buttonState(raw),previous=this.#state;this.#state=next;this.#sync();this.requestUpdate('state',previous);}
+ set state(raw:ButtonState){
+  const next=buttonState(raw),previous=this.#state;
+  if(next.expanded!=null&&!('ariaControlsElements' in Element.prototype))throw new Error('button_disclosure_requires_element_reflection');
+  this.#state=next;this.#sync();this.#watchDisclosure();this.requestUpdate('state',previous);
+ }
  get type():ButtonType{return this.#type;}
  set type(raw:ButtonType){const next=buttonType(raw);if(next===this.#type)return;this.#type=next;this.#reflect('type',next);this.#sync();this.requestUpdate();}
  get name():string{return this.#name;}
@@ -99,12 +106,22 @@ export class HaButton extends LitElement {
   const owner=this.getAttribute('form');if(owner===null)proxy.removeAttribute('form');else proxy.setAttribute('form',owner);
   const control=this.#control;if(control!==null)control.disabled=this.disabled||this.#formDisabled;
  }
+ #watchDisclosure():void{
+  this.#disclosureObserver.disconnect();
+  if(this.isConnected&&this.state.expanded!=null)this.#disclosureObserver.observe(this.getRootNode(),{subtree:true,childList:true,attributes:true,attributeFilter:['id']});
+  this.#syncDisclosure();
+ }
+ #syncDisclosure():void{
+  const control=this.#control;if(control===null||!('ariaControlsElements' in control))return;
+  const root=this.getRootNode(),panel=this.state.expanded==null||!(root instanceof Document||root instanceof ShadowRoot)?null:root.getElementById(this.state.controlsId!);
+  control.ariaControlsElements=panel===null?null:[panel];
+ }
  #slots=():void=>{
   const filled=(name:string)=>this.shadowRoot!.querySelector<HTMLSlotElement>('slot[name='+name+']')!.assignedElements({flatten:true}).length>0;
   const leading=filled('leading'),trailing=filled('trailing');
   if(leading!==this.#leading||trailing!==this.#trailing){this.#leading=leading;this.#trailing=trailing;this.requestUpdate();}
  };
- protected updated():void{this.#sync();this.#slots();}
+ protected updated():void{this.#sync();this.#syncDisclosure();this.#slots();}
  #activate(event:MouseEvent,native=false):void{
   if(!this.isConnected||this.#unavailable){event.preventDefault();event.stopImmediatePropagation();return;}
   if(event.defaultPrevented)return;
@@ -119,7 +136,7 @@ export class HaButton extends LitElement {
   });
  }
  protected render(){const state=this.state;return html`<button part="button" type="button" data-variant=${state.variant} data-size=${state.size} ?data-icon-only=${state.iconOnly} data-leading=${String(this.#leading)} data-trailing=${String(this.#trailing)}
-  aria-label=${state.label} aria-busy=${String(state.loading)} aria-disabled=${String(this.#unavailable)} aria-pressed=${state.pressed===null?nothing:String(state.pressed)} @click=${this.#activate}>
+  aria-label=${state.label} aria-busy=${String(state.loading)} aria-disabled=${String(this.#unavailable)} aria-pressed=${state.pressed===null?nothing:String(state.pressed)} aria-expanded=${state.expanded==null?nothing:String(state.expanded)} @click=${this.#activate}>
   <span class="surface" part="surface"><span class="icon leading" aria-hidden="true" inert ?hidden=${!this.#leading}><slot name="leading" @slotchange=${this.#slots}></slot></span>
   <span class=${state.iconOnly?'label sr-only':'label'}>${state.label}</span>
   <span class="icon trailing" aria-hidden="true" inert ?hidden=${!this.#trailing}><slot name="trailing" @slotchange=${this.#slots}></slot></span>
@@ -127,8 +144,8 @@ export class HaButton extends LitElement {
  </button>${state.loading?html`<span class="sr-only" role="status">${state.loadingLabel}</span>`:nothing}`;}
 
 }
-export function registerButton(registry:CustomElementRegistry|undefined=globalThis.customElements):void{
- if(registry===undefined||typeof document==='undefined')throw new Error('registerButton requires a browser CustomElementRegistry');
- const current=registry.get('vyp-ha-button');if(current!==undefined&&current!==HaButton)throw new Error('vyp-ha-button registration conflict; use one reviewed package cohort');if(current===undefined)registry.define('vyp-ha-button',HaButton);
+markComponent(HaButton,'vyp-ha-button');
+export function registerButton(registry:CustomElementRegistry|undefined=globalThis.customElements):typeof HaButton{
+ return registerComponent(registry,'vyp-ha-button',HaButton,'registerButton requires a browser CustomElementRegistry');
 }
 declare global{interface HTMLElementTagNameMap{'vyp-ha-button':HaButton;}interface HTMLElementEventMap{'ha-press-request':ButtonPressEvent;}}
