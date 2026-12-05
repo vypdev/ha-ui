@@ -118,13 +118,18 @@ export class HaPicker extends LitElement {
     }
     dialog.panel[data-dragging] {transition: none;}
     @media (prefers-reduced-motion: reduce) {dialog.panel {transition: none;}}
+    dialog.panel::before {
+      content: ""; position: absolute; inset-block: 0; left: 50%; width: 100vw; translate: -50% 0;
+      box-shadow: var(--wa-shadow-l, var(--ha-box-shadow-l, 0 6px 12px -3px rgb(0 0 0 / .12), 0 16px 32px -6px rgb(0 0 0 / .2)));
+      pointer-events: none;
+    }
     dialog::backdrop {
       background: var(--ha-bottom-sheet-scrim-color, var(--mdc-dialog-scrim-color, transparent));
       backdrop-filter: var(--ha-bottom-sheet-scrim-backdrop-filter, var(--ha-dialog-scrim-backdrop-filter, var(--dialog-backdrop-filter, brightness(68%))));
     }
     .search {
-      box-sizing: border-box; align-items: center; display: flex; gap: 4px; block-size: 40px;
-      margin: 16px 12px 12px; padding-inline-start: 8px;
+      box-sizing: border-box; align-items: center; display: flex; block-size: 40px;
+      margin: 16px 12px 12px; padding-inline: var(--ha-space-2, 8px);
       border: 1px solid var(--_divider); border-radius: var(--ha-border-radius-md, 8px);
       background: var(--_surface);
       flex: none;
@@ -132,19 +137,19 @@ export class HaPicker extends LitElement {
     dialog .search {margin-inline: 16px;}
     .search svg {inline-size: 18px; block-size: 18px;}
     .search-clear {
-      display: grid; place-items: center; inline-size: 24px; block-size: 24px; flex: none;
-      margin-inline-end: var(--ha-space-2, 8px); color: var(--_context); border-radius: 50%;
+      display: grid; place-items: center; inline-size: 24px; align-self: stretch; flex: none;
+      color: var(--_context); border-radius: 50%;
     }
     .search:focus-within {border-color: var(--_focus);}
     .search input {
       appearance: none; background: transparent; color: var(--vyp-ha-text, var(--primary-text-color, #141414));
-      border: 0; outline: 0; padding: 0; padding-inline-end: 8px; min-inline-size: 0; flex: 1; align-self: stretch; font: inherit;
+      border: 0; outline: 0; padding: 0; padding-inline-start: var(--ha-space-1, 4px);
+      min-inline-size: 0; flex: 1; align-self: stretch; font: inherit;
     }
     .search input::placeholder {
       color: var(--vyp-ha-field-placeholder, var(--ha-color-neutral-60, var(--_context)));
       opacity: 1;
     }
-    .search input::-webkit-search-cancel-button {appearance: none;}
     .list {min-block-size: 0; overflow: auto; overscroll-behavior: contain;}
     .popup .list {
       max-block-size: calc(min(70vh, var(--_picker-popup-height), var(--_selection-popup-visible-height, 100dvh)) - 70px);
@@ -478,7 +483,7 @@ export class HaPicker extends LitElement {
       ${this.#compact ? html`<button class="sheet-close" type="button" aria-label=${state.labels.close} @click=${() => this.#close()}></button>` : nothing}
       <div class="search" part="search">
         ${glyph(paths.search)}
-        <input type="search" role="combobox" autocomplete="off" spellcheck="false" maxlength=${state.allowCustomValue ? 255 : 192} aria-expanded=${view.count > 0}
+        <input type="text" role="combobox" autocomplete="off" spellcheck="false" maxlength=${state.allowCustomValue ? 255 : 192} aria-expanded=${view.count > 0}
           aria-autocomplete="list" aria-controls=${view.count ? 'picker-options' : nothing}
           aria-activedescendant=${active && shown.includes(active) ? `option-${active.position}` : nothing}
           aria-label=${state.labels.search} placeholder=${state.labels.search} @input=${this.#search}

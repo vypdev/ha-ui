@@ -127,10 +127,22 @@ test('uses the HA field, search and row sizes in the compact sheet and desktop p
   const sheet = root.querySelector('dialog')!;
   const surface = sheet.getBoundingClientRect();
   expect([surface.x, surface.y, surface.width, surface.height]).toEqual([0, 48, 360, 752]);
+  expect(getComputedStyle(sheet, '::before').pointerEvents).toBe('none');
   const box = root.querySelector('.search')!.getBoundingClientRect();
   expect([box.x, box.y, box.width, box.height]).toEqual([16, 64, 328, 40]);
   expect(getComputedStyle(root.querySelector('.search')!).borderBlockStartColor).toBe('rgb(0, 154, 199)');
+  const searchField = root.querySelector('input')!;
+  const initialInput = searchField.getBoundingClientRect();
+  expect([initialInput.x, initialInput.y, initialInput.width, initialInput.height]).toEqual([43, 65, 292, 38]);
+  expect(getComputedStyle(searchField).paddingInlineStart).toBe('4px');
   expect([...root.querySelectorAll('.option')].map(row => row.getBoundingClientRect().height)).toEqual([48, 64]);
+  await button('Close').click();
+
+  await page.viewport(1280, 480);
+  await trigger('Area').click();
+  const shortSheet = root.querySelector('dialog')!;
+  expect(shortSheet.getBoundingClientRect().width).toBe(600);
+  expect(getComputedStyle(shortSheet, '::before').width).toBe('1280px');
   await button('Close').click();
 
   await page.viewport(1280, 900);
@@ -141,6 +153,16 @@ test('uses the HA field, search and row sizes in the compact sheet and desktop p
   const anchor = field.getBoundingClientRect();
   expect([popup.x, popup.y, popup.width]).toEqual([anchor.x, anchor.bottom, 312]);
   await userEvent.fill(search('Search'), 'Porch');
+  const filledBox = root.querySelector('.search')!.getBoundingClientRect();
+  const filledInput = root.querySelector('input')!.getBoundingClientRect();
+  const searchClear = root.querySelector('.search-clear')!.getBoundingClientRect();
+  expect([filledInput.x - filledBox.x, filledInput.width, searchClear.width, searchClear.height])
+    .toEqual([27, filledBox.width - 60, 24, 38]);
+  element.dir = 'rtl';
+  const rtlBox = root.querySelector('.search')!.getBoundingClientRect();
+  const rtlInput = root.querySelector('input')!.getBoundingClientRect();
+  expect([rtlBox.right - rtlInput.right, rtlInput.width]).toEqual([27, rtlBox.width - 60]);
+  element.dir = 'ltr';
   expect(root.querySelector('.popup')!.getBoundingClientRect().height).toBe(popup.height);
   await button('Clear search').click();
   await expect.element(search('Search')).toHaveValue('');

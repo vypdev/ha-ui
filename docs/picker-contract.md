@@ -66,6 +66,8 @@ available options. Home and End reach the first and last available options.
 Enter selects and Escape closes. Clearing the search leaves the accepted
 selection in place and returns focus to the search input.
 An empty catalog and a query with zero matches show distinct status messages.
+The 40 px search control uses the same text inset and clear target in both
+reading directions as the Home Assistant picker.
 
 The field uses a 56 px minimum height. Entity fields show the label above
 the field. Area, icon and color fields show the label inside the field.
@@ -76,7 +78,8 @@ when the list is filtered. Near the viewport edge, the scrollable list
 fits within the visible part of that surface so every option can be reached.
 At 870 CSS px or less, or below 501 CSS px of
 height, the picker uses a bottom-sheet dialog with a 600 px width cap and
-at least 48 px above the sheet. The sheet handle, Escape and backdrop
+at least 48 px above the sheet. The shadow spans the viewport, including
+when the sheet is narrower than the viewport. The sheet handle, Escape and backdrop
 dismiss the dialog. A downward swipe from the handle or from the list at
 its top also closes the sheet. Short or canceled drags return the sheet
 to its resting position. A touch that starts in a scrolled list scrolls
