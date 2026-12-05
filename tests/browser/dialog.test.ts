@@ -259,6 +259,17 @@ test('a same-origin frame fits its sheet inside the parent keyboard area',async(
 
   frame.style.transform='';
   const view=frame.contentWindow!;
+  // Browsers without ancestorOrigins still expose their same-origin frame element.
+  Object.defineProperty(child,'defaultView',{configurable:true,value:{
+   visualViewport:view.visualViewport,innerHeight:view.innerHeight,location:{},frameElement:frame,
+  }});
+  try{
+   viewport.dispatchEvent(new Event('resize'));
+   expect(bounds()).toEqual([40,409]);
+  }finally{
+   Reflect.deleteProperty(child,'defaultView');
+  }
+
   const ancestors=view.location.ancestorOrigins;
   for(const origin of ['https://separate-origin.invalid','null']){
    Object.defineProperty(ancestors,'item',{configurable:true,value:()=>origin});

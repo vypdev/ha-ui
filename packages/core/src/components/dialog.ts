@@ -15,7 +15,7 @@ function focusedElement(document:Document):HTMLElement|null {
 
 function owningFrame(view:Window):HTMLIFrameElement|null {
  try{
-  const parentOrigin=view.location.ancestorOrigins.item(0);
+  const parentOrigin=view.location.ancestorOrigins?.item(0);
   if(parentOrigin==='null'||(parentOrigin&&parentOrigin!==view.origin))return null;
   const frame=view.frameElement;
   return frame?.localName==='iframe'?frame as HTMLIFrameElement:null;

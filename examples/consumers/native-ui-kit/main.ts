@@ -70,11 +70,10 @@ function parseParentOrigin(raw: string | null): string | null {
 
 function ingressHostDocument(): Document | undefined {
   try {
-    const parentOrigin = location.ancestorOrigins.item(0);
-    if (parentOrigin !== 'null' && parentOrigin === window.origin) return window.frameElement?.ownerDocument;
-  }
-  catch {return undefined;}
-  return undefined;
+    const parentOrigin = location.ancestorOrigins?.item(0);
+    if (parentOrigin === 'null' || (parentOrigin && parentOrigin !== window.origin)) return undefined;
+    return window.frameElement?.ownerDocument;
+  } catch {return undefined;}
 }
 
 const parentOrigin = framed ? parseParentOrigin(query.get('parentOrigin')) : null;

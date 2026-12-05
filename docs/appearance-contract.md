@@ -85,9 +85,11 @@ to inspect the parent document, credentials or application state.
 
 In Home Assistant frontend 20261028.8, the stock Ingress panel sends route,
 viewport and safe-area information. An app served by Supervisor Ingress on
-the same origin can compare `location.ancestorOrigins.item(0)` with its
-own origin, then pass the embedding element's `ownerDocument` to
-`observeDocumentAppearance`. Stop observing when the integration unmounts.
+the same origin can pass the embedding element's `ownerDocument` to
+`observeDocumentAppearance`. When `location.ancestorOrigins` is available,
+check that the reported parent origin is the integration's own origin before
+reading `frameElement`. Earlier browsers expose `frameElement` for accessible
+same-origin embeddings. Stop observing when the integration unmounts.
 The observer uses the same allowlisted appearance fields as the host adapter.
 An integration served from a separate origin can use the configured publisher
 and receiver above. [Ingress panel](https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/app/ha-panel-app.ts) · [Home Assistant theme mixin](https://github.com/home-assistant/frontend/blob/20261028.8/src/state/themes-mixin.ts)
