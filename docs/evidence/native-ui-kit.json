@@ -21314,6 +21314,19 @@
     "receiptSha256": {"decodedComparisons": "5ca6a1ea392377328543ceb635b35a173ce00f0340e60e5b5b6393924752b117", "replay": "b1ac1338b8385cb4cf8e7e16aab2500a7c7bb18af2fb77ef495bc9834e8d871f"},
     "remaining": "Strict first-Tab equality with default rasterization in a fitted document and hardware-accelerated windowed Linux remain open."
   },
+  "chipLinuxFirstTabDisplayAndArchitecture": {
+    "sourceRevision": "ae48fd1b1c8c46fd874ecdca1936eeecdfc14779",
+    "coreArchiveSha256": "12448c4744f01850629de3b73016d08b2e8b87db20223b6fedcfd82fc82f12bb",
+    "stockProvenanceSha256": "52c47356f793f44f47889f2565a1f8061fe6b85ce5f8f7a7fdabe33b59a19f7d",
+    "installedIndexSha256": "bcd6a948379771afd9a275c30d7cbf4d77ce11cc5a8529822e470ea705bcc073",
+    "environment": "Chromium 156.0.8078.80 at fb096c0011f9d50f0a264a9376420cdea9c421e3 on the ARM64 and x86-64 Playwright Linux images with Xvfb at DPR 1. ARM64 ran natively to the Linux VM on the Apple Silicon host. The x86-64 image ran under architecture emulation on the same host. SwiftShader identifies the ARM64 backend as LLVM and the x86-64 backend as Subzero. Both report software rasterization and compositing.",
+    "method": "Each stock and installed page receives one trusted Tab from the preceding native button. Four Assist variants run in both themes with equal outline style and geometry. The unmarked fixture uses strict whole-frame DevTools comparisons. A second fixture adds two position markers outside the focus tile and independently reads the displayed X11 pixels before or after taking the DevTools capture. Both default comparisons retain Chromium's normal raster settings.",
+    "defaultUnmarkedFirstTab": {"arm64Exact": [0,8], "x86_64Exact": [16,16], "x86_64RepeatedStockExact": [8,8], "maximumArm64ChangedPixels": 2, "maximumArm64RgbDelta": 3},
+    "displayDefaultFirstTab": {"arm64Exact": [3,16], "x86_64Exact": [15,16], "matchingDifferenceCoordinatesAndRgbaInBothCaptureMethods": [32,32], "displayReadback": "The two capture methods match within each page's first 398 rows. X11 exposes two black rows at the bottom of the visible window. The full X11 stock/installed pairs and the full DevTools stock/installed pairs identify the same focus pixels, including the x86-64 exception."},
+    "diagnostics": {"fullRasterExact": {"arm64": [8,8], "x86_64": [8,8]}, "skiaRuntimeOptimizationsDisabledExact": {"arm64": [3,8], "x86_64": [7,8]}, "plainHtmlLightOutlineChangesAfterAdjacentPaint": {"arm64": [3,4], "x86_64": [4,4]}, "afterPointerExitExactAcrossMeasuredChipProfiles": true},
+    "remaining": "The unmarked x86-64 runs qualify the measured fixture. Strict first-paint equality on ARM64 with default partial rasterization and testing on physical graphics hardware remain open. The diagnostic flags and position markers are only part of the experiments.",
+    "receiptSha256": "41efeca16150f42065d0e244bb0637abb2900f70a57529c4095d268a0412bb2c"
+  },
   "chipWindowedCanaryAndCompositingQualification": {
     "comparisonRevision": "28fdeef23c5a0316275355432756a5440d6d5284",
     "coreSourceRevision": "daf3f1554731bb193130b1db1cf13a9fe72a065b",
