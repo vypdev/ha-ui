@@ -159,6 +159,46 @@ test('a sheet swipe proposes controlled cancel and respects protected content an
  }finally{await page.viewport(1200,900);}
 });
 
+test('a shrinking visual viewport keeps adaptive actions visible and preserves the draft',async()=>{
+ await page.viewport(390,699);
+ const viewport=window.visualViewport!;
+ try{
+  const content=document.createElement('div'),input=document.createElement('input');
+  input.autofocus=true;content.style.minHeight='900px';content.append(input);
+  const {host,opener,seen}=await mount({presentation:'adaptive'},content);
+  await page.elementLocator(opener).click();
+  const dialog=surface(host),footer=dialog.querySelector('[part=footer]')!;
+  await page.elementLocator(input).fill('Retained draft');
+  expect(dialog.getBoundingClientRect().bottom).toBe(699);
+
+  Object.defineProperty(viewport,'height',{configurable:true,value:369});
+  viewport.dispatchEvent(new Event('resize'));
+  expect(dialog.getBoundingClientRect().height).toBe(369);
+  expect(footer.getBoundingClientRect().bottom).toBe(369);
+  expect(document.activeElement).toBe(input);
+  expect(input.value).toBe('Retained draft');
+
+  Object.defineProperty(viewport,'scale',{configurable:true,value:1.2});
+  viewport.dispatchEvent(new Event('resize'));
+  expect(dialog.getBoundingClientRect().bottom).toBe(699);
+  Reflect.deleteProperty(viewport,'scale');
+  viewport.dispatchEvent(new Event('resize'));
+  expect(footer.getBoundingClientRect().bottom).toBe(369);
+
+  host.addEventListener('ha-dialog-request',()=>{host.open=false;});
+  await action(host,'Delete').click();
+  await host.updateComplete;
+  expect(seen.map(event=>event.detail.action)).toEqual(['confirm']);
+  expect(document.activeElement).toBe(opener);
+  viewport.dispatchEvent(new Event('resize'));
+  expect(dialog.style.getPropertyValue('--_dialog-viewport-height')).toBe('');
+  expect(dialog.style.getPropertyValue('--_dialog-viewport-bottom')).toBe('');
+ }finally{
+  Reflect.deleteProperty(viewport,'height');Reflect.deleteProperty(viewport,'scale');
+  await page.viewport(1200,900);
+ }
+});
+
 test('Escape, cancel and close emit distinct requests while an unacknowledged modal stays open',async()=>{
  const {host,opener,seen}=await mount();await page.elementLocator(opener).click();
  host.addEventListener('ha-dialog-request',event=>event.preventDefault());

@@ -29,6 +29,21 @@ export class HaTextField extends LitElement {
     :host(:focus-within) .label{color:var(--vyp-ha-primary,var(--primary-color,#00639c));}
     :host(:focus-within) .control::after{height:2px;background:var(--vyp-ha-primary,var(--primary-color,#00639c));}
     input{box-sizing:border-box;flex:1;width:100%;min-width:0;min-height:56px;height:56px;margin:0;padding:var(--ha-space-3,12px) 0 0;border:0;border-radius:0;outline:none;background:transparent;color:inherit;font:inherit;text-align:inherit;}
+    @supports (-webkit-touch-callout: none) {
+      @media (any-pointer: coarse) {
+        /* Keep the native input at least 16px in iOS without enlarging its painted text or hit area. */
+        input:focus:not([readonly]) {
+          --_editable-scale: .875;
+          position:absolute;inset-block-start:0;inset-inline-start:var(--ha-space-4,16px);
+          inline-size:calc((100% - 2 * var(--ha-space-4,16px)) / var(--_editable-scale));
+          block-size:calc(56px / var(--_editable-scale));
+          padding-block-start:calc(var(--ha-space-3,12px) / var(--_editable-scale));
+          font-size:max(16px,calc(1em / var(--_editable-scale)));
+          transform:scale(var(--_editable-scale));transform-origin:left top;
+        }
+        input:focus:not([readonly]):dir(rtl){transform-origin:right top;}
+      }
+    }
     input::placeholder{color:var(--vyp-ha-placeholder,var(--vyp-ha-field-placeholder,var(--ha-color-neutral-60,var(--vyp-ha-text-secondary,var(--secondary-text-color,#666)))));opacity:1;}
     .control:hover{background:var(--vyp-ha-surface-hover,var(--vyp-ha-surface,var(--ha-color-form-background-hover,var(--card-background-color,#e6e6e6))));}
     .field[data-disabled] .control{opacity:.5;cursor:not-allowed;background:var(--vyp-ha-surface-disabled,var(--vyp-ha-surface,var(--ha-color-form-background-disabled,var(--card-background-color,#ccc))));}

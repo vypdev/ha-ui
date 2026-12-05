@@ -21092,6 +21092,32 @@
     },
     "remaining": "Default first-Tab equality in a fitted root document and testing on physical Linux graphics hardware stay open."
   },
+  "iosSafariRegistryKeyboard": {
+    "baselineRevision": "1d6c381ae68fd4e005db5e18314b9c8c8637a7a9",
+    "baselineCoreArchiveSha256": "f4e41719ce709c9a8b0df651d11eb2df8ee007233e960882c3e6fc9b60e40d86",
+    "updatedCoreArchiveSha256": "2d104e6c245806e1d7bfe3fa802389c77e09d67d3acccfd2cba1a02def097cb8",
+    "updatedCoreSourceFingerprint": "sha256:e4f36347dc024486974e8ba62fb344d9d9cf56c8359cb76a3d45016333e50dde",
+    "environment": "Mobile Safari 27.2 on the iPhone 17e simulator running iOS 27.2 in portrait, 390 CSS pixels wide at DPR 3. Native taps open the built-in software keyboard and type into the installed standalone registry example with fictional records.",
+    "method": "Build the same hashed consumer inputs with each Core archive and serve on loopback. Capture CSS geometry, trusted input, focus, routes, and native simulator screenshots. The observation script records state without changing the app or the visual viewport.",
+    "baseline": {
+      "search": "Tapping the registry search and typing Work at scale one narrowed three rows to one. Tapping the result opened its detail and dismissed the keyboard.",
+      "editor": {"closedKeyboardHeight": 699, "openKeyboardVisualViewportWidth": 341.03, "openKeyboardVisualViewportHeight": 322.66, "openKeyboardScale": 1.14, "openKeyboardFooterBottom": 532, "closeControlClipped": true}
+    },
+    "updated": {
+      "openKeyboardVisualViewportWidth": 390,
+      "openKeyboardVisualViewportHeight": 369,
+      "openKeyboardScale": 1,
+      "openKeyboardSheetTopAndBottom": [0,369],
+      "openKeyboardActionTopAndBottom": [311,355],
+      "nameInputWidthAndHeight": [310,56],
+      "nameInputComputedFontSize": 16,
+      "lightEnglishLtr": "Typing Name enables Update. Tapping Update with the keyboard open accepts the draft, shows confirmation, returns to detail, and restores focus to Edit device.",
+      "darkSpanishRtl": "Typing Name enables Actualizar. Tapping Cancelar with the keyboard open returns to the original detail and restores focus to Editar dispositivo. Reopening retains the original device name. Dismissing just the keyboard returns the open sheet to its full available height."
+    },
+    "verification": {"contractAndBrowserFiles": 13, "contractAndBrowserTests": 270, "frameworks": ["Angular", "React", "Svelte", "Vue"], "workspaceCheck": "passed"},
+    "receiptSha256": {"beforeMetrics": "66823cca328cbb87ce13bcdcc399a6cd2cbcb8992b7b798408bcfcdaf0887a78", "afterMetrics": "39184c660f130ee0c0adfa5f5e782bc4cc2bfd2394a614d9be9cef914f1224ca", "beforeScreenshot": "494a1b79457d92240fcf8dfce191bbc0540ae7d179a70548ab48022e6cee6771", "afterScreenshot": "22ffafb59b36849f763d6e6bab530cbcbfef8e84e3ceb5c124330e7c2f89a2f5"},
+    "remaining": "Native keyboard behavior for the framed editor, other form controls, physical iOS and Android devices, and authenticated Companion remain separate checks."
+  },
   "chipFirstTabRoundedBorderProbe": {
     "coreSourceRevision": "16985fa74b893bae1afaaeccbe1e7132b9862496",
     "comparisonRevision": "23bf95fe935c9aef1428485414af9e0d5b3b36f2",

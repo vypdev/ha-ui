@@ -65,6 +65,15 @@ no decision about whether a confirmation succeeded.
 Long content scrolls within the body. The header and footer stay visible; the edges show
 when more content is available. Those cues honor reduced motion.
 
+When a native keyboard reduces the visual viewport at normal zoom, an adaptive
+sheet fits above the keyboard and keeps its header and footer available. The
+body remains scrollable, and a projected `vyp-ha-field` keeps its painted text
+and editing area at the regular size while Safari opens the keyboard. In the
+iPhone simulator, the installed registry editor kept both actions above the
+iOS keyboard, accepted a name change and returned focus to Edit. The dark,
+Spanish RTL case discarded its draft from the same visible footer.
+[iOS Safari measurements](evidence/native-ui-kit.json)
+
 All four framework packages export `Dialog`. Register the shared element at the client
 boundary before mounting. React and Svelte use `onRequest` and `onAction`; Vue emits
 `request` and `action`; Angular exposes `dialogRequest` and `dialogAction`. The first

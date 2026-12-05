@@ -73,8 +73,8 @@ export class HaDialog extends LitElement {
   dialog[data-sheet]{
    --surface-width:min(100%,var(--ha-bottom-sheet-max-width,100%));
    --sheet-radius:var(--ha-bottom-sheet-border-radius,var(--ha-dialog-border-radius,var(--ha-border-radius-2xl,20px)));
-   inset:auto 0 0;margin:0 auto;min-height:0;
-   max-height:min(var(--ha-bottom-sheet-max-height,90dvh),calc(100dvh - max(var(--safe-area-inset-top,0px),48px)));
+   inset:auto 0 var(--_dialog-viewport-bottom,0px);margin:0 auto;min-height:0;
+   max-height:min(var(--ha-bottom-sheet-max-height,90dvh),calc(100dvh - max(var(--safe-area-inset-top,0px),48px)),var(--_dialog-viewport-height,100dvh));
    border-radius:0;background:transparent;backdrop-filter:none;overflow:visible;transform:none;
    transition:transform var(--vyp-ha-motion-duration,180ms) ease-out;
   }
@@ -102,7 +102,7 @@ export class HaDialog extends LitElement {
  `;
  #state=dialogState({title:'Dialog'});#open=false;#rendered:DialogState|null=null;
  #opener:HTMLElement|null=null;#scrimPointer=false;#footer=false;#resize:ResizeObserver|null=null;
- #adaptiveMedia:MediaQueryList|null=null;
+ #adaptiveMedia:MediaQueryList|null=null;#adaptiveListeners:AbortController|null=null;
  #sheetSwipe=new SelectionSheetSwipe(()=>{if(!this.state.guardDismiss)this.#request('cancel');});
  get state():DialogState{return this.#state;}
  set state(raw:DialogState){const next=dialogState(raw),previous=this.#state;this.#state=next;this.requestUpdate('state',previous);}
@@ -118,8 +118,14 @@ export class HaDialog extends LitElement {
   if(this.state.guardDismiss)this.#sheetSwipe.reset();
   if(this.state.presentation==='adaptive'){
    if(!this.#adaptiveMedia){
-    this.#adaptiveMedia=this.ownerDocument.defaultView!.matchMedia(selectionSheetViewport);
-    this.#adaptiveMedia.addEventListener('change',this.#placeSheet);
+    const view=this.ownerDocument.defaultView!;
+    this.#adaptiveMedia=view.matchMedia(selectionSheetViewport);
+    this.#adaptiveListeners=new AbortController();
+    const options={signal:this.#adaptiveListeners.signal};
+    this.#adaptiveMedia.addEventListener('change',this.#placeSheet,options);
+    view.addEventListener('resize',this.#fitSheetToViewport,options);
+    view.visualViewport?.addEventListener('resize',this.#fitSheetToViewport,options);
+    view.visualViewport?.addEventListener('scroll',this.#fitSheetToViewport,options);
     this.#placeSheet();
    }
   }else this.#stopAdaptive();
@@ -151,11 +157,24 @@ export class HaDialog extends LitElement {
  // Read the owning frame's current media state when reopened after an iframe resize.
  #placeSheet=():void=>{
   if(!this.#dialog!.toggleAttribute('data-sheet',this.#adaptiveMedia!.matches))this.#sheetSwipe.reset();
+  this.#fitSheetToViewport();
+ };
+ #fitSheetToViewport=():void=>{
+  const dialog=this.#dialog!,view=this.ownerDocument.defaultView,viewport=view?.visualViewport;
+  const overlap=view&&viewport?view.innerHeight-viewport.height:0;
+  // The keyboard clips the visible viewport. Keep the viewport's ordinary pinch zoom behavior.
+  if(dialog.hasAttribute('data-sheet')&&viewport?.scale===1&&overlap>1){
+   dialog.style.setProperty('--_dialog-viewport-height',`${viewport.height}px`);
+   dialog.style.setProperty('--_dialog-viewport-bottom',`${overlap}px`);
+  }else{
+   dialog.style.removeProperty('--_dialog-viewport-height');
+   dialog.style.removeProperty('--_dialog-viewport-bottom');
+  }
  };
  #stopAdaptive():void{
   if(!this.#adaptiveMedia)return;
-  this.#adaptiveMedia.removeEventListener('change',this.#placeSheet);this.#adaptiveMedia=null;
-  this.#dialog!.removeAttribute('data-sheet');this.#sheetSwipe.reset();
+  this.#adaptiveListeners?.abort();this.#adaptiveListeners=null;this.#adaptiveMedia=null;
+  this.#dialog!.removeAttribute('data-sheet');this.#fitSheetToViewport();this.#sheetSwipe.reset();
  }
  #startSheetSwipe(event:TouchEvent):void{
   const dialog=event.currentTarget as HTMLDialogElement;
