@@ -250,6 +250,13 @@ test('a same-origin frame fits its sheet inside the parent keyboard area',async(
   viewport.dispatchEvent(new Event('resize'));
   expect(bounds()).toEqual([28,397]);
 
+  frame.style.paddingTop='0';
+  viewport.dispatchEvent(new Event('resize'));
+  expect(bounds()).toEqual([40,409]);
+  frame.style.transform='scaleY(0)';
+  viewport.dispatchEvent(new Event('resize'));
+  expect(footer.getBoundingClientRect().bottom).toBe(frame.contentWindow!.innerHeight);
+
   host.remove();
   viewport.dispatchEvent(new Event('resize'));
   expect(dialog.style.getPropertyValue('--_dialog-viewport-height')).toBe('');

@@ -21175,6 +21175,20 @@
     "interaction": "Trusted input searched the fictional registry, opened its device detail and edited the device. The host-side appearance adapter delivered a late-loaded palette and Spanish RTL without losing the focused draft. Cancel restored the opener focus, return preserved the search, and reloading the iframe restored the last appearance. Neither the child editor nor Cancel navigated the outer Home Assistant panel.",
     "scope": "The browser matrix covers the reference registry, detail and editor. It qualifies authenticated transport and application behavior with a newer Home Assistant frontend. The visual comparison baseline remains separate."
   },
+  "androidCompanionIngressAdaptiveSheet": {
+    "sourceRevision": "daf3f1554731bb193130b1db1cf13a9fe72a065b",
+    "fixedCoreArchiveSha256": "547b4c3dcdfc62189fc61157cf8771602571f9defece72d8e10db7834d7f8c8e",
+    "fixedCoreSourceFingerprint": "sha256:e4b6baabae4d3f106cda73e0fae01cf17c7b5516f2607af0a45ff04a4d02b171",
+    "fixedFixtureIndexSha256": "354ffd88804906169c5427214a4034509b2d39c43768c44612a2bea719c294d3",
+    "environment": "Official Home Assistant Companion 2026.11.1-minimal in an Android 17 Medium Phone emulator at 1080 by 2400 pixels, using Android System WebView 157.0.8103.50. It signed in to the isolated Home Assistant OS 18.4, Core and Supervisor 2026.12.0, and frontend 20261125.4. The stock app panel served the three reference views through authenticated Ingress.",
+    "baseline": {"archiveSha256": "408a7b042d09a5b19e945b3efb8fa0569e882039b4d0bbfacf5de40414d72ed9", "defaultParentScale": 0.9981516003608704, "parentVisualHeightBeforeAndDuringKeyboard": [891.93, 554.93], "childViewportHeight": 828, "observation": "Search with Gboard narrowed three rows to one. In the editor, the parent emitted a resize event, but its fractional default scale prevented projection and the keyboard covered both actions."},
+    "fixed": {"saveButtonBoundsPhysicalPx": [720, 1362, 1040, 1480], "cancelButtonBoundsPhysicalPx": [489, 1362, 691, 1480], "assertions": "Touch on Gboard edited the fictional device name. Save accepted the name and showed the success toast. A second draft was discarded with Cancel. Both buttons were fully visible while the keyboard was open, both touches acted on the dialog, and both returned focus to Edit device."},
+    "liveSpanishComparison": {"control": "Filtros in Devices", "matched": {"heightCssPx": 32, "radiusCssPx": 10, "labelFontSizeCssPx": 12.25, "labelLineHeightCssPx": 17.5, "labelWeight": 400}, "receiptSha256": "42ed7d7b050d0c1d8d16300a418e1af1e736d58c97055a983bd85b78ee556998"},
+    "browserRegression": "The corrected package passed Chromium, Firefox and WebKit desktop and the Chromium Pixel 7 and WebKit iPhone 15 profiles. All five runs verified eight protected files and HTTP 401 without an Ingress session. The source regression reproduces the fractional-scale failure, then checks that pinch zoom and unusable frame geometry skip projection.",
+    "verification": {"sourceTestsPassed": 3201, "sourceTestFiles": 234, "fullyCoveredAuthoredFiles": 288, "allFourCoverageMetricsPercent": 100, "workspaceCheck": "passed"},
+    "receiptSha256": {"baselineGeometry": "3e5ec7cdc0c293252c419689d0c4daa8900da745bac89e12124d95ca76dc97ad", "saved": "31658ac366940394e85126c7770742e9f34d7f91b28aff7dec2c928e1e51791a", "cancelled": "e875f3f9a287284dfd851da7bebbbcae7aea16b8d0a6d2a542c91b3d4a538ae4", "typedScreenshot": "4d24723f65967e89bd865df93dd4516aab27ace5f23fffb1bb849c7a152dd748", "savedScreenshot": "4af159c7bb7fcd8111c3d5730e1a7889d010822a570431df207e01ccdb88545d"},
+    "scope": "The Companion result covers Android emulation and one fictional editor. Physical Android and iOS, authenticated iOS Companion, whole-page raster comparison and matching-revision remote acceptance remain open."
+  },
   "chipFirstTabRoundedBorderProbe": {
     "coreSourceRevision": "16985fa74b893bae1afaaeccbe1e7132b9862496",
     "comparisonRevision": "23bf95fe935c9aef1428485414af9e0d5b3b36f2",

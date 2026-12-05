@@ -10,8 +10,9 @@ detail and editor using the public library.
 [Visual comparisons](docs/visual-parity.md) cover the recorded states against Home Assistant
 frontend `20261028.8`. Chromium, Firefox and WebKit exercise compiled consumers. Production
 Next.js, Nuxt and SvelteKit fixtures verify the server and client boundary. The registry journey
-also passes through genuine Supervisor Ingress in the official Companion app on an Android 17
-emulator, including touch and the system keyboard. Product CI passed at `632fbd6`. Whole-page
+also passes through authenticated Supervisor Ingress on Home Assistant OS 18.4/Core 2026.12.0.
+In the official Companion app on an Android 17 emulator, touch saves and cancels edits while
+the system keyboard is visible. Product CI passed at `632fbd6`. Whole-page
 visual parity, physical Android and iOS, and the separate Copilot assessment remain open.
 [Qualification evidence](docs/evidence/native-ui-kit.json)
 
