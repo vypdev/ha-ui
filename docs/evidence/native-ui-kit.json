@@ -21244,6 +21244,20 @@
     "verification": {"sourceTestsPassed": 3203, "sourceTestFilesPassed": 234, "fullyCoveredAuthoredFiles": 288, "allFourCoverageMetricsPercent": 100, "sourceTypeCheck": "passed", "installedRegistryResize": "the open editor kept its standard mode and filled the 320 by 760 viewport; the label sheet, draft and focus journey continued"},
     "liveObservationSha256": "8b857b36d679248e3537e8ced7b13970a58ffd7393dbd0c3f431f043bb284e8b"
   },
+  "currentRegistryWholePageAndIconFallback": {
+    "baselineRevision": "ec356260d2282144715bbe73c7e8be5a18e1a359",
+    "baselineCoreArchiveSha256": "5dfe17a314b02a502b97b742cbd1d47091863df766633894881f1f55953d0470",
+    "candidateCoreSourceFingerprint": "sha256:d078c5f000b150461411ab984c96bfa8cab5bf980dde233154364fa702ac2930",
+    "candidateCoreArchiveSha256": "676279ba3a22e65ad6a4cd3a6b940c1dc79d3c5ad90877d84765eabfc1b6f650",
+    "candidateInstalledIndexSha256": "cea3fbba6994e6785130e1f7ddcadda68bf8bcf72ccc2b3b343161f75b7f3aab",
+    "originals": "Archived independent Home Assistant Core 2026.11.3 / frontend 20261028.8. The list reconstructs the eleven visible synthetic AC results and restores the original Demo and Met.no artwork and recorded navigation glyphs. The Backup row uses the installed SVG fallback. A separate read-only observation in Nabu Casa confirmed the compact row geometry and the white table surface in Core 2026.12.0 / frontend 20261125.4.",
+    "method": "Chromium 156.0.8078.4, Firefox 157.0 and WebKit 27.2 at DPR 1, height 840 and widths 320, 360, 768 and 1280 CSS pixels. Each width runs light and dark in English LTR and RTL. Whole images are compared as decoded RGBA. The archived compact list has a hovered partially visible row. Matching the pointer state reduced the Chromium 360 light LTR mismatch from 8244 to 328 pixels before changing the package. Desktop comparisons leave the pointer outside the table.",
+    "list": {"pairs": 48, "wholeFramesImproved": 48, "totalChangedPixelsBefore": 25826, "totalChangedPixelsAfter": 20755, "maximumChangedPixelsPercentAfter": 0.1932, "chromium360LightLtrChangedPixelsBeforeAndAfter": [328, 218]},
+    "iconFallback": "The first icon cell shares its start inset across the projected image and the fallback SVG. The SVG participates in the same inline layout as the image. All 24 installed before/after-removal position and size comparisons matched exactly in Chromium, Firefox and WebKit at 360 and 1280 CSS pixels, in both directions and with selection off and on. The test removes the decoded image from the existing row.",
+    "detailAndEditor": {"pairsPerPage": 48, "exactEditorInteriorCrops": 48, "exactLabelInteriorCrops": 48, "editorFocusRestored": 48, "maximumWholeEditorChangedPixelsPercent": 0.1668, "maximumWholeDetailChangedPixelsPercent": 0.3601, "scope": "The detail uses the captured Demo AC and six visible activity events. The stock desktop feed continues past the visible events, which affects the last visible divider and timeline rail. The matched navigation glyphs belong to the fixture."},
+    "verification": {"sourceTestsPassed": 3204, "sourceTestFilesPassed": 234, "fullyCoveredAuthoredFiles": 288, "allFourCoverageMetricsPercent": 100, "sourceTypeCheck": "passed"},
+    "receiptSha256": {"listBaseline": "c527284e1895ffdcdf4c48b6e2c6352d1f0e564d078ba0d09c99a665dca15144", "listCandidate": "88abfd0749f04749d7c33aebbf1950c5183825d37a768733cf3b0a572e9d7b80", "installedIconBoxes": "487be9ce6aa21414ae3413a1ef55a60318e15277bc86596f6a083a577e7fe90a", "detailAndEditor": "01673015c6da71c4ce332f6983cfdfb5a3fd99ab05800c180e58e328c990aeab"}
+  },
   "currentRegistryDetailAndEditorComparison": {
     "baselineRevision": "d59566174374677ca8a17f4f0eda9856dc47f15d",
     "installedCoreArchiveSha256": "aa32f62b2beef92828ca33f2447c3dd648084c130387b7ce3a3fddf544f6e1f8",

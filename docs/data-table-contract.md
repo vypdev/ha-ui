@@ -48,7 +48,9 @@ Override `labels.collapseAllGroups` and `labels.expandAllGroups` to customize th
 Set `iconColumn: true` to reserve the decorative icon column when rows can
 have no icon. Project an application-owned `<img alt="">` with
 `slot="icon-ROW_ID"` to show a 24 × 24 px integration mark. A row can supply
-`iconPath` as its fallback. An empty slot without a fallback leaves the cell
+`iconPath` as its fallback. In the flexible column layout the fallback occupies
+the same 24 × 24 px box as the image, so removing an unavailable image keeps
+the icon aligned in either direction. An empty slot without a fallback leaves the cell
 blank. The slot is decorative and excluded from
 keyboard navigation. It follows the row ID through sorting, grouping and
 pagination. React, Vue, Angular and Svelte forward the slotted image as a

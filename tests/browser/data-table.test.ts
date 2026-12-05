@@ -177,6 +177,36 @@ test('associates a decorative image with its stable row and restores the path wh
   expect(root.querySelector('slot[name=icon-light]')).toBeNull();
 });
 
+test('keeps the integration mark in the same position when an image falls back to SVG', async () => {
+  const table = await mount({
+    columns: [{...columns[0], minWidth: 150, grow: 2}, ...columns.slice(1)],
+    columnLayout: {}, selectable: true, rows: [rows[0]],
+    search: searchFiltersState({label: 'Devices', searchLabel: 'Search devices', results: {phase: 'ready', count: 1}}),
+  });
+  const slot = table.shadowRoot!.querySelector<HTMLSlotElement>('slot[name=icon-light]')!;
+  const fallback = slot.querySelector('svg')!;
+  const image = document.createElement('img');
+  image.slot = 'icon-light';
+  image.alt = '';
+  image.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="24" height="24"/%3E';
+  await image.decode();
+  for (const width of [360, 900]) {
+    table.style.width = `${width}px`;
+    for (const direction of ['ltr', 'rtl']) {
+      table.dir = direction;
+      for (const selectionMode of [false, true]) {
+        table.state = {...table.state!, selectionMode};
+        await table.updateComplete;
+        table.append(image);
+        const bounds = image.getBoundingClientRect();
+        expect([bounds.width, bounds.height]).toEqual([24, 24]);
+        image.remove();
+        expect(fallback.getBoundingClientRect().toJSON(), `${width}px ${direction}, selection ${selectionMode}`).toEqual(bounds.toJSON());
+      }
+    }
+  }
+});
+
 test('projects a secondary cell without changing its numeric sort, slot identity, or fallback', async () => {
   const table = await mount({
     columns: columns.map(column => column.id === 'power' ? {...column, projected: true, showNarrow: true, sortable: true} : column),
