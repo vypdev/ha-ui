@@ -134,9 +134,11 @@ display value that fits above the rail icon and put the full localized count in
 
 A footer row can display its profile through `sidebarAvatar`. Supply
 `initials` and optionally an `image` URL from the app's origin. The 32 px
-avatar displays initials while the image loads and on load failure. The row
-label identifies the profile and a projected `leading` slot takes precedence
-over the avatar. The application supplies the profile data and destination.
+avatar displays initials while the image loads and on load failure. Loaded
+portraits fill the avatar from the top left. Transparent pixels show the row
+surface. The row label identifies the profile and a projected `leading` slot
+takes precedence over the avatar. The application supplies the profile data
+and destination.
 
 Supply localized labels for the navigation landmark and open/close buttons.
 Host appearance follows the surrounding theme variables, including

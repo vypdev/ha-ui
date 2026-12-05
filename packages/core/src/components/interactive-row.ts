@@ -26,7 +26,9 @@ export class HaInteractiveRow extends LitElement{
   .surface.profile{padding-inline:var(--ha-space-2,8px) 0;}
   .avatar{position:relative;display:grid;place-items:center;inline-size:32px;block-size:32px;overflow:hidden;border-radius:var(--ha-picture-border-radius,var(--ha-border-radius-lg,12px));background:var(--light-primary-color,#e1f4fa);color:var(--text-light-primary-color,var(--primary-text-color,#141414));font-size:var(--ha-font-size-m,14px);}
   .avatar.long-initials{font-size:var(--ha-font-size-s,12px);}
-  .avatar img{position:absolute;inset:0;display:block;inline-size:100%;block-size:100%;object-fit:cover;}
+  .avatar:has(> img:not([hidden])){background:transparent;}
+  .avatar:has(> img:not([hidden]))>bdi{visibility:hidden;}
+  .avatar img{position:absolute;inset:0;display:block;inline-size:100%;block-size:100%;object-fit:cover;object-position:0% 0%;}
   .avatar img[hidden]{display:none;}
   .sidebar-count{flex:none;justify-content:center;align-items:center;overflow:hidden;white-space:nowrap;pointer-events:none;background:var(--accent-color,#ff9800);color:var(--text-accent-color,var(--text-primary-color,#fff));font-weight:normal;}
   .sidebar-count-inline{display:var(--vyp-ha-sidebar-count-inline,inline-flex);min-inline-size:8px;border-radius:var(--ha-border-radius-xl,16px);line-height:normal;padding:2px 6px;}

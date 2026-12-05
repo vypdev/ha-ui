@@ -19211,6 +19211,34 @@
     "receiptSha256": {"desktop": "228b46f1a99ff1fa4e2dab10970eb93948aea9488c4879a96e4f0d5e34713660", "touchEmulation": "5a858dcbb00fff22635c6e759433a55c8b9e8ef8748f79e0b21ba472545b2eec"},
     "remaining": "The stock captures cover English LTR and initials. Native drawer and profile-picture raster comparison, physical Android and iOS, Companion and matching-revision remote CI remain open."
   },
+  "installedSidebarPortraitRaster": {
+    "reference": "The unmodified Home Assistant 20261028.8 user badge in a fixture with synthetic person state and the 32 px sidebar avatar geometry. The installed Core packages render the equivalent row through the list entry point.",
+    "upstream": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/user/ha-user-badge.ts",
+    "upstreamGitBlob": "6806aec959ae663a67230dc26d5e689f944f6cee",
+    "baselineArchiveSha256": "b1d398f774e0545121702e6ef17183a3dd016d110168450029b3197cea800b3b",
+    "candidateArchiveSha256": "6728e6cbb80d3e566440f3117c3ec9efc071d0654a981121b54ce2bbbde2c532",
+    "candidateCohort": "sha256:1f0d680ce5941372c1c1b6346a4226436c5b27637bb0a00cc54add5ce37d9bd9",
+    "matrix": {
+      "platform": "macOS ARM64 at device pixel ratio 1",
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "portraits": ["wide", "tall", "square", "transparent and semitransparent regions"],
+      "pairsPerArchive": 48,
+      "identicalStockCropsAcrossBothCaptureRuns": 48,
+      "exactCropsBeforeAndAfter": [0, 32],
+      "exactCandidateCropsByEngine": {"Chromium": 0, "Firefox": 16, "WebKit": 16},
+      "changedPixelsAcrossAllCropsBeforeAndAfter": [21528, 892],
+      "chromiumChangedPixelsPerCandidateCrop": [46, 65],
+      "maximumChannelDifferenceBeforeAndAfter": [224, 1]
+    },
+    "behavior": "Loaded pictures fill the avatar from the physical top left. The row surface shows through transparent and translucent areas. A failed image retains the initials and the accessible profile link in all three engines.",
+    "receiptSha256": {
+      "baseline": "4375cc72b1dfa6657188a026eaffebc6f5ddc8952972f62cbcb598a052999321",
+      "candidate": "86095a053e545ac5b13dace8ade343b27a0f22384fecb0dae54c9619dd33d021"
+    },
+    "scope": "The comparisons cover the complete avatar crop. Chromium retains channel-level raster differences. Authenticated native drawer and physical Companion portrait comparisons remain pending."
+  },
   "installedDockedSidebarRaster": {
     "reference": "Stock Home Assistant Core 2026.11.3 / frontend 20261028.8 in the disposable HAOS 18.4 lab. The harness opened the device registry list and a synthetic device detail. It used the real sidebar control to switch docked widths and matched the app-supplied title, selected item, links, icons, counts and profile initials in a separate production sidebar fixture. The harness applied RTL to the stock layout with direction attributes and tokens while retaining the same English copy.",
     "upstream": {
