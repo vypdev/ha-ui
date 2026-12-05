@@ -78,7 +78,8 @@ function createEntityGroup(document: Document, open: (id: string) => void, toggl
   const empty = document.createElement('div');
   const disclosure = document.createElement('button');
   const list = document.createElement('vyp-ha-list');
-  const entries = new Map<string, {row: HTMLElementTagNameMap['vyp-ha-interactive-row']; text: HTMLSpanElement; control: HTMLElementTagNameMap['vyp-ha-switch']}>();
+  const entries = new Map<string, {rowId: string; row: HTMLElementTagNameMap['vyp-ha-interactive-row']; text: HTMLSpanElement; control: HTMLElementTagNameMap['vyp-ha-switch']}>();
+  let nextRowId = 0;
   card.className = 'reference-registry-entity-group';
   rows.className = 'reference-registry-active-entities';
   empty.className = 'reference-registry-empty-entities';
@@ -124,6 +125,7 @@ function createEntityGroup(document: Document, open: (id: string) => void, toggl
       for (const entity of active) {
         let entry = entries.get(entity.id);
         if (!entry) {
+          const rowId = `entity-${++nextRowId}`;
           const row = document.createElement('vyp-ha-interactive-row');
           const text = document.createElement('span');
           const control = document.createElement('vyp-ha-switch');
@@ -131,18 +133,19 @@ function createEntityGroup(document: Document, open: (id: string) => void, toggl
           control.slot = 'secondary';
           row.append(text);
           row.addEventListener('ha-row-request', event => {
-            if (!event.defaultPrevented && event.detail.kind === 'action') open(event.detail.id);
+            if (!event.defaultPrevented && event.detail.kind === 'action' && event.detail.id === rowId) open(entity.id);
           });
           control.addEventListener('ha-switch-request', event => {
             if (!event.defaultPrevented && !control.disabled) toggle(entity.id, event.detail.checked);
           });
-          entry = {row, text, control};
+          entry = {rowId, row, text, control};
           entries.set(entity.id, entry);
         }
-        const {row, text, control} = entry;
+        const {rowId, row, text, control} = entry;
         const state = entityState(entity, locale);
         const hasSwitch = entity.checked !== undefined;
-        row.state = interactiveRowState({id: entity.id, label: entity.label, href: entity.href, iconPath: entity.iconPath,
+        // The row key belongs to the UI. Callbacks retain the registry's original entity ID.
+        row.state = interactiveRowState({id: rowId, label: entity.label, href: entity.href, iconPath: entity.iconPath,
           description: hasSwitch ? '' : state});
         if (hasSwitch) {
           text.remove();
@@ -355,8 +358,9 @@ function createActivity(document: Document, container: HTMLElement, findEntity: 
   let labels: Copy;
   let locale: string;
   entityAction.addEventListener('ha-row-request', event => {
-    if (!event.defaultPrevented && event.detail.kind === 'action' && selected?.entity?.id === event.detail.id) {
-      openEntity(event.detail.id);
+    const entity = selected?.entity;
+    if (!event.defaultPrevented && event.detail.kind === 'action' && event.detail.id === 'activity-entity' && entity && !entityAction.hidden) {
+      openEntity(entity.id);
     }
   });
   function close() {
@@ -381,7 +385,7 @@ function createActivity(document: Document, container: HTMLElement, findEntity: 
     entityAction.hidden = !hasAction;
     caption.hidden = hasAction;
     if (hasAction && entry.entity) {
-      entityAction.state = interactiveRowState({id: entry.entity.id, label: subject,
+      entityAction.state = interactiveRowState({id: 'activity-entity', label: subject,
         description: entry.entity.area, iconPath, href});
     } else {
       captionLabel.textContent = subject;

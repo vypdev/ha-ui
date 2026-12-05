@@ -24,6 +24,7 @@ export type RegistryAction = Pick<MenuItem, 'id' | 'label'> &
 export type RegistryToolbarItem = RegistryAction;
 
 export interface RegistryEntity {
+  /** The application's registry identifier, including Home Assistant entity IDs such as sensor.temperature. */
   readonly id: string;
   readonly label: string;
   readonly iconPath?: string;
@@ -202,7 +203,7 @@ export const initialDevices: readonly Device[] = [
         controls: [{id: 'reporting', label: 'Temperature reporting', iconPath: 'M12 2A10 10 0 1 0 12 22A10 10 0 0 0 12 2ZM11 5H13V12H11Z', main: true, checked: true},
           {id: 'reporting-interval', label: 'Reporting interval', iconPath: 'M12 2A10 10 0 1 0 12 22A10 10 0 0 0 12 2ZM13 7V11.6L16 14L14.7 15.5L11 12.5V7Z',
             state: {kind: 'number', value: 5, unit: 'min', precision: null}}],
-        sensors: [{id: 'workshop-temperature', label: 'Temperature', iconPath: temperaturePath,
+        sensors: [{id: 'sensor.workshop_temperature', label: 'Temperature', iconPath: temperaturePath,
           state: {kind: 'number', value: 19.2, unit: '°C', precision: null}}],
         disabledControls: [{label: 'Reporting controls', href: 'https://www.home-assistant.io/integrations/sensor/'}],
         disabledSensors: [{label: 'Diagnostic temperature', href: 'https://www.home-assistant.io/integrations/sensor/'}],
@@ -210,7 +211,7 @@ export const initialDevices: readonly Device[] = [
         activityHref: 'https://www.home-assistant.io/integrations/logbook/',
         activity: [
           {when: Date.UTC(2026, 9, 28, 12, 0), subject: 'Temperature', value: '19.2 °C', previousValue: '18.4 °C',
-            entity: {id: 'workshop-temperature', area: 'Workshop'}, context: 'Workshop'},
+            entity: {id: 'sensor.workshop_temperature', area: 'Workshop'}, context: 'Workshop'},
           {when: Date.UTC(2026, 9, 28, 11, 50), subject: 'Temperature reporting', value: 'On', status: 'active', actor: 'Workshop operator',
             causeChain: [
               {kind: 'user', label: 'Workshop operator'},

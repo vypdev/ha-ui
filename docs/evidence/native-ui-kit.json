@@ -68,7 +68,7 @@
       "status": "partial",
       "scope": "Shell, configuration/list/detail/dialog patterns and separate Sections layout",
       "completed": "Settings sections, form rows, action bars, shell, 12- and 24-column Sections with masonry and an application-owned list/detail/editor journey are implemented. The 35c installed campaign passed native checks with all four bindings and 54 exact original settings-row images. The installed Sections dashboard matched native section bounds and the navigation breakpoint in 144 desktop browser comparisons.",
-      "remaining": "Independent whole-page originals, complete reference-page qualification across contexts, and physical devices."
+      "remaining": "Complete whole-page raster agreement across the three reference pages and contexts, and physical devices. See currentRegistryDetailAndEditorComparison for the latest independent detail and editor measurements."
     },
     {
       "id": "ha-presentation",
@@ -21216,6 +21216,19 @@
     "result": "In a loopback same-origin Ingress fixture, the installed baseline ignored host appearance and left the open editor footer at 720px when the parent's simulated visual viewport shrank to 390px. The candidate kept the footer at 390px, followed live dark Spanish RTL appearance and applied the palette override. Both variants retained the draft. The real old browser confirmed geometry and appearance. Focus, physical keyboard behavior and genuine Supervisor authentication were outside this fixture.",
     "currentEngineRegression": "The complete installed list, detail and editor passed in Chromium 156.0.8078.4, Firefox 157.0 and WebKit 27.2, including stock same-origin updates and the separately served iframe. All 3201 source tests passed with 100 percent in all four coverage metrics.",
     "receiptSha256": {"comparison": "9f17fc42ae749d4146b31a75c489d467167a7c8198a5de1407e7bcf91486f8b6", "replayScript": "74fff204b26231d936704b3ae50635a516e1f1d672b9d3c451bb1a526417b79f"}
+  },
+  "currentRegistryDetailAndEditorComparison": {
+    "baselineRevision": "d59566174374677ca8a17f4f0eda9856dc47f15d",
+    "installedCoreArchiveSha256": "aa32f62b2beef92828ca33f2447c3dd648084c130387b7ce3a3fddf544f6e1f8",
+    "originals": "The independently captured stock Home Assistant Core 2026.11.3 / frontend 20261028.8 Demo AC images retained by deviceEditorPickerTypographyQualification. The browser clock is 2026-12-02T23:31:15.147Z and the supplied test device uses the original artwork, area and six visible activity events. Stock RTL was applied to the English interface during the original capture.",
+    "environment": "macOS ARM64, device pixel ratio 1, Chromium 156.0.8078.4, Firefox 157.0 and WebKit 27.2. Each engine renders 320, 360, 768 and 1280 CSS pixel widths at height 840 in light and dark and both directions. Each configuration independently opens and cancels the editor.",
+    "rawComparisons": "Each measurement compares decoded RGBA against the archived stock frame without resampling or masks. The editor interior starts 12 CSS pixels inside its measured surface rectangle. The label crop starts five CSS pixels inside its measured rectangle. Whole frames include the page behind the editor.",
+    "defaultExampleData": {"pairs": 48, "exactEditorInteriorCrops": 48, "exactLabelInteriorCrops": 48, "focusRestoredOnCancel": 48, "wholeEditorChangedPixelsTotal": 402797, "maximumWholeEditorChangedPixelsPercent": 2.7812, "maximumWholeDetailChangedPixelsPercent": 3.1676},
+    "matchedApplicationData": {"pairs": 48, "exactEditorInteriorCrops": 48, "exactLabelInteriorCrops": 48, "focusRestoredOnCancel": 48, "wholeEditorChangedPixelsTotal": 20329, "maximumWholeEditorChangedPixelsPercent": 0.1956, "maximumWholeDetailChangedPixelsPercent": 0.3601, "maximumNarrowEditorChangedPixels": 272, "maximumTabletEditorChangedPixels": 547, "maximumDesktopEditorChangedPixels": 2103},
+    "interpretation": "The test supplies the stock fixture's desktop navigation labels, icons, counts and profile plus destinations that enable the Related action. These are app-owned inputs to the example. Residual pixels include some sidebar glyphs and text, the background under the editor, and arrow direction in the archived RTL capture. Firefox's 320 pixel light original also changes the integration label case. The results cover these two pages and this device fixture.",
+    "registryEntityIds": "A native ID such as switch.ac previously broke the reference detail when passed into a projected interactive row. The reference now uses scoped row keys and carries the original entity ID to its action. The packed reference checks switch.local_discovery in the external toggle callback and follows sensor.workshop_temperature from Activity to the entity dialog with keyboard focus return.",
+    "verification": {"sourceTestsPassed": 3201, "sourceTestFilesPassed": 234, "fullyCoveredAuthoredFiles": 288, "allFourCoverageMetricsPercent": 100, "installedEngines": ["Chromium", "Firefox", "WebKit"], "sourceTypeCheck": "passed"},
+    "receiptSha256": {"defaultExample": "0ea5b88605781f6a6c33967ecbec057add15b36d6f25cc81b900d660687736a5", "matchedApplicationData": "bef20fed09c7247fcd7c9ae56f8a711edcd5d38cac21b52a1dc1e9c759d8ea5e"}
   },
   "chipFirstTabRoundedBorderProbe": {
     "coreSourceRevision": "16985fa74b893bae1afaaeccbe1e7132b9862496",

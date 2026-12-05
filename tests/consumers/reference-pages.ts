@@ -1129,7 +1129,7 @@ async function exerciseDeviceContext(page: Page, url: string) {
   assert.equal(await preference.isChecked(), true);
   await preference.press('Space');
   assert.equal(await preference.isChecked(), false);
-  await page.getByText('workshop-sensor:local-discovery:false', {exact: true}).waitFor();
+  await page.getByText('workshop-sensor:switch.local_discovery:false', {exact: true}).waitFor();
   assert.equal(await preference.evaluate(control => control.matches(':focus')), true);
   const setting = configuration.getByRole('button', {name: 'Use local discovery', exact: true});
   await setting.press('Enter');
@@ -2057,7 +2057,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
             notify: {entities: [{id:'notify', label:'Send notice', href:'#notify'}]},
             event: {entities: [{id:'event', label:'Discovery event', href:'#event'}]},
             assist: {entities: [{id:'assist', label:'Voice satellite', href:'#assist'}]},
-            config: {entities: [{id:'local-discovery', label:'Use local discovery', checked:true}],
+            config: {entities: [{id:'switch.local_discovery', label:'Use local discovery', checked:true}],
               disabledEntities: [{label:'Fallback discovery', href:'#fallback-discovery'}]},
             diagnostic: {entities: [{id:'diagnostic', label:'Response time', state:{kind:'number', value:35, unit:'ms', precision:null}}]},
           }}}};
@@ -2199,6 +2199,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
         localizedCustomLabelIcon: true, searchableLabelColor: true, localizedLabelColor: true, updatedLabelPaletteInIframe: true},
       registryDetail: {columnCounts: [3, 2, 1], sourceOrder: true, focusOnResize: true, links: true, menu: true,
         detailToolbarTitle: {widths: [360, 768], headerHeight: 56, lines: [2, 1], rtl: true},
+        nativeEntityIds: {controlledToggle: true, activityToEntityDetails: true},
         additionalEntityCategories: {localized: true, nativeOrder: true, controlledSwitch: true, detailAndFocusReturn: true,
           disabledDisclosure: true, statePreservedOnAppearanceChange: true, disabledDeviceExpandsDisabledEntities: true},
         standaloneDetailScroll: {fixedHeader: true, retainedAfterCancel: true, resetOnReentry: true},
