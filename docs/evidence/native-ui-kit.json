@@ -21092,6 +21092,26 @@
     },
     "remaining": "Default first-Tab equality in a fitted root document and testing on physical Linux graphics hardware stay open."
   },
+  "chipFirstTabRoundedBorderProbe": {
+    "coreSourceRevision": "16985fa74b893bae1afaaeccbe1e7132b9862496",
+    "comparisonRevision": "23bf95fe935c9aef1428485414af9e0d5b3b36f2",
+    "coreArchiveSha256": "f4e41719ce709c9a8b0df651d11eb2df8ee007233e960882c3e6fc9b60e40d86",
+    "referenceFrontend": "20261028.8",
+    "originalProvenanceSha256": "52c47356f793f44f47889f2565a1f8061fe6b85ce5f8f7a7fdabe33b59a19f7d",
+    "installedFixtureIndexSha256": "5ca41a6e2768ce8a9858a676988e8cf2adb76e3d65b716d4cee037e3fd4fa97c",
+    "imageSha256": "f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+    "environment": "Windowed Chromium 156.0.8078.80 at fb096c0011f9d50f0a264a9376420cdea9c421e3 on Linux ARM64 and Xvfb. ANGLE SwiftShader reports software rasterization and compositing. CSS viewports are 320 or 960 by 400 at DPR 1.",
+    "method": "Two isolated loopback origins serve the pinned original and the installed Core package. Light and dark themes each cover Assist, icon, compact long label and right-to-left Assist. Each fresh foreground page receives one trusted Tab. The repaint sequences use a clean document or show and remove a one-pixel marker at (12, 53) before or after Tab, or at (12, 310) after Tab. Record the first and settled full-viewport RGBA frames. Apply the two rounded border prototypes only to the installed fixture.",
+    "firstTabExactWholeFrames": {
+      "defaultRaster": {"installedOutline": [2,32], "installedRoundedBorder": [0,32], "installedCompositedRoundedBorder": [0,32]},
+      "fullRasterDiagnostic": {"installedOutline": [32,32]}
+    },
+    "maximumDefaultRasterPixelAndChannelDeltas": {"installedOutline": [2,3], "installedRoundedBorder": [240,34], "installedCompositedRoundedBorder": [743,34]},
+    "postFocusMarkerPreservedOwnFirstFrame": {"defaultRasterStock": [16,16], "defaultRasterInstalledOutline": [16,16], "fullRasterStock": [16,16], "fullRasterInstalledOutline": [16,16]},
+    "assertions": "Every sample confirms trusted Tab, visible keyboard focus, no hover, identical original and installed button bounds and radius, a 400 px document, zero scroll offset, and an absent marker in the final frame. Original and installed native focus outlines have identical computed parameters. Both pages had zero browser errors and zero requests outside the local fixture.",
+    "receiptSha256": {"decodedComparisons": "5ca6a1ea392377328543ceb635b35a173ce00f0340e60e5b5b6393924752b117", "replay": "b1ac1338b8385cb4cf8e7e16aab2500a7c7bb18af2fb77ef495bc9834e8d871f"},
+    "remaining": "Strict first-Tab equality with default rasterization in a fitted document and hardware-accelerated windowed Linux remain open."
+  },
   "chipToolbarQualification": {
     "referenceFrontend": "20261028.8",
     "referenceSource": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/chips/ha-chip-set.ts",

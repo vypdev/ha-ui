@@ -160,6 +160,17 @@ tested positions. Both the viewport and root captures matched. When the
 document fit the viewport, some pairs still differed by one or two pixels
 with the same computed focus style and bounds. [Document-height evidence](evidence/native-ui-kit.json)
 
+A replay with the current Core package compared the first Tab across all four
+Assist variations in both themes and four surrounding repaint sequences.
+Chromium/Linux matched 2 of 32 original frames with default rasterization and
+32 of 32 with full rasterization. The default differences affected at most two
+pixels and three levels per color channel. A one-pixel marker shown and removed
+after focus left each captured frame identical to its own first frame in this
+run. Two prototype focus rings built with a rounded border differed from the
+original in every comparison, reaching 240 changed pixels with ordinary paint
+and 743 with a separate compositing layer. The native outline remains in use.
+[Current focus ring evidence](evidence/native-ui-kit.json)
+
 The pinned [original chips](https://github.com/home-assistant/frontend/tree/20261028.8/src/components/chips)
 mutate filter selection before dispatch and remove their own host after an
 accepted removal. The SDK keeps those operations application-owned. The original
