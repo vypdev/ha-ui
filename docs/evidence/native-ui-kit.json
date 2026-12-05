@@ -21072,6 +21072,7 @@
       "exactFilledSearchCropsBeforeAndAfter": [18, 18]
     },
     "touchClear": {"emulatedTouchCases": 18, "widthCssPixels": 320, "queryClearedAndFocusRestored": 18, "customIconAcceptedAfterRefilling": 18},
+    "linuxTableTouchTestFirstAttempt": {"workflow": "https://github.com/vypdev/ha-ui/actions/runs/47565339023/attempts/1", "sourceTestsPassed": 3203, "initialFailureScreenshotSha256": "9f68f7e73202a953b9d837f3c3367926da0f65975ecc2c46e496f1609af5c770", "observation": "The column customization test moved the neighboring Active column to the bottom during an edge-scroll gesture immediately after canceling a preview. The test now waits for the intended handle and row to return to their resting state, then confirms that the intended handle starts the next drag."},
     "arabicFontDiagnostic": {"environment": "Chromium 156.0.8078.4 on macOS, Arabic RTL, light, 1280 by 900 CSS pixels", "method": "The fixture imports the optional Noto Arabic font. Stock Home Assistant uses its platform fallback in this environment. A diagnostic-only override makes the installed fixture use the same fallback.", "emptySearchChangedPixelsWithBundledFontAndMatchedFallback": [971, 79]},
     "sourceValidation": {"typeCheck": "passed", "sourceTestsPassed": 3204, "testFilesPassed": 234, "fullyCoveredAuthoredFiles": 288, "allFourCoverageMetricsPercent": 100},
     "receiptSha256": {

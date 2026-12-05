@@ -951,6 +951,8 @@ test('touch reorders movable columns, scrolls the dialog edge and respects appli
     await touch('touchMove', center(target));
     await expect.poll(() => row('area').getBoundingClientRect().top).toBe(fromTop);
     await touch('touchCancel');
+    await expect.poll(() => [from.hasAttribute('data-dragging'), row('area').getBoundingClientRect().top])
+      .toEqual([false, targetTop]);
     expect(intents).toHaveBeenCalledTimes(2);
 
     const bounds = scroller.getBoundingClientRect();
@@ -958,6 +960,7 @@ test('touch reorders movable columns, scrolls the dialog edge and respects appli
     const edge = {...position, y: position.y + bounds.height / 2 - 8};
     await touch('touchStart', center(from));
     await touch('touchMove', edge);
+    await expect.poll(() => from.hasAttribute('data-dragging')).toBe(true);
     await expect.poll(() => scroller.scrollTop).toBeGreaterThan(48);
     await touch('touchMove', {...position, y: position.y - bounds.height / 2 + 8});
     await expect.poll(() => scroller.scrollTop).toBe(0);
