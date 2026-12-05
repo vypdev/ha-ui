@@ -400,11 +400,20 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   await hall.click();
   const opener = frame.getByRole('button', {name: 'Edit device', exact: true});
   await opener.waitFor();
-  assert.equal(await frame.getByRole('main').evaluate(element => getComputedStyle(element).overflowY), 'visible');
+  const main = frame.getByRole('main');
+  assert.equal(await main.evaluate(element => getComputedStyle(element).overflowY), 'visible');
+  const frameHistory = () => main.evaluate(element => {
+    const view = element.ownerDocument.defaultView!;
+    return {length: view.history.length, hash: view.location.hash};
+  });
+  const detailEntry = await frameHistory();
+  const hostUrl = page.url();
   await opener.click();
   const dialog = frame.locator('vyp-ha-dialog');
   const surface = dialog.getByRole('dialog', {name: device, exact: true});
   await surface.waitFor();
+  assert.deepEqual(await frameHistory(), {...detailEntry, hash: `${detailEntry.hash}/edit`},
+    'The framed editor shares the detail history entry');
   const shadow = () => surface.evaluate(element => getComputedStyle(element).boxShadow);
   const fill = () => surface.evaluate(element => getComputedStyle(element.querySelector(':scope > .surface')!).backgroundColor);
   const lightShadow = await shadow();
@@ -449,6 +458,8 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   await dialog.getByRole('button', {name: 'Cancelar'}).click();
   await dialog.waitFor({state: 'hidden'});
   await frame.getByRole('heading', {name: device, level: 1}).waitFor();
+  assert.deepEqual(await frameHistory(), detailEntry);
+  assert.equal(page.url(), hostUrl);
   assert.equal(await frame.getByRole('button', {name: 'Editar dispositivo'}).evaluate(element => element.matches(':focus')), true);
   await frame.getByRole('button', {name: 'Volver a los dispositivos', exact: true}).click();
   await assertCompactList(frame, 16);

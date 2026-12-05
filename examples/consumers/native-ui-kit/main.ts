@@ -26,14 +26,15 @@ const app = mountConfiguration(root, {
     const current = parseRoute(location.hash);
     const returnsToOpener = next.kind === 'detail' && current.kind === 'edit' && next.id === current.id
       && history.state?.openedFromDetail === true;
-    if (replace && returnsToOpener) {
+    if (!framed && replace && returnsToOpener) {
       // Keep the editor mounted until popstate completes the traversal.
       returningToOpener = true;
       history.back();
       return false;
     }
     const openedFromDetail = next.kind === 'edit' && current.kind === 'detail' && next.id === current.id;
-    if (replace) history.replaceState(null, '', destination);
+    // Inside Ingress the modal shares its detail entry so closing it cannot traverse the host's history.
+    if (replace || (framed && openedFromDetail)) history.replaceState(null, '', destination);
     else history.pushState({openedFromDetail}, '', destination);
   },
   async save(_device, signal) {
