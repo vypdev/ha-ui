@@ -5,7 +5,7 @@ import {pickerColorCss, pickerIntent, pickerState, type PickerIntent, type Picke
 import {opaqueCssColor as opaquePickerColor} from '../opaque-css-color.js';
 import {colorPickerOption, customIconOption, pickerIndex, pickerView, pickerWindow, type PickerIndex, type PickerOptionRow, type PickerRow, type PickerView} from '../picker-view.js';
 import {markComponent, registerComponent} from './registration.js';
-import {scrollFadeStyles, updateScrollFades} from './scroll-fades.js';
+import {scrollFadeStyles, scrollFadeThreshold, updateScrollFades} from './scroll-fades.js';
 import {SelectionPopup} from './selection-popup.js';
 import {SelectionSheetSwipe, selectionSheetViewport} from './selection-sheet.js';
 
@@ -23,6 +23,7 @@ const paths = {
   check: 'M4 12 9 17 20 6 21.4 7.4 9 19.8 2.6 13.4Z',
 };
 const defaultViewportHeight = 336;
+const scrollDividerWidth = 1;
 
 function glyph(path: string) {
   return html`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d=${path}></path></svg>`;
@@ -152,13 +153,20 @@ export class HaPicker extends LitElement {
       opacity: 1;
     }
     .list-wrapper {position: relative; display: flex; flex-direction: column; min-block-size: 0;}
-    .list {flex: 1; min-block-size: 0; overflow: auto; overscroll-behavior: contain;}
+    .list {flex: 1; min-block-size: 0; overflow: auto; overscroll-behavior: contain; overflow-anchor: none;}
+    .list-wrapper[data-top] > .list {
+      border-block-start: ${scrollDividerWidth}px solid var(--ha-color-border-neutral-quiet, var(--_divider));
+    }
     .popup .list-wrapper {
       max-block-size: calc(min(70vh, var(--_picker-popup-height), var(--_selection-popup-visible-height, 100dvh)) - 70px);
     }
     @media (max-height: 1000px) {.popup {--_picker-popup-height: 400px;}}
     dialog .list-wrapper {flex: 1;}
-    dialog .list {padding-block-end: env(safe-area-inset-bottom, 0px);}
+    dialog .list {
+      --_list-safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+      padding-block-end: var(--_list-safe-bottom);
+    }
+    dialog .list:not([data-filtered]) {padding-block-end: max(var(--ha-space-8, 32px), var(--_list-safe-bottom));}
     ${scrollFadeStyles}
     .group-title {
       box-sizing: border-box; display: flex; align-items: center; padding-inline: 16px; height: 32px;
@@ -223,7 +231,7 @@ export class HaPicker extends LitElement {
   #active = -1;
   #scroll = 0;
   #height = defaultViewportHeight;
-  #syncScroll = false;
+  #pendingScroll?: 'restore' | 'reveal';
   #sheetSwipe = new SelectionSheetSwipe(() => this.#close());
 
   get state(): PickerState | undefined {return this.#state;}
@@ -282,7 +290,7 @@ export class HaPicker extends LitElement {
     media.addEventListener('change', event => {
       this.#closeSurface();
       this.#compact = event.matches;
-      this.#syncScroll = true;
+      this.#pendingScroll = 'restore';
       this.requestUpdate();
     }, {signal: this.#layout.signal});
     this.#filter('');
@@ -314,6 +322,7 @@ export class HaPicker extends LitElement {
   protected updated(): void {
     if (!this.#open || !this.isConnected) return;
     const panel = this.#panel!;
+    const list = this.#list;
     if (panel instanceof HTMLDialogElement) {
       if (!panel.open) {
         panel.showModal();
@@ -324,30 +333,54 @@ export class HaPicker extends LitElement {
       panel.style.setProperty('--_picker-open-height', `${panel.getBoundingClientRect().height}px`);
       this.#input.focus({preventScroll: true});
     } else {
+      // Measuring the unconstrained popup can temporarily clamp the list's scroll offset.
+      const scroll = list?.scrollTop ?? 0;
       this.#popup.position();
+      if (list) list.scrollTop = scroll;
     }
     const input = this.#input;
-    if (input.value !== this.#query && this.#syncScroll) input.value = this.#query;
-    const list = this.#list;
+    if (input.value !== this.#query && this.#pendingScroll) input.value = this.#query;
     if (list !== this.#observedList) {
       if (this.#observedList) this.#visibility!.unobserve(this.#observedList);
       this.#observedList = list;
       if (list) this.#visibility!.observe(list);
     }
-    if (list && this.#syncScroll) list.scrollTop = this.#scroll;
-    this.#syncScroll = false;
+    if (list && this.#pendingScroll) this.#applyScroll(list);
+    this.#pendingScroll = undefined;
     this.#syncViewport();
+  }
+
+  #applyScroll(list: HTMLElement): void {
+    let scroll = this.#scroll;
+    if (this.#pendingScroll === 'reveal') {
+      const {offset, height} = this.#view!.selectable[this.#active];
+      const unscrolledHeight = list.clientHeight + list.clientTop;
+      const bottom = offset + height - unscrolledHeight;
+      // Include the divider if bringing the option into view will show it.
+      const revealBottom = bottom + (bottom > scrollFadeThreshold ? scrollDividerWidth : 0);
+      scroll = Math.min(offset, Math.max(scroll, revealBottom));
+    }
+    list.scrollTop = scroll;
+    if (list.scrollTop < scroll) {
+      // The new divider can increase how far the list can scroll.
+      updateScrollFades(list);
+      list.scrollTop = scroll;
+    }
+    if (list.scrollTop !== this.#scroll) {
+      this.#scroll = list.scrollTop;
+      this.requestUpdate();
+    }
   }
 
   #syncViewport(): void {
     const list = this.#observedList;
     if (!list) return;
+    updateScrollFades(list);
     const height = list.clientHeight;
     if (height > 0 && height !== this.#height) {
       this.#height = height;
       this.requestUpdate();
     }
-    updateScrollFades(list);
   }
 
   #filter(query: string): void {
@@ -356,7 +389,7 @@ export class HaPicker extends LitElement {
     this.#view = pickerView(this.#index!, query, custom);
     this.#active = -1;
     this.#scroll = 0;
-    this.#syncScroll = true;
+    this.#pendingScroll = 'restore';
     if (query.trim()) this.#move(0);
     this.requestUpdate();
   }
@@ -388,16 +421,13 @@ export class HaPicker extends LitElement {
     const rows = this.#view!.selectable;
     if (!rows.length) return;
     this.#active = Math.max(0, Math.min(index, rows.length - 1));
-    const row = rows[this.#active];
-    if (row.offset < this.#scroll) this.#scroll = row.offset;
-    else if (row.offset + row.height > this.#scroll + this.#height) this.#scroll = row.offset + row.height - this.#height;
-    this.#syncScroll = true;
+    this.#pendingScroll = 'reveal';
     this.requestUpdate();
   }
 
   #onScroll(event: Event): void {
     const scroll = (event.currentTarget as HTMLElement).scrollTop;
-    if (this.#syncScroll || scroll === this.#scroll) return;
+    if (this.#pendingScroll || scroll === this.#scroll) return;
     this.#scroll = scroll;
     this.requestUpdate();
   }
@@ -514,7 +544,7 @@ export class HaPicker extends LitElement {
         <span>${searching ? state.labels.noMatches : state.labels.empty}</span>
       </p>` : nothing}
       ${first ? html`<div class="list-wrapper scroll-fades">
-        <div class="list" part="list" id="picker-options" role="listbox" aria-label=${state.label} @scroll=${this.#onScroll}>
+        <div class="list" part="list" id="picker-options" role="listbox" aria-label=${state.label} ?data-filtered=${searching} @scroll=${this.#onScroll}>
           <div aria-hidden="true" style=${styleMap({blockSize: `${first.offset}px`})}></div>
           ${repeat(shown, row => 'group' in row ? `group/${row.group}` : `option/${row.option.id}`,
             row => this.#paint(row, state.value, active, view.count))}

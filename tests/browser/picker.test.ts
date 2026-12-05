@@ -66,7 +66,7 @@ test('keeps the anchored palette at its opening height and scrolls the last opti
 
   await userEvent.keyboard('{End}');
   const active = root.getElementById(root.querySelector('input')!.getAttribute('aria-activedescendant')!)!;
-  expect(active.getBoundingClientRect().bottom).toBeLessThanOrEqual(840);
+  expect(active.getBoundingClientRect().bottom).toBeLessThanOrEqual(root.querySelector('.list')!.getBoundingClientRect().bottom);
   await userEvent.fill(searchInput, 'blue');
   await expect.element(match('Blue')).toBeVisible();
   expect(surface.getBoundingClientRect().height).toBe(400);
@@ -425,6 +425,7 @@ test('shows scroll fades only where options can be reached beyond the visible li
     id: `example-${index}`, label: index === 3 ? 'Unique filter needle' : `Example entry ${index}`,
   }));
   const element = await mount(genericPickerState({label: 'Item', options}), 360, 800);
+  element.style.setProperty('--ha-color-border-neutral-quiet', '#123456');
   const root = element.shadowRoot!;
   await button('Item').click();
   const list = root.querySelector<HTMLElement>('[part=list]')!;
@@ -435,21 +436,51 @@ test('shows scroll fades only where options can be reached beyond the visible li
   expect(overlay.getAttribute('aria-hidden')).toBe('true');
   expect(getComputedStyle(overlay).pointerEvents).toBe('none');
   expect(overlay.getBoundingClientRect().height).toBe(8);
+  const openHeight = list.clientHeight;
+  expect(getComputedStyle(list).paddingBlockEnd).toBe('32px');
 
-  list.scrollTop = 24;
+  list.scrollTop = 4;
+  await expect.poll(fades).toEqual([false, true]);
+  expect(list.clientHeight).toBe(openHeight);
+  list.scrollTop = 5;
   await expect.poll(fades).toEqual([true, true]);
+  expect(list.clientHeight).toBe(openHeight - 1);
+  expect(getComputedStyle(list).borderBlockStartColor).toBe('rgb(18, 52, 86)');
   list.scrollTop = list.scrollHeight;
   await expect.poll(fades).toEqual([true, false]);
+  expect(lastOptionGap()).toBe(32);
   await userEvent.fill(search('Search'), 'Unique filter needle');
   await expect.element(match('Unique filter needle')).toBeVisible();
   await expect.poll(fades).toEqual([false, false]);
+  expect(getComputedStyle(list).paddingBlockEnd).toBe('0px');
   await button('Clear search').click();
   await expect.poll(fades).toEqual([false, true]);
+  expect(getComputedStyle(list).paddingBlockEnd).toBe('32px');
+
+  await userEvent.keyboard('{End}');
+  await expect.element(match('Example entry 15')).toBeVisible();
+  await expect.poll(lastOptionGap).toBeGreaterThanOrEqual(0);
+  expect(lastOptionGap()).toBeLessThanOrEqual(1);
+  await userEvent.keyboard('{Home}');
+  await expect.poll(fades).toEqual([false, true]);
+
+  element.style.setProperty('--safe-area-inset-bottom', '40px');
+  expect(getComputedStyle(list).paddingBlockEnd).toBe('40px');
+  list.scrollTop = list.scrollHeight;
+  await expect.poll(lastOptionGap).toBe(40);
+  await userEvent.fill(search('Search'), 'Unique filter needle');
+  expect(getComputedStyle(list).paddingBlockEnd).toBe('40px');
+  await button('Clear search').click();
 
   await page.viewport(360, 920);
   await expect.poll(fades).toEqual([false, false]);
   await page.viewport(360, 800);
   await expect.poll(fades).toEqual([false, true]);
+
+  function lastOptionGap() {
+    const option = root.querySelector('[aria-posinset="16"]');
+    return option ? list.getBoundingClientRect().bottom - option.getBoundingClientRect().bottom : -Infinity;
+  }
 });
 
 test('accepts a bounded custom icon as an app-owned value and preserves focus on veto', async () => {

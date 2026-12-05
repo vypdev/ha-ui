@@ -1,5 +1,7 @@
 import {css} from 'lit';
 
+export const scrollFadeThreshold = 4;
+
 export const scrollFadeStyles = css`
   .fade-top, .fade-bottom {
     position: absolute; inset-inline: 0; height: var(--ha-space-2, 8px); pointer-events: none; opacity: 0;
@@ -15,6 +17,6 @@ export const scrollFadeStyles = css`
 export function updateScrollFades(scroller: HTMLElement): void {
   const wrapper = scroller.parentElement!;
   const offset = Number.parseFloat(getComputedStyle(scroller).getPropertyValue('--safe-area-inset-bottom')) || 0;
-  wrapper.toggleAttribute('data-top', scroller.scrollTop > 4);
-  wrapper.toggleAttribute('data-bottom', scroller.scrollHeight - scroller.clientHeight > scroller.scrollTop + offset + 4);
+  wrapper.toggleAttribute('data-top', scroller.scrollTop > scrollFadeThreshold);
+  wrapper.toggleAttribute('data-bottom', scroller.scrollHeight - scroller.clientHeight > scroller.scrollTop + offset + scrollFadeThreshold);
 }

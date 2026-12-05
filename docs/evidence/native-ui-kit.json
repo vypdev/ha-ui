@@ -21109,7 +21109,27 @@
       "nabuOpen": "502f11bc45e015b7676a675f8632f1ed0d34c65f4f243262a5aecb4312ce5436",
       "sourceCoverage": "d0fa1b0d1472db2daa12facaf361077f20167a00311295ab3e1fed5cfada7ba6"
     },
-    "remaining": "Whole-frame pixel equality, physical mobile and Companion remain open. Stock also paints a 1 CSS pixel list divider while scrolled and has a larger compact-list trailing extent in this fixture."
+    "followUp": "nativePickerListEdges",
+    "remaining": "Whole-frame pixel equality, physical mobile and Companion remain open."
+  },
+  "nativePickerListEdges": {
+    "referenceCore": "2026.11.3",
+    "referenceFrontend": "20261028.8",
+    "referencePicker": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-picker-combo-box.ts",
+    "baselineRevision": "963b1b9acb43d146b60235b6d8357104adab748f",
+    "baselineCoreArchiveSha256": "21a440a4c51d6bdfda06272503556563951169ad5e379a00b4405fda01beafdf",
+    "candidateCoreArchiveSha256": "f190372be324c4f6829285e5c7cf00d7ea5cfe959de42032e153b115559f1ab6",
+    "candidateCohort": "sha256:6cbcc80848abf728643f827fb094e0a727aa9596a6512c5fe781b6fd1e736193",
+    "archiveReproducedOnSecondPack": true,
+    "productionObservation": "Fourteen ArrowDown presses in the Home Assistant Cloud label form's native icon picker moved the list from scrollTop 0 to 343. Its top border went from 0 to 1 CSS pixel. The outer wrapper stayed at the same position while the scrollport moved down by one pixel and shrank from 330 to 329 pixels. The form was cancelled.",
+    "change": "The picker applies the neutral divider after four CSS pixels of scrolling. The compact unfiltered list provides the greater of the 32 CSS pixel spacing token and the bottom safe-area inset. Filtering drops the default spacing and keeps the safe-area inset. Keyboard navigation accounts for the divider when it brings an option into view.",
+    "matrix": {"pairsPerArchive": 72, "browsers": ["Chromium 156.0.8078.4", "Firefox 157.0", "WebKit 27.2"], "viewportsCssPixels": [[1280, 900], [360, 800], [1280, 480]], "themes": ["light", "dark"], "locales": ["en", "ar"], "matchingCatalogSizes": [6, 40], "pageErrors": 0},
+    "results": {"scrolledBorderWidthColorAndViewportMatched": [72, 72], "matchingTrustedWheelOffsets": [36, 36], "compactEndExtentAndOffsetMatched": [8, 12], "wideEndExtentAndOffsetMatched": [16, 24], "compactFilteredExtentMatched": [24, 24], "keyboardEndFullyVisibleAcceptedWithFocusRestored": [36, 36], "filteredOptionAcceptedWithFocusRestored": [72, 72]},
+    "sampleCrops": {"browser": "Chromium", "locale": "en", "theme": "light", "wheelTopEdgeChangedPixelsBeforeAndAfter": [1278, 0], "compactEndBottom32PixelsChangedBeforeAndAfter": [618, 0]},
+    "extentDifferences": "Firefox reported one additional CSS pixel of stock scroll extent at the bottom in all 12 long-list cases. On opening a compact long list, the stock virtualizer initially estimated 48 or 49 CSS pixels beyond the option rows. At the end it reported 32 or 33. The installed picker uses the 32 CSS pixel spacing directly.",
+    "sourceValidation": {"typeCheck": "passed", "sourceTestsPassed": 3205, "testFilesPassed": 234, "fullyCoveredAuthoredFiles": 289, "allFourCoverageMetricsPercent": 100},
+    "receiptSha256": {"baselineGzip": "6d5a6940c669b511d4d9ac7f7d187054ea00bf4534b7cf5fc1397f0a37c17d5c", "candidateGzip": "633b3b330623248970846b384832282aef82a6346b8ed6567d5ca2d5846d1557", "summary": "60806cebf649a90438e66e468d6eb2c30ab5abd62df5306ede199d8394409a3e", "nabuDivider": "f493226d3fef61dd383c5aa0218b734a32b985c53fc20738609ae909ea20a340", "sourceCoverage": "c7c2c236a7dffa42f62f3e86f47e5ac3d03d77fe28e582156dcd37bf41dc7709"},
+    "remaining": "Whole-frame equality, a physical mobile safe area, the virtual keyboard and Companion require separate verification."
   },
   "packedMenuExecutionBudget": {
     "sourceRevision": "271cebebfde46df84548149a5c6e295a2981768d",
