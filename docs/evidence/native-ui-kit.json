@@ -9419,7 +9419,7 @@
   },
   "remainingLimits": [
     "Installed common primitives, application composition, HA presentation and context consumers have matching-head CI evidence. Whole-page raster agreement and the separate remote Copilot assessment remain open.",
-    "Menu and Expansion passed real 200% tab zoom at 320 and 360 CSS pixels in Chromium and Firefox. Equivalent Safari cases and the broader native zoom matrix remain open. The independent stock textarea comparison is recorded for light and dark with Chromium paint residuals.",
+    "Standalone Menu and Expansion passed native 200% tab zoom at 320 and 360 CSS pixels in Chromium, Firefox and Safari. The shared-document fixture passed the narrow matrix at native 200% zoom in Chromium and Firefox. The authenticated Supervisor Ingress frame passed the same widths at native 200% zoom in Chromium and Firefox and at actual size in WebKit. Safari zoom for these controls in embedded and Ingress layouts and the broader native zoom matrix remain open. The independent stock textarea comparison is recorded for light and dark with Chromium paint residuals.",
     "Physical touch, virtual keyboard and Companion evidence remain pending on Android and iOS. Both official Companion apps have authenticated registry Ingress journeys with visible software keyboard input in an emulator or simulator. The iOS Chip and Badge fixture and MobileSafari also have independent visible-keyboard journeys. VoiceOver is deferred at the user's request.",
     "No package publication, deployment or application adoption is asserted"
   ],
@@ -11976,6 +11976,31 @@
       "verifiedBatches": 0
     },
     "remaining": "Whole-page raster differences, first-Tab focus on windowed hardware-accelerated Linux, physical Android and iOS, and the separate Copilot assessment remain open."
+  },
+  "nativeKit632fbd6RemoteQualification": {
+    "sourceRevision": "632fbd6e7fa175f8ae9be565ba36868c54a41073",
+    "ci": {
+      "run": "https://github.com/vypdev/ha-ui/actions/runs/47351390891",
+      "job": "https://github.com/vypdev/ha-ui/actions/runs/47351390891/job/145104455443",
+      "conclusion": "success",
+      "sourceTests": 3199,
+      "sourceTestFiles": 234,
+      "coveragePercentAllFourMetrics": 100,
+      "originalPinnedSdkCatalog": "passed",
+      "installed": ["public families in core and four bindings", "production SSR", "Chromium, Firefox and WebKit", "list, detail and edit reference pages", "static catalog"]
+    },
+    "artifact": {
+      "url": "https://github.com/vypdev/ha-ui/actions/runs/47351390891/artifacts/15851877798",
+      "sha256": "7967a51927288828ed8195b5c9befa9d6e947db0113fb809a368c871db78e227"
+    },
+    "copilotAssessment": {
+      "check": "https://github.com/vypdev/ha-ui/runs/145127693608",
+      "conclusion": "failure",
+      "error": "validation.evidence-unavailable",
+      "reason": "time-budget",
+      "verifiedBatches": 0
+    },
+    "remaining": "Strict first-Tab focus at default raster settings in windowed Chromium/Linux, whole-page raster agreement, physical Android and iOS Companion, and the separate Copilot assessment remain open."
   },
   "qualifiedTooltip42RemoteQualification": {
     "sourceRevision": "42fcd41b64194b7c636ccd3900050649a763bb58",
@@ -19641,7 +19666,62 @@
       "entryHtmlSha256": "493b95da076cfc0dcd0cca32541dfd7dea15595c76b30d8ac0da8cbfb1019d18",
       "receiptSha256": {"summary": "0ad49ae4d2ef55203843e89934218b51dfd6c461d53b92d67c2933a16fcc62f9", "events": "f3812567c0e7c657edc00ff0ef8c05edf8107bc48e071cf06783e94f88a4ed62", "fixtureProgram": "e7fff871ab06222e7ab11b3e0fb152321dc230435a2f816d19e59db410d886ac", "assertions": "dbe78b3073d2688b2e5ad7341b689dfaa2ea29435f6858b6287c0ede3523f6e9"}
     },
-    "remaining": "Safari at 320 and 360 CSS pixels, remaining Safari language and appearance combinations, real Safari zoom in embedded and Ingress layouts, whole-page raster agreement and physical mobile devices remain open."
+    "safariStandaloneQualification": {
+      "revision": "632fbd6e7fa175f8ae9be565ba36868c54a41073",
+      "browser": "Desktop Safari 27.2 on macOS, top-level standalone window",
+      "coreArchiveSha256": "b1d398f774e0545121702e6ef17183a3dd016d110168450029b3197cea800b3b",
+      "entryHtmlSha256": "a2efb986d41e1b1be0514958ae63dd8e3902810b57f3d37f01f17489bd85347a",
+      "matrix": {"browserWidthsCssPixelsAt200Percent": [320, 360], "languages": ["en", "es"], "themes": ["light", "dark"], "directions": ["ltr", "rtl"], "journeys": 16},
+      "viewportsCssPixelsAt100And200Percent": [[[640, 748], [320, 374]], [[720, 748], [360, 374]]],
+      "devicePixelRatioAt100And200Percent": [2, 4],
+      "assertions": "Native Safari zoom halved the viewport width with visualViewport scale one. Each journey measured effective language, direction, color scheme and body background. Trusted keys skipped the disabled command, closed and reopened Menu within the viewport, and returned focus after Escape and activation. Expansion became inert on collapse and preserved the focused summary, original draft input node and edited value on reopen. Both windows returned to their measured actual size.",
+      "receiptSha256": {
+        "acceptance": "b8ce89bd4c529a599b52cf954ad333c7add878cb8d5be6d46c8020efdfa12412",
+        "compressedEvents": "7407fdcda1c2ef13af03b676326761b50d719b9ae1ea15291f789edeac918a05",
+        "fixtureProgram": "36b00fa468076a0c6ff162025bf535c4887f5293c7390686ecb0bf4ad872740a",
+        "assertions": "adc8f8a004d5206398e053e04de76a33184b40341cde9e1e9b612cfea9ea7273"
+      }
+    },
+    "sharedDocumentQualification": {
+      "revision": "632fbd6e7fa175f8ae9be565ba36868c54a41073",
+      "coreArchiveSha256": "b1d398f774e0545121702e6ef17183a3dd016d110168450029b3197cea800b3b",
+      "entryHtmlSha256": "8c091ce46b644781ccc3daa743bb19746ac7d8099a43699b27b084dbad14bdb6",
+      "context": "Two embedded integration roots in a shared fixture document with inherited HA tokens and root-scoped application palettes.",
+      "matrix": {"engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0"}, "browserWidthsCssPixelsAt200Percent": [320, 360], "languages": ["en", "es"], "themes": ["light", "dark"], "directions": ["ltr", "rtl"], "journeysPerEngine": 16},
+      "assertions": "Native tab zoom halved the layout viewport with visual viewport scale one. Trusted input navigated and dismissed Menu within the viewport, returned focus after Escape and activation, and edited Expansion. Each live theme, locale and direction update preserved the focused input node and entered value. Collapse made the content inert. The host and neighboring integration kept their appearance and draft. Primary teardown restored the original root attributes and palette override, and the second integration still opened through trusted keyboard input. Both widths returned to actual size in each engine.",
+      "receiptSha256": {
+        "acceptance": "ba16c75e8c782ccc44116e3fd0c5896ef49e8ca2ddc8628d20a9c5fc99fd3871",
+        "compressedEvents": "68f2ac4307f9008ef491886fdb8d5cbc342f0815a6e422584bda834fca73994d",
+        "fixtureProgram": "39df5381c3379b7cda5eb7d89ed3415c5824985406f810c0663f6089eff949f2",
+        "assertions": "9062cd02012a0fac3f461f3027196c3a2e6c2e5596de926b424d56b63255a88b"
+      }
+    },
+    "authenticatedIngressQualification": {
+      "revision": "632fbd6e7fa175f8ae9be565ba36868c54a41073",
+      "coreArchiveSha256": "b1d398f774e0545121702e6ef17183a3dd016d110168450029b3197cea800b3b",
+      "entryHtmlSha256": "02fd3a4913f13c580277f73a3997ba8f3553dd00bc9da3715f57e652279d4d26",
+      "hostAdapterSha256": "d3116261a4a58cf33a4310e6fb5cb996a4587895eff82a2835b5a5a1b9048bab",
+      "context": "The stock Supervisor Ingress iframe on isolated Home Assistant OS 18.4/Core 2026.11.3. The app-owned host adapter forwarded only validated appearance snapshots. The browser verified eight protected assets by SHA-256 and separately observed HTTP 401 without a session.",
+      "matrix": {
+        "browsers": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+        "browserZoomPercent": {"Chromium": 200, "Firefox": 200, "WebKit": 100},
+        "frameWidthsCssPixels": [320, 360],
+        "languages": ["en", "es"],
+        "themes": ["light", "dark"],
+        "directions": ["ltr", "rtl"],
+        "journeysPerEngine": 16
+      },
+      "assertions": "Trusted input kept Menu within the iframe viewport, skipped the disabled command and restored focus after Escape and activation. Expansion became inert on collapse and preserved the focused draft and input node when host theme, locale, direction and palette changed. The host publisher delivered the latest appearance again after the protected iframe reloaded. Chromium and Firefox restored their measured actual size.",
+      "receiptSha256": {
+        "acceptance": "00cbbdedb71703078c0bd5f543b15f62cca14150a08802c8258126c7ed220da8",
+        "chromiumEvents": "5ceeb050127ab8d19e0429c1e38e26cca2fb3304fa8419fcc48fd8e0a8e450f9",
+        "firefoxEvents": "36e8fe6db089850055619aa6f669005d9bc50712f04634913ed51827f03a206a",
+        "webkitEvents": "7a119c0211697a1626e3746371a2f2c7b2bbc2e828eeddcbf04b96c697a37e76",
+        "fixtureProgram": "b21efae9e5e36a2f2060c98e0eb71e66874547c811e62f8b0fe4258e2f610265",
+        "assertions": "bc59526f967053f10faad057f1fe66a1c14174642d3e8d7d2c42b2c1658bfaf7"
+      }
+    },
+    "remaining": "Real Safari zoom in embedded and Ingress layouts, whole-page raster agreement and physical mobile devices remain open."
   },
   "embeddedAndStandaloneTabZoom": {
     "candidate": "Two byte-identical packs of the core with the toast live-region containment fix. The standalone app was built from the production reference entry point. The same-document fixture mounted the same compiled components twice and supplied explicit, independent appearance snapshots and palettes.",

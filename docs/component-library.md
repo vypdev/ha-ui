@@ -803,13 +803,20 @@ phases, twenty-tag coexistence, three production SSR shells and the 185-story/
 20-doc catalog with 416 accessibility cases. Menu has 96 exact whole-frame
 comparisons; Expansion has 81 exact frames and three bounded Chromium dark-border
 quantization cases out of 84. See their contracts and cohort-bound receipts below.
-Actual desktop Chrome at 320px in Spanish/dark also passes. Separate actual
-native Chrome 200% zoom passes Menu keyboard/typeahead/viewport containment
-and Expansion edit/collapse/reopen/save, with native Actual Size restoring100%.
-Human/device checks remain unperformed. Tooltip at
-42fcd41 remains the latest matching-head remote qualification until this increment
-passes its own workflows. Ten further primitive cases and all remaining approved
-milestones remain required.
+Standalone Chromium, Firefox and Safari passed 16 keyboard journeys each at
+native 200% zoom, spanning 320 and 360 CSS px, English and Spanish, both themes,
+and both text directions. Safari's Menu returned focus after Escape and action
+activation. Expansion preserved the same draft input through collapse and reopen.
+Chromium and Firefox also ran all 16 combinations each with two integrations
+in one document. Live appearance changes preserved the active draft and focus.
+The second integration remained operable after the first was removed.
+The authenticated Supervisor Ingress frame passed 16 combinations each at
+native 200% zoom in Chromium and Firefox, and 16 at actual size in WebKit. All
+three engines preserved the focused draft during an appearance update and
+received the last accepted appearance again after reloading the iframe.
+Product CI passed at `632fbd6`. Safari zoom for these controls in embedded and
+Ingress layouts, physical-device checks, and broader visual acceptance remain
+open. [Qualification evidence](evidence/native-ui-kit.json)
 
 | Path | Change |
 | --- | --- |
