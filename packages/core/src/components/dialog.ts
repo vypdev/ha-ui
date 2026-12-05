@@ -99,7 +99,7 @@ export class HaDialog extends LitElement {
   ::slotted(div[slot=footer]){display:flex;flex-wrap:wrap;align-items:center;gap:var(--ha-space-3,12px);}
   @media(min-width:450px) and (min-height:500px){.header{padding-inline:var(--ha-space-2,8px) var(--ha-space-4,16px);}}
   @media(max-width:450px),(max-height:500px){
-   dialog[data-kind=standard]:not([data-presentation=adaptive]){--surface-width:var(--ha-dialog-width-full,100vw);max-height:var(--ha-dialog-max-height,100dvh);min-height:var(--ha-dialog-min-height,100dvh);margin:0;border-radius:0;transform:none;
+   dialog[data-kind=standard]:not([data-sheet]){--surface-width:var(--ha-dialog-width-full,100vw);max-height:var(--ha-dialog-max-height,100dvh);min-height:var(--ha-dialog-min-height,100dvh);margin:0;border-radius:0;transform:none;
     padding:var(--safe-area-inset-top,0px) var(--safe-area-inset-right,0px) var(--safe-area-inset-bottom,0px) var(--safe-area-inset-left,0px);}
   }
   dialog[data-sheet]{
@@ -145,7 +145,7 @@ export class HaDialog extends LitElement {
  disconnectedCallback():void{this.#rendered=null;this.#closeModal();super.disconnectedCallback();}
  protected updated():void{
   if(!this.isConnected)return;
-  const dialog=this.#dialog!;this.#rendered=this.state;
+  const dialog=this.#dialog!,modeWasLocked=this.#rendered?.allowModeChange===false;this.#rendered=this.state;
   if(!this.open){this.#closeModal();return;}
   if(this.state.guardDismiss)this.#sheetSwipe.reset();
   if(this.state.presentation==='adaptive'){
@@ -154,7 +154,7 @@ export class HaDialog extends LitElement {
     this.#adaptiveMedia=view.matchMedia(selectionSheetViewport);
     this.#adaptiveListeners=new AbortController();
     const options={signal:this.#adaptiveListeners.signal};
-    this.#adaptiveMedia.addEventListener('change',this.#placeSheet,options);
+    this.#adaptiveMedia.addEventListener('change',this.#updateAdaptiveMode,options);
     for(let ancestor:Window|null=view;ancestor;ancestor=owningFrame(ancestor)?.ownerDocument.defaultView??null){
      ancestor.addEventListener('resize',this.#fitSheetToViewport,options);
      if(ancestor!==view)ancestor.addEventListener('scroll',this.#fitSheetToViewport,{...options,capture:true});
@@ -162,7 +162,7 @@ export class HaDialog extends LitElement {
      ancestor.visualViewport?.addEventListener('scroll',this.#fitSheetToViewport,options);
     }
     this.#placeSheet();
-   }
+   }else if(modeWasLocked)this.#updateAdaptiveMode();
   }else this.#stopAdaptive();
   if(!dialog.open){
    this.#opener??=focusedElement(this.ownerDocument);dialog.showModal();
@@ -190,9 +190,12 @@ export class HaDialog extends LitElement {
   if(opener?.isConnected&&this.ownerDocument.activeElement===this.ownerDocument.body)opener.focus({preventScroll:true});
  }
  // Read the owning frame's current media state when reopened after an iframe resize.
- #placeSheet=():void=>{
+ #placeSheet():void{
   if(!this.#dialog!.toggleAttribute('data-sheet',this.#adaptiveMedia!.matches))this.#sheetSwipe.reset();
   this.#fitSheetToViewport();
+ }
+ #updateAdaptiveMode=():void=>{
+  if(this.state.allowModeChange!==false)this.#placeSheet();
  };
  #fitSheetToViewport=():void=>{
   const dialog=this.#dialog!,view=this.ownerDocument.defaultView;

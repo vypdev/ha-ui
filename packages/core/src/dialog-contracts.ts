@@ -10,6 +10,7 @@ export interface DialogState {
  readonly title:string;readonly subtitle:string;readonly description:string;
  readonly kind:DialogKind;readonly width:DialogWidth;
  readonly presentation?:DialogPresentation;
+ readonly allowModeChange?:boolean;
  readonly initialFocus?:DialogInitialFocus;
  readonly closeLabel:string;readonly cancelLabel:string;readonly confirmLabel:string;
  readonly confirmTone:DialogConfirmTone;readonly confirmDisabled:boolean;
@@ -19,7 +20,7 @@ export interface DialogRequestDetail {readonly action:DialogAction;}
 export class DialogInputError extends Error {
  readonly code='invalid_dialog';constructor(){super('invalid_dialog');this.name='DialogInputError';}
 }
-const keys=['title','subtitle','description','kind','width','presentation','initialFocus','closeLabel','cancelLabel','confirmLabel','confirmTone','confirmDisabled','pending','pendingLabel','guardDismiss'];
+const keys=['title','subtitle','description','kind','width','presentation','allowModeChange','initialFocus','closeLabel','cancelLabel','confirmLabel','confirmTone','confirmDisabled','pending','pendingLabel','guardDismiss'];
 const actions=['confirm','cancel','close','escape','scrim','native'] as const;
 function invalid():never{throw new DialogInputError();}
 export function dialogOpen(raw:unknown):boolean{if(typeof raw!=='boolean')invalid();return raw;}
@@ -38,6 +39,7 @@ export function dialogState(raw:unknown):DialogState {
   title:text('title',256,''),subtitle:text('subtitle',256,'',true),description:text('description',1024,'',true),
   kind:option('kind',['standard','alert'],'standard'),width:option('width',['small','medium','large','full'],'medium'),
   ...(value.presentation===undefined?{}:{presentation:option('presentation',['dialog','adaptive'],'dialog')}),
+  ...(value.allowModeChange===undefined?{}:{allowModeChange:flag('allowModeChange')}),
   ...(value.initialFocus===undefined?{}:{initialFocus:option('initialFocus',['auto','surface'],'auto')}),
   closeLabel:text('closeLabel',256,'Close'),cancelLabel:text('cancelLabel',256,'Cancel',true),confirmLabel:text('confirmLabel',256,'',true),
   confirmTone:option('confirmTone',['primary','danger'],'primary'),confirmDisabled:flag('confirmDisabled'),

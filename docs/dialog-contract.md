@@ -30,6 +30,12 @@ Set `presentation: 'adaptive'` to use the native configuration pattern. At width
 top corners and a scrollable body. The same modal and projected controls stay mounted
 when the viewport crosses the breakpoint, preserving focus and input. This presentation
 uses a plain Cancel button and the theme's `--ha-box-shadow-l` in both layouts.
+Set `allowModeChange: false` to keep the layout selected at opening until the dialog
+closes. The next opening chooses its layout from the current viewport. The registry
+device editor uses this behavior to match Home Assistant when the viewport changes
+with an editor open. A retained standard dialog can still become full screen on a
+narrow or short viewport, and a retained bottom sheet keeps its footer in view when
+the keyboard reduces the available height.
 An explicit `--dialog-box-shadow` still takes precedence. The sheet draws the
 shadow around the rectangular modal and applies the top corner radius, background
 and surface filter to its contents.

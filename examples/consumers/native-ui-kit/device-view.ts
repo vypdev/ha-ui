@@ -309,6 +309,7 @@ export function createDeviceEditor(document: Document, original: Device, save: S
     const hasChanges = changed();
     element.state = dialogState({
       title: mode === 'add' ? copy.addDevice : original.name, presentation: 'adaptive', initialFocus: focusNameOnOpen ? 'auto' : 'surface',
+      allowModeChange: mode === 'add' || !original.registration,
       closeLabel: copy.close, cancelLabel: copy.cancel,
       confirmLabel: didFail ? copy.retry : mode === 'add' ? copy.addDevice : original.registration ? copy.update : copy.save,
       pending: !!pending, pendingLabel: copy.saving,

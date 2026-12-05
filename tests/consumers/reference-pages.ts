@@ -835,6 +835,9 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   });
   assert.equal(await actionRowOffset(), 0);
   await page.setViewportSize({width: 320, height: 760});
+  const retainedDeviceEditor = dialog.locator('dialog[open]:not([data-sheet])');
+  await retainedDeviceEditor.waitFor();
+  assert.equal((await retainedDeviceEditor.boundingBox())!.height, 760);
   assert.equal(await actionRowOffset(), 40);
   assert.equal(await switchLabelGap(), 23);
   await guest.press('Enter');
@@ -2192,6 +2195,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
         saveRetry: true, selectedBrandOnNewDevice: true, itemAddedToList: true},
       compactReadings: {widths: [320, 360, 411, 768], localizedSingleLineStatus: true, longRowName: true, containedSelection: true},
       registryEditor: {optionalAlias: true, labels: true, wrappedLabelsAt320: true, keyboardLabelRemoval: true,
+        openingModeRetainedOnResize: true,
         initialFocus: 'surface', switchLabelGapCssPixels: 23, decoratedLabelChipsAndOptions: true, compactLabelSheet: true,
         compactSwitch: {paintedTrackCssPixels: [48, 24], minimumTargetCssPixels: 44, keyboardToggleKeepsFocus: true},
         localizedRtlSheetInIframe: true, localizedSwitchCopy: true, enabled: true, discardDraft: true,

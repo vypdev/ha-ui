@@ -8,6 +8,7 @@ test('dialog defaults and explicit display state are immutable and preserve iner
  const accepted=dialogState(raw);expect(accepted).toEqual(raw);expect(Object.isFrozen(accepted)).toBe(true);raw.title='Changed';expect(accepted.title).toContain('<img');
  for(const width of ['small','medium','large','full'])expect(dialogState({title:'Task',width}).width).toBe(width);
  for(const presentation of ['dialog','adaptive'])expect(dialogState({title:'Task',presentation}).presentation).toBe(presentation);
+ for(const allowModeChange of [true,false])expect(dialogState({title:'Task',allowModeChange}).allowModeChange).toBe(allowModeChange);
  for(const initialFocus of ['auto','surface'])expect(dialogState({title:'Task',initialFocus}).initialFocus).toBe(initialFocus);
 });
 
@@ -17,6 +18,7 @@ test.each([null,[],42,{},Object.create({title:'Inherited'}),{title:'Task',unexpe
 
 test('rejects unknown dialog presentations',()=>{
  expect(()=>dialogState({title:'Task',presentation:'sheet'})).toThrow(DialogInputError);
+ expect(()=>dialogState({title:'Task',allowModeChange:'false'})).toThrow(DialogInputError);
  expect(()=>dialogState({title:'Task',initialFocus:'input'})).toThrow(DialogInputError);
 });
 

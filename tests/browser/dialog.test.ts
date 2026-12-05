@@ -90,6 +90,43 @@ test('an adaptive modal becomes a bottom sheet while preserving the open draft a
  }finally{await page.viewport(1200,900);}
 });
 
+test('a locked adaptive modal keeps its opening mode until it is reopened',async()=>{
+ await page.viewport(1200,840);
+ try{
+  const input=document.createElement('input');
+  input.autofocus=true;
+  input.setAttribute('aria-label','Draft');
+  const {host,opener}=await mount({presentation:'adaptive',allowModeChange:false},input);
+  const dialog=surface(host);
+  host.addEventListener('ha-dialog-request',()=>{host.open=false;});
+
+  await page.elementLocator(opener).click();
+  await page.elementLocator(input).fill('Retained draft');
+  await page.viewport(390,840);
+  await expect.poll(()=>dialog.getBoundingClientRect().height).toBe(840);
+  expect(dialog.hasAttribute('data-sheet')).toBe(false);
+  expect(document.activeElement).toBe(input);
+  host.state=dialogState({...host.state,title:'Draft settings'});
+  await host.updateComplete;
+  expect(dialog.hasAttribute('data-sheet')).toBe(false);
+  expect(input.value).toBe('Retained draft');
+
+  await action(host,'Cancel').click();
+  expect(document.activeElement).toBe(opener);
+  await page.elementLocator(opener).click();
+  expect(dialog.hasAttribute('data-sheet')).toBe(true);
+  await page.viewport(1200,840);
+  await expect.poll(()=>dialog.getBoundingClientRect().width).toBe(1200);
+  expect(dialog.hasAttribute('data-sheet')).toBe(true);
+  expect(dialog.getBoundingClientRect().bottom).toBe(innerHeight);
+  host.state=dialogState({...host.state,allowModeChange:true});
+  await host.updateComplete;
+  expect(dialog.hasAttribute('data-sheet')).toBe(false);
+  expect(dialog.getBoundingClientRect().width).toBe(580);
+  expect(document.activeElement).toBe(input);
+ }finally{await page.viewport(1200,900);}
+});
+
 test('a sheet swipe proposes controlled cancel and respects protected content and dirty drafts',async()=>{
  await page.viewport(360,740);
  try{

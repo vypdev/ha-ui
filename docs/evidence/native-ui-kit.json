@@ -21232,6 +21232,18 @@
     "verification": {"sourceTestsPassed": 3202, "sourceTestFilesPassed": 234, "fullyCoveredAuthoredFiles": 288, "allFourCoverageMetricsPercent": 100, "sourceTypeCheck": "passed", "nativeXCTestPassed": 1},
     "receiptSha256": {"compressedBrowserEvents": "aec50649fe0b2c83bdaacd16c32e43d058b1acd5c5598902756d5b0435ff014d", "decimalKeyboard": "b4b7de87ec620872902f1827f3c6a05a1148530efa43a7d244c13a00c977b975", "timedRangeKeyboard": "4864edbfc6e69070ba5eec65db1c41d70d71a10ae518ef9a968f4bf859b681bc"}
   },
+  "liveRegistryEditorOpeningMode": {
+    "baselineRevision": "dc0c4657d7d272b0dea561b55d5b21d74fd4d2b1",
+    "candidateCoreSourceFingerprint": "sha256:ccf6c55bce22b24539060fc2ac348689db0d1bdb288afafc0da17865967c2eba",
+    "candidateCoreArchiveSha256": "5dfe17a314b02a502b97b742cbd1d47091863df766633894881f1f55953d0470",
+    "reference": "Authenticated Home Assistant through Nabu Casa. Read-only Chromium browser test on the stock Spanish Devices detail and editor using a viewport height of 840 CSS pixels. Each journey opened and canceled the editor before editing any fields.",
+    "upstream": "https://github.com/home-assistant/frontend/blob/dev/src/components/ha-adaptive-dialog.ts",
+    "openedWide": {"viewportWidth": 1280, "surface": [350, 198, 580, 444], "radius": 24, "resizeTo390": {"surface": [0, 0, 390, 840], "mode": "standard dialog"}},
+    "openedNarrow": {"viewportWidth": 390, "surface": [0, 351, 390, 489], "resizeTo1280": {"surface": [0, 418, 1280, 422], "mode": "bottom sheet"}},
+    "result": "Home Assistant retains the opening mode while it resizes and selects a fresh mode after Cancel and reopening. The registry editor opts into the same behavior with allowModeChange false. The adaptive API also supports live mode switching. A retained standard dialog follows the native full-screen geometry at narrow widths. A retained bottom sheet fits the visible keyboard area.",
+    "verification": {"sourceTestsPassed": 3203, "sourceTestFilesPassed": 234, "fullyCoveredAuthoredFiles": 288, "allFourCoverageMetricsPercent": 100, "sourceTypeCheck": "passed", "installedRegistryResize": "the open editor kept its standard mode and filled the 320 by 760 viewport; the label sheet, draft and focus journey continued"},
+    "liveObservationSha256": "8b857b36d679248e3537e8ced7b13970a58ffd7393dbd0c3f431f043bb284e8b"
+  },
   "currentRegistryDetailAndEditorComparison": {
     "baselineRevision": "d59566174374677ca8a17f4f0eda9856dc47f15d",
     "installedCoreArchiveSha256": "aa32f62b2beef92828ca33f2447c3dd648084c130387b7ce3a3fddf544f6e1f8",
