@@ -21189,6 +21189,22 @@
     "receiptSha256": {"baselineGeometry": "3e5ec7cdc0c293252c419689d0c4daa8900da745bac89e12124d95ca76dc97ad", "saved": "31658ac366940394e85126c7770742e9f34d7f91b28aff7dec2c928e1e51791a", "cancelled": "e875f3f9a287284dfd851da7bebbbcae7aea16b8d0a6d2a542c91b3d4a538ae4", "typedScreenshot": "4d24723f65967e89bd865df93dd4516aab27ace5f23fffb1bb849c7a152dd748", "savedScreenshot": "4af159c7bb7fcd8111c3d5730e1a7889d010822a570431df207e01ccdb88545d"},
     "scope": "The Companion result covers Android emulation and one fictional editor. Physical Android and iOS, authenticated iOS Companion, whole-page raster comparison and matching-revision remote acceptance remain open."
   },
+  "stockIngressSameOriginAppearance": {
+    "comparisonBase": "b4f461cd0fab85bdba44e68d36631e4d8a0e40b2",
+    "coreArchiveSha256": "a628b1d41f1cdb7d48e26fdba7a10cc6269e3e17f510ecf6195bc4708942ff35",
+    "coreSourceFingerprint": "sha256:368dd46d88ef777350de55770d5349e5f97d122a5fc5f06ff4ed076576b42640",
+    "consumerEntrySha256": "776994fcb97bd234894d156b56917ff35466523e3e46be4a01fd49de1fd548e6",
+    "consumerStylesheetSha256": "d1c8b4caeaedb525f7e18fa8542d45b2b69c5aa6a6b90e20400f4288f39fabd1",
+    "installedIndexSha256": "81519072f99413817d6b2b501cb1040b078317123319231ed8a2625af70de192",
+    "environment": "Home Assistant OS 18.4, Core and Supervisor 2026.12.0, frontend 20261125.4, isolated fictional devices and stock Supervisor app panel. Chromium 156.0.8078.4, Firefox 157.0 and WebKit 27.2 desktop, plus Chromium Pixel 7 and WebKit iPhone 15 touch profiles.",
+    "behavior": "The default Ingress entry follows the accessible embedding document's allowlisted presentation using the existing observer. The receiver for explicitly configured parent snapshots and the reference's explicit query appearance still work. The baseline regression fails before the first host appearance is accepted. A frame served separately without a publisher retains its own appearance.",
+    "stockPanelAssertions": "An authenticated test session opened the stock Home Assistant panel. Without a message publisher, the reference read the initial theme, locale and direction. An update to the stock document's presentation changed the open editor to dark Spanish RTL and carried a palette override. The editor kept the focused draft. Cancel restored the opener and retained the outer URL. Each of the five runs verified all eight installed files and HTTP 401 without an Ingress session.",
+    "receiptSha256": {"chromium": "f6cd67a92be3aac6aebbe206de4c4e217ba4689e7fce804b1e1ebf8a57338696", "firefox": "11ccd27f0ede2f7cdfbef728047ea7eed0532741491711c359f96dfb91fb14ac", "webkit": "6cc094d5484d429df05306a8047e052bb9172382b61771216961d85b63dccadc", "chromiumTouch": "bdc5c7656283cc3ab6c4d14740a2b3782b0dc07bf8fe5940c541c2a4d9273bfa", "webkitTouch": "51ddd262b852c78404d3dd07a20f000503210d91618b41e1df8392494f92142e"},
+    "webkit": {"standaloneDetailOffsetAfterOpeningAndCancellingBefore": [455, 455], "standaloneDetailOffsetAfterOpeningAndCancellingAfter": [360, 360], "initialDetailOffset": 360, "crossOrigin": "The editor and appearance fallback complete without access errors. The frame checks the browser's reported embedding origin before reading frameElement.", "scrollReceiptSha256": "426b6a1e48b7dc6ff1769f9d5518a12ec49b0848d750a8ea8e5dc47ccf2d8591", "crossOriginReceiptSha256": "12073f9e7b845b981fa2ca69dfb174c33e357c6dc2ae71a5eb9d35838b31a649"},
+    "sourceVerification": {"workspaceCheck": "passed", "testsPassed": 3201, "testFilesPassed": 234, "fullyCoveredAuthoredFiles": 288, "allFourCoverageMetricsPercent": 100},
+    "installedReferences": {"pages": ["list", "detail", "edit"], "engines": ["Chromium", "Firefox", "WebKit"], "contexts": ["standalone", "same document", "separately served frame"], "unrelatedRequests": 0},
+    "scope": "This qualifies the stock host's document appearance and reference app lifecycle. Physical devices and native Companion keyboard qualification on this consumer revision remain separate."
+  },
   "chipFirstTabRoundedBorderProbe": {
     "coreSourceRevision": "16985fa74b893bae1afaaeccbe1e7132b9862496",
     "comparisonRevision": "23bf95fe935c9aef1428485414af9e0d5b3b36f2",
@@ -21221,6 +21237,7 @@
     "defaultRasterPerBrowser": {"firstTabMatchesOriginalFirstFrame": [0, 8], "installedFirstTabMatchesOriginalAfterPointerExit": [8, 8], "bothMatchAfterPointerExit": [8, 8], "freshOriginalRepeatMatchesOriginalFirstFrame": [8, 8], "maxChangedPixels": 2, "maxChannelDifference": 3},
     "fullRasterDiagnosticPerBrowser": {"firstTabMatchesOriginalFirstFrame": [8, 8]},
     "cssExperiments": "Button isolation matched one first frame out of eight. Container isolation and layout containment matched none. Precompositing the button or container and compositing on focus matched none and changed as many as 2045 pixels. The shipped focus ring retains its native CSS outline.",
+    "remoteCi": {"revision": "b4f461cd0fab85bdba44e68d36631e4d8a0e40b2", "run": "https://github.com/vypdev/ha-ui/actions/runs/47527767823", "conclusion": "success", "artifactId": 15936598291, "artifactSha256": "75681c79c8b7a3376fb119356bc376f4dec8620522f83af086437d8f0e2fc681"},
     "receiptSha256": {"summary": "e3d30b70bacca4f9020fbceca8b57a4b4ca3244dcb5f27a210cf2c864709481e", "replayScript": "eafaf76fbd3fb5583486a8066063bf4f21c162387b3a0a248c0f84900de36c75"},
     "remaining": "Strict comparison against the original's first frame with software partial rasterization, and windowed Linux on physical graphics hardware, remain open."
   },

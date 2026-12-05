@@ -1,5 +1,6 @@
 import '@vypdev/ha-ui/fonts-roboto.css';
-import {receiveFrameAppearance} from '@vypdev/ha-ui/appearance';
+import {observeDocumentAppearance, receiveFrameAppearance} from '@vypdev/ha-ui/appearance';
+import type {AppearanceSnapshot} from '@vypdev/ha-ui/appearance-contracts';
 import {mountConfiguration} from './configuration.js';
 import {parseRoute, routeHref} from './model.js';
 
@@ -67,12 +68,28 @@ function parseParentOrigin(raw: string | null): string | null {
   } catch {return null;}
 }
 
-const parentOrigin = framed ? parseParentOrigin(query.get('parentOrigin')) : null;
-if (parentOrigin) {
-  const stop = receiveFrameAppearance(window, parentOrigin, snapshot => {
-    const accepted = app.updateAppearance(snapshot);
-    root.dataset.appearanceRevision = String(accepted.revision);
-    delete root.dataset.appearanceError;
-  }, code => {root.dataset.appearanceError = code;});
-  lifecycle.signal.addEventListener('abort', stop, {once: true});
+function ingressHostDocument(): Document | undefined {
+  try {
+    const parentOrigin = location.ancestorOrigins.item(0);
+    if (parentOrigin !== 'null' && parentOrigin === window.origin) return window.frameElement?.ownerDocument;
+  }
+  catch {return undefined;}
+  return undefined;
 }
+
+const parentOrigin = framed ? parseParentOrigin(query.get('parentOrigin')) : null;
+const applyAppearance = (snapshot: AppearanceSnapshot) => {
+  const accepted = app.updateAppearance(snapshot);
+  root.dataset.appearanceRevision = String(accepted.revision);
+  delete root.dataset.appearanceError;
+};
+let stopAppearance: (() => void) | undefined;
+if (parentOrigin) {
+  stopAppearance = receiveFrameAppearance(window, parentOrigin, applyAppearance,
+    code => {root.dataset.appearanceError = code;});
+} else if (framed && location.pathname.startsWith('/api/hassio_ingress/')
+    && !['parentOrigin', 'locale', 'theme', 'dir'].some(option => query.has(option))) {
+  const hostDocument = ingressHostDocument();
+  if (hostDocument) stopAppearance = observeDocumentAppearance(hostDocument, applyAppearance);
+}
+if (stopAppearance) lifecycle.signal.addEventListener('abort', stopAppearance, {once: true});

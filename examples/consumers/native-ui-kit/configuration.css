@@ -139,6 +139,7 @@ vyp-ha-app-shell[data-reference-device-detail] > .reference-configuration-conten
   block-size: max(0px, calc(100dvh - var(--header-height, 56px) - 1px));
   padding-block-end: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
   overflow: auto;
+  overflow-anchor: none; /* Keep the detail's scroll position when the editor updates its contents. */
 }
 
 .reference-sidebar-control {

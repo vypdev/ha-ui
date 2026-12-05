@@ -576,6 +576,53 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   assert.notEqual(new URL(page.url()).origin, origin);
 }
 
+async function exerciseStockIngressAppearance(page: Page, parent: string, url: string) {
+  await page.setViewportSize({width: 360, height: 760});
+  await page.goto(url + 'ingress-host.html');
+  const iframe = page.locator('#stock-ingress');
+  const frame = iframe.contentFrame();
+  const config = frame.locator('#configuration');
+  await frame.locator('#configuration[data-appearance-revision="1"][lang="en"][data-vyp-ha-theme="light"]').waitFor();
+  await frame.getByRole('button', {name: device, exact: true}).click();
+  await frame.getByRole('button', {name: 'Edit device', exact: true}).click();
+  const dialog = frame.locator('vyp-ha-dialog').filter({has: frame.locator('form.reference-editor-fields')});
+  const surface = dialog.getByRole('dialog', {name: device, exact: true});
+  await surface.waitFor();
+  await dialog.getByRole('textbox', {name: 'Display name'}).fill('Draft in stock Ingress');
+  const hostUrl = page.url();
+  await page.evaluate(() => {
+    document.documentElement.lang = 'es';
+    document.documentElement.dir = 'rtl';
+    document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]')!.content = 'dark';
+    document.documentElement.style.setProperty('--primary-text-color', '#708090');
+  });
+  await frame.locator('#configuration[lang="es"][dir="rtl"][data-vyp-ha-theme="dark"]').waitFor();
+  assert.equal(await config.evaluate(root => root.style.getPropertyValue('--vyp-ha-text')), '#708090');
+  const translated = dialog.getByRole('textbox', {name: 'Nombre visible'});
+  assert.equal(await translated.inputValue(), 'Draft in stock Ingress');
+  assert.equal(await translated.evaluate(element => element.matches(':focus')), true);
+  await dialog.getByRole('button', {name: 'Cancelar', exact: true}).click();
+  await surface.waitFor({state: 'hidden'});
+  assert.equal(await frame.getByRole('button', {name: 'Editar dispositivo', exact: true}).evaluate(element => element.matches(':focus')), true);
+  assert.equal(page.url(), hostUrl);
+
+  await iframe.evaluate(element => {element.setAttribute('src', './?theme=light');});
+  await frame.locator('#configuration[lang="en-US"][dir="ltr"][data-vyp-ha-theme="light"]').waitFor();
+  assert.equal(await config.getAttribute('data-appearance-revision'), null);
+
+  await page.goto(parent + '/reference-pages-host.html');
+  await page.evaluate(source => {
+    const frame = document.createElement('iframe');
+    frame.id = 'stock-ingress';
+    frame.title = 'Separate origin without a publisher';
+    frame.src = source;
+    document.body.append(frame);
+  }, url);
+  await frame.getByRole('button', {name: device, exact: true}).waitFor();
+  assert.equal(await config.getAttribute('data-vyp-ha-theme'), 'system');
+  assert.equal(await config.getAttribute('data-appearance-revision'), null);
+}
+
 async function assertDeviceControlLayout(scope: Locator) {
   const controls = scope.locator('.reference-registry-active-entities').first();
   await controls.locator('vyp-ha-interactive-row [part=surface]').first().waitFor();
@@ -929,6 +976,8 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   assert.equal(await page.evaluate(() => window.scrollY), 0);
   assert.deepEqual(await header.boundingBox(), headerBounds);
   await opener.press('Enter');
+  await dialog.getByRole('dialog', {name: 'Workshop temperature sensor', exact: true}).waitFor();
+  assert.equal(await detailScroll(), scrolled);
   await dialog.getByRole('button', {name: 'Cancel', exact: true}).press('Enter');
   await dialog.waitFor({state: 'hidden'});
   assert.equal(await detailScroll(), scrolled);
@@ -1980,6 +2029,10 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
   const registryDeviceContextHtml = join(source, 'registry-device-context.html');
   const publicDir = join(source, 'public');
   await mkdir(publicDir);
+  await writeFile(join(publicDir, 'ingress-host.html'), `<!doctype html><html lang="en" dir="ltr">
+    <meta charset="utf-8"><meta name="color-scheme" content="light"><title>Stock Ingress host</title>
+    <style>body{margin:0}iframe{display:block;width:100%;height:100dvh;border:0}</style>
+    <iframe id="stock-ingress" title="Integration example" src="./"></iframe></html>`);
   for (const [variant, fill] of [['light', '#009ac7'], ['dark', '#7ecff1']]) {
     await writeFile(join(publicDir, `context-${variant}.svg`),
       `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="24" viewBox="0 0 48 24"><rect width="48" height="24" rx="4" fill="${fill}"/></svg>`);
@@ -2092,6 +2145,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     await exerciseCompactReadings(page, url);
     await exerciseRegistryEditor(page, url);
     await exerciseFrame(page, parent, url);
+    await exerciseStockIngressAppearance(page, parent, url);
     await exerciseSameDocument(page, url);
     await exerciseDeviceContext(page, url);
     await exerciseDeviceRelationships(page, url);
@@ -2109,7 +2163,9 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
       standaloneSidebar: {desktopWidths: [256, 56], keyboardCollapseAndExpand: true, stableFocus: true, accessibleLinkNames: true,
         fixedFooter: true, compactRtlDrawer: true, initiallyUnpaintedCloseButton: true, keyboardRevealsCloseButton: true,
         preservesFooterFocusWhenDocked: true, keyboardNavigationFocusesDestination: true},
-      ingressStyleSubpath: base, integratedTableToolbar: true, compactHeaderSearch: true,
+      ingressStyleSubpath: base, stockIngressAppearance: {theme: true, localeAndDirection: true, palette: true,
+        focusedDraftRetained: true, fixedAppearanceQueryPreserved: true, separateOriginDefaultsPreserved: true},
+      integratedTableToolbar: true, compactHeaderSearch: true,
       compactQueryTouch: queryTouch, wideQueryTouch: queryTouch, wideBreakpointQueryTouch: queryTouch, searchFocusAndSelectionOnResize: true,
       compactHeaderOverflow: {trailingSpace: 52, nativeTarget: 48, ltrAndRtl: true, tabOrder: true, keyboardClosureAndFocusReturn: true, appCommand: true},
       wideHeaderOverflow: {nativeTarget: 48, inlineEndInset: 12, breakpoint: [870, 871], singleVisibleCommand: true, closedOnBreakpointChange: true, wideSearchHeight: 32, wideRowHeight: 60, scrollableToolbar: true, populatedSearchExpansionCssPixels: 24, appCommand: true},

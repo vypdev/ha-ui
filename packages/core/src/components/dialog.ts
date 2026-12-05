@@ -14,8 +14,15 @@ function focusedElement(document:Document):HTMLElement|null {
 }
 
 function owningFrame(view:Window):HTMLIFrameElement|null {
- const frame=view.frameElement;
- return frame?.localName==='iframe'?frame as HTMLIFrameElement:null;
+ try{
+  const parentOrigin=view.location.ancestorOrigins.item(0);
+  if(parentOrigin==='null'||(parentOrigin&&parentOrigin!==view.origin))return null;
+  const frame=view.frameElement;
+  return frame?.localName==='iframe'?frame as HTMLIFrameElement:null;
+ }catch{
+  // Keep the frame-local viewport when the embedding element is inaccessible.
+  return null;
+ }
 }
 
 // Some Android WebViews report a fractional visual scale at their default zoom.

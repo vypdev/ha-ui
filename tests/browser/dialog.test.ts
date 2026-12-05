@@ -257,6 +257,19 @@ test('a same-origin frame fits its sheet inside the parent keyboard area',async(
   viewport.dispatchEvent(new Event('resize'));
   expect(footer.getBoundingClientRect().bottom).toBe(frame.contentWindow!.innerHeight);
 
+  frame.style.transform='';
+  const view=frame.contentWindow!;
+  const ancestors=view.location.ancestorOrigins;
+  for(const origin of ['https://separate-origin.invalid','null']){
+   Object.defineProperty(ancestors,'item',{configurable:true,value:()=>origin});
+   viewport.dispatchEvent(new Event('resize'));
+   expect(footer.getBoundingClientRect().bottom).toBe(view.innerHeight);
+  }
+  Reflect.deleteProperty(ancestors,'item');
+  Object.defineProperty(view,'frameElement',{configurable:true,get(){throw new DOMException('Cross-origin frame','SecurityError');}});
+  viewport.dispatchEvent(new Event('resize'));
+  expect(footer.getBoundingClientRect().bottom).toBe(view.innerHeight);
+
   host.remove();
   viewport.dispatchEvent(new Event('resize'));
   expect(dialog.style.getPropertyValue('--_dialog-viewport-height')).toBe('');

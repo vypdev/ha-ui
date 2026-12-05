@@ -12,7 +12,7 @@ frontend `20261028.8`. Chromium, Firefox and WebKit exercise compiled consumers.
 Next.js, Nuxt and SvelteKit fixtures verify the server and client boundary. The registry journey
 also passes through authenticated Supervisor Ingress on Home Assistant OS 18.4/Core 2026.12.0.
 In the official Companion app on an Android 17 emulator, touch saves and cancels edits while
-the system keyboard is visible. Product CI passed at `632fbd6`. Whole-page
+the system keyboard is visible. Product CI passed at `b4f461c`. Whole-page
 visual parity, physical Android and iOS, and the separate Copilot assessment remain open.
 [Qualification evidence](docs/evidence/native-ui-kit.json)
 
