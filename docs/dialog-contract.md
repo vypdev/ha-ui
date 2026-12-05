@@ -76,7 +76,9 @@ Spanish RTL case discarded its draft from the same visible footer.
 
 An adaptive sheet inside a same-origin iframe also fits the part of its frame
 that the host viewport leaves visible. Frame borders and padding count toward
-the position of the embedded content. Keep the iframe sized to its host panel
+the position of the embedded content. The viewport check accepts a scale within
+0.005 of 1 because Android WebView can report a fractional value at default zoom.
+Keep the iframe sized to its host panel
 as in the [Home Assistant app-panel source](https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/app/ha-panel-app.ts#L2204-L2253).
 
 For a separate origin, let the host resize its iframe to the visible area. The
@@ -92,7 +94,7 @@ function fitEmbeddedPanel(frameSlot, frame) {
   const { signal } = listeners;
 
   function fit() {
-    if (viewport?.scale === 1 && window.innerHeight - viewport.height > 1) {
+    if (viewport && Math.abs(viewport.scale - 1) <= 0.005 && window.innerHeight - viewport.height > 1) {
       const top = frameSlot.getBoundingClientRect().top;
       frame.style.marginBlockStart = `${Math.max(0, -top)}px`;
       frame.style.height = `${Math.max(0, viewport.height - Math.max(0, top))}px`;

@@ -18,10 +18,13 @@ function owningFrame(view:Window):HTMLIFrameElement|null {
  return frame?.localName==='iframe'?frame as HTMLIFrameElement:null;
 }
 
+// Some Android WebViews report a fractional visual scale at their default zoom.
+const defaultViewportScaleTolerance=0.005;
+
 /** Project the visible keyboard area through the accessible frame content boxes. */
 function visibleSheetArea(view:Window):{top:number;bottom:number}|null {
  const viewport=view.visualViewport;
- if(!viewport||viewport.scale!==1)return null;
+ if(!viewport||Math.abs(viewport.scale-1)>defaultViewportScaleTolerance)return null;
  const bottom=Math.min(viewport.height,view.innerHeight);
  const local=view.innerHeight-bottom>1?{top:0,bottom}:null;
  const frame=owningFrame(view),parent=frame?.ownerDocument.defaultView;

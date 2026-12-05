@@ -21158,6 +21158,23 @@
     "receiptSha256": {"formObservations": "f464ba2e09d187b6e775c42fa617f34af438e3d10c077ea24ec730f907ccc538", "registryObservations": "068fa04319c5dc6c195fd059c3cad603c689b0a5129fac7d5a6b8ae3a597ba4a", "toastReplayObservations": "12347be42eb39cb7fc8e231aec68cf5d331d442f884346fb0917c15f4df78416", "submittedForm": "6b9f1b7cc42f63907ef92605964f5f84425e06ecb5cadfb13c134b12b8c73a0c", "rangeKeyboard": "66a6f996227a2b3f2c9e66caccfa92359216b640ef12ceeb2917a366963f03a0", "appliedFilter": "d55db533d82dbaae727d06795ec33870234b8d6d35ab3be73fb975d9e45b7597", "visibleToast": "45b03802d9bbef0ca603e30f2d2fece0f88a9153232b5e08b1d5971ccbe2e83d"},
     "remaining": "Updated-package acceptance in authenticated Companion and Supervisor Ingress, physical Android and iOS, and pixel-by-pixel mobile comparison remain separate runs."
   },
+  "authenticatedIngressCurrentPackage": {
+    "referenceConsumerRevision": "9632b363a21561af3b92e981b305b1c2cecfab22",
+    "coreSourceRevision": "ce3e738bc2d09910050613e1752cd293ffc4c804",
+    "coreArchiveSha256": "408a7b042d09a5b19e945b3efb8fa0569e882039b4d0bbfacf5de40414d72ed9",
+    "fixtureIndexSha256": "348023a5bd057a9d9e04ad1ea74ee930dc3175303b98cb0775c280ecb830fc71",
+    "host": {"installation": "Isolated Home Assistant OS 18.4 on ARM64", "core": "2026.12.0", "supervisor": "2026.12.0", "frontend": "20261125.4", "app": "HA UI Reference 0.1.0"},
+    "browserMatrix": [
+      {"scenario": "Chromium desktop", "version": "156.0.8078.4", "receiptSha256": "8782ce86f3e083d709abf2505d331b2d9a694244551418e4f284f813a7b36c5f"},
+      {"scenario": "Firefox desktop", "version": "157.0", "receiptSha256": "72773abb1d3f621673839793d69db77d73a28a5443f9c1a9ffa8a2b019033424"},
+      {"scenario": "WebKit desktop", "version": "27.2", "receiptSha256": "651c4f1066c8d7266086437c9946373f51032aa4d045d2913e3b8e502f50fa2a"},
+      {"scenario": "Chromium Pixel 7 emulation", "version": "156.0.8078.4", "receiptSha256": "6c13e20156dab8d7e06923cc5ae42485cca64a920a7c08885dda027f2abe1ca9"},
+      {"scenario": "WebKit iPhone 15 emulation", "version": "27.2", "receiptSha256": "487e40fcc4e876470267013a5c95cfc6a7ade8f821912d068c33cad348f6ad69"}
+    ],
+    "transport": "The stock app panel mounted the Supervisor Ingress iframe. Each run verified eight served files against the installed consumer manifest and observed an HTTP 401 on a request without the Ingress session. The stock host sent narrow mode, route and safe-area information.",
+    "interaction": "Trusted input searched the fictional registry, opened its device detail and edited the device. The host-side appearance adapter delivered a late-loaded palette and Spanish RTL without losing the focused draft. Cancel restored the opener focus, return preserved the search, and reloading the iframe restored the last appearance. Neither the child editor nor Cancel navigated the outer Home Assistant panel.",
+    "scope": "The browser matrix covers the reference registry, detail and editor. It qualifies authenticated transport and application behavior with a newer Home Assistant frontend. The visual comparison baseline remains separate."
+  },
   "chipFirstTabRoundedBorderProbe": {
     "coreSourceRevision": "16985fa74b893bae1afaaeccbe1e7132b9862496",
     "comparisonRevision": "23bf95fe935c9aef1428485414af9e0d5b3b36f2",

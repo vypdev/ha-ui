@@ -230,6 +230,9 @@ test('a same-origin frame fits its sheet inside the parent keyboard area',async(
   expect(footer.getBoundingClientRect().bottom).toBe(frame.contentWindow!.innerHeight);
   input.value='Frame draft';
 
+  // Companion reports this scale at default zoom on a fractional-density Android display.
+  const companionScale=0.9981516003608704;
+  Object.defineProperty(viewport,'scale',{configurable:true,value:companionScale});
   Object.defineProperty(viewport,'height',{configurable:true,value:369});
   viewport.dispatchEvent(new Event('resize'));
   expect(bounds()).toEqual([0,315]);
@@ -240,12 +243,19 @@ test('a same-origin frame fits its sheet inside the parent keyboard area',async(
   expect(child.activeElement).toBe(input);
   expect(input.value).toBe('Frame draft');
 
+  Object.defineProperty(viewport,'scale',{configurable:true,value:1.2});
+  viewport.dispatchEvent(new Event('resize'));
+  expect(footer.getBoundingClientRect().bottom).toBe(frame.contentWindow!.innerHeight);
+  Object.defineProperty(viewport,'scale',{configurable:true,value:companionScale});
+  viewport.dispatchEvent(new Event('resize'));
+  expect(bounds()).toEqual([28,397]);
+
   host.remove();
   viewport.dispatchEvent(new Event('resize'));
   expect(dialog.style.getPropertyValue('--_dialog-viewport-height')).toBe('');
   expect(dialog.style.getPropertyValue('--_dialog-viewport-bottom')).toBe('');
  }finally{
-  Reflect.deleteProperty(viewport,'height');
+  Reflect.deleteProperty(viewport,'height');Reflect.deleteProperty(viewport,'scale');
   frame.remove();
   await page.viewport(1200,900);
  }
