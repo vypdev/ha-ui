@@ -13499,6 +13499,33 @@
       "completeCrops": "c127832ac133ec0bb753585f977b075bc559beda4d6600935d9df9628b6d2d9c"
     }
   },
+  "dashboardHeadingAndBadgeRailQualification": {
+    "reference": "The unmodified Home Assistant 20261028.8 heading and tile info renderers in an isolated fixture. The heading uses the original drag and scroll-fade controllers. Fixture icons and badges reserve fixed geometry. The installed package uses the public dashboard entry and the same Roboto and Noto fonts.",
+    "upstream": "https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/lovelace/cards/hui-heading-card.ts",
+    "upstreamHeadingSha256": "329fc0886b55d4b5307a75152a1bb5b97c125bf301eea0669ac1f9b39a9cb583",
+    "baselineArchiveSha256": "3acb3ecfd0e97f839602f4c23036a73a2adc392aa28d85565341aa8e72ec835a",
+    "candidateArchiveSha256": "f4e41719ce709c9a8b0df651d11eb2df8ee007233e960882c3e6fc9b60e40d86",
+    "candidateCohort": "sha256:94e0262189a0b1d42e48daffaec13c3c5a4add976f4b45d76b1628623335c927",
+    "matrix": {
+      "engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"},
+      "platform": "macOS ARM64 at device pixel ratio 1",
+      "componentWidthsCssPixels": [168, 240, 320, 480],
+      "appearance": ["English light LTR", "Arabic dark RTL"],
+      "headingPairsPerArchive": 72,
+      "matchingHeadingLayoutAndTextGeometryBeforeAndAfter": [48, 60],
+      "matchingHeadingTextCropsAt240CssPixels": 18,
+      "installedTrustedScrollAndHeadingActionCases": 18,
+      "matchingTileAvailabilityTextGeometry": 12
+    },
+    "change": "At a 240 px row the title has the original 150 px basis and the badge rail has the original 74 px width. At a 168 px row the kit retains a 56 px scrollable badge rail. The original shows 2 px in that fixture.",
+    "validation": {"strictTypeCheck": "passed", "dashboardAndFrameworkBrowserTestsPassed": 46, "sourceTestsPassed": 3199, "testFilesPassed": 234, "authoredFilesFullyCovered": 288, "coverageAllFourMetricsPercent": 100},
+    "receiptSha256": {
+      "baseline": "0ebcb89de4f4deb87def4f9cdacdbea3c8f6a3da59a9ebe07e08b49277ec611e",
+      "candidate": "414f8b5f199840aa1124cb062926a4a8239cb6f35456dc60564ef4d05977a620",
+      "headingTextRaster": "dab447d2be7adb35723818defd80c96d5aefeb401070efc6435ead7d0f4b12db"
+    },
+    "scope": "The raster comparison covers only heading text. Full badge and card paint, the earlier live Arabic availability width, physical touch and Companion require separate verification."
+  },
   "installedDashboardReadingPrecisionQualification": {
     "requirements": ["HAUI-NativeKit-I46-C047", "HAUI-NativeKit-I46-C056", "HAUI-NativeKit-I46-C057"],
     "reference": {

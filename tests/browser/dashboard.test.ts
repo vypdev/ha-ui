@@ -292,6 +292,14 @@ test('keeps projected badges in a scrollable row and updates the fades and drag 
   await vi.waitFor(() => expect(track.hasAttribute('data-fade-end')).toBe(true));
   expect(track.hidden).toBe(false);
   expect(host.getBoundingClientRect().height).toBe(26);
+  host.style.width = '240px';
+  const heading = host.shadowRoot!.querySelector('.heading')!;
+  expect(heading.getBoundingClientRect().width).toBe(150);
+  expect(track.clientWidth).toBe(74);
+  host.style.width = '168px';
+  expect(heading.getBoundingClientRect().width).toBe(96);
+  expect(track.clientWidth).toBe(56);
+  host.style.width = '312px';
   expect(track.scrollWidth).toBeGreaterThan(track.clientWidth);
   expect(track.tabIndex).toBe(0);
   track.focus();

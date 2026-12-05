@@ -222,7 +222,12 @@ export class HaHeading extends LitElement {
       letter-spacing: .1px;
     }
     .row:has(.badges:not([hidden])) .heading {
-      flex: 1 0 min(var(--ha-heading-card-title-min-width, 150px), 60%); max-inline-size: max-content;
+      /* Leave room for a badge target and the scroll fade when using the native title basis. */
+      flex: 1 0 min(
+        var(--ha-heading-card-title-min-width, 150px),
+        max(60%, calc(100% - var(--ha-space-2, 8px) - var(--ha-space-11, 44px) - var(--ha-space-4, 16px)))
+      );
+      max-inline-size: max-content;
     }
     [data-subtitle] .heading {
       color: var(--ha-heading-card-subtitle-color, var(--_secondary));
