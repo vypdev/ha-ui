@@ -70,6 +70,49 @@ test('real keyboard preserves an unfinished negative draft and commits a finite 
   expect(field.shadowRoot?.activeElement).toBeNull();
 });
 
+test('recovers a decimal keypad comma only when the native editor drops it', async () => {
+  const {field, form, control} = await mount({min: 0});
+  accept(field);
+  field.focus();
+  const key = (isComposing = false) => control.dispatchEvent(new KeyboardEvent('keydown', {key: ',', isComposing}));
+  const before = (data = '', inputType = 'insertText', cancelable = true) =>
+    control.dispatchEvent(new InputEvent('beforeinput', {data, inputType, cancelable}));
+  const insert = vi.spyOn(document, 'execCommand');
+  try {
+    expect(before()).toBe(true);
+    key(true);
+    expect(before()).toBe(true);
+    control.inputMode = 'numeric';
+    key();
+    expect(before()).toBe(true);
+    control.inputMode = 'decimal';
+    key();
+    expect(before(',')).toBe(true);
+    key();
+    expect(before('', 'deleteContentBackward')).toBe(true);
+    key();
+    expect(before('', 'insertText', false)).toBe(true);
+    expect(insert).not.toHaveBeenCalled();
+
+    key();
+    insert.mockReturnValueOnce(false);
+    expect(before()).toBe(true);
+    expect(before()).toBe(true);
+    expect(insert).toHaveBeenCalledTimes(1);
+
+    await userEvent.keyboard('14');
+    key();
+    expect(before()).toBe(false);
+    expect(insert).toHaveBeenLastCalledWith('insertText', false, '.');
+    await userEvent.keyboard('5');
+    expect(control.type).toBe('number');
+    expect(field.value).toBe(14.5);
+    expect(new FormData(form).get(field.name)).toBe('14.5');
+  } finally {
+    insert.mockRestore();
+  }
+});
+
 test('vetoed and unhandled intents preserve model and native submitted value', async () => {
   const {field, form, control} = await mount();
   field.value = 2.25;

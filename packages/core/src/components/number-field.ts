@@ -45,6 +45,7 @@ export class HaNumberField extends LitElement {
   #pendingReset = false;
   #dirty = false;
   #draft = false;
+  #decimalKey = false;
   #showValidation = false;
   #formDisabled = false;
   #connection = 0;
@@ -223,6 +224,7 @@ export class HaNumberField extends LitElement {
 
   #finishEdit(): void {
     this.#draft = false;
+    this.#decimalKey = false;
     this.#sync();
     this.#reveal();
   }
@@ -232,7 +234,17 @@ export class HaNumberField extends LitElement {
     this.requestUpdate();
   };
 
-  #enter(event: KeyboardEvent): void {
+  #beforeInput(event: InputEvent): void {
+    const droppedSeparator = this.#decimalKey && event.inputType === 'insertText' && event.data === '';
+    this.#decimalKey = false;
+    // Safari can leave the insertion empty after the decimal keypad sends a comma.
+    // Insert through the native editor to preserve the caret and incomplete number drafts.
+    if (droppedSeparator && event.cancelable && this.ownerDocument.execCommand('insertText', false, '.')) event.preventDefault();
+  }
+
+  #key(event: KeyboardEvent): void {
+    const input = event.currentTarget as HTMLInputElement;
+    this.#decimalKey = event.key === ',' && !event.isComposing && input.inputMode === 'decimal';
     if (!event.isTrusted || event.key !== 'Enter' || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const form = this.form;
     const connection = this.#connection;
@@ -257,7 +269,7 @@ export class HaNumberField extends LitElement {
           <input id="control" part="input" type="number" placeholder=${state.placeholder} aria-label=${state.label}
             aria-describedby=${described || nothing} aria-invalid=${String(!!message)} inputmode=${inputMode}
             ?data-hide-spinners=${state.hideSpinButtons}
-            @input=${this.#edit} @blur=${this.#finishEdit} @keydown=${this.#enter}>
+            @beforeinput=${this.#beforeInput} @input=${this.#edit} @blur=${this.#finishEdit} @keydown=${this.#key}>
           ${state.unit ? html`<span class="unit" part="unit" id="unit">${state.unit}</span>` : nothing}
         </div>
         <div class="hint" ?data-visible=${!!(state.description || state.required || message)}>

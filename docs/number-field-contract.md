@@ -13,6 +13,9 @@ or zero when the minimum is absent. Native input semantics govern editing,
 locale, spinner actions and arrow keys. Number fields leave the keyboard
 hint unset when negative values are allowed so a minus sign remains
 available on mobile keyboards that omit it in numeric mode.
+If the native decimal keypad produces an empty insertion for its comma
+key, the field asks the native editor to insert the decimal point. The
+model and form value use the browser's canonical numeric value.
 
 The field emits the cancelable `ha-number-value-request` with a frozen
 `{value, reason}` detail. A consumer accepts a proposal by assigning

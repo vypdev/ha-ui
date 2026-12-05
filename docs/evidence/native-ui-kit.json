@@ -21217,6 +21217,21 @@
     "currentEngineRegression": "The complete installed list, detail and editor passed in Chromium 156.0.8078.4, Firefox 157.0 and WebKit 27.2, including stock same-origin updates and the separately served iframe. All 3201 source tests passed with 100 percent in all four coverage metrics.",
     "receiptSha256": {"comparison": "9f17fc42ae749d4146b31a75c489d467167a7c8198a5de1407e7bcf91486f8b6", "replayScript": "74fff204b26231d936704b3ae50635a516e1f1d672b9d3c451bb1a526417b79f"}
   },
+  "iosSafariNativeControlsTouchAndDecimal": {
+    "baselineRevision": "9d82edd4af9d412663db52e2a0c7016ba741dd70",
+    "baselineCoreArchiveSha256": "aa32f62b2beef92828ca33f2447c3dd648084c130387b7ce3a3fddf544f6e1f8",
+    "candidateCoreSourceFingerprint": "sha256:ed0d94be9e275c897b6a47deccb07ff0f0179e9a1948755192461d24d21776ee",
+    "candidateCoreArchiveSha256": "4af84ead5c7ff52e10c9522192f4b0061d6edd8ddc29a649aae551cd7899a2ab",
+    "candidateInstalledIndexSha256": "17cfd593333c6ec626cedbebbb8fed5749828a195baa0a875f0e1972a2a23b66",
+    "environment": "Safari 27.2 on an iPhone 17e simulator running iOS 27.2 at 390 by 844 points. An XCTest UI test drove native taps, drags and on-screen key presses against an independent installation of each Core archive with fictional data. One XCTest passed. This covers Safari simulation. Physical phone and Companion verification remain open.",
+    "numberAndTime": "The Spanish decimal keypad sends a trusted comma keydown. The baseline then produced an empty beforeinput and the sequence 1, 4, comma, 5 became 145. The candidate received the empty insertion, recovered the separator through the native editor and submitted 14.5. The same form also submitted the signed number -7.25 and the segmented time 08:35. The visual viewport width stayed at 390 and the scale at 1 on both keyboards.",
+    "calendarAndRange": "On the baseline, the single date submitted 2026-12-06 and a reverse-order tap sequence submitted 2026-12-06 through 2026-12-09. On the candidate, the visual viewport shrank from 699 to 395 points while the keyboard was open inside the time-enabled range. The selection footer remained reachable and submitting the form retained the edited interval from 10:00 to 12:00 on 2026-12-04.",
+    "sliderProgressAndToast": "In the installed baseline with dark Spanish RTL appearance, a trusted drag moved the slider from 25 to 80 and the progress indicator followed. Tapping the toast action emitted the action reason and closed the toast.",
+    "tableSearchFiltersAndActions": "In the installed baseline, the area filter reduced three fictional rows to two. Reset restored all three. Typing Lu with the native keyboard left only the lights row, and tapping it emitted its scoped row action.",
+    "liveReference": "The user's Home Assistant instance was reachable through the authenticated Nabu Casa browser session. The Spanish configuration view and device registry rendered. In the desktop registry the Filters button measured 84 by 32 CSS pixels with a 10 pixel radius and 14 pixel text. The installed mobile fixture had the same Filters button dimensions. The remote native panel exposed an Areas group. This measurement compares the named component and confirms reference access for further comparisons.",
+    "verification": {"sourceTestsPassed": 3202, "sourceTestFilesPassed": 234, "fullyCoveredAuthoredFiles": 288, "allFourCoverageMetricsPercent": 100, "sourceTypeCheck": "passed", "nativeXCTestPassed": 1},
+    "receiptSha256": {"compressedBrowserEvents": "aec50649fe0b2c83bdaacd16c32e43d058b1acd5c5598902756d5b0435ff014d", "decimalKeyboard": "b4b7de87ec620872902f1827f3c6a05a1148530efa43a7d244c13a00c977b975", "timedRangeKeyboard": "4864edbfc6e69070ba5eec65db1c41d70d71a10ae518ef9a968f4bf859b681bc"}
+  },
   "currentRegistryDetailAndEditorComparison": {
     "baselineRevision": "d59566174374677ca8a17f4f0eda9856dc47f15d",
     "installedCoreArchiveSha256": "aa32f62b2beef92828ca33f2447c3dd648084c130387b7ce3a3fddf544f6e1f8",
