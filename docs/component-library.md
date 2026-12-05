@@ -964,11 +964,11 @@ engines. All54whole original-row frames match exactly. The213story/23doc catalog
 passes512combinations and all16static phases. These observations qualify that
 partial cohort; the later Progress source cohort requires its own artifacts.
 
-C040 remains partial pending section/action composition against full original
-pages and real mobile/Companion evidence. The full retained native-family chain,
-Chip/Badge matrix and matching-head remote acceptance are incomplete. Shell,
-embedded page modes, Sections/masonry and three complete pages remain required.
-VoiceOver is explicitly deferred by the user; it is not represented as passed.
+The [General settings recipe](settings-contract.md#general-settings-page)
+matches the measured card widths and gaps of the live Home Assistant page.
+The installed Core passed 54 layout cases across Chromium, Firefox and WebKit.
+C040 still needs a full-page pixel comparison, interactive regional states and
+real mobile and Companion evidence. Human VoiceOver verification is deferred.
 
 | Path | Change |
 | --- | --- |

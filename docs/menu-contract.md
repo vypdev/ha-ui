@@ -129,6 +129,13 @@ unmasked whole frames across three engines and two themes, native keyboard and
 focus behavior, real document/ShadowRoot scrolling and production SSR in Next.js,
 Nuxt and SvelteKit. The full local campaign passes 2,499 source tests, all ten
 installed phases, twenty-tag coexistence and 416 catalog accessibility cases.
-Actual desktop Chrome at 320px in Spanish/dark also passes. Native 200% zoom of
-this new example, human VoiceOver, hardware touch, virtual keyboard and Companion
-remain unperformed; Tooltip's earlier zoom receipt does not qualify Menu.
+Actual desktop Chrome at 320px in Spanish/dark also passes. Desktop Safari 27.2
+passed eight same-document cases at native 200% zoom and 320 CSS px, across
+English, Spanish, both themes and both directions. The menu stayed within the
+viewport and returned focus after Escape and after command activation. The
+neighboring integration stayed operable after the tested menu was removed.
+[Native Safari evidence](evidence/native-ui-kit.json)
+
+Native Safari at 360 CSS px in a shared document and at 200% in authenticated
+Ingress, hardware touch, virtual keyboard and Companion remain pending.
+Human VoiceOver verification is deferred.

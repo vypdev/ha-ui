@@ -13021,6 +13021,41 @@
     "receiptSha256": {"visualMatrix": "dc14bb10be50a486659ac5bf13b60309f9415ca08dd07f7d7f167d79f7a4492f", "visualProgram": "11bbb31ccf9395fb2daf80e1d376e5a3048a36c7dba12c6f18e1f139d3523d6f", "installedFrameworks": "70741115bb861e12fae878c7273835c26c99c0d08175f6ecaecc6a73ac5ca051", "sourceSuite": "89f6d1b98008e6e0c534a5b74258c5ef0115b78a576360df065fff9056f7b52e", "coverageSummary": "f9e08c0c36d782802fae2bfbcf3324492b00d971fe9d4bec5aa52f6791b08d94"},
     "remaining": "The first complete card is qualified at rest. The other General settings sections, physical touch, and Companion remain pending. The baseline revision passed its full remote chain; the candidate needs its matching-head CI run."
   },
+  "currentGeneralSettingsPageLayout": {
+    "case": "HAUI-NativeKit-I46-C040",
+    "observedAtUtc": "2026-12-05",
+    "reference": "Authenticated Home Assistant General settings in desktop Chrome, Spanish, light theme, LTR, DPR 2. Read-only geometry through the browser viewport override. No configuration values were recorded.",
+    "viewportWidthsCssPixels": [320, 360, 640, 752, 768, 1280],
+    "cardWidthsCssPixels": [288, 328, 608, 720, 720, 720],
+    "cardRadiusCssPixels": 12,
+    "cardGapCssPixels": 24,
+    "contentInlineGuttersCssPixels": 16,
+    "contentTopPaddingCssPixels": 28,
+    "locationPreviewHeightCssPixels": 200,
+    "installed": {
+      "coreArchiveSha256": "f4e41719ce709c9a8b0df651d11eb2df8ee007233e960882c3e6fc9b60e40d86",
+      "browsers": ["Chromium", "Firefox", "WebKit"],
+      "scenarios": ["English LTR light", "Spanish LTR light", "Spanish RTL dark"],
+      "pageLayoutsPassed": 54,
+      "cardLayoutsPassed": 162,
+      "checked": ["card width and radius", "card and field gaps", "action height", "preview height", "RTL direction", "resolved card background", "horizontal overflow"],
+      "layoutReceiptSha256": "e0740c1a39ac1c45931dfb4944a37a8cca28b9a62fc12b273d8216dc5ba7e3b2"
+    },
+    "remaining": "Full-page pixel comparison against the live reference, interactive regional settings states, physical mobile and Companion. The preview fixture uses an inert slot."
+  },
+  "safariSharedDocumentNativeZoom": {
+    "case": "HAUI-NativeKit-I46-C056",
+    "browser": "Safari 27.2 on macOS",
+    "coreArchiveSha256": "f4e41719ce709c9a8b0df651d11eb2df8ee007233e960882c3e6fc9b60e40d86",
+    "context": "Two independently themed integrations mounted within the same document. Trusted native keyboard and paste input drive the menu and expansion controls.",
+    "actualSize": {"viewportCssPixels": [640, 748], "dpr": 2},
+    "nativePageZoom": {"percent": 200, "viewportCssPixels": [320, 374], "dpr": 4, "visualViewportScale": 1},
+    "scenariosPassed": 8,
+    "matrix": {"languages": ["en", "es"], "themes": ["light", "dark"], "directions": ["ltr", "rtl"]},
+    "behavior": "Menu keyboard focus and the selected command passed. The expansion kept the focused draft during the live appearance update, hid it from navigation when collapsed and restored it on reopening. The neighboring integration stayed operable after disposal. The Safari zoom was restored to actual size.",
+    "events": {"count": 300, "sha256": "12aa34a95539678ecf33e940d3665ab258a0d6c40291cc194a4528c22bf1025c"},
+    "remaining": "Safari's 360 CSS px same-document case and authenticated Ingress at native zoom, physical mobile, and Companion."
+  },
   "informationalSettingsRowQualification": {
     "requirement": "HAUI-NativeKit-I46-C040",
     "reference": {

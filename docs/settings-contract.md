@@ -38,6 +38,41 @@ use the form’s ID on each detached control. The footer wraps multiple actions
 at narrow widths. Use `PageActions` for a standalone action group or a sticky
 footer outside the card.
 
+### General settings page
+
+Place the name, location and region cards in `.ha-settings-page` inside the
+application's content area. Use `.ha-settings-fields` inside the body of the
+region card. This keeps the page's spacing separate from each card's body
+padding and lets the fields wrap as their translated labels grow.
+
+```css
+.ha-settings-page {
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--ha-space-6);
+  inline-size: 100%;
+  max-inline-size: calc(720px + 2 * var(--ha-space-4));
+  margin-inline: auto;
+  padding: var(--ha-space-7) var(--ha-space-4) 0;
+}
+
+.ha-settings-page > * {
+  min-inline-size: 0;
+}
+
+.ha-settings-fields {
+  display: grid;
+  gap: var(--ha-space-4);
+  min-inline-size: 0;
+}
+```
+
+An application-supplied location preview can occupy a 200 px tall slot in the
+location card. Its map, data and Edit action belong to the application. The
+measured General settings page uses a 720 px card limit, 16 px gutters and
+24 px gaps. Use the corresponding dimensions when targeting a Home Assistant
+frontend with a different page layout. [General settings measurements](evidence/native-ui-kit.json)
+
 Use a [RadioGroup with option cards](radio-contract.md#option-cards) for choices
 with supporting text, such as the regional unit system. The application supplies
 the available choices, accepted value and save behavior.
@@ -58,6 +93,6 @@ The [CI run at `1b19ba2`](https://github.com/vypdev/ha-ui/actions/runs/471944398
 passed the 54 independent settings-row comparisons, four installed bindings,
 three production SSR shells and full catalog. The informational row adds 18
 exact comparisons with the original component across three engines and both
-themes. The [General settings evidence](evidence/native-ui-kit.json) also
-compares the installed package against the original first card. The remaining
-General settings sections, physical mobile and Companion checks are pending.
+themes. The [General settings evidence](evidence/native-ui-kit.json) records
+the measured layout of all three original cards. Full-page pixel comparisons,
+physical mobile and Companion checks are pending.
