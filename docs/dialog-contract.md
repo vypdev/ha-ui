@@ -74,6 +74,50 @@ iOS keyboard, accepted a name change and returned focus to Edit. The dark,
 Spanish RTL case discarded its draft from the same visible footer.
 [iOS Safari measurements](evidence/native-ui-kit.json)
 
+An adaptive sheet inside a same-origin iframe also fits the part of its frame
+that the host viewport leaves visible. Frame borders and padding count toward
+the position of the embedded content. Keep the iframe sized to its host panel
+as in the [Home Assistant app-panel source](https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/app/ha-panel-app.ts#L2204-L2253).
+
+For a separate origin, let the host resize its iframe to the visible area. The
+following host recipe uses a wrapper with a stable position in the panel. Give
+the wrapper `display: flow-root` and its normal panel height, then give the
+iframe `display: block` and `height: 100%` in CSS. The adjustment keeps the title
+and actions inside the visible area as Safari scrolls to the focused control.
+
+```js
+function fitEmbeddedPanel(frameSlot, frame) {
+  const viewport = window.visualViewport;
+  const listeners = new AbortController();
+  const { signal } = listeners;
+
+  function fit() {
+    if (viewport?.scale === 1 && window.innerHeight - viewport.height > 1) {
+      const top = frameSlot.getBoundingClientRect().top;
+      frame.style.marginBlockStart = `${Math.max(0, -top)}px`;
+      frame.style.height = `${Math.max(0, viewport.height - Math.max(0, top))}px`;
+    } else {
+      frame.style.removeProperty('margin-block-start');
+      frame.style.removeProperty('height');
+    }
+  }
+
+  viewport?.addEventListener('resize', fit, { signal });
+  viewport?.addEventListener('scroll', fit, { signal });
+  window.addEventListener('scroll', fit, { signal, capture: true });
+  fit();
+  return () => {
+    listeners.abort();
+    frame.style.removeProperty('margin-block-start');
+    frame.style.removeProperty('height');
+  };
+}
+```
+
+The iPhone simulator verified save in the same-origin frame and discard in
+the separately hosted frame. Both actions restored focus to the edit control
+and preserved the enclosing page's URL. [Framed Safari measurements](evidence/native-ui-kit.json)
+
 All four framework packages export `Dialog`. Register the shared element at the client
 boundary before mounting. React and Svelte use `onRequest` and `onAction`; Vue emits
 `request` and `action`; Angular exposes `dialogRequest` and `dialogAction`. The first

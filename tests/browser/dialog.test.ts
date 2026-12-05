@@ -199,6 +199,58 @@ test('a shrinking visual viewport keeps adaptive actions visible and preserves t
  }
 });
 
+test('a same-origin frame fits its sheet inside the parent keyboard area',async()=>{
+ await page.viewport(390,699);
+ const viewport=window.visualViewport!;
+ const frame=document.createElement('iframe');
+ frame.style.cssText='position:absolute;inset:40px 0 auto;box-sizing:border-box;width:390px;height:659px;border:0;border-top:2px solid;padding-top:12px';
+ const root=new URL('../../',import.meta.url);
+ const renderer=new URL('packages/core/src/components/dialog.ts',root);
+ const contracts=new URL('packages/core/src/dialog-contracts.ts',root);
+ frame.srcdoc=`<!doctype html><html><body style="margin:0">
+  <vyp-ha-dialog><div style="min-height:900px"><input autofocus aria-label="Draft"></div></vyp-ha-dialog>
+  <script type="module">
+   import {registerDialog} from ${JSON.stringify(renderer.href)};
+   import {dialogState} from ${JSON.stringify(contracts.href)};
+   registerDialog();
+   const host=document.querySelector('vyp-ha-dialog');
+   host.state=dialogState({title:'Frame dialog',presentation:'adaptive',confirmLabel:'Update'});
+   host.open=true;
+   await host.updateComplete;
+   document.documentElement.dataset.ready='true';
+  </script></body></html>`;
+ document.body.append(frame);
+ try{
+  await expect.poll(()=>frame.contentDocument?.documentElement.dataset.ready).toBe('true');
+  const child=frame.contentDocument!;
+  const host=child.querySelector<HaDialog>('vyp-ha-dialog')!,input=child.querySelector('input')!;
+  const dialog=surface(host),footer=dialog.querySelector('[part=footer]')!;
+  const bounds=()=>{const {top,bottom}=dialog.getBoundingClientRect();return [top,bottom];};
+  expect(dialog.hasAttribute('data-sheet')).toBe(true);
+  expect(footer.getBoundingClientRect().bottom).toBe(frame.contentWindow!.innerHeight);
+  input.value='Frame draft';
+
+  Object.defineProperty(viewport,'height',{configurable:true,value:369});
+  viewport.dispatchEvent(new Event('resize'));
+  expect(bounds()).toEqual([0,315]);
+  expect(footer.getBoundingClientRect().bottom).toBe(315);
+  frame.style.top='-42px';
+  viewport.dispatchEvent(new Event('scroll'));
+  expect(bounds()).toEqual([28,397]);
+  expect(child.activeElement).toBe(input);
+  expect(input.value).toBe('Frame draft');
+
+  host.remove();
+  viewport.dispatchEvent(new Event('resize'));
+  expect(dialog.style.getPropertyValue('--_dialog-viewport-height')).toBe('');
+  expect(dialog.style.getPropertyValue('--_dialog-viewport-bottom')).toBe('');
+ }finally{
+  Reflect.deleteProperty(viewport,'height');
+  frame.remove();
+  await page.viewport(1200,900);
+ }
+});
+
 test('Escape, cancel and close emit distinct requests while an unacknowledged modal stays open',async()=>{
  const {host,opener,seen}=await mount();await page.elementLocator(opener).click();
  host.addEventListener('ha-dialog-request',event=>event.preventDefault());

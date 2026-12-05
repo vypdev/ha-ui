@@ -13,6 +13,28 @@ function focusedElement(document:Document):HTMLElement|null {
  return focus instanceof HTMLElement&&focus!==document.body?focus:null;
 }
 
+function owningFrame(view:Window):HTMLIFrameElement|null {
+ const frame=view.frameElement;
+ return frame?.localName==='iframe'?frame as HTMLIFrameElement:null;
+}
+
+/** Project the visible keyboard area through the accessible frame content boxes. */
+function visibleSheetArea(view:Window):{top:number;bottom:number}|null {
+ const viewport=view.visualViewport;
+ if(!viewport||viewport.scale!==1)return null;
+ const bottom=Math.min(viewport.height,view.innerHeight);
+ const local=view.innerHeight-bottom>1?{top:0,bottom}:null;
+ const frame=owningFrame(view),parent=frame?.ownerDocument.defaultView;
+ if(!frame||!parent)return local;
+ const visible=visibleSheetArea(parent);
+ if(!visible)return local;
+ const box=frame.getBoundingClientRect(),scale=box.height/frame.offsetHeight;
+ if(!Number.isFinite(scale)||scale<=0)return local;
+ const padding=Number.parseFloat(parent.getComputedStyle(frame).paddingTop)||0;
+ const frameTop=box.top+(frame.clientTop+padding)*scale;
+ return {top:Math.max(0,(visible.top-frameTop)/scale),bottom:Math.min(bottom,(visible.bottom-frameTop)/scale)};
+}
+
 /** Native top layer and focus; the consumer owns opening and acknowledges each typed intent. */
 export class HaDialog extends LitElement {
  static properties={state:{attribute:false,noAccessor:true},open:{type:Boolean,noAccessor:true}};
@@ -123,9 +145,12 @@ export class HaDialog extends LitElement {
     this.#adaptiveListeners=new AbortController();
     const options={signal:this.#adaptiveListeners.signal};
     this.#adaptiveMedia.addEventListener('change',this.#placeSheet,options);
-    view.addEventListener('resize',this.#fitSheetToViewport,options);
-    view.visualViewport?.addEventListener('resize',this.#fitSheetToViewport,options);
-    view.visualViewport?.addEventListener('scroll',this.#fitSheetToViewport,options);
+    for(let ancestor:Window|null=view;ancestor;ancestor=owningFrame(ancestor)?.ownerDocument.defaultView??null){
+     ancestor.addEventListener('resize',this.#fitSheetToViewport,options);
+     if(ancestor!==view)ancestor.addEventListener('scroll',this.#fitSheetToViewport,{...options,capture:true});
+     ancestor.visualViewport?.addEventListener('resize',this.#fitSheetToViewport,options);
+     ancestor.visualViewport?.addEventListener('scroll',this.#fitSheetToViewport,options);
+    }
     this.#placeSheet();
    }
   }else this.#stopAdaptive();
@@ -160,12 +185,11 @@ export class HaDialog extends LitElement {
   this.#fitSheetToViewport();
  };
  #fitSheetToViewport=():void=>{
-  const dialog=this.#dialog!,view=this.ownerDocument.defaultView,viewport=view?.visualViewport;
-  const overlap=view&&viewport?view.innerHeight-viewport.height:0;
-  // The keyboard clips the visible viewport. Keep the viewport's ordinary pinch zoom behavior.
-  if(dialog.hasAttribute('data-sheet')&&viewport?.scale===1&&overlap>1){
-   dialog.style.setProperty('--_dialog-viewport-height',`${viewport.height}px`);
-   dialog.style.setProperty('--_dialog-viewport-bottom',`${overlap}px`);
+  const dialog=this.#dialog!,view=this.ownerDocument.defaultView;
+  const area=view&&dialog.hasAttribute('data-sheet')?visibleSheetArea(view):null;
+  if(view&&area&&area.bottom>area.top){
+   dialog.style.setProperty('--_dialog-viewport-height',`${area.bottom-area.top}px`);
+   dialog.style.setProperty('--_dialog-viewport-bottom',`${view.innerHeight-area.bottom}px`);
   }else{
    dialog.style.removeProperty('--_dialog-viewport-height');
    dialog.style.removeProperty('--_dialog-viewport-bottom');
