@@ -21209,6 +21209,21 @@
     "receiptSha256": {"decodedComparisons": "5ca6a1ea392377328543ceb635b35a173ce00f0340e60e5b5b6393924752b117", "replay": "b1ac1338b8385cb4cf8e7e16aab2500a7c7bb18af2fb77ef495bc9834e8d871f"},
     "remaining": "Strict first-Tab equality with default rasterization in a fitted document and hardware-accelerated windowed Linux remain open."
   },
+  "chipWindowedCanaryAndCompositingQualification": {
+    "comparisonRevision": "28fdeef23c5a0316275355432756a5440d6d5284",
+    "coreSourceRevision": "daf3f1554731bb193130b1db1cf13a9fe72a065b",
+    "coreArchiveSha256": "547b4c3dcdfc62189fc61157cf8771602571f9defece72d8e10db7834d7f8c8e",
+    "installedFixtureIndexSha256": "2d0e0fc8824a6ac2f2c15621e9ac78131d74b2e64508dec97393d1abbe1d8430",
+    "referenceFrontend": "20261028.8",
+    "environment": "Windowed Linux ARM64 Chromium 156.0.8078.80 and Chrome for Testing Canary 161.0.8202.0 on Xvfb with SwiftShader and DPR 1. Four Assist variants in light and dark receive a trusted first Tab in fresh documents at 320 or 960 by 400 CSS pixels.",
+    "canarySource": "https://storage.googleapis.com/chrome-for-testing-public/161.0.8202.0/linux-arm64/chrome-linux-arm64.zip",
+    "canaryArchiveSha256": "7e221369043c9f7c604a17025df109a182a47be0a2040c92119be25804e54425",
+    "defaultRasterPerBrowser": {"firstTabMatchesOriginalFirstFrame": [0, 8], "installedFirstTabMatchesOriginalAfterPointerExit": [8, 8], "bothMatchAfterPointerExit": [8, 8], "freshOriginalRepeatMatchesOriginalFirstFrame": [8, 8], "maxChangedPixels": 2, "maxChannelDifference": 3},
+    "fullRasterDiagnosticPerBrowser": {"firstTabMatchesOriginalFirstFrame": [8, 8]},
+    "cssExperiments": "Button isolation matched one first frame out of eight. Container isolation and layout containment matched none. Precompositing the button or container and compositing on focus matched none and changed as many as 2045 pixels. The shipped focus ring retains its native CSS outline.",
+    "receiptSha256": {"summary": "e3d30b70bacca4f9020fbceca8b57a4b4ca3244dcb5f27a210cf2c864709481e", "replayScript": "eafaf76fbd3fb5583486a8066063bf4f21c162387b3a0a248c0f84900de36c75"},
+    "remaining": "Strict comparison against the original's first frame with software partial rasterization, and windowed Linux on physical graphics hardware, remain open."
+  },
   "chipToolbarQualification": {
     "referenceFrontend": "20261028.8",
     "referenceSource": "https://github.com/home-assistant/frontend/blob/20261028.8/src/components/chips/ha-chip-set.ts",

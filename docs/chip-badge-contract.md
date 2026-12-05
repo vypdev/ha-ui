@@ -171,6 +171,14 @@ original in every comparison, reaching 240 changed pixels with ordinary paint
 and 743 with a separate compositing layer. The native outline remains in use.
 [Current focus ring evidence](evidence/native-ui-kit.json)
 
+The installed outline also matched the original's post-hover frame on the
+first Tab in all eight cases in Chromium 156 and Chrome Canary 161 on Linux.
+With default rasterization, the original's first frame differed from that
+repaint by up to two pixels and three levels per color channel. Both browsers
+matched on the first frame with full rasterization. CSS paint-isolation and
+compositing experiments produced no reliable improvement.
+[Windowed comparison and replay results](evidence/native-ui-kit.json)
+
 The pinned [original chips](https://github.com/home-assistant/frontend/tree/20261028.8/src/components/chips)
 mutate filter selection before dispatch and remove their own host after an
 accepted removal. The SDK keeps those operations application-owned. The original
