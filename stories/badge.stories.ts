@@ -1,0 +1,16 @@
+import type {Meta,StoryObj} from '@storybook/web-components-vite';
+import {expect,waitFor} from 'storybook/test';
+import {initialArgs,renderExample,type Args} from './badge.example.js';
+import type {HaBadge} from '@vypdev/ha-ui/badge';
+const meta={title:'Primitives/Badge',component:'vyp-ha-badge',tags:['autodocs'],args:initialArgs,argTypes:{last:{table:{disable:true}}},parameters:{docs:{description:{component:'A literal compact status or a named native command. Decorative icons stay hidden from accessibility; icon-only status and commands have explicit names. No entity lookup, household operation or automatic live announcement.'}}},render:renderExample} satisfies Meta<Args>;
+export default meta;type Story=StoryObj<Args>;
+const press:NonNullable<Story['play']>=async({canvasElement})=>{const host=canvasElement.querySelector<HaBadge>('vyp-ha-badge')!;await host.updateComplete;const before=canvasElement.querySelector('[role=status]')!.textContent;host.click();await waitFor(()=>expect(canvasElement.querySelector('[role=status]')!.textContent).not.toBe(before));};
+export const Default:Story={};
+export const Command:Story={args:{action:true},play:press};
+export const WithLabel:Story={args:{label:true}};
+export const WithIcon:Story={args:{label:true,icon:true}};
+export const IconOnly:Story={args:{action:true,iconOnly:true},play:press};
+export const Disabled:Story={args:{action:true,disabled:true}};
+export const Canceled:Story={args:{action:true,cancel:true},play:press};
+export const Rtl:Story={args:{label:true,icon:true,rtl:true}};
+export const SpanishDarkNarrow:Story={args:{label:true,icon:true,action:true},globals:{locale:'es',theme:'dark',width:'narrow',motion:'reduced'},play:press};

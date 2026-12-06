@@ -1,0 +1,178 @@
+# Dashboard Sections
+
+Use `registerSections()` from `@vypdev/ha-ui/sections` at the browser entry point.
+The `sectionsState` factory is available from the package root or from
+`@vypdev/ha-ui/sections-contracts` during server rendering. React, Vue, Angular,
+and Svelte export `Sections` around the same custom element.
+
+```ts
+const dashboard = sectionsState({
+  label: 'Dashboard',
+  items: [
+    {id: 'climate', columns: 6, compactColumns: 12, rows: 2},
+    {id: 'lights', columns: 6, compactColumns: 12},
+  ],
+});
+```
+
+Project the climate card with `slot="climate"` and the lights card with
+`slot="lights"`. Item IDs accept ASCII letters, numbers, underscores, and hyphens.
+Each ID names a slot and must be unique within the layout. In Svelte, pass named snippets as the `cards` prop keyed by item ID. The item list controls
+visual order, keyboard navigation, and screen reader order.
+
+The section defaults to 12 tracks. Set `columns` to a multiple of 12 for a
+wider section. Each card can span from one track to the full configured width,
+which is also its default span. `compactColumns` inherits the card span up to
+a maximum of 12. A section at 430 px or narrower uses 12 tracks and its compact
+spans. A positive row span reserves that many grid rows and sets a
+minimum height in 56 px units with the intervening gaps. With a span of zero,
+the card occupies one grid row sized by its content. The component uses Home Assistant's
+`--ha-section-grid-column-gap`, `--ha-section-grid-row-gap` and
+`--ha-section-grid-row-height` tokens.
+
+A Tile in a fixed grid row keeps the same vertical information spacing when
+it is projected directly or through a wrapper, including a Svelte card snippet.
+
+The default mode fits cards into rows. Set `layout: 'masonry'` to pack around
+shorter cards. Placement follows the reading direction and starts subsequent
+cards at the same or a later reading position. The layout recalculates when
+its width or its content size changes. Projected controls keep their identity
+and focus when the layout changes. Remove an item from the state to remove
+its reserved space.
+
+Set `hidden: true` on a card item when its visibility depends on application
+state. The card gives up its space in either layout and leaves keyboard
+navigation while hidden. The same slot and card stay mounted, so making the
+card visible again restores its existing content state.
+
+Home Assistant's [Sections grid](https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/lovelace/sections/hui-grid-section.ts) supplies the base metrics.
+The ordered masonry mode uses the row span for the card's minimum height, then
+places cards by their measured heights and preserves reading
+order. It can leave gaps where a denser placement would move later content
+ahead of earlier cards.
+
+## Compose a dashboard
+
+Use `registerSectionsView()` from `@vypdev/ha-ui/sections` and `sectionsViewState`
+from the package root or `@vypdev/ha-ui/sections-contracts`. Use `SectionsView`
+from the corresponding adapter in React, Vue, Angular or Svelte.
+
+```ts
+view.state = sectionsViewState({
+  label: 'Home overview',
+  maxColumns: 4,
+  items: [
+    {id: 'climate', rows: 2},
+    {id: 'lighting', columns: 2},
+    {id: 'garden'},
+  ],
+});
+```
+
+Project each `Sections` into the slot named by its item ID. Set the inner
+`columns` to 12 times the requested view span. A section spanning four view
+columns uses 48 tracks and drops to 36, 24 or 12 as the view fits fewer columns.
+The view keeps a lower track count explicitly configured on a section. The
+contract supports up to 128 view columns and 1536 inner tracks. Optional `header`
+and `footer` slots span the view. In Svelte, pass section snippets keyed by item
+ID in the `sections` prop and pass `header` and `footer` as snippets.
+
+The view fits up to four section columns by default and centers them. Each
+column is normally 320–500 px wide. A narrow container uses a single column
+and reduces its side inset. Column count, row and column spans, and the set of
+rendered sections are app-owned. Omit an item to remove its section from view.
+Use `hidden: true` to keep a section mounted while excluding it from the grid
+and from the responsive column count.
+
+The default placement follows the item order. Set `layout: 'dense'` to let
+later sections fill earlier visual gaps, as in Home Assistant. The item order
+still defines keyboard navigation and assistive reading. Inner `Sections`
+can use either card placement mode in both view layouts.
+
+The layout uses `--ha-view-sections-column-min-width`,
+`--ha-view-sections-column-max-width`, `--ha-view-sections-column-gap`,
+`--ha-view-sections-narrow-column-gap` and `--ha-view-sections-row-gap`. The
+default side insets and column gaps are 32 px above 600 px of available width
+and 8 px at 600 px or less. The row gap and inset are 24 px.
+[Home Assistant Sections view](https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/lovelace/views/hui-sections-view.ts)
+
+## Card-size picker
+
+Register `registerSectionSizePicker()` from `@vypdev/ha-ui/sections`. Use
+`SectionSizePicker` in React, Vue, Svelte, or Angular to render the same element.
+The picker emits a bubbling, composed, cancelable `ha-section-size-request` with
+`{size, precise, reason}`. The application controls the accepted state and can
+listen through `onRequest` in React and Svelte or `request` in Vue and Angular.
+
+```ts
+import {registerSectionSizePicker} from '@vypdev/ha-ui/sections';
+import {sectionSizePickerState} from '@vypdev/ha-ui/sections-contracts';
+
+registerSectionSizePicker();
+const picker = document.createElement('vyp-ha-section-size-picker');
+picker.state = sectionSizePickerState({size: {columns: 6, rows: 2}});
+picker.addEventListener('ha-section-size-request', event => {
+  if (event.defaultPrevented) return;
+  const {size, precise} = event.detail;
+  picker.state = sectionSizePickerState({...picker.state, size, precise});
+});
+container.append(picker);
+```
+
+The preview defaults to 12 columns and eight rows. It accepts the same column
+multiples of 12 as Sections and up to 24 rows, with optional per-card numeric
+limits. Columns usually move in groups of three until precision is enabled.
+Rows move in single steps. Both axes support arrow keys, Home, End, Page Up and
+Page Down. Pointer dragging previews the selection and sends a request on
+release. Clicking the preview chooses both dimensions. The picker mirrors
+its horizontal axis and preview in right-to-left layouts. Supply localized
+`labels` when building a translated editor.
+
+Set `size.columns` to `'full'` and `size.rows` to `'auto'` to lock the corresponding
+axes and display their automatic sizes. `autoRows` controls the estimated height
+shown. Map `'full'` to the actual section track count and `'auto'` to `rows: 0`
+when updating a `SectionItem`. The catalog's [Card Size story](../stories/sections.stories.ts)
+shows how to compose the picker with recommended size, height and width switches
+and remember custom values across those switches.
+
+The control sizes follow the card layout editor measured in Home Assistant
+20261125.4. The preview is 242 px tall with eight rows. Each axis is 36 px thick
+and separated from the preview by an 8 px gap. [Grid size picker source](https://github.com/home-assistant/frontend/blob/20261125.4/src/components/ha-grid-size-picker.ts)
+
+## Card editor dialog
+
+Register `registerSectionCardEditor()` from `@vypdev/ha-ui/sections`. The resulting
+`vyp-ha-section-card-editor` uses the large Home Assistant dialog with a
+side-by-side preview on desktop and a stacked preview on narrow viewports. It
+provides Configuration, Visibility and Layout tabs and keeps projected fields
+mounted when switching tabs or opening the optional code view.
+
+Create display state with `sectionCardEditorState()`. Set `picker` to the card's
+recommended dimensions and its per-card limits, using `sectionSizePickerState()`.
+The current custom dimensions go in `size`. Set `size: null` for the recommended
+mode. The editor initially hides custom controls in that mode. Switching to
+custom controls reveals the default dimensions. The first size change proposes
+an override. Resetting to recommended proposes `size: null`. Turning off full
+width or automatic height restores the card's defaults.
+
+Project the integration's own controls into the `configuration`, `visibility`,
+`preview`, `code` and `help` slots. Set `codeEnabled` when you supply a code
+editor. Use the title to expand the dialog or Ctrl/Command+Shift+Y to switch
+between the visual and code views. The
+app provides the preview and owns its edit model, including parsing code and
+applying visibility rules. The Layout tab contains the reusable size picker.
+
+Listen for the cancelable, bubbling `ha-section-card-editor-request`. Its detail
+is either `{type: 'layout', size}` or `{type: 'dialog', action}`. Update the draft
+on layout requests. Set `dirty: true` once the draft changes and `saveDisabled: true` while the
+draft is invalid. The backdrop leaves a dirty draft open. Set `pending: true` during a save to show the busy state and block
+repeat confirmations. The app closes the dialog by setting `open` to false after
+accepting Save, Cancel, or another dismissal. Set `guardDismiss` to intercept
+Escape and backdrop dismissal. The editor returns focus to the launcher on
+close. A new opening starts on `initialPanel`, which defaults to Configuration.
+
+React and Svelte expose `SectionCardEditor` with `onRequest`. Vue and Angular
+expose `request`. React passes the projected views as props, Svelte as snippets,
+Vue as named slots, and Angular through HTML slot attributes. The
+[Card Editor stories](../stories/sections.stories.ts) show draft previews, layout,
+a sample visibility condition, and a projected code editor.

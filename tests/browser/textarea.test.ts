@@ -149,7 +149,7 @@ test('retains values across disconnect/reparenting and uses live HA theme tokens
   const {field,form}=await mount();field.value='Saved';field.remove();document.body.append(field);expect(field.value).toBe('Saved');form.append(field);expect(entries(form)).toEqual([['task','Saved']]);
   field.style.setProperty('--primary-text-color','rgb(222, 223, 224)');field.style.setProperty('--card-background-color','rgb(30, 31, 32)');field.style.setProperty('--divider-color','rgb(70, 71, 72)');
   field.state=model({label:'Nombre de la tarea',description:'Elige un nombre.',placeholder:'Cocina'});await field.updateComplete;
-  expect(getComputedStyle(input(field)).color).toBe('rgb(222, 223, 224)');expect(getComputedStyle(field.shadowRoot!.querySelector('[part=control]')!).backgroundColor).toBe('rgb(30, 31, 32)');expect(getComputedStyle(field.shadowRoot!.querySelector('[part=control]')!,'::after').backgroundColor).toBe('rgb(70, 71, 72)');expect(getComputedStyle(input(field)).minHeight).toBe('64px');expect(input(field).labels![0].textContent).toBe('Nombre de la tarea');expect(input(field).value).toBe('Saved');
+  expect(getComputedStyle(input(field)).color).toBe('rgb(222, 223, 224)');expect(getComputedStyle(field.shadowRoot!.querySelector('[part=control]')!).backgroundColor).toBe('rgb(30, 31, 32)');expect(getComputedStyle(field.shadowRoot!.querySelector('[part=control]')!,'::after').backgroundColor).toBe('rgb(70, 71, 72)');expect(getComputedStyle(input(field)).minHeight).toBe('0px');expect(input(field).labels![0].textContent).toBe('Nombre de la tarea');expect(input(field).value).toBe('Saved');
 });
 
 test('delivers pre-render restoration for deferred or synchronous consumer acknowledgment',async()=>{
@@ -218,8 +218,8 @@ test('actual editing accepts one thousand supplementary characters and checks co
   edit(field,'unsafe\0text');expect(field.value).toBe('😀'.repeat(1001));
 });
 test('row updates keep focused content and invalid assignments retain the accepted layout',async()=>{
-  const {field}=await mount();accept(field);field.value='First\nSecond';field.focus();expect(input(field).rows).toBe(3);
-  for(const rows of [2,20]){field.state=model({rows});await field.updateComplete;expect(input(field).rows).toBe(rows);expect(field.shadowRoot!.activeElement).toBe(input(field));expect(field.value).toBe('First\nSecond');}
+  const {field}=await mount();accept(field);field.value='First\nSecond';field.focus();expect(input(field).rows).toBe(4);
+  for(const rows of [2,3,20]){field.state=model({rows});await field.updateComplete;expect(input(field).rows).toBe(rows);expect(field.shadowRoot!.activeElement).toBe(input(field));expect(field.value).toBe('First\nSecond');}
   const previous=field.state;expect(()=>{field.state=model({rows:21});}).toThrow(TextAreaInputError);expect(field.state).toBe(previous);
 });
 

@@ -1,0 +1,70 @@
+{
+  "compilerOptions": {
+    "target": "ES2024",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": false,
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
+    "types": [],
+    "lib": [
+      "ES2024",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "paths": {
+      "lit/decorators": [
+        "./node_modules/lit/decorators.d.ts"
+      ],
+      "@home-assistant/webawesome/dist/components/switch/switch": [
+        "./node_modules/@home-assistant/webawesome/dist/components/switch/switch.d.ts"
+      ],
+      "lit/directives/if-defined": [
+        "./node_modules/lit/directives/if-defined.d.ts"
+      ],
+      "@home-assistant/webawesome/dist/components/button/button": [
+        "./node_modules/@home-assistant/webawesome/dist/components/button/button.d.ts"
+      ],
+      "@home-assistant/webawesome/dist/components/radio/radio": [
+        "./node_modules/@home-assistant/webawesome/dist/components/radio/radio.d.ts"
+      ],
+      "@home-assistant/webawesome/dist/components/radio-group/radio-group": [
+        "./node_modules/@home-assistant/webawesome/dist/components/radio-group/radio-group.d.ts"
+      ],
+      "lit/directives/class-map": [
+        "./node_modules/lit/directives/class-map.d.ts"
+      ],
+      "lit/directives/style-map": [
+        "./node_modules/lit/directives/style-map.d.ts"
+      ],
+      "@home-assistant/webawesome/dist/internal/slot": [
+        "./node_modules/@home-assistant/webawesome/dist/internal/slot.d.ts"
+      ],
+      "@home-assistant/webawesome/dist/components/tooltip/tooltip": [
+        "./node_modules/@home-assistant/webawesome/dist/components/tooltip/tooltip.d.ts"
+      ],
+      "@home-assistant/webawesome/dist/components/dropdown/dropdown": [
+        "./node_modules/@home-assistant/webawesome/dist/components/dropdown/dropdown.d.ts"
+      ],
+      "@home-assistant/webawesome/dist/components/dropdown-item/dropdown-item": [
+        "./node_modules/@home-assistant/webawesome/dist/components/dropdown-item/dropdown-item.d.ts"
+      ],
+      "@home-assistant/webawesome/dist/components/icon/icon": [
+        "./node_modules/@home-assistant/webawesome/dist/components/icon/icon.d.ts"
+      ],
+      "@home-assistant/webawesome/dist/components/progress-bar/progress-bar": [
+        "./node_modules/@home-assistant/webawesome/dist/components/progress-bar/progress-bar.d.ts"
+      ],
+      "@home-assistant/webawesome/dist/components/slider/slider": [
+        "./node_modules/@home-assistant/webawesome/dist/components/slider/slider.d.ts"
+      ]
+    }
+  },
+  "include": [
+    "entry.ts",
+    "assets.d.ts",
+    "upstream/**/*.ts"
+  ]
+}

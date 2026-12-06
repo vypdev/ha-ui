@@ -1,9 +1,10 @@
 import {presentationText} from './presentation-text.js';
 
 export const TEXTAREA_MAX_CODEPOINTS=16384;
+export type TextAreaResize='none'|'vertical'|'horizontal'|'both'|'auto';
 export interface TextAreaState {
   readonly label:string;readonly description:string;readonly placeholder:string;
-  readonly required:boolean;readonly readOnly:boolean;readonly minLength:number;readonly maxLength:number;readonly rows:number;
+  readonly required:boolean;readonly readOnly:boolean;readonly minLength:number;readonly maxLength:number;readonly rows:number;readonly resize?:TextAreaResize;
   readonly error:string;readonly requiredMessage:string;readonly tooShortMessage:string;readonly tooLongMessage:string;
 }
 export class TextAreaInputError extends Error {
@@ -18,7 +19,7 @@ function integer(value:unknown,fallback:number,minimum:number,maximum:number):nu
 }
 /** Presentation configuration is independent of the existing single-line field contract. */
 export function textAreaState(raw:unknown):TextAreaState {
-  const keys=['label','description','placeholder','required','readOnly','minLength','maxLength','rows','error','requiredMessage','tooShortMessage','tooLongMessage'];
+  const keys=['label','description','placeholder','required','readOnly','minLength','maxLength','rows','resize','error','requiredMessage','tooShortMessage','tooLongMessage'];
   if(typeof raw!=='object'||raw===null||Array.isArray(raw)||!Object.hasOwn(raw,'label')||Object.keys(raw).some(key=>!keys.includes(key)))invalid();
   const source=raw as Record<string,unknown>;
   function text(key:string,maximum:number,empty:boolean,fallback:string):string {
@@ -31,9 +32,11 @@ export function textAreaState(raw:unknown):TextAreaState {
   }
   const minLength=integer(source.minLength,0,0,TEXTAREA_MAX_CODEPOINTS),maxLength=integer(source.maxLength,TEXTAREA_MAX_CODEPOINTS,0,TEXTAREA_MAX_CODEPOINTS);
   if(minLength>maxLength)invalid();
+  const resize=source.resize===undefined?'none':source.resize;
+  if(typeof resize!=='string'||!['none','vertical','horizontal','both','auto'].includes(resize))invalid();
   return Object.freeze({
     label:text('label',256,false,''),description:text('description',512,true,''),placeholder:text('placeholder',512,true,''),
-    required:boolean('required'),readOnly:boolean('readOnly'),minLength,maxLength,rows:integer(source.rows,3,2,20),
+    required:boolean('required'),readOnly:boolean('readOnly'),minLength,maxLength,rows:integer(source.rows,4,2,20),resize:resize as TextAreaResize,
     error:text('error',512,true,''),requiredMessage:text('requiredMessage',512,false,'Enter a value.'),
     tooShortMessage:text('tooShortMessage',512,false,'Enter more characters.'),tooLongMessage:text('tooLongMessage',512,false,'Enter fewer characters.'),
   });

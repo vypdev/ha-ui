@@ -65,3 +65,38 @@ test('presentation mode is explicit while auto retains the size-based legacy pro
  for(const mode of [null,1,true,'chips',''])invalid(()=>state({mode}));
  const localized=state({multiple:true,mode:'dropdown',searchLabel:'Buscar categorías',searchPlaceholder:'',notFoundMessage:'Sin coincidencias.',removeLabel:'Eliminar'});expect(localized.searchLabel).toBe('Buscar categorías');expect(localized.searchPlaceholder).toBe('');expect(localized.removeLabel).toBe('Eliminar');expect(state({multiple:true}).mode).toBe('auto');
 });
+
+test('multiple dropdown chip layout supports an explicit wrapping row',()=>{
+ for(const chipLayout of ['stacked','inline'])expect(state({multiple:true,mode:'dropdown',chipLayout}).chipLayout).toBe(chipLayout);
+ for(const chipLayout of [null,1,true,'grid',''])invalid(()=>state({chipLayout}));
+ expect(state({multiple:true,mode:'dropdown'}).chipLayout).toBeUndefined();
+ expect(state({chipLayout:'inline',closeLabel:'Cerrar'}).closeLabel).toBe('Cerrar');
+ for(const closeLabel of ['',null,'Close\nnow'])invalid(()=>state({closeLabel}));
+});
+
+test('multiple dropdown decorations are bounded inert option data',()=>{
+ const [decorated,plain]=state({options:[
+  {value:1,label:'One',color:'#005A64',iconPath:'M2 2H22V22Z'},
+  {value:'1',label:'Other',color:null,iconPath:null},
+ ]}).options;
+ expect(decorated).toEqual({value:1,label:'One',disabled:false,color:'#005A64',iconPath:'M2 2H22V22Z'});
+ expect(Object.isFrozen(decorated)).toBe(true);
+ expect(plain).toEqual({value:'1',label:'Other',disabled:false});
+ for(const color of ['red','#FFF','#005a64\n','#005a64;display:none','url(https://example.test)','#12345z',42]){
+  invalid(()=>state({options:[{value:1,label:'One',color}]}));
+ }
+ invalid(()=>state({options:[{value:1,label:'One',iconPath:'<svg onload=alert(1)>'}]}));
+});
+
+test('optional select actions accept only literal bounded copy',()=>{
+ const createOption={label:'New label',suggestion:'Create “{query}”'};
+ const configured=state({createOption,editChipLabel:'Edit'});
+ expect(configured.createOption).toEqual(createOption);
+ expect(configured.editChipLabel).toBe('Edit');
+ expect(Object.isFrozen(configured.createOption)).toBe(true);
+ expect(state({createOption:{label:'New label'}}).createOption).toEqual({label:'New label'});
+ for(const value of [null,{}, {label:''}, {label:'New',suggestion:'Broken\ncopy'}, {label:'New',other:'Unknown'}]){
+  invalid(()=>state({createOption:value}));
+ }
+ invalid(()=>state({editChipLabel:'Edit\nlabel'}));
+});

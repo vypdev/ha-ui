@@ -360,3 +360,228 @@ controlled multiline values and codepoint bounds without changing `TextField`. S
 [the textarea contract](textarea-contract.md) for model ports, native forms, localized
 validity, reset/restoration and the explicit server/client boundary. The packed
 consumer matrix includes a dedicated multiline form for every adapter.
+
+## Button disclosure through every binding
+
+The shared [disclosure contract](button-contract.md#controlled-disclosure) adds
+optional `expanded` and `controlsId` members to the existing state object. The
+application keeps the panel in the same Document/ShadowRoot as the custom host
+and supplies a unique ID there. Use the normal accepted press callback to update
+both state and visibility; canceling the original request prevents that callback.
+No wrapper owns panel state or adds a second native button.
+
+```tsx
+<Button state={buttonState({label:'Details', expanded, controlsId:'details'})}
+  onPress={() => setExpanded(!expanded)} />
+<section id="details" hidden={!expanded}>Application content</section>
+```
+
+```vue
+<Button :state="buttonState({label:'Details', expanded, controlsId:'details'})"
+  @press="expanded = !expanded" />
+<section id="details" :hidden="!expanded">Application content</section>
+```
+
+```html
+<vyp-ha-button
+  [state]="buttonState({label:'Details', expanded:expanded(), controlsId:'details'})"
+  (press)="expanded.set(!expanded())" />
+<section id="details" [hidden]="!expanded()">Application content</section>
+```
+
+```svelte
+<Button state={buttonState({label:'Details', expanded, controlsId:'details'})}
+  onPress={() => expanded = !expanded} />
+<section id="details" hidden={!expanded}>Application content</section>
+```
+
+These are separate application examples, each with its own local `details` ID.
+Import `buttonState` from the DOM-free `/button-contracts` entrypoint and register
+`/button` at the client boundary. In Angular expose the imported factory to the
+template through a class member, as with the other state factories. The native
+reference is updated for panel insertion/replacement and cleared on teardown.
+Unsupported element-reference reflection rejects an invoked disclosure before
+changing accepted state; see the contract for the bounded diagnostic.
+
+## Binary switch binding contract
+
+All four packages export `Switch`. React and Svelte expose `checked` with
+`onCheckedRequest`/`onCheckedChange`; Vue uses boolean `modelValue` with
+`checkedRequest`/`update:modelValue`. Angular supports standalone checked binding,
+reactive forms and ngModel. The shared [binary switch contract](switch-contract.md)
+rejects mixed state and retains original Space/directional-key behavior. Enter
+does not add a submit bridge. The 44px native row reserves its hit target in flow.
+Source checks and all four compiled installed bindings pass, including cancellation,
+named forms, reset and teardown. Independent original comparisons pass in three
+engines; the [evidence record](evidence/native-ui-kit.json) separates exact paint
+agreement from the deliberate larger target and hint spacing.
+
+## Native icon command binding contract
+
+All four packages export `IconButton`, using a required `IconButtonState` from
+`iconButtonState`. The shared native Button owns command, submitter, loading and
+disclosure behavior. React and Svelte expose an `icon` prop/snippet, Vue exposes
+an `icon` slot, and Angular projects `slot="leading"`; the common wrapper makes
+that content inert and decorative. The original `pressRequest`/`onPressRequest`
+event remains cancelable before the validated `press`/`onPress` callback.
+
+The four clean installed consumers verify controlled pressed state, trusted
+Enter/Space, successful form entries and submitter identity, cancellation,
+disabled/loading updates, teardown and remount. The
+[public contract](icon-button-contract.md) records the plain HA reference scope,
+inset focus, compact native target and specialized variants still pending.
+
+## Radio and radio-group binding contracts
+
+All four packages export `Radio` and `RadioGroup`. Register their core tags
+explicitly at the client boundary with `registerRadio` or `registerRadioGroup`.
+The latter registers the compatible radio dependency. Each binding delegates
+rendering, native forms and keyboard behavior to that same shared core.
+
+For independent radios, React and Svelte expose boolean `checked` with
+`onCheckedRequest`/`onCheckedChange`; Vue uses boolean `modelValue` with
+`checkedRequest`/`update:modelValue`. Derive all peers from one application
+selection. Angular's explicit checked binding is also boolean; its Forms CVA
+uses one shared `string | null` selection and each radio's literal string
+`value`, following the native-radio model. Accessors belonging to the same
+FormControl coordinate model writes without modifying another control.
+
+`RadioGroup` exposes a typed string, finite number, boolean or null selection.
+React/Svelte use `value` and `onValueRequest`/`onValueChange`; Vue uses
+`modelValue`, `valueRequest` and `update:modelValue`; Angular provides a typed
+scalar CVA and explicit value binding. Requests preserve the original event and
+can be canceled before the accepted callback. A boolean `false` option remains
+a valid typed selection, distinct from null.
+
+The four installed consumers cover native Space/arrows, successful named form
+entries, cancellation, disabled selection recovery, reset, callback replacement
+and retained-host teardown/remount. See the [public contract](radio-contract.md)
+for scoped peer membership, actual legend and unavailable-value semantics.
+
+## Controlled Menu and Expansion bindings
+
+All four packages export `Menu` and `Expansion`. Explicitly register their core
+tags at the client boundary; Menu also registers its compatible shared trigger.
+Use the pure `menuState` and `expansionState` factories from the core contract
+entrypoints. The application supplies the next accepted state.
+
+Menu exposes `openRequest`/`openChange` and `selectRequest`/`select` through each
+framework's existing callback/output naming convention. Expansion exposes
+`expandedRequest`/`expandedChange`. Request observers receive the cancelable
+original event before the accepted callback receives its validated frozen detail.
+Descendant intents do not invoke the outer binding's callback.
+
+Expansion projects default application content, a decorative leading icon and
+independent actions. React uses `children`, `leading` and `actions`; Vue uses
+default, `leading` and `actions` slots; Svelte uses the corresponding snippets.
+Angular projects normal children plus `slot="leading-icon"` and `slot="actions"`.
+The core keeps application forms mounted while collapsed. Secondary commands
+are siblings of the actual disclosure button.
+
+Source coverage, all four compiled installed binding journeys, all ten installed
+phases, independent-original comparisons and the complete local catalog pass.
+Production Next.js, Nuxt and SvelteKit shells execute pure contracts on the server
+and verify native relations, keyboard interaction, retained draft content and
+teardown/remount on the client. Matching-head remote and human/device qualification
+remain separate; see the [Menu](menu-contract.md) and [Expansion](expansion-contract.md)
+contracts for precise visual results. Actual native Chrome200% checks pass for
+these two examples; the complete zoom/device matrix remains open.
+
+## Controlled Chip and Badge bindings
+
+All four packages export `Chip` and `Badge`. Explicitly call `registerChip` and
+`registerBadge` at the client boundary; their pure state and intent factories
+are available from `@vypdev/ha-ui/chip-badge-contracts` without browser globals.
+
+Chip exposes `onRequest`/`onIntent` in React and Svelte, and `request`/`intent`
+in Vue and Angular. Badge exposes `onPressRequest`/`onPress`, or
+`pressRequest`/`press`. Each original cancelable request is observed before the
+validated frozen detail reaches the accepted callback. Descendant requests are
+isolated and subscriptions are released on unmount.
+
+The app accepts filter selection by supplying new state and owns collection
+removal. Input chips require an explicit localized removal label; status chips
+and badges stay inert. Native badge commands support Enter and Space. Labels,
+values and decorative paths are literal supplied data. See the
+[contract and current qualification limits](chip-badge-contract.md).
+
+## Settings composition bindings
+
+All four adapters export `SettingsSection`, `FormRow` and `PageActions`. Register
+`registerSettingsSection`, `registerFormRow` and `registerPageActions` explicitly
+from `@vypdev/ha-ui/settings` at the browser boundary. Create frozen states through
+`settingsSectionState`, `formRowState` and `pageActionsState` from the DOM-free
+`settings-contracts` entry. Each binding projects ordinary children; FormRow also
+projects a `prefix` (React/Svelte prop, Vue named slot, Angular `slot="prefix"`).
+The shared renderer owns density and reflow. Application fields keep their own
+accessible labels, forms, accepted values and handlers. See the [complete
+contract](settings-contract.md). Installed acceptance is recorded separately from
+source interoperability.
+
+## Passive Progress bindings
+
+Every adapter exports `Progress` with one `ProgressState`. Explicitly register
+`registerProgress` from `@vypdev/ha-ui/progress` at the client boundary and create
+states through the pure `progressState` factory. Value/maximum and localized value
+text are application-owned. This passive component has no change callback, form
+value or operation side effect. See the [progress contract](progress-contract.md).
+
+## Layout and appearance
+
+Use `AppShell` and `Sections` in React, Vue, Angular or Svelte to compose
+the page. These bindings delegate drawer focus, responsive placement and
+layout to the same web components. The host app supplies routing and
+accepts drawer requests. Apply the same appearance snapshots to a
+same-document panel, isolated frame or standalone root.
+
+- [Application shell](shell-contract.md)
+- [Dashboard Sections](sections-contract.md)
+- [Appearance snapshots](appearance-contract.md)
+
+## Search, filters and actions
+
+The four adapters export `SearchFilters`. Register the shared element from
+`@vypdev/ha-ui/search-filters` in the browser. Project a table or another
+result view into the default slot. The application receives query, filter,
+panel, retry and action requests, then supplies the accepted state and
+result phase. See the [search and filters contract](search-filters-contract.md).
+
+## Entity, area and icon pickers
+
+Each adapter exposes `Picker` with a state prepared by `entityPickerState`,
+`areaPickerState` or `iconPickerState`. Register the shared element from
+`@vypdev/ha-ui/picker` in the browser. The picker sends a selection or
+clear request and the application supplies the new accepted value.
+See the [picker contract](picker-contract.md).
+
+## Dashboard tiles, headings and states
+
+Use `Tile`, `Heading` and `StateDisplay` around accepted application data.
+The four adapters preserve projected controls and expose cancelable tile
+and heading commands. See the [dashboard contract](dashboard-contract.md).
+
+## Number field bindings
+
+The four adapters export `NumberField`. Register the shared element from
+`@vypdev/ha-ui/number-field` before mounting. React and Svelte expose
+`value` and `onValueChange`. Vue uses `v-model`, and Angular supports a
+nullable numeric form control and the `valueRequest` output. The model
+holds a finite number or `null` for the empty state. A request listener
+can veto an edit synchronously. See the [Number field contract](number-field-contract.md).
+
+## Slider bindings
+
+The four adapters export `Slider`. Register the shared element from
+`@vypdev/ha-ui/slider` at the browser entry point. React and Svelte expose
+`value` and `onValueChange`. Vue uses `v-model`, and Angular supports a
+numeric form control and the `valueRequest` output. The renderer follows
+the app's accepted value, with synchronous veto and native form reset.
+See the [Slider contract](slider-contract.md).
+
+## Toast bindings
+
+The four adapters export `Toast`. Register the shared element from
+`@vypdev/ha-ui/toast` at the browser entry point. The app supplies open
+state, message, tone and recovery labels. The adapter exposes the original
+cancelable request and the validated intent after veto handling.
+See the [Toast contract](toast-contract.md).

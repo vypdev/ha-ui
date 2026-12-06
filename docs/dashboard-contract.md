@@ -1,0 +1,89 @@
+# Dashboard presentation
+
+Import the shared theme. Call `registerTile()`, `registerHeading()` and
+`registerStateDisplay()` from `@vypdev/ha-ui/dashboard` in the browser as
+needed. React, Vue, Angular and Svelte expose `Tile`, `Heading` and
+`StateDisplay`. Prepare state on the server with the package root or
+`@vypdev/ha-ui/dashboard-contracts`.
+
+```ts
+const display = stateDisplayState({
+  locale: 'es-ES',
+  state: {kind: 'number', value: 21.5, unit: '°C', precision: 1},
+});
+const temperature = tileState({
+  id: 'sensor.study_temperature',
+  label: 'Temperatura del despacho',
+  display,
+  iconPath: 'M6 4H18V20H6Z',
+  iconLabel: 'Ajustar temperatura',
+  actionable: true,
+});
+```
+
+## Tiles and actions
+
+Set `layout` to `horizontal` or `vertical`. In Sections, the tile fills
+the space reserved by its row span. Vertical tiles in grid rows with a
+specified span reserve the same space for their text whether or not a
+secondary state is shown.
+
+`active` applies `--tile-color` or the theme's `--state-icon-color`.
+An inactive or unavailable state uses its corresponding icon token. When
+a tile has an icon, an unavailable state also draws the orange 16 px status
+indicator. The accompanying state text supplies the accessible status. An
+icon command requires a bounded `iconPath` and an `iconLabel`. That
+independent action draws a circular background under the icon. Set
+`selected` to a boolean for a controlled toggle or omit it for an ordinary
+command. To disable the commands, set `disabled`.
+
+The main and icon buttons emit cancelable `ha-tile-request` events with
+`{kind: 'tile', id}` or `{kind: 'tile-icon', id}`. Project features under
+the tile through the default slot. Use the `inline-features` slot beside
+the main content. React and Svelte call the named input `inlineFeatures`.
+Vue uses the `inlineFeatures` slot. Angular uses the native slot attribute.
+Projected controls keep their own actions and are separate focus targets.
+
+## Headings and badges
+
+`headingState({id, label})` creates an `h2` title. A subtitle defaults
+to `h3`. Set `level` to 2 through 6 to fit the surrounding hierarchy.
+Project a kit `Badge` or an app-owned badge in the default slot. Use
+`appearance: 'heading'` for inline status or `'heading-button'` for the
+26 px action badge. Badges stay in one row and scroll horizontally when
+space runs out. The fade shows which end has more badges. The row supports
+touch scrolling, mouse dragging and keyboard scrolling, including when
+all badges are passive. An
+actionable heading contains a native button and emits a cancelable
+`ha-heading-request` with `{kind: 'heading', id}`. Projected badges remain
+outside that button. React and Svelte call `onRequest` and then `onIntent`
+when the request is accepted. Vue and Angular expose `request` and
+`intent` in the same order. The app supplies accepted selection and
+availability and owns routing and device operations.
+
+## States and units
+
+`StateDisplay` and the tile use the same formatter, which is also exported
+as `formatStateDisplay`. Supply a finite number, literal text, a boolean,
+or an unknown or unavailable state. Without an explicit precision, the
+formatter preserves the numeric reading, including small nonzero values.
+Supply `precision` to round to a fixed number of decimal places or retain
+trailing zeros. The formatter uses the locale for digits, decimal separators
+and the space before a percent sign. Degrees join
+directly and other units use a nonbreaking space. Tiles display the value
+and unit in the tile's reading direction. The application supplies
+the value and its unit. English and Spanish availability and binary labels
+can be overridden so the application can show domain-specific wording.
+
+The live HA Overview in Spanish dark mode measured a 56 px horizontal tile,
+a 36 px icon surface and a 16 px section heading. The shared renderer uses
+those dimensions. An actionable icon has an independent 44 px hit target.
+Tile glyphs use inline vertical alignment within the icon surface, matching
+the placement of Home Assistant's SVG icon.
+Tile name and state use Home Assistant's primary and secondary tile typography
+variables, including 0.1 px and 0.4 px letter spacing respectively. The
+reference sources are the [tile container](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/tile/ha-tile-container.ts),
+[tile icon](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/tile/ha-tile-icon.ts),
+[tile info](https://github.com/home-assistant/frontend/blob/20261028.8/src/components/tile/ha-tile-info.ts),
+[heading card](https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/lovelace/cards/hui-heading-card.ts)
+and [number and unit formatter](https://github.com/home-assistant/frontend/blob/20261028.8/src/common/number/format_number.ts).

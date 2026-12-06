@@ -1,0 +1,16 @@
+import type {Meta,StoryObj} from '@storybook/web-components-vite';
+import {expect,waitFor} from 'storybook/test';
+import type {HaIconButton} from '@vypdev/ha-ui/icon-button';
+import {renderExample,type Args} from './icon-button.example.js';
+const meta={title:'Buttons/Icon button',component:'vyp-ha-icon-button',tags:['autodocs'],args:{pressed:null,expanded:null,loading:false,disabled:false,cancel:false,size:48,customColor:false,count:0,submitted:null},argTypes:{pressed:{control:'select',options:[null,false,true]},expanded:{control:'select',options:[null,false,true]},loading:{control:'boolean'},disabled:{control:'boolean'},cancel:{control:'boolean'},size:{control:{type:'range',min:24,max:64,step:4}},customColor:{control:'boolean'},count:{table:{disable:true}},submitted:{table:{disable:true}}},parameters:{docs:{description:{component:'A named HA toolbar command with decorative icon projection, inset focus and a native target of at least 44px. Controlled pressed/disclosure state and native forms reuse the shared Button renderer; all four bindings share that renderer.'}}},render:renderExample} satisfies Meta<Args>;
+export default meta;type Story=StoryObj<Args>;
+export const Default:Story={play:async({canvasElement})=>{const host=canvasElement.querySelector<HaIconButton>('vyp-ha-icon-button')!;await host.updateComplete;host.click();await waitFor(()=>expect(canvasElement.querySelector('[role=status]')!.textContent).toContain('[["action","add"]]'));}};
+export const Toggle:Story={args:{pressed:false},play:async({canvasElement})=>{const host=canvasElement.querySelector<HaIconButton>('vyp-ha-icon-button')!;await host.updateComplete;host.click();await waitFor(()=>expect(host.state.pressed).toBe(true));}};
+export const Disabled:Story={args:{disabled:true,pressed:true}};
+export const Loading:Story={args:{loading:true}};
+export const Canceled:Story={args:{cancel:true},play:async({canvasElement})=>{const host=canvasElement.querySelector<HaIconButton>('vyp-ha-icon-button')!;await host.updateComplete;host.click();await waitFor(()=>expect(canvasElement.querySelector('[role=status]')!.textContent).toContain(': 0'));}};
+export const Compact:Story={args:{size:32}};
+export const Large:Story={args:{size:56}};
+export const Disclosure:Story={args:{expanded:false},play:async({canvasElement})=>{const host=canvasElement.querySelector<HaIconButton>('vyp-ha-icon-button')!;await host.updateComplete;host.click();await waitFor(()=>expect(host.state.expanded).toBe(true));expect(canvasElement.querySelector<HTMLElement>('#icon-details')!.hidden).toBe(false);expect(host.shadowRoot!.querySelector('button')!.ariaControlsElements).toEqual([canvasElement.querySelector('#icon-details')]);}};
+export const CustomColor:Story={args:{customColor:true}};
+export const SpanishDarkNarrow:Story={globals:{locale:'es',theme:'dark',width:'narrow',motion:'reduced'}};

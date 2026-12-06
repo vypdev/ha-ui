@@ -1,3 +1,4 @@
+import {markComponent,registerComponent} from './registration.js';
 import {LitElement,css,html,nothing,svg} from 'lit';
 import {feedbackState,type FeedbackState} from '../feedback-contracts.js';
 
@@ -17,7 +18,7 @@ export class HaFeedback extends LitElement {
  static properties={state:{attribute:false,noAccessor:true}};
  // HA alert/empty geometry and HA Web Awesome spinner paint. See NOTICE.
  static styles=css`
-  :host{display:block;min-width:0;}:host([hidden]){display:none;}
+  :host{display:block;min-width:0;font-family:var(--vyp-ha-font-family,var(--ha-font-family-body,var(--primary-font-family,Roboto,Noto,sans-serif)));}:host([hidden]){display:none;}
   .surface{box-sizing:border-box;color:var(--vyp-ha-text,var(--primary-text-color,#141414));}
   .content,.announcement{min-width:0;}
   .notice{position:relative;padding:var(--ha-alert-padding,8px);}
@@ -57,13 +58,13 @@ export class HaFeedback extends LitElement {
   ::slotted([slot=icon][data-vyp-ha-feedback-projection]){display:contents;}
 
   .spinner{display:inline-flex;flex:none;width:var(--_size);height:var(--_size);--_size:var(--ha-spinner-size,28px);--_stroke:4px;}
-  .spinner svg{width:100%;height:100%;animation:feedback-spin var(--vyp-ha-motion-duration,3.5s) linear infinite;}
+  .spinner svg{width:100%;height:100%;animation:feedback-spin var(--vyp-ha-motion-duration,3.5s) linear infinite;animation-play-state:var(--vyp-ha-animation-play-state,running);}
   .track,.indicator{--_radius:calc(var(--_size)/2 - var(--_stroke)/2);--_circumference:calc(var(--_radius)*2*3.14159);
    cx:calc(var(--_size)/2);cy:calc(var(--_size)/2);r:var(--_radius);stroke-width:var(--_stroke);}
   .track{stroke:var(--ha-spinner-divider-color,var(--divider-color,#e0e0e0));}
   .indicator{stroke:var(--ha-spinner-indicator-color,var(--primary-color,#009ac7));stroke-linecap:round;
    stroke-dasharray:calc(.597*var(--_circumference)),calc(.796*var(--_circumference));stroke-dashoffset:calc(-.04*var(--_circumference));
-   animation:feedback-dash var(--vyp-ha-motion-duration,1.5s) ease-in-out infinite;}
+   animation:feedback-dash var(--vyp-ha-motion-duration,1.5s) ease-in-out infinite;animation-play-state:var(--vyp-ha-animation-play-state,running);}
   @keyframes feedback-spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
   @keyframes feedback-dash{
    0%{stroke-dasharray:calc(.008*var(--_circumference)),calc(1.194*var(--_circumference));stroke-dashoffset:0;}
@@ -88,9 +89,8 @@ export class HaFeedback extends LitElement {
   </div>`;
  }
 }
-export function registerFeedback(registry:CustomElementRegistry|undefined=globalThis.customElements):void{
- if(registry===undefined||typeof document==='undefined')throw new Error('registerFeedback requires a browser CustomElementRegistry');
- const current=registry.get('vyp-ha-feedback');if(current!==undefined&&current!==HaFeedback)throw new Error('vyp-ha-feedback registration conflict; use one reviewed package cohort');
- if(current===undefined)registry.define('vyp-ha-feedback',HaFeedback);
+markComponent(HaFeedback,'vyp-ha-feedback');
+export function registerFeedback(registry:CustomElementRegistry|undefined=globalThis.customElements):typeof HaFeedback{
+ return registerComponent(registry,'vyp-ha-feedback',HaFeedback,'registerFeedback requires a browser CustomElementRegistry');
 }
 declare global{interface HTMLElementTagNameMap{'vyp-ha-feedback':HaFeedback;}}

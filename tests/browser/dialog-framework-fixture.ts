@@ -21,7 +21,9 @@ export function dialogAdapterCases(render:(target:HTMLElement,options:DialogOpti
   await item.update({open:true});await expect.element(page.elementLocator(host).getByRole('dialog',{name:'Delete task?',exact:true})).toBeVisible();
   await expect.element(page.elementLocator(host).getByText('Task details', {exact:true})).toBeVisible();
   await button(host,'Delete').click();expect(request).toHaveBeenCalledTimes(1);expect(accepted).not.toHaveBeenCalled();expect(host.open).toBe(true);
-  await item.update({onRequest:undefined,state:dialogModel({title:'Archive task?',confirmLabel:'Archive'})});
+  await item.update({onRequest:undefined,state:dialogModel({title:'Archive task?',confirmLabel:'Archive',presentation:'adaptive'})});
+  await host.updateComplete;
+  expect(host.shadowRoot!.querySelector('dialog')!.dataset.presentation).toBe('adaptive');
   await button(host,'Archive').click();expect(accepted).toHaveBeenCalledExactlyOnceWith({action:'confirm'});expect(host.open).toBe(true);
   await item.update({open:false});await host.updateComplete;expect(host.shadowRoot!.querySelector('dialog')!.open).toBe(false);
   expect(accepted).toHaveBeenCalledTimes(1);
