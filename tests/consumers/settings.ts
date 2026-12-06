@@ -29,10 +29,14 @@ export async function exerciseFrameworkSettings(page:Page){
  const progress=dashboard.getByRole('progressbar',{name:'Import',exact:true});
  await progress.waitFor();
  assert.equal(await progress.getAttribute('aria-valuenow'),null);
- const sectionGrid=dashboard.locator('[part=sections]');
- assert.equal(await sectionGrid.evaluate(grid=>getComputedStyle(grid).getPropertyValue('--tracks').trim()),'24');
+ const sectionCards=dashboard.locator('[part=card]');
+ assert.equal((await sectionCards.first().boundingBox())?.width,246);
  const projected=dashboard.getByRole('button',{name:'Import options',exact:true});
  await projected.focus();
+ await dashboard.evaluate(host=>{host.style.width='100%';});
+ await sectionsView.evaluate(host=>{host.style.width='1672px';});
+ await page.waitForFunction(()=>document.querySelector('#bound-dashboard')?.shadowRoot?.querySelector('[part=card]')?.getBoundingClientRect().width===396);
+ assert.equal(await projected.evaluate(button=>button===document.activeElement),true);
  const progressNode=await progress.elementHandle();assert.ok(progressNode);
  const summary=sectionsView.getByText('Import summary',{exact:true});
  const toggleDetails=page.getByRole('button',{name:'Toggle dashboard details',exact:true});
@@ -51,7 +55,7 @@ export async function exerciseFrameworkSettings(page:Page){
    const cells=document.querySelector('#bound-dashboard')!.shadowRoot!.querySelectorAll('[part=card]');
    return cells[1].getBoundingClientRect().top>cells[0].getBoundingClientRect().bottom;
  });
- assert.equal(await sectionGrid.evaluate(grid=>getComputedStyle(grid).getPropertyValue('--tracks').trim()),'12');
+ assert.equal((await sectionCards.first().boundingBox())?.width,320);
  assert.equal(await projected.evaluate(button=>button===document.activeElement),true);
  await sectionsView.evaluate(host=>{host.style.width='360px';});
  await page.waitForFunction(()=>(document.querySelector('#bound-sections-view')?.shadowRoot?.querySelector('[part=view]') as HTMLElement | null)?.style.getPropertyValue('--columns')==='1');

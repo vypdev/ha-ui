@@ -220,32 +220,52 @@ describe('Dashboard Sections view', () => {
     expect(() => registerSectionsView({get: () => class extends HTMLElement {}} as unknown as CustomElementRegistry)).toThrow();
   });
 
-  it('clamps a double section to twelve real tracks in a single view column in both card layouts', async () => {
+  it.each(['grid', 'masonry'] as const)('uses twelve tracks per available view column in %s without replacing focused cards', async layout => {
     const view = document.createElement('vyp-ha-sections-view');
-    view.style.inlineSize = '590px';
-    view.state = sectionsViewState({items: [{id: 'wide', columns: 2}]});
+    view.state = sectionsViewState({items: [{id: 'wide', columns: 4}]});
     const section = document.createElement('vyp-ha-sections');
     section.slot = 'wide';
-    const items = [{id: 'full', columns: 24}];
-    const card = document.createElement('button');
-    card.slot = 'full';
-    card.textContent = 'Full width';
-    section.append(card);
-    section.state = sectionsState({columns: 24, items});
+    const items = ['one', 'two', 'three', 'four'].map(id => ({id, columns: 12}));
+    const cards = items.map(({id}) => {
+      const card = document.createElement('input');
+      card.slot = id;
+      card.value = id;
+      card.style.blockSize = '40px';
+      return card;
+    });
+    section.append(...cards);
+    section.state = sectionsState({columns: 48, items, layout});
     view.append(section);
+    view.style.inlineSize = '1672px';
     document.body.append(view);
     await section.updateComplete;
-    expect(position(section).map(({width}) => width)).toEqual([500]);
-    const surface = section.shadowRoot!.querySelector('.sections')!;
-    const tracks = () => getComputedStyle(surface).getPropertyValue('--tracks').trim();
-    expect(tracks()).toBe('12');
+    await expect.poll(() => position(section).map(({y}) => y)).toEqual([0, 0, 0, 0]);
+    cards[1].focus();
+    cards[1].value = 'Draft';
+    const firstRow = () => position(section).filter(({y}) => y === 0).length;
+    for (const [width, count, sectionWidth] of [[1672, 4, 1608], [1224, 3, 1160], [968, 2, 904], [768, 2, 704], [600, 1, 500], [360, 1, 344]]) {
+      view.style.inlineSize = `${width}px`;
+      await expect.poll(firstRow).toBe(count);
+      await expect.poll(() => section.getBoundingClientRect().width).toBeCloseTo(sectionWidth);
+      expect(position(section)[0].width).toBeCloseTo((sectionWidth + 8) / count - 8, 1);
+      expect(document.activeElement).toBe(cards[1]);
+    }
+    view.dir = 'rtl';
+    view.style.inlineSize = '1672px';
+    await expect.poll(() => position(section).map(({x}) => x)).toEqual([1212, 808, 404, 0]);
+    expect(section.querySelector('[slot="two"]')).toBe(cards[1]);
+    expect(cards[1].value).toBe('Draft');
+    expect(document.activeElement).toBe(cards[1]);
 
-    section.state = sectionsState({columns: 24, items, layout: 'masonry'});
+    section.state = sectionsState({columns: 24, items, layout});
     await section.updateComplete;
-    expect(position(section).map(({width}) => width)).toEqual([500]);
-    view.style.inlineSize = '800px';
-    await expect.poll(tracks).toBe('24');
-    expect(position(section).map(({width}) => width)).toEqual([736]);
+    await expect.poll(firstRow).toBe(2);
+
+    view.state = sectionsViewState({maxColumns: 5, items: [{id: 'wide', columns: 5}]});
+    section.state = sectionsState({columns: 60, items, layout});
+    view.style.inlineSize = '1800px';
+    await expect.poll(() => position(section)[0].width).toBeCloseTo((1736 + 8) / 5 - 8, 1);
+    expect(document.activeElement).toBe(cards[1]);
   });
 
   it('counts only visible sections when fitting columns and keeps the remaining section focused', async () => {

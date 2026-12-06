@@ -134,11 +134,11 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     assert.equal(await dashboard.locator('.cell[part=card]').first().evaluate(cell=>cell.getBoundingClientRect().width),await dashboard.evaluate(region=>region.getBoundingClientRect().width));
     await visit(page,origin,'composition-sections--double-width','&globals=locale:es;theme:dark');
     const double = page.locator('vyp-ha-sections');
-    const tracks = double.locator('[part=sections]');
+    const wideCard = double.locator('[part=card]').first();
     await double.evaluate(host => {host.style.inlineSize = '600px';});
-    assert.equal(await tracks.evaluate(grid => getComputedStyle(grid).getPropertyValue('--tracks').trim()), '24');
+    assert.equal((await wideCard.boundingBox())?.width, 448);
     await double.evaluate(host => {host.style.inlineSize = '320px'; host.setAttribute('dir', 'rtl');});
-    assert.equal(await tracks.evaluate(grid => getComputedStyle(grid).getPropertyValue('--tracks').trim()), '12');
+    assert.equal((await wideCard.boundingBox())?.width, 320);
     assert.deepEqual(await double.getByRole('heading', {level: 3}).allTextContents(), ['Clima', 'Iluminación', 'Energía', 'Entrada']);
     await visit(page,origin,'composition-sections--dashboard','&globals=locale:es;theme:dark;width:narrow');
     const sectionsView=page.locator('vyp-ha-sections-view');
@@ -146,6 +146,20 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     await sectionsView.getByText('3 luces encendidas',{exact:true}).waitFor();
     assert.equal(await sectionsRegion.locator('[part=section]').count(),4);
     assert.equal(await sectionsRegion.evaluate(region=>getComputedStyle(region).getPropertyValue('--columns').trim()),'1');
+    const wideGrid = sectionsView.locator('vyp-ha-sections[slot=lighting] [part=sections]');
+    const wideViewTracks = [[1672, 48], [1224, 36], [968, 24], [768, 24], [600, 12], [390, 12], [360, 12], [320, 12]];
+    const observedTracks: number[] = [];
+    for (const [width, count] of wideViewTracks) {
+      await sectionsView.evaluate((host, width) => {host.style.inlineSize = `${width}px`;}, width);
+      await page.waitForFunction(count => {
+        const view = document.querySelector('vyp-ha-sections-view');
+        const section = view?.querySelector('vyp-ha-sections[slot=lighting]');
+        const grid = section?.shadowRoot?.querySelector('[part=sections]');
+        return grid && getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/u).length === count;
+      }, count);
+      observedTracks.push(await wideGrid.evaluate(grid => getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/u).length));
+    }
+    assert.deepEqual(observedTracks, wideViewTracks.map(([, count]) => count));
     await visit(page,origin,'composition-application-shell--narrow','&globals=locale:es;theme:light;width:narrow');
     const drawerButton=page.getByRole('button',{name:'Abrir menú',exact:true});
     await drawerButton.click();
@@ -157,7 +171,8 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     assert.equal(await drawerButton.getAttribute('aria-expanded'),'false');
     await visit(page,origin,'composition-application-shell--embedded');
     assert.equal(await page.locator('vyp-ha-app-shell').getByRole('navigation').count(),0);
-    const nativeDashboard={staticUnknownProgress:true,spanReflow:true,doubleWidthDesktopAndCompactRtl:true,localizedSpanishDark:true,modalAndEmbeddedShell:true};
+    const nativeDashboard={staticUnknownProgress:true,spanReflow:true,doubleWidthDesktopAndCompactRtl:true,
+      wideViewTracks,localizedSpanishDark:true,modalAndEmbeddedShell:true};
 
     await visit(page,origin,'forms-number-field--default','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
     const spinbutton=page.getByRole('spinbutton',{name:'Temperatura objetivo',exact:true});

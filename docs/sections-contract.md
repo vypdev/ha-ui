@@ -20,11 +20,11 @@ Project the climate card with `slot="climate"` and the lights card with
 Each ID names a slot and must be unique within the layout. In Svelte, pass named snippets as the `cards` prop keyed by item ID. The item list controls
 visual order, keyboard navigation, and screen reader order.
 
-Spans range from 1 to 12 and default to 12. Set `columns: 24` on the section
-to allow spans of up to 24 and make unspecified desktop spans full-width.
-`compactColumns` inherits the item span up to a maximum of 12. At container
-widths of 430 px or less, either kind of section has 12 tracks and uses its
-compact spans. A positive row span reserves that many grid rows and sets a
+The section defaults to 12 tracks. Set `columns` to a multiple of 12 for a
+wider section. Each card can span from one track to the full configured width,
+which is also its default span. `compactColumns` inherits the card span up to
+a maximum of 12. A section at 430 px or narrower uses 12 tracks and its compact
+spans. A positive row span reserves that many grid rows and sets a
 minimum height in 56 px units with the intervening gaps. With a span of zero,
 the card occupies one grid row sized by its content. The component uses Home Assistant's
 `--ha-section-grid-column-gap`, `--ha-section-grid-row-gap` and
@@ -69,11 +69,13 @@ view.state = sectionsViewState({
 });
 ```
 
-Project each `Sections` into the slot named by its item ID. Set `columns: 24`
-on the inner state of a double-width section. It uses 12 tracks when the view
-has room for only one column. Optional `header` and `footer` slots span the
-view. In Svelte, pass section snippets keyed by item ID in the `sections` prop
-and pass `header` and `footer` as snippets.
+Project each `Sections` into the slot named by its item ID. Set the inner
+`columns` to 12 times the requested view span. A section spanning four view
+columns uses 48 tracks and drops to 36, 24 or 12 as the view fits fewer columns.
+The view keeps a lower track count explicitly configured on a section. The
+contract supports up to 128 view columns and 1536 inner tracks. Optional `header`
+and `footer` slots span the view. In Svelte, pass section snippets keyed by item
+ID in the `sections` prop and pass `header` and `footer` as snippets.
 
 The view fits up to four section columns by default and centers them. Each
 column is normally 320–500 px wide. A narrow container uses a single column

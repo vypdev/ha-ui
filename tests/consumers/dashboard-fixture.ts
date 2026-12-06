@@ -13,11 +13,11 @@ export const installedDashboard = {tile: installedDashboardTile, last: ''};
 
 export function installedSectionsView(spanish: boolean, detailsHidden: boolean) {
   return sectionsViewState({label: spanish ? 'Panel instalado' : 'Installed sections view',
-    layout: spanish ? 'dense' : 'grid', items: [{id: 'activity', columns: 2}, {id: 'summary', hidden: detailsHidden}]});
+    layout: spanish ? 'dense' : 'grid', items: [{id: 'activity', columns: 4}, {id: 'summary', hidden: detailsHidden}]});
 }
 
 export function installedSectionCards(detailsHidden: boolean) {
-  return sectionsState({label: 'Installed dashboard', layout: 'masonry', columns: 24,
+  return sectionsState({label: 'Installed dashboard', layout: 'masonry', columns: 48,
     items: [{id: 'job', columns: 12, compactColumns: 12, hidden: detailsHidden}, {id: 'controls', columns: 12, compactColumns: 12}]});
 }
 

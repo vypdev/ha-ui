@@ -1,7 +1,10 @@
 import {presentationText} from './presentation-text.js';
 
 export const SECTION_COLUMNS = 12;
-export type SectionColumns = 12 | 24;
+const MAX_VIEW_COLUMNS = 128;
+
+/** A multiple of twelve, up to 1536 tracks. */
+export type SectionColumns = number;
 
 export interface SectionItem {
   readonly id: string;
@@ -66,7 +69,8 @@ function itemVisibility(hidden: unknown): {hidden?: boolean} {
 export function sectionsState(raw: unknown): SectionsState {
   const {items = [], layout = 'grid', label = '', columns: tracks = SECTION_COLUMNS} = record(raw, ['items', 'layout', 'label', 'columns']);
   if (!Array.isArray(items) || items.length > 128 || (layout !== 'grid' && layout !== 'masonry')
-    || !presentationText(label, 256, true) || (tracks !== SECTION_COLUMNS && tracks !== 24)) throw new SectionsInputError();
+    || !presentationText(label, 256, true) || !span(tracks, SECTION_COLUMNS, SECTION_COLUMNS * MAX_VIEW_COLUMNS)
+    || tracks % SECTION_COLUMNS !== 0) throw new SectionsInputError();
 
   const ids = new Set<string>();
   const entries = Array.from(items, item => {
@@ -86,13 +90,13 @@ export function sectionsState(raw: unknown): SectionsState {
 
 export function sectionsViewState(raw: unknown): SectionsViewState {
   const {items = [], maxColumns = 4, layout = 'grid', label = ''} = record(raw, ['items', 'maxColumns', 'layout', 'label']);
-  if (!Array.isArray(items) || items.length > 128 || !span(maxColumns, 1, 128)
+  if (!Array.isArray(items) || items.length > 128 || !span(maxColumns, 1, MAX_VIEW_COLUMNS)
     || (layout !== 'grid' && layout !== 'dense') || !presentationText(label, 256, true)) throw new SectionsInputError();
 
   const ids = new Set(['header', 'footer']);
   const entries = Array.from(items, item => {
     const {id, columns = 1, rows = 1, hidden} = record(item, ['id', 'columns', 'rows', 'hidden']);
-    if (!uniqueId(id, ids) || !span(columns, 1, 128) || !span(rows, 1, 24)) throw new SectionsInputError();
+    if (!uniqueId(id, ids) || !span(columns, 1, MAX_VIEW_COLUMNS) || !span(rows, 1, 24)) throw new SectionsInputError();
     ids.add(id);
     return Object.freeze({id, columns, rows, ...itemVisibility(hidden)});
   });
@@ -108,9 +112,17 @@ export function placeSectionCards(cards: readonly {columns: number; height: numb
   const positions = cards.map(({columns, height}) => {
     let bestTop = Infinity;
     let bestColumn = 0;
-    for (let column = 0; column <= tracks - columns; column++) {
+    // Keep the tallest occupied track at the front of the current span.
+    const tallest: number[] = [];
+    let first = 0;
+    for (let end = 0; end < tracks; end++) {
+      const column = end - columns + 1;
+      if (tallest[first] < column) first++;
+      while (tallest.length > first && columnBottoms[tallest[tallest.length - 1]] <= columnBottoms[end]) tallest.pop();
+      tallest.push(end);
+      if (column < 0) continue;
       const firstAllowedTop = column < previousColumn ? previousTop + Math.max(gap, 1) : previousTop;
-      const occupied = Math.max(...columnBottoms.slice(column, column + columns));
+      const occupied = columnBottoms[tallest[first]];
       const top = Math.max(firstAllowedTop, occupied);
       if (top < bestTop) {
         bestTop = top;

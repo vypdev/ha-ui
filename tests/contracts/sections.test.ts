@@ -22,6 +22,7 @@ describe('Sections state', () => {
       {items: Array(1)}, {items: [{id: '<invalid>'}]}, {items: [{}]},
       {items: [{id: 'dup'}, {id: 'dup'}]}, {items: [{id: 'x', columns: 13}]},
       {items: [{id: 'x', compactColumns: 0}]}, {items: [{id: 'x', rows: 25}]},
+      {columns: 0}, {columns: 12.5}, {columns: 1548},
       {columns: 24, items: [{id: 'x', columns: 25}]}, {columns: 24, items: [{id: 'x', columns: 24, compactColumns: 13}]},
       {items: [{id: 'x', columns: '6'}]}, {items: [{id: 'x', rows: 1.5}]}, {items: [{id: 'x', hidden: 'true'}]},
     ]) {
@@ -30,12 +31,18 @@ describe('Sections state', () => {
     expect(new SectionsInputError().code).toBe('invalid_sections');
   });
 
-  it('accepts double sections with bounded compact spans without changing 12-track defaults', () => {
+  it('accepts twelve tracks per section column with independently bounded compact spans', () => {
     expect(sectionsState({columns: 12})).toEqual(sectionsState({}));
     const state = sectionsState({columns: 24, items: [{id: 'wide'}, {id: 'middle', columns: 18}, {id: 'small', columns: 6}]});
     expect(state.columns).toBe(24);
     expect(state.items.map(item => [item.columns, item.compactColumns])).toEqual([[24, 12], [18, 12], [6, 6]]);
     expect(sectionsState(state)).toEqual(state);
+    for (const columns of [36, 48, 60, 1536]) {
+      const wide = sectionsState({columns, items: [{id: 'full'}, {id: 'narrow', columns: 18, compactColumns: 6}]});
+      expect(wide.columns).toBe(columns);
+      expect(wide.items.map(item => [item.columns, item.compactColumns])).toEqual([[columns, 12], [18, 6]]);
+      expect(sectionsState(wide)).toEqual(wide);
+    }
   });
 
   it('retains explicit visibility for cards and sections through normalization', () => {

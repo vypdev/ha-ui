@@ -12,7 +12,9 @@ export class HaSections extends LitElement {
     .sections {
       position: relative;
       display: grid;
-      --tracks: var(--_sections-view-track-limit, var(--section-tracks));
+      --width-tracks: var(--section-tracks);
+      --view-tracks: var(--_sections-view-track-limit, var(--section-tracks));
+      --tracks: min(var(--width-tracks), var(--view-tracks));
       grid-template-columns: repeat(var(--tracks), minmax(0, 1fr));
       grid-auto-flow: row;
       align-items: start;
@@ -42,7 +44,7 @@ export class HaSections extends LitElement {
       --_tile-fixed-info-min-height: var(--ha-space-12, 48px);
     }
     @container (max-width: 430px) {
-      .sections {--tracks: 12;}
+      .sections {--width-tracks: 12;}
       .cell {--span: var(--compact-columns);}
     }
     .sections[data-masonry] {display: block; block-size: var(--masonry-height);}
@@ -108,7 +110,8 @@ export class HaSections extends LitElement {
 
   #place(surface: HTMLElement, gapProbe: HTMLElement, cells: HTMLElement[]) {
     const gap = Number.parseFloat(getComputedStyle(gapProbe).blockSize) || 0;
-    const tracks = Number(getComputedStyle(surface).getPropertyValue('--tracks')) === 24 ? 24 : SECTION_COLUMNS;
+    const surfaceStyle = getComputedStyle(surface);
+    const tracks = Math.min(Number(surfaceStyle.getPropertyValue('--width-tracks')), Number(surfaceStyle.getPropertyValue('--view-tracks')));
     const cards = cells.map(cell => {
       const style = getComputedStyle(cell);
       return {columns: Math.min(tracks, Number(style.getPropertyValue('--span'))), height: Number.parseFloat(style.blockSize) || 0};
@@ -165,9 +168,8 @@ export class HaSectionsView extends LitElement {
       padding-block: var(--_row-gap);
     }
     .grid[data-dense] {grid-auto-flow: row dense;}
-    .panel {grid-column: span var(--span); grid-row: span var(--rows); min-inline-size: 0; --_sections-view-track-limit: initial;}
+    .panel {grid-column: span var(--span); grid-row: span var(--rows); min-inline-size: 0;}
     .panel[hidden] {display: none;}
-    .panel[data-single] {--_sections-view-track-limit: 12;}
     .measurement {position: absolute; inset: 0; overflow: hidden; visibility: hidden;}
     .metrics {inline-size: var(--ha-view-sections-column-min-width, 320px); block-size: var(--_column-gap);}
   `;
@@ -232,8 +234,8 @@ export class HaSectionsView extends LitElement {
         <div class="grid" part="grid" ?data-dense=${layout === 'dense'}>
           ${repeat(items, item => item.id, item => {
             const span = Math.min(item.columns, columns);
-            return html`<div class="panel" part="section" ?hidden=${item.hidden} ?data-single=${span === 1}
-              style=${styleMap({'--span': String(span), '--rows': String(item.rows)})}><slot name=${item.id}></slot></div>`;
+            return html`<div class="panel" part="section" ?hidden=${item.hidden}
+              style=${styleMap({'--span': String(span), '--rows': String(item.rows), '--_sections-view-track-limit': String(span * SECTION_COLUMNS)})}><slot name=${item.id}></slot></div>`;
           })}
         </div>
         <slot name="footer"></slot>

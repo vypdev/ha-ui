@@ -2,7 +2,7 @@ import {html, nothing} from 'lit';
 import '@vypdev/ha-ui/theme.css';
 import {cardState} from '@vypdev/ha-ui/card-contracts';
 import {headingState, stateDisplayState, tileState} from '@vypdev/ha-ui/dashboard-contracts';
-import {sectionsState, sectionsViewState} from '@vypdev/ha-ui/sections-contracts';
+import {sectionsState, sectionsViewState, SECTION_COLUMNS} from '@vypdev/ha-ui/sections-contracts';
 import {catalogExample} from './catalog-example.js';
 import {catalogSettings} from './catalog-state.js';
 
@@ -19,7 +19,7 @@ export const renderExample = (controls: SectionsArgs, context: {globals: Record<
   if (args.view) {
     const groups = [
       {id: 'climate', title: text.climate, details: text.temperature, columns: 1, rows: 2},
-      {id: 'lighting', title: text.lighting, details: text.lights, columns: 2, rows: 1},
+      {id: 'lighting', title: text.lighting, details: text.lights, columns: 4, rows: 1},
       {id: 'energy', title: text.energy, details: text.usage, columns: 1, rows: 1},
       {id: 'entry', title: text.security, details: text.door, columns: 1, rows: 1},
     ];
@@ -27,7 +27,7 @@ export const renderExample = (controls: SectionsArgs, context: {globals: Record<
     return html`<vyp-ha-sections-view .state=${view} data-vyp-ha-context="standalone" data-vyp-ha-theme=${settings.theme}
       lang=${settings.locale} dir=${args.rtl ? 'rtl' : nothing}>
       ${groups.map(({id, title, details, columns, rows}) => html`
-        <vyp-ha-sections slot=${id} .state=${sectionsState({columns: columns === 2 ? 24 : 12,
+        <vyp-ha-sections slot=${id} .state=${sectionsState({columns: columns * SECTION_COLUMNS,
           layout: args.masonry ? 'masonry' : 'grid', items: [{id: 'heading'}, {id: 'tile', rows}]})}>
           <vyp-ha-heading slot="heading" .state=${headingState({id, label: title})}></vyp-ha-heading>
           <vyp-ha-tile slot="tile" .state=${tileState({id, label: title, layout: rows === 2 ? 'vertical' : 'horizontal',
