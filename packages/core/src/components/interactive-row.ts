@@ -37,11 +37,24 @@ export class HaInteractiveRow extends LitElement{
   slot{display:contents;}slot[hidden],.leading[hidden],.trailing[hidden],.secondary[hidden]{display:none;}::slotted(*){max-inline-size:100%;}::slotted([data-vyp-ha-row-projection]){display:contents;}
   .secondary{box-sizing:border-box;display:flex;align-items:center;flex-wrap:wrap;gap:var(--vyp-ha-row-secondary-gap,4px);max-inline-size:100%;padding-inline-end:var(--vyp-ha-row-padding-inline,var(--ha-row-item-padding-inline,var(--ha-space-4,16px)));}
   .primary[aria-disabled=true]{color:var(--disabled-text-color,#a6a6a6);cursor:default;}.primary[aria-disabled=true] .ripple{display:none;}
-  .selected .headline,.selected .leading{color:var(--vyp-ha-row-selected-color,var(--sidebar-selected-icon-color,var(--primary-color,#009ac7)));}.current-layer{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:var(--vyp-ha-row-selected-color,var(--sidebar-selected-icon-color,var(--primary-color,#009ac7)));opacity:var(--vyp-ha-row-selected-opacity,var(--dark-divider-opacity,.12));will-change:var(--vyp-ha-row-current-layer,auto);}
+  .selected .headline,.selected .leading{color:var(--vyp-ha-row-selected-color,var(--sidebar-selected-icon-color,var(--primary-color,#009ac7)));}
+  .current-layer,:host([data-vyp-ha-row-sidebar-current])::before{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:var(--vyp-ha-row-selected-color,var(--sidebar-selected-icon-color,var(--primary-color,#009ac7)));opacity:var(--vyp-ha-row-selected-opacity,var(--dark-divider-opacity,.12));will-change:var(--vyp-ha-row-current-layer,auto);}
+  @supports (inset-block-end: anchor(--vyp-ha-sidebar-painted-row end)) {
+   :host([data-vyp-ha-row-sidebar-current]) {position:relative;border-radius:var(--ha-list-item-focus-radius,var(--ha-border-radius-sm,4px));}
+   :host([data-vyp-ha-row-sidebar-current]) .surface {anchor-name:--vyp-ha-sidebar-painted-row;}
+   :host([data-vyp-ha-row-sidebar-current]) .current-layer {display:none;}
+   /* Paint at the host like HA, following the surface without clipping the hit target or projections. */
+   :host([data-vyp-ha-row-sidebar-current])::before {
+    content:'';
+    inset-block-start:anchor(--vyp-ha-sidebar-painted-row start);
+    inset-block-end:anchor(--vyp-ha-sidebar-painted-row end);
+    clip-path:inset(0 round var(--ha-list-item-focus-radius,var(--ha-border-radius-sm,4px)));
+   }
+  }
   .primary:focus-visible .surface{outline:var(--vyp-ha-focus-ring,var(--ha-list-item-focus-width,2px) solid var(--ha-color-focus,#989898));background:var(--vyp-ha-row-focus-background,var(--ha-list-item-focus-background,var(--ha-color-fill-neutral-quiet-hover,#e6e6e6)));animation:row-focus-in var(--vyp-ha-motion-duration,var(--ha-animation-duration-normal,250ms)) ease-in;}
   @keyframes row-focus-in{from{outline-width:var(--ha-list-item-focus-width-start,var(--ha-space-2,8px));outline-offset:calc(-1 * var(--ha-list-item-focus-width-start,var(--ha-space-2,8px)));}to{outline-width:var(--ha-list-item-focus-width,2px);outline-offset:var(--vyp-ha-row-focus-offset,var(--ha-list-item-focus-offset,-2px));}}
   @media(prefers-reduced-motion:reduce){.surface{transition:none!important;animation:none!important;}}
-  @media(forced-colors:active){.current-layer{display:none;}.selected .headline,.selected .leading{color:Highlight;}.primary:focus-visible .surface{outline-color:Highlight;}.primary[aria-disabled=true]{color:GrayText;}}
+  @media(forced-colors:active){.current-layer,:host([data-vyp-ha-row-sidebar-current])::before{display:none;}.selected .headline,.selected .leading{color:Highlight;}.primary:focus-visible .surface{outline-color:Highlight;}.primary[aria-disabled=true]{color:GrayText;}}
  `,rippleStyles];
  #state:InteractiveRowState|undefined;#renderedState:InteractiveRowState|undefined;#tabStop=true;
  readonly #slots={leading:false,trailing:false,secondary:false};readonly #observer:MutationObserver;

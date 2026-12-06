@@ -90,7 +90,9 @@ export class HaList extends LitElement{
  }
  protected render(){
   const state=this.state;if(!state)return nothing;
-  const items=repeat(state.items,item=>item.id,item=>html`<li><vyp-ha-interactive-row .state=${item} ${ref(this.#refFor(item.id))} exportparts="row,surface,primary,headline,supporting-text,leading,trailing,secondary,ripple,sidebar-count,sidebar-count-rail,sidebar-avatar">
+  const items=repeat(state.items,item=>item.id,item=>html`<li><vyp-ha-interactive-row .state=${item} ${ref(this.#refFor(item.id))}
+   ?data-vyp-ha-row-sidebar-current=${state.appearance==='sidebar'&&(item.current||item.pressed===true)}
+   exportparts="row,surface,primary,headline,supporting-text,leading,trailing,secondary,ripple,sidebar-count,sidebar-count-rail,sidebar-avatar">
    <span slot="leading" data-vyp-ha-row-projection><slot name=${'leading-'+item.id}></slot></span>
    <span slot="trailing" data-vyp-ha-row-projection><slot name=${'trailing-'+item.id}></slot></span>
    <span slot="secondary" data-vyp-ha-row-projection><slot name=${'secondary-'+item.id}></slot></span>

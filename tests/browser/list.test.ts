@@ -17,6 +17,27 @@ test('empty construction, dependencies and registration retain an explicit named
 test('navigation lists expose a nav landmark and retain native links',async()=>{
  const list=await mount({kind:'navigation',items:[{id:'general',label:'General',href:'#general',current:true},{id:'areas',label:'Areas',href:'#areas'}]});expect(list.shadowRoot!.querySelector('nav')!.getAttribute('aria-label')).toBe('Configuration');expect(list.shadowRoot!.querySelector('ul')!.hasAttribute('aria-label')).toBe(false);expect(rows(list).every(row=>row.focusTarget!.tagName==='A')).toBe(true);expect(row(list,'general').focusTarget!.getAttribute('aria-current')).toBe('page');
 });
+test('sidebar selection follows the painted surface and keeps the larger native target',async()=>{
+ const items=[{id:'general',label:'General',href:'#general',current:true},{id:'refresh',label:'Refresh',pressed:true}];
+ const list=await mount({appearance:'sidebar',items});
+ const selected=row(list,'general'),toggle=row(list,'refresh');
+ const layer=()=>getComputedStyle(selected,'::before');
+ expect(layer().blockSize).toBe('40px');
+ expect(selected.focusTarget!.getBoundingClientRect().height).toBe(44);
+ expect(getComputedStyle(toggle,'::before').blockSize).toBe('40px');
+ const leading=document.createElement('span');
+ leading.slot='leading-general';
+ leading.style.blockSize='72px';
+ list.append(leading);
+ await expect.poll(()=>layer().blockSize).toBe('72px');
+ expect(selected.focusTarget!.getBoundingClientRect().height).toBe(72);
+ expect(getComputedStyle(toggle,'::before').blockSize).toBe('40px');
+ selected.focus();
+ list.state=state({items});
+ await settled(list);
+ expect(layer().content).toBe('none');
+ expect(selected.focusTarget!.matches(':focus')).toBe(true);
+});
 test('vertical roving focus skips disabled rows and activates native actions and Space links once',async()=>{
  const list=await mount(),seen:ListPressEvent[]=[],child=vi.fn();document.body.addEventListener('ha-row-request',child);list.addEventListener('ha-list-request',event=>{event.preventDefault();seen.push(event);});list.focus();expect(row(list,'general').focusTarget!.matches(':focus')).toBe(true);
  await userEvent.keyboard('{ArrowDown}');expect(row(list,'refresh').focusTarget!.matches(':focus')).toBe(true);await userEvent.keyboard('{Enter}');expect(seen.map(event=>event.detail)).toEqual([{id:'refresh',kind:'action'}]);await userEvent.keyboard('{ArrowDown}');expect(row(list,'areas').focusTarget!.matches(':focus')).toBe(true);await userEvent.keyboard(' ');expect(seen.map(event=>event.detail)).toEqual([{id:'refresh',kind:'action'},{id:'areas',kind:'navigation'}]);expect(Object.isFrozen(seen[0].detail)).toBe(true);expect(seen[0].bubbles&&seen[0].composed&&seen[0].cancelable).toBe(true);expect(child).not.toHaveBeenCalled();
