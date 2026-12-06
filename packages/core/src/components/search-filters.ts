@@ -412,6 +412,23 @@ export class HaSearchFilters extends LitElement {
       [data-table-dock] ::slotted([slot=before-search]) {grid-column: 2;}
       [data-table-dock] .table-commands .commands {grid-column: 3;}
     }
+    @container ((width <= 870px) and (not style(--ha-integrated-table-layout: wide)) and style(--ha-compact-table-toolbar-radius)) {
+      :host([data-vyp-ha-table-toolbar]) :not([data-table-dock]) > .toolbar {
+        background: var(--ha-data-table-frame-backdrop, var(--primary-background-color, transparent));
+        &::before, &::after {
+          content: ''; pointer-events: none; align-self: stretch;
+          background: var(--ha-compact-toolbar-background, var(--_surface));
+        }
+        &::before, & > .table-search {grid-area: 1 / 1;}
+        &::after, & > .table-commands {grid-area: 2 / 1;}
+        &::after {
+          /* Paint the rounded surface below the square separator on the commands. */
+          order: -1;
+          border-start-start-radius: var(--ha-compact-table-toolbar-radius);
+          border-start-end-radius: var(--ha-compact-table-toolbar-radius);
+        }
+      }
+    }
     @media (forced-colors: active) {
       button:focus-visible, .search:focus-within, .option:has(input:focus-visible) {outline-color: Highlight;}
     }

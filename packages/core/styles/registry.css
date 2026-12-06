@@ -18,6 +18,7 @@
 
 :where([data-vyp-ha-registry] .vyp-ha-registry-content[data-vyp-ha-registry-standalone]) .vyp-ha-registry-device-list[data-vyp-ha-registry-list] {
   --ha-data-table-frame-backdrop: var(--primary-background-color);
+  --ha-compact-table-toolbar-radius: var(--ha-border-radius-sm, 4px);
 }
 
 :where([data-vyp-ha-registry] .vyp-ha-registry-content[data-vyp-ha-registry-standalone]) .vyp-ha-registry-device-list[data-vyp-ha-registry-list]::part(frame) {

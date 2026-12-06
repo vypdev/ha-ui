@@ -92,6 +92,9 @@ The body still honors `--ha-data-table-max-height`. Set it to `none` when the
 frame sets the only height limit.
 Use `--ha-data-table-frame-backdrop` to set the surface behind the frame of an
 integrated table. It defaults to transparent and is visible at clipped corners.
+Set `--ha-compact-table-toolbar-radius` to round the leading block edge of the
+compact commands surface when the filters are not docked. The search row and
+the divider retain their full width.
 The desktop registry example uses the standalone or Ingress viewport to set
 the table height below its toolbars. Ingress measures the frame's own
 viewport. A registry mounted in the same document can grow in document flow.

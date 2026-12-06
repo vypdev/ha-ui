@@ -1777,6 +1777,9 @@ async function exerciseRegistryScroll(page: Page, parent: string, url: string) {
     await body.waitFor();
     const surface = await assertRegistrySurface(scope);
     const clip = await table.locator('[part=frame]').evaluate(element => getComputedStyle(element).clipPath);
+    const toolbarRadius = await table.locator('vyp-ha-search-filters [part=toolbar]').evaluate(element =>
+      getComputedStyle(element, '::after').borderStartStartRadius);
+    assert.equal(toolbarRadius, !framed && width <= 870 ? '4px' : '0px');
     if (framed) {
       assert.equal(clip, 'none');
       const actions = scope.locator('vyp-ha-app-shell').locator('[part=floating-actions]');
