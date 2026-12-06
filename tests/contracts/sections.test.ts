@@ -71,6 +71,19 @@ describe('Sections state', () => {
 });
 
 describe('Sections view state', () => {
+  it('snapshots the localized creation labels as a validated opt-in', () => {
+    const createSection = {label: 'Crear sección', dropLabel: 'Suelta la tarjeta para crear una sección'};
+    const state = sectionsViewState({createSection});
+    expect(sectionsViewState(state)).toEqual(state);
+    expect(Object.isFrozen(state.createSection)).toBe(true);
+    createSection.label = 'Changed';
+    expect(state.createSection?.label).toBe('Crear sección');
+    for (const invalid of [null, {}, {label: 'Create section'}, {label: '', dropLabel: 'Drop'},
+      {label: 'Create', dropLabel: 'x'.repeat(257)}, {...createSection, extra: true}]) {
+      expect(() => sectionsViewState({createSection: invalid})).toThrow(SectionsInputError);
+    }
+  });
+
   it('uses localized transfer labels to opt individual view items in', () => {
     const state = sectionsViewState({items: [{id: 'living', transferLabel: 'Mover al salón'}, {id: 'garden'}]});
     expect(state.items.map(item => item.transferLabel)).toEqual(['Mover al salón', undefined]);

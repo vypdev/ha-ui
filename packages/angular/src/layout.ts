@@ -1,5 +1,5 @@
 import type {SectionsState, SectionsViewState, SectionSizePickerState, SectionCardEditorState} from '@vypdev/ha-ui/sections-contracts';
-import type {HaSections, HaSectionsView, SectionCardsReorderEvent, SectionsReorderEvent, SectionCardTransferEvent, HaSectionSizePicker,
+import type {HaSections, HaSectionsView, SectionCardsReorderEvent, SectionsReorderEvent, SectionCardTransferEvent, SectionCreateEvent, HaSectionSizePicker,
   SectionSizeEvent, HaSectionCardEditor, SectionCardEditorEvent} from '@vypdev/ha-ui/sections';
 import {Component,ElementRef,EventEmitter,Input,Output,Renderer2,inject,type OnChanges,type OnDestroy} from '@angular/core';
 import type {GridState,RowState} from '@vypdev/ha-ui/layout-contracts';
@@ -40,6 +40,7 @@ export class SectionsView implements OnChanges, OnDestroy {
   @Input({required: true}) state!: SectionsViewState;
   @Output() readonly reorderRequest = new EventEmitter<SectionsReorderEvent>(false);
   @Output() readonly transferRequest = new EventEmitter<SectionCardTransferEvent>(false);
+  @Output() readonly createRequest = new EventEmitter<SectionCreateEvent>(false);
   readonly #host = inject<ElementRef<HaSectionsView>>(ElementRef).nativeElement;
   readonly #renderer = inject(Renderer2);
   readonly #stop = this.#renderer.listen(this.#host, 'ha-sections-reorder-request', (event: SectionsReorderEvent) => {
@@ -48,11 +49,14 @@ export class SectionsView implements OnChanges, OnDestroy {
   readonly #stopTransfer = this.#renderer.listen(this.#host, 'ha-section-card-transfer-request', (event: SectionCardTransferEvent) => {
     if (event.composedPath()[0] === this.#host) this.transferRequest.emit(event);
   });
+  readonly #stopCreate = this.#renderer.listen(this.#host, 'ha-section-create-request', (event: SectionCreateEvent) => {
+    if (event.composedPath()[0] === this.#host) this.createRequest.emit(event);
+  });
 
   ngOnChanges(): void {
     this.#renderer.setProperty(this.#host, 'state', this.state);
   }
-  ngOnDestroy(): void { this.#stop(); this.#stopTransfer(); }
+  ngOnDestroy(): void { this.#stop(); this.#stopTransfer(); this.#stopCreate(); }
 }
 
 @Component({selector: 'vyp-ha-section-size-picker', standalone: true, template: ''})

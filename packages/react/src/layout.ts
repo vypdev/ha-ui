@@ -1,6 +1,6 @@
 'use client';
 import type {SectionsState, SectionsViewState, SectionSizePickerState, SectionCardEditorState} from '@vypdev/ha-ui/sections-contracts';
-import type {HaSections, HaSectionsView, SectionCardsReorderEvent, SectionsReorderEvent, SectionCardTransferEvent, HaSectionSizePicker,
+import type {HaSections, HaSectionsView, SectionCardsReorderEvent, SectionsReorderEvent, SectionCardTransferEvent, SectionCreateEvent, HaSectionSizePicker,
   SectionSizeEvent, HaSectionCardEditor, SectionCardEditorEvent} from '@vypdev/ha-ui/sections';
 import {createElement,useLayoutEffect,useRef,type HTMLAttributes,type ReactNode,type RefObject} from 'react';
 import type {GridState,RowState} from '@vypdev/ha-ui/layout-contracts';
@@ -56,12 +56,14 @@ export interface SectionsViewProps extends HostAttributes {
   children?: ReactNode;
   onReorderRequest?: (event: SectionsReorderEvent) => void;
   onTransferRequest?: (event: SectionCardTransferEvent) => void;
+  onCreateRequest?: (event: SectionCreateEvent) => void;
 }
 
-export function SectionsView({state, children, onReorderRequest, onTransferRequest, ...attributes}: SectionsViewProps) {
+export function SectionsView({state, children, onReorderRequest, onTransferRequest, onCreateRequest, ...attributes}: SectionsViewProps) {
   const ref = useHost<HaSectionsView, SectionsViewState>(state);
   useLayoutRequest(ref, 'ha-sections-reorder-request', onReorderRequest);
   useLayoutRequest(ref, 'ha-section-card-transfer-request', onTransferRequest);
+  useLayoutRequest(ref, 'ha-section-create-request', onCreateRequest);
   return createElement('vyp-ha-sections-view', {...attributes, ref}, children);
 }
 

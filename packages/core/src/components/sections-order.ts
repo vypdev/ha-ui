@@ -102,7 +102,7 @@ export class SectionsOrder<Item extends OrderedItem> implements ReactiveControll
   assistance(customInstructions: string | undefined) {
     const target = this.#available()[this.#selection?.destination ?? -1];
     return html`<span id="reorder-instructions" class="reorder-assistance">${customInstructions ?? (this.#transfer
-      ? instructions + ' To move to another section, activate its card handle or its destination button.' : instructions)}</span>
+      ? instructions + ' To move to another section, activate its card handle or its destination button. To put the card in a new section, activate the create button when available.' : instructions)}</span>
       <span class="reorder-assistance" role="status">${target?.reorderLabel ?? ''}</span>`;
   }
 

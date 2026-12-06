@@ -645,3 +645,133 @@ describe('Dashboard card transfer', () => {
     expect(transfer.mock.lastCall?.[0].detail).toEqual({cardId:'climate',fromSectionId:'landing',toSectionId:'next-home',beforeCardId:null});
   });
 });
+
+describe('Dashboard section creation', () => {
+  const createSection = {label: 'Crear sección', dropLabel: 'Mover tarjeta a una sección nueva'};
+  const climate = {id: 'climate', reorderLabel: 'Mover clima', rows: 1};
+  const group = {id: 'living', transferLabel: 'Mover al salón'};
+
+  async function setup() {
+    const view = document.createElement('vyp-ha-sections-view');
+    view.dir = 'rtl';
+    view.style.width = '360px';
+    view.state = sectionsViewState({createSection, items: [group]});
+    const section = document.createElement('vyp-ha-sections');
+    const input = document.createElement('input');
+    input.slot = climate.id;
+    input.value = 'Draft';
+    section.slot = group.id;
+    section.state = sectionsState({layout: 'masonry', items: [climate]});
+    section.append(input);
+    view.append(section);
+    document.body.append(view);
+    await view.updateComplete;
+    await section.updateComplete;
+    const button = view.shadowRoot!.querySelector<HTMLButtonElement>('.create-section')!;
+    const handle = section.shadowRoot!.querySelector<HTMLButtonElement>('.reorder-handle')!;
+    return {view, section, input, button, handle};
+  }
+
+  it('requests a new section without a card and hides the control at capacity', async () => {
+    const view = document.createElement('vyp-ha-sections-view');
+    view.state = sectionsViewState({createSection});
+    document.body.append(view);
+    await view.updateComplete;
+    const create = vi.fn<(event: HTMLElementEventMap['ha-section-create-request']) => void>();
+    view.addEventListener('ha-section-create-request', create);
+    const button = view.shadowRoot!.querySelector<HTMLButtonElement>('.create-section')!;
+    expect(button.getBoundingClientRect().height).toBe(108);
+    expect(getComputedStyle(button).borderBlockStartStyle).toBe('dashed');
+    await page.getByRole('button', {name: createSection.label}).click();
+    expect(create.mock.calls.map(([event]) => event.detail)).toEqual([{type: 'empty'}]);
+    const [[event]] = create.mock.calls;
+    expect(event.target).toBe(view);
+    expect(event.bubbles && event.composed && event.cancelable && Object.isFrozen(event.detail)).toBe(true);
+    expect(view.state.items).toHaveLength(0);
+    view.state = sectionsViewState({createSection, items: Array.from({length: 128}, (_, index) => ({id: 'room-' + index}))});
+    button.click();
+    await expect.element(page.getByRole('button', {name: createSection.label})).not.toBeInTheDocument();
+    expect(create).toHaveBeenCalledTimes(1);
+  });
+
+  it('creates a new destination from a single card by keyboard and preserves the draft and focus', async () => {
+    const {view, section, input, handle} = await setup();
+    const create = vi.fn<(event: HTMLElementEventMap['ha-section-create-request']) => void>();
+    const destination = document.createElement('vyp-ha-sections');
+    destination.slot = 'new-room';
+    view.addEventListener('ha-section-create-request', event => {
+      create(event);
+      destination.state = sectionsState({items: [climate]});
+      destination.append(input);
+      section.state = sectionsState({});
+      view.append(destination);
+      view.state = sectionsViewState({...view.state, items: [group, {id: 'new-room', transferLabel: 'Mover aquí'}]});
+    });
+    handle.focus();
+    await userEvent.keyboard('{Enter}{Tab}{Tab}');
+    expect(view.shadowRoot!.activeElement?.getAttribute('aria-label')).toBe(createSection.dropLabel);
+    await userEvent.keyboard('{Escape}');
+    expect(section.shadowRoot!.activeElement).toBe(handle);
+    expect(create).not.toHaveBeenCalled();
+    await userEvent.keyboard('{Enter}{Tab}{Tab}{Space}');
+    expect(create.mock.calls.map(([event]) => event.detail)).toEqual([{type: 'card', cardId: 'climate', fromSectionId: 'living'}]);
+    await expect.poll(() => destination.shadowRoot!.activeElement?.getAttribute('aria-label')).toBe('Mover clima');
+    expect(destination.querySelector('input')).toBe(input);
+    expect(input.value).toBe('Draft');
+  });
+
+  it('previews the drop zone, cancels outside it and leaves a vetoed card in place', async () => {
+    const {view, section, button, handle} = await setup();
+    vi.spyOn(handle, 'setPointerCapture').mockImplementation(() => {});
+    const create = vi.fn((event: Event) => event.preventDefault());
+    const transfer = vi.fn();
+    view.addEventListener('ha-section-create-request', create);
+    view.addEventListener('ha-section-card-transfer-request', transfer);
+    const at = (element: Element) => {
+      const {x, y, width, height} = element.getBoundingClientRect();
+      return {clientX: x + width / 2, clientY: y + height / 2};
+    };
+    const emit = (type: string, point = at(handle)) => handle.dispatchEvent(new PointerEvent(type, {
+      pointerId: 7, isPrimary: true, ...point,
+    }));
+    emit('pointerdown');
+    emit('pointermove', at(button));
+    expect(button.hasAttribute('data-transfer-target')).toBe(true);
+    expect(getComputedStyle(button.querySelector('span')!).display).toBe('block');
+    emit('pointermove', {clientX: -10, clientY: -10});
+    emit('pointerup', {clientX: -10, clientY: -10});
+    expect(button.hasAttribute('data-transfer-target')).toBe(false);
+    expect(create).not.toHaveBeenCalled();
+    emit('pointerdown');
+    emit('pointermove', at(button));
+    emit('pointerup', at(button));
+    expect(create).toHaveBeenCalledTimes(1);
+    expect(create).toHaveBeenCalledWith(expect.objectContaining({defaultPrevented: true,
+      detail: {type: 'card', cardId: 'climate', fromSectionId: 'living'}}));
+    expect(transfer).not.toHaveBeenCalled();
+    expect(button.hasAttribute('data-transfer-target')).toBe(false);
+    expect(section.state.items.map(item => item.id)).toEqual(['climate']);
+    expect(section.shadowRoot!.activeElement).toBe(handle);
+  });
+
+  it('respects focus deliberately assigned by the app when it creates a section', async () => {
+    const {view, section, input, button, handle} = await setup();
+    const action = document.createElement('button');
+    document.body.append(action);
+    view.addEventListener('ha-section-create-request', () => {
+      const destination = document.createElement('vyp-ha-sections');
+      destination.slot = 'new-room';
+      destination.state = sectionsState({items: [climate]});
+      destination.append(input);
+      section.state = sectionsState({});
+      view.append(destination);
+      view.state = sectionsViewState({...view.state, items: [group, {id: 'new-room', transferLabel: 'Mover aquí'}]});
+      action.focus();
+    });
+    handle.click();
+    button.click();
+    await view.updateComplete;
+    await expect.element(page.getByRole('button', {name: 'Mover clima'})).toBeVisible();
+    expect(document.activeElement).toBe(action);
+  });
+});

@@ -4,7 +4,7 @@ import {gridState,rowState,type GridState,type RowState} from '../../packages/co
 import {registerGrid,registerRow} from '../../packages/core/src/components/layout.js';
 
 import {registerSections,registerSectionsView,registerSectionSizePicker,registerSectionCardEditor,
- type SectionSizeEvent,type SectionCardEditorEvent,type SectionCardTransferEvent,type SectionCardsReorderEvent,type SectionsReorderEvent} from '../../packages/core/src/components/sections.js';
+ type SectionSizeEvent,type SectionCardEditorEvent,type SectionCardTransferEvent,type SectionCreateEvent,type SectionCardsReorderEvent,type SectionsReorderEvent} from '../../packages/core/src/components/sections.js';
 import {sectionsState, sectionsViewState, sectionSizePickerState, type SectionsState, type SectionsViewState,
   type SectionSizePickerState, sectionCardEditorState, type SectionCardEditorState} from '../../packages/core/src/sections-contracts.js';
 
@@ -13,7 +13,7 @@ export const dashboardView = sectionsViewState({label: 'Household dashboard', it
 
 export interface LayoutOptions{dashboard?: SectionsState;view?: SectionsViewState;grid:GridState;row:RowState;project:boolean;onReview:()=>void;
  onCardsReorder?: (event: SectionCardsReorderEvent) => void; onSectionsReorder?: (event: SectionsReorderEvent) => void;
- otherSection?: SectionsState; onTransfer?: (event: SectionCardTransferEvent) => void;
+ otherSection?: SectionsState; onTransfer?: (event: SectionCardTransferEvent) => void; onCreate?: (event: SectionCreateEvent) => void;
  sizePicker?: SectionSizePickerState; onSizeRequest?: (event: SectionSizeEvent) => void;
  editor?: SectionCardEditorState; editorOpen?: boolean; onEditorRequest?: (event: SectionCardEditorEvent) => void;}
 type Mount={update(patch:Partial<LayoutOptions>):Promise<void>;unmount():Promise<void>;};
@@ -152,6 +152,35 @@ export function layoutAdapterCases(mount:(target:HTMLElement,initial:LayoutOptio
    expect(next).toHaveBeenCalledTimes(1);
    expect(a.state.items).toHaveLength(0);
    expect(b.state.items[0].id).toBe('main');
+  } finally {await app.unmount();}
+ });
+ test('forwards only its own creation requests and preserves their cancelability', async () => {
+  registerGrid(); registerRow(); registerSections(); registerSectionsView();
+  const target = document.createElement('main');
+  document.body.append(target);
+  const view = sectionsViewState({items: [{id:'group',transferLabel:'Add to group'}],
+   createSection: {label:'Create section',dropLabel:'Move to a new section'}});
+  const dashboard = sectionsState({items: [{id:'main',reorderLabel:'Move main'}]});
+  const request = vi.fn((event: SectionCreateEvent) => event.preventDefault());
+  const app = await mount(target, {grid:gridState({}), row:rowState({label:'Tasks'}), project:false, onReview:vi.fn(),
+   dashboard, view, onCreate:request});
+  const host = target.querySelector('vyp-ha-sections-view')!;
+  try {
+   await page.getByRole('button',{name:'Create section',exact:true}).click();
+   expect(request.mock.lastCall?.[0].detail).toEqual({type:'empty'});
+   const next = vi.fn<(event: SectionCreateEvent) => void>();
+   await app.update({onCreate:next});
+   await page.getByRole('button',{name:'Move main',exact:true}).click();
+   await page.getByRole('button',{name:'Move to a new section',exact:true}).click();
+   expect(next.mock.calls.map(([event]) => [event.target, event.detail])).toEqual([[host,
+    {type:'card',cardId:'main',fromSectionId:'group'}]]);
+   host.querySelector('vyp-ha-sections')!.dispatchEvent(new CustomEvent('ha-section-create-request',{bubbles:true,composed:true}));
+   expect(next).toHaveBeenCalledTimes(1);
+   expect(request.mock.lastCall?.[0].defaultPrevented).toBe(true);
+   await app.update({onCreate:undefined});
+   await page.getByRole('button',{name:'Create section',exact:true}).click();
+   expect(request).toHaveBeenCalledTimes(1);
+   expect(next).toHaveBeenCalledTimes(1);
   } finally {await app.unmount();}
  });
  test('projects and updates the editor while keeping close requests controlled', async () => {

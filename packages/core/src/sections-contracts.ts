@@ -2,6 +2,7 @@ import {presentationText} from './presentation-text.js';
 import type {DialogAction} from './dialog-contracts.js';
 
 export const SECTION_COLUMNS = 12;
+export const MAX_SECTION_ITEMS = 128;
 const MAX_VIEW_COLUMNS = 128;
 
 /** A multiple of twelve, up to 1536 tracks. */
@@ -39,6 +40,12 @@ export interface SectionsViewState {
   readonly layout: 'grid' | 'dense';
   readonly label: string;
   readonly reorderInstructions?: string;
+  readonly createSection?: SectionCreationLabels;
+}
+
+export interface SectionCreationLabels {
+  readonly label: string;
+  readonly dropLabel: string;
 }
 
 export interface SectionsReorderRequest<Item extends SectionItem | SectionsViewItem> {
@@ -53,6 +60,10 @@ export interface SectionCardTransferRequest {
   /** Null appends the card. Otherwise insert it before this destination card. */
   readonly beforeCardId: string | null;
 }
+
+export type SectionCreateRequest =
+  | {readonly type: 'empty'}
+  | {readonly type: 'card'; readonly cardId: string; readonly fromSectionId: string};
 
 export interface SectionCardSize {
   readonly columns: number | 'full';
@@ -188,7 +199,7 @@ function optionalText<K extends 'reorderLabel' | 'reorderInstructions' | 'transf
 export function sectionsState(raw: unknown): SectionsState {
   const {items = [], layout = 'grid', label = '', columns: tracks = SECTION_COLUMNS, reorderInstructions} =
     record(raw, ['items', 'layout', 'label', 'columns', 'reorderInstructions']);
-  if (!Array.isArray(items) || items.length > 128 || (layout !== 'grid' && layout !== 'masonry')
+  if (!Array.isArray(items) || items.length > MAX_SECTION_ITEMS || (layout !== 'grid' && layout !== 'masonry')
     || !presentationText(label, 256, true) || !span(tracks, SECTION_COLUMNS, SECTION_COLUMNS * MAX_VIEW_COLUMNS)
     || tracks % SECTION_COLUMNS !== 0) throw new SectionsInputError();
 
@@ -209,9 +220,9 @@ export function sectionsState(raw: unknown): SectionsState {
 }
 
 export function sectionsViewState(raw: unknown): SectionsViewState {
-  const {items = [], maxColumns = 4, layout = 'grid', label = '', reorderInstructions} =
-    record(raw, ['items', 'maxColumns', 'layout', 'label', 'reorderInstructions']);
-  if (!Array.isArray(items) || items.length > 128 || !span(maxColumns, 1, MAX_VIEW_COLUMNS)
+  const {items = [], maxColumns = 4, layout = 'grid', label = '', reorderInstructions, createSection} =
+    record(raw, ['items', 'maxColumns', 'layout', 'label', 'reorderInstructions', 'createSection']);
+  if (!Array.isArray(items) || items.length > MAX_SECTION_ITEMS || !span(maxColumns, 1, MAX_VIEW_COLUMNS)
     || (layout !== 'grid' && layout !== 'dense') || !presentationText(label, 256, true)) throw new SectionsInputError();
 
   const ids = new Set(['header', 'footer']);
@@ -223,7 +234,12 @@ export function sectionsViewState(raw: unknown): SectionsViewState {
     return Object.freeze({id, columns, rows, ...itemVisibility(hidden), ...optionalText('reorderLabel', reorderLabel),
       ...optionalText('transferLabel', transferLabel)});
   });
-  return Object.freeze({items: Object.freeze(entries), maxColumns, layout, label, ...optionalText('reorderInstructions', reorderInstructions)});
+  const normalized: SectionsViewState = {items: Object.freeze(entries), maxColumns, layout, label,
+    ...optionalText('reorderInstructions', reorderInstructions)};
+  if (createSection === undefined) return Object.freeze(normalized);
+  const {label: createLabel, dropLabel} = record(createSection, ['label', 'dropLabel']);
+  if (!presentationText(createLabel, 256) || !presentationText(dropLabel, 256)) throw new SectionsInputError();
+  return Object.freeze({...normalized, createSection: Object.freeze({label: createLabel, dropLabel})});
 }
 
 /** Pack along the logical inline axis while preserving row-major reading order. */

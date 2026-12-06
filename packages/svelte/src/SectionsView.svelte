@@ -1,9 +1,9 @@
 <script lang="ts">
   import {onMount} from 'svelte';
-  import type {HaSectionsView, SectionsReorderEvent, SectionCardTransferEvent} from '@vypdev/ha-ui/sections';
+  import type {HaSectionsView, SectionsReorderEvent, SectionCardTransferEvent, SectionCreateEvent} from '@vypdev/ha-ui/sections';
   import type {SectionsViewProps} from './types.js';
 
-  let {state, sections, header, footer, onReorderRequest, onTransferRequest, id, class: className, style, dir, lang}: SectionsViewProps = $props();
+  let {state, sections, header, footer, onReorderRequest, onTransferRequest, onCreateRequest, id, class: className, style, dir, lang}: SectionsViewProps = $props();
   let host: HaSectionsView;
   onMount(() => {
     const handle = (event: SectionsReorderEvent) => {
@@ -12,11 +12,16 @@
     const transfer = (event: SectionCardTransferEvent) => {
       if (event.composedPath()[0] === host) onTransferRequest?.(event);
     };
+    const create = (event: SectionCreateEvent) => {
+      if (event.composedPath()[0] === host) onCreateRequest?.(event);
+    };
     host.addEventListener('ha-sections-reorder-request', handle);
     host.addEventListener('ha-section-card-transfer-request', transfer);
+    host.addEventListener('ha-section-create-request', create);
     return () => {
       host.removeEventListener('ha-sections-reorder-request', handle);
       host.removeEventListener('ha-section-card-transfer-request', transfer);
+      host.removeEventListener('ha-section-create-request', create);
     };
   });
   $effect(() => {host.state = state;});

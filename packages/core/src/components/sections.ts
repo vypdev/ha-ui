@@ -2,9 +2,10 @@ import {LitElement, css, html, nothing} from 'lit';
 import {repeat} from 'lit/directives/repeat.js';
 import {styleMap} from 'lit/directives/style-map.js';
 import {componentCohort} from '../cohort.js';
-import {placeSectionCards, SECTION_COLUMNS, sectionsState, sectionsViewState,
-  type SectionCardTransferRequest, type SectionItem, type SectionsViewItem, type SectionsReorderRequest, type SectionsState, type SectionsViewState} from '../sections-contracts.js';
-import {canMoveSectionItem, SectionsOrder, sectionsOrderStyles} from './sections-order.js';
+import {MAX_SECTION_ITEMS, placeSectionCards, SECTION_COLUMNS, sectionsState, sectionsViewState,
+  type SectionCardTransferRequest, type SectionCreateRequest, type SectionItem, type SectionsViewItem,
+  type SectionsReorderRequest, type SectionsState, type SectionsViewState} from '../sections-contracts.js';
+import {SectionsOrder, sectionsOrderStyles} from './sections-order.js';
 export {HaSectionSizePicker, registerSectionSizePicker, type SectionSizeEvent} from './section-size-picker.js';
 export {HaSectionCardEditor, registerSectionCardEditor, type SectionCardEditorEvent} from './section-card-editor.js';
 import {markComponent, registerComponent} from './registration.js';
@@ -12,6 +13,7 @@ import {markComponent, registerComponent} from './registration.js';
 export type SectionCardsReorderEvent = CustomEvent<SectionsReorderRequest<SectionItem>>;
 export type SectionsReorderEvent = CustomEvent<SectionsReorderRequest<SectionsViewItem>>;
 export type SectionCardTransferEvent = CustomEvent<SectionCardTransferRequest>;
+export type SectionCreateEvent = CustomEvent<SectionCreateRequest>;
 // Compatible package copies can independently register the view and its sections.
 const sectionOrder = Symbol.for('@vypdev/ha-ui/section-order/' + componentCohort.fingerprint);
 
@@ -213,6 +215,25 @@ export class HaSectionsView extends LitElement {
       font: inherit; overflow-wrap: anywhere; cursor: pointer;
     }
     .transfer-destination:focus-visible {outline: 2px solid var(--ha-color-focus, #989898); outline-offset: -2px;}
+    .create-section {
+      appearance: none; box-sizing: border-box; display: grid; place-items: center;
+      inline-size: 100%; min-inline-size: 0; margin-block-start: 36px;
+      min-block-size: calc(var(--ha-section-grid-row-height, 56px) + 2 * (var(--_row-gap) + 2px));
+      padding: 8px; border: 2px dashed var(--primary-color, #03a9f4);
+      border-radius: var(--ha-section-border-radius, var(--ha-border-radius-xl, 24px));
+      background: transparent; color: var(--primary-color, #03a9f4);
+      font: inherit; overflow-wrap: anywhere; cursor: pointer;
+    }
+    .create-section:hover {background: var(--ha-color-fill-primary-quiet-hover, #03a9f40a);}
+    .create-section:focus-visible {border-style: solid; outline: none;}
+    .create-section[data-transfer-target] {outline: none; background: transparent;}
+    .create-section svg {inline-size: 24px; block-size: 24px; fill: currentColor;}
+    .create-section span {
+      display: none; color: var(--primary-text-color, #141414); font-size: var(--ha-font-size-l, 16px);
+      line-height: var(--ha-line-height-normal, 1.5); text-align: center;
+    }
+    .create-section:is([data-transfer-target], [data-create-card]) svg {display: none;}
+    .create-section:is([data-transfer-target], [data-create-card]) span {display: block;}
     .measurement {position: absolute; inset: 0; overflow: hidden; visibility: hidden;}
     .metrics {inline-size: var(--ha-view-sections-column-min-width, 320px); block-size: var(--_column-gap);}
   `];
@@ -226,6 +247,10 @@ export class HaSectionsView extends LitElement {
   #transferSections = new Map<string, TransferSection>();
   #selectedCard: {group: TransferSection; id: string; dragging: boolean} | null = null;
   #transferMarker: HTMLElement | null = null;
+
+  get #creationLabels() {
+    return this.state.items.length < MAX_SECTION_ITEMS ? this.state.createSection : undefined;
+  }
 
   get state(): SectionsViewState {return this.#state;}
 
@@ -279,10 +304,11 @@ export class HaSectionsView extends LitElement {
 
   #syncTransferSections = (): void => {
     const panels = this.isConnected ? [...this.renderRoot.querySelectorAll<HTMLElement>('[data-transfer-panel]')] : [];
-    if (panels.length > 1 && !this.#projection) {
+    const minimum = this.#creationLabels ? 1 : 2;
+    if (panels.length >= minimum && !this.#projection) {
       this.#projection = new MutationObserver(this.#syncTransferSections);
       this.#projection.observe(this, {subtree: true, childList: true, attributes: true, attributeFilter: ['slot', 'hidden']});
-    } else if (panels.length < 2 && this.#projection) {
+    } else if (panels.length < minimum && this.#projection) {
       this.#projection.disconnect();
       this.#projection = undefined;
     }
@@ -295,7 +321,7 @@ export class HaSectionsView extends LitElement {
       const previous = this.#transferSections.get(id);
       next.set(id, previous?.section === section && previous.panel === panel ? previous : {id, section, panel});
     }
-    if (next.size < 2) next.clear();
+    if (next.size < minimum) next.clear();
     if (next.size === this.#transferSections.size && [...next.values()].every(group => this.#transferSections.get(group.id) === group)) return;
     this.#cancelTransfer();
     const previous = this.#transferSections;
@@ -340,7 +366,7 @@ export class HaSectionsView extends LitElement {
   #canReceive(group: TransferSection): boolean {
     const source = this.#selectedCard;
     return !!source && group !== source.group && group.section.checkVisibility()
-      && group.section.state.items.length < 128 && !group.section.state.items.some(item => item.id === source.id);
+      && group.section.state.items.length < MAX_SECTION_ITEMS && !group.section.state.items.some(item => item.id === source.id);
   }
 
   #pointTransfer({clientX, clientY}: PointerEvent, commit: boolean): boolean {
@@ -350,6 +376,12 @@ export class HaSectionsView extends LitElement {
       return false;
     }
     const hits = this.shadowRoot!.elementsFromPoint(clientX, clientY);
+    const create = hits[0]?.closest<HTMLButtonElement>('.create-section');
+    if (create && this.#creationLabels) {
+      if (commit) this.#requestCreation();
+      else this.#markTransfer(create);
+      return true;
+    }
     const group = [...this.#transferSections.values()].find(entry => hits.includes(entry.panel) && this.#canReceive(entry));
     if (!group) {
       this.#markTransfer(null);
@@ -381,6 +413,29 @@ export class HaSectionsView extends LitElement {
     return true;
   }
 
+  #requestCreation(): void {
+    // State can change before Lit removes a now unavailable destination.
+    if (!this.#creationLabels) return;
+    const source = this.#selectedCard;
+    const handle = source && cardHandle(source.group.section, source.id);
+    const previousIds = new Set(this.state.items.map(item => item.id));
+    this.#cancelTransfer();
+    handle?.focus({preventScroll: true});
+    const detail: SectionCreateRequest = Object.freeze(source
+      ? {type: 'card', cardId: source.id, fromSectionId: source.group.id} : {type: 'empty'});
+    this.dispatchEvent(new CustomEvent('ha-section-create-request', {detail, bubbles: true, composed: true, cancelable: true}));
+    if (!source) return;
+    void this.updateComplete.then(async () => {
+      const target = [...this.#transferSections.values()].find(group => !previousIds.has(group.id)
+        && group.section.state.items.some(item => item.id === source.id && !item.hidden));
+      if (!target) return;
+      await target.section.updateComplete;
+      if (!handle?.isConnected && !this.#selectedCard && this.ownerDocument.activeElement === this.ownerDocument.body) {
+        cardHandle(target.section, source.id)?.focus({preventScroll: true});
+      }
+    });
+  }
+
   #escapeTransfer(event: KeyboardEvent): void {
     if (event.key !== 'Escape' || event.isComposing || !this.#selectedCard) return;
     const {group, id} = this.#selectedCard;
@@ -392,7 +447,9 @@ export class HaSectionsView extends LitElement {
 
   protected render() {
     const {items, layout, label, maxColumns, reorderInstructions} = this.state;
-    const total = items.reduce((sum, item) => sum + (item.hidden ? 0 : item.columns), 0);
+    const creation = this.#creationLabels;
+    const selected = this.#selectedCard !== null && !this.#selectedCard.dragging;
+    const total = items.reduce((sum, item) => sum + (item.hidden ? 0 : item.columns), creation ? 1 : 0);
     const columns = Math.max(1, Math.min(this.#availableColumns, maxColumns, total));
     const editable = this.#order.enabled, destination = this.#order.targetId;
     return html`
@@ -413,6 +470,12 @@ export class HaSectionsView extends LitElement {
               ${group && !this.#selectedCard?.dragging && this.#canReceive(group) ? html`<button class="transfer-destination" part="transfer-destination"
                 type="button" @click=${() => this.#requestTransfer(group, null)}>${item.transferLabel}</button>` : nothing}</div>`;
           })}
+          ${creation ? html`<button class="create-section" part="create-section" type="button"
+            aria-label=${selected ? creation.dropLabel : creation.label} title=${selected ? creation.dropLabel : creation.label}
+            ?data-create-card=${selected} @click=${this.#requestCreation}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3V3m10 0h8v8h-8V3M3 13h8v8H3v-8m13 0h2v3h3v2h-3v3h-2v-3h-3v-2h3v-3Z"></path></svg>
+            <span aria-hidden="true">${creation.dropLabel}</span>
+          </button>` : nothing}
         </div>
         <slot name="footer"></slot>
       </div>`;
@@ -432,6 +495,7 @@ declare global {
   interface HTMLElementTagNameMap {'vyp-ha-sections': HaSections; 'vyp-ha-sections-view': HaSectionsView;}
   interface HTMLElementEventMap {
     'ha-section-cards-reorder-request': SectionCardsReorderEvent;
+    'ha-section-create-request': SectionCreateEvent;
     'ha-section-card-transfer-request': SectionCardTransferEvent;
     'ha-sections-reorder-request': SectionsReorderEvent;
   }

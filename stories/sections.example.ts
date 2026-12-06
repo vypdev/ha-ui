@@ -4,7 +4,7 @@ import {cardState} from '@vypdev/ha-ui/card-contracts';
 import {headingState, stateDisplayState, tileState} from '@vypdev/ha-ui/dashboard-contracts';
 import {sectionsState, sectionsViewState, SECTION_COLUMNS, sectionSizePickerState,
   type SectionCardSize, type SectionSizeRequest, type SectionCardEditorPanel} from '@vypdev/ha-ui/sections-contracts';
-import type {SectionSizeEvent} from '@vypdev/ha-ui/sections';
+import type {SectionCardTransferEvent, SectionCreateEvent, SectionSizeEvent} from '@vypdev/ha-ui/sections';
 import type {SwitchChangeEvent} from '@vypdev/ha-ui/switch';
 import {switchState} from '@vypdev/ha-ui/switch-contracts';
 import {catalogExample} from './catalog-example.js';
@@ -23,6 +23,39 @@ const editorCopy = {
     precision: 'Precise sizing', fullWidth: 'Full width', autoHeight: 'Fit to content'},
   es: {recommended: 'Tamaño recomendado', dimensions: '6 columnas × 2 filas', columns: 'Columnas', rows: 'Filas',
     precision: 'Ajuste preciso', fullWidth: 'Ancho completo', autoHeight: 'Ajustar al contenido'},
+};
+
+const creationCopy = {
+  en: {label: 'Create section', dropLabel: 'Move card to a new section', section: 'Section', move: 'Move to', moveClimate: 'Move climate card'},
+  es: {label: 'Crear sección', dropLabel: 'Mover la tarjeta a una sección nueva', section: 'Sección', move: 'Mover a', moveClimate: 'Mover tarjeta de clima'},
+};
+
+export const renderEditableDashboard = (args: SectionsArgs, context: {globals: Record<string, unknown>}) => {
+  const {locale, theme} = catalogSettings(context.globals);
+  const text = copy[locale];
+  const {label, dropLabel, section, move, moveClimate} = creationCopy[locale];
+  return catalogExample({groups: [{id: 'climate', title: text.climate}], tileGroup: 'climate'}, (draft, update) => {
+    const create = ({detail}: SectionCreateEvent) => {
+      const id = `section-${draft.groups.length + 1}`;
+      const title = `${section} ${draft.groups.length + 1}`;
+      update({groups: [...draft.groups, {id, title}], tileGroup: detail.type === 'card' ? id : draft.tileGroup});
+    };
+    const view = sectionsViewState({label: text.dashboard, createSection: {label, dropLabel},
+      items: draft.groups.map(({id, title}) => ({id, transferLabel: `${move} ${title}`}))});
+    return html`<vyp-ha-sections-view .state=${view} data-vyp-ha-context="standalone" data-vyp-ha-theme=${theme}
+      lang=${locale} dir=${args.rtl ? 'rtl' : 'ltr'} @ha-section-create-request=${create}
+      @ha-section-card-transfer-request=${({detail}: SectionCardTransferEvent) => update({...draft, tileGroup: detail.toSectionId})}>
+      ${draft.groups.map(({id, title}) => {
+        const containsTile = draft.tileGroup === id;
+        const items = containsTile ? [{id: 'heading'}, {id: 'tile', reorderLabel: moveClimate, rows: 1}] : [{id: 'heading'}];
+        return html`<vyp-ha-sections slot=${id} .state=${sectionsState({items, layout: args.masonry ? 'masonry' : 'grid'})}>
+          <vyp-ha-heading slot="heading" .state=${headingState({id, label: title})}></vyp-ha-heading>
+          ${containsTile ? html`<vyp-ha-tile slot="tile" .state=${tileState({id: 'climate-tile', label: text.climate,
+            display: stateDisplayState({locale, state: {kind: 'text', value: text.temperature}})})}></vyp-ha-tile>` : nothing}
+        </vyp-ha-sections>`;
+      })}
+    </vyp-ha-sections-view>`;
+  });
 };
 
 interface EditorDraft {

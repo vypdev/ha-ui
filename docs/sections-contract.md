@@ -155,6 +155,35 @@ DOM node. The integration owns any persistence and can adapt the card's size
 to the new section. A destination must have space for another item and use a
 different ID for each of its existing cards.
 
+### Create a section
+
+Set `createSection` in `sectionsViewState` to expose the create button at the
+end of the grid. Both labels are localized by the app. A view with one
+participating section can already accept its movable cards at this destination.
+
+```ts
+view.state = sectionsViewState({
+  createSection: {label: 'Create section', dropLabel: 'Move card to a new section'},
+  items: [{id: 'climate', transferLabel: 'Move to climate'}],
+});
+```
+
+Activate the button to request a section without a card. Drag a card handle
+onto the button, or activate the handle and then the button with a second tap
+or the keyboard, to request a section containing that card. Escape cancels the
+selection. Provide localized `reorderInstructions` on the inner `Sections`
+when the app supplies its own instructions for this interaction.
+
+`ha-section-create-request` bubbles across shadow boundaries and is cancelable.
+Its frozen detail is `{type: 'empty'}` or `{type: 'card', cardId, fromSectionId}`.
+In React and Svelte, use `onCreateRequest`. In Vue and Angular, use
+`createRequest`. For a card request, add the new section and move the card's
+state and projection in one update. The integration chooses the new ID,
+title and any initial heading, and owns persistence. It can start a section
+configuration flow for an empty request. If the new section participates in
+card transfers, the view moves keyboard focus to the card's new handle when
+the app applies the change synchronously and focus remains available.
+
 ## Card-size picker
 
 Register `registerSectionSizePicker()` from `@vypdev/ha-ui/sections`. Use

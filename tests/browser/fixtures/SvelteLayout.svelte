@@ -26,7 +26,7 @@
 {#snippet header()}<h2>Dashboard header</h2>{/snippet}
 {#snippet footer()}<p>Dashboard footer</p>{/snippet}
 <SectionsView state={current.view??dashboardView} sections={current.otherSection ? {group,other} : {group}}
- {header} {footer} onReorderRequest={current.onSectionsReorder} onTransferRequest={current.onTransfer}/>
+ {header} {footer} onReorderRequest={current.onSectionsReorder} onTransferRequest={current.onTransfer} onCreateRequest={current.onCreate}/>
 <SectionsView state={emptyView}/>
 
 <Sections id="empty-sections" state={emptyDashboard}></Sections>
