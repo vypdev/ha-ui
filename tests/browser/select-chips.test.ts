@@ -55,6 +55,27 @@ test('inline chips wrap in option order without changing controlled selection or
  expect(labels()).toEqual(['Other']);
  expect(host.shadowRoot!.activeElement).toBe(trigger);
 });
+test('the add action centers each wrapped line of a right-to-left label',async()=>{
+ const name='أضف تسمية جديدة';
+ const {host,form}=await mount({chipLayout:'inline',label:name});
+ host.dir='rtl';
+ host.lang='ar';
+ form.style.width='115px';
+ host.value=[];
+ await host.updateComplete;
+ const trigger=page.elementLocator(host).getByRole('button',{name,exact:true}).element();
+ const label=trigger.querySelector('.multi-add-label')!;
+ const range=document.createRange();
+ range.selectNodeContents(label);
+ const lines=[...range.getClientRects()];
+ const bounds=label.getBoundingClientRect();
+ expect(lines.length).toBeGreaterThan(1);
+ expect(lines.some(line=>bounds.width-line.width>2)).toBe(true);
+ for(const line of lines){
+  expect(line.left-bounds.left).toBeCloseTo(bounds.right-line.right,0);
+ }
+ expect(trigger.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
+});
 test('decorated choices keep native-style paint and accessible controlled values',async()=>{
  const iconPath='M2 2H22V22Z';
  const {host,form,seen}=await mount({chipLayout:'inline',options:[
