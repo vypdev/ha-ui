@@ -243,7 +243,7 @@ export async function exerciseFrameworkSettings(page:Page){
  await entities.waitFor({state:'hidden'});
  await page.getByRole('button',{name:/^Installed entity picker Power meter/}).waitFor();
  for(const {type,query,option,value} of [
-  {type:'area',query:'ground',option:'Hall',value:'Hall'},
+  {type:'area',query:'ground',option:'Hall Ground floor',value:'Hall Ground floor'},
   {type:'icon',query:'mdi:lamp',option:'Lamp',value:'Lamp'},
   {type:'icon',query:'local:desk-lamp',option:'local:desk-lamp',value:'local:desk-lamp'},
   {type:'color',query:'#abc',option:'Custom color',value:'#aabbcc'},

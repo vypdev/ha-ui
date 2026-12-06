@@ -27,6 +27,12 @@ with the current `locale`. Stock interface messages are provided in English
 and Spanish and can be overridden with `labels`. Use `labels.clearSearch`
 for the accessible name of the search reset button.
 
+An area option can carry its translated floor name as `floor`. The picker
+shows it under the area name in the list and in the selected field, and
+includes it in search. The field keeps its accessible name when the area
+and floor occupy the two visible lines. Supply the floor from your area's
+metadata and continue to use the area ID as the accepted value.
+
 The value is an ID or `null`. If an accepted ID is missing from the current
 data, its literal identifier and a localized missing message stay visible.
 Unavailable options show their status and can still be selected. To prevent

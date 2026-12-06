@@ -14,6 +14,7 @@ export interface PickerOption {
   readonly disabled: boolean;
   readonly unavailable: boolean;
   readonly color?: string;
+  readonly floor?: string;
 }
 
 export interface PickerLabels {
@@ -140,8 +141,11 @@ function pickerLabels(raw: unknown, isSpanish: boolean, kind: PickerKind, title:
 }
 
 function option(kind: PickerKind, raw: unknown): PickerOption {
-  const {id: optionId, label: title, description = '', group = '', keywords = [], iconPath = null, disabled = false, unavailable = false, color} =
-    record(raw, ['id', 'label', 'description', 'group', 'keywords', 'iconPath', 'disabled', 'unavailable', ...(kind === 'color' ? ['color'] : [])]);
+  const keys = ['id', 'label', 'description', 'group', 'keywords', 'iconPath', 'disabled', 'unavailable'];
+  if (kind === 'color') keys.push('color');
+  if (kind === 'area') keys.push('floor');
+  const {id: optionId, label: title, description = '', group = '', keywords = [], iconPath = null, disabled = false,
+    unavailable = false, color, floor} = record(raw, keys);
   if (color !== undefined && (typeof color !== 'string' || pickerColorCss(color) === undefined)) throw new PickerInputError();
   let path: string | null;
   try {
@@ -153,6 +157,7 @@ function option(kind: PickerKind, raw: unknown): PickerOption {
     id: id(kind, optionId), label: label(title, 192), description: label(description, 384, true), group: label(group, 192, true),
     keywords: list(keywords, 16, item => label(item, 96)), iconPath: path, disabled: flag(disabled), unavailable: flag(unavailable),
     ...(color === undefined ? {} : {color: color as string}),
+    ...(floor === undefined ? {} : {floor: label(floor, 192)}),
   });
 }
 

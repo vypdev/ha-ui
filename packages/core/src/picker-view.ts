@@ -61,7 +61,8 @@ export function pickerIndex(state: PickerState): PickerIndex {
     kind, locale, entries: choices.map(option => {
       const id = fold(option.id, locale);
       const name = fold(option.label, locale);
-      return {option, id, name, fields: [id, name, ...[option.group, option.description, ...option.keywords].map(field => fold(field, locale))]};
+      const supportingFields = [option.group, option.description, option.floor ?? '', ...option.keywords];
+      return {option, id, name, fields: [id, name, ...supportingFields.map(field => fold(field, locale))]};
     }),
   };
 }
@@ -96,7 +97,8 @@ export function pickerView(index: PickerIndex, value: string, custom?: PickerOpt
   const detailedRowHeight = index.kind === 'color' || index.kind === 'generic' ? 65.6 : 64;
   let offset = 0, position = 0;
   const addOption = (option: PickerOption) => {
-    const row = {option, offset, height: option.description || option.unavailable ? detailedRowHeight : 48, position: ++position};
+    const height = option.floor ? 65.6 : option.description || option.unavailable ? detailedRowHeight : 48;
+    const row = {option, offset, height, position: ++position};
     rows.push(row);
     if (!option.disabled) selectable.push(row);
     offset += row.height;

@@ -407,6 +407,10 @@ export function registryAreas(copy: Copy, catalog?: RegistryFilterCatalog): read
   return catalog?.areas ?? areas.map(id => ({id, label: copy[id], floorId: id === 'workshop' ? undefined : 'ground'}));
 }
 
+export function registryFloors(copy: Copy, catalog?: RegistryFilterCatalog): RegistryFilterCatalog['floors'] {
+  return catalog?.floors ?? [{id: 'ground', label: copy.registryGroundFloor}];
+}
+
 export function effectiveDeviceArea(device: Device, devices: ReadonlyMap<string, Device>): string | null {
   return device.area ?? (device.parentDeviceId ? devices.get(device.parentDeviceId)?.area : null) ?? null;
 }

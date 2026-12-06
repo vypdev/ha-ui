@@ -1,4 +1,4 @@
-import {areaName, effectiveDeviceArea, registryAreaPath, registryAreas, registryLabelIcons, type Copy, type Device, type RegistryFilterCatalog, type RegistryLabel} from './model.js';
+import {areaName, effectiveDeviceArea, registryAreaPath, registryAreas, registryFloors, registryLabelIcons, type Copy, type Device, type RegistryFilterCatalog, type RegistryLabel} from './model.js';
 
 // Material Design Icons from Pictogrammers. See packages/core/NOTICE.
 const paths = {
@@ -28,7 +28,7 @@ export function createRegistryFilters(catalog: RegistryFilterCatalog | undefined
   }
 
   function locationOptions(devices: ReadonlyMap<string, Device>, copy: Copy) {
-    const floors: RegistryFilterCatalog['floors'] = catalog?.floors ?? [{id: 'ground', label: copy.registryGroundFloor}];
+    const floors = registryFloors(copy, catalog);
     const knownAreas = registryAreas(copy, catalog);
     const locations = new Map(knownAreas.map(area => [area.id, area]));
     for (const device of devices.values()) {

@@ -21131,6 +21131,23 @@
     "receiptSha256": {"baselineGzip": "6d5a6940c669b511d4d9ac7f7d187054ea00bf4534b7cf5fc1397f0a37c17d5c", "candidateGzip": "633b3b330623248970846b384832282aef82a6346b8ed6567d5ca2d5846d1557", "summary": "60806cebf649a90438e66e468d6eb2c30ab5abd62df5306ede199d8394409a3e", "nabuDivider": "f493226d3fef61dd383c5aa0218b734a32b985c53fc20738609ae909ea20a340", "sourceCoverage": "c7c2c236a7dffa42f62f3e86f47e5ac3d03d77fe28e582156dcd37bf41dc7709"},
     "remaining": "Whole-frame equality, a physical mobile safe area, the virtual keyboard and Companion require separate verification."
   },
+  "nativeAreaPickerFloor": {
+    "referenceCore": "2026.11.3",
+    "referenceFrontend": "20261028.8",
+    "referenceSources": ["https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-area-picker.ts", "https://github.com/home-assistant/frontend/blob/20261028.8/src/data/area/area_picker.ts"],
+    "baselineRevision": "cd659331a02a4aa28cf0336db43e43f9122e03d8",
+    "baselineCoreArchiveSha256": "f190372be324c4f6829285e5c7cf00d7ea5cfe959de42032e153b115559f1ab6",
+    "candidateCoreArchiveSha256": "b1cee6d590a206cf2c3a823e4bb0e83b9852d23285282db862119d3ce1bbb9c2",
+    "candidateCohort": "sha256:f615c4fec59efdb9e92b1640a3f5abf9b52ead595a236319b8b1f10f18b18c2a",
+    "archiveReproducedOnSecondPack": true,
+    "liveObservation": "The native Home Assistant Cloud device editor rendered a 14 px area name and a 12 px floor in a 56 CSS pixel field, with no visible overline. The editor was cancelled without saving.",
+    "change": "The installed area picker accepts a supplied floor name, includes it in search and displays it as supporting text. The device editor example supplies the translated floor from the registry catalog. Selection still carries the area ID.",
+    "matrix": {"pairs": 36, "browsers": ["Chromium 156.0.8078.4", "Firefox 157.0", "WebKit 27.2"], "viewportsCssPixels": [[1280, 800], [360, 800]], "themes": ["light", "dark"], "locales": ["en", "es", "ar"], "pageErrors": 0},
+    "results": {"equalClosedFieldTextGeometryAndComputedTypeColors": [36, 36], "closedFieldHeightCssPixels": 56, "preFilterRowsMeasured": 108, "maximumRowGeometryDeltaCssPixels": 0.015625, "matchingFloorSearchWhereBaselineHadNoResults": [36, 36], "matchingAcceptedAreaAndInstalledFocusRestoration": [36, 36]},
+    "sourceValidation": {"typeCheck": "passed", "sourceTestsPassed": 3207, "testFilesPassed": 234, "fullyCoveredAuthoredFiles": 289, "allFourCoverageMetricsPercent": 100},
+    "receiptSha256": {"matrixGzip": "0d4486c5511f343f811b0b6ca5665d57c11ec0427bcd712a4982c34474938584", "summary": "1d4492dcb6c1cf28aa974b240640e19b02a1f04c68b353ec8c40da1e6aad31ba", "sourceCoverage": "9aca8cabc7eb16dbfd20ca5454d80d4261cae331fe56e36655a7fa4d54fdf8b5", "nabuObservation": "98d8098b34f96461f3e6419ea2e6795bf42e22c74edc6f9ba698bea43d45228b"},
+    "remaining": "The geometry measurements cover an isolated area catalog. Whole-frame visual equality, physical touch, virtual keyboards and Companion require their own qualification."
+  },
   "packedMenuExecutionBudget": {
     "sourceRevision": "271cebebfde46df84548149a5c6e295a2981768d",
     "workflowJob": "https://github.com/vypdev/ha-ui/actions/runs/47326818126/job/145019981674",

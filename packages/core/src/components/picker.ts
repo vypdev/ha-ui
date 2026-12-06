@@ -490,7 +490,8 @@ export class HaPicker extends LitElement {
   }
 
   #detail(option: PickerOption, selectedGenericLabel = false): string {
-    return [selectedGenericLabel ? '' : option.description, option.unavailable ? this.#state!.labels.unavailable : ''].filter(Boolean).join(' · ');
+    const supportingText = selectedGenericLabel ? '' : option.floor ?? option.description;
+    return [supportingText, option.unavailable ? this.#state!.labels.unavailable : ''].filter(Boolean).join(' · ');
   }
 
   #leading(option: PickerOption | undefined, id: string) {
@@ -576,7 +577,7 @@ export class HaPicker extends LitElement {
           ?disabled=${disabled}>
           ${value === null ? nothing : this.#leading(selection, value)}
           <span class="copy">
-            ${topLabel ? nothing : html`<span id="picker-label" class="overline" ?hidden=${value === null}>${fieldLabel}</span>`}
+            ${topLabel ? nothing : html`<span id="picker-label" class="overline" ?hidden=${value === null || !!selection?.floor}>${fieldLabel}</span>`}
             <span class="copy" id="picker-value">
               <span class=${value === null ? 'placeholder' : ''}>${selection?.label ?? value ?? labels.placeholder}${value === null && !topLabel ? requiredMark : nothing}</span>
               ${detail ? html`<span class="detail">${detail}</span>` : nothing}

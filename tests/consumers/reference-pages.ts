@@ -318,7 +318,12 @@ async function exerciseStandalone(page: Page, url: string) {
   await table.getByRole('button', {name: `Actions · ${renamed}`}).click();
   await page.getByRole('menuitem', {name: 'Edit device'}).click();
   await page.waitForURL(editRoute);
-  await dialog.getByRole('button', {name: 'Area Hall'}).click();
+  await dialog.getByRole('button', {name: 'Area Hall Ground floor', exact: true}).click();
+  const areaSearch = dialog.getByRole('combobox', {name: 'Search', exact: true});
+  await areaSearch.fill('Ground floor');
+  await dialog.getByRole('option', {name: 'Hall Ground floor', exact: true}).waitFor();
+  assert.equal(await dialog.getByRole('option', {name: 'Workshop', exact: true}).count(), 0);
+  await areaSearch.fill('Workshop');
   await dialog.getByRole('option', {name: 'Workshop'}).click();
   await dialog.getByRole('button', {name: 'Area Workshop'}).waitFor();
   await dialog.getByRole('button', {name: 'Cancel'}).click();

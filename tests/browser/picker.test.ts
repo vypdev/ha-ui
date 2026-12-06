@@ -343,6 +343,33 @@ test('matches name, description, alias or ID, skips disabled rows and retains st
   expect(element.shadowRoot?.activeElement?.className).toBe('trigger');
 });
 
+test('shows an area and its floor in the native two-line field and finds the area by floor', async () => {
+  const state = areaPickerState({label: 'Area', value: 'porch', options: [
+    {id: 'porch', label: 'Porch'}, {id: 'utility', label: 'Utility room', floor: 'Sótano'},
+  ]});
+  const element = await mount(state);
+  const root = element.shadowRoot!;
+  const accepted = vi.fn();
+  element.addEventListener('ha-picker-request', event => {
+    accepted(event.detail);
+    element.state = {...state, value: event.detail.value};
+  });
+  expect(root.querySelector<HTMLElement>('.overline')!.hidden).toBe(false);
+  await button('Area Porch').click();
+  await userEvent.fill(search('Search'), 'sotano');
+  await expect.element(match('Utility room Sótano')).toBeVisible();
+  await expect.element(match('Porch')).not.toBeInTheDocument();
+  await userEvent.keyboard('{Enter}');
+  expect(accepted).toHaveBeenCalledExactlyOnceWith({kind: 'area', reason: 'select', value: 'utility'});
+  await expect.element(button('Area Utility room Sótano')).toBeVisible();
+  expect(root.activeElement).toBe(root.querySelector('.trigger'));
+  expect(root.querySelector<HTMLElement>('.overline')!.hidden).toBe(true);
+  expect(root.querySelector('.field')!.getBoundingClientRect().height).toBe(56);
+  await button('Clear selection').click();
+  expect(element.state?.value).toBeNull();
+  expect(root.querySelector('.field .detail')).toBeNull();
+});
+
 test('renders missing and empty area data, reuses the query across layout changes and closes safely', async () => {
   const element = await mount(areaPickerState({label: 'Area', value: 'missing', options: []}), 360, 760);
   element.dir = 'rtl';

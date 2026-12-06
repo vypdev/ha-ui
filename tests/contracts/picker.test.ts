@@ -73,6 +73,20 @@ function optionRows(index: ReturnType<typeof pickerIndex>, query: string): Picke
   return pickerView(index, query).rows.filter((row): row is PickerOptionRow => 'option' in row);
 }
 
+test('keeps the floor as searchable area metadata and validates it at the contract boundary', () => {
+  const state = areaPickerState({label: 'Área', locale: 'es', value: 'utility', options: [
+    {id: 'utility', label: 'Lavadero', floor: 'Sótano', description: 'Servicios'},
+    {id: 'porch', label: 'Porche'},
+  ]});
+  expect(pickerState(state).options).toBe(state.options);
+  expect(optionRows(pickerIndex(state), 'SOTANO Servicios')).toMatchObject([{height: 65.6, option: {id: 'utility', floor: 'Sótano'}}]);
+  expect(optionRows(pickerIndex(state), 'Porche')).toMatchObject([{height: 48, option: {id: 'porch'}}]);
+  for (const floor of ['', 'Basement\n', null, 2, 'a'.repeat(193)]) {
+    expect(() => areaPickerState({label: 'Area', options: [{id: 'utility', label: 'Utility', floor}]})).toThrow(PickerInputError);
+  }
+  expect(() => genericPickerState({label: 'Item', options: [{id: 'utility', label: 'Utility', floor: 'Basement'}]})).toThrow(PickerInputError);
+});
+
 test('preserves application IDs and ordered supporting data for a generic picker', () => {
   const state = genericPickerState({label: 'Zona horaria', locale: 'es', value: 'Europe/Madrid', clearable: false, options: [
     {id: 'Europe/Madrid', label: 'Madrid', description: 'Hora central europea', keywords: ['CET']},

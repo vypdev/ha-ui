@@ -10,7 +10,7 @@ import {opaquePickerColor} from '@vypdev/ha-ui/picker';
 import {selectState, type SelectActionDetail} from '@vypdev/ha-ui/select-contracts';
 import {switchState} from '@vypdev/ha-ui/switch-contracts';
 import {textAreaState} from '@vypdev/ha-ui/textarea-contracts';
-import {areaName, effectiveDeviceArea, orderedDeviceIntegrations, registryAreaPath, registryAreas, registryLabelIcons, routeHref, temperaturePath, type Copy, type Device,
+import {areaName, effectiveDeviceArea, orderedDeviceIntegrations, registryAreaPath, registryAreas, registryFloors, registryLabelIcons, routeHref, temperaturePath, type Copy, type Device,
   type DeviceRegistration, type RegistryFilterCatalog, type RegistryLabel, type Route, type createLabelRegistry} from './model.js';
 import {createLabelEditor} from './label-view.js';
 import {createRegistryArtwork, createRegistryView, icon} from './registry-view.js';
@@ -37,9 +37,12 @@ function createFields(document: Document, editable: boolean, catalog?: RegistryF
     if (name.value !== device.name) name.value = device.name;
     name.disabled = pending;
     if (editable) {
+      const floors = new Map(registryFloors(copy, catalog).map(({id, label}) => [id, label]));
       picker.state = areaPickerState({label: copy.area, value: device.area, locale, disabled: pending,
         labels: {placeholder: copy.area},
-        options: registryAreas(copy, catalog).map(({id, label, iconPath}) => ({id, label, iconPath}))});
+        options: registryAreas(copy, catalog).map(({id, label, iconPath, floorId}) => ({
+          id, label, iconPath, floor: floorId ? floors.get(floorId) : undefined,
+        }))});
     } else {
       area.state = textFieldState({label: copy.area, readOnly: true});
       area.value = registryAreas(copy, catalog).find(item => item.id === device.area)?.label ?? areaName(copy, device.area);
