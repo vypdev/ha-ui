@@ -1053,7 +1053,8 @@ async function exerciseSameDocument(page: Page, url: string) {
     [235, true, true]);
   await second.getByRole('table').waitFor();
   await page.getByRole('button', {name: 'Switch first to Arabic', exact: true}).click();
-  await registry.getByRole('heading', {name: 'معلومات الجهاز', exact: true}).waitFor();
+  await first.getByRole('button', {name: 'تعديل الإعدادات', exact: true}).waitFor();
+  await registry.getByRole('heading', {name: 'Device info', exact: true}).waitFor();
   assert.equal(await first.getAttribute('lang'), 'ar');
   assert.equal(await first.getAttribute('dir'), 'rtl');
   assert.equal(await second.getAttribute('lang'), 'en');
@@ -1078,8 +1079,11 @@ async function exerciseArabicStandalone(page: Page, url: string) {
     assert.equal(await root.getAttribute('lang'), 'ar');
     assert.equal(await root.getAttribute('dir'), 'rtl');
     await root.getByRole('searchbox', {name: 'البحث في الأجهزة', exact: true}).waitFor();
+    const navigation = root.getByRole('navigation', {name: 'الأجهزة والخدمات', exact: true});
+    await navigation.getByRole('link', {name: 'تكاملات', exact: true}).waitFor();
+    await navigation.getByRole('link', {name: 'المساعدين', exact: true}).waitFor();
     await row.click();
-    await root.getByRole('heading', {name: 'معلومات الجهاز', exact: true}).waitFor();
+    await root.getByRole('heading', {name: 'Device info', exact: true}).waitFor();
     const edit = root.getByRole('button', {name: 'تعديل الإعدادات', exact: true});
     await edit.press('Enter');
     const dialog = root.locator('vyp-ha-dialog').filter({has: page.locator('form.reference-editor-fields')});
