@@ -10,6 +10,18 @@
 
 [data-vyp-ha-context=standalone] .reference-device-list::part(frame) {border-block-end: 0;}
 
+/* Keep the action in view when the registry's minimum height exceeds the window. */
+vyp-ha-app-shell:has(> .reference-configuration-content[data-standalone])::part(floating-actions) {
+  position: fixed;
+}
+
+@media (height < 300px) {
+  /* The compact table can be taller than the viewport and cover the action. */
+  vyp-ha-app-shell:has(> .reference-configuration-content[data-standalone])::part(floating-actions) {
+    z-index: 3;
+  }
+}
+
 vyp-ha-app-shell:has(.reference-device-list[data-reference-registry-list])::part(main) {
   background-color: var(--ha-data-table-background, var(--data-table-background-color,
     var(--vyp-ha-surface-raised, var(--card-background-color, #fff))));
@@ -123,6 +135,9 @@ vyp-ha-app-shell:has(.reference-device-list[data-reference-registry-list])::part
 @container reference-configuration (width > 870px) {
   [data-vyp-ha-context=standalone] .reference-device-list[data-reference-registry-list] {
     --ha-data-table-frame-height: var(--ha-data-table-frame-max-height);
+  }
+  vyp-ha-app-shell:has(> .reference-configuration-content[data-standalone])::part(floating-actions) {
+    z-index: 4;
   }
   [data-vyp-ha-context=standalone] > vyp-ha-app-shell:has(.reference-device-list[data-reference-registry-list])::part(main) {
     /* The viewport background remains visible below the registry's scroll frame. */

@@ -1752,6 +1752,10 @@ async function exerciseRegistryScroll(page: Page, parent: string, url: string) {
     const query = scope.getByRole('searchbox', {name: 'Search devices'});
     await body.waitFor();
     const surface = await assertRegistrySurface(scope);
+    if (framed) {
+      const actions = scope.locator('vyp-ha-app-shell').locator('[part=floating-actions]');
+      assert.equal(await actions.evaluate(element => getComputedStyle(element).position), 'absolute');
+    }
     assert.equal(await table.getByRole('button', {name: 'Next page'}).count(), 0);
     assert.equal(await scope.locator('.data-row').count(), 62);
     await query.fill('Fixture');
@@ -2084,10 +2088,23 @@ async function exerciseRegistryAdd(page: Page, url: string) {
     return [innerWidth - box.right, innerHeight - box.bottom, box.height].map(value => Number(value.toFixed(3)));
   });
   assert.deepEqual(await offset(), [16, 84, 48]);
-  await trigger.press('Enter');
   const chooserSurface = page.getByRole('dialog', {name: 'Select brand', exact: true});
   const chooser = page.locator('.reference-brand-dialog');
   const brandSearch = chooser.getByRole('searchbox', {name: 'Search for a brand name', exact: true});
+  for (const [width, height, bottomInset] of [[870, 200, 84], [871, 100, 16]]) {
+    await page.setViewportSize({width, height});
+    await page.waitForFunction(inset => {
+      const bounds = document.querySelector('.reference-add-device')?.getBoundingClientRect();
+      return bounds && bounds.height === 48 && innerHeight - bounds.bottom === inset;
+    }, bottomInset);
+    assert.deepEqual(await offset(), [16, bottomInset, 48]);
+    await trigger.click({position: {x: 36, y: 8}});
+    await chooserSurface.waitFor();
+    await page.keyboard.press('Escape');
+    await chooserSurface.waitFor({state: 'hidden'});
+  }
+  await page.setViewportSize({width: 320, height: 760});
+  await trigger.press('Enter');
   await chooserSurface.waitFor();
   assert.equal(await brandSearch.evaluate(el => el.matches(':focus')), false);
   const chooserBounds = await chooserSurface.boundingBox();
@@ -2138,9 +2155,15 @@ async function exerciseRegistryAdd(page: Page, url: string) {
     }, bottomInset);
     assert.deepEqual(await iconSize(), [24, 24]);
   }
-  await page.setViewportSize({width: 1280, height: 760});
+  await page.setViewportSize({width: 1280, height: 200});
   await page.goto(url + '?list=registry&locale=es&dir=rtl');
-  await page.getByRole('button', {name: 'Añadir dispositivo', exact: true}).click();
+  const translated = page.getByRole('button', {name: 'Añadir dispositivo', exact: true});
+  await translated.waitFor();
+  await page.waitForFunction(() => {
+    const bounds = document.querySelector('.reference-add-device')?.getBoundingClientRect();
+    return bounds && bounds.left === 16 && innerHeight - bounds.bottom === 16;
+  });
+  await translated.click();
   await page.getByRole('dialog', {name: 'Seleccionar marca', exact: true}).waitFor();
   await chooser.getByRole('searchbox', {name: 'Buscar un nombre de marca', exact: true}).fill('zigbee');
   await chooser.getByRole('button', {name: 'Limpiar', exact: true}).waitFor();
