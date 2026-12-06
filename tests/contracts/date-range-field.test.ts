@@ -89,8 +89,13 @@ test('formats toolbar ranges like History and validates the optional appearance'
   const value = dateRangeValue({start: {date: '2024-12-31', time: '23:30'}, end: {date: '2025-01-01', time: '08:05'}})!;
   const toolbar = dateRangeFieldState({label, locale: 'en-US', timePicker: true, today: '2025-01-02', appearance: 'toolbar'});
   expect(formatDateRange(value, toolbar)).toBe('Dec 31, 2024, 11:30 PM – Jan 1, 8:05 AM');
+  expect(formatDateRange(value, {...toolbar, clock: 24})).toBe('Dec 31, 2024, 23:30 – Jan 1, 08:05');
+  expect(formatDateRange(value, {...toolbar, locale: 'es-ES', clock: 12})).toMatch(/8:05 a\.\s*m\./u);
+  expect(formatDateRange(value, {...toolbar, locale: 'es-ES'})).toContain('08:05');
   const current = dateRangeFieldState({label, locale: 'en-US', appearance: 'toolbar'});
   expect(formatDateRange(value, current)).toContain('Dec 31');
   expect(dateRangeFieldState({label}).appearance).toBe('field');
+  expect(dateRangeFieldState({label}).clock).toBe('locale');
+  expect(() => dateRangeFieldState({label, clock: '24'})).toThrow('invalid_date_range');
   expect(() => dateRangeFieldState({label, appearance: 'pill'})).toThrow('invalid_date_range');
 });

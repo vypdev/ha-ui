@@ -114,7 +114,8 @@ test('uses the History toolbar order, logical anchoring and a tablet preset colu
   expect(surface().getBoundingClientRect().left).toBe(trigger.getBoundingClientRect().left);
   expect(surface().getBoundingClientRect().top).toBe(trigger.getBoundingClientRect().bottom);
   expect(surfaceShadow()).toBe('rgb(1, 2, 3) 0px 0px 3px 0px');
-  expect(getComputedStyle(shadow(field).querySelector('.month-name')!).lineHeight).toBe('22.4px');
+  const monthStyle = getComputedStyle(shadow(field).querySelector('.month-name')!);
+  expect([monthStyle.lineHeight, monthStyle.whiteSpace]).toEqual(['22.4px', 'normal']);
   await userEvent.keyboard('{Escape}');
   expect(shadow(field).activeElement).toBe(trigger);
 
@@ -133,7 +134,8 @@ test('uses the History toolbar order, logical anchoring and a tablet preset colu
   expect(surfaceShadow()).toBe('rgb(1, 2, 3) 0px 0px 3px 0px');
   expect(shadow(field).querySelector('.presets')?.getBoundingClientRect().width).toBeCloseTo(231.4, 1);
   const presetStyle = getComputedStyle(shadow(field).querySelector('.preset')!);
-  expect([presetStyle.paddingInlineStart, presetStyle.paddingInlineEnd]).toEqual(['20px', '20px']);
+  expect([presetStyle.paddingInlineStart, presetStyle.paddingInlineEnd, presetStyle.letterSpacing]).toEqual(['16px', '16px', 'normal']);
+  expect(getComputedStyle(shadow(field).querySelector('.preset-list')!).paddingBlockStart).toBe('0px');
   await click(field, '.preset');
   expect(new FormData(form).get('window')).toBe(dateRangeFormValue(preset.value));
 
@@ -147,6 +149,39 @@ test('uses the History toolbar order, logical anchoring and a tablet preset colu
   expect(row.querySelectorAll('button')).toHaveLength(1);
   await click(field, '#trigger');
   expect(getComputedStyle(shadow(field).querySelector('.picker')!).paddingBlockStart).toBe('0px');
+});
+
+test('updates the History clock in the caption and both inputs without changing a time draft', async () => {
+  const original = dateRangeValue({start: {...seed.start, time: '08:05'}, end: {...seed.end, time: '16:50'}})!;
+  const {field, form, trigger} = await mount({appearance: 'toolbar', locale: 'en-US', timePicker: true, clock: 24}, original);
+  accept(field);
+  expect(trigger.textContent).toContain('08:05');
+  expect(trigger.textContent).toContain('16:50');
+  await click(field, '#trigger');
+
+  const times = [...shadow(field).querySelectorAll('vyp-ha-time-field')];
+  await Promise.all(times.map(time => time.updateComplete));
+  const hours = times.map(time => time.shadowRoot!.querySelector<HTMLInputElement>('#hour')!);
+  expect(hours.map(hour => hour.max)).toEqual(['23', '23']);
+  const endMinute = times[1].shadowRoot!.querySelector<HTMLInputElement>('#minute')!;
+  endMinute.focus();
+  endMinute.value = '51';
+  endMinute.dispatchEvent(new Event('change', {bubbles: true}));
+  await field.updateComplete;
+
+  field.state = {...field.state, clock: 12};
+  await field.updateComplete;
+  await Promise.all(times.map(time => time.updateComplete));
+  expect(hours.map(hour => hour.max)).toEqual(['12', '12']);
+  expect(hours.map(hour => hour.value)).toEqual(['8', '4']);
+  expect(times.map(time => time.shadowRoot!.querySelector('vyp-ha-select')!.value)).toEqual(['AM', 'PM']);
+  expect(times[1].shadowRoot!.activeElement).toBe(endMinute);
+  expect(endMinute.value).toBe('51');
+  expect(trigger.textContent).toContain('4:50 PM');
+  expect(new FormData(form).get('window')).toBe(dateRangeFormValue(original));
+  await click(field, '.confirm');
+  expect(field.value?.end.time).toBe('16:51');
+  expect(trigger.textContent).toContain('4:51 PM');
 });
 
 test('realigns the open History popover when its host changes reading direction', async () => {

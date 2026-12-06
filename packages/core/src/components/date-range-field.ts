@@ -95,7 +95,6 @@ export class HaDateRangeField extends LitElement {
     [data-mode=anchored] .surface[data-toolbar] .month-navigation .icon { inline-size: 48px; max-inline-size: 16%; }
     [data-mode=anchored] .surface[data-toolbar] .month-name {
       margin-inline-start: 48px;
-      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
@@ -114,10 +113,9 @@ export class HaDateRangeField extends LitElement {
       border-inline-end: 0;
       border-right: var(--ha-border-width-sm, 1px) solid var(--divider-color, #d5d5d5);
     }
+    .surface[data-toolbar] .preset-list { padding-block: 0; }
     .surface[data-toolbar] .preset {
-      padding-inline: var(--mdc-list-side-padding-left, var(--mdc-list-side-padding, 20px))
-        var(--mdc-list-side-padding-right, var(--mdc-list-side-padding, 20px));
-      letter-spacing: .009375em;
+      padding-inline: var(--ha-row-item-padding-inline, var(--ha-space-4, 16px));
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -152,7 +150,6 @@ export class HaDateRangeField extends LitElement {
       [data-mode=anchored] .surface[data-toolbar] .range { flex: none; }
       [data-mode=anchored] .surface[data-toolbar][data-presets] .range { max-inline-size: 100%; }
       [data-mode=anchored] .surface[data-toolbar] .month-navigation { min-inline-size: 0; }
-      [data-mode=anchored] .surface[data-toolbar] .month-name { white-space: normal; }
     }
   `];
 
@@ -340,9 +337,9 @@ export class HaDateRangeField extends LitElement {
   }
   #preset(preset: DateRangePreset) { this.#finish(preset.value, 'preset', preset.id); }
   #time(endpoint: Endpoint, picker: RangePicker) {
-    const {labels, locale, appearance} = this.state;
+    const {labels, locale, clock, appearance} = this.state;
     return html`<vyp-ha-time-field .state=${timeFieldState({label: endpoint === 'start' ? labels.startTime : labels.endTime,
-      locale, step: 'any', placeholderLabels: appearance === 'toolbar'})}
+      locale, clock, step: 'any', placeholderLabels: appearance === 'toolbar'})}
       .value=${picker.times[endpoint]} @ha-time-value-request=${(event: TimeFieldEvent) => {
         event.stopPropagation();
         if (event.defaultPrevented) return;

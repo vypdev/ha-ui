@@ -158,7 +158,7 @@ export function timeFieldValidity(value: TimeFieldValue, state: TimeFieldState) 
   return Object.freeze({flags: Object.freeze(flags), message});
 }
 
-export function timeFieldClock(state: TimeFieldState): 12 | 24 {
+export function timeFieldClock(state: Pick<TimeFieldState, 'clock' | 'locale'>): 12 | 24 {
   if (state.clock !== 'locale') return state.clock;
   const cycle = new Intl.DateTimeFormat(state.locale, {hour: 'numeric'}).resolvedOptions().hourCycle;
   return cycle === 'h11' || cycle === 'h12' ? 12 : 24;
