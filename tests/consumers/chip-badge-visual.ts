@@ -96,7 +96,7 @@ async function revisitFocusedAssistChip(page:Page) {
  assert.equal(await button.evaluate(element=>element.matches(':focus-visible:not(:hover)')),true);
 }
 
-type FocusCapture = {kind:'first-tab-full-raster';browser:Browser} | {kind:'keyboard-reentry'};
+type FocusCapture = {kind:'first-tab-full-raster';browser:Browser} | {kind:'first-tab-default'} | {kind:'keyboard-reentry'};
 
 async function returnToAssistChip(page:Page){
  await page.keyboard.press('Shift+Tab');
@@ -229,11 +229,12 @@ export async function exerciseChipFirstTab(original:Page,candidate:Page,output:s
  const browser=await chromium.launch({args});
  try{
   const states=chipVisualStates.filter(state=>state.kind==='assist'&&state.focus);
-  const frames=[],keyboardReentryFrames=[];
+  const frames=[],defaultFirstTabFrames=[],keyboardReentryFrames=[];
   for(const state of states){
    frames.push(await exerciseCompactState(original,candidate,output,engine,theme,'chip',state,{kind:'first-tab-full-raster',browser}));
+   defaultFirstTabFrames.push(await exerciseCompactState(original,candidate,output,engine,theme,'chip',state,{kind:'first-tab-default'}));
    keyboardReentryFrames.push(await exerciseCompactState(original,candidate,output,engine,theme,'chip',state,{kind:'keyboard-reentry'}));
   }
-  return {args,frames,keyboardReentryFrames};
+  return {args,frames,defaultFirstTabFrames,keyboardReentryFrames};
  }finally{await browser.close();}
 }

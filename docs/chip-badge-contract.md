@@ -160,7 +160,7 @@ tested positions. Both the viewport and root captures matched. When the
 document fit the viewport, some pairs still differed by one or two pixels
 with the same computed focus style and bounds. [Document-height evidence](evidence/native-ui-kit.json)
 
-A replay with the current Core package compared the first Tab across all four
+An earlier replay compared the first Tab across all four
 Assist variations in both themes and four surrounding repaint sequences.
 Chromium/Linux matched 2 of 32 original frames with default rasterization and
 32 of 32 with full rasterization. The default differences affected at most two
@@ -170,6 +170,15 @@ run. Two prototype focus rings built with a rounded border differed from the
 original in every comparison, reaching 240 changed pixels with ordinary paint
 and 743 with a separate compositing layer. The native outline remains in use.
 [Current focus ring evidence](evidence/native-ui-kit.json)
+
+The installed correction matches Home Assistant on the first Tab in all eight
+windowed Chromium/Linux comparisons at DPR 1 and all eight at DPR 2. At DPR 1.25,
+seven of eight first frames matched. The remaining dark RTL frame differs by
+one pixel, with a peak of two RGB levels per channel. All 24 pairs matched after
+pointer exit. The correction seeds a paint item below ordinary color-channel
+precision before the first focus and uses the existing native outline. The
+keyboard reentry check still compares the whole frame with the original.
+[First-Tab correction evidence](evidence/native-ui-kit.json)
 
 The installed outline also matched the original's post-hover frame on the
 first Tab in all eight cases in Chromium 156 and Chrome Canary 161 on Linux.

@@ -14635,6 +14635,32 @@
     "receiptSha256": {"chip": "10356c395ef64c81e4a9603f7400020c3f606f14271f75477536ff56e0895002", "badge": "66b64d1316cce4278b98533ff559f7c607f252391fda27c98f56519f41f25c20"},
     "remaining": "Default Chromium first-Tab raster variation, final-revision remote qualification and real-device validation stay open."
   },
+  "chipFirstTabRasterCorrection": {
+    "case": "HAUI-NativeKit-I46-C028",
+    "baselineRevision": "20565d0a4a0f93a0fcac0bc28a57d8eb2f706f99",
+    "chipSourceSha256": "f77aa20a1ec71c136649dec8f5cacb95f188f14e8e17eaabcb2b61b34eac65b0",
+    "componentCohort": "sha256:2c267dc72466c80be64e0430c73c44561a1c384259eccd54f4aa3aa270d9ae16",
+    "installedCoreSha256": "8ec97a11acd21acbf7226e6350e174c898ed0bb9fcac9df93add599cf6eb9541",
+    "original": "Independent Home Assistant Frontend 20261028.8, original asset identity recorded before either build.",
+    "runtime": "Chromium 156.0.8078.80 on Linux ARM64, X11, SwiftShader, trusted Tab, default partial raster, decoded full-frame RGBA.",
+    "diagnosis": "Early compositor traces retained the first-frame discrepancy in seven of eight matched controls and reported identical invalidation regions for the original and installed Assist Chip in all eight. Changing nearby painted content changed the affected pixel. Starting the compositor trace late also changed the original frame in a control.",
+    "correction": "The Assist button paints a tiny, nearly transparent item after its initial style is rendered. The item is removed at the first focus and remains absent on reentry. The native focus outline, pointer event handling and forced-colors focus treatment are preserved.",
+    "observations": {
+      "themes": ["light", "dark"],
+      "variants": ["assist-focus", "assist-icon-focus", "assist-long-narrow-focus", "assist-rtl-focus"],
+      "windowedFirstTabExact": {"dpr1": 8, "dpr1.25": 7, "dpr2": 8},
+      "windowedFirstTabCompared": {"dpr1": 8, "dpr1.25": 8, "dpr2": 8},
+      "windowedAfterPointerExitExact": 24,
+      "restExactAtDpr1": 8,
+      "baselineFirstTabExactAtDpr1.25": 1,
+      "defaultHeadlessFirstTabExact": 8,
+      "defaultHeadlessKeyboardReentryExact": 8,
+      "exactChipAndBadgeVisualsAcrossThreeEngines": 228,
+      "sourceTestsPassed": 3238,
+      "fractionalResidual": {"dpr": 1.25, "theme": "dark", "direction": "rtl", "changedPixels": 1, "peakRgbDelta": 2}
+    },
+    "remaining": "The dark RTL fractional-density case, physical Linux graphics, physical mobile and Companion qualification require separate evidence."
+  },
   "chipKeyboardFocusCurrentQualification": {
     "referenceFrontend": "20261028.8",
     "packedSource": "9218dc8244037184b315b761f0f675aded546412",

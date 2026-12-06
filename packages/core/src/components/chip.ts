@@ -33,12 +33,21 @@ export class HaChip extends LitElement {
     .remove{flex:none;padding:0;width:calc(var(--ha-chip-icon-size,18px) + 2 * var(--ha-space-2,8px));height:var(--ha-button-height,32px);min-height:var(--ha-button-height,32px);border-start-start-radius:0;border-end-start-radius:0;}
     .input .primary,.input .content{padding-inline-end:0;border-start-end-radius:0;border-end-end-radius:0;}
     .button::after{content:'';position:absolute;inset:-8px 0;}
+    /* Chromium's partial raster can quantize the first Assist focus outline
+       differently after an empty paint. Keep a paint item in its interior
+       before focus, below the precision of the rendered color channels. */
+    .assist .primary:not(:disabled,:focus-visible,[data-has-focused])::before{
+      content:'';position:absolute;left:2px;top:calc(50% - 1px);width:1px;height:1px;
+      pointer-events:none;background-color:rgb(0 0 0 / .00001);
+      transition:background-color 1ms step-end;
+      @starting-style{background-color:transparent;}
+    }
     .button:focus-visible{outline:var(--ha-focus-ring-width,2px) solid var(--ha-focus-ring-color,var(--ha-color-focus,#989898));outline-offset:var(--ha-focus-ring-offset,2px);}
     .disabled .label,.disabled .icon{opacity:.38;}
     .button:disabled{cursor:not-allowed;}
     @media(hover:hover){.button:hover:not(:disabled){background-color:var(--wa-color-fill-quiet);}}
     .button:active:not(:disabled){background-color:color-mix(in oklab,var(--wa-color-fill-quiet),var(--wa-color-mix-active));}
-    @media(forced-colors:active){.container::before{background:none;}.container::after{border:1px solid ButtonText;}.selected::after{border-width:2px;}.disabled{color:GrayText;}.button:focus-visible{outline-color:Highlight;}}
+    @media(forced-colors:active){.container::before{background:none;}.container::after{border:1px solid ButtonText;}.selected::after{border-width:2px;}.disabled{color:GrayText;}.button:focus-visible{outline-color:Highlight;}.assist .primary:not(:disabled,:focus-visible,[data-has-focused])::before{content:none;}}
   `;
   #state: ChipState | undefined;
   #rendered: ChipState | undefined;
@@ -72,6 +81,9 @@ export class HaChip extends LitElement {
     if (!this.dispatchEvent(new CustomEvent('ha-chip-request', {detail, bubbles: true, composed: true, cancelable: true}))) event.preventDefault();
   }
   #trailingFocusChanged = (): void => {this.requestUpdate();};
+  #rememberInitialFocus(event: FocusEvent): void {
+    (event.currentTarget as HTMLButtonElement).setAttribute('data-has-focused', '');
+  }
   #key = (event: KeyboardEvent): void => {
     if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey
       || this.#state?.disabled || event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
@@ -90,7 +102,8 @@ export class HaChip extends LitElement {
     const path = state.kind === 'filter' && state.selected ? 'M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z' : state.iconPath;
     const content = html`${path === null ? nothing : this.#icon(path)}<span class="label" part="label">${state.label}</span>`;
     return html`<div class="container ${state.kind} ${state.selected ? 'selected' : ''} ${state.disabled ? 'disabled' : ''} ${path === null ? '' : 'has-icon'}" part="surface" @keydown=${this.#key}>
-      ${state.kind === 'status' || state.removeOnly ? html`<span class="content">${content}</span>` : html`<button class="button primary" part="primary" type="button" ?disabled=${state.disabled} aria-pressed=${state.kind === 'filter' ? String(state.selected) : nothing} tabindex=${trailingFocused ? -1 : 0} @click=${(event: MouseEvent) => this.#request(event, state, state.kind === 'filter' ? 'select' : 'press')}>${content}</button>`}
+      ${state.kind === 'status' || state.removeOnly ? html`<span class="content">${content}</span>` : html`<button class="button primary" part="primary" type="button" ?disabled=${state.disabled} aria-pressed=${state.kind === 'filter' ? String(state.selected) : nothing} tabindex=${trailingFocused ? -1 : 0}
+        @focus=${state.kind === 'assist' ? this.#rememberInitialFocus : nothing} @click=${(event: MouseEvent) => this.#request(event, state, state.kind === 'filter' ? 'select' : 'press')}>${content}</button>`}
       ${state.kind === 'input' ? html`<button class="button remove" part="remove-button" type="button" ?disabled=${state.disabled} aria-label=${state.removeLabel} tabindex=${state.removeOnly ? 0 : -1} @focus=${this.#trailingFocusChanged} @blur=${this.#trailingFocusChanged} @click=${(event: MouseEvent) => this.#request(event, state, 'remove')}>${this.#icon('M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z')}</button>` : nothing}
     </div>`;
   }
