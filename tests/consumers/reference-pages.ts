@@ -1086,6 +1086,9 @@ async function exerciseArabicStandalone(page: Page, url: string) {
     const surface = dialog.getByRole('dialog', {name: 'Workshop temperature sensor', exact: true});
     await surface.waitFor();
     await dialog.getByRole('textbox', {name: 'الإسم', exact: true}).waitFor();
+    await dialog.getByRole('switch', {name: 'تمكين جهاز', exact: true}).waitFor();
+    assert.equal(await dialog.locator('.reference-registry-switch .reference-device-secondary').textContent(),
+      'لن يتم عرض الأجهزة والخدمات المعطلة، وسيتم تعطيل الكيانات التابعة لها أيضًا.');
     await dialog.getByRole('button', {name: 'مسح التحديد', exact: true}).waitFor();
     await dialog.getByRole('button', {name: 'إلغاء', exact: true}).click();
     await surface.waitFor({state: 'hidden'});
