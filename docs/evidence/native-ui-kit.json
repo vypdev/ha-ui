@@ -21618,6 +21618,16 @@
     "installedVerification": {"engines": ["Chromium 156.0.8078.4", "Firefox 157.0", "WebKit 27.2"], "pages": ["list", "detail", "edit"], "pageContexts": ["standalone", "same document", "separately served frame"], "linkedCardGeometryCases": 6, "geometryToleranceCssPixels": 0.1},
     "scope": "The geometry comparison uses the installed card with fictional data, Spanish, dark theme and RTL. Whole-screen pixel equality and physical Companion remain open."
   },
+  "registryChildAndConnectedDevicesCards": {
+    "baselineRevision": "5363462ec842ee68282d49384d398a9358a0a10f",
+    "coreArchiveSha256": "4b9580fb8db5dafb9c14dc63fa93fc4537d47418fc0213bb5619ac347c80909f",
+    "nativeReference": "Read-only Spanish device details through Nabu Casa. The parent detail showed seven child devices. A bridge showed ten connections and expanded to seventy on Enter. Its disclosure was removed after expansion.",
+    "upstream": ["https://github.com/home-assistant/frontend/blob/20261125.4/src/panels/config/devices/device-detail/ha-device-child-devices-card.ts", "https://github.com/home-assistant/frontend/blob/20261125.4/src/panels/config/devices/device-detail/ha-device-via-devices-card.ts"],
+    "nativeMeasurementsCssPixels": {"viewportWidths": [390, 1728], "cardWidths": [358, 416], "headingHeight": 48.796875, "twoLineRowHeight": 65.59375, "rowPadding": [12, 16], "rowGap": 16, "disclosureHeight": 54.3984375, "chevron": [24, 24]},
+    "comparisonBeforeAndAfter": {"sameCoreArchiveAndSyntheticRegistry": true, "initialChildLinks": [0, 10], "initialConnectedLinks": [0, 10], "desktopColumnWidthCssPixels": [405.328125, 416]},
+    "installedVerification": {"engines": ["Chromium 156.0.8078.4", "Firefox 157.0", "WebKit 27.2"], "pages": ["list", "detail", "edit"], "pageContexts": ["standalone", "same document", "separately served frame"], "relationshipWidthsCssPixels": [390, 768, 1728], "expandedCounts": [12, 70, 258], "checks": ["native card order", "inherited area", "localized entity count", "focus on the first newly shown row after keyboard expansion", "RTL", "detail navigation", "browser Back and collapsed state reset"]},
+    "scope": "Native observations use actual registry entries. The installed geometry and navigation use a fictional registry and the original packaged library. Full-screen pixel equality and physical Companion remain open."
+  },
   "chipTrailingActionFocus": {
     "baselineRevision": "08bcaaf8857f84f46305b5eba222ea71002472a5",
     "baselineCoreArchiveSha256": "4f676a88b96b9fdae2706e2127795da2d5ef8fc78fb6c6976e112f8199032403",

@@ -198,7 +198,8 @@ export function createDeviceDetail(document: Document, toggle: (id: string, chec
     brand.hidden = !!registryDetail && !brandName;
     entity.toggleAttribute('data-registration-brand', !!registryDetail);
     const areaId = effectiveDeviceArea(device, devices);
-    const area = registryAreas(copy, catalog).find(item => item.id === areaId);
+    const areas = registryAreas(copy, catalog);
+    const area = areas.find(item => item.id === areaId);
     areaLink.hidden = !registryDetail || !area;
     if (registryDetail && area) {
       areaLabel.textContent = copy.registryInArea.replace('{area}', () => area.label);
@@ -231,7 +232,7 @@ export function createDeviceDetail(document: Document, toggle: (id: string, chec
     if (device.entityId) currentReading.state = reading(device, copy, locale);
     fields.refresh(areaId === device.area ? device : {...device, area: areaId}, copy, locale);
     grid.hidden = !!registryDetail;
-    if (registration && registryDetail) registryView.refresh(device.id, registryDetail, registration, copy, locale, entries, dark, devices);
+    if (registration && registryDetail) registryView.refresh(device.id, registryDetail, registration, copy, locale, entries, dark, devices, areas);
     else {
       registryView.deactivate();
       if (identity.parentElement !== grid) grid.prepend(identity);

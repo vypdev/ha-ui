@@ -137,6 +137,8 @@ export interface Device {
   readonly area: string | null;
   readonly parentDeviceId?: string;
   readonly viaDeviceId?: string;
+  /** Number of registry entities associated with this device, when supplied. */
+  readonly entityCount?: number;
   readonly notes?: string;
   readonly temperature: number | null;
   readonly integration?: string;
@@ -319,6 +321,9 @@ const english = {
   registryVisit: 'Visit', registryMenu: 'Menu', registryRelated: 'Related', registryAddTo: 'Add to…',
   registryLinkedDevices: 'Linked devices',
   registryLinkedDevicesDescription: 'These devices share hardware with this device and are managed by other integrations.',
+  registryChildDevices: 'Child devices', registryConnectedDevices: 'Connected devices',
+  registryMoreDevices: '+{count} devices not shown',
+  registryEntityCountOne: '{count} entity', registryEntityCountMany: '{count} entities',
   registryActivity: 'Activity', registryMoreActivity: 'Show more activity', registryEmptyActivity: 'No activity found.',
   registryActivityDetails: 'Activity details',
   registryActivityState: 'State', registryActivityEvent: 'Event', registryActivityTime: 'Time', registryActivityCause: 'What happened',
@@ -377,6 +382,9 @@ const spanish: Copy = {
   registryVisit: 'Visitar', registryMenu: 'Menú', registryRelated: 'Relacionado', registryAddTo: 'Añadir a...',
   registryLinkedDevices: 'Dispositivos vinculados',
   registryLinkedDevicesDescription: 'Estos dispositivos comparten hardware con este dispositivo y son gestionados por otras integraciones.',
+  registryChildDevices: 'Dispositivos secundarios', registryConnectedDevices: 'Dispositivos conectados',
+  registryMoreDevices: '+{count} dispositivos no mostrados',
+  registryEntityCountOne: '{count} entidad', registryEntityCountMany: '{count} entidades',
   registryActivity: 'Actividad', registryMoreActivity: 'Ver más actividad', registryEmptyActivity: 'No se encontró actividad.',
   registryActivityDetails: 'Detalles de la actividad',
   registryActivityState: 'Estado', registryActivityEvent: 'Evento', registryActivityTime: 'Hora', registryActivityCause: 'Qué ocurrió',

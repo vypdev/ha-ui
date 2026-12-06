@@ -173,6 +173,12 @@ vyp-ha-app-shell[data-reference-device-detail] > .reference-configuration-conten
   padding: var(--ha-space-2, 8px) var(--ha-space-4, 16px);
 }
 
+.reference-device-detail:has(> .reference-registry-columns:not([hidden])) {
+  box-sizing: content-box;
+  max-inline-size: var(--ha-content-width-wide, 1280px);
+  padding-inline: var(--ha-content-gutter, var(--ha-space-4, 16px));
+}
+
 .reference-device-entity {
   display: flex;
   align-items: center;
@@ -503,20 +509,24 @@ vyp-ha-app-shell[data-reference-device-detail] > .reference-configuration-conten
 
 .reference-registry-entity-group button:hover { text-decoration: underline; }
 
-.reference-registry-linked-devices::part(card) { overflow: hidden; }
+.reference-registry-device-relation::part(card) { overflow: hidden; }
 
-.reference-registry-linked-devices::part(body) { padding: 0; }
+.reference-registry-device-relation::part(body) { padding: 0; }
+
+.reference-registry-device-relation:not(.reference-registry-linked-devices)::part(heading) { padding-block-end: 0; }
+
+.reference-registry-device-relation:not(.reference-registry-linked-devices)::part(body) { margin-block-start: 0; }
 
 .reference-registry-linked-description {
   color: var(--secondary-text-color, #5e5e5e);
   padding: 0 var(--ha-space-4, 16px) var(--ha-space-2, 8px);
 }
 
-.reference-registry-linked-devices vyp-ha-list::part(trailing) {
+.reference-registry-device-relation vyp-ha-list::part(trailing) {
   color: var(--secondary-text-color, #5e5e5e);
 }
 
-.reference-registry-linked-devices :is(img, svg) {
+.reference-registry-device-relation :is(img, svg) {
   display: block;
   inline-size: 24px;
   block-size: 24px;
@@ -524,7 +534,22 @@ vyp-ha-app-shell[data-reference-device-detail] > .reference-configuration-conten
 
 .reference-registry-linked-devices img { object-fit: contain; }
 
-.reference-registry-linked-devices svg { transform: scaleX(var(--scale-direction, 1)); }
+.reference-registry-device-relation svg { transform: scaleX(var(--scale-direction, 1)); }
+
+.reference-registry-more-devices {
+  color: var(--primary-color, #009ac7);
+  text-align: start;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: var(--ha-space-4, 16px);
+  font: inherit;
+}
+
+.reference-registry-more-devices:focus {
+  outline: none;
+  text-decoration: underline;
+}
 
 .reference-registry-related::part(heading),
 .reference-registry-activity::part(heading) {

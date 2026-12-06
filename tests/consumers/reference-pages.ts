@@ -1407,6 +1407,81 @@ async function exerciseDeviceRelationships(page: Page, url: string) {
   assert.match((await thumbnail.getAttribute('src'))!, /context-dark\.svg$/u);
 }
 
+async function exerciseDeviceRelationCards(page: Page, url: string) {
+  const fixture = url + 'registry-device-relationships.html';
+  await page.setViewportSize({width: 1728, height: 996});
+  await page.goto(fixture + '?relations=expanded');
+  const childCard = page.locator('.reference-registry-child-devices');
+  const linkedCard = page.locator('.reference-registry-linked-devices');
+  const connectedCard = page.locator('.reference-registry-connected-devices');
+  const childRows = childCard.getByRole('link');
+  const connectedRows = connectedCard.getByRole('link');
+  const childMore = childCard.getByRole('button', {name: '+2 devices not shown', exact: true});
+  const connectedMore = connectedCard.getByRole('button', {name: '+60 devices not shown', exact: true});
+  await childMore.waitFor();
+  await connectedMore.waitFor();
+  assert.deepEqual([await childRows.count(), await connectedRows.count()], [10, 10]);
+  const column = (card: Locator) => card.evaluate(element =>
+    [...element.parentElement!.parentElement!.children].indexOf(element.parentElement!));
+  assert.deepEqual(await Promise.all([column(childCard), column(linkedCard), column(connectedCard)]), [0, 0, 1]);
+  assert.deepEqual(await Promise.all([childCard, linkedCard, connectedCard].map(async card => (await card.boundingBox())?.width)), [416, 416, 416]);
+  assert.equal(await childCard.evaluate(element => element.nextElementSibling?.classList.contains('reference-registry-linked-devices')), true);
+  assert.deepEqual(await childRows.evaluateAll(rows => rows.map(row => row.getAttribute('href'))),
+    ['#/devices/child', ...Array.from({length: 9}, (_, index) => '#/devices/secondary-' + String(index + 1).padStart(2, '0'))]);
+  await childCard.getByText('Machine room • 1 entity', {exact: true}).waitFor();
+  await childCard.getByText('Service bay • 2 entities', {exact: true}).first().waitFor();
+  await connectedCard.getByText('Service bay • 3 entities', {exact: true}).first().waitFor();
+  const boxes = (card: Locator) => card.evaluate(element => {
+    const heading = element.shadowRoot!.querySelector('[part=heading]')!.getBoundingClientRect();
+    const list = element.querySelector('vyp-ha-list')!;
+    const host = list.shadowRoot!.querySelector('vyp-ha-interactive-row')!;
+    const row = host.getBoundingClientRect();
+    const button = element.querySelector('button')!.getBoundingClientRect();
+    const rounded = (value: number) => Math.round(value * 10) / 10;
+    return [rounded(heading.height), rounded(Math.abs(row.top - heading.bottom)), rounded(row.height), rounded(button.height)];
+  });
+  assert.deepEqual(await boxes(childCard), [48.8, 0, 65.6, 54.4]);
+  assert.deepEqual(await boxes(connectedCard), [48.8, 0, 65.6, 54.4]);
+  await childMore.press('Enter');
+  await childMore.waitFor({state: 'hidden'});
+  await childRows.nth(11).waitFor();
+  await page.waitForFunction(() => !!document.querySelector('.reference-registry-child-devices')?.matches(':focus-within'));
+  assert.equal(await childRows.nth(10).evaluate(element => element.matches(':focus')), true);
+  await connectedMore.press('Enter');
+  await connectedRows.nth(69).waitFor();
+  assert.equal(await connectedMore.isVisible(), false);
+  await page.waitForFunction(() => !!document.querySelector('.reference-registry-connected-devices')?.matches(':focus-within'));
+  assert.equal(await connectedRows.nth(10).evaluate(element => element.matches(':focus')), true);
+  await connectedCard.getByText('2 entities', {exact: true}).waitFor();
+  await page.setViewportSize({width: 768, height: 850});
+  await page.waitForFunction(() => document.querySelectorAll('.reference-registry-columns > div:not([hidden])').length === 2);
+  assert.deepEqual(await Promise.all([column(childCard), column(connectedCard)]), [0, 1]);
+  await page.setViewportSize({width: 390, height: 840});
+  await page.waitForFunction(() => document.querySelectorAll('.reference-registry-columns > div:not([hidden])').length === 1);
+  assert.deepEqual(await Promise.all([column(childCard), column(connectedCard)]), [0, 0]);
+  assert.deepEqual(await Promise.all([childCard, connectedCard].map(async card => (await card.boundingBox())?.width)), [358, 358]);
+  assert.deepEqual([await childRows.count(), await connectedRows.count()], [12, 70]);
+  await page.getByRole('button', {name: 'Change appearance', exact: true}).click();
+  await childCard.getByRole('navigation', {name: 'Dispositivos secundarios', exact: true}).waitFor();
+  await connectedCard.getByRole('navigation', {name: 'Dispositivos conectados', exact: true}).waitFor();
+  await childCard.getByText('Machine room • 1 entidad', {exact: true}).waitFor();
+  assert.equal(await connectedCard.evaluate(element => getComputedStyle(element).direction), 'rtl');
+  await connectedCard.getByRole('link', {name: 'Connected 69', exact: true}).press('Enter');
+  await page.waitForURL(/#\/devices\/connected-69$/u);
+  await connectedCard.waitFor({state: 'hidden'});
+  await page.goBack();
+  await connectedCard.getByRole('button', {name: '+60 dispositivos no mostrados', exact: true}).waitFor();
+  assert.deepEqual([await childRows.count(), await connectedRows.count()], [10, 10]);
+
+  await page.goto(fixture + '?relations=large');
+  await connectedCard.getByRole('button', {name: '+248 devices not shown', exact: true}).press('Enter');
+  const lastConnection = connectedCard.getByRole('link', {name: 'Connected 257', exact: true});
+  await lastConnection.waitFor();
+  assert.equal(await connectedRows.count(), 258);
+  await lastConnection.press('Enter');
+  await page.waitForURL(/#\/devices\/connected-257$/u);
+}
+
 async function exerciseStandaloneSidebar(page: Page, url: string) {
   await page.setViewportSize({width: 1280, height: 840});
   await page.goto(`${url}?list=registry`);
@@ -2144,6 +2219,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     <button id="appearance">Change appearance</button><div id="device-context"></div><script type="module">
       import '@vypdev/ha-ui/fonts.css';
       import {mountConfiguration} from './configuration.ts';
+      import {parseRoute, routeHref} from './model.ts';
       const primary = {id:'main-entry', domain:'main', label:'Main integration', href:'#main-entry',
         icon:{light:'./context-light.svg', dark:'./context-dark.svg'}, logo:{light:'./context-light.svg', dark:'./context-dark.svg'}};
       const secondary = {id:'diagnostics-entry', domain:'diagnostics', label:'Diagnostics', href:'#diagnostics-entry',
@@ -2151,9 +2227,9 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
       const devices = [
         {id:'hub', name:'Main hub', entityId:'sensor.hub', area:'room', temperature:null, integrations:[],
           registration:{kind:'device', originalName:'Main hub', model:'', manufacturer:'', version:'1.0', enabled:true, labels:[],
-            createdAt:Date.UTC(2025,0,1,12)}},
-        {id:'bridge', name:'Via bridge', entityId:'sensor.bridge', area:null, viaDeviceId:'hub', temperature:null, integrations:[]},
-        {id:'child', name:'Child sensor', entityId:'sensor.child', area:null, parentDeviceId:'hub', temperature:null,
+            createdAt:Date.UTC(2025,0,1,12), detail:{menu:[], related:[], linkedDeviceIds:['disabled'], disabledControls:[], disabledSensors:[]}}},
+        {id:'bridge', name:'Via bridge', entityId:'sensor.bridge', area:null, viaDeviceId:'hub', temperature:null, integrations:[], entityCount:2},
+        {id:'child', name:'Child sensor', entityId:'sensor.child', area:null, parentDeviceId:'hub', temperature:null, entityCount:1,
           integrations:[secondary, primary], primaryIntegrationId:primary.id,
           registration:{kind:'device', originalName:'Child sensor', model:'', manufacturer:'', version:'2.3.4', enabled:true, labels:[],
             createdAt:Date.UTC(2025,1,2,12), modifiedAt:Date.UTC(2025,2,2,12),
@@ -2162,12 +2238,35 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
           integrationIcon:{light:'./catalog-missing.svg'},
           registration:{kind:'device', originalName:'Disabled relay', model:'', manufacturer:'', version:'', enabled:false, labels:[]}},
       ];
+      const sample = new URLSearchParams(location.search).get('relations');
+      if (sample) {
+        for (let n = 11; n >= 1; n--) {
+          const suffix = String(n).padStart(2, '0');
+          devices.push({id:'secondary-'+suffix, name:'Secondary '+suffix, entityId:'sensor.secondary_'+n,
+            parentDeviceId:'hub', area:'bay', entityCount:2, temperature:null});
+        }
+        const count = sample === 'large' ? 257 : 69;
+        const digits = sample === 'large' ? 3 : 2;
+        for (let n = count; n >= 1; n--) {
+          const suffix = String(n).padStart(digits, '0');
+          devices.push({id:'connected-'+suffix, name:'Connected '+suffix, entityId:'sensor.connected_'+n,
+            viaDeviceId:'hub', area:'bay', entityCount:3, temperature:null});
+        }
+      }
+      const initialRoute = sample ? {kind:'detail', id:'hub'} : {kind:'list'};
       const app = mountConfiguration(document.querySelector('#device-context'), {context:'embedded', deviceList:'registry',
-        appearance:{version:1, revision:0, locale:'en', theme:'light'}, devices, save:async()=>{},
+        appearance:{version:1, revision:0, locale:'en', theme:'light'}, devices, route:location.hash ? parseRoute(location.hash) : initialRoute,
+        onNavigate:(route, replace)=>{
+          const href = routeHref(route);
+          if (replace) history.replaceState(null, '', href);
+          else history.pushState(null, '', href);
+        },
+        save:async()=>{},
         registryCatalog:{floors:[{id:'basement', label:'Basement'}],
           integrations:[{id:'legacy', label:'Catalog integration', iconPath:'M3 3H21V21H3Z'}], areas:[
           {id:'room', label:'Machine room', floorId:'basement', href:'#machine-room'},
           {id:'bay', label:'Service bay', href:'#service-bay'}]}});
+      window.addEventListener('popstate',()=>app.show(location.hash ? parseRoute(location.hash) : initialRoute));
       document.querySelector('#appearance').addEventListener('click',()=>app.updateAppearance({version:1, revision:1, locale:'es', direction:'rtl', theme:'dark'}));
     </script></html>`);
   const outDir = join(source, 'dist');
@@ -2206,6 +2305,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     await exerciseSameDocument(page, url);
     await exerciseDeviceContext(page, url);
     await exerciseDeviceRelationships(page, url);
+    await exerciseDeviceRelationCards(page, url);
     await exerciseRegistryScroll(page, parent, url);
     await exerciseRegistryFacetFilters(page, url);
     await exerciseRegistryColumns(page, url);
@@ -2266,6 +2366,9 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
           secondaryIntegrationSearchAndFilter: true, liveArtworkAndDirection: true},
         linkedDevices: {appSuppliedIds: true, sortedUniqueLinks: true, arrowNavigation: true, browserBack: true,
           hiddenWithNoLinks: true, localizedRtlAndTheme: true, twoLineRowAndArtwork: true},
+        deviceRelationCards: {childAndConnected: true, nativeOrderAndGeometry: true, viewportWidths: [390, 768, 1728],
+          areaAndEntityCount: true, collapsedCount: 10, expandedCounts: [12, 70, 258], focusOnReveal: true,
+          localizedRtl: true, navigationAndBrowserBack: true},
         toolbar: {adjacentIconTargets: 48, localizedRtl: true, groups: true, navigationChevron: true, commandVeto: true, restoresTriggerFocus: true},
         relatedDialog: true, disabledEntities: true, activeToggle: true, vetoedToggle: true,
         entityDialogAndFocusReturn: true, groupedRelatedLinks: true,

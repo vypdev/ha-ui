@@ -65,6 +65,10 @@ after a command. External Visit links open in a new tab.
 Set `registration.detail.linkedDeviceIds` to show the Linked devices card.
 Supply the linked entries in `devices`, with integration names and artwork
 when available. Each row opens the corresponding detail page in the app.
+The Child devices and Connected devices cards read `parentDeviceId` and
+`viaDeviceId` from the supplied registry. Provide `entityCount` to show the
+registered entity count alongside the resolved area. Both cards initially
+show up to ten entries and can reveal the rest.
 
 On the Workshop device, `Add label` can assign an existing label or open the
 creation dialog with the search text as a suggested name. Activating a selected
