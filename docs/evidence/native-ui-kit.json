@@ -1162,8 +1162,8 @@
         "HAUI-I46-R10"
       ],
       "scenario": "Chromium, Firefox and WebKit check 320/360/768/1280px, light/dark, EN/ES, RTL, 200% zoom, focus and scroll; report distinct cases separately from repeated matrix runs.",
-      "status": "partial",
-      "evidence": "The color-picker revision passed 96 combinations through native Ingress at 100% zoom in Chromium, Firefox and WebKit, plus 32 each in Chromium Ingress and standalone at actual 200% tab zoom. The compact-reading revision passed 32 Firefox Ingress combinations at 200% zoom across 320/360/768/1280 CSS pixel host widths, English/Spanish, light/dark and LTR/RTL. All 32 verified required-field focus, trusted wheel scrolling, search retention and opener focus. Earlier receipts cover Firefox standalone and Chromium and Firefox same-document zoom. The installed drawer-scrim revision adds 72 native Safari journeys at 200 percent across 320, 360 and 400 CSS pixel app widths. The adaptive-shadow release adds 48 native Safari journeys at 768 and 1280 CSS pixel app widths in same-document, Ingress and standalone, eight additional journeys using the stock Ingress width, and one trusted Ingress journey. The shell viewport correction qualifies 16 journeys at a true 768 CSS pixel top-level viewport and actual Safari Page Zoom, including one additional standalone journey with trusted keyboard and click input. Physical-device tests remain open. See installedNativeIngressAndTabZoom, firefoxCurrentIngressPageZoom, safariCurrentPageZoom, safariCompactPageZoomAcrossContexts, safariWidePageZoomAcrossContexts and safariTopLevel768PageZoom."
+      "status": "passed for current increment",
+      "evidence": "The same installed package passed the 96 distinct desktop reference-page journeys at native 200% page zoom in each of Chromium, Firefox and WebKit. Each engine covered all four widths, both themes, both languages, LTR and RTL, and the standalone, shared-document and separate-origin iframe contexts. The 288 total executions verified trusted keyboard, pointer and wheel input, localized validation focus and restoration, retained search, and horizontal fit. See currentReferencePagesNativeZoom. Prior authentic Supervisor Ingress at native zoom and desktop Safari Page Zoom are recorded under installedNativeIngressAndTabZoom, firefoxCurrentIngressPageZoom, safariCurrentPageZoom, safariCompactPageZoomAcrossContexts, safariWidePageZoomAcrossContexts and safariTopLevel768PageZoom. Current-archive authentic Ingress and physical-device qualification require separate evidence."
     },
     {
       "id": "HAUI-NativeKit-I46-C057",
@@ -9419,7 +9419,7 @@
   },
   "remainingLimits": [
     "Installed common primitives, application composition, HA presentation and context consumers have matching-head CI evidence. Whole-page raster agreement and the separate remote Copilot assessment remain open.",
-    "Standalone Menu and Expansion passed native 200% tab zoom at 320 and 360 CSS pixels in Chromium, Firefox and Safari. The shared-document fixture passed both widths at native 200% zoom in those browsers. Native Safari passed both widths in a separate-origin iframe. The authenticated Supervisor Ingress frame passed the same widths at native 200% zoom in Chromium and Firefox and at actual size in WebKit. Firefox also passed 96 reference-page journeys at native 200% zoom across all four widths in standalone, same-document and separate-origin iframe contexts. Native 200% Safari zoom in authenticated Supervisor Ingress on the current package and the remaining cross-browser zoom cases are open. The independent stock textarea comparison is recorded for light and dark with Chromium paint residuals.",
+    "Standalone Menu and Expansion passed native 200% tab zoom at 320 and 360 CSS pixels in Chromium, Firefox and Safari. The shared-document fixture passed both widths at native 200% zoom in those browsers. Native Safari passed both widths in a separate-origin iframe. The authenticated Supervisor Ingress frame passed the same widths at native 200% zoom in Chromium and Firefox and at actual size in WebKit. Chromium, Firefox and WebKit each passed 96 reference-page journeys at native 200% page zoom across all four widths in standalone, same-document and separate-origin iframe contexts on the same installed archive. Native 200% Safari zoom in authenticated Supervisor Ingress on that archive remains open. The independent stock textarea comparison is recorded for light and dark with Chromium paint residuals.",
     "Physical touch, virtual keyboard and Companion evidence remain pending on Android and iOS. Both official Companion apps have authenticated registry Ingress journeys with visible software keyboard input in an emulator or simulator. The iOS Chip and Badge fixture and MobileSafari also have independent visible-keyboard journeys. VoiceOver is deferred at the user's request.",
     "No package publication, deployment or application adoption is asserted"
   ],
@@ -14659,7 +14659,20 @@
       "sourceTestsPassed": 3238,
       "fractionalResidual": {"dpr": 1.25, "theme": "dark", "direction": "rtl", "changedPixels": 1, "peakRgbDelta": 2}
     },
-    "remaining": "The dark RTL fractional-density case, physical Linux graphics, physical mobile and Companion qualification require separate evidence."
+    "fractionalRtlRetest": {
+      "dpr": 1.25,
+      "stockAndInstalledSelfRepeatsWithZeroPixelDelta": 36,
+      "unchangedPackageControls": 2,
+      "exactUnchangedPackageLtrFrames": 4,
+      "unchangedPackageRtlFramesWithOneChangedPixel": 4,
+      "observedRtlThemes": ["light", "dark"],
+      "physicalPixel": [1014, 67],
+      "alternativePaintGeometries": 7,
+      "darkRtlAlternativesWithOneChangedPixel": 7,
+      "observations": "The two repeat screens each included the light and dark icon and RTL Assist states. All LTR icon comparisons matched. Centering the one-pixel item vertically matched the light RTL state in the screen. The installed CSS stayed as originally qualified.",
+      "receiptSha256": "cc26b19aeae23b445923cc9439293691e0dba3028628b6ff843db8a5f1296ecd"
+    },
+    "remaining": "The first RTL Tab can still differ by one pixel at DPR 1.25. Physical Linux graphics, physical mobile and Companion qualification require separate evidence."
   },
   "chipKeyboardFocusCurrentQualification": {
     "referenceFrontend": "20261028.8",
@@ -15976,6 +15989,43 @@
     "limits": "The iframe was served from a second loopback origin. Authenticated Supervisor Ingress on this exact archive, physical devices, Companion and full-page raster comparison require separate evidence. A Firefox 159.0.1 stock headless probe retained the correct active shadow input while the background document reported no focus; those probes are outside the 96 accepted journeys.",
     "summarySha256": "426cadd56792ed7778332314499e22ecd23d033485bee81507abaaa212ceee7a",
     "compressedMatrixSha256": "e2921758103813c417dd41a7a28ff9c7ba5548a89e271f0363f9665bc2576499"
+  },
+  "currentReferencePagesNativeZoom": {
+    "cases": ["HAUI-NativeKit-I46-C042", "HAUI-NativeKit-I46-C043", "HAUI-NativeKit-I46-C049", "HAUI-NativeKit-I46-C050", "HAUI-NativeKit-I46-C051", "HAUI-NativeKit-I46-C053", "HAUI-NativeKit-I46-C056"],
+    "sourceRevision": "70a1d18502c5ecee3fe4f8bf7c920f5dcab09653",
+    "coreArchiveSha256": "8ec97a11acd21acbf7226e6350e174c898ed0bb9fcac9df93add599cf6eb9541",
+    "runtime": "Playwright 1.64.1 with disposable headless profiles on macOS ARM64",
+    "nativePageZoom": {"percent": 200, "actualSizeDpr": 1, "zoomedDpr": 2, "visualViewportScale": 1, "viewportCssPixels": [320, 360, 768, 1280]},
+    "zoomMethod": "The CSS viewport width halved and returned to its original width after every journey. Chromium and Firefox used temporary extensions to set tab zoom and read the returned zoom. WebKit used its native Playwright page-zoom protocol command on the page proxy.",
+    "matrix": {
+      "languages": ["en", "es"],
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "journeysPerEngine": {"standalone": 32, "sharedDocument": 32, "separateOriginIframe": 32},
+      "distinctJourneys": 96,
+      "totalExecutions": 288,
+      "referencePages": ["list", "detail", "edit"],
+      "initialRouteVisits": 864,
+      "listReturns": 288
+    },
+    "observations": {
+      "trustedKeyboardPointerAndWheelJourneys": 288,
+      "localizedRequiredErrorWithFieldFocus": 288,
+      "focusRestoredToEditControl": 288,
+      "dismissals": {"cancel": 144, "escape": 144},
+      "searchAndSingleResultRetained": 288,
+      "liveAppearanceTransitionsPreservingDraftAndFocus": 192,
+      "neighborSearchesAfterPrimaryDispose": 96,
+      "horizontalOverflowRoutes": 0,
+      "applicationJavaScriptErrors": 0,
+      "requestsOutsideAssignedOrigins": 0
+    },
+    "engines": {
+      "Chromium": {"version": "156.0.8078.4", "editorScrollDeltaCssPixels": [18, 18], "summarySha256": "3f3356439981e2adb697ffb056f181e5bbc870598920d7defbe8f82e0ce2812a", "compressedMatrixSha256": "4c6eeb2818311a1b959930ac7ef070c2457b3a08a5acd16506a94e31ac499a51"},
+      "Firefox": {"version": "157.0", "editorScrollDeltaCssPixels": [41, 102], "summarySha256": "a503662b581237c6a186da904df90036c6d5bb8aeab1415e1b1c71969250b6ae", "compressedMatrixSha256": "bc0505d02704cb42dd6b08d03370ef5ce3e2ea4cdcadccfc3f24a28131da86b7"},
+      "WebKit": {"version": "27.2", "editorScrollDeltaCssPixels": [18, 18], "summarySha256": "3a582049db9e3f89b7a77c9a5e1544d39684de1e9e84c9a0659f4876f542b084", "compressedMatrixSha256": "55635a89d0d658f9ac78ce7f700d44dbb5b3da8615bf28ffd70dfe6a2ffa3b7a"}
+    },
+    "limits": "The iframe was served from a second loopback origin. Authenticated Supervisor Ingress on this exact archive, physical devices, Companion and full-page raster comparison require separate evidence."
   },
   "firefoxCurrentIngressPageZoom": {
     "sourceRevision": "9875b50dadb79de3955cc618a72925e33d56ed65",

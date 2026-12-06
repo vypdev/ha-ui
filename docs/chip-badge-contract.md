@@ -180,6 +180,11 @@ precision before the first focus and uses the existing native outline. The
 keyboard reentry check still compares the whole frame with the original.
 [First-Tab correction evidence](evidence/native-ui-kit.json)
 
+Two DPR 1.25 retests found the same one-pixel difference in both RTL themes.
+The LTR icons matched throughout. Seven alternative paint positions and sizes
+kept the dark RTL difference, including a centered item that matched light RTL.
+[Fractional-scale retest](evidence/native-ui-kit.json#L14662)
+
 The installed outline also matched the original's post-hover frame on the
 first Tab in all eight cases in Chromium 156 and Chrome Canary 161 on Linux.
 With default rasterization, the original's first frame differed from that
