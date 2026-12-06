@@ -26,7 +26,7 @@ import {mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
 import {createServer} from 'node:http';
 import {resolve} from 'node:path';
 import {preview} from 'vite';
-import {chromium,type Page} from 'playwright';
+import {chromium,type Locator,type Page} from 'playwright';
 import {SET_CURRENT_STORY} from 'storybook/internal/core-events';
 import type {Channel} from 'storybook/internal/channels';
 import type {AxeResults} from 'axe-core';
@@ -36,6 +36,19 @@ import type {HaSelect} from '@vypdev/ha-ui/select';
 import type {HaTextField} from '@vypdev/ha-ui/field';
 
 const require=createRequire(import.meta.url);
+
+function auditCatalog(scope: Locator) {
+  return scope.evaluate(async element => {
+    const axe=(window as unknown as {axe:{reset:()=>void;run:(element:Element)=>Promise<AxeResults>}}).axe;
+    axe.reset();
+    const result=await axe.run(element);
+    return {
+      violations:result.violations.map(({id,help,nodes})=>({id,help,targets:nodes.map(node=>node.target)})),
+      incomplete:result.incomplete.map(({id,nodes})=>({id,nodes:nodes.length})),
+    };
+  });
+}
+
 test('the complete static catalog works at the repository subpath with local assets and real production controls',{timeout:750_000},async t=>{
   const root=resolve(process.env.STORYBOOK_OUTPUT_DIR??'build/storybook'),output=resolve('test-results/storybook');await mkdir(output,{recursive:true});
   const index=JSON.parse(await readFile(resolve(root,'index.json'),'utf8'));
@@ -96,9 +109,15 @@ test('the complete static catalog works at the repository subpath with local ass
       const automatic=await waitForCatalogStory(page,story,previousRevision);
       previousRevision=automatic.revision;
       const frame=page.locator('.catalog-frame');await frame.waitFor();assert.equal(await frame.getAttribute('lang'),locale);assert.equal(await frame.getAttribute('data-theme'),theme);
+      let auditScope=frame;
       if(story==='composition-sections--card-editor-layout') {
+       await page.evaluate(()=>Promise.all([document.fonts.load('400 14px Roboto'),document.fonts.load('500 14px Roboto')]));
+       const launchAccessibility=await auditCatalog(frame);
+       assert.deepEqual(launchAccessibility.violations,[],`${story} launch ${locale} ${theme} ${width}`);
        await page.getByRole('button',{name:locale==='es'?'Editar mosaico':'Edit tile',exact:true}).click();
-       await page.getByRole('dialog',{name:locale==='es'?'Configuración de tarjeta Mosaico':'Tile card configuration',exact:true}).waitFor();
+       auditScope=page.getByRole('dialog',{name:locale==='es'?'Configuración de tarjeta Mosaico':'Tile card configuration',exact:true});
+       // A native modal makes the background inert. Audit the launcher separately while it is active.
+       assert.equal(await auditScope.evaluate(dialog=>dialog.matches(':modal')),true);
       }
       await page.waitForFunction(()=>{const controls=[...document.querySelectorAll('vyp-ha-tabs,vyp-ha-field,vyp-ha-date-field,vyp-ha-date-range-field,vyp-ha-tile,vyp-ha-heading,vyp-ha-state-display,vyp-ha-picker,vyp-ha-search-filters,vyp-ha-data-table,vyp-ha-time-field,vyp-ha-number-field,vyp-ha-slider,vyp-ha-toast,vyp-ha-button,vyp-ha-select,vyp-ha-checkbox,vyp-ha-switch,vyp-ha-icon-button,vyp-ha-radio,vyp-ha-radio-group,vyp-ha-interactive-row,vyp-ha-list,vyp-ha-tooltip,vyp-ha-menu,vyp-ha-expansion,vyp-ha-chip,vyp-ha-badge,vyp-ha-settings-section,vyp-ha-form-row,vyp-ha-page-actions,vyp-ha-progress,vyp-ha-sections,vyp-ha-sections-view,vyp-ha-section-size-picker,vyp-ha-section-card-editor,vyp-ha-app-shell,vyp-ha-card,vyp-ha-row,vyp-ha-grid,vyp-ha-feedback')];return controls.length>0&&controls.every(control=>Boolean(control.shadowRoot?.childElementCount));});
       const motion=await page.locator('vyp-ha-tabs,vyp-ha-field,vyp-ha-date-field,vyp-ha-date-range-field,vyp-ha-tile,vyp-ha-heading,vyp-ha-state-display,vyp-ha-picker,vyp-ha-search-filters,vyp-ha-data-table,vyp-ha-time-field,vyp-ha-number-field,vyp-ha-slider,vyp-ha-toast,vyp-ha-button,vyp-ha-select,vyp-ha-checkbox,vyp-ha-switch,vyp-ha-icon-button,vyp-ha-radio,vyp-ha-radio-group,vyp-ha-interactive-row,vyp-ha-list,vyp-ha-tooltip,vyp-ha-menu,vyp-ha-expansion,vyp-ha-chip,vyp-ha-badge,vyp-ha-settings-section,vyp-ha-form-row,vyp-ha-page-actions,vyp-ha-progress,vyp-ha-sections,vyp-ha-sections-view,vyp-ha-section-size-picker,vyp-ha-section-card-editor,vyp-ha-app-shell,vyp-ha-card,vyp-ha-row,vyp-ha-grid,vyp-ha-feedback').evaluateAll(elements=>elements.map(element=>({tag:element.localName,value:getComputedStyle(element).getPropertyValue('--vyp-ha-motion-duration').trim(),switchDuration:element.localName==='vyp-ha-switch'?getComputedStyle(element.shadowRoot!.querySelector('.switch')!).transitionDuration:element.localName==='vyp-ha-icon-button'?getComputedStyle(element.shadowRoot!.querySelector('.surface')!).transitionDuration:null})));
@@ -127,7 +146,7 @@ test('the complete static catalog works at the repository subpath with local ass
       const radioMotion=await page.locator('vyp-ha-radio').evaluateAll(elements=>elements.map(host=>getComputedStyle(host.shadowRoot!.querySelector('.control')!).transitionDuration));for(const duration of radioMotion)assert.ok(duration.split(',').every(value=>value.trim()==='0s'||value.trim()==='0ms'));
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'No document-level horizontal clipping');
       await page.evaluate(()=>Promise.all([document.fonts.load('400 14px Roboto'),document.fonts.load('500 14px Roboto')]));assert.equal(await page.evaluate(()=>document.fonts.check('14px Roboto')),true);
-      const accessibility=await page.evaluate(async()=>{const axe=(window as unknown as {axe:{reset:()=>void;run:(element:Element)=>Promise<AxeResults>}}).axe;axe.reset();const result=await axe.run(document.querySelector('.catalog-frame')!);return{violations:result.violations.map(({id,help,nodes})=>({id,help,targets:nodes.map(node=>node.target)})),incomplete:result.incomplete.map(({id,nodes})=>({id,nodes:nodes.length}))};});const violations=accessibility.violations;
+      const accessibility=await auditCatalog(auditScope);const violations=accessibility.violations;
       assert.deepEqual(violations,[],story+' '+locale+' '+theme+' '+width);
       if(story==='navigation-household-sections--long-labels') {
         const last=page.getByRole('link').last();await last.focus();const box=await last.boundingBox();assert.ok(box&&box.x>=0&&box.x+box.width<=width+1,'Overflow destination scrolls into view: '+JSON.stringify({box,width,locale,theme}));
