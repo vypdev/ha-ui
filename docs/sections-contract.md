@@ -127,9 +127,33 @@ section.addEventListener('ha-section-cards-reorder-request', event => {
 ```
 
 In React and Svelte, use `onReorderRequest`. In Vue and Angular, listen to
-`reorderRequest`. These callbacks receive the original DOM event. Each grid
-owns its gesture; use application logic to transfer cards between grids.
-The source of the accepted order and any persistence belong to the integration.
+`reorderRequest`. These callbacks receive the original DOM event.
+
+### Transfer a card to another section
+
+Set `transferLabel` on at least two visible view items in edit mode, for example
+`{id: 'kitchen', transferLabel: 'Move to kitchen'}`. Project one `Sections`
+into each participating slot, either directly or through light-DOM wrappers.
+A visible card with a `reorderLabel` can move across these sections, including
+from a section with a single card and into an empty section.
+
+Drag the card handle onto another section. A drop onto a movable card inserts
+before it. A drop elsewhere in the destination section appends the card.
+You can also activate the source handle with a tap, Enter or Space, then
+activate a destination card handle or the section's destination button.
+Use Tab or Shift+Tab to reach those controls and Escape to cancel.
+Use localized `transferLabel` and `reorderInstructions` with localized card labels.
+
+The view emits one bubbling, composed, cancelable
+`ha-section-card-transfer-request` with the frozen detail
+`{cardId, fromSectionId, toSectionId, beforeCardId}`. A null
+`beforeCardId` requests an append. In React and Svelte, use
+`onTransferRequest`. In Vue and Angular, use `transferRequest`.
+When accepting, update both layouts and the card's slot projection in the
+same app state change. Keep form drafts keyed by card ID or move the existing
+DOM node. The integration owns any persistence and can adapt the card's size
+to the new section. A destination must have space for another item and use a
+different ID for each of its existing cards.
 
 ## Card-size picker
 

@@ -1,7 +1,7 @@
 import type {SectionsState, SectionsViewState, SectionSizePickerState, SectionCardEditorState} from '@vypdev/ha-ui/sections-contracts';
-import type {HaSections, HaSectionsView, SectionCardsReorderEvent, SectionsReorderEvent, HaSectionSizePicker,
+import type {HaSections, HaSectionsView, SectionCardsReorderEvent, SectionsReorderEvent, SectionCardTransferEvent, HaSectionSizePicker,
   SectionSizeEvent, HaSectionCardEditor, SectionCardEditorEvent} from '@vypdev/ha-ui/sections';
-import {defineComponent,h,onBeforeUnmount,onMounted,shallowRef,watch,type PropType} from 'vue';
+import {defineComponent,h,onBeforeUnmount,onMounted,shallowRef,watch,type PropType,type ShallowRef} from 'vue';
 import type {GridState,RowState} from '@vypdev/ha-ui/layout-contracts';
 import type {HaGrid,HaRow} from '@vypdev/ha-ui/layout';
 import {nativeHostAttributes} from './native-host-attributes.js';
@@ -28,16 +28,14 @@ export const Grid=defineComponent({
  },
 });
 
-function useReorderHost<T extends HTMLElement & {state: S}, S, E extends keyof HTMLElementEventMap>(
-  state: () => S, name: E, request: (event: HTMLElementEventMap[E]) => void,
+function useLayoutRequest<T extends HTMLElement, E extends keyof HTMLElementEventMap>(
+  ref: ShallowRef<T | null>, name: E, request: (event: HTMLElementEventMap[E]) => void,
 ) {
-  const ref = useHost<T, S>(state);
   const handle = (event: HTMLElementEventMap[E]) => {
     if (event.composedPath()[0] === ref.value) request(event);
   };
   onMounted(() => ref.value!.addEventListener(name, handle));
   onBeforeUnmount(() => ref.value!.removeEventListener(name, handle));
-  return ref;
 }
 
 export const Sections = defineComponent({
@@ -46,8 +44,8 @@ export const Sections = defineComponent({
   props: {state: {type: Object as PropType<SectionsState>, required: true}},
   emits: {reorderRequest: (_event: SectionCardsReorderEvent) => true},
   setup(props, {attrs, slots, emit}) {
-    const ref = useReorderHost<HaSections, SectionsState, 'ha-section-cards-reorder-request'>(
-      () => props.state, 'ha-section-cards-reorder-request', event => emit('reorderRequest', event));
+    const ref = useHost<HaSections, SectionsState>(() => props.state);
+    useLayoutRequest(ref, 'ha-section-cards-reorder-request', event => emit('reorderRequest', event));
     return () => h('vyp-ha-sections', {...nativeHostAttributes(attrs), ref}, slots.default?.());
   },
 });
@@ -56,10 +54,11 @@ export const SectionsView = defineComponent({
   name: 'HaUiSectionsView',
   inheritAttrs: false,
   props: {state: {type: Object as PropType<SectionsViewState>, required: true}},
-  emits: {reorderRequest: (_event: SectionsReorderEvent) => true},
+  emits: {reorderRequest: (_event: SectionsReorderEvent) => true, transferRequest: (_event: SectionCardTransferEvent) => true},
   setup(props, {attrs, slots, emit}) {
-    const ref = useReorderHost<HaSectionsView, SectionsViewState, 'ha-sections-reorder-request'>(
-      () => props.state, 'ha-sections-reorder-request', event => emit('reorderRequest', event));
+    const ref = useHost<HaSectionsView, SectionsViewState>(() => props.state);
+    useLayoutRequest(ref, 'ha-sections-reorder-request', event => emit('reorderRequest', event));
+    useLayoutRequest(ref, 'ha-section-card-transfer-request', event => emit('transferRequest', event));
     return () => h('vyp-ha-sections-view', {...nativeHostAttributes(attrs), ref}, slots.default?.());
   },
 });

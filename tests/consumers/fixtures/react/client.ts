@@ -225,7 +225,7 @@ import {SettingsSection,FormRow,PageActions,Sections,SectionsView,Progress,AppSh
 import {dateFieldState,dateRangeFieldState,dateRangeValue,timeFieldState,numberFieldState,sliderState,toastState,type NumberFieldValue,type DateFieldValue,type TimeFieldValue,type DateRangeValue} from '@vypdev/ha-ui';
 import {registerDateField} from '@vypdev/ha-ui/date-field';
 import {registerHeading,registerStateDisplay,registerTile} from '@vypdev/ha-ui/dashboard';
-import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,installedSectionCards,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
+import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,installedSectionCards,installedSummaryCards,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
 import {registerPicker} from '@vypdev/ha-ui/picker';
 import {installedPickers,acceptInstalledArea,acceptInstalledPicker,guardInstalledPicker,openInstalledAreaEditor} from './picker-fixture.js';
 import {registerSearchFilters} from '@vypdev/ha-ui/search-filters';
@@ -249,6 +249,7 @@ function SettingsFixture(){
  const [dashboard,setDashboard]=useState(installedDashboard);
  const [detailsHidden,setDetailsHidden]=useState(false);
  const [cardsOrder,setCardsOrder]=useState<readonly string[]>(),[sectionsOrder,setSectionsOrder]=useState<readonly string[]>();
+ const [jobInSummary,setJobInSummary]=useState(false);
  const [pickers,setPickers]=useState(installedPickers);
  const [search,setSearch]=useState(installedSearch);
  const [table,setTable]=useState(installedTable),[tableAction,setTableAction]=useState('');
@@ -267,12 +268,15 @@ function SettingsFixture(){
   floatingActions:createElement('button',{type:'button'},'Installed floating action'),
   sidebar:createElement('a',{href:'#settings-pane'},'Settings page'),onIntent:detail=>setDrawerOpen(detail.open)}):null,
  visible?createElement(SectionsView,{id:'bound-sections-view',style:{width:800},state:installedSectionsView(spanish,detailsHidden,sectionsOrder),
-  onReorderRequest:event=>setSectionsOrder(event.detail.items.map(item=>item.id))},
-  createElement('div',{slot:'activity'},createElement(Sections,{id:'bound-dashboard',style:{width:500},state:installedSectionCards(detailsHidden,cardsOrder),
+  onReorderRequest:event=>setSectionsOrder(event.detail.items.map(item=>item.id)),
+  onTransferRequest:event=>{if(event.detail.cardId==='job')setJobInSummary(event.detail.toSectionId==='summary');}},
+  createElement('div',{slot:'activity'},createElement(Sections,{id:'bound-dashboard',style:{width:500},state:installedSectionCards(detailsHidden,cardsOrder,jobInSummary),
    onReorderRequest:event=>setCardsOrder(event.detail.items.map(item=>item.id))},
-   createElement('div',{slot:'job'},createElement(Progress,{state:progressState(spanish?{label:'Importación',value:3,max:4}:{label:'Import'})})),
+   !jobInSummary&&createElement('div',{slot:'job'},createElement(Progress,{state:progressState(spanish?{label:'Importación',value:3,max:4}:{label:'Import'})})),
    createElement('button',{slot:'controls',type:'button'},'Import options'))),
-  createElement('div',{slot:'summary'},'Import summary')):null,
+  createElement('div',{slot:'summary'},createElement(Sections,{id:'bound-dashboard-summary',state:installedSummaryCards(jobInSummary)},
+   createElement('div',{slot:'heading'},'Import summary'),
+   jobInSummary&&createElement('div',{slot:'job'},createElement(Progress,{state:progressState(spanish?{label:'Importación',value:3,max:4}:{label:'Import'})}))))):null,
  createElement('form',{onSubmit:(event:SyntheticEvent<HTMLFormElement>)=>{event.preventDefault();setSaved(JSON.stringify([...new FormData(event.currentTarget)]));setSubmits(v=>v+1);}},visible?createElement(SettingsSection,{id:'bound-settings',lang:spanish?'es':'en',style:{width:800},state:settingsSectionState({heading:spanish?'Preferencias de integración':'Integration preferences',description:spanish?'Solo esta app':'This app only'})},
  createElement(FormRow,{state:formRowState({heading:spanish?'Nombre para mostrar':'Display name',description:name})},createElement('input',{'aria-label':'Settings application name',name:'application',value:name,onInput:(event:SyntheticEvent<HTMLInputElement>)=>setName(event.currentTarget.value)})),
  createElement(PageActions,{state:pageActionsState({label:spanish?'Acciones de preferencias':'Preference actions'})},createElement('button',{type:'submit'},'Save settings'))):null),

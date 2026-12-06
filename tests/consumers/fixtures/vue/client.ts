@@ -224,7 +224,7 @@ import {registerDateField,type DateFieldEvent} from '@vypdev/ha-ui/date-field';
 import type {PickerIntent} from '@vypdev/ha-ui/picker-contracts';
 import type {DashboardIntent} from '@vypdev/ha-ui/dashboard-contracts';
 import {registerHeading,registerStateDisplay,registerTile} from '@vypdev/ha-ui/dashboard';
-import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,installedSectionCards,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
+import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,installedSectionCards,installedSummaryCards,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
 import {registerPicker} from '@vypdev/ha-ui/picker';
 import {installedPickers,acceptInstalledArea,acceptInstalledPicker,guardInstalledPicker,openInstalledAreaEditor} from './picker-fixture.js';
 import {registerSearchFilters,type SearchFilterEvent} from '@vypdev/ha-ui/search-filters';
@@ -249,6 +249,7 @@ const settingsTarget=document.createElement('section');document.body.append(sett
 createApp(defineComponent({setup(){const drawerOpen=ref(false),spanish=ref(false),visible=ref(true),name=ref('Kitchen'),saved=ref(''),submits=ref(0);
  const detailsHidden=ref(false);
  const cardsOrder=shallowRef<readonly string[]>(),sectionsOrder=shallowRef<readonly string[]>();
+ const jobInSummary=ref(false);
  const dashboard=shallowRef(installedDashboard);
  const acceptDashboard=(intent:DashboardIntent)=>{dashboard.value=acceptInstalledDashboard(dashboard.value,intent);};
  const pickers=shallowRef(installedPickers);
@@ -266,11 +267,16 @@ createApp(defineComponent({setup(){const drawerOpen=ref(false),spanish=ref(false
   onIntent:detail=>drawerOpen.value=detail.open},{sidebar:()=>h('a',{href:'#settings-pane'},'Settings page'),
    'floating-actions':()=>h('button',{type:'button'},'Installed floating action')}):null,
  visible.value?h(SectionsView,{id:'bound-sections-view',style:{width:'800px'},state:installedSectionsView(spanish.value,detailsHidden.value,sectionsOrder.value),
-  onReorderRequest:event=>{sectionsOrder.value=event.detail.items.map(item=>item.id);}},{default:()=>[
-  h('div',{slot:'activity'},[h(Sections,{id:'bound-dashboard',style:{width:'500px'},state:installedSectionCards(detailsHidden.value,cardsOrder.value),
+  onReorderRequest:event=>{sectionsOrder.value=event.detail.items.map(item=>item.id);},
+  onTransferRequest:event=>{if(event.detail.cardId==='job')jobInSummary.value=event.detail.toSectionId==='summary';}},{default:()=>[
+  h('div',{slot:'activity'},[h(Sections,{id:'bound-dashboard',style:{width:'500px'},state:installedSectionCards(detailsHidden.value,cardsOrder.value,jobInSummary.value),
    onReorderRequest:event=>{cardsOrder.value=event.detail.items.map(item=>item.id);}},{default:()=>[
-  h('div',{slot:'job'},[h(Progress,{state:progressState(spanish.value?{label:'Importación',value:3,max:4}:{label:'Import'})})]),
-  h('button',{slot:'controls',type:'button'},'Import options')]})]),h('div',{slot:'summary'},'Import summary')]}):null,
+  !jobInSummary.value&&h('div',{slot:'job'},[h(Progress,{state:progressState(spanish.value?{label:'Importación',value:3,max:4}:{label:'Import'})})]),
+  h('button',{slot:'controls',type:'button'},'Import options')]})]),
+  h('div',{slot:'summary'},[h(Sections,{id:'bound-dashboard-summary',state:installedSummaryCards(jobInSummary.value)},{default:()=>[
+   h('div',{slot:'heading'},'Import summary'),
+   jobInSummary.value&&h('div',{slot:'job'},[h(Progress,{state:progressState(spanish.value?{label:'Importación',value:3,max:4}:{label:'Import'})})]),
+  ]})])]}):null,
  h('form',{onSubmit:(event:SubmitEvent)=>{event.preventDefault();saved.value=JSON.stringify([...new FormData(event.currentTarget as HTMLFormElement)]);submits.value++;}},visible.value?[h(SettingsSection,{id:'bound-settings',lang:spanish.value?'es':'en',style:{width:'800px'},state:settingsSectionState({heading:spanish.value?'Preferencias de integración':'Integration preferences',description:spanish.value?'Solo esta app':'This app only'})},{default:()=>[
  h(FormRow,{state:formRowState({heading:spanish.value?'Nombre para mostrar':'Display name',description:name.value})},{default:()=>h('input',{'aria-label':'Settings application name',name:'application',value:name.value,onInput:(event:Event)=>name.value=(event.target as HTMLInputElement).value})}),
  h(PageActions,{state:pageActionsState({label:spanish.value?'Acciones de preferencias':'Preference actions'})},{default:()=>h('button',{type:'submit'},'Save settings')})]})]:[]),

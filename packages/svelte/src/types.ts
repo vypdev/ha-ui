@@ -200,7 +200,7 @@ import type {ProgressState} from '@vypdev/ha-ui/progress-contracts';
 export interface ProgressProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'|'style'|'lang'|'dir'>{state:ProgressState;}
 
 import type {SectionsState, SectionsViewState, SectionSizePickerState, SectionCardEditorState} from '@vypdev/ha-ui/sections-contracts';
-import type {SectionSizeEvent, SectionCardEditorEvent, SectionCardsReorderEvent, SectionsReorderEvent} from '@vypdev/ha-ui/sections';
+import type {SectionSizeEvent, SectionCardEditorEvent, SectionCardsReorderEvent, SectionsReorderEvent, SectionCardTransferEvent} from '@vypdev/ha-ui/sections';
 
 export interface SectionSizePickerProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'class' | 'style' | 'lang' | 'dir'> {
   state: SectionSizePickerState;
@@ -228,6 +228,7 @@ export interface SectionsViewProps extends Pick<HTMLAttributes<HTMLElement>, 'id
   header?: Snippet;
   footer?: Snippet;
   onReorderRequest?: (event: SectionsReorderEvent) => void;
+  onTransferRequest?: (event: SectionCardTransferEvent) => void;
 }
 
 import type {ShellIntent, ShellState} from '@vypdev/ha-ui/shell-contracts';

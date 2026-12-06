@@ -253,7 +253,7 @@ import {registerSettingsSection,registerFormRow,registerPageActions} from '@vypd
 registerSettingsSection();registerFormRow();registerPageActions();
 
 import {progressState} from '@vypdev/ha-ui';
-import {registerSections,registerSectionsView,type SectionCardsReorderEvent,type SectionsReorderEvent} from '@vypdev/ha-ui/sections';
+import {registerSections,registerSectionsView,type SectionCardsReorderEvent,type SectionsReorderEvent,type SectionCardTransferEvent} from '@vypdev/ha-ui/sections';
 import {registerProgress} from '@vypdev/ha-ui/progress';
 registerSections();registerSectionsView();registerProgress();
 import {shellState} from '@vypdev/ha-ui/shell-contracts';
@@ -265,7 +265,7 @@ import {registerDateField,type DateFieldEvent} from '@vypdev/ha-ui/date-field';
 import type {PickerIntent} from '@vypdev/ha-ui/picker-contracts';
 import type {DashboardIntent} from '@vypdev/ha-ui/dashboard-contracts';
 import {registerHeading,registerStateDisplay,registerTile} from '@vypdev/ha-ui/dashboard';
-import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,installedSectionCards,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
+import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,installedSectionCards,installedSummaryCards,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
 import {registerPicker} from '@vypdev/ha-ui/picker';
 import {installedPickers,acceptInstalledArea,acceptInstalledPicker,guardInstalledPicker,openInstalledAreaEditor} from './picker-fixture.js';
 import type {AreaPickerAddEvent} from '@vypdev/ha-ui/picker';
@@ -289,11 +289,15 @@ registerDateField();registerDateRangeField();registerDataTable();registerSearchF
  <a slot="sidebar" href="#settings-pane">Settings page</a>
  <button type="button" slot="floating-actions">Installed floating action</button>
  </vyp-ha-app-shell>}
-@if(visible()){<vyp-ha-sections-view id="bound-sections-view" style="width:800px" [state]="dashboardView()" (reorderRequest)="reorderSections($event)">
+@if(visible()){<vyp-ha-sections-view id="bound-sections-view" style="width:800px" [state]="dashboardView()" (reorderRequest)="reorderSections($event)" (transferRequest)="transferCard($event)">
  <vyp-ha-sections slot="activity" id="bound-dashboard" style="width:500px" [state]="dashboard()" (reorderRequest)="reorderCards($event)">
- <div slot="job"><vyp-ha-progress [state]="progress()"></vyp-ha-progress></div>
+ @if(!jobInSummary()){<div slot="job"><vyp-ha-progress [state]="progress()"></vyp-ha-progress></div>}
  <button slot="controls" type="button">Import options</button>
- </vyp-ha-sections><div slot="summary">Import summary</div></vyp-ha-sections-view>}
+</vyp-ha-sections>
+<vyp-ha-sections id="bound-dashboard-summary" slot="summary" [state]="summaryCards()">
+ <div slot="heading">Import summary</div>
+ @if(jobInSummary()){<div slot="job"><vyp-ha-progress [state]="progress()"></vyp-ha-progress></div>}
+</vyp-ha-sections></vyp-ha-sections-view>}
 <form (submit)="save($event)">@if(visible()){<vyp-ha-settings-section id="bound-settings" [attr.lang]="spanish()?'es':'en'" style="width:800px" [state]="section()"><vyp-ha-form-row [state]="row()"><input aria-label="Settings application name" name="application" [value]="name()" (input)="edit($event)" /></vyp-ha-form-row><vyp-ha-page-actions [state]="actions()"><button type="submit">Save settings</button></vyp-ha-page-actions></vyp-ha-settings-section>}</form>
 @if(visible()){<form id="bound-numeric-form" [attr.dir]="spanish()?'rtl':'ltr'" [formGroup]="numeric">
  <vyp-ha-number-field [state]="setpointState" [defaultValue]="2.5" name="setpoint" formControlName="setpoint" (valueRequest)="checkSetpoint($event)" />
@@ -362,10 +366,13 @@ class SettingsFixture{
  readonly detailsHidden=signal(false);
  readonly cardsOrder=signal<readonly string[] | undefined>(undefined);
  readonly sectionsOrder=signal<readonly string[] | undefined>(undefined);
+ readonly jobInSummary=signal(false);
  editDashboardOrder(){this.cardsOrder.set(['job','controls']);this.sectionsOrder.set(['activity','summary']);}
  reorderCards(event:SectionCardsReorderEvent){this.cardsOrder.set(event.detail.items.map(item=>item.id));}
  reorderSections(event:SectionsReorderEvent){this.sectionsOrder.set(event.detail.items.map(item=>item.id));}
- readonly dashboard=computed(()=>installedSectionCards(this.detailsHidden(),this.cardsOrder()));
+ transferCard(event:SectionCardTransferEvent){if(event.detail.cardId==='job')this.jobInSummary.set(event.detail.toSectionId==='summary');}
+ readonly dashboard=computed(()=>installedSectionCards(this.detailsHidden(),this.cardsOrder(),this.jobInSummary()));
+ readonly summaryCards=computed(()=>installedSummaryCards(this.jobInSummary()));
  readonly dashboardView=computed(()=>installedSectionsView(this.spanish(),this.detailsHidden(),this.sectionsOrder()));
  readonly progress=computed(()=>progressState(this.spanish()?{label:'Importación',value:3,max:4}:{label:'Import'}));
  readonly section=computed(()=>settingsSectionState({heading:this.spanish()?'Preferencias de integración':'Integration preferences',description:this.spanish()?'Solo esta app':'This app only'}));readonly row=computed(()=>formRowState({heading:this.spanish()?'Nombre para mostrar':'Display name',description:this.name()}));readonly actions=computed(()=>pageActionsState({label:this.spanish()?'Acciones de preferencias':'Preference actions'}));

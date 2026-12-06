@@ -2,14 +2,16 @@ import {LitElement, css, html, nothing} from 'lit';
 import {repeat} from 'lit/directives/repeat.js';
 import {styleMap} from 'lit/directives/style-map.js';
 import {placeSectionCards, SECTION_COLUMNS, sectionsState, sectionsViewState,
-  type SectionItem, type SectionsViewItem, type SectionsReorderRequest, type SectionsState, type SectionsViewState} from '../sections-contracts.js';
-import {SectionsOrder, sectionsOrderStyles} from './sections-order.js';
+  type SectionCardTransferRequest, type SectionItem, type SectionsViewItem, type SectionsReorderRequest, type SectionsState, type SectionsViewState} from '../sections-contracts.js';
+import {canMoveSectionItem, SectionsOrder, sectionsOrderStyles} from './sections-order.js';
 export {HaSectionSizePicker, registerSectionSizePicker, type SectionSizeEvent} from './section-size-picker.js';
 export {HaSectionCardEditor, registerSectionCardEditor, type SectionCardEditorEvent} from './section-card-editor.js';
 import {markComponent, registerComponent} from './registration.js';
 
 export type SectionCardsReorderEvent = CustomEvent<SectionsReorderRequest<SectionItem>>;
 export type SectionsReorderEvent = CustomEvent<SectionsReorderRequest<SectionsViewItem>>;
+export type SectionCardTransferEvent = CustomEvent<SectionCardTransferRequest>;
+const sectionOrder = Symbol('sectionOrder');
 
 export class HaSections extends LitElement {
   static properties = {state: {attribute: false, noAccessor: true}};
@@ -70,7 +72,7 @@ export class HaSections extends LitElement {
   `];
 
   #state = sectionsState({});
-  readonly #order = new SectionsOrder(this, () => this.state.items, 'ha-section-cards-reorder-request');
+  readonly [sectionOrder] = new SectionsOrder(this, () => this.state.items, 'ha-section-cards-reorder-request');
   #observer: ResizeObserver | undefined;
   #placementFrame = 0;
 
@@ -79,7 +81,7 @@ export class HaSections extends LitElement {
   set state(raw: SectionsState) {
     const previous = this.#state;
     const next = sectionsState(raw);
-    this.#order.stateWillChange();
+    this[sectionOrder].stateWillChange();
     this.#state = next;
     this.requestUpdate('state', previous);
   }
@@ -137,9 +139,10 @@ export class HaSections extends LitElement {
 
   protected render() {
     const {items, layout, label, columns = SECTION_COLUMNS, reorderInstructions} = this.state;
-    const editable = this.#order.enabled, destination = this.#order.targetId;
+    const order = this[sectionOrder];
+    const editable = order.enabled, destination = order.targetId;
     return html`
-      ${editable ? this.#order.assistance(reorderInstructions) : nothing}
+      ${editable ? order.assistance(reorderInstructions) : nothing}
       <div class="sections" part="sections" role=${label ? 'region' : nothing}
         aria-label=${label || nothing} ?data-masonry=${layout === 'masonry'} style=${styleMap({'--section-tracks': String(columns)})}>
         ${layout === 'masonry' ? html`<span aria-hidden="true" class="row-gap"></span>` : nothing}
@@ -150,13 +153,29 @@ export class HaSections extends LitElement {
             '--columns': String(item.columns),
             '--compact-columns': String(item.compactColumns),
             '--rows': String(item.rows),
-          })}>${editable ? this.#order.handle(item) : nothing}<slot name=${item.id}></slot></div>
+          })}>${editable ? order.handle(item) : nothing}<slot name=${item.id}></slot></div>
         `)}
       </div>
     `;
   }
 }
 markComponent(HaSections, 'vyp-ha-sections');
+
+interface TransferSection {
+  id: string;
+  section: HaSections;
+  panel: HTMLElement;
+}
+
+function projectedSections(element: Element): HaSections[] {
+  if (element.hasAttribute('hidden') || element instanceof HaSectionsView) return [];
+  if (element instanceof HaSections) return [element];
+  return Array.from(element.children).flatMap(projectedSections);
+}
+
+function cardHandle(section: HaSections, id: string) {
+  return section.shadowRoot?.querySelector<HTMLButtonElement>(`[data-order-id="${id}"] > .reorder-controls > button`);
+}
 
 export class HaSectionsView extends LitElement {
   static properties = {state: {attribute: false, noAccessor: true}};
@@ -184,6 +203,14 @@ export class HaSectionsView extends LitElement {
     .grid[data-dense] {grid-auto-flow: row dense;}
     .panel {grid-column: span var(--span); grid-row: span var(--rows); min-inline-size: 0;}
     .panel[hidden] {display: none;}
+    .panel[data-transfer-panel] {min-block-size: 36px;}
+    .transfer-destination {
+      display: block; inline-size: 100%; min-block-size: 36px; margin-block-start: 4px; padding: 4px 8px;
+      border: 1px dashed var(--primary-color, #03a9f4); border-radius: var(--ha-border-radius-sm, 8px);
+      background: var(--secondary-background-color, #f5f5f5); color: var(--primary-text-color, #141414);
+      font: inherit; overflow-wrap: anywhere; cursor: pointer;
+    }
+    .transfer-destination:focus-visible {outline: 2px solid var(--ha-color-focus, #989898); outline-offset: -2px;}
     .measurement {position: absolute; inset: 0; overflow: hidden; visibility: hidden;}
     .metrics {inline-size: var(--ha-view-sections-column-min-width, 320px); block-size: var(--_column-gap);}
   `];
@@ -193,6 +220,10 @@ export class HaSectionsView extends LitElement {
   #observer?: ResizeObserver;
   #availableColumns = 1;
   #resizeFrame = 0;
+  #projection?: MutationObserver;
+  #transferSections = new Map<string, TransferSection>();
+  #selectedCard: {group: TransferSection; id: string; dragging: boolean} | null = null;
+  #transferMarker: HTMLElement | null = null;
 
   get state(): SectionsViewState {return this.#state;}
 
@@ -200,6 +231,7 @@ export class HaSectionsView extends LitElement {
     const previous = this.#state;
     const next = sectionsViewState(raw);
     this.#order.stateWillChange();
+    this.#cancelTransfer();
     this.#state = next;
     this.requestUpdate('state', previous);
   }
@@ -213,10 +245,14 @@ export class HaSectionsView extends LitElement {
     this.#observer?.disconnect();
     this.#observer = undefined;
     cancelAnimationFrame(this.#resizeFrame);
+    this.#projection?.disconnect();
+    this.#projection = undefined;
+    this.#syncTransferSections();
     super.disconnectedCallback();
   }
 
   protected updated(): void {
+    this.#syncTransferSections();
     if (!this.isConnected || this.#observer) return;
     const metrics = this.renderRoot.querySelector<HTMLElement>('.metrics')!;
     let width = 0;
@@ -239,6 +275,119 @@ export class HaSectionsView extends LitElement {
     this.#observer.observe(metrics);
   }
 
+  #syncTransferSections = (): void => {
+    const panels = this.isConnected ? [...this.renderRoot.querySelectorAll<HTMLElement>('[data-transfer-panel]')] : [];
+    if (panels.length > 1 && !this.#projection) {
+      this.#projection = new MutationObserver(this.#syncTransferSections);
+      this.#projection.observe(this, {subtree: true, childList: true, attributes: true, attributeFilter: ['slot', 'hidden']});
+    } else if (panels.length < 2 && this.#projection) {
+      this.#projection.disconnect();
+      this.#projection = undefined;
+    }
+    const next = new Map<string, TransferSection>();
+    for (const panel of panels) {
+      const id = panel.dataset.transferPanel!;
+      const elements = panel.querySelector('slot')!.assignedElements({flatten: true}).flatMap(projectedSections);
+      if (elements.length !== 1) continue;
+      const [section] = elements;
+      const previous = this.#transferSections.get(id);
+      next.set(id, previous?.section === section && previous.panel === panel ? previous : {id, section, panel});
+    }
+    if (next.size < 2) next.clear();
+    if (next.size === this.#transferSections.size && [...next.values()].every(group => this.#transferSections.get(group.id) === group)) return;
+    this.#cancelTransfer();
+    const previous = this.#transferSections;
+    this.#transferSections = next;
+    for (const group of previous.values()) {
+      if (next.get(group.id) !== group) group.section[sectionOrder].unsetTransfer(group);
+    }
+    for (const group of next.values()) {
+      if (previous.get(group.id) === group) continue;
+      group.section[sectionOrder].setTransfer({
+        owner: group,
+        reset: this.#cancelTransfer,
+        select: (id, dragging) => {
+          if (this.#selectedCard?.group !== group) this.#cancelTransfer();
+          this.#order.cancel();
+          this.#selectedCard = {group, id, dragging};
+          this.requestUpdate();
+        },
+        activate: id => this.#requestTransfer(group, id),
+        point: (event, commit) => this.#pointTransfer(event, commit),
+        clear: () => this.#clearTransfer(),
+      });
+    }
+  };
+
+  #cancelTransfer = (): void => {
+    this.#selectedCard?.group.section[sectionOrder].cancel();
+  };
+
+  #clearTransfer(): void {
+    this.#selectedCard = null;
+    this.#markTransfer(null);
+    this.requestUpdate();
+  }
+
+  #markTransfer(element: HTMLElement | null): void {
+    this.#transferMarker?.removeAttribute('data-transfer-target');
+    this.#transferMarker = element;
+    element?.setAttribute('data-transfer-target', '');
+  }
+
+  #canReceive(group: TransferSection): boolean {
+    const source = this.#selectedCard;
+    return !!source && group !== source.group && group.section.checkVisibility()
+      && group.section.state.items.length < 128 && !group.section.state.items.some(item => item.id === source.id);
+  }
+
+  #pointTransfer({clientX, clientY}: PointerEvent, commit: boolean): boolean {
+    const root = this.getRootNode() as Document | ShadowRoot;
+    if (root.elementFromPoint(clientX, clientY)?.closest('vyp-ha-sections-view') !== this) {
+      this.#markTransfer(null);
+      return false;
+    }
+    const hits = this.shadowRoot!.elementsFromPoint(clientX, clientY);
+    const group = [...this.#transferSections.values()].find(entry => hits.includes(entry.panel) && this.#canReceive(entry));
+    if (!group) {
+      this.#markTransfer(null);
+      return false;
+    }
+    const card = group.section.shadowRoot?.elementsFromPoint(clientX, clientY)
+      .find((element): element is HTMLElement => element instanceof HTMLElement && element.hasAttribute('data-order-id'));
+    if (commit) return this.#requestTransfer(group, card?.dataset.orderId ?? null);
+    this.#markTransfer(card ?? group.panel);
+    return true;
+  }
+
+  #requestTransfer(destination: TransferSection, beforeCardId: string | null): boolean {
+    const source = this.#selectedCard;
+    if (!source || !this.#canReceive(destination)) return false;
+    const {section} = source.group;
+    const handle = cardHandle(section, source.id);
+    this.#cancelTransfer();
+    handle?.focus({preventScroll: true});
+    const detail: SectionCardTransferRequest = Object.freeze({cardId: source.id, fromSectionId: source.group.id,
+      toSectionId: destination.id, beforeCardId});
+    this.dispatchEvent(new CustomEvent('ha-section-card-transfer-request', {detail, bubbles: true, composed: true, cancelable: true}));
+    void Promise.all([section.updateComplete, destination.section.updateComplete]).then(() => {
+      if (!handle?.isConnected && this.ownerDocument.activeElement === this.ownerDocument.body
+        && !this.#selectedCard && destination.section.state.items.some(item => item.id === source.id)) {
+        cardHandle(destination.section, source.id)?.focus({preventScroll: true});
+      }
+    });
+    return true;
+  }
+
+  #escapeTransfer(event: KeyboardEvent): void {
+    if (event.key !== 'Escape' || event.isComposing || !this.#selectedCard) return;
+    const {group, id} = this.#selectedCard;
+    event.preventDefault();
+    event.stopPropagation();
+    this.#cancelTransfer();
+    cardHandle(group.section, id)?.focus({preventScroll: true});
+  }
+
   protected render() {
     const {items, layout, label, maxColumns, reorderInstructions} = this.state;
     const total = items.reduce((sum, item) => sum + (item.hidden ? 0 : item.columns), 0);
@@ -248,15 +397,19 @@ export class HaSectionsView extends LitElement {
       ${editable ? this.#order.assistance(reorderInstructions) : nothing}
       <div class="measurement" aria-hidden="true"><div class="metrics"></div></div>
       <div class="view" part="view" role=${label ? 'region' : nothing} aria-label=${label || nothing}
-        style=${styleMap({'--columns': String(columns)})}>
+        style=${styleMap({'--columns': String(columns)})} @keydown=${this.#escapeTransfer}>
         <slot name="header"></slot>
         <div class="grid" part="grid" ?data-dense=${layout === 'dense'}>
           ${repeat(items, item => item.id, item => {
             const span = Math.min(item.columns, columns);
+            const group = this.#transferSections.get(item.id);
             return html`<div class="panel" part="section" ?hidden=${item.hidden}
+              data-transfer-panel=${!item.hidden && item.transferLabel ? item.id : nothing}
               data-order-id=${editable && item.reorderLabel && !item.hidden ? item.id : nothing} ?data-order-target=${item.id === destination}
               style=${styleMap({'--span': String(span), '--rows': String(item.rows), '--_sections-view-track-limit': String(span * SECTION_COLUMNS)})}>
-              ${editable ? this.#order.handle(item) : nothing}<slot name=${item.id}></slot></div>`;
+              ${editable ? this.#order.handle(item) : nothing}<slot name=${item.id} @slotchange=${this.#syncTransferSections}></slot>
+              ${group && !this.#selectedCard?.dragging && this.#canReceive(group) ? html`<button class="transfer-destination" part="transfer-destination"
+                type="button" @click=${() => this.#requestTransfer(group, null)}>${item.transferLabel}</button>` : nothing}</div>`;
           })}
         </div>
         <slot name="footer"></slot>
@@ -277,6 +430,7 @@ declare global {
   interface HTMLElementTagNameMap {'vyp-ha-sections': HaSections; 'vyp-ha-sections-view': HaSectionsView;}
   interface HTMLElementEventMap {
     'ha-section-cards-reorder-request': SectionCardsReorderEvent;
+    'ha-section-card-transfer-request': SectionCardTransferEvent;
     'ha-sections-reorder-request': SectionsReorderEvent;
   }
 }

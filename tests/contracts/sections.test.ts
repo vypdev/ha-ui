@@ -71,6 +71,15 @@ describe('Sections state', () => {
 });
 
 describe('Sections view state', () => {
+  it('uses localized transfer labels to opt individual view items in', () => {
+    const state = sectionsViewState({items: [{id: 'living', transferLabel: 'Mover al salón'}, {id: 'garden'}]});
+    expect(state.items.map(item => item.transferLabel)).toEqual(['Mover al salón', undefined]);
+    expect(sectionsViewState(state)).toEqual(state);
+    for (const invalid of ['', null, 2, 'x'.repeat(257)]) {
+      expect(() => sectionsViewState({items: [{id: 'room', transferLabel: invalid}]})).toThrow(SectionsInputError);
+    }
+  });
+
   it('defaults to four columns and normalizes independent immutable view items', () => {
     expect(sectionsViewState({})).toEqual({items: [], maxColumns: 4, layout: 'grid', label: ''});
     const first = {id: 'living', columns: 2, rows: 3};

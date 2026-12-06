@@ -8,11 +8,13 @@ import {gridState,rowState} from '../../packages/core/src/layout-contracts.js';
 import {dashboard,dashboardView,layoutAdapterCases,type LayoutOptions} from './layout-framework-fixture.js';
 
 TestBed.initTestEnvironment(BrowserTestingModule,platformBrowserTesting());
-@Component({standalone:true,imports:[Grid,Row,Sections,SectionsView,SectionSizePicker,SectionCardEditor],template:`<vyp-ha-sections-view [state]="options().view ?? defaultView" (reorderRequest)="options().onSectionsReorder?.($event)">
+@Component({standalone:true,imports:[Grid,Row,Sections,SectionsView,SectionSizePicker,SectionCardEditor],template:`<vyp-ha-sections-view [state]="options().view ?? defaultView" (reorderRequest)="options().onSectionsReorder?.($event)" (transferRequest)="options().onTransfer?.($event)">
  <vyp-ha-sections slot="group" [state]="options().dashboard ?? defaultDashboard" (reorderRequest)="options().onCardsReorder?.($event)"><vyp-ha-grid slot="main" [state]="options().grid">
  <div role="list"><vyp-ha-row [state]="options().row">
  @if(options().project){<span slot="leading">Prep</span><button slot="trailing" (click)="options().onReview()">Review row</button>}
- </vyp-ha-row></div></vyp-ha-grid></vyp-ha-sections></vyp-ha-sections-view>
+ </vyp-ha-row></div></vyp-ha-grid></vyp-ha-sections>
+ @if(options().otherSection;as other){<vyp-ha-sections slot="other" [state]="other"/>}
+ </vyp-ha-sections-view>
  @if(options().sizePicker;as sizePicker){<vyp-ha-section-size-picker [state]="sizePicker" (request)="options().onSizeRequest?.($event)"/>}
  @if(options().editor;as editor){
  <vyp-ha-section-card-editor [state]="editor" [open]="options().editorOpen ?? false" (request)="options().onEditorRequest?.($event)">

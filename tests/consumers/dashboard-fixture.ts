@@ -17,14 +17,20 @@ function editableOrder<T extends {id: string}>(items: readonly T[], order: reado
 }
 
 export function installedSectionsView(spanish: boolean, detailsHidden: boolean, order?: readonly string[]) {
+  const items = editableOrder([{id: 'activity', columns: 4}, {id: 'summary', hidden: detailsHidden}], order);
   return sectionsViewState({label: spanish ? 'Panel instalado' : 'Installed sections view',
-    layout: spanish ? 'dense' : 'grid', items: editableOrder([{id: 'activity', columns: 4}, {id: 'summary', hidden: detailsHidden}], order)});
+    layout: spanish ? 'dense' : 'grid',
+    items: order ? items.map(item => ({...item, transferLabel: 'Move to ' + item.id})) : items});
 }
 
-export function installedSectionCards(detailsHidden: boolean, order?: readonly string[]) {
+export function installedSectionCards(detailsHidden: boolean, order?: readonly string[], jobInSummary = false) {
   return sectionsState({label: 'Installed dashboard', layout: 'masonry', columns: 48,
     items: editableOrder([{id: 'job', columns: 12, compactColumns: 12, hidden: detailsHidden},
-      {id: 'controls', columns: 12, compactColumns: 12}], order)});
+      {id: 'controls', columns: 12, compactColumns: 12}], order).filter(item => item.id !== 'job' || !jobInSummary)});
+}
+
+export function installedSummaryCards(jobInSummary: boolean) {
+  return sectionsState({items: jobInSummary ? [{id: 'heading'}, {id: 'job', reorderLabel: 'Move job'}] : [{id: 'heading'}]});
 }
 
 export function guardInstalledDashboard(event: TileEvent): void {

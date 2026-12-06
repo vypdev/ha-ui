@@ -22,9 +22,11 @@
 </div></Grid>
 {/snippet}
 {#snippet group()}<Sections state={current.dashboard??dashboard} cards={{main}} onReorderRequest={current.onCardsReorder}/>{/snippet}
+{#snippet other()}<Sections state={current.otherSection??emptyDashboard}/>{/snippet}
 {#snippet header()}<h2>Dashboard header</h2>{/snippet}
 {#snippet footer()}<p>Dashboard footer</p>{/snippet}
-<SectionsView state={current.view??dashboardView} sections={{group}} {header} {footer} onReorderRequest={current.onSectionsReorder}/>
+<SectionsView state={current.view??dashboardView} sections={current.otherSection ? {group,other} : {group}}
+ {header} {footer} onReorderRequest={current.onSectionsReorder} onTransferRequest={current.onTransfer}/>
 <SectionsView state={emptyView}/>
 
 <Sections id="empty-sections" state={emptyDashboard}></Sections>

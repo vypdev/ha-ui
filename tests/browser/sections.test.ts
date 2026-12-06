@@ -446,3 +446,202 @@ describe('Dashboard reorder', () => {
     expect(release).toHaveBeenCalled();
   });
 });
+
+describe('Dashboard card transfer', () => {
+  const viewItems = [
+    {id: 'living', transferLabel: 'Move to living room'},
+    {id: 'kitchen', transferLabel: 'Move to kitchen'},
+    {id: 'garden', transferLabel: 'Move to garden'},
+  ];
+  const hero = {id: 'climate', reorderLabel: 'Move climate', rows: 1};
+  const lights = {id: 'lights', reorderLabel: 'Move lights', rows: 1};
+
+  async function setup() {
+    const view = document.createElement('vyp-ha-sections-view');
+    view.style.width = '680px';
+    view.dir = 'rtl';
+    view.state = sectionsViewState({items: viewItems});
+    const a = document.createElement('vyp-ha-sections');
+    const b = document.createElement('vyp-ha-sections');
+    const wrap = document.createElement('div');
+    a.slot = 'living';
+    a.state = sectionsState({items: [hero]});
+    b.state = sectionsState({layout: 'masonry', items: [{id: 'fixed', rows: 1}, lights]});
+    wrap.slot = 'kitchen';
+    wrap.append(b);
+    view.append(a, wrap);
+    document.body.append(view);
+    await view.updateComplete;
+    await Promise.all([a.updateComplete, b.updateComplete]);
+    return {view, a, b, wrap};
+  }
+
+  it('accepts a keyboard transfer into an empty section and moves focus and the existing draft', async () => {
+    const {view, a, b} = await setup();
+    b.state = sectionsState({layout:'masonry'});
+    const input = document.createElement('input');
+    input.slot = 'climate';
+    input.value = 'Draft';
+    a.append(input);
+    const transfer = vi.fn<(event: HTMLElementEventMap['ha-section-card-transfer-request']) => void>();
+    view.addEventListener('ha-section-card-transfer-request', event => {
+      transfer(event);
+      b.append(input);
+      a.state = sectionsState({});
+      b.state = sectionsState({...b.state, items: [hero]});
+    });
+    const source = a.shadowRoot!.querySelector('button')!;
+    expect(a.shadowRoot!.querySelector('#reorder-instructions')?.textContent).toContain('another section');
+    source.focus();
+    await userEvent.keyboard('{Enter}{Tab}{Tab}');
+    expect(view.shadowRoot!.activeElement?.textContent?.trim()).toBe('Move to kitchen');
+    await userEvent.keyboard('{Escape}');
+    expect(a.shadowRoot!.activeElement).toBe(source);
+    expect(transfer).not.toHaveBeenCalled();
+    await userEvent.keyboard('{Enter}{Tab}{Tab}{Space}');
+    expect(transfer).toHaveBeenCalledTimes(1);
+    const [event] = transfer.mock.lastCall!;
+    expect(event.target).toBe(view);
+    expect(event.bubbles && event.composed && event.cancelable && Object.isFrozen(event.detail)).toBe(true);
+    expect(event.detail).toEqual({cardId: 'climate', fromSectionId: 'living', toSectionId: 'kitchen', beforeCardId: null});
+    await expect.poll(() => b.shadowRoot!.activeElement?.getAttribute('aria-label')).toBe('Move climate');
+    expect(b.querySelector('input')).toBe(input);
+    expect(input.value).toBe('Draft');
+  });
+
+  it('allows a second activation to propose insertion and keeps the layout after a refusal', async () => {
+    const {view, a, b} = await setup();
+    const transfer = vi.fn((event: Event) => event.preventDefault());
+    const reorder = vi.fn();
+    view.addEventListener('ha-section-card-transfer-request', transfer);
+    view.addEventListener('ha-section-cards-reorder-request', reorder);
+    const origin = page.getByRole('button', {name: 'Move climate'});
+    const anchor = page.getByRole('button', {name: 'Move lights'});
+    await origin.click();
+    await anchor.click();
+    expect(transfer).toHaveBeenCalledWith(expect.objectContaining({defaultPrevented: true, detail: {
+      cardId: 'climate', fromSectionId: 'living', toSectionId: 'kitchen', beforeCardId: 'lights',
+    }}));
+    expect(reorder).not.toHaveBeenCalled();
+    expect(a.state.items.map(item => item.id)).toEqual(['climate']);
+    expect(b.state.items.map(item => item.id)).toEqual(['fixed', 'lights']);
+    await expect.element(origin).toHaveAttribute('aria-pressed', 'false');
+    await expect.element(page.getByRole('button', {name: 'Move to kitchen'})).not.toBeInTheDocument();
+  });
+
+  it('retargets a captured drag before a card, appends in a panel gap and cancels outside the view', async () => {
+    const {view, a, b} = await setup();
+    await expect.poll(() => Number.parseInt(getComputedStyle(view.shadowRoot!.querySelector('.view')!).getPropertyValue('--columns'))).toBe(1);
+    const transfer = vi.fn<(event: HTMLElementEventMap['ha-section-card-transfer-request']) => void>();
+    view.addEventListener('ha-section-card-transfer-request', transfer);
+    const source = a.shadowRoot!.querySelector('button')!;
+    vi.spyOn(source, 'setPointerCapture').mockImplementation(() => {});
+    const at = (element: Element) => {
+      const {x, y} = element.getBoundingClientRect();
+      return {clientX: x + 8, clientY: y + 8};
+    };
+    const emit = (type: string, point = at(source)) => source.dispatchEvent(new PointerEvent(type, {
+      pointerId: 7, isPrimary: true, ...point,
+    }));
+    const before = b.shadowRoot!.querySelector('[data-order-id="lights"]')!;
+    const fixed = b.shadowRoot!.querySelector('.cell')!;
+    source.click();
+    emit('pointerdown');
+    emit('pointermove', at(before));
+    expect(before.hasAttribute('data-transfer-target')).toBe(true);
+    await view.updateComplete;
+    expect(view.shadowRoot!.querySelector('.transfer-destination')).toBeNull();
+    emit('pointermove', at(source));
+    expect(before.hasAttribute('data-transfer-target')).toBe(false);
+    emit('pointermove', at(fixed));
+    expect(before.hasAttribute('data-transfer-target')).toBe(false);
+    expect(view.shadowRoot!.querySelector('[data-transfer-target]')?.getAttribute('data-transfer-panel')).toBe('kitchen');
+    emit('pointerup', at(fixed));
+    expect(transfer.mock.lastCall?.[0].detail.beforeCardId).toBeNull();
+    emit('pointerdown');
+    emit('pointermove', at(before));
+    emit('pointerup', at(before));
+    expect(transfer.mock.lastCall?.[0].detail.beforeCardId).toBe('lights');
+    emit('pointerdown');
+    emit('pointermove', at(before));
+    emit('pointermove', {clientX:-10, clientY:-10});
+    emit('pointerup', {clientX:-10, clientY:-10});
+    expect(transfer).toHaveBeenCalledTimes(2);
+    expect(before.hasAttribute('data-transfer-target')).toBe(false);
+    const overlay = document.createElement('div');
+    const {clientX, clientY} = at(before);
+    overlay.style.cssText = `position:fixed; z-index:10; left:${clientX - 2}px; top:${clientY - 2}px; width:12px; height:12px;`;
+    document.body.append(overlay);
+    emit('pointerdown');
+    emit('pointermove', at(before));
+    emit('pointerup', at(before));
+    expect(transfer).toHaveBeenCalledTimes(2);
+  });
+
+  it('invalidates selection when participation, visibility or accepted card state changes', async () => {
+    const {view, a, b, wrap} = await setup();
+    const origin = page.getByRole('button', {name:'Move climate', exact:true});
+    const destination = page.getByRole('button', {name:'Move to kitchen'});
+    const transfer = vi.fn();
+    view.addEventListener('ha-section-card-transfer-request', transfer);
+    await origin.click();
+    await expect.element(destination).toBeVisible();
+    b.state = sectionsState({items:[hero, lights]});
+    await expect.element(destination).not.toBeInTheDocument();
+    await expect.element(origin.first()).toHaveAttribute('aria-pressed', 'false');
+    await origin.first().click();
+    await expect.element(destination).not.toBeInTheDocument();
+    b.state = sectionsState({items:Array.from({length:128}, (_, index) => ({id:'card-' + index}))});
+    await origin.click();
+    await expect.element(destination).not.toBeInTheDocument();
+    b.state = sectionsState({});
+    b.style.display = 'none';
+    await origin.click();
+    await expect.element(destination).not.toBeInTheDocument();
+    b.style.removeProperty('display');
+    const extra = document.createElement('vyp-ha-sections');
+    wrap.append(extra);
+    await expect.element(origin).not.toBeInTheDocument();
+    extra.hidden = true;
+    await expect.element(origin).toBeVisible();
+    await origin.click();
+    view.state = sectionsViewState({items: [viewItems[0], {...viewItems[1], hidden: true}]});
+    await expect.element(origin).not.toBeInTheDocument();
+    view.state = sectionsViewState({items:viewItems});
+    await origin.click();
+    const nestedView = document.createElement('vyp-ha-sections-view');
+    wrap.append(nestedView);
+    await expect.element(destination).toBeVisible();
+    const detached = document.createElement('div');
+    detached.append(view);
+    document.body.append(detached);
+    await expect.element(origin).toHaveAttribute('aria-pressed', 'false');
+    expect(transfer).not.toHaveBeenCalled();
+  });
+
+  it('updates projected groups while preserving surviving groups and scopes moves to the new view', async () => {
+    const nextView = document.createElement('vyp-ha-sections-view');
+    const nextHome = document.createElement('vyp-ha-sections');
+    nextHome.slot = 'next-home';
+    nextView.state = sectionsViewState({items:[{id:'landing',transferLabel:'Add to landing'}, {id:'next-home',transferLabel:'Add to new home'}]});
+    nextView.append(nextHome);
+    document.body.append(nextView);
+    await nextView.updateComplete;
+    const {view, a} = await setup();
+    const extra = document.createElement('vyp-ha-sections');
+    extra.slot = 'garden';
+    view.append(extra);
+    const source = page.getByRole('button', {name:'Move climate', exact:true});
+    await source.click();
+    await expect.element(page.getByRole('button', {name:'Move to garden'})).toBeVisible();
+    extra.remove();
+    await expect.element(source).toHaveAttribute('aria-pressed','false');
+    a.slot = 'landing';
+    nextView.append(a);
+    await source.click();
+    const transfer = vi.fn<(event: HTMLElementEventMap['ha-section-card-transfer-request']) => void>();
+    nextView.addEventListener('ha-section-card-transfer-request', transfer);
+    await page.getByRole('button', {name:'Add to new home'}).click();
+    expect(transfer.mock.lastCall?.[0].detail).toEqual({cardId:'climate',fromSectionId:'landing',toSectionId:'next-home',beforeCardId:null});
+  });
+});

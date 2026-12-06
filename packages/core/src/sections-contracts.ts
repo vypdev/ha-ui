@@ -30,6 +30,7 @@ export interface SectionsViewItem {
   readonly rows: number;
   readonly hidden?: boolean;
   readonly reorderLabel?: string;
+  readonly transferLabel?: string;
 }
 
 export interface SectionsViewState {
@@ -43,6 +44,14 @@ export interface SectionsViewState {
 export interface SectionsReorderRequest<Item extends SectionItem | SectionsViewItem> {
   readonly id: string;
   readonly items: readonly Item[];
+}
+
+export interface SectionCardTransferRequest {
+  readonly cardId: string;
+  readonly fromSectionId: string;
+  readonly toSectionId: string;
+  /** Null appends the card. Otherwise insert it before this destination card. */
+  readonly beforeCardId: string | null;
 }
 
 export interface SectionCardSize {
@@ -170,7 +179,7 @@ function itemVisibility(hidden: unknown): {hidden?: boolean} {
   return {hidden};
 }
 
-function optionalText<K extends 'reorderLabel' | 'reorderInstructions'>(key: K, value: unknown): Partial<Record<K, string>> {
+function optionalText<K extends 'reorderLabel' | 'reorderInstructions' | 'transferLabel'>(key: K, value: unknown): Partial<Record<K, string>> {
   if (value === undefined) return {};
   if (!presentationText(value, 256)) throw new SectionsInputError();
   return {[key]: value} as Record<K, string>;
@@ -207,11 +216,12 @@ export function sectionsViewState(raw: unknown): SectionsViewState {
 
   const ids = new Set(['header', 'footer']);
   const entries = Array.from(items, item => {
-    const {id, columns = 1, rows = 1, hidden, reorderLabel} =
-      record(item, ['id', 'columns', 'rows', 'hidden', 'reorderLabel']);
+    const {id, columns = 1, rows = 1, hidden, reorderLabel, transferLabel} =
+      record(item, ['id', 'columns', 'rows', 'hidden', 'reorderLabel', 'transferLabel']);
     if (!uniqueId(id, ids) || !span(columns, 1, MAX_VIEW_COLUMNS) || !span(rows, 1, 24)) throw new SectionsInputError();
     ids.add(id);
-    return Object.freeze({id, columns, rows, ...itemVisibility(hidden), ...optionalText('reorderLabel', reorderLabel)});
+    return Object.freeze({id, columns, rows, ...itemVisibility(hidden), ...optionalText('reorderLabel', reorderLabel),
+      ...optionalText('transferLabel', transferLabel)});
   });
   return Object.freeze({items: Object.freeze(entries), maxColumns, layout, label, ...optionalText('reorderInstructions', reorderInstructions)});
 }

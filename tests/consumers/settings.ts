@@ -350,5 +350,17 @@ export async function exerciseFrameworkSettings(page:Page){
  await sectionsView.getByRole('button',{name:'Move summary',exact:true}).click();
  await page.waitForFunction(()=>document.querySelector('#bound-sections-view')?.shadowRoot?.querySelector('[data-order-id]')?.getAttribute('data-order-id')==='summary');
  await dashboard.getByRole('button',{name:'Import options',exact:true}).waitFor();
- return{shellDrawerAndFocus:true,progressUnknownToKnown:true,sectionsResizeAndFocus:true,sectionsVisibilityAndIdentity:true,sectionsViewResizeAndDensePlacement:true,sectionsReorderRequests:true,actualCompiledBinding:true,nativeForm:true,nativeKeyboard:true,acceptedValueAndFocusPreserved:true,runtimeSpanish:true,narrow320:true,teardownAndSingularRemount:true,numericControls:{nativeForm:true,negativeDecimal:true,sliderRtlAndEnd:true,controlledVeto:true,reset:true},dateField:{leapDay:true,draftAndVeto:true,nativeFormAndReset:true},dataTable:{sort:true,groups:true,pagination:true,selection:true,rowActionsAndVeto:true},searchFilters:{queryAndVeto:true,modalAndFocusReturn:true,checkedFilter:true,actionRecovery:true},pickers:{entity:true,area:true,icon:true,customIcon:true,generic:true,searchAndVeto:true,unavailable:true},dashboardPresentation:{tile:true,heading:true,units:true,actionVeto:true,independentFeature:true},dateRangeField:{partialDraft:true,controlledVeto:true,leapBoundary:true,nativeFormAndReset:true},timeField:{literalPrecision:true,invalidCorrection:true,controlledVeto:true,nativeReset:true},toastRecovery:true};
+ const summaryCards=sectionsView.locator('#bound-dashboard-summary');
+ await cardHandle.press('Enter');
+ await sectionsView.getByRole('button',{name:'Move to summary',exact:true}).press('Space');
+ const relocated=summaryCards.getByRole('progressbar',{name:'Importación'});
+ await relocated.waitFor();
+ assert.equal(await relocated.getAttribute('aria-valuenow'),'3');
+ assert.equal(await localized.count(),0);
+ await summaryCards.getByRole('button',{name:'Move job',exact:true}).click();
+ await sectionsView.getByRole('button',{name:'Move to activity',exact:true}).click();
+ await localized.waitFor();
+ assert.equal(await localized.getAttribute('aria-valuenow'),'3');
+ assert.equal(await relocated.count(),0);
+ return{shellDrawerAndFocus:true,progressUnknownToKnown:true,sectionsResizeAndFocus:true,sectionsVisibilityAndIdentity:true,sectionsViewResizeAndDensePlacement:true,sectionsReorderRequests:true,sectionsCardTransferRoundTrip:true,actualCompiledBinding:true,nativeForm:true,nativeKeyboard:true,acceptedValueAndFocusPreserved:true,runtimeSpanish:true,narrow320:true,teardownAndSingularRemount:true,numericControls:{nativeForm:true,negativeDecimal:true,sliderRtlAndEnd:true,controlledVeto:true,reset:true},dateField:{leapDay:true,draftAndVeto:true,nativeFormAndReset:true},dataTable:{sort:true,groups:true,pagination:true,selection:true,rowActionsAndVeto:true},searchFilters:{queryAndVeto:true,modalAndFocusReturn:true,checkedFilter:true,actionRecovery:true},pickers:{entity:true,area:true,icon:true,customIcon:true,generic:true,searchAndVeto:true,unavailable:true},dashboardPresentation:{tile:true,heading:true,units:true,actionVeto:true,independentFeature:true},dateRangeField:{partialDraft:true,controlledVeto:true,leapBoundary:true,nativeFormAndReset:true},timeField:{literalPrecision:true,invalidCorrection:true,controlledVeto:true,nativeReset:true},toastRecovery:true};
 }

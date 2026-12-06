@@ -4,7 +4,7 @@ import {gridState,rowState,type GridState,type RowState} from '../../packages/co
 import {registerGrid,registerRow} from '../../packages/core/src/components/layout.js';
 
 import {registerSections,registerSectionsView,registerSectionSizePicker,registerSectionCardEditor,
- type SectionSizeEvent,type SectionCardEditorEvent,type SectionCardsReorderEvent,type SectionsReorderEvent} from '../../packages/core/src/components/sections.js';
+ type SectionSizeEvent,type SectionCardEditorEvent,type SectionCardTransferEvent,type SectionCardsReorderEvent,type SectionsReorderEvent} from '../../packages/core/src/components/sections.js';
 import {sectionsState, sectionsViewState, sectionSizePickerState, type SectionsState, type SectionsViewState,
   type SectionSizePickerState, sectionCardEditorState, type SectionCardEditorState} from '../../packages/core/src/sections-contracts.js';
 
@@ -13,6 +13,7 @@ export const dashboardView = sectionsViewState({label: 'Household dashboard', it
 
 export interface LayoutOptions{dashboard?: SectionsState;view?: SectionsViewState;grid:GridState;row:RowState;project:boolean;onReview:()=>void;
  onCardsReorder?: (event: SectionCardsReorderEvent) => void; onSectionsReorder?: (event: SectionsReorderEvent) => void;
+ otherSection?: SectionsState; onTransfer?: (event: SectionCardTransferEvent) => void;
  sizePicker?: SectionSizePickerState; onSizeRequest?: (event: SectionSizeEvent) => void;
  editor?: SectionCardEditorState; editorOpen?: boolean; onEditorRequest?: (event: SectionCardEditorEvent) => void;}
 type Mount={update(patch:Partial<LayoutOptions>):Promise<void>;unmount():Promise<void>;};
@@ -115,6 +116,42 @@ export function layoutAdapterCases(mount:(target:HTMLElement,initial:LayoutOptio
    expect(nextHandler.mock.calls.map(([event]) => event.detail.items.map(item => item.id))).toEqual([['main','more']]);
    expect(onCardsReorder).toHaveBeenCalledTimes(1);
    expect(onSectionsReorder).toHaveBeenCalledTimes(1);
+  } finally {await app.unmount();}
+ });
+ test('forwards a card transfer once through the view and accepts fresh state from the app', async () => {
+  registerSections(); registerSectionsView(); registerGrid(); registerRow();
+  const target = document.createElement('main');
+  document.body.append(target);
+  const view = sectionsViewState({items:[{id:'group',transferLabel:'Add to group'},{id:'other',transferLabel:'Add to other'}]});
+  const moving = {id:'main',reorderLabel:'Move main'};
+  const dashboard = sectionsState({items:[moving]});
+  const otherSection = sectionsState({});
+  const onTransfer = vi.fn((event: SectionCardTransferEvent) => event.preventDefault());
+  const app = await mount(target, {grid:gridState({}), row:rowState({label:'Tasks'}), project:false, onReview:vi.fn(),
+   view, dashboard, otherSection, onTransfer});
+  const viewHost = target.querySelector('vyp-ha-sections-view')!;
+  const [a, b] = viewHost.querySelectorAll('vyp-ha-sections');
+  const activate = async (target: string) => {
+   await page.getByRole('button',{name:'Move main',exact:true}).click();
+   await page.getByRole('button',{name:target,exact:true}).click();
+  };
+  try {
+   await activate('Add to other');
+   expect(onTransfer).toHaveBeenCalledTimes(1);
+   expect(onTransfer.mock.lastCall![0].defaultPrevented).toBe(true);
+   expect(onTransfer.mock.lastCall![0].detail).toEqual({cardId:'main',fromSectionId:'group',toSectionId:'other',beforeCardId:null});
+   b.dispatchEvent(new CustomEvent('ha-section-card-transfer-request',{bubbles:true,composed:true}));
+   expect(onTransfer).toHaveBeenCalledTimes(1);
+   const next = vi.fn<(event:SectionCardTransferEvent) => void>();
+   await app.update({onTransfer: next});
+   await activate('Add to other');
+   expect(next).toHaveBeenCalledTimes(1);
+   expect(next.mock.lastCall![0].target).toBe(viewHost);
+   await app.update({dashboard: sectionsState({}), otherSection: sectionsState({items:[moving]}), onTransfer: undefined});
+   await activate('Add to group');
+   expect(next).toHaveBeenCalledTimes(1);
+   expect(a.state.items).toHaveLength(0);
+   expect(b.state.items[0].id).toBe('main');
   } finally {await app.unmount();}
  });
  test('projects and updates the editor while keeping close requests controlled', async () => {

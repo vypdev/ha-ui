@@ -12,7 +12,8 @@ layoutAdapterCases(async(target,initial)=>{
    trailing:options.project?h('button',{onClick:options.onReview},'Review row'):undefined});
   const grid=h(Grid,{state:options.grid},h('div',{role:'list'},row));
   const section=h(Sections,{state:options.dashboard??dashboard,onReorderRequest:options.onCardsReorder},h('div',{slot:'main'},grid));
-  root.render(h(StrictMode,null,h(SectionsView,{state:options.view??dashboardView,onReorderRequest:options.onSectionsReorder},h('div',{slot:'group'},section)),
+  root.render(h(StrictMode,null,h(SectionsView,{state:options.view??dashboardView,onReorderRequest:options.onSectionsReorder,onTransferRequest:options.onTransfer},
+   h('div',{slot:'group'},section), options.otherSection && h('div',{slot:'other'},h(Sections,{state:options.otherSection}))),
    options.sizePicker && h(SectionSizePicker, {state: options.sizePicker, onRequest: options.onSizeRequest}),
    options.editor && h(SectionCardEditor, {state: options.editor, open: options.editorOpen ?? false, onRequest: options.onEditorRequest,
     configuration: h('p', null, 'Configure card fields'), preview: h('p', null, 'Tile preview')})));

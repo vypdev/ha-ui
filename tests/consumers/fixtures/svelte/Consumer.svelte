@@ -15,9 +15,10 @@
  import type {PickerIntent} from '@vypdev/ha-ui/picker-contracts';
  import {installedPickers,acceptInstalledArea,acceptInstalledPicker,guardInstalledPicker,openInstalledAreaEditor} from './picker-fixture.js';
  import type {DashboardIntent} from '@vypdev/ha-ui/dashboard-contracts';
- import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,installedSectionCards,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
+ import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,installedSectionCards,installedSummaryCards,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
  let detailsHidden=$state(false);
  let cardsOrder=$state.raw<readonly string[] | undefined>(undefined),sectionsOrder=$state.raw<readonly string[] | undefined>(undefined);
+ let jobInSummary=$state(false);
  let presentation=$state.raw(installedDashboard);
  function acceptDashboard(detail:DashboardIntent){presentation=acceptInstalledDashboard(presentation,detail);}
  let pickers=$state.raw(installedPickers);
@@ -261,11 +262,13 @@ import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
   sidebar={shellSidebar} floatingActions={floatingAction} onIntent={detail=>settingsDrawer=detail.open}/>{/if}
  {#snippet job()}<Progress state={progressState(settingsSpanish?{label:'Importación',value:3,max:4}:{label:'Import'})}/>{/snippet}
  {#snippet controls()}<button type="button">Import options</button>{/snippet}
- {#snippet activity()}<Sections id="bound-dashboard" style="width:500px" state={installedSectionCards(detailsHidden,cardsOrder)} cards={{job,controls}}
+ {#snippet activity()}<Sections id="bound-dashboard" style="width:500px" state={installedSectionCards(detailsHidden,cardsOrder,jobInSummary)} cards={jobInSummary ? {controls} : {job,controls}}
   onReorderRequest={event=>cardsOrder=event.detail.items.map(item=>item.id)}/>{/snippet}
- {#snippet summary()}Import summary{/snippet}
+ {#snippet heading()}Import summary{/snippet}
+ {#snippet summary()}<Sections id="bound-dashboard-summary" state={installedSummaryCards(jobInSummary)} cards={jobInSummary ? {heading,job} : {heading}}/>{/snippet}
  {#if settingsVisible}<SectionsView id="bound-sections-view" style="width:800px" state={installedSectionsView(settingsSpanish,detailsHidden,sectionsOrder)} sections={{activity,summary}}
-  onReorderRequest={event=>sectionsOrder=event.detail.items.map(item=>item.id)}/>{/if}
+  onReorderRequest={event=>sectionsOrder=event.detail.items.map(item=>item.id)}
+  onTransferRequest={event=>{if(event.detail.cardId==='job')jobInSummary=event.detail.toSectionId==='summary';}}/>{/if}
 <form onsubmit={settingsSave}>{#if settingsVisible}<SettingsSection id="bound-settings" lang={settingsSpanish?'es':'en'} style="width:800px" state={settingsSectionState({heading:settingsSpanish?'Preferencias de integración':'Integration preferences',description:settingsSpanish?'Solo esta app':'This app only'})}><FormRow state={formRowState({heading:settingsSpanish?'Nombre para mostrar':'Display name',description:settingsName})}><input aria-label="Settings application name" name="application" bind:value={settingsName}/></FormRow><PageActions state={pageActionsState({label:settingsSpanish?'Acciones de preferencias':'Preference actions'})}><button type="submit">Save settings</button></PageActions></SettingsSection>{/if}</form>
 {#if settingsVisible}
  <form id="bound-numeric-form" dir={settingsSpanish?'rtl':'ltr'}>
