@@ -1,6 +1,7 @@
 import {LitElement, css, html, nothing} from 'lit';
 import {repeat} from 'lit/directives/repeat.js';
 import {styleMap} from 'lit/directives/style-map.js';
+import {componentCohort} from '../cohort.js';
 import {placeSectionCards, SECTION_COLUMNS, sectionsState, sectionsViewState,
   type SectionCardTransferRequest, type SectionItem, type SectionsViewItem, type SectionsReorderRequest, type SectionsState, type SectionsViewState} from '../sections-contracts.js';
 import {canMoveSectionItem, SectionsOrder, sectionsOrderStyles} from './sections-order.js';
@@ -11,7 +12,8 @@ import {markComponent, registerComponent} from './registration.js';
 export type SectionCardsReorderEvent = CustomEvent<SectionsReorderRequest<SectionItem>>;
 export type SectionsReorderEvent = CustomEvent<SectionsReorderRequest<SectionsViewItem>>;
 export type SectionCardTransferEvent = CustomEvent<SectionCardTransferRequest>;
-const sectionOrder = Symbol('sectionOrder');
+// Compatible package copies can independently register the view and its sections.
+const sectionOrder = Symbol.for('@vypdev/ha-ui/section-order/' + componentCohort.fingerprint);
 
 export class HaSections extends LitElement {
   static properties = {state: {attribute: false, noAccessor: true}};
@@ -168,8 +170,8 @@ interface TransferSection {
 }
 
 function projectedSections(element: Element): HaSections[] {
-  if (element.hasAttribute('hidden') || element instanceof HaSectionsView) return [];
-  if (element instanceof HaSections) return [element];
+  if (element.hasAttribute('hidden') || element.localName === 'vyp-ha-sections-view') return [];
+  if (sectionOrder in element) return [element as HaSections];
   return Array.from(element.children).flatMap(projectedSections);
 }
 
