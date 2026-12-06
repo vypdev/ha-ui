@@ -10,7 +10,7 @@ import {FormControl,FormGroup,ReactiveFormsModule,FormsModule,NgModel} from '@an
 import {By} from '@angular/platform-browser';
 import {DateField,DateRangeField,TimeField,NumberField,Slider,TextField} from '../../packages/angular/src/index.js';
 import {registerSlider,type SliderEvent} from '../../packages/core/src/components/slider.js';
-import {sliderHost,sliderModel,proposeSlider,nestedSliderRequest} from './field-framework-fixture.js';
+import {sliderHost,sliderModel,proposeSlider,nestedSliderEvents} from './field-framework-fixture.js';
 import {registerDateField,type DateFieldEvent} from '../../packages/core/src/components/date-field.js';
 import {registerTimeField,type TimeFieldEvent} from '../../packages/core/src/components/time-field.js';
 import {dateHost,dateModel,proposeDate,nestedDateRequest} from './field-framework-fixture.js';
@@ -273,12 +273,13 @@ test('standalone Angular number bindings reflect input props without a form dire
 
 @Component({standalone:true,imports:[Slider,ReactiveFormsModule],template:`
  <form id="slider-form" [formGroup]="group">
-  <vyp-ha-slider [state]="state()" [defaultValue]="40" [form]="'slider-form'" name="brightness" formControlName="brightness" (valueRequest)="observe($event)" />
+  <vyp-ha-slider [state]="state()" [defaultValue]="40" [form]="'slider-form'" name="brightness" formControlName="brightness" (valueRequest)="observe($event)" (valueCommit)="commit($event)" />
  </form>`})
 class SliderConsumer {
   state=signal(sliderModel());
   group=new FormGroup({brightness:new FormControl<number|null>(null)});
   observe=vi.fn((event:SliderEvent)=>{if(event.detail.value===25)event.preventDefault();});
+  commit=vi.fn();
 }
 @Component({standalone:true,imports:[Slider],template:`
  <form><vyp-ha-slider [state]="state" [value]="value()" [disabled]="disabled()" (valueRequest)="observe($event)" /></form>`})
@@ -291,12 +292,14 @@ class PlainSliderConsumer {
 
 test('Angular slider CVA handles veto, form submission, focus, reset and teardown',async()=>{
   registerSlider();const fixture=TestBed.createComponent(SliderConsumer);fixture.detectChanges();await fixture.whenStable();
-  const host=sliderHost(),{group,observe,state}=fixture.componentInstance;await host.updateComplete;
+  const host=sliderHost(),{group,observe,commit,state}=fixture.componentInstance;await host.updateComplete;
   const control=group.controls.brightness;
   expect(host.value).toBe(40);
   state.set(sliderModel({min:10}));fixture.detectChanges();expect(host.value).toBe(40);
-  nestedSliderRequest(host);proposeSlider(host,25);expect(observe).toHaveBeenCalledTimes(1);expect(control.value).toBeNull();
-  proposeSlider(host,45);expect(control.value).toBe(45);expect(formEntries()).toEqual([['brightness','45']]);
+  nestedSliderEvents(host);proposeSlider(host,25,true);expect(observe).toHaveBeenCalledTimes(1);expect(control.value).toBeNull();
+  expect(commit).not.toHaveBeenCalled();
+  proposeSlider(host,45,true);expect(control.value).toBe(45);expect(formEntries()).toEqual([['brightness','45']]);
+  expect(commit).toHaveBeenCalledExactlyOnceWith(45);
   state.set(sliderModel({min:15}));fixture.detectChanges();expect(host.value).toBe(45);
   host.focus();host.blur();expect(control.touched).toBe(true);
   host.form!.reset();expect(control.value).toBeNull();expect(host.value).toBe(40);expect(control.pristine).toBe(true);

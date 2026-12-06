@@ -12,9 +12,16 @@ test('requires a bounded immutable slider configuration and finite values', () =
   expect(state.label).toBe('Brightness');
   expect(sliderState({label: 'Volume'})).toEqual({label: 'Volume', description: '', valueText: '', min: 0, max: 100,
     step: 1, size: 's', withMarkers: false, withTooltip: true});
+  expect(sliderState({label: 'Volume', appearance: 'form', showHandle: false, valueKnown: true, unknownValueText: ''}))
+    .toEqual(sliderState({label: 'Volume'}));
+  expect(sliderState({label: 'Volume', appearance: 'control', showHandle: true, valueKnown: false, unknownValueText: 'Desconocido'}))
+    .toMatchObject({appearance: 'control', showHandle: true, valueKnown: false, unknownValueText: 'Desconocido'});
+  expect(sliderState({label: 'Volume', locale: 'DE-de', unit: '%'})).toMatchObject({locale: 'de-DE', unit: '%'});
   for (const invalid of [null, 3, [], {}, {label: ''}, {label: 'A'.repeat(257)}, {label: 'Volume', step: 0},
     {...raw, min: 1.5}, {...raw, max: Infinity}, {...raw, min: -Number.MAX_VALUE, max: Number.MAX_VALUE},
     {...raw, max: null}, {...raw, step: 'any'}, {...raw, size: 'l'}, {...raw, withMarkers: 'true'},
+    {...raw, appearance: 'tile'}, {...raw, showHandle: 'true'}, {...raw, valueKnown: null}, {...raw, unknownValueText: 'A'.repeat(257)},
+    {...raw, locale: 'invalid_locale'}, {...raw, unit: 'A'.repeat(25)},
     {...raw, [Symbol()]: 'extra'}, {...raw, extra: true}, {...raw, get valueText() {throw Error('state getter');}}]) {
     expect(() => sliderState(invalid)).toThrow(SliderInputError);
   }

@@ -1,5 +1,7 @@
 import {afterEach, expect, test, vi} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
+import {registerTile} from '../../packages/core/src/components/dashboard.js';
+import {tileState} from '../../packages/core/src/dashboard-contracts.js';
 import {HaSlider, registerSlider} from '../../packages/core/src/components/slider.js';
 import {sliderState} from '../../packages/core/src/slider-contracts.js';
 
@@ -189,4 +191,129 @@ test('lost capture and cancellation end a drag without committing another value'
   }, {once: true});
   await control().click({position: {x: 180, y: 16}});
   expect(slider.value).toBe(100);
+});
+
+test('card slider announces an unknown value and previews keyboard changes until commit', async () => {
+  const {slider, form} = await mount({appearance: 'control', min: 1, max: 9, step: 2, showHandle: true,
+    valueKnown: false, unknownValueText: 'Desconocido', withMarkers: true});
+  const requests = vi.fn(), commits = vi.fn();
+  slider.addEventListener('ha-slider-request', requests);
+  slider.addEventListener('ha-slider-commit', commits);
+  const root = slider.shadowRoot!;
+  expect(root.querySelector('[part=track]')!.getBoundingClientRect().height).toBe(40);
+  expect(root.querySelector('[part=indicator]')).toBeNull();
+  expect(root.querySelector('[part=marker]')).toBeNull();
+  expect(root.querySelector('[part=thumb]')).toBeNull();
+  expect(input(slider).getAttribute('aria-valuetext')).toBe('Desconocido');
+  expect(new FormData(form).has('brightness')).toBe(false);
+
+  slider.focus();
+  await userEvent.keyboard('{ArrowRight>2}');
+  expect(slider.value).toBe(1);
+  expect(input(slider).valueAsNumber).toBe(5);
+  expect(root.querySelector('[part=indicator]')!.hasAttribute('data-handle')).toBe(true);
+  expect(input(slider).getAttribute('aria-valuetext')).toBe('5');
+  expect(requests.mock.calls.map(([event]) => event.detail.value)).toEqual([3, 5]);
+  expect(commits).not.toHaveBeenCalled();
+  input(slider).dispatchEvent(new KeyboardEvent('keyup', {key: 'Shift'}));
+  expect(commits).not.toHaveBeenCalled();
+  slider.blur();
+  await userEvent.keyboard('{/ArrowRight}');
+  expect(commits).toHaveBeenCalledTimes(1);
+  expect(commits.mock.calls[0][0]).toMatchObject({detail: {value: 5, reason: 'input'}, cancelable: false});
+  expect(input(slider).valueAsNumber).toBe(1);
+  expect(input(slider).getAttribute('aria-valuetext')).toBe('Desconocido');
+
+  slider.state = state({appearance: 'control', valueKnown: false, min: 1, max: 9, step: 2});
+  await slider.updateComplete;
+  expect(input(slider).getAttribute('aria-valuetext')).toBe('Unknown');
+  slider.addEventListener('ha-slider-commit', event => {
+    slider.value = event.detail.value;
+    slider.state = {...slider.state, valueKnown: true};
+  });
+  slider.focus();
+  await userEvent.keyboard('{Home}');
+  expect(commits).toHaveBeenCalledTimes(2);
+  expect(commits.mock.calls[1][0].detail.value).toBe(1);
+  expect(new FormData(form).get('brightness')).toBe('1');
+  await userEvent.keyboard('{End}');
+  expect(commits).toHaveBeenCalledTimes(3);
+  expect(commits.mock.calls[2][0].detail.value).toBe(9);
+  expect(new FormData(form).get('brightness')).toBe('9');
+
+  slider.state = {...slider.state, locale: 'de-DE', unit: '%'};
+  await slider.updateComplete;
+  expect(input(slider).getAttribute('aria-valuetext')).toBe('9\u00a0%');
+  slider.state = {...slider.state, locale: 'es', valueKnown: false};
+  await slider.updateComplete;
+  expect(input(slider).getAttribute('aria-valuetext')).toBe('Desconocido');
+  slider.state = {...slider.state, appearance: 'form', valueKnown: true};
+  await slider.updateComplete;
+  expect(input(slider).getAttribute('aria-valuetext')).toBe('9%');
+});
+
+test('the card slider fits the feature slot in both directions', async () => {
+  const {slider, form} = await mount({appearance: 'control'});
+  registerTile();
+  const tile = document.createElement('vyp-ha-tile');
+  tile.state = tileState({id: 'living-room', label: 'Living room'});
+  tile.style.inlineSize = '320px';
+  tile.append(slider);
+  form.append(tile);
+  await Promise.all([tile.updateComplete, slider.updateComplete]);
+  for (const dir of ['ltr', 'rtl']) {
+    form.dir = dir;
+    const hostRect = tile.getBoundingClientRect();
+    const sliderRect = input(slider).getBoundingClientRect();
+    expect(sliderRect.left - hostRect.left).toBe(13);
+    expect(hostRect.right - sliderRect.right).toBe(13);
+    expect(sliderRect.width).toBe(294);
+  }
+});
+
+test('commits completed pointer and native input, while veto and interrupted gestures preserve the model', async () => {
+  const {slider} = await mount({appearance: 'control', step: 25});
+  const commits = vi.fn();
+  slider.addEventListener('ha-slider-commit', commits);
+  slider.addEventListener('ha-slider-request', event => {
+    if (event.detail.value === 25) event.preventDefault();
+  });
+  slider.style.inlineSize = '200px';
+  await control().click({position: {x: 50, y: 20}});
+  expect(commits).not.toHaveBeenCalled();
+  await control().click({position: {x: 150, y: 20}});
+  expect(commits).toHaveBeenCalledTimes(1);
+  expect(commits.mock.calls[0][0].detail.value).toBe(75);
+  expect(slider.value).toBe(0);
+
+  input(slider).addEventListener('pointerdown', event => {
+    input(slider).dispatchEvent(new FocusEvent('blur'));
+    input(slider).dispatchEvent(new PointerEvent('pointercancel', {pointerId: event.pointerId}));
+  }, {once: true});
+  await control().click({position: {x: 150, y: 20}});
+  expect(commits).toHaveBeenCalledTimes(1);
+
+  edit(slider, 50);
+  input(slider).dispatchEvent(new Event('change', {bubbles: true}));
+  expect(commits).toHaveBeenCalledTimes(2);
+  expect(commits.mock.calls[1][0].detail.value).toBe(50);
+  edit(slider, 75);
+  slider.state = {...slider.state, max: 150};
+  input(slider).dispatchEvent(new Event('change'));
+  edit(slider, 75);
+  slider.disabled = true;
+  slider.disabled = false;
+  input(slider).dispatchEvent(new Event('change'));
+  expect(commits).toHaveBeenCalledTimes(2);
+
+  slider.addEventListener('ha-slider-request', event => {
+    if (event.detail.value === 150) slider.disabled = true;
+  });
+  input(slider).addEventListener('pointerdown', event => {
+    const {right} = input(slider).getBoundingClientRect();
+    input(slider).dispatchEvent(new PointerEvent('pointerup', {pointerId: event.pointerId, clientX: right}));
+  }, {once: true});
+  await control().click({position: {x: 150, y: 20}});
+  expect(slider.disabled).toBe(true);
+  expect(commits).toHaveBeenCalledTimes(2);
 });

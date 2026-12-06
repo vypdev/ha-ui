@@ -180,6 +180,17 @@ export function headingIntent(raw: unknown): HeadingIntent {
   return event;
 }
 
+export function formatNumberWithUnit(value: number, locale: string, unit: string, precision: number | null): string {
+  const digits = precision === null
+    // A JavaScript number needs at most 17 significant decimal digits to retain its value.
+    ? {maximumSignificantDigits: 17}
+    : {minimumFractionDigits: precision, maximumFractionDigits: precision};
+  const amount = new Intl.NumberFormat(locale, digits).format(value);
+  if (!unit) return amount;
+  const blank = unit === '°' || (unit === '%' && !percentWithBlank.has(new Intl.Locale(locale).language)) ? '' : '\u00a0';
+  return amount + blank + unit;
+}
+
 export function formatStateDisplay(raw: StateDisplayState): string {
   const {locale, state, labels} = raw;
   switch (state.kind) {
@@ -187,16 +198,6 @@ export function formatStateDisplay(raw: StateDisplayState): string {
     case 'binary': return state.value ? labels.on : labels.off;
     case 'unknown':
     case 'unavailable': return labels[state.kind];
-    case 'number': {
-      const {value, unit, precision} = state;
-      const digits = precision === null
-        // A JavaScript number needs at most 17 significant decimal digits to retain its value.
-        ? {maximumSignificantDigits: 17}
-        : {minimumFractionDigits: precision, maximumFractionDigits: precision};
-      const amount = new Intl.NumberFormat(locale, digits).format(value);
-      if (!unit) return amount;
-      const blank = unit === '°' || (unit === '%' && !percentWithBlank.has(new Intl.Locale(locale).language)) ? '' : '\u00a0';
-      return amount + blank + unit;
-    }
+    case 'number': return formatNumberWithUnit(state.value, locale, state.unit, state.precision);
   }
 }

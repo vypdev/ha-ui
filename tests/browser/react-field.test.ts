@@ -6,7 +6,7 @@ import {act,createElement,StrictMode,useState} from 'react';
 import {createRoot,type Root} from 'react-dom/client';
 import {DateField,DateRangeField,TimeField,NumberField,Slider,TextField} from '../../packages/react/src/index.js';
 import {registerSlider,type SliderEvent} from '../../packages/core/src/components/slider.js';
-import {sliderHost,sliderModel,proposeSlider,nestedSliderRequest} from './field-framework-fixture.js';
+import {sliderHost,sliderModel,proposeSlider,nestedSliderEvents} from './field-framework-fixture.js';
 import {registerDateField,type DateFieldEvent} from '../../packages/core/src/components/date-field.js';
 import {registerTimeField,type TimeFieldEvent} from '../../packages/core/src/components/time-field.js';
 import {dateHost,dateModel,proposeDate,nestedDateRequest} from './field-framework-fixture.js';
@@ -172,21 +172,25 @@ test('React slider accepts controlled changes, vetoes and restores the default',
   registerSlider();
   const container=document.createElement('main');document.body.append(container);root=createRoot(container);
   const observe=vi.fn((event:SliderEvent)=>{if(event.detail.value===25)event.preventDefault();});
+  const commit=vi.fn();
   const state=sliderModel();
   function Consumer({options}:{options:boolean}){
     const [value,setValue]=useState(35);
     return createElement('form',{id:'slider-form'},createElement(Slider,{state,value,
-      ...(options&&{name:'brightness',defaultValue:40,disabled:false,form:'slider-form',onValueRequest:observe,onValueChange:setValue})}));
+      ...(options&&{name:'brightness',defaultValue:40,disabled:false,form:'slider-form',onValueRequest:observe,onValueChange:setValue,onValueCommit:commit})}));
   }
   await act(()=>root!.render(createElement(Consumer,{options:true})));
   const host=sliderHost();await host.updateComplete;
   expect(host.form?.id).toBe('slider-form');
-  await act(()=>{nestedSliderRequest(host);proposeSlider(host,25);});
+  await act(()=>{nestedSliderEvents(host);proposeSlider(host,25,true);});
   expect(host.value).toBe(35);expect(observe).toHaveBeenCalledTimes(1);
-  await act(()=>proposeSlider(host,45));expect(formEntries()).toEqual([['brightness','45']]);
+  expect(commit).not.toHaveBeenCalled();
+  await act(()=>proposeSlider(host,45,true));expect(formEntries()).toEqual([['brightness','45']]);
+  expect(commit).toHaveBeenCalledExactlyOnceWith(45);
   await act(()=>host.form!.reset());expect(host.value).toBe(40);
   await act(()=>root!.render(createElement(Consumer,{options:false})));
-  await act(()=>proposeSlider(host,60));expect(host.value).toBe(40);expect(host.hasAttribute('form')).toBe(false);
+  await act(()=>proposeSlider(host,60,true));expect(host.value).toBe(40);expect(host.hasAttribute('form')).toBe(false);
   await act(()=>root!.unmount());root=undefined;
   proposeSlider(host,55);expect(observe).toHaveBeenCalledTimes(3);
+  expect(commit).toHaveBeenCalledTimes(1);
 });

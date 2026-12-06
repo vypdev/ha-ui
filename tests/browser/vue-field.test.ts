@@ -5,7 +5,7 @@ import {afterEach,expect,test,vi} from 'vitest';
 import {createApp,h,nextTick,shallowRef,type App} from 'vue';
 import {DateField,DateRangeField,TimeField,NumberField,Slider,TextField} from '../../packages/vue/src/index.js';
 import {registerSlider,type SliderEvent} from '../../packages/core/src/components/slider.js';
-import {sliderHost,sliderModel,proposeSlider,nestedSliderRequest} from './field-framework-fixture.js';
+import {sliderHost,sliderModel,proposeSlider,nestedSliderEvents} from './field-framework-fixture.js';
 import {registerDateField,type DateFieldEvent} from '../../packages/core/src/components/date-field.js';
 import {registerTimeField,type TimeFieldEvent} from '../../packages/core/src/components/time-field.js';
 import {dateHost,dateModel,proposeDate,nestedDateRequest} from './field-framework-fixture.js';
@@ -134,16 +134,19 @@ test('Vue slider binds numeric proposals through v-model and cleans up on unmoun
   registerSlider();
   const model=shallowRef(35),external=shallowRef(false),state=sliderModel();
   const observe=vi.fn((event:SliderEvent)=>{if(event.detail.value===25)event.preventDefault();});
+  const commit=vi.fn();
   const target=document.createElement('main');document.body.append(target);
   app=createApp({render:()=>h('form',{id:'slider-form'},[h(Slider,{state,modelValue:model.value,
     name:'brightness',defaultValue:external.value?40:undefined,form:external.value?'slider-form':undefined,onValueRequest:observe,
-    'onUpdate:modelValue':(value:number)=>{model.value=value;}})])});
+    onValueCommit:commit,'onUpdate:modelValue':(value:number)=>{model.value=value;}})])});
   app.mount(target);
   const host=sliderHost();await host.updateComplete;
   expect(host.defaultValue).toBe(0);
-  nestedSliderRequest(host);proposeSlider(host,25);expect(observe).toHaveBeenCalledTimes(1);
-  external.value=true;await nextTick();proposeSlider(host,45);await nextTick();
+  nestedSliderEvents(host);proposeSlider(host,25,true);expect(observe).toHaveBeenCalledTimes(1);
+  expect(commit).not.toHaveBeenCalled();
+  external.value=true;await nextTick();proposeSlider(host,45,true);await nextTick();
   expect(model.value).toBe(45);expect(formEntries()).toEqual([['brightness','45']]);
+  expect(commit).toHaveBeenCalledExactlyOnceWith(45);
   host.form!.reset();await nextTick();expect(model.value).toBe(40);
   app.unmount();app=undefined;proposeSlider(host,60);expect(observe).toHaveBeenCalledTimes(3);
 });

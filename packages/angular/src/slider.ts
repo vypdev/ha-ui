@@ -17,6 +17,7 @@ export class Slider implements ControlValueAccessor, OnChanges, OnDestroy {
   @Input() name = '';
   @Input() form?: string;
   @Output() readonly valueRequest = new EventEmitter<SliderEvent>(false);
+  @Output() readonly valueCommit = new EventEmitter<number>(false);
   readonly #host = inject<ElementRef<HaSlider>>(ElementRef).nativeElement;
   readonly #renderer = inject(Renderer2);
   #model: number | null = null;
@@ -34,6 +35,9 @@ export class Slider implements ControlValueAccessor, OnChanges, OnDestroy {
     }
     this.writeValue(value);
     this.#change(value);
+  });
+  readonly #stopCommit = this.#renderer.listen(this.#host, 'ha-slider-commit', (event: SliderEvent) => {
+    if (event.composedPath()[0] === this.#host) this.valueCommit.emit(sliderIntent(event.detail).value);
   });
   readonly #stopTouch = this.#renderer.listen(this.#host, 'focusout', () => this.#touched?.());
 
@@ -58,6 +62,7 @@ export class Slider implements ControlValueAccessor, OnChanges, OnDestroy {
   setDisabledState(disabled: boolean): void { this.#renderer.setProperty(this.#host, 'disabled', disabled); }
   ngOnDestroy(): void {
     this.#stopValue();
+    this.#stopCommit();
     this.#stopTouch();
   }
 }

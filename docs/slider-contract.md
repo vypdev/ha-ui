@@ -17,6 +17,24 @@ whole track and keep capture until release or cancellation. The optional
 visible tooltip follows keyboard focus and dragging, with app-provided
 localized `valueText` also exposed on the native range.
 
+Use `appearance: 'control'` in the feature slot of a tile. The control fills
+the available width and its 40 px track follows the Home Assistant control
+slider. Use `showHandle: true` to reserve space for the grip at the start of
+the brightness or volume range.
+Apply `--control-slider-color`, `--control-slider-background`,
+`--control-slider-background-opacity`, `--control-slider-thickness` and
+`--control-slider-border-radius` for host overrides. Vertical touch motion can
+scroll the containing page. The control previews an allowed gesture until it
+ends. The application supplies the accepted value.
+
+Supply `locale` and `unit` for a localized reading such as `40%`. `valueText`
+can provide a custom announcement. The tooltip uses the same text.
+
+Set `valueKnown: false` when the initial reading is unknown. The control
+omits the fill, handle and form value and announces `unknownValueText` when
+provided. The numeric value still gives keyboard editing a valid starting
+point. Set `valueKnown: true` when the application accepts a reading.
+
 The cancelable `ha-slider-request` carries a numeric `value` and an
 `input`, `reset`, `restore` or `autocomplete` reason. Supply the accepted
 value in response. Bounds and step clamp the displayed and submitted
@@ -26,6 +44,13 @@ last valid increment. The default reset proposal is the lower bound,
 unless `defaultValue` is set. Use `name` and the optional HTML `form`
 attribute for form submission. A disabled slider or disabled fieldset
 omits the value from form data.
+
+`ha-slider-commit` reports the last allowed input proposal when the pointer is
+released, the keyboard gesture ends with key release or blur, or the native
+input completes a change. Listen to `onValueCommit` in React and Svelte or
+`valueCommit` in Angular and Vue to apply the final value. A canceled gesture
+or a wholly vetoed edit produces no commit. The input requests remain available
+while the gesture is in progress.
 
 Shared variables include `--ha-slider-track-size`, `--ha-slider-track-color`,
 `--ha-slider-indicator-color`, `--ha-slider-thumb-color` and the Home

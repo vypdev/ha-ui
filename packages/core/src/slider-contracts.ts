@@ -11,6 +11,12 @@ export interface SliderState {
   readonly size: 's' | 'm';
   readonly withMarkers: boolean;
   readonly withTooltip: boolean;
+  readonly appearance?: 'form' | 'control';
+  readonly showHandle?: boolean;
+  readonly valueKnown?: boolean;
+  readonly unknownValueText?: string;
+  readonly locale?: string;
+  readonly unit?: string;
 }
 
 export type SliderReason = 'input' | 'reset' | 'restore' | 'autocomplete';
@@ -29,7 +35,8 @@ export function sliderValue(raw: unknown): number {
   return raw === 0 ? 0 : raw;
 }
 
-const stateKeys = ['label', 'description', 'valueText', 'min', 'max', 'step', 'size', 'withMarkers', 'withTooltip'];
+const stateKeys = ['label', 'description', 'valueText', 'min', 'max', 'step', 'size', 'withMarkers', 'withTooltip',
+  'appearance', 'showHandle', 'valueKnown', 'unknownValueText', 'locale', 'unit'];
 
 export function sliderState(raw: unknown): SliderState {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) throw new SliderInputError();
@@ -52,7 +59,16 @@ export function sliderState(raw: unknown): SliderState {
   const max = sliderValue(value('max', 100));
   const step = sliderValue(value('step', 1));
   const size = value('size', 's');
-  if (min >= max || !Number.isFinite(max - min) || step <= 0 || (size !== 's' && size !== 'm')) throw new SliderInputError();
+  const appearance = value('appearance', 'form');
+  const unknownValueText = text('unknownValueText', 256);
+  const unit = text('unit', 24);
+  let locale: string | undefined;
+  if (value('locale', undefined) !== undefined) {
+    try {locale = new Intl.Locale(text('locale', 48, false)).toString();}
+    catch {throw new SliderInputError();}
+  }
+  if (min >= max || !Number.isFinite(max - min) || step <= 0 || (size !== 's' && size !== 'm')
+    || (appearance !== 'form' && appearance !== 'control')) throw new SliderInputError();
   return Object.freeze({
     label: text('label', 256, false),
     description: text('description', 512),
@@ -60,6 +76,12 @@ export function sliderState(raw: unknown): SliderState {
     min, max, step, size,
     withMarkers: flag('withMarkers', false),
     withTooltip: flag('withTooltip', true),
+    ...(appearance === 'control' ? {appearance} : {}),
+    ...(flag('showHandle', false) ? {showHandle: true} : {}),
+    ...(flag('valueKnown', true) ? {} : {valueKnown: false}),
+    ...(unknownValueText ? {unknownValueText} : {}),
+    ...(locale ? {locale} : {}),
+    ...(unit ? {unit} : {}),
   });
 }
 

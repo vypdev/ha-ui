@@ -50,6 +50,7 @@ export interface SliderProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'c
   form?: string;
   onValueRequest?: (event: SliderEvent) => void;
   onValueChange?: (value: number) => void;
+  onValueCommit?: (value: number) => void;
 }
 
 export interface DateFieldProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'class' | 'style' | 'dir' | 'lang'> {

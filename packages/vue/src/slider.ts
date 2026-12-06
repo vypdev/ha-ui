@@ -14,7 +14,7 @@ export const Slider = defineComponent({
     name: {type: String, default: ''},
     form: String,
   },
-  emits: {valueRequest: (_event: SliderEvent) => true, 'update:modelValue': (_value: number) => true},
+  emits: {valueRequest: (_event: SliderEvent) => true, 'update:modelValue': (_value: number) => true, valueCommit: (_value: number) => true},
   setup(props, {attrs, emit}) {
     const element = shallowRef<HaSlider | null>(null);
     const apply = () => {
@@ -33,12 +33,19 @@ export const Slider = defineComponent({
       emit('valueRequest', event);
       if (!event.defaultPrevented) emit('update:modelValue', value);
     };
+    const commit = (event: SliderEvent) => {
+      if (event.composedPath()[0] === element.value) emit('valueCommit', sliderIntent(event.detail).value);
+    };
     onMounted(() => {
       apply();
       element.value!.addEventListener('ha-slider-request', request);
+      element.value!.addEventListener('ha-slider-commit', commit);
     });
     watch(() => [props.state, props.modelValue, props.defaultValue, props.disabled, props.name, props.form], apply, {flush: 'post'});
-    onBeforeUnmount(() => element.value!.removeEventListener('ha-slider-request', request));
+    onBeforeUnmount(() => {
+      element.value!.removeEventListener('ha-slider-request', request);
+      element.value!.removeEventListener('ha-slider-commit', commit);
+    });
     return () => h('vyp-ha-slider', {...nativeHostAttributes(attrs), ref: element});
   },
 });

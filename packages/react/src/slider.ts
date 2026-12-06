@@ -12,10 +12,11 @@ export interface SliderProps extends Pick<HTMLAttributes<HaSlider>, 'id' | 'clas
   form?: string;
   onValueRequest?: (event: SliderEvent) => void;
   onValueChange?: (value: number) => void;
+  onValueCommit?: (value: number) => void;
 }
 
 export function Slider({state, value, defaultValue, disabled = false, name = '', form,
-  onValueRequest, onValueChange, id, className, style, dir, lang}: SliderProps) {
+  onValueRequest, onValueChange, onValueCommit, id, className, style, dir, lang}: SliderProps) {
   const ref = useRef<HaSlider>(null);
   useLayoutEffect(() => {
     const host = ref.current!;
@@ -35,8 +36,15 @@ export function Slider({state, value, defaultValue, disabled = false, name = '',
       onValueRequest?.(event);
       if (!event.defaultPrevented) onValueChange?.(value);
     };
+    const commit = (event: SliderEvent) => {
+      if (event.composedPath()[0] === host) onValueCommit?.(sliderIntent(event.detail).value);
+    };
     host.addEventListener('ha-slider-request', request);
-    return () => host.removeEventListener('ha-slider-request', request);
-  }, [onValueRequest, onValueChange]);
+    host.addEventListener('ha-slider-commit', commit);
+    return () => {
+      host.removeEventListener('ha-slider-request', request);
+      host.removeEventListener('ha-slider-commit', commit);
+    };
+  }, [onValueRequest, onValueChange, onValueCommit]);
   return createElement('vyp-ha-slider', {ref, id, className, style, dir, lang});
 }

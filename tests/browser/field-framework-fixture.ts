@@ -16,14 +16,16 @@ export const numberHost=()=>document.querySelector('vyp-ha-number-field')!;
 export const numberModel=(patch={})=>numberFieldState({label:'Setpoint',min:-10,max:35,step:0.25,required:true,...patch});
 export const sliderHost=()=>document.querySelector('vyp-ha-slider')!;
 export const sliderModel=(patch={})=>sliderState({label:'Brightness',step:5,...patch});
-export function proposeSlider(host:HaSlider,value:number){
+export function proposeSlider(host:HaSlider,value:number,complete=false){
   const control=host.shadowRoot!.querySelector('input')!;
   control.valueAsNumber=value;
   control.dispatchEvent(new InputEvent('input',{bubbles:true,composed:true}));
+  if(complete)control.dispatchEvent(new Event('change',{bubbles:true}));
 }
-export function nestedSliderRequest(host:HaSlider){
+export function nestedSliderEvents(host:HaSlider){
   const child=document.createElement('span');host.append(child);
   child.dispatchEvent(new CustomEvent('ha-slider-request',{detail:{value:25,reason:'input'},bubbles:true,composed:true,cancelable:true}));
+  child.dispatchEvent(new CustomEvent('ha-slider-commit',{detail:{value:25,reason:'input'},bubbles:true,composed:true}));
 }
 export function proposeNumber(host:HaNumberField,value:string){
   const control=host.shadowRoot!.querySelector('input')!;

@@ -5,7 +5,7 @@
   import type {SliderProps} from './types.js';
 
   let {state, value, defaultValue, disabled = false, name = '', form,
-    onValueRequest, onValueChange, id, class: className, style, dir, lang}: SliderProps = $props();
+    onValueRequest, onValueChange, onValueCommit, id, class: className, style, dir, lang}: SliderProps = $props();
   let element: HaSlider;
 
   onMount(() => {
@@ -15,8 +15,16 @@
       onValueRequest?.(event);
       if (!event.defaultPrevented) onValueChange?.(value);
     };
+    const commit = (event: SliderEvent) => {
+      if (event.composedPath()[0] === element) onValueCommit?.(sliderIntent(event.detail).value);
+    };
     element.addEventListener('ha-slider-request', request);
-    return () => element.removeEventListener('ha-slider-request', request);
+    element.addEventListener('ha-slider-commit', commit);
+    const host = element;
+    return () => {
+      host.removeEventListener('ha-slider-request', request);
+      host.removeEventListener('ha-slider-commit', commit);
+    };
   });
 
   $effect(() => {

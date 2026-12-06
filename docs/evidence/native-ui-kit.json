@@ -893,7 +893,7 @@
       ],
       "scenario": "Slider supports pointer, touch, arrows/Home/End, min/max/step, disabled state, current value and form behavior.",
       "status": "partial",
-      "evidence": "The 3122 installed slider matched 54 whole original Home Assistant frames across Chromium, Firefox and WebKit, including focus, RTL, limits, disabled, both thumb sizes and markers. Installed pointer drag, veto, Home/End, RTL, disabled and reset passed in all three engines. Chromium browser touch passed. The nested inset formula matched the original geometry after the Firefox rounding probe. Physical-device and full-page evidence remain open."
+      "evidence": "The installed form slider matched 54 whole original Home Assistant frames across Chromium, Firefox and WebKit, including focus, RTL, limits, disabled, both thumb sizes and markers. Installed pointer drag, veto, Home/End, RTL, disabled and reset passed in all three engines. The card appearance separately matched 168 captures of the compiled 20261125.4 control slider and completed six matched keyboard blur journeys and eight paired Chromium touch journeys. See controlSlider in stockFrontendVersionReview20261125. Physical-device and full-page evidence remain open."
     },
     {
       "id": "HAUI-NativeKit-I46-C031",
@@ -16046,7 +16046,7 @@
     "changedOriginalFixtureFiles": 11,
     "identicalSources": ["Assist Chip", "Chip base", "Chip set", "Filter Chip", "Input Chip", "Badge"],
     "followUpComparisons": {
-      "controls": "Visual and behavior changes include Toast supporting text and reconnect timing, Slider keyboard completion and value announcements, Data Table selection and separators, Icon Picker suggestions, and Dialog autofocus in slotted content.",
+      "controls": "Visual and behavior changes include Toast supporting text and reconnect timing, card Slider keyboard completion and value announcements, Data Table selection and separators, Icon Picker suggestions, and Dialog autofocus in slotted content.",
       "composition": "Settings uses shared narrow and wide content tokens. Interactive List changes the row focus surface and adds wrapping options. Sidebar and Drawer have layout and accessible name changes. Sections changes its configuration path type.",
       "sharedStyles": "Button, Icon Button and Ripple changed. The identical direct Chip and Badge files do not establish whole-frame agreement against the newer frontend."
     },
@@ -16057,7 +16057,23 @@
       "matchedPairs": {"panelGeometry": 24, "primaryTextGeometryAndStyle": 24, "supportingTextGeometryAndStyle": 24, "combinedStatusAnnouncement": 24},
       "frameworks": ["React", "Vue", "Angular", "Svelte"],
       "limits": "The comparison covers measured geometry, computed text styles and the live-region content. Reconnect timing and whole-frame raster parity remain separate comparisons.",
-      "receiptSha256": "94e32b7d8cc77c26c998bf97448c8bc8b16bf8beb70142a8cf302b3702d2e946"
+      "receiptSha256": "94e32b7d8cc77c26c998bf97448c8bc8b16bf8beb70142a8cf302b3702d2e946",
+      "remoteCi": {"revision": "a6d5e034f7c8cb5d2d9d8e0479218be7db5edc53", "run": 47656409274, "conclusion": "success"}
+    },
+    "controlSlider": {
+      "installedCoreSha256": "4c1b28ab3b7359b816d0afd4cebd9e4fb15aa1d1102d66f6e6eed8dab409ff98",
+      "originalFrontend": "20261125.4",
+      "originalWheelSha256": "ba8da715c1a4bb38c269f99c4a715c44806c8c07d1d74a375d5c63456e3d0e28",
+      "referenceAssetArchiveSha256": "9f4d201ae99f6e2839209e73be1c09448b84817457ae92604d9a54e6883cf1aa",
+      "profiles": {"widthCssPixels": [320, 960], "themes": ["light", "dark"], "directions": ["ltr", "rtl"], "deviceScaleFactor": 1},
+      "states": ["minimum", "brightness", "volume", "maximum with keyboard focus", "unknown", "disabled", "theme override"],
+      "exactFrames": {"Chromium 156.0.8078.4": 56, "Firefox 157.0": 56, "WebKit 27.2": 56},
+      "keyboardBlurPairs": 6,
+      "touchPairs": {"engine": "Chromium", "directions": ["ltr", "rtl"], "tap": 2, "drag": 2, "cancel": 2, "verticalScroll": 2},
+      "formSliderRegression": {"reproducibleCoreArchiveSha256": "c1875cc624e37314aea0a0d39cd796a58c9dfe4f85d7ab7771f12409467d7b64", "identicalUncompressedCoreArchive": true, "exactFrames": 54, "engines": 3},
+      "observations": "At native key release and blur the last allowed preview can become a single application-owned commit. Bounds and step retain the form contract. Unknown values use a localized announcement and omit the painted fill and native form data. The card control fits the 320 CSS pixel tile feature slot in both directions. The four framework adapters forward commit callbacks and retain request vetoes.",
+      "limits": "The raster comparison covers the horizontal start-fill card control with the tooltip hidden. Physical touch, Companion, complete-page raster, additional control modes and tooltip motion require their own comparisons.",
+      "receiptSha256": {"chromium": "d72d57b2b14c88b9d88f1b4fa60c111a9230ac1ed235b3868fd301dab5bf1ead", "firefox": "12622ab66e1907e3d73ad78527db67a6bbbc7244e99d964e0ff5254ed57655c2", "webkit": "a86ed31d3c6e060509c08c76df1cd3eac90772b1791aebe673dae17f9fbef117", "touch": "3574856d426a4de51d474fde02e0146b4661c4e2119316589d6b5d26bc8be625"}
     }
   },
   "firefoxCurrentIngressPageZoom": {
