@@ -9419,7 +9419,7 @@
   },
   "remainingLimits": [
     "Installed common primitives, application composition, HA presentation and context consumers have matching-head CI evidence. Whole-page raster agreement and the separate remote Copilot assessment remain open.",
-    "Standalone Menu and Expansion passed native 200% tab zoom at 320 and 360 CSS pixels in Chromium, Firefox and Safari. The shared-document fixture passed both widths at native 200% zoom in those browsers. Native Safari passed both widths in a separate-origin iframe. The authenticated Supervisor Ingress frame passed the same widths at native 200% zoom in Chromium and Firefox and at actual size in WebKit. Native 200% Safari zoom in authenticated Supervisor Ingress and the broader native zoom matrix remain open. The independent stock textarea comparison is recorded for light and dark with Chromium paint residuals.",
+    "Standalone Menu and Expansion passed native 200% tab zoom at 320 and 360 CSS pixels in Chromium, Firefox and Safari. The shared-document fixture passed both widths at native 200% zoom in those browsers. Native Safari passed both widths in a separate-origin iframe. The authenticated Supervisor Ingress frame passed the same widths at native 200% zoom in Chromium and Firefox and at actual size in WebKit. Firefox also passed 96 reference-page journeys at native 200% zoom across all four widths in standalone, same-document and separate-origin iframe contexts. Native 200% Safari zoom in authenticated Supervisor Ingress on the current package and the remaining cross-browser zoom cases are open. The independent stock textarea comparison is recorded for light and dark with Chromium paint residuals.",
     "Physical touch, virtual keyboard and Companion evidence remain pending on Android and iOS. Both official Companion apps have authenticated registry Ingress journeys with visible software keyboard input in an emulator or simulator. The iOS Chip and Badge fixture and MobileSafari also have independent visible-keyboard journeys. VoiceOver is deferred at the user's request.",
     "No package publication, deployment or application adoption is asserted"
   ],
@@ -15917,6 +15917,39 @@
       "standalone200Percent": "117d8e4ad4dc43454c349cb605086825f40246cb9fb50be3ef5db69adfbaeed5"
     },
     "remaining": "The Firefox Ingress matrix and initial Safari real-zoom cases on the later compact-reading revision are recorded separately. Physical Android and iOS including Companion, and full-screen visual comparison remain open. The Android Companion emulator journey is recorded separately."
+  },
+  "firefoxReferencePagesNativeZoom": {
+    "cases": ["HAUI-NativeKit-I46-C042", "HAUI-NativeKit-I46-C043", "HAUI-NativeKit-I46-C049", "HAUI-NativeKit-I46-C050", "HAUI-NativeKit-I46-C051", "HAUI-NativeKit-I46-C053", "HAUI-NativeKit-I46-C056"],
+    "sourceRevision": "83baed43df280358ff8198e62a97c15f258e9c25",
+    "coreArchiveSha256": "122bb941a1a8ef93f8c130280f1f48577bcebeecf4075b8bffd307b5121fe442",
+    "ci": {"run": 47644353128, "artifact": 15986700368},
+    "browser": "Firefox 157.0 in a disposable Playwright 1.64.1 headless binary profile on macOS ARM64 with WebDriver BiDi",
+    "nativePageZoom": {"percent": 200, "actualSizeDpr": 1, "zoomedDpr": 2, "visualViewportScale": 1, "viewportCssPixels": [320, 360, 768, 1280]},
+    "matrix": {
+      "languages": ["en", "es"],
+      "themes": ["light", "dark"],
+      "directions": ["ltr", "rtl"],
+      "journeys": {"standalone": 32, "sharedDocument": 32, "separateOriginIframe": 32},
+      "referencePages": ["list", "detail", "edit"],
+      "initialRouteVisits": 288,
+      "listReturns": 96
+    },
+    "observations": {
+      "trustedKeyboardPointerAndWheelJourneys": 96,
+      "localizedRequiredErrorWithFieldFocus": 96,
+      "editorScrollDeltaCssPixels": [41, 109.5],
+      "focusRestoredToEditControl": 96,
+      "dismissals": {"cancel": 48, "escape": 48},
+      "searchAndSingleResultRetained": 96,
+      "liveAppearanceTransitionsPreservingDraftAndFocus": 64,
+      "neighborSearchesAfterPrimaryDispose": 32,
+      "horizontalOverflowRoutes": 0,
+      "applicationJavaScriptErrors": 0,
+      "requestsOutsideAssignedOrigins": 0
+    },
+    "limits": "The iframe was served from a second loopback origin. Authenticated Supervisor Ingress on this exact archive, physical devices, Companion and full-page raster comparison require separate evidence. A Firefox 159.0.1 stock headless probe retained the correct active shadow input while the background document reported no focus; those probes are outside the 96 accepted journeys.",
+    "summarySha256": "426cadd56792ed7778332314499e22ecd23d033485bee81507abaaa212ceee7a",
+    "compressedMatrixSha256": "e2921758103813c417dd41a7a28ff9c7ba5548a89e271f0363f9665bc2576499"
   },
   "firefoxCurrentIngressPageZoom": {
     "sourceRevision": "9875b50dadb79de3955cc618a72925e33d56ed65",

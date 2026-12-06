@@ -1093,6 +1093,13 @@ filters, accepted changes and retry. The same app mounts in a host document,
 runs in a standalone document and can be framed at a nested path. The frame
 applies explicit appearance snapshots from its configured parent.
 
+At native 200% page zoom, Firefox 157 completed 96 installed-package journeys
+through list, detail and edit at 320, 360, 768 and 1280 CSS px. The matrix covers
+standalone mode, two integrations in the same document, and an iframe served
+from a separate origin. The editor scrolled, focused the invalid field, and
+returned focus to its opener after dismissal. All 64 live appearance changes
+preserved the draft and focused input. [Qualification evidence](evidence/native-ui-kit.json)
+
 The registry detail places identity, related actions and activity around the
 entity cards in one, two or three columns. It uses the shell's `headerLayout: 'detail'`
 to display up to two lines for a device or service name. [The service fixture comparison](evidence/native-ui-kit.json)
