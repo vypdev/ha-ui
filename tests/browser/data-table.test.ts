@@ -517,6 +517,11 @@ test('combines the toolbar at desktop width and adapts to both a docked pane and
   const [firstDataRow, secondRow, , lastRow] = root.querySelectorAll('.data-row');
   expect(getComputedStyle(firstDataRow).fontSize).toBe('12.25px');
   expect(getComputedStyle(firstDataRow).lineHeight).toBe('14.7px');
+  const rowCommand = firstDataRow.querySelector('.row-command')!;
+  expect(getComputedStyle(rowCommand).letterSpacing).toBe('0.218749px');
+  table.style.setProperty('--ha-data-table-row-letter-spacing', '.5px');
+  expect(getComputedStyle(rowCommand).letterSpacing).toBe('0.5px');
+  table.style.removeProperty('--ha-data-table-row-letter-spacing');
   expect(getComputedStyle(firstDataRow).borderBlockStartWidth).toBe('0px');
   expect(getComputedStyle(firstDataRow, '::after').content).toBe('none');
   expect(getComputedStyle(secondRow).borderBlockStartWidth).toBe('1px');

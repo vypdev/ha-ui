@@ -30,6 +30,7 @@ export class HaCard extends LitElement {
    font-family:var(--ha-card-header-font-family,var(--vyp-ha-font-family,var(--ha-font-family-heading,var(--ha-font-family-body,var(--primary-font-family,Roboto,Noto,sans-serif)))));font-size:var(--ha-card-header-font-size,var(--ha-font-size-2xl,24px));
    font-weight:var(--ha-font-weight-normal,400);letter-spacing:-.012em;line-height:var(--ha-line-height-condensed,1.2);
    padding:var(--ha-space-5,20px) var(--ha-space-4,16px) var(--ha-space-6,24px);}
+  .heading-label{display:contents;}
   .content{padding:var(--ha-space-4,16px);}
   .heading+.content{padding-block-start:0;margin-block-start:calc(var(--ha-space-2,8px) * -1);}
   .actions{border-block-start:1px solid var(--divider-color,#e8e8e8);padding-inline:var(--ha-space-2,8px);
@@ -59,7 +60,7 @@ export class HaCard extends LitElement {
  protected render(){
   const state=this.state,tag=headings[state.headingLevel];
   return html`<article class="card" part="card" ?data-raised=${state.raised} aria-labelledby=${state.title?'card-title':nothing}>
-   ${state.title?html`<${tag} class="heading" id="card-title" part="heading">${state.title}</${tag}>`:nothing}
+   ${state.title?html`<${tag} class="heading" id="card-title" part="heading"><span class="heading-label" part="heading-label">${state.title}</span></${tag}>`:nothing}
    <div class="content" part="body" ?hidden=${!this.#body}><slot @slotchange=${this.#slots}></slot></div>
    <div class="actions" part="actions" ?data-settings=${state.actionsLayout==='settings'} ?hidden=${!this.#actions}><slot name="actions" @slotchange=${this.#slots}></slot></div>
   </article>`;

@@ -15,6 +15,8 @@ formatting whitespace and conditional adapter content, reserve no space. The foo
 shared button's native target. Cards accept the public HA background, border, radius, shadow,
 heading and spacing tokens. The component wraps content at narrow widths and honors reduced
 motion. Use `--vyp-ha-card-actions-padding-block` to adapt footer spacing for custom actions.
+The `heading-label` part can give the title text its own paint box, as the registry's
+related card does for the title opacity. By default the text flows directly in `heading`.
 
 Use `cardState({title: 'General', actionsLayout: 'settings'})` for a settings
 card with actions at the inline end. Actions wrap at narrow widths and follow

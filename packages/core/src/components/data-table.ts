@@ -152,7 +152,8 @@ export class HaDataTable extends LitElement {
     .frame[data-integrated] :is(.data-row, .empty-row) {
       font-size: var(--ha-data-table-compact-font-size, .875em);
       line-height: var(--ha-line-height-condensed, 1.2);
-      letter-spacing: var(--ha-data-table-row-letter-spacing, .0178571429em);
+      /* Retain Home Assistant's rendered spacing when Chromium positions RTL text runs. */
+      letter-spacing: var(--ha-data-table-row-letter-spacing, .0178571em);
     }
     .frame > :is(.toolbar, .pagination) { flex: none; }
     .scroller {

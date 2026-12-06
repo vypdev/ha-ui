@@ -672,6 +672,11 @@ async function exerciseRegistryEditor(page: Page, url: string) {
     card.shadowRoot!.querySelector('[part=heading]')!.textContent));
   await columns.nth(2).waitFor();
   assert.deepEqual(await titles(), ['Device info', 'Related', 'Controls', 'Sensors', 'Configuration', 'Activity']);
+  const relatedHeading = registry.getByRole('heading', {name: 'Related', exact: true});
+  assert.deepEqual(await relatedHeading.evaluate(heading => {
+    const label = getComputedStyle(heading.querySelector('[part=heading-label]')!);
+    return [getComputedStyle(heading).opacity, label.display, label.opacity];
+  }), ['1', 'block', '0.87']);
   const integration = registry.getByRole('link', {name: 'Example integration', exact: true});
   assert.equal(await integration.getAttribute('href'), 'https://www.home-assistant.io/integrations/sensor/');
   const visit = registry.getByRole('link', {name: 'Visit', exact: true});
