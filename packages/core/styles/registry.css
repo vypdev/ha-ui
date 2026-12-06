@@ -592,6 +592,10 @@
   opacity: var(--dark-primary-opacity, .87);
 }
 
+:where([data-vyp-ha-registry]) .vyp-ha-registry-related:not([data-vyp-ha-heading-label])::part(heading) {
+  opacity: var(--dark-primary-opacity, .87);
+}
+
 :where([data-vyp-ha-registry]) .vyp-ha-registry-related::part(body),
 :where([data-vyp-ha-registry]) .vyp-ha-registry-activity::part(body) { margin-block-start: 0; padding-block-start: 0; }
 

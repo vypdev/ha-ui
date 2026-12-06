@@ -824,6 +824,7 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
   const addDialog = document.createElement('vyp-ha-dialog');
   const destinations = document.createElement('vyp-ha-list');
   related.className = 'vyp-ha-registry-related';
+  related.setAttribute('data-vyp-ha-heading-label', '');
   add.className = 'vyp-ha-registry-add';
   add.append(icon(document, plusPath, 'leading'));
   addDialog.className = 'reference-registry-add-dialog';

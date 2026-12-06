@@ -17,6 +17,14 @@ test('the card is named by an inert native heading and accepts a new heading lev
  expect(()=>{card.state={...card.state,headingLevel:9} as unknown as typeof card.state;}).toThrow(CardInputError);
  card.state=cardState({...card.state,title:'Household tasks',headingLevel:4});await card.updateComplete;
  await expect.element(scope.getByRole('heading',{name:'Household tasks',level:4})).toBeVisible();expect(card.hasAttribute('state')).toBe(false);
+ const heading=card.shadowRoot!.querySelector('h4')!;
+ expect(heading.childElementCount).toBe(0);
+ card.setAttribute('data-vyp-ha-heading-label','');await card.updateComplete;
+ expect(heading.querySelector('[part=heading-label]')?.textContent).toBe('Household tasks');
+ await expect.element(scope.getByRole('article',{name:'Household tasks',exact:true})).toBeVisible();
+ card.removeAttribute('data-vyp-ha-heading-label');await card.updateComplete;
+ expect(heading.childElementCount).toBe(0);
+ expect(heading.textContent).toBe('Household tasks');
 });
 
 test('body and actions react to projected content, ignoring formatting whitespace',async()=>{

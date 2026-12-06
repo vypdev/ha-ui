@@ -14,7 +14,8 @@ function populated(slot:HTMLSlotElement):boolean{
 }
 /** One native article, with application-owned light DOM content and actions. */
 export class HaCard extends LitElement {
- static properties={state:{attribute:false,noAccessor:true}};
+ static properties={state:{attribute:false,noAccessor:true},_headingLabel:{attribute:'data-vyp-ha-heading-label',type:Boolean}};
+ declare protected _headingLabel:boolean|undefined;
  // Surface and header paint follow HA's ha-card; see NOTICE.
  static styles=css`
   :host{display:block;min-width:0;font-family:var(--vyp-ha-font-family,var(--ha-font-family-body,var(--primary-font-family,Roboto,Noto,sans-serif)));}:host([hidden]){display:none;}
@@ -59,8 +60,9 @@ export class HaCard extends LitElement {
  };
  protected render(){
   const state=this.state,tag=headings[state.headingLevel];
+  const title=this._headingLabel?html`<span class="heading-label" part="heading-label">${state.title}</span>`:state.title;
   return html`<article class="card" part="card" ?data-raised=${state.raised} aria-labelledby=${state.title?'card-title':nothing}>
-   ${state.title?html`<${tag} class="heading" id="card-title" part="heading"><span class="heading-label" part="heading-label">${state.title}</span></${tag}>`:nothing}
+   ${state.title?html`<${tag} class="heading" id="card-title" part="heading">${title}</${tag}>`:nothing}
    <div class="content" part="body" ?hidden=${!this.#body}><slot @slotchange=${this.#slots}></slot></div>
    <div class="actions" part="actions" ?data-settings=${state.actionsLayout==='settings'} ?hidden=${!this.#actions}><slot name="actions" @slotchange=${this.#slots}></slot></div>
   </article>`;
