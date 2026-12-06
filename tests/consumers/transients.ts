@@ -80,6 +80,7 @@ export async function exerciseInstalledTransient(root:string,consumer:string,chr
      if(supplementalVisual&&name==='chromium'&&process.platform==='linux')supplementalVisuals.push(await supplementalVisual(original,candidate,output,name,theme));
     }
     const interactions=await behavior(candidate,name);assert.deepEqual({errors,external},{errors:[],external:[]});receipts.push({engine:name,version:browser.version(),referenceBuild,provenance,visuals,...(supplementalVisuals.length?{supplementalVisuals}:{}),behavior:interactions,errors,external});
+    console.log(`Packed ${family} ${name}: ${visuals.length} reference frames and native behavior passed`);
    }finally{await original.close();await candidate.close();}
   }
   assert.equal(receipts.length,3);await writeFile(resolve(root,'test-results/packed-'+family+'.json'),JSON.stringify({scope:family+': clean installed renderer versus independent unmodified originals. Whole-frame original comparison with explicit per-frame precision; native keyboard, actual Chromium AX, lifecycle and ownership. Human/device qualification remains pending.',receipts},null,2)+'\n');return receipts;

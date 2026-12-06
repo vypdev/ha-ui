@@ -427,7 +427,8 @@ installedFamily('installed tooltip matches independent original HA and native de
 // Run 47326818126 produced the full menu receipt after the shared three-minute deadline.
 installedFamily('installed menu matches independent HA command/link surfaces and native focus in three engines',()=>qualifyPackedMenu(root),360_000);
 installedFamily('installed expansion matches independent HA surfaces with a real controlled native disclosure',()=>qualifyPackedExpansion(root));
-installedFamily('installed public chips match independent original HA and controlled native intents',()=>qualifyPackedChip(root),240_000);
+// Hosted run 47711833626 hit the four-minute limit while running the Chip visual matrix.
+installedFamily('installed public chips match independent original HA and controlled native intents',()=>qualifyPackedChip(root),360_000);
 installedFamily('installed public badges match independent original HA and native command/status semantics',()=>qualifyPackedBadge(root));
 installedFamily('installed settings rows match independent original HA without replacing projected controls',()=>qualifyPackedSettings(root));
 installedFamily('installed progress matches independent original HA and exposes controlled accessible values',()=>qualifyPackedProgress(root));
