@@ -11,9 +11,12 @@ test('requires a bounded message and snapshots the app-owned toast state', () =>
   expect(state.message).toBe('Items saved');
   expect(toastState({message: 'Settings saved'})).toEqual({message: 'Settings saved', open: false, announceText: '',
     tone: 'status', placement: 'viewport', actionLabel: '', dismissLabel: '', timeoutMs: 0, bottomOffset: 0});
+  expect(toastState({...raw, supportingText: 'Six items'}).supportingText).toBe('Six items');
+  expect(toastState({...raw, supportingText: ''})).toEqual(toastState(raw));
   for (const bad of [false, null, [], {}, {message: ''}, {message: 'A'.repeat(1025)},
     {...raw, tone: 'quiet'}, {...raw, placement: 'bottom'}, {...raw, open: 'true'}, {...raw, timeoutMs: 300001},
     {...raw, timeoutMs: '100'}, {...raw, bottomOffset: 1.5}, {...raw, bottomOffset: -1}, {...raw, dismissLabel: 'A'.repeat(129)},
+    {...raw, supportingText: null}, {...raw, supportingText: 'A'.repeat(1025)},
     {...raw, extra: true}, {...raw, [Symbol()]: 'extra'}, {...raw, get open() {throw Error('getter');}}]) {
     expect(() => toastState(bad)).toThrow(ToastInputError);
   }

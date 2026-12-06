@@ -2,6 +2,7 @@ import {presentationText} from './presentation-text.js';
 
 export interface ToastState {
   readonly message: string;
+  readonly supportingText?: string;
   readonly announceText: string;
   readonly tone: 'status' | 'alert';
   readonly placement: 'viewport' | 'inline';
@@ -22,7 +23,7 @@ export class ToastInputError extends Error {
   }
 }
 
-const stateKeys = ['message', 'announceText', 'tone', 'placement', 'open', 'actionLabel', 'dismissLabel', 'timeoutMs', 'bottomOffset'];
+const stateKeys = ['message', 'supportingText', 'announceText', 'tone', 'placement', 'open', 'actionLabel', 'dismissLabel', 'timeoutMs', 'bottomOffset'];
 
 export function toastState(raw: unknown): ToastState {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) throw new ToastInputError();
@@ -44,6 +45,7 @@ export function toastState(raw: unknown): ToastState {
   const tone = value('tone', 'status');
   const placement = value('placement', 'viewport');
   const open = value('open', false);
+  const supportingText = text('supportingText', 1024);
   const actionLabel = text('actionLabel', 128);
   const timeoutMs = integer('timeoutMs', 300_000);
   if ((tone !== 'status' && tone !== 'alert') || (placement !== 'viewport' && placement !== 'inline') || typeof open !== 'boolean') {
@@ -52,6 +54,7 @@ export function toastState(raw: unknown): ToastState {
   if (timeoutMs > 0 && (tone === 'alert' || actionLabel)) throw new ToastInputError();
   return Object.freeze({
     message: text('message', 1024, false),
+    ...(supportingText ? {supportingText} : {}),
     announceText: text('announceText', 1024),
     tone, placement, open, actionLabel,
     dismissLabel: text('dismissLabel', 128),

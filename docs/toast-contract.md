@@ -7,7 +7,9 @@ pure package root or `@vypdev/ha-ui/toast-contracts`.
 
 The app supplies the message, whether it is open, and its tone. A
 `status` uses a polite live region. An `alert` uses the assertive region.
-`announceText` can supply a localized spoken version. Showing a viewport
+`supportingText` renders a smaller secondary line with up to 1,024 characters.
+The live region reads the message and its supporting text. `announceText` supplies a localized spoken
+version when present. Showing a viewport
 toast keeps focus on the active control. A viewport toast uses a manual
 popover where supported. Use `placement: 'inline'` in an existing stack.
 
@@ -23,7 +25,7 @@ stay available until the application responds. Hover and focus postpone
 the passive timeout. When a timeout is vetoed it emits once per message
 and open state. Hidden and detached toasts release their timers.
 
-The surface exposes `toast`, `message`, `actions`, `action` and `dismiss`
-parts. It inherits the HA neutral surface and motion tokens. Override
+The surface exposes `toast`, `message`, `supporting-text`, `actions`, `action`
+and `dismiss` parts. It inherits the HA neutral surface and motion tokens. Override
 `bottomOffset` when the app has a fixed footer, or use the inline
 placement in an existing notification stack.

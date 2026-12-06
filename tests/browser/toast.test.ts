@@ -80,6 +80,27 @@ test('mounts empty live regions before a message is supplied',async()=>{
   expect(announce(toast,'alert').textContent).toBe('');
 });
 
+test('renders supporting text and announces it once unless the app supplies a spoken message', async () => {
+  const toast = await mount({open:true, placement:'inline', supportingText:'<b>Six items</b>'});
+  toast.style.setProperty('--ha-color-neutral-70', 'rgb(169, 178, 186)');
+  const message = panel(toast).querySelector<HTMLElement>('[part=message]')!;
+  const supporting = panel(toast).querySelector<HTMLElement>('[part=supporting-text]')!;
+  expect(supporting.textContent).toBe('<b>Six items</b>');
+  expect(supporting.querySelector('b')).toBeNull();
+  expect(supporting.getBoundingClientRect().top).toBeGreaterThanOrEqual(message.getBoundingClientRect().bottom);
+  expect(getComputedStyle(message).fontWeight).toBe('500');
+  expect(getComputedStyle(supporting).color).toBe('rgb(169, 178, 186)');
+  expect(announce(toast, 'status').textContent).toBe('Settings saved <b>Six items</b>');
+  toast.state = {...toast.state!, tone:'alert', announceText:'Six settings saved'};
+  await toast.updateComplete;
+  expect(announce(toast, 'alert').textContent).toBe('Six settings saved');
+  expect(announce(toast, 'status').textContent).toBe('');
+  toast.state = {...toast.state!, supportingText:''};
+  await toast.updateComplete;
+  expect(panel(toast).querySelector('[part=supporting-text]')).toBeNull();
+  expect(getComputedStyle(panel(toast).querySelector('[part=message]')!).fontWeight).toBe('400');
+});
+
 test('keeps notification regions inside an embedded root when its direction changes', async () => {
   const toast = await mount({open:true, placement:'inline'});
   const root = document.createElement('section');

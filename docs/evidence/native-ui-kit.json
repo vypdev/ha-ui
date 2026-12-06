@@ -14672,6 +14672,16 @@
       "observations": "The two repeat screens each included the light and dark icon and RTL Assist states. All LTR icon comparisons matched. Centering the one-pixel item vertically matched the light RTL state in the screen. The installed CSS stayed as originally qualified.",
       "receiptSha256": "cc26b19aeae23b445923cc9439293691e0dba3028628b6ff843db8a5f1296ecd"
     },
+    "remoteCi": {
+      "run": 47652585885,
+      "artifact": 15990056298,
+      "sourceRevision": "70a1d18502c5ecee3fe4f8bf7c920f5dcab09653",
+      "conclusion": "success",
+      "remoteArchiveSha256": "0d87d8da65dd03cd910791b3fe96b920be536f2b5226729ec2a3174df149715e",
+      "identicalUncompressedTar": true,
+      "identicalInstalledFiles": 516,
+      "exactFrames": {"chip": 168, "badge": 60, "defaultFirstTab": 8, "keyboardReentry": 8, "fullRasterDiagnostic": 8}
+    },
     "remaining": "The first RTL Tab can still differ by one pixel at DPR 1.25. Physical Linux graphics, physical mobile and Companion qualification require separate evidence."
   },
   "chipKeyboardFocusCurrentQualification": {
@@ -16026,6 +16036,29 @@
       "WebKit": {"version": "27.2", "editorScrollDeltaCssPixels": [18, 18], "summarySha256": "3a582049db9e3f89b7a77c9a5e1544d39684de1e9e84c9a0659f4876f542b084", "compressedMatrixSha256": "55635a89d0d658f9ac78ce7f700d44dbb5b3da8615bf28ffd70dfe6a2ffa3b7a"}
     },
     "limits": "The iframe was served from a second loopback origin. Authenticated Supervisor Ingress on this exact archive, physical devices, Companion and full-page raster comparison require separate evidence."
+  },
+  "stockFrontendVersionReview20261125": {
+    "observedRemoteAbout": {"core": "2026.12.0", "supervisor": "2026.12.0", "frontend": "20261125.4", "access": "Read-only browser session"},
+    "originalVisualFixture": "20261028.8",
+    "method": "Compared Git blobs from complete official source trees for all 45 original control fixture files and 29 selected related files. Reviewed the changes in each differing file. This check compares source and leaves the earlier image qualifications tied to the measured frontend release.",
+    "auditedFiles": 74,
+    "changedFiles": 24,
+    "changedOriginalFixtureFiles": 11,
+    "identicalSources": ["Assist Chip", "Chip base", "Chip set", "Filter Chip", "Input Chip", "Badge"],
+    "followUpComparisons": {
+      "controls": "Visual and behavior changes include Toast supporting text and reconnect timing, Slider keyboard completion and value announcements, Data Table selection and separators, Icon Picker suggestions, and Dialog autofocus in slotted content.",
+      "composition": "Settings uses shared narrow and wide content tokens. Interactive List changes the row focus surface and adds wrapping options. Sidebar and Drawer have layout and accessible name changes. Sections changes its configuration path type.",
+      "sharedStyles": "Button, Icon Button and Ripple changed. The identical direct Chip and Badge files do not establish whole-frame agreement against the newer frontend."
+    },
+    "toastSupportingText": {
+      "installedCoreSha256": "a8f7d2777b90675d8f93371162aa55df61d20d2befd5ff24bec7f9911acd9432",
+      "original": "The Toast component and two changed theme sources came from the verified 20261125.4 Git blobs and were built independently of the installed package.",
+      "profiles": {"engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"}, "widthCssPixels": [320, 960], "themes": ["light", "dark"], "directions": ["ltr", "rtl"], "placement": "inline"},
+      "matchedPairs": {"panelGeometry": 24, "primaryTextGeometryAndStyle": 24, "supportingTextGeometryAndStyle": 24, "combinedStatusAnnouncement": 24},
+      "frameworks": ["React", "Vue", "Angular", "Svelte"],
+      "limits": "The comparison covers measured geometry, computed text styles and the live-region content. Reconnect timing and whole-frame raster parity remain separate comparisons.",
+      "receiptSha256": "94e32b7d8cc77c26c998bf97448c8bc8b16bf8beb70142a8cf302b3702d2e946"
+    }
   },
   "firefoxCurrentIngressPageZoom": {
     "sourceRevision": "9875b50dadb79de3955cc618a72925e33d56ed65",

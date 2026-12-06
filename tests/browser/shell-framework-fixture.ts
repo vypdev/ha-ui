@@ -45,10 +45,13 @@ export function toastAdapterCases(mount: (target:HTMLElement, options:ToastOptio
       await action.click();
       expect(observed).toHaveBeenCalledExactlyOnceWith({reason:'action'});
       expect(accepted).not.toHaveBeenCalled();
-      await app.update({onRequest:event=>observed(event.detail),state:toastState({...initialToast,message:'Update paused.'})});
+      await app.update({onRequest:event=>observed(event.detail),state:toastState({
+        ...initialToast, message:'Update paused.', supportingText:'Try again when connected.',
+      })});
       await action.click();
       expect(accepted).toHaveBeenCalledExactlyOnceWith({reason:'action'});
-      await expect.element(page.getByRole('status')).toHaveTextContent('Update paused.');
+      expect(host.shadowRoot!.querySelector('[part=supporting-text]')?.textContent).toBe('Try again when connected.');
+      await expect.element(page.getByRole('status')).toHaveTextContent('Update paused. Try again when connected.');
     } finally {await app.unmount();}
     host.dispatchEvent(new CustomEvent('ha-toast-request',{detail:{reason:'action'},cancelable:true}));
     expect(observed).toHaveBeenCalledTimes(2);

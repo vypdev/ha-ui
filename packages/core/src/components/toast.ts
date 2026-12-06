@@ -51,6 +51,13 @@ export class HaToast extends LitElement {
     }
     @keyframes toast-enter {from {opacity: 0; translate: 0 var(--ha-space-2, 8px);} to {opacity: 1; translate: none;}}
     .message {flex: 1 1 auto; min-inline-size: 0; overflow-wrap: anywhere;}
+    .text {display: flex; flex-direction: column; flex: 1 1 auto; min-inline-size: 0;}
+    .text .message {font-weight: var(--ha-font-weight-medium, 500);}
+    .supporting-text {
+      color: var(--ha-color-neutral-70, #b1b1b1);
+      font-size: var(--ha-font-size-s, 12px);
+      overflow-wrap: anywhere;
+    }
     .actions {display: flex; flex: 0 0 auto; align-items: center; gap: var(--ha-space-2, 8px);}
     button {
       display: inline-flex; align-items: center; justify-content: center;
@@ -150,15 +157,19 @@ export class HaToast extends LitElement {
   protected render() {
     const state = this.state;
     const active = state?.open && !this.hidden;
-    const announcement = active ? state.announceText || state.message : '';
+    const supportingText = state?.supportingText;
+    const announcement = active ? state.announceText || [state.message, supportingText].filter(Boolean).join(' ') : '';
     const viewport = state?.placement === 'viewport' && typeof HTMLElement.prototype.showPopover === 'function';
+    const message = html`<span class="message" part="message">${state?.message}</span>`;
     return html`
       ${state ? html`
         <div class="toast" part="toast" ?hidden=${!active} ?data-inline=${state.placement === 'inline'}
           popover=${viewport ? 'manual' : nothing} style=${styleMap({'--_bottom-offset': state.bottomOffset + 'px'})}
           @pointerenter=${this.#clearTimer} @pointerleave=${this.#armTimer} @focusin=${this.#clearTimer}
           @focusout=${() => queueMicrotask(() => this.#armTimer())}>
-          <span class="message" part="message">${state.message}</span>
+          ${supportingText ? html`<div class="text">
+            ${message}<span class="supporting-text" part="supporting-text">${supportingText}</span>
+          </div>` : message}
           ${state.actionLabel || state.dismissLabel ? html`<div class="actions" part="actions">
             ${state.actionLabel ? html`<button part="action" type="button" @click=${() => this.#request('action')}>${state.actionLabel}</button>` : nothing}
             ${state.dismissLabel ? html`<button part="dismiss" type="button" aria-label=${state.dismissLabel} @click=${() => this.#request('dismiss')}>
