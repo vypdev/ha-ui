@@ -227,7 +227,7 @@ import {registerDateField} from '@vypdev/ha-ui/date-field';
 import {registerHeading,registerStateDisplay,registerTile} from '@vypdev/ha-ui/dashboard';
 import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,installedSectionCards,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
 import {registerPicker} from '@vypdev/ha-ui/picker';
-import {installedPickers,acceptInstalledPicker,guardInstalledPicker} from './picker-fixture.js';
+import {installedPickers,acceptInstalledArea,acceptInstalledPicker,guardInstalledPicker,openInstalledAreaEditor} from './picker-fixture.js';
 import {registerSearchFilters} from '@vypdev/ha-ui/search-filters';
 import {installedSearch,acceptInstalledSearch} from './search-filters-fixture.js';
 import {registerDataTable} from '@vypdev/ha-ui/data-table';
@@ -294,7 +294,8 @@ function SettingsFixture(){
   onIntent:detail=>setSearch(current=>acceptInstalledSearch(current,detail))},
   createElement('p',null,'Installed device results')):null,
  visible?pickers.map(state=>createElement(Picker,{key:state.kind,state,style:{width:320},onRequest:guardInstalledPicker,
-  onIntent:detail=>setPickers(current=>acceptInstalledPicker(current,detail))})):null,
+  onIntent:detail=>setPickers(current=>acceptInstalledPicker(current,detail)),
+  onAddAreaRequest:event=>openInstalledAreaEditor(event,name=>setPickers(current=>acceptInstalledArea(current,name)))})):null,
  visible?createElement('div',{id:'installed-dashboard-presentation',style:{width:320}},
   createElement(Heading,{state:installedDashboardHeading,onIntent:detail=>setDashboard(current=>acceptInstalledDashboard(current,detail))},
     createElement(Badge,{state:installedDashboardBadge,onPress:()=>setDashboard(current=>({...current,last:'badge'}))})),

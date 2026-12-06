@@ -29,7 +29,7 @@
 {#snippet more()}<button type="button">More</button>{/snippet}
 {#snippet projectedDevice()}<p>Projected device</p>{/snippet}
 {#if picker}
-  <Picker state={picker.state} onRequest={picker.onRequest} onIntent={picker.onIntent}/>
+  <Picker state={picker.state} onRequest={picker.onRequest} onIntent={picker.onIntent} onAddAreaRequest={picker.onAddAreaRequest}/>
 {:else if search}
   <SearchFilters state={search.state} onRequest={search.onRequest} onIntent={search.onIntent}
     actions={search.project ? more : undefined} children={search.project ? projectedDevice : undefined}/>

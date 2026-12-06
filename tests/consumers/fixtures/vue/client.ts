@@ -226,7 +226,7 @@ import type {DashboardIntent} from '@vypdev/ha-ui/dashboard-contracts';
 import {registerHeading,registerStateDisplay,registerTile} from '@vypdev/ha-ui/dashboard';
 import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,installedSectionCards,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
 import {registerPicker} from '@vypdev/ha-ui/picker';
-import {installedPickers,acceptInstalledPicker,guardInstalledPicker} from './picker-fixture.js';
+import {installedPickers,acceptInstalledArea,acceptInstalledPicker,guardInstalledPicker,openInstalledAreaEditor} from './picker-fixture.js';
 import {registerSearchFilters,type SearchFilterEvent} from '@vypdev/ha-ui/search-filters';
 import type {SearchFilterIntent} from '@vypdev/ha-ui/search-filters-contracts';
 import {installedSearch,acceptInstalledSearch} from './search-filters-fixture.js';
@@ -293,7 +293,8 @@ createApp(defineComponent({setup(){const drawerOpen=ref(false),spanish=ref(false
   onIntent:(detail:SearchFilterIntent)=>{search.value=acceptInstalledSearch(search.value,detail);}},
   {default:()=>h('p',null,'Installed device results')}):null,
  visible.value?pickers.value.map(state=>h(Picker,{key:state.kind,state,style:{width:'320px'},onRequest:guardInstalledPicker,
-  onIntent:(detail:PickerIntent)=>{pickers.value=acceptInstalledPicker(pickers.value,detail);}})):null,
+  onIntent:(detail:PickerIntent)=>{pickers.value=acceptInstalledPicker(pickers.value,detail);},
+  onAddAreaRequest:event=>openInstalledAreaEditor(event,name=>{pickers.value=acceptInstalledArea(pickers.value,name);})})):null,
  visible.value?h('div',{id:'installed-dashboard-presentation',style:{width:'320px'}},[
   h(Heading,{state:installedDashboardHeading,onIntent:acceptDashboard},{default:()=>h(Badge,{state:installedDashboardBadge,onPress:()=>{dashboard.value={...dashboard.value,last:'badge'};}})}),
   h(Tile,{state:dashboard.value.tile,onRequest:guardInstalledDashboard,onIntent:acceptDashboard},

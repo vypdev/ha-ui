@@ -13,7 +13,7 @@
  import type {SearchFilterIntent} from '@vypdev/ha-ui/search-filters-contracts';
  import {installedSearch,acceptInstalledSearch} from './search-filters-fixture.js';
  import type {PickerIntent} from '@vypdev/ha-ui/picker-contracts';
- import {installedPickers,acceptInstalledPicker,guardInstalledPicker} from './picker-fixture.js';
+ import {installedPickers,acceptInstalledArea,acceptInstalledPicker,guardInstalledPicker,openInstalledAreaEditor} from './picker-fixture.js';
  import type {DashboardIntent} from '@vypdev/ha-ui/dashboard-contracts';
  import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,installedSectionCards,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
  let detailsHidden=$state(false);
@@ -285,7 +285,8 @@ import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
  <output aria-label="Installed table action">{tableAction}</output>
  <SearchFilters id="bound-search" style="width:320px" state={search} onRequest={checkSearch} onIntent={acceptSearch}><p>Installed device results</p></SearchFilters>
  {#each pickers as item (item.kind)}
- <Picker state={item} style="width:320px" onRequest={guardInstalledPicker} onIntent={acceptPicker}/>
+ <Picker state={item} style="width:320px" onRequest={guardInstalledPicker} onIntent={acceptPicker}
+   onAddAreaRequest={event=>openInstalledAreaEditor(event,name=>{pickers=acceptInstalledArea(pickers,name);})}/>
  {/each}
  <div id="installed-dashboard-presentation" style="width:320px">
   <Heading state={installedDashboardHeading} onIntent={acceptDashboard}>

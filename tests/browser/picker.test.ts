@@ -370,6 +370,71 @@ test('shows an area and its floor in the native two-line field and finds the are
   expect(root.querySelector('.field .detail')).toBeNull();
 });
 
+test('offers an area creation suggestion without changing selection and permits a veto', async () => {
+  const state = areaPickerState({label: 'Area', value: 'hall', allowAddArea: true, options: [{id: 'hall', label: 'Hall'}]});
+  const element = await mount(state, 360, 800);
+  const added = vi.fn();
+  const selected = vi.fn();
+  let veto = true;
+  element.addEventListener('ha-area-picker-add-request', event => {
+    added(event.detail);
+    expect(event.composed && event.cancelable && event.bubbles).toBe(true);
+    expect(Object.isFrozen(event.detail)).toBe(true);
+    if (veto) event.preventDefault();
+  });
+  element.addEventListener('ha-picker-request', event => selected(event.detail));
+  await button('Area Hall').click();
+  await expect.element(match('Add new area…')).toHaveAttribute('aria-posinset', '2');
+  await userEvent.fill(search('Search'), 'Garden $& <b>');
+  const action = match("Add new area 'Garden $& <b>'");
+  await expect.element(action).toBeVisible();
+  expect(action.element().querySelector('b')).toBeNull();
+  expect(action.element().getBoundingClientRect().height).toBe(48);
+  await expect.element(page.getByRole('status')).toHaveTextContent('No matching options');
+  await userEvent.keyboard('{Enter}');
+  expect(added).toHaveBeenLastCalledWith({suggestedName: 'Garden $& <b>'});
+  await expect.element(popup('Area')).toBeVisible();
+  await expect.element(search('Search')).toHaveValue('Garden $& <b>');
+  expect(element.state?.value).toBe('hall');
+
+  veto = false;
+  await action.click();
+  await expect.element(popup('Area')).not.toBeInTheDocument();
+  expect(added).toHaveBeenCalledTimes(2);
+  expect(selected).not.toHaveBeenCalled();
+  expect(element.shadowRoot!.activeElement?.className).toBe('trigger');
+
+  element.state = areaPickerState({...state, options: [
+    ...state.options, ...Array.from({length: 30}, (_, index) => ({id: `area-${index}`, label: `Area ${index}`})),
+  ]});
+  await button('Area Hall').click();
+  const last = match('Add new area…');
+  await expect.element(last).not.toBeInTheDocument();
+  await userEvent.keyboard('{End}');
+  await expect.element(last).toHaveAttribute('aria-posinset', '32');
+  const list = element.shadowRoot!.querySelector('.list')!;
+  expect(last.element().getBoundingClientRect().bottom).toBeLessThanOrEqual(list.getBoundingClientRect().bottom);
+  await userEvent.keyboard('{Enter}');
+  expect(added).toHaveBeenLastCalledWith({suggestedName: null});
+  expect(element.state?.value).toBe('hall');
+});
+
+test('withdraws the area creation action from a live list and ignores its old row', async () => {
+  const state = areaPickerState({label: 'Area', allowAddArea: true});
+  const element = await mount(state);
+  const added = vi.fn();
+  element.addEventListener('ha-area-picker-add-request', event => added(event.detail));
+  await trigger('Area').click();
+  await expect.element(page.getByRole('status')).toHaveTextContent('No options available');
+  const row = match('Add new area…').element() as HTMLElement;
+  element.state = {...state, allowAddArea: false};
+  await element.updateComplete;
+  row.click();
+  await expect.element(match('Add new area…')).not.toBeInTheDocument();
+  expect(added).not.toHaveBeenCalled();
+  expect(element.state?.value).toBeNull();
+});
+
 test('renders missing and empty area data, reuses the query across layout changes and closes safely', async () => {
   const element = await mount(areaPickerState({label: 'Area', value: 'missing', options: []}), 360, 760);
   element.dir = 'rtl';

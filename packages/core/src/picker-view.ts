@@ -1,4 +1,5 @@
 import {isIconPickerIdentifier, type PickerKind, type PickerOption, type PickerState} from './picker-contracts.js';
+import {presentationText} from './presentation-text.js';
 
 export function colorPickerOption(id: string, label = id, description = ''): PickerOption {
   return {id, label, description, color: id, group: '', keywords: [], iconPath: null, disabled: false, unavailable: false};
@@ -38,14 +39,22 @@ export interface PickerOptionRow {
   readonly position: number;
 }
 
-export type PickerRow = PickerGroupRow | PickerOptionRow;
+export interface PickerAddAreaRow {
+  readonly suggestedName: string | null;
+  readonly offset: number;
+  readonly height: number;
+  readonly position: number;
+}
+
+export type PickerSelectableRow = PickerOptionRow | PickerAddAreaRow;
+export type PickerRow = PickerGroupRow | PickerSelectableRow;
 
 export interface PickerView {
   readonly rows: readonly PickerRow[];
-  readonly selectable: readonly PickerOptionRow[];
+  readonly selectable: readonly PickerSelectableRow[];
   readonly count: number;
   readonly height: number;
-  readonly noMatchesBeforeCustom?: boolean;
+  readonly emptyBeforeActions?: boolean;
 }
 
 function fold(value: string, locale: string): string {
@@ -76,7 +85,7 @@ function match(item: IndexedOption, query: string, tokens: readonly string[], ki
   return tokens.every(token => item.fields.some(field => field.includes(token))) ? 4 : -1;
 }
 
-export function pickerView(index: PickerIndex, value: string, custom?: PickerOption): PickerView {
+export function pickerView(index: PickerIndex, value: string, custom?: PickerOption, addArea = false): PickerView {
   const query = fold(value, index.locale);
   const tokens = query.split(' ');
   const matches = (query
@@ -85,7 +94,7 @@ export function pickerView(index: PickerIndex, value: string, custom?: PickerOpt
     : index.entries).map(({option}) => option);
   const append = custom && !matches.some(option => option.id === custom.id) ? custom : undefined;
   const customIcon = index.kind === 'icon' ? append : undefined;
-  const noMatchesBeforeCustom = index.kind !== 'icon' && custom !== undefined && matches.length === 0;
+  const emptyBeforeActions = matches.length === 0 && (addArea || (index.kind !== 'icon' && custom !== undefined));
   if (append && !customIcon) matches.push(append);
   const groups = new Map<string, PickerOption[]>();
   for (const option of matches) {
@@ -93,7 +102,7 @@ export function pickerView(index: PickerIndex, value: string, custom?: PickerOpt
     if (bucket) bucket.push(option);
     else groups.set(option.group, [option]);
   }
-  const rows: PickerRow[] = [], selectable: PickerOptionRow[] = [];
+  const rows: PickerRow[] = [], selectable: PickerSelectableRow[] = [];
   const detailedRowHeight = index.kind === 'color' || index.kind === 'generic' ? 65.6 : 64;
   let offset = 0, position = 0;
   const addOption = (option: PickerOption) => {
@@ -111,7 +120,16 @@ export function pickerView(index: PickerIndex, value: string, custom?: PickerOpt
     for (const option of options) addOption(option);
   }
   if (customIcon) addOption(customIcon);
-  return {rows, selectable, count: position, height: offset, ...(noMatchesBeforeCustom ? {noMatchesBeforeCustom} : {})};
+  if (addArea) {
+    const name = value.trim();
+    const folded = name.toLowerCase();
+    const duplicate = index.entries.some(({option}) => option.label.toLowerCase() === folded);
+    const row = {suggestedName: presentationText(name, 192) && !duplicate ? name : null, offset, height: 48, position: ++position};
+    rows.push(row);
+    selectable.push(row);
+    offset += row.height;
+  }
+  return {rows, selectable, count: position, height: offset, ...(emptyBeforeActions ? {emptyBeforeActions} : {})};
 }
 
 /** Render the list viewport with a buffer on either side. */

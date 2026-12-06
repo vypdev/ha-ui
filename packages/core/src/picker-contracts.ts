@@ -28,6 +28,8 @@ export interface PickerLabels {
   readonly unavailable: string;
   readonly missing: string;
   readonly customColor?: string;
+  readonly addArea?: string;
+  readonly addAreaSuggestion?: string;
 }
 
 export interface PickerState<Kind extends PickerKind = PickerKind> {
@@ -42,11 +44,16 @@ export interface PickerState<Kind extends PickerKind = PickerKind> {
   readonly required: boolean;
   readonly clearable?: boolean;
   readonly allowCustomValue?: boolean;
+  readonly allowAddArea?: boolean;
 }
 
 export type PickerIntent = Readonly<{
   kind: PickerKind;
 } & ({reason: 'select'; value: string} | {reason: 'clear'; value: null})>;
+
+export interface AreaPickerAddRequest {
+  readonly suggestedName: string | null;
+}
 
 export class PickerInputError extends Error {
   readonly code = 'invalid_picker';
@@ -56,7 +63,7 @@ export class PickerInputError extends Error {
   }
 }
 
-type DefaultLabels = Required<Omit<PickerLabels, 'customColor'>>;
+type DefaultLabels = Required<Omit<PickerLabels, 'customColor' | 'addArea' | 'addAreaSuggestion'>>;
 const english: DefaultLabels = {
   placeholder: 'Choose an option', search: 'Search', clearSearch: 'Clear search', clear: 'Clear selection', close: 'Close',
   empty: 'No options available', noMatches: 'No matching options', unavailable: 'Unavailable', missing: 'Missing from the list',
@@ -71,7 +78,7 @@ const identifiers: Record<Exclude<PickerKind, 'generic'>, RegExp> = {
   icon: /^[A-Za-z0-9_-]+:[A-Za-z0-9_-]+$/u,
   color: /^(?:[a-z][a-z0-9_-]*|#[0-9a-f]{6})$/iu,
 };
-const stateKeys = ['label', 'description', 'locale', 'value', 'options', 'labels', 'disabled', 'required', 'clearable', 'allowCustomValue'];
+const stateKeys = ['label', 'description', 'locale', 'value', 'options', 'labels', 'disabled', 'required', 'clearable', 'allowCustomValue', 'allowAddArea'];
 const validatedOptions = new WeakMap<object, PickerKind>();
 const colorOptions = [paletteOptions(false), paletteOptions(true)].map(options => entries('color', options));
 
@@ -123,8 +130,10 @@ function flag(raw: unknown): boolean {
 function pickerLabels(raw: unknown, isSpanish: boolean, kind: PickerKind, title: string, customIcon: boolean): PickerLabels {
   const defaults = isSpanish ? spanish : english;
   const color = kind === 'color';
+  const area = kind === 'area';
   const keys = Object.keys(defaults);
   if (color) keys.push('customColor');
+  if (area) keys.push('addArea', 'addAreaSuggestion');
   const values = record(raw, keys);
   const read = (key: keyof DefaultLabels) => label(Object.hasOwn(values, key) ? values[key] : defaults[key], 192);
   return Object.freeze({
@@ -137,6 +146,10 @@ function pickerLabels(raw: unknown, isSpanish: boolean, kind: PickerKind, title:
       ? (isSpanish ? 'No se encontraron colores coincidentes' : 'No matching colors found') : read('noMatches'),
     unavailable: read('unavailable'), missing: read('missing'),
     ...(color ? {customColor: label(values.customColor ?? (isSpanish ? 'Color personalizado' : 'Custom color'), 192)} : {}),
+    ...(area ? {
+      addArea: label(values.addArea ?? (isSpanish ? 'Añade una nueva área…' : 'Add new area…'), 192),
+      addAreaSuggestion: label(values.addAreaSuggestion ?? (isSpanish ? "Añadir nueva área '{name}'" : "Add new area '{name}'"), 192),
+    } : {}),
   });
 }
 
@@ -171,8 +184,8 @@ function entries(kind: PickerKind, raw: unknown): readonly PickerOption[] {
 
 function parse<Kind extends PickerKind>(kind: Kind, raw: unknown): PickerState<Kind> {
   const {kind: supplied = kind, label: title, description = '', locale = 'en', value = null, options,
-    labels = {}, disabled = false, required = false, clearable, allowCustomValue} = record(raw, ['kind', ...stateKeys]);
-  if (supplied !== kind || (allowCustomValue !== undefined && kind !== 'icon')) throw new PickerInputError();
+    labels = {}, disabled = false, required = false, clearable, allowCustomValue, allowAddArea} = record(raw, ['kind', ...stateKeys]);
+  if (supplied !== kind || (allowCustomValue !== undefined && kind !== 'icon') || (allowAddArea !== undefined && kind !== 'area')) throw new PickerInputError();
   let language: Intl.Locale;
   try {
     language = new Intl.Locale(label(locale, 48));
@@ -188,6 +201,7 @@ function parse<Kind extends PickerKind>(kind: Kind, raw: unknown): PickerState<K
     labels: pickerLabels(labels, isSpanish, kind, fieldLabel, allowCustomValue === true), disabled: flag(disabled), required: flag(required),
     ...(clearable === undefined ? {} : {clearable: flag(clearable)}),
     ...(allowCustomValue === undefined ? {} : {allowCustomValue: flag(allowCustomValue)}),
+    ...(allowAddArea === undefined ? {} : {allowAddArea: flag(allowAddArea)}),
   });
 }
 
@@ -209,4 +223,9 @@ export function pickerIntent(raw: unknown): PickerIntent {
   if (reason === 'select') return Object.freeze({kind, reason, value: id(kind, value)});
   if (reason === 'clear' && value === null) return Object.freeze({kind, reason, value});
   throw new PickerInputError();
+}
+
+export function areaPickerAddRequest(raw: unknown): AreaPickerAddRequest {
+  const {suggestedName} = record(raw, ['suggestedName']);
+  return Object.freeze({suggestedName: suggestedName === null ? null : label(suggestedName, 192).trim()});
 }

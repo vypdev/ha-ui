@@ -267,7 +267,8 @@ import type {DashboardIntent} from '@vypdev/ha-ui/dashboard-contracts';
 import {registerHeading,registerStateDisplay,registerTile} from '@vypdev/ha-ui/dashboard';
 import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,installedSectionCards,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
 import {registerPicker} from '@vypdev/ha-ui/picker';
-import {installedPickers,acceptInstalledPicker,guardInstalledPicker} from './picker-fixture.js';
+import {installedPickers,acceptInstalledArea,acceptInstalledPicker,guardInstalledPicker,openInstalledAreaEditor} from './picker-fixture.js';
+import type {AreaPickerAddEvent} from '@vypdev/ha-ui/picker';
 import {registerSearchFilters,type SearchFilterEvent} from '@vypdev/ha-ui/search-filters';
 import type {SearchFilterIntent} from '@vypdev/ha-ui/search-filters-contracts';
 import {installedSearch,acceptInstalledSearch} from './search-filters-fixture.js';
@@ -304,7 +305,7 @@ registerDateField();registerDateRangeField();registerDataTable();registerSearchF
 <output aria-label="Installed table action">{{tableAction()}}</output><vyp-ha-search-filters id="bound-search" style="width:320px" [state]="search()"
   (request)="checkSearch($event)" (intent)="acceptSearch($event)"><p>Installed device results</p></vyp-ha-search-filters>
 @for (item of pickers(); track item.kind) {
-  <vyp-ha-picker [state]="item" style="width:320px" (request)="checkPicker($event)" (intent)="acceptPicker($event)" />
+  <vyp-ha-picker [state]="item" style="width:320px" (request)="checkPicker($event)" (intent)="acceptPicker($event)" (addAreaRequest)="addArea($event)" />
 }
 <div id="installed-dashboard-presentation" style="width:320px">
  <vyp-ha-heading [state]="dashboardHeading" (intent)="acceptDashboard($event)"><vyp-ha-badge [state]="dashboardBadge" (press)="acceptDashboardBadge()" /></vyp-ha-heading>
@@ -336,6 +337,7 @@ class SettingsFixture{
  readonly pickers=signal(installedPickers);
  readonly checkPicker=guardInstalledPicker;
  acceptPicker(detail:PickerIntent){this.pickers.update(current=>acceptInstalledPicker(current,detail));}
+ addArea(event:AreaPickerAddEvent){openInstalledAreaEditor(event,name=>this.pickers.update(current=>acceptInstalledArea(current,name)));}
  readonly search=signal(installedSearch);
  checkSearch(event:SearchFilterEvent){if(event.detail.kind==='query'&&event.detail.value==='blocked')event.preventDefault();}
  acceptSearch(detail:SearchFilterIntent){this.search.update(current=>acceptInstalledSearch(current,detail));}

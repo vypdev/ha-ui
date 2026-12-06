@@ -235,12 +235,13 @@ export interface SearchFiltersProps extends Pick<HTMLAttributes<HTMLElement>, 'i
 }
 
 import type {PickerIntent, PickerState} from '@vypdev/ha-ui/picker-contracts';
-import type {PickerEvent} from '@vypdev/ha-ui/picker';
+import type {AreaPickerAddEvent, PickerEvent} from '@vypdev/ha-ui/picker';
 
 export interface PickerProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'class' | 'style' | 'lang' | 'dir'> {
   state: PickerState;
   onRequest?: (event: PickerEvent) => void;
   onIntent?: (intent: PickerIntent) => void;
+  onAddAreaRequest?: (event: AreaPickerAddEvent) => void;
 }
 
 import type {HeadingIntent, HeadingState, StateDisplayState, TileIntent, TileState} from '@vypdev/ha-ui/dashboard-contracts';

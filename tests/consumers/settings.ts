@@ -257,6 +257,36 @@ export async function exerciseFrameworkSettings(page:Page){
   await dialog.waitFor({state:'hidden'});
   await page.getByRole('button',{name:new RegExp('^'+label+' '+value,'u')}).waitFor();
  }
+ const areaTrigger=page.getByRole('button',{name:'Installed area picker Hall Ground floor',exact:true});
+ await areaTrigger.press('Enter');
+ const areas=page.getByRole('dialog',{name:'Installed area picker',exact:true});
+ const areaSearch=areas.getByRole('combobox',{name:'Search',exact:true});
+ const areaEditor=page.getByRole('dialog',{name:'Create installed area',exact:true});
+ await areaSearch.fill('Blocked area');
+ await areas.getByRole('option',{name:"Add new area 'Blocked area'",exact:true}).waitFor();
+ await areaSearch.press('Enter');
+ assert.equal(await areaSearch.inputValue(),'Blocked area');
+ assert.equal(await areaEditor.count(),0);
+ await areaSearch.fill('Annex');
+ await areas.getByRole('option',{name:"Add new area 'Annex'",exact:true}).waitFor();
+ await areaSearch.press('Enter');
+ await areas.waitFor({state:'hidden'});
+ await areaEditor.waitFor();
+ const areaName=areaEditor.getByRole('textbox',{name:'Area name',exact:true});
+ assert.equal(await areaName.inputValue(),'Annex');
+ assert.equal(await areaName.evaluate(input=>input.matches(':focus')),true);
+ await areaEditor.getByRole('button',{name:'Cancel creation',exact:true}).click();
+ await areaEditor.waitFor({state:'hidden'});
+ await areaTrigger.waitFor();
+ assert.equal(await areaTrigger.evaluate(button=>button.matches(':focus')),true);
+
+ await areaTrigger.press('Enter');
+ await areaSearch.fill('Annex');
+ await areas.getByRole('option',{name:"Add new area 'Annex'",exact:true}).click();
+ await areaEditor.getByRole('button',{name:'Create fixture area',exact:true}).click();
+ await areaEditor.waitFor({state:'hidden'});
+ await page.getByRole('button',{name:'Installed area picker Annex',exact:true}).waitFor();
+
  const regional=page.getByRole('button',{name:'Installed time zone',exact:true});
  await regional.click();
  const regionalDialog=page.getByRole('dialog',{name:'Installed time zone',exact:true});

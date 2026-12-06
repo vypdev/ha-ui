@@ -1,5 +1,5 @@
 import {describe, expect, test} from 'vitest';
-import {areaPickerState, colorPickerState, entityPickerState, genericPickerState, iconPickerState, PickerInputError, pickerColorCss, pickerIntent, pickerState} from '../../packages/core/src/picker-contracts.js';
+import {areaPickerAddRequest, areaPickerState, colorPickerState, entityPickerState, genericPickerState, iconPickerState, PickerInputError, pickerColorCss, pickerIntent, pickerState} from '../../packages/core/src/picker-contracts.js';
 import {colorPickerOption, customIconOption, pickerIndex, pickerView, pickerWindow, type PickerOptionRow} from '../../packages/core/src/picker-view.js';
 
 const iconPath = 'M2 3H22V18H2Z';
@@ -72,6 +72,26 @@ describe('bounded data and typed intents', () => {
 function optionRows(index: ReturnType<typeof pickerIndex>, query: string): PickerOptionRow[] {
   return pickerView(index, query).rows.filter((row): row is PickerOptionRow => 'option' in row);
 }
+
+test('keeps new area actions and their bounded name suggestions separate from selection values', () => {
+  const state = areaPickerState({label: 'Área', locale: 'es', allowAddArea: true, options: [{id: 'hall', label: 'Hall'}]});
+  expect(pickerState(state)).toEqual(state);
+  expect(state.labels.addArea).toBe('Añade una nueva área…');
+  expect(state.labels.addAreaSuggestion).toBe("Añadir nueva área '{name}'");
+  const index = pickerIndex(state);
+  expect(pickerView(index, ' HALL ', undefined, state.allowAddArea).rows.at(-1)).toMatchObject({suggestedName: null, position: 2, offset: 48});
+  const unmatched = pickerView(index, ' Annex ', undefined, true);
+  expect(unmatched).toMatchObject({count: 1, emptyBeforeActions: true, selectable: [{suggestedName: 'Annex', position: 1, offset: 0}]});
+  expect(pickerView(index, 'a'.repeat(193), undefined, true).selectable).toMatchObject([{suggestedName: null}]);
+  expect(areaPickerAddRequest({suggestedName: ' Annex '})).toEqual({suggestedName: 'Annex'});
+  expect(areaPickerAddRequest({suggestedName: null})).toEqual({suggestedName: null});
+  for (const suggestedName of [undefined, ' ', 'a'.repeat(193), 'Annex\n', 42]) {
+    expect(() => areaPickerAddRequest({suggestedName})).toThrow(PickerInputError);
+  }
+  expect(() => areaPickerAddRequest({suggestedName: null, command: 'save'})).toThrow(PickerInputError);
+  expect(() => areaPickerState({label: 'Area', allowAddArea: 'yes'})).toThrow(PickerInputError);
+  expect(() => entityPickerState({label: 'Entity', allowAddArea: true})).toThrow(PickerInputError);
+});
 
 test('keeps the floor as searchable area metadata and validates it at the contract boundary', () => {
   const state = areaPickerState({label: 'Área', locale: 'es', value: 'utility', options: [
@@ -169,8 +189,8 @@ test('a custom swatch cannot duplicate a matching configured color', () => {
   const index = pickerIndex(colorPickerState({label: 'Color', options: [{id: '#00ffff', label: 'Aquarium'}]}));
   const view = pickerView(index, 'aqua', colorPickerOption('#00ffff', 'Custom color', 'aqua'));
   expect(view.count).toBe(1);
-  expect(view.selectable[0].option.label).toBe('Aquarium');
-  expect(view.noMatchesBeforeCustom).toBeUndefined();
+  expect(view.selectable[0]).toMatchObject({option: {label: 'Aquarium'}});
+  expect(view.emptyBeforeActions).toBeUndefined();
 });
 
 test('carries the icon-only custom value policy through immutable state', () => {
@@ -193,9 +213,11 @@ test('lists a valid custom icon after supplied matches without replacing disable
   const custom = customIconOption(index, '  local:porch  ');
   expect(custom).toMatchObject({id: 'local:porch', label: 'local:porch', iconPath: null});
   const available = pickerView(index, 'local:porch', custom);
-  expect(available.selectable.map(row => row.option.id)).toEqual(['local:front', 'local:garage', 'local:porch']);
+  expect(available.selectable).toMatchObject([
+    {option: {id: 'local:front'}}, {option: {id: 'local:garage'}}, {option: {id: 'local:porch'}},
+  ]);
   expect(available.count).toBe(3);
-  expect(pickerView(index, 'local:attic', customIconOption(index, 'local:attic')).noMatchesBeforeCustom).toBeUndefined();
+  expect(pickerView(index, 'local:attic', customIconOption(index, 'local:attic')).emptyBeforeActions).toBeUndefined();
   expect(customIconOption(index, 'MDI:LAMP')).toBeUndefined();
   expect(customIconOption(index, 'local:' + 'a'.repeat(249))?.id).toHaveLength(255);
   for (const invalid of ['', 'porch', 'mdi:<svg>', 'http://example.test', 'local:' + 'a'.repeat(250)]) {

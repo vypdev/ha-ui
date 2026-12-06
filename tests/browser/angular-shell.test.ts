@@ -92,7 +92,8 @@ searchFiltersAdapterCases(async (target, initial) => {
 
 @Component({standalone: true, imports: [Picker], template: `
   <vyp-ha-picker [state]="options().state"
-    (request)="options().onRequest?.($event)" (intent)="options().onIntent?.($event)" />
+    (request)="options().onRequest?.($event)" (intent)="options().onIntent?.($event)"
+    (addAreaRequest)="options().onAddAreaRequest?.($event)" />
 `})
 class PickerConsumer {
   options = signal<PickerOptions>({state: initialPicker});

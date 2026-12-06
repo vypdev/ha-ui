@@ -33,6 +33,20 @@ includes it in search. The field keeps its accessible name when the area
 and floor occupy the two visible lines. Supply the floor from your area's
 metadata and continue to use the area ID as the accepted value.
 
+Set `allowAddArea: true` to show the Home Assistant action for adding an
+area. A new search term supplies a suggested name to the application's
+form. The unfiltered action and a search for an existing area open the
+form with an empty name. Use `labels.addArea` and
+`labels.addAreaSuggestion` to translate the action. In a suggestion label,
+`{name}` is replaced by the literal search text.
+
+The cancelable `ha-area-picker-add-request` event carries `suggestedName`
+as text or `null`. A veto keeps the picker open with its search intact.
+React and Svelte expose `onAddAreaRequest`, Vue exposes `@add-area-request`,
+and Angular exposes `(addAreaRequest)`. Handle the event to open the form.
+After the user saves, add the returned area to `options` and set `value`
+to its ID. Until then the picker keeps the accepted selection.
+
 The value is an ID or `null`. If an accepted ID is missing from the current
 data, its literal identifier and a localized missing message stay visible.
 Unavailable options show their status and can still be selected. To prevent
