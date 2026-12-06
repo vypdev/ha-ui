@@ -3,6 +3,7 @@
  import Grid from '../../../packages/svelte/src/Grid.svelte';
  import Sections from '../../../packages/svelte/src/Sections.svelte';
  import SectionsView from '../../../packages/svelte/src/SectionsView.svelte';
+ import SectionSizePicker from '../../../packages/svelte/src/SectionSizePicker.svelte';
  import {sectionsState,sectionsViewState} from '../../../packages/core/src/sections-contracts.js';
  import {dashboard,dashboardView} from '../layout-framework-fixture.js';
  import Row from '../../../packages/svelte/src/Row.svelte';
@@ -26,3 +27,4 @@
 <SectionsView state={emptyView}/>
 
 <Sections id="empty-sections" state={emptyDashboard}></Sections>
+{#if current.sizePicker}<SectionSizePicker state={current.sizePicker} onRequest={current.onSizeRequest} />{/if}

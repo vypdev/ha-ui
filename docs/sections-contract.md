@@ -95,3 +95,46 @@ The layout uses `--ha-view-sections-column-min-width`,
 default side insets and column gaps are 32 px above 600 px of available width
 and 8 px at 600 px or less. The row gap and inset are 24 px.
 [Home Assistant Sections view](https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/lovelace/views/hui-sections-view.ts)
+
+## Card-size picker
+
+Register `registerSectionSizePicker()` from `@vypdev/ha-ui/sections`. Use
+`SectionSizePicker` in React, Vue, Svelte, or Angular to render the same element.
+The picker emits a bubbling, composed, cancelable `ha-section-size-request` with
+`{size, precise, reason}`. The application controls the accepted state and can
+listen through `onRequest` in React and Svelte or `request` in Vue and Angular.
+
+```ts
+import {registerSectionSizePicker} from '@vypdev/ha-ui/sections';
+import {sectionSizePickerState} from '@vypdev/ha-ui/sections-contracts';
+
+registerSectionSizePicker();
+const picker = document.createElement('vyp-ha-section-size-picker');
+picker.state = sectionSizePickerState({size: {columns: 6, rows: 2}});
+picker.addEventListener('ha-section-size-request', event => {
+  if (event.defaultPrevented) return;
+  const {size, precise} = event.detail;
+  picker.state = sectionSizePickerState({...picker.state, size, precise});
+});
+container.append(picker);
+```
+
+The preview defaults to 12 columns and eight rows. It accepts the same column
+multiples of 12 as Sections and up to 24 rows, with optional per-card numeric
+limits. Columns usually move in groups of three until precision is enabled.
+Rows move in single steps. Both axes support arrow keys, Home, End, Page Up and
+Page Down. Pointer dragging previews the selection and sends a request on
+release. Clicking the preview chooses both dimensions. The picker mirrors
+its horizontal axis and preview in right-to-left layouts. Supply localized
+`labels` when building a translated editor.
+
+Set `size.columns` to `'full'` and `size.rows` to `'auto'` to lock the corresponding
+axes and display their automatic sizes. `autoRows` controls the estimated height
+shown. Map `'full'` to the actual section track count and `'auto'` to `rows: 0`
+when updating a `SectionItem`. The catalog's [Card Size story](../stories/sections.stories.ts)
+shows how to compose the picker with recommended size, height and width switches
+and remember custom values across those switches.
+
+The control sizes follow the card layout editor measured in Home Assistant
+20261125.4. The preview is 242 px tall with eight rows. Each axis is 36 px thick
+and separated from the preview by an 8 px gap. [Grid size picker source](https://github.com/home-assistant/frontend/blob/20261125.4/src/components/ha-grid-size-picker.ts)

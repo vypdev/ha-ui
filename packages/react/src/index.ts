@@ -47,8 +47,8 @@ export {Dialog} from './dialog.js';
 export type {DialogProps} from './dialog.js';
 export {Card} from './card.js';
 export type {CardProps} from './card.js';
-export {Grid,Row,Sections,SectionsView} from './layout.js';
-export type {GridProps,RowProps,SectionsProps,SectionsViewProps} from './layout.js';
+export {Grid,Row,Sections,SectionsView,SectionSizePicker} from './layout.js';
+export type {GridProps,RowProps,SectionsProps,SectionsViewProps,SectionSizePickerProps} from './layout.js';
 export {Feedback} from './feedback.js';
 export type {FeedbackProps} from './feedback.js';
 

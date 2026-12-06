@@ -1,5 +1,5 @@
 import {registerAppShell} from '@vypdev/ha-ui/shell';
-import {registerSections,registerSectionsView} from '@vypdev/ha-ui/sections';
+import {registerSections,registerSectionsView,registerSectionSizePicker} from '@vypdev/ha-ui/sections';
 import {registerProgress} from '@vypdev/ha-ui/progress';
 import {registerSettingsSection,registerFormRow,registerPageActions} from '@vypdev/ha-ui/settings';
 import {registerChipSet} from '@vypdev/ha-ui/chip-set';
@@ -36,7 +36,7 @@ import {registerGrid,registerRow} from '@vypdev/ha-ui/layout';
 import {registerFeedback} from '@vypdev/ha-ui/feedback';
 import {catalogFrame} from '../stories/catalog-frame.js';
 const preview:Preview={
-  beforeAll:()=>{registerAppShell();registerSections();registerSectionsView();registerProgress();registerSettingsSection();registerFormRow();registerPageActions();registerChipSet();registerBadge();registerTabs();registerField();registerDateField();registerDateRangeField();registerDataTable();registerSearchFilters();registerPicker();registerHeading();registerStateDisplay();registerTile();registerTimeField();registerNumberField();registerSlider();registerToast();registerTextArea();registerButton();registerIconButton();registerSelect();registerCheckbox();registerSwitch();registerRadioGroup();registerList();registerTooltip();registerMenu();registerExpansion();registerDialog();registerCard();registerGrid();registerRow();registerFeedback();return observeCatalogCompletion(addons.getChannel(),document.documentElement);},decorators:[catalogFrame],
+  beforeAll:()=>{registerAppShell();registerSections();registerSectionsView();registerSectionSizePicker();registerProgress();registerSettingsSection();registerFormRow();registerPageActions();registerChipSet();registerBadge();registerTabs();registerField();registerDateField();registerDateRangeField();registerDataTable();registerSearchFilters();registerPicker();registerHeading();registerStateDisplay();registerTile();registerTimeField();registerNumberField();registerSlider();registerToast();registerTextArea();registerButton();registerIconButton();registerSelect();registerCheckbox();registerSwitch();registerRadioGroup();registerList();registerTooltip();registerMenu();registerExpansion();registerDialog();registerCard();registerGrid();registerRow();registerFeedback();return observeCatalogCompletion(addons.getChannel(),document.documentElement);},decorators:[catalogFrame],
   initialGlobals:{theme:'light',locale:'en',width:'wide',motion:'system'},
   globalTypes:{
     theme:{description:'HA-compatible theme',toolbar:{title:'Theme',icon:'circlehollow',items:[{value:'light',title:'Light'},{value:'dark',title:'Dark'}],dynamicTitle:true}},

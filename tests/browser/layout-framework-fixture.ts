@@ -3,13 +3,15 @@ import {page} from 'vitest/browser';
 import {gridState,rowState,type GridState,type RowState} from '../../packages/core/src/layout-contracts.js';
 import {registerGrid,registerRow} from '../../packages/core/src/components/layout.js';
 
-import {registerSections,registerSectionsView} from '../../packages/core/src/components/sections.js';
-import {sectionsState, sectionsViewState, type SectionsState, type SectionsViewState} from '../../packages/core/src/sections-contracts.js';
+import {registerSections,registerSectionsView,registerSectionSizePicker,type SectionSizeEvent} from '../../packages/core/src/components/sections.js';
+import {sectionsState, sectionsViewState, sectionSizePickerState, type SectionsState, type SectionsViewState,
+  type SectionSizePickerState} from '../../packages/core/src/sections-contracts.js';
 
 export const dashboard = sectionsState({label: 'Dashboard', items: [{id: 'main', columns: 12}]});
 export const dashboardView = sectionsViewState({label: 'Household dashboard', items: [{id: 'group', columns: 2}]});
 
-export interface LayoutOptions{dashboard?: SectionsState;view?: SectionsViewState;grid:GridState;row:RowState;project:boolean;onReview:()=>void;}
+export interface LayoutOptions{dashboard?: SectionsState;view?: SectionsViewState;grid:GridState;row:RowState;project:boolean;onReview:()=>void;
+ sizePicker?: SectionSizePickerState; onSizeRequest?: (event: SectionSizeEvent) => void;}
 type Mount={update(patch:Partial<LayoutOptions>):Promise<void>;unmount():Promise<void>;};
 
 export function layoutAdapterCases(mount:(target:HTMLElement,initial:LayoutOptions)=>Promise<Mount>):void{
@@ -40,5 +42,38 @@ export function layoutAdapterCases(mount:(target:HTMLElement,initial:LayoutOptio
   }finally{await app.unmount();}
   expect(target.querySelector('vyp-ha-grid')).toBeNull();
   expect(target.querySelector('vyp-ha-sections-view')).toBeNull();
+ });
+ test('forwards the exact sizing request and updates the same controlled picker', async () => {
+  registerGrid(); registerRow(); registerSections(); registerSectionsView(); registerSectionSizePicker();
+  const target = document.createElement('main');
+  document.body.append(target);
+  const sizePicker = sectionSizePickerState({});
+  const onSizeRequest = vi.fn((event: SectionSizeEvent) => event.preventDefault());
+  const app = await mount(target, {grid: gridState({}), row: rowState({label: 'Tasks'}), project: false,
+   onReview: vi.fn(), sizePicker, onSizeRequest});
+  const picker = target.querySelector('vyp-ha-section-size-picker')!;
+  try {
+   expect(picker.hasAttribute('state')).toBe(false);
+   const precision = page.getByRole('button', {name: 'Precise sizing'});
+   await precision.click();
+   expect(onSizeRequest).toHaveBeenCalledTimes(1);
+   expect(onSizeRequest.mock.calls[0][0].defaultPrevented).toBe(true);
+   expect(picker.state.precise).toBe(false);
+   const child = document.createElement('div');
+   picker.append(child);
+   child.dispatchEvent(new CustomEvent('ha-section-size-request', {bubbles: true, composed: true}));
+   expect(onSizeRequest).toHaveBeenCalledTimes(1);
+   const nextRequest = vi.fn<(event: SectionSizeEvent) => void>();
+   await app.update({sizePicker: sectionSizePickerState({...sizePicker, precise: true}), onSizeRequest: nextRequest});
+   expect(target.querySelector('vyp-ha-section-size-picker')).toBe(picker);
+   await expect.element(precision).toHaveAttribute('aria-pressed', 'true');
+   await precision.click();
+   expect(nextRequest).toHaveBeenCalledTimes(1);
+   expect(nextRequest.mock.calls[0][0].detail.precise).toBe(false);
+   await app.update({onSizeRequest: undefined});
+   await precision.click();
+   expect(nextRequest).toHaveBeenCalledTimes(1);
+  } finally {await app.unmount();}
+  expect(target.querySelector('vyp-ha-section-size-picker')).toBeNull();
  });
 }

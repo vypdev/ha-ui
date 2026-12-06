@@ -1,6 +1,6 @@
-import type {SectionsState, SectionsViewState} from '@vypdev/ha-ui/sections-contracts';
-import type {HaSections, HaSectionsView} from '@vypdev/ha-ui/sections';
-import {Component,ElementRef,Input,Renderer2,inject,type OnChanges} from '@angular/core';
+import type {SectionsState, SectionsViewState, SectionSizePickerState} from '@vypdev/ha-ui/sections-contracts';
+import type {HaSections, HaSectionsView, HaSectionSizePicker, SectionSizeEvent} from '@vypdev/ha-ui/sections';
+import {Component,ElementRef,EventEmitter,Input,Output,Renderer2,inject,type OnChanges,type OnDestroy} from '@angular/core';
 import type {GridState,RowState} from '@vypdev/ha-ui/layout-contracts';
 import type {HaGrid,HaRow} from '@vypdev/ha-ui/layout';
 @Component({selector:'vyp-ha-row',standalone:true,template:'<ng-content />'})
@@ -38,4 +38,18 @@ export class SectionsView implements OnChanges {
   ngOnChanges(): void {
     this.#renderer.setProperty(this.#host, 'state', this.state);
   }
+}
+
+@Component({selector: 'vyp-ha-section-size-picker', standalone: true, template: ''})
+export class SectionSizePicker implements OnChanges, OnDestroy {
+  @Input({required: true}) state!: SectionSizePickerState;
+  @Output() readonly request = new EventEmitter<SectionSizeEvent>(false);
+  readonly #host = inject<ElementRef<HaSectionSizePicker>>(ElementRef).nativeElement;
+  readonly #renderer = inject(Renderer2);
+  readonly #stop = this.#renderer.listen(this.#host, 'ha-section-size-request', (event: SectionSizeEvent) => {
+    if (event.composedPath()[0] === this.#host) this.request.emit(event);
+  });
+
+  ngOnChanges(): void { this.#renderer.setProperty(this.#host, 'state', this.state); }
+  ngOnDestroy(): void { this.#stop(); }
 }

@@ -1,5 +1,12 @@
 ha-ui authored source: Copyright 2026 vypdev, MIT license (see LICENSE).
 
+The Sections size picker's two-axis layout and preview geometry adapt
+Home Assistant frontend 20261125.4, Apache License 2.0:
+https://github.com/home-assistant/frontend/blob/20261125.4/src/components/ha-grid-size-picker.ts
+https://github.com/home-assistant/frontend/blob/20261125.4/src/panels/lovelace/editor/card-editor/ha-grid-layout-slider.ts
+The component uses controlled proposals, Pointer Events, logical direction,
+and authored grid icons. See LICENSES/Home-Assistant-Apache-2.0.txt.
+
 Menu appearance adapts Home Assistant frontend 20261028.8 ha-dropdown and
 ha-dropdown-item, Apache License 2.0:
 https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-dropdown.ts

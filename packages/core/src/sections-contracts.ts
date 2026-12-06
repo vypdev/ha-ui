@@ -35,6 +35,35 @@ export interface SectionsViewState {
   readonly label: string;
 }
 
+export interface SectionCardSize {
+  readonly columns: number | 'full';
+  readonly rows: number | 'auto';
+}
+
+export interface SectionSizePickerState {
+  readonly size: SectionCardSize;
+  readonly precise: boolean;
+  readonly columnCount: number;
+  readonly rowCount: number;
+  readonly minColumns: number;
+  readonly maxColumns: number;
+  readonly minRows: number;
+  readonly maxRows: number;
+  readonly autoRows: number;
+  readonly labels: Readonly<typeof sizePickerLabels>;
+}
+
+export interface SectionSizeRequest {
+  readonly size: SectionCardSize;
+  readonly precise: boolean;
+  readonly reason: 'columns' | 'rows' | 'preview' | 'precision';
+}
+
+const sizePickerLabels = {
+  columns: 'Columns', rows: 'Rows', precision: 'Precise sizing',
+  fullWidth: 'Full width', autoHeight: 'Fit to content',
+};
+
 export class SectionsInputError extends Error {
   readonly code = 'invalid_sections';
 
@@ -54,6 +83,25 @@ function record(raw: unknown, keys: readonly string[]): Record<string, unknown> 
 
 function span(value: unknown, minimum: number, maximum: number): value is number {
   return typeof value === 'number' && Number.isInteger(value) && value >= minimum && value <= maximum;
+}
+
+export function sectionSizePickerState(raw: unknown): SectionSizePickerState {
+  const {size = {}, precise = false, columnCount = SECTION_COLUMNS, rowCount = 8,
+    minColumns = 1, maxColumns = columnCount, minRows = 1, maxRows = rowCount, autoRows = minRows, labels = {}} =
+    record(raw, ['size', 'precise', 'columnCount', 'rowCount', 'minColumns', 'maxColumns', 'minRows', 'maxRows', 'autoRows', 'labels']);
+  if (typeof precise !== 'boolean'
+    || !span(columnCount, SECTION_COLUMNS, SECTION_COLUMNS * MAX_VIEW_COLUMNS) || columnCount % SECTION_COLUMNS !== 0
+    || !span(rowCount, 1, 24) || !span(minColumns, 1, columnCount) || !span(maxColumns, minColumns, columnCount)
+    || !span(minRows, 1, rowCount) || !span(maxRows, minRows, rowCount) || !span(autoRows, minRows, maxRows)) {
+    throw new SectionsInputError();
+  }
+  const {columns = Math.min(maxColumns, Math.max(minColumns, 6)), rows = Math.min(maxRows, Math.max(minRows, 2))} =
+    record(size, ['columns', 'rows']);
+  const copy = {...sizePickerLabels, ...record(labels, Object.keys(sizePickerLabels))};
+  if ((columns !== 'full' && !span(columns, minColumns, maxColumns)) || (rows !== 'auto' && !span(rows, minRows, maxRows))
+    || Object.values(copy).some(label => !presentationText(label, 256))) throw new SectionsInputError();
+  return Object.freeze({size: Object.freeze({columns, rows}), precise, columnCount, rowCount,
+    minColumns, maxColumns, minRows, maxRows, autoRows, labels: Object.freeze(copy)});
 }
 
 function uniqueId(id: unknown, ids: Set<string>): id is string {

@@ -1,6 +1,6 @@
-import type {SectionsState, SectionsViewState} from '@vypdev/ha-ui/sections-contracts';
-import type {HaSections, HaSectionsView} from '@vypdev/ha-ui/sections';
-import {defineComponent,h,onMounted,shallowRef,watch,type PropType} from 'vue';
+import type {SectionsState, SectionsViewState, SectionSizePickerState} from '@vypdev/ha-ui/sections-contracts';
+import type {HaSections, HaSectionsView, HaSectionSizePicker, SectionSizeEvent} from '@vypdev/ha-ui/sections';
+import {defineComponent,h,onBeforeUnmount,onMounted,shallowRef,watch,type PropType} from 'vue';
 import type {GridState,RowState} from '@vypdev/ha-ui/layout-contracts';
 import type {HaGrid,HaRow} from '@vypdev/ha-ui/layout';
 import {nativeHostAttributes} from './native-host-attributes.js';
@@ -44,5 +44,21 @@ export const SectionsView = defineComponent({
   setup(props, {attrs, slots}) {
     const ref = useHost<HaSectionsView, SectionsViewState>(() => props.state);
     return () => h('vyp-ha-sections-view', {...nativeHostAttributes(attrs), ref}, slots.default?.());
+  },
+});
+
+export const SectionSizePicker = defineComponent({
+  name: 'HaUiSectionSizePicker',
+  inheritAttrs: false,
+  props: {state: {type: Object as PropType<SectionSizePickerState>, required: true}},
+  emits: {request: (_event: SectionSizeEvent) => true},
+  setup(props, {attrs, emit}) {
+    const ref = useHost<HaSectionSizePicker, SectionSizePickerState>(() => props.state);
+    const handle = (event: SectionSizeEvent) => {
+      if (event.composedPath()[0] === ref.value) emit('request', event);
+    };
+    onMounted(() => ref.value!.addEventListener('ha-section-size-request', handle));
+    onBeforeUnmount(() => ref.value!.removeEventListener('ha-section-size-request', handle));
+    return () => h('vyp-ha-section-size-picker', {...nativeHostAttributes(attrs), ref});
   },
 });

@@ -1,4 +1,5 @@
 import type {HaDataTable} from '@vypdev/ha-ui/data-table';
+import type {HaSectionSizePicker} from '@vypdev/ha-ui/sections';
 import assert from 'node:assert/strict';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {createServer} from 'node:http';
@@ -36,6 +37,60 @@ async function localizedPanels(page:Page,origin:string){
  assert.equal(await overview.getAttribute('aria-selected'),'false');
  await page.keyboard.press('Enter');await page.getByRole('tabpanel',{name:'Resumen',exact:true}).waitFor();
  return{spanish:true,dark:true,narrow:true,reducedMotion:true,keyboardAndPanel:true};
+}
+
+async function sectionSizePicker(page: Page, origin: string) {
+ const viewports = [[1728, 996, 490], [390, 840, 362], [320, 840, 292]];
+ const measurements = [];
+ for (const [width, height, pickerWidth] of viewports) {
+  await page.setViewportSize({width, height});
+  await visit(page, origin, 'composition-sections--card-size', '&globals=locale:en;theme:light;motion:reduced');
+  const picker = page.locator('vyp-ha-section-size-picker');
+  await picker.locator('[part=preview]').waitFor();
+  // Match the native editor panel's 14px compact insets instead of the catalog frame's 16px.
+  await picker.evaluate(host => {host.closest('main')!.style.paddingInline = '14px';});
+  const preview = (await picker.locator('[part=preview]').boundingBox())!;
+  const horizontal = (await picker.locator('[part=columns]').boundingBox())!;
+  const vertical = (await picker.locator('[part=rows]').boundingBox())!;
+  const precision = (await picker.locator('[part=precision]').boundingBox())!;
+  assert.deepEqual([preview.width, preview.height, horizontal.width, horizontal.height,
+   vertical.width, vertical.height, precision.width, precision.height],
+  [pickerWidth - 60, 242, pickerWidth - 60, 36, 36, 242, 36, 36]);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  measurements.push({viewport: [width, height], picker: [pickerWidth, 286], preview: [preview.width, preview.height]});
+ }
+
+ const picker = page.locator('vyp-ha-section-size-picker');
+ const columns = picker.getByRole('slider', {name: 'Columns'});
+ const rows = picker.getByRole('slider', {name: 'Rows'});
+ await picker.evaluate(host => {
+  host.dataset.requests = '0';
+  host.addEventListener('ha-section-size-request', () => {host.dataset.requests = String(Number(host.dataset.requests) + 1);});
+ });
+ const width = (await columns.boundingBox())!;
+ await page.mouse.move(width.x + width.width / 2, width.y + width.height / 2);
+ await page.mouse.down();
+ await page.mouse.move(width.x + width.width * .75, width.y + width.height / 2, {steps: 3});
+ await page.waitForFunction(() => document.querySelector('vyp-ha-section-size-picker')!.shadowRoot!
+  .querySelector('[part=columns]')!.getAttribute('aria-valuenow') === '9');
+ assert.equal(await picker.getAttribute('data-requests'), '0');
+ assert.equal(await page.evaluate(() => document.querySelector<HaSectionSizePicker>('vyp-ha-section-size-picker')!.state.size.columns), 6);
+ await page.mouse.up();
+ assert.equal(await picker.getAttribute('data-requests'), '1');
+ assert.equal(await page.evaluate(() => document.querySelector<HaSectionSizePicker>('vyp-ha-section-size-picker')!.state.size.columns), 9);
+ await picker.getByRole('button', {name: 'Precise sizing'}).click();
+ await columns.press('ArrowLeft');
+ assert.equal(await columns.getAttribute('aria-valuenow'), '8');
+ await rows.press('End');
+ assert.equal(await rows.getAttribute('aria-valuenow'), '8');
+ await page.getByRole('switch', {name: 'Full width'}).click();
+ assert.equal(await columns.getAttribute('aria-valuetext'), 'Full width');
+ await page.getByRole('switch', {name: 'Fit to content'}).click();
+ assert.equal(await rows.getAttribute('aria-valuetext'), 'Fit to content');
+ await page.getByRole('switch', {name: 'Recommended size'}).click();
+ assert.deepEqual(await page.evaluate(() => document.querySelector<HaSectionSizePicker>('vyp-ha-section-size-picker')!.state.size), {columns: 6, rows: 2});
+ await page.setViewportSize({width: 360, height: 760});
+ return {measurements, pointerPreviewAndCommit: true, keyboardPrecision: true, recommendedAndAutomaticSizes: true};
 }
 
 const subpath='/ha-ui/';
@@ -160,6 +215,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
       observedTracks.push(await wideGrid.evaluate(grid => getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/u).length));
     }
     assert.deepEqual(observedTracks, wideViewTracks.map(([, count]) => count));
+    const cardSize = await sectionSizePicker(page, origin);
     await visit(page,origin,'composition-application-shell--narrow','&globals=locale:es;theme:light;width:narrow');
     const drawerButton=page.getByRole('button',{name:'Abrir menú',exact:true});
     await drawerButton.click();
@@ -172,7 +228,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     await visit(page,origin,'composition-application-shell--embedded');
     assert.equal(await page.locator('vyp-ha-app-shell').getByRole('navigation').count(),0);
     const nativeDashboard={staticUnknownProgress:true,spanReflow:true,doubleWidthDesktopAndCompactRtl:true,
-      wideViewTracks,localizedSpanishDark:true,modalAndEmbeddedShell:true};
+      wideViewTracks,cardSize,localizedSpanishDark:true,modalAndEmbeddedShell:true};
 
     await visit(page,origin,'forms-number-field--default','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
     const spinbutton=page.getByRole('spinbutton',{name:'Temperatura objetivo',exact:true});

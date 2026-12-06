@@ -2,7 +2,11 @@ import {html, nothing} from 'lit';
 import '@vypdev/ha-ui/theme.css';
 import {cardState} from '@vypdev/ha-ui/card-contracts';
 import {headingState, stateDisplayState, tileState} from '@vypdev/ha-ui/dashboard-contracts';
-import {sectionsState, sectionsViewState, SECTION_COLUMNS} from '@vypdev/ha-ui/sections-contracts';
+import {sectionsState, sectionsViewState, SECTION_COLUMNS, sectionSizePickerState,
+  type SectionCardSize, type SectionSizeRequest} from '@vypdev/ha-ui/sections-contracts';
+import type {SectionSizeEvent} from '@vypdev/ha-ui/sections';
+import type {SwitchChangeEvent} from '@vypdev/ha-ui/switch';
+import {switchState} from '@vypdev/ha-ui/switch-contracts';
 import {catalogExample} from './catalog-example.js';
 import {catalogSettings} from './catalog-state.js';
 
@@ -11,6 +15,61 @@ export const initialArgs: SectionsArgs = {masonry: false, rtl: false, compact: f
 const copy = {
   en: {dashboard: 'Home overview', climate: 'Climate', temperature: '21 °C · Heating', lighting: 'Lighting', lights: '3 lights on', energy: 'Energy', usage: '4.8 kWh today', security: 'Entry', door: 'Front door closed'},
   es: {dashboard: 'Resumen del hogar', climate: 'Clima', temperature: '21 °C · Calefacción', lighting: 'Iluminación', lights: '3 luces encendidas', energy: 'Energía', usage: '4,8 kWh hoy', security: 'Entrada', door: 'Puerta principal cerrada'},
+};
+
+const editorCopy = {
+  en: {recommended: 'Recommended size', dimensions: '6 columns × 2 rows', columns: 'Columns', rows: 'Rows',
+    precision: 'Precise sizing', fullWidth: 'Full width', autoHeight: 'Fit to content'},
+  es: {recommended: 'Tamaño recomendado', dimensions: '6 columnas × 2 filas', columns: 'Columnas', rows: 'Filas',
+    precision: 'Ajuste preciso', fullWidth: 'Ancho completo', autoHeight: 'Ajustar al contenido'},
+};
+
+interface EditorDraft {
+  manual: {columns: number; rows: number};
+  recommended: boolean;
+  auto: boolean;
+  full: boolean;
+  precise: boolean;
+}
+
+export const renderSizeEditor = (args: SectionsArgs, context: {globals: Record<string, unknown>}) => {
+  const {locale, theme} = catalogSettings(context.globals);
+  const {recommended, dimensions, ...labels} = editorCopy[locale];
+  const preferred = {columns: 6, rows: 2};
+  const initial: EditorDraft = {manual: preferred, recommended: true, auto: false, full: false, precise: false};
+  return catalogExample(initial, (draft, update) => {
+    const size: SectionCardSize = draft.recommended ? preferred : {
+      columns: draft.full ? 'full' : draft.manual.columns,
+      rows: draft.auto ? 'auto' : draft.manual.rows,
+    };
+    const apply = ({size, precise, reason}: SectionSizeRequest) => {
+      if (reason === 'precision') {
+        update({...draft, precise});
+        return;
+      }
+      update({recommended: false, precise, full: size.columns === 'full', auto: size.rows === 'auto', manual: {
+        columns: size.columns === 'full' ? draft.manual.columns : size.columns,
+        rows: size.rows === 'auto' ? draft.manual.rows : size.rows,
+      }});
+    };
+    const switchRow = (key: 'recommended' | 'auto' | 'full', label: string, checked: boolean, support?: string) =>
+      html`<div class="size-option" style="display:flex; align-items:center; justify-content:space-between; gap:8px; min-block-size:64px;">
+        <div>${label}${support ? html`<div style="color:var(--secondary-text-color)">${support}</div>` : nothing}</div>
+        <vyp-ha-switch .state=${switchState({label, labelHidden: true})} .checked=${checked}
+          @ha-switch-request=${({detail}: SwitchChangeEvent) => update({...draft, recommended: false, [key]: detail.checked})}>
+        </vyp-ha-switch>
+      </div>`;
+    return html`<section data-vyp-ha-context="standalone" data-vyp-ha-theme=${theme} lang=${locale} dir=${args.rtl ? 'rtl' : nothing}
+      style="max-inline-size:490px; padding-block-start:18px;">
+      ${switchRow('recommended', recommended, draft.recommended, dimensions)}
+      ${switchRow('auto', labels.autoHeight, size.rows === 'auto')}
+      ${switchRow('full', labels.fullWidth, size.columns === 'full')}
+      <vyp-ha-section-size-picker
+        .state=${sectionSizePickerState({size, precise: draft.precise, autoRows: preferred.rows, labels})}
+        @ha-section-size-request=${(event: SectionSizeEvent) => apply(event.detail)}>
+      </vyp-ha-section-size-picker>
+    </section>`;
+  });
 };
 
 export const renderExample = (controls: SectionsArgs, context: {globals: Record<string, unknown>}) => catalogExample(controls, args => {
