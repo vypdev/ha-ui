@@ -968,8 +968,9 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
       }
       if (selectedEntity) showEntity(selectedEntity);
       related.state = cardState({title: copy.registryRelated});
-      noRelated.textContent = !registration.enabled ? copy.registryRelatedDisabled
-        : registration.kind === 'service' ? copy.registryRelatedService : copy.registryRelatedDevice;
+      const emptyRelated = registration.kind === 'service' ? copy.registryRelatedService : copy.registryRelatedDevice;
+      const relatedHint = registration.enabled ? copy.registryRelatedEnabled : copy.registryRelatedDisabled;
+      noRelated.replaceChildren(emptyRelated, ' ', relatedHint);
       add.state = buttonState({label: copy.registryAddTo, variant: 'filled'});
       add.disabled = !registration.enabled || !data.related.length;
       addDialog.state = dialogState({title: copy.registryAddTo, closeLabel: copy.close, width: 'small'});

@@ -1283,6 +1283,13 @@ async function exerciseDeviceContext(page: Page, url: string) {
   assert.equal(await page.getByRole('link', {name: 'En Service bay', exact: true}).getAttribute('href'), '#service-bay');
   assert.equal(await localizedConfiguration.getByRole('switch', {name: 'Use local discovery', exact: true}).isDisabled(), true);
   await localizedConfiguration.getByRole('link', {name: 'Fallback discovery', exact: true}).waitFor();
+  const relatedPrompt = page.locator('.reference-registry-related > div:visible');
+  // Keep the translations in separate text runs so Chromium rounds their advances as Home Assistant does.
+  assert.deepEqual(await relatedPrompt.evaluate(element => Array.from(element.childNodes, node => node.nodeValue)), [
+    'Aún no se han añadido automatizaciones, scripts o escenas utilizando este dispositivo.',
+    ' ',
+    'Puedes volver a habilitar el dispositivo y luego añadir uno presionando el botón + de arriba.',
+  ]);
 }
 
 async function exerciseDeviceRelationships(page: Page, url: string) {
