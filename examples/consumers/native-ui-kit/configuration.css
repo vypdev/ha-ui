@@ -314,7 +314,12 @@ vyp-ha-app-shell[data-reference-device-detail] > .reference-configuration-conten
 
 .reference-device-area[hidden] {display: none;}
 .reference-device-area svg {flex: none; inline-size: 18px; block-size: 18px;}
-.reference-device-area span {overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+.reference-device-area span {
+  padding-block: var(--ha-space-1, 4px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .reference-device-area:any-link:focus-visible {outline: var(--wa-focus-ring, 2px solid currentColor); outline-offset: -2px;}
 
 @media (hover: hover) {

@@ -1059,6 +1059,9 @@ async function exerciseDeviceContext(page: Page, url: string) {
   const firstArea = page.getByRole('link', {name: 'In Machine room', exact: true});
   await firstArea.waitFor();
   assert.equal(await firstArea.getAttribute('href'), '#machine-room');
+  const areaLabel = firstArea.locator('span');
+  assert.equal((await firstArea.boundingBox())?.height, 32);
+  assert.equal((await areaLabel.boundingBox())?.height, 22);
   const logo = page.getByRole('img', {name: 'Example integration', exact: true});
   await logo.evaluate(image => (image as HTMLImageElement).decode());
   assert.equal((await logo.boundingBox())?.height, 30);
