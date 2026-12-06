@@ -368,7 +368,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
     }
     if (section === 'entities') {
       overview.state = dataTableState({
-        label: copy.entities, locale, page: sectionPage, pageSize: 100, pagination: 'auto',
+        label: copy.entities, locale, labels: copy.tableLabels, page: sectionPage, pageSize: 100, pagination: 'auto',
         columns: [{id: 'entity', label: copy.entityColumn}, {id: 'device', label: copy.deviceColumn, showNarrow: true}],
         rows: devices.map(device => ({id: device.id, openable: true, cells: {entity: device.entityId, device: device.name}})),
       });
@@ -381,7 +381,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
       }
     }
     overview.state = dataTableState({
-      label: copy.integrations, locale, page: sectionPage, pageSize: 100, pagination: 'auto',
+      label: copy.integrations, locale, labels: copy.tableLabels, page: sectionPage, pageSize: 100, pagination: 'auto',
       columns: [{id: 'integration', label: copy.integrationColumn}, {id: 'devices', label: copy.sectionDevices, numeric: true, showNarrow: true}],
       rows: [...integrations].map(([integration, devices], index) => ({id: `integration-${index}`, cells: {integration, devices}})),
     });

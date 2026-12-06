@@ -571,6 +571,14 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   await input.fill('Draft in grouped iframe');
   await send({...snapshot, revision: 6});
   assert.equal(await translatedInput.inputValue(), 'Draft in grouped iframe');
+  await send({...snapshot, revision: 7, locale: 'ar-EG'});
+  const arabicInput = dialog.getByRole('textbox', {name: 'اسم العرض', exact: true});
+  await arabicInput.waitFor();
+  assert.equal(await frame.locator('#configuration').getAttribute('lang'), 'ar-EG');
+  assert.equal(await arabicInput.inputValue(), 'Draft in grouped iframe');
+  assert.equal(await arabicInput.evaluate(element => element.matches(':focus')), true);
+  await dialog.getByRole('button', {name: 'إلغاء', exact: true}).waitFor();
+  await send({...snapshot, revision: 8});
   await dialog.getByRole('button', {name: 'Cancelar'}).click();
   await frame.getByRole('button', {name: 'Volver a los dispositivos', exact: true}).click();
   const collapsedWorkshop = frame.getByRole('button', {name: 'Expandir grupo Taller 1', exact: true});
@@ -1044,6 +1052,12 @@ async function exerciseSameDocument(page: Page, url: string) {
     [element.getBoundingClientRect().height, element.scrollHeight > element.clientHeight, element.scrollWidth === element.clientWidth]),
     [235, true, true]);
   await second.getByRole('table').waitFor();
+  await page.getByRole('button', {name: 'Switch first to Arabic', exact: true}).click();
+  await registry.getByRole('heading', {name: 'معلومات الجهاز', exact: true}).waitFor();
+  assert.equal(await first.getAttribute('lang'), 'ar');
+  assert.equal(await first.getAttribute('dir'), 'rtl');
+  assert.equal(await second.getAttribute('lang'), 'en');
+  assert.equal(await second.getAttribute('dir'), 'ltr');
   await page.getByRole('button', {name: 'Unmount first'}).click();
   assert.equal(await first.locator('vyp-ha-app-shell').count(), 0);
   assert.equal(await first.getAttribute('lang'), null);
@@ -1051,6 +1065,37 @@ async function exerciseSameDocument(page: Page, url: string) {
   await second.getByRole('table').waitFor();
   await second.getByRole('button', {name: 'Workshop temperature sensor', exact: true}).click();
   await second.getByText('No activity found.', {exact: true}).waitFor();
+}
+
+async function exerciseArabicStandalone(page: Page, url: string) {
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({width, height: 840});
+    await page.goto(url + '?list=registry&locale=ar');
+    const root = page.locator('#configuration');
+    const list = root.getByRole('table', {name: 'أجهزة التكامل', exact: true});
+    const row = list.getByRole('button', {name: 'Workshop temperature sensor', exact: true});
+    await row.waitFor();
+    assert.equal(await root.getAttribute('lang'), 'ar');
+    assert.equal(await root.getAttribute('dir'), 'rtl');
+    await root.getByRole('searchbox', {name: 'البحث في الأجهزة', exact: true}).waitFor();
+    await row.click();
+    await root.getByRole('heading', {name: 'معلومات الجهاز', exact: true}).waitFor();
+    const edit = root.getByRole('button', {name: 'تعديل الإعدادات', exact: true});
+    await edit.press('Enter');
+    const dialog = root.locator('vyp-ha-dialog').filter({has: page.locator('form.reference-editor-fields')});
+    const surface = dialog.getByRole('dialog', {name: 'Workshop temperature sensor', exact: true});
+    await surface.waitFor();
+    await dialog.getByRole('textbox', {name: 'الإسم', exact: true}).waitFor();
+    await dialog.getByRole('button', {name: 'مسح التحديد', exact: true}).waitFor();
+    await dialog.getByRole('button', {name: 'إلغاء', exact: true}).click();
+    await surface.waitFor({state: 'hidden'});
+    assert.equal(await edit.evaluate(element => element.matches(':focus')), true);
+    await root.getByRole('button', {name: 'عودة إلى الأجهزة', exact: true}).press('Enter');
+    await row.waitFor();
+  }
+  await page.goto(url + '?locale=ar&dir=ltr');
+  await page.getByRole('searchbox', {name: 'البحث في الأجهزة', exact: true}).waitFor();
+  assert.equal(await page.locator('#configuration').getAttribute('dir'), 'ltr');
 }
 
 async function exerciseDeviceContext(page: Page, url: string) {
@@ -2097,13 +2142,13 @@ async function exerciseRegistryAdd(page: Page, url: string) {
 export async function exerciseReferencePages(root: string, consumer: string, browser: Browser, parent: string) {
   const source = join(consumer, 'reference-pages');
   await mkdir(source);
-  for (const name of ['index.html', 'main.ts', 'configuration.ts', 'configuration.css', 'model.ts', 'device-list.ts', 'device-view.ts', 'label-view.ts', 'registry-view.ts', 'registry-filters.ts', 'registry-label-rows.ts']) {
+  for (const name of ['index.html', 'main.ts', 'configuration.ts', 'configuration.css', 'model.ts', 'arabic.ts', 'device-list.ts', 'device-view.ts', 'label-view.ts', 'registry-view.ts', 'registry-filters.ts', 'registry-label-rows.ts']) {
     await cp(join(root, 'examples/consumers/native-ui-kit', name), join(source, name));
   }
   await writeFile(join(consumer, 'reference-pages-host.html'), '<!doctype html><meta charset="utf-8"><title>Host</title><style>body{margin:0}</style>');
   const sameDocumentHtml = join(source, 'same-document.html');
   await writeFile(sameDocumentHtml, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Same-document host</title>
-    <button id="update">Change appearance</button><button id="unmount">Unmount first</button>
+    <button id="update">Change appearance</button><button id="update-arabic">Switch first to Arabic</button><button id="unmount">Unmount first</button>
     <main style="--primary-text-color:#435566"><div id="first"></div><div id="second"></div></main>
     <script type="module">
       import {mountConfiguration} from './configuration.ts';
@@ -2116,6 +2161,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
       });
       mountConfiguration(document.querySelector('#second'), {...options, devices});
       document.querySelector('#update').addEventListener('click', () => first.updateAppearance({version: 1, revision: 1, locale: 'es', direction: 'rtl', theme: 'dark'}));
+      document.querySelector('#update-arabic').addEventListener('click', () => first.updateAppearance({version: 1, revision: 2, locale: 'ar', direction: 'rtl', theme: 'dark'}));
       document.querySelector('#unmount').addEventListener('click', () => first.dispose());
     </script></html>`);
   const registryScrollHtml = join(source, 'registry-scroll.html');
@@ -2294,6 +2340,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
   });
   try {
     await exerciseStandalone(page, url);
+    await exerciseArabicStandalone(page, url);
     const queryTouch = ['chromium', 'webkit'].includes(browser.browserType().name());
     if (queryTouch) {
       await exerciseQueryTouch(browser, url, 320);
@@ -2320,6 +2367,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     assert.deepEqual(dataRequests, []);
     assert.deepEqual([...requestOrigins].sort(), [parent, new URL(url).origin].sort());
     const receipt = {production: true, engine: browser.browserType().name(), pages: ['list', 'detail', 'edit'], standalone: true, separatelyServedFrame: true, sameDocument: true,
+      arabicAppearance: {standaloneWidths: [360, 1280], defaultRtl: true, explicitLtr: true,
+        localizedEditorAndPicker: true, framedDraftAndFocusPreserved: true, sameDocumentNeighborIsolated: true},
       standaloneSidebar: {desktopWidths: [256, 56], keyboardCollapseAndExpand: true, stableFocus: true, accessibleLinkNames: true,
         fixedFooter: true, compactRtlDrawer: true, initiallyUnpaintedCloseButton: true, keyboardRevealsCloseButton: true,
         preservesFooterFocusWhenDocked: true, keyboardNavigationFocusesDestination: true},

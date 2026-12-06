@@ -1,5 +1,9 @@
 import type {StateDisplayValue} from '@vypdev/ha-ui/dashboard-contracts';
+import type {DataTableLabels} from '@vypdev/ha-ui/data-table-contracts';
 import type {MenuItem} from '@vypdev/ha-ui/menu-contracts';
+import type {PickerLabels} from '@vypdev/ha-ui/picker-contracts';
+import type {SearchFiltersLabels} from '@vypdev/ha-ui/search-filters-contracts';
+import {arabic} from './arabic.js';
 
 export interface RegistryDestination {
   readonly label: string;
@@ -347,7 +351,11 @@ const english = {
   saved: 'Device changes saved.',
 };
 
-export type Copy = typeof english;
+export type Copy = typeof english & {
+  pickerLabels?: Partial<PickerLabels>;
+  filterToolbarLabels?: Partial<SearchFiltersLabels>;
+  tableLabels?: Partial<DataTableLabels>;
+};
 
 const spanish: Copy = {
   devices: 'Dispositivos de la integración', navigation: 'Ajustes de la integración', openNavigation: 'Abrir navegación',
@@ -409,7 +417,11 @@ const spanish: Copy = {
 };
 
 export function copyFor(locale: string): Copy {
-  return new Intl.Locale(locale).language === 'es' ? spanish : english;
+  switch (new Intl.Locale(locale).language) {
+    case 'ar': return arabic;
+    case 'es': return spanish;
+    default: return english;
+  }
 }
 
 export function areaName(copy: Copy, area: string | null): string {

@@ -413,7 +413,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
       label: copy.devices, searchLabel: copy.search, locale, query, filtersOpen: panelOpen,
       placeholder,
       filterResultCount: registry ? available.length : undefined,
-      labels: registry ? {showResults: available.length === 1 ? copy.registryResultsOne : copy.registryResultsMany} : {},
+      labels: registry ? {...copy.filterToolbarLabels, showResults: available.length === 1 ? copy.registryResultsOne : copy.registryResultsMany} : copy.filterToolbarLabels,
       groups: projection?.groups ?? [{id: 'area', label: copy.area, mode: 'multiple', selected: selectedAreas,
         options: [...areas, 'unassigned'].map(id => ({id, label: areaName(copy, id === 'unassigned' ? null : id)}))}],
       actions: registry ? [] : [{id: 'reset', label: copy.reset}],
@@ -422,8 +422,8 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
     element.state = dataTableState({
       label: copy.devices, locale, primary: 'name', sort, groupBy, collapsed, page, pageSize: 100, pagination: 'auto',
       search, columnLayout: columnLayout ?? {}, iconColumn: registry,
-      labels: registry ? {clearGrouping: copy.registryGroupingNone, collapseAllGroups: copy.registryCollapseAll,
-        expandAllGroups: copy.registryExpandAll} : {},
+      labels: registry ? {...copy.tableLabels, clearGrouping: copy.registryGroupingNone, collapseAllGroups: copy.registryCollapseAll,
+        expandAllGroups: copy.registryExpandAll} : copy.tableLabels,
       selectable: true, selectionMode, selected: [...selected],
       columns: registry ? [
         {id: 'name', label: copy.deviceColumn, sortable: true, minWidth: 150, grow: 2},

@@ -39,7 +39,7 @@ function createFields(document: Document, editable: boolean, catalog?: RegistryF
     if (editable) {
       const floors = new Map(registryFloors(copy, catalog).map(({id, label}) => [id, label]));
       picker.state = areaPickerState({label: copy.area, value: device.area, locale, disabled: pending,
-        labels: {placeholder: copy.area},
+        labels: {...copy.pickerLabels, placeholder: copy.area},
         options: registryAreas(copy, catalog).map(({id, label, iconPath, floorId}) => ({
           id, label, iconPath, floor: floorId ? floors.get(floorId) : undefined,
         }))});

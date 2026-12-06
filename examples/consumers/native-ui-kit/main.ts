@@ -6,6 +6,9 @@ import {parseRoute, routeHref} from './model.js';
 
 const root = document.querySelector<HTMLElement>('#configuration')!;
 const query = new URLSearchParams(location.search);
+const language = query.get('locale');
+const locale = language === 'ar' ? 'ar' : language === 'es' ? 'es-ES' : 'en-US';
+const direction = query.get('dir') ?? (locale === 'ar' ? 'rtl' : 'ltr');
 const framed = window.parent !== window;
 const lifecycle = new AbortController();
 let failNextAttempt = query.get('simulate') === 'retry';
@@ -14,9 +17,9 @@ let returningToOpener = false;
 const app = mountConfiguration(root, {
   context: framed ? 'ingress' : 'standalone',
   appearance: {
-    version: 1, revision: 0, locale: query.get('locale') === 'es' ? 'es-ES' : 'en-US',
+    version: 1, revision: 0, locale,
     theme: query.get('theme') === 'dark' ? 'dark' : query.get('theme') === 'light' ? 'light' : 'system',
-    direction: query.get('dir') === 'rtl' ? 'rtl' : 'ltr',
+    direction: direction === 'rtl' ? 'rtl' : 'ltr',
   },
   route: parseRoute(location.hash),
   deviceList: query.get('list') === 'registry' ? 'registry' : undefined,

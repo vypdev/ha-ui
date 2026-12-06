@@ -41,9 +41,10 @@ export function createLabelEditor(
       requiredMessage: copy.requiredName, error: invalidName ? copy.invalidLabelName : duplicate ? copy.duplicateLabel : ''});
     if (name.value !== draft.name) name.value = draft.name;
     icon.state = iconPickerState({label: copy.labelIcon, value: draft.icon, locale, allowCustomValue: true,
-      labels: {placeholder: copy.labelIcon, close: copy.close},
+      labels: {...copy.pickerLabels, placeholder: copy.labelIcon, close: copy.close},
       options: registryLabelIcons.map(option => ({...option, label: option.id}))});
-    color.state = colorPickerState({label: copy.labelColor, value: draft.color, locale, labels: {placeholder: copy.labelColor}});
+    color.state = colorPickerState({label: copy.labelColor, value: draft.color, locale,
+      labels: {...copy.pickerLabels, placeholder: copy.labelColor}});
     description.state = textAreaState({label: copy.labelDescription, maxLength: 512});
     if (description.value !== draft.description) description.value = draft.description;
     element.state = dialogState({title: original?.name ?? copy.newLabel, closeLabel: copy.close,

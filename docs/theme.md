@@ -34,6 +34,11 @@ font and color presentation. Leave font registration to the host when HA already
 An iframe needs its own stylesheet and explicitly supplied appearance. It cannot
 inherit custom properties through its frame boundary.
 
+The reference consumer accepts `?locale=ar` and opens right to left by default.
+Add `&dir=ltr` to override the direction. Embedded consumers use the language and
+direction supplied by their appearance snapshot. Application labels, including
+picker and table labels, are supplied through the component contracts.
+
 ## Overrides
 
 Foundation selectors have zero specificity. Normal application selectors and
