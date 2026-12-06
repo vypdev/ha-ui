@@ -13,6 +13,7 @@ export interface SectionItem {
   readonly compactColumns: number;
   readonly rows: number;
   readonly hidden?: boolean;
+  readonly reorderLabel?: string;
 }
 
 export interface SectionsState {
@@ -20,6 +21,7 @@ export interface SectionsState {
   readonly layout: 'grid' | 'masonry';
   readonly label: string;
   readonly columns?: SectionColumns;
+  readonly reorderInstructions?: string;
 }
 
 export interface SectionsViewItem {
@@ -27,6 +29,7 @@ export interface SectionsViewItem {
   readonly columns: number;
   readonly rows: number;
   readonly hidden?: boolean;
+  readonly reorderLabel?: string;
 }
 
 export interface SectionsViewState {
@@ -34,6 +37,12 @@ export interface SectionsViewState {
   readonly maxColumns: number;
   readonly layout: 'grid' | 'dense';
   readonly label: string;
+  readonly reorderInstructions?: string;
+}
+
+export interface SectionsReorderRequest<Item extends SectionItem | SectionsViewItem> {
+  readonly id: string;
+  readonly items: readonly Item[];
 }
 
 export interface SectionCardSize {
@@ -161,41 +170,50 @@ function itemVisibility(hidden: unknown): {hidden?: boolean} {
   return {hidden};
 }
 
+function optionalText<K extends 'reorderLabel' | 'reorderInstructions'>(key: K, value: unknown): Partial<Record<K, string>> {
+  if (value === undefined) return {};
+  if (!presentationText(value, 256)) throw new SectionsInputError();
+  return {[key]: value} as Record<K, string>;
+}
+
 export function sectionsState(raw: unknown): SectionsState {
-  const {items = [], layout = 'grid', label = '', columns: tracks = SECTION_COLUMNS} = record(raw, ['items', 'layout', 'label', 'columns']);
+  const {items = [], layout = 'grid', label = '', columns: tracks = SECTION_COLUMNS, reorderInstructions} =
+    record(raw, ['items', 'layout', 'label', 'columns', 'reorderInstructions']);
   if (!Array.isArray(items) || items.length > 128 || (layout !== 'grid' && layout !== 'masonry')
     || !presentationText(label, 256, true) || !span(tracks, SECTION_COLUMNS, SECTION_COLUMNS * MAX_VIEW_COLUMNS)
     || tracks % SECTION_COLUMNS !== 0) throw new SectionsInputError();
 
   const ids = new Set<string>();
   const entries = Array.from(items, item => {
-    const {id, columns = tracks, compactColumns, rows = 0, hidden} =
-      record(item, ['id', 'columns', 'compactColumns', 'rows', 'hidden']);
+    const {id, columns = tracks, compactColumns, rows = 0, hidden, reorderLabel} =
+      record(item, ['id', 'columns', 'compactColumns', 'rows', 'hidden', 'reorderLabel']);
     if (!uniqueId(id, ids)
       || !span(columns, 1, tracks) || !span(rows, 0, 24)) throw new SectionsInputError();
     const compact = compactColumns === undefined ? Math.min(columns, SECTION_COLUMNS) : compactColumns;
     if (!span(compact, 1, SECTION_COLUMNS)) throw new SectionsInputError();
 
     ids.add(id);
-    return Object.freeze({id, columns, compactColumns: compact, rows, ...itemVisibility(hidden)});
+    return Object.freeze({id, columns, compactColumns: compact, rows, ...itemVisibility(hidden), ...optionalText('reorderLabel', reorderLabel)});
   });
-  const normalized: SectionsState = {items: Object.freeze(entries), layout, label};
+  const normalized: SectionsState = {items: Object.freeze(entries), layout, label, ...optionalText('reorderInstructions', reorderInstructions)};
   return Object.freeze(tracks === SECTION_COLUMNS ? normalized : {...normalized, columns: tracks});
 }
 
 export function sectionsViewState(raw: unknown): SectionsViewState {
-  const {items = [], maxColumns = 4, layout = 'grid', label = ''} = record(raw, ['items', 'maxColumns', 'layout', 'label']);
+  const {items = [], maxColumns = 4, layout = 'grid', label = '', reorderInstructions} =
+    record(raw, ['items', 'maxColumns', 'layout', 'label', 'reorderInstructions']);
   if (!Array.isArray(items) || items.length > 128 || !span(maxColumns, 1, MAX_VIEW_COLUMNS)
     || (layout !== 'grid' && layout !== 'dense') || !presentationText(label, 256, true)) throw new SectionsInputError();
 
   const ids = new Set(['header', 'footer']);
   const entries = Array.from(items, item => {
-    const {id, columns = 1, rows = 1, hidden} = record(item, ['id', 'columns', 'rows', 'hidden']);
+    const {id, columns = 1, rows = 1, hidden, reorderLabel} =
+      record(item, ['id', 'columns', 'rows', 'hidden', 'reorderLabel']);
     if (!uniqueId(id, ids) || !span(columns, 1, MAX_VIEW_COLUMNS) || !span(rows, 1, 24)) throw new SectionsInputError();
     ids.add(id);
-    return Object.freeze({id, columns, rows, ...itemVisibility(hidden)});
+    return Object.freeze({id, columns, rows, ...itemVisibility(hidden), ...optionalText('reorderLabel', reorderLabel)});
   });
-  return Object.freeze({items: Object.freeze(entries), maxColumns, layout, label});
+  return Object.freeze({items: Object.freeze(entries), maxColumns, layout, label, ...optionalText('reorderInstructions', reorderInstructions)});
 }
 
 /** Pack along the logical inline axis while preserving row-major reading order. */

@@ -53,7 +53,7 @@ export type {ProgressState} from './progress-contracts.js';
 export {SECTION_COLUMNS, SectionsInputError, sectionsState, sectionsViewState, sectionSizePickerState,
   sectionCardEditorState} from './sections-contracts.js';
 export type {SectionColumns} from './sections-contracts.js';
-export type {SectionItem, SectionsState, SectionsViewItem, SectionsViewState} from './sections-contracts.js';
+export type {SectionItem, SectionsState, SectionsViewItem, SectionsViewState, SectionsReorderRequest} from './sections-contracts.js';
 export type {SectionCardSize, SectionSizePickerState, SectionSizeRequest} from './sections-contracts.js';
 export type {SectionCardEditorState, SectionCardEditorPanel, SectionCardEditorRequest} from './sections-contracts.js';
 

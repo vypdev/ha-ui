@@ -4,7 +4,7 @@ import {gridState,rowState,type GridState,type RowState} from '../../packages/co
 import {registerGrid,registerRow} from '../../packages/core/src/components/layout.js';
 
 import {registerSections,registerSectionsView,registerSectionSizePicker,registerSectionCardEditor,
- type SectionSizeEvent,type SectionCardEditorEvent} from '../../packages/core/src/components/sections.js';
+ type SectionSizeEvent,type SectionCardEditorEvent,type SectionCardsReorderEvent,type SectionsReorderEvent} from '../../packages/core/src/components/sections.js';
 import {sectionsState, sectionsViewState, sectionSizePickerState, type SectionsState, type SectionsViewState,
   type SectionSizePickerState, sectionCardEditorState, type SectionCardEditorState} from '../../packages/core/src/sections-contracts.js';
 
@@ -12,6 +12,7 @@ export const dashboard = sectionsState({label: 'Dashboard', items: [{id: 'main',
 export const dashboardView = sectionsViewState({label: 'Household dashboard', items: [{id: 'group', columns: 2}]});
 
 export interface LayoutOptions{dashboard?: SectionsState;view?: SectionsViewState;grid:GridState;row:RowState;project:boolean;onReview:()=>void;
+ onCardsReorder?: (event: SectionCardsReorderEvent) => void; onSectionsReorder?: (event: SectionsReorderEvent) => void;
  sizePicker?: SectionSizePickerState; onSizeRequest?: (event: SectionSizeEvent) => void;
  editor?: SectionCardEditorState; editorOpen?: boolean; onEditorRequest?: (event: SectionCardEditorEvent) => void;}
 type Mount={update(patch:Partial<LayoutOptions>):Promise<void>;unmount():Promise<void>;};
@@ -77,6 +78,44 @@ export function layoutAdapterCases(mount:(target:HTMLElement,initial:LayoutOptio
    expect(nextRequest).toHaveBeenCalledTimes(1);
   } finally {await app.unmount();}
   expect(target.querySelector('vyp-ha-section-size-picker')).toBeNull();
+ });
+ test('forwards card and section reorder requests once and follows a replacement handler', async () => {
+  registerGrid(); registerRow(); registerSections(); registerSectionsView();
+  const target = document.createElement('main');
+  document.body.append(target);
+  const dashboard = sectionsState({items: [{id:'main', reorderLabel:'Move main'}, {id:'more', reorderLabel:'Move more'}]});
+  const view = sectionsViewState({items: [{id:'group', reorderLabel:'Move group'}, {id:'other', reorderLabel:'Move other'}]});
+  const onCardsReorder = vi.fn<(event: SectionCardsReorderEvent) => void>();
+  const onSectionsReorder = vi.fn<(event: SectionsReorderEvent) => void>();
+  const nextHandler = vi.fn<(event: SectionCardsReorderEvent) => void>();
+  const app = await mount(target, {grid:gridState({}), row:rowState({label:'Tasks'}), project:false, onReview:vi.fn(),
+   dashboard, view, onCardsReorder, onSectionsReorder});
+  const cardHost = target.querySelector('vyp-ha-sections')!;
+  const viewHost = target.querySelector('vyp-ha-sections-view')!;
+  const activate = async (first: string, last: string) => {
+   await page.getByRole('button', {name:first, exact:true}).click();
+   await page.getByRole('button', {name:last, exact:true}).click();
+  };
+  try {
+   await activate('Move main', 'Move more');
+   await activate('Move group', 'Move other');
+   expect(onCardsReorder.mock.calls.map(([event]) => event.detail.items.map(item => item.id))).toEqual([['more','main']]);
+   expect(onSectionsReorder.mock.calls.map(([event]) => event.detail.items.map(item => item.id))).toEqual([['other','group']]);
+   const nested = cardHost.querySelector('vyp-ha-grid')!;
+   nested.dispatchEvent(new CustomEvent('ha-section-cards-reorder-request', {bubbles:true, composed:true}));
+   nested.dispatchEvent(new CustomEvent('ha-sections-reorder-request', {bubbles:true, composed:true}));
+   expect(onCardsReorder).toHaveBeenCalledTimes(1);
+   expect(onSectionsReorder).toHaveBeenCalledTimes(1);
+   await app.update({onCardsReorder: nextHandler, onSectionsReorder: undefined,
+    dashboard: sectionsState({...dashboard, items:onCardsReorder.mock.lastCall![0].detail.items})});
+   await activate('Move more', 'Move main');
+   await activate('Move other', 'Move group');
+   expect(cardHost.state.items.map(item => item.id)).toEqual(['more','main']);
+   expect(viewHost.state.items.map(item => item.id)).toEqual(['group','other']);
+   expect(nextHandler.mock.calls.map(([event]) => event.detail.items.map(item => item.id))).toEqual([['main','more']]);
+   expect(onCardsReorder).toHaveBeenCalledTimes(1);
+   expect(onSectionsReorder).toHaveBeenCalledTimes(1);
+  } finally {await app.unmount();}
  });
  test('projects and updates the editor while keeping close requests controlled', async () => {
   registerGrid(); registerRow(); registerSections(); registerSectionsView(); registerSectionCardEditor();

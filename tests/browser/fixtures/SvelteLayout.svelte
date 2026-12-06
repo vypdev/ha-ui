@@ -21,10 +21,10 @@
  <Row state={current.row} leading={current.project?leading:undefined} trailing={current.project?trailing:undefined} />
 </div></Grid>
 {/snippet}
-{#snippet group()}<Sections state={current.dashboard??dashboard} cards={{main}}/>{/snippet}
+{#snippet group()}<Sections state={current.dashboard??dashboard} cards={{main}} onReorderRequest={current.onCardsReorder}/>{/snippet}
 {#snippet header()}<h2>Dashboard header</h2>{/snippet}
 {#snippet footer()}<p>Dashboard footer</p>{/snippet}
-<SectionsView state={current.view??dashboardView} sections={{group}} {header} {footer}/>
+<SectionsView state={current.view??dashboardView} sections={{group}} {header} {footer} onReorderRequest={current.onSectionsReorder}/>
 <SectionsView state={emptyView}/>
 
 <Sections id="empty-sections" state={emptyDashboard}></Sections>

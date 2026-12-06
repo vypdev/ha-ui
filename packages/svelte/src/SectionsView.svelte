@@ -1,9 +1,17 @@
 <script lang="ts">
-  import type {HaSectionsView} from '@vypdev/ha-ui/sections';
+  import {onMount} from 'svelte';
+  import type {HaSectionsView, SectionsReorderEvent} from '@vypdev/ha-ui/sections';
   import type {SectionsViewProps} from './types.js';
 
-  let {state, sections, header, footer, id, class: className, style, dir, lang}: SectionsViewProps = $props();
+  let {state, sections, header, footer, onReorderRequest, id, class: className, style, dir, lang}: SectionsViewProps = $props();
   let host: HaSectionsView;
+  onMount(() => {
+    const handle = (event: SectionsReorderEvent) => {
+      if (event.composedPath()[0] === host) onReorderRequest?.(event);
+    };
+    host.addEventListener('ha-sections-reorder-request', handle);
+    return () => host.removeEventListener('ha-sections-reorder-request', handle);
+  });
   $effect(() => {host.state = state;});
 </script>
 

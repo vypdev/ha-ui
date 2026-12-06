@@ -248,6 +248,7 @@ const startDateState=dateFieldState({label:'Installed start date',min:'2024-02-0
 const settingsTarget=document.createElement('section');document.body.append(settingsTarget);
 createApp(defineComponent({setup(){const drawerOpen=ref(false),spanish=ref(false),visible=ref(true),name=ref('Kitchen'),saved=ref(''),submits=ref(0);
  const detailsHidden=ref(false);
+ const cardsOrder=shallowRef<readonly string[]>(),sectionsOrder=shallowRef<readonly string[]>();
  const dashboard=shallowRef(installedDashboard);
  const acceptDashboard=(intent:DashboardIntent)=>{dashboard.value=acceptInstalledDashboard(dashboard.value,intent);};
  const pickers=shallowRef(installedPickers);
@@ -260,11 +261,14 @@ createApp(defineComponent({setup(){const drawerOpen=ref(false),spanish=ref(false
  const setpoint=ref<NumberFieldValue>(2.5),brightness=ref(35),date=ref<DateFieldValue>('2024-02-28'),time=ref<TimeFieldValue>('08:05:07.04'),range=ref<DateRangeValue>(defaultRange),notice=ref<'alert'|'status'|'closed'>('alert');return()=>h('section',[
  h('button',{onClick:()=>spanish.value=!spanish.value},'Settings Spanish'),h('button',{onClick:()=>visible.value=!visible.value},'Toggle settings components'),h('output',{'aria-label':'Settings saved'},saved.value),h('output',{'aria-label':'Settings submits'},String(submits.value)),
  h('button',{type:'button',onClick:()=>{detailsHidden.value=!detailsHidden.value;}},'Toggle dashboard details'),
+ h('button',{type:'button',onClick:()=>{cardsOrder.value=['job','controls'];sectionsOrder.value=['activity','summary'];}},'Edit dashboard order'),
  visible.value?h(AppShell,{id:'bound-shell',style:{width:'320px'},state:shellState({title:'App workspace',context:'standalone',drawerOpen:drawerOpen.value}),
   onIntent:detail=>drawerOpen.value=detail.open},{sidebar:()=>h('a',{href:'#settings-pane'},'Settings page'),
    'floating-actions':()=>h('button',{type:'button'},'Installed floating action')}):null,
- visible.value?h(SectionsView,{id:'bound-sections-view',style:{width:'800px'},state:installedSectionsView(spanish.value,detailsHidden.value)},{default:()=>[
-  h('div',{slot:'activity'},[h(Sections,{id:'bound-dashboard',style:{width:'500px'},state:installedSectionCards(detailsHidden.value)},{default:()=>[
+ visible.value?h(SectionsView,{id:'bound-sections-view',style:{width:'800px'},state:installedSectionsView(spanish.value,detailsHidden.value,sectionsOrder.value),
+  onReorderRequest:event=>{sectionsOrder.value=event.detail.items.map(item=>item.id);}},{default:()=>[
+  h('div',{slot:'activity'},[h(Sections,{id:'bound-dashboard',style:{width:'500px'},state:installedSectionCards(detailsHidden.value,cardsOrder.value),
+   onReorderRequest:event=>{cardsOrder.value=event.detail.items.map(item=>item.id);}},{default:()=>[
   h('div',{slot:'job'},[h(Progress,{state:progressState(spanish.value?{label:'Importación',value:3,max:4}:{label:'Import'})})]),
   h('button',{slot:'controls',type:'button'},'Import options')]})]),h('div',{slot:'summary'},'Import summary')]}):null,
  h('form',{onSubmit:(event:SubmitEvent)=>{event.preventDefault();saved.value=JSON.stringify([...new FormData(event.currentTarget as HTMLFormElement)]);submits.value++;}},visible.value?[h(SettingsSection,{id:'bound-settings',lang:spanish.value?'es':'en',style:{width:'800px'},state:settingsSectionState({heading:spanish.value?'Preferencias de integración':'Integration preferences',description:spanish.value?'Solo esta app':'This app only'})},{default:()=>[

@@ -11,14 +11,20 @@ const installedDashboardTile = tileState({id: 'installed-temperature', label: 'I
 
 export const installedDashboard = {tile: installedDashboardTile, last: ''};
 
-export function installedSectionsView(spanish: boolean, detailsHidden: boolean) {
-  return sectionsViewState({label: spanish ? 'Panel instalado' : 'Installed sections view',
-    layout: spanish ? 'dense' : 'grid', items: [{id: 'activity', columns: 4}, {id: 'summary', hidden: detailsHidden}]});
+function editableOrder<T extends {id: string}>(items: readonly T[], order: readonly string[] | undefined) {
+  if (order === undefined) return items;
+  return order.map(id => ({...items.find(item => item.id === id)!, reorderLabel: 'Move ' + id}));
 }
 
-export function installedSectionCards(detailsHidden: boolean) {
+export function installedSectionsView(spanish: boolean, detailsHidden: boolean, order?: readonly string[]) {
+  return sectionsViewState({label: spanish ? 'Panel instalado' : 'Installed sections view',
+    layout: spanish ? 'dense' : 'grid', items: editableOrder([{id: 'activity', columns: 4}, {id: 'summary', hidden: detailsHidden}], order)});
+}
+
+export function installedSectionCards(detailsHidden: boolean, order?: readonly string[]) {
   return sectionsState({label: 'Installed dashboard', layout: 'masonry', columns: 48,
-    items: [{id: 'job', columns: 12, compactColumns: 12, hidden: detailsHidden}, {id: 'controls', columns: 12, compactColumns: 12}]});
+    items: editableOrder([{id: 'job', columns: 12, compactColumns: 12, hidden: detailsHidden},
+      {id: 'controls', columns: 12, compactColumns: 12}], order)});
 }
 
 export function guardInstalledDashboard(event: TileEvent): void {

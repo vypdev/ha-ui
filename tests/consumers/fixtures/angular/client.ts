@@ -253,7 +253,7 @@ import {registerSettingsSection,registerFormRow,registerPageActions} from '@vypd
 registerSettingsSection();registerFormRow();registerPageActions();
 
 import {progressState} from '@vypdev/ha-ui';
-import {registerSections,registerSectionsView} from '@vypdev/ha-ui/sections';
+import {registerSections,registerSectionsView,type SectionCardsReorderEvent,type SectionsReorderEvent} from '@vypdev/ha-ui/sections';
 import {registerProgress} from '@vypdev/ha-ui/progress';
 registerSections();registerSectionsView();registerProgress();
 import {shellState} from '@vypdev/ha-ui/shell-contracts';
@@ -284,12 +284,13 @@ registerDateField();registerDateRangeField();registerDataTable();registerSearchF
 @Component({selector:'settings-fixture',standalone:true,imports:[SettingsSection,FormRow,PageActions,Sections,SectionsView,Progress,AppShell,DataTable,SearchFilters,Picker,Heading,StateDisplay,Tile,Badge,DateField,DateRangeField,TimeField,NumberField,Slider,Toast,ReactiveFormsModule],template:`
 <section><button type="button" (click)="spanish.set(!spanish())">Settings Spanish</button><button type="button" (click)="visible.set(!visible())">Toggle settings components</button><output aria-label="Settings saved">{{saved()}}</output><output aria-label="Settings submits">{{submits()}}</output>
 <button type="button" (click)="detailsHidden.set(!detailsHidden())">Toggle dashboard details</button>
+<button type="button" (click)="editDashboardOrder()">Edit dashboard order</button>
 @if(visible()){<vyp-ha-app-shell id="bound-shell" style="width:320px" [state]="shell()" (intent)="drawerOpen.set($event.open)">
  <a slot="sidebar" href="#settings-pane">Settings page</a>
  <button type="button" slot="floating-actions">Installed floating action</button>
  </vyp-ha-app-shell>}
-@if(visible()){<vyp-ha-sections-view id="bound-sections-view" style="width:800px" [state]="dashboardView()">
- <vyp-ha-sections slot="activity" id="bound-dashboard" style="width:500px" [state]="dashboard()">
+@if(visible()){<vyp-ha-sections-view id="bound-sections-view" style="width:800px" [state]="dashboardView()" (reorderRequest)="reorderSections($event)">
+ <vyp-ha-sections slot="activity" id="bound-dashboard" style="width:500px" [state]="dashboard()" (reorderRequest)="reorderCards($event)">
  <div slot="job"><vyp-ha-progress [state]="progress()"></vyp-ha-progress></div>
  <button slot="controls" type="button">Import options</button>
  </vyp-ha-sections><div slot="summary">Import summary</div></vyp-ha-sections-view>}
@@ -359,8 +360,13 @@ class SettingsFixture{
  checkBrightness(event:SliderEvent){if(event.detail.value===25)event.preventDefault();}
  readonly shell=computed(()=>shellState({title:'App workspace',context:'standalone',drawerOpen:this.drawerOpen()}));
  readonly detailsHidden=signal(false);
- readonly dashboard=computed(()=>installedSectionCards(this.detailsHidden()));
- readonly dashboardView=computed(()=>installedSectionsView(this.spanish(),this.detailsHidden()));
+ readonly cardsOrder=signal<readonly string[] | undefined>(undefined);
+ readonly sectionsOrder=signal<readonly string[] | undefined>(undefined);
+ editDashboardOrder(){this.cardsOrder.set(['job','controls']);this.sectionsOrder.set(['activity','summary']);}
+ reorderCards(event:SectionCardsReorderEvent){this.cardsOrder.set(event.detail.items.map(item=>item.id));}
+ reorderSections(event:SectionsReorderEvent){this.sectionsOrder.set(event.detail.items.map(item=>item.id));}
+ readonly dashboard=computed(()=>installedSectionCards(this.detailsHidden(),this.cardsOrder()));
+ readonly dashboardView=computed(()=>installedSectionsView(this.spanish(),this.detailsHidden(),this.sectionsOrder()));
  readonly progress=computed(()=>progressState(this.spanish()?{label:'Importación',value:3,max:4}:{label:'Import'}));
  readonly section=computed(()=>settingsSectionState({heading:this.spanish()?'Preferencias de integración':'Integration preferences',description:this.spanish()?'Solo esta app':'This app only'}));readonly row=computed(()=>formRowState({heading:this.spanish()?'Nombre para mostrar':'Display name',description:this.name()}));readonly actions=computed(()=>pageActionsState({label:this.spanish()?'Acciones de preferencias':'Preference actions'}));
  edit(event:Event){this.name.set((event.target as HTMLInputElement).value);}save(event:SubmitEvent){event.preventDefault();this.saved.set(JSON.stringify([...new FormData(event.currentTarget as HTMLFormElement)]));this.submits.update(v=>v+1);}

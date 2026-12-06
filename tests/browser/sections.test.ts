@@ -1,4 +1,4 @@
-import {afterEach, describe, expect, it} from 'vitest';
+import {afterEach, describe, expect, it, vi} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
 import {registerSections, registerSectionsView} from '../../packages/core/src/components/sections.js';
 import {sectionsState, sectionsViewState} from '../../packages/core/src/sections-contracts.js';
@@ -296,5 +296,153 @@ describe('Dashboard Sections view', () => {
     expect(wide.value).toBe('Draft');
     await userEvent.keyboard('{Tab}');
     expect(document.activeElement).toBe(wide);
+  });
+});
+
+describe('Dashboard reorder', () => {
+  const reorderable = items.map(item => ({...item, reorderLabel: 'Move ' + item.id}));
+
+  it('previews keyboard moves in RTL and applies only an accepted app order', async () => {
+    const host = await dashboard('masonry');
+    host.dir = 'rtl';
+    const fixed = {id: 'fixed', columns: 12};
+    host.state = sectionsState({layout: 'masonry', reorderInstructions: 'Use the arrows',
+      items: [reorderable[0], fixed, {...reorderable[1], hidden: true}, reorderable[2], reorderable[3]]});
+    await host.updateComplete;
+    const root = host.shadowRoot!;
+    const first = root.querySelector<HTMLButtonElement>('[aria-label="Move one"]')!;
+    const input = document.createElement('input');
+    input.value = 'Draft';
+    input.slot = 'one';
+    host.append(input);
+    const events = vi.fn<(event: HTMLElementEventMap['ha-section-cards-reorder-request']) => void>();
+    host.addEventListener('ha-section-cards-reorder-request', events);
+    first.focus();
+    expect(root.querySelector('#reorder-instructions')?.textContent).toBe('Use the arrows');
+    await userEvent.keyboard('{ArrowLeft}{Enter}{ArrowLeft}');
+    expect(root.querySelector('[data-order-target]')?.getAttribute('data-order-id')).toBe('three');
+    expect(root.querySelector('[role=status]')?.textContent).toBe('Move three');
+    await userEvent.keyboard('{Control>}{End}{/Control}');
+    first.dispatchEvent(new KeyboardEvent('keydown', {key: 'End', isComposing: true}));
+    await userEvent.keyboard('{Tab}');
+    expect(host.state.items.map(item => item.id)).toEqual(['one', 'fixed', 'two', 'three', 'four']);
+    await userEvent.keyboard('{Shift>}{Tab}{/Shift}{Escape}');
+    expect(events).not.toHaveBeenCalled();
+    expect(root.querySelector('[data-order-target]')).toBeNull();
+    expect(first.getAttribute('aria-pressed')).toBe('false');
+
+    await userEvent.keyboard('{Enter}{ArrowRight}{End}{ArrowDown}{ArrowUp}{Home}{ArrowDown}{End}{Enter}');
+    const request = events.mock.lastCall![0];
+    expect(request.bubbles && request.composed && request.cancelable).toBe(true);
+    expect(Object.isFrozen(request.detail.items)).toBe(true);
+    expect(request.detail.id).toBe('one');
+    expect(request.detail.items.map(item => item.id)).toEqual(['three', 'fixed', 'two', 'four', 'one']);
+    expect(host.state.items[0].id).toBe('one');
+    host.state = sectionsState({...host.state, items: request.detail.items});
+    await host.updateComplete;
+    expect(root.activeElement).toBe(first);
+    expect([...root.querySelectorAll('slot')].map(slot => slot.name)).toEqual(['three', 'fixed', 'two', 'four', 'one']);
+    expect(input.value).toBe('Draft');
+    expect(input.isConnected).toBe(true);
+  });
+
+  it('moves complete sections via two activations and hides controls when no destination remains', async () => {
+    const view = document.createElement('vyp-ha-sections-view');
+    const items = ['one', 'two', 'three'].map(id => ({id, reorderLabel: 'Move ' + id}));
+    view.state = sectionsViewState({layout: 'dense', items});
+    document.body.append(view);
+    await view.updateComplete;
+    const root = view.shadowRoot!;
+    const one = root.querySelector<HTMLButtonElement>('[aria-label="Move one"]')!;
+    const three = root.querySelector<HTMLButtonElement>('[aria-label="Move three"]')!;
+    const request = vi.fn<(event: HTMLElementEventMap['ha-sections-reorder-request']) => void>();
+    view.addEventListener('ha-sections-reorder-request', event => {
+      request(event);
+      view.state = sectionsViewState({...view.state, items: event.detail.items});
+    });
+    one.click();
+    one.click();
+    expect(request).not.toHaveBeenCalled();
+    one.click();
+    three.click();
+    await view.updateComplete;
+    expect(request).toHaveBeenCalledTimes(1);
+    expect(view.state.items.map(item => item.id)).toEqual(['two', 'three', 'one']);
+    expect(root.querySelector('#reorder-instructions')?.textContent).toContain('Activate');
+    one.focus();
+    await userEvent.keyboard('{Enter}{Home}');
+    view.state = sectionsViewState({items: items.slice(0, 1)});
+    await view.updateComplete;
+    expect(root.querySelector('.reorder-handle')).toBeNull();
+    expect(root.querySelector('[data-order-target]')).toBeNull();
+    expect(request).toHaveBeenCalledTimes(1);
+  });
+
+  it('previews captured pointer movement and cancels outside drops, lost capture and disconnection', async () => {
+    const host = await dashboard('grid');
+    host.state = sectionsState({items: reorderable});
+    await host.updateComplete;
+    const root = host.shadowRoot!;
+    const one = root.querySelector<HTMLButtonElement>('[aria-label="Move one"]')!;
+    const three = root.querySelector<HTMLButtonElement>('[aria-label="Move three"]')!;
+    const capture = vi.spyOn(one, 'setPointerCapture').mockImplementation(() => {});
+    const hasCapture = vi.spyOn(one, 'hasPointerCapture').mockReturnValue(true);
+    const release = vi.spyOn(one, 'releasePointerCapture').mockImplementation(() => {});
+    const request = vi.fn();
+    host.addEventListener('ha-section-cards-reorder-request', request);
+    const start = one.getBoundingClientRect();
+    const target = three.getBoundingClientRect();
+    const emit = (type: string, patch: PointerEventInit = {}) => one.dispatchEvent(new PointerEvent(type, {
+      pointerId: 7, isPrimary: true, clientX: start.x + 8, clientY: start.y + 8, ...patch,
+    }));
+    const toTarget = {clientX: target.x + 8, clientY: target.y + 8};
+
+    emit('pointerdown', {button: 2});
+    emit('pointerdown', {isPrimary: false});
+    expect(capture).not.toHaveBeenCalled();
+    emit('pointermove');
+    emit('pointerup');
+    emit('pointercancel');
+    emit('pointerdown');
+    emit('pointermove');
+    expect(one.getAttribute('aria-pressed')).toBe('false');
+    emit('pointerup');
+    expect(request).not.toHaveBeenCalled();
+
+    emit('pointerdown');
+    emit('pointermove', toTarget);
+    await host.updateComplete;
+    expect(root.querySelector('[data-order-target]')?.getAttribute('data-order-id')).toBe('three');
+    emit('pointermove', {clientX: -20});
+    await host.updateComplete;
+    expect(root.querySelector('[data-order-target]')).toBeNull();
+    emit('pointerup', {clientX: -20});
+    one.dispatchEvent(new MouseEvent('click', {detail: 1}));
+    expect(request).not.toHaveBeenCalled();
+    await host.updateComplete;
+    expect(one.getAttribute('aria-pressed')).toBe('false');
+
+    emit('pointerdown');
+    emit('pointermove', toTarget);
+    emit('lostpointercapture');
+    await host.updateComplete;
+    expect(root.querySelector('[data-order-target]')).toBeNull();
+    emit('pointerdown');
+    emit('pointermove', toTarget);
+    emit('pointerup', toTarget);
+    one.dispatchEvent(new MouseEvent('click', {detail: 1}));
+    expect(request).toHaveBeenCalledTimes(1);
+    expect(request.mock.lastCall![0].detail.items.map((item: {id: string}) => item.id)).toEqual(['two', 'three', 'one', 'four']);
+    expect(host.state.items[0].id).toBe('one');
+
+    emit('pointerdown');
+    emit('pointermove', toTarget);
+    hasCapture.mockReturnValue(false);
+    host.remove();
+    document.body.append(host);
+    await host.updateComplete;
+    expect(root.querySelector('[data-order-target]')).toBeNull();
+    expect(request).toHaveBeenCalledTimes(1);
+    expect(release).toHaveBeenCalled();
   });
 });

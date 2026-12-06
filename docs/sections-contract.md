@@ -96,6 +96,41 @@ default side insets and column gaps are 32 px above 600 px of available width
 and 8 px at 600 px or less. The row gap and inset are 24 px.
 [Home Assistant Sections view](https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/lovelace/views/hui-sections-view.ts)
 
+## Reorder a dashboard
+
+Set `reorderLabel` on each movable card or section when the application enters
+edit mode. At least two visible items with a label are needed. Drag a handle
+onto another movable item, or activate both handles in succession. With the
+keyboard, activate a handle, use the arrows or Home and End to preview the
+destination, then press Enter or Space to confirm. Escape cancels the preview.
+Left and Right follow the reading direction. Supply `reorderInstructions`
+along with localized item labels to translate the keyboard instructions.
+
+`Sections` emits `ha-section-cards-reorder-request` for cards within its grid.
+`SectionsView` emits `ha-sections-reorder-request` for sections within its view.
+Each event is bubbling, composed, and cancelable. Its `detail.id` names the
+source and `detail.items` is the proposed complete item array, including
+hidden and fixed items in their original positions. Apply the accepted array
+through `state` to update the layout and its reading order.
+
+```ts
+section.state = sectionsState({
+  items: [
+    {id: 'climate', columns: 6, reorderLabel: 'Move climate'},
+    {id: 'lighting', columns: 6, reorderLabel: 'Move lighting'},
+  ],
+});
+section.addEventListener('ha-section-cards-reorder-request', event => {
+  if (event.composedPath()[0] !== section || event.defaultPrevented) return;
+  section.state = sectionsState({...section.state, items: event.detail.items});
+});
+```
+
+In React and Svelte, use `onReorderRequest`. In Vue and Angular, listen to
+`reorderRequest`. These callbacks receive the original DOM event. Each grid
+owns its gesture; use application logic to transfer cards between grids.
+The source of the accepted order and any persistence belong to the integration.
+
 ## Card-size picker
 
 Register `registerSectionSizePicker()` from `@vypdev/ha-ui/sections`. Use

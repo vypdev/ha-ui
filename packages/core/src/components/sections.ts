@@ -1,14 +1,19 @@
 import {LitElement, css, html, nothing} from 'lit';
 import {repeat} from 'lit/directives/repeat.js';
 import {styleMap} from 'lit/directives/style-map.js';
-import {placeSectionCards, SECTION_COLUMNS, sectionsState, sectionsViewState, type SectionsState, type SectionsViewState} from '../sections-contracts.js';
+import {placeSectionCards, SECTION_COLUMNS, sectionsState, sectionsViewState,
+  type SectionItem, type SectionsViewItem, type SectionsReorderRequest, type SectionsState, type SectionsViewState} from '../sections-contracts.js';
+import {SectionsOrder, sectionsOrderStyles} from './sections-order.js';
 export {HaSectionSizePicker, registerSectionSizePicker, type SectionSizeEvent} from './section-size-picker.js';
 export {HaSectionCardEditor, registerSectionCardEditor, type SectionCardEditorEvent} from './section-card-editor.js';
 import {markComponent, registerComponent} from './registration.js';
 
+export type SectionCardsReorderEvent = CustomEvent<SectionsReorderRequest<SectionItem>>;
+export type SectionsReorderEvent = CustomEvent<SectionsReorderRequest<SectionsViewItem>>;
+
 export class HaSections extends LitElement {
   static properties = {state: {attribute: false, noAccessor: true}};
-  static styles = css`
+  static styles = [sectionsOrderStyles, css`
     :host {display: block; min-inline-size: 0; container-type: inline-size;}
     :host([hidden]) {display: none;}
     .sections {
@@ -62,9 +67,10 @@ export class HaSections extends LitElement {
       inset-inline-start: calc(var(--track-space) * var(--masonry-column, 0) / var(--tracks));
       inline-size: max(0px, calc(var(--track-space) * min(var(--span), var(--tracks)) / var(--tracks) - var(--ha-section-grid-column-gap, 8px)));
     }
-  `;
+  `];
 
   #state = sectionsState({});
+  readonly #order = new SectionsOrder(this, () => this.state.items, 'ha-section-cards-reorder-request');
   #observer: ResizeObserver | undefined;
   #placementFrame = 0;
 
@@ -72,7 +78,9 @@ export class HaSections extends LitElement {
 
   set state(raw: SectionsState) {
     const previous = this.#state;
-    this.#state = sectionsState(raw);
+    const next = sectionsState(raw);
+    this.#order.stateWillChange();
+    this.#state = next;
     this.requestUpdate('state', previous);
   }
 
@@ -128,17 +136,21 @@ export class HaSections extends LitElement {
   }
 
   protected render() {
-    const {items, layout, label, columns = SECTION_COLUMNS} = this.state;
+    const {items, layout, label, columns = SECTION_COLUMNS, reorderInstructions} = this.state;
+    const editable = this.#order.enabled, destination = this.#order.targetId;
     return html`
+      ${editable ? this.#order.assistance(reorderInstructions) : nothing}
       <div class="sections" part="sections" role=${label ? 'region' : nothing}
         aria-label=${label || nothing} ?data-masonry=${layout === 'masonry'} style=${styleMap({'--section-tracks': String(columns)})}>
         ${layout === 'masonry' ? html`<span aria-hidden="true" class="row-gap"></span>` : nothing}
         ${repeat(items, item => item.id, item => html`
-          <div class="cell" part="card" ?hidden=${item.hidden} ?data-sized=${item.rows > 0} style=${styleMap({
+          <div class="cell" part="card" ?hidden=${item.hidden} ?data-sized=${item.rows > 0}
+            data-order-id=${editable && item.reorderLabel && !item.hidden ? item.id : nothing} ?data-order-target=${item.id === destination}
+            style=${styleMap({
             '--columns': String(item.columns),
             '--compact-columns': String(item.compactColumns),
             '--rows': String(item.rows),
-          })}><slot name=${item.id}></slot></div>
+          })}>${editable ? this.#order.handle(item) : nothing}<slot name=${item.id}></slot></div>
         `)}
       </div>
     `;
@@ -148,7 +160,7 @@ markComponent(HaSections, 'vyp-ha-sections');
 
 export class HaSectionsView extends LitElement {
   static properties = {state: {attribute: false, noAccessor: true}};
-  static styles = css`
+  static styles = [sectionsOrderStyles, css`
     :host {display: block; position: relative; min-inline-size: 0; container-type: inline-size;}
     :host([hidden]) {display: none;}
     :is(.view, .metrics) {--_column-gap: var(--ha-view-sections-column-gap, 32px);}
@@ -174,9 +186,10 @@ export class HaSectionsView extends LitElement {
     .panel[hidden] {display: none;}
     .measurement {position: absolute; inset: 0; overflow: hidden; visibility: hidden;}
     .metrics {inline-size: var(--ha-view-sections-column-min-width, 320px); block-size: var(--_column-gap);}
-  `;
+  `];
 
   #state = sectionsViewState({});
+  readonly #order = new SectionsOrder(this, () => this.state.items, 'ha-sections-reorder-request');
   #observer?: ResizeObserver;
   #availableColumns = 1;
   #resizeFrame = 0;
@@ -185,7 +198,9 @@ export class HaSectionsView extends LitElement {
 
   set state(raw: SectionsViewState) {
     const previous = this.#state;
-    this.#state = sectionsViewState(raw);
+    const next = sectionsViewState(raw);
+    this.#order.stateWillChange();
+    this.#state = next;
     this.requestUpdate('state', previous);
   }
 
@@ -225,10 +240,12 @@ export class HaSectionsView extends LitElement {
   }
 
   protected render() {
-    const {items, layout, label, maxColumns} = this.state;
+    const {items, layout, label, maxColumns, reorderInstructions} = this.state;
     const total = items.reduce((sum, item) => sum + (item.hidden ? 0 : item.columns), 0);
     const columns = Math.max(1, Math.min(this.#availableColumns, maxColumns, total));
+    const editable = this.#order.enabled, destination = this.#order.targetId;
     return html`
+      ${editable ? this.#order.assistance(reorderInstructions) : nothing}
       <div class="measurement" aria-hidden="true"><div class="metrics"></div></div>
       <div class="view" part="view" role=${label ? 'region' : nothing} aria-label=${label || nothing}
         style=${styleMap({'--columns': String(columns)})}>
@@ -237,7 +254,9 @@ export class HaSectionsView extends LitElement {
           ${repeat(items, item => item.id, item => {
             const span = Math.min(item.columns, columns);
             return html`<div class="panel" part="section" ?hidden=${item.hidden}
-              style=${styleMap({'--span': String(span), '--rows': String(item.rows), '--_sections-view-track-limit': String(span * SECTION_COLUMNS)})}><slot name=${item.id}></slot></div>`;
+              data-order-id=${editable && item.reorderLabel && !item.hidden ? item.id : nothing} ?data-order-target=${item.id === destination}
+              style=${styleMap({'--span': String(span), '--rows': String(item.rows), '--_sections-view-track-limit': String(span * SECTION_COLUMNS)})}>
+              ${editable ? this.#order.handle(item) : nothing}<slot name=${item.id}></slot></div>`;
           })}
         </div>
         <slot name="footer"></slot>
@@ -256,4 +275,8 @@ export function registerSectionsView(registry: CustomElementRegistry | undefined
 
 declare global {
   interface HTMLElementTagNameMap {'vyp-ha-sections': HaSections; 'vyp-ha-sections-view': HaSectionsView;}
+  interface HTMLElementEventMap {
+    'ha-section-cards-reorder-request': SectionCardsReorderEvent;
+    'ha-sections-reorder-request': SectionsReorderEvent;
+  }
 }

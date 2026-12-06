@@ -1,5 +1,6 @@
 import type {SectionsState, SectionsViewState, SectionSizePickerState, SectionCardEditorState} from '@vypdev/ha-ui/sections-contracts';
-import type {HaSections, HaSectionsView, HaSectionSizePicker, SectionSizeEvent, HaSectionCardEditor, SectionCardEditorEvent} from '@vypdev/ha-ui/sections';
+import type {HaSections, HaSectionsView, SectionCardsReorderEvent, SectionsReorderEvent, HaSectionSizePicker,
+  SectionSizeEvent, HaSectionCardEditor, SectionCardEditorEvent} from '@vypdev/ha-ui/sections';
 import {Component,ElementRef,EventEmitter,Input,Output,Renderer2,inject,type OnChanges,type OnDestroy} from '@angular/core';
 import type {GridState,RowState} from '@vypdev/ha-ui/layout-contracts';
 import type {HaGrid,HaRow} from '@vypdev/ha-ui/layout';
@@ -19,25 +20,35 @@ export class Grid implements OnChanges {
 }
 
 @Component({selector: 'vyp-ha-sections', standalone: true, template: '<ng-content />'})
-export class Sections implements OnChanges {
+export class Sections implements OnChanges, OnDestroy {
   @Input({required: true}) state!: SectionsState;
+  @Output() readonly reorderRequest = new EventEmitter<SectionCardsReorderEvent>(false);
   readonly #host = inject<ElementRef<HaSections>>(ElementRef).nativeElement;
   readonly #renderer = inject(Renderer2);
+  readonly #stop = this.#renderer.listen(this.#host, 'ha-section-cards-reorder-request', (event: SectionCardsReorderEvent) => {
+    if (event.composedPath()[0] === this.#host) this.reorderRequest.emit(event);
+  });
 
   ngOnChanges(): void {
     this.#renderer.setProperty(this.#host, 'state', this.state);
   }
+  ngOnDestroy(): void { this.#stop(); }
 }
 
 @Component({selector: 'vyp-ha-sections-view', standalone: true, template: '<ng-content />'})
-export class SectionsView implements OnChanges {
+export class SectionsView implements OnChanges, OnDestroy {
   @Input({required: true}) state!: SectionsViewState;
+  @Output() readonly reorderRequest = new EventEmitter<SectionsReorderEvent>(false);
   readonly #host = inject<ElementRef<HaSectionsView>>(ElementRef).nativeElement;
   readonly #renderer = inject(Renderer2);
+  readonly #stop = this.#renderer.listen(this.#host, 'ha-sections-reorder-request', (event: SectionsReorderEvent) => {
+    if (event.composedPath()[0] === this.#host) this.reorderRequest.emit(event);
+  });
 
   ngOnChanges(): void {
     this.#renderer.setProperty(this.#host, 'state', this.state);
   }
+  ngOnDestroy(): void { this.#stop(); }
 }
 
 @Component({selector: 'vyp-ha-section-size-picker', standalone: true, template: ''})

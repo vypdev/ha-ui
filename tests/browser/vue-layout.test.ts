@@ -6,9 +6,9 @@ layoutAdapterCases(async(target,initial)=>{
  const options=shallowRef(initial);
  const row=()=>h(Row,{state:options.value.row},options.value.project?{leading:()=>h('span','Prep'),trailing:()=>h('button',{onClick:options.value.onReview},'Review row')}:{});
  const grid=()=>h(Grid,{state:options.value.grid},{default:()=>h('div',{role:'list'},[row()])});
- const section=()=>h(Sections,{state:options.value.dashboard??dashboard},{default:()=>h('div',{slot:'main'},[grid()])});
+ const section=()=>h(Sections,{state:options.value.dashboard??dashboard,onReorderRequest:options.value.onCardsReorder},{default:()=>h('div',{slot:'main'},[grid()])});
  const app=createApp({render:()=>[
-  h(SectionsView,{state:options.value.view??dashboardView},{default:()=>h('div',{slot:'group'},[section()])}),
+  h(SectionsView,{state:options.value.view??dashboardView,onReorderRequest:options.value.onSectionsReorder},{default:()=>h('div',{slot:'group'},[section()])}),
   options.value.sizePicker && h(SectionSizePicker, {state: options.value.sizePicker, onRequest: options.value.onSizeRequest}),
   options.value.editor && h(SectionCardEditor, {state: options.value.editor, open: options.value.editorOpen, onRequest: options.value.onEditorRequest},
    {configuration: () => h('p', 'Configure card fields'), preview: () => h('p', 'Tile preview')}),

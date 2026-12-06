@@ -55,6 +55,19 @@ describe('Sections state', () => {
       expect(() => create({items: [{id: 'bad', hidden: null}]})).toThrow(SectionsInputError);
     }
   });
+
+  it('accepts localized reorder controls only with bounded accessible text', () => {
+    for (const create of [sectionsState, sectionsViewState]) {
+      const state = create({reorderInstructions: 'Usa las flechas', items: [{id: 'room', reorderLabel: 'Mover salón'}]});
+      expect(state.reorderInstructions).toBe('Usa las flechas');
+      expect(state.items[0].reorderLabel).toBe('Mover salón');
+      expect(create(state)).toEqual(state);
+      for (const invalid of ['', null, 2, 'x'.repeat(257)]) {
+        expect(() => create({reorderInstructions: invalid})).toThrow(SectionsInputError);
+        expect(() => create({items: [{id: 'room', reorderLabel: invalid}]})).toThrow(SectionsInputError);
+      }
+    }
+  });
 });
 
 describe('Sections view state', () => {
