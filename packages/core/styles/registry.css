@@ -482,16 +482,14 @@
   --vyp-ha-row-padding-inline: 0px;
   --vyp-ha-row-gap: var(--ha-space-4, 16px);
   --vyp-ha-row-icon-color: var(--state-icon-color, #44739e);
+  /* Match the inline alignment of the device page's state icon. */
+  --vyp-ha-row-icon-container-display: block;
+  --vyp-ha-row-icon-display: inline-flex;
   --vyp-ha-row-meta-color: var(--secondary-text-color, #5e5e5e);
 }
 
 :where([data-vyp-ha-registry]) .vyp-ha-registry-active-entities vyp-ha-interactive-row::part(leading) {
   padding-inline: var(--ha-space-2, 8px);
-}
-
-:where([data-vyp-ha-registry]) .vyp-ha-registry-active-entities vyp-ha-interactive-row::part(headline) {
-  line-height: 1.5;
-  letter-spacing: .009375em;
 }
 
 :where([data-vyp-ha-registry]) .vyp-ha-registry-active-entities vyp-ha-interactive-row::part(supporting-text) {

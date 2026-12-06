@@ -648,9 +648,14 @@ async function assertDeviceControlLayout(scope: Locator) {
     const surface = getComputedStyle(row.querySelector('[part=surface]')!);
     const leading = getComputedStyle(row.querySelector('[part=leading]')!);
     const headline = getComputedStyle(row.querySelector('[part=headline]')!);
+    const icon = row.querySelector('[part=leading] svg')!;
+    const iconLayout = getComputedStyle(icon.parentElement!);
+    const {width: iconWidth, height: iconHeight} = icon.getBoundingClientRect();
+    const {width: targetWidth, height: targetHeight} = row.querySelector('[part=primary]')!.getBoundingClientRect();
     return [list.marginLeft, list.marginRight, surface.columnGap, leading.paddingInlineStart, leading.paddingInlineEnd,
-      headline.lineHeight, headline.letterSpacing];
-  }), ['8px', '16px', '16px', '8px', '8px', '21px', '0.13125px']);
+      headline.lineHeight, headline.letterSpacing, leading.display, iconLayout.display, iconLayout.verticalAlign,
+      iconWidth, iconHeight, targetWidth >= 44 && targetHeight >= 44];
+  }), ['8px', '16px', '16px', '8px', '8px', '22.4px', 'normal', 'block', 'inline-flex', 'middle', 24, 24, true]);
 }
 
 async function exerciseRegistryEditor(page: Page, url: string) {
