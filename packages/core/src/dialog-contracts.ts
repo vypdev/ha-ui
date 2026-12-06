@@ -12,6 +12,7 @@ export interface DialogState {
  readonly presentation?:DialogPresentation;
  readonly allowModeChange?:boolean;
  readonly initialFocus?:DialogInitialFocus;
+ readonly titleSlot?:boolean;
  readonly closeLabel:string;readonly cancelLabel:string;readonly confirmLabel:string;
  readonly confirmTone:DialogConfirmTone;readonly confirmDisabled:boolean;
  readonly pending:boolean;readonly pendingLabel:string;readonly guardDismiss:boolean;
@@ -20,7 +21,7 @@ export interface DialogRequestDetail {readonly action:DialogAction;}
 export class DialogInputError extends Error {
  readonly code='invalid_dialog';constructor(){super('invalid_dialog');this.name='DialogInputError';}
 }
-const keys=['title','subtitle','description','kind','width','presentation','allowModeChange','initialFocus','closeLabel','cancelLabel','confirmLabel','confirmTone','confirmDisabled','pending','pendingLabel','guardDismiss'];
+const keys=['title','subtitle','description','kind','width','presentation','allowModeChange','initialFocus','titleSlot','closeLabel','cancelLabel','confirmLabel','confirmTone','confirmDisabled','pending','pendingLabel','guardDismiss'];
 const actions=['confirm','cancel','close','escape','scrim','native'] as const;
 function invalid():never{throw new DialogInputError();}
 export function dialogOpen(raw:unknown):boolean{if(typeof raw!=='boolean')invalid();return raw;}
@@ -41,6 +42,7 @@ export function dialogState(raw:unknown):DialogState {
   ...(value.presentation===undefined?{}:{presentation:option('presentation',['dialog','adaptive'],'dialog')}),
   ...(value.allowModeChange===undefined?{}:{allowModeChange:flag('allowModeChange')}),
   ...(value.initialFocus===undefined?{}:{initialFocus:option('initialFocus',['auto','surface'],'auto')}),
+  ...(value.titleSlot===undefined?{}:{titleSlot:flag('titleSlot')}),
   closeLabel:text('closeLabel',256,'Close'),cancelLabel:text('cancelLabel',256,'Cancel',true),confirmLabel:text('confirmLabel',256,'',true),
   confirmTone:option('confirmTone',['primary','danger'],'primary'),confirmDisabled:flag('confirmDisabled'),
   pending:flag('pending'),pendingLabel:text('pendingLabel',512,'Working…'),guardDismiss:flag('guardDismiss'),

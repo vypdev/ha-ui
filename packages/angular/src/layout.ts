@@ -1,5 +1,5 @@
-import type {SectionsState, SectionsViewState, SectionSizePickerState} from '@vypdev/ha-ui/sections-contracts';
-import type {HaSections, HaSectionsView, HaSectionSizePicker, SectionSizeEvent} from '@vypdev/ha-ui/sections';
+import type {SectionsState, SectionsViewState, SectionSizePickerState, SectionCardEditorState} from '@vypdev/ha-ui/sections-contracts';
+import type {HaSections, HaSectionsView, HaSectionSizePicker, SectionSizeEvent, HaSectionCardEditor, SectionCardEditorEvent} from '@vypdev/ha-ui/sections';
 import {Component,ElementRef,EventEmitter,Input,Output,Renderer2,inject,type OnChanges,type OnDestroy} from '@angular/core';
 import type {GridState,RowState} from '@vypdev/ha-ui/layout-contracts';
 import type {HaGrid,HaRow} from '@vypdev/ha-ui/layout';
@@ -51,5 +51,23 @@ export class SectionSizePicker implements OnChanges, OnDestroy {
   });
 
   ngOnChanges(): void { this.#renderer.setProperty(this.#host, 'state', this.state); }
+  ngOnDestroy(): void { this.#stop(); }
+}
+
+@Component({selector: 'vyp-ha-section-card-editor', standalone: true, template: '<ng-content />'})
+export class SectionCardEditor implements OnChanges, OnDestroy {
+  @Input({required: true}) state!: SectionCardEditorState;
+  @Input() open = false;
+  @Output() readonly request = new EventEmitter<SectionCardEditorEvent>(false);
+  readonly #host = inject<ElementRef<HaSectionCardEditor>>(ElementRef).nativeElement;
+  readonly #renderer = inject(Renderer2);
+  readonly #stop = this.#renderer.listen(this.#host, 'ha-section-card-editor-request', (event: SectionCardEditorEvent) => {
+    if (event.composedPath()[0] === this.#host) this.request.emit(event);
+  });
+
+  ngOnChanges(): void {
+    this.#renderer.setProperty(this.#host, 'state', this.state);
+    this.#renderer.setProperty(this.#host, 'open', this.open);
+  }
   ngOnDestroy(): void { this.#stop(); }
 }

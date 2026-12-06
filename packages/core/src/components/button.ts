@@ -138,7 +138,7 @@ export class HaButton extends LitElement {
  protected render(){const state=this.state;return html`<button part="button" type="button" data-variant=${state.variant} data-size=${state.size} ?data-icon-only=${state.iconOnly} data-leading=${String(this.#leading)} data-trailing=${String(this.#trailing)}
   aria-label=${state.label} aria-busy=${String(state.loading)} aria-disabled=${String(this.#unavailable)} aria-pressed=${state.pressed===null?nothing:String(state.pressed)} aria-expanded=${state.expanded==null?nothing:String(state.expanded)} @click=${this.#activate}>
   <span class="surface" part="surface"><span class="icon leading" aria-hidden="true" inert ?hidden=${!this.#leading}><slot name="leading" @slotchange=${this.#slots}></slot></span>
-  <span class=${state.iconOnly?'label sr-only':'label'}>${state.label}</span>
+  <span class=${state.iconOnly?'label sr-only':'label'} part="label">${state.label}</span>
   <span class="icon trailing" aria-hidden="true" inert ?hidden=${!this.#trailing}><slot name="trailing" @slotchange=${this.#slots}></slot></span>
   ${state.loading?html`<span class="spinner" part="spinner" aria-hidden="true"><svg focusable="false" fill="none"><circle class="track"></circle><circle class="indicator"></circle></svg></span>`:nothing}</span>
  </button>${state.loading?html`<span class="sr-only" role="status">${state.loadingLabel}</span>`:nothing}`;}

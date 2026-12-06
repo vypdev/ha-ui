@@ -4,6 +4,7 @@
  import Sections from '../../../packages/svelte/src/Sections.svelte';
  import SectionsView from '../../../packages/svelte/src/SectionsView.svelte';
  import SectionSizePicker from '../../../packages/svelte/src/SectionSizePicker.svelte';
+ import SectionCardEditor from '../../../packages/svelte/src/SectionCardEditor.svelte';
  import {sectionsState,sectionsViewState} from '../../../packages/core/src/sections-contracts.js';
  import {dashboard,dashboardView} from '../layout-framework-fixture.js';
  import Row from '../../../packages/svelte/src/Row.svelte';
@@ -28,3 +29,9 @@
 
 <Sections id="empty-sections" state={emptyDashboard}></Sections>
 {#if current.sizePicker}<SectionSizePicker state={current.sizePicker} onRequest={current.onSizeRequest} />{/if}
+{#if current.editor}
+ <SectionCardEditor state={current.editor} open={current.editorOpen ?? false} onRequest={current.onEditorRequest}>
+  {#snippet configuration()}<p>Configure card fields</p>{/snippet}
+  {#snippet preview()}<p>Tile preview</p>{/snippet}
+ </SectionCardEditor>
+{/if}

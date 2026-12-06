@@ -1,5 +1,5 @@
-import type {SectionsState, SectionsViewState, SectionSizePickerState} from '@vypdev/ha-ui/sections-contracts';
-import type {HaSections, HaSectionsView, HaSectionSizePicker, SectionSizeEvent} from '@vypdev/ha-ui/sections';
+import type {SectionsState, SectionsViewState, SectionSizePickerState, SectionCardEditorState} from '@vypdev/ha-ui/sections-contracts';
+import type {HaSections, HaSectionsView, HaSectionSizePicker, SectionSizeEvent, HaSectionCardEditor, SectionCardEditorEvent} from '@vypdev/ha-ui/sections';
 import {defineComponent,h,onBeforeUnmount,onMounted,shallowRef,watch,type PropType} from 'vue';
 import type {GridState,RowState} from '@vypdev/ha-ui/layout-contracts';
 import type {HaGrid,HaRow} from '@vypdev/ha-ui/layout';
@@ -60,5 +60,27 @@ export const SectionSizePicker = defineComponent({
     onMounted(() => ref.value!.addEventListener('ha-section-size-request', handle));
     onBeforeUnmount(() => ref.value!.removeEventListener('ha-section-size-request', handle));
     return () => h('vyp-ha-section-size-picker', {...nativeHostAttributes(attrs), ref});
+  },
+});
+
+export const SectionCardEditor = defineComponent({
+  name: 'HaUiSectionCardEditor',
+  inheritAttrs: false,
+  props: {state: {type: Object as PropType<SectionCardEditorState>, required: true}, open: Boolean},
+  emits: {request: (_event: SectionCardEditorEvent) => true},
+  setup(props, {attrs, slots, emit}) {
+    const ref = useHost<HaSectionCardEditor, SectionCardEditorState>(() => props.state);
+    const applyOpen = () => {ref.value!.open = props.open;};
+    const handle = (event: SectionCardEditorEvent) => {
+      if (event.composedPath()[0] === ref.value) emit('request', event);
+    };
+    onMounted(() => {
+      ref.value!.addEventListener('ha-section-card-editor-request', handle);
+      applyOpen();
+    });
+    watch(() => props.open, applyOpen, {flush: 'post'});
+    onBeforeUnmount(() => ref.value!.removeEventListener('ha-section-card-editor-request', handle));
+    return () => h('vyp-ha-section-card-editor', {...nativeHostAttributes(attrs), ref},
+      ['configuration', 'visibility', 'preview', 'code', 'help'].map(slot => slots[slot] && h('div', {key: slot, slot}, slots[slot]())));
   },
 });

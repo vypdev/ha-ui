@@ -10,7 +10,9 @@ when the consumer sets `open` to false. A programmatic update is silent. The nat
 keeps background content inert while open. On close or disconnect, it restores the previously
 focused control if it is still connected. The default slot accepts ordinary application
 content, including a visible enabled control marked `autofocus`. The footer slot replaces the
-default Cancel and Confirm actions.
+default Cancel and Confirm actions. Set `titleSlot: true` to replace the title text with
+content from the `title` slot. That content still names the dialog. Use `header-actions`
+for controls alongside the title.
 
 Set `initialFocus: 'surface'` to focus the named modal when it opens. The input
 and other controls remain reachable in the normal Tab order. The registry editor

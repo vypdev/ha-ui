@@ -3,6 +3,7 @@ import {repeat} from 'lit/directives/repeat.js';
 import {styleMap} from 'lit/directives/style-map.js';
 import {placeSectionCards, SECTION_COLUMNS, sectionsState, sectionsViewState, type SectionsState, type SectionsViewState} from '../sections-contracts.js';
 export {HaSectionSizePicker, registerSectionSizePicker, type SectionSizeEvent} from './section-size-picker.js';
+export {HaSectionCardEditor, registerSectionCardEditor, type SectionCardEditorEvent} from './section-card-editor.js';
 import {markComponent, registerComponent} from './registration.js';
 
 export class HaSections extends LitElement {

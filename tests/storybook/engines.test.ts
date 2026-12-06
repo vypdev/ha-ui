@@ -93,6 +93,62 @@ async function sectionSizePicker(page: Page, origin: string) {
  return {measurements, pointerPreviewAndCommit: true, keyboardPrecision: true, recommendedAndAutomaticSizes: true};
 }
 
+async function sectionCardEditor(page: Page, origin: string) {
+ const viewports = [[1728, 996, 1024, 490], [390, 840, 390, 362], [320, 840, 320, 292]];
+ await page.setViewportSize({width: 1728, height: 996});
+ await visit(page, origin, 'composition-sections--card-editor-layout', '&globals=locale:es;theme:dark;motion:reduced');
+ const trigger = page.getByRole('button', {name: 'Editar mosaico'});
+ await trigger.press('Enter');
+ const dialog = page.getByRole('dialog', {name: 'Configuración de tarjeta Mosaico'});
+ const host = page.locator('vyp-ha-section-card-editor');
+ const picker = host.locator('vyp-ha-section-size-picker');
+ const save = page.getByRole('button', {name: 'Guardar'});
+ const width = picker.getByRole('slider', {name: 'Ancho'});
+ await width.waitFor();
+ const measured = [];
+ for (const [viewportWidth, viewportHeight, dialogWidth, pickerWidth] of viewports) {
+  await page.setViewportSize({width: viewportWidth, height: viewportHeight});
+  const surface = (await dialog.boundingBox())!;
+  const size = (await picker.boundingBox())!;
+  const preview = (await host.locator('[slot=preview]').boundingBox())!;
+  const footer = (await dialog.locator('[part=footer]').boundingBox())!;
+  assert.equal(surface.width, dialogWidth);
+  assert.equal(surface.y, viewportWidth === 1728 ? 40 : 0);
+  assert.equal(await dialog.evaluate(node => getComputedStyle(node).borderRadius), viewportWidth === 1728 ? '24px' : '0px');
+  if (viewportWidth !== 1728) assert.equal(surface.height, viewportHeight);
+  // Gecko reports tiny float differences for descendants of fractional grid tracks.
+  assert.ok(Math.abs(size.width - pickerWidth) < .125 && Math.abs(size.height - 286) < .125);
+  assert.equal(preview.x > size.x, true);
+  assert.equal(viewportWidth === 1728 ? preview.y < size.y : preview.y > size.y + size.height, true);
+  assert.ok(Math.abs(footer.height - 68) < .125, JSON.stringify({viewportWidth, footer}));
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  measured.push({viewport: [viewportWidth, viewportHeight], dialog: [surface.width, surface.height],
+   picker: [size.width, size.height], previewPosition: viewportWidth === 1728 ? 'beside editor' : 'after editor',
+   footerHeight: footer.height});
+ }
+ assert.equal(await save.getAttribute('aria-disabled'), 'true');
+ await width.press('ArrowRight');
+ assert.equal(await width.getAttribute('aria-valuenow'), '9');
+ assert.equal(await save.getAttribute('aria-disabled'), 'false');
+ await page.getByRole('tab', {name: 'Visibilidad'}).click();
+ await page.getByRole('button', {name: 'Añadir condición'}).click();
+ await page.getByText('Mostrar mientras la luz de lectura esté encendida').waitFor();
+ await page.getByRole('button', {name: 'Cancelar', exact: true}).click();
+ await dialog.waitFor({state: 'hidden'});
+ assert.equal(await trigger.evaluate(button => button.matches(':focus')), true);
+ await trigger.press('Enter');
+ assert.equal(await width.getAttribute('aria-valuenow'), '6');
+ await width.press('ArrowRight');
+ await save.click();
+ await dialog.waitFor({state: 'hidden'});
+ await trigger.press('Enter');
+ assert.equal(await width.getAttribute('aria-valuenow'), '9');
+ await page.keyboard.press('Escape');
+ await dialog.waitFor({state: 'hidden'});
+ await page.setViewportSize({width: 360, height: 760});
+ return {measured, keyboard: true, canceledDraft: true, savedDraft: true, focusRestored: true};
+}
+
 const subpath='/ha-ui/';
 const mime:Record<string,string>={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json',
  '.woff2':'font/woff2','.ttf':'font/ttf','.svg':'image/svg+xml','.png':'image/png'};
@@ -216,6 +272,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     }
     assert.deepEqual(observedTracks, wideViewTracks.map(([, count]) => count));
     const cardSize = await sectionSizePicker(page, origin);
+    const cardEditor = await sectionCardEditor(page, origin);
     await visit(page,origin,'composition-application-shell--narrow','&globals=locale:es;theme:light;width:narrow');
     const drawerButton=page.getByRole('button',{name:'Abrir menú',exact:true});
     await drawerButton.click();
@@ -228,7 +285,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     await visit(page,origin,'composition-application-shell--embedded');
     assert.equal(await page.locator('vyp-ha-app-shell').getByRole('navigation').count(),0);
     const nativeDashboard={staticUnknownProgress:true,spanReflow:true,doubleWidthDesktopAndCompactRtl:true,
-      wideViewTracks,cardSize,localizedSpanishDark:true,modalAndEmbeddedShell:true};
+      wideViewTracks,cardSize,cardEditor,localizedSpanishDark:true,modalAndEmbeddedShell:true};
 
     await visit(page,origin,'forms-number-field--default','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
     const spinbutton=page.getByRole('spinbutton',{name:'Temperatura objetivo',exact:true});

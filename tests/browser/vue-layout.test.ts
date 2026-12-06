@@ -1,5 +1,5 @@
 import {createApp,h,nextTick,shallowRef} from 'vue';
-import {Grid,Row,Sections,SectionsView,SectionSizePicker} from '../../packages/vue/src/index.js';
+import {Grid,Row,Sections,SectionsView,SectionSizePicker,SectionCardEditor} from '../../packages/vue/src/index.js';
 import {dashboard,dashboardView,layoutAdapterCases} from './layout-framework-fixture.js';
 
 layoutAdapterCases(async(target,initial)=>{
@@ -10,6 +10,8 @@ layoutAdapterCases(async(target,initial)=>{
  const app=createApp({render:()=>[
   h(SectionsView,{state:options.value.view??dashboardView},{default:()=>h('div',{slot:'group'},[section()])}),
   options.value.sizePicker && h(SectionSizePicker, {state: options.value.sizePicker, onRequest: options.value.onSizeRequest}),
+  options.value.editor && h(SectionCardEditor, {state: options.value.editor, open: options.value.editorOpen, onRequest: options.value.onEditorRequest},
+   {configuration: () => h('p', 'Configure card fields'), preview: () => h('p', 'Tile preview')}),
  ]});
  app.mount(target);
  return{update:async patch=>{options.value={...options.value,...patch};await nextTick();},unmount:async()=>{app.unmount();}};

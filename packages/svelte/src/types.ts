@@ -198,12 +198,23 @@ export interface PageActionsProps extends Pick<HTMLAttributes<HTMLElement>,'id'|
 import type {ProgressState} from '@vypdev/ha-ui/progress-contracts';
 export interface ProgressProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'|'style'|'lang'|'dir'>{state:ProgressState;}
 
-import type {SectionsState, SectionsViewState, SectionSizePickerState} from '@vypdev/ha-ui/sections-contracts';
-import type {SectionSizeEvent} from '@vypdev/ha-ui/sections';
+import type {SectionsState, SectionsViewState, SectionSizePickerState, SectionCardEditorState} from '@vypdev/ha-ui/sections-contracts';
+import type {SectionSizeEvent, SectionCardEditorEvent} from '@vypdev/ha-ui/sections';
 
 export interface SectionSizePickerProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'class' | 'style' | 'lang' | 'dir'> {
   state: SectionSizePickerState;
   onRequest?: (event: SectionSizeEvent) => void;
+}
+
+export interface SectionCardEditorProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'class' | 'style' | 'lang' | 'dir'> {
+  state: SectionCardEditorState;
+  open: boolean;
+  configuration?: Snippet;
+  visibility?: Snippet;
+  preview?: Snippet;
+  code?: Snippet;
+  help?: Snippet;
+  onRequest?: (event: SectionCardEditorEvent) => void;
 }
 export interface SectionsProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'class' | 'style' | 'lang' | 'dir'> {state: SectionsState; cards?: Readonly<Record<string, Snippet>>;}
 export interface SectionsViewProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'class' | 'style' | 'lang' | 'dir'> {

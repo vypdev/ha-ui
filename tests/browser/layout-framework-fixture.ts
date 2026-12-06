@@ -3,15 +3,17 @@ import {page} from 'vitest/browser';
 import {gridState,rowState,type GridState,type RowState} from '../../packages/core/src/layout-contracts.js';
 import {registerGrid,registerRow} from '../../packages/core/src/components/layout.js';
 
-import {registerSections,registerSectionsView,registerSectionSizePicker,type SectionSizeEvent} from '../../packages/core/src/components/sections.js';
+import {registerSections,registerSectionsView,registerSectionSizePicker,registerSectionCardEditor,
+ type SectionSizeEvent,type SectionCardEditorEvent} from '../../packages/core/src/components/sections.js';
 import {sectionsState, sectionsViewState, sectionSizePickerState, type SectionsState, type SectionsViewState,
-  type SectionSizePickerState} from '../../packages/core/src/sections-contracts.js';
+  type SectionSizePickerState, sectionCardEditorState, type SectionCardEditorState} from '../../packages/core/src/sections-contracts.js';
 
 export const dashboard = sectionsState({label: 'Dashboard', items: [{id: 'main', columns: 12}]});
 export const dashboardView = sectionsViewState({label: 'Household dashboard', items: [{id: 'group', columns: 2}]});
 
 export interface LayoutOptions{dashboard?: SectionsState;view?: SectionsViewState;grid:GridState;row:RowState;project:boolean;onReview:()=>void;
- sizePicker?: SectionSizePickerState; onSizeRequest?: (event: SectionSizeEvent) => void;}
+ sizePicker?: SectionSizePickerState; onSizeRequest?: (event: SectionSizeEvent) => void;
+ editor?: SectionCardEditorState; editorOpen?: boolean; onEditorRequest?: (event: SectionCardEditorEvent) => void;}
 type Mount={update(patch:Partial<LayoutOptions>):Promise<void>;unmount():Promise<void>;};
 
 export function layoutAdapterCases(mount:(target:HTMLElement,initial:LayoutOptions)=>Promise<Mount>):void{
@@ -75,5 +77,33 @@ export function layoutAdapterCases(mount:(target:HTMLElement,initial:LayoutOptio
    expect(nextRequest).toHaveBeenCalledTimes(1);
   } finally {await app.unmount();}
   expect(target.querySelector('vyp-ha-section-size-picker')).toBeNull();
+ });
+ test('projects and updates the editor while keeping close requests controlled', async () => {
+  registerGrid(); registerRow(); registerSections(); registerSectionsView(); registerSectionCardEditor();
+  const target = document.createElement('main');
+  document.body.append(target);
+  const editor = sectionCardEditorState({title: 'Configure tile'});
+  const request = vi.fn((event: SectionCardEditorEvent) => event.preventDefault());
+  const app = await mount(target, {grid: gridState({}), row: rowState({label: 'Tasks'}), project: false,
+   onReview: vi.fn(), editor, editorOpen: true, onEditorRequest: request});
+  const host = target.querySelector('vyp-ha-section-card-editor')!;
+  try {
+   const dialog = page.getByRole('dialog', {name: 'Configure tile'});
+   await expect.element(page.getByText('Configure card fields')).toBeVisible();
+   await expect.element(page.getByText('Tile preview')).toBeVisible();
+   await page.getByRole('button', {name: 'Cancel', exact: true}).click();
+   expect(request.mock.lastCall?.[0].defaultPrevented).toBe(true);
+   expect(host.open).toBe(true);
+   const nested = host.querySelector('[slot=configuration]')!;
+   nested.dispatchEvent(new CustomEvent('ha-section-card-editor-request', {bubbles: true, composed: true}));
+   expect(request).toHaveBeenCalledTimes(1);
+   await app.update({editorOpen: false, onEditorRequest: undefined});
+   await expect.element(dialog).not.toBeInTheDocument();
+   expect(target.querySelector('vyp-ha-section-card-editor')).toBe(host);
+   await app.update({editorOpen: true});
+   await page.getByRole('button', {name: 'Cancel', exact: true}).click();
+   expect(request).toHaveBeenCalledTimes(1);
+  } finally {await app.unmount();}
+  expect(target.querySelector('vyp-ha-section-card-editor')).toBeNull();
  });
 }

@@ -1,4 +1,5 @@
 import {presentationText} from './presentation-text.js';
+import type {DialogAction} from './dialog-contracts.js';
 
 export const SECTION_COLUMNS = 12;
 const MAX_VIEW_COLUMNS = 128;
@@ -64,6 +65,35 @@ const sizePickerLabels = {
   fullWidth: 'Full width', autoHeight: 'Fit to content',
 };
 
+const editorPanels = ['configuration', 'visibility', 'layout'] as const;
+export type SectionCardEditorPanel = typeof editorPanels[number];
+
+const editorLabels = {
+  configuration: 'Configuration', visibility: 'Visibility', layout: 'Layout',
+  recommended: 'Use recommended size', recommendation: '', autoHeightHelp: 'Fit the card height to its content',
+  fullWidthHelp: 'Always span the entire section, regardless of its size', preview: 'Preview',
+  showCode: 'Show code editor', showVisual: 'Show visual editor', close: 'Close', cancel: 'Cancel',
+  save: 'Save', saving: 'Saving…',
+};
+
+export interface SectionCardEditorState {
+  readonly title: string;
+  readonly picker: SectionSizePickerState;
+  /** Null represents the card's recommended dimensions, inherited from picker.size. */
+  readonly size: SectionCardSize | null;
+  readonly initialPanel: SectionCardEditorPanel;
+  readonly codeEnabled: boolean;
+  readonly dirty: boolean;
+  readonly saveDisabled: boolean;
+  readonly pending: boolean;
+  readonly guardDismiss: boolean;
+  readonly labels: Readonly<typeof editorLabels>;
+}
+
+export type SectionCardEditorRequest =
+  | {readonly type: 'dialog'; readonly action: DialogAction}
+  | {readonly type: 'layout'; readonly size: SectionCardSize | null};
+
 export class SectionsInputError extends Error {
   readonly code = 'invalid_sections';
 
@@ -102,6 +132,23 @@ export function sectionSizePickerState(raw: unknown): SectionSizePickerState {
     || Object.values(copy).some(label => !presentationText(label, 256))) throw new SectionsInputError();
   return Object.freeze({size: Object.freeze({columns, rows}), precise, columnCount, rowCount,
     minColumns, maxColumns, minRows, maxRows, autoRows, labels: Object.freeze(copy)});
+}
+
+export function sectionCardEditorState(raw: unknown): SectionCardEditorState {
+  const {title, picker = {}, size = null, initialPanel = 'configuration', codeEnabled = false,
+    dirty = false, saveDisabled = false, pending = false, guardDismiss = false, labels = {}} =
+    record(raw, ['title', 'picker', 'size', 'initialPanel', 'codeEnabled', 'dirty', 'saveDisabled', 'pending', 'guardDismiss', 'labels']);
+  const copy = {...editorLabels, ...record(labels, Object.keys(editorLabels))};
+  if (!presentationText(title, 256) || !editorPanels.includes(initialPanel as SectionCardEditorPanel)
+    || typeof codeEnabled !== 'boolean' || typeof dirty !== 'boolean' || typeof saveDisabled !== 'boolean' || typeof pending !== 'boolean'
+    || typeof guardDismiss !== 'boolean'
+    || Object.entries(copy).some(([key, value]) => !presentationText(value, 256, key === 'recommendation'))) {
+    throw new SectionsInputError();
+  }
+  const recommendation = sectionSizePickerState(picker);
+  const customSize = size === null ? null : sectionSizePickerState({...recommendation, size}).size;
+  return Object.freeze({title, picker: recommendation, size: customSize, initialPanel: initialPanel as SectionCardEditorPanel,
+    codeEnabled, dirty, saveDisabled, pending, guardDismiss, labels: Object.freeze(copy)});
 }
 
 function uniqueId(id: unknown, ids: Set<string>): id is string {

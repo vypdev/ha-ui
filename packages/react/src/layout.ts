@@ -1,6 +1,6 @@
 'use client';
-import type {SectionsState, SectionsViewState, SectionSizePickerState} from '@vypdev/ha-ui/sections-contracts';
-import type {HaSections, HaSectionsView, HaSectionSizePicker, SectionSizeEvent} from '@vypdev/ha-ui/sections';
+import type {SectionsState, SectionsViewState, SectionSizePickerState, SectionCardEditorState} from '@vypdev/ha-ui/sections-contracts';
+import type {HaSections, HaSectionsView, HaSectionSizePicker, SectionSizeEvent, HaSectionCardEditor, SectionCardEditorEvent} from '@vypdev/ha-ui/sections';
 import {createElement,useLayoutEffect,useRef,type HTMLAttributes,type ReactNode} from 'react';
 import type {GridState,RowState} from '@vypdev/ha-ui/layout-contracts';
 import type {HaGrid,HaRow} from '@vypdev/ha-ui/layout';
@@ -61,4 +61,32 @@ export function SectionSizePicker({state, onRequest, ...attributes}: SectionSize
     return () => host.removeEventListener('ha-section-size-request', handle);
   }, [ref, onRequest]);
   return createElement('vyp-ha-section-size-picker', {...attributes, ref});
+}
+
+export interface SectionCardEditorProps extends HostAttributes {
+  state: SectionCardEditorState;
+  open: boolean;
+  configuration?: ReactNode;
+  visibility?: ReactNode;
+  preview?: ReactNode;
+  code?: ReactNode;
+  help?: ReactNode;
+  onRequest?: (event: SectionCardEditorEvent) => void;
+}
+
+export function SectionCardEditor({state, open, configuration, visibility, preview, code, help, onRequest, ...attributes}: SectionCardEditorProps) {
+  const ref = useHost<HaSectionCardEditor, SectionCardEditorState>(state);
+  useLayoutEffect(() => {ref.current!.open = open;}, [ref, open]);
+  useLayoutEffect(() => {
+    const host = ref.current!;
+    const handle = (event: SectionCardEditorEvent) => {
+      if (event.composedPath()[0] === host) onRequest?.(event);
+    };
+    host.addEventListener('ha-section-card-editor-request', handle);
+    return () => host.removeEventListener('ha-section-card-editor-request', handle);
+  }, [ref, onRequest]);
+  const slots = Object.entries({configuration, visibility, preview, code, help})
+    .filter(([, content]) => content !== undefined)
+    .map(([slot, content]) => createElement('div', {key: slot, slot}, content));
+  return createElement('vyp-ha-section-card-editor', {...attributes, ref}, slots);
 }

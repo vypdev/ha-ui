@@ -79,6 +79,7 @@ export class HaDialog extends LitElement {
    --wa-focus-ring-offset:-4px;--ha-color-fill-primary-normal-resting:color-mix(in srgb,currentColor 10%,transparent);}
   .close svg{display:block;width:24px;height:24px;fill:currentColor;}
   .heading{min-width:0;padding:10px 4px;}.title,.subtitle,.description{margin:0;overflow-wrap:anywhere;}
+  .header-actions{display:flex;align-items:center;margin-inline-start:auto;}
   .title{font-family:inherit;font-size:var(--ha-dialog-header-title-font-size,var(--ha-font-size-xl,20px));font-weight:var(--ha-dialog-header-title-font-weight,500);line-height:var(--ha-dialog-header-title-line-height,1.2);color:var(--ha-dialog-header-title-color,inherit);}
   .subtitle{font-size:var(--ha-font-size-m,14px);line-height:var(--ha-line-height-normal,1.6);color:var(--vyp-ha-text-secondary,var(--ha-dialog-header-subtitle-color,var(--secondary-text-color,#595959)));}
   .content-wrapper{position:relative;display:flex;flex-direction:column;flex:1 1 auto;min-height:0;}
@@ -267,7 +268,8 @@ export class HaDialog extends LitElement {
    <div class="sheet-handle" aria-hidden="true"></div>
    <header class="header" part="header"><vyp-ha-button class="close" part="close" .state=${buttonState({label:state.closeLabel,variant:'plain',iconOnly:true})}
     @ha-press-request=${(event:Event)=>this.#fromButton('close',state,event)}><svg slot="leading" viewBox="0 0 24 24" aria-hidden="true"><path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12Z"></path></svg></vyp-ha-button>
-    <div class="heading"><h2 id="dialog-title" class="title" part="title">${state.title}</h2>${state.subtitle?html`<p class="subtitle" part="subtitle">${state.subtitle}</p>`:nothing}</div>
+    <div class="heading"><h2 id="dialog-title" class="title" part="title">${state.titleSlot?html`<slot name="title">${state.title}</slot>`:state.title}</h2>${state.subtitle?html`<p class="subtitle" part="subtitle">${state.subtitle}</p>`:nothing}</div>
+    <div class="header-actions" part="header-actions"><slot name="header-actions"></slot></div>
    </header>
    <div class="content-wrapper scroll-fades"><div class="body" part="body" @scroll=${this.#syncScroll}><div class="content">
     ${state.description?html`<p id="dialog-description" class="description">${state.description}</p>`:nothing}<slot></slot>

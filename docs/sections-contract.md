@@ -138,3 +138,41 @@ and remember custom values across those switches.
 The control sizes follow the card layout editor measured in Home Assistant
 20261125.4. The preview is 242 px tall with eight rows. Each axis is 36 px thick
 and separated from the preview by an 8 px gap. [Grid size picker source](https://github.com/home-assistant/frontend/blob/20261125.4/src/components/ha-grid-size-picker.ts)
+
+## Card editor dialog
+
+Register `registerSectionCardEditor()` from `@vypdev/ha-ui/sections`. The resulting
+`vyp-ha-section-card-editor` uses the large Home Assistant dialog with a
+side-by-side preview on desktop and a stacked preview on narrow viewports. It
+provides Configuration, Visibility and Layout tabs and keeps projected fields
+mounted when switching tabs or opening the optional code view.
+
+Create display state with `sectionCardEditorState()`. Set `picker` to the card's
+recommended dimensions and its per-card limits, using `sectionSizePickerState()`.
+The current custom dimensions go in `size`. Set `size: null` for the recommended
+mode. The editor initially hides custom controls in that mode. Switching to
+custom controls reveals the default dimensions. The first size change proposes
+an override. Resetting to recommended proposes `size: null`. Turning off full
+width or automatic height restores the card's defaults.
+
+Project the integration's own controls into the `configuration`, `visibility`,
+`preview`, `code` and `help` slots. Set `codeEnabled` when you supply a code
+editor. Use the title to expand the dialog or Ctrl/Command+Shift+Y to switch
+between the visual and code views. The
+app provides the preview and owns its edit model, including parsing code and
+applying visibility rules. The Layout tab contains the reusable size picker.
+
+Listen for the cancelable, bubbling `ha-section-card-editor-request`. Its detail
+is either `{type: 'layout', size}` or `{type: 'dialog', action}`. Update the draft
+on layout requests. Set `dirty: true` once the draft changes and `saveDisabled: true` while the
+draft is invalid. The backdrop leaves a dirty draft open. Set `pending: true` during a save to show the busy state and block
+repeat confirmations. The app closes the dialog by setting `open` to false after
+accepting Save, Cancel, or another dismissal. Set `guardDismiss` to intercept
+Escape and backdrop dismissal. The editor returns focus to the launcher on
+close. A new opening starts on `initialPanel`, which defaults to Configuration.
+
+React and Svelte expose `SectionCardEditor` with `onRequest`. Vue and Angular
+expose `request`. React passes the projected views as props, Svelte as snippets,
+Vue as named slots, and Angular through HTML slot attributes. The
+[Card Editor stories](../stories/sections.stories.ts) show draft previews, layout,
+a sample visibility condition, and a projected code editor.

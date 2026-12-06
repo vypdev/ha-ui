@@ -3,14 +3,15 @@ import '@vypdev/ha-ui/theme.css';
 import {cardState} from '@vypdev/ha-ui/card-contracts';
 import {headingState, stateDisplayState, tileState} from '@vypdev/ha-ui/dashboard-contracts';
 import {sectionsState, sectionsViewState, SECTION_COLUMNS, sectionSizePickerState,
-  type SectionCardSize, type SectionSizeRequest} from '@vypdev/ha-ui/sections-contracts';
+  type SectionCardSize, type SectionSizeRequest, type SectionCardEditorPanel} from '@vypdev/ha-ui/sections-contracts';
 import type {SectionSizeEvent} from '@vypdev/ha-ui/sections';
 import type {SwitchChangeEvent} from '@vypdev/ha-ui/switch';
 import {switchState} from '@vypdev/ha-ui/switch-contracts';
 import {catalogExample} from './catalog-example.js';
 import {catalogSettings} from './catalog-state.js';
 
-export interface SectionsArgs {masonry: boolean; rtl: boolean; compact: boolean; double: boolean; view: boolean; dense: boolean}
+export interface SectionsArgs {masonry: boolean; rtl: boolean; compact: boolean; double: boolean; view: boolean; dense: boolean;
+  editorPanel?: SectionCardEditorPanel}
 export const initialArgs: SectionsArgs = {masonry: false, rtl: false, compact: false, double: false, view: false, dense: false};
 const copy = {
   en: {dashboard: 'Home overview', climate: 'Climate', temperature: '21 °C · Heating', lighting: 'Lighting', lights: '3 lights on', energy: 'Energy', usage: '4.8 kWh today', security: 'Entry', door: 'Front door closed'},

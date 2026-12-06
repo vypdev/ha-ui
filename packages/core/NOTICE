@@ -7,6 +7,13 @@ https://github.com/home-assistant/frontend/blob/20261125.4/src/panels/lovelace/e
 The component uses controlled proposals, Pointer Events, logical direction,
 and authored grid icons. See LICENSES/Home-Assistant-Apache-2.0.txt.
 
+The Sections card editor modal adapts pane geometry and sizing controls from
+Home Assistant frontend 20261125.4, Apache License 2.0:
+https://github.com/home-assistant/frontend/blob/20261125.4/src/panels/lovelace/editor/card-editor/hui-dialog-edit-card.ts
+https://github.com/home-assistant/frontend/blob/20261125.4/src/panels/lovelace/editor/card-editor/hui-card-layout-editor.ts
+The modal composes local dialog, tabs, switches and a size picker with
+application-projected configuration, visibility, code and preview content.
+
 Menu appearance adapts Home Assistant frontend 20261028.8 ha-dropdown and
 ha-dropdown-item, Apache License 2.0:
 https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-dropdown.ts

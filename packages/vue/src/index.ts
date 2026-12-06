@@ -33,7 +33,7 @@ export {Select} from './select.js';
 export {Checkbox} from './checkbox.js';
 export {Dialog} from './dialog.js';
 export {Card} from './card.js';
-export {Grid,Row,Sections,SectionsView,SectionSizePicker} from './layout.js';
+export {Grid,Row,Sections,SectionsView,SectionSizePicker,SectionCardEditor} from './layout.js';
 export {Feedback} from './feedback.js';
 
 export {TextArea} from './text-area.js';
