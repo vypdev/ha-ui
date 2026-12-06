@@ -16,6 +16,15 @@
 
 :where([data-vyp-ha-registry])[data-vyp-ha-context=standalone] .vyp-ha-registry-device-list::part(frame) {border-block-end: 0;}
 
+:where([data-vyp-ha-registry] .vyp-ha-registry-content[data-vyp-ha-registry-standalone]) .vyp-ha-registry-device-list[data-vyp-ha-registry-list] {
+  --ha-data-table-frame-backdrop: var(--primary-background-color);
+}
+
+:where([data-vyp-ha-registry] .vyp-ha-registry-content[data-vyp-ha-registry-standalone]) .vyp-ha-registry-device-list[data-vyp-ha-registry-list]::part(frame) {
+  --_registry-corner-radius: var(--ha-border-radius-sm, 4px);
+  clip-path: inset(0 0 var(--_registry-frame-clip-end, 0px) round 0 0 var(--_registry-corner-radius) var(--_registry-corner-radius));
+}
+
 /* Keep the action in view when the registry's minimum height exceeds the window. */
 :where([data-vyp-ha-registry]) vyp-ha-app-shell:has(> .vyp-ha-registry-content[data-vyp-ha-registry-standalone])::part(floating-actions) {
   position: fixed;
@@ -131,6 +140,10 @@
   :where([data-vyp-ha-registry])[data-vyp-ha-context=standalone] .vyp-ha-registry-device-list {
     --ha-data-table-frame-max-height: max(128px, calc(100dvh - 3 * var(--header-height, 56px) - 2px
       - var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))));
+  }
+  :where([data-vyp-ha-registry] .vyp-ha-registry-content[data-vyp-ha-registry-standalone]) .vyp-ha-registry-device-list[data-vyp-ha-registry-list] {
+    /* The mobile navigation covers the table's last border pixel. */
+    --_registry-frame-clip-end: -1px;
   }
   :where([data-vyp-ha-registry]) .vyp-ha-registry-device-list[data-vyp-ha-registry-list]::part(scroll) {
     padding-block-end: 104px;

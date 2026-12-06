@@ -103,6 +103,7 @@ export class HaDataTable extends LitElement {
       inline-size: 34px; block-size: 32px;
       border-color: transparent; border-radius: var(--ha-assist-chip-container-shape, 10px);
     }
+    vyp-ha-search-filters::part(results) { background-color: var(--ha-data-table-frame-backdrop, transparent); }
     vyp-ha-search-filters .table-toolbar-icon::after { content: ''; position: absolute; inset: -7px -6px; }
     .table-tools vyp-ha-menu::part(trigger-surface) { border-color: transparent; }
     .table-tools vyp-ha-menu::part(trigger-surface)::after,

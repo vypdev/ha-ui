@@ -1776,9 +1776,14 @@ async function exerciseRegistryScroll(page: Page, parent: string, url: string) {
     const query = scope.getByRole('searchbox', {name: 'Search devices'});
     await body.waitFor();
     const surface = await assertRegistrySurface(scope);
+    const clip = await table.locator('[part=frame]').evaluate(element => getComputedStyle(element).clipPath);
     if (framed) {
+      assert.equal(clip, 'none');
       const actions = scope.locator('vyp-ha-app-shell').locator('[part=floating-actions]');
       assert.equal(await actions.evaluate(element => getComputedStyle(element).position), 'absolute');
+    } else {
+      assert.match(clip, /^inset\(.* round 0px 0px 4px 4px\)$/u);
+      assert.equal(clip.includes('-1px'), width <= 870);
     }
     assert.equal(await table.getByRole('button', {name: 'Next page'}).count(), 0);
     assert.equal(await scope.locator('.data-row').count(), 62);

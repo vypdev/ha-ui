@@ -90,6 +90,8 @@ few rows. The body uses the available space and can scroll horizontally below
 the last result.
 The body still honors `--ha-data-table-max-height`. Set it to `none` when the
 frame sets the only height limit.
+Use `--ha-data-table-frame-backdrop` to set the surface behind the frame of an
+integrated table. It defaults to transparent and is visible at clipped corners.
 The desktop registry example uses the standalone or Ingress viewport to set
 the table height below its toolbars. Ingress measures the frame's own
 viewport. A registry mounted in the same document can grow in document flow.
