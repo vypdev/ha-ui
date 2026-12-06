@@ -2188,6 +2188,21 @@ async function exercisePackedRegistryStyles(page: Page, url: string) {
     assert.equal(await floating.evaluate(element => getComputedStyle(element).position), context === 'standalone' ? 'fixed' : 'absolute');
     const scroll = shell.locator('vyp-ha-data-table [part=scroll]');
     assert.equal(await scroll.evaluate(element => getComputedStyle(element).scrollPaddingBlockEnd), context === 'standalone' ? '104px' : '80px');
+    const reading = shell.getByRole('cell', {name: 'North wing · غرفة المعيشة', exact: true});
+    const control = shell.getByRole('button', {name: 'Copy meter reading', exact: true});
+    const projected = shell.locator('[role="cell"]:has(slot[name="cell-reading:garage"])');
+    const blockPadding = (locator: Locator) => locator.evaluate(element => {
+      const style = getComputedStyle(element);
+      return [style.paddingBlockStart, style.paddingBlockEnd];
+    });
+    for (const [width, height, padding] of [[1280, 60, '8px'], [390, 72, '4px']] as const) {
+      await page.setViewportSize({width, height: 560});
+      assert.deepEqual(await blockPadding(reading), ['0px', '0px']);
+      assert.deepEqual(await blockPadding(projected), [padding, padding]);
+      assert.equal(await reading.evaluate(element => element.closest('[role=row]')?.getBoundingClientRect().height), height);
+    }
+    await control.click();
+    assert.equal(await control.textContent(), 'Copied');
     await shell.getByRole('button', {name: 'Garage meter', exact: true}).press('Enter');
     const detail = shell.locator('.vyp-ha-registry-columns');
     await detail.getByRole('heading', {name: 'Electricity', exact: true}).waitFor();
@@ -2224,7 +2239,9 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     <div id="consumer" data-vyp-ha-registry>
       <vyp-ha-app-shell>
         <div class="vyp-ha-registry-content">
-          <vyp-ha-data-table class="vyp-ha-registry-device-list" data-vyp-ha-registry-list></vyp-ha-data-table>
+          <vyp-ha-data-table class="vyp-ha-registry-device-list" data-vyp-ha-registry-list>
+            <button type="button" slot="cell-reading:garage" aria-label="Copy meter reading">Copy</button>
+          </vyp-ha-data-table>
           <section class="vyp-ha-registry-device-detail" hidden>
             <div class="vyp-ha-registry-columns"><div><vyp-ha-card>Garage meter</vyp-ha-card></div></div>
           </section>
@@ -2256,15 +2273,22 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
       registerAppShell(); registerDataTable(); registerCard(); registerButton(); registerDialog(); registerField();
       const app = document.querySelector('#consumer');
       const context = new URLSearchParams(location.search).get('context');
-      mountAppearance(app, context, {version: 1, revision: 0, locale: 'en', theme: 'light'});
+      mountAppearance(app, context, {version: 1, revision: 0, locale: 'en', theme: 'light',
+        direction: context === 'embedded' ? 'rtl' : 'ltr'});
       const shell = app.querySelector('vyp-ha-app-shell');
       const viewport = app.querySelector('.vyp-ha-registry-content');
       viewport.toggleAttribute('data-vyp-ha-registry-standalone', context === 'standalone');
       shell.state = shellState({title: 'Meters', context});
       const table = app.querySelector('vyp-ha-data-table');
-      table.state = dataTableState({label: 'Meters', columns: [{id: 'name', label: 'Name'}], primary: 'name',
-        rows: [{id: 'garage', openable: true, cells: {name: 'Garage meter'}}],
+      table.state = dataTableState({label: 'Meters', columns: [
+        {id: 'name', label: 'Name', minWidth: 140},
+        {id: 'zone', label: 'Zone', minWidth: 140, showNarrow: true},
+        {id: 'reading', label: 'Reading', width: 100, narrowWidth: 100, showNarrow: true, projected: true},
+      ], primary: 'name',
+        rows: [{id: 'garage', openable: true, cells: {name: 'Garage meter', zone: 'North wing · غرفة المعيشة'}}],
         search: {label: 'Meter list', searchLabel: 'Search meters'}});
+      const copyReading = table.querySelector('button');
+      copyReading.addEventListener('click', () => {copyReading.textContent = 'Copied';});
       const add = app.querySelector('#add');
       add.state = buttonState({label: 'Add meter', size: 'large'});
       const edit = app.querySelector('#edit');
@@ -2511,7 +2535,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     assert.deepEqual(dataRequests, []);
     assert.deepEqual([...requestOrigins].sort(), [parent, new URL(url).origin].sort());
     const receipt = {production: true, engine: browser.browserType().name(), pages: ['list', 'detail', 'edit'], standalone: true, separatelyServedFrame: true, sameDocument: true,
-      packagedRegistryStyles: {independentConsumer: true, standalone: true, embedded: true, scopedToOptInRoot: true, editorReturnsFocus: true},
+      packagedRegistryStyles: {independentConsumer: true, standalone: true, embedded: true, scopedToOptInRoot: true, editorReturnsFocus: true,
+        proportionalCells: {widths: [390, 1280], directions: ['ltr', 'rtl'], localizedPlainText: true, projectedControl: true}},
       arabicAppearance: {standaloneWidths: [360, 1280], defaultRtl: true, explicitLtr: true,
         localizedEditorAndPicker: true, framedDraftAndFocusPreserved: true, sameDocumentNeighborIsolated: true},
       standaloneSidebar: {desktopWidths: [256, 56], keyboardCollapseAndExpand: true, stableFocus: true, accessibleLinkNames: true,

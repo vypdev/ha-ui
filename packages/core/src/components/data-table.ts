@@ -302,6 +302,8 @@ export class HaDataTable extends LitElement {
       }
       .frame[data-integrated] .summary { display: block; margin-block-start: 2px; }
     }
+    /* Match the registry's one-line text clip inside the centered row. */
+    .frame[data-integrated][data-flex-columns] .cell[data-text-cell] { padding-block: 0; }
     /* Plain text keeps its ellipsis without a scrollable cell. */
     .frame[data-flex-columns] .data-row .cell[data-text-cell]:dir(ltr) { overflow: clip; }
   `;
