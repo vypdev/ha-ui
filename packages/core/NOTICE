@@ -325,6 +325,13 @@ Data table geometry and compact row composition reference Home Assistant fronten
 License, Version 2.0, at https://github.com/home-assistant/frontend/tree/20261028.8.
 Table glyph paths follow materialdesignicons.com (Pictogrammers), Apache 2.0.
 
+The optional registry stylesheet composes the kit's public elements using
+measurements of Home Assistant frontend 20261028.8 (Apache-2.0). The layout
+references include the device detail, editor and subpage table:
+https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/config/devices/ha-config-device-page.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/config/devices/ha-config-devices-dashboard.ts
+Registry data, routing and actions belong to each consuming application.
+
 Search and filter pane composition references Home Assistant frontend 20261028.8
 (Apache License, Version 2.0):
 https://github.com/home-assistant/frontend/blob/20261028.8/src/layouts/hass-tabs-subpage-data-table.ts

@@ -75,10 +75,10 @@ function batteryPath(value: number | boolean, charging: boolean) {
 export function createDeviceBrandSelector(document: Document, catalog: readonly DeviceBrand[],
   accept: (brand: DeviceBrand) => void, close: () => void) {
   const element = document.createElement('vyp-ha-dialog');
-  element.className = 'reference-brand-dialog';
+  element.className = 'vyp-ha-registry-brand-dialog';
   const search = document.createElement('vyp-ha-search-filters');
   const list = document.createElement('vyp-ha-list');
-  list.className = 'reference-brand-results';
+  list.className = 'vyp-ha-registry-brand-results';
   search.append(list);
   element.append(search);
 
@@ -161,7 +161,7 @@ export function createDeviceBrandSelector(document: Document, catalog: readonly 
 export function createDeviceList(document: Document, navigate: (route: Route) => void, appearance: 'registry' | undefined,
   catalog: RegistryFilterCatalog | undefined, getLabels: (copy: Copy) => readonly RegistryLabel[]) {
   const element = document.createElement('vyp-ha-data-table');
-  element.className = 'reference-device-list';
+  element.className = 'vyp-ha-registry-device-list';
   const searchMenu = createMenu();
   const headerMenu = createMenu();
   const headerActions = document.createElement('div');
@@ -176,7 +176,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
   const registry = appearance === 'registry';
   const registryFilters = registry ? createRegistryFilters(catalog, getLabels) : undefined;
   const labelRows = registry ? createRegistryLabelRows(document, element) : undefined;
-  element.toggleAttribute('data-reference-registry-list', registry);
+  element.toggleAttribute('data-vyp-ha-registry-list', registry);
   const defaultSort: DataTableSort | null = registry ? {column: 'name', direction: 'ascending'} : null;
   let sort = defaultSort;
   let groupBy: string | null = null;
@@ -238,7 +238,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
       if (batteries.get(id)?.signature === signature) continue;
       batteries.get(id)?.element.remove();
       const battery = document.createElement('span');
-      battery.className = 'reference-battery';
+      battery.className = 'vyp-ha-registry-battery';
       battery.slot = `cell-battery:${id}`;
       if (typeof value === 'number') {
         const label = formatStateDisplay(stateDisplayState({locale, state: {kind: 'number', value, unit: '%'}}));
@@ -255,7 +255,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
       battery.append(svg);
       if (typeof value === 'boolean' || charging) {
         const status = document.createElement('span');
-        status.className = 'reference-battery-status';
+        status.className = 'vyp-ha-registry-battery-status';
         status.textContent = charging ? copy.batteryCharging : value ? copy.batteryLow : copy.batteryNormal;
         battery.append(status);
       }
@@ -288,7 +288,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
       let note = parents.get(id);
       if (!note) {
         note = document.createElement('div');
-        note.className = 'reference-device-parent-name';
+        note.className = 'vyp-ha-registry-device-parent-name';
         note.slot = `row-extra-${id}`;
         element.prepend(note);
         parents.set(id, note);
@@ -335,7 +335,7 @@ export function createDeviceList(document: Document, navigate: (route: Route) =>
         let icon = metadataCells.get(slot);
         if (!icon) {
           icon = document.createElement('span');
-          icon.className = 'reference-registry-status';
+          icon.className = 'vyp-ha-registry-status';
           icon.slot = slot;
           icon.tabIndex = 0;
           icon.setAttribute('role', 'img');

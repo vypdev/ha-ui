@@ -59,17 +59,17 @@ function createFields(document: Document, editable: boolean, catalog?: RegistryF
 function createRegistrationFields(document: Document, change: (value: Partial<Pick<DeviceRegistration, 'labels' | 'enabled'>>) => void,
   openLabel: (detail: SelectActionDetail) => void) {
   const labels = document.createElement('vyp-ha-select');
-  labels.className = 'reference-registry-labels';
+  labels.className = 'vyp-ha-registry-labels';
   labels.name = 'labels';
   const availability = document.createElement('div');
-  availability.className = 'reference-registry-switch';
+  availability.className = 'vyp-ha-registry-switch';
   const enable = document.createElement('vyp-ha-switch');
   enable.name = 'enabled';
   const summary = document.createElement('div');
   summary.setAttribute('aria-hidden', 'true');
   const name = document.createElement('div');
   const description = document.createElement('div');
-  description.className = 'reference-device-secondary';
+  description.className = 'vyp-ha-registry-device-secondary';
   summary.append(name, description);
   availability.append(enable, summary);
 
@@ -125,22 +125,22 @@ function createRegistrationFields(document: Document, change: (value: Partial<Pi
 export function createDeviceDetail(document: Document, toggle: (id: string, checked: boolean) => void,
   navigate: (route: Route) => void, catalog?: RegistryFilterCatalog, onDeviceAction?: (deviceId: string, actionId: string) => boolean | void) {
   const element = document.createElement('div');
-  element.className = 'reference-device-detail';
+  element.className = 'vyp-ha-registry-device-detail';
   const entity = document.createElement('div');
-  entity.className = 'reference-device-entity';
+  entity.className = 'vyp-ha-registry-device-entity';
   const areaLink = document.createElement('a');
-  areaLink.className = 'reference-device-area';
+  areaLink.className = 'vyp-ha-registry-device-area';
   const areaIcon = icon(document, registryAreaPath);
   const areaLabel = document.createElement('span');
   areaLink.append(areaIcon, areaLabel);
   const brand = document.createElement('span');
-  brand.className = 'reference-device-brand';
+  brand.className = 'vyp-ha-registry-device-brand';
   const entityText = document.createElement('span');
   brand.append(entityText);
   const logo = createRegistryArtwork(document, brand);
   entity.append(areaLink, brand);
   const grid = document.createElement('vyp-ha-grid');
-  grid.className = 'reference-device-cards';
+  grid.className = 'vyp-ha-registry-device-cards';
   grid.state = gridState({columns: 3, minColumnWidth: 320});
   const identity = document.createElement('vyp-ha-card');
   const registryView = createRegistryView(document, identity, toggle, navigate, onDeviceAction);
@@ -149,7 +149,7 @@ export function createDeviceDetail(document: Document, toggle: (id: string, chec
   const currentReading = document.createElement('vyp-ha-tile');
   const fields = createFields(document, false, catalog);
   const fieldGroup = document.createElement('div');
-  fieldGroup.className = 'reference-device-fields';
+  fieldGroup.className = 'vyp-ha-registry-device-fields';
   fieldGroup.append(fields.name, fields.area);
   const registrationInfo = document.createElement('div');
   const model = document.createElement('div');
@@ -158,8 +158,8 @@ export function createDeviceDetail(document: Document, toggle: (id: string, chec
   const status = document.createElement('div');
   const parent = createRelationship();
   const via = createRelationship();
-  model.className = manufacturer.className = 'reference-device-secondary';
-  version.className = 'reference-device-version';
+  model.className = manufacturer.className = 'vyp-ha-registry-device-secondary';
+  version.className = 'vyp-ha-registry-device-version';
   registrationInfo.append(model, manufacturer, parent.row, via.row, version, status);
   identity.append(fieldGroup);
   current.append(currentReading);
@@ -171,7 +171,7 @@ export function createDeviceDetail(document: Document, toggle: (id: string, chec
     const row = document.createElement('div');
     const label = document.createElement('span');
     const link = document.createElement('a');
-    row.className = 'reference-device-relationship';
+    row.className = 'vyp-ha-registry-device-relationship';
     row.append(label, link);
     let destination: Route | undefined;
     link.addEventListener('click', event => {
@@ -211,7 +211,7 @@ export function createDeviceDetail(document: Document, toggle: (id: string, chec
     logo(registryDetail ? device.integrations ? entries[0]?.logo : device.integrationLogo : undefined, dark, brandName);
     const info = registration?.kind === 'service' ? copy.serviceInfo : copy.deviceInfo;
     identity.state = cardState({title: registration ? info : copy.identity});
-    identity.classList.toggle('reference-registry-identity', !!registryDetail);
+    identity.classList.toggle('vyp-ha-registry-identity', !!registryDetail);
     const identityBody = registration ? registrationInfo : fieldGroup;
     if (identity.firstElementChild !== identityBody) identity.replaceChildren(identityBody);
     if (registration) {
@@ -246,7 +246,7 @@ export function createDeviceEditor(document: Document, original: Device, save: S
   labelRegistry: ReturnType<typeof createLabelRegistry>, catalog?: RegistryFilterCatalog, mode: 'edit' | 'add' = 'edit') {
   const element = document.createElement('vyp-ha-dialog');
   const form = document.createElement('form');
-  form.className = 'reference-device-fields reference-editor-fields';
+  form.className = 'vyp-ha-registry-device-fields vyp-ha-registry-editor-fields';
   const {name, notes, picker, refresh: refreshFields} = createFields(document, true, catalog);
   const failure = document.createElement('vyp-ha-feedback');
   const submit = document.createElement('button');

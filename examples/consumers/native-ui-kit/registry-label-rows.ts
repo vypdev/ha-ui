@@ -24,23 +24,23 @@ export function createRegistryLabelRows(document: Document, table: HTMLElement) 
 
   function create(id: string, labels: readonly RegistryLabel[], title: string, locale: string, signature: string) {
     const element = document.createElement('div');
-    element.className = 'reference-row-labels';
+    element.className = 'vyp-ha-registry-row-labels';
     element.slot = `row-extra-${id}`;
 
     const format = new Intl.NumberFormat(locale);
     const button = document.createElement('button');
-    button.className = 'reference-label-more';
+    button.className = 'vyp-ha-registry-label-more';
     button.type = 'button';
     button.hidden = true;
 
     const popup = document.createElement('ul');
-    popup.className = 'reference-label-popover';
+    popup.className = 'vyp-ha-registry-label-popover';
     popup.popover = 'auto';
     popup.setAttribute('aria-label', title);
     button.popoverTargetElement = popup;
 
     const measure = document.createElement('div');
-    measure.className = 'reference-label-measure';
+    measure.className = 'vyp-ha-registry-label-measure';
     measure.inert = true;
     const readings = labels.map(makeChip);
     const reserve = document.createElement('span');

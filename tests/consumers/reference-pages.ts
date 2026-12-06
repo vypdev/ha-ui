@@ -261,7 +261,7 @@ async function exerciseStandalone(page: Page, url: string) {
   await hall.click();
   await page.waitForURL(hallRoute);
   await page.getByRole('heading', {name: 'Identification'}).waitFor();
-  const cards = page.locator('.reference-device-cards > vyp-ha-card');
+  const cards = page.locator('.vyp-ha-registry-device-cards > vyp-ha-card');
   assert.equal(await cards.count(), 3);
   const desktopCards = await cards.evaluateAll(elements => elements.map(element => element.getBoundingClientRect().top));
   assert.deepEqual(desktopCards, [desktopCards[0], desktopCards[0], desktopCards[0]]);
@@ -341,7 +341,7 @@ async function exerciseStandalone(page: Page, url: string) {
 async function exerciseCompactReadings(page: Page, url: string) {
   for (const [locale, direction, unavailable] of [['en', 'ltr', 'Unavailable'], ['es', 'rtl', 'No disponible']]) {
     await page.goto(`${url}?locale=${locale}&dir=${direction}`);
-    const table = page.locator('.reference-device-list');
+    const table = page.locator('.vyp-ha-registry-device-list');
     const reading = table.getByRole('cell', {name: unavailable, exact: true});
     await reading.waitFor();
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
@@ -472,11 +472,11 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   await frame.getByText('No hay ayudantes configurados', {exact: true}).waitFor();
   await frame.getByRole('link', {name: 'Dispositivos', exact: true}).click();
   await frame.getByRole('button', {name: 'Workshop temperature sensor', exact: true}).click();
-  const registry = frame.locator('.reference-registry-columns');
+  const registry = frame.locator('.vyp-ha-registry-columns');
   await registry.getByRole('heading', {name: 'Información del dispositivo', exact: true}).waitFor();
-  const activity = registry.locator('.reference-registry-activity');
+  const activity = registry.locator('.vyp-ha-registry-activity');
   await activity.getByRole('heading', {name: 'Actividad', exact: true}).waitFor();
-  const activityRow = activity.locator('.reference-activity-row').first();
+  const activityRow = activity.locator('.vyp-ha-registry-activity-row').first();
   await activityRow.press('Enter');
   const activityDialog = registry.locator('.reference-registry-activity-dialog');
   const activityDetails = activityDialog.getByRole('dialog', {name: 'Detalles de la actividad', exact: true});
@@ -487,7 +487,7 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   await page.keyboard.press('Escape');
   await activityDetails.waitFor({state: 'hidden'});
   assert.equal(await activityRow.evaluate(row => row.matches(':focus') && getComputedStyle(row).direction === 'rtl'), true);
-  const causeRow = activity.locator('.reference-activity-row').nth(1);
+  const causeRow = activity.locator('.vyp-ha-registry-activity-row').nth(1);
   await causeRow.press('Enter');
   await activityDetails.waitFor();
   const translatedTrace = activityDialog.getByRole('link', {name: 'Ver traza', exact: true});
@@ -505,7 +505,7 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   const enabledSwitch = frame.getByRole('switch', {name: 'Habilitar dispositivo', exact: true});
   await enabledSwitch.waitFor();
   assert.equal(await enabledSwitch.getAttribute('aria-describedby'), 'help');
-  const enabledDescription = frame.locator('.reference-editor-fields .reference-registry-switch .reference-device-secondary');
+  const enabledDescription = frame.locator('.vyp-ha-registry-editor-fields .vyp-ha-registry-switch .vyp-ha-registry-device-secondary');
   assert.equal(await enabledDescription.textContent(),
     'Los dispositivos y servicios deshabilitados no se mostrarán y las entidades que pertenecen a ellos también se deshabilitarán.');
   assert.equal(await enabledDescription.evaluate(node => node.scrollWidth === node.clientWidth), true);
@@ -554,7 +554,7 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   await nightLabel.focus();
   await send({...snapshot, revision: 4, palette: {primary: '#112233'}});
   await frame.locator('#configuration[data-appearance-revision="4"]').waitFor();
-  const nightChip = frame.locator('.reference-registry-labels [part=chip]').filter({hasText: 'Noche'});
+  const nightChip = frame.locator('.vyp-ha-registry-labels [part=chip]').filter({hasText: 'Noche'});
   assert.equal(await nightChip.evaluate(chip => getComputedStyle(chip, '::before').backgroundColor), 'rgb(17, 34, 51)');
   assert.equal(await nightLabel.evaluate(button => button.matches(':focus')), true);
   await frame.getByRole('button', {name: 'Cancelar', exact: true}).click();
@@ -598,7 +598,7 @@ async function exerciseStockIngressAppearance(page: Page, parent: string, url: s
   await frame.locator('#configuration[data-appearance-revision="1"][lang="en"][data-vyp-ha-theme="light"]').waitFor();
   await frame.getByRole('button', {name: device, exact: true}).click();
   await frame.getByRole('button', {name: 'Edit device', exact: true}).click();
-  const dialog = frame.locator('vyp-ha-dialog').filter({has: frame.locator('form.reference-editor-fields')});
+  const dialog = frame.locator('vyp-ha-dialog').filter({has: frame.locator('form.vyp-ha-registry-editor-fields')});
   const surface = dialog.getByRole('dialog', {name: device, exact: true});
   await surface.waitFor();
   await dialog.getByRole('textbox', {name: 'Display name'}).fill('Draft in stock Ingress');
@@ -637,7 +637,7 @@ async function exerciseStockIngressAppearance(page: Page, parent: string, url: s
 }
 
 async function assertDeviceControlLayout(scope: Locator) {
-  const controls = scope.locator('.reference-registry-active-entities').first();
+  const controls = scope.locator('.vyp-ha-registry-active-entities').first();
   await controls.locator('vyp-ha-interactive-row [part=surface]').first().waitFor();
   assert.deepEqual(await controls.evaluate(element => {
     const list = getComputedStyle(element);
@@ -656,7 +656,7 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   await page.getByRole('heading', {name: 'Device info', exact: true}).waitFor();
   await page.getByText('by Example integration', {exact: true}).waitFor();
   await page.getByText('Version 1.0.0', {exact: true}).waitFor();
-  const registry = page.locator('.reference-registry-columns');
+  const registry = page.locator('.vyp-ha-registry-columns');
   const columns = registry.locator(':scope > div');
   const titles = () => registry.locator('vyp-ha-card:visible').evaluateAll(cards => cards.map(card =>
     card.shadowRoot!.querySelector('[part=heading]')!.textContent));
@@ -668,22 +668,22 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   assert.equal(await visit.getAttribute('target'), '_blank');
   assert.equal(await visit.getAttribute('rel'), 'noreferrer');
   await registry.locator('span[slot=trailing]').filter({hasText: /^Up-to-date$/u}).waitFor();
-  const activity = registry.locator('.reference-registry-activity');
+  const activity = registry.locator('.vyp-ha-registry-activity');
   assert.equal(await activity.getByRole('list').count(), 2);
-  assert.deepEqual(await activity.locator('.reference-activity-row time').evaluateAll(times => times.map(time => time.getAttribute('datetime'))),
+  assert.deepEqual(await activity.locator('.vyp-ha-registry-activity-row time').evaluateAll(times => times.map(time => time.getAttribute('datetime'))),
     ['2026-10-28T12:00:00.000Z', '2026-10-28T11:50:00.000Z', '2026-10-27T16:00:00.000Z']);
-  const secondActivityRow = activity.locator('.reference-activity-row').nth(1);
+  const secondActivityRow = activity.locator('.vyp-ha-registry-activity-row').nth(1);
   const previousFraction = await secondActivityRow.evaluate(row => {
-    const feed = row.closest('.reference-registry-activity-feed')!;
+    const feed = row.closest('.vyp-ha-registry-activity-feed')!;
     const offset = row.parentElement!.getBoundingClientRect().top - feed.getBoundingClientRect().top - feed.clientTop + feed.scrollTop;
     return offset - Math.round(offset);
   });
   const dateHeading = activity.getByRole('heading', {level: 3}).first();
   await dateHeading.evaluate(heading => heading.style.lineHeight = '24.25px');
   await page.waitForFunction(previousFraction => {
-    const row = document.querySelectorAll<HTMLButtonElement>('.reference-activity-row')[1];
+    const row = document.querySelectorAll<HTMLButtonElement>('.vyp-ha-registry-activity-row')[1];
     if (!row) return false;
-    const feed = row.closest('.reference-registry-activity-feed')!;
+    const feed = row.closest('.vyp-ha-registry-activity-feed')!;
     const shift = row.style.transform ? new DOMMatrixReadOnly(getComputedStyle(row).transform).m42 : 0;
     const anchor = row.parentElement!.getBoundingClientRect();
     const control = row.getBoundingClientRect();
@@ -693,7 +693,7 @@ async function exerciseRegistryEditor(page: Page, url: string) {
       && Math.abs(control.top - anchor.top) < .02 && control.height === anchor.height;
   }, previousFraction);
   await dateHeading.evaluate(heading => heading.style.removeProperty('line-height'));
-  const activityRow = activity.locator('.reference-activity-row').first();
+  const activityRow = activity.locator('.vyp-ha-registry-activity-row').first();
   await activityRow.press('Enter');
   const activityDialog = registry.locator('.reference-registry-activity-dialog');
   const activityDetails = activityDialog.getByRole('dialog', {name: 'Activity details', exact: true});
@@ -722,7 +722,7 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   await secondActivityRow.press('Enter');
   assert.equal(await activityDetails.evaluate(surface => surface.matches(':focus')), true);
   const causeSteps = activityDialog.getByRole('listitem');
-  assert.deepEqual(await causeSteps.locator('.reference-activity-step-name').allTextContents(),
+  assert.deepEqual(await causeSteps.locator('.vyp-ha-registry-activity-step-name').allTextContents(),
     ['Workshop operator', 'Workshop temperature alert', 'Temperature reporting']);
   const trace = activityDialog.getByRole('link', {name: 'View trace', exact: true});
   assert.equal(await trace.getAttribute('href'), 'https://www.home-assistant.io/docs/automation/troubleshooting/#traces');
@@ -743,7 +743,7 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   await page.keyboard.press('Escape');
   await activityDetails.waitFor({state: 'hidden'});
   assert.equal(await secondActivityRow.evaluate(row => row.matches(':focus')), true);
-  const automationEvent = activity.locator('.reference-activity-row').last();
+  const automationEvent = activity.locator('.vyp-ha-registry-activity-row').last();
   await automationEvent.press('Enter');
   await activityDialog.getByText('Event', {exact: true}).waitFor();
   await page.keyboard.press('Escape');
@@ -806,7 +806,7 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   assert.equal(await reporting.isChecked(), false);
   const opener = page.getByRole('button', {name: 'Edit device', exact: true});
   await opener.click();
-  const dialog = page.locator('vyp-ha-dialog').filter({has: page.locator('form.reference-editor-fields')});
+  const dialog = page.locator('vyp-ha-dialog').filter({has: page.locator('form.vyp-ha-registry-editor-fields')});
   const name = dialog.getByRole('textbox', {name: 'Name', exact: true});
   const update = dialog.getByRole('button', {name: 'Update', exact: true});
   const enabled = dialog.getByRole('switch', {name: 'Enable device', exact: true});
@@ -816,7 +816,7 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   assert.equal(await name.getAttribute('placeholder'), 'Workshop temperature sensor');
   assert.equal(await enabled.isChecked(), true);
   assert.equal(await update.isDisabled(), true);
-  const switchLabelGap = () => dialog.locator('.reference-registry-switch').evaluate(row => {
+  const switchLabelGap = () => dialog.locator('.vyp-ha-registry-switch').evaluate(row => {
     const [control, text] = row.children;
     const track = control.getBoundingClientRect();
     const label = text.getBoundingClientRect();
@@ -838,7 +838,7 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   await dialog.getByRole('option', {name: 'Guest', exact: true}).click();
   const guest = dialog.getByRole('button', {name: 'Remove Guest', exact: true});
   await guest.waitFor();
-  const labelField = dialog.locator('.reference-registry-labels');
+  const labelField = dialog.locator('.vyp-ha-registry-labels');
   const chips = labelField.locator('[part=chip]');
   assert.deepEqual(await chips.allTextContents().then(labels => labels.map(label => label.trim())), ['Guest', 'Priority']);
   const actionRowOffset = () => labelField.evaluate(element => {
@@ -965,7 +965,7 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   await page.setViewportSize({width: 320, height: 760});
   await columns.nth(1).waitFor({state: 'hidden'});
   await page.locator('vyp-ha-app-shell [data-docked]').waitFor({state: 'detached'});
-  const viewport = page.locator('.reference-configuration-content');
+  const viewport = page.locator('.vyp-ha-registry-content');
   const header = page.getByRole('banner');
   assert.deepEqual(await viewport.evaluate(element => {
     const box = element.getBoundingClientRect();
@@ -1040,7 +1040,7 @@ async function exerciseSameDocument(page: Page, url: string) {
   assert.equal(await second.getAttribute('dir'), 'ltr');
   await first.getByRole('button', {name: 'Volver a los dispositivos', exact: true}).click();
   await first.getByRole('button', {name: 'Workshop temperature sensor', exact: true}).click();
-  const registry = first.locator('.reference-registry-columns');
+  const registry = first.locator('.vyp-ha-registry-columns');
   await registry.getByRole('heading', {name: 'Actividad', exact: true}).waitFor();
   await registry.getByRole('heading', {name: 'Automatizaciones', exact: true}).waitFor();
   await assertDeviceControlLayout(registry);
@@ -1048,7 +1048,7 @@ async function exerciseSameDocument(page: Page, url: string) {
   await reporting.press('Space');
   assert.equal(await reporting.isChecked(), true);
   assert.equal(await registry.locator(':scope > div:visible').count(), 1);
-  assert.deepEqual(await registry.locator('.reference-registry-activity-feed').evaluate(element =>
+  assert.deepEqual(await registry.locator('.vyp-ha-registry-activity-feed').evaluate(element =>
     [element.getBoundingClientRect().height, element.scrollHeight > element.clientHeight, element.scrollWidth === element.clientWidth]),
     [235, true, true]);
   await second.getByRole('table').waitFor();
@@ -1063,6 +1063,8 @@ async function exerciseSameDocument(page: Page, url: string) {
   assert.equal(await first.locator('vyp-ha-app-shell').count(), 0);
   assert.equal(await first.getAttribute('lang'), null);
   assert.equal(await first.getAttribute('data-vyp-ha-context'), null);
+  assert.equal(await first.getAttribute('data-vyp-ha-registry'), null);
+  assert.equal(await second.getAttribute('data-vyp-ha-registry'), '');
   await second.getByRole('table').waitFor();
   await second.getByRole('button', {name: 'Workshop temperature sensor', exact: true}).click();
   await second.getByText('No activity found.', {exact: true}).waitFor();
@@ -1086,12 +1088,12 @@ async function exerciseArabicStandalone(page: Page, url: string) {
     await root.getByRole('heading', {name: 'Device info', exact: true}).waitFor();
     const edit = root.getByRole('button', {name: 'تعديل الإعدادات', exact: true});
     await edit.press('Enter');
-    const dialog = root.locator('vyp-ha-dialog').filter({has: page.locator('form.reference-editor-fields')});
+    const dialog = root.locator('vyp-ha-dialog').filter({has: page.locator('form.vyp-ha-registry-editor-fields')});
     const surface = dialog.getByRole('dialog', {name: 'Workshop temperature sensor', exact: true});
     await surface.waitFor();
     await dialog.getByRole('textbox', {name: 'الإسم', exact: true}).waitFor();
     await dialog.getByRole('switch', {name: 'تمكين جهاز', exact: true}).waitFor();
-    assert.equal(await dialog.locator('.reference-registry-switch .reference-device-secondary').textContent(),
+    assert.equal(await dialog.locator('.vyp-ha-registry-switch .vyp-ha-registry-device-secondary').textContent(),
       'لن يتم عرض الأجهزة والخدمات المعطلة، وسيتم تعطيل الكيانات التابعة لها أيضًا.');
     await dialog.getByRole('button', {name: 'مسح التحديد', exact: true}).waitFor();
     await dialog.getByRole('button', {name: 'إلغاء', exact: true}).click();
@@ -1117,11 +1119,11 @@ async function exerciseDeviceContext(page: Page, url: string) {
   const logo = page.getByRole('img', {name: 'Example integration', exact: true});
   await logo.evaluate(image => (image as HTMLImageElement).decode());
   assert.equal((await logo.boundingBox())?.height, 30);
-  const integrationIcon = page.locator('.reference-registry-links img[slot=leading]');
+  const integrationIcon = page.locator('.vyp-ha-registry-links img[slot=leading]');
   await integrationIcon.evaluate(image => (image as HTMLImageElement).decode());
   assert.equal((await integrationIcon.boundingBox())?.width, 24);
 
-  const linkedCard = page.locator('.reference-registry-linked-devices');
+  const linkedCard = page.locator('.vyp-ha-registry-linked-devices');
   const linked = linkedCard.getByRole('navigation', {name: 'Linked devices', exact: true});
   const meter = linked.getByRole('link', {name: 'Energy meter', exact: true});
   const relay = linked.getByRole('link', {name: 'Relay', exact: true});
@@ -1163,7 +1165,7 @@ async function exerciseDeviceContext(page: Page, url: string) {
   assert.deepEqual(await titleLayout(), [56, 32, 1, '2']);
   await page.setViewportSize({width: 360, height: 760});
 
-  const toolbar = page.locator('.reference-device-actions');
+  const toolbar = page.locator('.vyp-ha-registry-device-actions');
   const overflow = toolbar.getByRole('button', {name: 'Menu', exact: true});
   const edit = toolbar.getByRole('button', {name: 'Edit device', exact: true});
   const [editBox, menuBox] = await Promise.all([edit.boundingBox(), overflow.boundingBox()]);
@@ -1188,7 +1190,7 @@ async function exerciseDeviceContext(page: Page, url: string) {
   await command.waitFor({state: 'hidden'});
   assert.equal(await overflow.evaluate(element => element.matches(':focus')), true);
 
-  const deviceActions = page.locator('.reference-registry-commands');
+  const deviceActions = page.locator('.vyp-ha-registry-commands');
   await deviceActions.getByRole('button', {name: 'Test connection', exact: true}).press('Enter');
   const actionResult = page.locator('#device-action-result');
   assert.equal(await actionResult.textContent(), 'workshop-sensor:test:1');
@@ -1207,14 +1209,14 @@ async function exerciseDeviceContext(page: Page, url: string) {
   await checkService.waitFor({state: 'hidden'});
   assert.equal(await actionMenu.evaluate(element => element.matches(':focus')), true);
 
-  const cards = page.locator('.reference-registry-entity-group:visible');
+  const cards = page.locator('.vyp-ha-registry-entity-group:visible');
   const categoryTitles = () => cards.evaluateAll(items => items.map(card => card.shadowRoot!.querySelector('[part=heading]')!.textContent));
   assert.deepEqual(await categoryTitles(), ['Notifiers', 'Events', 'Assist', 'Configuration', 'Diagnostic']);
   const configuration = cards.filter({has: page.getByRole('heading', {name: 'Configuration', exact: true})});
   const update = configuration.getByRole('link', {name: 'Update', exact: true});
   assert.equal(await update.getAttribute('href'), '#app-update');
   assert.equal(await update.getAttribute('aria-describedby'), 'description');
-  assert.equal(await configuration.locator('.reference-registry-update [slot=trailing]').textContent(), 'Update available');
+  assert.equal(await configuration.locator('.vyp-ha-registry-update [slot=trailing]').textContent(), 'Update available');
   const preference = configuration.getByRole('switch', {name: 'Use local discovery', exact: true});
   await preference.waitFor();
   assert.equal(await preference.isChecked(), true);
@@ -1238,7 +1240,7 @@ async function exerciseDeviceContext(page: Page, url: string) {
   const localizedLinked = linkedCard.getByRole('navigation', {name: 'Dispositivos vinculados', exact: true});
   await localizedLinked.getByRole('link', {name: 'Energy meter', exact: true}).waitFor();
   await page.waitForFunction(() => {
-    const image = document.querySelector<HTMLImageElement>('.reference-registry-linked-devices img');
+    const image = document.querySelector<HTMLImageElement>('.vyp-ha-registry-linked-devices img');
     return image?.src.endsWith('context-dark.svg') && image.naturalWidth > 0;
   });
   assert.equal(await localizedLinked.evaluate(element => getComputedStyle(element).direction), 'rtl');
@@ -1248,8 +1250,8 @@ async function exerciseDeviceContext(page: Page, url: string) {
   await localizedConfiguration.getByRole('button', {name: 'Mostrar menos', exact: true}).press('Enter');
   assert.equal(await localizedConfiguration.getByRole('switch', {name: 'Use local discovery', exact: true}).isChecked(), false);
   await page.waitForFunction(() => {
-    const logo = document.querySelector<HTMLImageElement>('.reference-device-brand img');
-    const icon = document.querySelector<HTMLImageElement>('.reference-registry-links img[slot=leading]');
+    const logo = document.querySelector<HTMLImageElement>('.vyp-ha-registry-device-brand img');
+    const icon = document.querySelector<HTMLImageElement>('.vyp-ha-registry-links img[slot=leading]');
     return logo?.src.endsWith('context-light.svg') && logo.naturalWidth > 0 &&
       icon?.src.endsWith('context-dark.svg') && icon.naturalWidth > 0;
   });
@@ -1266,7 +1268,7 @@ async function exerciseDeviceContext(page: Page, url: string) {
   await command.waitFor({state: 'hidden'});
   assert.equal(await localizedOverflow.evaluate(element => element.matches(':focus')), true);
   await localizedEdit.press('Enter');
-  const editor = page.locator('vyp-ha-dialog').filter({has: page.locator('form.reference-editor-fields')});
+  const editor = page.locator('vyp-ha-dialog').filter({has: page.locator('form.vyp-ha-registry-editor-fields')});
   await editor.getByRole('button', {name: 'Área Machine room', exact: true}).press('Enter');
   await page.getByRole('option', {name: 'Service bay', exact: true}).click();
   const updatedArea = editor.getByRole('button', {name: 'Área Service bay', exact: true});
@@ -1283,7 +1285,7 @@ async function exerciseDeviceContext(page: Page, url: string) {
   assert.equal(await page.getByRole('link', {name: 'En Service bay', exact: true}).getAttribute('href'), '#service-bay');
   assert.equal(await localizedConfiguration.getByRole('switch', {name: 'Use local discovery', exact: true}).isDisabled(), true);
   await localizedConfiguration.getByRole('link', {name: 'Fallback discovery', exact: true}).waitFor();
-  const relatedPrompt = page.locator('.reference-registry-related > div:visible');
+  const relatedPrompt = page.locator('.vyp-ha-registry-related > div:visible');
   // Keep the translations in separate text runs so Chromium rounds their advances as Home Assistant does.
   assert.deepEqual(await relatedPrompt.evaluate(element => Array.from(element.childNodes, node => node.nodeValue)), [
     'Aún no se han añadido automatizaciones, scripts o escenas utilizando este dispositivo.',
@@ -1295,7 +1297,7 @@ async function exerciseDeviceContext(page: Page, url: string) {
 async function exerciseDeviceRelationships(page: Page, url: string) {
   await page.setViewportSize({width: 1280, height: 900});
   await page.goto(url + 'registry-device-relationships.html');
-  const table = page.locator('.reference-device-list');
+  const table = page.locator('.vyp-ha-registry-device-list');
   const child = table.getByRole('button', {name: 'Child sensor', exact: true});
   await child.waitFor();
   const childRow = table.getByRole('row').filter({has: page.getByRole('button', {name: 'Child sensor', exact: true})});
@@ -1421,7 +1423,7 @@ async function exerciseDeviceRelationships(page: Page, url: string) {
   await area.waitFor();
   await page.getByText('This device has no entities', {exact: true}).waitFor();
   assert.equal(await area.getAttribute('href'), '#machine-room');
-  const links = page.locator('.reference-registry-links > vyp-ha-interactive-row');
+  const links = page.locator('.vyp-ha-registry-links > vyp-ha-interactive-row');
   const destinations = () => links.evaluateAll(rows => rows.map(row => {
     const item = (row as HTMLElementTagNameMap['vyp-ha-interactive-row']).state;
     return [item?.label, item?.href];
@@ -1432,8 +1434,8 @@ async function exerciseDeviceRelationships(page: Page, url: string) {
   await logo.evaluate(image => (image as HTMLImageElement).decode());
   assert.match((await logo.getAttribute('src'))!, /context-light\.svg$/u);
   const edit = page.getByRole('button', {name: 'Edit device', exact: true});
-  const editor = page.locator('vyp-ha-dialog').filter({has: page.locator('form.reference-editor-fields')});
-  const picker = editor.locator('form.reference-editor-fields > vyp-ha-picker');
+  const editor = page.locator('vyp-ha-dialog').filter({has: page.locator('form.vyp-ha-registry-editor-fields')});
+  const picker = editor.locator('form.vyp-ha-registry-editor-fields > vyp-ha-picker');
   const assignedArea = () => picker.evaluate(el => (el as HTMLElementTagNameMap['vyp-ha-picker']).state?.value);
   await edit.press('Enter');
   const target = editor.getByRole('button', {name: 'Area', exact: true});
@@ -1455,8 +1457,8 @@ async function exerciseDeviceRelationships(page: Page, url: string) {
   await page.getByRole('link', {name: 'En Machine room', exact: true}).waitFor();
   await page.getByText('Este dispositivo no tiene entidades', {exact: true}).waitFor();
   await page.waitForFunction(() => {
-    const logo = document.querySelector<HTMLImageElement>('.reference-device-brand img');
-    const icons = Array.from(document.querySelectorAll<HTMLImageElement>('.reference-registry-links img[slot=leading]'));
+    const logo = document.querySelector<HTMLImageElement>('.vyp-ha-registry-device-brand img');
+    const icons = Array.from(document.querySelectorAll<HTMLImageElement>('.vyp-ha-registry-links img[slot=leading]'));
     return logo?.src.endsWith('context-dark.svg') && logo.naturalWidth > 0 && icons.length === 2 &&
       icons.every(img => img.naturalWidth > 0) && icons[0].src.endsWith('context-dark.svg') && icons[1].src.endsWith('context-light.svg');
   });
@@ -1473,9 +1475,9 @@ async function exerciseDeviceRelationCards(page: Page, url: string) {
   const fixture = url + 'registry-device-relationships.html';
   await page.setViewportSize({width: 1728, height: 996});
   await page.goto(fixture + '?relations=expanded');
-  const childCard = page.locator('.reference-registry-child-devices');
-  const linkedCard = page.locator('.reference-registry-linked-devices');
-  const connectedCard = page.locator('.reference-registry-connected-devices');
+  const childCard = page.locator('.vyp-ha-registry-child-devices');
+  const linkedCard = page.locator('.vyp-ha-registry-linked-devices');
+  const connectedCard = page.locator('.vyp-ha-registry-connected-devices');
   const childRows = childCard.getByRole('link');
   const connectedRows = connectedCard.getByRole('link');
   const childMore = childCard.getByRole('button', {name: '+2 devices not shown', exact: true});
@@ -1487,7 +1489,7 @@ async function exerciseDeviceRelationCards(page: Page, url: string) {
     [...element.parentElement!.parentElement!.children].indexOf(element.parentElement!));
   assert.deepEqual(await Promise.all([column(childCard), column(linkedCard), column(connectedCard)]), [0, 0, 1]);
   assert.deepEqual(await Promise.all([childCard, linkedCard, connectedCard].map(async card => (await card.boundingBox())?.width)), [416, 416, 416]);
-  assert.equal(await childCard.evaluate(element => element.nextElementSibling?.classList.contains('reference-registry-linked-devices')), true);
+  assert.equal(await childCard.evaluate(element => element.nextElementSibling?.classList.contains('vyp-ha-registry-linked-devices')), true);
   assert.deepEqual(await childRows.evaluateAll(rows => rows.map(row => row.getAttribute('href'))),
     ['#/devices/child', ...Array.from({length: 9}, (_, index) => '#/devices/secondary-' + String(index + 1).padStart(2, '0'))]);
   await childCard.getByText('Machine room • 1 entity', {exact: true}).waitFor();
@@ -1507,19 +1509,19 @@ async function exerciseDeviceRelationCards(page: Page, url: string) {
   await childMore.press('Enter');
   await childMore.waitFor({state: 'hidden'});
   await childRows.nth(11).waitFor();
-  await page.waitForFunction(() => !!document.querySelector('.reference-registry-child-devices')?.matches(':focus-within'));
+  await page.waitForFunction(() => !!document.querySelector('.vyp-ha-registry-child-devices')?.matches(':focus-within'));
   assert.equal(await childRows.nth(10).evaluate(element => element.matches(':focus')), true);
   await connectedMore.press('Enter');
   await connectedRows.nth(69).waitFor();
   assert.equal(await connectedMore.isVisible(), false);
-  await page.waitForFunction(() => !!document.querySelector('.reference-registry-connected-devices')?.matches(':focus-within'));
+  await page.waitForFunction(() => !!document.querySelector('.vyp-ha-registry-connected-devices')?.matches(':focus-within'));
   assert.equal(await connectedRows.nth(10).evaluate(element => element.matches(':focus')), true);
   await connectedCard.getByText('2 entities', {exact: true}).waitFor();
   await page.setViewportSize({width: 768, height: 850});
-  await page.waitForFunction(() => document.querySelectorAll('.reference-registry-columns > div:not([hidden])').length === 2);
+  await page.waitForFunction(() => document.querySelectorAll('.vyp-ha-registry-columns > div:not([hidden])').length === 2);
   assert.deepEqual(await Promise.all([column(childCard), column(connectedCard)]), [0, 1]);
   await page.setViewportSize({width: 390, height: 840});
-  await page.waitForFunction(() => document.querySelectorAll('.reference-registry-columns > div:not([hidden])').length === 1);
+  await page.waitForFunction(() => document.querySelectorAll('.vyp-ha-registry-columns > div:not([hidden])').length === 1);
   assert.deepEqual(await Promise.all([column(childCard), column(connectedCard)]), [0, 0]);
   assert.deepEqual(await Promise.all([childCard, connectedCard].map(async card => (await card.boundingBox())?.width)), [358, 358]);
   assert.deepEqual([await childRows.count(), await connectedRows.count()], [12, 70]);
@@ -1603,7 +1605,7 @@ async function exerciseStandaloneSidebar(page: Page, url: string) {
   await registryDrawer.waitFor({state: 'detached'});
   await page.getByRole('searchbox', {name: 'Search devices', exact: true}).waitFor();
   assert.equal(new URL(page.url()).hash, '#/devices');
-  assert.equal(await shell.locator('.reference-configuration-content').evaluate(element => element.matches(':focus')), true);
+  assert.equal(await shell.locator('.vyp-ha-registry-content').evaluate(element => element.matches(':focus')), true);
 }
 
 async function exerciseQueryTouch(browser: Browser, url: string, width: 320 | 871 | 1280) {
@@ -1974,7 +1976,7 @@ async function exerciseRegistryColumns(page: Page, url: string) {
   await row.waitFor();
   assert.equal(await table.locator('.data-row').count(), 3);
   await row.getByRole('cell', {name: '92%', exact: true}).click();
-  await page.locator('.reference-device-detail').waitFor();
+  await page.locator('.vyp-ha-registry-device-detail').waitFor();
   await page.getByRole('button', {name: 'Back to devices', exact: true}).click();
   await row.waitFor();
   assert.equal(await search.inputValue(), 'Example integration');
@@ -2096,7 +2098,7 @@ async function exerciseRegistryAdd(page: Page, url: string) {
   });
   assert.deepEqual(await offset(), [16, 84, 48]);
   const chooserSurface = page.getByRole('dialog', {name: 'Select brand', exact: true});
-  const chooser = page.locator('.reference-brand-dialog');
+  const chooser = page.locator('.vyp-ha-registry-brand-dialog');
   const brandSearch = chooser.getByRole('searchbox', {name: 'Search for a brand name', exact: true});
   for (const [width, height, bottomInset] of [[870, 200, 84], [871, 100, 16]]) {
     await page.setViewportSize({width, height});
@@ -2137,7 +2139,7 @@ async function exerciseRegistryAdd(page: Page, url: string) {
   });
   assert.deepEqual(await offset(), [16, 16, 48]);
   await trigger.click();
-  await page.waitForFunction(() => document.querySelector('.reference-brand-dialog vyp-ha-search-filters')?.matches(':focus-within'));
+  await page.waitForFunction(() => document.querySelector('.vyp-ha-registry-brand-dialog vyp-ha-search-filters')?.matches(':focus-within'));
   await brandSearch.fill('ZÍGBËË');
   await brandSearch.press('ArrowDown');
   const zigbee = chooser.getByRole('button', {name: 'Zigbee Home Automation', exact: true});
@@ -2176,12 +2178,116 @@ async function exerciseRegistryAdd(page: Page, url: string) {
   await chooser.getByRole('button', {name: 'Limpiar', exact: true}).waitFor();
 }
 
+async function exercisePackedRegistryStyles(page: Page, url: string) {
+  const shell = page.locator('#consumer > vyp-ha-app-shell');
+  for (const context of ['standalone', 'embedded']) {
+    await page.setViewportSize({width: 390, height: 260});
+    await page.goto(url + 'registry-styles.html?context=' + context);
+    const floating = shell.locator('[part=floating-actions]');
+    await shell.getByRole('button', {name: 'Add meter', exact: true}).waitFor();
+    assert.equal(await floating.evaluate(element => getComputedStyle(element).position), context === 'standalone' ? 'fixed' : 'absolute');
+    const scroll = shell.locator('vyp-ha-data-table [part=scroll]');
+    assert.equal(await scroll.evaluate(element => getComputedStyle(element).scrollPaddingBlockEnd), context === 'standalone' ? '104px' : '80px');
+    await shell.getByRole('button', {name: 'Garage meter', exact: true}).press('Enter');
+    const detail = shell.locator('.vyp-ha-registry-columns');
+    await detail.getByRole('heading', {name: 'Electricity', exact: true}).waitFor();
+    assert.deepEqual(await detail.evaluate(element => {
+      const style = getComputedStyle(element);
+      return [style.display, style.gap];
+    }), ['flex', '16px']);
+    assert.equal(await page.locator('#outside').evaluate(element => getComputedStyle(element).display), 'block');
+    const edit = shell.getByRole('button', {name: 'Edit meter', exact: true});
+    await edit.press('Enter');
+    const dialog = page.getByRole('dialog', {name: 'Edit meter', exact: true});
+    await dialog.waitFor();
+    const fields = shell.locator('vyp-ha-dialog form');
+    await fields.getByRole('textbox', {name: 'Meter name', exact: true}).waitFor();
+    assert.deepEqual(await fields.evaluate(element => {
+      const style = getComputedStyle(element);
+      return [style.display, style.gap, getComputedStyle(element.firstElementChild!).getPropertyValue('--ha-input-padding-bottom').trim()];
+    }), ['grid', '16px', '0px']);
+    await dialog.getByRole('button', {name: 'Cancel', exact: true}).click();
+    await dialog.waitFor({state: 'hidden'});
+    assert.equal(await edit.evaluate(element => element.matches(':focus')), true);
+  }
+}
+
 export async function exerciseReferencePages(root: string, consumer: string, browser: Browser, parent: string) {
   const source = join(consumer, 'reference-pages');
   await mkdir(source);
-  for (const name of ['index.html', 'main.ts', 'configuration.ts', 'configuration.css', 'model.ts', 'arabic.ts', 'device-list.ts', 'device-view.ts', 'label-view.ts', 'registry-view.ts', 'registry-filters.ts', 'registry-label-rows.ts']) {
+  for (const name of ['index.html', 'main.ts', 'configuration.ts', 'model.ts', 'arabic.ts', 'device-list.ts', 'device-view.ts', 'label-view.ts', 'registry-view.ts', 'registry-filters.ts', 'registry-label-rows.ts']) {
     await cp(join(root, 'examples/consumers/native-ui-kit', name), join(source, name));
   }
+  const registryStylesHtml = join(source, 'registry-styles.html');
+  await writeFile(registryStylesHtml, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Meter registry</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0}</style>
+    <div id="consumer" data-vyp-ha-registry>
+      <vyp-ha-app-shell>
+        <div class="vyp-ha-registry-content">
+          <vyp-ha-data-table class="vyp-ha-registry-device-list" data-vyp-ha-registry-list></vyp-ha-data-table>
+          <section class="vyp-ha-registry-device-detail" hidden>
+            <div class="vyp-ha-registry-columns"><div><vyp-ha-card>Garage meter</vyp-ha-card></div></div>
+          </section>
+          <vyp-ha-dialog>
+            <form class="vyp-ha-registry-device-fields vyp-ha-registry-editor-fields"><vyp-ha-field></vyp-ha-field></form>
+          </vyp-ha-dialog>
+        </div>
+        <vyp-ha-button slot="actions" id="edit" hidden></vyp-ha-button>
+        <vyp-ha-button slot="floating-actions" id="add"></vyp-ha-button>
+      </vyp-ha-app-shell>
+    </div>
+    <div id="outside" class="vyp-ha-registry-columns"><div></div></div>
+    <script type="module">
+      import '@vypdev/ha-ui/theme.css';
+      import '@vypdev/ha-ui/registry.css';
+      import {mountAppearance} from '@vypdev/ha-ui/appearance';
+      import {registerAppShell} from '@vypdev/ha-ui/shell';
+      import {shellState} from '@vypdev/ha-ui/shell-contracts';
+      import {registerDataTable} from '@vypdev/ha-ui/data-table';
+      import {dataTableState} from '@vypdev/ha-ui/data-table-contracts';
+      import {registerCard} from '@vypdev/ha-ui/card';
+      import {cardState} from '@vypdev/ha-ui/card-contracts';
+      import {registerButton} from '@vypdev/ha-ui/button';
+      import {buttonState} from '@vypdev/ha-ui/button-contracts';
+      import {registerDialog} from '@vypdev/ha-ui/dialog';
+      import {dialogState} from '@vypdev/ha-ui/dialog-contracts';
+      import {registerField} from '@vypdev/ha-ui/field';
+      import {textFieldState} from '@vypdev/ha-ui/field-contracts';
+      registerAppShell(); registerDataTable(); registerCard(); registerButton(); registerDialog(); registerField();
+      const app = document.querySelector('#consumer');
+      const context = new URLSearchParams(location.search).get('context');
+      mountAppearance(app, context, {version: 1, revision: 0, locale: 'en', theme: 'light'});
+      const shell = app.querySelector('vyp-ha-app-shell');
+      const viewport = app.querySelector('.vyp-ha-registry-content');
+      viewport.toggleAttribute('data-vyp-ha-registry-standalone', context === 'standalone');
+      shell.state = shellState({title: 'Meters', context});
+      const table = app.querySelector('vyp-ha-data-table');
+      table.state = dataTableState({label: 'Meters', columns: [{id: 'name', label: 'Name'}], primary: 'name',
+        rows: [{id: 'garage', openable: true, cells: {name: 'Garage meter'}}],
+        search: {label: 'Meter list', searchLabel: 'Search meters'}});
+      const add = app.querySelector('#add');
+      add.state = buttonState({label: 'Add meter', size: 'large'});
+      const edit = app.querySelector('#edit');
+      edit.state = buttonState({label: 'Edit meter'});
+      app.querySelector('vyp-ha-card').state = cardState({title: 'Electricity'});
+      const name = app.querySelector('vyp-ha-field');
+      name.state = textFieldState({label: 'Meter name'});
+      name.value = 'Garage meter';
+      const detail = app.querySelector('section');
+      const dialog = app.querySelector('vyp-ha-dialog');
+      dialog.state = dialogState({title: 'Edit meter', presentation: 'adaptive'});
+      table.addEventListener('ha-data-table-request', event => {
+        if (event.detail.kind !== 'open-row') return;
+        table.remove();
+        detail.hidden = false;
+        add.hidden = true;
+        edit.hidden = false;
+        shell.toggleAttribute('data-vyp-ha-registry-device-detail', true);
+        shell.state = shellState({title: 'Garage meter', context, headerLayout: 'detail'});
+      });
+      edit.addEventListener('ha-press-request', () => {dialog.open = true;});
+      dialog.addEventListener('ha-dialog-request', () => {dialog.open = false;});
+    </script></html>`);
   await writeFile(join(consumer, 'reference-pages-host.html'), '<!doctype html><meta charset="utf-8"><title>Host</title><style>body{margin:0}</style>');
   const sameDocumentHtml = join(source, 'same-document.html');
   await writeFile(sameDocumentHtml, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Same-document host</title>
@@ -2359,7 +2465,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
   const base = '/api/hassio_ingress/reference-pages/';
   await build({root: source, configFile: false, base: './', logLevel: 'error',
     resolve: {alias: {'fuse.js': fileURLToPath(import.meta.resolve('fuse.js'))}}, build: {
-    outDir, rolldownOptions: {input: [join(source, 'index.html'), sameDocumentHtml, registryScrollHtml, registryDeviceContextHtml, registryDeviceRelationshipsHtml]},
+    outDir, rolldownOptions: {input: [join(source, 'index.html'), registryStylesHtml, sameDocumentHtml, registryScrollHtml, registryDeviceContextHtml, registryDeviceRelationshipsHtml]},
   }});
   const server = await preview({root: source, configFile: false, base, build: {outDir}, logLevel: 'error', preview: {host: '127.0.0.1', port: 0}});
   const address = server.httpServer.address();
@@ -2376,6 +2482,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     if (['xhr', 'fetch'].includes(request.resourceType())) dataRequests.push(request.resourceType());
   });
   try {
+    await exercisePackedRegistryStyles(page, url);
     await exerciseStandalone(page, url);
     await exerciseArabicStandalone(page, url);
     const queryTouch = ['chromium', 'webkit'].includes(browser.browserType().name());
@@ -2404,6 +2511,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     assert.deepEqual(dataRequests, []);
     assert.deepEqual([...requestOrigins].sort(), [parent, new URL(url).origin].sort());
     const receipt = {production: true, engine: browser.browserType().name(), pages: ['list', 'detail', 'edit'], standalone: true, separatelyServedFrame: true, sameDocument: true,
+      packagedRegistryStyles: {independentConsumer: true, standalone: true, embedded: true, scopedToOptInRoot: true, editorReturnsFocus: true},
       arabicAppearance: {standaloneWidths: [360, 1280], defaultRtl: true, explicitLtr: true,
         localizedEditorAndPicker: true, framedDraftAndFocusPreserved: true, sameDocumentNeighborIsolated: true},
       standaloneSidebar: {desktopWidths: [256, 56], keyboardCollapseAndExpand: true, stableFocus: true, accessibleLinkNames: true,

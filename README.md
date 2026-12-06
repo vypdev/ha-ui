@@ -6,6 +6,8 @@ The native-kit preview includes shared controls, settings and dashboard layouts,
 pickers, tiles and state displays. React, Vue, Angular and Svelte bindings use the same renderers.
 The [reference application](examples/consumers/native-ui-kit) composes a registry list, device
 detail and editor using the public library.
+[Registry composition](docs/registry-composition.md) documents the stylesheet
+that these views import from the installed Core package.
 
 [Visual comparisons](docs/visual-parity.md) cover the recorded states against Home Assistant
 frontend `20261028.8`. Chromium, Firefox and WebKit exercise compiled consumers. Production

@@ -189,6 +189,10 @@
       "types": "./styles/theme.d.ts",
       "default": "./styles/theme.css"
     },
+    "./registry.css": {
+      "types": "./styles/registry.d.ts",
+      "default": "./styles/registry.css"
+    },
     "./fonts.css": {
       "types": "./styles/fonts.d.ts",
       "default": "./styles/fonts.css"

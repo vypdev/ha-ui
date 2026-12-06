@@ -80,9 +80,9 @@ function createEntityGroup(document: Document, open: (id: string) => void, toggl
   const list = document.createElement('vyp-ha-list');
   const entries = new Map<string, {rowId: string; row: HTMLElementTagNameMap['vyp-ha-interactive-row']; text: HTMLSpanElement; control: HTMLElementTagNameMap['vyp-ha-switch']}>();
   let nextRowId = 0;
-  card.className = 'reference-registry-entity-group';
-  rows.className = 'reference-registry-active-entities';
-  empty.className = 'reference-registry-empty-entities';
+  card.className = 'vyp-ha-registry-entity-group';
+  rows.className = 'vyp-ha-registry-active-entities';
+  empty.className = 'vyp-ha-registry-empty-entities';
   disclosure.type = 'button';
   disclosure.id = `reference-entities-${++disclosureId}`;
   list.id = `${disclosure.id}-list`;
@@ -193,9 +193,9 @@ function activityInitials(name: string) {
 function createActivityStep(document: Document, step: RegistryActivityStep, entity: RegistryEntity | undefined,
   openEntity: (id: string) => void) {
   const row = document.createElement('li');
-  row.className = 'reference-activity-step';
+  row.className = 'vyp-ha-registry-activity-step';
   const glyph = document.createElement('span');
-  glyph.className = 'reference-activity-step-glyph';
+  glyph.className = 'vyp-ha-registry-activity-step-glyph';
   glyph.dataset.kind = step.kind;
   if (step.status) glyph.dataset.status = step.status;
   glyph.setAttribute('aria-hidden', 'true');
@@ -209,7 +209,7 @@ function createActivityStep(document: Document, step: RegistryActivityStep, enti
       const picture = icon(document, path);
       if (step.kind === 'effect' && entity) {
         const stateIcon = document.createElement('span');
-        stateIcon.className = 'reference-activity-step-state-icon';
+        stateIcon.className = 'vyp-ha-registry-activity-step-state-icon';
         stateIcon.append(picture);
         glyph.append(stateIcon);
       } else glyph.append(picture);
@@ -217,7 +217,7 @@ function createActivityStep(document: Document, step: RegistryActivityStep, enti
   }
 
   const content = document.createElement('div');
-  content.className = 'reference-activity-step-content';
+  content.className = 'vyp-ha-registry-activity-step-content';
   const href = step.href ?? entity?.href;
   let label: HTMLElement;
   if (href) {
@@ -230,9 +230,9 @@ function createActivityStep(document: Document, step: RegistryActivityStep, enti
     button.addEventListener('click', () => openEntity(entity.id));
     label = button;
   } else label = document.createElement('span');
-  label.className = 'reference-activity-step-name';
+  label.className = 'vyp-ha-registry-activity-step-name';
   label.textContent = step.label;
-  if (href || entity) label.classList.add('reference-activity-step-destination');
+  if (href || entity) label.classList.add('vyp-ha-registry-activity-step-destination');
   content.append(label);
   if (step.description) {
     const description = document.createElement('span');
@@ -242,7 +242,7 @@ function createActivityStep(document: Document, step: RegistryActivityStep, enti
   const traceHref = step.traceHref;
   const trace = traceHref ? document.createElement('a') : undefined;
   if (trace) {
-    trace.className = 'reference-activity-step-trace';
+    trace.className = 'vyp-ha-registry-activity-step-trace';
     content.append(trace);
   }
   row.append(glyph, content);
@@ -251,7 +251,7 @@ function createActivityStep(document: Document, step: RegistryActivityStep, enti
   const time = when && Number.isFinite(when.getTime()) ? document.createElement('time') : undefined;
   if (step.value || time) {
     const trailing = document.createElement('div');
-    trailing.className = 'reference-activity-step-trailing';
+    trailing.className = 'vyp-ha-registry-activity-step-trailing';
     if (step.value) {
       const value = document.createElement('span');
       value.textContent = step.value;
@@ -303,32 +303,32 @@ function createActivity(document: Document, container: HTMLElement, findEntity: 
   const cause = document.createElement('div');
   const description = document.createElement('p');
   const chain = document.createElement('ol');
-  card.className = 'reference-registry-activity';
-  more.className = 'reference-registry-more-activity';
+  card.className = 'vyp-ha-registry-activity';
+  more.className = 'vyp-ha-registry-more-activity';
   more.append(icon(document, nextPath));
-  feed.className = 'reference-registry-activity-feed';
-  empty.className = 'reference-registry-activity-empty';
+  feed.className = 'vyp-ha-registry-activity-feed';
+  empty.className = 'vyp-ha-registry-activity-empty';
   dialog.className = 'reference-registry-activity-dialog';
-  summary.className = 'reference-activity-summary';
-  entityAction.className = 'reference-activity-entity-action';
+  summary.className = 'vyp-ha-registry-activity-summary';
+  entityAction.className = 'vyp-ha-registry-activity-entity-action';
   entityAction.append(icon(document, nextPath, 'trailing'));
-  caption.className = 'reference-activity-entity-caption';
-  captionIcon.className = 'reference-activity-entity-icon';
+  caption.className = 'vyp-ha-registry-activity-entity-caption';
+  captionIcon.className = 'vyp-ha-registry-activity-entity-icon';
   captionText.append(captionLabel, captionArea);
   caption.append(captionIcon, captionText);
-  fields.className = 'reference-activity-fields';
-  stateValues.className = 'reference-activity-transition';
+  fields.className = 'vyp-ha-registry-activity-fields';
+  stateValues.className = 'vyp-ha-registry-activity-transition';
   transition.textContent = '→';
   stateValues.append(previous, transition, current);
   stateRow.append(stateLabel, stateValues);
-  relativeTime.className = 'reference-activity-relative-time';
+  relativeTime.className = 'vyp-ha-registry-activity-relative-time';
   timeValues.append(timestamp, relativeTime);
   timeRow.append(timeLabel, timeValues);
   fields.append(stateRow, timeRow);
   summary.append(entityAction, caption, fields);
-  causeHeading.className = 'reference-activity-cause-heading';
-  cause.className = 'reference-activity-cause';
-  chain.className = 'reference-activity-chain';
+  causeHeading.className = 'vyp-ha-registry-activity-cause-heading';
+  cause.className = 'vyp-ha-registry-activity-cause';
+  chain.className = 'vyp-ha-registry-activity-chain';
   chain.setAttribute('role', 'list');
   cause.append(description, chain);
   feed.append(empty);
@@ -453,14 +453,14 @@ function createActivity(document: Document, container: HTMLElement, findEntity: 
       const context = document.createElement('span');
       const time = document.createElement('time');
       row.type = 'button';
-      row.className = 'reference-activity-row';
+      row.className = 'vyp-ha-registry-activity-row';
       if (entry.category) row.dataset.category = entry.category;
       if (entry.status) row.dataset.status = entry.status;
-      rail.className = 'reference-activity-rail';
-      body.className = 'reference-activity-body';
-      text.className = 'reference-activity-text';
-      headline.className = 'reference-activity-headline';
-      supporting.className = 'reference-activity-supporting';
+      rail.className = 'vyp-ha-registry-activity-rail';
+      body.className = 'vyp-ha-registry-activity-body';
+      text.className = 'vyp-ha-registry-activity-text';
+      headline.className = 'vyp-ha-registry-activity-headline';
+      supporting.className = 'vyp-ha-registry-activity-supporting';
       rail.setAttribute('aria-hidden', 'true');
       subject.textContent = entry.subject;
       value.textContent = entry.value;
@@ -471,7 +471,7 @@ function createActivity(document: Document, container: HTMLElement, findEntity: 
       supporting.append(context);
       if (entry.actor?.trim()) {
         const badge = document.createElement('span');
-        badge.className = 'reference-activity-actor';
+        badge.className = 'vyp-ha-registry-activity-actor';
         badge.setAttribute('role', 'img');
         badge.setAttribute('aria-label', entry.actor);
         badge.title = entry.actor;
@@ -539,11 +539,11 @@ function createActivity(document: Document, container: HTMLElement, findEntity: 
 
 function createDeviceCommands(document: Document, onAction?: (deviceId: string, actionId: string) => boolean | void) {
   const element = document.createElement('div');
-  element.className = 'reference-registry-commands';
+  element.className = 'vyp-ha-registry-commands';
   const link = document.createElement('a');
   const button = document.createElement('button');
   button.type = 'button';
-  link.className = button.className = 'reference-registry-primary';
+  link.className = button.className = 'vyp-ha-registry-primary';
   const menu = document.createElement('vyp-ha-menu');
   element.append(link, button, menu);
   let deviceId: string;
@@ -679,10 +679,10 @@ function createDeviceRelationCard(document: Document, navigate: (route: Route) =
   const lists: ReturnType<typeof createDeviceRelationList>[] = [];
   let expanded = false;
   let current: {id: string; entries: readonly DeviceRelationEntry[]; title: string; moreLabel: string; dark: boolean} | undefined;
-  card.className = `reference-registry-device-relation reference-registry-${kind}-devices`;
+  card.className = `vyp-ha-registry-device-relation vyp-ha-registry-${kind}-devices`;
   card.hidden = true;
-  description.className = 'reference-registry-linked-description';
-  more.className = 'reference-registry-more-devices';
+  description.className = 'vyp-ha-registry-linked-description';
+  more.className = 'vyp-ha-registry-more-devices';
   more.type = 'button';
   navigation.id = `reference-device-relation-${++disclosureId}`;
   more.setAttribute('aria-controls', navigation.id);
@@ -745,7 +745,7 @@ function createDeviceRelationCard(document: Document, navigate: (route: Route) =
 export function createRegistryView(document: Document, identity: HTMLElement, toggle: (id: string, checked: boolean) => void,
   navigate: (route: Route) => void, onDeviceAction?: (deviceId: string, actionId: string) => boolean | void) {
   const element = document.createElement('div');
-  element.className = 'reference-registry-columns';
+  element.className = 'vyp-ha-registry-columns';
   element.hidden = true;
   const columns = Array.from({length: 3}, () => document.createElement('div'));
   element.append(...columns);
@@ -757,7 +757,7 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
   const linkedDevices = createDeviceRelationCard(document, navigate, 'linked');
   const connectedDevices = createDeviceRelationCard(document, navigate, 'connected');
   links.slot = 'actions';
-  links.className = 'reference-registry-links';
+  links.className = 'vyp-ha-registry-links';
   links.append(commands.element);
 
   function refreshIntegrations(entries: readonly RegistryIntegration[], dark: boolean) {
@@ -797,14 +797,14 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
   const sensors = createEntityGroup(document, showEntity, toggle);
   const update = document.createElement('vyp-ha-interactive-row');
   const updateStatus = document.createElement('span');
-  update.className = 'reference-registry-update';
+  update.className = 'vyp-ha-registry-update';
   updateStatus.slot = 'trailing';
   update.append(updateStatus);
   const extraTitles = {notify: 'registryNotifyEntities', event: 'registryEventEntities', assist: 'registryAssistEntities',
     config: 'registryConfiguration', diagnostic: 'registryDiagnosticEntities'} as const satisfies Record<typeof registryAdditionalEntityCategories[number], keyof Copy>;
   const extraGroups = registryAdditionalEntityCategories.map(category => {
     const group = createEntityGroup(document, showEntity, toggle, category === 'config' ? update : undefined);
-    if (category === 'config') group.card.classList.add('reference-registry-configuration');
+    if (category === 'config') group.card.classList.add('vyp-ha-registry-configuration');
     return {category, ...group};
   });
 
@@ -817,14 +817,14 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
     const section = document.createElement('section');
     const heading = document.createElement('h3');
     const items = document.createElement('vyp-ha-list');
-    section.className = 'reference-registry-related-group';
+    section.className = 'vyp-ha-registry-related-group';
     section.append(heading, items);
     return {kind, title, section, heading, items};
   });
   const addDialog = document.createElement('vyp-ha-dialog');
   const destinations = document.createElement('vyp-ha-list');
-  related.className = 'reference-registry-related';
-  add.className = 'reference-registry-add';
+  related.className = 'vyp-ha-registry-related';
+  add.className = 'vyp-ha-registry-add';
   add.append(icon(document, plusPath, 'leading'));
   addDialog.className = 'reference-registry-add-dialog';
   addDialog.append(destinations);

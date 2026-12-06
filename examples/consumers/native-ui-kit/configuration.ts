@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 import '@vypdev/ha-ui/theme.css';
-import './configuration.css';
+import '@vypdev/ha-ui/registry.css';
 import {mountAppearance, type AppearanceContext} from '@vypdev/ha-ui/appearance';
 import {buttonState} from '@vypdev/ha-ui/button-contracts';
 import {registerButton} from '@vypdev/ha-ui/button';
@@ -90,6 +90,8 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   registerToast(registry);
 
   const appearance = mountAppearance(root, options.context, options.appearance);
+  const hadRegistryStyles = root.hasAttribute('data-vyp-ha-registry');
+  root.toggleAttribute('data-vyp-ha-registry', true);
   const systemTheme = document.defaultView!.matchMedia('(prefers-color-scheme: dark)');
   const shell = document.createElement('vyp-ha-app-shell');
   const sidebar = document.createElement('vyp-ha-list');
@@ -105,29 +107,29 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
   const content = document.createElement('div');
   const toast = document.createElement('vyp-ha-toast');
   const backIcon = toolbarIcon(document, 'M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z');
-  backIcon.style.transform = 'scaleX(var(--scale-direction, 1))';
+  backIcon.classList.add('vyp-ha-registry-directional-icon');
   const editIcon = toolbarIcon(document, 'M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z');
   const sidebarIcon = toolbarIcon(document, '');
-  sidebarIcon.style.transform = 'scaleX(var(--scale-direction, 1))';
-  content.className = 'reference-configuration-content';
-  content.toggleAttribute('data-standalone', options.context === 'standalone');
+  sidebarIcon.classList.add('vyp-ha-registry-directional-icon');
+  content.className = 'vyp-ha-registry-content';
+  content.toggleAttribute('data-vyp-ha-registry-standalone', options.context === 'standalone');
   content.tabIndex = -1;
   if (options.context === 'ingress') content.setAttribute('role', 'main');
   sidebar.slot = 'sidebar';
   sidebarControl.slot = 'sidebar-control';
-  sidebarControl.className = 'reference-sidebar-control';
+  sidebarControl.className = 'vyp-ha-registry-sidebar-control';
   sidebarControl.append(sidebarIcon);
   sidebarFooter.slot = 'sidebar-footer';
   sections.slot = 'section-navigation';
   sections.setAttribute('appearance', 'settings');
   back.slot = 'leading';
   registryBack.slot = 'leading';
-  registryBack.className = 'reference-registry-back';
+  registryBack.className = 'vyp-ha-registry-back';
   registryBack.href = routeHref(sectionRoute('integrations'));
   registryBack.append(backIcon.cloneNode(true));
   back.className = 'reference-device-back';
   deviceActions.slot = 'actions';
-  deviceActions.className = 'reference-device-actions';
+  deviceActions.className = 'vyp-ha-registry-device-actions';
   deviceActions.append(edit, deviceMenu);
   add.slot = 'floating-actions';
   add.className = 'reference-add-device';
@@ -435,7 +437,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
     }
     menuDeviceId = device?.id;
     add.hidden = !registryList;
-    shell.toggleAttribute('data-reference-device-detail', !!device);
+    shell.toggleAttribute('data-vyp-ha-registry-device-detail', !!device);
     back.state = iconButtonState({label: copy.back});
     edit.state = iconButtonState({label: copy.edit});
     add.state = buttonState({label: copy.addDevice, variant: 'primary', size: 'large'});
@@ -477,6 +479,7 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
       detail.dispose();
       list.dispose();
       shell.remove();
+      if (!hadRegistryStyles) root.removeAttribute('data-vyp-ha-registry');
       appearance.dispose();
     },
   };

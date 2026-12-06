@@ -14,7 +14,7 @@ export function createLabelEditor(
   const element = document.createElement('vyp-ha-dialog');
   element.className = 'reference-label-editor';
   const form = document.createElement('form');
-  form.className = 'reference-label-fields';
+  form.className = 'vyp-ha-registry-label-fields';
   form.noValidate = true;
   const name = document.createElement('vyp-ha-field');
   name.setAttribute('autofocus', '');
