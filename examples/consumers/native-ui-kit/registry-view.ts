@@ -5,9 +5,9 @@ import {dialogState} from '@vypdev/ha-ui/dialog-contracts';
 import {interactiveRowState, listState} from '@vypdev/ha-ui/interactive-row-contracts';
 import {menuState} from '@vypdev/ha-ui/menu-contracts';
 import {switchState} from '@vypdev/ha-ui/switch-contracts';
-import {localImage, registryAdditionalEntityCategories, registryEntityLocation, type Copy, type DeviceRegistration, type RegistryAction, type RegistryActivityEntry, type RegistryActivityStep,
+import {localImage, orderedDeviceIntegrations, parseRoute, registryAdditionalEntityCategories, registryEntityLocation, routeHref, type Copy, type Device, type DeviceRegistration, type RegistryAction, type RegistryActivityEntry, type RegistryActivityStep,
   type RegistryArtwork, type RegistryDestination, type RegistryDetail, type RegistryEntity, type RegistryIntegration,
-  type RegistryRelation} from './model.js';
+  type RegistryRelation, type Route} from './model.js';
 
 const nextPath = 'M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z';
 // Material Design Icons 7.4.47 from Pictogrammers, Apache 2.0.
@@ -617,9 +617,71 @@ function createDeviceCommands(document: Document, onAction?: (deviceId: string, 
   };
 }
 
+function createLinkedDevices(document: Document, navigate: (route: Route) => void) {
+  const card = document.createElement('vyp-ha-card');
+  const description = document.createElement('div');
+  const list = document.createElement('vyp-ha-list');
+  const projections = new Map<string, {id: string; arrow: SVGSVGElement; paint: ReturnType<typeof createRegistryArtwork>}>();
+  let nextId = 0;
+  card.className = 'reference-registry-linked-devices';
+  card.hidden = true;
+  description.className = 'reference-registry-linked-description';
+  card.append(description, list);
+
+  list.addEventListener('ha-list-request', event => {
+    if (event.defaultPrevented || event.detail.kind !== 'navigation') return;
+    const item = list.state?.items.find(entry => entry.id === event.detail.id);
+    if (!item?.href) return;
+    event.preventDefault();
+    navigate(parseRoute(item.href));
+  });
+
+  return {
+    card,
+    refresh(id: string, linkedIds: readonly string[], devices: ReadonlyMap<string, Device>, copy: Copy, locale: string, dark: boolean) {
+      const entries: Device[] = [];
+      for (const linkedId of new Set(linkedIds)) {
+        const device = devices.get(linkedId);
+        if (device && linkedId !== id) entries.push(device);
+      }
+      const active = new Set(entries.map(device => device.id));
+      for (const [deviceId, projection] of projections) {
+        if (active.has(deviceId)) continue;
+        projection.arrow.remove();
+        projection.paint(undefined, dark);
+        projections.delete(deviceId);
+      }
+      card.hidden = !entries.length;
+      if (!entries.length) {
+        if (list.state?.items.length) list.state = listState({kind: 'navigation', label: copy.registryLinkedDevices, items: []});
+        return;
+      }
+
+      const collator = new Intl.Collator(locale, {sensitivity: 'accent'});
+      entries.sort((left, right) => collator.compare(left.name, right.name));
+      card.state = cardState({title: copy.registryLinkedDevices});
+      description.textContent = copy.registryLinkedDevicesDescription;
+      list.state = listState({kind: 'navigation', label: copy.registryLinkedDevices, items: entries.map(device => {
+        let projection = projections.get(device.id);
+        if (!projection) {
+          const rowId = `linked-device-${++nextId}`;
+          const arrow = icon(document, nextPath, `trailing-${rowId}`);
+          list.append(arrow);
+          projection = {id: rowId, arrow, paint: createRegistryArtwork(document, list, `leading-${rowId}`)};
+          projections.set(device.id, projection);
+        }
+        const integration = orderedDeviceIntegrations(device)[0];
+        projection.paint(integration?.icon ?? device.integrationIcon, dark);
+        return {id: projection.id, label: device.name, description: integration?.label ?? device.integration,
+          href: routeHref({kind: 'detail', id: device.id})};
+      })});
+    },
+  };
+}
+
 /** Device and service registry composition over the shipped cards, rows, menu and modal. */
 export function createRegistryView(document: Document, identity: HTMLElement, toggle: (id: string, checked: boolean) => void,
-  onDeviceAction?: (deviceId: string, actionId: string) => boolean | void) {
+  navigate: (route: Route) => void, onDeviceAction?: (deviceId: string, actionId: string) => boolean | void) {
   const element = document.createElement('div');
   element.className = 'reference-registry-columns';
   element.hidden = true;
@@ -629,6 +691,7 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
   const links = document.createElement('div');
   const integrations = new Map<string, {row: HTMLElementTagNameMap['vyp-ha-interactive-row']; paint: ReturnType<typeof createRegistryArtwork>}>();
   const commands = createDeviceCommands(document, onDeviceAction);
+  const linkedDevices = createLinkedDevices(document, navigate);
   links.slot = 'actions';
   links.className = 'reference-registry-links';
   links.append(commands.element);
@@ -739,9 +802,10 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
     const activeHost = document.activeElement;
     const focus = active instanceof HTMLElement && activeHost && element.contains(activeHost) ? active : null;
     const entities = [controls.card, sensors.card, ...extraGroups.map(group => group.card)];
-    const groups = next === 3 ? [[identity, related], entities, [activity.card]]
-      : next === 2 ? [[identity, related, activity.card], entities]
-        : [[identity, ...entities, related, activity.card]];
+    const info = [identity, linkedDevices.card];
+    const groups = next === 3 ? [[...info, related], entities, [activity.card]]
+      : next === 2 ? [[...info, related, activity.card], entities]
+        : [[...info, ...entities, related, activity.card]];
     columns.forEach((column, index) => {
       const cards = groups[index];
       column.hidden = !cards;
@@ -779,7 +843,7 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
   return {
     element,
     refresh(id: string, data: RegistryDetail, registration: DeviceRegistration, copy: Copy, locale: string,
-      entries: readonly RegistryIntegration[], dark: boolean) {
+      entries: readonly RegistryIntegration[], dark: boolean, devices: ReadonlyMap<string, Device>) {
       if (accepted?.id !== id) reset();
       accepted = {id, data, copy, locale};
       element.hidden = false;
@@ -787,6 +851,7 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
       if (links.parentElement !== identity) identity.append(links);
       refreshIntegrations(entries, dark);
       commands.refresh(id, data, copy);
+      linkedDevices.refresh(id, data.linkedDeviceIds ?? [], devices, copy, locale, dark);
       const hasCategorizedEntities = extraGroups.some(({category}) => {
         const group = data.entityGroups?.[category];
         return group?.entities?.length || group?.disabledEntities?.length;

@@ -62,6 +62,10 @@ follow ordinary actions. The remaining actions and any `detail.menu` links
 appear in its overflow. Return `false` to keep the menu open
 after a command. External Visit links open in a new tab.
 
+Set `registration.detail.linkedDeviceIds` to show the Linked devices card.
+Supply the linked entries in `devices`, with integration names and artwork
+when available. Each row opens the corresponding detail page in the app.
+
 On the Workshop device, `Add label` can assign an existing label or open the
 creation dialog with the search text as a suggested name. Activating a selected
 label opens its name, icon, color and description. Saving that dialog updates

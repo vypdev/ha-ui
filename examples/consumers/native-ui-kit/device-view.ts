@@ -143,7 +143,7 @@ export function createDeviceDetail(document: Document, toggle: (id: string, chec
   grid.className = 'reference-device-cards';
   grid.state = gridState({columns: 3, minColumnWidth: 320});
   const identity = document.createElement('vyp-ha-card');
-  const registryView = createRegistryView(document, identity, toggle, onDeviceAction);
+  const registryView = createRegistryView(document, identity, toggle, navigate, onDeviceAction);
   const current = document.createElement('vyp-ha-card');
   const maintenance = document.createElement('vyp-ha-card');
   const currentReading = document.createElement('vyp-ha-tile');
@@ -231,7 +231,7 @@ export function createDeviceDetail(document: Document, toggle: (id: string, chec
     if (device.entityId) currentReading.state = reading(device, copy, locale);
     fields.refresh(areaId === device.area ? device : {...device, area: areaId}, copy, locale);
     grid.hidden = !!registryDetail;
-    if (registration && registryDetail) registryView.refresh(device.id, registryDetail, registration, copy, locale, entries, dark);
+    if (registration && registryDetail) registryView.refresh(device.id, registryDetail, registration, copy, locale, entries, dark, devices);
     else {
       registryView.deactivate();
       if (identity.parentElement !== grid) grid.prepend(identity);

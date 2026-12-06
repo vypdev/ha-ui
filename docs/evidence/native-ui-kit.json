@@ -21608,6 +21608,16 @@
     "staticCatalog": {"publishedStories": 297, "publishedDocsPages": 36, "toolbarStory": "primitives-chip--toolbar", "accessibilityCases": 1016},
     "compiledEngineMatrix": {"browsers": ["Chromium", "Firefox", "WebKit"], "testsPassed": 4, "receiptSha256": "b9cf366df1c06e4ef4b17c0e51204b97981bd21a8fe9b5b3b4d67b411157ae64"}
   },
+  "registryLinkedDevicesCard": {
+    "baselineRevision": "780737267bcdb04e5dfc5173c4c17c1792a5ec5e",
+    "coreArchiveSha256": "4b9580fb8db5dafb9c14dc63fa93fc4537d47418fc0213bb5619ac347c80909f",
+    "nativeReference": "Authenticated Home Assistant through Nabu Casa. Read-only comparison of the Spanish device list, detail and editor. The linked-device link navigated with Enter. Cancel closed the editor and returned focus to Edit settings.",
+    "upstream": "https://github.com/home-assistant/frontend/blob/20261125.4/src/panels/config/devices/device-detail/ha-device-linked-devices-card.ts",
+    "nativeMeasurementsCssPixels": {"viewportWidths": [390, 1728], "cardWidths": [358, 416], "headingHeight": 72.796875, "descriptionOverlap": 8, "twoLineRowHeight": 65.59375, "rowPadding": [12, 16], "rowGap": 16, "artworkAndChevron": [24, 24]},
+    "installedBehavior": "The reference app resolves linked IDs against the supplied devices, sorts their names in the active locale and uses the primary integration's artwork and label. It composes a named navigation list immediately after the device information. Unknown, duplicate and self-referencing IDs produce no extra links. The list supports arrow movement and Enter, browser Back restores the source page, and the card disappears when the destination has no linked devices. A live appearance update changes the Spanish heading, direction and dark artwork.",
+    "installedVerification": {"engines": ["Chromium 156.0.8078.4", "Firefox 157.0", "WebKit 27.2"], "pages": ["list", "detail", "edit"], "pageContexts": ["standalone", "same document", "separately served frame"], "linkedCardGeometryCases": 6, "geometryToleranceCssPixels": 0.1},
+    "scope": "The geometry comparison uses the installed card with fictional data, Spanish, dark theme and RTL. Whole-screen pixel equality and physical Companion remain open."
+  },
   "chipTrailingActionFocus": {
     "baselineRevision": "08bcaaf8857f84f46305b5eba222ea71002472a5",
     "baselineCoreArchiveSha256": "4f676a88b96b9fdae2706e2127795da2d5ef8fc78fb6c6976e112f8199032403",

@@ -1066,6 +1066,34 @@ async function exerciseDeviceContext(page: Page, url: string) {
   await integrationIcon.evaluate(image => (image as HTMLImageElement).decode());
   assert.equal((await integrationIcon.boundingBox())?.width, 24);
 
+  const linkedCard = page.locator('.reference-registry-linked-devices');
+  const linked = linkedCard.getByRole('navigation', {name: 'Linked devices', exact: true});
+  const meter = linked.getByRole('link', {name: 'Energy meter', exact: true});
+  const relay = linked.getByRole('link', {name: 'Relay', exact: true});
+  await meter.waitFor();
+  assert.deepEqual(await linked.getByRole('link').evaluateAll(items => items.map(item => item.getAttribute('href'))),
+    ['#/devices/energy-meter', '#/devices/relay']);
+  await linked.getByText('Meter integration', {exact: true}).waitFor();
+  const linkedArtwork = linkedCard.locator('img');
+  await linkedArtwork.evaluate((image: HTMLImageElement) => image.decode());
+  assert.match((await linkedArtwork.getAttribute('src'))!, /context-light\.svg$/u);
+  assert.deepEqual(await linkedArtwork.evaluate(element => {
+    const box = element.getBoundingClientRect();
+    return [box.width, box.height];
+  }), [24, 24]);
+  assert.equal(await meter.evaluate(element => Math.abs(element.getBoundingClientRect().height - 65.6) < 0.1), true);
+  await meter.press('ArrowDown');
+  assert.equal(await relay.evaluate(element => element.matches(':focus')), true);
+  await relay.press('ArrowUp');
+  assert.equal(await meter.evaluate(element => element.matches(':focus')), true);
+  await meter.press('Enter');
+  await page.getByRole('heading', {name: 'Energy meter', level: 1, exact: true}).waitFor();
+  assert.equal(await linkedCard.isVisible(), false);
+  assert.equal(await linkedCard.getByRole('link', {includeHidden: true}).count(), 0);
+  await page.getByRole('link', {name: 'In Machine room', exact: true}).waitFor();
+  await page.goBack();
+  await meter.waitFor();
+
   const heading = page.getByRole('heading', {name: 'HA UI Registry Filters Lab', exact: true});
   const titleLayout = () => heading.evaluate(title => {
     const range = document.createRange();
@@ -1152,6 +1180,13 @@ async function exerciseDeviceContext(page: Page, url: string) {
 
   await page.getByRole('button', {name: 'Change appearance', exact: true}).click();
   await page.getByRole('link', {name: 'En Machine room', exact: true}).waitFor();
+  const localizedLinked = linkedCard.getByRole('navigation', {name: 'Dispositivos vinculados', exact: true});
+  await localizedLinked.getByRole('link', {name: 'Energy meter', exact: true}).waitFor();
+  await page.waitForFunction(() => {
+    const image = document.querySelector<HTMLImageElement>('.reference-registry-linked-devices img');
+    return image?.src.endsWith('context-dark.svg') && image.naturalWidth > 0;
+  });
+  assert.equal(await localizedLinked.evaluate(element => getComputedStyle(element).direction), 'rtl');
   assert.deepEqual(await titleLayout(), [56, 64, 2, '2']);
   assert.deepEqual(await categoryTitles(), ['Notificadores', 'Eventos', 'Assist', 'Configuración', 'Diagnóstico']);
   const localizedConfiguration = cards.filter({has: page.getByRole('heading', {name: 'Configuración', exact: true})});
@@ -2050,7 +2085,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     <button id="appearance">Change appearance</button><output id="result"></output><output id="entity-result"></output><output id="device-action-result"></output><div id="device-context"></div><script type="module">
       import '@vypdev/ha-ui/fonts.css';
       import {mountConfiguration} from './configuration.ts';
-      import {initialDevices, registryAreaPath} from './model.ts';
+      import {initialDevices, parseRoute, registryAreaPath, routeHref} from './model.ts';
       const sample = initialDevices.find(item => item.id === 'workshop-sensor');
       const {brand, integration, menu, related} = sample.registration.detail;
       const device = {...sample, name: 'HA UI Registry Filters Lab', area: 'room', integrationIcon: {light: './context-light.svg', dark: './context-dark.svg'},
@@ -2058,6 +2093,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
           {id:'docs', label:'Registry documentation', href:'#registry-documentation', navigationChevron:true},
           {id:'refresh', label:'Refresh entity metadata', separatorBefore:true},
         ], registration: {...sample.registration, detail: {brand, integration, menu, related, disabledControls: [], disabledSensors: [],
+          linkedDeviceIds: ['relay', 'absent', 'energy-meter', sample.id, 'relay'],
           actions: [{id:'remove', label:'Remove fixture', danger:true}, {id:'test', label:'Test connection'},
             {id:'check', label:'Check service status'}],
           update: {href:'#app-update', available:true},
@@ -2069,10 +2105,22 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
               disabledEntities: [{label:'Fallback discovery', href:'#fallback-discovery'}]},
             diagnostic: {entities: [{id:'diagnostic', label:'Response time', state:{kind:'number', value:35, unit:'ms', precision:null}}]},
           }}}};
+      const meter = {...initialDevices[0], id:'energy-meter', name:'Energy meter', area:'room',
+        integrations:[{id:'energy', domain:'energy', label:'Meter integration', href:'#energy',
+          icon:{light:'./context-light.svg', dark:'./context-dark.svg'}}],
+        registration:{...sample.registration, originalName:'Energy meter',
+          detail:{menu:[], related:[], disabledControls:[], disabledSensors:[]}}};
+      const relay = {...initialDevices[1], id:'relay', name:'Relay'};
       let attempts = 0;
       let actionAttempts = 0;
       const app = mountConfiguration(document.querySelector('#device-context'), {context:'embedded', deviceList:'registry',
-        appearance:{version:1, revision:0, locale:'en', theme:'light'}, route:{kind:'detail', id:device.id}, devices:[device], save:async()=>{},
+        appearance:{version:1, revision:0, locale:'en', theme:'light'}, route:location.hash ? parseRoute(location.hash) : {kind:'detail', id:device.id},
+        devices:[device, meter, relay], save:async()=>{},
+        onNavigate:(route, replace)=>{
+          const hash = routeHref(route);
+          if (replace) history.replaceState(null, '', hash);
+          else history.pushState(null, '', hash);
+        },
         onEntityToggle:(deviceId, entityId, checked)=>{
           document.querySelector('#entity-result').textContent = [deviceId, entityId, checked].join(':');
           return true;
@@ -2087,6 +2135,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
         },
         registryCatalog:{floors:[], integrations:[], areas:[{id:'room', label:'Machine room', href:'#machine-room', iconPath:registryAreaPath},
           {id:'bay', label:'Service bay', href:'#service-bay'}]}});
+      window.addEventListener('popstate',()=>app.show(location.hash ? parseRoute(location.hash) : {kind:'detail', id:device.id}));
       document.querySelector('#appearance').addEventListener('click',()=>app.updateAppearance({version:1, revision:1, locale:'es', direction:'rtl', theme:'dark'}));
     </script></html>`);
   const registryDeviceRelationshipsHtml = join(source, 'registry-device-relationships.html');
@@ -2215,6 +2264,8 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
         customAreaCatalogInDetailAndEditor: true, sameOriginArtworkAndDarkFallback: true,
         deviceRelationships: {inheritedArea: true, directAssignmentAndRestore: true, parentLink: true, primaryIntegrationOrderAndLogo: true,
           secondaryIntegrationSearchAndFilter: true, liveArtworkAndDirection: true},
+        linkedDevices: {appSuppliedIds: true, sortedUniqueLinks: true, arrowNavigation: true, browserBack: true,
+          hiddenWithNoLinks: true, localizedRtlAndTheme: true, twoLineRowAndArtwork: true},
         toolbar: {adjacentIconTargets: 48, localizedRtl: true, groups: true, navigationChevron: true, commandVeto: true, restoresTriggerFocus: true},
         relatedDialog: true, disabledEntities: true, activeToggle: true, vetoedToggle: true,
         entityDialogAndFocusReturn: true, groupedRelatedLinks: true,

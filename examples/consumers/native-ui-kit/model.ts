@@ -83,6 +83,8 @@ export interface RegistryDetail {
   readonly menu: readonly RegistryDestination[];
   readonly related: readonly RegistryDestination[];
   readonly relatedItems?: Readonly<Partial<Record<RegistryRelation, readonly RegistryDestination[]>>>;
+  /** Other registry entries sharing the same hardware, as resolved by the application. */
+  readonly linkedDeviceIds?: readonly string[];
   readonly controls?: readonly RegistryEntity[];
   readonly sensors?: readonly RegistryEntity[];
   readonly entityGroups?: Readonly<Partial<Record<RegistryAdditionalEntityCategory, RegistryEntityGroup>>>;
@@ -315,6 +317,8 @@ const english = {
   registryNotifyEntities: 'Notifiers', registryEventEntities: 'Events', registryAssistEntities: 'Assist', registryDiagnosticEntities: 'Diagnostic',
   registryAutomations: 'Automations', registryScripts: 'Scripts', registryScenes: 'Scenes', registryNoEntities: 'This device has no entities',
   registryVisit: 'Visit', registryMenu: 'Menu', registryRelated: 'Related', registryAddTo: 'Add to…',
+  registryLinkedDevices: 'Linked devices',
+  registryLinkedDevicesDescription: 'These devices share hardware with this device and are managed by other integrations.',
   registryActivity: 'Activity', registryMoreActivity: 'Show more activity', registryEmptyActivity: 'No activity found.',
   registryActivityDetails: 'Activity details',
   registryActivityState: 'State', registryActivityEvent: 'Event', registryActivityTime: 'Time', registryActivityCause: 'What happened',
@@ -371,6 +375,8 @@ const spanish: Copy = {
   registryNotifyEntities: 'Notificadores', registryEventEntities: 'Eventos', registryAssistEntities: 'Assist', registryDiagnosticEntities: 'Diagnóstico',
   registryAutomations: 'Automatizaciones', registryScripts: 'Scripts', registryScenes: 'Escenas', registryNoEntities: 'Este dispositivo no tiene entidades',
   registryVisit: 'Visitar', registryMenu: 'Menú', registryRelated: 'Relacionado', registryAddTo: 'Añadir a...',
+  registryLinkedDevices: 'Dispositivos vinculados',
+  registryLinkedDevicesDescription: 'Estos dispositivos comparten hardware con este dispositivo y son gestionados por otras integraciones.',
   registryActivity: 'Actividad', registryMoreActivity: 'Ver más actividad', registryEmptyActivity: 'No se encontró actividad.',
   registryActivityDetails: 'Detalles de la actividad',
   registryActivityState: 'Estado', registryActivityEvent: 'Evento', registryActivityTime: 'Hora', registryActivityCause: 'Qué ocurrió',
