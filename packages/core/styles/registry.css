@@ -263,8 +263,7 @@
 :where([data-vyp-ha-registry]) .vyp-ha-registry-switch {
   display: flex;
   align-items: center;
-  /* The native switch reserves its internal label gap even with a separate label. */
-  column-gap: calc(var(--ha-space-4, 16px) + 0.5em);
+  column-gap: var(--ha-space-4, 16px);
 }
 
 :where([data-vyp-ha-registry]) .vyp-ha-registry-switch vyp-ha-switch { flex: none; }
@@ -590,8 +589,7 @@
   padding-inline-end: 126px;
 }
 
-:where([data-vyp-ha-registry]) .vyp-ha-registry-related::part(heading),
-:where([data-vyp-ha-registry]) .vyp-ha-registry-add { opacity: var(--dark-primary-opacity, .87); }
+:where([data-vyp-ha-registry]) .vyp-ha-registry-related::part(heading) { opacity: var(--dark-primary-opacity, .87); }
 
 :where([data-vyp-ha-registry]) .vyp-ha-registry-related::part(body),
 :where([data-vyp-ha-registry]) .vyp-ha-registry-activity::part(body) { margin-block-start: 0; padding-block-start: 0; }

@@ -250,7 +250,8 @@ export function createDeviceEditor(document: Document, original: Device, save: S
   const {name, notes, picker, refresh: refreshFields} = createFields(document, true, catalog);
   const failure = document.createElement('vyp-ha-feedback');
   const submit = document.createElement('button');
-  const focusNameOnOpen = !original.registration;
+  const opensAsDialog = document.defaultView!.matchMedia('(width > 870px) and (height > 500px)').matches;
+  const focusNameOnOpen = !original.registration || opensAsDialog;
   submit.type = 'submit';
   submit.hidden = true;
   form.noValidate = true;

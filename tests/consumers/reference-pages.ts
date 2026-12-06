@@ -502,6 +502,9 @@ async function exerciseFrame(page: Page, parent: string, url: string) {
   assert.equal(await causeRow.evaluate(row => row.matches(':focus')), true);
   assert.equal(await registry.locator(':scope > div:visible').count(), 1);
   await frame.getByRole('button', {name: 'Editar dispositivo', exact: true}).click();
+  const editorSheet = frame.getByRole('dialog', {name: 'Workshop temperature sensor', exact: true});
+  await editorSheet.waitFor();
+  assert.equal(await editorSheet.evaluate(surface => surface.hasAttribute('data-sheet') && surface.matches(':focus')), true);
   const enabledSwitch = frame.getByRole('switch', {name: 'Habilitar dispositivo', exact: true});
   await enabledSwitch.waitFor();
   assert.equal(await enabledSwitch.getAttribute('aria-describedby'), 'help');
@@ -812,7 +815,7 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   const enabled = dialog.getByRole('switch', {name: 'Enable device', exact: true});
   await name.waitFor();
   assert.equal(await name.inputValue(), '');
-  assert.equal(await dialog.getByRole('dialog').evaluate(surface => surface.matches(':focus')), true);
+  assert.equal(await name.evaluate(input => input.matches(':focus')), true);
   assert.equal(await name.getAttribute('placeholder'), 'Workshop temperature sensor');
   assert.equal(await enabled.isChecked(), true);
   assert.equal(await update.isDisabled(), true);
@@ -822,7 +825,7 @@ async function exerciseRegistryEditor(page: Page, url: string) {
     const label = text.getBoundingClientRect();
     return getComputedStyle(row).direction === 'rtl' ? track.left - label.right : label.left - track.right;
   });
-  assert.equal(await switchLabelGap(), 23);
+  assert.equal(await switchLabelGap(), 16);
   const addLabel = dialog.getByRole('button', {name: 'Add label', exact: true});
   await addLabel.click();
   const priorityOption = dialog.getByRole('option', {name: 'Priority', exact: true});
@@ -852,7 +855,7 @@ async function exerciseRegistryEditor(page: Page, url: string) {
   await retainedDeviceEditor.waitFor();
   assert.equal((await retainedDeviceEditor.boundingBox())!.height, 760);
   assert.equal(await actionRowOffset(), 40);
-  assert.equal(await switchLabelGap(), 23);
+  assert.equal(await switchLabelGap(), 16);
   await guest.press('Enter');
   await guest.waitFor({state: 'detached'});
   assert.equal(await addLabel.evaluate(button => button.matches(':focus')), true);
@@ -2572,7 +2575,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
       compactReadings: {widths: [320, 360, 411, 768], localizedSingleLineStatus: true, longRowName: true, containedSelection: true},
       registryEditor: {optionalAlias: true, labels: true, wrappedLabelsAt320: true, keyboardLabelRemoval: true,
         openingModeRetainedOnResize: true,
-        initialFocus: 'surface', switchLabelGapCssPixels: 23, decoratedLabelChipsAndOptions: true, compactLabelSheet: true,
+        initialFocus: 'name in desktop dialog, surface in sheet', switchLabelGapCssPixels: 16, decoratedLabelChipsAndOptions: true, compactLabelSheet: true,
         compactSwitch: {paintedTrackCssPixels: [48, 24], minimumTargetCssPixels: 44, keyboardToggleKeepsFocus: true},
         localizedRtlSheetInIframe: true, localizedSwitchCopy: true, enabled: true, discardDraft: true,
         createAndEditLabel: true, labelRegistryIndependentOfDeviceDraft: true, labelDialogFocusRestored: true, localizedLabelEditorInIframe: true,
