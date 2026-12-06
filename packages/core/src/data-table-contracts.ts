@@ -55,6 +55,7 @@ export interface DataTableLabels {
   readonly nextPage: string;
   readonly selectPage: string;
   readonly selectRow: string;
+  readonly selectRowGeneric?: string;
   readonly sortBy: string;
   readonly ascending: string;
   readonly descending: string;
@@ -89,7 +90,7 @@ export type DataTableIntent =
   | Readonly<{kind: 'column-layout'; layout: DataTableColumnLayout}>
   | Readonly<{kind: 'group-toggle'; group: DataTableCell; expanded: boolean}>
   | Readonly<{kind: 'groups-toggle'; groups: readonly DataTableCell[]; expanded: boolean}>
-  | Readonly<{kind: 'selection'; rows: readonly string[]; checked: boolean; scope: 'row' | 'page'}>
+  | Readonly<{kind: 'selection'; rows: readonly string[]; checked: boolean; scope: 'row' | 'page' | 'range'}>
   | Readonly<{kind: 'selection-mode'; enabled: boolean}>
   | Readonly<{kind: 'page'; page: number}>
   | Readonly<{kind: 'open-row'; rowId: string}>
@@ -104,12 +105,14 @@ const labelsEn: Required<DataTableLabels> = {actions: 'Actions', clearGrouping: 
   collapseAllGroups: 'Collapse all groups', empty: 'No results', expandGroup: 'Expand group', expandAllGroups: 'Expand all groups',
   groupBy: 'Group by', icon: 'Icon', noGroup: 'Ungrouped', openSelection: 'Enter selection mode',
   closeSelection: 'Exit selection mode', page: 'Page', pageOf: 'of', previousPage: 'Previous page', nextPage: 'Next page',
-  selectPage: 'Select all rows on this page', selectRow: 'Select', sortBy: 'Sort by', ascending: 'Ascending', descending: 'Descending', yes: 'Yes', no: 'No'};
+  selectPage: 'Select all rows on this page', selectRow: 'Select', selectRowGeneric: 'Select row', sortBy: 'Sort by',
+  ascending: 'Ascending', descending: 'Descending', yes: 'Yes', no: 'No'};
 const labelsEs: Required<DataTableLabels> = {actions: 'Acciones', clearGrouping: 'Sin agrupación', collapseGroup: 'Contraer grupo',
   collapseAllGroups: 'Contraer todos los grupos', empty: 'No hay resultados', expandGroup: 'Expandir grupo', expandAllGroups: 'Expandir todos los grupos',
   groupBy: 'Agrupar por', icon: 'Icono', noGroup: 'Sin grupo', openSelection: 'Acceder al modo de selección',
   closeSelection: 'Salir del modo de selección', page: 'Página', pageOf: 'de', previousPage: 'Página anterior', nextPage: 'Página siguiente',
-  selectPage: 'Seleccionar todas las filas de esta página', selectRow: 'Seleccionar', sortBy: 'Ordenar por', ascending: 'Ascendente', descending: 'Descendente', yes: 'Sí', no: 'No'};
+  selectPage: 'Seleccionar todas las filas de esta página', selectRow: 'Seleccionar', selectRowGeneric: 'Seleccionar fila', sortBy: 'Ordenar por',
+  ascending: 'Ascendente', descending: 'Descendente', yes: 'Sí', no: 'No'};
 
 function record(raw: unknown, keys: readonly string[]) {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) throw new DataTableInputError();
@@ -237,6 +240,9 @@ export function dataTableState(raw: unknown): DataTableState {
       openable: flag(openable), selectable: flag(rowSelectable)});
   });
   unique(rowList.map(row => row.id));
+  const selectedIds = unique(list(selected, maxRows, identifier));
+  const unselectableIds = new Set(rowList.filter(row => !row.selectable).map(row => row.id));
+  const acceptedSelection = Object.freeze(selectedIds.filter(id => !unselectableIds.has(id)));
   let sortState: DataTableSort | null = null;
   if (sort !== null) {
     const {column, direction: order} = record(sort, ['column', 'direction']);
@@ -253,7 +259,7 @@ export function dataTableState(raw: unknown): DataTableState {
     try {search = searchFiltersState(data.search);} catch {throw new DataTableInputError();}
   }
   return Object.freeze({label: string(data.label), locale: local.toString(), columns, primary, rows: rowList, sort: sortState, groupBy: group,
-    collapsed: unique(list(collapsed, maxRows, cell)), selected: unique(list(selected, maxRows, identifier)),
+    collapsed: unique(list(collapsed, maxRows, cell)), selected: acceptedSelection,
     page: integer(page, 0, maxRows), pageSize: integer(pageSize, 1, 200), ...(pagination === undefined ? {} : {pagination}),
     selectionMode: flag(selectionMode), selectable: flag(selectable),
     disabled: flag(disabled), labels: Object.freeze(translated), ...(search === undefined ? {} : {search}),
@@ -290,8 +296,10 @@ export function dataTableIntent(raw: unknown): DataTableIntent {
     case 'selection': {
       const {rows, checked, scope} = record(raw, ['kind', 'rows', 'checked', 'scope']);
       const ids = unique(list(rows, 200, identifier));
-      if ((scope !== 'row' && scope !== 'page') || ids.length === 0 || (scope === 'row' && ids.length !== 1)) throw new DataTableInputError();
-      return Object.freeze({kind, rows: ids, checked: flag(checked), scope});
+      const requested = flag(checked);
+      if ((scope !== 'row' && scope !== 'page' && scope !== 'range') || ids.length === 0 ||
+          (scope === 'row' && ids.length !== 1) || (scope === 'range' && !requested)) throw new DataTableInputError();
+      return Object.freeze({kind, rows: ids, checked: requested, scope});
     }
     case 'selection-mode': return Object.freeze({kind, enabled: flag(record(raw, ['kind', 'enabled']).enabled)});
     case 'page': return Object.freeze({kind, page: integer(record(raw, ['kind', 'page']).page, 0, maxRows)});

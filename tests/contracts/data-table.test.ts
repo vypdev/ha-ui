@@ -34,6 +34,19 @@ test('validates inert columns, cell values, actions, localized labels and curren
     ...invalidRows.map(item => ({label, columns, rows: [item]}))]) expect(() => dataTableState(raw)).toThrow('invalid_data_table');
 });
 
+test('normalizes known unselectable IDs while preserving app-owned selections outside the data', () => {
+  const selected = ['unloaded', 'light', 'door'];
+  const door = {id: 'door', cells: {name: 'Door'}};
+  const inputs = {label, columns, rows: [row, {...door, selectable: false}], selected};
+  const state = dataTableState(inputs);
+  expect(state.selected).toEqual(['unloaded', 'light']);
+  expect(selected).toEqual(['unloaded', 'light', 'door']);
+  expect(dataTableState({...state, rows: [row, door]}).selected).toEqual(state.selected);
+  expect(dataTableState({...inputs, locale: 'es'}).labels.selectRowGeneric).toBe('Seleccionar fila');
+  expect(dataTableState({...inputs, labels: {selectRowGeneric: 'Select item'}}).labels.selectRowGeneric).toBe('Select item');
+  expect(() => dataTableState({...inputs, selected: ['door', 'door']})).toThrow('invalid_data_table');
+});
+
 test('preserves projection options for a value column and validates them as booleans', () => {
   const configurable = columns.map(column => column.id === 'power' ? {...column, projected: true} : column);
   const table = dataTableState({label, columns: configurable, rows: [row]});
@@ -164,12 +177,13 @@ test('checks every typed request and rejects unrecognized keys and mass selectio
     {kind: 'column-layout', layout: {order: ['name', 'area'], hidden: ['area'], showIcons: true}},
     {kind: 'group-toggle', group: false, expanded: true}, {kind: 'groups-toggle', groups: ['Hall', false, null], expanded: false},
     {kind: 'groups-toggle', groups: [], expanded: true}, {kind: 'selection', scope: 'row', rows: ['light'], checked: true},
-    {kind: 'selection', scope: 'page', rows: ['light', 'door'], checked: false}, {kind: 'selection-mode', enabled: false},
+    {kind: 'selection', scope: 'page', rows: ['light', 'door'], checked: false},
+    {kind: 'selection', scope: 'range', rows: ['light', 'door'], checked: true}, {kind: 'selection-mode', enabled: false},
     {kind: 'page', page: 1}, {kind: 'open-row', rowId: 'light'}, {kind: 'row-action', rowId: 'light', actionId: 'edit'}];
   for (const intent of intents) expect(dataTableIntent(intent)).toEqual(intent);
   const selection = {kind: 'selection', scope: 'row', rows: ['light'], checked: false};
   for (const raw of [{kind: 'unknown'}, {...selection, scope: 'all'}, {...selection, rows: []}, {...selection, rows: ['a', 'b']},
-    {...selection, scope: 'page', rows: ['a', 'a']}, {...selection, checked: 'false'}, {kind: 'sort', column: 'name', direction: 'up'},
+    {...selection, scope: 'page', rows: ['a', 'a']}, {...selection, scope: 'range'}, {...selection, checked: 'false'}, {kind: 'sort', column: 'name', direction: 'up'},
     {kind: 'page', page: 2, rowId: 'other'}]) expect(() => dataTableIntent(raw)).toThrow('invalid_data_table');
   for (const groups of [['Hall', 'Hall'], [Number.NaN], [{id: 'Hall'}]]) {
     expect(() => dataTableIntent({kind: 'groups-toggle', groups, expanded: false})).toThrow('invalid_data_table');

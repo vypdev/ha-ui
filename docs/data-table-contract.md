@@ -119,7 +119,11 @@ missing values blank. These settings follow the column when it is hidden,
 shown, or reordered. The reference app shows the device registry composition
 when opened with `?list=registry`.
 
-The `ha-data-table-request` event is cancelable. It carries a sort or group choice, a group expansion change, a page, a selection-mode change, a selection change, or a row command. A selection request carries the affected IDs, the requested checked state and its scope. Selecting a page affects visible, selectable rows on that page. The consuming application owns the accepted selection, the data and any domain operation. It updates `state` to accept a request. The table keeps keyboard focus on the same control when possible and returns focus to the table when that control is removed.
+The `ha-data-table-request` event is cancelable. It carries a sort or group choice, a group expansion change, a page, a selection-mode change, a selection change, or a row command. A selection request carries the affected IDs, the requested checked state and its scope. Selecting a page affects visible, selectable rows on that page. Shift-click a row checkbox after an accepted row selection to add a range of visible selectable rows. The `range` request carries the newly selected IDs in display order. A page selection or change to the displayed selection scope clears the range anchor.
+
+The consuming application owns the accepted selection, the data and any domain operation. It updates `state` to accept a request. The table drops IDs of rows supplied with `selectable: false` when it normalizes state. IDs outside the supplied data remain available for server-paged or externally filtered views. Normalization of state emits no selection request. Checkbox names use the primary text or the localized `labels.selectRowGeneric` fallback when no textual name is available. The table keeps keyboard focus on the same control when possible and returns focus to the table when that control is removed.
+
+Set `--data-table-row-border-width` on the table or its theme provider to change the divider between data rows. The default is `1px`. Use `0px` to hide these dividers. Header and group separators retain their own styling.
 
 ## Search and filters in the table toolbar
 

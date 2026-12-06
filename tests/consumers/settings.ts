@@ -199,6 +199,16 @@ export async function exerciseFrameworkSettings(page:Page){
  await page.waitForFunction(()=>document.querySelector<HaDataTable>('vyp-ha-data-table')?.state?.selected.includes('light-10'));
  await table.getByRole('button',{name:'Previous page',exact:true}).click();
  await table.getByText('Page 1 of 2',{exact:true}).waitFor();
+ await table.getByRole('checkbox',{name:'Select Door sensor',exact:true}).click();
+ await table.evaluate(host=>(host as HaDataTable).addEventListener('ha-data-table-request',event=>{
+  if(event.detail.kind==='selection'&&event.detail.scope==='range')host.dataset.requestedRange=event.detail.rows.join(' ');
+ },{once:true}));
+ await table.getByRole('checkbox',{name:'Select Lamp 2',exact:true}).click({modifiers:['Shift']});
+ const tableSelection = (expected: string) => document.querySelector<HaDataTable>('vyp-ha-data-table')?.state?.selected.join(' ')===expected;
+ await page.waitForFunction(tableSelection,'light-10 door light-2');
+ assert.equal(await table.getAttribute('data-requested-range'),'light-2');
+ await table.getByRole('checkbox',{name:'Select all rows on this page',exact:true}).click();
+ await page.waitForFunction(tableSelection,'light-10');
  await table.getByRole('button',{name:'Group by',exact:true}).click();
  await menu.getByRole('menuitemradio',{name:'Area',exact:true}).click();
  await table.getByRole('button',{name:/^Collapse group Hall /}).waitFor();

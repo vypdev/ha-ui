@@ -1163,15 +1163,104 @@ test('ignores stale sorting, grouping, selection and row actions after accepted 
   expect(emit).not.toHaveBeenCalled();
 });
 
+test('updates visible selection when a checked row becomes unselectable', async () => {
+  const table = await mount({selectable: true, selectionMode: true, selected: ['light', 'unloaded'], pageSize: 2});
+  const emit = vi.fn();
+  table.addEventListener('ha-data-table-request', emit);
+  const checked = page.getByRole('checkbox', {name: 'Select Lamp 2', exact: true});
+  const all = page.getByRole('checkbox', {name: 'Select all rows on this page', exact: true});
+  const acceptedRows = table.state!.rows;
+  await expect.element(checked).toBeChecked();
+  await expect.element(all).toBeChecked();
+  table.state = {...table.state!, rows: [{...acceptedRows[0], selectable: false}, ...acceptedRows.slice(1)]};
+  await expect.element(checked).toBeDisabled();
+  await expect.element(checked).not.toBeChecked();
+  await expect.element(all).toBeDisabled();
+  await expect.element(all).not.toBeChecked();
+  expect(table.state!.selected).toEqual(['unloaded']);
+  expect(table.shadowRoot!.querySelector('[data-selected]')).toBeNull();
+  table.state = {...table.state!, rows: acceptedRows};
+  await expect.element(checked).toBeEnabled();
+  await expect.element(checked).not.toBeChecked();
+  expect(emit).not.toHaveBeenCalled();
+});
+
+test('selects visible checkbox ranges with Shift and leaves a vetoed range unchanged', async () => {
+  const data = ['Alpha', 'Bravo', 'Charlie', 'Delta', 'Echo'].map((name, index) => ({id: name.toLowerCase(),
+    cells: {name}, selectable: index !== 1}));
+  const field = await mount({rows: data, pageSize: 4, selectable: true, selectionMode: true, selected: ['off-page']});
+  const requests: DataTableIntent[] = [];
+  let veto = true;
+  field.addEventListener('ha-data-table-request', event => {
+    const intent = event.detail;
+    requests.push(intent);
+    if (veto && intent.kind === 'selection' && intent.scope === 'range') event.preventDefault();
+    else field.state = acceptView(field.state!, intent);
+  });
+  const row = (name: string) => page.getByRole('checkbox', {name: `Select ${name}`, exact: true});
+  const shift = (name: string) => userEvent.click(row(name), {modifiers: ['Shift']});
+  const header = page.getByRole('checkbox', {name: 'Select all rows on this page', exact: true});
+  await userEvent.click(row('Alpha'));
+  const disabled = field.shadowRoot!.querySelectorAll('.data-row vyp-ha-checkbox')[1];
+  expect(disabled.dispatchEvent(new MouseEvent('click', {shiftKey: true, cancelable: true}))).toBe(true);
+  expect(requests).toHaveLength(1);
+  await shift('Delta');
+  expect(requests.at(-1)).toEqual({kind: 'selection', scope: 'range', rows: ['charlie', 'delta'], checked: true});
+  await expect.element(row('Delta')).not.toBeChecked();
+  expect(field.state!.selected).toEqual(['off-page', 'alpha']);
+  veto = false;
+  await shift('Charlie');
+  expect(requests.at(-1)).toEqual({kind: 'selection', scope: 'range', rows: ['charlie'], checked: true});
+  await shift('Delta');
+  await expect.element(header).toBeChecked();
+  const count = requests.length;
+  await shift('Alpha');
+  expect(requests).toHaveLength(count);
+  await expect.element(row('Alpha')).toBeChecked();
+  await userEvent.click(header);
+  await shift('Delta');
+  expect(requests.at(-1)).toEqual({kind: 'selection', scope: 'row', rows: ['delta'], checked: true});
+  await click('Next page');
+  await shift('Echo');
+  expect(requests.at(-1)).toEqual({kind: 'selection', scope: 'row', rows: ['echo'], checked: true});
+  expect(field.state!.selected).toEqual(['off-page', 'delta', 'echo']);
+});
+
+test('names checkbox controls from text primary data and uses localized labels for unnamed rows', async () => {
+  const values = ['—', '', 42, true, null];
+  const table = await mount({selectable: true, selectionMode: true, locale: 'es',
+    rows: values.map((name, index) => ({id: `sample-${index}`, cells: {name}}))});
+  await expect.element(page.getByRole('checkbox', {name: 'Seleccionar —', exact: true})).toBeEnabled();
+  expect(page.getByRole('checkbox', {name: 'Seleccionar fila', exact: true}).elements()).toHaveLength(4);
+  table.state = {...table.state!, labels: {...table.state!.labels, selectRowGeneric: 'Elegir registro'}};
+  await expect.poll(() => page.getByRole('checkbox', {name: 'Elegir registro', exact: true}).elements().length).toBe(4);
+});
+
+test.each([false, true])('themes only separators between data rows when search is integrated %s', async integrated => {
+  const table = await mount(integrated ? {search: searchFiltersState({label: 'Devices', searchLabel: 'Search'})} : {});
+  const root = table.shadowRoot!;
+  const [first, second] = root.querySelectorAll('.data-row');
+  const border = () => integrated ? getComputedStyle(second).borderBlockStartWidth : getComputedStyle(first, '::after').borderBlockEndWidth;
+  const header = root.querySelector('.header')!;
+  expect(border()).toBe('1px');
+  for (const width of ['3px', '0px']) {
+    table.style.setProperty('--data-table-row-border-width', width);
+    expect(border()).toBe(width);
+    expect(getComputedStyle(header, '::after').borderBlockEndWidth).toBe('1px');
+  }
+});
+
 test('blocks old controls on a disabled or disconnected table and keeps unnamed values accessible', async () => {
-  const table = await mount({rows: [{id: 'missing', cells: {}, openable: true, selectable: false}], selectable: true, selectionMode: true});
+  const table = await mount({rows: [{id: 'missing', cells: {}, openable: true, selectable: false, actions: [{id: 'edit', label: 'Edit'}]}],
+    selectable: true, selectionMode: true});
   const emit = vi.fn();
   table.addEventListener('ha-data-table-request', emit);
   const root = table.shadowRoot!;
   const sort = root.querySelector<HTMLButtonElement>('.sort')!;
   const group = root.querySelector('.toolbar vyp-ha-menu')!;
   const command = new CustomEvent('ha-menu-select', {detail: {id: 'column-area'}, cancelable: true});
-  await expect.element(page.getByRole('checkbox', {name: 'Select missing', exact: true})).toBeDisabled();
+  await expect.element(page.getByRole('checkbox', {name: 'Select row', exact: true})).toBeDisabled();
+  await expect.element(button('Actions · missing')).toBeEnabled();
   await expect.element(page.getByRole('checkbox', {name: 'Select all rows on this page', exact: true})).toBeDisabled();
   table.state = {...table.state!, disabled: true};
   sort.dispatchEvent(new Event('click'));

@@ -165,7 +165,8 @@ export class HaDataTable extends LitElement {
       align-items: center; min-block-size: var(--data-table-row-height, 60px);
     }
     .row::after { content: ''; position: absolute; inset: auto 0 0; border-block-end: 1px solid var(--_table-border); pointer-events: none; }
-    .frame[data-integrated] .data-row + .data-row { border-block-start: 1px solid var(--_table-border); }
+    .frame:not([data-integrated]) .data-row:has(+ .data-row)::after { border-block-end-width: var(--data-table-row-border-width, 1px); }
+    .frame[data-integrated] .data-row + .data-row { border-block-start: var(--data-table-row-border-width, 1px) solid var(--_table-border); }
     .frame[data-integrated] .data-row:not(:last-child)::after { content: none; }
     .frame[data-integrated] .data-row:last-child::after { inset-block-end: -1px; }
     .header-group {
@@ -315,15 +316,23 @@ export class HaDataTable extends LitElement {
   #dragColumn: string | null = null;
   #touchDrag?: ColumnTouchDrag;
   #focused?: HTMLElement;
+  #selectionAnchor: string | null = null;
+  #selectionScope: string | null = null;
 
   get state(): DataTableState | undefined {return this.#state;}
   set state(raw: DataTableState) {
     const next = dataTableState(raw), previous = this.#state;
+    const view = dataTableView(next);
+    const selectionScope = next.selectable && next.selectionMode && !next.disabled
+      ? JSON.stringify([view.page, next.groupBy, next.sort?.column, next.sort?.direction, next.search?.query,
+        next.search?.groups.map(group => group.selected), view.selectable]) : null;
     const focus = this.shadowRoot?.activeElement;
     if (focus instanceof HTMLElement) this.#focused = focus;
     this.#clearColumnTouch();
+    if (this.#selectionScope !== selectionScope) this.#selectionAnchor = null;
+    this.#selectionScope = selectionScope;
     this.#state = next;
-    this.#view = dataTableView(next);
+    this.#view = view;
     if (next.disabled || next.columnLayout === undefined) {
       this.#columnsOpen = false;
       this.#dragColumn = null;
@@ -350,6 +359,7 @@ export class HaDataTable extends LitElement {
     this.#columnsOpen = false;
     this.#dragColumn = null;
     this.#focused = undefined;
+    this.#selectionAnchor = null;
     this.requestUpdate();
   }
   protected updated(): void {
@@ -545,7 +555,24 @@ export class HaDataTable extends LitElement {
     const state = this.#state!, view = this.#view!;
     if (!state.selectable || !state.selectionMode) return false;
     const rows = context === null ? view.selectable : view.selectable.filter(id => id === context);
-    return rows.length > 0 && this.#request({kind: 'selection', rows, checked, scope: context === null ? 'page' : 'row'});
+    return rows.length > 0 && this.#requestSelection({kind: 'selection', rows, checked, scope: context === null ? 'page' : 'row'}, context);
+  }
+  #requestSelection(intent: Extract<DataTableIntent, {kind: 'selection'}>, anchor: string | null): boolean {
+    const scope = this.#selectionScope;
+    const allowed = this.#request(intent);
+    if (allowed && this.isConnected && this.#selectionScope === scope) this.#selectionAnchor = anchor;
+    return allowed;
+  }
+  #selectRange(event: MouseEvent, rowId: string): void {
+    const anchor = this.#selectionAnchor;
+    if (!event.shiftKey || event.defaultPrevented || anchor === null) return;
+    const {selectable, selected} = this.#view!;
+    const start = selectable.indexOf(anchor), end = selectable.indexOf(rowId);
+    if (end < 0) return;
+    event.preventDefault();
+    const rows = selectable.slice(Math.min(start, end), Math.max(start, end) + 1).filter(id => !selected.has(id));
+    if (rows.length === 0) this.#selectionAnchor = rowId;
+    else this.#requestSelection({kind: 'selection', rows, checked: true, scope: 'range'}, rowId);
   }
   #activate(rowId: string): void {
     const row = this.#view!.visibleRows.find(item => item.id === rowId);
@@ -585,6 +612,7 @@ export class HaDataTable extends LitElement {
   }
   #checkbox(label: string, checked: boolean, mixed: boolean, disabled: boolean, rowId: string | null) {
     return html`<vyp-ha-checkbox .state=${checkboxState({label, indeterminate: mixed})} .checked=${checked} .disabled=${disabled}
+      @click=${rowId === null ? nothing : (event: MouseEvent) => this.#selectRange(event, rowId)}
       @ha-check-request=${(event: CheckboxChangeEvent) => {
         event.stopPropagation();
         if (event.detail.reason === 'change' && !this.#select(rowId, event.detail.checked)) event.preventDefault();
@@ -707,11 +735,14 @@ export class HaDataTable extends LitElement {
     const accepted = view.selected.has(row.id);
     const hasCommand = selection ? row.selectable : row.openable;
     const actionable = search !== undefined && hasCommand && !disabled;
-    const primaryValue = this.#text(row.cells[primary] ?? null, numbers);
-    const name = Array.from(primaryValue === '—' ? row.id : primaryValue).slice(0, 144).join('');
+    const primaryCell = row.cells[primary] ?? null;
+    const primaryValue = this.#text(primaryCell, numbers);
+    const name = Array.from(primaryValue).slice(0, 144).join('');
+    const selectionLabel = typeof primaryCell === 'string' && primaryCell !== ''
+      ? `${labels.selectRow} ${name}` : labels.selectRowGeneric!;
     return html`<div role="row" class="row data-row" part="row" ?data-selected=${accepted} ?data-actionable=${actionable}
       @click=${actionable ? (event: MouseEvent) => this.#activateFromRow(event, row.id) : nothing}>
-      ${selection ? html`<div class="cell selection" role="cell">${this.#checkbox(`${labels.selectRow} ${name}`, accepted, false, disabled || !row.selectable, row.id)}</div>` : nothing}
+      ${selection ? html`<div class="cell selection" role="cell">${this.#checkbox(selectionLabel, accepted, false, disabled || !row.selectable, row.id)}</div>` : nothing}
       ${view.hasIcons ? html`<div class="cell icon-cell" role="cell">
         <span class="row-icon" aria-hidden="true" inert><slot name=${`icon-${row.id}`}>${row.iconPath ? icon(row.iconPath) : nothing}</slot></span>
       </div>` : nothing}
@@ -733,7 +764,7 @@ export class HaDataTable extends LitElement {
         </div>`;
       })}
       ${view.hasActions ? html`<div class="cell action-cell" role="cell">
-        ${row.actions.length ? this.#menu(`row:${row.id}`, `${labels.actions} · ${name}`, row.actions, id => this.#action(row.id, id), 'icon') : nothing}</div>` : nothing}
+        ${row.actions.length ? this.#menu(`row:${row.id}`, `${labels.actions} · ${primaryValue === '—' ? row.id : name}`, row.actions, id => this.#action(row.id, id), 'icon') : nothing}</div>` : nothing}
     </div>`;
   }
   #groupHeader(group: DataTableGroup, numbers: Intl.NumberFormat) {

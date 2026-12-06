@@ -16074,6 +16074,22 @@
       "observations": "At native key release and blur the last allowed preview can become a single application-owned commit. Bounds and step retain the form contract. Unknown values use a localized announcement and omit the painted fill and native form data. The card control fits the 320 CSS pixel tile feature slot in both directions. The four framework adapters forward commit callbacks and retain request vetoes.",
       "limits": "The raster comparison covers the horizontal start-fill card control with the tooltip hidden. Physical touch, Companion, complete-page raster, additional control modes and tooltip motion require their own comparisons.",
       "receiptSha256": {"chromium": "d72d57b2b14c88b9d88f1b4fa60c111a9230ac1ed235b3868fd301dab5bf1ead", "firefox": "12622ab66e1907e3d73ad78527db67a6bbbc7244e99d964e0ff5254ed57655c2", "webkit": "a86ed31d3c6e060509c08c76df1cd3eac90772b1791aebe673dae17f9fbef117", "touch": "3574856d426a4de51d474fde02e0146b4661c4e2119316589d6b5d26bc8be625"}
+    },
+    "dataTableSelection": {
+      "originalFrontend": "20261125.4",
+      "originalWheelSha256": "ba8da715c1a4bb38c269f99c4a715c44806c8c07d1d74a375d5c63456e3d0e28",
+      "originalComponentGitBlob": "4149ef63871bdc5bd22eecb1d1121b15dfffde80",
+      "referenceAssetArchiveSha256": "221104ba6eafdb1eee1e85a01f9dcc72b653c10008736820c03f9fcd09869ffa",
+      "installedCoreSha256": "5874d665c9f7622684c0e11f34bcb5d8d872eb757538993501c591d0bc6bec71",
+      "reproducibleCoreArchiveSha256": "ac047dd1d94eda3e9a3ef77c7efd8dbef659834547872c4464d35e38c6e0c713",
+      "profiles": {"engines": {"Chromium": "156.0.8078.4", "Firefox": "157.0", "WebKit": "27.2"}, "widthCssPixels": [320, 960], "appearances": ["English light", "Spanish dark"], "directions": ["ltr", "rtl"], "dividerCssPixels": [1, 3, 0]},
+      "exactDividerStrips": {"before": 24, "after": 72, "compared": 72, "dimensionsPx": [12, 5]},
+      "matchedProfiles": {"paintedRange": 24, "disableAndReenable": 24, "localizedRowNames": 24},
+      "sourceVerification": {"testsPassed": 3248, "testFilesPassed": 238, "fullyCoveredAuthoredFiles": 294, "allFourCoverageMetricsPercent": 100, "typeCheck": "passed"},
+      "installedFrameworkRange": ["React", "Vue", "Angular", "Svelte"],
+      "observations": "Shift-click added the selectable rows between the anchor and target. The original component left the target checkbox unchecked after the accepted range in Chromium and WebKit even though its row painted selected. The controlled candidate kept both in sync. The candidate kept an external ID out of the supplied rows and used an explicit page-scope checkbox name.",
+      "limits": "Raster equality covers the divider strip. The comparison used a simple table with six fixture rows; full registry screenshots, physical mobile and Companion remain separate acceptance work.",
+      "receiptSha256": {"chromium": "559e7c28b9897da5743800302747983377cdf75252027b81aee32191df6b69fd", "firefox": "dd267c226ab2ad68e916f22f3b9030be2aa43ac11d63ff6234665ce05e2d2c4f", "webkit": "a700a03153ffd610ec385922ef7ac16f6e98729a93d8d76bf036f9c33d9e5596"}
     }
   },
   "firefoxCurrentIngressPageZoom": {
