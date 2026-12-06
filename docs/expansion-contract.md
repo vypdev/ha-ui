@@ -119,13 +119,15 @@ all four installed bindings and actual production SSR in Next.js, Nuxt and
 SvelteKit. The full local campaign passes 2,499 source tests, all ten installed
 phases, twenty-tag coexistence and 416 catalog accessibility cases. Actual
 desktop Chrome at 320px in Spanish/dark preserves edited content through collapse
-and reopening. Desktop Safari 27.2 passed eight same-document cases at native
-200% zoom and 320 CSS px, across English, Spanish, both themes and both
-directions. The expansion preserved the focused draft through a live appearance
-update and restored its content on reopening. The neighboring expansion stayed
-operable after the active integration was removed.
+and reopening. Desktop Safari 27.2 passed eight cases per width at native
+200% zoom and 320 and 360 CSS px, in both a shared document and an iframe served
+from a separate origin. The matrix covered English, Spanish, both themes and
+both directions. The expansion preserved the focused draft through a live
+appearance update, made its content inert when collapsed and restored the draft
+on reopening. The neighboring expansion stayed operable after the active
+integration was removed from the shared document.
 [Native Safari evidence](evidence/native-ui-kit.json)
 
-Native Safari at 360 CSS px in a shared document and at 200% in authenticated
-Ingress, hardware touch, virtual keyboard and Companion remain pending.
+Native Safari at 200% in authenticated Supervisor Ingress, hardware touch,
+virtual keyboard and Companion remain pending.
 Human VoiceOver verification is deferred.

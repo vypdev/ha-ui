@@ -9419,7 +9419,7 @@
   },
   "remainingLimits": [
     "Installed common primitives, application composition, HA presentation and context consumers have matching-head CI evidence. Whole-page raster agreement and the separate remote Copilot assessment remain open.",
-    "Standalone Menu and Expansion passed native 200% tab zoom at 320 and 360 CSS pixels in Chromium, Firefox and Safari. The shared-document fixture passed the narrow matrix at native 200% zoom in Chromium and Firefox. The authenticated Supervisor Ingress frame passed the same widths at native 200% zoom in Chromium and Firefox and at actual size in WebKit. Safari zoom for these controls in embedded and Ingress layouts and the broader native zoom matrix remain open. The independent stock textarea comparison is recorded for light and dark with Chromium paint residuals.",
+    "Standalone Menu and Expansion passed native 200% tab zoom at 320 and 360 CSS pixels in Chromium, Firefox and Safari. The shared-document fixture passed both widths at native 200% zoom in those browsers. Native Safari passed both widths in a separate-origin iframe. The authenticated Supervisor Ingress frame passed the same widths at native 200% zoom in Chromium and Firefox and at actual size in WebKit. Native 200% Safari zoom in authenticated Supervisor Ingress and the broader native zoom matrix remain open. The independent stock textarea comparison is recorded for light and dark with Chromium paint residuals.",
     "Physical touch, virtual keyboard and Companion evidence remain pending on Android and iOS. Both official Companion apps have authenticated registry Ingress journeys with visible software keyboard input in an emulator or simulator. The iOS Chip and Badge fixture and MobileSafari also have independent visible-keyboard journeys. VoiceOver is deferred at the user's request.",
     "No package publication, deployment or application adoption is asserted"
   ],
@@ -13054,7 +13054,30 @@
     "matrix": {"languages": ["en", "es"], "themes": ["light", "dark"], "directions": ["ltr", "rtl"]},
     "behavior": "Menu keyboard focus and the selected command passed. The expansion kept the focused draft during the live appearance update, hid it from navigation when collapsed and restored it on reopening. The neighboring integration stayed operable after disposal. The Safari zoom was restored to actual size.",
     "events": {"count": 300, "sha256": "12aa34a95539678ecf33e940d3665ab258a0d6c40291cc194a4528c22bf1025c"},
-    "remaining": "Safari's 360 CSS px same-document case and authenticated Ingress at native zoom, physical mobile, and Companion."
+    "followUp": "See safariEmbeddedMenuExpansionPageZoom for the 360 CSS px shared document and separate-origin iframe evidence."
+  },
+  "safariEmbeddedMenuExpansionPageZoom": {
+    "cases": ["HAUI-NativeKit-I46-C049", "HAUI-NativeKit-I46-C053", "HAUI-NativeKit-I46-C056"],
+    "sourceRevision": "1d06c29d40e05aa3c9118842d898f641fe3c7dc0",
+    "coreArchiveSha256": "513eaf62c8ddb68316194117b52202bfdf2f4c34d2666f3c1e345e4502131476",
+    "browser": "Desktop Safari 27.2 on macOS",
+    "nativePageZoom": {"percent": 200, "actualSizeDpr": 2, "zoomedDpr": 4, "visualViewportScale": 1},
+    "matrix": {"languages": ["en", "es"], "themes": ["light", "dark"], "directions": ["ltr", "rtl"]},
+    "separateOrigin": {
+      "widthsCssPixels": [320, 360],
+      "journeysPassed": 16,
+      "recordsInCompletedRuns": 638,
+      "compressedJournalSha256": "193252ebb19784056504c6b7d430ff24f485a9326fc980de2b988bc944f5c501",
+      "behavior": "The public frame publisher delivered live locale, theme and direction updates to the installed consumer over an exact origin. The parent could not access the child document. Menu placement and focus return passed, and the same expanded input kept its draft and focus through the update."
+    },
+    "sharedDocument": {
+      "widthCssPixels": 360,
+      "journeysPassed": 8,
+      "recordsInCompletedRun": 300,
+      "compressedJournalSha256": "ac30330e1db00084a6b91c5563f5f0d97bee3d608dc171d19814a62c489483c6",
+      "behavior": "The host and neighboring integration kept their effective appearance and content throughout the matrix. Disposing the active integration restored its original settings. The neighboring expansion still responded to a trusted Enter and retained focus."
+    },
+    "remaining": "Authenticated Supervisor Ingress in Safari at native 200 percent Page Zoom, physical mobile and Companion."
   },
   "informationalSettingsRowQualification": {
     "requirement": "HAUI-NativeKit-I46-C040",
