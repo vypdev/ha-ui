@@ -233,6 +233,8 @@ export class HaDataTable extends LitElement {
     .sort svg { inline-size: 18px; block-size: 18px; flex: none; }
     .summary { display: none; color: var(--_table-secondary); margin-block-start: 4px; }
     .row-command { display: block; inline-size: 100%; min-block-size: 32px; }
+    /* Clip the label at its natural width while keeping the full button target. */
+    .row-command-label { display: inline-block; max-inline-size: 100%; vertical-align: top; overflow: hidden; text-overflow: ellipsis; }
     .row:has(.row-command:focus-visible) { outline: 2px solid var(--ha-color-focus, var(--primary-color, #00639c)); outline-offset: -2px; }
     .frame:not([data-integrated]) .data-row:hover {
       background: var(--ha-color-fill-neutral-quiet-hover, rgba(var(--rgb-primary-text-color, 20, 20, 20), .04));
@@ -306,6 +308,7 @@ export class HaDataTable extends LitElement {
     }
     /* Match the registry's one-line text clip inside the centered row. */
     .frame[data-integrated][data-flex-columns] .cell[data-text-cell] { padding-block: 0; }
+    .frame[data-integrated][data-flex-columns] .data-row .cell[data-numeric]:dir(rtl) { direction: ltr; text-align: left; }
     /* Plain text keeps its ellipsis without a scrollable cell. */
     .frame[data-flex-columns] .data-row .cell[data-text-cell]:dir(ltr) { overflow: clip; }
   `;
@@ -757,9 +760,10 @@ export class HaDataTable extends LitElement {
             ?data-fold=${!column.showNarrow} ?data-numeric=${column.numeric} ?data-text-cell=${!column.projected}>${contents}</div>`;
         }
         const summary = columns.filter(item => item.id !== primary && !item.showNarrow && row.cells[item.id] != null && row.cells[item.id] !== '');
+        const label = search !== undefined && sizing.size > 0 ? html`<span class="row-command-label">${primaryValue}</span>` : primaryValue;
         return html`<div class="cell" data-column style=${width} role="rowheader">
           ${hasCommand ? html`<button class="row-command" type="button" ?disabled=${disabled}
-            @click=${() => this.#activate(row.id)}>${primaryValue}</button>` : primaryValue}
+            @click=${() => this.#activate(row.id)}>${label}</button>` : primaryValue}
           ${summary.length ? html`<div class="summary">${summary.map((item, index) => html`${index ? html`<span aria-hidden="true"> · </span>` : nothing}<span><span class="sr-only">${item.label} </span>${this.#text(row.cells[item.id], numbers)}</span>`)}</div>` : nothing}
           <slot name=${`row-extra-${row.id}`}></slot>
         </div>`;
