@@ -184,6 +184,78 @@ test('updates the History clock in the caption and both inputs without changing 
   expect(trigger.textContent).toContain('4:51 PM');
 });
 
+test('focuses the anchored History dialog before tabbing into its presets', async () => {
+  await page.viewport(1280, 900);
+  const {field, trigger} = await mount({appearance: 'toolbar',
+    presets: [{id: 'this-week', label: 'Esta semana', value: seed}]});
+  await userEvent.click(page.getByRole('button', {name: /Date range/}));
+  expect(shadow(field).activeElement?.className).toBe('surface');
+  expect(shadow(field).querySelector('.day:focus-visible')).toBeNull();
+  await userEvent.keyboard('{Tab}');
+  expect(shadow(field).activeElement).toBe(button(field, '.preset'));
+  await userEvent.keyboard('{Tab}');
+  expect(shadow(field).activeElement).toBe(button(field, '.month-navigation button:not([tabindex="-1"])'));
+  await userEvent.keyboard('{Escape}');
+  expect(shadow(field).activeElement).toBe(trigger);
+
+  await userEvent.keyboard('{Enter}');
+  expect(shadow(field).activeElement?.className).toBe('surface');
+  await userEvent.keyboard('{Escape}');
+  expect(shadow(field).activeElement).toBe(trigger);
+});
+
+test('moves History preset focus without accepting a range until activation', async () => {
+  const presets = [
+    {id: 'past', label: 'Anterior', value: dates('2024-02-01', '2024-02-01')},
+    {id: 'first', label: 'Primero', value: seed},
+    {id: 'unavailable', label: 'No disponible', value: dates('2024-04-02', '2024-04-03')},
+    {id: 'middle', label: 'Intermedio', value: dates('2024-03-01', '2024-03-03')},
+    {id: 'last', label: 'Último', value: dates('2024-03-06', '2024-03-07')},
+  ];
+  const state = {appearance: 'toolbar', min: '2024-02-10', max: '2024-03-15', presets};
+  const {field, form, trigger} = await mount(state);
+  field.dir = 'rtl';
+  const request = vi.fn();
+  field.addEventListener('ha-date-range-request', request);
+  accept(field);
+  await click(field, '#trigger');
+  const buttons = [...shadow(field).querySelectorAll<HTMLButtonElement>('.preset')];
+  const [, first, , middle, last] = buttons;
+  expect(buttons.map(preset => preset.tabIndex)).toEqual([-1, 0, -1, -1, -1]);
+  await userEvent.keyboard('{Tab}{ArrowDown}');
+  expect(shadow(field).activeElement).toBe(middle);
+  expect(buttons.map(preset => preset.tabIndex)).toEqual([-1, -1, -1, 0, -1]);
+  await userEvent.keyboard('{Control>}{Home}{/Control}');
+  expect(shadow(field).activeElement).toBe(middle);
+  middle.dispatchEvent(new KeyboardEvent('keydown', {key: 'Home', isComposing: true, bubbles: true}));
+  buttons[2].dispatchEvent(new KeyboardEvent('keydown', {key: 'Home', bubbles: true}));
+  expect(shadow(field).activeElement).toBe(middle);
+  await userEvent.keyboard('{End}{ArrowDown}');
+  expect(shadow(field).activeElement).toBe(last);
+  await userEvent.keyboard('{ArrowUp}');
+  expect(shadow(field).activeElement).toBe(middle);
+  await userEvent.keyboard('{Home}{ArrowUp}');
+  expect(shadow(field).activeElement).toBe(first);
+  await userEvent.keyboard('{PageDown}');
+  expect(shadow(field).activeElement).toBe(last);
+  await userEvent.keyboard('{PageUp}');
+  expect(shadow(field).activeElement).toBe(first);
+  await userEvent.keyboard('{End}');
+  expect(shadow(field).activeElement).toBe(last);
+  expect(request).not.toHaveBeenCalled();
+  expect(new FormData(form).get('window')).toBe(dateRangeFormValue(seed));
+
+  field.state = config({...state, presets: [...presets].reverse()});
+  await field.updateComplete;
+  expect(last.tabIndex).toBe(0);
+  await userEvent.keyboard('{Enter}');
+  expect(request).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({detail: {
+    reason: 'preset', presetId: 'last', value: presets[4].value,
+  }}));
+  expect(new FormData(form).get('window')).toBe(dateRangeFormValue(presets[4].value));
+  expect(shadow(field).activeElement).toBe(trigger);
+});
+
 test('realigns the open History popover when its host changes reading direction', async () => {
   const {field, form, trigger} = await mount({appearance: 'toolbar'});
   form.style.cssText = 'width:640px;margin-inline:auto;display:flex;justify-content:center';

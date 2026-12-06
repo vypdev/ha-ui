@@ -22,6 +22,7 @@ interface RangePicker {
   days: DateRangeDraft;
   times: Record<Endpoint, TimeFieldValue>;
   active: string;
+  activePreset: string | null;
   today: string;
   mode: CalendarPickerMode;
 }
@@ -73,6 +74,7 @@ export class HaDateRangeField extends LitElement {
       --_date-range-preset-min-width: 141px;
       box-shadow: var(--dialog-box-shadow, var(--ha-box-shadow-l, 0 6px 12px -3px #0000001f, 0 16px 32px -6px #0003));
     }
+    .surface[autofocus] { outline: none; }
     [data-mode=anchored] .surface[data-toolbar] {
       inline-size: max-content;
       min-inline-size: min(326px, var(--date-picker-available-width, 100%));
@@ -177,6 +179,7 @@ export class HaDateRangeField extends LitElement {
   get #trigger(): HTMLButtonElement | null { return this.shadowRoot?.querySelector('#trigger') ?? null; }
   get #unavailable(): boolean { return this.disabled || this.#formDisabled || this.state.readOnly; }
   get #dayHasFocus(): boolean { return this.shadowRoot?.activeElement?.classList.contains('day') === true; }
+  get #focusHistoryDialog(): boolean { return this.state.appearance === 'toolbar' && this.#picker?.mode === 'anchored'; }
   get state(): DateRangeFieldState { return this.#state; }
   set state(raw: DateRangeFieldState) {
     const previous = this.#state, next = dateRangeFieldState(raw);
@@ -272,9 +275,9 @@ export class HaDateRangeField extends LitElement {
     const {min, max, today: suppliedToday} = this.state;
     const today = suppliedToday ?? localCalendarToday(new Date());
     const active = clampCalendarDate(this.value?.start.date ?? today, min, max);
-    this.#picker = {days: emptyDateRangeDraft, times: {start: null, end: null}, active, today, mode: calendarPickerMode(this)};
+    this.#picker = {days: emptyDateRangeDraft, times: {start: null, end: null}, active, activePreset: null, today, mode: calendarPickerMode(this)};
     this.#resetDraft(this.#picker, this.value);
-    this.#focusDay = true;
+    this.#focusDay = !this.#focusHistoryDialog;
     this.focus({preventScroll: true});
     this.requestUpdate();
   };
@@ -336,6 +339,18 @@ export class HaDateRangeField extends LitElement {
     dialog.querySelector<HTMLElement>('.day[tabindex="0"]')!.focus();
   }
   #preset(preset: DateRangePreset) { this.#finish(preset.value, 'preset', preset.id); }
+  #presetKey = (event: KeyboardEvent): void => {
+    if (event.isComposing || ['Alt', 'Control', 'Meta', 'Shift'].some(modifier => event.getModifierState(modifier))) return;
+    const buttons = [...(event.currentTarget as HTMLElement).querySelectorAll<HTMLButtonElement>('button:not(:disabled)')];
+    const current = buttons.indexOf(event.target as HTMLButtonElement);
+    const next: Record<string, number> = {
+      ArrowDown: current + 1, ArrowUp: current - 1, Home: 0, End: buttons.length - 1,
+      PageDown: current + 10, PageUp: current - 10,
+    };
+    if (current < 0 || !Object.hasOwn(next, event.key)) return;
+    event.preventDefault();
+    buttons[Math.max(0, Math.min(next[event.key], buttons.length - 1))].focus();
+  };
   #time(endpoint: Endpoint, picker: RangePicker) {
     const {labels, locale, clock, appearance} = this.state;
     return html`<vyp-ha-time-field .state=${timeFieldState({label: endpoint === 'start' ? labels.startTime : labels.endTime,
@@ -348,7 +363,7 @@ export class HaDateRangeField extends LitElement {
       }}></vyp-ha-time-field>`;
   }
   #calendar(picker: RangePicker) {
-    const {labels, min, max, locale, firstWeekday, presets, timePicker, clearable} = this.state;
+    const {labels, min, max, locale, firstWeekday, presets, timePicker, clearable, appearance} = this.state;
     const draft = this.#draft(picker);
     const {incomplete, outOfOrder, rangeUnderflow, rangeOverflow} = dateRangeValidity(draft, this.state);
     const message = outOfOrder ? labels.order : rangeUnderflow || rangeOverflow ? labels.bounds : '';
@@ -356,16 +371,27 @@ export class HaDateRangeField extends LitElement {
     const canConfirm = completeRange && message === '';
     const current = dateRangeFormValue(this.value);
     const selected = (preset: DateRangePreset) => dateRangeFormValue(preset.value) === current;
+    const toolbar = appearance === 'toolbar';
+    const rows = presets.map(preset => ({preset, disabled: !this.#bounds(preset.value)}));
+    const available = rows.filter(row => !row.disabled);
+    const activePreset = available.find(row => row.preset.id === picker.activePreset) ?? available[0];
+    const focusSurface = this.#focusHistoryDialog;
     return html`<dialog id="picker" part="dialog" data-mode=${picker.mode} aria-modal="true" aria-label=${labels.title}>
       <div class="surface" part="surface" ?data-presets=${presets.length > 0}
-        ?data-toolbar=${this.state.appearance === 'toolbar'} ?data-range-complete=${completeRange}>
+        ?data-toolbar=${toolbar} ?data-range-complete=${completeRange}
+        ?autofocus=${focusSurface} tabindex=${focusSurface ? -1 : nothing}>
         ${picker.mode === 'sheet' ? html`<div class="handle" aria-hidden="true"></div>` : nothing}
         <div class="picker" part="picker">
           ${presets.length === 0 ? nothing : html`<div class="presets" part="presets" role="group" aria-label=${labels.presets}>
-            <div class="preset-list">${repeat(presets, preset => preset.id, preset => html`<button type="button" class="preset"
-              aria-pressed=${String(selected(preset))} ?disabled=${!this.#bounds(preset.value)} @click=${() => this.#preset(preset)}>${preset.label}</button>`)}</div>
-            <div class="preset-chips">${repeat(presets, preset => preset.id, preset => html`<vyp-ha-chip
-              .state=${chipState({id: preset.id, label: preset.label, kind: 'filter', selected: selected(preset), disabled: !this.#bounds(preset.value)})}
+            <div class="preset-list" @keydown=${toolbar ? this.#presetKey : nothing}>${repeat(rows, ({preset}) => preset.id, row => {
+              const {preset, disabled} = row;
+              return html`<button type="button" class="preset" aria-pressed=${String(selected(preset))} ?disabled=${disabled}
+                tabindex=${toolbar ? (row === activePreset ? 0 : -1) : nothing}
+                @focus=${toolbar ? () => {picker.activePreset = preset.id; this.requestUpdate();} : nothing}
+                @click=${() => this.#preset(preset)}>${preset.label}</button>`;
+            })}</div>
+            <div class="preset-chips">${repeat(rows, ({preset}) => preset.id, ({preset, disabled}) => html`<vyp-ha-chip
+              .state=${chipState({id: preset.id, label: preset.label, kind: 'filter', selected: selected(preset), disabled})}
               @ha-chip-request=${(event: Event) => {event.stopPropagation(); this.#preset(preset);}}></vyp-ha-chip>`)}</div>
           </div>`}
           <div class="range" part="calendar">

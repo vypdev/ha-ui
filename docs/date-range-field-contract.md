@@ -28,5 +28,7 @@ Set `appearance: 'toolbar'` for the Home Assistant History layout. Previous and 
 
 The desktop History popover can widen for long preset labels up to the available viewport width. Preset rows start at the top of the list and use the same inset as other Home Assistant action rows. The list shows a single line per preset and clips long text with an ellipsis while retaining the full accessible name. Localized month captions can wrap within the calendar header. The popover realigns to its opener when its size changes.
 
+The anchored History popover initially focuses the dialog. The preset list takes one Tab stop while it is visible. Arrow Up and Arrow Down move between enabled presets, Home and End reach the first and last, and Page Up and Page Down move by up to ten presets. Enter or Space requests the focused preset. Escape returns focus to the trigger.
+
 In the History layout, hovering over a day in a completed range uses the theme's `--primary-text-color` on the range fill. This also applies when the start and end share a day.
 Unselected dates from adjacent months use the same foreground as the current month at half opacity. The accessible profile uses full opacity for these dates. Selected dates keep their range colors.
