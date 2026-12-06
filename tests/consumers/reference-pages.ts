@@ -29,6 +29,8 @@ async function assertSectionBar(scope: Page | FrameLocator | Locator, compact: b
     assert.equal(dimensions[0], 'sticky');
     assert.equal(dimensions[1], 57);
     if (viewportBottom) assert.equal(dimensions[2], dimensions[3]);
+    assert.deepEqual(await tabs.locator('[part=label]').evaluateAll(labels => labels.map(label => getComputedStyle(label).textAlign)),
+      ['center', 'center', 'center', 'center']);
   } else {
     assert.equal(dimensions[1], 56);
   }

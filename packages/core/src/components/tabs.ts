@@ -92,7 +92,7 @@ export class HaTabs extends LitElement {
         flex-direction: column; gap: var(--ha-space-1, 4px); padding: 0 4px;
       }
       :host([appearance=settings]) .icon + .label:not([hidden]) {margin-inline-start: 0;}
-      :host([appearance=settings]) .label {max-inline-size: 100%;}
+      :host([appearance=settings]) .label {max-inline-size: 100%; text-align: center;}
     }
     [hidden] { display:none !important; }
   `;
