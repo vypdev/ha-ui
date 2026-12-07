@@ -59,6 +59,12 @@ Project a kit `Badge` or an app-owned badge in the default slot. Use
 26 px action badge. Badges stay in one row and scroll horizontally when
 space runs out. The fade shows which end has more badges. The row supports
 touch scrolling and mouse dragging, including when all badges are passive.
+With a mouse or trackpad, the resting heading uses the Home Assistant title
+basis, `150px` by default. In a narrow row, focusing the rail or one of its
+badges gives the rail more room until focus leaves. With a coarse primary
+pointer, the extra room is present from the start for touch interaction.
+The heading title stays within the row when the container is narrower than
+its configured title basis.
 Focus the row and use Left or Right to scroll in that physical direction in
 LTR or RTL. A mouse drag continues when its first movement crosses
 the edge of the badge row. An actionable heading contains a native button and
