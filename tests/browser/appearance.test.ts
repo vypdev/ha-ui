@@ -148,6 +148,8 @@ describe('application appearance', () => {
     const root = host.documentElement;
     const media = [new EventTarget(), new EventTarget()].map(target => Object.assign(target, {matches: false}));
     vi.spyOn(host.defaultView!, 'matchMedia').mockImplementation(query => media[query.includes('dark') ? 0 : 1] as unknown as MediaQueryList);
+    // The Ingress editor remained interactive while Safari withheld animation frames.
+    vi.spyOn(host.defaultView!, 'requestAnimationFrame').mockReturnValue(1);
     const announce = vi.fn();
     root.lang = 'en-US';
     root.style.setProperty('--primary-text-color', '#abc');
@@ -193,6 +195,7 @@ describe('application appearance', () => {
     await expect.poll(() => announce.mock.calls.length).toBe(5);
     expect(announce).toHaveBeenLastCalledWith(expect.objectContaining({revision: 5, direction: 'rtl'}));
     root.lang = 'fr';
+    await Promise.resolve();
     stop();
     await nextFrame();
     expect(announce).toHaveBeenCalledTimes(5);

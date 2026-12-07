@@ -116,7 +116,7 @@ export function observeDocumentAppearance(document: Document, accept: (snapshot:
   const dark = window.matchMedia('(prefers-color-scheme: dark)');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let revision = 0;
-  let request = 0;
+  let pendingRead = 0;
   let locale = 'en';
   let previous: string | undefined;
 
@@ -154,8 +154,9 @@ export function observeDocumentAppearance(document: Document, accept: (snapshot:
   }
 
   const schedule = () => {
-    window.cancelAnimationFrame(request);
-    request = window.requestAnimationFrame(read);
+    // Appearance must still update when the browser suspends its rendering callbacks.
+    window.clearTimeout(pendingRead);
+    pendingRead = window.setTimeout(read, 0);
   };
   const stylesheetLoaded = (event: Event) => {
     if (event.target instanceof window.HTMLLinkElement && event.target.sheet) schedule();
@@ -171,7 +172,7 @@ export function observeDocumentAppearance(document: Document, accept: (snapshot:
   return () => {
     observer.disconnect();
     document.head.removeEventListener('load', stylesheetLoaded, true);
-    window.cancelAnimationFrame(request);
+    window.clearTimeout(pendingRead);
     dark.removeEventListener('change', schedule);
     reduced.removeEventListener('change', schedule);
   };
