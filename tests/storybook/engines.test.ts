@@ -1,11 +1,11 @@
 import type {HaDataTable} from '@vypdev/ha-ui/data-table';
-import type {HaSectionSizePicker} from '@vypdev/ha-ui/sections';
+import type {HaSections, HaSectionsView, HaSectionSizePicker} from '@vypdev/ha-ui/sections';
 import assert from 'node:assert/strict';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {createServer} from 'node:http';
 import {extname,resolve,sep} from 'node:path';
 import test from 'node:test';
-import {chromium,firefox,webkit,type Page} from 'playwright';
+import {chromium,firefox,webkit,type Locator,type Page} from 'playwright';
 import {exerciseInstalledCard} from '../consumers/cards.ts';
 import {exerciseInstalledCheckbox} from '../consumers/checkboxes.ts';
 import {exerciseInstalledDialog} from '../consumers/dialogs.ts';
@@ -149,6 +149,44 @@ async function sectionCardEditor(page: Page, origin: string) {
  return {measured, keyboard: true, canceledDraft: true, savedDraft: true, focusRestored: true};
 }
 
+async function sectionReordering(page: Page, origin: string) {
+ await visit(page,origin,'composition-sections--dashboard','&globals=locale:en;theme:light;motion:reduced');
+ const view=page.locator('vyp-ha-sections-view');
+ const group=view.locator('vyp-ha-sections[slot=climate]');
+ await group.evaluate(element=>{
+  const section=element as HaSections;
+  section.state={...section.state,items:section.state.items.map(item=>({...item,reorderLabel:'Move '+item.id}))};
+ });
+ await view.evaluate(element=>{
+  const dashboard=element as HaSectionsView;
+  dashboard.state={...dashboard.state,items:dashboard.state.items.map(item=>({...item,reorderLabel:'Move '+item.id}))};
+ });
+ const positions=(scope:Locator)=>scope.evaluate(element=>Array.from(element.shadowRoot!.querySelectorAll('[data-order-id]'),node=>{
+  const {left,top}=node.getBoundingClientRect();
+  return {id:node.getAttribute('data-order-id'),left,top};
+ }));
+ async function preview(scope:Locator,from:string,to:string) {
+  const handle=scope.getByRole('button',{name:'Move '+from,exact:true});
+  const target=scope.locator('[data-order-id="'+to+'"]');
+  await target.scrollIntoViewIfNeeded();
+  const before=await positions(scope);
+  const source=(await handle.boundingBox())!,destination=(await target.boundingBox())!;
+  await page.mouse.move(source.x+source.width/2,source.y+source.height/2);
+  await page.mouse.down();
+  await page.mouse.move(destination.x+destination.width/2,destination.y+destination.height/2,{steps:6});
+  await scope.locator('[data-order-id="'+to+'"][data-order-target]').waitFor();
+  const after=await positions(scope);
+  assert.notDeepEqual(after,before);
+  assert.deepEqual(after.map(item=>item.id),before.map(item=>item.id));
+  await page.keyboard.press('Escape');
+  await page.mouse.up();
+  assert.deepEqual(await positions(scope),before);
+ }
+ await preview(group,'heading','tile');
+ await preview(view,'climate','lighting');
+ return {cardsReflowBeforeDrop:true,sectionsReflowBeforeDrop:true,readingOrderPreserved:true,escapeRestoresPositions:true};
+}
+
 const subpath='/ha-ui/';
 const mime:Record<string,string>={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json',
  '.woff2':'font/woff2','.ttf':'font/ttf','.svg':'image/svg+xml','.png':'image/png'};
@@ -168,9 +206,9 @@ async function serveStatic(build:string){
 }
 
 const engines={chromium,firefox,webkit};
-// Firefox can exceed 90 seconds for the full catalog on the self-hosted runner.
-const engineTimeout=120_000;
-const catalogTimeout=Object.keys(engines).length*engineTimeout+15_000;
+// Run 47720107837 reached the 120 second limit in Firefox on the shared Linux worker.
+const engineTimeouts={chromium:120_000,firefox:240_000,webkit:120_000};
+const catalogTimeout=Object.values(engineTimeouts).reduce((total,limit)=>total+limit,15_000);
 
 test('the compiled component families retain behavior in Chromium, Firefox and WebKit',{timeout:catalogTimeout},async t=>{
  const build=resolve(process.env.STORYBOOK_OUTPUT_DIR??'build/storybook');
@@ -179,7 +217,8 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
   const address=server.address();assert.ok(address&&typeof address==='object');
   const origin='http://127.0.0.1:'+address.port;
   const evidence:({engine:string;version:string}&Record<string,unknown>)[]=[];
-  for(const [engine,launcher] of Object.entries(engines))await t.test(engine,{timeout:engineTimeout},async()=>{
+  for(const engine of Object.keys(engines) as (keyof typeof engines)[])await t.test(engine,{timeout:engineTimeouts[engine]},async()=>{
+   const launcher=engines[engine];
    // Firefox 157 on macOS otherwise resolves the personal app-data directory (Playwright #42768).
    const isolated=engine==='firefox'&&process.platform==='darwin'?await isolatedMacFirefoxHome():null;
    let browser:Awaited<ReturnType<typeof launcher.launch>>|undefined;
@@ -210,6 +249,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     await visit(page,origin,'feedback-status--default');
     const feedback=await exerciseInstalledFeedback(page);
     const textArea=await exerciseCatalogTextAreas(page,origin,resolve('test-results'),engine);
+    console.log(`Catalog ${engine}: navigation, forms and projected controls passed`);
     await visit(page,origin,'primitives-chip--default');await page.locator('vyp-ha-chip .primary').press('Space');await page.waitForFunction(()=>document.querySelector('vyp-ha-chip')!.state!.selected===false);
     await visit(page,origin,'primitives-chip--input');await page.getByRole('button',{name:'Remove Living room',exact:true}).press('Enter');await page.waitForFunction(()=>document.querySelector('vyp-ha-chip')===null);await page.getByRole('button',{name:'Restore chip',exact:true}).click();await page.locator('vyp-ha-chip .remove').waitFor();
     await visit(page,origin,'primitives-chip--toolbar','&globals=locale:en;theme:light;motion:reduced');
@@ -273,6 +313,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     assert.deepEqual(observedTracks, wideViewTracks.map(([, count]) => count));
     const cardSize = await sectionSizePicker(page, origin);
     const cardEditor = await sectionCardEditor(page, origin);
+    const reorderPreview = await sectionReordering(page, origin);
     await visit(page,origin,'composition-application-shell--narrow','&globals=locale:es;theme:light;width:narrow');
     const drawerButton=page.getByRole('button',{name:'Abrir menú',exact:true});
     await drawerButton.click();
@@ -285,7 +326,8 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     await visit(page,origin,'composition-application-shell--embedded');
     assert.equal(await page.locator('vyp-ha-app-shell').getByRole('navigation').count(),0);
     const nativeDashboard={staticUnknownProgress:true,spanReflow:true,doubleWidthDesktopAndCompactRtl:true,
-      wideViewTracks,cardSize,cardEditor,localizedSpanishDark:true,modalAndEmbeddedShell:true};
+      wideViewTracks,cardSize,cardEditor,reorderPreview,localizedSpanishDark:true,modalAndEmbeddedShell:true};
+    console.log(`Catalog ${engine}: Settings, Sections and Shell passed`);
 
     await visit(page,origin,'forms-number-field--default','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
     const spinbutton=page.getByRole('spinbutton',{name:'Temperatura objetivo',exact:true});
