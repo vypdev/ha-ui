@@ -1,0 +1,150 @@
+import {numberFieldValue} from '@vypdev/ha-ui/number-field-contracts';
+import type {VisibilityEditorRequest} from '@vypdev/ha-ui/visibility-contracts';
+
+export const ruleKinds = ['state', 'numeric_state', 'and', 'or', 'not'] as const;
+export type RuleKind = typeof ruleKinds[number];
+type LogicalRuleKind = 'and' | 'or' | 'not';
+export type VisibilityOutcome = 'visible' | 'hidden' | 'unknown' | 'invalid';
+
+interface RuleIdentity {
+  readonly id: string;
+  readonly expanded: boolean;
+}
+
+export type TileVisibilityRule = RuleIdentity & (
+  | {readonly condition: 'state'; readonly entity_id: string | null; readonly value: string; readonly compare: 'is' | 'is-not'}
+  | {readonly condition: 'numeric_state'; readonly entity_id: string | null; readonly attribute: string | null;
+    readonly above: number | null; readonly below: number | null}
+  | {readonly condition: LogicalRuleKind; readonly conditions: readonly TileVisibilityRule[]}
+);
+
+export interface VisibilityReading {
+  readonly state: string;
+  readonly attributes: Readonly<Record<string, number>>;
+}
+export type VisibilityReadings = Readonly<Record<string, VisibilityReading>>;
+
+export function isLogicalRule(rule: TileVisibilityRule): rule is Extract<TileVisibilityRule, {condition: LogicalRuleKind}> {
+  return rule.condition === 'and' || rule.condition === 'or' || rule.condition === 'not';
+}
+
+function evaluateSet(condition: LogicalRuleKind, results: readonly VisibilityOutcome[]): VisibilityOutcome {
+  if (results.includes('invalid')) return 'invalid';
+  if (condition === 'or') {
+    if (results.includes('visible')) return 'visible';
+    return results.includes('unknown') ? 'unknown' : 'hidden';
+  }
+  if (results.includes('hidden')) return condition === 'not' ? 'visible' : 'hidden';
+  if (results.includes('unknown')) return 'unknown';
+  return condition === 'not' ? 'hidden' : 'visible';
+}
+
+export function evaluateTileRule(rule: TileVisibilityRule, readings: VisibilityReadings): VisibilityOutcome {
+  if (isLogicalRule(rule)) return evaluateSet(rule.condition, rule.conditions.map(child => evaluateTileRule(child, readings)));
+  if (rule.entity_id === null || (rule.condition === 'state' ? !rule.value : rule.above === null && rule.below === null)) {
+    return 'invalid';
+  }
+  const reading = readings[rule.entity_id];
+  if (!reading) return 'unknown';
+  if (rule.condition === 'state') {
+    const matches = reading.state === rule.value;
+    return (matches === (rule.compare === 'is')) ? 'visible' : 'hidden';
+  }
+  const source = rule.attribute === null ? reading.state : reading.attributes[rule.attribute];
+  const value = typeof source === 'string' && !source.trim() ? NaN : Number(source);
+  if (!Number.isFinite(value)) return 'unknown';
+  return (rule.above === null || value > rule.above) && (rule.below === null || value < rule.below) ? 'visible' : 'hidden';
+}
+
+export function evaluateTileVisibility(rules: readonly TileVisibilityRule[], readings: VisibilityReadings): VisibilityOutcome {
+  return evaluateSet('and', rules.map(rule => evaluateTileRule(rule, readings)));
+}
+
+function newRule(kind: RuleKind, id: string): TileVisibilityRule {
+  const identity = {id, expanded:true};
+  if (kind === 'state') return {...identity, condition:kind, entity_id:null, value:'', compare:'is'};
+  if (kind === 'numeric_state') return {...identity, condition:kind, entity_id:null, attribute:null, above:null, below:null};
+  return {...identity, condition:kind, conditions:[]};
+}
+
+export function updateTileRules(rules: readonly TileVisibilityRule[], request: VisibilityEditorRequest, fresh: string): readonly TileVisibilityRule[] {
+  if (request.type === 'add') {
+    const kind = ruleKinds.find(kind => kind === request.option);
+    return kind === undefined ? rules : [...rules, newRule(kind, fresh)];
+  }
+  const from = rules.findIndex(rule => rule.id === request.id);
+  if (from < 0) return rules;
+  const rule = rules[from];
+  switch (request.type) {
+    case 'expand':
+      return rules.map(item => item === rule ? {...rule, expanded:request.expanded} : item);
+    case 'remove':
+      return rules.filter(item => item !== rule);
+    case 'duplicate':
+      return [...rules, {...rule, id:fresh, expanded:false}];
+    case 'move': {
+      const to = from + (request.direction === 'earlier' ? -1 : 1);
+      if (to < 0 || to === rules.length) return rules;
+      const reordered = [...rules];
+      reordered.splice(from, 1);
+      reordered.splice(to, 0, rule);
+      return reordered;
+    }
+  }
+}
+
+export function serializeTileRules(rules: readonly TileVisibilityRule[]): unknown[] {
+  return rules.map(rule => {
+    if (isLogicalRule(rule)) return {condition:rule.condition, conditions:serializeTileRules(rule.conditions)};
+    if (rule.condition === 'state') return {
+      condition:rule.condition, entity_id:rule.entity_id,
+      [rule.compare === 'is' ? 'state' : 'state_not']:rule.value,
+    };
+    return {
+      condition:rule.condition, entity_id:rule.entity_id,
+      ...(rule.attribute === null ? {} : {attribute:rule.attribute}),
+      ...(rule.above === null ? {} : {above:rule.above}),
+      ...(rule.below === null ? {} : {below:rule.below}),
+    };
+  });
+}
+
+function object(raw: unknown): Record<string, unknown> {
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) throw new Error('Invalid visibility data');
+  return raw as Record<string, unknown>;
+}
+
+function entryList(raw: unknown, parent = 'code', depth = 0): TileVisibilityRule[] {
+  if (!Array.isArray(raw) || raw.length > 128 || depth > 12) throw new Error('Invalid visibility list');
+  return raw.map((rawRule, index) => {
+    const {condition, entity_id, entity, attribute, above, below, state, state_not, conditions} = object(rawRule);
+    const identity = {id:parent + '-' + index, expanded:false};
+    if (condition === 'and' || condition === 'or' || condition === 'not') {
+      return {...identity, condition, conditions:entryList(conditions ?? [], identity.id, depth+1)};
+    }
+    const target = entity_id ?? entity ?? null;
+    if (target !== null && (typeof target !== 'string' || !/^[a-z0-9_]+\.[a-z0-9_]+$/u.test(target) || target.length > 255)) {
+      throw new Error('Invalid visibility entity');
+    }
+    if (condition === 'state') {
+      const value = state ?? state_not;
+      if (typeof value !== 'string' || value.length > 100 || !value.isWellFormed() || (state != null && state_not != null)) {
+        throw new Error('Invalid visibility state');
+      }
+      return {...identity, condition, entity_id:target, value, compare:state_not == null ? 'is' : 'is-not'};
+    }
+    if (condition === 'numeric_state') {
+      const field = attribute ?? null;
+      if (field !== null && (typeof field !== 'string' || !/^[a-z0-9_]{1,80}$/u.test(field))) {
+        throw new Error('Invalid visibility attribute');
+      }
+      return {...identity, condition, entity_id:target, attribute:field, above:numberFieldValue(above ?? null), below:numberFieldValue(below ?? null)};
+    }
+    throw new Error('Unsupported visibility condition');
+  });
+}
+
+export function readTileRules(code: string): readonly TileVisibilityRule[] {
+  const value = object(JSON.parse(code));
+  return entryList(value.visibility ?? []);
+}

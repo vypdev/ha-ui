@@ -132,7 +132,8 @@ async function sectionCardEditor(page: Page, origin: string) {
  assert.equal(await save.getAttribute('aria-disabled'), 'false');
  await page.getByRole('tab', {name: 'Visibilidad'}).click();
  await page.getByRole('button', {name: 'Añadir condición'}).click();
- await page.getByText('Mostrar mientras la luz de lectura esté encendida').waitFor();
+ await page.getByRole('menuitem', {name: 'Estado de la entidad', exact:true}).click();
+ await page.getByText('Configuración no válida', {exact:true}).waitFor();
  await page.getByRole('button', {name: 'Cancelar', exact: true}).click();
  await dialog.waitFor({state: 'hidden'});
  assert.equal(await trigger.evaluate(button => button.matches(':focus')), true);
@@ -238,6 +239,59 @@ async function tileConfiguration(page: Page, origin: string) {
  await page.setViewportSize({width: 360, height: 760});
  return {desktop: [initial.width, initial.height], compact: [compact.width, compact.height], collapsed, entityPicker: true,
   picture: true, tapAction: true, featureReflow: true, codeValidation: true, canceled: true, saved: true, focusRestored: true};
+}
+
+async function tileVisibility(page:Page, origin:string) {
+ await page.setViewportSize({width:1728,height:996});
+ await visit(page,origin,'composition-sections--card-editor-visibility','&globals=locale:es;theme:dark;motion:reduced');
+ const trigger=page.getByRole('button',{name:'Editar mosaico',exact:true});
+ const modal=page.getByRole('dialog',{name:'Configuración de tarjeta Mosaico',exact:true});
+ const add=page.getByRole('button',{name:'Añadir condición',exact:true});
+ const save=page.getByRole('button',{name:'Guardar',exact:true});
+ const editor=page.locator('vyp-ha-visibility-editor');
+ const summary=editor.locator('vyp-ha-feedback[part=summary]');
+ const rect=async(locator:Locator)=>{const box=await locator.boundingBox(); assert.ok(box); return box;};
+ await trigger.click();
+ await page.getByText('Visibilidad actual: Visible',{exact:true}).waitFor();
+ const empty={dialog:await rect(modal),summary:await rect(summary),add:await rect(add)};
+ assert.equal(empty.dialog.width,1024);
+ assert.equal(empty.summary.width,490);
+ await add.press('ArrowDown');
+ await page.getByRole('menuitem',{name:'Entidad de estado numérico',exact:true}).click();
+ const heading=page.getByRole('button',{name:'Estado numérico',exact:true});
+ assert.equal(await heading.getAttribute('aria-expanded'),'true');
+ const attr=page.getByRole('combobox',{name:'Atributo',exact:true});
+ assert.equal(await attr.isDisabled(),true);
+ assert.equal(await save.getAttribute('aria-disabled'),'true');
+ const above=page.getByRole('spinbutton',{name:'Por encima de',exact:true});
+ const below=page.getByRole('spinbutton',{name:'Por debajo de',exact:true});
+ const numeric={dialog:await rect(modal),summary:await rect(summary),row:await rect(editor.locator('[part=condition]')),
+  fields:{above:await rect(above),below:await rect(below)}};
+ await page.getByRole('button',{name:'Entidad Selecciona una entidad',exact:true}).click();
+ await page.getByRole('option',{name:/Medidor de potencia/u}).click();
+ await above.fill('20');
+ await below.fill('22');
+ await page.getByText('Visibilidad actual: Visible',{exact:true}).waitFor();
+ await above.fill('21.5');
+ await page.getByText('Visibilidad actual: Oculta',{exact:true}).waitFor();
+ assert.equal(await page.locator('vyp-ha-tile').count(),2);
+ await editor.evaluate(host=>{host.closest('section')!.dir='rtl';});
+ assert.equal(await editor.evaluate(host=>getComputedStyle(host).direction),'rtl');
+ assert.equal(await below.inputValue(),'22');
+ await page.setViewportSize({width:390,height:844});
+ assert.equal((await rect(modal)).width,390);
+ await save.click();
+ await modal.waitFor({state:'hidden'});
+ assert.equal(await page.locator('vyp-ha-tile').count(),1);
+ await trigger.press('Enter');
+ await page.getByText('Visibilidad actual: Oculta',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Menú de la condición · Estado numérico',exact:true}).click();
+ await page.getByRole('menuitem',{name:'Eliminar',exact:true}).click();
+ await page.getByRole('button',{name:'Cancelar',exact:true}).click();
+ await modal.waitFor({state:'hidden'});
+ assert.equal(await page.locator('vyp-ha-tile').count(),1);
+ await page.setViewportSize({width:360,height:760});
+ return {empty,numeric,attributeDisabledWithoutEntity:true,strictThreshold:true,retainedInRtl:true,hiddenAfterSave:true,cancelRetainedHidden:true};
 }
 
 async function sectionReordering(page: Page, origin: string) {
@@ -445,6 +499,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     const cardSize = await sectionSizePicker(page, origin);
     const cardEditor = await sectionCardEditor(page, origin);
     const tileEditor = await tileConfiguration(page, origin);
+    const visibilityEditor = await tileVisibility(page, origin);
     const reorderPreview = await sectionReordering(page, origin);
     await visit(page,origin,'composition-application-shell--narrow','&globals=locale:es;theme:light;width:narrow');
     const drawerButton=page.getByRole('button',{name:'Abrir menú',exact:true});
@@ -458,7 +513,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     await visit(page,origin,'composition-application-shell--embedded');
     assert.equal(await page.locator('vyp-ha-app-shell').getByRole('navigation').count(),0);
     const nativeDashboard={staticUnknownProgress:true,spanReflow:true,doubleWidthDesktopAndCompactRtl:true,
-      wideViewTracks,cardSize,cardEditor,tileEditor,reorderPreview,localizedSpanishDark:true,modalAndEmbeddedShell:true};
+      wideViewTracks,cardSize,cardEditor,tileEditor,visibilityEditor,reorderPreview,localizedSpanishDark:true,modalAndEmbeddedShell:true};
     console.log(`Catalog ${engine}: Settings, Sections and Shell passed`);
 
     await visit(page,origin,'forms-number-field--default','&globals=locale:es;theme:dark;width:narrow;motion:reduced');

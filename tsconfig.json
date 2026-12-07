@@ -219,6 +219,12 @@
       "@vypdev/ha-ui/sections": [
         "./packages/core/src/components/sections.ts"
       ],
+      "@vypdev/ha-ui/visibility-contracts": [
+        "./packages/core/src/visibility-contracts.ts"
+      ],
+      "@vypdev/ha-ui/visibility": [
+        "./packages/core/src/components/visibility.ts"
+      ],
       "@vypdev/ha-ui/appearance-contracts": [
         "./packages/core/src/appearance-contracts.ts"
       ],

@@ -305,6 +305,14 @@
       "types": "./dist/components/sections.d.ts",
       "import": "./dist/components/sections.js"
     },
+    "./visibility-contracts": {
+      "types": "./dist/visibility-contracts.d.ts",
+      "import": "./dist/visibility-contracts.js"
+    },
+    "./visibility": {
+      "types": "./dist/components/visibility.d.ts",
+      "import": "./dist/components/visibility.js"
+    },
     "./appearance-contracts": {
       "types": "./dist/appearance-contracts.d.ts",
       "import": "./dist/appearance-contracts.js"

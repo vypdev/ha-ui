@@ -47,6 +47,7 @@ const glyphs = {
   interactions: 'M12 1V5H10V1H12ZM4 5L7 7L6 9L3 7ZM17 7L20 5L21 7L18 9ZM11 7A2 2 0 0 1 13 9V12H17A3 3 0 0 1 20 15L19 19A3 3 0 0 1 16 22H11L5 16L7 14L9 16V9A2 2 0 0 1 11 7Z',
   features: 'M3 3H21V21H3ZM5 5V19H19V5ZM7 7H9V9H7ZM11 7H17V9H11ZM7 11H9V13H7ZM11 11H17V13H11ZM7 15H9V17H7ZM11 15H17V17H11Z',
 };
+export const examplePowerReading = 21.5;
 const fixturePicture = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 36 36%22%3E%3Cpath fill=%22%23314257%22 d=%22M0 0h36v36H0z%22/%3E%3Cpath fill=%22%23eac182%22 d=%22M12 7h12l4 14H8zM17 21h2v8h6v2H11v-2h6z%22/%3E%3C/svg%3E';
 
 const actions = ['default', 'more', 'toggle', 'none'] as const;
@@ -82,7 +83,7 @@ export const initialConfiguration: TileConfiguration = {
 
 export const closedTileGroups: Readonly<Record<Group, boolean>> = {content: false, interactions: false, features: false};
 
-function inventory(locale: Locale) {
+export function tileExampleEntities(locale: Locale) {
   const copy = labels[locale];
   return [
     {id: 'light.reading', label: copy.light, description: copy.study, iconPath: bulb, picture: fixturePicture, dimmable: true},
@@ -110,7 +111,7 @@ function allowedAction(raw: unknown, dimmable: boolean): raw is Action {
 export function readTileConfiguration(code: string, locale: Locale): TileConfiguration {
   const raw: unknown = JSON.parse(code);
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) throw new Error('Invalid tile configuration');
-  const options = inventory(locale);
+  const options = tileExampleEntities(locale);
   const {entity, name, icon, color, showEntityPicture, hideState, vertical, tap, iconTap, brightness, featurePosition} =
     raw as Record<keyof TileConfiguration, unknown>;
   const matched = options.find(option => option.id === entity);
@@ -153,7 +154,7 @@ interface ConfigurationForm {
 
 export function renderTileConfiguration({config, groups, locale, update, expand}: ConfigurationForm) {
   const copy = labels[locale];
-  const options = inventory(locale);
+  const options = tileExampleEntities(locale);
   const selected = options.find(option => option.id === config.entity);
   const dimmable = selected?.dimmable ?? false;
   const customName = typeof config.name === 'string';
@@ -227,7 +228,7 @@ export function renderTileConfiguration({config, groups, locale, update, expand}
 
 export function renderConfiguredTile(config: TileConfiguration, locale: Locale, preview: TilePreview,
   update: (next: TilePreview) => void) {
-  const item = inventory(locale).find(option => option.id === config.entity);
+  const item = tileExampleEntities(locale).find(option => option.id === config.entity);
   if (!item) return nothing;
   const copy = labels[locale];
   const label = typeof config.name === 'string' ? config.name.trim() : config.name.map(part =>
@@ -242,7 +243,7 @@ export function renderConfiguredTile(config: TileConfiguration, locale: Locale, 
     .state=${tileState({id: item.id, label: label || item.label, iconPath: fallback, layout: config.vertical ? 'vertical' : 'horizontal',
       actionable: tap !== 'none', iconLabel: iconTap === 'none' ? '' : copy[iconTap], active,
       display: config.hideState ? null : stateDisplayState({locale, state: item.dimmable ? {kind: 'binary', value: active}
-        : {kind: 'number', value: 21.5, unit: 'W', precision: 1}})})}
+        : {kind: 'number', value: examplePowerReading, unit: 'W', precision: 1}})})}
     @ha-tile-request=${(event: TileEvent) => {
       const action = event.detail.kind === 'tile' ? tap : iconTap;
       if (action === 'more') update({...preview, showInfo: !preview.showInfo});

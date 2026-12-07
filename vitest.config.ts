@@ -6,6 +6,8 @@ import {svelte} from '@sveltejs/vite-plugin-svelte';
 import {completeCoverage} from './tooling/coverage.mjs';
 const contractSources=Object.fromEntries([
   ['@vypdev/ha-ui/dashboard-contracts', 'dashboard-contracts.ts'],
+  ['@vypdev/ha-ui/visibility-contracts', 'visibility-contracts.ts'],
+  ['@vypdev/ha-ui/visibility', 'components/visibility.ts'],
   ['@vypdev/ha-ui/dashboard', 'components/dashboard.ts'],
   ['@vypdev/ha-ui/picker-contracts', 'picker-contracts.ts'],
   ['@vypdev/ha-ui/picker', 'components/picker.ts'],

@@ -1,0 +1,148 @@
+import {html, type TemplateResult} from 'lit';
+import {repeat} from 'lit/directives/repeat.js';
+import {feedbackState, type FeedbackTone} from '@vypdev/ha-ui/feedback-contracts';
+import {entityPickerState} from '@vypdev/ha-ui/picker-contracts';
+import type {PickerEvent} from '@vypdev/ha-ui/picker';
+import {numberFieldState} from '@vypdev/ha-ui/number-field-contracts';
+import type {NumberFieldEvent} from '@vypdev/ha-ui/number-field';
+import {selectState, type SelectValue} from '@vypdev/ha-ui/select-contracts';
+import type {SelectValueEvent} from '@vypdev/ha-ui/select';
+import {textFieldState} from '@vypdev/ha-ui/field-contracts';
+import type {FieldValueEvent} from '@vypdev/ha-ui/field';
+import {visibilityEditorState} from '@vypdev/ha-ui/visibility-contracts';
+import type {VisibilityEditorEvent} from '@vypdev/ha-ui/visibility';
+import {examplePowerReading, tileExampleEntities, type TilePreview} from './tile-configuration.js';
+import {evaluateTileRule, evaluateTileVisibility, isLogicalRule, ruleKinds, updateTileRules,
+  type TileVisibilityRule, type VisibilityOutcome, type VisibilityReadings} from './tile-visibility-rules.js';
+
+const copy = {
+  en: {
+    entity: 'Entity', selectEntity: 'Select an entity', value: 'State', attribute:'Attribute', stateValue:'Entity state',
+    above: 'Above', below: 'Below', comparison: 'Match', is: 'Is equal to', 'is-not': 'Is not equal to',
+    state: 'Entity state', numeric_state: 'Numeric entity state', numericRow:'Numeric state', and: 'And', or: 'Or', not: 'Not',
+    brightness: 'Brightness', voltage:'Voltage', empty:'No visibility conditions have been set.',
+    labels: {add:'Add condition', actions:'Condition actions', duplicate:'Duplicate', remove:'Delete', earlier:'Move up', later:'Move down'},
+    status: {
+      visible: ['Condition passes', 'Current visibility: Visible', 'The visibility conditions are met.'],
+      hidden: ['Condition did not pass', 'Current visibility: Hidden', 'The visibility conditions are not met.'],
+      unknown: ['Condition has not been evaluated', 'Current visibility: Unknown', 'The current entity state is unavailable.'],
+      invalid: ['The condition is not valid.', 'Invalid configuration', 'One or more conditions have an invalid configuration.'],
+    },
+  },
+  es: {
+    entity: 'Entidad', selectEntity: 'Selecciona una entidad', value: 'Estado', attribute:'Atributo', stateValue:'Estado de la entidad',
+    above: 'Por encima de', below: 'Por debajo de', comparison: 'Coincidencia', is: 'Es igual a', 'is-not': 'No es igual a',
+    state: 'Estado de la entidad', numeric_state: 'Entidad de estado numérico', numericRow:'Estado numérico', and: 'Y', or: 'O', not: 'No',
+    brightness: 'Brillo', voltage:'Tensión', empty:'No se han establecido condiciones de visibilidad.',
+    labels: {add:'Añadir condición', actions:'Menú de la condición', duplicate:'Duplicar', remove:'Eliminar', earlier:'Mover hacia arriba', later:'Mover hacia abajo'},
+    status: {
+      visible: ['La condición pasó', 'Visibilidad actual: Visible', 'Se cumplen las condiciones de visibilidad.'],
+      hidden: ['La condición no pasó', 'Visibilidad actual: Oculta', 'Las condiciones de visibilidad no se cumplen.'],
+      unknown: ['La condición aún no se ha evaluado', 'Visibilidad actual: Desconocida', 'El estado actual de la entidad no está disponible.'],
+      invalid: ['La condición no es válida.', 'Configuración no válida', 'Una o más condiciones tienen una configuración no válida.'],
+    },
+  },
+};
+
+const tone: Readonly<Record<VisibilityOutcome, FeedbackTone>> = {
+  visible:'success', hidden:'warning', unknown:'info', invalid:'error',
+};
+
+const optionIcons = {
+  state:'M3 19H5V9H3ZM7 19H9V5H7ZM11 19H13V12H11ZM15 19H17V7H15ZM19 19H21V3H19Z',
+  numeric_state:'M7 3H9L8 9H14L15 3H17L16 9H21V11H15.67L15 15H20V17H14.67L14 21H12L12.67 17H6.67L6 21H4L4.67 17H1V15H5L5.67 11H2V9H6ZM7.67 11L7 15H13L13.67 11Z',
+  and:'M3 4H12A8 8 0 0 1 12 20H3ZM5 6V18H12A6 6 0 0 0 12 6Z',
+  or:'M3 4H10C16 4 20 8 22 12C20 16 16 20 10 20H3C7 16 7 8 3 4ZM6.8 6C8.5 9.5 8.5 14.5 6.8 18H10C14.3 18 17.6 15.4 19.7 12C17.6 8.6 14.3 6 10 6Z',
+  not:'M4 3L19 12L4 21ZM6 6.5V17.5L15 12ZM21 10A2 2 0 1 1 21 14A2 2 0 0 1 21 10Z',
+};
+
+type Locale = keyof typeof copy;
+
+export function tileVisibilityReadings(preview: TilePreview): VisibilityReadings {
+  return {
+    'light.reading': {state:preview.level === 0 ? 'off' : 'on', attributes:{brightness:preview.level}},
+    'sensor.power': {state:String(examplePowerReading), attributes:{voltage:230.4}},
+  };
+}
+
+function select<T extends SelectValue | null>(label: string, value: T, options: readonly {value:T; label:string}[],
+  change: (next: T) => void, disabled = false) {
+  return html`<vyp-ha-select .state=${selectState({label, options, mode:'dropdown', clearable:false, placeholder:label})}
+    .value=${value} .disabled=${disabled}
+    @ha-select-request=${(event: SelectValueEvent) => change(event.detail.value as T)}></vyp-ha-select>`;
+}
+
+interface VisibilityPanel {
+  readonly locale: Locale;
+  readonly rules: readonly TileVisibilityRule[];
+  readonly readings: VisibilityReadings;
+  readonly freshId: string;
+  readonly update: (next: readonly TileVisibilityRule[]) => void;
+}
+
+export function renderTileVisibility(panel: VisibilityPanel) {
+  const {locale, rules, readings, freshId, update} = panel;
+  const text = copy[locale];
+  const entities = tileExampleEntities(locale);
+  const options = ruleKinds.map(kind => ({id:kind, label:text[kind], iconPath:optionIcons[kind]}));
+  const attrLabels: Readonly<Record<string, string>> = {brightness:text.brightness, voltage:text.voltage};
+
+  const renderRules = (ruleList: readonly TileVisibilityRule[], apply: VisibilityPanel['update'], top: boolean): TemplateResult => {
+    const outcome = evaluateTileVisibility(ruleList, readings);
+    const [, title, message] = text.status[outcome];
+    const summary = top ? feedbackState({kind:'notice', tone:tone[outcome], title, message:ruleList.length ? message : text.empty}) : null;
+    return html`<vyp-ha-visibility-editor .state=${visibilityEditorState({
+      labels:text.labels, options, summary, rows:ruleList.map(rule => {
+        const status = evaluateTileRule(rule, readings);
+        return {id:rule.id, expanded:rule.expanded, label:rule.condition === 'numeric_state' ? text.numericRow : text[rule.condition],
+          status:text.status[status][0], tone:tone[status]};
+      }),
+    })} @ha-visibility-request=${(event: VisibilityEditorEvent) => {
+      if (event.composedPath()[0] !== event.currentTarget) return;
+      event.stopPropagation();
+      apply(updateTileRules(ruleList, event.detail, freshId));
+    }}>
+      ${repeat(ruleList, rule=>rule.id, (rule): TemplateResult => {
+        const change = (next: TileVisibilityRule) => apply(ruleList.map(previous => previous === rule ? next : previous));
+        return html`<div slot=${'condition-' + rule.id} class="tile-visibility-fields">${renderFields(rule, change)}</div>`;
+      })}
+    </vyp-ha-visibility-editor>`;
+  };
+
+  function renderFields(rule: TileVisibilityRule, change: (next: TileVisibilityRule) => void): TemplateResult {
+    if (isLogicalRule(rule)) return renderRules(rule.conditions, conditions => change({...rule, conditions}), false);
+    const picker = html`<vyp-ha-picker .state=${entityPickerState({label:text.entity, locale, value:rule.entity_id,
+      options:entities.map(({id,label,description,iconPath})=>({id,label,description,iconPath})),
+      labels:{placeholder:text.selectEntity}})}
+      @ha-picker-request=${(event: PickerEvent) => {
+        const entity_id = event.detail.value;
+        change(rule.condition === 'state' ? {...rule, entity_id} : {...rule, entity_id, attribute:null});
+      }}></vyp-ha-picker>`;
+    if (rule.condition === 'state') {
+      return html`${picker}
+        ${select(text.comparison, rule.compare, [{value:'is',label:text.is},{value:'is-not',label:text['is-not']}],
+          compare => change({...rule, compare}))}
+        <vyp-ha-field .state=${textFieldState({label:text.value})} .value=${rule.value}
+          @ha-value-request=${(event: FieldValueEvent) => {
+            const value=Array.from(event.detail.value.toWellFormed()).slice(0,100).join('').replace(/[\u0000-\u001f\u007f-\u009f]/gu,'');
+            change({...rule,value});
+          }}></vyp-ha-field>`;
+    }
+    const attributes = Object.keys(rule.entity_id === null ? {} : readings[rule.entity_id]?.attributes ?? {});
+    const choices = [{value:'',label:text.stateValue}, ...attributes.map(value => ({value, label:attrLabels[value] ?? value}))];
+    return html`${picker}
+      ${select(text.attribute, rule.entity_id === null ? null : rule.attribute ?? '', choices,
+        attribute=>change({...rule,attribute:attribute || null}), rule.entity_id === null)}
+      ${(['above', 'below'] as const).map(key => html`<vyp-ha-number-field
+        .state=${numberFieldState({label:text[key],step:'any',hideSpinButtons:true})} .value=${rule[key]}
+        @ha-number-value-request=${(event: NumberFieldEvent) => change({...rule,[key]:event.detail.value})}></vyp-ha-number-field>`)}`;
+  }
+
+  return html`<div slot="visibility" class="tile-visibility">
+    <style>
+      .tile-visibility-fields {display:grid; gap:var(--ha-space-3,12px);}
+      .tile-visibility-fields > vyp-ha-number-field {margin-inline:var(--ha-space-5,20px);}
+    </style>
+    ${renderRules(rules,update,true)}
+  </div>`;
+}

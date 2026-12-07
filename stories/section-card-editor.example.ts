@@ -8,20 +8,20 @@ import {catalogSettings} from './catalog-state.js';
 import type {SectionsArgs} from './sections.example.js';
 import {closedTileGroups, initialConfiguration, readTileConfiguration, renderConfiguredTile,
   renderTileConfiguration, type TileConfiguration, type TilePreview} from './tile-configuration.js';
+import {renderTileVisibility, tileVisibilityReadings} from './tile-visibility.js';
+import {evaluateTileVisibility, readTileRules, serializeTileRules, type TileVisibilityRule} from './tile-visibility-rules.js';
 
 const copy = {
   en: {
     title: 'Tile card configuration', edit: 'Edit tile', code: 'Card configuration code',
-    noConditions: 'No visibility conditions have been set.', add: 'Add condition', remove: 'Remove condition',
-    condition: 'Show while the reading light is on', invalid: 'Enter a valid configuration for this tile.',
+    invalid: 'Enter a valid configuration for this tile.',
     labels: {recommendation: '6 columns × 2 rows'},
     picker: {columns: 'Width', rows: 'Height', autoHeight: 'Fit height to content'},
   },
   es: {
     title: 'Configuración de tarjeta Mosaico',
     edit: 'Editar mosaico', code: 'Código de configuración de la tarjeta',
-    noConditions: 'No se han establecido condiciones de visibilidad.', add: 'Añadir condición', remove: 'Quitar condición',
-    condition: 'Mostrar mientras la luz de lectura esté encendida', invalid: 'Introduce una configuración válida para este mosaico.',
+    invalid: 'Introduce una configuración válida para este mosaico.',
     labels: {
       configuration: 'Configuración', visibility: 'Visibilidad', layout: 'Diseño', recommended: 'Utilizar el tamaño recomendado',
       recommendation: '6 columnas × 2 filas', autoHeightHelp: 'Ajustar la altura de la tarjeta a su contenido',
@@ -36,7 +36,7 @@ const copy = {
 interface TileDraft {
   readonly config: TileConfiguration;
   readonly size: SectionCardSize | null;
-  readonly visibility: boolean;
+  readonly visibility: readonly TileVisibilityRule[];
 }
 
 interface ExampleModel {
@@ -48,6 +48,7 @@ interface ExampleModel {
   readonly groups: typeof closedTileGroups;
   readonly preview: TilePreview;
   readonly dashboard: TilePreview;
+  readonly nextRule: number;
 }
 
 const defaultPreview = {level: 55, showInfo: false};
@@ -57,13 +58,17 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
   const text = copy[locale];
   const recommendation = sectionSizePickerState({columnCount: 48, minRows: 2, autoRows: 2, labels: text.picker});
   const config = {...initialConfiguration, vertical: args.editorPanel === 'layout'};
-  const original: TileDraft = {config, size: args.double ? recommendation.size : null, visibility: false};
+  const original: TileDraft = {config, size: args.double ? recommendation.size : null, visibility: []};
   const controls: ExampleModel = {saved: original, draft: original, open: false, codeText: null, invalidCode: false,
-    groups: closedTileGroups, preview: defaultPreview, dashboard: defaultPreview};
+    groups: closedTileGroups, preview: defaultPreview, dashboard: defaultPreview, nextRule:1};
   return catalogExample(controls, (model, update) => {
     const {saved, draft, open, codeText, invalidCode} = model;
-    const dirty = JSON.stringify(saved.config) !== JSON.stringify(draft.config) || saved.size?.columns !== draft.size?.columns
-      || saved.size?.rows !== draft.size?.rows || saved.visibility !== draft.visibility;
+    const configWithVisibility = (item: TileDraft) => ({...item.config, visibility:serializeTileRules(item.visibility)});
+    const dirty = JSON.stringify(configWithVisibility(saved)) !== JSON.stringify(configWithVisibility(draft))
+      || saved.size?.columns !== draft.size?.columns || saved.size?.rows !== draft.size?.rows;
+    const previewReadings = tileVisibilityReadings(model.preview);
+    const invalidVisibility = evaluateTileVisibility(draft.visibility, previewReadings) === 'invalid';
+    const dashboardVisible = open || evaluateTileVisibility(saved.visibility, tileVisibilityReadings(model.dashboard)) === 'visible';
     const edit = (patch: Partial<TileConfiguration>) => {
       update({...model, draft: {...draft, config: {...draft.config, ...patch}}, codeText: null, invalidCode: false});
     };
@@ -79,7 +84,7 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
     const editCode = (event: InputEvent) => {
       const next = (event.currentTarget as HTMLTextAreaElement).value;
       try {
-        update({...model, codeText: next, draft: {...draft, config: readTileConfiguration(next, locale)}, invalidCode: false});
+        update({...model, codeText: next, draft: {...draft, config: readTileConfiguration(next, locale), visibility:readTileRules(next)}, invalidCode: false});
       } catch {
         update({...model, codeText: next, invalidCode: true});
       }
@@ -95,7 +100,7 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
     };
     return html`<section data-vyp-ha-context="standalone" data-vyp-ha-profile="accessible" data-vyp-ha-theme=${theme} data-vyp-ha-motion=${motion}
       lang=${locale} dir=${args.rtl ? 'rtl' : nothing}>
-      ${tile(saved, 'dashboard')}
+      ${dashboardVisible ? tile(saved, 'dashboard') : nothing}
       <vyp-ha-button .state=${buttonState({label: text.edit, variant: 'primary'})}
         style=${theme === 'dark' ? '--vyp-ha-primary:#90caf9;--vyp-ha-on-accent:#141414' : '--vyp-ha-primary:#006fae;--vyp-ha-on-accent:#fff'}
         @ha-press-request=${(event: Event) => {
@@ -105,19 +110,17 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
         }}></vyp-ha-button>
       <vyp-ha-section-card-editor
         .state=${sectionCardEditorState({title: text.title, size: draft.size, picker: recommendation,
-          initialPanel: args.editorPanel, codeEnabled: true, dirty, saveDisabled: draft.config.entity === null || invalidCode, labels: text.labels})}
+          initialPanel: args.editorPanel, codeEnabled: true, dirty,
+          saveDisabled: draft.config.entity === null || invalidCode || invalidVisibility, labels: text.labels})}
         .open=${open} @ha-section-card-editor-request=${onRequest}>
         ${renderTileConfiguration({config: draft.config, locale, groups: model.groups, update: edit,
           expand: (group, expanded) => update({...model, groups: {...model.groups, [group]: expanded}})})}
-        <div slot="visibility">
-          <p>${draft.visibility ? text.condition : text.noConditions}</p>
-          <vyp-ha-button .state=${buttonState({label: draft.visibility ? text.remove : text.add, variant: 'plain'})}
-            @ha-press-request=${() => update({...model, draft: {...draft, visibility: !draft.visibility}})}></vyp-ha-button>
-        </div>
+        ${renderTileVisibility({locale, rules:draft.visibility, readings:previewReadings, freshId:'rule-' + model.nextRule,
+          update:visibility => update({...model, draft:{...draft, visibility}, nextRule:model.nextRule+1, codeText:null, invalidCode:false})})}
         <div slot="code">
           <textarea aria-label=${text.code} aria-invalid=${String(invalidCode)} rows="6"
             style="box-sizing:border-box;width:100%;font:inherit;color:inherit;background:var(--card-background-color)"
-            .value=${codeText ?? JSON.stringify(draft.config, null, 2)} @input=${editCode}></textarea>
+            .value=${codeText ?? JSON.stringify(configWithVisibility(draft), null, 2)} @input=${editCode}></textarea>
           ${invalidCode ? html`<p role="alert">${text.invalid}</p>` : nothing}
         </div>
         <div slot="preview">${tile(draft, 'preview')}</div>

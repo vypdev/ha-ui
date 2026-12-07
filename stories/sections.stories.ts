@@ -40,3 +40,4 @@ export const EditableDashboardRTL: Story = {...EditableDashboard, args: {masonry
 export const CardSize: Story = {render: renderSizeEditor};
 export const CardEditor: Story = {render: renderCardEditor};
 export const CardEditorLayout: Story = {render: renderCardEditor, args: {editorPanel: 'layout', double: true}};
+export const CardEditorVisibility: Story = {render: renderCardEditor, args: {editorPanel: 'visibility'}};

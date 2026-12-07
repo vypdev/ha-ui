@@ -288,7 +288,7 @@ React and Svelte expose `SectionCardEditor` with `onRequest`. Vue and Angular
 expose `request`. React passes the projected views as props, Svelte as snippets,
 Vue as named slots, and Angular through HTML slot attributes. The
 [Card Editor stories](../stories/sections.stories.ts) show draft previews, layout,
-a sample visibility condition, and a projected code editor.
+editable visibility conditions, and a projected code editor.
 
 The [tile configuration example](../stories/tile-configuration.ts) composes the
 entity picker with three disclosures for content, interactions, and features.
@@ -298,3 +298,27 @@ preview. Save accepts the draft and Cancel restores the previously accepted
 configuration. The example uses simulated entities and actions and applies the
 accessible theme profile to the editor. Integration apps provide the current
 entity states and handle the tile and feature requests.
+
+## Visibility editor
+
+Register `registerVisibilityEditor()` from `@vypdev/ha-ui/visibility`. Mount
+`<vyp-ha-visibility-editor slot="visibility">` inside the card editor, or
+use it on a page. Prepare its view state with `visibilityEditorState()` from
+`@vypdev/ha-ui/visibility-contracts`. Pass the available condition types as
+`options` and give each row a stable `id`, label, status text, and expansion
+state. Supply the alert as a `notice` through `summary` when the panel needs an
+overall status. Put each form in the slot named `condition-` followed by its row
+ID. The same element can be projected into a row for a logical group.
+
+Handle the cancelable `ha-visibility-request` event and return accepted changes
+through `state`. It requests an add, expansion, duplication, move, or deletion.
+Keep the same row ID through field updates and reordering so the existing field
+and its draft stay mounted. The application owns the condition schema, validates
+the draft, and supplies the evaluation status from its Home Assistant connection
+or local data. Disable Save on the surrounding card editor when a rule is invalid.
+
+The [Mosaico example](../stories/tile-visibility.ts) includes entity state,
+numeric thresholds or attributes, and nested `and`, `or`, and `not` groups.
+Its code view writes Home Assistant's `visibility` rules with `entity_id`, and
+the example also reads legacy `entity`. Saving applies visibility to the sample
+dashboard. The draft preview remains available while editing.

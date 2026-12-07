@@ -7,6 +7,10 @@ import {registerExpansion} from '../../packages/core/src/components/expansion.js
 import {registerPicker} from '../../packages/core/src/components/picker.js';
 import {registerSelect} from '../../packages/core/src/components/select.js';
 import {registerSlider} from '../../packages/core/src/components/slider.js';
+import {registerNumberField} from '../../packages/core/src/components/number-field.js';
+import {registerVisibilityEditor,type HaVisibilityEditor} from '../../packages/core/src/components/visibility.js';
+import {renderTileVisibility} from '../../stories/tile-visibility.js';
+import {render} from 'lit';
 import {sectionCardEditorState} from '../../packages/core/src/sections-contracts.js';
 import {renderCardEditor} from '../../stories/section-card-editor.example.js';
 import {initialArgs} from '../../stories/sections.example.js';
@@ -18,6 +22,8 @@ registerExpansion();
 registerPicker();
 registerSelect();
 registerSlider();
+registerNumberField();
+registerVisibilityEditor();
 registerSections();
 afterEach(() => document.body.replaceChildren());
 
@@ -243,8 +249,10 @@ it('uses the editor from a consumer and keeps unsaved projected fields out of th
   await name.fill('Porch');
   await page.getByRole('tab', {name: 'Visibility'}).click();
   await page.getByRole('button', {name: 'Add condition'}).click();
-  await expect.element(page.getByText('Show while the reading light is on')).toBeVisible();
-  await page.getByRole('button', {name: 'Remove condition'}).click();
+  await page.getByRole('menuitem', {name: 'Entity state', exact:true}).click();
+  await expect.element(page.getByText('Invalid configuration',{exact:true})).toBeVisible();
+  await page.getByRole('button', {name: 'Condition actions · Entity state',exact:true}).click();
+  await page.getByRole('menuitem', {name: 'Delete',exact:true}).click();
   await page.getByRole('button', {name: 'Show code editor'}).click();
   const code = page.getByRole('textbox', {name: 'Card configuration code'});
   const draft = JSON.parse((code.element() as HTMLTextAreaElement).value);
@@ -265,6 +273,93 @@ it('uses the editor from a consumer and keeps unsaved projected fields out of th
   await page.getByRole('button', {name: 'Save'}).click();
   await expect.element(dialog).not.toBeInTheDocument();
   await expect.element(page.getByText('Porch', {exact: true}).first()).toBeVisible();
+});
+
+it('evaluates a nested condition draft and applies visibility only to the saved dashboard', async () => {
+  document.body.append(renderCardEditor({...initialArgs,editorPanel:'visibility'}, {globals:{motion:'reduced'}}));
+  const launcher=page.getByRole('button',{name:'Edit tile',exact:true});
+  const save=page.getByRole('button',{name:'Save',exact:true});
+  const dialog=page.getByRole('dialog',{name:'Tile card configuration',exact:true});
+  const tileOutside=()=>Array.from(document.querySelectorAll('vyp-ha-tile')).find(tile=>!tile.closest('vyp-ha-section-card-editor'));
+  const root=()=>document.querySelector<HaVisibilityEditor>('.tile-visibility > vyp-ha-visibility-editor')!;
+  const add=async (label:string,nested=false)=>{
+    const panel=nested?root().querySelector('vyp-ha-visibility-editor')!:root();
+    const menu=panel.shadowRoot!.querySelector('vyp-ha-menu.add')!;
+    await page.elementLocator(menu).getByRole('button',{name:'Add condition',exact:true}).click();
+    await page.getByRole('menuitem',{name:label,exact:true}).click();
+  };
+  await launcher.click();
+  await expect.element(page.getByText('No visibility conditions have been set.')).toBeVisible();
+  await add('Numeric entity state');
+  const numeric=page.getByRole('button',{name:'Numeric state',exact:true});
+  await expect.element(numeric).toHaveAttribute('aria-expanded','true');
+  await expect.element(save).toHaveAttribute('aria-disabled','true');
+  await expect.element(page.getByRole('combobox',{name:'Attribute',exact:true})).toBeDisabled();
+  await page.getByRole('button',{name:'Entity Select an entity'}).click();
+  await page.getByRole('option',{name:/Power meter/u}).click();
+  await page.getByRole('combobox',{name:'Attribute',exact:true}).click();
+  await page.getByRole('option',{name:'Voltage',exact:true}).click();
+  await page.getByRole('spinbutton',{name:'Above',exact:true}).fill('220');
+  const below=page.getByRole('spinbutton',{name:'Below',exact:true});
+  await below.fill('240');
+  await expect.element(page.getByText('Current visibility: Visible',{exact:true})).toBeVisible();
+  await page.getByRole('combobox',{name:'Attribute',exact:true}).click();
+  await page.getByRole('option',{name:'Entity state',exact:true}).click();
+  await page.getByRole('spinbutton',{name:'Above',exact:true}).fill('10');
+  await below.fill('30');
+
+  await add('And');
+  await add('Entity state',true);
+  await page.getByRole('button',{name:'Entity Select an entity'}).click();
+  await page.getByRole('option',{name:/Reading light/u}).click();
+  await page.getByRole('textbox',{name:'State',exact:true}).fill('on');
+  await expect.element(page.getByText('Current visibility: Visible',{exact:true})).toBeVisible();
+  await page.getByRole('combobox',{name:'Match',exact:true}).click();
+  await page.getByRole('option',{name:'Is not equal to',exact:true}).click();
+  await expect.element(page.getByText('Current visibility: Hidden',{exact:true})).toBeVisible();
+  expect(tileOutside()).toBeDefined();
+  await page.getByRole('button',{name:'Condition actions · And',exact:true}).click();
+  await page.getByRole('menuitem',{name:'Move up',exact:true}).click();
+  expect(root().state?.rows[0].label).toBe('And');
+  await expect.element(below).toHaveValue(30);
+  await save.click();
+  await expect.element(dialog).not.toBeInTheDocument();
+  expect(tileOutside()).toBeUndefined();
+
+  await launcher.click();
+  await expect.element(page.getByText('Current visibility: Hidden',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Show code editor',exact:true}).click();
+  const input=page.getByRole('textbox',{name:'Card configuration code',exact:true});
+  const code=JSON.parse((input.element() as HTMLTextAreaElement).value);
+  expect(code.visibility[0]).toMatchObject({condition:'and',conditions:[{condition:'state',state_not:'on'}]});
+  await input.fill(JSON.stringify({...code,visibility:[]}));
+  await page.getByRole('button',{name:'Cancel',exact:true}).click();
+  await expect.element(dialog).not.toBeInTheDocument();
+  expect(tileOutside()).toBeUndefined();
+  await launcher.click();
+  await page.getByRole('button',{name:'Show code editor',exact:true}).click();
+  await input.fill(JSON.stringify({...code,visibility:[]}));
+  await save.click();
+  await expect.element(dialog).not.toBeInTheDocument();
+  expect(tileOutside()).toBeDefined();
+});
+
+it('keeps projected requests local and shows unknown readings or untranslated attribute identifiers',async()=>{
+  const target=document.createElement('main');
+  document.body.append(target);
+  const changed=vi.fn();
+  render(renderTileVisibility({locale:'en',freshId:'test-next',update:changed,
+    rules:[{id:'one',expanded:true,condition:'numeric_state',entity_id:'sensor.missing',attribute:null,above:0,below:null},
+      {id:'two',expanded:true,condition:'numeric_state',entity_id:'sensor.power',attribute:'amperage',above:0,below:null}],
+    readings:{'sensor.power':{state:'21.5',attributes:{amperage:4.2}}},
+  }),target);
+  await expect.element(page.getByText('Current visibility: Unknown',{exact:true})).toBeVisible();
+  const second=target.querySelector('[slot=condition-two]')!;
+  expect(second.querySelector('vyp-ha-select')!.shadowRoot!.querySelector('[part=value]')!.textContent).toBe('amperage');
+  second.dispatchEvent(new CustomEvent('ha-visibility-request',{
+    detail:{type:'remove',id:'two'}, bubbles:true, composed:true,
+  }));
+  expect(changed).not.toHaveBeenCalled();
 });
 
 it('keeps the catalog layout example and live preview localized', async () => {

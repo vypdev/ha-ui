@@ -226,6 +226,11 @@ import {dialogState,dialogRequestDetail} from '@vypdev/ha-ui/dialog-contracts';
 import {cardState} from '@vypdev/ha-ui/card-contracts';
 import {gridState,rowState} from '@vypdev/ha-ui/layout-contracts';
 import {feedbackState} from '@vypdev/ha-ui/feedback-contracts';
+import {visibilityEditorState as publicVisibility} from '@vypdev/ha-ui';
+import {visibilityEditorState} from '@vypdev/ha-ui/visibility-contracts';
+import {registerVisibilityEditor} from '@vypdev/ha-ui/visibility';
+if (publicVisibility !== visibilityEditorState || typeof registerVisibilityEditor !== 'function' ||
+    !Object.isFrozen(visibilityEditorState({options:[{id:'state',label:'State'}]}))) throw Error('Expected the DOM-free visibility contract and explicit registration');
 if(!Object.isFrozen(feedbackState({kind:'loading',message:'Loading'})))throw Error('Expected DOM-free feedback contract');
 if(!Object.isFrozen(gridState({}))||!Object.isFrozen(rowState({label:'Inspect'})))throw Error('Expected DOM-free layout contract');
 if(!Object.isFrozen(cardState({title:'Household tasks'}))||cardState({}).headingLevel!==2)throw Error('Expected DOM-free card contract');
@@ -238,7 +243,7 @@ console.log('Packed contract imported without DOM globals');`], {cwd: consumer})
     assert.match(probe.stdout, /Packed contract imported without DOM globals/u);
     const installed = join(consumer, 'node_modules/@vypdev/ha-ui');
     const packageFiles=['styles/theme.d.ts','styles/fonts.d.ts','styles/registry.d.ts','styles/theme.css','styles/registry.css','styles/fonts.css','styles/fonts-roboto.css','styles/fonts/Roboto-Light.woff2','styles/fonts/Roboto-Regular.woff2','styles/fonts/Roboto-Medium.woff2','styles/fonts/Roboto-Bold.woff2','styles/fonts/NotoSansArabic-Regular.ttf','LICENSES/Roboto-Apache-2.0.txt','LICENSES/Noto-Sans-Arabic-OFL-1.1.txt','LICENSE','NOTICE','LICENSES/Home-Assistant-Apache-2.0.txt','LICENSES/Font-Awesome-Free-7.0.0.txt','LICENSES/Web-Awesome-3.14.0-ha.2-MIT.txt'];
-    for (const module of ['dashboard-contracts','components/dashboard','picker-contracts','picker-view','components/picker','search-filters-contracts','components/search-filters','data-table-contracts','data-table-view','components/data-table','date-range-field-contracts','components/date-range-field','components/calendar-month','time-field-contracts','components/time-field','date-field-contracts','calendar-date','components/date-field','components/date-picker-styles','toast-contracts','components/toast','number-field-contracts','components/number-field','slider-contracts','components/slider','decimal-steps','shell-contracts','components/shell','appearance-contracts','appearance','sections-contracts','components/sections','components/section-size-picker','components/section-card-editor','progress-contracts','components/progress','menu-contracts','components/menu','expansion-contracts','components/expansion','tooltip-contracts','components/tooltip','components/transient-position','interactive-row-contracts','components/interactive-row','components/list','components/ripple','radio-contracts','components/radio','components/radio-group','icon-button-contracts','components/icon-button','switch-contracts','components/switch','contracts','index','cohort','components/registration','presentation-text','field-contracts','textarea-contracts','components/textarea','components/tabs','components/field','button-contracts','components/button','select-contracts','components/select','components/select-list','checkbox-contracts','checkbox-mark','components/checkbox','components/implicit-submit','dialog-contracts','components/dialog','card-contracts','components/card','layout-contracts','components/layout','feedback-contracts','components/feedback']) {
+    for (const module of ['dashboard-contracts','components/dashboard','picker-contracts','picker-view','components/picker','search-filters-contracts','components/search-filters','data-table-contracts','data-table-view','components/data-table','date-range-field-contracts','components/date-range-field','components/calendar-month','time-field-contracts','components/time-field','date-field-contracts','calendar-date','components/date-field','components/date-picker-styles','toast-contracts','components/toast','number-field-contracts','components/number-field','slider-contracts','components/slider','decimal-steps','shell-contracts','components/shell','appearance-contracts','appearance','sections-contracts','components/sections','components/section-size-picker','components/section-card-editor','visibility-contracts','components/visibility','progress-contracts','components/progress','menu-contracts','components/menu','expansion-contracts','components/expansion','tooltip-contracts','components/tooltip','components/transient-position','interactive-row-contracts','components/interactive-row','components/list','components/ripple','radio-contracts','components/radio','components/radio-group','icon-button-contracts','components/icon-button','switch-contracts','components/switch','contracts','index','cohort','components/registration','presentation-text','field-contracts','textarea-contracts','components/textarea','components/tabs','components/field','button-contracts','components/button','select-contracts','components/select','components/select-list','checkbox-contracts','checkbox-mark','components/checkbox','components/implicit-submit','dialog-contracts','components/dialog','card-contracts','components/card','layout-contracts','components/layout','feedback-contracts','components/feedback']) {
       packageFiles.push('src/'+module+'.ts');
       for (const suffix of ['.js','.js.map','.d.ts','.d.ts.map']) packageFiles.push('dist/'+module+suffix);
     }
@@ -277,6 +282,25 @@ document.querySelector('main')!.append(form);`);
     await writeFile(join(consumer,'client.tsconfig.json'),JSON.stringify({compilerOptions:{target:'ES2024',module:'NodeNext',moduleResolution:'NodeNext',strict:true,noEmit:true,lib:['ES2024','DOM'],types:[]},include:['client.ts','lit-textarea-client.ts']}));
     await execute(process.execPath,[resolve(root,'node_modules/typescript/bin/tsc'),'-p','client.tsconfig.json'],{cwd:consumer});
     signal.throwIfAborted();
+    await writeFile(join(consumer,'visibility.html'), '<!doctype html><html lang="en"><title>Installed visibility</title><main></main><script type="module" src="/visibility.ts"></script>');
+    await writeFile(join(consumer,'visibility.ts'), `import {registerVisibilityEditor} from '@vypdev/ha-ui/visibility';
+import {visibilityEditorState} from '@vypdev/ha-ui/visibility-contracts';
+registerVisibilityEditor();
+const editor=document.createElement('vyp-ha-visibility-editor');
+const options=[{id:'state',label:'Entity state'}];
+editor.state=visibilityEditorState({options});
+editor.addEventListener('ha-visibility-request', ({detail})=>{
+  if(detail.type==='add') {
+    const field=document.createElement('input');
+    field.slot='condition-rule-1';
+    field.setAttribute('aria-label','Desired state');
+    field.value='on';
+    editor.append(field);
+    editor.state=visibilityEditorState({options, rows:[{id:'rule-1', label:'Entity state', status:'Condition passes', expanded:true}]});
+  }
+});
+document.querySelector('main')!.append(editor);
+`);
     server=await createServer({configFile:false,root:consumer,logLevel:'error',server:{host:'127.0.0.1',port:0}});
     await server.listen(); const address=server.httpServer!.address(); assert.ok(address && typeof address==='object');
     browser=await chromium.launch(); const browserPage=await browser.newPage({viewport:{width:360,height:640},reducedMotion:'reduce'});
@@ -365,6 +389,17 @@ document.querySelector('main')!.append(form);`);
     const foundation=await exerciseInstalledFoundation(root,consumer,browser,origin);
     await writeFile(resolve(root,'test-results/packed-foundation.json'),JSON.stringify(foundation,null,2)+'\n');
     await exerciseInstalledAppearance(root,consumer,browser);
+    await browserPage.goto(origin+'/visibility.html');
+    await browserPage.getByRole('button',{name:'Add condition',exact:true}).press('Enter');
+    await browserPage.getByRole('menuitem',{name:'Entity state',exact:true}).click();
+    const condition=browserPage.getByRole('button',{name:'Entity state',exact:true});
+    await condition.waitFor();
+    assert.equal(await condition.getAttribute('aria-expanded'),'true');
+    assert.equal(await browserPage.getByRole('textbox',{name:'Desired state'}).inputValue(),'on');
+    await writeFile(resolve(root,'test-results/packed-visibility.json'),JSON.stringify({
+      publicRegistration:true, domFreeContract:true, keyboardAdd:true, controlledRow:true, projection:true,
+    },null,2)+'\n');
+    assert.deepEqual(errors,[]);
     await browserPage.close();
     return {sourceRevision,sourceLockSha256:digest(sourceLockBytes),cohort,artifacts,toolchain,browser,consumer,origin};
   };

@@ -57,6 +57,8 @@ export type {SectionItem, SectionsState, SectionsViewItem, SectionsViewState, Se
   SectionCreateRequest, SectionCreationLabels} from './sections-contracts.js';
 export type {SectionCardSize, SectionSizePickerState, SectionSizeRequest} from './sections-contracts.js';
 export type {SectionCardEditorState, SectionCardEditorPanel, SectionCardEditorRequest} from './sections-contracts.js';
+export {visibilityEditorState, VisibilityInputError} from './visibility-contracts.js';
+export type {VisibilityConditionOption, VisibilityConditionRow, VisibilityEditorState, VisibilityEditorRequest} from './visibility-contracts.js';
 
 export {appearanceSnapshot, AppearanceInputError} from './appearance-contracts.js';
 export type {AppearancePaletteKey, AppearanceSnapshot} from './appearance-contracts.js';
