@@ -28,6 +28,11 @@ Apply the standalone attributes to `html` when the application owns document
 scrolling. Apply them to the scroll container when the page owns a separate
 scrolling region.
 
+The standalone active cover role, `--state-cover-active-color`, uses
+`--blue-color` in light and dark themes. This role follows Home Assistant
+frontend 20261125.5, shipped with Core 2026.12.1.
+[Home Assistant state colors](https://github.com/home-assistant/frontend/blob/20261125.5/src/resources/theme/color/color.globals.ts)
+
 For a same-document integration, use `data-vyp-ha-context="embedded"`. It inherits
 host tokens and does not replace the host palette. Import `theme.css` for root
 font and color presentation. Leave font registration to the host when HA already supplies it.
