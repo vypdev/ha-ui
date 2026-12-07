@@ -124,6 +124,12 @@ and their CSS allows scroll chaining. While the pointer stays at the edge,
 the preview updates as new cards or sections come into view. Releasing the
 pointer or pressing Escape stops the scrolling.
 
+A mouse or pen drag carries the rendered card or section with the pointer.
+The dragged item keeps its space in the grid, and the same projected content
+stays mounted while it moves. With touch, the grid shows the placement
+placeholder and leaves the area under the finger clear. A canceled gesture
+returns the content to the original slot without changing the app's state.
+
 ```ts
 section.state = sectionsState({
   items: [

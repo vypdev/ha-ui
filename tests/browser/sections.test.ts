@@ -522,6 +522,7 @@ describe('Dashboard reorder', () => {
     one.click();
     expect(request).not.toHaveBeenCalled();
     one.click();
+    expect(root.querySelector(':popover-open')).toBeNull();
     three.click();
     await view.updateComplete;
     expect(request).toHaveBeenCalledTimes(1);
@@ -602,6 +603,58 @@ describe('Dashboard reorder', () => {
     expect(root.querySelector('[data-order-target]')).toBeNull();
     expect(request).toHaveBeenCalledTimes(1);
     expect(release).toHaveBeenCalled();
+  });
+
+  it('keeps projected content in place and shows only the slot on touch, then clears the drag on an app update', async () => {
+    const host = await dashboard('grid');
+    host.state = sectionsState({items: reorderable});
+    await host.updateComplete;
+    const shadow = host.shadowRoot!;
+    const handle = shadow.querySelector<HTMLButtonElement>('[aria-label="Move one"]')!;
+    const content = handle.closest<HTMLElement>('.order-content')!;
+    const first = host.querySelector('[slot=one]')!;
+    const {x,y} = handle.getBoundingClientRect();
+    vi.spyOn(handle, 'setPointerCapture').mockImplementation(() => {});
+    const emit = (type: string, clientX: number) => handle.dispatchEvent(new PointerEvent(type,{
+      pointerId: 7, isPrimary:true, pointerType:'touch', clientX, clientY:y+8,
+    }));
+    emit('pointerdown',x+8);
+    emit('pointermove',x+25);
+    await host.updateComplete;
+    expect(content.matches(':popover-open')).toBe(true);
+    expect(getComputedStyle(content).opacity).toBe('0');
+    expect(content.querySelector('slot')!.assignedElements()).toEqual([first]);
+    expect(shadow.activeElement).toBe(handle);
+    host.state = sectionsState({...host.state, label:'Updated while dragging'});
+    await host.updateComplete;
+    expect(content.matches(':popover-open')).toBe(false);
+    expect(content.hasAttribute('data-order-touch')).toBe(false);
+    expect(shadow.activeElement).toBe(handle);
+    expect(host.querySelector('[slot=one]')).toBe(first);
+  });
+
+  it('cancels the drag if an app updates while the preview is opening', async () => {
+    const host = await dashboard('grid');
+    host.state = sectionsState({items: reorderable});
+    await host.updateComplete;
+    const shadow = host.shadowRoot!;
+    const handle = shadow.querySelector<HTMLButtonElement>('[aria-label="Move one"]')!;
+    const content = handle.closest<HTMLElement>('.order-content')!;
+    content.addEventListener('beforetoggle', () => {
+      host.state = sectionsState({...host.state, label:'Updated before painting'});
+    }, {once:true});
+    const {x,y} = handle.getBoundingClientRect();
+    vi.spyOn(handle, 'setPointerCapture').mockImplementation(() => {});
+    const emit = (type: string, clientX: number) => handle.dispatchEvent(new PointerEvent(type,{
+      pointerId: 7, isPrimary:true, clientX, clientY:y+8,
+    }));
+    emit('pointerdown',x+8);
+    emit('pointermove',x+25);
+    await host.updateComplete;
+    expect(content.matches(':popover-open')).toBe(false);
+    expect(content.style.getPropertyValue('--_order-drag-position')).toBe('');
+    expect(handle.getAttribute('aria-pressed')).toBe('false');
+    expect(shadow.activeElement).toBe(handle);
   });
 });
 
@@ -751,11 +804,21 @@ describe('Dashboard card transfer', () => {
     const fixed = b.shadowRoot!.querySelector('.cell')!;
     const original = position(b);
     const anchor = at(before);
+    const origin = at(source);
+    const dragSurface = a.shadowRoot!.querySelector<HTMLElement>('.order-content')!;
+    const holder = source.closest('[data-order-id]')!;
+    const heldBounds = holder.getBoundingClientRect();
     const placeholder = () => b.shadowRoot!.querySelector<HTMLElement>('.transfer-placeholder');
     source.click();
     emit('pointerdown');
     emit('pointermove', anchor);
     await Promise.all([view.updateComplete, b.updateComplete]);
+    expect(dragSurface.matches(':popover-open')).toBe(true);
+    expect(dragSurface.getBoundingClientRect().top).toBeCloseTo(heldBounds.top + anchor.clientY - origin.clientY, 1);
+    expect(dragSurface.getBoundingClientRect().height).toBeCloseTo(heldBounds.height, 1);
+    expect(holder.getBoundingClientRect().height).toBeCloseTo(heldBounds.height, 1);
+    expect(getComputedStyle(holder).boxShadow).toBe('none');
+    expect(a.shadowRoot!.activeElement).toBe(source);
     expect(placeholder()?.getAttribute('aria-hidden')).toBe('true');
     expect(before.getBoundingClientRect().top).toBeGreaterThan(anchor.clientY);
     expect(b.state.items.map(item => item.id)).toEqual(['fixed', 'lights']);
@@ -770,15 +833,19 @@ describe('Dashboard card transfer', () => {
     emit('pointermove', anchor);
     await b.updateComplete;
     expect(placeholder()!.getBoundingClientRect().top).toBeLessThan(before.getBoundingClientRect().top);
-    emit('pointermove', at(source));
+    emit('pointermove', origin);
     await b.updateComplete;
     expect(placeholder()).toBeNull();
+    expect(getComputedStyle(holder).boxShadow).not.toBe('none');
     expect(position(b)).toEqual(original);
     emit('pointermove', at(fixed));
     await b.updateComplete;
     expect(placeholder()!.getBoundingClientRect().top).toBeGreaterThan(before.getBoundingClientRect().top);
     emit('pointerup', at(fixed));
     expect(transfer.mock.lastCall?.[0].detail.beforeCardId).toBeNull();
+    expect(dragSurface.matches(':popover-open')).toBe(false);
+    expect(dragSurface.style.getPropertyValue('--_order-drag-position')).toBe('');
+    expect(holder.hasAttribute('data-order-transfer')).toBe(false);
     await b.updateComplete;
     emit('pointerdown');
     emit('pointermove', anchor);

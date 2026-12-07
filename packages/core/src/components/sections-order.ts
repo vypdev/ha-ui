@@ -31,7 +31,35 @@ export const sectionsOrderStyles = css`
   /* A moving card or section must not pull the scroll position along with it. */
   [data-order-id] { overflow-anchor: none; }
   [data-order-target], [data-transfer-target] { outline: 2px dashed var(--primary-color, #03a9f4); outline-offset: -2px; }
-  [data-order-dragged] { opacity: .8; }
+  [data-order-dragged]:not([data-order-transfer]) {
+    border-radius: var(--ha-card-border-radius, var(--ha-border-radius-lg, 12px));
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-color, #03a9f4) 40%, transparent);
+    background: color-mix(in srgb, var(--primary-color, #03a9f4) 10%, transparent);
+  }
+  [data-order-position]:has(> .order-content:popover-open) { min-block-size: var(--_order-drag-height); }
+  .order-content { display: contents; }
+  .order-content:popover-open {
+    position: fixed;
+    inset: 0 auto auto 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    box-sizing: border-box;
+    width: var(--_order-drag-width);
+    min-height: var(--_order-drag-height);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ha-border-radius-sm, 8px);
+    overflow: visible;
+    background: var(--card-background-color, #fff);
+    color: inherit;
+    box-shadow: 0 4px 8px 3px #00000026;
+    translate: var(--_order-drag-position);
+  }
+  .order-content:popover-open,
+  .order-content:popover-open *,
+  .order-content:popover-open slot::slotted(*) { pointer-events: none; }
+  .order-content[data-order-touch] { opacity: 0; }
   .reorder-assistance {
     position: absolute; clip-path: inset(50%); overflow: hidden;
     inline-size: 1px; block-size: 1px; margin: -1px; white-space: nowrap;
@@ -61,10 +89,12 @@ interface PointerDrag {
   readonly id: string;
   readonly x: number;
   readonly y: number;
+  readonly holder: HTMLElement;
   readonly surface: HTMLElement;
   point: SectionPointer;
   scrollTimer: number;
   hit?: ReturnType<typeof snapshotSectionSlots>;
+  preview?: {content: HTMLElement; x: number; y: number; fitHeight: number};
   moved: boolean;
 }
 
@@ -100,6 +130,10 @@ export class SectionsOrder<Item extends OrderedItem> implements ReactiveControll
   }
   get draggedId(): string | undefined {
     return this.#drag?.moved ? this.#drag.id : undefined;
+  }
+
+  get draggedFitHeight(): number {
+    return this.#drag!.preview!.fitHeight;
   }
 
   get previewPositions(): ReadonlyMap<string, string> | undefined {
@@ -214,14 +248,16 @@ export class SectionsOrder<Item extends OrderedItem> implements ReactiveControll
     this.#ignorePointerClick = false;
     const button = event.currentTarget as HTMLButtonElement;
     button.setPointerCapture(event.pointerId);
-    const surface = button.closest('[data-order-id]')!.parentElement!;
-    this.#drag = {button, pointer: event.pointerId, id, x: event.clientX, y: event.clientY, surface, point: event,
+    const holder = button.closest<HTMLElement>('[data-order-id]')!;
+    this.#drag = {button, pointer: event.pointerId, id, x: event.clientX, y: event.clientY, holder,
+      surface: holder.parentElement!, point: event,
       moved: false, scrollTimer: 0};
   }
 
   #move = (event: PointerEvent): void => {
     const drag = this.#drag;
     if (drag?.pointer !== event.pointerId) return;
+    drag.point = event;
     if (!drag.moved) {
       if (Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 6) return;
       this.#stopAnimations();
@@ -230,15 +266,46 @@ export class SectionsOrder<Item extends OrderedItem> implements ReactiveControll
       this.#select(drag.id, true);
       drag.button.focus({preventScroll: true});
       if (this.#drag !== drag) return;
+      this.#lift(drag, event);
+      if (this.#drag !== drag) return;
+    } else {
+      this.#positionPreview(drag);
     }
-    drag.point = event;
     this.#updatePointerTarget(drag);
     this.#scheduleScroll(drag);
   };
 
+  #lift(drag: PointerDrag, event: PointerEvent): void {
+    const {holder} = drag;
+    const content = holder.querySelector<HTMLElement>(':scope > .order-content')!;
+    const {left, top, width} = holder.getBoundingClientRect();
+    const style = getComputedStyle(holder);
+    const height = Number.parseFloat(style.blockSize);
+    const fitHeight = height > Number.parseFloat(style.minBlockSize) ? height : 0;
+    const x = left - drag.x, y = top - drag.y;
+    drag.preview = {content, x, y, fitHeight};
+    holder.style.setProperty('--_order-drag-height', `${height}px`);
+    content.style.setProperty('--_order-drag-width', `${width}px`);
+    this.#positionPreview(drag);
+    content.toggleAttribute('data-order-touch', event.pointerType === 'touch');
+    content.popover = 'manual';
+    try {
+      content.showPopover();
+    } catch {
+      // The gesture can still reorder in place when the browser declines to show the preview.
+    }
+  }
+
+  #positionPreview({point, preview}: PointerDrag): void {
+    const {content, x, y} = preview!;
+    content.style.setProperty('--_order-drag-position', `${point.clientX + x}px ${point.clientY + y}px`);
+  }
+
   #updatePointerTarget(drag: PointerDrag): void {
     const {point} = drag;
-    this.#setTarget(this.#transfer?.point(point, false) ? -1 : this.#hit(drag, point));
+    const transfer = this.#transfer?.point(point, false) ?? false;
+    drag.holder.toggleAttribute('data-order-transfer', transfer);
+    this.#setTarget(transfer ? -1 : this.#hit(drag, point));
   }
 
   #scheduleScroll(drag: PointerDrag): void {
@@ -280,6 +347,15 @@ export class SectionsOrder<Item extends OrderedItem> implements ReactiveControll
     if (drag?.scrollTimer) drag.button.ownerDocument.defaultView!.clearTimeout(drag.scrollTimer);
     if (drag?.moved) this.#ignorePointerClick = true;
     if (drag?.button.hasPointerCapture(drag.pointer)) drag.button.releasePointerCapture(drag.pointer);
+    if (drag?.preview) {
+      const {content} = drag.preview;
+      content.removeAttribute('popover');
+      content.removeAttribute('data-order-touch');
+      content.style.removeProperty('--_order-drag-width');
+      content.style.removeProperty('--_order-drag-position');
+      drag.holder.removeAttribute('data-order-transfer');
+      drag.holder.style.removeProperty('--_order-drag-height');
+    }
   }
 
   cancel(): void {

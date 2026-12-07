@@ -178,18 +178,25 @@ async function sectionReordering(page: Page, origin: string) {
   await target.scrollIntoViewIfNeeded();
   const before=await positions(destinationScope);
   const source=(await handle.boundingBox())!,destination=(await target.boundingBox())!;
+  const holder=(await scope.locator('[data-order-id="'+from+'"]').boundingBox())!;
   await page.mouse.move(source.x+source.width/2,source.y+source.height/2);
   await page.mouse.down();
   await page.mouse.move(destination.x+destination.width/2,destination.y+destination.height/2,{steps:6});
   const indicator=scope===destinationScope ? target.and(scope.locator('[data-order-target]'))
    : destinationScope.locator('.transfer-placeholder[aria-hidden=true]');
   await indicator.waitFor();
+  const floating=scope.locator('[data-order-id="'+from+'"] > .order-content:popover-open');
+  const dragged=(await floating.boundingBox())!;
+  assert.ok(Math.abs(dragged.x-holder.x-(destination.x+destination.width/2-source.x-source.width/2))<1);
+  assert.ok(Math.abs(dragged.y-holder.y-(destination.y+destination.height/2-source.y-source.height/2))<1);
+  assert.equal(await floating.evaluate(element=>getComputedStyle(element).pointerEvents),'none');
   const after=await positions(destinationScope);
   assert.notDeepEqual(after,before);
   assert.deepEqual(after.map(item=>item.id),before.map(item=>item.id));
   await page.keyboard.press('Escape');
   await page.mouse.up();
   await indicator.waitFor({state:'detached'});
+  assert.equal(await floating.count(),0);
   assert.deepEqual(await positions(destinationScope),before);
  }
  await preview(group,'heading','climate-tile');
@@ -216,7 +223,8 @@ async function sectionReordering(page: Page, origin: string) {
  await page.mouse.up();
  assert.equal(await view.locator('[data-order-target]').count(),0);
  return {cardsReflowBeforeDrop:true,sectionsReflowBeforeDrop:true,receivingSectionReflowsBeforeDrop:true,
-  readingOrderPreserved:true,escapeRestoresPositions:true,sectionsAutoScrollUnderHeldPointer:true};
+  readingOrderPreserved:true,escapeRestoresPositions:true,sectionsAutoScrollUnderHeldPointer:true,
+  dragOverlayTracksMouse:true};
 }
 
 const subpath='/ha-ui/';

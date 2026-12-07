@@ -189,7 +189,7 @@ export class HaSections extends LitElement {
             data-order-position ?data-order-dragged=${item.id === dragged}
             style=${styleMap({...cardSize(item),
             order: incoming && insertion >= 0 && index >= insertion ? '2' : previewPositions?.get(item.id),
-          })}>${editable ? order.handle(item) : nothing}<slot name=${item.id}></slot></div>
+          })}><div class="order-content">${editable ? order.handle(item) : nothing}<slot name=${item.id}></slot></div></div>
         `)}
         ${incoming ? html`<div class="cell transfer-placeholder" data-transfer-target aria-hidden="true"
           style=${styleMap({...cardSize(incoming.item), order: '1', '--incoming-card-height': `${incoming.height}px`})}></div>` : nothing}
@@ -212,7 +212,7 @@ function projectedSections(element: Element): HaSections[] {
 }
 
 function cardHandle(section: HaSections, id: string) {
-  return section.shadowRoot?.querySelector<HTMLButtonElement>(`[data-order-id="${id}"] > .reorder-controls > button`);
+  return section.shadowRoot?.querySelector<HTMLButtonElement>(`[data-order-id="${id}"] > .order-content > .reorder-controls > button`);
 }
 
 export class HaSectionsView extends LitElement {
@@ -240,6 +240,7 @@ export class HaSectionsView extends LitElement {
     }
     .grid[data-dense] {grid-auto-flow: row dense;}
     .panel {grid-column: span var(--span); grid-row: span var(--rows); min-inline-size: 0;}
+    .panel[data-order-dragged] {border-radius: var(--ha-section-border-radius, var(--ha-border-radius-xl, 24px));}
     .panel[hidden] {display: none;}
     .panel[data-transfer-panel] {min-block-size: 36px;}
     .transfer-destination {
@@ -454,10 +455,8 @@ export class HaSectionsView extends LitElement {
     if (this.#incoming?.group !== group) this.#clearIncomingCard();
     const source = this.#selectedCard!;
     const item = source.group.section.state.items.find(entry => entry.id === source.id)!;
-    const style = getComputedStyle(cardHandle(source.group.section, source.id)!.closest('.cell')!);
-    const blockSize = Number.parseFloat(style.blockSize);
     // Let the destination's row tokens size fixed cards unless their content needs more room.
-    const height = blockSize > Number.parseFloat(style.minBlockSize) ? blockSize : 0;
+    const height = source.group.section[sectionOrder].draggedFitHeight;
     group.section[sectionTransferPreview]({item, height, beforeCardId});
     this.#incoming = {group, beforeCardId};
     return true;
@@ -538,9 +537,11 @@ export class HaSectionsView extends LitElement {
               data-order-position ?data-order-dragged=${item.id === dragged}
               style=${styleMap({'--span': String(span), '--rows': String(item.rows),
                 '--_sections-view-track-limit': String(span * SECTION_COLUMNS), order: previewPositions?.get(item.id)})}>
-              ${editable ? this.#order.handle(item) : nothing}<slot name=${item.id} @slotchange=${this.#syncTransferSections}></slot>
-              ${group && !this.#selectedCard?.dragging && this.#canReceive(group) ? html`<button class="transfer-destination" part="transfer-destination"
-                type="button" @click=${() => this.#requestTransfer(group, null)}>${item.transferLabel}</button>` : nothing}</div>`;
+              <div class="order-content">
+                ${editable ? this.#order.handle(item) : nothing}<slot name=${item.id} @slotchange=${this.#syncTransferSections}></slot>
+                ${group && !this.#selectedCard?.dragging && this.#canReceive(group) ? html`<button class="transfer-destination" part="transfer-destination"
+                  type="button" @click=${() => this.#requestTransfer(group, null)}>${item.transferLabel}</button>` : nothing}
+              </div></div>`;
           })}
           ${creation ? html`<button class="create-section" part="create-section" type="button"
             aria-label=${selected ? creation.dropLabel : creation.label} title=${selected ? creation.dropLabel : creation.label}
