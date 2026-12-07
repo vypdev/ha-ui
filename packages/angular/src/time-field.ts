@@ -42,6 +42,9 @@ export class TimeField implements ControlValueAccessor, Validator, OnChanges, On
   readonly #stopTouch = this.#renderer.listen(this.#host, 'focusout', (event: FocusEvent) => {
     if (event.relatedTarget !== this.#host) this.#touched?.();
   });
+  readonly #stopValidation = this.#renderer.listen(this.#host, 'ha-time-validity-change', (event: Event) => {
+    if (event.composedPath()[0] === this.#host) this.#validationChanged?.();
+  });
 
   ngOnChanges(): void {
     for (const [key, value] of Object.entries({state: this.state, defaultValue: this.defaultValue, name: this.name})) {
@@ -66,11 +69,18 @@ export class TimeField implements ControlValueAccessor, Validator, OnChanges, On
   setDisabledState(disabled: boolean): void { this.#renderer.setProperty(this.#host, 'disabled', disabled); }
   registerOnValidatorChange(fn: () => void): void { this.#validationChanged = fn; }
   validate(control: AbstractControl): ValidationErrors | null {
-    const {flags, message} = timeFieldValidity(timeFieldValue(control.value ?? null), this.state);
-    return !this.state.readOnly && message !== '' ? {haTimeField: flags} : null;
+    const value = timeFieldValue(control.value ?? null);
+    const validity = this.#host.value === value ? this.#host.validity : undefined;
+    const flags = validity === undefined ? timeFieldValidity(value, this.state).flags : {
+      valueMissing: validity.valueMissing, rangeUnderflow: validity.rangeUnderflow, rangeOverflow: validity.rangeOverflow,
+      stepMismatch: validity.stepMismatch, customError: validity.customError,
+      ...(validity.badInput ? {badInput: true} : {}),
+    };
+    return !this.state.readOnly && Object.values(flags).some(Boolean) ? {haTimeField: flags} : null;
   }
   ngOnDestroy(): void {
     this.#stopValue();
     this.#stopTouch();
+    this.#stopValidation();
   }
 }

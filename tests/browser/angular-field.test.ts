@@ -174,6 +174,42 @@ test('Angular time CVA validates, retains veto and handles native reset and tear
   fixture.destroy();proposeTime(host,'09:03');expect(observe).toHaveBeenCalledTimes(3);
 });
 
+test('Angular time forms keep the accepted model and expose invalid drafts', async () => {
+  registerTimeField();
+  const fixture = TestBed.createComponent(TimeConsumer);
+  fixture.detectChanges();
+  await fixture.whenStable();
+  const host = timeHost();
+  const {group, observe} = fixture.componentInstance;
+  const control = group.controls.time;
+  control.setValue('09:02');
+  await host.updateComplete;
+  const validate = vi.spyOn(control, 'updateValueAndValidity');
+  const child = document.createElement('span');
+  host.append(child);
+  child.dispatchEvent(new Event('ha-time-validity-change', {bubbles: true, composed: true}));
+  expect(validate).not.toHaveBeenCalled();
+
+  const hour = host.shadowRoot!.querySelector<HTMLInputElement>('#hour')!;
+  hour.value = '19';
+  hour.dispatchEvent(new Event('input'));
+  expect(control.errors?.['haTimeField'].rangeOverflow).toBe(true);
+  expect(control.value).toBe('09:02');
+  expect(formEntries()).toEqual([['time', '09:02']]);
+  expect(observe).not.toHaveBeenCalled();
+  hour.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape'}));
+  await host.updateComplete;
+  expect(control.valid).toBe(true);
+  expect(hour.value).toBe('9');
+  hour.value = '25';
+  hour.dispatchEvent(new Event('input'));
+  expect(control.errors?.['haTimeField'].badInput).toBe(true);
+  fixture.destroy();
+  validate.mockClear();
+  host.dispatchEvent(new Event('ha-time-validity-change'));
+  expect(validate).not.toHaveBeenCalled();
+});
+
 test('standalone Angular time bindings reflect input props without a form directive',async()=>{
   registerTimeField();const fixture=TestBed.createComponent(PlainTimeConsumer);fixture.detectChanges();await fixture.whenStable();
   const host=timeHost();await host.updateComplete;expect(host.disabled).toBe(true);

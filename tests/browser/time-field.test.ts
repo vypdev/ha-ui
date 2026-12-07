@@ -336,8 +336,12 @@ test('matches the Home Assistant time group and inset native inputs', async () =
   field.state = timeFieldState({...field.state, clearable: true});
   await field.updateComplete;
   const clearableGroup = field.shadowRoot!.querySelector('.segments')!.getBoundingClientRect();
-  const clear = field.shadowRoot!.querySelector('.clear')!.getBoundingClientRect();
-  expect([clearableGroup.width, clear.width, clear.left - clearableGroup.left]).toEqual([159, 36, 120]);
+  const clear = field.shadowRoot!.querySelector('.clear')!;
+  const clearBox = clear.getBoundingClientRect();
+  expect([clearableGroup.width, clearBox.width, clearBox.left - clearableGroup.left]).toEqual([159, 36, 124]);
+  field.dir = 'ltr';
+  const ltrGroup = field.shadowRoot!.querySelector('.segments')!.getBoundingClientRect();
+  expect(clear.getBoundingClientRect().left - ltrGroup.left).toBe(120);
 });
 
 test('corrects malformed native drafts and clears the accepted value when all segments are erased', async () => {

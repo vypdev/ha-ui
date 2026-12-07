@@ -80,6 +80,7 @@ export class HaTimeField extends LitElement {
     vyp-ha-select::part(control) { border-radius: 0; }
     vyp-ha-select::part(select) { padding-inline: var(--ha-space-4, 16px) var(--ha-space-2, 8px); gap: var(--ha-space-2, 8px); }
     .clear { display: grid; place-items: center; flex: none; inline-size: 36px; margin-inline-start: calc(-1 * var(--ha-space-1, 4px)); border: 0; border-block-end: 1px solid var(--vyp-ha-border, var(--ha-color-border-neutral-loud, #5e5e5e)); border-start-end-radius: var(--ha-border-radius-sm, 4px); cursor: pointer; }
+    :host(:dir(rtl)) .clear { direction: rtl; }
     .clear:focus-visible { outline: 2px solid var(--vyp-ha-primary, var(--primary-color, #00639c)); outline-offset: -2px; }
     .clear svg { width: 20px; height: 20px; fill: currentColor; }
     .field[data-disabled] .separator { opacity: .5; }
@@ -202,7 +203,11 @@ export class HaTimeField extends LitElement {
     this.#internals.setFormValue(disabled ? null : value, value);
     if (this.#inactive) this.#stopEditing();
     const {flags, message} = this.#validation();
-    this.#internals.setValidity(this.#inactive ? {} : flags, this.#inactive ? '' : message, this.#hour ?? undefined);
+    const validity = this.#internals.validity;
+    const next: ValidityStateFlags = this.#inactive ? {} : flags;
+    const changed = (Object.keys(flags) as (keyof typeof flags)[]).some(key => validity[key] !== (next[key] ?? false));
+    this.#internals.setValidity(next, this.#inactive ? '' : message, this.#hour ?? undefined);
+    if (changed) this.dispatchEvent(new Event('ha-time-validity-change', {bubbles: true, composed: true}));
   }
   #request(value: TimeFieldValue, reason: TimeFieldReason): void {
     this.dispatchEvent(new CustomEvent('ha-time-value-request', {
@@ -340,5 +345,5 @@ export function registerTimeField(registry: CustomElementRegistry | undefined = 
 
 declare global {
   interface HTMLElementTagNameMap {'vyp-ha-time-field': HaTimeField;}
-  interface HTMLElementEventMap {'ha-time-value-request': TimeFieldEvent;}
+  interface HTMLElementEventMap {'ha-time-value-request': TimeFieldEvent; 'ha-time-validity-change': Event;}
 }
