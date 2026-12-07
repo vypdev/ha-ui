@@ -106,7 +106,8 @@ export class HaSections extends LitElement {
 
     const surface = this.renderRoot.querySelector<HTMLElement>('.sections')!;
     const gap = surface.querySelector<HTMLElement>('.row-gap')!;
-    const cells = Array.from(surface.querySelectorAll<HTMLElement>('.cell:not([hidden])'));
+    const cells = Array.from(surface.querySelectorAll<HTMLElement>('.cell:not([hidden])'))
+      .sort((a, b) => Number(a.style.order) - Number(b.style.order));
     this.#observer = new ResizeObserver(() => {
       // Placing cards changes the measured surface height. Write after observer delivery.
       cancelAnimationFrame(this.#placementFrame);
@@ -145,6 +146,7 @@ export class HaSections extends LitElement {
     const {items, layout, label, columns = SECTION_COLUMNS, reorderInstructions} = this.state;
     const order = this[sectionOrder];
     const editable = order.enabled, destination = order.targetId;
+    const previewPositions = order.previewPositions, dragged = order.draggedId;
     return html`
       ${editable ? order.assistance(reorderInstructions) : nothing}
       <div class="sections" part="sections" role=${label ? 'region' : nothing}
@@ -153,10 +155,12 @@ export class HaSections extends LitElement {
         ${repeat(items, item => item.id, item => html`
           <div class="cell" part="card" ?hidden=${item.hidden} ?data-sized=${item.rows > 0}
             data-order-id=${editable && item.reorderLabel && !item.hidden ? item.id : nothing} ?data-order-target=${item.id === destination}
+            data-order-position ?data-order-dragged=${item.id === dragged}
             style=${styleMap({
             '--columns': String(item.columns),
             '--compact-columns': String(item.compactColumns),
             '--rows': String(item.rows),
+            order: previewPositions?.get(item.id),
           })}>${editable ? order.handle(item) : nothing}<slot name=${item.id}></slot></div>
         `)}
       </div>
@@ -453,6 +457,7 @@ export class HaSectionsView extends LitElement {
     const total = items.reduce((sum, item) => sum + (item.hidden ? 0 : item.columns), creation ? 1 : 0);
     const columns = Math.max(1, Math.min(this.#availableColumns, maxColumns, total));
     const editable = this.#order.enabled, destination = this.#order.targetId;
+    const previewPositions = this.#order.previewPositions, dragged = this.#order.draggedId;
     return html`
       ${editable ? this.#order.assistance(reorderInstructions) : nothing}
       <div class="measurement" aria-hidden="true"><div class="metrics"></div></div>
@@ -466,7 +471,9 @@ export class HaSectionsView extends LitElement {
             return html`<div class="panel" part="section" ?hidden=${item.hidden}
               data-transfer-panel=${!item.hidden && item.transferLabel ? item.id : nothing}
               data-order-id=${editable && item.reorderLabel && !item.hidden ? item.id : nothing} ?data-order-target=${item.id === destination}
-              style=${styleMap({'--span': String(span), '--rows': String(item.rows), '--_sections-view-track-limit': String(span * SECTION_COLUMNS)})}>
+              data-order-position ?data-order-dragged=${item.id === dragged}
+              style=${styleMap({'--span': String(span), '--rows': String(item.rows),
+                '--_sections-view-track-limit': String(span * SECTION_COLUMNS), order: previewPositions?.get(item.id)})}>
               ${editable ? this.#order.handle(item) : nothing}<slot name=${item.id} @slotchange=${this.#syncTransferSections}></slot>
               ${group && !this.#selectedCard?.dragging && this.#canReceive(group) ? html`<button class="transfer-destination" part="transfer-destination"
                 type="button" @click=${() => this.#requestTransfer(group, null)}>${item.transferLabel}</button>` : nothing}</div>`;

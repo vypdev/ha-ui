@@ -28,11 +28,20 @@ export const sectionsOrderStyles = css`
   }
   .reorder-handle svg { inline-size: 20px; block-size: 20px; fill: currentColor; }
   [data-order-target], [data-transfer-target] { outline: 2px dashed var(--primary-color, #03a9f4); outline-offset: -2px; }
+  [data-order-dragged] { opacity: .8; }
   .reorder-assistance {
     position: absolute; clip-path: inset(50%); overflow: hidden;
     inline-size: 1px; block-size: 1px; margin: -1px; white-space: nowrap;
   }
 `;
+
+interface OrderSlot {
+  readonly id: string;
+  readonly left: number;
+  readonly top: number;
+  readonly right: number;
+  readonly bottom: number;
+}
 
 interface PointerDrag {
   readonly button: HTMLButtonElement;
@@ -40,6 +49,8 @@ interface PointerDrag {
   readonly id: string;
   readonly x: number;
   readonly y: number;
+  readonly surface: HTMLElement;
+  slots: readonly OrderSlot[];
   moved: boolean;
 }
 
@@ -59,6 +70,8 @@ export class SectionsOrder<Item extends OrderedItem> implements ReactiveControll
   #ignorePointerClick = false;
   #restoreFocus: HTMLButtonElement | null = null;
   #transfer: SectionsOrderTransfer | null = null;
+  #previousLayout?: Map<HTMLElement, DOMRect>;
+  #animations: Animation[] = [];
 
   constructor(private readonly host: LitElement, private readonly items: () => readonly Item[], private readonly event: OrderEventName) {
     host.addController(this);
@@ -69,6 +82,17 @@ export class SectionsOrder<Item extends OrderedItem> implements ReactiveControll
   get targetId(): string | undefined {
     const id = this.#available()[this.#selection?.destination ?? -1]?.id;
     return id !== this.#selection?.id ? id : undefined;
+  }
+  get draggedId(): string | undefined {
+    return this.#drag?.moved ? this.#drag.id : undefined;
+  }
+
+  get previewPositions(): ReadonlyMap<string, string> | undefined {
+    if (!this.#drag?.moved) return undefined;
+    const {id, destination} = this.#selection!;
+    const items = this.#proposedOrder(id, destination);
+    // Keep trailing controls, such as Create section, after every preview item.
+    return items && new Map(items.map((item, index) => [item.id, String(index - items.length)]));
   }
 
   stateWillChange(): void {
@@ -92,11 +116,17 @@ export class SectionsOrder<Item extends OrderedItem> implements ReactiveControll
     const button = this.#restoreFocus;
     this.#restoreFocus = null;
     if (button?.isConnected && button.getClientRects().length > 0) button.focus({preventScroll: true});
+    // Masonry writes its final positions in the host's updated callback.
+    const previous = this.#previousLayout;
+    this.#previousLayout = undefined;
+    if (previous) void this.host.updateComplete.then(() => this.#animateLayout(previous));
   }
 
   hostDisconnected(): void {
     this.#restoreFocus = null;
     this.cancel();
+    this.#previousLayout = undefined;
+    this.#stopAnimations();
   }
 
   assistance(customInstructions: string | undefined) {
@@ -159,16 +189,18 @@ export class SectionsOrder<Item extends OrderedItem> implements ReactiveControll
 
   #setTarget(destination: number): void {
     if (this.#selection!.destination === destination) return;
+    if (this.#drag?.moved) this.#rememberLayout();
     this.#selection!.destination = destination;
     this.host.requestUpdate();
   }
 
   #start(event: PointerEvent, id: string): void {
-    if (event.button !== 0 || !event.isPrimary) return;
+    if (event.button !== 0 || !event.isPrimary || this.#drag) return;
     this.#ignorePointerClick = false;
     const button = event.currentTarget as HTMLButtonElement;
     button.setPointerCapture(event.pointerId);
-    this.#drag = {button, pointer: event.pointerId, id, x: event.clientX, y: event.clientY, moved: false};
+    const surface = button.closest('[data-order-id]')!.parentElement!;
+    this.#drag = {button, pointer: event.pointerId, id, x: event.clientX, y: event.clientY, surface, slots: [], moved: false};
   }
 
   #move = (event: PointerEvent): void => {
@@ -176,28 +208,39 @@ export class SectionsOrder<Item extends OrderedItem> implements ReactiveControll
     if (drag?.pointer !== event.pointerId) return;
     if (!drag.moved) {
       if (Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 6) return;
+      this.#stopAnimations();
+      const {left, top} = drag.surface.getBoundingClientRect();
+      const x = left - drag.surface.scrollLeft, y = top - drag.surface.scrollTop;
+      // Use the accepted slots for hit-testing while the preview reflows them.
+      drag.slots = Array.from(drag.surface.querySelectorAll<HTMLElement>(':scope > [data-order-id]'), element => {
+        const bounds = element.getBoundingClientRect();
+        return {id: element.dataset.orderId!, left: bounds.left - x, top: bounds.top - y,
+          right: bounds.right - x, bottom: bounds.bottom - y};
+      });
       drag.moved = true;
       this.#select(drag.id, true);
     }
-    this.#setTarget(this.#transfer?.point(event, false) ? -1 : this.#hit(event));
+    this.#setTarget(this.#transfer?.point(event, false) ? -1 : this.#hit(drag, event));
   };
 
-  #hit({clientX, clientY}: PointerEvent): number {
-    const elements = [...this.host.renderRoot.querySelectorAll<HTMLElement>('[data-order-id]')];
-    const target = elements.find(element => {
-      const {left, top, right, bottom} = element.getBoundingClientRect();
-      return clientX >= left && clientX < right && clientY >= top && clientY < bottom;
-    });
-    return this.#available().findIndex(item => item.id === target?.dataset.orderId);
+  #hit(drag: PointerDrag, {clientX, clientY}: PointerEvent): number {
+    const root = this.host.getRootNode() as Document | ShadowRoot;
+    if (!this.host.contains(root.elementFromPoint(clientX, clientY))) return -1;
+    const {left, top} = drag.surface.getBoundingClientRect();
+    const x = clientX - left + drag.surface.scrollLeft, y = clientY - top + drag.surface.scrollTop;
+    const target = drag.slots.find(slot => x >= slot.left && x < slot.right && y >= slot.top && y < slot.bottom);
+    return this.#available().findIndex(item => item.id === target?.id);
   }
 
   #drop = (event: PointerEvent): void => {
     const drag = this.#drag;
     if (drag?.pointer !== event.pointerId) return;
-    this.#release();
-    if (!drag.moved) return;
+    if (!drag.moved) {
+      this.#release();
+      return;
+    }
     if (this.#transfer?.point(event, true)) return;
-    this.#finish(this.#hit(event));
+    this.#finish(this.#hit(drag, event));
   };
 
   #pointerCancel = (event: PointerEvent): void => {
@@ -212,6 +255,7 @@ export class SectionsOrder<Item extends OrderedItem> implements ReactiveControll
   }
 
   cancel(): void {
+    if (this.#drag?.moved) this.#rememberLayout();
     this.#release();
     if (!this.#selection) return;
     this.#selection = null;
@@ -221,16 +265,45 @@ export class SectionsOrder<Item extends OrderedItem> implements ReactiveControll
 
   #finish(destination: number): void {
     const {id} = this.#selection!;
+    const items = this.#proposedOrder(id, destination);
     this.cancel();
+    if (!items) return;
+    const detail: SectionsReorderRequest<Item> = Object.freeze({id, items: Object.freeze(items)});
+    this.host.dispatchEvent(new CustomEvent(this.event, {detail, bubbles: true, composed: true, cancelable: true}));
+  }
+
+  #proposedOrder(id: string, destination: number): Item[] | undefined {
     const available = this.#available();
     const source = available.findIndex(item => item.id === id);
-    if (destination < 0 || source === destination) return;
+    if (destination < 0 || source === destination) return undefined;
     const [item] = available.splice(source, 1);
     available.splice(destination, 0, item);
     let position = 0;
     // Hidden and non-editable entries keep their positions in the full app order.
-    const items = Object.freeze(this.items().map(entry => canMoveSectionItem(entry) ? available[position++] : entry));
-    const detail: SectionsReorderRequest<Item> = Object.freeze({id, items});
-    this.host.dispatchEvent(new CustomEvent(this.event, {detail, bubbles: true, composed: true, cancelable: true}));
+    return this.items().map(entry => canMoveSectionItem(entry) ? available[position++] : entry);
+  }
+
+  #rememberLayout(): void {
+    this.#previousLayout ??= new Map(Array.from(this.host.renderRoot.querySelectorAll<HTMLElement>('[data-order-position]:not([hidden])'),
+      element => [element, element.getBoundingClientRect()]));
+  }
+
+  #animateLayout(previous: Map<HTMLElement, DOMRect>): void {
+    this.#stopAnimations();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const time = getComputedStyle(this.host).getPropertyValue('--vyp-ha-motion-duration').trim() || '150ms';
+    const duration = Number.parseFloat(time) * (time.endsWith('ms') ? 1 : 1000);
+    if (!(duration > 0)) return;
+    for (const [element, before] of previous) {
+      if (!element.isConnected || element.hidden) continue;
+      const after = element.getBoundingClientRect();
+      const x = before.left - after.left, y = before.top - after.top;
+      if (x || y) this.#animations.push(element.animate([{translate: `${x}px ${y}px`}, {translate: 'none'}], {duration, easing: 'ease-out'}));
+    }
+  }
+
+  #stopAnimations(): void {
+    for (const animation of this.#animations) animation.cancel();
+    this.#animations = [];
   }
 }

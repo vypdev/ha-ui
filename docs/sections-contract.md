@@ -100,7 +100,11 @@ and 8 px at 600 px or less. The row gap and inset are 24 px.
 
 Set `reorderLabel` on each movable card or section when the application enters
 edit mode. At least two visible items with a label are needed. Drag a handle
-onto another movable item, or activate both handles in succession. With the
+onto another movable item, or activate both handles in succession. During a
+drag, the grid shows the proposed order within the current section or the
+current view. The projected nodes and keyboard reading order stay in place
+until the app applies the request. The movement follows
+`--vyp-ha-motion-duration` and snaps into position with reduced motion. With the
 keyboard, activate a handle, use the arrows or Home and End to preview the
 destination, then press Enter or Space to confirm. Escape cancels the preview.
 Left and Right follow the reading direction. Supply `reorderInstructions`

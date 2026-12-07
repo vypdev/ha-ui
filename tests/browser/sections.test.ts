@@ -302,6 +302,138 @@ describe('Dashboard Sections view', () => {
 describe('Dashboard reorder', () => {
   const reorderable = items.map(item => ({...item, reorderLabel: 'Move ' + item.id}));
 
+  function drag(source: HTMLButtonElement) {
+    const capture = vi.spyOn(source, 'setPointerCapture').mockImplementation(() => {});
+    const point = (element: Element) => {
+      const {x, y, width, height} = element.getBoundingClientRect();
+      return {clientX: x + width / 2, clientY: y + height / 2};
+    };
+    const start = point(source);
+    const emit = (type: string, coordinates: PointerEventInit = start) => source.dispatchEvent(new PointerEvent(type, {
+      pointerId: 7, isPrimary: true, ...coordinates,
+    }));
+    return {capture, emit, point};
+  }
+
+  it.each(['grid', 'masonry'] as const)('reflows %s cards while the pointer is held and preserves their reading order', async layout => {
+    const host = await dashboard(layout);
+    host.dir = layout === 'masonry' ? 'rtl' : 'ltr';
+    host.style.setProperty('--vyp-ha-motion-duration', '0ms');
+    host.state = sectionsState({items: reorderable, layout});
+    await host.updateComplete;
+    const root = host.shadowRoot!;
+    const handle = root.querySelector<HTMLButtonElement>('[aria-label="Move one"]')!;
+    const three = root.querySelector('[aria-label="Move three"]')!;
+    const {emit, point, capture} = drag(handle);
+    const target = point(three);
+    const original = position(host);
+    const slots = [...root.querySelectorAll('slot')];
+    const draft = document.createElement('input');
+    draft.value = 'Draft';
+    host.querySelector('[slot=one]')!.append(draft);
+    const request = vi.fn<(event: HTMLElementEventMap['ha-section-cards-reorder-request']) => void>();
+    host.addEventListener('ha-section-cards-reorder-request', request);
+    handle.focus();
+    emit('pointerdown');
+    emit('pointerdown', {...target, pointerId: 8});
+    expect(capture).toHaveBeenCalledTimes(1);
+    emit('pointermove', target);
+    await host.updateComplete;
+    const preview = position(host);
+    expect(preview[0]).not.toEqual(original[0]);
+    expect(preview[1].x).toBe(original[0].x);
+    expect(preview[1].y).toBe(original[0].y);
+    expect([...root.querySelectorAll('slot')]).toEqual(slots);
+    expect(host.state.items.map(item => item.id)).toEqual(items.map(item => item.id));
+    expect(request).not.toHaveBeenCalled();
+    expect(root.querySelector('[data-order-dragged]')?.getAttribute('data-order-id')).toBe('one');
+    expect(root.activeElement).toBe(handle);
+
+    // Holding over the same original slot must not retarget the moved card now underneath it.
+    emit('pointermove', target);
+    await host.updateComplete;
+    expect(position(host)).toEqual(preview);
+    await userEvent.keyboard('{Escape}');
+    expect(position(host)).toEqual(original);
+    expect(root.querySelector('[data-order-dragged]')).toBeNull();
+    expect(request).not.toHaveBeenCalled();
+    expect(root.activeElement).toBe(handle);
+
+    emit('pointerdown');
+    emit('pointermove', target);
+    await host.updateComplete;
+    emit('pointerup', target);
+    await host.updateComplete;
+    expect(request.mock.calls.map(([event]) => event.detail.items.map(item => item.id))).toEqual([['two', 'three', 'one', 'four']]);
+    expect(position(host)).toEqual(original);
+    expect(draft.isConnected && draft.value === 'Draft').toBe(true);
+  });
+
+  it('previews complete RTL sections in reduced motion and preserves the trailing creation target', async () => {
+    const view = document.createElement('vyp-ha-sections-view');
+    view.dir = 'rtl';
+    view.style.width = '800px';
+    view.state = sectionsViewState({layout:'dense', maxColumns:2, items:reorderable.slice(0, 3).map(({id, reorderLabel})=>({id, reorderLabel})),
+      createSection:{label:'Create section', dropLabel:'Move to a new section'}});
+    document.body.append(view);
+    await view.updateComplete;
+    const root = view.shadowRoot!;
+    const handle = root.querySelector<HTMLButtonElement>('[aria-label="Move one"]')!;
+    const two = root.querySelector<HTMLElement>('[data-order-id=two]')!;
+    const button = root.querySelector('[part=create-section]')!;
+    await expect.poll(() => getComputedStyle(root.querySelector('.grid')!).gridTemplateColumns.split(' ').length).toBe(2);
+    const {emit, point} = drag(handle);
+    const origin = point(handle), target = point(two), creation = point(button);
+    const originalPanel = point(handle.closest('[data-order-id]')!);
+    const motion = vi.spyOn(window,'matchMedia').mockReturnValue({matches:true} as MediaQueryList);
+    try {
+      emit('pointerdown');
+      emit('pointermove', target);
+      await view.updateComplete;
+      expect(point(two)).toEqual(originalPanel);
+      expect(point(handle.closest('[data-order-id]')!)).toEqual(target);
+      expect(point(button)).toEqual(creation);
+      expect(two.getAnimations()).toHaveLength(0);
+      emit('pointercancel');
+      await view.updateComplete;
+      expect(point(handle)).toEqual(origin);
+      expect(point(button)).toEqual(creation);
+    } finally {motion.mockRestore();}
+  });
+
+  it('animates moved cards with theme timing and drops animations for discarded or hidden cards', async () => {
+    const host = await dashboard('grid');
+    host.style.setProperty('--vyp-ha-motion-duration', '.2s');
+    host.state = sectionsState({items: reorderable});
+    await host.updateComplete;
+    const root = host.shadowRoot!;
+    const source = root.querySelector<HTMLElement>('[data-order-id=one]')!;
+    const handle = source.querySelector<HTMLButtonElement>('button')!;
+    const two = root.querySelector<HTMLElement>('[data-order-id=two]')!;
+    const three = root.querySelector<HTMLElement>('[data-order-id=three]')!;
+    const four = root.querySelector<HTMLElement>('[data-order-id=four]')!;
+    const {emit, point} = drag(handle);
+    const moving = vi.spyOn(source,'animate');
+    const hidden = vi.spyOn(two,'animate');
+    const discarded = vi.spyOn(four,'animate');
+    emit('pointerdown');
+    emit('pointermove', point(three));
+    await host.updateComplete;
+    await Promise.resolve();
+    expect(moving).toHaveBeenCalledWith(expect.any(Array), {duration:200,easing:'ease-out'});
+    expect(source.getAnimations()).toHaveLength(1);
+    hidden.mockClear();
+    discarded.mockClear();
+    host.state = sectionsState({items: [reorderable[0], {...reorderable[1], hidden:true}, reorderable[2]]});
+    await host.updateComplete;
+    await Promise.resolve();
+    expect(two.hidden).toBe(true);
+    expect(hidden).not.toHaveBeenCalled();
+    expect(four.isConnected).toBe(false);
+    expect(discarded).not.toHaveBeenCalled();
+    expect(root.querySelector('[data-order-dragged]')).toBeNull();
+  });
+
   it('previews keyboard moves in RTL and applies only an accepted app order', async () => {
     const host = await dashboard('masonry');
     host.dir = 'rtl';
@@ -617,6 +749,42 @@ describe('Dashboard card transfer', () => {
     document.body.append(detached);
     await expect.element(origin).toHaveAttribute('aria-pressed', 'false');
     expect(transfer).not.toHaveBeenCalled();
+  });
+
+  it('restores a local preview before committing a transfer to another section', async () => {
+    const {view, a, b} = await setup();
+    a.style.setProperty('--vyp-ha-motion-duration','0ms');
+    a.state = sectionsState({items: [hero, {id:'weather',reorderLabel:'Move weather',rows:1}]});
+    await a.updateComplete;
+    const handle = a.shadowRoot!.querySelector<HTMLButtonElement>('[aria-label="Move climate"]')!;
+    const ownTarget = a.shadowRoot!.querySelector('[data-order-id=weather]')!;
+    const otherTarget = b.shadowRoot!.querySelector('[data-order-id=lights]')!;
+    const original = position(a);
+    const at = (element: Element) => {
+      const {x,y,width,height} = element.getBoundingClientRect();
+      return {clientX:x+width/2,clientY:y+height/2};
+    };
+    vi.spyOn(handle,'setPointerCapture').mockImplementation(() => {});
+    const emit = (type: string, coordinates: PointerEventInit) => handle.dispatchEvent(new PointerEvent(type,{
+      pointerId: 7, isPrimary: true, ...coordinates,
+    }));
+    const local = vi.fn(), transfer = vi.fn();
+    a.addEventListener('ha-section-cards-reorder-request',local);
+    view.addEventListener('ha-section-card-transfer-request',transfer);
+    emit('pointerdown',at(handle));
+    emit('pointermove',at(ownTarget));
+    await a.updateComplete;
+    expect(position(a)[0].y).toBeGreaterThan(original[0].y);
+    const outside = at(otherTarget);
+    emit('pointermove',outside);
+    await a.updateComplete;
+    expect(position(a)).toEqual(original);
+    expect(otherTarget.hasAttribute('data-transfer-target')).toBe(true);
+    emit('pointerup',outside);
+    expect(local).not.toHaveBeenCalled();
+    expect(transfer).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({detail:{
+      cardId:'climate',fromSectionId:'living',toSectionId:'kitchen',beforeCardId:'lights',
+    }}));
   });
 
   it('updates projected groups while preserving surviving groups and scopes moves to the new view', async () => {
