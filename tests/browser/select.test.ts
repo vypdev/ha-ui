@@ -27,6 +27,24 @@ test('labels, descriptions, errors and option labels stay inert and accessible',
  const {host}=await mount({label:'<b>Category</b>',description:'Help <script>literal</script>',error:'Review <b>value</b>',options:[{value:'<img>',label:'<i>Literal option</i>'}]});
  expect(host.shadowRoot!.querySelector('script,b,i,img')).toBe(null);expect(control(host).labels![0].textContent).toBe('<b>Category</b>');expect(host.shadowRoot!.getElementById('option-0')!.textContent).toBe('<i>Literal option</i>');expect(control(host).getAttribute('aria-describedby')).toBe('help error');expect(control(host).getAttribute('aria-invalid')).toBe('true');expect(host.shadowRoot!.getElementById('error')!.textContent).toBe('Review <b>value</b>');
 });
+test('a configured color paints in an option and in the collapsed selection',async()=>{
+ const {host,form}=await mount({options:[{value:'teal',label:'Teal',color:'#005a64'}]});
+ accept(host);
+ const swatch=()=>host.shadowRoot!.querySelector('[part=option-color]')!;
+ expect(getComputedStyle(swatch()).backgroundColor).toBe('rgb(0, 90, 100)');
+ await propose(host,['0']);
+ expect(control(host).contains(swatch())).toBe(true);
+ expect([...new FormData(form)]).toEqual([['category','teal']]);
+});
+test('options preserve mouse focus without suppressing touch activation',async()=>{
+ const {host}=await mount();
+ control(host).click();await host.updateComplete;
+ const option=host.shadowRoot!.getElementById('option-0')!;
+ for(const [pointerType,defaultPrevented] of [['mouse',true],['touch',false]] as const){
+  const event=new PointerEvent('pointerdown',{pointerType,cancelable:true,bubbles:true,composed:true});
+  option.dispatchEvent(event);expect(event.defaultPrevented).toBe(defaultPrevented);
+ }
+});
 test('native dropdown typeahead emits one typed composed cancelable request',async()=>{
  const {host}=await mount();host.value=1;await host.updateComplete;accept(host);const seen:SelectValueEvent[]=[];document.body.addEventListener('ha-select-request',event=>seen.push(event),{once:true});host.focus();await userEvent.keyboard('f{Tab}');await host.updateComplete;
  expect(host.value).toBe(false);expect(seen).toHaveLength(1);expect(seen[0].detail).toEqual({value:false,reason:'change'});expect(seen[0].cancelable).toBe(true);expect(seen[0].composed).toBe(true);expect(seen[0].bubbles).toBe(true);expect(Object.isFrozen(seen[0].detail)).toBe(true);

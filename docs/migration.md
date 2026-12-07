@@ -25,5 +25,13 @@ verifies Ingress and standalone behavior, Spanish and English, private drafts, a
 of the original operation. Roll back through the application's deployment workflow. Restoring
 a prior UI artifact and lock does not require deleting household data or retained requests.
 
+In a preview, save a representative change through the app and open the same
+record with the new build. Save a second change, restore the previous build,
+and verify that it reads the latest accepted value from the same app store.
+Reload the document when switching cohorts so the browser uses the selected
+build's component definitions. Exercise an abandoned draft during the switch
+to verify the app's draft policy separately from its committed data.
+[Recorded registry editor rehearsal](evidence/native-ui-kit.json)
+
 See [compatibility](compatibility.md), [integrity and recovery](provenance.md#candidate-integrity-and-recovery)
 and the [Domus adoption issue](https://github.com/vypdev/domus/issues/30).

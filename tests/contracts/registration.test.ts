@@ -1,4 +1,6 @@
+import {registerIconButton} from '../../packages/core/src/components/icon-button.js';
 import {afterEach,expect,test,vi} from 'vitest';
+import {registerSwitch} from '../../packages/core/src/components/switch.js';
 import {registerCheckbox} from '../../packages/core/src/components/checkbox.js';
 import {registerSelect} from '../../packages/core/src/components/select.js';
 import {registerButton} from '../../packages/core/src/components/button.js';
@@ -22,6 +24,8 @@ test('field registration rejects server rendering without defining its tag',()=>
 
 afterEach(()=>vi.unstubAllGlobals());
 test.each([
+  ['vyp-ha-icon-button',registerIconButton,'registerIconButton requires a browser CustomElementRegistry'],
+  ['vyp-ha-switch',registerSwitch,'registerSwitch requires a browser CustomElementRegistry'],
   ['vyp-ha-checkbox',registerCheckbox,'registerCheckbox requires a browser CustomElementRegistry'],
   ['vyp-ha-select',registerSelect,'registerSelect requires a browser CustomElementRegistry'],
   ['vyp-ha-button',registerButton,'registerButton requires a browser CustomElementRegistry'],
@@ -61,3 +65,5 @@ test('layout imports leave both tags unregistered in a DOM-free process with a r
 });
 
 test('feedback import does not register or render on the server',()=>{expect(typeof document).toBe('undefined');expect(globalThis.customElements?.get('vyp-ha-feedback')).toBeUndefined();expect(()=>registerFeedback()).toThrow('registerFeedback requires a browser CustomElementRegistry');});
+
+test('switch registration rejects a server even with a dependency registry shim',()=>{expect(typeof document).toBe('undefined');expect(()=>registerSwitch()).toThrow('registerSwitch requires a browser CustomElementRegistry');});

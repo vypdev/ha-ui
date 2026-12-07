@@ -1,0 +1,15 @@
+import type {Meta,StoryObj} from '@storybook/web-components-vite';
+import {expect,userEvent,waitFor} from 'storybook/test';
+import {renderExample,initialArgs,type ProgressArgs} from './progress.example.js';
+const meta={title:'Feedback/Progress',component:'vyp-ha-progress',tags:['autodocs'],args:initialArgs,argTypes:{value:{control:{type:'range',min:0,max:100,step:1}}},parameters:{docs:{description:{component:'Passive HA progress with app-owned values, a positive maximum, required accessible name and static uncertainty under reduced motion. No operation, timer or persistence is owned by the component.'}}},render:renderExample} satisfies Meta<ProgressArgs>;
+export default meta;type Story=StoryObj<ProgressArgs>;
+export const Default:Story={};
+export const Empty:Story={args:{value:0}};
+export const Complete:Story={args:{value:100}};
+export const Indeterminate:Story={args:{unknown:true}};
+export const Loading:Story={args:{loading:true}};
+export const Spanish:Story={globals:{locale:'es',theme:'dark'}};
+export const RightToLeft:Story={args:{rtl:true}};
+export const Custom:Story={args:{custom:true}};
+export const ReducedMotion:Story={args:{unknown:true,reduced:true}};
+export const Advance:Story={play:async({canvasElement})=>{await userEvent.click(canvasElement.querySelector('vyp-ha-button')!.shadowRoot!.querySelector('button')!);await waitFor(()=>expect(canvasElement.querySelector('vyp-ha-progress')!.shadowRoot!.querySelector('[role=progressbar]')!).toHaveAttribute('aria-valuenow','60'));}};

@@ -1,4 +1,4 @@
-import {presentationText} from './presentation-text.js';
+import {presentationIconPath,presentationText} from './presentation-text.js';
 /** DOM-independent presentation data. Construction grants no application authority. */
 export type NavigationKind = 'navigation' | 'panels';
 export interface NavigationItem {
@@ -61,8 +61,8 @@ export function navigationState(raw: unknown): NavigationState {
     const disabled = row.disabled === undefined ? false : row.disabled;
     if (typeof disabled !== 'boolean') invalid();
     const href = kind === 'navigation' ? link(row.href) : row.href == null ? null : invalid();
-    const iconPath = row.iconPath == null ? null : text(row.iconPath, 16_384);
-    if (iconPath !== null && !/^[Mm][0-9MmLlHhVvCcSsQqTtAaZzEe.,+ -]+$/u.test(iconPath)) invalid();
+    const iconPath = row.iconPath ?? null;
+    if (iconPath !== null && !presentationIconPath(iconPath)) invalid();
     const showLabel = row.showLabel === undefined ? true : row.showLabel;
     if (typeof showLabel !== 'boolean' || (!showLabel && iconPath === null)) invalid();
     items.push(Object.freeze({id, label: itemLabel, disabled, href, iconPath, showLabel}));

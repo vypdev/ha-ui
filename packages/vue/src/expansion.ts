@@ -1,0 +1,7 @@
+import {defineComponent,h,onMounted,onBeforeUnmount,shallowRef,watch,type PropType} from 'vue';
+import {nativeHostAttributes} from './native-host-attributes.js';
+import {expansionRequestDetail,type ExpansionState,type ExpansionRequestDetail} from '@vypdev/ha-ui/expansion-contracts';
+import type {HaExpansion,ExpansionRequestEvent} from '@vypdev/ha-ui/expansion';
+export const Expansion=defineComponent({name:'HaUiExpansion',inheritAttrs:false,props:{state:{type:Object as PropType<ExpansionState>,required:true}},emits:{expandedRequest:(_event:ExpansionRequestEvent)=>true,expandedChange:(_detail:ExpansionRequestDetail)=>true},setup(props,{attrs,slots,emit}){
+ const element=shallowRef<HaExpansion|null>(null),apply=()=>{element.value!.state=props.state;},handle=(event:ExpansionRequestEvent)=>{if(event.composedPath()[0]!==element.value)return;const detail=expansionRequestDetail(event.detail);emit('expandedRequest',event);if(!event.defaultPrevented)emit('expandedChange',detail);};onMounted(()=>{apply();element.value!.addEventListener('ha-expansion-request',handle);});watch(()=>props.state,apply,{flush:'post'});onBeforeUnmount(()=>element.value!.removeEventListener('ha-expansion-request',handle));return()=>h('vyp-ha-expansion',{...nativeHostAttributes(attrs),ref:element},[slots.leading?h('span',{slot:'leading-icon','data-vyp-ha-projection':''},slots.leading()):null,slots.default?.(),slots.actions?h('span',{slot:'actions','data-vyp-ha-projection':''},slots.actions()):null]);
+}});

@@ -443,3 +443,109 @@ The static catalog and the installed core exercise the error-to-empty transition
 submission and retained keyboard focus. The same journey passes Chromium 156.0.8078.80,
 Firefox 157 and WebKit 27.2. The independent accessibility matrix exercises the error,
 empty and loading stories in both languages, themes and viewport sizes.
+
+
+The static gate runs each established visual family on an independent page with
+its own 120-second deadline. Its overall 750-second deadline remains unchanged.
+This prevents a timed-out asynchronous navigation from racing the next family.
+All original reference states, computed-style/geometry checks and raster
+thresholds remain required; splitting execution is not a new visual tolerance.
+The disclosure story adds eight EN/ES × light/dark × narrow/wide accessibility
+runs to the retained matrix. The binary Switch adds another 24 runs; the current
+catalog now contains 296 combinations, 136 stories and 15 docs entries after
+the IconButton's 24 runs and the Radio/RadioGroup's additional 24 runs.
+
+## Building new independent originals
+
+New families can use the separate [original-controls workspace](../tests/original-controls/README.md).
+It builds the unmodified HA frontend 20261028.8 modules with WebAwesome
+3.14.0-ha.2 and a frozen dependency lock. Its manifest records every source and
+loaded-font hash, the complete lock hash, compiler settings and the public Lit
+specifier alias. The build verifies those identities before and after compilation.
+It imports no SDK renderer and has no Home Assistant connection.
+
+`pnpm reference:build` prepares and type-checks that workspace, then writes it to
+`build/storybook/original-controls/` with its source provenance. A Chromium smoke
+test rejects external requests and SDK registration, and checks the original
+switch's 48×24 track and 18×18 thumb. This establishes a reproducible reference;
+it does not by itself establish SDK switch parity. New comparisons must render the original
+and the installed SDK on separate pages, with matching fonts, themes and capture
+contexts, and report any intentional accessibility differences. Generated images
+are test evidence. All existing fixed original archives and thresholds remain
+required.
+
+The current macOS Switch installed qualification uses this separate original runtime in
+Chromium, Firefox and WebKit: 16 states × two themes × three engines. All 192
+unmasked track/focus, label and hint regions match exactly. Of 96 whole frames,
+90 also match exactly; six hint frames preserve the extra normal-flow space of
+the library's minimum-44px native row. Original HA reserves 24px, with a 40px
+pseudo target. This target difference is part of the public contract and is not
+reported as whole-layout identity. The capture context explicitly sets the same
+public zero-motion token and card surroundings on both pages; original modules
+and screenshot pixels are unchanged. The
+[per-state receipts](evidence/ha-switch-reference.json) preserve these differences.
+
+A separate Linux ARM64 Chromium campaign compares the same original renderer
+against itself. Across 60 comparisons it reproduces eight hovered checked border
+differences: at most one RGB level in 61 light or 37 dark pixels, with unchanged
+alpha. The Switch gate bounds only this engine/state/region to that observed
+variation. Every pixel is still compared, and labels, all other states, geometry
+and computed styles remain exact. The existing original archives, selector
+quantization bounds and every established exact visual gate are unchanged.
+The reference record includes the original-only method and all raw image hashes;
+The isolated Linux run passes all 96 installed comparisons and the complete
+1,866-test source run with full per-file coverage. Remote CI remains a separate
+observed result, and all five production package archives are unchanged by this
+comparator-only correction.
+
+The plain IconButton installed gate adds 16 states × two themes × three engines.
+All 96 complete frames match the separately compiled original exactly, including
+hover, active, selected, inset focus, disabled group opacity, RTL, scale and size
+hooks. Both pages use an app-owned minimum-44px toolbar cell; intrinsic native
+targets remain independently measured, preserving the original's smaller compact
+target in the evidence. The SDK reserves its own minimum-44px target. The
+[reference record](evidence/ha-icon-button-reference.json) includes raw frame
+identities and keeps specialized icon-toggle/group variants outside this claim.
+
+The independent Radio and RadioGroup gate adds eleven independent and fourteen
+group states, each in two themes and three engines. All 150 complete frames
+match separately compiled originals exactly. Matching card surroundings, pinned
+loaded fonts and public zero-motion tokens are explicit capture inputs. Styles,
+circle/label geometry and native targets are checked independently; unmodified
+PNG and RGBA comparisons use no masks or changed pixels.
+
+The SDK reserves minimum-44px native targets, provides a real legend and keeps
+required markers out of the accessible name. Disabled/removed accepted group
+options become unavailable and contribute no successful form entry until the
+app accepts an enabled option. These semantics deliberately differ from the
+original and remain recorded in [the reference evidence](evidence/ha-radio-reference.json).
+The default circle appearance is qualified; radio-button appearance and human,
+device and real-zoom checks for this new family remain pending.
+
+The baseline local configuration audit identified this separate gap:
+current HA uses `ha-list-item-button` with 14px headline, 12px supporting text
+and a measured two-line height of 65.59375px. The existing passive SDK Row uses
+16/14px and a 72px two-line minimum. Its retained contract is not evidence for
+the current interactive navigation-row pattern. The subsequent public
+InteractiveRow/List family addresses this density separately from passive Row;
+its [cohort-bound receipt](evidence/ha-interactive-list-reference.json) records
+180 exact original/installed frames and the retained behavior differences.
+
+
+The subsequent Tooltip gate requires96 exact complete original/installed frames.
+Menu requires96 exact frames; Expansion records84 frames,81 exact and three
+explicit Chromium dark outlined-border cases limited to one RGB level in128
+pixels with unchanged alpha. Their whole-frame originals, capture inputs and
+intentional semantic differences remain in their separate reference receipts.
+Local package, production SSR and static checks pass for their recorded cohort;
+remote qualification remains separate from those local observations.
+
+The installed Chip and Badge matrix recorded 156 Chip and 60 Badge frames
+matching independent originals exactly across Chromium, Firefox and WebKit.
+It covers Assist-specific theme aliases and generic host override precedence.
+Chip comparisons align the original's effective 1ms reduced-motion input in
+both runtimes. The catalog checks the shipped zero-motion profile on the inner
+controls. Chromium/Linux uses unmodified first Tab and pointer-exit originals
+in the default matrix. A supplemental check compares the unmodified first Tab
+frames directly with partial rasterization disabled on both pages. See the
+[contract](chip-badge-contract.md) for the recorded keyboard and state behavior.

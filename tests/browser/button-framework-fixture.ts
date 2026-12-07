@@ -1,3 +1,4 @@
+import {userEvent} from 'vitest/browser';
 import {afterEach,expect,test,vi} from 'vitest';
 import {buttonState,type ButtonState,type ButtonType,type ButtonPressDetail} from '../../packages/core/src/button-contracts.js';
 import {registerButton,type HaButton,type ButtonPressEvent} from '../../packages/core/src/components/button.js';
@@ -76,5 +77,19 @@ export function buttonAdapterCases(mount:(target:HTMLElement,options:ButtonOptio
     registerButton();const observer=vi.fn(),accepted=vi.fn();const first=await attach({onPressRequest:observer,onPress:accepted});await settle();await first.unmount();view=undefined;
     first.host.dispatchEvent(new CustomEvent('ha-press-request',{detail:{type:'button'},cancelable:true}));expect(observer).not.toHaveBeenCalled();expect(accepted).not.toHaveBeenCalled();
     const second=await attach({onPressRequest:observer,onPress:accepted});await settle();second.host.click();expect(observer).toHaveBeenCalledTimes(1);expect(accepted).toHaveBeenCalledTimes(1);
+  });
+  test('binds disclosure through the native control and preserves the external panel after controlled updates',async()=>{
+    registerButton();const content=document.createElement('section');content.id='bound-details';content.hidden=true;document.body.append(content);
+    const request=vi.fn(),accepted=vi.fn(),{host,update}=await attach({state:buttonModel({expanded:false,controlsId:'bound-details'}),onPressRequest:request,onPress:accepted});await settle();
+    const native=host.shadowRoot!.querySelector('button')!;
+    expect(native.ariaControlsElements).toEqual([content]);expect(native.getAttribute('aria-expanded')).toBe('false');
+    host.focus();await userEvent.keyboard('{Enter}');expect(request).toHaveBeenCalledTimes(1);expect(accepted).toHaveBeenCalledTimes(1);expect(content.hidden).toBe(true);
+    await update({state:buttonModel({expanded:true,controlsId:'bound-details',pressed:false})});content.hidden=false;await settle();
+    expect(native.getAttribute('aria-expanded')).toBe('true');expect(native.getAttribute('aria-pressed')).toBe('false');expect(native.ariaControlsElements).toEqual([content]);
+    await update({disabled:true});host.click();expect(request).toHaveBeenCalledTimes(1);
+    await update({disabled:false,state:buttonModel({expanded:true,controlsId:'bound-details',loading:true})});host.click();expect(request).toHaveBeenCalledTimes(1);
+    await update({state:buttonModel({expanded:true,controlsId:'bound-details'}),onPressRequest:event=>event.preventDefault()});host.click();expect(accepted).toHaveBeenCalledTimes(1);
+    await view!.unmount();view=undefined;expect(native.ariaControlsElements??[]).toEqual([]);
+    host.dispatchEvent(new CustomEvent('ha-press-request',{detail:{type:'button'},cancelable:true}));expect(request).toHaveBeenCalledTimes(1);expect(accepted).toHaveBeenCalledTimes(1);
   });
 }

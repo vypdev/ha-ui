@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chromium focus raster reproduction</title>
+    <style>
+      :root {
+        --page: #fafafa;
+        --card: #fff;
+        --copy: #141414;
+        --border: #d5d5d5;
+        --focus: #989898;
+        color-scheme: light;
+      }
+
+      :root[data-dark] {
+        --page: #0f0f0f;
+        --card: #1c1c1c;
+        --copy: #e1e1e1;
+        --border: #4d4d4d;
+        color-scheme: dark;
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 32px;
+        background: var(--page);
+        color: var(--copy);
+        font: 14px/1.6 sans-serif;
+      }
+
+      #previous {
+        position: fixed;
+        right: 4px;
+        bottom: 4px;
+        height: 40px;
+        padding: 0 12px;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        background: var(--card);
+        color: inherit;
+        font: inherit;
+        appearance: none;
+      }
+
+      #sample {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 296px;
+        min-height: 44px;
+        background: var(--card);
+      }
+
+      #wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 96px;
+        height: 32px;
+        border-radius: 16px;
+      }
+
+      #wrap::after {
+        position: absolute;
+        inset: 0;
+        border: 1px solid var(--border);
+        border-radius: inherit;
+        pointer-events: none;
+        content: '';
+      }
+
+      button#target {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 96px;
+        height: 32px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: inherit;
+        background: transparent;
+        color: inherit;
+        font: normal 12.25px/17.5px sans-serif;
+        outline: none;
+        transition: background-color 1ms ease-out;
+      }
+
+      button#target:hover {
+        background-color: color-mix(in srgb, var(--copy) 8%, transparent);
+      }
+
+      button#target:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+      }
+
+      :root[data-simple] #wrap::after { display: none; }
+      :root[data-layer] #sample { will-change: transform; }
+    </style>
+  </head>
+  <body>
+    <button id="previous">Previous focus stop</button>
+    <main id="sample">
+      <div id="wrap"><button id="target" type="button">Living room</button></div>
+    </main>
+  </body>
+</html>

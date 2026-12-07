@@ -1,0 +1,380 @@
+{
+  "packageRevision": "bf5e7cd3edac39422247525ed4be3f84f1269ef0",
+  "corePackageSha256": "38fc20920aff4566c4f4c3457a9fd1f487287af18ac8e70d5ed5342a6101c755",
+  "originalFrontend": "20261028.8",
+  "originalProvenanceSha256": "52c47356f793f44f47889f2565a1f8061fe6b85ce5f8f7a7fdabe33b59a19f7d",
+  "browserVersion": "156.0.8078.80",
+  "browserRevision": "fb096c0011f9d50f0a264a9376420cdea9c421e3",
+  "platform": "Linux ARM64, X11, SwiftShader software rasterization",
+  "variants": [
+    "assist-focus",
+    "assist-icon-focus",
+    "assist-long-narrow-focus",
+    "assist-rtl-focus"
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "capturedFrames": [
+    "first trusted Tab",
+    "after pointer exit",
+    "after trusted Shift+Tab then Tab"
+  ],
+  "profiles": [
+    {
+      "name": "page-default-1",
+      "pageZoom": 1,
+      "deviceScaleFactor": 1,
+      "raster": "default",
+      "radiusCssPx": 16,
+      "comparisons": 16,
+      "firstTabExact": 16,
+      "originalRepeatExact": 16,
+      "pointerExitExact": 16,
+      "keyboardReentryExact": 16,
+      "cssViewports": [
+        [
+          500,
+          400
+        ],
+        [
+          960,
+          400
+        ]
+      ],
+      "peakRgbDeltaOnFirstTab": 0,
+      "firstTabDifferences": []
+    },
+    {
+      "name": "page-default-1.25",
+      "pageZoom": 1.25,
+      "deviceScaleFactor": 1,
+      "raster": "default",
+      "radiusCssPx": 16,
+      "comparisons": 16,
+      "firstTabExact": 12,
+      "originalRepeatExact": 16,
+      "pointerExitExact": 16,
+      "keyboardReentryExact": 16,
+      "cssViewports": [
+        [
+          400,
+          400
+        ],
+        [
+          960,
+          400
+        ]
+      ],
+      "peakRgbDeltaOnFirstTab": 2,
+      "firstTabDifferences": [
+        {
+          "theme": "light",
+          "repeat": 1,
+          "state": "assist-rtl-focus",
+          "x": 1014,
+          "y": 67,
+          "from": [
+            156,
+            156,
+            156,
+            255
+          ],
+          "to": [
+            154,
+            154,
+            154,
+            255
+          ],
+          "sameFrameAsOriginalAfterPointerExit": true
+        },
+        {
+          "theme": "dark",
+          "repeat": 1,
+          "state": "assist-rtl-focus",
+          "x": 1014,
+          "y": 67,
+          "from": [
+            147,
+            147,
+            147,
+            255
+          ],
+          "to": [
+            149,
+            149,
+            149,
+            255
+          ],
+          "sameFrameAsOriginalAfterPointerExit": true
+        },
+        {
+          "theme": "light",
+          "repeat": 2,
+          "state": "assist-rtl-focus",
+          "x": 1014,
+          "y": 67,
+          "from": [
+            156,
+            156,
+            156,
+            255
+          ],
+          "to": [
+            154,
+            154,
+            154,
+            255
+          ],
+          "sameFrameAsOriginalAfterPointerExit": true
+        },
+        {
+          "theme": "dark",
+          "repeat": 2,
+          "state": "assist-rtl-focus",
+          "x": 1014,
+          "y": 67,
+          "from": [
+            147,
+            147,
+            147,
+            255
+          ],
+          "to": [
+            149,
+            149,
+            149,
+            255
+          ],
+          "sameFrameAsOriginalAfterPointerExit": true
+        }
+      ]
+    },
+    {
+      "name": "page-default-1.5",
+      "pageZoom": 1.5,
+      "deviceScaleFactor": 1,
+      "raster": "default",
+      "radiusCssPx": 16,
+      "comparisons": 16,
+      "firstTabExact": 16,
+      "originalRepeatExact": 16,
+      "pointerExitExact": 16,
+      "keyboardReentryExact": 16,
+      "cssViewports": [
+        [
+          400,
+          400
+        ],
+        [
+          960,
+          400
+        ]
+      ],
+      "peakRgbDeltaOnFirstTab": 0,
+      "firstTabDifferences": []
+    },
+    {
+      "name": "page-default-2",
+      "pageZoom": 2,
+      "deviceScaleFactor": 1,
+      "raster": "default",
+      "radiusCssPx": 16,
+      "comparisons": 16,
+      "firstTabExact": 16,
+      "originalRepeatExact": 16,
+      "pointerExitExact": 16,
+      "keyboardReentryExact": 16,
+      "cssViewports": [
+        [
+          400,
+          400
+        ],
+        [
+          960,
+          400
+        ]
+      ],
+      "peakRgbDeltaOnFirstTab": 0,
+      "firstTabDifferences": []
+    },
+    {
+      "name": "device-default-1.25",
+      "pageZoom": 1,
+      "deviceScaleFactor": 1.25,
+      "raster": "default",
+      "radiusCssPx": 16,
+      "comparisons": 16,
+      "firstTabExact": 12,
+      "originalRepeatExact": 16,
+      "pointerExitExact": 16,
+      "keyboardReentryExact": 16,
+      "cssViewports": [
+        [
+          500,
+          400
+        ],
+        [
+          960,
+          400
+        ]
+      ],
+      "peakRgbDeltaOnFirstTab": 2,
+      "firstTabDifferences": [
+        {
+          "theme": "light",
+          "repeat": 1,
+          "state": "assist-rtl-focus",
+          "x": 1014,
+          "y": 67,
+          "from": [
+            156,
+            156,
+            156,
+            255
+          ],
+          "to": [
+            154,
+            154,
+            154,
+            255
+          ],
+          "sameFrameAsOriginalAfterPointerExit": true
+        },
+        {
+          "theme": "dark",
+          "repeat": 1,
+          "state": "assist-rtl-focus",
+          "x": 1014,
+          "y": 67,
+          "from": [
+            147,
+            147,
+            147,
+            255
+          ],
+          "to": [
+            149,
+            149,
+            149,
+            255
+          ],
+          "sameFrameAsOriginalAfterPointerExit": true
+        },
+        {
+          "theme": "light",
+          "repeat": 2,
+          "state": "assist-rtl-focus",
+          "x": 1014,
+          "y": 67,
+          "from": [
+            156,
+            156,
+            156,
+            255
+          ],
+          "to": [
+            154,
+            154,
+            154,
+            255
+          ],
+          "sameFrameAsOriginalAfterPointerExit": true
+        },
+        {
+          "theme": "dark",
+          "repeat": 2,
+          "state": "assist-rtl-focus",
+          "x": 1014,
+          "y": 67,
+          "from": [
+            147,
+            147,
+            147,
+            255
+          ],
+          "to": [
+            149,
+            149,
+            149,
+            255
+          ],
+          "sameFrameAsOriginalAfterPointerExit": true
+        }
+      ]
+    },
+    {
+      "name": "page-full-1.25",
+      "pageZoom": 1.25,
+      "deviceScaleFactor": 1,
+      "raster": "full",
+      "radiusCssPx": 16,
+      "comparisons": 16,
+      "firstTabExact": 16,
+      "originalRepeatExact": 16,
+      "pointerExitExact": 16,
+      "keyboardReentryExact": 16,
+      "cssViewports": [
+        [
+          400,
+          400
+        ],
+        [
+          960,
+          400
+        ]
+      ],
+      "peakRgbDeltaOnFirstTab": 0,
+      "firstTabDifferences": []
+    },
+    {
+      "name": "device-full-1.25",
+      "pageZoom": 1,
+      "deviceScaleFactor": 1.25,
+      "raster": "full",
+      "radiusCssPx": 16,
+      "comparisons": 16,
+      "firstTabExact": 16,
+      "originalRepeatExact": 16,
+      "pointerExitExact": 16,
+      "keyboardReentryExact": 16,
+      "cssViewports": [
+        [
+          500,
+          400
+        ],
+        [
+          960,
+          400
+        ]
+      ],
+      "peakRgbDeltaOnFirstTab": 0,
+      "firstTabDifferences": []
+    },
+    {
+      "name": "page-default-1.25-radius-10",
+      "pageZoom": 1.25,
+      "deviceScaleFactor": 1,
+      "raster": "default",
+      "radiusCssPx": 10,
+      "comparisons": 16,
+      "firstTabExact": 16,
+      "originalRepeatExact": 16,
+      "pointerExitExact": 16,
+      "keyboardReentryExact": 16,
+      "cssViewports": [
+        [
+          400,
+          400
+        ],
+        [
+          960,
+          400
+        ]
+      ],
+      "peakRgbDeltaOnFirstTab": 0,
+      "firstTabDifferences": []
+    }
+  ]
+}

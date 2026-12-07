@@ -27,8 +27,12 @@ test.each(['description','placeholder','error'])('optional %s preserves an expli
 test.each(['requiredMessage','tooShortMessage','tooLongMessage'])('requires a nonempty bounded %s',field=>{
  for(const value of ['',null,' ','x'.repeat(513),'\u0085'])reject(()=>textFieldState(state({[field]:value})));
 });
-test.each(['required','readOnly'])('does not coerce %s to a boolean',field=>{
+test.each(['required','readOnly','validateOnBlur'])('does not coerce %s to a boolean',field=>{
  for(const value of [null,1,'false'])reject(()=>textFieldState(state({[field]:value})));
+});
+test('validation on blur can be disabled independently of native validity',()=>{
+ const configuration=textFieldState(state({required:true,validateOnBlur:false}));expect(configuration.validateOnBlur).toBe(false);
+ expect(textFieldValidity('',configuration).flags.valueMissing).toBe(true);
 });
 test.each(['minLength','maxLength'])('validates %s as a bounded integer',field=>{
  for(const value of [null,'3',-1,1.5,Infinity,NaN,16385])reject(()=>textFieldState(state({[field]:value})));

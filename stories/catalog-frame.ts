@@ -1,23 +1,27 @@
 import regularFont from 'roboto-fontface/fonts/roboto/Roboto-Regular.woff2?url';
 import mediumFont from 'roboto-fontface/fonts/roboto/Roboto-Medium.woff2?url';
 import arabicFont from './assets/NotoSansArabic-Regular.ttf?url';
-import {html} from 'lit';
+import {html, literal} from 'lit/static-html.js';
 import {styleMap} from 'lit/directives/style-map.js';
 import type {Decorator} from '@storybook/web-components-vite';
 import {catalogSettings,catalogPalettes} from './catalog-state.js';
 /** App-like composition only; the production elements own all control markup and styling. */
 export const catalogFrame:Decorator=(Story,context)=>{
   const settings=catalogSettings(context.globals);
+  const frameTag=context.parameters.ownsMainLandmark ? literal`div` : literal`main`;
   return html`<style>
     @font-face {font-family:Roboto;font-style:normal;font-weight:400;font-display:block;src:url(${regularFont}) format("woff2");}
     @font-face {font-family:Roboto;font-style:normal;font-weight:500;font-display:block;src:url(${mediumFont}) format("woff2");}
     @font-face {font-family:Noto;font-style:normal;font-weight:400;font-display:block;src:url(${arabicFont}) format("truetype");unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF;}
     .catalog-frame {box-sizing:border-box;width:100%;margin:0 auto;padding:16px;min-height:160px;font:400 14px/1.4 Roboto,Noto,sans-serif;-webkit-font-smoothing:var(--ha-font-smoothing,antialiased);-moz-osx-font-smoothing:grayscale;color:var(--primary-text-color);background:var(--card-background-color);}
+    .catalog-frame[data-full-bleed] {padding:0;background:var(--secondary-background-color);}
     .catalog-frame[data-motion=reduced] {--vyp-ha-motion-duration:0ms;}
     @media(prefers-reduced-motion:reduce){.catalog-frame {--vyp-ha-motion-duration:0ms;}}
     /* Explicit accessible demo accents; original HA palettes are measured independently. */
     .catalog-frame vyp-ha-button {--vyp-ha-primary:var(--primary-color);--vyp-ha-on-accent:var(--text-primary-color);--vyp-ha-danger:var(--error-color);--vyp-ha-success:var(--success-color);--vyp-ha-warning:var(--warning-color,#ffcc80);--vyp-ha-on-warning:#241b0c;}
     .catalog-frame[data-theme=light] vyp-ha-button {--vyp-ha-primary:#006fae;}
+    .catalog-frame[data-theme=light] :is(vyp-ha-date-field,vyp-ha-date-range-field) {--ha-color-fill-primary-loud-resting:#006fae;--ha-color-fill-primary-loud-hover:#005887;--ha-color-fill-primary-loud-active:#00639c;--ha-color-on-primary-loud:#fff;}
+    .catalog-frame[data-theme=dark] :is(vyp-ha-date-field,vyp-ha-date-range-field) {--ha-color-fill-primary-loud-resting:#90caf9;--ha-color-fill-primary-loud-hover:#b9e6fc;--ha-color-fill-primary-loud-active:#7bd4fb;--ha-color-on-primary-loud:#141414;}
     .catalog-frame :is(vyp-ha-field,vyp-ha-textarea) {--vyp-ha-primary:var(--primary-color);--vyp-ha-danger:var(--error-color);--vyp-ha-placeholder:var(--secondary-text-color);}
     .catalog-frame[data-theme=light] :is(vyp-ha-field,vyp-ha-textarea) {--vyp-ha-primary:#00639c;--ha-color-form-background:#f3f3f3;--ha-color-form-background-disabled:#ccc;}
     .catalog-frame[data-theme=dark] :is(vyp-ha-field,vyp-ha-textarea) {--vyp-ha-primary:#90caf9;--vyp-ha-danger:#ffb4ab;--ha-color-form-background:#363636;--ha-color-form-background-disabled:#363636;}
@@ -26,6 +30,6 @@ export const catalogFrame:Decorator=(Story,context)=>{
     .example-content {padding:16px 0;} .example-content h2 {font-size:20px;margin:0 0 8px;} .example-content p {margin:0;}
     .example-form {display:grid;gap:16px;} .example-actions {display:flex;flex-wrap:wrap;gap:8px;}
     .example-actions > button {min-height:44px;padding:8px 16px;font:inherit;}
-  </style><main class="catalog-frame" lang=${settings.locale} data-theme=${settings.theme} data-motion=${settings.motion}
-    style=${styleMap({...catalogPalettes[settings.theme],maxWidth:settings.width+'px'})}>${Story()}</main>`;
+  </style><${frameTag} class="catalog-frame" lang=${settings.locale} data-theme=${settings.theme} data-motion=${settings.motion} ?data-full-bleed=${context.parameters.fullBleed}
+    style=${styleMap({...catalogPalettes[settings.theme],maxWidth:settings.width+'px'})}>${Story()}</${frameTag}>`;
 };

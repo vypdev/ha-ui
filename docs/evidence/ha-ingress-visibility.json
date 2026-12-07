@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "scope": "Mixed Tile visibility through a stock authenticated Supervisor Ingress frame",
+  "supervisor": "2026.12.0",
+  "desktopFrameResize": {
+    "hostWidth": 1440,
+    "initialFrameWidth": 1184,
+    "narrowFrameWidth": 420
+  },
+  "mobileProfiles": "Playwright iPhone 15 and Pixel 7 touch emulation",
+  "revision": "58a4155d1fc50341dd0709b0e277a9b23e26078e",
+  "archiveSha256": "4372196d0dcf302283a61e0c9826c933aa3e92da4e00a5383a215959e4c98101",
+  "assets": {
+    "index.html": "7052701da3a5df4bb54ac971f84f918eb94ec438a76893dbdec8c9235765e31e",
+    "assets/Roboto-Bold-hN3duQhD.woff2": "8e44376b735dcc9027acbcc8a0df64c3f886a23529eff27b022f344d719e90f2",
+    "assets/Roboto-Light-DHTugVNA.woff2": "1d8f5280afb7f4fa0db5cdfcb751e180788b0f0da1488309c4243ebff11a9591",
+    "assets/Roboto-Medium-ByKogCTi.woff2": "96025fe9db6578d8bc7f4b8be739750b1490e07221c2b1f16acde2ea7669cedf",
+    "assets/Roboto-Regular-C6rbFxYz.woff2": "47107401d0adb375ab9aa167f9d62489a849d510e740a307b5a4db60e5db3562",
+    "assets/index-B_pixawx.css": "754498defee71c28de58df157c7ec086c894908b74b04f2098a49b8b50bafacc",
+    "assets/index-CtbG4SNu.js": "4ff3a07c0ce37a476f57341abefe6779cad3b1e50d4b2e394c0ecbb018e597d4"
+  },
+  "operatingSystem": "Home Assistant OS 18.4 ARM64",
+  "results": [
+    {
+      "profile": "chromium",
+      "version": "2026.12.0",
+      "browser": "156.0.8078.4",
+      "anonymousStatus": 401,
+      "assets": 7,
+      "widths": {
+        "frame": 1184,
+        "host": 1440
+      },
+      "changes": [
+        "unknown",
+        "visible",
+        "hidden",
+        "visible",
+        "hidden",
+        "visible",
+        "unknown",
+        "hidden"
+      ],
+      "subscriptions": {
+        "opened": 3,
+        "closed": 3
+      },
+      "touches": false,
+      "diagnostic": true,
+      "appearance": {
+        "locale": "es-ES",
+        "direction": "rtl",
+        "theme": "dark",
+        "labelColor": "rgb(132, 147, 163)"
+      },
+      "afterDisposeUnchanged": true
+    },
+    {
+      "profile": "firefox",
+      "version": "2026.12.0",
+      "browser": "157.0",
+      "anonymousStatus": 401,
+      "assets": 7,
+      "widths": {
+        "frame": 1184,
+        "host": 1440
+      },
+      "changes": [
+        "unknown",
+        "visible",
+        "hidden",
+        "visible",
+        "hidden",
+        "visible",
+        "unknown",
+        "hidden"
+      ],
+      "subscriptions": {
+        "opened": 3,
+        "closed": 3
+      },
+      "touches": false,
+      "diagnostic": true,
+      "appearance": {
+        "locale": "es-ES",
+        "direction": "rtl",
+        "theme": "dark",
+        "labelColor": "rgb(132, 147, 163)"
+      },
+      "afterDisposeUnchanged": true
+    },
+    {
+      "profile": "webkit",
+      "version": "2026.12.0",
+      "browser": "27.2",
+      "anonymousStatus": 401,
+      "assets": 7,
+      "widths": {
+        "frame": 1184,
+        "host": 1440
+      },
+      "changes": [
+        "unknown",
+        "visible",
+        "hidden",
+        "visible",
+        "hidden",
+        "visible",
+        "unknown",
+        "hidden"
+      ],
+      "subscriptions": {
+        "opened": 3,
+        "closed": 3
+      },
+      "touches": false,
+      "diagnostic": true,
+      "appearance": {
+        "locale": "es-ES",
+        "direction": "rtl",
+        "theme": "dark",
+        "labelColor": "rgb(132, 147, 163)"
+      },
+      "afterDisposeUnchanged": true
+    },
+    {
+      "profile": "iphone",
+      "version": "2026.12.0",
+      "browser": "27.2",
+      "anonymousStatus": 401,
+      "assets": 7,
+      "widths": {
+        "frame": 393,
+        "host": 393
+      },
+      "changes": [
+        "hidden",
+        "visible",
+        "hidden",
+        "visible",
+        "unknown",
+        "hidden"
+      ],
+      "subscriptions": {
+        "opened": 3,
+        "closed": 3
+      },
+      "touches": true,
+      "diagnostic": true,
+      "appearance": {
+        "locale": "es-ES",
+        "direction": "rtl",
+        "theme": "dark",
+        "labelColor": "rgb(132, 147, 163)"
+      },
+      "afterDisposeUnchanged": true
+    },
+    {
+      "profile": "pixel",
+      "version": "2026.12.0",
+      "browser": "156.0.8078.4",
+      "anonymousStatus": 401,
+      "assets": 7,
+      "widths": {
+        "frame": 412,
+        "host": 412
+      },
+      "changes": [
+        "hidden",
+        "visible",
+        "hidden",
+        "visible",
+        "unknown",
+        "hidden"
+      ],
+      "subscriptions": {
+        "opened": 3,
+        "closed": 3
+      },
+      "touches": true,
+      "diagnostic": true,
+      "appearance": {
+        "locale": "es-ES",
+        "direction": "rtl",
+        "theme": "dark",
+        "labelColor": "rgb(132, 147, 163)"
+      },
+      "afterDisposeUnchanged": true
+    }
+  ]
+}

@@ -3,7 +3,9 @@ import {selectionScrollRoots} from './selection-events.js';
 /** A browser-only positioning/lifetime adapter; selection and validation remain with the owner. */
 export class SelectionPopup implements ReactiveController {
  #target:{anchor:HTMLElement;surface:HTMLElement}|null=null;#listeners:AbortController|null=null;
- constructor(host:ReactiveControllerHost,private readonly dismiss:()=>void){host.addController(this);}
+ constructor(host:ReactiveControllerHost,private readonly dismiss:()=>void,private readonly options:{preserveSurfaceHeight?:boolean}={}){
+  host.addController(this);
+ }
  get opened():boolean{return this.#target!==null;}
  show(anchor:HTMLElement,surface:HTMLElement):void{
   this.close();if(!anchor.isConnected||!surface.isConnected)return;
@@ -26,13 +28,32 @@ export class SelectionPopup implements ReactiveController {
   if(event?.composedPath().includes(surface))return;
   const scrollTop=surface.scrollTop;
   const box=anchor.getBoundingClientRect(),width=window.innerWidth,height=window.innerHeight;
-  surface.style.minWidth=Math.min(box.width,width-16)+'px';surface.style.maxWidth=width-16+'px';
-  surface.style.maxHeight=Math.max(40,height-16)+'px';
-  const rectangle=surface.getBoundingClientRect(),below=height-box.bottom-8,above=box.top-8;
-  const top=below>=rectangle.height||below>=above;
-  surface.style.maxHeight=Math.max(40,top?below:above)+'px';
-  surface.style.left=Math.max(8,Math.min(width-rectangle.width-8,box.left+(box.width-rectangle.width)/2))+'px';
-  surface.style.top=(top?box.bottom:Math.max(8,box.top-Math.min(rectangle.height,above)))+'px';surface.dataset.placement=top?'bottom':'top';
+  const edge=8;
+  surface.style.minWidth=Math.min(box.width,width-2*edge)+'px';
+  surface.style.maxWidth=width-2*edge+'px';
+  surface.style.maxHeight=Math.max(40,height-2*edge)+'px';
+  surface.style.setProperty('--_selection-popup-available-height',surface.style.maxHeight);
+  const {preserveSurfaceHeight}=this.options;
+  if(preserveSurfaceHeight){
+   surface.style.removeProperty('min-height');
+   surface.style.removeProperty('--_selection-popup-visible-height');
+  }
+  const rectangle=surface.getBoundingClientRect();
+  const inset=preserveSurfaceHeight?0:edge;
+  const below=height-box.bottom-inset,above=box.top-inset;
+  const opensBelow=below>=rectangle.height||below>=above;
+  const top=opensBelow?box.bottom:Math.max(edge,box.top-rectangle.height);
+  if(preserveSurfaceHeight){
+   // As in the HA picker, the visible list can be shorter than its panel.
+   surface.style.minHeight=rectangle.height+'px';
+   surface.style.setProperty('--_selection-popup-visible-height',Math.max(0,height-top)+'px');
+  }else{
+   surface.style.maxHeight=Math.max(40,opensBelow?below:above)+'px';
+   surface.style.setProperty('--_selection-popup-available-height',surface.style.maxHeight);
+  }
+  surface.style.left=Math.max(edge,Math.min(width-rectangle.width-edge,box.left+(box.width-rectangle.width)/2))+'px';
+  surface.style.top=top+'px';
+  surface.dataset.placement=opensBelow?'bottom':'top';
   // The unconstrained measurement can clamp scrollTop; only the final viewport should do so.
   surface.scrollTop=scrollTop;
  };

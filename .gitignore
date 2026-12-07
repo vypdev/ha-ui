@@ -12,3 +12,6 @@ work/
 
 build/
 .storybook-cache/
+
+# Verified font copies generated from pinned existing inputs.
+/packages/core/styles/fonts/

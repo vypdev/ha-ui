@@ -1,0 +1,1198 @@
+{
+  "reference": {
+    "haCoreObserved": "2026.11.3",
+    "frontend": "20261028.8",
+    "manifest": "tests/original-controls/manifest.json",
+    "originalSources": 33,
+    "frozenRegistryIntegrities": 36,
+    "sourceBytesUnmodified": true,
+    "strictTypecheck": true,
+    "skipLibCheck": false,
+    "compilerOnlyAnnotations": [
+      {
+        "file": "upstream/common/dom/compare-node-order.ts",
+        "sha256": "5e075ac131003713320a36f69c8c89f08bb8912554b4eb9b107ccbd4b336d73b",
+        "before": "const parent = cur.parentNode;",
+        "after": "const parent: ParentNode | null = cur.parentNode;",
+        "reason": "HA disables noImplicitAny; stricter TS6 inference reports TS7022. A hash-bound compiler-host annotation breaks the inference cycle; exact emitted JavaScript equivalence is required. Runtime builds always consume the unchanged original file."
+      },
+      {
+        "file": "upstream/components/ha-expansion-panel.ts",
+        "sha256": "7d5f248348e7a21dece73ebccd04754d53c857951ff9de8fb4d3b82572358ea7",
+        "replacements": [
+          {
+            "before": "_toggleContainer(ev):",
+            "after": "_toggleContainer(ev: Event & {readonly key?: string}):"
+          },
+          {
+            "before": "_focusChanged(ev) {",
+            "after": "_focusChanged(ev: FocusEvent) {"
+          }
+        ],
+        "reason": "The original omits two event parameter types because HA disables noImplicitAny. The strict compiler host adds actual Event/FocusEvent types only; exact emitted JavaScript equivalence is required. Runtime builds always consume the unchanged original file."
+      }
+    ]
+  },
+  "scope": "HAUI-NativeKit-I46-C027 controlled expansion baseline; all nine milestones and remaining primitive families remain required.",
+  "status": "Current automated source/installed/catalog increment passed; human/device limits remain explicit.",
+  "source": {
+    "componentCohort": {
+      "protocol": 1,
+      "fingerprint": "sha256:8a3e4f9c345d97591e20abd70d5cec0d4519713d166bfce389de6094d463b9de",
+      "version": "0.1.0-next.5"
+    },
+    "stateAtQualification": "Uncommitted working tree on exact Action-managed issue46 branch; source/archive hashes bind evidence without a self-referential commit claim.",
+    "archives": [
+      {
+        "coordinate": "@vypdev/ha-ui",
+        "version": "0.1.0-next.5",
+        "sha256": "bba26d963d6b403e0447f4b2b3d01f71d6f7fff1b81a7cad533defa3bf2bf23c",
+        "bytes": 729558
+      },
+      {
+        "coordinate": "@vypdev/ha-ui-angular",
+        "version": "0.1.0-next.5",
+        "sha256": "704d18640948967ba79cfe2bc89b6a19ca132e4e1be6ccc7280cc9f778a14ca7",
+        "bytes": 20556
+      },
+      {
+        "coordinate": "@vypdev/ha-ui-react",
+        "version": "0.1.0-next.5",
+        "sha256": "9783cdadcd04e0160245242bba5051590862e2669e80e678ebfa99023f6b596b",
+        "bytes": 22794
+      },
+      {
+        "coordinate": "@vypdev/ha-ui-svelte",
+        "version": "0.1.0-next.5",
+        "sha256": "9708cc953fbf5b0d29c637625825590ad0881fe97e06d8bb9ac3cfeea593975f",
+        "bytes": 10077
+      },
+      {
+        "coordinate": "@vypdev/ha-ui-vue",
+        "version": "0.1.0-next.5",
+        "sha256": "dd335dba70ebd8783fca3ef5bbeddb987c544984b12eaebdecc44ada0358c8df",
+        "bytes": 22717
+      }
+    ]
+  },
+  "nativeComparison": {
+    "sourceIndependentPages": true,
+    "engines": 3,
+    "themes": 2,
+    "statesPerTheme": 14,
+    "wholeFrames": 84,
+    "exactWholeFrames": 81,
+    "boundedQuantizationFrames": [
+      {
+        "engine": "chromium",
+        "theme": "dark",
+        "state": "outlined-expanded",
+        "pixels": {
+          "pixels": 384000,
+          "changedPixels": 22,
+          "peakChannelDelta": 1,
+          "meanChannelDelta": 5.7291666666666666e-05,
+          "changedFraction": 5.7291666666666666e-05,
+          "alphaChanges": 0,
+          "exact": false,
+          "accepted": true
+        },
+        "precision": "chromium-dark-alpha-border: maximum1 RGB level in128 whole-frame pixels, alpha unchanged"
+      },
+      {
+        "engine": "chromium",
+        "theme": "dark",
+        "state": "long-narrow",
+        "pixels": {
+          "pixels": 128000,
+          "changedPixels": 51,
+          "peakChannelDelta": 1,
+          "meanChannelDelta": 0.0003984375,
+          "changedFraction": 0.0003984375,
+          "alphaChanges": 0,
+          "exact": false,
+          "accepted": true
+        },
+        "precision": "chromium-dark-alpha-border: maximum1 RGB level in128 whole-frame pixels, alpha unchanged"
+      },
+      {
+        "engine": "chromium",
+        "theme": "dark",
+        "state": "scaled",
+        "pixels": {
+          "pixels": 384000,
+          "changedPixels": 27,
+          "peakChannelDelta": 1,
+          "meanChannelDelta": 7.03125e-05,
+          "changedFraction": 7.03125e-05,
+          "alphaChanges": 0,
+          "exact": false,
+          "accepted": true
+        },
+        "precision": "chromium-dark-alpha-border: maximum1 RGB level in128 whole-frame pixels, alpha unchanged"
+      }
+    ],
+    "originalOnlyVariance": [
+      {
+        "engine": "chromium",
+        "theme": "dark",
+        "state": "outlined",
+        "comparisons": [
+          {
+            "pixels": 384000,
+            "changedPixels": 0,
+            "peakChannelDelta": 0,
+            "meanChannelDelta": 0,
+            "changedFraction": 0,
+            "alphaChanges": 0,
+            "exact": true,
+            "accepted": true
+          },
+          {
+            "pixels": 384000,
+            "changedPixels": 51,
+            "peakChannelDelta": 1,
+            "meanChannelDelta": 0.0001328125,
+            "changedFraction": 0.0001328125,
+            "alphaChanges": 0,
+            "exact": false,
+            "accepted": true
+          },
+          {
+            "pixels": 384000,
+            "changedPixels": 51,
+            "peakChannelDelta": 1,
+            "meanChannelDelta": 0.0001328125,
+            "changedFraction": 0.0001328125,
+            "alphaChanges": 0,
+            "exact": false,
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "engine": "chromium",
+        "theme": "dark",
+        "state": "outlined-expanded",
+        "comparisons": [
+          {
+            "pixels": 384000,
+            "changedPixels": 0,
+            "peakChannelDelta": 0,
+            "meanChannelDelta": 0,
+            "changedFraction": 0,
+            "alphaChanges": 0,
+            "exact": true,
+            "accepted": true
+          },
+          {
+            "pixels": 384000,
+            "changedPixels": 19,
+            "peakChannelDelta": 1,
+            "meanChannelDelta": 4.9479166666666665e-05,
+            "changedFraction": 4.9479166666666665e-05,
+            "alphaChanges": 0,
+            "exact": false,
+            "accepted": true
+          },
+          {
+            "pixels": 384000,
+            "changedPixels": 19,
+            "peakChannelDelta": 1,
+            "meanChannelDelta": 4.9479166666666665e-05,
+            "changedFraction": 4.9479166666666665e-05,
+            "alphaChanges": 0,
+            "exact": false,
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "engine": "chromium",
+        "theme": "dark",
+        "state": "scaled",
+        "comparisons": [
+          {
+            "pixels": 384000,
+            "changedPixels": 0,
+            "peakChannelDelta": 0,
+            "meanChannelDelta": 0,
+            "changedFraction": 0,
+            "alphaChanges": 0,
+            "exact": true,
+            "accepted": true
+          },
+          {
+            "pixels": 384000,
+            "changedPixels": 24,
+            "peakChannelDelta": 1,
+            "meanChannelDelta": 6.25e-05,
+            "changedFraction": 6.25e-05,
+            "alphaChanges": 0,
+            "exact": false,
+            "accepted": true
+          },
+          {
+            "pixels": 384000,
+            "changedPixels": 24,
+            "peakChannelDelta": 1,
+            "meanChannelDelta": 6.25e-05,
+            "changedFraction": 6.25e-05,
+            "alphaChanges": 0,
+            "exact": false,
+            "accepted": true
+          }
+        ]
+      }
+    ],
+    "rgbaPolicy": "All raw whole-frame pixels compared without masks, resampling or edits. Menu and all non-excepted Expansion states exact. Only Chromium dark outlined Expansion: fixed3 original complete renders, maximum1 RGB level in128 whole-frame pixels, unchanged alpha. Both original variance and candidate differences retained.",
+    "contexts": "Each state starts in independent browser contexts with common page theme/font/viewport/direction context; original component styles/sources remain unmodified. Native Enter opens the focused Menu references before arrows/Home/End. Expanded original waits for its actual overflow-completion callback."
+  },
+  "sourceQualification": {
+    "tests": 2499,
+    "testFiles": 165,
+    "runtimeFiles": 165,
+    "fullyCoveredFiles": 162,
+    "emptyFiles": 3,
+    "coverage": {
+      "lines": {
+        "total": 2974,
+        "covered": 2974,
+        "skipped": 0,
+        "pct": 100
+      },
+      "statements": {
+        "total": 6764,
+        "covered": 6764,
+        "skipped": 0,
+        "pct": 100
+      },
+      "functions": {
+        "total": 1661,
+        "covered": 1661,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 4516,
+        "covered": 4516,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branchesTrue": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 100
+      }
+    }
+  },
+  "installedBindings": [
+    {
+      "framework": "react",
+      "compiled": true,
+      "frozenOfflineInstall": true,
+      "candidateArchives": [
+        {
+          "file": "file:../pack-1/vypdev-ha-ui-react-0.1.0-next.5.tgz",
+          "sha256": "9783cdadcd04e0160245242bba5051590862e2669e80e678ebfa99023f6b596b"
+        },
+        {
+          "file": "file:../pack-1/vypdev-ha-ui-0.1.0-next.5.tgz",
+          "sha256": "bba26d963d6b403e0447f4b2b3d01f71d6f7fff1b81a7cad533defa3bf2bf23c"
+        }
+      ],
+      "errors": [],
+      "behavior": {
+        "actualBackendAX": {
+          "actualNativeBackendNode": true,
+          "role": "button",
+          "name": "Advanced preferences",
+          "description": "Application-owned controls",
+          "expanded": true,
+          "actualControls": 1
+        },
+        "spanishBackendAX": {
+          "actualNativeBackendNode": true,
+          "role": "button",
+          "name": "Preferencias avanzadas",
+          "description": "Controles de la aplicación",
+          "expanded": true,
+          "actualControls": 1
+        },
+        "keyboard": true,
+        "controlledAndCanceled": true,
+        "nativeDisabled": true,
+        "independentSecondary": true,
+        "retainedApplicationInput": true,
+        "spanishAndDark": true,
+        "teardownAndRemount": true,
+        "singularCallbacks": true
+      }
+    },
+    {
+      "framework": "vue",
+      "compiled": true,
+      "frozenOfflineInstall": true,
+      "candidateArchives": [
+        {
+          "file": "file:../pack-1/vypdev-ha-ui-vue-0.1.0-next.5.tgz",
+          "sha256": "dd335dba70ebd8783fca3ef5bbeddb987c544984b12eaebdecc44ada0358c8df"
+        },
+        {
+          "file": "file:../pack-1/vypdev-ha-ui-0.1.0-next.5.tgz",
+          "sha256": "bba26d963d6b403e0447f4b2b3d01f71d6f7fff1b81a7cad533defa3bf2bf23c"
+        }
+      ],
+      "errors": [],
+      "behavior": {
+        "actualBackendAX": {
+          "actualNativeBackendNode": true,
+          "role": "button",
+          "name": "Advanced preferences",
+          "description": "Application-owned controls",
+          "expanded": true,
+          "actualControls": 1
+        },
+        "spanishBackendAX": {
+          "actualNativeBackendNode": true,
+          "role": "button",
+          "name": "Preferencias avanzadas",
+          "description": "Controles de la aplicación",
+          "expanded": true,
+          "actualControls": 1
+        },
+        "keyboard": true,
+        "controlledAndCanceled": true,
+        "nativeDisabled": true,
+        "independentSecondary": true,
+        "retainedApplicationInput": true,
+        "spanishAndDark": true,
+        "teardownAndRemount": true,
+        "singularCallbacks": true
+      }
+    },
+    {
+      "framework": "angular",
+      "compiled": true,
+      "frozenOfflineInstall": true,
+      "candidateArchives": [
+        {
+          "file": "file:../pack-1/vypdev-ha-ui-angular-0.1.0-next.5.tgz",
+          "sha256": "704d18640948967ba79cfe2bc89b6a19ca132e4e1be6ccc7280cc9f778a14ca7"
+        },
+        {
+          "file": "file:../pack-1/vypdev-ha-ui-0.1.0-next.5.tgz",
+          "sha256": "bba26d963d6b403e0447f4b2b3d01f71d6f7fff1b81a7cad533defa3bf2bf23c"
+        }
+      ],
+      "errors": [],
+      "behavior": {
+        "actualBackendAX": {
+          "actualNativeBackendNode": true,
+          "role": "button",
+          "name": "Advanced preferences",
+          "description": "Application-owned controls",
+          "expanded": true,
+          "actualControls": 1
+        },
+        "spanishBackendAX": {
+          "actualNativeBackendNode": true,
+          "role": "button",
+          "name": "Preferencias avanzadas",
+          "description": "Controles de la aplicación",
+          "expanded": true,
+          "actualControls": 1
+        },
+        "keyboard": true,
+        "controlledAndCanceled": true,
+        "nativeDisabled": true,
+        "independentSecondary": true,
+        "retainedApplicationInput": true,
+        "spanishAndDark": true,
+        "teardownAndRemount": true,
+        "singularCallbacks": true
+      }
+    },
+    {
+      "framework": "svelte",
+      "compiled": true,
+      "frozenOfflineInstall": true,
+      "candidateArchives": [
+        {
+          "file": "file:../pack-1/vypdev-ha-ui-svelte-0.1.0-next.5.tgz",
+          "sha256": "9708cc953fbf5b0d29c637625825590ad0881fe97e06d8bb9ac3cfeea593975f"
+        },
+        {
+          "file": "file:../pack-1/vypdev-ha-ui-0.1.0-next.5.tgz",
+          "sha256": "bba26d963d6b403e0447f4b2b3d01f71d6f7fff1b81a7cad533defa3bf2bf23c"
+        }
+      ],
+      "errors": [],
+      "behavior": {
+        "actualBackendAX": {
+          "actualNativeBackendNode": true,
+          "role": "button",
+          "name": "Advanced preferences",
+          "description": "Application-owned controls",
+          "expanded": true,
+          "actualControls": 1
+        },
+        "spanishBackendAX": {
+          "actualNativeBackendNode": true,
+          "role": "button",
+          "name": "Preferencias avanzadas",
+          "description": "Controles de la aplicación",
+          "expanded": true,
+          "actualControls": 1
+        },
+        "keyboard": true,
+        "controlledAndCanceled": true,
+        "nativeDisabled": true,
+        "independentSecondary": true,
+        "retainedApplicationInput": true,
+        "spanishAndDark": true,
+        "teardownAndRemount": true,
+        "singularCallbacks": true
+      }
+    }
+  ],
+  "productionSSR": [
+    {
+      "framework": "Next.js",
+      "pureContractServerExecution": true,
+      "actualInstalledClient": true,
+      "nativeRelations": true,
+      "keyboard": true,
+      "retainedInput": true,
+      "teardownAndRemount": true,
+      "errors": [],
+      "warnings": [],
+      "external": []
+    },
+    {
+      "framework": "Nuxt",
+      "pureContractServerExecution": true,
+      "actualInstalledClient": true,
+      "nativeRelations": true,
+      "keyboard": true,
+      "retainedInput": true,
+      "teardownAndRemount": true,
+      "errors": [],
+      "warnings": [],
+      "external": []
+    },
+    {
+      "framework": "SvelteKit",
+      "pureContractServerExecution": true,
+      "actualInstalledClient": true,
+      "nativeRelations": true,
+      "keyboard": true,
+      "retainedInput": true,
+      "teardownAndRemount": true,
+      "errors": [],
+      "warnings": [],
+      "external": []
+    }
+  ],
+  "staticChecker": [
+    {
+      "story": "surfaces-expansion--default",
+      "locale": "en",
+      "theme": "dark",
+      "width": 360,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--expanded",
+      "locale": "en",
+      "theme": "dark",
+      "width": 360,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--with-actions",
+      "locale": "en",
+      "theme": "dark",
+      "width": 360,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--default",
+      "locale": "en",
+      "theme": "dark",
+      "width": 960,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--expanded",
+      "locale": "en",
+      "theme": "dark",
+      "width": 960,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--with-actions",
+      "locale": "en",
+      "theme": "dark",
+      "width": 960,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--default",
+      "locale": "en",
+      "theme": "light",
+      "width": 360,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--expanded",
+      "locale": "en",
+      "theme": "light",
+      "width": 360,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--with-actions",
+      "locale": "en",
+      "theme": "light",
+      "width": 360,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--default",
+      "locale": "en",
+      "theme": "light",
+      "width": 960,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--expanded",
+      "locale": "en",
+      "theme": "light",
+      "width": 960,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--with-actions",
+      "locale": "en",
+      "theme": "light",
+      "width": 960,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--default",
+      "locale": "es",
+      "theme": "dark",
+      "width": 360,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--expanded",
+      "locale": "es",
+      "theme": "dark",
+      "width": 360,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--with-actions",
+      "locale": "es",
+      "theme": "dark",
+      "width": 360,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--default",
+      "locale": "es",
+      "theme": "dark",
+      "width": 960,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--expanded",
+      "locale": "es",
+      "theme": "dark",
+      "width": 960,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--with-actions",
+      "locale": "es",
+      "theme": "dark",
+      "width": 960,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--default",
+      "locale": "es",
+      "theme": "light",
+      "width": 360,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--expanded",
+      "locale": "es",
+      "theme": "light",
+      "width": 360,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--with-actions",
+      "locale": "es",
+      "theme": "light",
+      "width": 360,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--default",
+      "locale": "es",
+      "theme": "light",
+      "width": 960,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--expanded",
+      "locale": "es",
+      "theme": "light",
+      "width": 960,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    },
+    {
+      "story": "surfaces-expansion--with-actions",
+      "locale": "es",
+      "theme": "light",
+      "width": 960,
+      "a11yViolations": 0,
+      "a11yIncomplete": []
+    }
+  ],
+  "intentionalCandidateDifferences": [
+    "Accepted state, routing and operations remain application-owned; events are bounded and cancelable. No HA connection, credentials, storage or private runtime enters product code.",
+    "The original uses a DIV rolebutton and points controls at missing sect1. SDK uses a native button and actual owned region, with independent sibling actions.",
+    "Both original and SDK keep application light-DOM nodes mounted; SDK retains the slot and uses inert/aria-hidden during collapse. Original no-collapse is not a disabled-state reference.",
+    "Uncontrolled input, native forms and owned content focus survive collapse. Programmatic typing/focus must wait for actual visible opening, not merely an asynchronously accepted boolean."
+  ],
+  "desktopBrowserObservation": {
+    "url": "http://127.0.0.1:6172/ha-ui/?path=/story/surfaces-expansion--spanish-dark-narrow&globals=theme:dark;locale:es;width:narrow;motion:reduced",
+    "nativeZoomPercent": 200,
+    "locale": "es",
+    "theme": "dark",
+    "profile": "accessible",
+    "actualIframeWidth": 320,
+    "documentOverflow": false,
+    "typedValue": "Salón de pruebas",
+    "actualNativeInputFocused": true,
+    "collapse": {
+      "expanded": "false",
+      "height": 0,
+      "ariaHidden": "true",
+      "focusOnSummary": true
+    },
+    "reopenedValue": "Salón de pruebas",
+    "saveStatus": "Cambios guardados.",
+    "nativeZoom200": {
+      "nativeUIReportedPercent": 200,
+      "iframeWidth": 564,
+      "devicePixelRatio": 4,
+      "documentOverflow": false,
+      "typedValue": "Salón al 200 %",
+      "collapse": {
+        "expanded": "false",
+        "height": 0,
+        "ariaHidden": "true",
+        "summaryFocus": true
+      },
+      "spaceReopened": true,
+      "reopenedValue": "Salón al 200 %",
+      "saveStatus": "Cambios guardados."
+    },
+    "nativeSummaryOverflow": "visible"
+  },
+  "remaining": [
+    "Human VoiceOver, hardware touch, virtual keyboard and Companion remain unperformed.",
+    "Actual desktop320px and native200% zoom passed for these two Spanish/dark examples and were restored. The complete viewport/locale/platform/native-zoom matrix remains required.",
+    "No blanket AA/custom-theme, npm publication, deployment or application-adoption claim.",
+    "Ten additional primitive cases, page/shell/Sections, inert HA presentation and context bridges remain required."
+  ],
+  "stateReceipts": {
+    "scope": "expansion: clean installed renderer versus independent unmodified originals. Whole-frame original comparison with explicit per-frame precision; native keyboard, actual Chromium AX, lifecycle and ownership. Human/device qualification remains pending.",
+    "receipts": [
+      {
+        "engine": "chromium",
+        "version": "156.0.8078.80",
+        "referenceBuild": {
+          "$ref": "#/sharedValues/2"
+        },
+        "provenance": {
+          "$ref": "#/sharedValues/4"
+        },
+        "visuals": [
+          {"engine":"chromium","theme":"light","state":"collapsed","reference":{"$ref":"#/sharedValues/c"},"actual":{"$ref":"#/sharedValues/e"},"originalImage":{"$ref":"#/sharedValues/f"},"candidateImage":{"$ref":"#/sharedValues/f"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-light-collapsed.png","capture":{"$ref":"#/sharedValues/f"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"chromium","theme":"light","state":"expanded","reference":{"$ref":"#/sharedValues/m"},"actual":{"$ref":"#/sharedValues/o"},"originalImage":{"$ref":"#/sharedValues/p"},"candidateImage":{"$ref":"#/sharedValues/p"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-light-expanded.png","capture":{"$ref":"#/sharedValues/p"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"chromium","theme":"light","state":"outlined","reference":{"$ref":"#/sharedValues/v"},"actual":{"$ref":"#/sharedValues/w"},"originalImage":{"$ref":"#/sharedValues/x"},"candidateImage":{"$ref":"#/sharedValues/x"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-light-outlined.png","capture":{"$ref":"#/sharedValues/x"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"chromium","theme":"light","state":"outlined-expanded","reference":{"$ref":"#/sharedValues/11"},"actual":{"$ref":"#/sharedValues/12"},"originalImage":{"$ref":"#/sharedValues/13"},"candidateImage":{"$ref":"#/sharedValues/13"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-light-outlined-expanded.png","capture":{"$ref":"#/sharedValues/13"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"chromium","theme":"light","state":"without-description","reference":{"$ref":"#/sharedValues/15"},"actual":{"$ref":"#/sharedValues/16"},"originalImage":{"$ref":"#/sharedValues/17"},"candidateImage":{"$ref":"#/sharedValues/17"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-light-without-description.png","capture":{"$ref":"#/sharedValues/17"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"chromium","theme":"light","state":"left-chevron","reference":{"$ref":"#/sharedValues/1a"},"actual":{"$ref":"#/sharedValues/1b"},"originalImage":{"$ref":"#/sharedValues/1c"},"candidateImage":{"$ref":"#/sharedValues/1c"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-light-left-chevron.png","capture":{"$ref":"#/sharedValues/1c"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"chromium","theme":"light","state":"left-chevron-expanded","reference":{"$ref":"#/sharedValues/1e"},"actual":{"$ref":"#/sharedValues/1f"},"originalImage":{"$ref":"#/sharedValues/1g"},"candidateImage":{"$ref":"#/sharedValues/1g"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-light-left-chevron-expanded.png","capture":{"$ref":"#/sharedValues/1g"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"chromium","theme":"light","state":"leading-icon","reference":{"$ref":"#/sharedValues/1i"},"actual":{"$ref":"#/sharedValues/1j"},"originalImage":{"$ref":"#/sharedValues/1k"},"candidateImage":{"$ref":"#/sharedValues/1k"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-light-leading-icon.png","capture":{"$ref":"#/sharedValues/1k"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"chromium","theme":"light","state":"secondary-actions","reference":{"$ref":"#/sharedValues/1n"},"actual":{"$ref":"#/sharedValues/1o"},"originalImage":{"$ref":"#/sharedValues/1p"},"candidateImage":{"$ref":"#/sharedValues/1p"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-light-secondary-actions.png","capture":{"$ref":"#/sharedValues/1p"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"chromium","theme":"light","state":"long-narrow","reference":{"$ref":"#/sharedValues/1v"},"actual":{"$ref":"#/sharedValues/1x"},"originalImage":{"$ref":"#/sharedValues/1y"},"candidateImage":{"$ref":"#/sharedValues/1y"},"pixels":{"$ref":"#/sharedValues/1z"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-light-long-narrow.png","capture":{"$ref":"#/sharedValues/1y"},"index":0,"pixels":{"$ref":"#/sharedValues/1z"},"originalAgreement":{"$ref":"#/sharedValues/1z"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"chromium","theme":"light","state":"rtl","reference":{"$ref":"#/sharedValues/24"},"actual":{"$ref":"#/sharedValues/25"},"originalImage":{"$ref":"#/sharedValues/26"},"candidateImage":{"$ref":"#/sharedValues/26"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-light-rtl.png","capture":{"$ref":"#/sharedValues/26"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"chromium","theme":"light","state":"scaled","reference":{"$ref":"#/sharedValues/2c"},"actual":{"$ref":"#/sharedValues/2e"},"originalImage":{"$ref":"#/sharedValues/2f"},"candidateImage":{"$ref":"#/sharedValues/2f"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-light-scaled.png","capture":{"$ref":"#/sharedValues/2f"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"chromium","theme":"light","state":"focus","reference":{"$ref":"#/sharedValues/c"},"actual":{"$ref":"#/sharedValues/e"},"originalImage":{"$ref":"#/sharedValues/2g"},"candidateImage":{"$ref":"#/sharedValues/2g"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-light-focus.png","capture":{"$ref":"#/sharedValues/2g"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"chromium","theme":"light","state":"focus-expanded","reference":{"$ref":"#/sharedValues/m"},"actual":{"$ref":"#/sharedValues/o"},"originalImage":{"$ref":"#/sharedValues/2h"},"candidateImage":{"$ref":"#/sharedValues/2h"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-light-focus-expanded.png","capture":{"$ref":"#/sharedValues/2h"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"chromium","theme":"dark","state":"collapsed","reference":{"$ref":"#/sharedValues/2o"},"actual":{"$ref":"#/sharedValues/2p"},"originalImage":{"$ref":"#/sharedValues/2q"},"candidateImage":{"$ref":"#/sharedValues/2q"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-dark-collapsed.png","capture":{"$ref":"#/sharedValues/2q"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"chromium","theme":"dark","state":"expanded","reference":{"$ref":"#/sharedValues/2u"},"actual":{"$ref":"#/sharedValues/2v"},"originalImage":{"$ref":"#/sharedValues/2w"},"candidateImage":{"$ref":"#/sharedValues/2w"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-dark-expanded.png","capture":{"$ref":"#/sharedValues/2w"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"chromium","theme":"dark","state":"outlined","reference":{"$ref":"#/sharedValues/32"},"actual":{"$ref":"#/sharedValues/33"},"originalImage":{"$ref":"#/sharedValues/34"},"candidateImage":{"$ref":"#/sharedValues/34"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-dark-outlined.png","capture":{"$ref":"#/sharedValues/34"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}},{"file":"test-results/expansion-original-chromium-dark-outlined.reference-1.png","capture":{"$ref":"#/sharedValues/35"},"index":1,"pixels":{"$ref":"#/sharedValues/36"},"originalAgreement":{"$ref":"#/sharedValues/36"}},{"file":"test-results/expansion-original-chromium-dark-outlined.reference-2.png","capture":{"$ref":"#/sharedValues/35"},"index":2,"pixels":{"$ref":"#/sharedValues/36"},"originalAgreement":{"$ref":"#/sharedValues/36"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"chromium","theme":"dark","state":"outlined-expanded","reference":{"$ref":"#/sharedValues/3a"},"actual":{"$ref":"#/sharedValues/3b"},"originalImage":{"$ref":"#/sharedValues/3c"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"a6b36e7408537d5c528eb50dd04e5ab6bc995d166705d4528732abc88962ed5a"},"pixels":{"$ref":"#/sharedValues/3d"},"matchedOriginal":0,"precision":{"$ref":"#/sharedValues/3e"},"originalVariants":[{"file":"test-results/expansion-original-chromium-dark-outlined-expanded.png","capture":{"$ref":"#/sharedValues/3c"},"index":0,"pixels":{"$ref":"#/sharedValues/3d"},"originalAgreement":{"$ref":"#/sharedValues/g"}},{"file":"test-results/expansion-original-chromium-dark-outlined-expanded.reference-1.png","capture":{"$ref":"#/sharedValues/3f"},"index":1,"pixels":{"$ref":"#/sharedValues/3g"},"originalAgreement":{"$ref":"#/sharedValues/3h"}},{"file":"test-results/expansion-original-chromium-dark-outlined-expanded.reference-2.png","capture":{"$ref":"#/sharedValues/3f"},"index":2,"pixels":{"$ref":"#/sharedValues/3g"},"originalAgreement":{"$ref":"#/sharedValues/3h"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"chromium","theme":"dark","state":"without-description","reference":{"$ref":"#/sharedValues/3j"},"actual":{"$ref":"#/sharedValues/3k"},"originalImage":{"$ref":"#/sharedValues/3l"},"candidateImage":{"$ref":"#/sharedValues/3l"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-dark-without-description.png","capture":{"$ref":"#/sharedValues/3l"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"chromium","theme":"dark","state":"left-chevron","reference":{"$ref":"#/sharedValues/3o"},"actual":{"$ref":"#/sharedValues/3p"},"originalImage":{"$ref":"#/sharedValues/3q"},"candidateImage":{"$ref":"#/sharedValues/3q"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-dark-left-chevron.png","capture":{"$ref":"#/sharedValues/3q"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"chromium","theme":"dark","state":"left-chevron-expanded","reference":{"$ref":"#/sharedValues/3s"},"actual":{"$ref":"#/sharedValues/3t"},"originalImage":{"$ref":"#/sharedValues/3u"},"candidateImage":{"$ref":"#/sharedValues/3u"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-dark-left-chevron-expanded.png","capture":{"$ref":"#/sharedValues/3u"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"chromium","theme":"dark","state":"leading-icon","reference":{"$ref":"#/sharedValues/3w"},"actual":{"$ref":"#/sharedValues/3x"},"originalImage":{"$ref":"#/sharedValues/3y"},"candidateImage":{"$ref":"#/sharedValues/3y"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-dark-leading-icon.png","capture":{"$ref":"#/sharedValues/3y"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"chromium","theme":"dark","state":"secondary-actions","reference":{"$ref":"#/sharedValues/41"},"actual":{"$ref":"#/sharedValues/42"},"originalImage":{"$ref":"#/sharedValues/43"},"candidateImage":{"$ref":"#/sharedValues/43"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-dark-secondary-actions.png","capture":{"$ref":"#/sharedValues/43"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"chromium","theme":"dark","state":"long-narrow","reference":{"$ref":"#/sharedValues/48"},"actual":{"$ref":"#/sharedValues/49"},"originalImage":{"$ref":"#/sharedValues/4a"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"f7553e749306732df424d2e3e0acb5d99b3020cdb5eabe70880a405798dbad17"},"pixels":{"$ref":"#/sharedValues/4b"},"matchedOriginal":0,"precision":{"$ref":"#/sharedValues/3e"},"originalVariants":[{"file":"test-results/expansion-original-chromium-dark-long-narrow.png","capture":{"$ref":"#/sharedValues/4a"},"index":0,"pixels":{"$ref":"#/sharedValues/4b"},"originalAgreement":{"$ref":"#/sharedValues/1z"}},{"file":"test-results/expansion-original-chromium-dark-long-narrow.reference-1.png","capture":{"$ref":"#/sharedValues/4a"},"index":1,"pixels":{"$ref":"#/sharedValues/4b"},"originalAgreement":{"$ref":"#/sharedValues/1z"}},{"file":"test-results/expansion-original-chromium-dark-long-narrow.reference-2.png","capture":{"$ref":"#/sharedValues/4a"},"index":2,"pixels":{"$ref":"#/sharedValues/4b"},"originalAgreement":{"$ref":"#/sharedValues/1z"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"chromium","theme":"dark","state":"rtl","reference":{"$ref":"#/sharedValues/4g"},"actual":{"$ref":"#/sharedValues/4h"},"originalImage":{"$ref":"#/sharedValues/4i"},"candidateImage":{"$ref":"#/sharedValues/4i"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-dark-rtl.png","capture":{"$ref":"#/sharedValues/4i"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"chromium","theme":"dark","state":"scaled","reference":{"$ref":"#/sharedValues/4n"},"actual":{"$ref":"#/sharedValues/4o"},"originalImage":{"$ref":"#/sharedValues/4p"},"candidateImage":{"frames":3,"twoConsecutiveEqual":true,"sha256":"034beafaf56e00de24ad1dcb3f609c82c9dfe2eb788cc3fd50711261339449a6"},"pixels":{"$ref":"#/sharedValues/4q"},"matchedOriginal":0,"precision":{"$ref":"#/sharedValues/3e"},"originalVariants":[{"file":"test-results/expansion-original-chromium-dark-scaled.png","capture":{"$ref":"#/sharedValues/4p"},"index":0,"pixels":{"$ref":"#/sharedValues/4q"},"originalAgreement":{"$ref":"#/sharedValues/g"}},{"file":"test-results/expansion-original-chromium-dark-scaled.reference-1.png","capture":{"$ref":"#/sharedValues/4r"},"index":1,"pixels":{"$ref":"#/sharedValues/36"},"originalAgreement":{"$ref":"#/sharedValues/4s"}},{"file":"test-results/expansion-original-chromium-dark-scaled.reference-2.png","capture":{"$ref":"#/sharedValues/4r"},"index":2,"pixels":{"$ref":"#/sharedValues/36"},"originalAgreement":{"$ref":"#/sharedValues/4s"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"chromium","theme":"dark","state":"focus","reference":{"$ref":"#/sharedValues/2o"},"actual":{"$ref":"#/sharedValues/2p"},"originalImage":{"$ref":"#/sharedValues/4t"},"candidateImage":{"$ref":"#/sharedValues/4t"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-dark-focus.png","capture":{"$ref":"#/sharedValues/4t"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"chromium","theme":"dark","state":"focus-expanded","reference":{"$ref":"#/sharedValues/2u"},"actual":{"$ref":"#/sharedValues/2v"},"originalImage":{"$ref":"#/sharedValues/4u"},"candidateImage":{"$ref":"#/sharedValues/4u"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-chromium-dark-focus-expanded.png","capture":{"$ref":"#/sharedValues/4u"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}}
+        ],
+        "behavior": {
+          "nativeAX": {
+            "actualNativeBackendNode": true,
+            "role": "button",
+            "name": "Advanced preferences",
+            "description": "Application-owned controls",
+            "expanded": true,
+            "actualControls": 1
+          },
+          "actualNativeKeyboard": true,
+          "actualRelation": true,
+          "independentSecondary": true,
+          "retainedNativeFormValue": true,
+          "collapsedContentInert": true,
+          "contentFocusReturn": true,
+          "outsideFocusNotStolen": true,
+          "shadowRootDisabledFallback": {
+            "$ref": "#/sharedValues/4v"
+          },
+          "neverSubmitsParentForm": true,
+          "cancellation": true,
+          "teardown": {
+            "noDetachedIntent": true,
+            "applicationValueRetained": true
+          }
+        },
+        "errors": [],
+        "external": []
+      },
+      {
+        "engine": "firefox",
+        "version": "157.0",
+        "referenceBuild": {
+          "$ref": "#/sharedValues/2"
+        },
+        "provenance": {
+          "$ref": "#/sharedValues/4"
+        },
+        "visuals": [
+          {"engine":"firefox","theme":"light","state":"collapsed","reference":{"$ref":"#/sharedValues/4y"},"actual":{"$ref":"#/sharedValues/4z"},"originalImage":{"$ref":"#/sharedValues/50"},"candidateImage":{"$ref":"#/sharedValues/50"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-light-collapsed.png","capture":{"$ref":"#/sharedValues/50"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"firefox","theme":"light","state":"expanded","reference":{"$ref":"#/sharedValues/53"},"actual":{"$ref":"#/sharedValues/54"},"originalImage":{"$ref":"#/sharedValues/55"},"candidateImage":{"$ref":"#/sharedValues/55"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-light-expanded.png","capture":{"$ref":"#/sharedValues/55"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"firefox","theme":"light","state":"outlined","reference":{"host":{"$ref":"#/sharedValues/r"},"header":{"$ref":"#/sharedValues/57"},"chevron":{"$ref":"#/sharedValues/t"},"region":{"$ref":"#/sharedValues/u"},"nativeSummary":{"$ref":"#/sharedValues/b"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/r"},"header":{"$ref":"#/sharedValues/57"},"chevron":{"$ref":"#/sharedValues/t"},"region":{"$ref":"#/sharedValues/u"},"nativeSummary":{"$ref":"#/sharedValues/d"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"$ref":"#/sharedValues/58"},"candidateImage":{"$ref":"#/sharedValues/58"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-light-outlined.png","capture":{"$ref":"#/sharedValues/58"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"firefox","theme":"light","state":"outlined-expanded","reference":{"host":{"$ref":"#/sharedValues/59"},"header":{"$ref":"#/sharedValues/57"},"chevron":{"$ref":"#/sharedValues/z"},"region":{"$ref":"#/sharedValues/5a"},"nativeSummary":{"$ref":"#/sharedValues/l"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/59"},"header":{"$ref":"#/sharedValues/57"},"chevron":{"$ref":"#/sharedValues/z"},"region":{"$ref":"#/sharedValues/5a"},"nativeSummary":{"$ref":"#/sharedValues/n"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"$ref":"#/sharedValues/5b"},"candidateImage":{"$ref":"#/sharedValues/5b"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-light-outlined-expanded.png","capture":{"$ref":"#/sharedValues/5b"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"firefox","theme":"light","state":"without-description","reference":{"host":{"$ref":"#/sharedValues/51"},"header":{"$ref":"#/sharedValues/5d"},"chevron":{"$ref":"#/sharedValues/j"},"region":{"$ref":"#/sharedValues/52"},"nativeSummary":{"$ref":"#/sharedValues/l"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/51"},"header":{"$ref":"#/sharedValues/5d"},"chevron":{"$ref":"#/sharedValues/j"},"region":{"$ref":"#/sharedValues/52"},"nativeSummary":{"$ref":"#/sharedValues/n"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"$ref":"#/sharedValues/5e"},"candidateImage":{"$ref":"#/sharedValues/5e"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-light-without-description.png","capture":{"$ref":"#/sharedValues/5e"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"firefox","theme":"light","state":"left-chevron","reference":{"host":{"$ref":"#/sharedValues/6"},"header":{"$ref":"#/sharedValues/5g"},"chevron":{"$ref":"#/sharedValues/19"},"region":{"$ref":"#/sharedValues/a"},"nativeSummary":{"$ref":"#/sharedValues/b"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/6"},"header":{"$ref":"#/sharedValues/5g"},"chevron":{"$ref":"#/sharedValues/19"},"region":{"$ref":"#/sharedValues/a"},"nativeSummary":{"$ref":"#/sharedValues/d"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"$ref":"#/sharedValues/5h"},"candidateImage":{"$ref":"#/sharedValues/5h"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-light-left-chevron.png","capture":{"$ref":"#/sharedValues/5h"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"firefox","theme":"light","state":"left-chevron-expanded","reference":{"host":{"$ref":"#/sharedValues/51"},"header":{"$ref":"#/sharedValues/5g"},"chevron":{"$ref":"#/sharedValues/1d"},"region":{"$ref":"#/sharedValues/52"},"nativeSummary":{"$ref":"#/sharedValues/l"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/51"},"header":{"$ref":"#/sharedValues/5g"},"chevron":{"$ref":"#/sharedValues/1d"},"region":{"$ref":"#/sharedValues/52"},"nativeSummary":{"$ref":"#/sharedValues/n"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"$ref":"#/sharedValues/5i"},"candidateImage":{"$ref":"#/sharedValues/5i"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-light-left-chevron-expanded.png","capture":{"$ref":"#/sharedValues/5i"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"firefox","theme":"light","state":"leading-icon","reference":{"host":{"$ref":"#/sharedValues/51"},"header":{"$ref":"#/sharedValues/5k"},"chevron":{"$ref":"#/sharedValues/j"},"region":{"$ref":"#/sharedValues/52"},"nativeSummary":{"$ref":"#/sharedValues/l"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/51"},"header":{"$ref":"#/sharedValues/5k"},"chevron":{"$ref":"#/sharedValues/j"},"region":{"$ref":"#/sharedValues/52"},"nativeSummary":{"$ref":"#/sharedValues/n"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"$ref":"#/sharedValues/5l"},"candidateImage":{"$ref":"#/sharedValues/5l"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-light-leading-icon.png","capture":{"$ref":"#/sharedValues/5l"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"firefox","theme":"light","state":"secondary-actions","reference":{"host":{"$ref":"#/sharedValues/51"},"header":{"$ref":"#/sharedValues/5n"},"chevron":{"$ref":"#/sharedValues/1m"},"region":{"$ref":"#/sharedValues/52"},"nativeSummary":{"$ref":"#/sharedValues/l"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/51"},"header":{"$ref":"#/sharedValues/5n"},"chevron":{"$ref":"#/sharedValues/1m"},"region":{"$ref":"#/sharedValues/52"},"nativeSummary":{"$ref":"#/sharedValues/n"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"$ref":"#/sharedValues/5o"},"candidateImage":{"$ref":"#/sharedValues/5o"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-light-secondary-actions.png","capture":{"$ref":"#/sharedValues/5o"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"firefox","theme":"light","state":"long-narrow","reference":{"host":{"$ref":"#/sharedValues/5p"},"header":{"$ref":"#/sharedValues/5q"},"chevron":{"$ref":"#/sharedValues/5r"},"region":{"$ref":"#/sharedValues/5t"},"nativeSummary":{"$ref":"#/sharedValues/5u"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":320,"viewport":320},"actual":{"host":{"$ref":"#/sharedValues/5p"},"header":{"$ref":"#/sharedValues/5q"},"chevron":{"$ref":"#/sharedValues/5r"},"region":{"$ref":"#/sharedValues/5t"},"nativeSummary":{"$ref":"#/sharedValues/5v"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":320,"viewport":320},"originalImage":{"$ref":"#/sharedValues/5w"},"candidateImage":{"$ref":"#/sharedValues/5w"},"pixels":{"$ref":"#/sharedValues/1z"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-light-long-narrow.png","capture":{"$ref":"#/sharedValues/5w"},"index":0,"pixels":{"$ref":"#/sharedValues/1z"},"originalAgreement":{"$ref":"#/sharedValues/1z"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"firefox","theme":"light","state":"rtl","reference":{"host":{"$ref":"#/sharedValues/5x"},"header":{"$ref":"#/sharedValues/5z"},"chevron":{"$ref":"#/sharedValues/22"},"region":{"$ref":"#/sharedValues/60"},"nativeSummary":{"$ref":"#/sharedValues/l"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/5x"},"header":{"$ref":"#/sharedValues/5z"},"chevron":{"$ref":"#/sharedValues/22"},"region":{"$ref":"#/sharedValues/60"},"nativeSummary":{"$ref":"#/sharedValues/n"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"$ref":"#/sharedValues/61"},"candidateImage":{"$ref":"#/sharedValues/61"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-light-rtl.png","capture":{"$ref":"#/sharedValues/61"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"firefox","theme":"light","state":"scaled","reference":{"$ref":"#/sharedValues/2c"},"actual":{"$ref":"#/sharedValues/2e"},"originalImage":{"$ref":"#/sharedValues/62"},"candidateImage":{"$ref":"#/sharedValues/62"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-light-scaled.png","capture":{"$ref":"#/sharedValues/62"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"firefox","theme":"light","state":"focus","reference":{"$ref":"#/sharedValues/4y"},"actual":{"$ref":"#/sharedValues/4z"},"originalImage":{"$ref":"#/sharedValues/63"},"candidateImage":{"$ref":"#/sharedValues/63"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-light-focus.png","capture":{"$ref":"#/sharedValues/63"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"firefox","theme":"light","state":"focus-expanded","reference":{"$ref":"#/sharedValues/53"},"actual":{"$ref":"#/sharedValues/54"},"originalImage":{"$ref":"#/sharedValues/64"},"candidateImage":{"$ref":"#/sharedValues/64"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-light-focus-expanded.png","capture":{"$ref":"#/sharedValues/64"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"firefox","theme":"dark","state":"collapsed","reference":{"$ref":"#/sharedValues/66"},"actual":{"$ref":"#/sharedValues/67"},"originalImage":{"$ref":"#/sharedValues/68"},"candidateImage":{"$ref":"#/sharedValues/68"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-dark-collapsed.png","capture":{"$ref":"#/sharedValues/68"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"firefox","theme":"dark","state":"expanded","reference":{"$ref":"#/sharedValues/6b"},"actual":{"$ref":"#/sharedValues/6c"},"originalImage":{"$ref":"#/sharedValues/6d"},"candidateImage":{"$ref":"#/sharedValues/6d"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-dark-expanded.png","capture":{"$ref":"#/sharedValues/6d"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"firefox","theme":"dark","state":"outlined","reference":{"host":{"$ref":"#/sharedValues/2y"},"header":{"$ref":"#/sharedValues/6e"},"chevron":{"$ref":"#/sharedValues/30"},"region":{"$ref":"#/sharedValues/31"},"nativeSummary":{"$ref":"#/sharedValues/b"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/2y"},"header":{"$ref":"#/sharedValues/6e"},"chevron":{"$ref":"#/sharedValues/30"},"region":{"$ref":"#/sharedValues/31"},"nativeSummary":{"$ref":"#/sharedValues/d"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"$ref":"#/sharedValues/6f"},"candidateImage":{"$ref":"#/sharedValues/6f"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-dark-outlined.png","capture":{"$ref":"#/sharedValues/6f"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"firefox","theme":"dark","state":"outlined-expanded","reference":{"host":{"$ref":"#/sharedValues/6g"},"header":{"$ref":"#/sharedValues/6e"},"chevron":{"$ref":"#/sharedValues/38"},"region":{"$ref":"#/sharedValues/6h"},"nativeSummary":{"$ref":"#/sharedValues/l"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/6g"},"header":{"$ref":"#/sharedValues/6e"},"chevron":{"$ref":"#/sharedValues/38"},"region":{"$ref":"#/sharedValues/6h"},"nativeSummary":{"$ref":"#/sharedValues/n"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"$ref":"#/sharedValues/6i"},"candidateImage":{"$ref":"#/sharedValues/6i"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-dark-outlined-expanded.png","capture":{"$ref":"#/sharedValues/6i"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"firefox","theme":"dark","state":"without-description","reference":{"host":{"$ref":"#/sharedValues/69"},"header":{"$ref":"#/sharedValues/6j"},"chevron":{"$ref":"#/sharedValues/2s"},"region":{"$ref":"#/sharedValues/6a"},"nativeSummary":{"$ref":"#/sharedValues/l"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/69"},"header":{"$ref":"#/sharedValues/6j"},"chevron":{"$ref":"#/sharedValues/2s"},"region":{"$ref":"#/sharedValues/6a"},"nativeSummary":{"$ref":"#/sharedValues/n"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"$ref":"#/sharedValues/6k"},"candidateImage":{"$ref":"#/sharedValues/6k"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-dark-without-description.png","capture":{"$ref":"#/sharedValues/6k"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"firefox","theme":"dark","state":"left-chevron","reference":{"host":{"$ref":"#/sharedValues/2j"},"header":{"$ref":"#/sharedValues/6l"},"chevron":{"$ref":"#/sharedValues/3n"},"region":{"$ref":"#/sharedValues/2n"},"nativeSummary":{"$ref":"#/sharedValues/b"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/2j"},"header":{"$ref":"#/sharedValues/6l"},"chevron":{"$ref":"#/sharedValues/3n"},"region":{"$ref":"#/sharedValues/2n"},"nativeSummary":{"$ref":"#/sharedValues/d"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"$ref":"#/sharedValues/6m"},"candidateImage":{"$ref":"#/sharedValues/6m"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-dark-left-chevron.png","capture":{"$ref":"#/sharedValues/6m"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"firefox","theme":"dark","state":"left-chevron-expanded","reference":{"host":{"$ref":"#/sharedValues/69"},"header":{"$ref":"#/sharedValues/6l"},"chevron":{"$ref":"#/sharedValues/3r"},"region":{"$ref":"#/sharedValues/6a"},"nativeSummary":{"$ref":"#/sharedValues/l"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/69"},"header":{"$ref":"#/sharedValues/6l"},"chevron":{"$ref":"#/sharedValues/3r"},"region":{"$ref":"#/sharedValues/6a"},"nativeSummary":{"$ref":"#/sharedValues/n"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"$ref":"#/sharedValues/6n"},"candidateImage":{"$ref":"#/sharedValues/6n"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-dark-left-chevron-expanded.png","capture":{"$ref":"#/sharedValues/6n"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"firefox","theme":"dark","state":"leading-icon","reference":{"host":{"$ref":"#/sharedValues/69"},"header":{"$ref":"#/sharedValues/6o"},"chevron":{"$ref":"#/sharedValues/2s"},"region":{"$ref":"#/sharedValues/6a"},"nativeSummary":{"$ref":"#/sharedValues/l"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/69"},"header":{"$ref":"#/sharedValues/6o"},"chevron":{"$ref":"#/sharedValues/2s"},"region":{"$ref":"#/sharedValues/6a"},"nativeSummary":{"$ref":"#/sharedValues/n"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"$ref":"#/sharedValues/6p"},"candidateImage":{"$ref":"#/sharedValues/6p"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-dark-leading-icon.png","capture":{"$ref":"#/sharedValues/6p"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"firefox","theme":"dark","state":"secondary-actions","reference":{"host":{"$ref":"#/sharedValues/69"},"header":{"$ref":"#/sharedValues/6q"},"chevron":{"$ref":"#/sharedValues/40"},"region":{"$ref":"#/sharedValues/6a"},"nativeSummary":{"$ref":"#/sharedValues/l"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/69"},"header":{"$ref":"#/sharedValues/6q"},"chevron":{"$ref":"#/sharedValues/40"},"region":{"$ref":"#/sharedValues/6a"},"nativeSummary":{"$ref":"#/sharedValues/n"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"$ref":"#/sharedValues/6r"},"candidateImage":{"$ref":"#/sharedValues/6r"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-dark-secondary-actions.png","capture":{"$ref":"#/sharedValues/6r"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"firefox","theme":"dark","state":"long-narrow","reference":{"host":{"$ref":"#/sharedValues/6s"},"header":{"$ref":"#/sharedValues/6t"},"chevron":{"$ref":"#/sharedValues/6u"},"region":{"$ref":"#/sharedValues/6v"},"nativeSummary":{"$ref":"#/sharedValues/5u"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":320,"viewport":320},"actual":{"host":{"$ref":"#/sharedValues/6s"},"header":{"$ref":"#/sharedValues/6t"},"chevron":{"$ref":"#/sharedValues/6u"},"region":{"$ref":"#/sharedValues/6v"},"nativeSummary":{"$ref":"#/sharedValues/5v"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":320,"viewport":320},"originalImage":{"$ref":"#/sharedValues/6w"},"candidateImage":{"$ref":"#/sharedValues/6w"},"pixels":{"$ref":"#/sharedValues/1z"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-dark-long-narrow.png","capture":{"$ref":"#/sharedValues/6w"},"index":0,"pixels":{"$ref":"#/sharedValues/1z"},"originalAgreement":{"$ref":"#/sharedValues/1z"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"firefox","theme":"dark","state":"rtl","reference":{"host":{"$ref":"#/sharedValues/6x"},"header":{"$ref":"#/sharedValues/6y"},"chevron":{"$ref":"#/sharedValues/4e"},"region":{"$ref":"#/sharedValues/6z"},"nativeSummary":{"$ref":"#/sharedValues/l"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},"actual":{"host":{"$ref":"#/sharedValues/6x"},"header":{"$ref":"#/sharedValues/6y"},"chevron":{"$ref":"#/sharedValues/4e"},"region":{"$ref":"#/sharedValues/6z"},"nativeSummary":{"$ref":"#/sharedValues/n"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},"originalImage":{"$ref":"#/sharedValues/70"},"candidateImage":{"$ref":"#/sharedValues/70"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-dark-rtl.png","capture":{"$ref":"#/sharedValues/70"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"firefox","theme":"dark","state":"scaled","reference":{"$ref":"#/sharedValues/4n"},"actual":{"$ref":"#/sharedValues/4o"},"originalImage":{"$ref":"#/sharedValues/71"},"candidateImage":{"$ref":"#/sharedValues/71"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-dark-scaled.png","capture":{"$ref":"#/sharedValues/71"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"firefox","theme":"dark","state":"focus","reference":{"$ref":"#/sharedValues/66"},"actual":{"$ref":"#/sharedValues/67"},"originalImage":{"$ref":"#/sharedValues/72"},"candidateImage":{"$ref":"#/sharedValues/72"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-dark-focus.png","capture":{"$ref":"#/sharedValues/72"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"firefox","theme":"dark","state":"focus-expanded","reference":{"$ref":"#/sharedValues/6b"},"actual":{"$ref":"#/sharedValues/6c"},"originalImage":{"$ref":"#/sharedValues/73"},"candidateImage":{"$ref":"#/sharedValues/73"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-firefox-dark-focus-expanded.png","capture":{"$ref":"#/sharedValues/73"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}}
+        ],
+        "behavior": {
+          "$ref": "#/sharedValues/74"
+        },
+        "errors": [],
+        "external": []
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "referenceBuild": {
+          "$ref": "#/sharedValues/2"
+        },
+        "provenance": {
+          "$ref": "#/sharedValues/4"
+        },
+        "visuals": [
+          {"engine":"webkit","theme":"light","state":"collapsed","reference":{"$ref":"#/sharedValues/c"},"actual":{"$ref":"#/sharedValues/e"},"originalImage":{"$ref":"#/sharedValues/75"},"candidateImage":{"$ref":"#/sharedValues/75"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-light-collapsed.png","capture":{"$ref":"#/sharedValues/75"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"webkit","theme":"light","state":"expanded","reference":{"$ref":"#/sharedValues/m"},"actual":{"$ref":"#/sharedValues/o"},"originalImage":{"$ref":"#/sharedValues/76"},"candidateImage":{"$ref":"#/sharedValues/76"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-light-expanded.png","capture":{"$ref":"#/sharedValues/76"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"webkit","theme":"light","state":"outlined","reference":{"$ref":"#/sharedValues/v"},"actual":{"$ref":"#/sharedValues/w"},"originalImage":{"$ref":"#/sharedValues/77"},"candidateImage":{"$ref":"#/sharedValues/77"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-light-outlined.png","capture":{"$ref":"#/sharedValues/77"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"webkit","theme":"light","state":"outlined-expanded","reference":{"$ref":"#/sharedValues/11"},"actual":{"$ref":"#/sharedValues/12"},"originalImage":{"$ref":"#/sharedValues/78"},"candidateImage":{"$ref":"#/sharedValues/78"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-light-outlined-expanded.png","capture":{"$ref":"#/sharedValues/78"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"webkit","theme":"light","state":"without-description","reference":{"$ref":"#/sharedValues/15"},"actual":{"$ref":"#/sharedValues/16"},"originalImage":{"$ref":"#/sharedValues/79"},"candidateImage":{"$ref":"#/sharedValues/79"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-light-without-description.png","capture":{"$ref":"#/sharedValues/79"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"webkit","theme":"light","state":"left-chevron","reference":{"$ref":"#/sharedValues/1a"},"actual":{"$ref":"#/sharedValues/1b"},"originalImage":{"$ref":"#/sharedValues/7a"},"candidateImage":{"$ref":"#/sharedValues/7a"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-light-left-chevron.png","capture":{"$ref":"#/sharedValues/7a"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"webkit","theme":"light","state":"left-chevron-expanded","reference":{"$ref":"#/sharedValues/1e"},"actual":{"$ref":"#/sharedValues/1f"},"originalImage":{"$ref":"#/sharedValues/7b"},"candidateImage":{"$ref":"#/sharedValues/7b"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-light-left-chevron-expanded.png","capture":{"$ref":"#/sharedValues/7b"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"webkit","theme":"light","state":"leading-icon","reference":{"$ref":"#/sharedValues/1i"},"actual":{"$ref":"#/sharedValues/1j"},"originalImage":{"$ref":"#/sharedValues/7c"},"candidateImage":{"$ref":"#/sharedValues/7c"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-light-leading-icon.png","capture":{"$ref":"#/sharedValues/7c"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"webkit","theme":"light","state":"secondary-actions","reference":{"$ref":"#/sharedValues/1n"},"actual":{"$ref":"#/sharedValues/1o"},"originalImage":{"$ref":"#/sharedValues/7d"},"candidateImage":{"$ref":"#/sharedValues/7d"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-light-secondary-actions.png","capture":{"$ref":"#/sharedValues/7d"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"webkit","theme":"light","state":"long-narrow","reference":{"$ref":"#/sharedValues/1v"},"actual":{"$ref":"#/sharedValues/1x"},"originalImage":{"$ref":"#/sharedValues/7e"},"candidateImage":{"$ref":"#/sharedValues/7e"},"pixels":{"$ref":"#/sharedValues/1z"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-light-long-narrow.png","capture":{"$ref":"#/sharedValues/7e"},"index":0,"pixels":{"$ref":"#/sharedValues/1z"},"originalAgreement":{"$ref":"#/sharedValues/1z"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"webkit","theme":"light","state":"rtl","reference":{"$ref":"#/sharedValues/24"},"actual":{"$ref":"#/sharedValues/25"},"originalImage":{"$ref":"#/sharedValues/7f"},"candidateImage":{"$ref":"#/sharedValues/7f"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-light-rtl.png","capture":{"$ref":"#/sharedValues/7f"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"webkit","theme":"light","state":"scaled","reference":{"$ref":"#/sharedValues/2c"},"actual":{"$ref":"#/sharedValues/2e"},"originalImage":{"$ref":"#/sharedValues/7g"},"candidateImage":{"$ref":"#/sharedValues/7g"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-light-scaled.png","capture":{"$ref":"#/sharedValues/7g"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"webkit","theme":"light","state":"focus","reference":{"$ref":"#/sharedValues/c"},"actual":{"$ref":"#/sharedValues/e"},"originalImage":{"$ref":"#/sharedValues/7h"},"candidateImage":{"$ref":"#/sharedValues/7h"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-light-focus.png","capture":{"$ref":"#/sharedValues/7h"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"webkit","theme":"light","state":"focus-expanded","reference":{"$ref":"#/sharedValues/m"},"actual":{"$ref":"#/sharedValues/o"},"originalImage":{"$ref":"#/sharedValues/7i"},"candidateImage":{"$ref":"#/sharedValues/7i"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-light-focus-expanded.png","capture":{"$ref":"#/sharedValues/7i"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"webkit","theme":"dark","state":"collapsed","reference":{"$ref":"#/sharedValues/2o"},"actual":{"$ref":"#/sharedValues/2p"},"originalImage":{"$ref":"#/sharedValues/7j"},"candidateImage":{"$ref":"#/sharedValues/7j"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-dark-collapsed.png","capture":{"$ref":"#/sharedValues/7j"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"webkit","theme":"dark","state":"expanded","reference":{"$ref":"#/sharedValues/2u"},"actual":{"$ref":"#/sharedValues/2v"},"originalImage":{"$ref":"#/sharedValues/7k"},"candidateImage":{"$ref":"#/sharedValues/7k"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-dark-expanded.png","capture":{"$ref":"#/sharedValues/7k"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"webkit","theme":"dark","state":"outlined","reference":{"$ref":"#/sharedValues/32"},"actual":{"$ref":"#/sharedValues/33"},"originalImage":{"$ref":"#/sharedValues/7l"},"candidateImage":{"$ref":"#/sharedValues/7l"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-dark-outlined.png","capture":{"$ref":"#/sharedValues/7l"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"webkit","theme":"dark","state":"outlined-expanded","reference":{"$ref":"#/sharedValues/3a"},"actual":{"$ref":"#/sharedValues/3b"},"originalImage":{"$ref":"#/sharedValues/7m"},"candidateImage":{"$ref":"#/sharedValues/7m"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-dark-outlined-expanded.png","capture":{"$ref":"#/sharedValues/7m"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"webkit","theme":"dark","state":"without-description","reference":{"$ref":"#/sharedValues/3j"},"actual":{"$ref":"#/sharedValues/3k"},"originalImage":{"$ref":"#/sharedValues/7n"},"candidateImage":{"$ref":"#/sharedValues/7n"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-dark-without-description.png","capture":{"$ref":"#/sharedValues/7n"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"webkit","theme":"dark","state":"left-chevron","reference":{"$ref":"#/sharedValues/3o"},"actual":{"$ref":"#/sharedValues/3p"},"originalImage":{"$ref":"#/sharedValues/7o"},"candidateImage":{"$ref":"#/sharedValues/7o"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-dark-left-chevron.png","capture":{"$ref":"#/sharedValues/7o"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"webkit","theme":"dark","state":"left-chevron-expanded","reference":{"$ref":"#/sharedValues/3s"},"actual":{"$ref":"#/sharedValues/3t"},"originalImage":{"$ref":"#/sharedValues/7p"},"candidateImage":{"$ref":"#/sharedValues/7p"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-dark-left-chevron-expanded.png","capture":{"$ref":"#/sharedValues/7p"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"webkit","theme":"dark","state":"leading-icon","reference":{"$ref":"#/sharedValues/3w"},"actual":{"$ref":"#/sharedValues/3x"},"originalImage":{"$ref":"#/sharedValues/7q"},"candidateImage":{"$ref":"#/sharedValues/7q"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-dark-leading-icon.png","capture":{"$ref":"#/sharedValues/7q"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"webkit","theme":"dark","state":"secondary-actions","reference":{"$ref":"#/sharedValues/41"},"actual":{"$ref":"#/sharedValues/42"},"originalImage":{"$ref":"#/sharedValues/7r"},"candidateImage":{"$ref":"#/sharedValues/7r"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-dark-secondary-actions.png","capture":{"$ref":"#/sharedValues/7r"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"webkit","theme":"dark","state":"long-narrow","reference":{"$ref":"#/sharedValues/48"},"actual":{"$ref":"#/sharedValues/49"},"originalImage":{"$ref":"#/sharedValues/7s"},"candidateImage":{"$ref":"#/sharedValues/7s"},"pixels":{"$ref":"#/sharedValues/1z"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-dark-long-narrow.png","capture":{"$ref":"#/sharedValues/7s"},"index":0,"pixels":{"$ref":"#/sharedValues/1z"},"originalAgreement":{"$ref":"#/sharedValues/1z"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"webkit","theme":"dark","state":"rtl","reference":{"$ref":"#/sharedValues/4g"},"actual":{"$ref":"#/sharedValues/4h"},"originalImage":{"$ref":"#/sharedValues/7t"},"candidateImage":{"$ref":"#/sharedValues/7t"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-dark-rtl.png","capture":{"$ref":"#/sharedValues/7t"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"webkit","theme":"dark","state":"scaled","reference":{"$ref":"#/sharedValues/4n"},"actual":{"$ref":"#/sharedValues/4o"},"originalImage":{"$ref":"#/sharedValues/7u"},"candidateImage":{"$ref":"#/sharedValues/7u"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-dark-scaled.png","capture":{"$ref":"#/sharedValues/7u"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"webkit","theme":"dark","state":"focus","reference":{"$ref":"#/sharedValues/2o"},"actual":{"$ref":"#/sharedValues/2p"},"originalImage":{"$ref":"#/sharedValues/7v"},"candidateImage":{"$ref":"#/sharedValues/7v"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-dark-focus.png","capture":{"$ref":"#/sharedValues/7v"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}},
+          {"engine":"webkit","theme":"dark","state":"focus-expanded","reference":{"$ref":"#/sharedValues/2u"},"actual":{"$ref":"#/sharedValues/2v"},"originalImage":{"$ref":"#/sharedValues/7w"},"candidateImage":{"$ref":"#/sharedValues/7w"},"pixels":{"$ref":"#/sharedValues/g"},"matchedOriginal":0,"precision":"exact","originalVariants":[{"file":"test-results/expansion-original-webkit-dark-focus-expanded.png","capture":{"$ref":"#/sharedValues/7w"},"index":0,"pixels":{"$ref":"#/sharedValues/g"},"originalAgreement":{"$ref":"#/sharedValues/g"}}],"policy":{"$ref":"#/sharedValues/h"}}
+        ],
+        "behavior": {
+          "$ref": "#/sharedValues/74"
+        },
+        "errors": [],
+        "external": []
+      }
+    ]
+  },
+  "evidenceEncoding": {
+    "expandedDocumentSha256": "e58e0b026395427ddb7c5c24430c288995b8114feea19a65c18269171ba8a37f",
+    "expandedCanonicalSha256": "d3bc06003657c136c3025bae14206f1e8de0f427d0776ef6d5854d4626d8da97",
+    "expandedSerialization": "Python json.dumps(value,ensure_ascii=False,indent=2) plus final newline; recursively expand only stateReceipts local JSON pointers and omit evidenceEncoding/sharedValues.",
+    "recordsPreserved": 84,
+    "lossless": true,
+    "format": "local-json-pointer-shared-values-v3-indexed-pruned",
+    "integrity": "Unchanged whole expanded document and canonical SHA-256. Short indexed local JSON pointers; Repeated literal strings and records shared; single-use or negative-gain definitions inlined losslessly."
+  },
+  "sharedValues": {
+    "1": "a8c3faf0fc5995706e84fd2dd7514be965a3b2421acfa942461cb2df40841323",
+    "2": {"directory":"build/expansion-original-BLaBN6","frontend":"20261028.8","sources":33,"lockSha256":{"$ref":"#/sharedValues/1"}},
+    "3": {"file":"upstream/common/dom/compare-node-order.ts","sha256":"5e075ac131003713320a36f69c8c89f08bb8912554b4eb9b107ccbd4b336d73b","before":"const parent = cur.parentNode;","after":"const parent: ParentNode | null = cur.parentNode;","reason":"HA disables noImplicitAny; stricter TS6 inference reports TS7022. A hash-bound compiler-host annotation breaks the inference cycle; exact emitted JavaScript equivalence is required. Runtime builds always consume the unchanged original file."},
+    "4": {"format":1,"frontend":"20261028.8","haCoreObserved":"2026.11.3","upstream":"https://github.com/home-assistant/frontend/tree/20261028.8","sources":[{"path":"upstream/common/dom/fire_event.ts","sha256":"4c1eeb90aefcd6949e3bebaf9501d45780db2f083aaebaca4d0e7ddeb6bfcf75","bytes":3252},{"path":"upstream/common/style/derived-css-vars.ts","sha256":"b508e20c14b595a8e2cf72c7cceaea3fa3ed55f71bbe8581b40ce85aa325698b","bytes":3077},{"path":"upstream/components/ha-button.ts","sha256":"3771bd28bd1fdb30d7ec723ada50e66cc53686103850135104d99021cb2e3d91","bytes":9725},{"path":"upstream/components/ha-icon-button.ts","sha256":"e1b16ce34fe16bc8a2958808a14e9c816b47f7b8364fd5633151c69aa25baba9","bytes":3416},{"path":"upstream/components/ha-svg-icon.ts","sha256":"daa493db11dfd8a0dee3ee3b0a91a8225f4df3e90f58a93807dfb5dfdb92e318","bytes":1705},{"path":"upstream/components/ha-switch.ts","sha256":"9342227bcba290e14183474ee35ed493807bb0fd8eaa4d9736be30a61905fa4b","bytes":9628},{"path":"upstream/data/haptics.ts","sha256":"457e6292f322198f0303628a6d05035a5d38329bb33cb3dd6bd4127decd571bf","bytes":861},{"path":"upstream/resources/theme/color/color.globals.ts","sha256":"7ff3e8ec43a1f71511e4e009199233054a60ff9380bc3554aaa207029f72c905","bytes":17624},{"path":"upstream/resources/theme/color/core.globals.ts","sha256":"a85f5888bd2f8b3b64b8c6a39dbe9346ce0894b4e6722e0a6167521e10d37b28","bytes":2879},{"path":"upstream/resources/theme/color/semantic.globals.ts","sha256":"25a35136e5598fc13eae7a1f7d41c2e13bbc83e0b4d0b633a9f8be386afa9de4","bytes":14603},{"path":"upstream/resources/theme/color/wa.globals.ts","sha256":"d521dbdddbd8b45ce08a33678ae38627911f2b2d870cc823639a5088070b31ad","bytes":4204},{"path":"upstream/resources/theme/core.globals.ts","sha256":"1f78b0d154c83849b612e2e04b9320dbb9b098a8957f0752debda5c40a489601","bytes":1835},{"path":"upstream/resources/theme/main.globals.ts","sha256":"231bfdd78598ef17e4eae09a2acba26fccd3b2d1becae96004142fcaec7d2aa2","bytes":2866},{"path":"upstream/resources/theme/semantic.globals.ts","sha256":"164905edf766aa37a2ab7705a77fef6251fa5c888f54f6bdc2619962fb6cab5a","bytes":971},{"path":"upstream/resources/theme/typography.globals.ts","sha256":"d2626552836a43d85e584479841f428b3be587ba98a721cd1d3f8b4c8a68b9c6","bytes":1998},{"path":"upstream/resources/theme/wa.globals.ts","sha256":"f2f3e3da62321a0d494ae8ee3a8b63b74057fc9512667d58deafc73c7097cdbf","bytes":2185},{"path":"upstream/components/radio/ha-radio-group.ts","sha256":"0ba78fce991fbc91ee59d9073bd7407a9044927270659d1ed349d10a5723abc9"},{"path":"upstream/components/radio/ha-radio-option.ts","sha256":"407d3099d656b2f8d3daf698714027de7ff9800af5c8fb6d5955f589e0e2875e"},{"path":"upstream/components/item/ha-row-item.ts","sha256":"6a7ff6370bc202a0c522bebfd198093df18ec41a816cc9333c8f8bda299390dd","bytes":6215},{"path":"upstream/components/item/ha-list-item-base.ts","sha256":"6ad11804eac54a4d0614ea047a7496f907b17ae02799dbe543d78fad536cee97","bytes":5045},{"path":"upstream/components/item/ha-list-item-button.ts","sha256":"e7e61c4f05e007b77a278c18825bc56defc274d7df5e6723440031ef449179da","bytes":3106},{"path":"upstream/components/list/ha-list-base.ts","sha256":"20d1b1b4f4ffd037ecb3515e554ae40e9af40679e7fe3b427a5381e4887e6c42","bytes":13950},{"path":"upstream/components/list/ha-list-nav.ts","sha256":"d9d6dfad75d3f75f462b46882775343103aefd8fd8ae1dd3e839af20428a21b8","bytes":1344},{"path":"upstream/components/list/types.ts","sha256":"dd73ca93059a19066f91f1785652b06878cda03879488b28d9dee9162ff640a8","bytes":969},{"path":"upstream/components/ha-ripple.ts","sha256":"b95af0bb3237f1ec6dfab869f12d31edb4a33337eb37d582be3bdc1368cbf196","bytes":10729},{"path":"upstream/common/dom/compare-node-order.ts","sha256":"5e075ac131003713320a36f69c8c89f08bb8912554b4eb9b107ccbd4b336d73b","bytes":1551},{"path":"upstream/resources/styles.ts","sha256":"9b118b138a9f8655391e88df21450fa0c1adb1b49b3721f93b552b37cc05af42","bytes":6556},{"path":"upstream/components/ha-settings-row.ts","sha256":"9fb20d28532e9ac33ea004fe0be5ba5cb7eb01f6ecb1696e3620d997f440560f","bytes":4342},{"path":"upstream/components/ha-tooltip.ts","sha256":"3a6833197f8536684b6ea7d78aecabc6ad14788c5384926c3d003570a34e92ed"},{"path":"upstream/components/ha-dropdown.ts","sha256":"04920e4ca35b8880e3b2c959407196e3f9122bb8f067758efbfcf66de3d6a341","bytes":4540},{"path":"upstream/components/ha-dropdown-item.ts","sha256":"ff594fd2fd49c0dd22b1e4a06f2f1ac8e7509be577d8afd90a10a0213a257486","bytes":2225},{"path":"upstream/components/ha-expansion-panel.ts","sha256":"7d5f248348e7a21dece73ebccd04754d53c857951ff9de8fb4d3b82572358ea7","bytes":6670},{"path":"upstream/common/util/render-status.ts","sha256":"c400bbf85718239e170931a7af1349da7d7d350a26492a061663aa3bd0ccddd1","bytes":224}],"lockSha256":{"$ref":"#/sharedValues/1"},"packages":{"@home-assistant/webawesome":"3.14.0-ha.2","lit":"3.3.3","roboto-fontface":"0.10.0","tinykeys":"4.0.1","@mdi/js":"7.4.47"},"originalDependencyIntegrities":{"packageManager":"pnpm10.34.0","node":"24.20.0","packages":["@ctrl/tinycolor@4.1.0","@floating-ui/core@1.8.0","@floating-ui/dom@1.8.0","@floating-ui/utils@0.2.12","@home-assistant/webawesome@3.14.0-ha.2","@konnorr/qr-creator@1.1.0","@lit-labs/ssr-client@1.1.8","@lit-labs/ssr-dom-shim@1.6.0","@lit-labs/ssr@4.1.0","@lit/context@1.1.6","@lit/react@1.0.8","@lit/reactive-element@2.1.2","@mdi/js@7.4.47","@parse5/tools@0.3.0","@shoelace-style/animations@1.2.0","@shoelace-style/localize@3.2.3","@types/trusted-types@2.0.7","composed-offset-position@0.0.6","data-uri-to-buffer@4.0.1","enhanced-resolve@5.26.0","entities@6.0.1","fetch-blob@3.2.0","formdata-polyfill@4.0.10","graceful-fs@4.2.11","lit-element@4.2.2","lit-html@3.3.3","lit@3.3.3","marked@11.2.0","nanoid@5.1.16","node-domexception@1.0.0","node-fetch@3.3.2","parse5@7.3.0","roboto-fontface@0.10.0","tapable@2.3.3","tinykeys@4.0.1","web-streams-polyfill@3.3.3"],"allRegistryIntegritiesMatchOfficialHaLock":true,"officialLock":{"url":"https://github.com/home-assistant/frontend/blob/20261028.8/pnpm-lock.yaml","sha256":"0656be1994b4a28a00e7f985036566e8b8390c27059d7b406feb9801e24c286b","yamlDocument":2,"verifiedPackages":36}},"fonts":[{"source":"reference","path":"node_modules/roboto-fontface/fonts/roboto/Roboto-Regular.woff2","sha256":"47107401d0adb375ab9aa167f9d62489a849d510e740a307b5a4db60e5db3562"},{"source":"reference","path":"node_modules/roboto-fontface/fonts/roboto/Roboto-Medium.woff2","sha256":"96025fe9db6578d8bc7f4b8be739750b1490e07221c2b1f16acde2ea7669cedf"},{"source":"repository","path":"stories/assets/NotoSansArabic-Regular.ttf","sha256":"bdff3e5659d67e67def05b33f749683b9376ae819d65d3dd62ac4640b3aaef48"}],"compiler":{"typescript":"6.0.3","experimentalDecorators":true,"useDefineForClassFields":false,"litDecoratorSpecifierAlias":"lit/decorators => lit/decorators.js","declarationAliases":["Extensionless HA Switch import resolves to the same public switch.d.ts","Scroll-lock CSS module is explicitly typed as the actual Lit CSSResult","Extensionless HA Button import resolves to the same public button.d.ts","Extensionless HA list slot import resolves to the same public internal/slot.d.ts","Extensionless HA class-map import resolves to the same public Lit directive declaration","Extensionless HA Dropdown and DropdownItem imports resolve to their same public declarations","Extensionless HA side-effect Icon import resolves to the same public icon.d.ts"],"litDirectiveSpecifierAlias":"lit/directives/if-defined => lit/directives/if-defined.js","compilerOnlyAnnotation":{"$ref":"#/sharedValues/3"},"compilerOnlyAnnotations":[{"$ref":"#/sharedValues/3"},{"file":"upstream/components/ha-expansion-panel.ts","sha256":"7d5f248348e7a21dece73ebccd04754d53c857951ff9de8fb4d3b82572358ea7","replacements":[{"before":"_toggleContainer(ev):","after":"_toggleContainer(ev: Event & {readonly key?: string}):"},{"before":"_focusChanged(ev) {","after":"_focusChanged(ev: FocusEvent) {"}],"reason":"The original omits two event parameter types because HA disables noImplicitAny. The strict compiler host adds actual Event/FocusEvent types only; exact emitted JavaScript equivalence is required. Runtime builds always consume the unchanged original file."}]},"scope":"Independent reference runtime only. No HA authentication, server connection or SDK component renderer.","patches":[{"path":"patches/tinykeys@4.0.1.patch","sha256":"cdc7ece96d53357d38ff3c124a2553f86e3a5dc333d641d223eb6f07e28275f0","upstream":"https://github.com/home-assistant/frontend/blob/20261028.8/patches/tinykeys@4.0.1.patch"}]},
+    "5": {"fontFamily":"Roboto, Noto, sans-serif","fontSize":"14px","fontWeight":"400","lineHeight":"22.4px","borderWidth":"0px","borderColor":"rgb(20, 20, 20)","borderRadius":"0px","backgroundColor":"rgba(0, 0, 0, 0)","color":"rgb(20, 20, 20)","boxShadow":"none"},
+    "6": {"box":{"x":32,"y":32,"width":296,"height":48},"styles":{"$ref":"#/sharedValues/5"}},
+    "7": {"fontFamily":"Roboto, Noto, sans-serif","fontSize":"14px","fontWeight":"500","lineHeight":"22.4px","borderWidth":"0px","borderColor":"rgb(20, 20, 20)","borderRadius":"0px","backgroundColor":"rgba(0, 0, 0, 0)","color":"rgb(20, 20, 20)","boxShadow":"none"},
+    "8": {"box":{"x":40,"y":35.203125,"width":248,"height":41.578125},"styles":{"$ref":"#/sharedValues/7"}},
+    "9": {"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"none"},
+    "a": {"box":{"x":32,"y":80,"width":296,"height":0},"styles":{"$ref":"#/sharedValues/5"},"hidden":"true"},
+    "b": {"tag":"div","controlsActualRegion":false,"expanded":"false","targetHeight":48},
+    "c": {"host":{"$ref":"#/sharedValues/6"},"header":{"$ref":"#/sharedValues/8"},"chevron":{"$ref":"#/sharedValues/9"},"region":{"$ref":"#/sharedValues/a"},"nativeSummary":{"$ref":"#/sharedValues/b"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "d": {"tag":"button","controlsActualRegion":true,"expanded":"false","targetHeight":48},
+    "e": {"host":{"$ref":"#/sharedValues/6"},"header":{"$ref":"#/sharedValues/8"},"chevron":{"$ref":"#/sharedValues/9"},"region":{"$ref":"#/sharedValues/a"},"nativeSummary":{"$ref":"#/sharedValues/d"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "f": {"frames":3,"twoConsecutiveEqual":true,"sha256":"82f35d8394839818638a40b973ca81a442e16af0565621da197a3ef01746ac52"},
+    "g": {"pixels":384000,"changedPixels":0,"peakChannelDelta":0,"meanChannelDelta":0,"changedFraction":0,"alphaChanges":0,"exact":true,"accepted":true},
+    "h": "Separate immutable-original and installed renderers. Unmasked full frames; exact except the explicitly bounded Chromium dark translucent-border quantization recorded per frame. Native button/real region relation and independent actions intentionally improve original semantics; original DIV controls points at an absent sect1 id.",
+    "i": {"box":{"x":32,"y":32,"width":296,"height":84.390625},"styles":{"$ref":"#/sharedValues/5"}},
+    "j": {"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},
+    "k": {"box":{"x":32,"y":94,"width":296,"height":22.390625},"styles":{"$ref":"#/sharedValues/5"},"hidden":"false"},
+    "l": {"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":48},
+    "m": {"host":{"$ref":"#/sharedValues/i"},"header":{"$ref":"#/sharedValues/8"},"chevron":{"$ref":"#/sharedValues/j"},"region":{"$ref":"#/sharedValues/k"},"nativeSummary":{"$ref":"#/sharedValues/l"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "n": {"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":48},
+    "o": {"host":{"$ref":"#/sharedValues/i"},"header":{"$ref":"#/sharedValues/8"},"chevron":{"$ref":"#/sharedValues/j"},"region":{"$ref":"#/sharedValues/k"},"nativeSummary":{"$ref":"#/sharedValues/n"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "p": {"frames":3,"twoConsecutiveEqual":true,"sha256":"72d7dfd823d599c26ac4203b9d106997dc6f28813ecdbad69cd8ca37ea99cb69"},
+    "q": {"fontFamily":"Roboto, Noto, sans-serif","fontSize":"14px","fontWeight":"400","lineHeight":"22.4px","borderWidth":"1px","borderColor":"rgba(0, 0, 0, 0.12)","borderRadius":"12px","backgroundColor":"rgba(0, 0, 0, 0)","color":"rgb(20, 20, 20)","boxShadow":"none"},
+    "r": {"box":{"x":32,"y":32,"width":296,"height":50},"styles":{"$ref":"#/sharedValues/q"}},
+    "s": {"box":{"x":41,"y":36.203125,"width":246,"height":41.578125},"styles":{"$ref":"#/sharedValues/7"}},
+    "t": {"box":{"x":295,"y":45,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"none"},
+    "u": {"box":{"x":33,"y":81,"width":294,"height":0},"styles":{"$ref":"#/sharedValues/5"},"hidden":"true"},
+    "v": {"host":{"$ref":"#/sharedValues/r"},"header":{"$ref":"#/sharedValues/s"},"chevron":{"$ref":"#/sharedValues/t"},"region":{"$ref":"#/sharedValues/u"},"nativeSummary":{"$ref":"#/sharedValues/b"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "w": {"host":{"$ref":"#/sharedValues/r"},"header":{"$ref":"#/sharedValues/s"},"chevron":{"$ref":"#/sharedValues/t"},"region":{"$ref":"#/sharedValues/u"},"nativeSummary":{"$ref":"#/sharedValues/d"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "x": {"frames":3,"twoConsecutiveEqual":true,"sha256":"c4c64c8eef82c577c6f6b33d41accf62b30b11839a3583d255e141d74ebbe4fb"},
+    "y": {"box":{"x":32,"y":32,"width":296,"height":100.390625},"styles":{"$ref":"#/sharedValues/q"}},
+    "z": {"box":{"x":295,"y":45,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},
+    "10": {"box":{"x":33,"y":95,"width":294,"height":22.390625},"styles":{"$ref":"#/sharedValues/5"},"hidden":"false"},
+    "11": {"host":{"$ref":"#/sharedValues/y"},"header":{"$ref":"#/sharedValues/s"},"chevron":{"$ref":"#/sharedValues/z"},"region":{"$ref":"#/sharedValues/10"},"nativeSummary":{"$ref":"#/sharedValues/l"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "12": {"host":{"$ref":"#/sharedValues/y"},"header":{"$ref":"#/sharedValues/s"},"chevron":{"$ref":"#/sharedValues/z"},"region":{"$ref":"#/sharedValues/10"},"nativeSummary":{"$ref":"#/sharedValues/n"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "13": {"frames":3,"twoConsecutiveEqual":true,"sha256":"bdb18707e3c7737b79f9b078bb354623675baf390f650ffe83480c26b9e661d7"},
+    "14": {"box":{"x":40,"y":44.796875,"width":248,"height":22.390625},"styles":{"$ref":"#/sharedValues/7"}},
+    "15": {"host":{"$ref":"#/sharedValues/i"},"header":{"$ref":"#/sharedValues/14"},"chevron":{"$ref":"#/sharedValues/j"},"region":{"$ref":"#/sharedValues/k"},"nativeSummary":{"$ref":"#/sharedValues/l"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "16": {"host":{"$ref":"#/sharedValues/i"},"header":{"$ref":"#/sharedValues/14"},"chevron":{"$ref":"#/sharedValues/j"},"region":{"$ref":"#/sharedValues/k"},"nativeSummary":{"$ref":"#/sharedValues/n"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "17": {"frames":3,"twoConsecutiveEqual":true,"sha256":"33ff7f2f8f5e4d67bb3befa1ea8d1e47a6ced86738b3f638c1e04c000442d0ca"},
+    "18": {"box":{"x":72,"y":35.203125,"width":248,"height":41.578125},"styles":{"$ref":"#/sharedValues/7"}},
+    "19": {"box":{"x":40,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"none"},
+    "1a": {"host":{"$ref":"#/sharedValues/6"},"header":{"$ref":"#/sharedValues/18"},"chevron":{"$ref":"#/sharedValues/19"},"region":{"$ref":"#/sharedValues/a"},"nativeSummary":{"$ref":"#/sharedValues/b"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "1b": {"host":{"$ref":"#/sharedValues/6"},"header":{"$ref":"#/sharedValues/18"},"chevron":{"$ref":"#/sharedValues/19"},"region":{"$ref":"#/sharedValues/a"},"nativeSummary":{"$ref":"#/sharedValues/d"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "1c": {"frames":3,"twoConsecutiveEqual":true,"sha256":"18c328a2a7e2526ddbe2b1842df4f350ef8512337efaf8f1414c50a8531b0a5a"},
+    "1d": {"box":{"x":40,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},
+    "1e": {"host":{"$ref":"#/sharedValues/i"},"header":{"$ref":"#/sharedValues/18"},"chevron":{"$ref":"#/sharedValues/1d"},"region":{"$ref":"#/sharedValues/k"},"nativeSummary":{"$ref":"#/sharedValues/l"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "1f": {"host":{"$ref":"#/sharedValues/i"},"header":{"$ref":"#/sharedValues/18"},"chevron":{"$ref":"#/sharedValues/1d"},"region":{"$ref":"#/sharedValues/k"},"nativeSummary":{"$ref":"#/sharedValues/n"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "1g": {"frames":3,"twoConsecutiveEqual":true,"sha256":"52f4b2c4371ff834ae3a9fdad22488fe03522bb9eaf862f18463321d3c9cc3e0"},
+    "1h": {"box":{"x":72,"y":35.203125,"width":216,"height":41.578125},"styles":{"$ref":"#/sharedValues/7"}},
+    "1i": {"host":{"$ref":"#/sharedValues/i"},"header":{"$ref":"#/sharedValues/1h"},"chevron":{"$ref":"#/sharedValues/j"},"region":{"$ref":"#/sharedValues/k"},"nativeSummary":{"$ref":"#/sharedValues/l"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "1j": {"host":{"$ref":"#/sharedValues/i"},"header":{"$ref":"#/sharedValues/1h"},"chevron":{"$ref":"#/sharedValues/j"},"region":{"$ref":"#/sharedValues/k"},"nativeSummary":{"$ref":"#/sharedValues/n"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "1k": {"frames":3,"twoConsecutiveEqual":true,"sha256":"df77ae15b726398f5c1215f538860ca008ab27cd25ad7a5df3d50392f87590c3"},
+    "1l": {"box":{"x":72,"y":35.203125,"width":168,"height":41.578125},"styles":{"$ref":"#/sharedValues/7"}},
+    "1m": {"box":{"x":248,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},
+    "1n": {"host":{"$ref":"#/sharedValues/i"},"header":{"$ref":"#/sharedValues/1l"},"chevron":{"$ref":"#/sharedValues/1m"},"region":{"$ref":"#/sharedValues/k"},"nativeSummary":{"$ref":"#/sharedValues/l"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "1o": {"host":{"$ref":"#/sharedValues/i"},"header":{"$ref":"#/sharedValues/1l"},"chevron":{"$ref":"#/sharedValues/1m"},"region":{"$ref":"#/sharedValues/k"},"nativeSummary":{"$ref":"#/sharedValues/n"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "1p": {"frames":3,"twoConsecutiveEqual":true,"sha256":"659e5d7eab22cc9ce81e095b2843fe8e8c6eddf79f036d47ddbca5f4badef81d"},
+    "1q": {"box":{"x":32,"y":32,"width":256,"height":138.75},"styles":{"$ref":"#/sharedValues/q"}},
+    "1r": {"box":{"x":41,"y":33,"width":206,"height":86.359375},"styles":{"$ref":"#/sharedValues/7"}},
+    "1s": {"box":{"x":255,"y":64.171875,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},
+    "1t": {"box":{"x":33,"y":133.359375,"width":254,"height":22.390625},"styles":{"$ref":"#/sharedValues/5"},"hidden":"false"},
+    "1u": {"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":86.359375},
+    "1v": {"host":{"$ref":"#/sharedValues/1q"},"header":{"$ref":"#/sharedValues/1r"},"chevron":{"$ref":"#/sharedValues/1s"},"region":{"$ref":"#/sharedValues/1t"},"nativeSummary":{"$ref":"#/sharedValues/1u"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":320,"viewport":320},
+    "1w": {"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":86.359375},
+    "1x": {"host":{"$ref":"#/sharedValues/1q"},"header":{"$ref":"#/sharedValues/1r"},"chevron":{"$ref":"#/sharedValues/1s"},"region":{"$ref":"#/sharedValues/1t"},"nativeSummary":{"$ref":"#/sharedValues/1w"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":320,"viewport":320},
+    "1y": {"frames":3,"twoConsecutiveEqual":true,"sha256":"9b08b1a89042935e7ee9b20defe320981c38902a5d2eba8d95310aaff6a8d921"},
+    "1z": {"pixels":128000,"changedPixels":0,"peakChannelDelta":0,"meanChannelDelta":0,"changedFraction":0,"alphaChanges":0,"exact":true,"accepted":true},
+    "20": {"box":{"x":632,"y":32,"width":296,"height":84.390625},"styles":{"$ref":"#/sharedValues/5"}},
+    "21": {"box":{"x":640,"y":35.203125,"width":216,"height":41.578125},"styles":{"$ref":"#/sharedValues/7"}},
+    "22": {"box":{"x":896,"y":44,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},
+    "23": {"box":{"x":632,"y":94,"width":296,"height":22.390625},"styles":{"$ref":"#/sharedValues/5"},"hidden":"false"},
+    "24": {"host":{"$ref":"#/sharedValues/20"},"header":{"$ref":"#/sharedValues/21"},"chevron":{"$ref":"#/sharedValues/22"},"region":{"$ref":"#/sharedValues/23"},"nativeSummary":{"$ref":"#/sharedValues/l"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "25": {"host":{"$ref":"#/sharedValues/20"},"header":{"$ref":"#/sharedValues/21"},"chevron":{"$ref":"#/sharedValues/22"},"region":{"$ref":"#/sharedValues/23"},"nativeSummary":{"$ref":"#/sharedValues/n"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "26": {"frames":3,"twoConsecutiveEqual":true,"sha256":"ebec586ad4f38b5c36ef4908c936f6c7f5f23facdf74f3e5e0206065161b1613"},
+    "27": {"box":{"x":32,"y":32,"width":296,"height":117},"styles":{"fontFamily":"Roboto, Noto, sans-serif","fontSize":"17.5px","fontWeight":"400","lineHeight":"28px","borderWidth":"1px","borderColor":"rgba(0, 0, 0, 0.12)","borderRadius":"12px","backgroundColor":"rgba(0, 0, 0, 0)","color":"rgb(20, 20, 20)","boxShadow":"none"}},
+    "28": {"box":{"x":41,"y":33,"width":246,"height":52},"styles":{"fontFamily":"Roboto, Noto, sans-serif","fontSize":"17.5px","fontWeight":"500","lineHeight":"28px","borderWidth":"0px","borderColor":"rgb(20, 20, 20)","borderRadius":"0px","backgroundColor":"rgba(0, 0, 0, 0)","color":"rgb(20, 20, 20)","boxShadow":"none"}},
+    "29": {"box":{"x":295,"y":47,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},
+    "2a": {"box":{"x":33,"y":102.5,"width":294,"height":28},"styles":{"fontFamily":"Roboto, Noto, sans-serif","fontSize":"17.5px","fontWeight":"400","lineHeight":"28px","borderWidth":"0px","borderColor":"rgb(20, 20, 20)","borderRadius":"0px","backgroundColor":"rgba(0, 0, 0, 0)","color":"rgb(20, 20, 20)","boxShadow":"none"},"hidden":"false"},
+    "2b": {"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":52},
+    "2c": {"host":{"$ref":"#/sharedValues/27"},"header":{"$ref":"#/sharedValues/28"},"chevron":{"$ref":"#/sharedValues/29"},"region":{"$ref":"#/sharedValues/2a"},"nativeSummary":{"$ref":"#/sharedValues/2b"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "2d": {"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":52},
+    "2e": {"host":{"$ref":"#/sharedValues/27"},"header":{"$ref":"#/sharedValues/28"},"chevron":{"$ref":"#/sharedValues/29"},"region":{"$ref":"#/sharedValues/2a"},"nativeSummary":{"$ref":"#/sharedValues/2d"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "2f": {"frames":3,"twoConsecutiveEqual":true,"sha256":"c0ae157cfdca72f8eae29a9fd3afc152facfaec157f49c4e2c4b2c0320163f16"},
+    "2g": {"frames":3,"twoConsecutiveEqual":true,"sha256":"3aa88f8a779456403fbf11536216b2462d2fc7a6304b8002841b601cfbe34438"},
+    "2h": {"frames":3,"twoConsecutiveEqual":true,"sha256":"c266087a710d9c8b61982ea43c2f4c023df6ff325f936893898f03033630da06"},
+    "2i": {"fontFamily":"Roboto, Noto, sans-serif","fontSize":"14px","fontWeight":"400","lineHeight":"22.4px","borderWidth":"0px","borderColor":"rgb(225, 225, 225)","borderRadius":"0px","backgroundColor":"rgba(0, 0, 0, 0)","color":"rgb(225, 225, 225)","boxShadow":"none"},
+    "2j": {"box":{"x":32,"y":32,"width":296,"height":48},"styles":{"$ref":"#/sharedValues/2i"}},
+    "2k": {"fontFamily":"Roboto, Noto, sans-serif","fontSize":"14px","fontWeight":"500","lineHeight":"22.4px","borderWidth":"0px","borderColor":"rgb(225, 225, 225)","borderRadius":"0px","backgroundColor":"rgba(0, 0, 0, 0)","color":"rgb(225, 225, 225)","boxShadow":"none"},
+    "2l": {"box":{"x":40,"y":35.203125,"width":248,"height":41.578125},"styles":{"$ref":"#/sharedValues/2k"}},
+    "2m": {"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"none"},
+    "2n": {"box":{"x":32,"y":80,"width":296,"height":0},"styles":{"$ref":"#/sharedValues/2i"},"hidden":"true"},
+    "2o": {"host":{"$ref":"#/sharedValues/2j"},"header":{"$ref":"#/sharedValues/2l"},"chevron":{"$ref":"#/sharedValues/2m"},"region":{"$ref":"#/sharedValues/2n"},"nativeSummary":{"$ref":"#/sharedValues/b"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "2p": {"host":{"$ref":"#/sharedValues/2j"},"header":{"$ref":"#/sharedValues/2l"},"chevron":{"$ref":"#/sharedValues/2m"},"region":{"$ref":"#/sharedValues/2n"},"nativeSummary":{"$ref":"#/sharedValues/d"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "2q": {"frames":3,"twoConsecutiveEqual":true,"sha256":"7729a3edb259f3ca7923273c1bac0e30289b77825da4d4f02c7640f6e7929ae6"},
+    "2r": {"box":{"x":32,"y":32,"width":296,"height":84.390625},"styles":{"$ref":"#/sharedValues/2i"}},
+    "2s": {"box":{"x":296,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},
+    "2t": {"box":{"x":32,"y":94,"width":296,"height":22.390625},"styles":{"$ref":"#/sharedValues/2i"},"hidden":"false"},
+    "2u": {"host":{"$ref":"#/sharedValues/2r"},"header":{"$ref":"#/sharedValues/2l"},"chevron":{"$ref":"#/sharedValues/2s"},"region":{"$ref":"#/sharedValues/2t"},"nativeSummary":{"$ref":"#/sharedValues/l"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "2v": {"host":{"$ref":"#/sharedValues/2r"},"header":{"$ref":"#/sharedValues/2l"},"chevron":{"$ref":"#/sharedValues/2s"},"region":{"$ref":"#/sharedValues/2t"},"nativeSummary":{"$ref":"#/sharedValues/n"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "2w": {"frames":3,"twoConsecutiveEqual":true,"sha256":"94b8fe0c1bb30ce0bdf4270a47ec1d4566a7e80a14df7aeba21005585a1d73db"},
+    "2x": {"fontFamily":"Roboto, Noto, sans-serif","fontSize":"14px","fontWeight":"400","lineHeight":"22.4px","borderWidth":"1px","borderColor":"rgba(225, 225, 225, 0.12)","borderRadius":"12px","backgroundColor":"rgba(0, 0, 0, 0)","color":"rgb(225, 225, 225)","boxShadow":"none"},
+    "2y": {"box":{"x":32,"y":32,"width":296,"height":50},"styles":{"$ref":"#/sharedValues/2x"}},
+    "2z": {"box":{"x":41,"y":36.203125,"width":246,"height":41.578125},"styles":{"$ref":"#/sharedValues/2k"}},
+    "30": {"box":{"x":295,"y":45,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"none"},
+    "31": {"box":{"x":33,"y":81,"width":294,"height":0},"styles":{"$ref":"#/sharedValues/2i"},"hidden":"true"},
+    "32": {"host":{"$ref":"#/sharedValues/2y"},"header":{"$ref":"#/sharedValues/2z"},"chevron":{"$ref":"#/sharedValues/30"},"region":{"$ref":"#/sharedValues/31"},"nativeSummary":{"$ref":"#/sharedValues/b"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "33": {"host":{"$ref":"#/sharedValues/2y"},"header":{"$ref":"#/sharedValues/2z"},"chevron":{"$ref":"#/sharedValues/30"},"region":{"$ref":"#/sharedValues/31"},"nativeSummary":{"$ref":"#/sharedValues/d"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "34": {"frames":3,"twoConsecutiveEqual":true,"sha256":"15cbc321b93d542f83c7539cb37670197b056240420c62ed2e9c8795fda98773"},
+    "35": {"frames":3,"twoConsecutiveEqual":true,"sha256":"6286479080830f5ea82d44fa351ef2fef0dbe6767bac5b16329d39abcf8db744"},
+    "36": {"pixels":384000,"changedPixels":51,"peakChannelDelta":1,"meanChannelDelta":0.0001328125,"changedFraction":0.0001328125,"alphaChanges":0,"exact":false,"accepted":true},
+    "37": {"box":{"x":32,"y":32,"width":296,"height":100.390625},"styles":{"$ref":"#/sharedValues/2x"}},
+    "38": {"box":{"x":295,"y":45,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},
+    "39": {"box":{"x":33,"y":95,"width":294,"height":22.390625},"styles":{"$ref":"#/sharedValues/2i"},"hidden":"false"},
+    "3a": {"host":{"$ref":"#/sharedValues/37"},"header":{"$ref":"#/sharedValues/2z"},"chevron":{"$ref":"#/sharedValues/38"},"region":{"$ref":"#/sharedValues/39"},"nativeSummary":{"$ref":"#/sharedValues/l"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "3b": {"host":{"$ref":"#/sharedValues/37"},"header":{"$ref":"#/sharedValues/2z"},"chevron":{"$ref":"#/sharedValues/38"},"region":{"$ref":"#/sharedValues/39"},"nativeSummary":{"$ref":"#/sharedValues/n"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "3c": {"frames":3,"twoConsecutiveEqual":true,"sha256":"244f2c3a4c19d8ea40e9a9fc73c3e2b9d15165ad219dc012824d08056681ba89"},
+    "3d": {"pixels":384000,"changedPixels":22,"peakChannelDelta":1,"meanChannelDelta":5.7291666666666666e-05,"changedFraction":5.7291666666666666e-05,"alphaChanges":0,"exact":false,"accepted":true},
+    "3e": "chromium-dark-alpha-border: maximum1 RGB level in128 whole-frame pixels, alpha unchanged",
+    "3f": {"frames":3,"twoConsecutiveEqual":true,"sha256":"3d1ae28897e63a39b2a5d09e49f69faa3b9d505c023930fe3fac46ff53c6c711"},
+    "3g": {"pixels":384000,"changedPixels":41,"peakChannelDelta":1,"meanChannelDelta":0.00010677083333333334,"changedFraction":0.00010677083333333334,"alphaChanges":0,"exact":false,"accepted":true},
+    "3h": {"pixels":384000,"changedPixels":19,"peakChannelDelta":1,"meanChannelDelta":4.9479166666666665e-05,"changedFraction":4.9479166666666665e-05,"alphaChanges":0,"exact":false,"accepted":true},
+    "3i": {"box":{"x":40,"y":44.796875,"width":248,"height":22.390625},"styles":{"$ref":"#/sharedValues/2k"}},
+    "3j": {"host":{"$ref":"#/sharedValues/2r"},"header":{"$ref":"#/sharedValues/3i"},"chevron":{"$ref":"#/sharedValues/2s"},"region":{"$ref":"#/sharedValues/2t"},"nativeSummary":{"$ref":"#/sharedValues/l"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "3k": {"host":{"$ref":"#/sharedValues/2r"},"header":{"$ref":"#/sharedValues/3i"},"chevron":{"$ref":"#/sharedValues/2s"},"region":{"$ref":"#/sharedValues/2t"},"nativeSummary":{"$ref":"#/sharedValues/n"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "3l": {"frames":3,"twoConsecutiveEqual":true,"sha256":"1f51b86ce515dcf4e438ef4541d05cd92bf3e96fd48d6f6b3cfb4555793b2169"},
+    "3m": {"box":{"x":72,"y":35.203125,"width":248,"height":41.578125},"styles":{"$ref":"#/sharedValues/2k"}},
+    "3n": {"box":{"x":40,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"none"},
+    "3o": {"host":{"$ref":"#/sharedValues/2j"},"header":{"$ref":"#/sharedValues/3m"},"chevron":{"$ref":"#/sharedValues/3n"},"region":{"$ref":"#/sharedValues/2n"},"nativeSummary":{"$ref":"#/sharedValues/b"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "3p": {"host":{"$ref":"#/sharedValues/2j"},"header":{"$ref":"#/sharedValues/3m"},"chevron":{"$ref":"#/sharedValues/3n"},"region":{"$ref":"#/sharedValues/2n"},"nativeSummary":{"$ref":"#/sharedValues/d"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "3q": {"frames":3,"twoConsecutiveEqual":true,"sha256":"57293c22c824107c6012149eac185f35c1d751571b56fd9513b679077052b80d"},
+    "3r": {"box":{"x":40,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},
+    "3s": {"host":{"$ref":"#/sharedValues/2r"},"header":{"$ref":"#/sharedValues/3m"},"chevron":{"$ref":"#/sharedValues/3r"},"region":{"$ref":"#/sharedValues/2t"},"nativeSummary":{"$ref":"#/sharedValues/l"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "3t": {"host":{"$ref":"#/sharedValues/2r"},"header":{"$ref":"#/sharedValues/3m"},"chevron":{"$ref":"#/sharedValues/3r"},"region":{"$ref":"#/sharedValues/2t"},"nativeSummary":{"$ref":"#/sharedValues/n"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "3u": {"frames":3,"twoConsecutiveEqual":true,"sha256":"f1a91a6d6974c1af682f02d81a3335baee8eae2528220bfef2b0eec1535210fa"},
+    "3v": {"box":{"x":72,"y":35.203125,"width":216,"height":41.578125},"styles":{"$ref":"#/sharedValues/2k"}},
+    "3w": {"host":{"$ref":"#/sharedValues/2r"},"header":{"$ref":"#/sharedValues/3v"},"chevron":{"$ref":"#/sharedValues/2s"},"region":{"$ref":"#/sharedValues/2t"},"nativeSummary":{"$ref":"#/sharedValues/l"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "3x": {"host":{"$ref":"#/sharedValues/2r"},"header":{"$ref":"#/sharedValues/3v"},"chevron":{"$ref":"#/sharedValues/2s"},"region":{"$ref":"#/sharedValues/2t"},"nativeSummary":{"$ref":"#/sharedValues/n"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "3y": {"frames":3,"twoConsecutiveEqual":true,"sha256":"d0e5a62c2aded5f053292f462c0e9da705daa284324df034cb2a0700b7d351cb"},
+    "3z": {"box":{"x":72,"y":35.203125,"width":168,"height":41.578125},"styles":{"$ref":"#/sharedValues/2k"}},
+    "40": {"box":{"x":248,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},
+    "41": {"host":{"$ref":"#/sharedValues/2r"},"header":{"$ref":"#/sharedValues/3z"},"chevron":{"$ref":"#/sharedValues/40"},"region":{"$ref":"#/sharedValues/2t"},"nativeSummary":{"$ref":"#/sharedValues/l"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "42": {"host":{"$ref":"#/sharedValues/2r"},"header":{"$ref":"#/sharedValues/3z"},"chevron":{"$ref":"#/sharedValues/40"},"region":{"$ref":"#/sharedValues/2t"},"nativeSummary":{"$ref":"#/sharedValues/n"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "43": {"frames":3,"twoConsecutiveEqual":true,"sha256":"3a77f8d77e3f23743c58727af760a6a67b6e73f677ebed4e8745dac33439d572"},
+    "44": {"box":{"x":32,"y":32,"width":256,"height":138.75},"styles":{"$ref":"#/sharedValues/2x"}},
+    "45": {"box":{"x":41,"y":33,"width":206,"height":86.359375},"styles":{"$ref":"#/sharedValues/2k"}},
+    "46": {"box":{"x":255,"y":64.171875,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},
+    "47": {"box":{"x":33,"y":133.359375,"width":254,"height":22.390625},"styles":{"$ref":"#/sharedValues/2i"},"hidden":"false"},
+    "48": {"host":{"$ref":"#/sharedValues/44"},"header":{"$ref":"#/sharedValues/45"},"chevron":{"$ref":"#/sharedValues/46"},"region":{"$ref":"#/sharedValues/47"},"nativeSummary":{"$ref":"#/sharedValues/1u"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":320,"viewport":320},
+    "49": {"host":{"$ref":"#/sharedValues/44"},"header":{"$ref":"#/sharedValues/45"},"chevron":{"$ref":"#/sharedValues/46"},"region":{"$ref":"#/sharedValues/47"},"nativeSummary":{"$ref":"#/sharedValues/1w"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":320,"viewport":320},
+    "4a": {"frames":3,"twoConsecutiveEqual":true,"sha256":"6e1f2447e8e9b77eb16932c6655780d4556b6993cc2f345730bfc89ba3f6548c"},
+    "4b": {"pixels":128000,"changedPixels":51,"peakChannelDelta":1,"meanChannelDelta":0.0003984375,"changedFraction":0.0003984375,"alphaChanges":0,"exact":false,"accepted":true},
+    "4c": {"box":{"x":632,"y":32,"width":296,"height":84.390625},"styles":{"$ref":"#/sharedValues/2i"}},
+    "4d": {"box":{"x":640,"y":35.203125,"width":216,"height":41.578125},"styles":{"$ref":"#/sharedValues/2k"}},
+    "4e": {"box":{"x":896,"y":44,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},
+    "4f": {"box":{"x":632,"y":94,"width":296,"height":22.390625},"styles":{"$ref":"#/sharedValues/2i"},"hidden":"false"},
+    "4g": {"host":{"$ref":"#/sharedValues/4c"},"header":{"$ref":"#/sharedValues/4d"},"chevron":{"$ref":"#/sharedValues/4e"},"region":{"$ref":"#/sharedValues/4f"},"nativeSummary":{"$ref":"#/sharedValues/l"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "4h": {"host":{"$ref":"#/sharedValues/4c"},"header":{"$ref":"#/sharedValues/4d"},"chevron":{"$ref":"#/sharedValues/4e"},"region":{"$ref":"#/sharedValues/4f"},"nativeSummary":{"$ref":"#/sharedValues/n"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "4i": {"frames":3,"twoConsecutiveEqual":true,"sha256":"a7b69d725c2d0d12ea534bdee35073931407d8b419633ed819ca4b4a257cf2fc"},
+    "4j": {"box":{"x":32,"y":32,"width":296,"height":117},"styles":{"fontFamily":"Roboto, Noto, sans-serif","fontSize":"17.5px","fontWeight":"400","lineHeight":"28px","borderWidth":"1px","borderColor":"rgba(225, 225, 225, 0.12)","borderRadius":"12px","backgroundColor":"rgba(0, 0, 0, 0)","color":"rgb(225, 225, 225)","boxShadow":"none"}},
+    "4k": {"box":{"x":41,"y":33,"width":246,"height":52},"styles":{"fontFamily":"Roboto, Noto, sans-serif","fontSize":"17.5px","fontWeight":"500","lineHeight":"28px","borderWidth":"0px","borderColor":"rgb(225, 225, 225)","borderRadius":"0px","backgroundColor":"rgba(0, 0, 0, 0)","color":"rgb(225, 225, 225)","boxShadow":"none"}},
+    "4l": {"box":{"x":295,"y":47,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},
+    "4m": {"box":{"x":33,"y":102.5,"width":294,"height":28},"styles":{"fontFamily":"Roboto, Noto, sans-serif","fontSize":"17.5px","fontWeight":"400","lineHeight":"28px","borderWidth":"0px","borderColor":"rgb(225, 225, 225)","borderRadius":"0px","backgroundColor":"rgba(0, 0, 0, 0)","color":"rgb(225, 225, 225)","boxShadow":"none"},"hidden":"false"},
+    "4n": {"host":{"$ref":"#/sharedValues/4j"},"header":{"$ref":"#/sharedValues/4k"},"chevron":{"$ref":"#/sharedValues/4l"},"region":{"$ref":"#/sharedValues/4m"},"nativeSummary":{"$ref":"#/sharedValues/2b"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "4o": {"host":{"$ref":"#/sharedValues/4j"},"header":{"$ref":"#/sharedValues/4k"},"chevron":{"$ref":"#/sharedValues/4l"},"region":{"$ref":"#/sharedValues/4m"},"nativeSummary":{"$ref":"#/sharedValues/2d"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "4p": {"frames":3,"twoConsecutiveEqual":true,"sha256":"0ae64ca1888b8c61dc70c3c4379d919042bd56e7a248f3871aa8aa5ae446db92"},
+    "4q": {"pixels":384000,"changedPixels":27,"peakChannelDelta":1,"meanChannelDelta":7.03125e-05,"changedFraction":7.03125e-05,"alphaChanges":0,"exact":false,"accepted":true},
+    "4r": {"frames":3,"twoConsecutiveEqual":true,"sha256":"fd5c7184b22dd80b67ff4f2a908e3341f4f1a2333fe8b136cc1b4f88acadddad"},
+    "4s": {"pixels":384000,"changedPixels":24,"peakChannelDelta":1,"meanChannelDelta":6.25e-05,"changedFraction":6.25e-05,"alphaChanges":0,"exact":false,"accepted":true},
+    "4t": {"frames":3,"twoConsecutiveEqual":true,"sha256":"3c8f659017f732ca5b551da403fde90e57a93499237acf4632c165a250f2e718"},
+    "4u": {"frames":3,"twoConsecutiveEqual":true,"sha256":"dfe4a4ef17c0747d96a7f12bd63dbf817874362ed7a34fe9284320104f46b1fb"},
+    "4v": {"nativeDisabled":true,"namedFallback":true,"focusRetained":true,"noDisabledIntent":true,"formValue":"Draft <b>literal</b> 🧹"},
+    "4w": {"x":40,"y":35.19999694824219,"width":248,"height":41.600006103515625},
+    "4x": {"box":{"$ref":"#/sharedValues/4w"},"styles":{"$ref":"#/sharedValues/7"}},
+    "4y": {"host":{"$ref":"#/sharedValues/6"},"header":{"$ref":"#/sharedValues/4x"},"chevron":{"$ref":"#/sharedValues/9"},"region":{"$ref":"#/sharedValues/a"},"nativeSummary":{"$ref":"#/sharedValues/b"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "4z": {"host":{"$ref":"#/sharedValues/6"},"header":{"$ref":"#/sharedValues/4x"},"chevron":{"$ref":"#/sharedValues/9"},"region":{"$ref":"#/sharedValues/a"},"nativeSummary":{"$ref":"#/sharedValues/d"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "50": {"frames":3,"twoConsecutiveEqual":true,"sha256":"274bf9285a14bdb9107b2288d6f19b701e5d93f6828c56cb5cebf1b90de7e4e7"},
+    "51": {"box":{"x":32,"y":32,"width":296,"height":84.39999389648438},"styles":{"$ref":"#/sharedValues/5"}},
+    "52": {"box":{"x":32,"y":94,"width":296,"height":22.399993896484375},"styles":{"$ref":"#/sharedValues/5"},"hidden":"false"},
+    "53": {"host":{"$ref":"#/sharedValues/51"},"header":{"$ref":"#/sharedValues/4x"},"chevron":{"$ref":"#/sharedValues/j"},"region":{"$ref":"#/sharedValues/52"},"nativeSummary":{"$ref":"#/sharedValues/l"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "54": {"host":{"$ref":"#/sharedValues/51"},"header":{"$ref":"#/sharedValues/4x"},"chevron":{"$ref":"#/sharedValues/j"},"region":{"$ref":"#/sharedValues/52"},"nativeSummary":{"$ref":"#/sharedValues/n"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "55": {"frames":3,"twoConsecutiveEqual":true,"sha256":"a61c85f23e34b5bfda9a80e0488879e4142edfeaccbc2b638d365c57bae5867a"},
+    "56": {"x":41,"y":36.19999694824219,"width":246,"height":41.600006103515625},
+    "57": {"box":{"$ref":"#/sharedValues/56"},"styles":{"$ref":"#/sharedValues/7"}},
+    "58": {"frames":3,"twoConsecutiveEqual":true,"sha256":"0f4c8ddbfc6df2827acc0c552a9f12c280b97b74ca1ec231f158af913d1de188"},
+    "59": {"box":{"x":32,"y":32,"width":296,"height":100.39999389648438},"styles":{"$ref":"#/sharedValues/q"}},
+    "5a": {"box":{"x":33,"y":95,"width":294,"height":22.399993896484375},"styles":{"$ref":"#/sharedValues/5"},"hidden":"false"},
+    "5b": {"frames":3,"twoConsecutiveEqual":true,"sha256":"95e3f8831734e8c67cfb026b3146c7bbf5cdb5aaf68c35627d1a4e976826946a"},
+    "5c": {"x":40,"y":44.80000305175781,"width":248,"height":22.399993896484375},
+    "5d": {"box":{"$ref":"#/sharedValues/5c"},"styles":{"$ref":"#/sharedValues/7"}},
+    "5e": {"frames":3,"twoConsecutiveEqual":true,"sha256":"5c772a260e6cf8bec41068bc97189a7f533f91807c0d179cf7fad059c8f1c320"},
+    "5f": {"x":72,"y":35.19999694824219,"width":248,"height":41.600006103515625},
+    "5g": {"box":{"$ref":"#/sharedValues/5f"},"styles":{"$ref":"#/sharedValues/7"}},
+    "5h": {"frames":3,"twoConsecutiveEqual":true,"sha256":"2a42fffa57c500b7a7d1a81abae3abb1ece3bf7b32f36c663282639db72a8a22"},
+    "5i": {"frames":3,"twoConsecutiveEqual":true,"sha256":"d68904da75b34be953fbc19e080825ebdda4046eae0ae564d19cf72fd901a386"},
+    "5j": {"x":72,"y":35.19999694824219,"width":216,"height":41.600006103515625},
+    "5k": {"box":{"$ref":"#/sharedValues/5j"},"styles":{"$ref":"#/sharedValues/7"}},
+    "5l": {"frames":3,"twoConsecutiveEqual":true,"sha256":"ad0bfd94808ec3780ffde7b135c0d66a6909f38b4001ed8191947db90c8737ea"},
+    "5m": {"x":72,"y":35.19999694824219,"width":168,"height":41.600006103515625},
+    "5n": {"box":{"$ref":"#/sharedValues/5m"},"styles":{"$ref":"#/sharedValues/7"}},
+    "5o": {"frames":3,"twoConsecutiveEqual":true,"sha256":"3ecc771c095dbe28fb6bdfd7f8f38e65a4e84a6b13f16574a21d9a7035ac764b"},
+    "5p": {"box":{"x":32,"y":32,"width":256,"height":138.8000030517578},"styles":{"$ref":"#/sharedValues/q"}},
+    "5q": {"box":{"x":41,"y":33,"width":206,"height":86.39999389648438},"styles":{"$ref":"#/sharedValues/7"}},
+    "5r": {"box":{"x":255,"y":64.19999694824219,"width":24,"height":24},"fill":"rgb(20, 20, 20)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},
+    "5s": {"x":33,"y":133.39999389648438,"width":254,"height":22.400009155273438},
+    "5t": {"box":{"$ref":"#/sharedValues/5s"},"styles":{"$ref":"#/sharedValues/5"},"hidden":"false"},
+    "5u": {"tag":"div","controlsActualRegion":false,"expanded":"true","targetHeight":86.39999389648438},
+    "5v": {"tag":"button","controlsActualRegion":true,"expanded":"true","targetHeight":86.39999389648438},
+    "5w": {"frames":3,"twoConsecutiveEqual":true,"sha256":"7d55a80ca74157f86eabb7d5027066dd9a5f2e71707bff0b71abf566f9da452e"},
+    "5x": {"box":{"x":632,"y":32,"width":296,"height":84.39999389648438},"styles":{"$ref":"#/sharedValues/5"}},
+    "5y": {"x":640,"y":35.19999694824219,"width":216,"height":41.600006103515625},
+    "5z": {"box":{"$ref":"#/sharedValues/5y"},"styles":{"$ref":"#/sharedValues/7"}},
+    "60": {"box":{"x":632,"y":94,"width":296,"height":22.399993896484375},"styles":{"$ref":"#/sharedValues/5"},"hidden":"false"},
+    "61": {"frames":3,"twoConsecutiveEqual":true,"sha256":"550ae21ebacc816f90f25fa63710ec16a457871e7bcb01daced1e18470c83cfd"},
+    "62": {"frames":3,"twoConsecutiveEqual":true,"sha256":"3f29204443a9194aa0229b54496525080036eda9bbf8f88eee60eff2cccbd536"},
+    "63": {"frames":3,"twoConsecutiveEqual":true,"sha256":"bf80009e6436f6b763bb0f12572fc4e3d581187017d1ff231e8c059823170261"},
+    "64": {"frames":3,"twoConsecutiveEqual":true,"sha256":"491c88e775101d11d2183c48569c4ff5be383878c0eca966867500ec0e0fee79"},
+    "65": {"box":{"$ref":"#/sharedValues/4w"},"styles":{"$ref":"#/sharedValues/2k"}},
+    "66": {"host":{"$ref":"#/sharedValues/2j"},"header":{"$ref":"#/sharedValues/65"},"chevron":{"$ref":"#/sharedValues/2m"},"region":{"$ref":"#/sharedValues/2n"},"nativeSummary":{"$ref":"#/sharedValues/b"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "67": {"host":{"$ref":"#/sharedValues/2j"},"header":{"$ref":"#/sharedValues/65"},"chevron":{"$ref":"#/sharedValues/2m"},"region":{"$ref":"#/sharedValues/2n"},"nativeSummary":{"$ref":"#/sharedValues/d"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "68": {"frames":3,"twoConsecutiveEqual":true,"sha256":"849118866c85d972e65b986e0db507eb61d314d52392bcd7c4d6c3d3cb1dafde"},
+    "69": {"box":{"x":32,"y":32,"width":296,"height":84.39999389648438},"styles":{"$ref":"#/sharedValues/2i"}},
+    "6a": {"box":{"x":32,"y":94,"width":296,"height":22.399993896484375},"styles":{"$ref":"#/sharedValues/2i"},"hidden":"false"},
+    "6b": {"host":{"$ref":"#/sharedValues/69"},"header":{"$ref":"#/sharedValues/65"},"chevron":{"$ref":"#/sharedValues/2s"},"region":{"$ref":"#/sharedValues/6a"},"nativeSummary":{"$ref":"#/sharedValues/l"},"registeredOriginal":true,"registeredSDK":false,"scrollWidth":960,"viewport":960},
+    "6c": {"host":{"$ref":"#/sharedValues/69"},"header":{"$ref":"#/sharedValues/65"},"chevron":{"$ref":"#/sharedValues/2s"},"region":{"$ref":"#/sharedValues/6a"},"nativeSummary":{"$ref":"#/sharedValues/n"},"registeredOriginal":false,"registeredSDK":true,"scrollWidth":960,"viewport":960},
+    "6d": {"frames":3,"twoConsecutiveEqual":true,"sha256":"02226a54c52a4e4f07e0501a21b92ab9c9ce1652f94851733c712553f0309c4c"},
+    "6e": {"box":{"$ref":"#/sharedValues/56"},"styles":{"$ref":"#/sharedValues/2k"}},
+    "6f": {"frames":3,"twoConsecutiveEqual":true,"sha256":"95a23770afa0cedc005a5ae9da0049975a59d45ef2456fe855a576a056692894"},
+    "6g": {"box":{"x":32,"y":32,"width":296,"height":100.39999389648438},"styles":{"$ref":"#/sharedValues/2x"}},
+    "6h": {"box":{"x":33,"y":95,"width":294,"height":22.399993896484375},"styles":{"$ref":"#/sharedValues/2i"},"hidden":"false"},
+    "6i": {"frames":3,"twoConsecutiveEqual":true,"sha256":"82be15060a2a1fd1043d009828ba922711726da66ee73544b08bc983531d0f6a"},
+    "6j": {"box":{"$ref":"#/sharedValues/5c"},"styles":{"$ref":"#/sharedValues/2k"}},
+    "6k": {"frames":3,"twoConsecutiveEqual":true,"sha256":"b5250afadac031314e5a9acbb848039c709bd83226d367fa7efea3a20539f1dd"},
+    "6l": {"box":{"$ref":"#/sharedValues/5f"},"styles":{"$ref":"#/sharedValues/2k"}},
+    "6m": {"frames":3,"twoConsecutiveEqual":true,"sha256":"f5bb6316c68a0186fec670f303bb6f1deebda49ead867c823106d60193315450"},
+    "6n": {"frames":3,"twoConsecutiveEqual":true,"sha256":"c83aea8af8a03c103492cdbb429c3fe656daa256fb7ab7a0bf02bf565a564c1d"},
+    "6o": {"box":{"$ref":"#/sharedValues/5j"},"styles":{"$ref":"#/sharedValues/2k"}},
+    "6p": {"frames":3,"twoConsecutiveEqual":true,"sha256":"c9fa15a35bf6269aa79b6072682373366cf9d23e15153d44682a48e8ffee4e0f"},
+    "6q": {"box":{"$ref":"#/sharedValues/5m"},"styles":{"$ref":"#/sharedValues/2k"}},
+    "6r": {"frames":3,"twoConsecutiveEqual":true,"sha256":"542d4febae6b720b406cce5363e35e15880c4b6e56aa7f8207867b6f4568771f"},
+    "6s": {"box":{"x":32,"y":32,"width":256,"height":138.8000030517578},"styles":{"$ref":"#/sharedValues/2x"}},
+    "6t": {"box":{"x":41,"y":33,"width":206,"height":86.39999389648438},"styles":{"$ref":"#/sharedValues/2k"}},
+    "6u": {"box":{"x":255,"y":64.19999694824219,"width":24,"height":24},"fill":"rgb(225, 225, 225)","transform":"matrix(-1, 0, 0, -1, 0, 0)"},
+    "6v": {"box":{"$ref":"#/sharedValues/5s"},"styles":{"$ref":"#/sharedValues/2i"},"hidden":"false"},
+    "6w": {"frames":3,"twoConsecutiveEqual":true,"sha256":"ab21a7306f5df07fdb1cce73dfebeca18feb01d493b46046a7688ca73fdd5430"},
+    "6x": {"box":{"x":632,"y":32,"width":296,"height":84.39999389648438},"styles":{"$ref":"#/sharedValues/2i"}},
+    "6y": {"box":{"$ref":"#/sharedValues/5y"},"styles":{"$ref":"#/sharedValues/2k"}},
+    "6z": {"box":{"x":632,"y":94,"width":296,"height":22.399993896484375},"styles":{"$ref":"#/sharedValues/2i"},"hidden":"false"},
+    "70": {"frames":3,"twoConsecutiveEqual":true,"sha256":"adfd86337450f91b1ee4b86bdcea3b7dd5a269875857e1ba5abb2fdf5eb3cd25"},
+    "71": {"frames":3,"twoConsecutiveEqual":true,"sha256":"44167fe12829e413c18964a007cf125a05458ef94f4e0bff116f54071cf4305a"},
+    "72": {"frames":3,"twoConsecutiveEqual":true,"sha256":"eaddfac84317d00124b77afe66e357a213845279f841d20fa4f384e13bbad25f"},
+    "73": {"frames":3,"twoConsecutiveEqual":true,"sha256":"397a0de708c293c6a2884fbe725781a63dd2c2b4899cc703fd0efc8a62c1fe02"},
+    "74": {"nativeAX":null,"actualNativeKeyboard":true,"actualRelation":true,"independentSecondary":true,"retainedNativeFormValue":true,"collapsedContentInert":true,"contentFocusReturn":true,"outsideFocusNotStolen":true,"shadowRootDisabledFallback":{"$ref":"#/sharedValues/4v"},"neverSubmitsParentForm":true,"cancellation":true,"teardown":{"noDetachedIntent":true,"applicationValueRetained":true}},
+    "75": {"frames":3,"twoConsecutiveEqual":true,"sha256":"f22073961f767182d4c57ae25c0f446bab96b18a074f06d802d408d2efc37d17"},
+    "76": {"frames":3,"twoConsecutiveEqual":true,"sha256":"c2b3f24a6e1bc9dcbe86a984e9411c56844b9fb6cd5886c72dfc92b4ab9e879d"},
+    "77": {"frames":3,"twoConsecutiveEqual":true,"sha256":"eb26d4d386e5dcc019e5f57d513f99be5ba132784effebb1022f5c62b100e5cf"},
+    "78": {"frames":3,"twoConsecutiveEqual":true,"sha256":"8d3c82a0e61f8156987799b225cc66aade29ecf276a34d90e8f39f7147848209"},
+    "79": {"frames":3,"twoConsecutiveEqual":true,"sha256":"a3fcbdc75bb0bafe3d2ccb992f96d333746d5b468aaa66678d81e7bcf1b148a8"},
+    "7a": {"frames":3,"twoConsecutiveEqual":true,"sha256":"b125029947deeefd6e738426f4f4e6a0043f62d281af18c7204f25f084646537"},
+    "7b": {"frames":3,"twoConsecutiveEqual":true,"sha256":"a4ded5f90ef84c61571347af6e7f0cfd392567cf0df4ec1dae84bcfc4655a299"},
+    "7c": {"frames":3,"twoConsecutiveEqual":true,"sha256":"3eca90c497fbddbe70d0aeaa1d24701c1e78f5a1035a071faf26f6b37cdabcec"},
+    "7d": {"frames":3,"twoConsecutiveEqual":true,"sha256":"182ccc112251b42217472c72c2ecbb928cc1f38b41fd7afd88351b0f6ed4c5ae"},
+    "7e": {"frames":3,"twoConsecutiveEqual":true,"sha256":"355928c05c1fbd2717a2370aef095bed8e04004693839b37137636b51fa344ad"},
+    "7f": {"frames":3,"twoConsecutiveEqual":true,"sha256":"00f7b3ab3a1e78ae82debaf97dd5396107efd87ab9a8df9bd219061fea923ef8"},
+    "7g": {"frames":3,"twoConsecutiveEqual":true,"sha256":"34a71fa6085dbf31d8d5567a562cc9af32f7be687daef697e881091698f0da59"},
+    "7h": {"frames":3,"twoConsecutiveEqual":true,"sha256":"846737cf7a3d769bb5d9873c93fbda530bd2dcc21095a01f51caea7978708ac8"},
+    "7i": {"frames":3,"twoConsecutiveEqual":true,"sha256":"aa3850333c8d9aafa08efac5a693953f25d3300a50df5881360395a32238a7fc"},
+    "7j": {"frames":3,"twoConsecutiveEqual":true,"sha256":"70749a7e13b09414a716f117d3d03f2a95d23e821a8c9bf3d01ec9d877a12948"},
+    "7k": {"frames":3,"twoConsecutiveEqual":true,"sha256":"c9fc99462be068071452a7a849a02551e38b67de63e436e736ad390888699548"},
+    "7l": {"frames":3,"twoConsecutiveEqual":true,"sha256":"fcd946a36f9a5d06d8ca4db2dddb5b7a9e0f387f205c4c214c94c537c26aceff"},
+    "7m": {"frames":3,"twoConsecutiveEqual":true,"sha256":"1660b6e8341cb5ae5ac98f90626b65b2773b2c728cfc9634b80ea94a371ef0eb"},
+    "7n": {"frames":3,"twoConsecutiveEqual":true,"sha256":"b702129e83da8922693bccd59b51f78f7caa666d5355d60b5ed4ed3424c5995b"},
+    "7o": {"frames":3,"twoConsecutiveEqual":true,"sha256":"ee7befe2fb81f88f0e3ad64cb850fe44d980ad61df578685f9dd3f2fbb3ea6e0"},
+    "7p": {"frames":3,"twoConsecutiveEqual":true,"sha256":"f7cb89f89d930d7e55fa62d96e5f4207a8968f1e66919af6eb0fe068a359c4be"},
+    "7q": {"frames":3,"twoConsecutiveEqual":true,"sha256":"8eb10e19daa4dfca2440cd3c3c2d63057cf17278eddd2a3090e02f4e57d53d7f"},
+    "7r": {"frames":3,"twoConsecutiveEqual":true,"sha256":"4f76ef9e0ca7e8c69600b6dd67bd1f5b86c17130c1a14682c3e007ff8f9f623f"},
+    "7s": {"frames":3,"twoConsecutiveEqual":true,"sha256":"22656c1f1349c3869e601901fe1751c084bb278ce7b9dc2da5345e4ae84a4568"},
+    "7t": {"frames":3,"twoConsecutiveEqual":true,"sha256":"555ec172e411b4e40f3bc99a97d7da06d3732462878f8a9e7513983d4849d515"},
+    "7u": {"frames":3,"twoConsecutiveEqual":true,"sha256":"e7395af56ab00fc034a7af276f10e3fbcf6555b4b9b945fac73f5a57e8a04039"},
+    "7v": {"frames":3,"twoConsecutiveEqual":true,"sha256":"ded873ba09c4f1c14aad82d586f6169f04ae36aa79afafeb4d8017892a7e47b1"},
+    "7w": {"frames":3,"twoConsecutiveEqual":true,"sha256":"e6c53a8021a18effddeb2f879a8ad2de4085621bc41c9fbe4325b50324d7cdd3"}
+  }
+}

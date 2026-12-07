@@ -1,0 +1,146 @@
+import {html, nothing} from 'lit';
+import {parseDocument, stringify as writeYaml} from 'yaml';
+import '@vypdev/ha-ui/theme.css';
+import {buttonState} from '@vypdev/ha-ui/button-contracts';
+import {sectionCardEditorState, sectionSizePickerState, sectionsState, type SectionCardSize} from '@vypdev/ha-ui/sections-contracts';
+import type {SectionCardEditorEvent} from '@vypdev/ha-ui/sections';
+import {catalogExample} from './catalog-example.js';
+import {catalogSettings} from './catalog-state.js';
+import type {SectionsArgs} from './sections.example.js';
+import {closedTileGroups, initialConfiguration, readTileConfiguration, renderConfiguredTile,
+  renderTileConfiguration, type TileConfiguration, type TilePreview} from './tile-configuration.js';
+import {renderTileVisibility, tileVisibilityReadings} from './tile-visibility.js';
+import {activeViewerConditions, evaluateTileVisibility, readTileRules, serializeTileRules, type TileVisibilityRule} from './tile-visibility-rules.js';
+import {tileVisibilityEnvironment} from './tile-visibility-environment.js';
+import {evaluateDemoServerRule,type ServerConditionEvaluator} from './tile-visibility-server-demo.js';
+
+const copy = {
+  en: {
+    title: 'Tile card configuration', edit: 'Edit tile', code: 'Card configuration code',
+    invalid: 'Enter a valid configuration for this tile.',
+    labels: {recommendation: '6 columns × 2 rows'},
+    picker: {columns: 'Width', rows: 'Height', autoHeight: 'Fit height to content'},
+  },
+  es: {
+    title: 'Configuración de tarjeta Mosaico',
+    edit: 'Editar mosaico', code: 'Código de configuración de la tarjeta',
+    invalid: 'Introduce una configuración válida para este mosaico.',
+    labels: {
+      configuration: 'Configuración', visibility: 'Visibilidad', layout: 'Diseño', recommended: 'Utilizar el tamaño recomendado',
+      recommendation: '6 columnas × 2 filas', autoHeightHelp: 'Ajustar la altura de la tarjeta a su contenido',
+      fullWidthHelp: 'Ocupa siempre todo el ancho de la sección, independientemente de su tamaño', preview: 'Vista previa',
+      showCode: 'Mostrar editor de código', showVisual: 'Mostrar editor visual', close: 'Cerrar',
+      cancel: 'Cancelar', save: 'Guardar', saving: 'Guardando…',
+    },
+    picker: {columns: 'Ancho', rows: 'Altura', precision: 'Ajuste preciso', autoHeight: 'Ajustar altura al contenido', fullWidth: 'Ancho completo'},
+  },
+};
+
+interface TileDraft {
+  readonly config: TileConfiguration;
+  readonly size: SectionCardSize | null;
+  readonly visibility: readonly TileVisibilityRule[];
+}
+
+interface ExampleModel {
+  readonly saved: TileDraft;
+  readonly draft: TileDraft;
+  readonly open: boolean;
+  readonly codeText: string | null;
+  readonly invalidCode: boolean;
+  readonly groups: typeof closedTileGroups;
+  readonly actionMenuOpen: boolean;
+  readonly preview: TilePreview;
+  readonly dashboard: TilePreview;
+  readonly nextRule: number;
+}
+
+const defaultPreview: TilePreview = {level: 55, showInfo: false, cover: 'closed',
+  lastChanged: Date.UTC(2026, 11, 7, 9, 15, 24), lastUpdated: Date.UTC(2026, 11, 7, 9, 18, 30)};
+
+export function renderCardEditor(args: SectionsArgs, context: {globals: Record<string, unknown>}) {
+  const {locale, theme, motion} = catalogSettings(context.globals);
+  const text = copy[locale];
+  const recommendation = sectionSizePickerState({columnCount: 48, minRows: 2, autoRows: 2, labels: text.picker});
+  const config = {...initialConfiguration, vertical: args.editorPanel === 'layout'};
+  const original: TileDraft = {config, size: args.double ? recommendation.size : null, visibility: []};
+  const controls: ExampleModel = {saved: original, draft: original, open: false, codeText: null, invalidCode: false,
+    groups: closedTileGroups, actionMenuOpen: false, preview: defaultPreview, dashboard: defaultPreview, nextRule:1};
+  const environment = tileVisibilityEnvironment();
+  return catalogExample(controls, (model, update) => {
+    const {saved, draft, open, codeText, invalidCode} = model;
+    const configWithVisibility = (item: TileDraft) => ({...item.config, visibility:serializeTileRules(item.visibility)});
+    const dirty = JSON.stringify(configWithVisibility(saved)) !== JSON.stringify(configWithVisibility(draft))
+      || saved.size?.columns !== draft.size?.columns || saved.size?.rows !== draft.size?.rows;
+    const previewReadings = tileVisibilityReadings(model.preview);
+    const viewer = environment.context();
+    const previewServer: ServerConditionEvaluator = rule => evaluateDemoServerRule(rule,viewer.now,model.preview.level>0);
+    const dashboardServer: ServerConditionEvaluator = rule => evaluateDemoServerRule(rule,viewer.now,model.dashboard.level>0);
+    environment.observe(activeViewerConditions(open ? draft.visibility : saved.visibility), () => update(model));
+    const invalidVisibility = evaluateTileVisibility(draft.visibility, previewReadings, viewer, previewServer) === 'invalid';
+    const dashboardVisible = open || evaluateTileVisibility(saved.visibility, tileVisibilityReadings(model.dashboard), viewer, dashboardServer) === 'visible';
+    const edit = (patch: Partial<TileConfiguration>) => {
+      update({...model, actionMenuOpen: false, draft: {...draft, config: {...draft.config, ...patch}}, codeText: null, invalidCode: false});
+    };
+    const onRequest = (event: SectionCardEditorEvent) => {
+      const {detail} = event;
+      if (detail.type === 'layout') {
+        update({...model, draft: {...draft, size: detail.size}});
+      } else {
+        const accepted = detail.action === 'confirm' ? draft : saved;
+        update({...model, saved: accepted, draft: accepted, open: false, codeText: null, invalidCode: false});
+      }
+    };
+    const editCode = (event: InputEvent) => {
+      const next = (event.currentTarget as HTMLTextAreaElement).value;
+      try {
+        const document = parseDocument(next);
+        if (document.errors.length || document.warnings.length) throw new Error('Invalid card YAML');
+        const values:unknown = document.toJS({maxAliasCount:0});
+        update({...model, codeText: next, draft: {...draft, config: readTileConfiguration(values, locale),
+          visibility:readTileRules(values)}, invalidCode:false});
+      } catch {
+        update({...model, codeText: next, invalidCode: true});
+      }
+    };
+    const tile = (configuration: TileDraft, port: 'dashboard' | 'preview') => {
+      const actual = configuration.size ?? recommendation.size;
+      const columns = actual.columns === 'full' ? 12 : Math.min(12, actual.columns);
+      const items = configuration.config.entity === null ? [] : [{id: 'tile', columns, compactColumns: columns,
+        rows: actual.rows === 'auto' ? 0 : actual.rows}];
+      return html`<vyp-ha-sections .state=${sectionsState({items})}>
+        ${renderConfiguredTile(configuration.config, locale, model[port], state => update({...model, [port]: state}))}
+      </vyp-ha-sections>`;
+    };
+    return html`<section data-vyp-ha-context="standalone" data-vyp-ha-profile="accessible" data-vyp-ha-theme=${theme} data-vyp-ha-motion=${motion}
+      lang=${locale} dir=${args.rtl ? 'rtl' : nothing}>
+      ${dashboardVisible ? tile(saved, 'dashboard') : nothing}
+      <vyp-ha-button .state=${buttonState({label: text.edit, variant: 'primary'})}
+        style=${theme === 'dark' ? '--vyp-ha-primary:#90caf9;--vyp-ha-on-accent:#141414' : '--vyp-ha-primary:#006fae;--vyp-ha-on-accent:#fff'}
+        @ha-press-request=${(event: Event) => {
+          // Pointer activation in Safari does not necessarily focus the launcher.
+          (event.currentTarget as HTMLElement).focus({preventScroll: true});
+          update({...model, draft: saved, open: true, groups: closedTileGroups, actionMenuOpen: false,
+            preview: {...model.dashboard, showInfo: false}});
+        }}></vyp-ha-button>
+      <vyp-ha-section-card-editor
+        .state=${sectionCardEditorState({title: text.title, size: draft.size, picker: recommendation,
+          initialPanel: args.editorPanel, codeEnabled: true, dirty,
+          saveDisabled: draft.config.entity === null || invalidCode || invalidVisibility, labels: text.labels})}
+        .open=${open} @ha-section-card-editor-request=${onRequest}>
+        ${renderTileConfiguration({config: draft.config, locale, groups: model.groups, actionMenuOpen: model.actionMenuOpen,
+          setActionMenuOpen: actionMenuOpen => update({...model, actionMenuOpen}), update: edit,
+          expand: (group, expanded) => update({...model, groups: {...model.groups, [group]: expanded}})})}
+        ${renderTileVisibility({locale, rules:draft.visibility, readings:previewReadings, viewer, evaluateServer:previewServer, freshId:'rule-' + model.nextRule,
+          update:visibility => update({...model, draft:{...draft, visibility}, nextRule:model.nextRule+1, codeText:null, invalidCode:false})})}
+        <div slot="code">
+          <textarea aria-label=${text.code} aria-invalid=${String(invalidCode)} rows="6"
+            style="box-sizing:border-box;width:100%;font-family:var(--code-font-family,monospace);color:inherit;background:var(--card-background-color)"
+            .value=${codeText ?? writeYaml(configWithVisibility(draft),{aliasDuplicateObjects:false})} @input=${editCode}></textarea>
+          ${invalidCode ? html`<p role="alert">${text.invalid}</p>` : nothing}
+        </div>
+        <div slot="preview">${tile(draft, 'preview')}</div>
+      </vyp-ha-section-card-editor>
+    </section>`;
+  }, environment);
+}
