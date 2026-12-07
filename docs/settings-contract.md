@@ -68,8 +68,11 @@ field. The coordinates stack when the dialog content is 400 px wide or less.
 
 The [General settings composition](../stories/settings-general.example.ts)
 shows the Zones workflow with an offline Leaflet demo and application-owned
-coordinates. It validates editing by map and numeric fields, keeps the draft on
-save errors and updates the general settings preview after a successful save.
+coordinates. The location editor looks up sample addresses, places the result
+on the map, and keeps the radius field and map handle synchronized. The handle
+accepts drag and arrow-key input. Home name belongs to its own settings card.
+The recipe keeps the location draft on save errors and updates the general
+settings preview after a successful save.
 The example also shows independent name and region saves and the confirmation
 for converting units of existing entities. The package stylesheet accepts an
 application-provided map element without adding a mapping runtime or tile service.
@@ -96,5 +99,10 @@ passed the 54 independent settings-row comparisons, four installed bindings,
 three production SSR shells and full catalog. The informational row adds 18
 exact comparisons with the original component across three engines and both
 themes. The [General settings evidence](evidence/native-ui-kit.json) records
-the measured layout of all three original cards. Full-page pixel comparisons,
-physical mobile and Companion checks are pending.
+the measured layout of all three original cards. A replay against Frontend
+20261125.4 compared the complete cards in three engines at 360 and 1728 CSS
+pixels in English light and Spanish dark. All 36 card widths and heights
+matched. The captured cards still differ in text and paint, with the largest
+differences in the map preview. The installed workflow passed in Chromium,
+Firefox and WebKit and in simulated iPhone WebKit.
+[Settings workflow evidence](evidence/ha-settings-installed-workflow.json)

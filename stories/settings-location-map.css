@@ -45,3 +45,23 @@ vyp-catalog-location-map .leaflet-bar a {
   background: var(--text-primary-color);
   clip-path: polygon(50% 4%, 100% 47%, 86% 47%, 86% 95%, 60% 95%, 60% 65%, 40% 65%, 40% 95%, 14% 95%, 14% 47%, 0 47%);
 }
+
+.location-map-resize-handle {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: ew-resize;
+}
+
+.location-map-resize-handle[hidden] { display: none; }
+.location-map-resize-handle:focus-visible { outline: 2px solid var(--ha-color-focus); }
+.location-map-resize-handle::before {
+  content: '';
+  box-sizing: border-box;
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--primary-color);
+  background: var(--card-background-color);
+  box-shadow: var(--ha-box-shadow-s);
+}

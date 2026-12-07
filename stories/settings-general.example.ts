@@ -8,7 +8,7 @@ import type {CheckboxChangeEvent} from '@vypdev/ha-ui/checkbox';
 import {dialogState} from '@vypdev/ha-ui/dialog-contracts';
 import type {DialogRequestEvent} from '@vypdev/ha-ui/dialog';
 import {textFieldState} from '@vypdev/ha-ui/field-contracts';
-import type {FieldValueEvent} from '@vypdev/ha-ui/field';
+import type {FieldValueEvent,HaTextField} from '@vypdev/ha-ui/field';
 import {interactiveRowState} from '@vypdev/ha-ui/interactive-row-contracts';
 import type {HaInteractiveRow} from '@vypdev/ha-ui/interactive-row';
 import {numberFieldState} from '@vypdev/ha-ui/number-field-contracts';
@@ -25,7 +25,7 @@ import {exampleLocation,registerCatalogLocationMap,type ZoneLocation} from './se
 type RegionPicker = 'timeZone' | 'currency' | 'country' | 'language';
 type Units = 'metric' | 'us_customary';
 type Region = Readonly<Record<RegionPicker, string> & {elevation: number | null; units: Units}>;
-type ZoneDraft = Readonly<{name:string; latitude:number|null; longitude:number|null; radius:number|null}>;
+type ZoneDraft = Readonly<{latitude:number|null; longitude:number|null; radius:number|null}>;
 type SaveRequest = {scope: 'name'; name: string} | {scope: 'region'; region: Region; updateUnits: boolean}
   | {scope:'location'; name:string; location:ZoneLocation};
 type SaveSettings = (request: SaveRequest) => Promise<void>;
@@ -39,7 +39,9 @@ const copy = {
     updateUnits: 'Update the units of existing entities', unitHelp: 'Converts compatible existing entities to the selected unit system.',
     confirmUnits: 'Update existing units?', confirmHelp: 'Compatible entities will switch to the new units when you save.', update: 'Update',
     edit: 'Edit', zones: 'Zones', back: 'Back to general settings', editMap: 'Home zone map',
-    latitude: 'Latitude', longitude: 'Longitude', radius: 'Radius', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
+    latitude: 'Latitude', longitude: 'Longitude', radius: 'Radius', mapRadius: 'Zone radius', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
+    address: 'Search address', findAddress: 'Search', places: 'Search results', noPlaces: 'No matching places.',
+    searchHelp: 'Search uses the offline locations available in this example.',
     cancel: 'Cancel', close: 'Close', save: 'Save', saving: 'Saving…', savedLocation: 'Home location saved.',
     savedName: 'Home name saved.', savedRegion: 'Regional settings saved.', failed: 'The settings could not be saved. Try again.',
     initialName: 'Example home',
@@ -52,7 +54,9 @@ const copy = {
     updateUnits: 'Actualizar las unidades de las entidades existentes', unitHelp: 'Convierte las entidades compatibles al sistema de unidades elegido.',
     confirmUnits: '¿Actualizar las unidades existentes?', confirmHelp: 'Las entidades compatibles usarán las nuevas unidades al guardar.', update: 'Actualizar',
     edit: 'Editar', zones: 'Zonas', back: 'Volver a Ajustes generales', editMap: 'Mapa de la zona Casa',
-    latitude: 'Latitud', longitude: 'Longitud', radius: 'Radio', zoomIn: 'Acercar', zoomOut: 'Alejar',
+    latitude: 'Latitud', longitude: 'Longitud', radius: 'Radio', mapRadius: 'Radio de la zona', zoomIn: 'Acercar', zoomOut: 'Alejar',
+    address: 'Buscar dirección', findAddress: 'Buscar', places: 'Resultados de búsqueda', noPlaces: 'No hay ubicaciones que coincidan.',
+    searchHelp: 'El mapa usa ubicaciones de ejemplo sin conexión.',
     cancel: 'Cancelar', close: 'Cerrar', save: 'Guardar', saving: 'Guardando…', savedLocation: 'Ubicación del hogar guardada.',
     savedName: 'Nombre del hogar guardado.', savedRegion: 'Ajustes de región guardados.', failed: 'No se pudieron guardar los ajustes. Vuelve a intentarlo.',
     initialName: 'Hogar de ejemplo',
@@ -77,6 +81,14 @@ const catalogs: Record<'en' | 'es', Record<RegionPicker, readonly Choice[]>> = {
   },
 };
 
+const places = [
+  {id:'plaza-mayor',title:'Plaza Mayor',latitude:40.4154,longitude:-3.7074},
+  {id:'retiro',title:'Parque del Retiro',latitude:40.4153,longitude:-3.6845},
+  {id:'sol',title:'Puerta del Sol',latitude:40.4169,longitude:-3.7035},
+] as const;
+const searchText = (value:string) => value.trim().normalize('NFD').replace(/\p{Mark}/gu,'').toLowerCase();
+const magnifier = html`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6"></circle><path d="m14.5 14.5 5.5 5.5"></path></svg>`;
+
 type Notice = Readonly<{text:string; tone:'status' | 'alert'}>;
 interface GeneralModel {
   readonly name: string;
@@ -86,6 +98,8 @@ interface GeneralModel {
   readonly updateUnits: boolean;
   readonly location: ZoneLocation;
   readonly draftLocation: ZoneDraft;
+  readonly address: string;
+  readonly foundPlaces: readonly (typeof places[number])[] | null;
   readonly view: 'settings' | 'zones';
   readonly dialog: 'units' | 'location' | null;
   readonly pending: Readonly<Record<SaveRequest['scope'], boolean>>;
@@ -106,7 +120,7 @@ export function renderGeneralSettings(args: GeneralSettingsArgs, context: {globa
     {value:'us_customary',label:text.fahrenheit,description:text.customary}];
   const controls: GeneralModel = {
     name:text.initialName,savedName:text.initialName,region:{timeZone:'Europe/Madrid',elevation:125,units:'metric',currency:'EUR',country:'ES',language:locale},
-    savedUnits:'metric',updateUnits:true,location:exampleLocation,draftLocation:{name:text.initialName,...exampleLocation},
+    savedUnits:'metric',updateUnits:true,location:exampleLocation,draftLocation:exampleLocation,address:'',foundPlaces:null,
     view:'settings',dialog:null,pending:{name:false,region:false,location:false},notice:null,locationError:false,
   };
   let current = controls;
@@ -131,7 +145,7 @@ export function renderGeneralSettings(args: GeneralSettingsArgs, context: {globa
         if (request.scope === 'name') finish({savedName:request.name,notice:{tone:'status',text:text.savedName}});
         else if (request.scope === 'region') finish({savedUnits:request.region.units,notice:{tone:'status',text:text.savedRegion}});
         else {
-          finish({name:request.name,savedName:request.name,location:request.location,dialog:null,
+          finish({location:request.location,dialog:null,
             notice:{tone:'status',text:text.savedLocation}});
           focusButton('[data-zone-home]');
         }
@@ -154,19 +168,29 @@ export function renderGeneralSettings(args: GeneralSettingsArgs, context: {globa
     const saveButton = (scope: SaveRequest['scope']) => html`<vyp-ha-button slot="actions" type="submit"
       .state=${buttonState({label:text.save,variant:'filled',loading:model.pending[scope],loadingLabel:text.saving})}></vyp-ha-button>`;
     const showLocationEditor = () => change({view:'zones',dialog:'location',
-      draftLocation:{name:current.savedName,...current.location},notice:null,locationError:false});
+      draftLocation:current.location,address:'',foundPlaces:null,notice:null,locationError:false});
     const editLocation = (patch:Partial<ZoneDraft>) => change({draftLocation:{...current.draftLocation,...patch},locationError:false});
+    const findPlaces = (event:SubmitEvent) => {
+      event.preventDefault();
+      if (current.pending.location) return;
+      const query = searchText(current.address);
+      change({foundPlaces:query ? places.filter(place=>searchText(place.title+' Madrid').includes(query)) : null});
+    };
+    const pickPlace = ({latitude,longitude}:typeof places[number]) => {
+      change({draftLocation:{...current.draftLocation,latitude,longitude},foundPlaces:null,locationError:false});
+      container.querySelector<HaTextField>('[data-location-search]')?.focus({preventScroll:true});
+    };
     const draft = model.draftLocation;
-    const zoneChanged = Object.entries({name:model.savedName,...model.location}).some(([key,value])=>draft[key as keyof ZoneDraft]!==value);
+    const zoneChanged = Object.entries(model.location).some(([key,value])=>draft[key as keyof ZoneDraft]!==value);
     const bounds: readonly (readonly [number|null,number,number])[] = [
       [draft.latitude,-90,90],[draft.longitude,-180,180],[draft.radius,1,Infinity],
     ];
     const coordinatesValid = bounds.every(([value,min,max])=>value!==null && value>=min && value<=max);
-    const zoneValid = draft.name.trim().length>0 && coordinatesValid;
     const closeDialog = (event: DialogRequestEvent) => {
       if (model.pending.location) return;
       if (event.detail.action === 'confirm' && model.dialog === 'location') {
-        void persist({scope:'location',name:draft.name,location:{latitude:draft.latitude!,longitude:draft.longitude!,radius:draft.radius!}});
+        if (coordinatesValid && zoneChanged) void persist({scope:'location',name:current.savedName,
+          location:{latitude:draft.latitude!,longitude:draft.longitude!,radius:draft.radius!}});
         return;
       }
       const restoreZoneFocus = model.dialog==='location';
@@ -178,9 +202,9 @@ export function renderGeneralSettings(args: GeneralSettingsArgs, context: {globa
       change({view:'settings'});
       focusButton('[data-location-edit]');
     };
-    const zoneMap = (location:ZoneLocation,classes:string,label:string,onMove?: (lat:number,lng:number)=>void) =>
+    const zoneMap = (location:ZoneLocation,classes:string,label:string,onMove?: (lat:number,lng:number)=>void,onResize?: (radius:number)=>void) =>
       html`<vyp-catalog-location-map class=${classes} role="region" aria-label=${label}
-        .state=${{...location,zoomIn:text.zoomIn,zoomOut:text.zoomOut,onMove}}></vyp-catalog-location-map>`;
+        .state=${{...location,zoomIn:text.zoomIn,zoomOut:text.zoomOut,resizeLabel:text.mapRadius,onMove,onResize}}></vyp-catalog-location-map>`;
     const coordinate = (key:'latitude'|'longitude'|'radius',min:number,max?:number) =>
       html`<vyp-ha-number-field .state=${numberFieldState({label:text[key],min,max,
         unit:key==='radius'?text.meters:'',step:'any',hideSpinButtons:true,required:true})}
@@ -203,7 +227,19 @@ export function renderGeneralSettings(args: GeneralSettingsArgs, context: {globa
         .general-settings-zone-list .location-map-marker {inline-size:40px;block-size:40px;}
         .general-settings-zone-list .location-map-marker::before {inline-size:20px;block-size:20px;}
         .general-settings-zone-dialog {--dialog-content-padding:14px 24px 24px;}
-        .general-settings-zone-name {display:block;margin-block-end:48px;--ha-input-empty-hint-height:0px;}
+        .general-settings-zone-lookup {margin-block-end:var(--ha-space-6,24px);}
+        @container (max-width:400px) {
+          .general-settings-zone-lookup {margin-block-end:calc(var(--ha-space-6,24px) - 2px);}
+        }
+        .general-settings-zone-query {position:relative;}
+        .general-settings-zone-query vyp-ha-field {--ha-input-empty-hint-height:0px;}
+        .general-settings-zone-query vyp-ha-field::part(input) {padding-inline:34px 50px;}
+        .general-settings-zone-query vyp-ha-field::part(label) {inset-inline-start:34px;}
+        .general-settings-zone-query > svg {position:absolute;inset-inline-start:9px;inset-block-start:19px;pointer-events:none;}
+        .general-settings-zone-query vyp-ha-button {position:absolute;inset-inline-end:4px;inset-block-start:6px;}
+        .general-settings-zone-search-help {font-size:var(--ha-font-size-xs,10px);color:var(--secondary-text-color);margin:8px 0 0;}
+        .general-settings-zone-places {padding:0;margin:8px 0 0;list-style:none;border:1px solid var(--divider-color);
+          border-radius:var(--ha-border-radius-sm,4px);}
         .general-settings-zone-error {margin:0;color:var(--error-color);}
       </style>
       ${model.view==='settings' ? html`<div class="ha-settings-page">
@@ -262,14 +298,27 @@ export function renderGeneralSettings(args: GeneralSettingsArgs, context: {globa
         @ha-dialog-request=${closeDialog}></vyp-ha-dialog>` : nothing}
       ${model.dialog==='location' ? html`<vyp-ha-dialog class="general-settings-zone-dialog" .open=${true}
         .state=${dialogState({title:text.edit+' '+model.savedName,kind:'standard',width:'medium',cancelLabel:text.cancel,
-          closeLabel:text.close,confirmLabel:text.save,confirmDisabled:!zoneValid||!zoneChanged,pending:model.pending.location,
+          closeLabel:text.close,confirmLabel:text.save,confirmDisabled:!coordinatesValid||!zoneChanged,pending:model.pending.location,
           pendingLabel:text.saving,guardDismiss:zoneChanged||model.pending.location})} @ha-dialog-request=${closeDialog}>
         <div class="ha-settings-zone-fields">
-          <vyp-ha-field class="general-settings-zone-name" .state=${textFieldState({label:text.name,required:true,maxLength:128})}
-            .value=${draft.name} .disabled=${model.pending.location}
-            @ha-value-request=${(event:FieldValueEvent)=>editLocation({name:event.detail.value})}></vyp-ha-field>
+          <form class="general-settings-zone-lookup" role="search" aria-label=${text.findAddress} @submit=${findPlaces}>
+            <div class="general-settings-zone-query">
+              <vyp-ha-field data-location-search .state=${textFieldState({label:text.address,maxLength:256})}
+                .value=${model.address} .disabled=${model.pending.location}
+                @ha-value-request=${(event:FieldValueEvent)=>change({address:event.detail.value,foundPlaces:null})}></vyp-ha-field>
+              ${magnifier}
+              <vyp-ha-button type="submit" .state=${buttonState({label:text.findAddress,variant:'plain',iconOnly:true})}
+                .disabled=${model.pending.location}><span slot="leading">${magnifier}</span></vyp-ha-button>
+            </div>
+            ${model.foundPlaces?.length ? html`<ul class="general-settings-zone-places" aria-label=${text.places}>
+              ${model.foundPlaces.map(place=>html`<li><vyp-ha-interactive-row .state=${interactiveRowState({id:place.id,label:place.title,disabled:model.pending.location})}
+                @ha-row-request=${()=>pickPlace(place)}></vyp-ha-interactive-row></li>`)}
+            </ul>` : model.foundPlaces ? html`<p role="status">${text.noPlaces}</p>` : nothing}
+            <p class="general-settings-zone-search-help">${text.searchHelp}</p>
+          </form>
           ${zoneMap(coordinatesValid ? {latitude:draft.latitude!,longitude:draft.longitude!,radius:draft.radius!} : model.location,
-            'ha-settings-zone-map',text.editMap,model.pending.location ? undefined : (latitude,longitude)=>editLocation({latitude,longitude}))}
+            'ha-settings-zone-map',text.editMap,model.pending.location ? undefined : (latitude,longitude)=>editLocation({latitude,longitude}),
+            model.pending.location ? undefined : radius=>editLocation({radius}))}
           <div class="ha-settings-zone-coordinates">
             ${coordinate('latitude',-90,90)}${coordinate('longitude',-180,180)}
           </div>
