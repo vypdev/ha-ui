@@ -36,7 +36,7 @@ export type ContextRule =
   | {readonly condition: 'time'; readonly after: string | null; readonly before: string | null; readonly weekdays: readonly Weekday[]}
   | {readonly condition: 'user'; readonly users: readonly string[]}
   | {readonly condition: 'location'; readonly target: LocationTarget | null; readonly locations: readonly string[] | null;
-      readonly match_mode: LocationMatch; readonly away: boolean};
+      readonly match_mode: LocationMatch; readonly away: boolean; readonly migratedFromLocations?: true};
 
 type Location = {readonly state: string; readonly activeZone: string | null; readonly zones: readonly string[]};
 export interface ViewerContext {
@@ -46,6 +46,17 @@ export interface ViewerContext {
   readonly location: Location | null;
   readonly registry: Readonly<Record<TargetKey, Readonly<Record<string, readonly string[]>>>>;
 }
+
+export const demoZones = {
+  'zone.home':{name:'Home', passive:false},
+  'zone.office':{name:'Office', passive:false},
+  'zone.neighborhood':{name:'Neighborhood', passive:true},
+};
+export const demoZoneNames = Object.fromEntries(Object.entries(demoZones).map(([id, zone]) => [id, zone.name]));
+export const demoLocationRegistry: ViewerContext['registry'] = {
+  entity_id:Object.fromEntries(Object.keys(demoZones).map(id => [id, [id]])),
+  area_id:{study:['zone.office']}, floor_id:{ground:['zone.home']}, label_id:{nearby:['zone.neighborhood']}, device_id:{},
+};
 
 export function newContextRule(condition: ContextRule['condition']): ContextRule {
   switch (condition) {
@@ -136,7 +147,14 @@ function seconds(time: string): number {
 }
 
 function zonesFor(target: TargetFields, registry: ViewerContext['registry']): Set<string> {
-  return new Set(targetKeys.flatMap(key => (target[key] ?? []).flatMap(id => registry[key][id] ?? [])));
+  return new Set(targetKeys.flatMap(key => (target[key] ?? []).flatMap(id =>
+    Object.hasOwn(registry[key], id) ? registry[key][id] : [])));
+}
+
+export function resolveContextZones(target: LocationTarget, registry: ViewerContext['registry']): ReadonlySet<string> {
+  const selected = zonesFor(target, registry);
+  for (const zone of zonesFor(target.exclude ?? {}, registry)) selected.delete(zone);
+  return selected;
 }
 
 export function evaluateContextRule(rule: ContextRule, viewer?: ViewerContext): 'visible' | 'hidden' | 'unknown' | 'invalid' {
@@ -161,8 +179,7 @@ export function evaluateContextRule(rule: ContextRule, viewer?: ViewerContext): 
       if (!location) return 'hidden';
       if (rule.locations?.includes(location.state) || (rule.away && location.state === 'not_home')) return 'visible';
       if (!rule.target) return 'hidden';
-      const selected = zonesFor(rule.target, registry);
-      for (const zone of zonesFor(rule.target.exclude ?? {}, registry)) selected.delete(zone);
+      const selected = resolveContextZones(rule.target, registry);
       const candidates = rule.match_mode === 'active_zone' || !location.zones.length
         ? location.activeZone === null ? [] : [location.activeZone] : location.zones;
       return outcome(candidates.some(zone => selected.has(zone)));

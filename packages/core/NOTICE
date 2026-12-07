@@ -1,5 +1,12 @@
 ha-ui authored source: Copyright 2026 vypdev, MIT license (see LICENSE).
 
+The location-condition migration adapts Home Assistant frontend 20261125.4,
+including its character substitutions for unresolved zone names, Apache License 2.0:
+https://github.com/home-assistant/frontend/blob/20261125.4/src/panels/lovelace/editor/conditions/types/ha-card-condition-location.ts
+https://github.com/home-assistant/frontend/blob/20261125.4/src/common/string/slugify.ts
+The helper takes caller-supplied zone names and returns a standalone preview.
+See LICENSES/Home-Assistant-Apache-2.0.txt.
+
 The Sections size picker's two-axis layout and preview geometry adapt
 Home Assistant frontend 20261125.4, Apache License 2.0:
 https://github.com/home-assistant/frontend/blob/20261125.4/src/components/ha-grid-size-picker.ts

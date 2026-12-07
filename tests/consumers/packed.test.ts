@@ -168,10 +168,14 @@ import {dialogState,dialogRequestDetail,type DialogAction} from '@vypdev/ha-ui/d
 import {cardState,type CardHeadingLevel} from '@vypdev/ha-ui/card-contracts';
 import {gridState,rowState,type GridState} from '@vypdev/ha-ui/layout-contracts';
 import {feedbackState,type FeedbackState} from '@vypdev/ha-ui/feedback-contracts';
-import {subscribeHomeAssistantCondition,type ConditionAbortSignal} from '@vypdev/ha-ui';
+import {migrateLegacyLocationCondition,subscribeHomeAssistantCondition,type ConditionAbortSignal,type MigratedLocationCondition} from '@vypdev/ha-ui';
+import {migrateLegacyLocationCondition as migrateFromSubpath} from '@vypdev/ha-ui/visibility-contracts';
 import {compileHomeAssistantVisibility,watchHomeAssistantVisibility,type HomeAssistantVisibilitySnapshot} from '@vypdev/ha-ui/visibility-live';
 const lifecycle:ConditionAbortSignal={aborted:false,addEventListener(){},removeEventListener(){}};
 await (await subscribeHomeAssistantCondition({subscribeMessage:async()=>()=>{}},{condition:'template'},()=>{},lifecycle))();
+const location: MigratedLocationCondition=migrateLegacyLocationCondition({locations:['not_home','Workshop']},{'zone.work':'Workshop'});
+if(migrateFromSubpath!==migrateLegacyLocationCondition||location.match_mode!=='active_zone'||
+  !location.away||location.target.entity_id?.[0]!=='zone.work')throw Error('Expected pure location migration from both exports');
 const live=watchHomeAssistantVisibility({plan:compileHomeAssistantVisibility([{condition:'screen'}]),
   evaluateClient:()=>true,onResult:(snapshot:HomeAssistantVisibilitySnapshot)=>{if(snapshot.visibility!=='visible')throw Error('Expected local visibility');}});
 await live.dispose();

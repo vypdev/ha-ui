@@ -1,11 +1,6 @@
-import {evaluateContextRule,type ContextRule,type ViewerContext} from './tile-visibility-context.js';
+import {demoLocationRegistry,evaluateContextRule,type ContextRule,type ViewerContext} from './tile-visibility-context.js';
 import type {SunRule} from './tile-visibility-server-rules.js';
 import {evaluateDemoServerRule} from './tile-visibility-server-demo.js';
-
-const registry: ViewerContext['registry'] = {
-  entity_id:{'zone.home':['zone.home'], 'zone.office':['zone.office'], 'zone.neighborhood':['zone.neighborhood']},
-  area_id:{study:['zone.office']}, floor_id:{ground:['zone.home']}, label_id:{nearby:['zone.neighborhood']}, device_id:{},
-};
 
 const resident = {state:'home', activeZone:'zone.home', zones:['zone.home', 'zone.neighborhood']};
 type TimedRule = Extract<ContextRule,{condition:'time'}> | SunRule;
@@ -19,7 +14,7 @@ class CatalogVisibilityEnvironment extends HTMLElement {
   #signature = '';
 
   context(): ViewerContext {
-    return {user:'resident', location:resident, registry, now:new Date(), matchesMedia:query => window.matchMedia(query).matches};
+    return {user:'resident', location:resident, registry:demoLocationRegistry, now:new Date(), matchesMedia:query => window.matchMedia(query).matches};
   }
 
   observe(rules: readonly (ContextRule | SunRule)[], refresh: () => void): void {

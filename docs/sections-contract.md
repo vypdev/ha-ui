@@ -351,6 +351,14 @@ fields. The sample evaluates literal Boolean templates and uses fixed solar
 times and a small registry. Saving applies visibility to the sample dashboard
 and leaves the draft preview available while editing.
 
+To preview a legacy location rule, call `migrateLegacyLocationCondition()` from
+`@vypdev/ha-ui/visibility-contracts` with its `locations` and optional `away`,
+plus a record of registered zone entity IDs and their configured friendly names.
+Use `undefined` for names unavailable in the current connection state. The helper
+uses the native active-zone match mode and retains unresolved names as target
+IDs. Keep the saved rule until the user actually edits a location field, and
+let them review unresolved targets before saving.
+
 The Template condition in the example uses the CodeMirror Jinja editor. Search,
 replacement, undo and redo work in the inline and expanded views. Both views
 edit the same condition draft and keep its selection and history when switching.

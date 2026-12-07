@@ -337,6 +337,16 @@ async function tileViewerVisibility(page:Page, origin:string) {
  await visibility(true).waitFor();
  geometry.user=await panel('Usuario');
  await add('Ubicación');
+ const locationFields=await page.locator('.visibility-location').evaluate(form=>Array.from(form.children,field=>{
+  const {width,height,y}=field.getBoundingClientRect();
+  return {width,height,y};
+ }));
+ assert.deepEqual(locationFields.map(field=>field.width),[464,464,464]);
+ const nativeLocationHeights=[130.3984375,193.5859375,104.7734375];
+ for (const [index,field] of locationFields.entries()) {
+  assert.ok(Math.abs(field.height-nativeLocationHeights[index])<.125);
+  if(index) assert.ok(Math.abs(field.y-locationFields[index-1].y-locationFields[index-1].height-24)<.125);
+ }
  await page.getByRole('button',{name:'Añadir objetivo',exact:true}).click();
  const categories=page.getByRole('group',{name:'Filtrar objetivos por categoría'});
  assert.deepEqual(await categories.getByRole('button').allTextContents().then(labels=>labels.map(label=>label.trim())),
@@ -350,6 +360,7 @@ async function tileViewerVisibility(page:Page, origin:string) {
  await visibility(true).waitFor();
  await page.getByRole('radio',{name:'Zona que aparece como su estado',exact:true}).press('Space');
  await visibility(false).waitFor();
+ await page.getByText('Las zonas pasivas solo coinciden',{exact:false}).waitFor();
  geometry.location=await panel('Ubicación');
  const matchOptions=await page.locator('.visibility-location vyp-ha-radio-group').locator('[part=option]').evaluateAll(options=>
   options.map(option=>{const box=option.getBoundingClientRect();return {x:box.x,y:box.y,width:box.width,height:box.height};}));

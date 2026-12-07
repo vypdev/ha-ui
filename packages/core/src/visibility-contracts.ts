@@ -2,6 +2,77 @@ import {feedbackState, type FeedbackState, type FeedbackTone} from './feedback-c
 import {menuState} from './menu-contracts.js';
 import {presentationText} from './presentation-text.js';
 
+export interface LegacyLocationCondition {
+  readonly locations: readonly string[];
+  readonly away?: boolean;
+}
+
+export interface MigratedLocationCondition {
+  readonly condition: 'location';
+  readonly target: {readonly entity_id?: readonly string[]};
+  readonly match_mode: 'active_zone';
+  readonly away?: true;
+}
+
+// Character substitutions adapted from Home Assistant's slugify (Apache-2.0, see NOTICE).
+const zoneSlugCharacters = new Map(Array.from(
+  'àáâäæãåāăąабçćčđďдèéêëēėęěеёэфğǵгḧîïíīįìıİийкłлḿмñńǹňнôöòóœøōõőоṕпŕřрßśšşșсťțтûüùúūǘůűųувẃẍÿýыžźżз·',
+  (character, index) => [character,
+    'aaaaaaaaaaabcccdddeeeeeeeeeeefggghiiiiiiiiijkllmmnnnnnoooooooooopprrrsssssstttuuuuuuuuuuvwxyyyzzzz_'[index]] as const,
+));
+const cyrillicSlugCharacters: Readonly<Record<string, string>> = {
+  ж:'zh', х:'kh', ц:'ts', ч:'ch', ш:'sh', щ:'shch', ю:'iu', я:'ia',
+};
+
+function locationSlug(name: string): string {
+  return name.toLowerCase().replace(/[^a-z0-9]/gu, character => zoneSlugCharacters.get(character) ?? character)
+    .replace(/[а-я]/gu, character => cyrillicSlugCharacters[character] ?? '')
+    .replace(/(\d),(?=\d)/gu, '$1')
+    .replace(/[^a-z0-9]+/gu, '_').replace(/^_+|_+$/gu, '') || 'unknown';
+}
+
+/**
+ * Preview a name-based Home Assistant location rule as entity targets. Include registered
+ * zone IDs without a live name as undefined so missing-zone placeholders cannot reuse them.
+ * The caller decides when to replace the saved legacy configuration.
+ */
+export function migrateLegacyLocationCondition(
+  legacy: LegacyLocationCondition,
+  zoneNames: Readonly<Record<string, string | undefined>>,
+): MigratedLocationCondition {
+  const byName = new Map<string, string[]>();
+  const occupied = new Set(['zone.home']);
+  for (const [id, name] of Object.entries(zoneNames)) {
+    occupied.add(id);
+    if (name === undefined || id === 'zone.home') continue;
+    const matches = byName.get(name) ?? [];
+    matches.push(id);
+    byName.set(name, matches);
+  }
+  const entities = new Set<string>();
+  let away = legacy.away === true;
+  for (const name of new Set(legacy.locations)) {
+    if (name === 'home') entities.add('zone.home');
+    if (name === 'not_home') away = true;
+    const matches = byName.get(name);
+    if (matches) for (const id of matches) entities.add(id);
+    else if (name !== 'home' && name !== 'not_home') {
+      const base = 'zone.' + locationSlug(name);
+      let suffix = '';
+      let ordinal = 2;
+      let id = base.slice(0, 255);
+      while (occupied.has(id)) {
+        suffix = '_' + ordinal++;
+        id = base.slice(0, 255 - suffix.length) + suffix;
+      }
+      occupied.add(id);
+      entities.add(id);
+    }
+  }
+  const target = Object.freeze(entities.size ? {entity_id:Object.freeze([...entities])} : {});
+  return Object.freeze({condition:'location', target, match_mode:'active_zone', ...(away && {away:true as const})});
+}
+
 export interface VisibilityConditionOption {
   readonly id: string;
   readonly label: string;

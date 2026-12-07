@@ -417,8 +417,11 @@ it('edits screen, viewer, location and time through the same visibility draft', 
   await expect.element(visibility('Visible')).toBeVisible();
   await activate(page.getByRole('radio',{name:'Zone that is shown as their state',exact:true}));
   await expect.element(visibility('Hidden')).toBeVisible();
+  const passiveWarning = page.getByText('Passive zones can only match', {exact:false});
+  await expect.element(passiveWarning).toBeVisible();
   await page.getByRole('switch',{name:'Away',exact:true}).click();
   await page.getByRole('button',{name:'Remove Neighborhood (passive)',exact:true}).click();
+  await expect.element(passiveWarning).not.toBeInTheDocument();
   await expect.element(visibility('Hidden')).toBeVisible();
 
   await add('Time');
@@ -446,31 +449,51 @@ it('preserves imported media and location fields that are outside the preset lis
   const current = parseYaml((code.element() as HTMLTextAreaElement).value);
   await code.fill(JSON.stringify({...current,visibility:[
     {condition:'screen',media_query:'(orientation: portrait)'}, {condition:'user',users:['member42']},
-    {condition:'location',locations:['home']},
-    {condition:'location',target:{entity_id:['zone.external'],exclude:{label_id:['nearby']}}},
+    {condition:'location',locations:['home','not_home','Example unknown zone']},
+    {condition:'location',target:{entity_id:['zone.external'],area_id:['unlisted'],exclude:{label_id:['nearby']}}},
     {condition:'time',before:'23:55:10'},
+    {condition:'location',away:true},
   ]}));
   await page.getByRole('button',{name:'Show visual editor',exact:true}).click();
   for (const label of ['Screen','User','Location','Time']) await page.getByRole('button',{name:label,exact:true}).first().click();
-  await page.getByRole('button',{name:'Location',exact:true}).last().click();
+  await page.getByRole('button',{name:'Location',exact:true}).nth(1).click();
   await expect.element(page.getByRole('checkbox',{name:'member42',exact:true})).toBeChecked();
-  await expect.element(page.getByText('Legacy zone names · home')).toBeVisible();
-  await expect.element(page.getByRole('button',{name:'Remove entity_id:zone.external',exact:true})).toBeVisible();
+  const migration = page.getByText('This condition used zone names.', {exact:false});
+  const away = page.getByRole('switch',{name:'Away',exact:true});
+  await expect.element(migration).toBeVisible();
+  await expect.element(away.first()).toBeChecked();
+  await expect.element(page.getByRole('radio',{name:'Zone that is shown as their state',exact:true}).first()).toBeChecked();
+  await expect.element(page.getByRole('button',{name:'Remove zone.example_unknown_zone · Entity not found',exact:true})).toBeVisible();
+  await expect.element(page.getByRole('button',{name:'Remove zone.external · Entity not found',exact:true})).toBeVisible();
+  await expect.element(page.getByRole('button',{name:'Remove area_id:unlisted',exact:true})).toBeVisible();
   const query = page.getByRole('textbox',{name:'Media query',exact:true});
   await expect.element(query).toHaveValue('(orientation: portrait)');
   await query.fill('(min-width: 20px)');
-  await page.getByRole('switch',{name:'Away',exact:true}).last().click();
-  await page.getByRole('button',{name:'Add target',exact:true}).last().click();
+  await away.nth(1).click();
+  const secondTarget = page.getByRole('button',{name:'Add target',exact:true}).nth(1);
+  await secondTarget.click();
   await page.getByRole('option',{name:'Home',exact:true}).click();
-  await expect.element(page.getByRole('button',{name:'Add target',exact:true}).last()).toHaveAttribute('aria-expanded','false');
+  await expect.element(secondTarget).toHaveAttribute('aria-expanded','false');
   await page.getByRole('button',{name:'Show code editor',exact:true}).click();
   const output = parseYaml((code.element() as HTMLTextAreaElement).value);
   expect(output.visibility).toMatchObject([
     {condition:'screen',media_query:'(min-width: 20px)'}, {condition:'user',users:['member42']},
-    {condition:'location',locations:['home']},
-    {condition:'location',target:{entity_id:['zone.external','zone.home'],exclude:{label_id:['nearby']}},away:true},
+    {condition:'location',locations:['home','not_home','Example unknown zone']},
+    {condition:'location',target:{entity_id:['zone.external','zone.home'],area_id:['unlisted'],exclude:{label_id:['nearby']}},away:true},
     {condition:'time',before:'23:55:10'},
+    {condition:'location',away:true},
   ]);
+  await page.getByRole('button',{name:'Show visual editor',exact:true}).click();
+  const legacyRow = page.getByRole('button',{name:'Location',exact:true}).first();
+  if (legacyRow.element().getAttribute('aria-expanded') === 'false') await legacyRow.click();
+  await expect.element(migration).toBeVisible();
+  await away.first().click();
+  await expect.element(migration).toBeVisible();
+  await page.getByRole('button',{name:'Show code editor',exact:true}).click();
+  const edited = parseYaml((code.element() as HTMLTextAreaElement).value);
+  expect(edited.visibility[2]).toEqual({
+    condition:'location',target:{entity_id:['zone.home','zone.example_unknown_zone']},match_mode:'active_zone',
+  });
 });
 
 it('refreshes the saved time rule at a clock boundary and releases its timer on detach', async () => {

@@ -166,11 +166,20 @@ export function renderTileVisibility(panel: VisibilityPanel) {
       .tile-visibility .visibility-time {display:grid; gap:var(--ha-space-6,24px); margin-inline:var(--ha-space-1,4px);}
       .tile-visibility .visibility-time vyp-ha-time-field::part(label) {font-size:var(--ha-font-size-m,14px); padding-inline-start:0;}
       .tile-visibility .visibility-time vyp-ha-time-field {--ha-input-padding-bottom:0px;}
-      .tile-visibility .visibility-location {display:grid; gap:var(--ha-space-6,24px); padding-inline:var(--ha-space-1,4px);}
+      .tile-visibility .visibility-location-condition {display:grid; gap:var(--ha-space-2,8px); padding-inline:var(--ha-space-1,4px);}
+      .tile-visibility .visibility-location {display:grid; gap:var(--ha-space-6,24px);}
       .tile-visibility .visibility-location-target {display:grid; gap:var(--ha-space-3,12px);}
-      .tile-visibility .visibility-location vyp-ha-radio-group::part(option) {min-block-size:76px;}
+      .tile-visibility .visibility-location-target vyp-ha-select::part(action) {margin-block-start:5px;}
+      .tile-visibility .visibility-location-target vyp-ha-select::part(help) {
+        margin-block-start:4px; padding-inline:0; font-size:var(--ha-font-size-s,12px);
+        line-height:calc(4 / 3); letter-spacing:normal;
+      }
+      .tile-visibility .visibility-location vyp-ha-radio-group::part(option) {min-block-size:75.6px;}
+      .tile-visibility .visibility-location vyp-ha-switch::part(hint) {
+        margin-block-start:-6.4px; margin-inline-start:calc(var(--ha-switch-width,48px) + var(--ha-space-2,8px));
+        font-size:var(--ha-font-size-m,14px); line-height:1.6;
+      }
       .tile-visibility .visibility-target-label {margin:0;}
-      .tile-visibility .visibility-help {margin:0; color:var(--secondary-text-color);}
       .tile-visibility .visibility-template {display:grid; gap:var(--ha-space-3,12px); padding-inline:var(--ha-space-5,20px);}
       .tile-visibility .visibility-server-form {display:grid; gap:var(--ha-space-6,24px); padding-inline:var(--ha-space-5,20px);}
       .tile-visibility .visibility-sun {gap:var(--ha-space-4,16px);}

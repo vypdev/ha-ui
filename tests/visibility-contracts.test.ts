@@ -1,10 +1,42 @@
 import {describe, expect, it, vi} from 'vitest';
-import {subscribeHomeAssistantCondition,testHomeAssistantCondition,VisibilityInputError,visibilityEditorState}
+import {migrateLegacyLocationCondition,subscribeHomeAssistantCondition,testHomeAssistantCondition,VisibilityInputError,visibilityEditorState}
   from '../packages/core/src/visibility-contracts.js';
 
 const options = [{id:'numeric_state', label:'Numeric state', iconPath:'M1 1L4 4'}];
 const row = {id:'rule-1', label:'Humidity', status:'Condition passes'};
 const make = (patch: Record<string, unknown> = {}) => visibilityEditorState({options, rows:[row], ...patch});
+
+describe('migration of Home Assistant location names', () => {
+  it('resolves duplicate names, reserved states and unavailable zones without dropping a selection', () => {
+    const legacy = {locations:['home','not_home','Work','Example unknown zone','Example-unknown-zone','Work','Casa']};
+    const before = structuredClone(legacy);
+    const modern = migrateLegacyLocationCondition(legacy, {
+      'zone.home':'Casa', 'zone.home_duplicate':'home', 'zone.travel':'not_home',
+      'zone.office':'Work', 'zone.office_annex':'Work', 'zone.example_unknown_zone':undefined,
+    });
+    expect(modern).toEqual({condition:'location',match_mode:'active_zone',away:true,target:{entity_id:[
+      'zone.home','zone.home_duplicate','zone.travel','zone.office','zone.office_annex',
+      'zone.example_unknown_zone_2','zone.example_unknown_zone_3','zone.casa',
+    ]}});
+    expect(legacy).toEqual(before);
+    expect([modern,modern.target,modern.target.entity_id].every(Object.isFrozen)).toBe(true);
+  });
+
+  it('keeps explicit absence and generates bounded identifiers for unresolved international names', () => {
+    expect(migrateLegacyLocationCondition({locations:[],away:true},{})).toEqual({
+      condition:'location',target:{},match_mode:'active_zone',away:true,
+    });
+    expect(migrateLegacyLocationCondition({locations:[],away:false},{})).toEqual({
+      condition:'location',target:{},match_mode:'active_zone',
+    });
+    const name = 'щ'.repeat(255);
+    const occupied = 'zone.' + 'shch'.repeat(62) + 'sh';
+    const modern = migrateLegacyLocationCondition({locations:['Ático 15,000','Щётка','東京','Ъ',name]}, {[occupied]:undefined});
+    expect(modern.target.entity_id).toEqual([
+      'zone.atico_15000','zone.shchetka','zone.unknown','zone.unknown_2',occupied.slice(0,253) + '_2',
+    ]);
+  });
+});
 
 describe('visibility editor view state', () => {
   it('accepts localized commands and snapshots options, rows and notice', () => {

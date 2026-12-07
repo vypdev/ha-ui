@@ -57,9 +57,10 @@ export type {SectionItem, SectionsState, SectionsViewItem, SectionsViewState, Se
   SectionCreateRequest, SectionCreationLabels} from './sections-contracts.js';
 export type {SectionCardSize, SectionSizePickerState, SectionSizeRequest} from './sections-contracts.js';
 export type {SectionCardEditorState, SectionCardEditorPanel, SectionCardEditorRequest} from './sections-contracts.js';
-export {subscribeHomeAssistantCondition, testHomeAssistantCondition, visibilityEditorState, VisibilityInputError} from './visibility-contracts.js';
+export {migrateLegacyLocationCondition, subscribeHomeAssistantCondition, testHomeAssistantCondition, visibilityEditorState,
+  VisibilityInputError} from './visibility-contracts.js';
 export type {ConditionAbortSignal, HomeAssistantCondition, HomeAssistantConditionConnection, HomeAssistantConditionResult,
-  VisibilityConditionOption, VisibilityConditionRow, VisibilityEditorState, VisibilityEditorRequest,
+  LegacyLocationCondition, MigratedLocationCondition, VisibilityConditionOption, VisibilityConditionRow, VisibilityEditorState, VisibilityEditorRequest,
   VisibilityReorderRequest} from './visibility-contracts.js';
 export {compileHomeAssistantVisibility, watchHomeAssistantVisibility} from './visibility-live.js';
 export type {HomeAssistantVisibilityCondition, HomeAssistantVisibilityPlan, HomeAssistantVisibilitySnapshot,
