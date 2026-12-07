@@ -55,6 +55,12 @@ export interface HomeAssistantConditionConnection {
   ): Promise<() => void | Promise<void>>;
 }
 
+export interface ConditionAbortSignal {
+  readonly aborted: boolean;
+  addEventListener(type: 'abort', listener: () => void, options: {once: true}): void;
+  removeEventListener(type: 'abort', listener: () => void): void;
+}
+
 function conditionResult(message: unknown): HomeAssistantConditionResult {
   const data = message as {result?: unknown; error?: unknown; template_errors?: unknown} | null;
   const error = data?.error;
@@ -81,7 +87,7 @@ export async function subscribeHomeAssistantCondition(
   connection: HomeAssistantConditionConnection,
   condition: HomeAssistantCondition,
   receive: (result: HomeAssistantConditionResult) => void,
-  signal: AbortSignal,
+  signal: ConditionAbortSignal,
 ): Promise<() => Promise<void>> {
   const stopped = async () => {};
   if (signal.aborted) return stopped;

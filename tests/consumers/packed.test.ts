@@ -168,6 +168,9 @@ import {dialogState,dialogRequestDetail,type DialogAction} from '@vypdev/ha-ui/d
 import {cardState,type CardHeadingLevel} from '@vypdev/ha-ui/card-contracts';
 import {gridState,rowState,type GridState} from '@vypdev/ha-ui/layout-contracts';
 import {feedbackState,type FeedbackState} from '@vypdev/ha-ui/feedback-contracts';
+import {subscribeHomeAssistantCondition,type ConditionAbortSignal} from '@vypdev/ha-ui';
+const lifecycle:ConditionAbortSignal={aborted:false,addEventListener(){},removeEventListener(){}};
+await (await subscribeHomeAssistantCondition({subscribeMessage:async()=>()=>{}},{condition:'template'},()=>{},lifecycle))();
 const feedback:FeedbackState=feedbackState({kind:'empty',title:'No tasks'});if(feedback.kind!=='empty')throw Error('Expected pure feedback contract');
 const layout:GridState=gridState({columns:3,minColumnWidth:150});if(layout.columns!==3||rowState({label:'Inspect'}).description!=='')throw Error('Expected pure layout contract');
 const heading:CardHeadingLevel=3;if(cardState({title:'Household tasks',headingLevel:heading}).headingLevel!==heading)throw Error('Expected pure card contract');

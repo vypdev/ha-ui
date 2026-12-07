@@ -36,6 +36,15 @@ test('a configured color paints in an option and in the collapsed selection',asy
  expect(control(host).contains(swatch())).toBe(true);
  expect([...new FormData(form)]).toEqual([['category','teal']]);
 });
+test('options preserve mouse focus without suppressing touch activation',async()=>{
+ const {host}=await mount();
+ control(host).click();await host.updateComplete;
+ const option=host.shadowRoot!.getElementById('option-0')!;
+ for(const [pointerType,defaultPrevented] of [['mouse',true],['touch',false]] as const){
+  const event=new PointerEvent('pointerdown',{pointerType,cancelable:true,bubbles:true,composed:true});
+  option.dispatchEvent(event);expect(event.defaultPrevented).toBe(defaultPrevented);
+ }
+});
 test('native dropdown typeahead emits one typed composed cancelable request',async()=>{
  const {host}=await mount();host.value=1;await host.updateComplete;accept(host);const seen:SelectValueEvent[]=[];document.body.addEventListener('ha-select-request',event=>seen.push(event),{once:true});host.focus();await userEvent.keyboard('f{Tab}');await host.updateComplete;
  expect(host.value).toBe(false);expect(seen).toHaveLength(1);expect(seen[0].detail).toEqual({value:false,reason:'change'});expect(seen[0].cancelable).toBe(true);expect(seen[0].composed).toBe(true);expect(seen[0].bubbles).toBe(true);expect(Object.isFrozen(seen[0].detail)).toBe(true);

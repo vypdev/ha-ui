@@ -6,7 +6,7 @@ import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {createServer} from 'node:http';
 import {extname,resolve,sep} from 'node:path';
 import test from 'node:test';
-import {chromium,firefox,webkit,type Locator,type Page} from 'playwright';
+import {chromium,devices,firefox,webkit,type Locator,type Page} from 'playwright';
 import {exerciseInstalledCard} from '../consumers/cards.ts';
 import {exerciseInstalledCheckbox} from '../consumers/checkboxes.ts';
 import {exerciseInstalledDialog} from '../consumers/dialogs.ts';
@@ -434,6 +434,35 @@ async function tileServerVisibility(page:Page, origin:string) {
  await page.getByRole('button',{name:'Cancelar',exact:true}).click();
  await modal.waitFor({state:'hidden'});
  return {geometry:{template,sun,zone,device},templateConsole:true,deviceDependent:true,yamlSaved:true};
+}
+
+async function tileVisibilityTouch(page:Page,origin:string){
+ await visit(page,origin,'composition-sections--card-editor-visibility','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
+ const launcher=page.getByRole('button',{name:'Editar mosaico',exact:true});
+ const modal=page.getByRole('dialog',{name:'Configuración de tarjeta Mosaico',exact:true});
+ await launcher.tap();
+ await page.getByRole('button',{name:'Añadir condición',exact:true}).tap();
+ await page.getByRole('menuitem',{name:'Dispositivo',exact:true}).tap();
+ const condition=page.getByRole('combobox',{name:'Condición',exact:true});
+ assert.equal(await condition.isDisabled(),true);
+ await page.getByRole('button',{name:'Dispositivo Selecciona un dispositivo',exact:true}).tap();
+ await page.getByRole('option',{name:'Luz de lectura',exact:true}).tap();
+ await condition.tap();
+ await page.getByRole('option',{name:'Está encendida',exact:true}).tap();
+ await page.getByRole('button',{name:'Mostrar editor de código',exact:true}).tap();
+ const code=page.getByRole('textbox',{name:'Código de configuración de la tarjeta',exact:true});
+ const yaml=await code.inputValue();
+ assert.deepEqual(parseYaml(yaml).visibility,[{condition:'device',device_id:'reading-light',domain:'light',type:'is_on',entity_id:'light.reading'}]);
+ await code.fill(yaml.replace('type: is_on','type: is_off'));
+ const frame=await page.evaluate(()=>({width:innerWidth,height:innerHeight,documentWidth:document.documentElement.scrollWidth}));
+ assert.equal((await modal.boundingBox())?.width,frame.width);
+ assert.ok(frame.documentWidth<=frame.width);
+ await page.getByRole('button',{name:'Guardar',exact:true}).tap();
+ await modal.waitFor({state:'hidden'});
+ await launcher.tap();
+ await page.getByRole('button',{name:'Mostrar editor de código',exact:true}).tap();
+ assert.equal(parseYaml(await code.inputValue()).visibility[0].type,'is_off');
+ return {deviceProfile:'iPhone 13',physical:false,frame,touchActions:true,yamlSaved:true};
 }
 
 async function sectionReordering(page: Page, origin: string) {
@@ -882,8 +911,14 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     const toastNotice={nativeTopLayer:true,spanish:true,keyboardCloseAndReopen:true};
 
+    let mobileVisibility;
+    if(engine==='webkit'){
+     const mobile=await browser.newPage({...devices['iPhone 13'],reducedMotion:'reduce'});
+     mobile.on('pageerror',error=>errors.push(error.message));
+     try{mobileVisibility=await tileVisibilityTouch(mobile,origin);}finally{await mobile.close();}
+    }
     assert.deepEqual({errors,external,badAssets},{errors:[],external:[],badAssets:[]});
-    evidence.push({engine,version:browser.version(),panels,overflow,forms,implicitSubmit,decimalField,textArea,checkbox,select,dialog,card,layout,feedback,compact,settings,nativeDashboard,numberField,dateField,dateRangeField,dataTable,searchFilters,pickers,dashboardPresentation,timeField,sliderField,toastNotice,errors,external,badAssets});
+    evidence.push({engine,version:browser.version(),panels,overflow,forms,implicitSubmit,decimalField,textArea,checkbox,select,dialog,card,layout,feedback,compact,settings,nativeDashboard,numberField,dateField,dateRangeField,dataTable,searchFilters,pickers,dashboardPresentation,timeField,sliderField,toastNotice,mobileVisibility,errors,external,badAssets});
    }finally{await browser?.close();await isolated?.dispose();}
   });
   assert.equal(evidence.length,3,'Every supported browser family must pass');
