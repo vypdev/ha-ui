@@ -58,8 +58,9 @@ Project a kit `Badge` or an app-owned badge in the default slot. Use
 `appearance: 'heading'` for inline status or `'heading-button'` for the
 26 px action badge. Badges stay in one row and scroll horizontally when
 space runs out. The fade shows which end has more badges. The row supports
-touch scrolling, mouse dragging and keyboard scrolling, including when
-all badges are passive. A mouse drag continues when its first movement crosses
+touch scrolling and mouse dragging, including when all badges are passive.
+Focus the row and use Left or Right to scroll in that physical direction in
+LTR or RTL. A mouse drag continues when its first movement crosses
 the edge of the badge row. An actionable heading contains a native button and
 emits a cancelable `ha-heading-request` with `{kind: 'heading', id}`. Projected
 badges remain outside that button. React and Svelte call `onRequest` and then `onIntent`

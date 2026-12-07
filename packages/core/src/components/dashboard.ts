@@ -318,6 +318,17 @@ export class HaHeading extends LitElement {
     this.#updateFades(event.currentTarget as HTMLElement);
   }
 
+  #scrollBadgesWithKeyboard(event: KeyboardEvent): void {
+    if (event.target !== event.currentTarget || event.defaultPrevented) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    const track = event.currentTarget as HTMLElement;
+    const previous = track.scrollLeft;
+    const distance = event.key === 'ArrowLeft' ? -40 : 40;
+    track.scrollLeft = previous + distance;
+    if (track.scrollLeft !== previous) event.preventDefault();
+  }
+
   #updateFades(track: HTMLElement): void {
     const offset = Math.abs(track.scrollLeft);
     const available = track.scrollWidth - track.clientWidth;
@@ -396,7 +407,7 @@ export class HaHeading extends LitElement {
     return html`<div class="row" part="row" ?data-subtitle=${size === 'subtitle'}>
       ${title}
       <div class="badges" part="badges" role="group" aria-labelledby="heading" hidden @scroll=${this.#scroll} @click=${this.#badgeClicks}
-          @pointerdown=${this.#startBadgeDrag} @lostpointercapture=${this.#finishBadgeDrag}>
+          @keydown=${this.#scrollBadgesWithKeyboard} @pointerdown=${this.#startBadgeDrag} @lostpointercapture=${this.#finishBadgeDrag}>
         <div class="badge-list"><slot @slotchange=${this.#syncBadges}></slot></div>
       </div>
     </div>`;

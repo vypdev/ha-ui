@@ -364,6 +364,24 @@ test('keeps projected badges in a scrollable row and updates the fades and drag 
   await vi.waitFor(() => expect(track.scrollLeft).toBeGreaterThan(0));
   track.scrollLeft = 0;
 
+  const key = (target: EventTarget, name: string, patch: KeyboardEventInit = {}, canceled = false) => {
+    const press = new KeyboardEvent('keydown', {key: name, bubbles: true, cancelable: true, composed: true, ...patch});
+    if (canceled) press.preventDefault();
+    target.dispatchEvent(press);
+    return press;
+  };
+  expect(key(badge, 'ArrowRight').defaultPrevented).toBe(false);
+  expect(key(track, 'ArrowRight', {}, true).defaultPrevented).toBe(true);
+  for (const modifier of ['altKey', 'ctrlKey', 'metaKey', 'shiftKey'] as const) {
+    expect(key(track, 'ArrowRight', {[modifier]: true}).defaultPrevented).toBe(false);
+  }
+  expect(key(track, 'Enter').defaultPrevented).toBe(false);
+  expect(key(track, 'ArrowLeft').defaultPrevented).toBe(false);
+  expect(track.scrollLeft).toBe(0);
+  expect(key(track, 'ArrowRight').defaultPrevented).toBe(true);
+  expect(track.scrollLeft).toBe(40);
+  track.scrollLeft = 0;
+
   const capture = vi.spyOn(track, 'setPointerCapture').mockImplementation(() => {});
   const captured = vi.spyOn(track, 'hasPointerCapture').mockReturnValue(false);
   const event = (type: string, clientX: number, patch: PointerEventInit = {}) =>
@@ -415,6 +433,9 @@ test('keeps projected badges in a scrollable row and updates the fades and drag 
   expect(track.scrollLeft).toBe(65);
 
   host.dir = 'rtl';
+  track.scrollLeft = 0;
+  expect(key(track, 'ArrowLeft').defaultPrevented).toBe(true);
+  expect(track.scrollLeft).toBe(-40);
   track.scrollLeft = -1000;
   track.dispatchEvent(new Event('scroll'));
   expect(track.hasAttribute('data-fade-start')).toBe(true);
