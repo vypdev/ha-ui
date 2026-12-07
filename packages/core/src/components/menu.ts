@@ -50,7 +50,7 @@ export class HaMenu extends LitElement {
   else if(!next.items.some(item=>item.id===this.#active&&!item.disabled)){this.#active=moveMenuFocus(next,this.#active,'next');this.#focusNeeded=focused;}
   else if(focused)this.#focusNeeded=true;
   this.#state=next;const props={label:next.label,expanded:next.open&&!next.disabled,controlsId:this.#id};this.#triggerState=next.trigger==='icon'?iconButtonState(props):buttonState(props);this.#revokeLinks();
-  if(!next.open||next.disabled){this.#position.close();this.#cancelTyping();this.#focusNeeded=false;if(focused&&!next.disabled&&this.#closeReason!=='outside'&&this.#closeReason!=='blur')this.focus();}
+  if(!next.open||next.disabled){this.#position.close();this.#cancelTyping();this.#focusNeeded=false;if(focused&&!next.disabled&&this.#closeReason!=='outside'&&this.#closeReason!=='blur')this.focus({preventScroll:true});}
   this.#closeReason=null;this.requestUpdate('state',previous);
  }
  get #trigger():HaButton|null{return this.shadowRoot?.querySelector<HaButton>('[data-trigger]')??null;}
@@ -83,7 +83,15 @@ export class HaMenu extends LitElement {
  #focusItem():void{
   const surface=this.#surface!,item=[...surface.querySelectorAll<HTMLElement>('[data-item]')].find(item=>item.dataset.item===this.#active);
   if(item===undefined){surface.focus({preventScroll:true});return;}
-  item.focus({preventScroll:true});item.scrollIntoView({block:'nearest'});
+  item.focus({preventScroll:true});
+  // Keep the focused item visible inside the popup without panning an embedded host.
+  if(surface.scrollHeight<=surface.clientHeight)return;
+  const zoom='currentCSSZoom' in surface?surface.currentCSSZoom:1;
+  const top=surface.getBoundingClientRect().top+surface.clientTop*zoom;
+  const bottom=top+surface.clientHeight*zoom;
+  const bounds=item.getBoundingClientRect();
+  if(bounds.top<top)surface.scrollTop+=(bounds.top-top)/zoom;
+  else if(bounds.bottom>bottom)surface.scrollTop+=(bounds.bottom-bottom)/zoom;
  }
  #request(open:boolean,reason:MenuReason):void{
   if(!this.isConnected||this.#state===undefined||this.#state.open===open||open&&this.#state.disabled)return;

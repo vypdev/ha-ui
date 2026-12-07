@@ -1743,6 +1743,39 @@ async function assertRegistrySurface(scope: Page | FrameLocator) {
   return surface;
 }
 
+async function exerciseClippedFrameSortMenu(page: Page, parent: string, url: string) {
+  await page.setViewportSize({width: 195, height: 350});
+  for (const dir of ['ltr', 'rtl']) {
+    await page.goto(parent + '/reference-pages-host.html');
+    await page.evaluate(address => {
+      const frame = document.createElement('iframe');
+      frame.id = 'registry-frame';
+      frame.title = 'Device registry';
+      frame.src = address;
+      frame.style.cssText = 'display:block;width:400px;height:330px;border:0';
+      document.body.append(frame);
+    }, `${url}?list=registry&dir=${dir}`);
+    const registry = page.frameLocator('#registry-frame');
+    const trigger = registry.getByRole('button', {name: /^Sort by/u});
+    const menu = registry.getByRole('menu');
+    const hostScroll = () => page.evaluate(() => [scrollX, scrollY]);
+    const start = await hostScroll();
+    assert.deepEqual(start, [0, 0]);
+    assert.equal(await trigger.evaluate(button => button.ownerDocument.defaultView!.innerWidth), 400);
+    await trigger.evaluate(button => {
+      (button as HTMLElement).focus({preventScroll:true});
+      (button as HTMLElement).click();
+    });
+    await menu.waitFor();
+    assert.ok(await menu.evaluate(element => element.contains((element.getRootNode() as ShadowRoot).activeElement)));
+    assert.deepEqual(await hostScroll(), start);
+    await page.keyboard.press('Escape');
+    await menu.waitFor({state:'hidden'});
+    assert.ok(await trigger.evaluate(button => (button.getRootNode() as ShadowRoot).activeElement === button));
+    assert.deepEqual(await hostScroll(), start);
+  }
+}
+
 async function exerciseRegistryScroll(page: Page, parent: string, url: string) {
   for (const {width, height, framed, filtersAsDialog} of [
     {width: 320, height: 440, framed: false, filtersAsDialog: true},
@@ -2547,6 +2580,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     await exerciseDeviceContext(page, url);
     await exerciseDeviceRelationships(page, url);
     await exerciseDeviceRelationCards(page, url);
+    await exerciseClippedFrameSortMenu(page, parent, url);
     await exerciseRegistryScroll(page, parent, url);
     await exerciseRegistryFacetFilters(page, url);
     await exerciseRegistryColumns(page, url);
@@ -2567,6 +2601,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
         preservesFooterFocusWhenDocked: true, keyboardNavigationFocusesDestination: true},
       ingressStyleSubpath: base, stockIngressAppearance: {theme: true, localeAndDirection: true, palette: true,
         focusedDraftRetained: true, fixedAppearanceQueryPreserved: true, separateOriginDefaultsPreserved: true},
+      clippedFrameSortMenu: {viewportWidth: 195, frameWidth: 400, directions: ['ltr', 'rtl'], hostScrollPreserved: true, escapeRestoresFocus: true},
       integratedTableToolbar: true, compactHeaderSearch: true,
       compactQueryTouch: queryTouch, wideQueryTouch: queryTouch, wideBreakpointQueryTouch: queryTouch, searchFocusAndSelectionOnResize: true,
       compactHeaderOverflow: {trailingSpace: 52, nativeTarget: 48, ltrAndRtl: true, tabOrder: true, keyboardClosureAndFocusReturn: true, appCommand: true},

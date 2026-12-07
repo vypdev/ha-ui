@@ -94,8 +94,11 @@ ArrowDown/ArrowUp open at the first/last enabled item. Vertical arrows wrap and
 skip disabled entries; Home/End reach either edge and scroll that item into view.
 Typeahead is case/accent insensitive, supports repeated initials and expires
 after 1,000ms, matching the original HA delay. Its buffer is bounded to 256 characters. Enter/Space activate once.
-Escape returns focus to the actual trigger. Outside pointer and Tab dismissal
-leave outside focus alone. All-disabled menus expose a focusable menu surface.
+Escape returns focus to the actual trigger without scrolling the surrounding
+page. Keyboard movement scrolls the menu itself, including when a wider frame is
+embedded in a narrow host. Outside pointer and Tab dismissal leave outside focus
+alone. All-disabled menus expose a focusable menu surface.
+[Clipped frame focus evidence](evidence/ha-menu-clipped-focus.json)
 
 The menu retains keyed native items during reconciliation. Removed or disabled
 links lose their old href synchronously, including before a modified click can

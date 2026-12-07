@@ -94,8 +94,32 @@ test('long menus subtract the actual chosen-side safe area and retain scrolling'
  const items=Array.from({length:24},(_,index)=>({id:String(index),label:'Application action '+index})),{menu}=await mount({open:true,items});await settled(menu);const bottom=Number.parseFloat(getComputedStyle(surface(menu)).maxHeight);menu.style.setProperty('--safe-area-inset-bottom','24px');menu.requestUpdate();await settled(menu);expect(Number.parseFloat(getComputedStyle(surface(menu)).maxHeight)).toBeCloseTo(bottom-24,3);expect(surface(menu).scrollHeight).toBeGreaterThan(surface(menu).clientHeight);
  const spacer=document.createElement('div');spacer.style.height=Math.max(30,innerHeight-180)+'px';menu.before(spacer);menu.state=state({open:true,placement:'top-start',items});await settled(menu);expect(popover(menu).dataset.placement).toBe('top-start');const top=Number.parseFloat(getComputedStyle(surface(menu)).maxHeight);menu.style.setProperty('--safe-area-inset-top','16px');menu.requestUpdate();await settled(menu);expect(Number.parseFloat(getComputedStyle(surface(menu)).maxHeight)).toBeCloseTo(top-16,3);expect(surface(menu).getBoundingClientRect().top).toBeGreaterThanOrEqual(10);
 });
-test('End and Home scroll the focused entry into view without selecting it',async()=>{
- const items=Array.from({length:24},(_,index)=>({id:String(index),label:'Application action '+index})),{menu,selects}=await mount({open:true,items});await userEvent.keyboard('{End}');expect(active(menu)).toBe('23');expect(surface(menu).scrollTop).toBeGreaterThan(0);const last=menu.shadowRoot!.querySelector('[data-item="23"]')!.getBoundingClientRect();expect(last.bottom).toBeLessThanOrEqual(surface(menu).getBoundingClientRect().bottom);await userEvent.keyboard('{Home}');expect(active(menu)).toBe('0');const first=menu.shadowRoot!.querySelector('[data-item="0"]')!.getBoundingClientRect();expect(first.top).toBeGreaterThanOrEqual(surface(menu).getBoundingClientRect().top);expect(surface(menu).scrollTop).toBeLessThanOrEqual(4);expect(selects).toEqual([]);
+test.each(['CSS zoom', 'unzoomed fallback'])('End and Home scroll the menu locally with %s', async mode => {
+ const descriptor = Object.getOwnPropertyDescriptor(Element.prototype, 'currentCSSZoom')!;
+ if (mode === 'unzoomed fallback') Reflect.deleteProperty(Element.prototype, 'currentCSSZoom');
+ try {
+  const items = Array.from({length:24}, (_, index) => ({id:String(index), label:'Application action '+index}));
+  const {menu, selects} = await mount({open:true, items});
+  const popupMenu = surface(menu);
+  popupMenu.style.maxHeight = '180px';
+  if (mode === 'CSS zoom') {
+   menu.style.zoom = '.8';
+   expect(popupMenu.currentCSSZoom).toBeCloseTo(.8);
+  }
+  await userEvent.keyboard('{End}');
+  expect(active(menu)).toBe('23');
+  expect(popupMenu.scrollTop).toBeGreaterThan(0);
+  const last = menu.shadowRoot!.querySelector('[data-item="23"]')!.getBoundingClientRect();
+  expect(last.bottom).toBeLessThanOrEqual(popupMenu.getBoundingClientRect().bottom);
+  await userEvent.keyboard('{Home}');
+  expect(active(menu)).toBe('0');
+  const first = menu.shadowRoot!.querySelector('[data-item="0"]')!.getBoundingClientRect();
+  expect(first.top).toBeGreaterThanOrEqual(popupMenu.getBoundingClientRect().top);
+  expect(popupMenu.scrollTop).toBeLessThanOrEqual(4);
+  expect(selects).toEqual([]);
+ } finally {
+  if (mode === 'unzoomed fallback') Object.defineProperty(Element.prototype, 'currentCSSZoom', descriptor);
+ }
 });
 test('pointer activation inside the surface issues selection and no outside dismissal',async()=>{
  const {menu,requests,selects}=await mount({open:true},false);await userEvent.click(menu.shadowRoot!.querySelector('[data-item=one]')!);expect(selects).toHaveLength(1);expect(requests.map(event=>event.detail.reason)).toEqual(['select']);expect(menu.state!.open).toBe(true);
