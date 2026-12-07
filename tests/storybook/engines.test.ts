@@ -204,13 +204,13 @@ async function sectionReordering(page: Page, origin: string) {
  });
  const pane=page.locator('#section-scroll-pane');
  const source=await view.getByRole('button',{name:'Move climate',exact:true}).boundingBox();
- const destination=await view.locator('[data-order-id="security"]').boundingBox();
+ const destination=await view.locator('[data-order-id="entry"]').boundingBox();
  const viewport=await pane.boundingBox();
  assert.ok(source&&destination&&viewport&&destination.y>viewport.y+viewport.height);
  await page.mouse.move(source.x+source.width/2,source.y+source.height/2);
  await page.mouse.down();
  await page.mouse.move(viewport.x+viewport.width/2,viewport.y+viewport.height-26,{steps:6});
- await view.locator('[data-order-id="security"][data-order-target]').waitFor();
+ await view.locator('[data-order-id="entry"][data-order-target]').waitFor();
  assert.ok(await pane.evaluate(element=>element.scrollTop)>0);
  await page.keyboard.press('Escape');
  await page.mouse.up();
