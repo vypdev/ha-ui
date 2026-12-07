@@ -504,7 +504,7 @@ it('refreshes the saved time rule at a clock boundary and releases its timer on 
 });
 
 it('edits the four Home Assistant server conditions and preserves them in the YAML draft', async () => {
-  vi.useFakeTimers({toFake:['Date']});
+  vi.useFakeTimers({toFake:['Date','setInterval','clearInterval']});
   vi.setSystemTime(new Date(2026,11,7,23));
   try {
     document.body.append(renderCardEditor({...initialArgs,editorPanel:'visibility'}, {globals:{motion:'reduced'}}));
@@ -575,7 +575,9 @@ it('edits the four Home Assistant server conditions and preserves them in the YA
     await expect.element(condition).toBeDisabled();
     await page.getByRole('button',{name:'Clear Device',exact:true}).click();
     await pick(/^Device Select a device$/u,'Reading light');
-    await choose('Condition','Is on');
+    await condition.click();
+    vi.advanceTimersByTime(1000);
+    await page.getByRole('option',{name:'Is on',exact:true}).click();
     await expect.element(page.getByText('Current visibility: Visible',{exact:true})).toBeVisible();
     await page.getByRole('button',{name:'Show code editor',exact:true}).click();
     const code=page.getByRole('textbox',{name:'Card configuration code',exact:true});

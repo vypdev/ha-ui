@@ -548,7 +548,13 @@ async function tileVisibilityOrderTouch(page:Page,origin:string){
   await group.locator('[data-visibility-drop]').waitFor();
   await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
  }finally{await touch.detach();}
- await button('Mostrar editor de código').tap();
+ await page.waitForFunction(()=>{
+  const root=document.querySelector('.tile-visibility > vyp-ha-visibility-editor');
+  const nested=root?.querySelector('vyp-ha-visibility-editor');
+  return root?.state?.rows.length===1 && nested?.state?.rows[0]?.label==='Plantilla';
+ });
+ await group.locator('[data-visibility-drop]').waitFor({state:'hidden'});
+ await button('Mostrar editor de código').press('Enter');
  assert.deepEqual(parseYaml(await code.inputValue()).visibility,[{condition:'and',conditions:[rule]}]);
  return {engine:'chromium',viewport:page.viewportSize(),physical:false,emptyGroup:true,touch:true};
 }
