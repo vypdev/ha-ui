@@ -209,7 +209,7 @@ async function tileConfiguration(page: Page, origin: string) {
  await disclosure('Interacciones').click();
  const interactions = group('Interacciones');
  await interactions.getByRole('combobox', {name: 'Comportamiento del toque del icono'}).click();
- await interactions.getByRole('option', {name: 'Alternar'}).click();
+ await interactions.getByRole('option', {name: 'Alternar', exact: true}).click();
  await tile.getByRole('button', {name: 'Alternar', exact: true}).click();
  assert.equal(await tile.locator('[part=state]').textContent(), 'Apagado');
  await page.getByRole('tab', {name: 'Diseño', exact: true}).click();
