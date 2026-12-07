@@ -13,3 +13,8 @@ export function selectionScrollRoots(anchor:HTMLElement):ReadonlySet<Window|Shad
  }
  return roots;
 }
+
+/** Preserve mouse focus while letting WebKit dispatch the click from a touch. */
+export function preserveSelectionFocus(event:PointerEvent):void{
+ if(event.pointerType!=='touch')event.preventDefault();
+}

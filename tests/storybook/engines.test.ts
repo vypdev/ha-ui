@@ -1,5 +1,6 @@
 import {parse as parseYaml} from 'yaml';
 import type {HaDataTable} from '@vypdev/ha-ui/data-table';
+import type {HaSelect} from '@vypdev/ha-ui/select';
 import type {HaSections, HaSectionsView, HaSectionSizePicker} from '@vypdev/ha-ui/sections';
 import assert from 'node:assert/strict';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
@@ -462,7 +463,13 @@ async function tileVisibilityTouch(page:Page,origin:string){
  await launcher.tap();
  await page.getByRole('button',{name:'Mostrar editor de código',exact:true}).tap();
  assert.equal(parseYaml(await code.inputValue()).visibility[0].type,'is_off');
- return {deviceProfile:'iPhone 13',physical:false,frame,touchActions:true,yamlSaved:true};
+ await visit(page,origin,'forms-select--multiple','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
+ const field=page.locator('vyp-ha-select');
+ assert.deepEqual(await field.evaluate(select=>(select as HaSelect).value),[1,'1']);
+ await field.getByRole('button',{name:'Categoría',exact:true}).tap();
+ await field.getByRole('option',{name:'Otra',exact:true}).tap();
+ assert.deepEqual(await field.evaluate(select=>(select as HaSelect).value),[1,'1',false]);
+ return {deviceProfile:'iPhone 13',physical:false,frame,touchActions:true,yamlSaved:true,multipleSelection:true};
 }
 
 async function sectionReordering(page: Page, origin: string) {

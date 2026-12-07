@@ -6,6 +6,7 @@ import type {SelectActionDetail} from '../select-contracts.js';
 import {moveSelectOption,matchSelectOption} from '../select-navigation.js';
 import {changeMultipleSelection} from '../select-multiple.js';
 import {SelectionPopup} from './selection-popup.js';
+import {preserveSelectionFocus} from './selection-events.js';
 import {SelectChips,selectChipsStyles} from './select-chips.js';
 import {renderSelectList,selectListStyles,syncSelectList} from './select-list.js';
 export type {SelectActionDetail,SelectValueDetail,SelectValueReason} from '../select-contracts.js';
@@ -144,10 +145,6 @@ export class HaSelect extends LitElement {
  }
  #toggle(event:MouseEvent):void{if(event.currentTarget!==this.#control)return;if(this.#opened)this.#hide();else this.#show();}
  #blur():void{this.#hide();this.#reveal();}
-  #keepTriggerFocus(event:PointerEvent):void{
-   // WebKit needs the touch pointer's default action to dispatch the option's click.
-   if(event.pointerType!=='touch')event.preventDefault();
-  }
  #choose(index:number,state:SelectState,origin?:EventTarget|null):void{
   if(!this.isConnected||this.disabled||this.#formDisabled||state!==this.state||this.#renderedState!==state)return;
   if(origin!==undefined&&origin!==(index<0?this.shadowRoot!.querySelector('.clear'):this.shadowRoot!.getElementById('option-'+index)))return;
@@ -209,7 +206,7 @@ export class HaSelect extends LitElement {
     ${state.description?html`<div class="picker-help" id="help" part="help">${state.description}</div>`:nothing}
     ${message?html`<div class="picker-error" id="error" part="error" aria-live="polite">${message}</div>`:nothing}
     <div class="popup" id="options" part="popup" popover="manual" role="listbox" aria-label=${state.label}>
-     ${state.options.map((option,index)=>html`<div class="option" id=${'option-'+index} part="option" role="option" aria-selected=${String(index===this.#selectedIndex)} aria-disabled=${String(option.disabled)} ?data-keyboard=${this.#keyboard&&index===this.#active} @pointerdown=${this.#keepTriggerFocus} @click=${(event:MouseEvent)=>this.#choose(index,state,event.currentTarget)}>${swatch(option.color)}${option.label}</div>`)}
+     ${state.options.map((option,index)=>html`<div class="option" id=${'option-'+index} part="option" role="option" aria-selected=${String(index===this.#selectedIndex)} aria-disabled=${String(option.disabled)} ?data-keyboard=${this.#keyboard&&index===this.#active} @pointerdown=${preserveSelectionFocus} @click=${(event:MouseEvent)=>this.#choose(index,state,event.currentTarget)}>${swatch(option.color)}${option.label}</div>`)}
      ${state.options.length===0?html`<div class="option" role="option" aria-disabled="true">${state.emptyMessage}</div>`:nothing}
     </div></div>`;
   }

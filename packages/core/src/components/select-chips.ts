@@ -5,6 +5,7 @@ import type {SelectActionDetail,SelectSelection,SelectState,SelectValue} from '.
 import {changeMultipleSelection,multipleSelectOptions} from '../select-multiple.js';
 import {moveSelectOption} from '../select-navigation.js';
 import {SelectionDialog} from './selection-dialog.js';
+import {preserveSelectionFocus} from './selection-events.js';
 import {SelectionSheetSwipe} from './selection-sheet.js';
 type Host=ReactiveControllerHost&HTMLElement&{readonly state:SelectState;readonly value:SelectSelection;readonly disabled:boolean};
 type Frame={state:SelectState;value:SelectSelection;disabled:boolean};
@@ -226,7 +227,7 @@ export class SelectChips implements ReactiveController {
      const create=state.createOption;
      const label=option?.label??(query&&create?.suggestion?create.suggestion.replace('{query}',()=>query):create?.label);
      const path=option===undefined?plusPath:option.iconPath;
-     return html`<div class="multi-option" part="option" id=${'multi-option-'+index} role="option" aria-selected="false" aria-disabled=${String(this.#unavailable(frame,index))} ?data-active=${this.#active===index} @pointerdown=${(event:PointerEvent)=>event.preventDefault()} @click=${(event:MouseEvent)=>this.#choose(frame,index,event.currentTarget)}>
+     return html`<div class="multi-option" part="option" id=${'multi-option-'+index} role="option" aria-selected="false" aria-disabled=${String(this.#unavailable(frame,index))} ?data-active=${this.#active===index} @pointerdown=${preserveSelectionFocus} @click=${(event:MouseEvent)=>this.#choose(frame,index,event.currentTarget)}>
       ${path===undefined?nothing:html`<span class="multi-option-leading" part="option-icon" aria-hidden="true">${icon(path)}</span>`}
       <span class="multi-option-label">${label}</span>
       ${option?.color===undefined?nothing:html`<span class="multi-option-color" part="option-color" aria-hidden="true" style=${styleMap({'--_select-option-color':option.color})}></span>`}
