@@ -152,7 +152,7 @@ test('adapter manifests keep other frameworks out and retain the exact shared co
     const manifest=JSON.parse(readFileSync('packages/'+framework+'/package.json','utf8'));
     expect(Object.keys(manifest.peerDependencies)).toEqual(framework==='angular'?[peer,'@angular/forms']:framework==='react'?[peer,'react-dom']:[peer]);
     if(framework==='react')expect(manifest.peerDependencies['react-dom']).toBe('19.3.1');
-    expect(manifest.dependencies['@vypdev/ha-ui']).toBe(framework==='angular'?'0.1.0-next.5':'workspace:*');
+    expect(manifest.dependencies['@vypdev/ha-ui']).toBe(framework==='angular'?'0.1.0-next.6':'workspace:*');
     expect(Object.keys(manifest.dependencies).sort()).toEqual(framework==='angular'?['@vypdev/ha-ui','tslib']:['@vypdev/ha-ui']);
     expect(manifest.version).toBe(JSON.parse(readFileSync('packages/core/package.json','utf8')).version);
   }

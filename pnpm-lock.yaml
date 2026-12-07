@@ -164,7 +164,7 @@ importers:
   packages/angular:
     dependencies:
       '@vypdev/ha-ui':
-        specifier: 0.1.0-next.5
+        specifier: 0.1.0-next.6
         version: link:../core
       tslib:
         specifier: 2.8.1
