@@ -1003,6 +1003,9 @@ describe('Dashboard drag edge scrolling', () => {
       pointerId: 7, isPrimary:true, clientX, clientY,
     }));
     emit('pointerdown',x+8,y+8);
+    emit('pointermove',bounds.x+90,bounds.y+90);
+    await new Promise(resolve=>setTimeout(resolve,70));
+    expect(inner.scrollTop).toBe(0);
     emit('pointermove',bounds.x+90,edge.clientY);
     await expect.poll(() => section.shadowRoot!.querySelector('[data-order-target]')?.getAttribute('data-order-id')).toBe('last');
     const scrolled = inner.scrollTop;
