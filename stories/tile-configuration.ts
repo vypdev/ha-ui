@@ -258,7 +258,7 @@ export function renderTileConfiguration({config, groups, locale, actionMenuOpen,
         .tile-configuration-fields {display:grid; gap:16px; padding-block:8px 16px;}
         .tile-name-mode {display:flex; flex-wrap:wrap; gap:8px;}
         .tile-time-format {display:flex; gap:12px;}
-        .tile-time-format > * {flex:1; min-inline-size:0;}
+        .tile-time-format > vyp-ha-select {flex:1; --vyp-ha-select-min-inline-size:0px;}
         .tile-optional-action {display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px;}
         .tile-configuration-fields > vyp-ha-menu {justify-self:start; max-inline-size:100%;}
       </style>

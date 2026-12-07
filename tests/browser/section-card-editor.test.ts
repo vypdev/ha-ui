@@ -875,6 +875,13 @@ it('edits ordered state content, reveals timestamp options and preserves the dra
   await choose(style, 'Long');
   expect(card.state?.display?.content?.map(value => value.kind)).toEqual(['binary', 'timestamp', 'timestamp', 'number']);
   expect(card.shadowRoot?.querySelector('[part=state]')?.textContent).toBe('On · 10:15:24 AM · 10:18:30 AM · 55%');
+  const viewport = [window.innerWidth, window.innerHeight] as const;
+  try {
+    await page.viewport(360, 800);
+    const row = document.querySelector<HTMLElement>('.tile-time-format')!;
+    expect(row.scrollWidth).toBe(row.clientWidth);
+    expect(row.getBoundingClientRect().right).toBeLessThanOrEqual(360);
+  } finally {await page.viewport(...viewport);}
   await choose(format, 'Date and time');
   expect(card.state?.display?.content?.[1]).toMatchObject({format: {type: 'datetime', style: 'long'}});
   await choose(style, 'Auto');
