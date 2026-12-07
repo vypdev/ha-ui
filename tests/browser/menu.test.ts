@@ -90,6 +90,12 @@ test('natural document scrolling keeps the absolute top-layer menu aligned with 
  try{const before=surface(menu).getBoundingClientRect().top;window.scrollTo(0,20);await vi.waitFor(()=>expect(window.scrollY).toBe(20));await vi.waitFor(()=>expect(surface(menu).getBoundingClientRect().top).toBeCloseTo(trigger(menu).getBoundingClientRect().bottom,3));expect(before-surface(menu).getBoundingClientRect().top).toBeCloseTo(20,3);expect(getComputedStyle(popover(menu)).position).toBe('absolute');expect(opened(menu)).toBe(true);}
  finally{window.scrollTo(0,0);document.documentElement.style.height=height;}
 });
+test('a viewport narrower than both menu insets requests closure', async () => {
+ vi.spyOn(window.visualViewport!, 'width', 'get').mockReturnValue(16);
+ const {menu, requests} = await mount({open:true});
+ expect(opened(menu)).toBe(false);
+ expect(requests.map(event=>event.detail.reason)).toEqual(['unavailable']);
+});
 test('long menus subtract the actual chosen-side safe area and retain scrolling',async()=>{
  const items=Array.from({length:24},(_,index)=>({id:String(index),label:'Application action '+index})),{menu}=await mount({open:true,items});await settled(menu);const bottom=Number.parseFloat(getComputedStyle(surface(menu)).maxHeight);menu.style.setProperty('--safe-area-inset-bottom','24px');menu.requestUpdate();await settled(menu);expect(Number.parseFloat(getComputedStyle(surface(menu)).maxHeight)).toBeCloseTo(bottom-24,3);expect(surface(menu).scrollHeight).toBeGreaterThan(surface(menu).clientHeight);
  const spacer=document.createElement('div');spacer.style.height=Math.max(30,innerHeight-180)+'px';menu.before(spacer);menu.state=state({open:true,placement:'top-start',items});await settled(menu);expect(popover(menu).dataset.placement).toBe('top-start');const top=Number.parseFloat(getComputedStyle(surface(menu)).maxHeight);menu.style.setProperty('--safe-area-inset-top','16px');menu.requestUpdate();await settled(menu);expect(Number.parseFloat(getComputedStyle(surface(menu)).maxHeight)).toBeCloseTo(top-16,3);expect(surface(menu).getBoundingClientRect().top).toBeGreaterThanOrEqual(10);

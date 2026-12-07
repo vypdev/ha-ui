@@ -42,7 +42,7 @@ export class HaMenu extends LitElement {
  #state:MenuState|undefined;#triggerState:ButtonState|undefined;#active:string|null=null;#edge:'first'|'last'='first';#focusNeeded=false;#generation=0;
  #listeners:AbortController|null=null;#closeReason:MenuReason|null=null;
  #query='';#typingGeneration=0;#typingTimer:ReturnType<typeof setTimeout>|null=null;
- readonly #position=new TransientPosition(this,()=>this.#request(false,'unavailable'),{gap:0,inset:10,constrainToSide:true,documentCoordinates:true});
+ readonly #position=new TransientPosition(this,()=>this.#request(false,'unavailable'),{gap:0,inset:10,constrainToSide:true,documentCoordinates:true,clipToFrame:true});
  get state():MenuState|undefined{return this.#state;}
  set state(raw:MenuState){
   const next=menuState(raw),previous=this.#state,focused=this.#hasMenuFocus();this.#generation++;

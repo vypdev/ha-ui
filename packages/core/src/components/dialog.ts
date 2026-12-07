@@ -5,6 +5,7 @@ import {dialogOpen,dialogRequestDetail,dialogState,type DialogAction,type Dialog
 import {registerButton} from './button.js';
 import {scrollFadeStyles,updateScrollFades} from './scroll-fades.js';
 import {SelectionSheetSwipe,selectionSheetViewport} from './selection-sheet.js';
+import {owningFrame} from './frame-viewport.js';
 export type {DialogRequestDetail} from '../dialog-contracts.js';
 export type DialogRequestEvent=CustomEvent<DialogRequestDetail>;
 
@@ -12,18 +13,6 @@ function focusedElement(document:Document):HTMLElement|null {
  let focus=document.activeElement;
  while(focus?.shadowRoot?.activeElement)focus=focus.shadowRoot.activeElement;
  return focus instanceof HTMLElement&&focus!==document.body?focus:null;
-}
-
-function owningFrame(view:Window):HTMLIFrameElement|null {
- try{
-  const parentOrigin=view.location.ancestorOrigins?.item(0);
-  if(parentOrigin==='null'||(parentOrigin&&parentOrigin!==view.origin))return null;
-  const frame=view.frameElement;
-  return frame?.localName==='iframe'?frame as HTMLIFrameElement:null;
- }catch{
-  // Keep the frame-local viewport when the embedding element is inaccessible.
-  return null;
- }
 }
 
 // Some Android WebViews report a fractional visual scale at their default zoom.

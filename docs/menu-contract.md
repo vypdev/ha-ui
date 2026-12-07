@@ -96,8 +96,10 @@ Typeahead is case/accent insensitive, supports repeated initials and expires
 after 1,000ms, matching the original HA delay. Its buffer is bounded to 256 characters. Enter/Space activate once.
 Escape returns focus to the actual trigger without scrolling the surrounding
 page. Keyboard movement scrolls the menu itself, including when a wider frame is
-embedded in a narrow host. Outside pointer and Tab dismissal leave outside focus
-alone. All-disabled menus expose a focusable menu surface.
+embedded in a narrow host. Menus in same-origin frames fit their width and inline
+position to the visible area of the embedding page and its clipping containers.
+Outside pointer and Tab dismissal leave outside focus alone. All-disabled menus
+expose a focusable menu surface.
 [Clipped frame focus evidence](evidence/ha-menu-clipped-focus.json)
 
 The menu retains keyed native items during reconciliation. Removed or disabled

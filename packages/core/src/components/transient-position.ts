@@ -1,13 +1,14 @@
 import type {ReactiveController,ReactiveControllerHost} from 'lit';
 import type {TooltipPlacement} from '../tooltip-contracts.js';
 import {selectionScrollRoots} from './selection-events.js';
+import {observeFrameClipping,visibleFrameInlineRange} from './frame-viewport.js';
 
 /** Owned top-layer geometry; no changes to the retained Select popup. */
 export class TransientPosition implements ReactiveController {
  #target:{anchor:HTMLElement;surface:HTMLElement;placement:TooltipPlacement;scrollElement:HTMLElement}|null=null;
  #listeners:AbortController|null=null;#resize:ResizeObserver|null=null;
  #frame:number|null=null;#generation=0;
- constructor(host:ReactiveControllerHost,private readonly unavailable:()=>void,private readonly options:{gap?:number;inset?:number;overflow?:'auto';constrainToSide?:boolean;documentCoordinates?:boolean}={}){host.addController(this);}
+ constructor(host:ReactiveControllerHost,private readonly unavailable:()=>void,private readonly options:{gap?:number;inset?:number;overflow?:'auto';constrainToSide?:boolean;documentCoordinates?:boolean;clipToFrame?:boolean}={}){host.addController(this);}
  get opened():boolean{return this.#target!==null;}
  show(anchor:HTMLElement,surface:HTMLElement,placement:TooltipPlacement,scrollElement:HTMLElement=surface):void{
   if(this.#target?.anchor===anchor&&this.#target.surface===surface&&this.#target.placement===placement&&this.#target.scrollElement===scrollElement&&surface.matches(':popover-open')){this.position();return;}
@@ -21,6 +22,7 @@ export class TransientPosition implements ReactiveController {
   window.visualViewport?.addEventListener('scroll',this.position,options);
   const generation=this.#generation;
   this.#resize=new ResizeObserver(()=>{if(generation===this.#generation)this.#schedulePosition();});this.#resize.observe(anchor);this.#resize.observe(surface);
+  if(this.options.clipToFrame)observeFrameClipping(window,this.position,listeners.signal,this.#resize);
  }
  /** Measure outside ResizeObserver delivery: side constraints can resize the
   * observed popup while it is being measured. Coalesce into one owned frame. */
@@ -47,7 +49,11 @@ export class TransientPosition implements ReactiveController {
  position=():void=>{
   const target=this.#target;if(target===null)return;const {anchor,surface,placement}=target;
   if(!anchor.isConnected||!surface.isConnected||anchor.getClientRects().length===0){this.close();this.unavailable();return;}
-  const viewport=window.visualViewport,inset=this.options.inset??8,gap=this.options.gap??8,left=(viewport?.offsetLeft??0)+inset,top=(viewport?.offsetTop??0)+inset,right=left+(viewport?.width??window.innerWidth)-2*inset,bottom=top+(viewport?.height??window.innerHeight)-2*inset;
+  const viewport=window.visualViewport,inset=this.options.inset??8,gap=this.options.gap??8;
+  const localLeft=viewport?.offsetLeft??0,top=(viewport?.offsetTop??0)+inset,bottom=top+(viewport?.height??window.innerHeight)-2*inset;
+  const inline=this.options.clipToFrame?visibleFrameInlineRange(window):{left:localLeft,right:localLeft+(viewport?.width??window.innerWidth)};
+  const left=inline.left+inset,right=inline.right-inset;
+  if(this.options.clipToFrame&&right<=left){this.close();this.unavailable();return;}
   const zoom='currentCSSZoom' in surface?surface.currentCSSZoom:1,box=anchor.getBoundingClientRect();
   const scrollTop=target.scrollElement.scrollTop,scrollLeft=target.scrollElement.scrollLeft;
   // Both the viewport constraints and final coordinates use the actual top-layer CSS zoom.
