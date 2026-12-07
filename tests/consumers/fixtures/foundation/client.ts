@@ -96,5 +96,10 @@ function reportedIntegration(){
   }
   integration.append(actions);
  }
+ // Keep keyboard traversal inside the document after the last measured action.
+ const next=document.createElement('button');
+ next.type='button';
+ next.textContent='Continuar';
+ integration.append(next);
  return integration;
 }

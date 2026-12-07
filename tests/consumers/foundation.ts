@@ -19,7 +19,7 @@ async function paint(host:Locator){
  });
 }
 
-async function measureButtonPaints(page:Page,host:Locator,control:Locator,engine:string,fromPrevious=false){
+async function measureButtonPaints(page:Page,host:Locator,control:Locator,engine:string){
  await control.scrollIntoViewIfNeeded();
  await page.mouse.move(0,0);
  const rest=await paint(host);
@@ -33,8 +33,8 @@ async function measureButtonPaints(page:Page,host:Locator,control:Locator,engine
  const needsOption=engine==='webkit'&&process.platform==='darwin';
  const forward=needsOption?'Alt+Tab':'Tab',back=needsOption?'Alt+Shift+Tab':'Shift+Tab';
  await control.focus();
- await page.keyboard.press(fromPrevious?back:forward);
- await page.keyboard.press(fromPrevious?forward:back);
+ await page.keyboard.press(forward);
+ await page.keyboard.press(back);
  return {rest,hover,active,focus:await paint(host)};
 }
 
@@ -93,7 +93,7 @@ async function exerciseReportedIntegration(page:Page,engine:string){
   for(const variant of ['outlined','filled','plain']){
    const host=scope.locator(`vyp-ha-button[data-variant=${variant}]`),control=host.getByRole('button',{name:variant,exact:true});
    assert.equal(await control.isEnabled(),true);
-   const states=await measureButtonPaints(page,host,control,engine,true);
+   const states=await measureButtonPaints(page,host,control,engine);
    assert.equal(states.focus.focusVisible,true,`${engine} ${palette} ${variant} keyboard focus`);
    const ratios=Object.fromEntries(Object.entries(states).map(([state,value])=>[state,contrast(value.text,value.background)]));
    if(palette==='legacy')assert.equal(states.rest.text,'rgb(24, 188, 242)');
