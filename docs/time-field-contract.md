@@ -28,4 +28,4 @@ When a validity flag changes, `ha-time-validity-change` bubbles so form adapters
 
 In the 12-hour display, the hour spinbutton stops at 12. Typing an hour from 13 through 23 explicitly selects that 24-hour time and the accepted value is shown in 12-hour form. A zero or blank hour uses the selected AM or PM period when another segment is filled.
 
-Use `--ha-input-padding-bottom` to adjust the field’s outer spacing when a surrounding form supplies its own gap.
+The field defaults to 0 px of outer bottom padding, matching Home Assistant. Use `--ha-input-padding-bottom` when the surrounding form needs a custom gap.
