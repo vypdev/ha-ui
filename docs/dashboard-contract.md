@@ -59,10 +59,10 @@ Project a kit `Badge` or an app-owned badge in the default slot. Use
 26 px action badge. Badges stay in one row and scroll horizontally when
 space runs out. The fade shows which end has more badges. The row supports
 touch scrolling, mouse dragging and keyboard scrolling, including when
-all badges are passive. An
-actionable heading contains a native button and emits a cancelable
-`ha-heading-request` with `{kind: 'heading', id}`. Projected badges remain
-outside that button. React and Svelte call `onRequest` and then `onIntent`
+all badges are passive. A mouse drag continues when its first movement crosses
+the edge of the badge row. An actionable heading contains a native button and
+emits a cancelable `ha-heading-request` with `{kind: 'heading', id}`. Projected
+badges remain outside that button. React and Svelte call `onRequest` and then `onIntent`
 when the request is accepted. Vue and Angular expose `request` and
 `intent` in the same order. The app supplies accepted selection and
 availability and owns routing and device operations.

@@ -272,7 +272,7 @@ export class HaHeading extends LitElement {
     slot::slotted(*) {flex: none; min-inline-size: fit-content;}
   `];
   #state?: HeadingState;
-  #drag?: {pointer: number; x: number; offset: number};
+  #drag?: {track: HTMLElement; pointer: number; x: number; offset: number; listeners: AbortController};
   #draggedBadge = false;
   readonly #badgeResize = new ResizeObserver(() => this.#updateFades(this.#badgeTrack));
   readonly #badgeClicks = {
@@ -296,9 +296,8 @@ export class HaHeading extends LitElement {
 
   disconnectedCallback(): void {
     this.#badgeResize.disconnect();
-    this.#drag = undefined;
+    this.#stopBadgeDrag();
     this.#draggedBadge = false;
-    this.renderRoot.querySelector('.badges')?.removeAttribute('data-dragging');
     super.disconnectedCallback();
   }
 
@@ -331,13 +330,22 @@ export class HaHeading extends LitElement {
     this.#draggedBadge = false;
     const track = event.currentTarget as HTMLElement;
     if (event.pointerType !== 'mouse' || event.button !== 0 || track.scrollWidth <= track.clientWidth) return;
-    this.#drag = {pointer: event.pointerId, x: event.clientX, offset: track.scrollLeft};
+    this.#stopBadgeDrag();
+    const listeners = new AbortController();
+    this.#drag = {track,pointer:event.pointerId,x:event.clientX,offset:track.scrollLeft,listeners};
+    const view = track.ownerDocument.defaultView!;
+    const options = {capture:true,signal:listeners.signal};
+    // Keep tracking the press before capture so a move can start beyond the rail.
+    view.addEventListener('pointermove',this.#moveBadges,options);
+    view.addEventListener('pointerup',this.#finishBadgeDrag,options);
+    view.addEventListener('pointercancel',this.#finishBadgeDrag,options);
+    view.addEventListener('blur',this.#stopBadgeDrag,{signal:listeners.signal});
   }
 
-  #moveBadges(event: PointerEvent): void {
-    const track = event.currentTarget as HTMLElement;
-    const drag = this.#drag;
-    if (!drag || drag.pointer !== event.pointerId) return;
+  #moveBadges = (event: PointerEvent): void => {
+    const drag = this.#drag!;
+    if (drag.pointer !== event.pointerId) return;
+    const {track} = drag;
     const delta = event.clientX - drag.x;
     if (!track.hasPointerCapture(event.pointerId)) {
       if (Math.abs(delta) < 4) return;
@@ -347,13 +355,19 @@ export class HaHeading extends LitElement {
     }
     event.preventDefault();
     track.scrollLeft = drag.offset - delta;
-  }
+  };
 
-  #finishBadgeDrag(event: PointerEvent): void {
-    if (this.#drag?.pointer !== event.pointerId) return;
+  #finishBadgeDrag = (event: PointerEvent): void => {
+    if (this.#drag?.pointer === event.pointerId) this.#stopBadgeDrag();
+  };
+
+  #stopBadgeDrag = (): void => {
+    const drag = this.#drag;
+    if (!drag) return;
     this.#drag = undefined;
-    (event.currentTarget as HTMLElement).removeAttribute('data-dragging');
-  }
+    drag.listeners.abort();
+    drag.track.removeAttribute('data-dragging');
+  };
   get state(): HeadingState | undefined {return this.#state;}
   set state(raw: HeadingState) {
     const previous = this.#state;
@@ -382,8 +396,7 @@ export class HaHeading extends LitElement {
     return html`<div class="row" part="row" ?data-subtitle=${size === 'subtitle'}>
       ${title}
       <div class="badges" part="badges" role="group" aria-labelledby="heading" hidden @scroll=${this.#scroll} @click=${this.#badgeClicks}
-          @pointerdown=${this.#startBadgeDrag} @pointermove=${this.#moveBadges} @pointerup=${this.#finishBadgeDrag}
-          @pointercancel=${this.#finishBadgeDrag} @pointerleave=${this.#finishBadgeDrag} @lostpointercapture=${this.#finishBadgeDrag}>
+          @pointerdown=${this.#startBadgeDrag} @lostpointercapture=${this.#finishBadgeDrag}>
         <div class="badge-list"><slot @slotchange=${this.#syncBadges}></slot></div>
       </div>
     </div>`;

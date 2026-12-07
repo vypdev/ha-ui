@@ -367,7 +367,7 @@ test('keeps projected badges in a scrollable row and updates the fades and drag 
   const capture = vi.spyOn(track, 'setPointerCapture').mockImplementation(() => {});
   const captured = vi.spyOn(track, 'hasPointerCapture').mockReturnValue(false);
   const event = (type: string, clientX: number, patch: PointerEventInit = {}) =>
-    track.dispatchEvent(new PointerEvent(type, {pointerId: 1, pointerType: 'mouse', clientX, button: 0, cancelable: true, ...patch}));
+    track.dispatchEvent(new PointerEvent(type, {pointerId: 1, pointerType: 'mouse', clientX, button: 0, cancelable: true, composed: true, ...patch}));
   event('pointerdown', 135, {pointerType: 'touch'});
   event('pointerdown', 135, {button: 1});
   event('pointermove', 125);
@@ -385,7 +385,7 @@ test('keeps projected badges in a scrollable row and updates the fades and drag 
   await vi.waitFor(() => expect(track.hasAttribute('data-fade-start')).toBe(true));
   event('pointercancel', 55);
   expect(track.hasAttribute('data-dragging')).toBe(false);
-  event('pointerup', 55);
+  event('lostpointercapture', 55);
   const activated = vi.fn();
   badge.addEventListener('click', activated);
   badge.click();
@@ -394,6 +394,25 @@ test('keeps projected badges in a scrollable row and updates the fades and drag 
   badge.dispatchEvent(pointerClick);
   expect(pointerClick.defaultPrevented).toBe(true);
   expect(activated).toHaveBeenCalledOnce();
+
+  track.scrollLeft = 0;
+  capture.mockClear();
+  captured.mockReturnValue(false);
+  event('pointerdown', 135);
+  event('pointerleave', 70);
+  window.dispatchEvent(new PointerEvent('pointermove', {pointerId: 1, pointerType: 'mouse', clientX: 70, cancelable: true}));
+  expect(capture).toHaveBeenCalledOnce();
+  expect(track.scrollLeft).toBe(65);
+  expect(track.hasAttribute('data-dragging')).toBe(true);
+  window.dispatchEvent(new PointerEvent('pointerup', {pointerId: 1, pointerType: 'mouse'}));
+  expect(track.hasAttribute('data-dragging')).toBe(false);
+  window.dispatchEvent(new PointerEvent('pointermove', {pointerId: 1, pointerType: 'mouse', clientX: 20}));
+  expect(track.scrollLeft).toBe(65);
+  event('pointerdown', 135);
+  window.dispatchEvent(new Event('blur'));
+  window.dispatchEvent(new PointerEvent('pointermove', {pointerId: 1, pointerType: 'mouse', clientX: 20}));
+  expect(capture).toHaveBeenCalledOnce();
+  expect(track.scrollLeft).toBe(65);
 
   host.dir = 'rtl';
   track.scrollLeft = -1000;
