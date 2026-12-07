@@ -149,6 +149,97 @@ async function sectionCardEditor(page: Page, origin: string) {
  return {measured, keyboard: true, canceledDraft: true, savedDraft: true, focusRestored: true};
 }
 
+async function tileConfiguration(page: Page, origin: string) {
+ await page.setViewportSize({width: 1728, height: 996});
+ await visit(page, origin, 'composition-sections--card-editor', '&globals=locale:es;theme:light;motion:reduced');
+ const trigger = page.getByRole('button', {name: 'Editar mosaico', exact: true});
+ const dialog = page.getByRole('dialog', {name: 'Configuración de tarjeta Mosaico', exact: true});
+ const save = page.getByRole('button', {name: 'Guardar', exact: true});
+ const editor = page.locator('vyp-ha-section-card-editor');
+ const configuration = editor.locator('[slot=configuration]');
+ const tile = editor.locator('[slot=preview] vyp-ha-tile');
+ const entity = configuration.locator('vyp-ha-picker').first();
+ const group = (name: string) => configuration.locator('vyp-ha-expansion').filter({has: page.getByRole('button', {name, exact: true})});
+ const disclosure = (name: string) => configuration.getByRole('button', {name, exact: true});
+ const chooseEntity = async (label: RegExp) => {
+  await entity.locator('[part=trigger]').click();
+  await entity.getByRole('option', {name: label}).click();
+ };
+ await trigger.click();
+ await entity.locator('[part=trigger]').waitFor();
+ const initial = (await dialog.boundingBox())!;
+ assert.equal(initial.width, 1024);
+ const collapsed: {height: number; width: number; y: number}[] = [];
+ for (const name of ['Contenido', 'Interacciones', 'Funcionalidades']) {
+  const control = disclosure(name);
+  assert.equal(await control.getAttribute('aria-expanded'), 'false');
+  const {height, width, y} = (await group(name).boundingBox())!;
+  assert.equal(height, 50);
+  assert.equal(width, 490);
+  collapsed.push({height, width, y});
+ }
+ assert.deepEqual(collapsed.slice(1).map(({y}, index) => y - collapsed[index].y), [74, 74]);
+ await chooseEntity(/Medidor de potencia/u);
+ assert.equal(await tile.locator('[part=state]').textContent(), '21,5\u00a0W');
+ await disclosure('Funcionalidades').click();
+ await group('Funcionalidades').getByText('No hay funcionalidades disponibles para esta entidad.').waitFor();
+ await chooseEntity(/Luz de lectura/u);
+ const features = group('Funcionalidades');
+ await features.getByRole('switch', {name: 'Brillo de la luz'}).click();
+ assert.equal(await tile.getByRole('slider', {name: 'Brillo de la luz'}).inputValue(), '55');
+ await features.getByRole('combobox', {name: 'Posición de funcionalidades'}).click();
+ await features.getByRole('option', {name: 'En línea'}).click();
+ assert.equal(await tile.locator('vyp-ha-slider').getAttribute('slot'), 'inline-features');
+ await disclosure('Contenido').click();
+ const content = group('Contenido');
+ await content.getByRole('button', {name: 'Personalizado', exact: true}).click();
+ await content.getByRole('textbox', {name: 'Nombre'}).fill('Mosaico de prueba');
+ await content.getByRole('switch', {name: 'Mostrar imagen de entidad'}).click();
+ await tile.locator('img[slot=icon]').evaluate(image => (image as HTMLImageElement).decode());
+ assert.equal((await tile.locator('img[slot=icon]').boundingBox())!.width, 36);
+ await content.getByRole('switch', {name: 'Ocultar estado'}).click();
+ assert.equal(await tile.locator('[part=state]').count(), 0);
+ await content.getByRole('switch', {name: 'Mostrar verticalmente'}).click();
+ assert.equal(await tile.locator('vyp-ha-slider').getAttribute('slot'), null);
+ await content.getByRole('switch', {name: 'Ocultar estado'}).click();
+ await disclosure('Interacciones').click();
+ const interactions = group('Interacciones');
+ await interactions.getByRole('combobox', {name: 'Comportamiento del toque del icono'}).click();
+ await interactions.getByRole('option', {name: 'Alternar'}).click();
+ await tile.getByRole('button', {name: 'Alternar', exact: true}).click();
+ assert.equal(await tile.locator('[part=state]').textContent(), 'Apagado');
+ await page.getByRole('tab', {name: 'Diseño', exact: true}).click();
+ await page.getByRole('tab', {name: 'Configuración', exact: true}).click();
+ assert.equal(await content.getByRole('textbox', {name: 'Nombre'}).inputValue(), 'Mosaico de prueba');
+ const showCode = page.getByRole('button', {name: 'Mostrar editor de código'});
+ await showCode.click();
+ const code = page.getByRole('textbox', {name: 'Código de configuración de la tarjeta'});
+ const config = JSON.parse(await code.inputValue());
+ assert.equal(config.showEntityPicture, true);
+ assert.equal(config.featurePosition, 'bottom');
+ await code.fill('{');
+ assert.equal(await save.getAttribute('aria-disabled'), 'true');
+ await code.fill(JSON.stringify({...config, name: 'Cambios guardados'}));
+ await page.getByRole('button', {name: 'Cancelar', exact: true}).click();
+ await dialog.waitFor({state: 'hidden'});
+ const dashboard = page.locator('vyp-ha-tile').first();
+ assert.equal(await dashboard.locator('[part=label]').textContent(), 'Despacho Luz de lectura');
+ assert.equal(await trigger.evaluate(button => button.matches(':focus')), true);
+ await page.setViewportSize({width: 390, height: 844});
+ await trigger.press('Enter');
+ const compact = (await dialog.boundingBox())!;
+ assert.equal(compact.width, 390);
+ await chooseEntity(/Medidor de potencia/u);
+ await save.click();
+ await dialog.waitFor({state: 'hidden'});
+ assert.equal(await dashboard.locator('[part=state]').textContent(), '21,5\u00a0W');
+ assert.equal(await trigger.evaluate(button => button.matches(':focus')), true);
+ assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+ await page.setViewportSize({width: 360, height: 760});
+ return {desktop: [initial.width, initial.height], compact: [compact.width, compact.height], collapsed, entityPicker: true,
+  picture: true, tapAction: true, featureReflow: true, codeValidation: true, canceled: true, saved: true, focusRestored: true};
+}
+
 async function sectionReordering(page: Page, origin: string) {
  await visit(page,origin,'composition-sections--dashboard','&globals=locale:en;theme:light;motion:reduced');
  const view=page.locator('vyp-ha-sections-view');
@@ -353,6 +444,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     assert.deepEqual(observedTracks, wideViewTracks.map(([, count]) => count));
     const cardSize = await sectionSizePicker(page, origin);
     const cardEditor = await sectionCardEditor(page, origin);
+    const tileEditor = await tileConfiguration(page, origin);
     const reorderPreview = await sectionReordering(page, origin);
     await visit(page,origin,'composition-application-shell--narrow','&globals=locale:es;theme:light;width:narrow');
     const drawerButton=page.getByRole('button',{name:'Abrir menú',exact:true});
@@ -366,7 +458,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     await visit(page,origin,'composition-application-shell--embedded');
     assert.equal(await page.locator('vyp-ha-app-shell').getByRole('navigation').count(),0);
     const nativeDashboard={staticUnknownProgress:true,spanReflow:true,doubleWidthDesktopAndCompactRtl:true,
-      wideViewTracks,cardSize,cardEditor,reorderPreview,localizedSpanishDark:true,modalAndEmbeddedShell:true};
+      wideViewTracks,cardSize,cardEditor,tileEditor,reorderPreview,localizedSpanishDark:true,modalAndEmbeddedShell:true};
     console.log(`Catalog ${engine}: Settings, Sections and Shell passed`);
 
     await visit(page,origin,'forms-number-field--default','&globals=locale:es;theme:dark;width:narrow;motion:reduced');

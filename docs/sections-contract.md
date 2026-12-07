@@ -289,3 +289,11 @@ expose `request`. React passes the projected views as props, Svelte as snippets,
 Vue as named slots, and Angular through HTML slot attributes. The
 [Card Editor stories](../stories/sections.stories.ts) show draft previews, layout,
 a sample visibility condition, and a projected code editor.
+
+The [tile configuration example](../stories/tile-configuration.ts) composes the
+entity picker with three disclosures for content, interactions, and features.
+It uses the integration's inventory to resolve the tile name, icon, entity
+picture and availability of features. Configuration changes update the draft
+preview. Save accepts the draft and Cancel restores the previously accepted
+configuration. The example uses simulated entities and actions. Integration
+apps provide the current entity states and handle the tile and feature requests.

@@ -1,0 +1,258 @@
+import {html, nothing} from 'lit';
+import {styleMap} from 'lit/directives/style-map.js';
+import {buttonState} from '@vypdev/ha-ui/button-contracts';
+import {stateDisplayState, tileState} from '@vypdev/ha-ui/dashboard-contracts';
+import type {TileEvent} from '@vypdev/ha-ui/dashboard';
+import {expansionState} from '@vypdev/ha-ui/expansion-contracts';
+import type {ExpansionRequestEvent} from '@vypdev/ha-ui/expansion';
+import {textFieldState} from '@vypdev/ha-ui/field-contracts';
+import type {FieldValueEvent} from '@vypdev/ha-ui/field';
+import {colorPickerState, entityPickerState, iconPickerState} from '@vypdev/ha-ui/picker-contracts';
+import type {PickerEvent} from '@vypdev/ha-ui/picker';
+import {selectState, type SelectOption} from '@vypdev/ha-ui/select-contracts';
+import type {SelectValueEvent} from '@vypdev/ha-ui/select';
+import {sliderState} from '@vypdev/ha-ui/slider-contracts';
+import type {SliderEvent} from '@vypdev/ha-ui/slider';
+import {switchState} from '@vypdev/ha-ui/switch-contracts';
+import type {SwitchChangeEvent} from '@vypdev/ha-ui/switch';
+
+const labels = {
+  en: {
+    entity: 'Entity', selectEntity: 'Select an entity', content: 'Content', interactions: 'Interactions', features: 'Features',
+    name: 'Name', composed: 'Composed', custom: 'Custom', nameParts: 'Name components', device: 'Device',
+    icon: 'Icon', selectIcon: 'Select an icon', bulb: 'Light bulb', flash: 'Lightning bolt', color: 'Color',
+    stateColor: 'State color', image: 'Show entity picture', hideState: 'Hide state', vertical: 'Display vertically',
+    tap: 'Tap behavior', iconTap: 'Icon tap behavior', default: 'Default', more: 'More info', toggle: 'Toggle', none: 'None',
+    light: 'Reading light', study: 'Study', power: 'Power meter', kitchen: 'Kitchen',
+    brightness: 'Light brightness', position: 'Feature position', bottom: 'Bottom', inline: 'Inline',
+    unavailableFeatures: 'No features available for this entity.', previewInfo: 'Showing entity information',
+  },
+  es: {
+    entity: 'Entidad', selectEntity: 'Selecciona una entidad', content: 'Contenido', interactions: 'Interacciones', features: 'Funcionalidades',
+    name: 'Nombre', composed: 'Compuesto', custom: 'Personalizado', nameParts: 'Componentes del nombre', device: 'Dispositivo',
+    icon: 'Icono', selectIcon: 'Selecciona un icono', bulb: 'Bombilla', flash: 'Rayo', color: 'Color',
+    stateColor: 'Color del estado', image: 'Mostrar imagen de entidad', hideState: 'Ocultar estado', vertical: 'Mostrar verticalmente',
+    tap: 'Comportamiento del toque', iconTap: 'Comportamiento del toque del icono', default: 'Predeterminado',
+    more: 'Más información', toggle: 'Alternar', none: 'Nada',
+    light: 'Luz de lectura', study: 'Despacho', power: 'Medidor de potencia', kitchen: 'Cocina',
+    brightness: 'Brillo de la luz', position: 'Posición de funcionalidades', bottom: 'Inferior', inline: 'En línea',
+    unavailableFeatures: 'No hay funcionalidades disponibles para esta entidad.', previewInfo: 'Mostrando información de la entidad',
+  },
+} as const;
+
+const bulb = 'M9 21C9 21.55 9.45 22 10 22H14C14.55 22 15 21.55 15 21V20H9M12 2A7 7 0 0 0 5 9C5 11.38 6.19 13.47 8 14.74V17A1 1 0 0 0 9 18H15A1 1 0 0 0 16 17V14.74C17.81 13.47 19 11.38 19 9A7 7 0 0 0 12 2Z';
+const flash = 'M7 2V13H10V22L17 10H13L17 2H7Z';
+const glyphs = {
+  content: 'M3 4H21V20H3ZM5 6V12H12V6ZM5 15V17H19V15ZM15 7V9H19V7ZM15 11V13H19V11Z',
+  interactions: 'M12 1V5H10V1H12ZM4 5L7 7L6 9L3 7ZM17 7L20 5L21 7L18 9ZM11 7A2 2 0 0 1 13 9V12H17A3 3 0 0 1 20 15L19 19A3 3 0 0 1 16 22H11L5 16L7 14L9 16V9A2 2 0 0 1 11 7Z',
+  features: 'M3 3H21V21H3ZM5 5V19H19V5ZM7 7H9V9H7ZM11 7H17V9H11ZM7 11H9V13H7ZM11 11H17V13H11ZM7 15H9V17H7ZM11 15H17V17H11Z',
+};
+const fixturePicture = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 36 36%22%3E%3Cpath fill=%22%23314257%22 d=%22M0 0h36v36H0z%22/%3E%3Cpath fill=%22%23eac182%22 d=%22M12 7h12l4 14H8zM17 21h2v8h6v2H11v-2h6z%22/%3E%3C/svg%3E';
+
+const actions = ['default', 'more', 'toggle', 'none'] as const;
+type Action = typeof actions[number];
+const nameParts = ['device', 'entity'] as const;
+type NamePart = typeof nameParts[number];
+type Group = keyof typeof glyphs;
+type Locale = keyof typeof labels;
+
+export interface TileConfiguration {
+  readonly entity: string | null;
+  readonly name: string | readonly NamePart[];
+  readonly icon: string | null;
+  readonly color: string | null;
+  readonly showEntityPicture: boolean;
+  readonly hideState: boolean;
+  readonly vertical: boolean;
+  readonly tap: Action;
+  readonly iconTap: Action;
+  readonly brightness: boolean;
+  readonly featurePosition: 'bottom' | 'inline';
+}
+
+export interface TilePreview {
+  readonly level: number;
+  readonly showInfo: boolean;
+}
+
+export const initialConfiguration: TileConfiguration = {
+  entity: 'light.reading', name: nameParts, icon: null, color: null, showEntityPicture: false,
+  hideState: false, vertical: false, tap: 'default', iconTap: 'default', brightness: false, featurePosition: 'bottom',
+};
+
+export const closedTileGroups: Readonly<Record<Group, boolean>> = {content: false, interactions: false, features: false};
+
+function inventory(locale: Locale) {
+  const copy = labels[locale];
+  return [
+    {id: 'light.reading', label: copy.light, description: copy.study, iconPath: bulb, picture: fixturePicture, dimmable: true},
+    {id: 'sensor.power', label: copy.power, description: copy.kitchen, iconPath: flash, picture: null, dimmable: false},
+  ];
+}
+
+function icons(locale: Locale) {
+  const copy = labels[locale];
+  return [
+    {id: 'mdi:lightbulb', label: copy.bulb, iconPath: bulb},
+    {id: 'mdi:flash', label: copy.flash, iconPath: flash},
+  ];
+}
+
+function configurationName(raw: unknown): raw is TileConfiguration['name'] {
+  if (typeof raw === 'string') return raw.isWellFormed() && Array.from(raw).length <= 100 && !/[\u0000-\u001f\u007f-\u009f]/u.test(raw);
+  return Array.isArray(raw) && raw.every(part => nameParts.includes(part)) && new Set(raw).size === raw.length;
+}
+
+function allowedAction(raw: unknown, dimmable: boolean): raw is Action {
+  return actions.some(action => raw === action) && (dimmable || raw !== 'toggle');
+}
+
+export function readTileConfiguration(code: string, locale: Locale): TileConfiguration {
+  const raw: unknown = JSON.parse(code);
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) throw new Error('Invalid tile configuration');
+  const options = inventory(locale);
+  const {entity, name, icon, color, showEntityPicture, hideState, vertical, tap, iconTap, brightness, featurePosition} =
+    raw as Record<keyof TileConfiguration, unknown>;
+  const matched = options.find(option => option.id === entity);
+  const dimmable = matched?.dimmable ?? false;
+  if ((entity !== null && !matched) || !configurationName(name)
+    || (icon !== null && !icons(locale).some(option => option.id === icon))
+    || typeof showEntityPicture !== 'boolean' || typeof hideState !== 'boolean' || typeof vertical !== 'boolean'
+    || !allowedAction(tap, dimmable) || !allowedAction(iconTap, dimmable)
+    || typeof brightness !== 'boolean' || (brightness && !dimmable)
+    || (featurePosition !== 'bottom' && (featurePosition !== 'inline' || vertical || !brightness))) {
+    throw new Error('Invalid tile configuration');
+  }
+  const pickedColor = colorPickerState({label: labels[locale].color, locale, value: color});
+  if (color !== null && (pickedColor.value === null || !pickedColor.options.some(option => option.id === color)
+    && !/^#[0-9a-f]{6}$/iu.test(pickedColor.value))) throw new Error('Invalid tile color');
+  return {
+    entity: matched?.id ?? null, name, icon: typeof icon === 'string' ? icon : null, color: pickedColor.value,
+    showEntityPicture, hideState, vertical, tap, iconTap, brightness, featurePosition,
+  };
+}
+
+function select<T>(label: string, options: readonly Pick<SelectOption, 'value' | 'label' | 'disabled'>[],
+  value: T, apply: (next: T) => void, multiple = false) {
+  return html`<vyp-ha-select .state=${selectState({label, options, mode: 'dropdown', clearable: multiple, multiple, chipLayout: 'inline'})}
+    .value=${value} @ha-select-request=${(event: SelectValueEvent) => apply(event.detail.value as T)}></vyp-ha-select>`;
+}
+
+function toggle(label: string, checked: boolean, apply: (next: boolean) => void) {
+  return html`<vyp-ha-switch .state=${switchState({label})} .checked=${checked}
+    @ha-switch-request=${(event: SwitchChangeEvent) => apply(event.detail.checked)}></vyp-ha-switch>`;
+}
+
+interface ConfigurationForm {
+  readonly config: TileConfiguration;
+  readonly groups: typeof closedTileGroups;
+  readonly locale: Locale;
+  readonly update: (patch: Partial<TileConfiguration>) => void;
+  readonly expand: (group: Group, open: boolean) => void;
+}
+
+export function renderTileConfiguration({config, groups, locale, update, expand}: ConfigurationForm) {
+  const copy = labels[locale];
+  const options = inventory(locale);
+  const selected = options.find(option => option.id === config.entity);
+  const dimmable = selected?.dimmable ?? false;
+  const customName = typeof config.name === 'string';
+  const resetEntity = (event: PickerEvent) => {
+    const entity = event.detail.value;
+    const supportsBrightness = options.some(option => option.id === entity && option.dimmable);
+    update(supportsBrightness ? {entity} : {
+      entity, brightness: false, featurePosition: 'bottom',
+      tap: config.tap === 'toggle' ? 'default' : config.tap, iconTap: config.iconTap === 'toggle' ? 'default' : config.iconTap,
+    });
+  };
+  const actionOptions = (fallback: 'more' | 'none') => actions.map(value => ({
+    value, label: value === 'default' ? `${copy.default} (${copy[fallback]})` : copy[value], disabled: value === 'toggle' && !dimmable,
+  }));
+  const disclosure = (group: Group, content: unknown) => html`
+    <vyp-ha-expansion .state=${expansionState({label: copy[group], outlined: true, expanded: groups[group]})}
+      @ha-expansion-request=${(event: ExpansionRequestEvent) => expand(group, event.detail.expanded)}>
+      <svg slot="leading-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+        <path d=${glyphs[group]}></path>
+      </svg>
+      <div class="tile-configuration-fields">${content}</div>
+    </vyp-ha-expansion>`;
+  return html`
+    <div slot="configuration" class="tile-configuration">
+      <style>
+        .tile-configuration {display:grid; gap:24px;}
+        .tile-configuration vyp-ha-expansion {
+          --ha-card-border-radius: var(--ha-border-radius-md,8px);
+        }
+        .tile-configuration-fields {display:grid; gap:16px; padding-block:8px 16px;}
+        .tile-name-mode {display:flex; flex-wrap:wrap; gap:8px;}
+      </style>
+      <vyp-ha-picker .state=${entityPickerState({label: copy.entity, locale, options: options.map(({id, label, description, iconPath}) =>
+        ({id, label, description, iconPath})), labels: {placeholder: copy.selectEntity}, value: config.entity})}
+        @ha-picker-request=${resetEntity}></vyp-ha-picker>
+      ${disclosure('content', html`
+        <div class="tile-name-mode" role="group" aria-label=${copy.name}>
+          <vyp-ha-button .state=${buttonState({label: copy.composed, variant: customName ? 'outlined' : 'primary', pressed: !customName})}
+            @ha-press-request=${() => {if (customName) update({name: nameParts});}}></vyp-ha-button>
+          <vyp-ha-button .state=${buttonState({label: copy.custom, variant: customName ? 'primary' : 'outlined', pressed: customName})}
+            @ha-press-request=${() => {if (!customName) update({name: ''});}}></vyp-ha-button>
+        </div>
+        ${customName ? html`<vyp-ha-field .state=${textFieldState({label: copy.name})} .value=${config.name}
+          @ha-value-request=${(event: FieldValueEvent) => {
+            const name = Array.from(event.detail.value.toWellFormed()).slice(0, 100).join('').replace(/[\u0000-\u001f\u007f-\u009f]/gu, '');
+            update({name});
+          }}></vyp-ha-field>`
+          : select(copy.nameParts, nameParts.map(value => ({value, label: copy[value], disabled: false})), config.name,
+            name => update({name}), true)}
+        <vyp-ha-picker .state=${iconPickerState({label: copy.icon, locale, value: config.icon, options: icons(locale),
+          labels: {placeholder: copy.selectIcon}})}
+          @ha-picker-request=${(event: PickerEvent) => update({icon: event.detail.value})}></vyp-ha-picker>
+        <vyp-ha-picker .state=${colorPickerState({label: copy.color, locale, value: config.color, labels: {placeholder: copy.stateColor}})}
+          @ha-picker-request=${(event: PickerEvent) => update({color: event.detail.value})}></vyp-ha-picker>
+        ${toggle(copy.image, config.showEntityPicture, showEntityPicture => update({showEntityPicture}))}
+        ${toggle(copy.hideState, config.hideState, hideState => update({hideState}))}
+        ${toggle(copy.vertical, config.vertical, vertical => update(vertical ? {vertical, featurePosition: 'bottom'} : {vertical}))}
+      `)}
+      ${disclosure('interactions', html`
+        ${select(copy.tap, actionOptions('more'), config.tap, tap => update({tap}))}
+        ${select(copy.iconTap, actionOptions('none'), config.iconTap, iconTap => update({iconTap}))}
+      `)}
+      ${disclosure('features', dimmable ? html`
+        ${toggle(copy.brightness, config.brightness, brightness => update(brightness ? {brightness} : {brightness, featurePosition: 'bottom'}))}
+        ${config.brightness ? select(copy.position,
+          [{value: 'bottom', label: copy.bottom, disabled: false}, {value: 'inline', label: copy.inline, disabled: config.vertical}],
+          config.featurePosition, featurePosition => update({featurePosition})) : nothing}
+      ` : html`<p>${copy.unavailableFeatures}</p>`)}
+    </div>`;
+}
+
+export function renderConfiguredTile(config: TileConfiguration, locale: Locale, preview: TilePreview,
+  update: (next: TilePreview) => void) {
+  const item = inventory(locale).find(option => option.id === config.entity);
+  if (!item) return nothing;
+  const copy = labels[locale];
+  const label = typeof config.name === 'string' ? config.name.trim() : config.name.map(part =>
+    part === 'device' ? item.description : item.label).join(' ');
+  const fallback = config.icon === null ? item.iconPath : icons(locale).find(option => option.id === config.icon)!.iconPath;
+  const active = item.dimmable && preview.level !== 0;
+  const picture = config.showEntityPicture ? item.picture : null;
+  const tap = config.tap === 'default' ? 'more' : config.tap;
+  const iconTap = config.iconTap === 'default' ? 'none' : config.iconTap;
+  const color = config.color && (config.color.startsWith('#') ? config.color : `var(--${config.color}-color)`);
+  return html`<vyp-ha-tile slot="tile" style=${styleMap({'--tile-color': color ?? undefined})}
+    .state=${tileState({id: item.id, label: label || item.label, iconPath: fallback, layout: config.vertical ? 'vertical' : 'horizontal',
+      actionable: tap !== 'none', iconLabel: iconTap === 'none' ? '' : copy[iconTap], active,
+      display: config.hideState ? null : stateDisplayState({locale, state: item.dimmable ? {kind: 'binary', value: active}
+        : {kind: 'number', value: 21.5, unit: 'W', precision: 1}})})}
+    @ha-tile-request=${(event: TileEvent) => {
+      const action = event.detail.kind === 'tile' ? tap : iconTap;
+      if (action === 'more') update({...preview, showInfo: !preview.showInfo});
+      else if (action === 'toggle') update({...preview, level: active ? 0 : 55});
+    }}>
+      ${picture ? html`<img slot="icon" alt="" src=${picture}>` : nothing}
+      ${config.brightness ? html`<vyp-ha-slider slot=${config.featurePosition === 'inline' ? 'inline-features' : nothing}
+        style=${config.featurePosition === 'inline' ? 'width:34%' : ''}
+        .state=${sliderState({label: copy.brightness, min: 0, max: 100, locale, unit: '%', appearance: 'control'})}
+        .value=${preview.level} @ha-slider-request=${(event: SliderEvent) => update({...preview, level: event.detail.value})}></vyp-ha-slider>` : nothing}
+      ${preview.showInfo ? html`<div role="status">${copy.previewInfo}</div>` : nothing}
+    </vyp-ha-tile>`;
+}

@@ -1,0 +1,32 @@
+import {describe, expect, it} from 'vitest';
+import {initialConfiguration, readTileConfiguration} from '../stories/tile-configuration.js';
+
+describe('the Mosaico example code editor', () => {
+  const parse = (patch: Record<string, unknown> = {}) => readTileConfiguration(JSON.stringify({...initialConfiguration, ...patch}), 'es');
+
+  it('round-trips the default and preserves empty, custom and composed names', () => {
+    expect(parse()).toEqual(initialConfiguration);
+    expect(parse({name: ''}).name).toBe('');
+    expect(parse({name: ['entity', 'device']}).name).toEqual(['entity', 'device']);
+    expect(parse({entity: null}).entity).toBeNull();
+    expect(parse({icon: 'mdi:flash', color: 'blue', tap: 'toggle', brightness: true, featurePosition: 'inline'})).toMatchObject({
+      icon: 'mdi:flash', color: 'blue', tap: 'toggle', brightness: true, featurePosition: 'inline',
+    });
+    expect(parse({color: '#012345'}).color).toBe('#012345');
+  });
+
+  it.each(['null', '[]', '1', '{}'])('rejects invalid structured data %s', invalid => {
+    expect(() => readTileConfiguration(invalid, 'en')).toThrow();
+  });
+
+  it.each([
+    {entity: 'light.missing'}, {name: null}, {name: ['room']}, {name: ['entity', 'entity']},
+    {name: '\uD800'}, {name: 'x'.repeat(101)}, {name: '\u0000'},
+    {icon: 'mdi:missing'}, {color: 'not-a-color'}, {color: undefined},
+    {showEntityPicture: 'true'}, {hideState: 0}, {vertical: null}, {tap: 'restart'}, {iconTap: null},
+    {entity: 'sensor.power', tap: 'toggle'}, {entity: 'sensor.power', brightness: true}, {brightness: 'yes'},
+    {featurePosition: 'top'}, {featurePosition: 'inline'}, {featurePosition: 'inline', vertical: true, brightness: true},
+  ])('rejects unsupported field values %j', patch => {
+    expect(() => parse(patch)).toThrow();
+  });
+});

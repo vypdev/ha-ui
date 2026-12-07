@@ -80,6 +80,34 @@ test('follows horizontal tile geometry, paints availability and keeps accepted s
   expect(root.querySelector('svg')).toBeNull();
 });
 
+test('projects an entity picture inside the icon action and restores the decorative icon on removal', async () => {
+  registerTile();
+  const element = document.createElement('vyp-ha-tile');
+  element.state = tileState({...tile, iconLabel: 'Open temperature details', display: {locale: 'es', state: {kind: 'unavailable'}}});
+  const picture = document.createElement('img');
+  picture.slot = 'icon';
+  picture.alt = '';
+  element.append(picture);
+  document.body.append(element);
+  const request = vi.fn();
+  element.addEventListener('ha-tile-request', request);
+  await element.updateComplete;
+  const root = element.shadowRoot!;
+  const slot = root.querySelector<HTMLSlotElement>('slot[name=icon]')!;
+  const icon = button('Open temperature details');
+  expect(slot.assignedElements()).toEqual([picture]);
+  expect(picture.getBoundingClientRect().width).toBe(36);
+  expect(picture.getBoundingClientRect().height).toBe(36);
+  expect(getComputedStyle(picture).objectFit).toBe('cover');
+  expect(root.querySelector('[part=availability-badge]')!.getBoundingClientRect().height).toBe(16);
+  await icon.click();
+  expect(request.mock.calls[0]?.[0].detail).toEqual({kind: 'tile-icon', id: 'temperature'});
+  picture.remove();
+  expect(slot.assignedElements()).toEqual([]);
+  expect(slot.querySelector('svg')!.getBoundingClientRect().width).toBe(24);
+  expect(root.activeElement).toBe(root.querySelector('[aria-label="Open temperature details"]'));
+});
+
 test.each(['direct', 'wrapped'])('fills the space reserved by a Sections row span with %s projection', async projection => {
   registerSections();
   registerTile();

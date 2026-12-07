@@ -37,6 +37,12 @@ independent action draws a circular background under the icon. Set
 `selected` to a boolean for a controlled toggle or omit it for an ordinary
 command. To disable the commands, set `disabled`.
 
+Project an app-owned image as `<img slot="icon" alt="" src="…">` to show an
+entity picture inside the existing icon surface. Keep `iconPath` as the
+fallback. The tile crops the picture to the icon size and retains the icon
+action and availability badge. The tile name and icon action label provide
+the accessible names when the picture is present.
+
 The main and icon buttons emit cancelable `ha-tile-request` events with
 `{kind: 'tile', id}` or `{kind: 'tile-icon', id}`. Project features under
 the tile through the default slot. Use the `inline-features` slot beside

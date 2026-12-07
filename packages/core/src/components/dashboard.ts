@@ -147,6 +147,10 @@ export class HaTile extends LitElement {
     .icon-shape svg {position: relative;}
     .glyph {display: block;}
     .glyph svg {display: inline-block; vertical-align: middle;}
+    .glyph slot::slotted(img) {
+      position: relative; display: block; inline-size: var(--tile-icon-size, 36px);
+      block-size: var(--tile-icon-size, 36px); object-fit: cover;
+    }
     .availability-badge {
       position: absolute; inset-block-start: -3px; inset-inline-end: -3px;
       display: grid; place-items: center; inline-size: 16px; block-size: 16px;
@@ -183,7 +187,7 @@ export class HaTile extends LitElement {
     const {label, display: value, iconPath, iconLabel, layout, active, selected, actionable, disabled} = state;
     const unavailable = value?.state.kind === 'unavailable';
     const glyph = iconPath ? html`<span class="icon-shape" part="icon">
-      <span class="icon-paint"><span class="glyph">${icon(iconPath)}</span></span>
+      <span class="icon-paint"><span class="glyph" aria-hidden="true"><slot name="icon">${icon(iconPath)}</slot></span></span>
       ${unavailable ? html`<span class="availability-badge" part="availability-badge" aria-hidden="true">${icon(unavailablePath)}</span>` : nothing}
     </span>` : nothing;
     const copy = html`<span class="label" id="tile-label" part="label">${label}</span>${value ? display(value) : nothing}`;
