@@ -402,3 +402,12 @@ Assistant. The older `testHomeAssistantCondition()` and
 `subscribeHomeAssistantCondition()` helpers in `visibility-contracts` remain
 available for individual server commands. Home Assistant requires an
 administrator for `test_condition`. [Core WebSocket commands](https://github.com/home-assistant/core/blob/2026.11.3/homeassistant/components/websocket_api/commands.py) · [Native mixed evaluation](https://github.com/home-assistant/frontend/blob/20261125.4/src/common/condition/split.ts)
+
+In an Ingress app, create the media query in the embedded document so that it
+tracks the app's available width. Pass an authenticated Home Assistant
+connection to the watcher and dispose the watcher when the app unmounts or
+replaces its rule plan. The same-origin Supervisor panel can also provide the
+document for the independent appearance observer.
+The authenticated acceptance fixture exercises server changes, frame width,
+viewer changes, theme, locale, direction and subscription cleanup together.
+[Appearance contract](appearance-contract.md) · [Ingress acceptance evidence](evidence/ha-ingress-visibility.json)
