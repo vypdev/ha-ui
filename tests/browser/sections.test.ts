@@ -718,6 +718,12 @@ describe('Dashboard card transfer', () => {
     emit('pointermove', anchor);
     await b.updateComplete;
     expect(placeholder()!.getBoundingClientRect().top).toBeLessThan(before.getBoundingClientRect().top);
+    emit('pointermove', at(fixed));
+    await b.updateComplete;
+    expect(placeholder()!.getBoundingClientRect().top).toBeGreaterThan(before.getBoundingClientRect().top);
+    emit('pointermove', anchor);
+    await b.updateComplete;
+    expect(placeholder()!.getBoundingClientRect().top).toBeLessThan(before.getBoundingClientRect().top);
     emit('pointermove', at(source));
     await b.updateComplete;
     expect(placeholder()).toBeNull();
