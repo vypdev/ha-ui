@@ -219,6 +219,8 @@ export class SectionsOrder<Item extends OrderedItem> implements ReactiveControll
       });
       drag.moved = true;
       this.#select(drag.id, true);
+      drag.button.focus({preventScroll: true});
+      if (this.#drag !== drag) return;
     }
     this.#setTarget(this.#transfer?.point(event, false) ? -1 : this.#hit(drag, event));
   };

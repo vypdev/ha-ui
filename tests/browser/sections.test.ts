@@ -335,6 +335,7 @@ describe('Dashboard reorder', () => {
     host.addEventListener('ha-section-cards-reorder-request', request);
     handle.focus();
     emit('pointerdown');
+    handle.blur();
     emit('pointerdown', {...target, pointerId: 8});
     expect(capture).toHaveBeenCalledTimes(1);
     emit('pointermove', target);
@@ -432,6 +433,30 @@ describe('Dashboard reorder', () => {
     expect(four.isConnected).toBe(false);
     expect(discarded).not.toHaveBeenCalled();
     expect(root.querySelector('[data-order-dragged]')).toBeNull();
+  });
+
+  it('abandons the gesture if focusing the dragged handle changes the accepted layout', async () => {
+    const host = await dashboard('grid');
+    host.state = sectionsState({items: reorderable});
+    await host.updateComplete;
+    const root = host.shadowRoot!;
+    const handle = root.querySelector<HTMLButtonElement>('[aria-label="Move one"]')!;
+    const target = root.querySelector('[data-order-id=three]')!;
+    const {emit, point} = drag(handle);
+    const request = vi.fn();
+    host.addEventListener('ha-section-cards-reorder-request', request);
+    handle.addEventListener('focus', () => {
+      host.state = sectionsState({items: reorderable.slice(0, 3)});
+    }, {once: true});
+    emit('pointerdown');
+    const destination = point(target);
+    emit('pointermove', destination);
+    emit('pointerup', destination);
+    await host.updateComplete;
+    expect(root.querySelector('[data-order-dragged]')).toBeNull();
+    expect(root.activeElement).toBe(handle);
+    expect(host.state.items.map(item => item.id)).toEqual(['one', 'two', 'three']);
+    expect(request).not.toHaveBeenCalled();
   });
 
   it('previews keyboard moves in RTL and applies only an accepted app order', async () => {
