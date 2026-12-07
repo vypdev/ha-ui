@@ -3,10 +3,11 @@ import {afterEach, expect, it, vi} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
 import {registerSections, registerSectionCardEditor, type SectionCardEditorEvent} from '../../packages/core/src/components/sections.js';
 import {registerField} from '../../packages/core/src/components/field.js';
-import {registerTile} from '../../packages/core/src/components/dashboard.js';
+import {registerTile, type HaTile} from '../../packages/core/src/components/dashboard.js';
 import {registerExpansion} from '../../packages/core/src/components/expansion.js';
 import {registerPicker} from '../../packages/core/src/components/picker.js';
 import {registerSelect} from '../../packages/core/src/components/select.js';
+import {registerMenu} from '../../packages/core/src/components/menu.js';
 import {registerSlider} from '../../packages/core/src/components/slider.js';
 import {registerNumberField} from '../../packages/core/src/components/number-field.js';
 import {registerCheckbox} from '../../packages/core/src/components/checkbox.js';
@@ -27,6 +28,7 @@ registerTile();
 registerExpansion();
 registerPicker();
 registerSelect();
+registerMenu();
 registerSlider();
 registerNumberField();
 registerCheckbox();
@@ -811,4 +813,41 @@ it('composes the native tile controls around an application-owned draft and an i
   const draft = parseYaml((code.element() as HTMLTextAreaElement).value);
   await code.fill(JSON.stringify({...draft, color: '#123456'}));
   expect(preview.style.getPropertyValue('--tile-color')).toBe('#123456');
+});
+
+it('adds, removes and serializes independent gesture actions in the tile draft', async () => {
+  document.body.append(renderCardEditor(initialArgs, {globals: {motion: 'reduced'}}));
+  await page.getByRole('button', {name: 'Edit tile', exact: true}).click();
+  await page.getByRole('button', {name: 'Interactions', exact: true}).click();
+  const choose = async (label: string, value: string) => {
+    await page.getByRole('combobox', {name: label, exact: true}).click();
+    await page.getByRole('option', {name: value, exact: true}).click();
+  };
+  const preview = document.querySelector<HaTile>('vyp-ha-section-card-editor vyp-ha-tile')!;
+  const add = page.getByRole('button', {name: 'Add interaction', exact: true});
+  const menu = document.querySelector('vyp-ha-section-card-editor vyp-ha-menu')!;
+  expect(menu.dispatchEvent(new CustomEvent('ha-menu-select', {detail: {id: 'missing'}, cancelable: true}))).toBe(true);
+  for (const name of ['Hold behavior', 'Icon hold behavior', 'Double tap behavior', 'Icon double tap behavior']) {
+    await add.click();
+    await page.getByRole('menuitem', {name, exact: true}).click();
+  }
+  await expect.element(add).not.toBeInTheDocument();
+  await choose('Hold behavior', 'Toggle');
+  await choose('Icon double tap behavior', 'More info');
+  await choose('Icon tap behavior', 'None');
+  expect(preview.state).toMatchObject({gestures: {hold: true}, iconGestures: {doubleTap: true}, iconLabel: 'Icon', iconTap: false});
+  preview.dispatchEvent(new CustomEvent('ha-tile-request', {detail: {kind: 'tile', id: 'light.reading', gesture: 'hold'}}));
+  await expect.element(page.elementLocator(preview).getByText('Off', {exact: true})).toBeVisible();
+  await page.elementLocator(preview).getByRole('button', {name: 'Icon', exact: true}).dblClick();
+  await expect.element(page.elementLocator(preview).getByText('Showing entity information')).toBeVisible();
+  await page.getByRole('button', {name: 'Remove Icon hold behavior', exact: true}).click();
+  await expect.element(add).toBeVisible();
+  await page.getByRole('button', {name: /Entity Reading light/u}).click();
+  await page.getByRole('option', {name: /Power meter/u}).click();
+  expect(preview.state?.gestures).toBeUndefined();
+  await page.getByRole('button', {name: 'Show code editor', exact: true}).click();
+  const code = page.getByRole('textbox', {name: 'Card configuration code', exact: true});
+  const draft = parseYaml((code.element() as HTMLTextAreaElement).value);
+  expect(draft).toMatchObject({entity: 'sensor.power', hold: 'default', doubleTap: 'default', iconDoubleTap: 'more'});
+  expect(draft).not.toHaveProperty('iconHold');
 });

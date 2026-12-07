@@ -86,6 +86,20 @@ test('normalizes built-in and custom heading levels', () => {
   expect(() => headingState({...bareHeading, id: 'å'})).toThrow(DashboardInputError);
 });
 
+test('validates independent tile and icon gesture options', () => {
+  const state = tileState({...bareTile, iconLabel: 'Details', iconPath, iconTap: false,
+    gestures: {hold: true}, iconGestures: {doubleTap: true}});
+  expect(state).toMatchObject({gestures: {hold: true, doubleTap: false},
+    iconGestures: {hold: false, doubleTap: true}, iconTap: false});
+  expect(tileState(state)).toEqual(state);
+  expect(Object.isFrozen(state.gestures)).toBe(true);
+  expect(tileState({...bareTile, gestures: {hold: false}, iconGestures: {}})).toEqual(tileState(bareTile));
+  expect(() => tileState({...bareTile, iconPath, iconGestures: {hold: true}})).toThrow(DashboardInputError);
+  for (const patch of [{gestures: null}, {gestures: {hold: 'yes'}}, {gestures: {other: true}}, {iconTap: 1}]) {
+    expect(() => tileState({...bareTile, ...patch})).toThrow(DashboardInputError);
+  }
+});
+
 test('accepts only canonical literal command names and IDs', () => {
   for (const kind of ['tile', 'tile-icon', 'heading']) {
     const detail = dashboardIntent({kind, id: 'example.tile-1'});
@@ -94,6 +108,10 @@ test('accepts only canonical literal command names and IDs', () => {
   }
   expect(tileIntent({kind: 'tile-icon', id: 'climate'})).toEqual({kind: 'tile-icon', id: 'climate'});
   expect(headingIntent({kind: 'heading', id: 'climate'})).toEqual({kind: 'heading', id: 'climate'});
+  expect(tileIntent({kind: 'tile', id: 'climate', gesture: 'hold'})).toEqual({kind: 'tile', id: 'climate', gesture: 'hold'});
+  expect(tileIntent({kind: 'tile-icon', id: 'climate', gesture: 'double-tap'})).toEqual({kind: 'tile-icon', id: 'climate', gesture: 'double-tap'});
+  expect(() => dashboardIntent({kind: 'tile', id: 'climate', gesture: undefined})).toThrow(DashboardInputError);
+  expect(() => dashboardIntent({kind: 'heading', id: 'climate', gesture: 'hold'})).toThrow(DashboardInputError);
   expect(() => tileIntent({kind: 'heading', id: 'climate'})).toThrow(DashboardInputError);
   expect(() => headingIntent({kind: 'tile', id: 'climate'})).toThrow(DashboardInputError);
   expect(() => dashboardIntent({kind: 'toggle', id: 'climate'})).toThrow(DashboardInputError);

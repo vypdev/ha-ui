@@ -13,6 +13,7 @@ const button = (name: string | RegExp) => page.getByRole('button', {name, exact:
 
 afterEach(() => {
   document.body.replaceChildren();
+  vi.useRealTimers();
   vi.restoreAllMocks();
 });
 
@@ -135,6 +136,115 @@ test('projects an entity picture inside the icon action and restores the decorat
   expect(slot.assignedElements()).toEqual([]);
   expect(slot.querySelector('svg')!.getBoundingClientRect().width).toBe(24);
   expect(root.activeElement).toBe(root.querySelector('[aria-label="Open temperature details"]'));
+});
+
+test('resolves gestures per hotspot and keeps keyboard actions and projected features independent', async () => {
+  registerTile();
+  const element = document.createElement('vyp-ha-tile');
+  const state = tileState({...tile, actionable: true, iconLabel: 'Details', gestures: {hold: true, doubleTap: true},
+    iconGestures: {doubleTap: true}});
+  element.state = state;
+  const feature = document.createElement('button');
+  feature.textContent = 'Feature';
+  feature.slot = 'inline-features';
+  element.append(feature);
+  const intents: unknown[] = [];
+  element.addEventListener('ha-tile-request', event => intents.push(event.detail));
+  document.body.append(element);
+  await element.updateComplete;
+  const body = element.shadowRoot!.querySelector<HTMLButtonElement>('.body')!;
+  const icon = element.shadowRoot!.querySelector<HTMLButtonElement>('.icon-wrapper')!;
+  icon.focus();
+  await userEvent.keyboard('{Enter}');
+  expect(intents.splice(0)).toEqual([{kind: 'tile-icon', id: state.id}]);
+  await page.getByRole('button', {name: 'Feature', exact: true}).dblClick();
+  expect(intents).toEqual([]);
+
+  vi.useFakeTimers();
+  function pointer(target: HTMLButtonElement, type: string, time: number, patch: PointerEventInit = {}) {
+    const event = new PointerEvent(type, {pointerId: 1, pointerType: 'touch', isPrimary: true, button: 0, bubbles: true, ...patch});
+    Object.defineProperty(event, 'timeStamp', {value: time});
+    target.dispatchEvent(event);
+  }
+  function tap(target: HTMLButtonElement, time: number) {
+    pointer(target, 'pointerdown', time);
+    pointer(target, 'pointerup', time + 10);
+    target.dispatchEvent(new MouseEvent('click', {detail: 1}));
+  }
+  function contextMenu(target: HTMLButtonElement) {
+    return target.dispatchEvent(new MouseEvent('contextmenu', {cancelable: true}));
+  }
+  tap(body, 0);
+  tap(icon, 100);
+  expect(intents).toEqual([]);
+  vi.advanceTimersByTime(250);
+  expect(intents.splice(0)).toEqual([{kind: 'tile', id: state.id}, {kind: 'tile-icon', id: state.id}]);
+  tap(icon, 300);
+  element.state = tileState({...state, active: true});
+  await element.updateComplete;
+  tap(icon, 400);
+  expect(intents.splice(0)).toEqual([{kind: 'tile-icon', id: state.id, gesture: 'double-tap'}]);
+
+  expect(contextMenu(body)).toBe(true);
+  tap(body, 500);
+  pointer(body, 'pointerdown', 600);
+  expect(contextMenu(body)).toBe(false);
+  vi.advanceTimersByTime(250);
+  expect(intents.splice(0)).toEqual([{kind: 'tile', id: state.id}]);
+  pointer(body, 'pointerup', 1100);
+  body.dispatchEvent(new MouseEvent('click', {detail: 1}));
+  expect(intents.splice(0)).toEqual([{kind: 'tile', id: state.id, gesture: 'hold'}]);
+
+  for (const [type, patch] of [
+    ['pointermove', {clientY: 11}], ['pointercancel', {}], ['pointerleave', {}],
+    ['pointerdown', {pointerId: 2, isPrimary: false}],
+  ] as const) {
+    pointer(body, 'pointerdown', 1400);
+    pointer(body, 'pointermove', 1401, {pointerId: 2});
+    pointer(body, type, 1410, patch);
+    pointer(body, 'pointerup', 2000);
+  }
+  pointer(body, 'pointerdown', 2100, {button: 2});
+  pointer(body, 'pointerup', 2700, {button: 2});
+  pointer(body, 'pointerdown', 2800);
+  pointer(body, 'pointerup', 2810, {clientX: 11});
+  pointer(body, 'pointerdown', 2850);
+  pointer(icon, 'pointerdown', 2860, {pointerId: 2, isPrimary: false});
+  pointer(body, 'pointerup', 3600);
+  expect(intents).toEqual([]);
+
+  tap(body, 3000);
+  element.state = tileState({...state, id: 'alternate', actionable: false, iconTap: false, iconGestures: {hold: true}});
+  await element.updateComplete;
+  vi.advanceTimersByTime(250);
+  icon.click();
+  tap(icon, 3100);
+  expect(intents).toEqual([]);
+  pointer(icon, 'pointerdown', 3200);
+  pointer(icon, 'pointerup', 3800);
+  expect(intents.splice(0)).toEqual([{kind: 'tile-icon', id: 'alternate', gesture: 'hold'}]);
+  tap(body, 3900);
+  element.remove();
+  vi.advanceTimersByTime(250);
+  expect(intents).toEqual([]);
+
+  document.body.append(element);
+  element.state = tileState({...state, iconTap: false});
+  await element.updateComplete;
+  tap(icon, 4000);
+  vi.advanceTimersByTime(250);
+  expect(intents.splice(0)).toEqual([{kind: 'tile', id: state.id}]);
+
+  pointer(body, 'pointerdown', 4300);
+  element.state = tileState({...state, iconTap: false, iconGestures: undefined});
+  element.state = tileState({...element.state, gestures: undefined});
+  await element.updateComplete;
+  pointer(body, 'pointerup', 4350);
+  body.dispatchEvent(new MouseEvent('click', {detail: 1}));
+  expect(intents).toEqual([]);
+  tap(body, 4400);
+  expect(intents.splice(0)).toEqual([{kind: 'tile', id: state.id}]);
+  expect(element.shadowRoot!.querySelector('span.icon-wrapper')).toBeTruthy();
 });
 
 test.each(['direct', 'wrapped'])('fills the space reserved by a Sections row span with %s projection', async projection => {

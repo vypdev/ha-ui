@@ -299,8 +299,11 @@ It uses the integration's inventory to resolve the tile name, icon, entity
 picture and availability of features. Configuration changes update the draft
 preview. Save accepts the draft and Cancel restores the previously accepted
 configuration. The example uses simulated entities and actions and applies the
-accessible theme profile to the editor. Integration apps provide the current
-entity states and handle the tile and feature requests.
+accessible theme profile to the editor. The interaction menu adds or removes
+hold and double tap for the main button and icon independently. Their actions
+start at Default (None). The light supports Toggle and the sensor exposes
+More info through the main button by default. Integration apps provide the
+current entity states and handle the tile and feature requests.
 
 ## Visibility editor
 

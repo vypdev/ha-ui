@@ -2,9 +2,10 @@ import {LitElement, css, html, nothing} from 'lit';
 import {html as staticHtml, literal} from 'lit/static-html.js';
 import {
   formatStateDisplay, headingIntent, headingState, stateDisplayState, tileIntent, tileState,
-  type HeadingIntent, type HeadingState, type StateDisplayState, type TileIntent, type TileState,
+  type HeadingIntent, type HeadingState, type StateDisplayState, type TileGesture, type TileIntent, type TileState,
 } from '../dashboard-contracts.js';
 import {markComponent, registerComponent} from './registration.js';
+import {TilePointerActions} from './tile-actions.js';
 
 export type TileEvent = CustomEvent<TileIntent>;
 export type HeadingEvent = CustomEvent<HeadingIntent>;
@@ -122,6 +123,7 @@ export class HaTile extends LitElement {
     button.body:hover:not(:disabled)::before {background: color-mix(in srgb, currentColor 4%, transparent);}
     button.body:active:not(:disabled)::before {background: color-mix(in srgb, currentColor 12%, transparent);}
     button.body:disabled::before {pointer-events: none;}
+    button[data-gestures] {touch-action: manipulation; -webkit-touch-callout: none;}
     .icon-wrapper {display: grid; place-items: center; flex: none; position: relative; z-index: 1;}
     span.icon-wrapper {pointer-events: none;}
     button.icon-wrapper {inline-size: 44px; block-size: 44px; margin: -4px; border-radius: 50%;}
@@ -166,40 +168,72 @@ export class HaTile extends LitElement {
     @media (forced-colors: active) {.surface[data-selected] {border-color: Highlight;}}
   `];
   #state?: TileState;
+  readonly #bodyActions = new TilePointerActions(gesture => this.#request('tile', gesture));
+  readonly #iconActions = new TilePointerActions(gesture => this.#request('tile-icon', gesture));
+
   get state(): TileState | undefined {return this.#state;}
   set state(raw: TileState) {
     const previous = this.#state;
-    this.#state = tileState(raw);
+    const next = tileState(raw);
+    const targetChanged = previous?.id !== next.id || previous.disabled !== next.disabled;
+    const bodyTapChanged = previous?.actionable !== next.actionable;
+    this.#bodyActions.configure(next.gestures, targetChanged || bodyTapChanged);
+    this.#iconActions.configure(next.iconGestures, targetChanged || previous?.iconTap !== next.iconTap
+      || previous?.iconLabel !== next.iconLabel || (next.iconTap === false && bodyTapChanged));
+    this.#state = next;
     this.requestUpdate('state', previous);
   }
 
-  #request(kind: TileIntent['kind']): void {
+  disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this.#bodyActions.reset();
+    this.#iconActions.reset();
+  }
+
+  #cancelMultitouch = (event: PointerEvent): void => {
+    if (event.pointerType === 'touch' && !event.isPrimary) {
+      this.#bodyActions.cancelPress();
+      this.#iconActions.cancelPress();
+    }
+  };
+
+  #request(kind: TileIntent['kind'], gesture?: TileGesture): void {
     const state = this.#state!;
-    if (state.disabled || !(kind === 'tile' ? state.actionable : state.iconLabel)) return;
+    const target = kind === 'tile-icon' && !gesture && state.iconTap === false ? 'tile' : kind;
+    const tap = target === 'tile' ? state.actionable : Boolean(state.iconLabel);
+    if (state.disabled || (!gesture && !tap)) return;
     this.dispatchEvent(new CustomEvent<TileIntent>('ha-tile-request', {
-      detail: tileIntent({kind, id: state.id}), bubbles: true, composed: true, cancelable: true,
+      detail: tileIntent(gesture ? {kind: target, id: state.id, gesture} : {kind: target, id: state.id}),
+      bubbles: true, composed: true, cancelable: true,
     }));
   }
 
   protected render() {
     const state = this.state;
     if (!state) return nothing;
-    const {label, display: value, iconPath, iconLabel, layout, active, selected, actionable, disabled} = state;
+    const {label, display: value, iconPath, iconLabel, layout, active, selected, actionable, disabled,
+      gestures, iconGestures, iconTap} = state;
+    const body = this.#bodyActions;
+    const iconActions = this.#iconActions;
     const unavailable = value?.state.kind === 'unavailable';
     const glyph = iconPath ? html`<span class="icon-shape" part="icon">
       <span class="icon-paint"><span class="glyph" aria-hidden="true"><slot name="icon">${icon(iconPath)}</slot></span></span>
       ${unavailable ? html`<span class="availability-badge" part="availability-badge" aria-hidden="true">${icon(unavailablePath)}</span>` : nothing}
     </span>` : nothing;
     const copy = html`<span class="label" id="tile-label" part="label">${label}</span>${value ? display(value) : nothing}`;
-    return html`<article class="surface" part="surface" aria-labelledby="tile-label"
+    return html`<article class="surface" part="surface" aria-labelledby="tile-label" @pointerdown=${this.#cancelMultitouch}
       ?data-vertical=${layout === 'vertical'} ?data-active=${active && !unavailable} ?data-selected=${selected === true} ?data-unavailable=${unavailable}>
       <div class="row">
         <div class="main">
-          ${iconLabel ? html`<button class="icon-wrapper" type="button" aria-label=${iconLabel} ?disabled=${disabled}
-            @click=${() => this.#request('tile-icon')}>${glyph}</button>`
+          ${iconLabel && (iconTap !== false || iconGestures) ? html`<button class="icon-wrapper" type="button" aria-label=${iconLabel}
+            ?disabled=${disabled} ?data-gestures=${Boolean(iconGestures)} @click=${iconActions.click} @contextmenu=${iconActions.contextMenu}
+            @pointerdown=${iconActions.start} @pointermove=${iconActions.move} @pointerup=${iconActions.end}
+            @pointercancel=${iconActions.cancel} @pointerleave=${iconActions.cancel}>${glyph}</button>`
             : iconPath ? html`<span class="icon-wrapper">${glyph}</span>` : nothing}
-          ${actionable ? html`<button type="button" class="body" part="primary" ?disabled=${disabled}
-            aria-pressed=${selected === null ? nothing : String(selected)} @click=${() => this.#request('tile')}>${copy}</button>`
+          ${actionable || gestures ? html`<button type="button" class="body" part="primary" ?disabled=${disabled}
+            ?data-gestures=${Boolean(gestures)} aria-pressed=${selected === null ? nothing : String(selected)}
+            @click=${body.click} @contextmenu=${body.contextMenu} @pointerdown=${body.start} @pointermove=${body.move}
+            @pointerup=${body.end} @pointercancel=${body.cancel} @pointerleave=${body.cancel}>${copy}</button>`
             : html`<div class="body" part="primary">${copy}</div>`}
         </div>
         <slot class="inline-features" name="inline-features"></slot>

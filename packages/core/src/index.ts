@@ -92,4 +92,4 @@ export type {FilterGroup, FilterGroupOption, FilterOption, SearchFilterIntent, S
 export {pickerState, entityPickerState, areaPickerState, areaPickerAddRequest, iconPickerState, colorPickerState, genericPickerState, pickerColorCss, pickerIntent, PickerInputError} from './picker-contracts.js';
 export type {AreaPickerAddRequest, PickerIntent, PickerKind, PickerLabels, PickerOption, PickerState} from './picker-contracts.js';
 export {DashboardInputError, dashboardIntent, formatStateDisplay, headingIntent, headingState, stateDisplayState, tileIntent, tileState} from './dashboard-contracts.js';
-export type {DashboardIntent, HeadingIntent, HeadingState, StateDisplayState, StateDisplayValue, TileIntent, TileState} from './dashboard-contracts.js';
+export type {DashboardIntent, HeadingIntent, HeadingState, StateDisplayState, StateDisplayValue, TileGesture, TileGestures, TileIntent, TileState} from './dashboard-contracts.js';

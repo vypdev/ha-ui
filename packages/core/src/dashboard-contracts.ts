@@ -101,6 +101,14 @@ export interface TileState {
   readonly selected: boolean | null;
   readonly actionable: boolean;
   readonly disabled: boolean;
+  readonly gestures?: TileGestures;
+  readonly iconGestures?: TileGestures;
+  readonly iconTap?: boolean;
+}
+
+export interface TileGestures {
+  readonly hold?: boolean;
+  readonly doubleTap?: boolean;
 }
 
 export interface HeadingState {
@@ -113,7 +121,8 @@ export interface HeadingState {
   readonly disabled: boolean;
 }
 
-export type TileIntent = Readonly<{kind: 'tile' | 'tile-icon'; id: string}>;
+export type TileGesture = 'hold' | 'double-tap';
+export type TileIntent = Readonly<{kind: 'tile' | 'tile-icon'; id: string; gesture?: TileGesture}>;
 export type HeadingIntent = Readonly<{kind: 'heading'; id: string}>;
 export type DashboardIntent = TileIntent | HeadingIntent;
 
@@ -135,18 +144,31 @@ function decorativePath(raw: unknown): string | null {
   }
 }
 
+function tileGestures(raw: unknown): TileGestures | undefined {
+  if (raw === undefined) return undefined;
+  const {hold = false, doubleTap = false} = record(raw, ['hold', 'doubleTap']);
+  const checked = {hold: boolean(hold), doubleTap: boolean(doubleTap)};
+  return checked.hold || checked.doubleTap ? Object.freeze(checked) : undefined;
+}
+
 export function tileState(raw: unknown): TileState {
   const {id, label, display = null, iconPath = null, iconLabel = '', layout = 'horizontal',
-    active = false, selected = null, actionable = false, disabled = false} =
-    record(raw, ['id', 'label', 'display', 'iconPath', 'iconLabel', 'layout', 'active', 'selected', 'actionable', 'disabled']);
+    active = false, selected = null, actionable = false, disabled = false, gestures, iconGestures, iconTap} =
+    record(raw, ['id', 'label', 'display', 'iconPath', 'iconLabel', 'layout', 'active', 'selected', 'actionable', 'disabled',
+      'gestures', 'iconGestures', 'iconTap']);
   if (layout !== 'horizontal' && layout !== 'vertical') throw new DashboardInputError();
   const path = decorativePath(iconPath);
   const actionLabel = contents(iconLabel, 192, true);
+  const bodyGestures = tileGestures(gestures);
+  const checkedIconGestures = tileGestures(iconGestures);
   if (actionLabel && path === null) throw new DashboardInputError();
+  if (checkedIconGestures && !actionLabel) throw new DashboardInputError();
   return Object.freeze({
     id: commandId(id), label: contents(label, 192), display: display === null ? null : stateDisplayState(display),
     iconPath: path, iconLabel: actionLabel, layout, active: boolean(active), selected: selected === null ? null : boolean(selected),
     actionable: boolean(actionable), disabled: boolean(disabled),
+    ...(bodyGestures && {gestures: bodyGestures}), ...(checkedIconGestures && {iconGestures: checkedIconGestures}),
+    ...(iconTap === undefined ? undefined : {iconTap: boolean(iconTap)}),
   });
 }
 
@@ -162,9 +184,14 @@ export function headingState(raw: unknown): HeadingState {
 }
 
 export function dashboardIntent(raw: unknown): DashboardIntent {
-  const {kind, id} = record(raw, ['kind', 'id']);
-  if (kind === 'heading') return Object.freeze({kind, id: commandId(id)});
-  if (kind === 'tile' || kind === 'tile-icon') return Object.freeze({kind, id: commandId(id)});
+  const candidate = record(raw, ['kind', 'id', 'gesture']);
+  const {kind, id, gesture} = candidate;
+  const gestured = Object.hasOwn(candidate, 'gesture');
+  if (kind === 'heading' && !gestured) return Object.freeze({kind, id: commandId(id)});
+  if (kind === 'tile' || kind === 'tile-icon') {
+    if (!gestured) return Object.freeze({kind, id: commandId(id)});
+    if (gesture === 'hold' || gesture === 'double-tap') return Object.freeze({kind, id: commandId(id), gesture});
+  }
   throw new DashboardInputError();
 }
 

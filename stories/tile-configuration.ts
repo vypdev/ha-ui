@@ -7,6 +7,8 @@ import {expansionState} from '@vypdev/ha-ui/expansion-contracts';
 import type {ExpansionRequestEvent} from '@vypdev/ha-ui/expansion';
 import {textFieldState} from '@vypdev/ha-ui/field-contracts';
 import type {FieldValueEvent} from '@vypdev/ha-ui/field';
+import {menuState} from '@vypdev/ha-ui/menu-contracts';
+import type {MenuRequestEvent, MenuSelectEvent} from '@vypdev/ha-ui/menu';
 import {colorPickerState, entityPickerState, iconPickerState} from '@vypdev/ha-ui/picker-contracts';
 import type {PickerEvent} from '@vypdev/ha-ui/picker';
 import {selectState, type SelectOption} from '@vypdev/ha-ui/select-contracts';
@@ -23,6 +25,8 @@ const labels = {
     icon: 'Icon', selectIcon: 'Select an icon', bulb: 'Light bulb', flash: 'Lightning bolt', color: 'Color',
     stateColor: 'State color', image: 'Show entity picture', hideState: 'Hide state', vertical: 'Display vertically',
     tap: 'Tap behavior', iconTap: 'Icon tap behavior', default: 'Default', more: 'More info', toggle: 'Toggle', none: 'None',
+    hold: 'Hold behavior', iconHold: 'Icon hold behavior', doubleTap: 'Double tap behavior', iconDoubleTap: 'Icon double tap behavior',
+    addAction: 'Add interaction', removeAction: 'Remove',
     light: 'Reading light', study: 'Study', power: 'Power meter', kitchen: 'Kitchen',
     brightness: 'Light brightness', position: 'Feature position', bottom: 'Bottom', inline: 'Inline',
     unavailableFeatures: 'No features available for this entity.', previewInfo: 'Showing entity information',
@@ -34,6 +38,9 @@ const labels = {
     stateColor: 'Color del estado', image: 'Mostrar imagen de entidad', hideState: 'Ocultar estado', vertical: 'Mostrar verticalmente',
     tap: 'Comportamiento del toque', iconTap: 'Comportamiento del toque del icono', default: 'Predeterminado',
     more: 'Más información', toggle: 'Alternar', none: 'Nada',
+    hold: 'Comportamiento de mantener pulsado', iconHold: 'Comportamiento del icono al mantener pulsado',
+    doubleTap: 'Comportamiento de doble toque', iconDoubleTap: 'Comportamiento del icono al tocar dos veces',
+    addAction: 'Añadir interacción', removeAction: 'Quitar',
     light: 'Luz de lectura', study: 'Despacho', power: 'Medidor de potencia', kitchen: 'Cocina',
     brightness: 'Brillo de la luz', position: 'Posición de funcionalidades', bottom: 'Inferior', inline: 'En línea',
     unavailableFeatures: 'No hay funcionalidades disponibles para esta entidad.', previewInfo: 'Mostrando información de la entidad',
@@ -52,12 +59,15 @@ const fixturePicture = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/200
 
 const actions = ['default', 'more', 'toggle', 'none'] as const;
 type Action = typeof actions[number];
+const extraActions = ['hold', 'iconHold', 'doubleTap', 'iconDoubleTap'] as const;
+type ExtraAction = typeof extraActions[number];
+type ExtraActions = Partial<Record<ExtraAction, Action | undefined>>;
 const nameParts = ['device', 'entity'] as const;
 type NamePart = typeof nameParts[number];
 type Group = keyof typeof glyphs;
 type Locale = keyof typeof labels;
 
-export interface TileConfiguration {
+export interface TileConfiguration extends Readonly<ExtraActions> {
   readonly entity: string | null;
   readonly name: string | readonly NamePart[];
   readonly icon: string | null;
@@ -111,8 +121,8 @@ function allowedAction(raw: unknown, dimmable: boolean): raw is Action {
 export function readTileConfiguration(raw: unknown, locale: Locale): TileConfiguration {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) throw new Error('Invalid tile configuration');
   const options = tileExampleEntities(locale);
-  const {entity, name, icon, color, showEntityPicture, hideState, vertical, tap, iconTap, brightness, featurePosition} =
-    raw as Record<keyof TileConfiguration, unknown>;
+  const fields = raw as Record<keyof TileConfiguration, unknown>;
+  const {entity, name, icon, color, showEntityPicture, hideState, vertical, tap, iconTap, brightness, featurePosition} = fields;
   const matched = options.find(option => option.id === entity);
   const dimmable = matched?.dimmable ?? false;
   if ((entity !== null && !matched) || !configurationName(name)
@@ -126,9 +136,16 @@ export function readTileConfiguration(raw: unknown, locale: Locale): TileConfigu
   const pickedColor = colorPickerState({label: labels[locale].color, locale, value: color});
   if (color !== null && (pickedColor.value === null || !pickedColor.options.some(option => option.id === color)
     && !/^#[0-9a-f]{6}$/iu.test(pickedColor.value))) throw new Error('Invalid tile color');
+  const configured: ExtraActions = {};
+  for (const key of extraActions) {
+    const action = fields[key];
+    if (action === undefined) continue;
+    if (!allowedAction(action, dimmable)) throw new Error('Invalid tile configuration');
+    configured[key] = action;
+  }
   return {
     entity: matched?.id ?? null, name, icon: typeof icon === 'string' ? icon : null, color: pickedColor.value,
-    showEntityPicture, hideState, vertical, tap, iconTap, brightness, featurePosition,
+    showEntityPicture, hideState, vertical, tap, iconTap, brightness, featurePosition, ...configured,
   };
 }
 
@@ -147,25 +164,32 @@ interface ConfigurationForm {
   readonly config: TileConfiguration;
   readonly groups: typeof closedTileGroups;
   readonly locale: Locale;
+  readonly actionMenuOpen: boolean;
+  readonly setActionMenuOpen: (open: boolean) => void;
   readonly update: (patch: Partial<TileConfiguration>) => void;
   readonly expand: (group: Group, open: boolean) => void;
 }
 
-export function renderTileConfiguration({config, groups, locale, update, expand}: ConfigurationForm) {
+export function renderTileConfiguration({config, groups, locale, actionMenuOpen, setActionMenuOpen, update, expand}: ConfigurationForm) {
   const copy = labels[locale];
   const options = tileExampleEntities(locale);
   const selected = options.find(option => option.id === config.entity);
   const dimmable = selected?.dimmable ?? false;
+  const defaultIconAction = dimmable ? 'toggle' : 'none';
+  const availableActions = extraActions.filter(key => config[key] === undefined);
   const customName = typeof config.name === 'string';
   const resetEntity = (event: PickerEvent) => {
     const entity = event.detail.value;
     const supportsBrightness = options.some(option => option.id === entity && option.dimmable);
+    const compatible: Partial<TileConfiguration> = Object.fromEntries(extraActions.filter(key => config[key] === 'toggle')
+      .map(key => [key, 'default']));
     update(supportsBrightness ? {entity} : {
       entity, brightness: false, featurePosition: 'bottom',
       tap: config.tap === 'toggle' ? 'default' : config.tap, iconTap: config.iconTap === 'toggle' ? 'default' : config.iconTap,
+      ...compatible,
     });
   };
-  const actionOptions = (fallback: 'more' | 'none') => actions.map(value => ({
+  const actionOptions = (fallback: 'more' | 'none' | 'toggle') => actions.map(value => ({
     value, label: value === 'default' ? `${copy.default} (${copy[fallback]})` : copy[value], disabled: value === 'toggle' && !dimmable,
   }));
   const disclosure = (group: Group, content: unknown) => html`
@@ -185,6 +209,8 @@ export function renderTileConfiguration({config, groups, locale, update, expand}
         }
         .tile-configuration-fields {display:grid; gap:16px; padding-block:8px 16px;}
         .tile-name-mode {display:flex; flex-wrap:wrap; gap:8px;}
+        .tile-optional-action {display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px;}
+        .tile-configuration-fields > vyp-ha-menu {justify-self:start; max-inline-size:100%;}
       </style>
       <vyp-ha-picker .state=${entityPickerState({label: copy.entity, locale, options: options.map(({id, label, description, iconPath}) =>
         ({id, label, description, iconPath})), labels: {placeholder: copy.selectEntity}, value: config.entity})}
@@ -214,7 +240,27 @@ export function renderTileConfiguration({config, groups, locale, update, expand}
       `)}
       ${disclosure('interactions', html`
         ${select(copy.tap, actionOptions('more'), config.tap, tap => update({tap}))}
-        ${select(copy.iconTap, actionOptions('none'), config.iconTap, iconTap => update({iconTap}))}
+        ${select(copy.iconTap, actionOptions(defaultIconAction), config.iconTap, iconTap => update({iconTap}))}
+        ${extraActions.map(key => config[key] === undefined ? nothing : html`
+          <div class="tile-optional-action">
+            ${select(copy[key], actionOptions('none'), config[key]!, action => update({[key]: action}))}
+            <vyp-ha-button .state=${buttonState({label: `${copy.removeAction} ${copy[key]}`, variant: 'plain', iconOnly: true})}
+              @ha-press-request=${() => update({[key]: undefined})}>
+              <svg slot="leading" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path d="M6 19C6 20.1 6.9 21 8 21H16C17.1 21 18 20.1 18 19V7H6V19M19 4H15.5L14.5 3H9.5L8.5 4H5V6H19V4Z"></path>
+              </svg>
+            </vyp-ha-button>
+          </div>`)}
+        ${availableActions.length ? html`<vyp-ha-menu .state=${menuState({label: copy.addAction, trigger: 'button',
+          open: actionMenuOpen, items: availableActions.map(id => ({id, label: copy[id]}))})}
+          @ha-menu-request=${(event: MenuRequestEvent) => setActionMenuOpen(event.detail.open)}
+          @ha-menu-select=${(event: MenuSelectEvent) => {
+            const key = availableActions.find(action => action === event.detail.id);
+            if (key) {
+              event.preventDefault();
+              update({[key]: 'default'});
+            }
+          }}></vyp-ha-menu>` : nothing}
       `)}
       ${disclosure('features', dimmable ? html`
         ${toggle(copy.brightness, config.brightness, brightness => update(brightness ? {brightness} : {brightness, featurePosition: 'bottom'}))}
@@ -236,15 +282,22 @@ export function renderConfiguredTile(config: TileConfiguration, locale: Locale, 
   const active = item.dimmable && preview.level !== 0;
   const picture = config.showEntityPicture ? item.picture : null;
   const tap = config.tap === 'default' ? 'more' : config.tap;
-  const iconTap = config.iconTap === 'default' ? 'none' : config.iconTap;
+  const iconTap = config.iconTap === 'default' ? (item.dimmable ? 'toggle' : 'none') : config.iconTap;
+  const enabled = (action: Action | undefined) => action === 'more' || action === 'toggle';
+  const gestures = {hold: enabled(config.hold), doubleTap: enabled(config.doubleTap)};
+  const iconGestures = {hold: enabled(config.iconHold), doubleTap: enabled(config.iconDoubleTap)};
+  const bodyActions = {tap, hold: config.hold, 'double-tap': config.doubleTap};
+  const iconActions = {tap: iconTap, hold: config.iconHold, 'double-tap': config.iconDoubleTap};
   const color = config.color && (config.color.startsWith('#') ? config.color : `var(--${config.color}-color)`);
   return html`<vyp-ha-tile slot="tile" style=${styleMap({'--tile-color': color ?? undefined})}
     .state=${tileState({id: item.id, label: label || item.label, iconPath: fallback, layout: config.vertical ? 'vertical' : 'horizontal',
-      actionable: tap !== 'none', iconLabel: iconTap === 'none' ? '' : copy[iconTap], active,
+      actionable: tap !== 'none', gestures, iconGestures, active, iconTap: iconTap !== 'none',
+      iconLabel: iconTap !== 'none' ? copy[iconTap] : (iconGestures.hold || iconGestures.doubleTap ? copy.icon : ''),
       display: config.hideState ? null : stateDisplayState({locale, state: item.dimmable ? {kind: 'binary', value: active}
         : {kind: 'number', value: examplePowerReading, unit: 'W', precision: 1}})})}
     @ha-tile-request=${(event: TileEvent) => {
-      const action = event.detail.kind === 'tile' ? tap : iconTap;
+      const actions = event.detail.kind === 'tile' ? bodyActions : iconActions;
+      const action = actions[event.detail.gesture ?? 'tap'];
       if (action === 'more') update({...preview, showInfo: !preview.showInfo});
       else if (action === 'toggle') update({...preview, level: active ? 0 : 55});
     }}>

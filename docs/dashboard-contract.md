@@ -44,8 +44,23 @@ action and availability badge. The tile name and icon action label provide
 the accessible names when the picture is present.
 
 The main and icon buttons emit cancelable `ha-tile-request` events with
-`{kind: 'tile', id}` or `{kind: 'tile-icon', id}`. Project features under
-the tile through the default slot. Use the `inline-features` slot beside
+`{kind: 'tile', id}` or `{kind: 'tile-icon', id}`. Set `gestures` for the
+main button and `iconGestures` for the icon. Each accepts `hold` and
+`doubleTap` flags. A configured gesture adds `gesture: 'hold'` or
+`gesture: 'double-tap'` to the intent. The app maps each intent to its action.
+A press held for at least 500 ms fires on release. When double tap is enabled,
+the first pointer tap waits up to 250 ms for the second tap. Enter and Space
+activate the ordinary command immediately. Provide a separate keyboard action
+when a gesture exposes a command that the ordinary buttons cannot reach.
+
+Set `iconTap: false` to route ordinary activation on the icon to the main
+command while keeping its configured gestures independent. With no icon
+gestures, the icon becomes decorative. With no main command (`actionable: false`),
+only the enabled gestures can emit commands. The four framework adapters forward
+the same intent. The [Home Assistant action handler](https://github.com/home-assistant/frontend/blob/20261125.4/src/panels/lovelace/common/directives/action-handler-directive.ts)
+defines the reference timings.
+
+Project features under the tile through the default slot. Use the `inline-features` slot beside
 the main content. React and Svelte call the named input `inlineFeatures`.
 Vue uses the `inlineFeatures` slot. Angular uses the native slot attribute.
 Projected controls keep their own actions and are separate focus targets.

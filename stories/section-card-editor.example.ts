@@ -49,6 +49,7 @@ interface ExampleModel {
   readonly codeText: string | null;
   readonly invalidCode: boolean;
   readonly groups: typeof closedTileGroups;
+  readonly actionMenuOpen: boolean;
   readonly preview: TilePreview;
   readonly dashboard: TilePreview;
   readonly nextRule: number;
@@ -63,7 +64,7 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
   const config = {...initialConfiguration, vertical: args.editorPanel === 'layout'};
   const original: TileDraft = {config, size: args.double ? recommendation.size : null, visibility: []};
   const controls: ExampleModel = {saved: original, draft: original, open: false, codeText: null, invalidCode: false,
-    groups: closedTileGroups, preview: defaultPreview, dashboard: defaultPreview, nextRule:1};
+    groups: closedTileGroups, actionMenuOpen: false, preview: defaultPreview, dashboard: defaultPreview, nextRule:1};
   const environment = tileVisibilityEnvironment();
   return catalogExample(controls, (model, update) => {
     const {saved, draft, open, codeText, invalidCode} = model;
@@ -78,7 +79,7 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
     const invalidVisibility = evaluateTileVisibility(draft.visibility, previewReadings, viewer, previewServer) === 'invalid';
     const dashboardVisible = open || evaluateTileVisibility(saved.visibility, tileVisibilityReadings(model.dashboard), viewer, dashboardServer) === 'visible';
     const edit = (patch: Partial<TileConfiguration>) => {
-      update({...model, draft: {...draft, config: {...draft.config, ...patch}}, codeText: null, invalidCode: false});
+      update({...model, actionMenuOpen: false, draft: {...draft, config: {...draft.config, ...patch}}, codeText: null, invalidCode: false});
     };
     const onRequest = (event: SectionCardEditorEvent) => {
       const {detail} = event;
@@ -118,14 +119,16 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
         @ha-press-request=${(event: Event) => {
           // Pointer activation in Safari does not necessarily focus the launcher.
           (event.currentTarget as HTMLElement).focus({preventScroll: true});
-          update({...model, draft: saved, open: true, groups: closedTileGroups, preview: {...model.dashboard, showInfo: false}});
+          update({...model, draft: saved, open: true, groups: closedTileGroups, actionMenuOpen: false,
+            preview: {...model.dashboard, showInfo: false}});
         }}></vyp-ha-button>
       <vyp-ha-section-card-editor
         .state=${sectionCardEditorState({title: text.title, size: draft.size, picker: recommendation,
           initialPanel: args.editorPanel, codeEnabled: true, dirty,
           saveDisabled: draft.config.entity === null || invalidCode || invalidVisibility, labels: text.labels})}
         .open=${open} @ha-section-card-editor-request=${onRequest}>
-        ${renderTileConfiguration({config: draft.config, locale, groups: model.groups, update: edit,
+        ${renderTileConfiguration({config: draft.config, locale, groups: model.groups, actionMenuOpen: model.actionMenuOpen,
+          setActionMenuOpen: actionMenuOpen => update({...model, actionMenuOpen}), update: edit,
           expand: (group, expanded) => update({...model, groups: {...model.groups, [group]: expanded}})})}
         ${renderTileVisibility({locale, rules:draft.visibility, readings:previewReadings, viewer, evaluateServer:previewServer, freshId:'rule-' + model.nextRule,
           update:visibility => update({...model, draft:{...draft, visibility}, nextRule:model.nextRule+1, codeText:null, invalidCode:false})})}

@@ -323,8 +323,14 @@ export async function exerciseFrameworkSettings(page:Page){
  await mainTile.press('Enter');
  await presentation.locator('button[aria-pressed=true]').waitFor();
  await dashboardAction.filter({hasText:'tile'}).waitFor();
- await presentation.getByRole('button',{name:'Installed adjust temperature',exact:true}).click();
+ const tileIcon=presentation.getByRole('button',{name:'Installed adjust temperature',exact:true});
+ await tileIcon.press('Enter');
  assert.equal(await dashboardAction.textContent(),'tile');
+ await mainTile.click({delay:550});
+ await dashboardAction.filter({hasText:'tile/hold'}).waitFor();
+ await presentation.locator('button[aria-pressed=false]').waitFor();
+ await tileIcon.dblclick();
+ await dashboardAction.filter({hasText:'tile-icon/double-tap'}).waitFor();
  await presentation.getByRole('button',{name:'Tile feature',exact:true}).click();
  await dashboardAction.filter({hasText:'feature'}).waitFor();
  await presentation.getByRole('button',{name:'Installed climate section',exact:true}).press('Space');

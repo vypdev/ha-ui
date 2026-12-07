@@ -19,12 +19,19 @@ describe('the Mosaico example code editor', () => {
     expect(() => readTileConfiguration(invalid, 'en')).toThrow();
   });
 
+  it('round-trips optional actions and omits removed actions from the draft', () => {
+    const config = parse({hold: 'more', iconHold: 'none', doubleTap: 'toggle', iconDoubleTap: 'default'});
+    expect(config).toMatchObject({hold: 'more', iconHold: 'none', doubleTap: 'toggle', iconDoubleTap: 'default'});
+    expect(parse({...config, iconHold: undefined})).not.toHaveProperty('iconHold');
+  });
+
   it.each([
     {entity: 'light.missing'}, {name: null}, {name: ['room']}, {name: ['entity', 'entity']},
     {name: '\uD800'}, {name: 'x'.repeat(101)}, {name: '\u0000'},
     {icon: 'mdi:missing'}, {color: 'not-a-color'}, {color: undefined},
     {showEntityPicture: 'true'}, {hideState: 0}, {vertical: null}, {tap: 'restart'}, {iconTap: null},
     {entity: 'sensor.power', tap: 'toggle'}, {entity: 'sensor.power', brightness: true}, {brightness: 'yes'},
+    {entity: 'sensor.power', iconDoubleTap: 'toggle'}, {hold: null},
     {featurePosition: 'top'}, {featurePosition: 'inline'}, {featurePosition: 'inline', vertical: true, brightness: true},
   ])('rejects unsupported field values %j', patch => {
     expect(() => parse(patch)).toThrow();
