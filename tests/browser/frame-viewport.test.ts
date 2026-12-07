@@ -79,7 +79,7 @@ test('handles frame boundaries outside an HTML scroll container or without a par
   expect(visibleFrameInlineRange(frame.contentWindow!)).toEqual({left:0, right:400});
 
   const withoutWindow = document.implementation.createHTMLDocument().createElement('iframe');
-  const disconnected = {location: {}, frameElement: withoutWindow} as Window;
+  const disconnected = {location: {}, frameElement: withoutWindow} as unknown as Window;
   observeFrameClipping(disconnected, listener, new AbortController().signal, resize);
   expect(listener).toHaveBeenCalledTimes(1);
 });
