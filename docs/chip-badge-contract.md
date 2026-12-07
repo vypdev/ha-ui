@@ -213,6 +213,20 @@ matched on the first frame with full rasterization. CSS paint-isolation and
 compositing experiments produced no reliable improvement.
 [Windowed comparison and replay results](evidence/native-ui-kit.json)
 
+At DPR 1.25 in windowed Chromium on Linux ARM64, Assist Chip matched all 28
+first-Tab frames with the 10 px radius measured in the Home Assistant Entities
+toolbar. Set `--ha-assist-chip-container-shape: 10px` on the toolbar to use
+that shape. The comparison covered both themes, equal physical positions in
+LTR and RTL, and a long label at a 320 px viewport.
+
+The 16 px pill with default rasterization matched 8 of 24 first-Tab frames.
+Moving the RTL Chip to the left margin produced up to 54 changed pixels with
+a three-level maximum RGB difference, while focus geometry stayed equal.
+All 24 pairs matched after pointer exit and keyboard reentry. All 12 controls
+using full rasterization matched on the first Tab. The default 16 px first
+frame and physical GPU qualification remain open.
+[Fractional-scale measurements](evidence/ha-chip-fractional-first-tab.json)
+
 The pinned [original chips](https://github.com/home-assistant/frontend/tree/20261028.8/src/components/chips)
 mutate filter selection before dispatch and remove their own host after an
 accepted removal. The SDK keeps those operations application-owned. The original
