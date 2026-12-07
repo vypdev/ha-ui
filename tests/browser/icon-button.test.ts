@@ -15,7 +15,15 @@ test('has a safe default and validates state before changing accepted presentati
 test('renders HA circle geometry, inset focus and a real target for custom compact size',async()=>{
  const{host}=await mount();const surface=host.shadowRoot!.querySelector('.surface')!;expect(native(host).getBoundingClientRect().width).toBe(48);expect(surface.getBoundingClientRect().height).toBe(48);expect(getComputedStyle(native(host)).fontSize).toBe('14px');const before=document.createElement('button');before.textContent='Before';document.body.prepend(before);before.focus();await userEvent.keyboard('{Tab}');expect(host.shadowRoot!.activeElement).toBe(native(host));expect(getComputedStyle(surface).outlineOffset).toBe('-4px');
  host.style.setProperty('--ha-icon-button-size','32px');expect(surface.getBoundingClientRect().width).toBe(32);expect(native(host).getBoundingClientRect().width).toBe(44);expect(native(host).getBoundingClientRect().height).toBe(44);
+ await userEvent.hover(before);
+ expect(getComputedStyle(host, '::after').content).toBe('none');
+ await userEvent.hover(host);
+ expect(getComputedStyle(host, '::after').content).toBe('""');
+ await userEvent.hover(before);
+ host.state = iconButtonState({label: 'Add item', pressed: true});
+ await host.updateComplete;
  const halo = getComputedStyle(host, '::after');
+ expect(halo.content).toBe('""');
  expect(halo.transform).toBe('none');
  expect([halo.width, halo.height, halo.marginInlineStart, halo.marginBlockStart]).toEqual(['32px', '32px', '6px', '6px']);
  expect(host.scrollWidth).toBe(host.clientWidth);

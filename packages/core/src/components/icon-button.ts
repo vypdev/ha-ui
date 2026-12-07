@@ -7,10 +7,10 @@ export type {ButtonPressEvent,ButtonPressDetail} from './button.js';
 export class HaIconButton extends HaButton {
  static styles=css`${HaButton.styles}
   :host{position:relative;isolation:isolate;vertical-align:middle;line-height:0;color:inherit;--vyp-ha-button-height:var(--ha-icon-button-size,48px);}
-  :host::after{content:"";position:absolute;inset:0;margin:auto;width:var(--ha-icon-button-size,48px);height:var(--ha-icon-button-size,48px);z-index:-1;border-radius:50%;background-color:currentColor;opacity:0;pointer-events:none;}
-  :host([data-selected])::after{opacity:.1;}
+  :host::after{content:none;position:absolute;inset:0;margin:auto;width:var(--ha-icon-button-size,48px);height:var(--ha-icon-button-size,48px);z-index:-1;border-radius:50%;background-color:currentColor;opacity:.1;pointer-events:none;}
+  :host([data-selected])::after{content:"";}
   :host([data-native-disabled]){opacity:.5;}
-  @media(hover:hover){:host(:hover:not([data-unavailable]))::after{opacity:.1;}}
+  @media(hover:hover){:host(:hover:not([data-unavailable]))::after{content:"";}}
   button{position:relative;width:max(44px,var(--ha-icon-button-size,48px));height:max(44px,var(--ha-icon-button-size,48px));min-height:44px;color:inherit;border-radius:var(--ha-border-radius-pill,9999px);}
   button[data-size=large]{font-size:var(--ha-font-size-m,14px);}
   button[data-icon-only] .surface{width:var(--ha-icon-button-size,48px);height:var(--ha-icon-button-size,48px);min-height:var(--ha-icon-button-size,48px);padding:0;border-color:transparent;background:transparent;box-shadow:none;outline-offset:-4px;}
