@@ -211,3 +211,159 @@ Every requirement and new case has observed acceptance evidence, with all prior 
 ## 20. References and decisions
 
 Issue and audit observations: https://github.com/vypdev/ha-ui/issues/46 ; related narrower feedback: https://github.com/vypdev/ha-ui/issues/45 . Official frontend reference: https://github.com/home-assistant/frontend/tree/20261028.8 . Retained owners are identified in the section 15 verified path table. Decisions: exact HA default with explicit accessible adaptation; one shared implementation; app-owned operations; separate Sections contract; four-row/no-resize next-cohort textarea default with explicit rows3 retained; compatible bundle coexistence without blindly accepting arbitrary constructors. No later milestone is dropped.
+
+## Proposed change: Add Home Assistant cover position to Tile
+
+- Status: Draft
+- Catalog capability: shared-ui-foundation
+
+### 1. Executive summary
+
+This update adds a cover-position feature to the existing shared UI foundation contract at `specs/native-ui-kit.md`. An app can compose a capability-gated Tile position control with Open/Stop/Close, using the shared Control slider’s opt-in inverted presentation while retaining semantic values and app-owned commits. Existing requirements and cases in the immutable owner remain in force.
+
+### 2. Problem, current behavior, and evidence
+
+Issue [#52](https://github.com/vypdev/ha-ui/issues/52) reports that the Tile catalog has Open/Stop/Close but no position feature, and the shared Control slider has no inverted fill. The requested outcome is a 0–100 semantic opening percentage, Home Assistant-compatible reversed pointer and painted geometry, and independent composition and ordering of the two cover features. These are issue-reported constraints for the proposed change; this draft does not claim implementation evidence or acceptance. Retain the immutable owner’s existing current-behavior evidence and cases. The approved delta cites existing source paths for the slider and contracts, Tile configuration and editor examples, contract and browser tests, and slider/dashboard documentation; their presence in the inventory does not by itself establish their contents or verification results.
+
+### 3. Actors, surfaces, and terminology
+
+Third-party app authors configure and compose the Tile; users operate it; maintainers own shared component contracts and verification. A position-capable cover is a cover with the Home Assistant `set_cover_position` capability. The position control displays opening percentage from 0 to 100. Open/Stop/Close are independent actions. The app owns accepted state and service calls; the shared UI renders values, previews interaction, and emits committed intents. Inline placement puts the first enabled feature inline and remaining enabled features below; bottom placement puts enabled features below. Vertical layout keeps features below.
+
+### 4. Goals, non-goals, and fixed invariants
+
+Add three focused outcomes under the existing Slider and Tile ownership; preserve every existing owner requirement and case. The slider’s inverted option is opt-in. It mirrors pointer mapping and painted track, grip, and tooltip while preserving semantic keyboard, accessibility, form values, and accepted commits. Tile position is configurable only for covers supporting set-position and composes independently with Open/Stop/Close in inline and bottom modes. Closed, unknown, or omitted position readings display zero; open readings round to integer percent. Unavailable controls are disabled. The UI emits an accepted position intent; only the application performs the service call. Keep configuration, preview state, and persisted dashboard state appropriately isolated, and retain existing Tile YAML round-tripping. Verify reversed coordinates against independent original measurements in LTR and RTL, keyboard and pointer behavior, cancellation and commit counts, feature placement, capability and state handling, compatibility, and app-owned commits. Retain strict coverage, build, and Storybook gates; physical device checks are evidence only when actually performed. Non-goals: the component does not authenticate, access Home Assistant APIs, perform device operations, or own application persistence. Existing shared-ui-foundation boundaries and all unrelated requirements remain unchanged.
+
+| Requirement | Behavior |
+| --- | --- |
+| HAUI-I52-R1 | An optional inverted Control slider mirrors its pointer and painted geometry while retaining semantic keyboard and form values and accepted commits. |
+| HAUI-I52-R2 | Tile offers a capability-gated cover position feature that composes independently with Open/Stop/Close in inline and bottom modes. |
+| HAUI-I52-R3 | Verify the new behavior against independent original measurements and retain strict coverage, build and Storybook tests. |
+
+### 5. Current versus proposed product journey
+
+This additive delta extends the retained Tile and Slider journey in `specs/native-ui-kit.md`. An app can configure a position-capable cover, compose its position control independently with Open/Stop/Close, and keep both the preview and accepted position in app-owned state. The slider emits a commit proposal; the app decides whether to accept it and whether to call `set_cover_position`. The shared library does not perform device operations. The preview updates locally and does not change dashboard state when its value changes. `stories/tile-configuration.ts` is the existing configuration and preview surface.
+
+### 6. Functional behavior and state model
+
+Add an opt-in inverted mode to the existing Control slider. It reverses the painted track, grip, tooltip, and pointer-to-position mapping to match Home Assistant cover position while keeping the semantic value in the normal 0–100 range. Native range values, accessible values, form values, Home and End, and keyboard direction retain their established semantic behavior; RTL follows the locale. The visual geometry and pointer mapping must agree at 0, 25, and 100 against independent Home Assistant measurements. Existing slider configuration and regular slider defaults continue to normalize as before. The current state and intent contracts are defined in `packages/core/src/slider-contracts.ts`, and rendering and gesture handling live in `packages/core/src/components/slider.ts`.
+
+Dragging previews values and commits once when the gesture ends; keyboard repeats likewise produce a single accepted commit. Cancellation and disabled input commit nothing. Preserve the existing controlled-state and cancelable-intent flow: the application supplies the accepted value. These observable behaviors are covered by HAUI-CoverPosition-I52-C001, HAUI-CoverPosition-I52-C002, and HAUI-CoverPosition-I52-C003.
+
+Add a Tile cover-position feature gated by the cover's set-position capability. Keep its configuration independent from Open/Stop/Close, and clear incompatible settings when the selected entity changes domain. Closed or unknown covers and covers with omitted position present zero; open readings round to an integer percentage. Disable the position control when the entity or control is unavailable. An accepted value remains an application decision and only the application invokes the Home Assistant service. Preserve existing Tile YAML round-tripping, and ensure the new options save and reload independently. HAUI-CoverPosition-I52-C004, HAUI-CoverPosition-I52-C005, and HAUI-CoverPosition-I52-C007 define these behaviors.
+
+When both cover features are enabled, bottom placement displays them below the Tile in configured order. Inline placement puts the first enabled feature in the inline slot and the remaining feature below. Vertical layout keeps features below. HAUI-CoverPosition-I52-C006 defines the placement behavior. Existing dashboard guidance describes the slots and app-owned cover intents in `docs/dashboard-contract.md`; the slider contract is documented in `docs/slider-contract.md`.
+
+### 7. User-facing configuration
+
+Expose cover position as an optional feature in the existing Tile editor, gated by the selected cover's set-position capability. Keep its setting independent from the existing Open/Stop/Close setting, and preserve each setting through preview edits, save, and reload. The editor preview may show changing position values without mutating dashboard state. Keep the existing inline and bottom feature-placement choice, applying the defined ordering when both cover features are enabled; vertical layout keeps them below. Preserve existing configuration and YAML compatibility. These editor and round-trip expectations are specified by HAUI-CoverPosition-I52-C004, HAUI-CoverPosition-I52-C006, and HAUI-CoverPosition-I52-C007. The current editor and preview are implemented in `stories/tile-configuration.ts`.
+
+### 8. Clean Architecture design
+
+Extend the existing pure slider state contract with an opt-in inversion setting, validating it alongside the current bounded slider presentation data. Implement only the visual and pointer-coordinate inversion in the shared core renderer; preserve semantic values, native range accessibility and form behavior, and existing controlled commit bindings. Framework adapters continue to forward the same slider state and commits. The app maps an accepted position commit to its service operation; neither the core component nor the Tile preview owns transport or persistence. `packages/core/src/slider-contracts.ts`, `packages/core/src/components/slider.ts`, and `docs/slider-contract.md` are the relevant contract, renderer, and public documentation.
+
+Compose the position control through the existing Tile feature slots and keep its configuration and preview state in the existing Tile example. Verify that an app can consume the same slider state and commit through existing framework bindings, and that strict checks, retained regression cases, coverage, build, and Storybook gates are exercised. Record physical-device checks only when performed. HAUI-CoverPosition-I52-C008 defines this qualification outcome; it does not make an unperformed device check a passing result.
+
+### 9. UI/UX and content contract
+
+The optional cover-position control presents semantic opening percentage from 0 to 100. Inverted Control rendering reverses the painted track, grip, tooltip, and pointer-coordinate mapping to match the independent Home Assistant reference in both LTR and RTL; the input value and accessible value remain semantic. Home and End reach semantic endpoints, and arrow direction follows the locale. Drag and keyboard-repeat previews update controlled presentation state; an accepted gesture commits once, while cancellation and disabled input commit nothing. Preserve the existing slider interaction and form contract in `docs/slider-contract.md`.
+
+Offer cover position only for a cover with set-position capability. Keep it independently configurable from Open/Stop/Close. Closed, unknown, and omitted-position readings present zero; open readings round to integer percent. Disable unavailable controls. Feature ordering follows the existing Tile placement choices: when both are enabled, below placement puts both below; inline placement puts the first enabled feature inline and the remainder below; vertical layout keeps features below. Preserve existing labels, accessible naming, focus behavior, and responsive operation. The editor and YAML round-trip both settings independently, and preview edits do not change dashboard state. Feature requests and accepted values remain app-owned; apply only accepted position through the application adapter for `set_cover_position`. The composition contract is documented in `docs/dashboard-contract.md`.
+
+### 10. Failure, recovery, and cleanup
+
+Invalid or incompatible slider configuration retains the existing accepted state and normalization behavior. Pointer cancellation, disabled input, or rejected controlled proposals do not commit a cover position; stale or canceled previews must not be presented as accepted. When the entity is unavailable, disable position interaction and do not emit a commit. If the application rejects or fails to apply an accepted request, the application retains responsibility for reporting its state and recovery; the shared control performs no automatic service call or retry. Switching the Tile editor to a non-cover clears incompatible cover settings, while preserving valid existing configuration and independently valid features. Closing or disconnecting UI follows the retained owner cleanup contract for focus, listeners, and positioning.
+
+### 11. Security, permissions, and privacy
+
+The slider and Tile receive inert presentation state and emit typed requests only. They do not authenticate, access Home Assistant APIs, issue service calls, or persist entity state. The application validates capability and authorization and owns any adapter that maps an accepted position to `set_cover_position`. Keep preview values isolated from dashboard state, avoid placing private entity data in diagnostics, and preserve the retained owner’s bounded-state and literal-data rules.
+
+### 12. Observability and operational UX
+
+Expose the accepted semantic percentage to the input’s accessibility and form semantics even when its visual direction is inverted. Keep preview values distinguishable from accepted values through the existing controlled-state contract. Applications own operational reporting of request success, rejection, or unavailability; the component emits no hidden telemetry and makes no claim that a service operation succeeded. Verification compares track, grip, and tooltip at 0, 25, and 100 against independent original measurements in LTR and RTL, and checks pointer mapping, keyboard direction/endpoints, commit counts, cancellation, and disabled behavior. Preserve the retained strict, coverage, build, and Storybook gates; physical device checks are evidence only when actually performed.
+
+### 13. Compatibility, migration, rollout, and rollback
+
+This is additive to the existing shared slider and Tile contracts. Existing Tile YAML and defaults continue to normalize and round-trip; the new position option and Open/Stop/Close remain independently represented. Existing applications retain ownership of accepted state and service operations, and existing regular slider behavior remains unchanged. Add the option only for capability-qualified covers; changing the configured entity to another domain clears incompatible settings. Keep inline and bottom composition compatible with existing feature placement, with vertical layout placing features below. Update the slider and dashboard contracts and the Tile editor, preview, and YAML behavior together. Rollback removes the optional feature while preserving existing Tile configuration and app-owned data; no migration or persisted device change is introduced by the component.
+
+### 14. Testing strategy and numeric budget
+
+Retain the existing 61-case inventory and its coverage, build, browser, catalog, and Storybook gates. Add eight distinct cases for this delta, for a minimum of 69 total; repeated theme or browser runs do not add cases. The new cases cover inverted-slider semantics and geometry, pointer and keyboard commit behavior, capability-gated Tile configuration, cover state normalization, independent feature placement, YAML compatibility, and app-owned commits. Use independent original Home Assistant measurements for the reversed coordinates at 0, 25, and 100 in LTR and RTL; authored output is not its own reference. Preserve strict coverage and all retained regression cases. The selected package declares `pnpm check`, `pnpm test`, `pnpm build`, and `pnpm test:storybook`; `pnpm test` includes coverage, while the Storybook test is a separate script. These declarations establish available invocations, not execution or acceptance. The precise added checks and their results remain to be verified during implementation. Do not claim physical-device or Companion results unless recorded when performed. Relevant existing test locations include `tests/contracts/slider.test.ts`, `tests/browser/slider.test.ts`, `tests/tile-configuration.test.ts`, and `tests/browser/section-card-editor.test.ts`.
+
+| Area | Minimum distinct cases | Behaviors/risks covered |
+|---|---:|---|
+| Slider | 3 | Observable scenarios in the case inventory. |
+| Tile | 4 | Observable scenarios in the case inventory. |
+| Qualification | 1 | Observable scenarios in the case inventory. |
+| Total | 8 | Distinct inventory cases; repeated executions do not add cases. |
+
+| Case ID | Area | Requirements | Scenario |
+| --- | --- | --- | --- |
+| HAUI-CoverPosition-I52-C001 | Slider | HAUI-I52-R1 | An inverted Control slider retains the normal semantic 0–100 form and accessibility value. Existing configuration and all regular slider defaults still normalize. |
+| HAUI-CoverPosition-I52-C002 | Slider | HAUI-I52-R1, HAUI-I52-R3 | At 0, 25 and 100 the track, grip and tooltip match the reversed coordinates of the independent HA reference in LTR and RTL. Pointer positions map to those semantic percentages. |
+| HAUI-CoverPosition-I52-C003 | Slider | HAUI-I52-R1 | Home and End reach the semantic endpoints, and arrow direction follows the locale. Drag previews and keyboard repeats commit once, while cancellation and disabled input commit zero times. |
+| HAUI-CoverPosition-I52-C004 | Tile | HAUI-I52-R2 | The position control is configured only for a cover with the set-position capability. Open/Stop/Close may be enabled independently. Switching to another domain clears incompatible settings. |
+| HAUI-CoverPosition-I52-C005 | Tile | HAUI-I52-R2 | Closed and unknown covers, or covers with omitted position, show zero. Open readings round to integer percent, unavailable controls are disabled, and only the application applies an accepted position. |
+| HAUI-CoverPosition-I52-C006 | Tile | HAUI-I52-R2, HAUI-I52-R3 | Both features may be below in order. With inline placement the first enabled feature is inline and the remainder is below. Vertical keeps features below. |
+| HAUI-CoverPosition-I52-C007 | Tile | HAUI-I52-R2 | Existing Tile YAML round-trips. Adding, saving and reloading the new feature preserves both options independently, with preview value changes isolated from the dashboard. |
+| HAUI-CoverPosition-I52-C008 | Qualification | HAUI-I52-R1, HAUI-I52-R2, HAUI-I52-R3 | An app consumes the same slider state and commits via the existing framework bindings. Strict checks, retained regression cases and the existing coverage/Storybook gates are exercised; physical device checks are recorded only when performed. |
+
+### 15. Documentation and discoverability
+
+Extend the existing slider and dashboard public contract documentation with the inverted Control option, its semantic value and commit behavior, the cover-position adapter contract, capability gating, feature ordering, and YAML/editor compatibility. Keep examples aligned with implementation and contract tests. The selected owner already identifies the slider and dashboard contract guides; the proposed update inventory also names `docs/slider-contract.md`, `docs/dashboard-contract.md`, `stories/tile-configuration.ts`, and `stories/section-card-editor.example.ts`. Their navigation and final links must be generated from the declared inventory and selected publication directory. The inventory declares updates to existing files; it does not establish that the proposed behavior is implemented.
+
+| Path | Change |
+| --- | --- |
+| specs/native-ui-kit.md | update |
+| packages/core/src/components/slider.ts | update |
+| packages/core/src/slider-contracts.ts | update |
+| stories/tile-configuration.ts | update |
+| stories/section-card-editor.example.ts | update |
+| tests/contracts/slider.test.ts | update |
+| tests/browser/slider.test.ts | update |
+| tests/tile-configuration.test.ts | update |
+| tests/browser/section-card-editor.test.ts | update |
+| docs/slider-contract.md | update |
+| docs/dashboard-contract.md | update |
+
+[specs/native-ui-kit.md](native-ui-kit.md) · [packages/core/src/components/slider.ts](../packages/core/src/components/slider.ts) · [packages/core/src/slider-contracts.ts](../packages/core/src/slider-contracts.ts) · [stories/tile-configuration.ts](../stories/tile-configuration.ts) · [stories/section-card-editor.example.ts](../stories/section-card-editor.example.ts) · [tests/contracts/slider.test.ts](../tests/contracts/slider.test.ts) · [tests/browser/slider.test.ts](../tests/browser/slider.test.ts) · [tests/tile-configuration.test.ts](../tests/tile-configuration.test.ts) · [tests/browser/section-card-editor.test.ts](../tests/browser/section-card-editor.test.ts) · [docs/slider-contract.md](../docs/slider-contract.md) · [docs/dashboard-contract.md](../docs/dashboard-contract.md)
+
+### 16. Acceptance scenarios
+
+The inverted Control slider keeps semantic 0–100 values for forms and accessibility while reversing pointer mapping and painted track, grip, and tooltip geometry against independent Home Assistant measurements at 0, 25, and 100 in both directions. Home and End reach semantic endpoints, arrows follow locale direction, and a drag or keyboard repeat previews changes and commits once; cancellation and disabled input commit nothing. These observable refinements are defined by HAUI-CoverPosition-I52-C001, HAUI-CoverPosition-I52-C002, and HAUI-CoverPosition-I52-C003.
+
+A Tile exposes position only for a cover with set-position capability. Open/Stop/Close remains independently selectable; switching domain clears incompatible settings. Closed, unknown, and omitted position read as zero; open readings round to integer percent, unavailable controls are disabled, and only the application applies an accepted position. Both features can be ordered below, or the first enabled feature can occupy inline placement with the remainder below; vertical layout keeps features below. Existing YAML round-trips, both options persist independently through save and reload, and preview edits do not change dashboard state. These refinements are defined by HAUI-CoverPosition-I52-C004, HAUI-CoverPosition-I52-C005, HAUI-CoverPosition-I52-C006, and HAUI-CoverPosition-I52-C007. An app consumes the same slider state and commits through existing framework bindings; strict checks, retained regression cases, coverage, and Storybook gates are exercised, with physical device evidence recorded only if performed, as defined by HAUI-CoverPosition-I52-C008.
+
+### 17. Requirements traceability
+
+HAUI-I52-R1 is exercised by HAUI-CoverPosition-I52-C001, HAUI-CoverPosition-I52-C002, HAUI-CoverPosition-I52-C003, and HAUI-CoverPosition-I52-C008: together they verify semantic values, reversed measured geometry and pointer mapping, keyboard and commit behavior, and consumption through framework bindings. HAUI-I52-R2 is exercised by HAUI-CoverPosition-I52-C004, HAUI-CoverPosition-I52-C005, HAUI-CoverPosition-I52-C006, HAUI-CoverPosition-I52-C007, and HAUI-CoverPosition-I52-C008: together they verify capability gating, independent features, state normalization, placement, persistence, preview isolation, and app-owned application. HAUI-I52-R3 is exercised by HAUI-CoverPosition-I52-C002, HAUI-CoverPosition-I52-C006, and HAUI-CoverPosition-I52-C008: these cover independent original measurements, placement behavior, and retained strict, coverage, build, and Storybook verification expectations. Existing case definitions and ownership remain as retained in `specs/native-ui-kit.md`; these delta cases do not replace them.
+
+| Requirement | Cases |
+|---|---|
+| HAUI-I52-R1 | HAUI-CoverPosition-I52-C001, HAUI-CoverPosition-I52-C002, HAUI-CoverPosition-I52-C003, HAUI-CoverPosition-I52-C008 |
+| HAUI-I52-R2 | HAUI-CoverPosition-I52-C004, HAUI-CoverPosition-I52-C005, HAUI-CoverPosition-I52-C006, HAUI-CoverPosition-I52-C007, HAUI-CoverPosition-I52-C008 |
+| HAUI-I52-R3 | HAUI-CoverPosition-I52-C002, HAUI-CoverPosition-I52-C006, HAUI-CoverPosition-I52-C008 |
+
+### 18. Implementation sequence
+
+1. Extend the existing shared slider contract and renderer with an opt-in inverted Control mode. Preserve the semantic 0–100 value, native form and accessibility values, controlled-state behavior, and existing accepted-commit contract. Verify regular defaults and configuration normalization remain compatible. The retained owner is `specs/native-ui-kit.md`; the planned implementation references are `packages/core/src/slider-contracts.ts` and `packages/core/src/components/slider.ts`.
+2. Add independent slider contract and browser coverage for reversed track, grip, tooltip, and pointer coordinates at 0, 25, and 100 in LTR and RTL, using independent Home Assistant reference measurements. Check semantic keyboard endpoints and locale arrow direction; previews and keyboard repeats commit once, while cancellation and disabled input commit zero times. Planned test paths are `tests/contracts/slider.test.ts` and `tests/browser/slider.test.ts`.
+3. Add the capability-gated cover-position Tile option alongside independently configurable Open/Stop/Close controls. Keep the application as the owner of accepted position and service calls. Define closed, unknown, omitted, and unavailable readings, integer rounding for open readings, disabled unavailable controls, incompatible-domain cleanup, and feature ordering for inline and bottom placements. Keep vertical features below. Planned composition and editor updates are `stories/tile-configuration.ts` and `stories/section-card-editor.example.ts`; planned Tile and editor coverage is `tests/tile-configuration.test.ts` and `tests/browser/section-card-editor.test.ts`.
+4. Check existing Tile YAML round-tripping and that adding, saving, and reloading position preserves both feature options independently. Confirm preview changes do not mutate dashboard state. Document the slider and dashboard contracts in `docs/slider-contract.md` and `docs/dashboard-contract.md`, and qualify that consumers use the same slider state and commit through existing framework bindings.
+5. Integrate with the retained owner’s existing cases and gates. Strict checks, retained regression cases, coverage, build, and Storybook outcomes remain required; do not treat structural counts as semantic completeness or report physical-device checks as performed unless evidence records them. The concrete invocation and prerequisites for SDK specification/catalog validation remain unverified in this selected source view.
+
+### 19. Definition of Done
+
+- [ ] All three added requirements have concrete acceptance evidence and reciprocal mappings to the cases that exercise them; every case lists only requirements it actually exercises. Preserve all existing owner requirements and cases, including the 61 retained cases, without changing their definitions. The eight distinct additions retain their supplied identities and assertions; for example, `HAUI-CoverPosition-I52-C002` checks independent reference geometry and pointer mapping across the specified values and directions.
+- [ ] The inverted slider retains semantic form, accessibility, keyboard, and accepted-commit behavior while only its painted and pointer geometry is reversed; regular slider defaults and configuration remain compatible.
+- [ ] Tile position is gated by cover domain and set-position capability, composes independently with Open/Stop/Close, and satisfies the specified unavailable-state, rounding, placement, ordering, YAML, and preview-isolation behavior. Only the application applies an accepted position.
+- [ ] Strict checks, retained regression coverage, build, Storybook tests, and the specified coverage outcomes pass. Independent original measurements support parity claims; device checks are recorded as pending unless actually performed. A command declaration alone is not evidence that a check ran or passed.
+- [ ] The specification satisfies the required format; internal and cross-document consistency is checked; reciprocal catalog ownership, paths, and evidence agree with the generated view. The concrete invocation and prerequisites for SDK specification/catalog validation remain unverified here; no unverified invocation is a required step.
+- [ ] Keep publication and ownership constraints in invariants and validation evidence, not as additional product goals or invented cases. Structural counts and reciprocal mappings establish inventory consistency only; they do not prove behavioral completeness or executed acceptance. Keep the capability proposed/partial until actual full acceptance is evidenced.
+
+### 20. References and decisions
+
+- Issue: https://github.com/vypdev/ha-ui/issues/52. This delta updates the immutable selected owner at `specs/native-ui-kit.md`, revision `97edc49602d902e54b8b3a34a0b8bf6b674bc091`; the existing owner and its cases remain authoritative.
+- Upstream references supplied with the issue: [Tile cover position](https://github.com/home-assistant/frontend/blob/20261125.4/src/panels/lovelace/card-features/hui-cover-position-card-feature.ts), [slider rendering and input](https://github.com/home-assistant/frontend/blob/20261125.4/src/components/ha-control-slider.ts), and [Tile feature layout](https://github.com/home-assistant/frontend/blob/20261125.4/src/panels/lovelace/card-features/common/feature-layout.ts). Treat these as behavioral references for independent comparison; they are outside the selected repository source.
+- Decisions: extend the existing shared Control slider with an opt-in inverted rendering mode; retain semantic percentage, keyboard, accessibility, form, and commit contracts; gate cover position on set-position capability; keep position and Open/Stop/Close options independent; and leave service calls and accepted state with the application. Use the supplied independent measurements and preserve the specified inline/bottom feature ordering.
+- The supplied implementation and evidence paths are prospective updates, not claims about installed behavior: `packages/core/src/components/slider.ts`, `packages/core/src/slider-contracts.ts`, `stories/tile-configuration.ts`, `stories/section-card-editor.example.ts`, `tests/contracts/slider.test.ts`, `tests/browser/slider.test.ts`, `tests/tile-configuration.test.ts`, `tests/browser/section-card-editor.test.ts`, `docs/slider-contract.md`, and `docs/dashboard-contract.md`.
+- Physical mobile/Companion qualification and existing focus reference differences remain outside this bounded delta and stay subject to the overall library acceptance gates.
