@@ -1,6 +1,7 @@
 import {parse as parseYaml,stringify as writeYaml} from 'yaml';
 import type {HaDataTable} from '@vypdev/ha-ui/data-table';
 import type {HaSelect} from '@vypdev/ha-ui/select';
+import type {HaVisibilityEditor} from '@vypdev/ha-ui/visibility';
 import type {HaSections, HaSectionsView, HaSectionSizePicker} from '@vypdev/ha-ui/sections';
 import assert from 'node:assert/strict';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
@@ -549,8 +550,8 @@ async function tileVisibilityOrderTouch(page:Page,origin:string){
   await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
  }finally{await touch.detach();}
  await page.waitForFunction(()=>{
-  const root=document.querySelector('.tile-visibility > vyp-ha-visibility-editor');
-  const nested=root?.querySelector('vyp-ha-visibility-editor');
+  const root=document.querySelector<HaVisibilityEditor>('.tile-visibility > vyp-ha-visibility-editor');
+  const nested=root?.querySelector<HaVisibilityEditor>('vyp-ha-visibility-editor');
   return root?.state?.rows.length===1 && nested?.state?.rows[0]?.label==='Plantilla';
  });
  await group.locator('[data-visibility-drop]').waitFor({state:'hidden'});
