@@ -1,0 +1,366 @@
+{
+  "format": 1,
+  "frontend": "20261028.8",
+  "haCoreObserved": "2026.11.3",
+  "upstream": "https://github.com/home-assistant/frontend/tree/20261028.8",
+  "sources": [
+    {
+      "path": "upstream/common/dom/compare-node-order.ts",
+      "sha256": "5e075ac131003713320a36f69c8c89f08bb8912554b4eb9b107ccbd4b336d73b",
+      "bytes": 1551
+    },
+    {
+      "path": "upstream/common/dom/fire_event.ts",
+      "sha256": "4c1eeb90aefcd6949e3bebaf9501d45780db2f083aaebaca4d0e7ddeb6bfcf75",
+      "bytes": 3252
+    },
+    {
+      "path": "upstream/common/dom/get_main_window.ts",
+      "sha256": "0cae54974ecfc9992071afdc2a16a796e6fe896af8a5a7a8e67ff960adcca4f2",
+      "bytes": 277
+    },
+    {
+      "path": "upstream/common/feature-detect/support-popover.ts",
+      "sha256": "d802797698c76e70a9576f8176e3327ac51f775eea1cce125877437b1c135464",
+      "bytes": 329
+    },
+    {
+      "path": "upstream/common/style/derived-css-vars.ts",
+      "sha256": "b508e20c14b595a8e2cf72c7cceaea3fa3ed55f71bbe8581b40ce85aa325698b",
+      "bytes": 3077
+    },
+    {
+      "path": "upstream/common/util/render-status.ts",
+      "sha256": "c400bbf85718239e170931a7af1349da7d7d350a26492a061663aa3bd0ccddd1",
+      "bytes": 224
+    },
+    {
+      "path": "upstream/components/chips/ha-assist-chip.ts",
+      "sha256": "c0589da4a1f19c4d9ff89f54a39af10730bc7e50a855a91f9650d1e006df35b3",
+      "bytes": 2179
+    },
+    {
+      "path": "upstream/components/chips/ha-chip-base.ts",
+      "sha256": "f67a630c2aba1b0b63e8456ffa95cd9b431674dafa9e7d6b8cfca061ff7b8a0f",
+      "bytes": 14656
+    },
+    {
+      "path": "upstream/components/chips/ha-chip-set.ts",
+      "sha256": "9d5df8215c241efb3373d676eba9b66127ac4ede3404e29f491c94e9c5ca4756",
+      "bytes": 2556
+    },
+    {
+      "path": "upstream/components/chips/ha-filter-chip.ts",
+      "sha256": "0fc0f83d5c73c430c2612e5ccadcbe3a9260991fbf6b95f5d335d99a48b514a7",
+      "bytes": 2429
+    },
+    {
+      "path": "upstream/components/chips/ha-input-chip.ts",
+      "sha256": "1f7180c6f7d934ba80c681c502d4cb930654d654a94d528c8875e4e013719c70",
+      "bytes": 1371
+    },
+    {
+      "path": "upstream/components/ha-badge.ts",
+      "sha256": "5d6842807313ea3792297a4a01b34d2eb4a3236a7d00df6b108e44f430a744bf",
+      "bytes": 4604
+    },
+    {
+      "path": "upstream/components/ha-button.ts",
+      "sha256": "3771bd28bd1fdb30d7ec723ada50e66cc53686103850135104d99021cb2e3d91",
+      "bytes": 9725
+    },
+    {
+      "path": "upstream/components/ha-dropdown-item.ts",
+      "sha256": "ff594fd2fd49c0dd22b1e4a06f2f1ac8e7509be577d8afd90a10a0213a257486",
+      "bytes": 2225
+    },
+    {
+      "path": "upstream/components/ha-dropdown.ts",
+      "sha256": "04920e4ca35b8880e3b2c959407196e3f9122bb8f067758efbfcf66de3d6a341",
+      "bytes": 4540
+    },
+    {
+      "path": "upstream/components/ha-expansion-panel.ts",
+      "sha256": "7d5f248348e7a21dece73ebccd04754d53c857951ff9de8fb4d3b82572358ea7",
+      "bytes": 6670
+    },
+    {
+      "path": "upstream/components/ha-icon-button.ts",
+      "sha256": "e1b16ce34fe16bc8a2958808a14e9c816b47f7b8364fd5633151c69aa25baba9",
+      "bytes": 3416
+    },
+    {
+      "path": "upstream/components/ha-ripple.ts",
+      "sha256": "b95af0bb3237f1ec6dfab869f12d31edb4a33337eb37d582be3bdc1368cbf196",
+      "bytes": 10729
+    },
+    {
+      "path": "upstream/components/ha-settings-row.ts",
+      "sha256": "9fb20d28532e9ac33ea004fe0be5ba5cb7eb01f6ecb1696e3620d997f440560f",
+      "bytes": 4342
+    },
+    {
+      "path": "upstream/components/ha-slider.ts",
+      "sha256": "b832f36e75dc343f3c0d9e3238f0a847782ae9778a9f5addde87456461fe82e2",
+      "bytes": 3859
+    },
+    {
+      "path": "upstream/components/ha-svg-icon.ts",
+      "sha256": "daa493db11dfd8a0dee3ee3b0a91a8225f4df3e90f58a93807dfb5dfdb92e318",
+      "bytes": 1705
+    },
+    {
+      "path": "upstream/components/ha-switch.ts",
+      "sha256": "9342227bcba290e14183474ee35ed493807bb0fd8eaa4d9736be30a61905fa4b",
+      "bytes": 9628
+    },
+    {
+      "path": "upstream/components/ha-toast.ts",
+      "sha256": "c31d2ee235b11996026a96290dcceb63becb0029d9f092d3bf93a74f5c802e56",
+      "bytes": 7758
+    },
+    {
+      "path": "upstream/components/ha-tooltip.ts",
+      "sha256": "3a6833197f8536684b6ea7d78aecabc6ad14788c5384926c3d003570a34e92ed"
+    },
+    {
+      "path": "upstream/components/item/ha-list-item-base.ts",
+      "sha256": "6ad11804eac54a4d0614ea047a7496f907b17ae02799dbe543d78fad536cee97",
+      "bytes": 5045
+    },
+    {
+      "path": "upstream/components/item/ha-list-item-button.ts",
+      "sha256": "e7e61c4f05e007b77a278c18825bc56defc274d7df5e6723440031ef449179da",
+      "bytes": 3106
+    },
+    {
+      "path": "upstream/components/item/ha-row-item.ts",
+      "sha256": "6a7ff6370bc202a0c522bebfd198093df18ec41a816cc9333c8f8bda299390dd",
+      "bytes": 6215
+    },
+    {
+      "path": "upstream/components/list/ha-list-base.ts",
+      "sha256": "20d1b1b4f4ffd037ecb3515e554ae40e9af40679e7fe3b427a5381e4887e6c42",
+      "bytes": 13950
+    },
+    {
+      "path": "upstream/components/list/ha-list-nav.ts",
+      "sha256": "d9d6dfad75d3f75f462b46882775343103aefd8fd8ae1dd3e839af20428a21b8",
+      "bytes": 1344
+    },
+    {
+      "path": "upstream/components/list/types.ts",
+      "sha256": "dd73ca93059a19066f91f1785652b06878cda03879488b28d9dee9162ff640a8",
+      "bytes": 969
+    },
+    {
+      "path": "upstream/components/progress/ha-progress-bar.ts",
+      "sha256": "8cbd0d754a8cfaaea560de091568cb1b8d25501dbafab3244cb9bd5cab02943d",
+      "bytes": 5006
+    },
+    {
+      "path": "upstream/components/radio/ha-radio-group.ts",
+      "sha256": "0ba78fce991fbc91ee59d9073bd7407a9044927270659d1ed349d10a5723abc9"
+    },
+    {
+      "path": "upstream/components/radio/ha-radio-option.ts",
+      "sha256": "407d3099d656b2f8d3daf698714027de7ff9800af5c8fb6d5955f589e0e2875e"
+    },
+    {
+      "path": "upstream/data/haptics.ts",
+      "sha256": "457e6292f322198f0303628a6d05035a5d38329bb33cb3dd6bd4127decd571bf",
+      "bytes": 861
+    },
+    {
+      "path": "upstream/data/main_window.ts",
+      "sha256": "bf5cc0ffae612b5ea99b744b46a12597859e64960f79b7bb3eab56ae16e96b3f",
+      "bytes": 50
+    },
+    {
+      "path": "upstream/resources/styles.ts",
+      "sha256": "9b118b138a9f8655391e88df21450fa0c1adb1b49b3721f93b552b37cc05af42",
+      "bytes": 6556
+    },
+    {
+      "path": "upstream/resources/theme/color/color.globals.ts",
+      "sha256": "7ff3e8ec43a1f71511e4e009199233054a60ff9380bc3554aaa207029f72c905",
+      "bytes": 17624
+    },
+    {
+      "path": "upstream/resources/theme/color/core.globals.ts",
+      "sha256": "a85f5888bd2f8b3b64b8c6a39dbe9346ce0894b4e6722e0a6167521e10d37b28",
+      "bytes": 2879
+    },
+    {
+      "path": "upstream/resources/theme/color/semantic.globals.ts",
+      "sha256": "25a35136e5598fc13eae7a1f7d41c2e13bbc83e0b4d0b633a9f8be386afa9de4",
+      "bytes": 14603
+    },
+    {
+      "path": "upstream/resources/theme/color/wa.globals.ts",
+      "sha256": "d521dbdddbd8b45ce08a33678ae38627911f2b2d870cc823639a5088070b31ad",
+      "bytes": 4204
+    },
+    {
+      "path": "upstream/resources/theme/core.globals.ts",
+      "sha256": "1f78b0d154c83849b612e2e04b9320dbb9b098a8957f0752debda5c40a489601",
+      "bytes": 1835
+    },
+    {
+      "path": "upstream/resources/theme/main.globals.ts",
+      "sha256": "231bfdd78598ef17e4eae09a2acba26fccd3b2d1becae96004142fcaec7d2aa2",
+      "bytes": 2866
+    },
+    {
+      "path": "upstream/resources/theme/semantic.globals.ts",
+      "sha256": "164905edf766aa37a2ab7705a77fef6251fa5c888f54f6bdc2619962fb6cab5a",
+      "bytes": 971
+    },
+    {
+      "path": "upstream/resources/theme/typography.globals.ts",
+      "sha256": "d2626552836a43d85e584479841f428b3be587ba98a721cd1d3f8b4c8a68b9c6",
+      "bytes": 1998
+    },
+    {
+      "path": "upstream/resources/theme/wa.globals.ts",
+      "sha256": "f2f3e3da62321a0d494ae8ee3a8b63b74057fc9512667d58deafc73c7097cdbf",
+      "bytes": 2185
+    }
+  ],
+  "lockSha256": "a8c3faf0fc5995706e84fd2dd7514be965a3b2421acfa942461cb2df40841323",
+  "packages": {
+    "@home-assistant/webawesome": "3.14.0-ha.2",
+    "lit": "3.3.3",
+    "roboto-fontface": "0.10.0",
+    "tinykeys": "4.0.1",
+    "@mdi/js": "7.4.47"
+  },
+  "originalDependencyIntegrities": {
+    "packageManager": "pnpm10.34.0",
+    "node": "24.20.0",
+    "packages": [
+      "@ctrl/tinycolor@4.1.0",
+      "@floating-ui/core@1.8.0",
+      "@floating-ui/dom@1.8.0",
+      "@floating-ui/utils@0.2.12",
+      "@home-assistant/webawesome@3.14.0-ha.2",
+      "@konnorr/qr-creator@1.1.0",
+      "@lit-labs/ssr-client@1.1.8",
+      "@lit-labs/ssr-dom-shim@1.6.0",
+      "@lit-labs/ssr@4.1.0",
+      "@lit/context@1.1.6",
+      "@lit/react@1.0.8",
+      "@lit/reactive-element@2.1.2",
+      "@mdi/js@7.4.47",
+      "@parse5/tools@0.3.0",
+      "@shoelace-style/animations@1.2.0",
+      "@shoelace-style/localize@3.2.3",
+      "@types/trusted-types@2.0.7",
+      "composed-offset-position@0.0.6",
+      "data-uri-to-buffer@4.0.1",
+      "enhanced-resolve@5.26.0",
+      "entities@6.0.1",
+      "fetch-blob@3.2.0",
+      "formdata-polyfill@4.0.10",
+      "graceful-fs@4.2.11",
+      "lit-element@4.2.2",
+      "lit-html@3.3.3",
+      "lit@3.3.3",
+      "marked@11.2.0",
+      "nanoid@5.1.16",
+      "node-domexception@1.0.0",
+      "node-fetch@3.3.2",
+      "parse5@7.3.0",
+      "roboto-fontface@0.10.0",
+      "tapable@2.3.3",
+      "tinykeys@4.0.1",
+      "web-streams-polyfill@3.3.3"
+    ],
+    "allRegistryIntegritiesMatchOfficialHaLock": true,
+    "officialLock": {
+      "url": "https://github.com/home-assistant/frontend/blob/20261028.8/pnpm-lock.yaml",
+      "sha256": "0656be1994b4a28a00e7f985036566e8b8390c27059d7b406feb9801e24c286b",
+      "yamlDocument": 2,
+      "verifiedPackages": 36
+    }
+  },
+  "fonts": [
+    {
+      "source": "reference",
+      "path": "node_modules/roboto-fontface/fonts/roboto/Roboto-Regular.woff2",
+      "sha256": "47107401d0adb375ab9aa167f9d62489a849d510e740a307b5a4db60e5db3562"
+    },
+    {
+      "source": "reference",
+      "path": "node_modules/roboto-fontface/fonts/roboto/Roboto-Medium.woff2",
+      "sha256": "96025fe9db6578d8bc7f4b8be739750b1490e07221c2b1f16acde2ea7669cedf"
+    },
+    {
+      "source": "repository",
+      "path": "stories/assets/NotoSansArabic-Regular.ttf",
+      "sha256": "bdff3e5659d67e67def05b33f749683b9376ae819d65d3dd62ac4640b3aaef48"
+    }
+  ],
+  "compiler": {
+    "typescript": "6.0.3",
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
+    "litDecoratorSpecifierAlias": "lit/decorators => lit/decorators.js",
+    "declarationAliases": [
+      "Extensionless HA Switch import resolves to the same public switch.d.ts",
+      "Scroll-lock CSS module is explicitly typed as the actual Lit CSSResult",
+      "Extensionless HA Button import resolves to the same public button.d.ts",
+      "Extensionless HA list slot import resolves to the same public internal/slot.d.ts",
+      "Extensionless HA class-map import resolves to the same public Lit directive declaration",
+      "Extensionless HA Dropdown and DropdownItem imports resolve to their same public declarations",
+      "Extensionless HA side-effect Icon import resolves to the same public icon.d.ts",
+      "Extensionless HA Slider import resolves to the same public slider.d.ts",
+      "Extensionless HA toast style-map import resolves to the same public Lit directive declaration"
+    ],
+    "litDirectiveSpecifierAlias": "lit/directives/if-defined => lit/directives/if-defined.js",
+    "compilerOnlyAnnotation": {
+      "file": "upstream/common/dom/compare-node-order.ts",
+      "sha256": "5e075ac131003713320a36f69c8c89f08bb8912554b4eb9b107ccbd4b336d73b",
+      "before": "const parent = cur.parentNode;",
+      "after": "const parent: ParentNode | null = cur.parentNode;",
+      "reason": "HA disables noImplicitAny; stricter TS6 inference reports TS7022. A hash-bound compiler-host annotation breaks the inference cycle; exact emitted JavaScript equivalence is required. Runtime builds always consume the unchanged original file."
+    },
+    "compilerOnlyAnnotations": [
+      {
+        "file": "upstream/common/dom/compare-node-order.ts",
+        "sha256": "5e075ac131003713320a36f69c8c89f08bb8912554b4eb9b107ccbd4b336d73b",
+        "before": "const parent = cur.parentNode;",
+        "after": "const parent: ParentNode | null = cur.parentNode;",
+        "reason": "HA disables noImplicitAny; stricter TS6 inference reports TS7022. A hash-bound compiler-host annotation breaks the inference cycle; exact emitted JavaScript equivalence is required. Runtime builds always consume the unchanged original file."
+      },
+      {
+        "file": "upstream/components/ha-expansion-panel.ts",
+        "sha256": "7d5f248348e7a21dece73ebccd04754d53c857951ff9de8fb4d3b82572358ea7",
+        "replacements": [
+          {
+            "before": "_toggleContainer(ev):",
+            "after": "_toggleContainer(ev: Event & {readonly key?: string}):"
+          },
+          {
+            "before": "_focusChanged(ev) {",
+            "after": "_focusChanged(ev: FocusEvent) {"
+          }
+        ],
+        "reason": "The original omits two event parameter types because HA disables noImplicitAny. The strict compiler host adds actual Event/FocusEvent types only; exact emitted JavaScript equivalence is required. Runtime builds always consume the unchanged original file."
+      },
+      {
+        "file": "node_modules/@home-assistant/webawesome/dist/components/slider/slider.d.ts",
+        "sha256": "6ecbbe4d2983bb7e73eef7d1e2901b450cb62969a84aa4f047380bee2f29972f",
+        "reason": "The pinned package infers an invariant subtype validator in a static override (TS2417). The compiler host aligns this unreferenced internal declaration to its base contract. The dependency files and original emitted JavaScript stay unchanged."
+      }
+    ]
+  },
+  "scope": "Independent reference runtime only. No HA authentication, server connection or SDK component renderer.",
+  "patches": [
+    {
+      "path": "patches/tinykeys@4.0.1.patch",
+      "sha256": "cdc7ece96d53357d38ff3c124a2553f86e3a5dc333d641d223eb6f07e28275f0",
+      "upstream": "https://github.com/home-assistant/frontend/blob/20261028.8/patches/tinykeys@4.0.1.patch"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+import type {Meta,StoryObj} from '@storybook/web-components-vite';
+import {expect,waitFor} from 'storybook/test';
+import {initialArgs,renderExample,type Args} from './interactive-list.example.js';
+import type {HaInteractiveRow} from '@vypdev/ha-ui/interactive-row';
+import type {HaIconButton} from '@vypdev/ha-ui/icon-button';
+const meta={title:'Lists/Interactive Row',component:'vyp-ha-interactive-row',tags:['autodocs'],args:initialArgs,argTypes:{list:{table:{disable:true}},last:{table:{disable:true}}},parameters:{docs:{description:{component:'Current HA density with one native action/link and independent secondary siblings. State stays application-owned; this example explicitly uses the accessible profile.'}}},render:renderExample} satisfies Meta<Args>;
+export default meta;type Story=StoryObj<Args>;
+async function settled(row:HaInteractiveRow){while(!await row.updateComplete){}}
+export const Default:Story={play:async({canvasElement})=>{const row=canvasElement.querySelector<HaInteractiveRow>('vyp-ha-interactive-row')!;await settled(row);const status=canvasElement.querySelector('[role=status]')!,before=status.textContent;row.click();await waitFor(()=>expect(status.textContent).not.toBe(before));expect(row.state!.pressed).toBe(null);}};
+export const Toggle:Story={args:{toggle:true},play:async({canvasElement})=>{const row=canvasElement.querySelector<HaInteractiveRow>('vyp-ha-interactive-row')!;await settled(row);row.click();await waitFor(()=>expect(row.state!.pressed).toBe(true));await settled(row);row.click();await waitFor(()=>expect(row.state!.pressed).toBe(false));}};
+export const Link:Story={args:{links:true},play:async({canvasElement})=>{const row=canvasElement.querySelector<HaInteractiveRow>('vyp-ha-interactive-row')!;await settled(row);row.click();await waitFor(()=>expect(row.state!.current).toBe(true));}};
+export const Disabled:Story={args:{disabled:true}};
+export const WithSecondary:Story={args:{secondary:true},play:async({canvasElement})=>{const row=canvasElement.querySelector<HaInteractiveRow>('vyp-ha-interactive-row')!,more=canvasElement.querySelector<HaIconButton>('vyp-ha-icon-button')!;await settled(row);await more.updateComplete;const before=row.state,status=canvasElement.querySelector('[role=status]')!,previous=status.textContent;more.click();await waitFor(()=>expect(status.textContent).not.toBe(previous));expect(row.state!.pressed).toBe(before!.pressed);}};
+export const DisabledPrimaryWithSecondary:Story={args:{disabled:true,secondary:true}};
+export const LongLabel:Story={args:{longLabel:true,secondary:true}};
+export const IconAndMeta:Story={args:{icons:true,metadata:true}};
+export const Compact:Story={args:{compact:true,icons:true}};
+export const Canceled:Story={args:{cancel:true,toggle:true},play:async({canvasElement})=>{const row=canvasElement.querySelector<HaInteractiveRow>('vyp-ha-interactive-row')!;await settled(row);row.click();await settled(row);expect(row.state!.pressed).toBe(false);}};
+export const Rtl:Story={args:{rtl:true,icons:true,secondary:true}};
+export const SpanishDarkNarrow:Story={globals:{locale:'es',theme:'dark',width:'narrow',motion:'reduced'}};

@@ -28,6 +28,9 @@ The single picker also accepts `clearable` (boolean, default true) and inert `cl
 (1..256 points, default Clear selection). Optional selections retain an explicit keyboard/pointer
 clear action; required, disabled and already empty controls omit that action. Applications localize
 the clear name alongside their label, description and validation messages.
+In right-to-left layouts the clear button sits beside the picker in its own 44 px space.
+It moves to a separate row in narrower containers. Long option labels wrap inside the open
+menu at the viewport edge.
 
 `mode` is `auto` (default), `dropdown` or `list`. Auto retains the existing size projection:
 single size 1 is a filled picker; larger sizes and multiple auto mode use the native `select`.
@@ -38,6 +41,30 @@ The multiple dropdown accepts localized inert searchLabel (default Search option
 searchPlaceholder (default Search), notFoundMessage (default No matching options.) and removeLabel
 (default Remove). Their bounds are respectively 1..256, 0..256, 1..512 and 1..256 Unicode points.
 The shared clearLabel names the temporary search-clear action as well as the single clear action.
+Set `chipLayout: 'inline'` in a multiple dropdown to place the selected chips and add
+action in one wrapping row, as in the Home Assistant registry editor. Inline chips
+use option order on screen. Applications can sort the options for the current locale.
+The inline picker anchors to the full field in the wide layout. At widths of
+870 px or less, or heights of 500 px or less, it uses a bottom sheet up to 600 px
+wide. The sheet follows the visible viewport and safe-area insets. The same
+search and active result stay in place when the viewport changes layout. Escape,
+the close handle and a downward swipe from the top of the options dismiss the
+sheet and return focus to Add. Use `closeLabel` to localize the close handle
+(default Close, 1..256 Unicode points).
+The default layout places the chips above the add action.
+Options may supply `iconPath` as a decorative 24 by 24 SVG path and `color` as an
+opaque six-digit hex color. The multiple dropdown shows the icon on the chip and in
+the picker. The picker shows a color swatch and the selected chip uses that color
+with whichever of black or white gives greater contrast. The visible label and
+accessible names still come from the localized strings. These properties affect
+presentation and keep the same primitive values, requests and form entries.
+
+Set `categoryFilter: {label, options}` on a multiple dropdown to display a row of
+filter buttons beneath the search field. Each filter option supplies a string `id`
+and a localized `label`. Use `category` on a select option to associate it with
+one of those IDs. A filter narrows the search results, and activating it again
+clears the filter. The active category persists when the picker closes and reopens.
+Filtering keeps accepted selections and form entries intact.
 
 Configuration and model updates may arrive in either order. A well-typed current/default model
 value missing from the current options, selecting a disabled option, or using the wrong mode is
@@ -56,6 +83,8 @@ listbox in a browser popover. The multiple dropdown renders selected chips and a
 opening a native modal search dialog. A single list uses a named native radio group, and a
 multiple list uses a named group of native checkboxes. There is no routing, HA API, application authorization or
 duplicate framework renderer. The form bridge and typed request protocol are shared across modes.
+Use `--ha-select-multiple-padding-bottom` to adjust the 12 px of outer space
+if the surrounding form already supplies its own gap.
 
 Arrow keys and Home/End preview enabled options while DOM focus stays on the single combobox.
 Typeahead searches labels without coercing their values. Enter and Space commit the active option.
@@ -71,7 +100,8 @@ Scrolling a long menu preserves its position and does not reposition its anchor.
 scroll or resize retains that offset within the final available menu height, so an offscreen
 option can be brought into view and selected without another row moving under the pointer.
 
-The multiple dropdown preserves model order in its chips and option order in successful entries.
+The default multiple dropdown displays chips in model order. Both layouts keep the
+accepted model in its original order and serialize successful entries in option order.
 Selected values are excluded from search choices; search uses a trimmed case-insensitive label
 substring. Disabled choices remain visible and cannot be added. A 256-value model cannot grow.
 The search combobox owns focus and previews enabled options through Arrow/Home/End keys;
@@ -79,6 +109,12 @@ Enter proposes one typed addition. Chip removal proposes one typed removal. Both
 controlled and cancelable. Search clearing, Escape, light dismissal and closing a modal leave the
 accepted model and native entries intact. Tab cycles through the modal's visible enabled controls;
 closing returns focus to its trigger. Blur validation follows focus leaving the whole component.
+Removing a chip returns focus to the add action, including when that action moves to a different row.
+Multiple dropdowns can expose a creation row through `createOption.label` and an optional
+`createOption.suggestion` template containing `{query}`. The creation row comes after matching
+options and participates in the same keyboard navigation. A query matching an existing label
+offers the generic creation action with an empty suggested name. `editChipLabel` exposes a separate
+button for the chip's icon and text. The removal button remains a distinct action.
 Required instructions describe the group and trigger; an empty required search combobox exposes
 aria-required. Fieldsets, configuration replacement, reset, restoration, disconnect and reconnect
 retire old modal actions and their listeners. Synchronous focus observers cannot authorize a stale
@@ -119,6 +155,9 @@ restoration is claimed without browser evidence.
 
 One cancelable composed/bubbling ha-select-request carries frozen {value, reason}; reason is change,
 reset, restore or autocomplete. selectValueDetail validates the closed payload before callbacks.
+The optional creation and editing controls send a separate cancelable `ha-select-action-request`
+with frozen `{kind: 'create', query}` or `{kind: 'edit', value}`. Applications open and save their own
+editor and supply the resulting options and selection. The request itself leaves form entries intact.
 Programmatic writes emit no intent. Unaccepted/canceled changes restore the accepted visual/form
 model; synchronous app writes remain the app's decision. Disabled controls do not propose changes.
 `focus`, `blur`, labels, validity, validationMessage, willValidate, checkValidity, reportValidity
@@ -133,6 +172,7 @@ optional form ID and synchronous cancellation. React and Svelte accept value, on
 onValueChange. Vue accepts modelValue, emits valueRequest and update:modelValue, and supports v-model.
 Angular exports a standalone component on the actual core tag, valueRequest plus valueChange for
 explicit two-way value binding, and the standard ControlValueAccessor/Validator for Angular Forms.
+React and Svelte expose `onActionRequest`. Vue and Angular expose `actionRequest` with the original event.
 With a forms directive, the control owns accepted values and disabled state; valueChange is for
 standalone binding, avoiding a second model callback. Null and array models remain typed. Reset
 preserves Angular's nullable/nonnullable model default, and updateOn blur/submit remains supported.

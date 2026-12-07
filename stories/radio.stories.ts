@@ -1,0 +1,22 @@
+import type {Meta,StoryObj} from '@storybook/web-components-vite';
+import {expect,waitFor} from 'storybook/test';
+import {renderExample,type Args} from './radio.example.js';
+import type {HaRadioGroup} from '@vypdev/ha-ui/radio-group';
+import type {HaRadio} from '@vypdev/ha-ui/radio';
+import type {HaButton} from '@vypdev/ha-ui/button';
+const meta={title:'Forms/Radio',component:'vyp-ha-radio-group',tags:['autodocs'],args:{independent:false,value:null,defaultValue:null,required:false,disabled:false,error:false,cancel:false,horizontal:false,longLabel:false,disableSelected:false,empty:false,rtl:false,submitted:null},argTypes:{value:{control:'select',options:[null,false,1,'all']},defaultValue:{control:'select',options:[null,false,1,'all']},submitted:{table:{disable:true}}},parameters:{docs:{description:{component:'One exclusive choice with an actual legend, typed values and controlled native forms; independent radios share the same renderer. Exact original HA paint and an explicit accessible profile remain separate qualifications.'}}},render:renderExample} satisfies Meta<Args>;
+export default meta;type Story=StoryObj<Args>;
+async function settled(host:HaRadioGroup){await host.updateComplete;await Promise.all([...host.shadowRoot!.querySelectorAll('vyp-ha-radio')].map(radio=>radio.updateComplete));}
+export const Default:Story={play:async({canvasElement})=>{const host=canvasElement.querySelector<HaRadioGroup>('vyp-ha-radio-group')!;await settled(host);host.shadowRoot!.querySelectorAll('vyp-ha-radio')[1].click();await waitFor(()=>expect(host.value).toBe(1));canvasElement.querySelector<HaButton>('vyp-ha-button[type=submit]')!.click();await waitFor(()=>expect(canvasElement.querySelector('[role=status]')!.textContent).toContain('[["notification","1"]]'));canvasElement.querySelector('form')!.reset();await waitFor(()=>expect(host.value).toBe(null));}};
+export const Independent:Story={args:{independent:true},play:async({canvasElement})=>{const controls=[...canvasElement.querySelectorAll<HaRadio>('vyp-ha-radio')];await Promise.all(controls.map(host=>host.updateComplete));controls[1].click();await waitFor(()=>expect(controls.map(host=>host.checked)).toEqual([false,true,false]));canvasElement.querySelector('form')!.reset();await waitFor(()=>expect(controls.every(host=>!host.checked)).toBe(true));}};
+export const Selected:Story={args:{value:1}};
+export const Required:Story={args:{required:true},play:async({canvasElement})=>{const host=canvasElement.querySelector<HaRadioGroup>('vyp-ha-radio-group')!;await settled(host);host.addEventListener('invalid',event=>event.preventDefault());expect(host.reportValidity()).toBe(false);await host.updateComplete;expect(host.validity.valueMissing).toBe(true);}};
+export const Disabled:Story={args:{disabled:true,value:1}};
+export const Unavailable:Story={args:{value:1,disableSelected:true},play:async({canvasElement})=>{const host=canvasElement.querySelector<HaRadioGroup>('vyp-ha-radio-group')!;await settled(host);host.addEventListener('invalid',event=>event.preventDefault());expect(host.reportValidity()).toBe(false);expect(host.validity.customError).toBe(true);host.shadowRoot!.querySelectorAll('vyp-ha-radio')[2].click();await waitFor(()=>expect(host.value).toBe('all'));expect(host.validity.valid).toBe(true);}};
+export const Horizontal:Story={args:{horizontal:true,value:false}};
+export const Canceled:Story={args:{cancel:true},play:async({canvasElement})=>{const host=canvasElement.querySelector<HaRadioGroup>('vyp-ha-radio-group')!;await settled(host);host.shadowRoot!.querySelectorAll('vyp-ha-radio')[0].click();expect(host.value).toBe(null);}};
+export const Error:Story={args:{error:true,value:'all'}};
+export const Empty:Story={args:{empty:true}};
+export const LongLabel:Story={args:{longLabel:true}};
+export const SpanishDarkNarrow:Story={globals:{locale:'es',theme:'dark',width:'narrow',motion:'reduced'}};
+export const Rtl:Story={args:{rtl:true,value:1}};

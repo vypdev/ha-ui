@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Independent installed HA UI applications</title>
+<style>
+ body{margin:24px;font:14px/1.6 sans-serif;color:#141414;background:#fafafa}
+ section{max-width:580px;margin:16px 0;padding:16px;background:white;border:1px solid #ddd}
+ form{display:grid;gap:12px}pre{white-space:pre-wrap}
+</style>
+<h1>Independent installed applications</h1>
+<p>Each application includes its own bundled SDK and Lit runtime. Fictional data only.</p>
+<section><h2>Application A</h2><div id="a"></div></section>
+<section><h2>Application B</h2><div id="b"></div></section>
+<div id="c"></div>
+<button id="remount" type="button">Remount applications</button>
+<pre id="receipt">Loading</pre>
+<script type="module">
+ const order=new URLSearchParams(location.search).get('order')==='ba'?['b','a']:['a','b'];
+ const results=[];
+ const receipt=document.getElementById('receipt');
+ async function render(){
+  results.length=0;
+  for(const name of order){
+   const module=await import('./'+name+'/app.js');
+   results.push(await module.mount(document.getElementById(name),name.toUpperCase(),results.length===0));
+  }
+  const before=new Map(Object.keys(results[0].constructors).map(tag=>[tag,customElements.get(tag)]));
+  let incompatible;
+  try{const module=await import('./c/app.js');await module.mount(document.getElementById('c'),'C',false);incompatible={rejected:false};}
+  catch(error){incompatible={rejected:true,code:error.code,message:error.message};}
+  const result={ready:true,order,independentConstructors:results[0].rawButton!==results[1].rawButton,
+   canonicalAgreement:Object.keys(results[0].constructors).every(tag=>results[0].constructors[tag]===results[1].constructors[tag]),
+   registeredTags:Object.keys(results[0].constructors),canonicalConstruction:results.every(value=>value.canonicalConstruction),
+   fingerprint:results[0].cohort.fingerprint,incompatible,
+   definitionsPreserved:[...before].every(([tag,ctor])=>customElements.get(tag)===ctor),
+   firstFocusPreserved:document.activeElement===document.querySelector('#'+order[0]+' vyp-ha-field')};
+  receipt.textContent=JSON.stringify(result,null,2);receipt.dataset.ready='true';
+ }
+ document.getElementById('remount').addEventListener('click',async()=>{delete receipt.dataset.ready;await render();});
+ await render();
+</script>
+</html>

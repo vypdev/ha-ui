@@ -17,6 +17,14 @@ test('the card is named by an inert native heading and accepts a new heading lev
  expect(()=>{card.state={...card.state,headingLevel:9} as unknown as typeof card.state;}).toThrow(CardInputError);
  card.state=cardState({...card.state,title:'Household tasks',headingLevel:4});await card.updateComplete;
  await expect.element(scope.getByRole('heading',{name:'Household tasks',level:4})).toBeVisible();expect(card.hasAttribute('state')).toBe(false);
+ const heading=card.shadowRoot!.querySelector('h4')!;
+ expect(heading.childElementCount).toBe(0);
+ card.setAttribute('data-vyp-ha-heading-label','');await card.updateComplete;
+ expect(heading.querySelector('[part=heading-label]')?.textContent).toBe('Household tasks');
+ await expect.element(scope.getByRole('article',{name:'Household tasks',exact:true})).toBeVisible();
+ card.removeAttribute('data-vyp-ha-heading-label');await card.updateComplete;
+ expect(heading.childElementCount).toBe(0);
+ expect(heading.textContent).toBe('Household tasks');
 });
 
 test('body and actions react to projected content, ignoring formatting whitespace',async()=>{
@@ -31,13 +39,28 @@ test('body and actions react to projected content, ignoring formatting whitespac
 });
 
 test('projected controls keep native focus order and form ownership',async()=>{
- registerButton();const card=await mount({title:'Edit task'}),form=document.createElement('form'),before=document.createElement('button'),field=document.createElement('input'),save=document.createElement('vyp-ha-button');
+ registerButton();const card=await mount({title:'Edit task',actionsLayout:'settings'}),form=document.createElement('form'),before=document.createElement('button'),field=document.createElement('input'),save=document.createElement('vyp-ha-button');
  before.type='button';before.textContent='Before card';field.name='task';field.value='Kitchen';field.setAttribute('aria-label','Task');
  save.state=buttonState({label:'Save task'});save.type='submit';save.name='action';save.value='save';save.slot='actions';
  form.append(before,card);document.body.append(form);card.append(field,save);await Promise.all([card.updateComplete,save.updateComplete]);
  const entries:unknown[]=[];form.addEventListener('submit',event=>{event.preventDefault();entries.push([...new FormData(form,(event as SubmitEvent).submitter)]);});
  before.focus();await userEvent.keyboard('{Tab}');expect(document.activeElement).toBe(field);await userEvent.keyboard('{Tab}');expect(document.activeElement).toBe(save);
  await userEvent.keyboard('{Enter}');await expect.poll(()=>entries).toEqual([[['task','Kitchen'],['action','save']]]);
+});
+
+test('settings footer aligns to inline end, wraps its actions and restores the ordinary footer in place',async()=>{
+ const card=await mount({actionsLayout:'settings'}),footer=card.shadowRoot!.querySelector<HTMLElement>('[part=actions]')!;
+ card.dir='rtl';card.style.width='128px';
+ const actions=['Reset','Save'].map(label=>{
+  const action=document.createElement('button');action.type='button';action.slot='actions';action.textContent=label;action.style.width='80px';card.append(action);return action;
+ });
+ const [reset,save]=actions;
+ await expect.poll(()=>footer.hidden).toBe(false);
+ expect(getComputedStyle(footer).padding).toBe('6px 8px');
+ expect(reset.getBoundingClientRect().left).toBe(footer.getBoundingClientRect().left+8);
+ expect(save.getBoundingClientRect().top).toBe(reset.getBoundingClientRect().bottom+8);
+ save.focus();card.state=cardState({});await card.updateComplete;
+ expect(getComputedStyle(footer).display).toBe('block');expect(document.activeElement).toBe(save);
 });
 
 test('reconnect reads projected text changed while detached and resumes observation',async()=>{

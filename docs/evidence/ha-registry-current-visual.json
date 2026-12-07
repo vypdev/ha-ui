@@ -1,0 +1,391 @@
+{
+  "testedSource": "1fd5610",
+  "corePackageSha256": "38fc20920aff4566c4f4c3457a9fd1f487287af18ac8e70d5ed5342a6101c755",
+  "core": "2026.12.0",
+  "frontend": "20261125.4",
+  "originalFixture": "Official ARM64 Home Assistant Core container with synthetic records; loopback only",
+  "browsers": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "casesByLocale": {
+    "en": 30,
+    "es": 36,
+    "ar": 36
+  },
+  "comparisonPairs": 306,
+  "wholeFrameTolerance": {
+    "maximumChannelDelta": 6,
+    "meanChannelDelta": 0.01,
+    "changedFraction": 0.01,
+    "alphaChanges": 0
+  },
+  "initialMatrix": {
+    "list": {
+      "accepted": 99,
+      "exact": 22
+    },
+    "detail": {
+      "accepted": 102,
+      "exact": 34
+    },
+    "editor": {
+      "accepted": 101,
+      "exact": 33
+    }
+  },
+  "initialFailures": {
+    "list": [
+      {
+        "locale": "en",
+        "engine": "chromium",
+        "width": 1280,
+        "theme": "light",
+        "changedPixels": 167,
+        "maximumChannelDelta": 7
+      },
+      {
+        "locale": "es",
+        "engine": "chromium",
+        "width": 1280,
+        "theme": "light",
+        "changedPixels": 166,
+        "maximumChannelDelta": 7
+      },
+      {
+        "locale": "ar",
+        "engine": "chromium",
+        "width": 1280,
+        "theme": "light",
+        "changedPixels": 185,
+        "maximumChannelDelta": 7
+      }
+    ],
+    "detail": [],
+    "editor": [
+      {
+        "locale": "en",
+        "engine": "firefox",
+        "width": 768,
+        "theme": "light",
+        "changedPixels": 13257,
+        "maximumChannelDelta": 255
+      }
+    ]
+  },
+  "editorFirefox768LightRepeat": {
+    "equalNativeAndInstalledWholeFrames": 3,
+    "equalInteriors": 3,
+    "waitedForStableFrames": true
+  },
+  "installedContexts": {
+    "chromium": [
+      "standalone",
+      "same document",
+      "separately served iframe"
+    ],
+    "firefox": [
+      "standalone",
+      "same document",
+      "separately served iframe"
+    ],
+    "webkit": [
+      "standalone",
+      "same document",
+      "separately served iframe"
+    ]
+  },
+  "wideSearchWholeFrame": {
+    "en": {
+      "light": {
+        "changedPixels": 167,
+        "maximumChannelDelta": 7,
+        "violations": [
+          {
+            "x": 441,
+            "y": 87,
+            "from": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "to": [
+              248,
+              248,
+              248,
+              255
+            ],
+            "delta": 7
+          },
+          {
+            "x": 442,
+            "y": 88,
+            "from": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "to": [
+              248,
+              248,
+              248,
+              255
+            ],
+            "delta": 7
+          },
+          {
+            "x": 444,
+            "y": 90,
+            "from": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "to": [
+              248,
+              248,
+              248,
+              255
+            ],
+            "delta": 7
+          }
+        ]
+      },
+      "dark": {
+        "changedPixels": 987,
+        "maximumChannelDelta": 6,
+        "violations": []
+      }
+    },
+    "es": {
+      "light": {
+        "changedPixels": 166,
+        "maximumChannelDelta": 7,
+        "violations": [
+          {
+            "x": 441,
+            "y": 87,
+            "from": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "to": [
+              248,
+              248,
+              248,
+              255
+            ],
+            "delta": 7
+          },
+          {
+            "x": 442,
+            "y": 88,
+            "from": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "to": [
+              248,
+              248,
+              248,
+              255
+            ],
+            "delta": 7
+          },
+          {
+            "x": 444,
+            "y": 90,
+            "from": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "to": [
+              248,
+              248,
+              248,
+              255
+            ],
+            "delta": 7
+          }
+        ]
+      },
+      "dark": {
+        "changedPixels": 1423,
+        "maximumChannelDelta": 6,
+        "violations": []
+      }
+    },
+    "ar": {
+      "light": {
+        "changedPixels": 185,
+        "maximumChannelDelta": 7,
+        "violations": [
+          {
+            "x": 848,
+            "y": 87,
+            "from": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "to": [
+              248,
+              248,
+              248,
+              255
+            ],
+            "delta": 7
+          },
+          {
+            "x": 849,
+            "y": 88,
+            "from": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "to": [
+              248,
+              248,
+              248,
+              255
+            ],
+            "delta": 7
+          },
+          {
+            "x": 851,
+            "y": 90,
+            "from": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "to": [
+              248,
+              248,
+              248,
+              255
+            ],
+            "delta": 7
+          }
+        ]
+      },
+      "dark": {
+        "changedPixels": 883,
+        "maximumChannelDelta": 6,
+        "violations": []
+      }
+    }
+  },
+  "wideSearchControls": {
+    "confirmed-all-commands-en": {
+      "light": {
+        "pixelsDifferentInIcon": 15,
+        "maximumChannelDelta": 7,
+        "sameDrawPathAndPaint": true,
+        "sameBackground": true,
+        "samePixelsAfterRepaintControl": true
+      },
+      "dark": {
+        "pixelsDifferentInIcon": 11,
+        "maximumChannelDelta": 6,
+        "sameDrawPathAndPaint": true,
+        "sameBackground": true,
+        "samePixelsAfterRepaintControl": true
+      }
+    },
+    "confirmed-commands-es": {
+      "light": {
+        "pixelsDifferentInIcon": 15,
+        "maximumChannelDelta": 7,
+        "sameDrawPathAndPaint": true,
+        "sameBackground": true,
+        "samePixelsAfterRepaintControl": true
+      },
+      "dark": {
+        "pixelsDifferentInIcon": 11,
+        "maximumChannelDelta": 6,
+        "sameDrawPathAndPaint": true,
+        "sameBackground": true,
+        "samePixelsAfterRepaintControl": true
+      }
+    },
+    "confirmed-commands-ar": {
+      "light": {
+        "pixelsDifferentInIcon": 15,
+        "maximumChannelDelta": 7,
+        "sameDrawPathAndPaint": true,
+        "sameBackground": true,
+        "samePixelsAfterRepaintControl": true
+      },
+      "dark": {
+        "pixelsDifferentInIcon": 11,
+        "maximumChannelDelta": 6,
+        "sameDrawPathAndPaint": true,
+        "sameBackground": true,
+        "samePixelsAfterRepaintControl": true
+      }
+    },
+    "confirmed-full-raster-en": {
+      "light": {
+        "pixelsDifferentInIcon": 15,
+        "maximumChannelDelta": 7,
+        "sameDrawPathAndPaint": false,
+        "sameBackground": true,
+        "samePixelsAfterRepaintControl": true
+      },
+      "dark": {
+        "pixelsDifferentInIcon": 11,
+        "maximumChannelDelta": 6,
+        "sameDrawPathAndPaint": false,
+        "sameBackground": true,
+        "samePixelsAfterRepaintControl": true
+      }
+    },
+    "confirmed-software-ar": {
+      "light": {
+        "pixelsDifferentInIcon": 15,
+        "maximumChannelDelta": 7,
+        "sameDrawPathAndPaint": false,
+        "sameBackground": true,
+        "samePixelsAfterRepaintControl": true
+      },
+      "dark": {
+        "pixelsDifferentInIcon": 11,
+        "maximumChannelDelta": 6,
+        "sameDrawPathAndPaint": false,
+        "sameBackground": true,
+        "samePixelsAfterRepaintControl": true
+      }
+    },
+    "historical-wide-en": {
+      "light": {
+        "pixelsDifferentInIcon": 15,
+        "maximumChannelDelta": 7,
+        "sameDrawPathAndPaint": true,
+        "sameBackground": true,
+        "samePixelsAfterRepaintControl": true
+      },
+      "dark": {
+        "pixelsDifferentInIcon": 11,
+        "maximumChannelDelta": 6,
+        "sameDrawPathAndPaint": true,
+        "sameBackground": true,
+        "samePixelsAfterRepaintControl": true
+      }
+    }
+  }
+}

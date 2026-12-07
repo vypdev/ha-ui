@@ -1,0 +1,40 @@
+Unmodified Home Assistant frontend source: Copyright Home Assistant contributors,
+Apache License 2.0. Upstream revision: 20261028.8; see manifest.json and LICENSES.
+
+The independent test-only @home-assistant/webawesome dependency 3.14.0-ha.2 is
+Copyright Fonticons, Inc., MIT licensed; its full licence is in LICENSES.
+Lit and its bundled runtime modules are Copyright Google LLC, BSD-3-Clause;
+their licence notices are in LICENSES/Lit-BSD-3-Clause.txt.
+Roboto 0.10.0 font assets are Apache-2.0; Noto Sans Arabic is OFL-1.1 with the
+licence retained here. The authored fixture/builder follow the repository MIT
+licence. The static reference build retains this notice and LICENSES. None of
+the original runtime is included in production SDK packages.
+
+The original-only runtime also compiles Home Assistant's unmodified ha-icon-button, ha-button and ha-svg-icon (frontend 20261028.8). Source hashes are in manifest.json; these renderers are not included in the SDK.
+
+The original-only runtime also compiles the unmodified ha-radio-group and ha-radio-option modules at the same pinned revision. These test references are not SDK runtime dependencies.
+
+The list reference uses Luke Jackson's tinykeys 4.0.1 (MIT) with Home
+Assistant's exact pinned upstream patch. See LICENSES/tinykeys-MIT.txt
+and manifest.json. The original source files are never modified.
+
+The original-only Menu and Expansion references use @mdi/js 7.4.47.
+Its complete Pictogrammers Free License is retained in
+LICENSES/mdi-js-Apache-2.0.txt (icons Apache-2.0, code MIT).
+No MDI or WebAwesome runtime is included in production SDK packages.
+
+The chip/badge reference extension retains unmodified ha-chip-base, assist/filter/
+input chips, chip-set and ha-badge sources at the same official frontend revision.
+Native badge DIV semantics and original chip mutation/removal behavior are retained
+for independent comparison; they are not silently replaced by SDK implementations.
+
+Progress bar original (Apache-2.0):
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/progress/ha-progress-bar.ts
+
+The horizontal slider original and its window-name helpers are unchanged
+Home Assistant frontend 20261028.8 source files (Apache-2.0).
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-slider.ts
+
+The viewport and stacked toast references retain the original HA toast and
+popover feature detection (Apache-2.0) at the same revision.
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-toast.ts

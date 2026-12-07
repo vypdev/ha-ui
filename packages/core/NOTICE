@@ -1,5 +1,64 @@
 ha-ui authored source: Copyright 2026 vypdev, MIT license (see LICENSE).
 
+The location-condition migration adapts Home Assistant frontend 20261125.4,
+including its character substitutions for unresolved zone names, Apache License 2.0:
+https://github.com/home-assistant/frontend/blob/20261125.4/src/panels/lovelace/editor/conditions/types/ha-card-condition-location.ts
+https://github.com/home-assistant/frontend/blob/20261125.4/src/common/string/slugify.ts
+The helper takes caller-supplied zone names and returns a standalone preview.
+See LICENSES/Home-Assistant-Apache-2.0.txt.
+
+The Sections size picker's two-axis layout and preview geometry adapt
+Home Assistant frontend 20261125.4, Apache License 2.0:
+https://github.com/home-assistant/frontend/blob/20261125.4/src/components/ha-grid-size-picker.ts
+https://github.com/home-assistant/frontend/blob/20261125.4/src/panels/lovelace/editor/card-editor/ha-grid-layout-slider.ts
+The component uses controlled proposals, Pointer Events, logical direction,
+and authored grid icons. See LICENSES/Home-Assistant-Apache-2.0.txt.
+
+The Sections card editor modal adapts pane geometry and sizing controls from
+Home Assistant frontend 20261125.4, Apache License 2.0:
+https://github.com/home-assistant/frontend/blob/20261125.4/src/panels/lovelace/editor/card-editor/hui-dialog-edit-card.ts
+https://github.com/home-assistant/frontend/blob/20261125.4/src/panels/lovelace/editor/card-editor/hui-card-layout-editor.ts
+The modal composes local dialog, tabs, switches and a size picker with
+application-projected configuration, visibility, code and preview content.
+
+Menu appearance adapts Home Assistant frontend 20261028.8 ha-dropdown and
+ha-dropdown-item, Apache License 2.0:
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-dropdown.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-dropdown-item.ts
+Modifications: native command/link targets, explicit controlled intents, owned
+keyboard/typeahead/focus behavior and independent top-layer positioning. No
+WebAwesome or HA runtime module is included.
+
+Expansion appearance adapts the same frontend's ha-expansion-panel and
+ha-svg-icon, Apache License 2.0:
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-expansion-panel.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-svg-icon.ts
+Modifications: native summary button and real named region, supplementary help,
+inert preserved application content, independent sibling actions and owned
+animation cleanup. The dots-vertical and chevron-down SVG paths are unmodified
+Material Design Icons 7.4.47; see LICENSES/Material-Design-Icons-7.4.47.txt.
+
+Interactive-row ripple geometry and visual state timing adapt Home Assistant
+frontend 20261028.8 ha-ripple, Apache License 2.0:
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-ripple.ts
+Modifications: an internal controller paints owned native controls, cancels all
+owned touch/release timers on replacement or teardown, and honors the explicit
+local motion-duration override. No HA runtime module is imported.
+
+Interactive-row layout and focus adapt the same frontend's Apache-2.0 item family:
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/item/ha-row-item.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/item/ha-list-item-base.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/item/ha-list-item-button.ts
+Modifications: native primary focus, explicit immutable state and cancelable
+intent, minimum-44px native targets, literal label/description relationships,
+inert decorative projection and independent sibling secondary commands.
+List keyboard conventions also adapt ha-list-base and ha-list-nav at that version:
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/list/ha-list-base.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/list/ha-list-nav.ts
+Modifications: bounded immutable rows, actual ul/li and native primary focus,
+controlled cancelable intents, explicit disabled recovery, keyed rows and owned
+focus restoration. No tinykeys, original list runtime or HA data is imported.
+
 Checkbox visual styles adapt Home Assistant frontend ha-checkbox, Apache License 2.0.
 Source: https://github.com/home-assistant/frontend/blob/027d9578ec9663b8aa22f50c24274a7cd9d001c1/src/components/ha-checkbox.ts
 Modifications: native controlled ElementInternals input, public theme fallback values,
@@ -77,7 +136,8 @@ requests, ElementInternals validation/form ownership, authored popup positioning
 44px clear-button target, inert local labels, theme overrides and reduced motion. Recorded
 original public HA modules establish visual references independently of this renderer; the
 reviewed source revision is not claimed as the installed application revision.
-The embedded menu-down and close SVG paths are unmodified Material Design Icons7.4.47,
+The embedded menu-down, close, search, filter-variant, list-checks, table-cog, drag-horizontal-variant, eye and eye-off SVG paths are
+unmodified Material Design Icons7.4.47,
 by the Pictogrammers icon group, Apache License2.0:
 https://github.com/Templarian/MaterialDesign-JS/tree/v7.4.47
 See LICENSES/Material-Design-Icons-7.4.47.txt and the full Apache text retained above.
@@ -144,3 +204,168 @@ alert-circle-outline, and playlist-plus.
 Modifications: one app-owned state, separate status and alert announcements, a native empty
 heading, a native projected command, logical placement, and an explicit static reduced-motion
 spinner. No Home Assistant or Web Awesome runtime is included.
+
+Scoped foundation tokens adapt Home Assistant frontend 20261028.8 (Apache-2.0):
+https://github.com/home-assistant/frontend/tree/20261028.8/src/resources/theme
+Modifications: explicit owned roots, inherited embedded appearance, optional accessible
+semantic overrides, explicit/system reduced motion and two documented dangling alias
+fallbacks. No HA document styles, scroll-lock runtime, theme persistence or host access.
+The optional fonts.css registers the unmodified Roboto light/regular/medium/bold WOFF2
+files from roboto-fontface 0.10.0 (Apache-2.0) and the reviewed Noto Sans Arabic regular
+TTF (Copyright 2022 The Noto Project Authors, OFL-1.1). See the packaged licences and
+docs/evidence/theme-reference.json for source and asset identities.
+
+Native-kit textarea floating labels, padding, state paint and resize modes adapt:
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-textarea.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/input/wa-input-mixin.ts
+Modifications: one native controlled textarea, literal/codepoint and IME handling,
+form association, explicit accepted state, bounded auto height with observer teardown,
+container containment and an explicit accessible invalid-label role. The exact profile
+retains HA's loud-danger label treatment. No upstream component runtime is imported.
+
+Binary switch track/thumb styles and public hooks adapt Home Assistant frontend
+20261028.8 ha-switch (Apache-2.0) and Web Awesome 3.14.0-ha.2 (MIT) at the reviewed
+artifact named above:
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-switch.ts
+Modifications: one native controlled binary switch, ElementInternals form state,
+frozen typed intents, a minimum-44px native target, inert label/help/error text,
+optional hidden accessible label and app-owned acceptance. Native Space and logical
+arrows follow the original; no implicit Enter submit bridge or haptic/device/API
+operation is added. No upstream component runtime is imported. Both full original
+licences are retained in LICENSES.
+
+Native icon-command paint adapts Home Assistant frontend 20261028.8 (Apache-2.0):
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-icon-button.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-button.ts
+Modifications: the existing native Button renderer is reused with a required
+accessible name, inert app-owned icon projection, inset focus, original hover,
+selected, active and disabled-group paint, and a minimum-44px native target.
+Controlled pressed/disclosure, native forms and explicit registration retain the
+shared command contract. No HA or Web Awesome runtime, URL navigation or icon
+lookup service is imported. Both original licences remain in LICENSES.
+
+Radio and group paint adapts Home Assistant frontend 20261028.8 (Apache-2.0)
+and Web Awesome 3.14.0-ha.2 (MIT):
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/radio/ha-radio-option.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/radio/ha-radio-group.ts
+Modifications: one native controlled radio renderer, name/form/root-scoped SDK
+peer coordination, a real group legend, typed group values, bounded intents,
+native form/reset/restore behavior and minimum-44px targets. Unavailable group
+values require explicit app recovery and contribute no successful form entry.
+No HA/Web Awesome runtime is imported; full original licences remain in LICENSES.
+
+Compact chip/badge paint adapts Home Assistant frontend20261028.8 (Apache-2.0):
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/chips/ha-chip-base.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/chips/ha-filter-chip.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/chips/ha-input-chip.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/chips/ha-chip-set.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-badge.ts
+Modifications: frozen controlled data-only contracts; inert status; native sibling
+chip commands, accepted selection and explicit localized removal; native badge
+buttons; app-owned selection/removal and routing/operations. Label sizing derives
+from the HA font token rather than an unrelated app document root. The chip
+toolbar coordinates direct chips and restores each author's tab index on exit. Check/close
+SVG paths adapt the already-attributed Material Design Icons7.4.47 Apache-2.0
+source; full Apache licence is retained in LICENSES. No HA/WebAwesome runtime,
+entity lookup, authentication, household operation or persistence is imported.
+
+Settings row geometry and supporting text adapt Home Assistant frontend20261028.8
+(Apache-2.0):
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-settings-row.ts
+Modifications: frozen app-owned presentation contracts, logical layout, explicit
+and container-based narrow modes, wrapping text, visible alert errors, semantic
+section headings and named wrapping action groups. Projected native controls keep
+their labels, forms, accepted state and focus. No upstream runtime is included.
+
+Progress track, indicator and highlight paint adapt HA frontend20261028.8
+(Apache-2.0) and Web Awesome3.14.0-ha.2 (MIT) at the reviewed artifact above:
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/progress/ha-progress-bar.ts
+Modifications: frozen finite app-owned value/maximum, required accessible label,
+localized value text, explicit unknown value and reduced-motion static uncertainty.
+No operation, timer, authentication, persistence or upstream runtime is included.
+
+Horizontal slider track, thumb, marker and tooltip styling adapts Home
+Assistant frontend 20261028.8 ha-slider (Apache-2.0) and Web Awesome
+3.14.0-ha.2 slider.styles.js (MIT), with a native range input, controlled
+proposals and form association.
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-slider.ts
+
+Toast surface and inset geometry adapt Home Assistant frontend 20261028.8
+ha-toast (Apache-2.0) with controlled app requests and separate live regions.
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-toast.ts
+
+Sections metrics adapted from Home Assistant frontend (Apache-2.0):
+https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/lovelace/sections/hui-grid-section.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/lovelace/views/hui-sections-view.ts
+
+Application shell dimensions and token names are based on Home Assistant frontend (Apache-2.0):
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-drawer.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-top-app-bar-fixed.ts
+
+Date field and calendar geometry adapt the Home Assistant frontend 20261028.8
+(Apache-2.0) date field, adaptive popover, and calendar styles:
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-date-input.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-adaptive-popover.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/date-picker/ha-dialog-date-picker.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/date-picker/styles.ts
+The calendar uses native dialog and button primitives, Gregorian civil-date arithmetic,
+localized inert labels and app-controlled acceptance, without importing
+Home Assistant, Web Awesome, Cally or an icon loader at runtime. The icon
+paths are based on the attributed Material Design Icons above.
+
+Segmented time field layout adapts the Home Assistant frontend 20261028.8
+(Apache-2.0) time input and base time input:
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-time-input.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-base-time-input.ts
+The time field uses native spinbuttons and the kit's shared select renderer.
+The model retains civil-time literals and sends app-controlled value requests.
+The clear icon is based on the attributed Material Design Icons above.
+
+Date range rendering adapts the Home Assistant frontend 20261028.8
+src/components/date-picker/ha-date-range-picker.ts and date-range-picker.ts
+layouts, at https://github.com/home-assistant/frontend/tree/20261028.8,
+licensed under the Apache License, Version 2.0. Calendar icons and date input
+geometry reuse the sources credited in the date field notice.
+
+Data table geometry and compact row composition reference Home Assistant frontend
+20261028.8 src/components/data-table/ha-data-table.ts, licensed under the Apache
+License, Version 2.0, at https://github.com/home-assistant/frontend/tree/20261028.8.
+Table glyph paths follow materialdesignicons.com (Pictogrammers), Apache 2.0.
+
+The optional registry stylesheet composes the kit's public elements using
+measurements of Home Assistant frontend 20261028.8 (Apache-2.0). The layout
+references include the device detail, editor and subpage table:
+https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/config/devices/ha-config-device-page.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/panels/config/devices/ha-config-devices-dashboard.ts
+Registry data, routing and actions belong to each consuming application.
+
+Search and filter pane composition references Home Assistant frontend 20261028.8
+(Apache License, Version 2.0):
+https://github.com/home-assistant/frontend/blob/20261028.8/src/layouts/hass-tabs-subpage-data-table.ts
+https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-filter-pane.ts
+The kit uses native search, filter and dialog controls, app-owned result state
+and controlled commands. Standalone search, filter and close glyphs are authored.
+The integrated table toolbar uses the attributed Material Design Icons 7.4.47 paths.
+
+Registry picker layout and behavior reference Home Assistant frontend
+20261028.8 (Apache License, Version 2.0), specifically ha-generic-picker,
+ha-picker-combo-box and the entity, area and icon picker specializations at
+https://github.com/home-assistant/frontend/tree/20261028.8/src/components.
+The kit uses native dialogs, a local scroll window, caller-supplied path data
+and controlled selection requests. The texture-box, magnify, minus-box-outline
+and close paths use the attributed Material Design Icons 7.4.47 glyphs.
+Other fallback glyphs are authored locally.
+
+Dashboard presentation layout and unit spacing reference Home Assistant
+frontend 20261028.8 (Apache License, Version 2.0), specifically the tile
+container, icon and info, Lovelace heading card, and blank-before-unit and
+blank-before-percent rules at https://github.com/home-assistant/frontend/tree/20261028.8.
+The kit uses native buttons, logical slots and app-supplied scalar states and
+units. It renders decorative local paths without loading the HA icon registry.
+
+Cover commands reference the Home Assistant frontend 20261125.4 cover
+feature, control button group, control button and cover icon selection,
+licensed under the Apache License, Version 2.0, at
+https://github.com/home-assistant/frontend/tree/20261125.4.
+Cover command icons and the catalog shutter glyph use Material Design Icons
+7.4.47 paths credited above.

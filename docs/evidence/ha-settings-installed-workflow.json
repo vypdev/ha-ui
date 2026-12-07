@@ -1,0 +1,441 @@
+{
+  "core": "2026.12.0",
+  "frontend": "20261125.4",
+  "package": {
+    "variant": "candidate",
+    "packageSha256": "38fc20920aff4566c4f4c3457a9fd1f487287af18ac8e70d5ed5342a6101c755",
+    "sources": {
+      "settings-general.example.ts": "e5684dc53f97f7cc666d545a19ab114645b24573acf669e44b55f64b91b56be3",
+      "catalog-state.ts": "bdf543ab1dae6bb9e840e248d3167c31c37791f1f58c895a61db50afbbdba304",
+      "catalog-example.ts": "91a71f6136ef27b04f4e2a8ea4bd09e51a7517568d028f4b6f7e295b25f979e2",
+      "settings-location-map.ts": "dc7befe79bef54715b14f3f09ab43ca850733088d16b9e25f0ecbd26d069e65e",
+      "settings-location-map.css": "fb7ce380f3dfc95f307c9a5e01e389f8ddb69b1c87f965f68388980df9e19400"
+    }
+  },
+  "nativeSettings": {
+    "scope": "Complete cards, synthetic Home Assistant Core configuration",
+    "screens": 12,
+    "cards": 36,
+    "maxCardWidthOrHeightDeltaCssPx": 0,
+    "cssViewportWidths": [
+      360,
+      1728
+    ],
+    "profiles": [
+      "English light",
+      "Spanish dark"
+    ],
+    "meanPeakPixelDeltaRanges": {
+      "name": [
+        3.526,
+        10.588
+      ],
+      "location": [
+        13.943,
+        14.903
+      ],
+      "region": [
+        6.308,
+        14.058
+      ]
+    }
+  },
+  "nativeEditor": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "locale": "en",
+      "theme": "light",
+      "viewport": {
+        "width": 360,
+        "height": 844
+      },
+      "cards": [
+        {
+          "x": 16,
+          "y": 84,
+          "width": 328,
+          "height": 203.796875
+        },
+        {
+          "x": 16,
+          "y": 311.796875,
+          "width": 328,
+          "height": 339.796875
+        },
+        {
+          "x": 16,
+          "y": 675.59375,
+          "width": 328,
+          "height": 629.765625
+        }
+      ],
+      "surface": {
+        "lookupLabel": "Search address",
+        "searchBox": {
+          "x": 24,
+          "y": 82,
+          "width": 312,
+          "height": 64
+        },
+        "mapBox": {
+          "x": 24,
+          "y": 192,
+          "width": 312,
+          "height": 400
+        },
+        "dialogBox": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 844
+        },
+        "disclosure": "Searches are sent directly to OpenStreetMap, which may receive your IP address. See its privacy policy.",
+        "radiusEditable": true,
+        "initialRadius": 100,
+        "keyboardRadius": 110,
+        "saveEnabledAfterRadius": true
+      }
+    },
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "locale": "es",
+      "theme": "dark",
+      "viewport": {
+        "width": 360,
+        "height": 844
+      },
+      "cards": [
+        {
+          "x": 16,
+          "y": 84,
+          "width": 328,
+          "height": 203.796875
+        },
+        {
+          "x": 16,
+          "y": 311.796875,
+          "width": 328,
+          "height": 339.796875
+        },
+        {
+          "x": 16,
+          "y": 675.59375,
+          "width": 328,
+          "height": 658.546875
+        }
+      ],
+      "surface": {
+        "lookupLabel": "Buscar dirección",
+        "searchBox": {
+          "x": 24,
+          "y": 82,
+          "width": 312,
+          "height": 64
+        },
+        "mapBox": {
+          "x": 24,
+          "y": 192,
+          "width": 312,
+          "height": 400
+        },
+        "dialogBox": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 844
+        },
+        "disclosure": "Las búsquedas se envían directamente a OpenStreetMap, que puede recibir tu dirección IP. Consulta su política de privacidad.",
+        "radiusEditable": true,
+        "initialRadius": 100,
+        "keyboardRadius": 110,
+        "saveEnabledAfterRadius": true
+      }
+    }
+  ],
+  "installedEditor": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "mobile": false,
+      "locale": "en",
+      "viewport": {
+        "width": 1728,
+        "height": 996
+      },
+      "cardBoxes": [
+        {
+          "x": 504,
+          "y": 84,
+          "width": 720,
+          "height": 203.796875
+        },
+        {
+          "x": 504,
+          "y": 311.796875,
+          "width": 720,
+          "height": 339.796875
+        },
+        {
+          "x": 504,
+          "y": 675.59375,
+          "width": 720,
+          "height": 629.765625
+        }
+      ],
+      "surfaces": {
+        "dialog": {
+          "x": 574,
+          "y": 51,
+          "width": 580,
+          "height": 894
+        },
+        "search": {
+          "x": 614,
+          "y": 133,
+          "width": 500,
+          "height": 56
+        },
+        "map": {
+          "x": 598,
+          "y": 245,
+          "width": 532,
+          "height": 400
+        }
+      },
+      "keyboardRadius": 110,
+      "dragRadius": 122,
+      "addressSelected": true,
+      "cancelRestored": true,
+      "retrySaved": 175,
+      "externalRequests": 0
+    },
+    {
+      "engine": "firefox",
+      "version": "157.0",
+      "mobile": false,
+      "locale": "en",
+      "viewport": {
+        "width": 1728,
+        "height": 996
+      },
+      "cardBoxes": [
+        {
+          "x": 504,
+          "y": 84,
+          "width": 720,
+          "height": 203.79998779296875
+        },
+        {
+          "x": 504,
+          "y": 311.79998779296875,
+          "width": 720,
+          "height": 339.79998779296875
+        },
+        {
+          "x": 504,
+          "y": 675.5999755859375,
+          "width": 720,
+          "height": 629.7999267578125
+        }
+      ],
+      "surfaces": {
+        "dialog": {
+          "x": 574,
+          "y": 51,
+          "width": 580,
+          "height": 894
+        },
+        "search": {
+          "x": 614,
+          "y": 133,
+          "width": 500,
+          "height": 56
+        },
+        "map": {
+          "x": 598,
+          "y": 245,
+          "width": 532,
+          "height": 400
+        }
+      },
+      "keyboardRadius": 110,
+      "dragRadius": 122,
+      "addressSelected": true,
+      "cancelRestored": true,
+      "retrySaved": 175,
+      "externalRequests": 0
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "mobile": false,
+      "locale": "en",
+      "viewport": {
+        "width": 1728,
+        "height": 996
+      },
+      "cardBoxes": [
+        {
+          "x": 504,
+          "y": 84,
+          "width": 720,
+          "height": 203.796875
+        },
+        {
+          "x": 504,
+          "y": 311.796875,
+          "width": 720,
+          "height": 339.796875
+        },
+        {
+          "x": 504,
+          "y": 675.59375,
+          "width": 720,
+          "height": 629.765625
+        }
+      ],
+      "surfaces": {
+        "dialog": {
+          "x": 574,
+          "y": 51,
+          "width": 580,
+          "height": 894
+        },
+        "search": {
+          "x": 614,
+          "y": 133,
+          "width": 500,
+          "height": 56
+        },
+        "map": {
+          "x": 598,
+          "y": 245,
+          "width": 532,
+          "height": 400
+        }
+      },
+      "keyboardRadius": 110,
+      "dragRadius": 122,
+      "addressSelected": true,
+      "cancelRestored": true,
+      "retrySaved": 175,
+      "externalRequests": 0
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "mobile": true,
+      "locale": "es",
+      "viewport": {
+        "width": 393,
+        "height": 659
+      },
+      "cardBoxes": [
+        {
+          "x": 16,
+          "y": 84,
+          "width": 361,
+          "height": 203.796875
+        },
+        {
+          "x": 16,
+          "y": 311.796875,
+          "width": 361,
+          "height": 339.796875
+        },
+        {
+          "x": 16,
+          "y": 675.59375,
+          "width": 361,
+          "height": 644.15625
+        }
+      ],
+      "surfaces": {
+        "dialog": {
+          "x": 0,
+          "y": 0,
+          "width": 393,
+          "height": 659
+        },
+        "search": {
+          "x": 40,
+          "y": 82,
+          "width": 313,
+          "height": 56
+        },
+        "map": {
+          "x": 24,
+          "y": 192,
+          "width": 345,
+          "height": 400
+        }
+      },
+      "keyboardRadius": 110,
+      "dragRadius": null,
+      "addressSelected": true,
+      "cancelRestored": true,
+      "retrySaved": 175,
+      "externalRequests": 0
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "mobile": "narrow",
+      "locale": "es",
+      "viewport": {
+        "width": 360,
+        "height": 844
+      },
+      "cardBoxes": [
+        {
+          "x": 16,
+          "y": 84,
+          "width": 328,
+          "height": 203.796875
+        },
+        {
+          "x": 16,
+          "y": 311.796875,
+          "width": 328,
+          "height": 339.796875
+        },
+        {
+          "x": 16,
+          "y": 675.59375,
+          "width": 328,
+          "height": 658.546875
+        }
+      ],
+      "surfaces": {
+        "dialog": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 844
+        },
+        "search": {
+          "x": 40,
+          "y": 82,
+          "width": 280,
+          "height": 56
+        },
+        "map": {
+          "x": 24,
+          "y": 192,
+          "width": 312,
+          "height": 400
+        }
+      },
+      "keyboardRadius": 110,
+      "dragRadius": null,
+      "addressSelected": true,
+      "cancelRestored": true,
+      "retrySaved": 175,
+      "externalRequests": 0
+    }
+  ],
+  "sourceTestsPassed": 3498,
+  "sourceCoveragePercent": 100
+}

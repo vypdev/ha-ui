@@ -1,16 +1,18 @@
+import {markComponent,registerComponent} from './registration.js';
 import {NavigationOverflowController} from './navigation-overflow.js';
 import {LitElement, css, html, nothing} from 'lit';
 import {navigationState, type NavigationItem, type NavigationKind, type NavigationState} from '../contracts.js';
 
 export interface NavigationSelectionDetail { readonly kind: NavigationKind; readonly id: string; }
 export type NavigationSelectionEvent = CustomEvent<NavigationSelectionDetail>;
+export type TabsAppearance = 'settings';
 
 /** A controlled HA-style navigation bar or local, manually activated panel tabs. */
 export class HaTabs extends LitElement {
   static properties = {state: {attribute: false, noAccessor: true}};
   // Measured HA dashboard tab and SVG styles; native semantics, local data, see NOTICE.
   static styles = css`
-    :host { display:block; min-width:0; font:500 14px/1.6 var(--vyp-ha-font-family,var(--primary-font-family,Roboto,Noto,sans-serif)); }
+    :host { display:block; min-width:0; font:var(--ha-font-weight-action,500) var(--ha-font-size-m,14px)/1.6 var(--vyp-ha-font-family,var(--ha-font-family-action,var(--ha-font-family-body,var(--primary-font-family,Roboto,Noto,sans-serif)))); }
     :host([hidden]){display:none;}
     .frame { position:relative; height:56px; min-width:0; overflow:hidden; box-sizing:border-box;
       background:var(--vyp-ha-surface,var(--app-header-background-color,var(--card-background-color,#fff)));
@@ -55,6 +57,43 @@ export class HaTabs extends LitElement {
       outline:var(--vyp-ha-focus-ring,var(--wa-focus-ring,solid 2px var(--vyp-ha-primary,#989898))); outline-offset:-5px; }
     a[aria-disabled=true],button[part=item]:disabled { cursor:not-allowed; }
     a[aria-disabled=true] .content,button[part=item]:disabled .content { opacity:.5; }
+    :host([appearance=settings]) {font-weight: var(--ha-font-weight-normal, 400);}
+    :host([appearance=settings]) :is(.frame, .bar) {background: transparent; border: 0;}
+    :host([appearance=settings]) .items {align-items: stretch; justify-content: safe center; width: 100%;}
+    :host([appearance=settings]) a[part=item] {
+      flex: 0 1 auto; min-inline-size: 64px; max-inline-size: 45%; overflow: hidden;
+      justify-content: center; align-items: center; color: var(--sidebar-text-color, var(--primary-text-color, #141414)); opacity: 1;
+    }
+    :host([appearance=settings]) a[part=item]::before, :host([appearance=settings]) a[part=item]::after {
+      content: ""; inline-size: var(--ha-space-8, 32px); min-inline-size: 0;
+    }
+    :host([appearance=settings]) .content {flex: none; min-inline-size: 0; max-inline-size: 100%; padding: 0;}
+    :host([appearance=settings]) .label {min-inline-size: 0; overflow: hidden; text-overflow: ellipsis;}
+    :host([appearance=settings]) .icon {fill: currentColor;}
+    :host([appearance=settings]) a[aria-current=page] {
+      color: var(--primary-color, #009ac7); border-color: currentColor;
+    }
+    :host([appearance=settings]) a[part=item]:focus-visible {
+      outline: var(--vyp-ha-focus-ring, var(--wa-focus-ring, 2px solid #989898));
+      outline-offset: calc(-1 * var(--wa-focus-ring-width, 2px));
+      background: color-mix(in srgb, var(--secondary-text-color, #595959) 8%, transparent);
+    }
+    :host([appearance=settings]) a[part=item]:focus-visible .content {outline: none;}
+    @media (hover: hover) {
+      :host([appearance=settings]) a[part=item]:hover:not([aria-disabled=true]) {background: color-mix(in srgb, currentColor 8%, transparent);}
+    }
+    @container style(--ha-subpage-navigation-layout: compact) {
+      :host([appearance=settings]) .bar {padding-inline: var(--ha-space-4, 16px);}
+      :host([appearance=settings]) .items {justify-content: space-around;}
+      :host([appearance=settings]) a[part=item] {flex: 1 1 0; font-size: var(--ha-font-size-s, 12px);}
+      :host([appearance=settings]) a[part=item]::before, :host([appearance=settings]) a[part=item]::after {display: none;}
+      :host([appearance=settings]) a[aria-current=page] {border-block-end: 0;}
+      :host([appearance=settings]) .content {
+        flex-direction: column; gap: var(--ha-space-1, 4px); padding: 0 4px;
+      }
+      :host([appearance=settings]) .icon + .label:not([hidden]) {margin-inline-start: 0;}
+      :host([appearance=settings]) .label {max-inline-size: 100%; text-align: center;}
+    }
     [hidden] { display:none !important; }
   `;
   #model = navigationState({kind:'navigation',label:'Sections',selected:null,items:[]});
@@ -136,13 +175,11 @@ export class HaTabs extends LitElement {
     return html`<div class="frame" part="frame">${this.#scrollControl('start',snapshot)}${this.#list(snapshot)}${this.#scrollControl('end',snapshot)}</div>${snapshot.kind==='panels'?snapshot.items.map(item=>html`<section part="panel" id=${'panel-'+item.id} role="tabpanel" aria-labelledby=${'tab-'+item.id} tabindex="0" ?hidden=${snapshot.selected!==item.id}><slot name=${item.id}></slot></section>`):nothing}`;
   }
 }
+markComponent(HaTabs,'vyp-ha-tabs');
 
 /** Call at the explicit client boundary. Imports never define tags; component rendering and registration require a live browser. */
-export function registerTabs(registry: CustomElementRegistry | undefined = globalThis.customElements): void {
-  if (registry === undefined || typeof document === 'undefined') throw new Error('registerTabs requires a browser CustomElementRegistry');
-  const current=registry.get('vyp-ha-tabs');
-  if (current !== undefined && current !== HaTabs) throw new Error('vyp-ha-tabs registration conflict; use one reviewed package cohort');
-  if (current === undefined) registry.define('vyp-ha-tabs',HaTabs);
+export function registerTabs(registry:CustomElementRegistry|undefined=globalThis.customElements):typeof HaTabs{
+ return registerComponent(registry,'vyp-ha-tabs',HaTabs,'registerTabs requires a browser CustomElementRegistry');
 }
 
 declare global {

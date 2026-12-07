@@ -18,3 +18,13 @@ export const categoryAction=(spanish:boolean,reset=false)=>buttonState({label:re
 import {checkboxState} from '@vypdev/ha-ui/checkbox-contracts';
 export const checkModel=(spanish:boolean,indeterminate:boolean)=>checkboxState({label:spanish?'Avisar al hogar':'Notify household',description:spanish?'Comparte la actualización de esta tarea.':'Share this task update.',required:true,indeterminate,requiredMessage:spanish?'Selecciona esta opción.':'Select this option.'});
 export const checkAction=(spanish:boolean,reset=false)=>buttonState({label:reset?(spanish?'Restablecer aviso':'Reset notification'):(spanish?'Guardar aviso':'Save notification')});
+
+import {menuState} from '@vypdev/ha-ui/menu-contracts';
+import {expansionState} from '@vypdev/ha-ui/expansion-contracts';
+export const menuBindingModel=(spanish=false,open=false,disabled=false)=>menuState({label:spanish?'Acciones de la aplicación':'Application actions',open,disabled,items:[{id:'edit',label:spanish?'Editar':'Edit'},{id:'off',label:spanish?'No disponible':'Unavailable',disabled:true},{id:'details',label:spanish?'Detalles':'Details',href:'#menu-details'},{id:'remove',label:spanish?'Eliminar':'Remove',danger:true}]});
+export const expansionBindingModel=(spanish=false,expanded=false,disabled=false)=>expansionState({label:spanish?'Preferencias avanzadas':'Advanced preferences',description:spanish?'Controles de la aplicación':'Application-owned controls',expanded,disabled,outlined:true});
+
+import {chipState,badgeState} from '@vypdev/ha-ui/chip-badge-contracts';
+export const compactFilterModel=(spanish:boolean,selected:boolean,disabled:boolean)=>chipState({id:'filter',label:spanish?'Salón':'Living room',kind:'filter',selected,disabled});
+export const compactInputModel=(spanish:boolean,disabled:boolean)=>chipState({id:'input',label:spanish?'Salón':'Living room',kind:'input',removeLabel:spanish?'Quitar Salón':'Remove Living room',disabled});
+export const compactBadgeModel=(spanish:boolean,disabled:boolean)=>badgeState({id:'badge',value:'21 °C',label:spanish?'Clima':'Climate',kind:'action',disabled});

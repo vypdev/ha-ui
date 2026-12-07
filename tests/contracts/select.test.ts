@@ -2,6 +2,20 @@ import {expect,test} from 'vitest';
 import {selectState,selectSelection,selectEntries,selectName,selectValidity,selectValueDetail,selectRestoreState,selectRestoreValue,SelectInputError} from '../../packages/core/src/select-contracts.js';
 const options=[{value:1,label:'One'},{value:'1',label:'String one'},{value:false,label:'False'},{value:'',label:'Empty literal'}];
 const state=(patch:Record<string,unknown>={})=>selectState({label:'Category',options,...patch});
+
+test('validates category filters and does not change successful form entries',()=>{
+ const categoryFilter={label:'Filter targets',options:[{id:'entity',label:'Entities'},{id:'empty',label:'Empty'}]};
+ const categorized=[{value:1,label:'Home',category:'entity'}];
+ const model=state({multiple:true,mode:'dropdown',categoryFilter,options:categorized});
+ expect(model.categoryFilter).toEqual(categoryFilter);
+ expect(model.options[0].category).toBe('entity');
+ expect(Object.isFrozen(model.categoryFilter?.options[0])).toBe(true);
+ expect(selectEntries([1],model)).toEqual(['1']);
+ invalid(()=>state({options:categorized}));
+ invalid(()=>state({categoryFilter:{...categoryFilter,options:[]}}));
+ invalid(()=>state({categoryFilter,options:[{value:1,label:'Home',category:'missing'}]}));
+ invalid(()=>state({categoryFilter:{...categoryFilter,options:[categoryFilter.options[0],categoryFilter.options[0]]}}));
+});
 const invalid=(fn:()=>unknown)=>{try{fn();throw Error('Expected rejection');}catch(error){expect(error).toBeInstanceOf(SelectInputError);expect((error as SelectInputError).code).toBe('invalid_select');expect((error as Error).message).toBe('invalid_select');}};
 test('closed defaults keep one typed frozen configuration and multiple defaults use a native listbox',()=>{
  const value=state();expect(value).toEqual({label:'Category',options:options.map(option=>({...option,disabled:false})),description:'',placeholder:'Select an option',emptyMessage:'No options available.',error:'',required:false,multiple:false,size:1,requiredMessage:'Select an option.',unavailableMessage:'Select an available option.',clearable:true,clearLabel:'Clear selection',mode:'auto',searchLabel:'Search options',searchPlaceholder:'Search',notFoundMessage:'No matching options.',removeLabel:'Remove'});
@@ -64,4 +78,39 @@ test('presentation mode is explicit while auto retains the size-based legacy pro
  for(const mode of ['auto','dropdown','list'])expect(state({mode}).mode).toBe(mode);
  for(const mode of [null,1,true,'chips',''])invalid(()=>state({mode}));
  const localized=state({multiple:true,mode:'dropdown',searchLabel:'Buscar categorías',searchPlaceholder:'',notFoundMessage:'Sin coincidencias.',removeLabel:'Eliminar'});expect(localized.searchLabel).toBe('Buscar categorías');expect(localized.searchPlaceholder).toBe('');expect(localized.removeLabel).toBe('Eliminar');expect(state({multiple:true}).mode).toBe('auto');
+});
+
+test('multiple dropdown chip layout supports an explicit wrapping row',()=>{
+ for(const chipLayout of ['stacked','inline'])expect(state({multiple:true,mode:'dropdown',chipLayout}).chipLayout).toBe(chipLayout);
+ for(const chipLayout of [null,1,true,'grid',''])invalid(()=>state({chipLayout}));
+ expect(state({multiple:true,mode:'dropdown'}).chipLayout).toBeUndefined();
+ expect(state({chipLayout:'inline',closeLabel:'Cerrar'}).closeLabel).toBe('Cerrar');
+ for(const closeLabel of ['',null,'Close\nnow'])invalid(()=>state({closeLabel}));
+});
+
+test('multiple dropdown decorations are bounded inert option data',()=>{
+ const [decorated,plain]=state({options:[
+  {value:1,label:'One',color:'#005A64',iconPath:'M2 2H22V22Z'},
+  {value:'1',label:'Other',color:null,iconPath:null},
+ ]}).options;
+ expect(decorated).toEqual({value:1,label:'One',disabled:false,color:'#005A64',iconPath:'M2 2H22V22Z'});
+ expect(Object.isFrozen(decorated)).toBe(true);
+ expect(plain).toEqual({value:'1',label:'Other',disabled:false});
+ for(const color of ['red','#FFF','#005a64\n','#005a64;display:none','url(https://example.test)','#12345z',42]){
+  invalid(()=>state({options:[{value:1,label:'One',color}]}));
+ }
+ invalid(()=>state({options:[{value:1,label:'One',iconPath:'<svg onload=alert(1)>'}]}));
+});
+
+test('optional select actions accept only literal bounded copy',()=>{
+ const createOption={label:'New label',suggestion:'Create “{query}”'};
+ const configured=state({createOption,editChipLabel:'Edit'});
+ expect(configured.createOption).toEqual(createOption);
+ expect(configured.editChipLabel).toBe('Edit');
+ expect(Object.isFrozen(configured.createOption)).toBe(true);
+ expect(state({createOption:{label:'New label'}}).createOption).toEqual({label:'New label'});
+ for(const value of [null,{}, {label:''}, {label:'New',suggestion:'Broken\ncopy'}, {label:'New',other:'Unknown'}]){
+  invalid(()=>state({createOption:value}));
+ }
+ invalid(()=>state({editChipLabel:'Edit\nlabel'}));
 });

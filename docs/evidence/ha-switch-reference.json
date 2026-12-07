@@ -1,0 +1,5067 @@
+{
+  "status": "Pinned independent original reference and current installed binary Switch locally qualified",
+  "frontend": "20261028.8",
+  "haCoreObserved": "2026.11.3",
+  "manifest": "tests/original-controls/manifest.json",
+  "compilationContext": {
+    "typescript": "6.0.3",
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
+    "litDecoratorSpecifierAlias": "lit/decorators => lit/decorators.js"
+  },
+  "canonicalSmoke": {
+    "reference": {
+      "constructor": "HaSwitch",
+      "nodes": {
+        "host": {
+          "box": {
+            "x": 32,
+            "y": 42,
+            "width": 160.9375,
+            "height": 24
+          },
+          "fontFamily": "Roboto, Noto, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "16.8px",
+          "color": "rgb(20, 20, 20)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px none rgb(20, 20, 20)",
+          "boxSizing": "border-box",
+          "translate": "none",
+          "opacity": "1"
+        },
+        "label": {
+          "box": {
+            "x": 32,
+            "y": 42,
+            "width": 160.9375,
+            "height": 24
+          },
+          "fontFamily": "Roboto, Noto, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "16.8px",
+          "color": "rgb(20, 20, 20)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px none rgb(20, 20, 20)",
+          "boxSizing": "border-box",
+          "translate": "none",
+          "opacity": "1"
+        },
+        "input": {
+          "box": {
+            "x": 32,
+            "y": 47.5,
+            "width": 13,
+            "height": 13
+          },
+          "fontFamily": "Arial",
+          "fontSize": "13.3333px",
+          "lineHeight": "normal",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px none rgb(0, 0, 0)",
+          "boxSizing": "border-box",
+          "translate": "none",
+          "opacity": "0"
+        },
+        "track": {
+          "box": {
+            "x": 32,
+            "y": 42,
+            "width": 48,
+            "height": 24
+          },
+          "fontFamily": "Roboto, Noto, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "16.8px",
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(243, 243, 243)",
+          "border": "1px solid rgb(152, 152, 152)",
+          "boxSizing": "border-box",
+          "translate": "none",
+          "opacity": "1"
+        },
+        "thumb": {
+          "box": {
+            "x": 35,
+            "y": 45,
+            "width": 18,
+            "height": 18
+          },
+          "fontFamily": "Roboto, Noto, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "16.8px",
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(94, 94, 94)",
+          "border": "1px solid rgb(94, 94, 94)",
+          "boxSizing": "border-box",
+          "translate": "-12px",
+          "opacity": "1"
+        },
+        "copy": {
+          "box": {
+            "x": 87,
+            "y": 42,
+            "width": 105.9375,
+            "height": 24
+          },
+          "fontFamily": "Roboto, Noto, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "24px",
+          "color": "rgb(20, 20, 20)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px none rgb(20, 20, 20)",
+          "boxSizing": "border-box",
+          "translate": "none",
+          "opacity": "1"
+        }
+      },
+      "loadedFonts": [
+        {
+          "family": "Roboto",
+          "weight": "400"
+        },
+        {
+          "family": "Roboto",
+          "weight": "500"
+        }
+      ]
+    },
+    "errors": [],
+    "external": []
+  },
+  "intentionalSdkTarget": "The SDK reserves a minimum-44px native row in flow, preventing adjacent target overlap. Original default row24px/native input13x13/pseudo target40px remains recorded unchanged. Track/thumb/text/focus paint are compared independently; full frames retain the resulting help-flow difference.",
+  "fullStateAndEngineComparison": "Pending; generated images cannot be the SDKs own originals",
+  "readOnlyInstalledObservation": {
+    "source": "Read-only DOM/computed style of an existing ha-switch in local HA /profile/preferences; no settings changed",
+    "core": "2026.11.3",
+    "frontend": "20261028.8",
+    "theme": "observed dark",
+    "host": {
+      "width": 48,
+      "height": 24,
+      "font": "14px / 16.8px Roboto, Noto, sans-serif"
+    },
+    "track": {
+      "width": 48,
+      "height": 24,
+      "background": "rgb(32, 32, 32)",
+      "border": "1px solid rgb(122, 122, 122)"
+    },
+    "thumb": {
+      "width": 18,
+      "height": 18,
+      "translate": "-12px",
+      "background": "rgb(152, 152, 152)",
+      "border": "1px solid rgb(152, 152, 152)"
+    },
+    "confirmedAbsentTokens": [
+      "--wa-font-size-smaller",
+      "--wa-form-control-hint-line-height",
+      "--wa-form-control-hint-color",
+      "--wa-form-control-required-content-color"
+    ],
+    "scope": "Off state only; no interaction or broad parity assertion."
+  },
+  "keyboardPreparationObservations": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "direction": "ltr",
+      "states": [
+        {
+          "key": "Enter",
+          "checked": false,
+          "changes": [],
+          "submits": 0
+        },
+        {
+          "key": "Space",
+          "checked": true,
+          "changes": [
+            true
+          ],
+          "submits": 0
+        },
+        {
+          "key": "ArrowLeft",
+          "checked": false,
+          "changes": [
+            true,
+            false
+          ],
+          "submits": 0
+        },
+        {
+          "key": "ArrowRight",
+          "checked": true,
+          "changes": [
+            true,
+            false,
+            true
+          ],
+          "submits": 0
+        },
+        {
+          "key": "ArrowRight",
+          "checked": true,
+          "changes": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "submits": 0
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "direction": "rtl",
+      "states": [
+        {
+          "key": "Enter",
+          "checked": false,
+          "changes": [],
+          "submits": 0
+        },
+        {
+          "key": "Space",
+          "checked": true,
+          "changes": [
+            true
+          ],
+          "submits": 0
+        },
+        {
+          "key": "ArrowLeft",
+          "checked": true,
+          "changes": [
+            true,
+            true
+          ],
+          "submits": 0
+        },
+        {
+          "key": "ArrowRight",
+          "checked": false,
+          "changes": [
+            true,
+            true,
+            false
+          ],
+          "submits": 0
+        },
+        {
+          "key": "ArrowRight",
+          "checked": false,
+          "changes": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "submits": 0
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "direction": "ltr",
+      "states": [
+        {
+          "key": "Enter",
+          "checked": false,
+          "changes": [],
+          "submits": 0
+        },
+        {
+          "key": "Space",
+          "checked": true,
+          "changes": [
+            true
+          ],
+          "submits": 0
+        },
+        {
+          "key": "ArrowLeft",
+          "checked": false,
+          "changes": [
+            true,
+            false
+          ],
+          "submits": 0
+        },
+        {
+          "key": "ArrowRight",
+          "checked": true,
+          "changes": [
+            true,
+            false,
+            true
+          ],
+          "submits": 0
+        },
+        {
+          "key": "ArrowRight",
+          "checked": true,
+          "changes": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "submits": 0
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "direction": "rtl",
+      "states": [
+        {
+          "key": "Enter",
+          "checked": false,
+          "changes": [],
+          "submits": 0
+        },
+        {
+          "key": "Space",
+          "checked": true,
+          "changes": [
+            true
+          ],
+          "submits": 0
+        },
+        {
+          "key": "ArrowLeft",
+          "checked": true,
+          "changes": [
+            true,
+            true
+          ],
+          "submits": 0
+        },
+        {
+          "key": "ArrowRight",
+          "checked": false,
+          "changes": [
+            true,
+            true,
+            false
+          ],
+          "submits": 0
+        },
+        {
+          "key": "ArrowRight",
+          "checked": false,
+          "changes": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "submits": 0
+        }
+      ]
+    }
+  ],
+  "contextChecks": {
+    "src/resources/theme/theme.ts": {
+      "url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/resources/theme/theme.ts",
+      "sha256": "e445250b57c73fd54037797782e5cd90a26a9ad3f5b68f4fd7148a64ecef8a29"
+    },
+    "src/resources/append-ha-style.ts": {
+      "url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/resources/append-ha-style.ts",
+      "sha256": "168b78942065151d02703cfdf5a4a85b473bd9deff5f298ea41d24c65638cdfb"
+    },
+    "src/entrypoints/app.ts": {
+      "url": "https://github.com/home-assistant/frontend/blob/20261028.8/src/entrypoints/app.ts",
+      "sha256": "fdd9bde45d0ca8248d61b56999bfeddaa360652c303ca905173480b40ad52774"
+    }
+  },
+  "contextScope": "Raw HA theme modules and local fonts on a fictional 296px card. The checked official theme assembly does not import the general WebAwesome default stylesheet. Missing WA hint/size aliases also observed read-only on the installed switch. SDK comparisons use separate pages and matching explicit capture context; intentional target/hint-flow differences remain visible.",
+  "installedQualification": {
+    "status": "Locally qualified current binary Switch increment; full common-primitives milestone remains partial",
+    "originalManifest": "tests/original-controls/manifest.json",
+    "frontend": "20261028.8",
+    "webawesome": "3.14.0-ha.2",
+    "sourceFiles": 13,
+    "statesPerTheme": 16,
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "engines": [
+      {
+        "engine": "chromium",
+        "version": "156.0.8078.4",
+        "states": 32,
+        "exactWholeFrames": 30,
+        "exactPaintRegions": 64,
+        "behavior": {
+          "nativeSwitchRole": true,
+          "spaceAndDirectionalKeys": true,
+          "enterDoesNotSubmit": true,
+          "controlledCancellation": true,
+          "requiredValidation": true,
+          "namedForm": true,
+          "disabled": {
+            "native": true,
+            "entries": []
+          },
+          "fieldsetDisabled": true,
+          "firstLegendEnabled": true,
+          "reset": {
+            "checked": true,
+            "entries": [
+              [
+                "alerts",
+                "on"
+              ]
+            ]
+          },
+          "restored": false,
+          "autocomplete": true
+        },
+        "errors": [],
+        "external": []
+      },
+      {
+        "engine": "firefox",
+        "version": "157.0",
+        "states": 32,
+        "exactWholeFrames": 30,
+        "exactPaintRegions": 64,
+        "behavior": {
+          "nativeSwitchRole": true,
+          "spaceAndDirectionalKeys": true,
+          "enterDoesNotSubmit": true,
+          "controlledCancellation": true,
+          "requiredValidation": true,
+          "namedForm": true,
+          "disabled": {
+            "native": true,
+            "entries": []
+          },
+          "fieldsetDisabled": true,
+          "firstLegendEnabled": true,
+          "reset": {
+            "checked": true,
+            "entries": [
+              [
+                "alerts",
+                "on"
+              ]
+            ]
+          },
+          "restored": false,
+          "autocomplete": true
+        },
+        "errors": [],
+        "external": []
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "states": 32,
+        "exactWholeFrames": 30,
+        "exactPaintRegions": 64,
+        "behavior": {
+          "nativeSwitchRole": true,
+          "spaceAndDirectionalKeys": true,
+          "enterDoesNotSubmit": true,
+          "controlledCancellation": true,
+          "requiredValidation": true,
+          "namedForm": true,
+          "disabled": {
+            "native": true,
+            "entries": []
+          },
+          "fieldsetDisabled": true,
+          "firstLegendEnabled": true,
+          "reset": {
+            "checked": true,
+            "entries": [
+              [
+                "alerts",
+                "on"
+              ]
+            ]
+          },
+          "restored": false,
+          "autocomplete": true
+        },
+        "errors": [],
+        "external": []
+      }
+    ],
+    "bindings": [
+      {
+        "framework": "react",
+        "browser": "156.0.8078.4",
+        "actualInstalledBinding": true,
+        "originalRequestOnce": true,
+        "controlledCancellation": true,
+        "nativeKeyboard": true,
+        "namedForm": true,
+        "disabled": true,
+        "reset": true,
+        "teardownAndRemount": true,
+        "errors": []
+      },
+      {
+        "framework": "vue",
+        "browser": "156.0.8078.4",
+        "actualInstalledBinding": true,
+        "originalRequestOnce": true,
+        "controlledCancellation": true,
+        "nativeKeyboard": true,
+        "namedForm": true,
+        "disabled": true,
+        "reset": true,
+        "teardownAndRemount": true,
+        "errors": []
+      },
+      {
+        "framework": "angular",
+        "browser": "156.0.8078.4",
+        "actualInstalledBinding": true,
+        "originalRequestOnce": true,
+        "controlledCancellation": true,
+        "nativeKeyboard": true,
+        "namedForm": true,
+        "disabled": true,
+        "reset": true,
+        "teardownAndRemount": true,
+        "errors": []
+      },
+      {
+        "framework": "svelte",
+        "browser": "156.0.8078.4",
+        "actualInstalledBinding": true,
+        "originalRequestOnce": true,
+        "controlledCancellation": true,
+        "nativeKeyboard": true,
+        "namedForm": true,
+        "disabled": true,
+        "reset": true,
+        "teardownAndRemount": true,
+        "errors": []
+      }
+    ],
+    "captureContext": {
+      "motion": "System reduced motion plus explicit public --wa-transition-normal:0ms on both separate pages; settled three-frame captures",
+      "surface": "296px fictional card with 16px shared surroundings; DPR 1; exact HA palette; locally loaded Roboto 400/500 and Noto 400 refreshed before measurement",
+      "comparison": "No masking, resampling or pixel editing; track crop includes 6px outset for focus/shadow. Whole frames and independent label/hint regions retained."
+    },
+    "intentionalDifferences": [
+      "Native input and normal-flow row reserve at least 44px, preventing adjacent target overlap; original row is 24px with a 40px pseudo target and 13px native input.",
+      "The six hint cases preserve the resulting 20px row-flow difference; every painted region still compares exactly.",
+      "Caller error text and required validation messages are authored additions. Exact small danger text over #fafafa is 4.4:1; catalog stories explicitly opt into the accessible palette."
+    ],
+    "wholeFrames": {
+      "total": 96,
+      "exact": 90,
+      "documentedHintFlowDifference": 6
+    },
+    "paintRegions": {
+      "total": 192,
+      "exact": 192
+    },
+    "humanAndDevice": "Unperformed; no VoiceOver, real touch, Companion or actual 200% zoom claim",
+    "platform": "macOS ARM64; original full acceptance receipts below are separate from Linux qualification",
+    "linuxQualification": "Independent isolated Linux ARM64 installed run passed in all three engines; see linuxQualification. Remote CI on the comparison-fix commit remains pending."
+  },
+  "stateReceipts": [
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "edb8661455f1ec99368a261a12e19a5aeb0ef387535699ce6a5bd845b5138b8b",
+          "installedSha256": "edb8661455f1ec99368a261a12e19a5aeb0ef387535699ce6a5bd845b5138b8b",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "f1c3793b435e530d65fb8002e79253d14f340dc89e4832c9422530c83e80a05d",
+          "installedSha256": "f1c3793b435e530d65fb8002e79253d14f340dc89e4832c9422530c83e80a05d",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "6650f974ae2037b21a550057c62971658993818439b23cc5ac5db046eec83c5d",
+          "installedSha256": "6650f974ae2037b21a550057c62971658993818439b23cc5ac5db046eec83c5d",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "f1c3793b435e530d65fb8002e79253d14f340dc89e4832c9422530c83e80a05d",
+          "installedSha256": "f1c3793b435e530d65fb8002e79253d14f340dc89e4832c9422530c83e80a05d",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "hover-off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "f9f4c927f3cb37f1b3994d933e0d4693669ddab11f61241c3aae38332bba853b",
+          "installedSha256": "f9f4c927f3cb37f1b3994d933e0d4693669ddab11f61241c3aae38332bba853b",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "f1c3793b435e530d65fb8002e79253d14f340dc89e4832c9422530c83e80a05d",
+          "installedSha256": "f1c3793b435e530d65fb8002e79253d14f340dc89e4832c9422530c83e80a05d",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "hover-on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "ba935fd7d7449cb72b443e73c5b6823d8693852f6f9460bce492a0e4d54b1fd8",
+          "installedSha256": "ba935fd7d7449cb72b443e73c5b6823d8693852f6f9460bce492a0e4d54b1fd8",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "f1c3793b435e530d65fb8002e79253d14f340dc89e4832c9422530c83e80a05d",
+          "installedSha256": "f1c3793b435e530d65fb8002e79253d14f340dc89e4832c9422530c83e80a05d",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "focus-off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "084b032a24b5396a7926fcccbe1e9467142e5c80ba7bc3b8c83ed9e3b78adf0b",
+          "installedSha256": "084b032a24b5396a7926fcccbe1e9467142e5c80ba7bc3b8c83ed9e3b78adf0b",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "f1c3793b435e530d65fb8002e79253d14f340dc89e4832c9422530c83e80a05d",
+          "installedSha256": "f1c3793b435e530d65fb8002e79253d14f340dc89e4832c9422530c83e80a05d",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "focus-on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "3230a310039ceaeba47fa747c9569a244c05f3ddfbc3c73298340d893792aa8f",
+          "installedSha256": "3230a310039ceaeba47fa747c9569a244c05f3ddfbc3c73298340d893792aa8f",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "f1c3793b435e530d65fb8002e79253d14f340dc89e4832c9422530c83e80a05d",
+          "installedSha256": "f1c3793b435e530d65fb8002e79253d14f340dc89e4832c9422530c83e80a05d",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "disabled-off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "8a2aaa3e715e2a601f5026f796292148a0de93d6c3e2cfa86aba926af673a18a",
+          "installedSha256": "8a2aaa3e715e2a601f5026f796292148a0de93d6c3e2cfa86aba926af673a18a",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "067495605d1f14eb30eaad9c28163f98410efe258f34e57e9c9a6ac964187a2a",
+          "installedSha256": "067495605d1f14eb30eaad9c28163f98410efe258f34e57e9c9a6ac964187a2a",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "disabled-on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "f5234c459ed817ce66f2705b5dd97d0f462a4ba414dffeac801582a942375988",
+          "installedSha256": "f5234c459ed817ce66f2705b5dd97d0f462a4ba414dffeac801582a942375988",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "067495605d1f14eb30eaad9c28163f98410efe258f34e57e9c9a6ac964187a2a",
+          "installedSha256": "067495605d1f14eb30eaad9c28163f98410efe258f34e57e9c9a6ac964187a2a",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "required",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "edb8661455f1ec99368a261a12e19a5aeb0ef387535699ce6a5bd845b5138b8b",
+          "installedSha256": "edb8661455f1ec99368a261a12e19a5aeb0ef387535699ce6a5bd845b5138b8b",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "35e00ea9afb83a8677e0be61064b04e92bb6c6f4af49249f7b00292a1f690e98",
+          "installedSha256": "35e00ea9afb83a8677e0be61064b04e92bb6c6f4af49249f7b00292a1f690e98",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "hidden-label",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "edb8661455f1ec99368a261a12e19a5aeb0ef387535699ce6a5bd845b5138b8b",
+          "installedSha256": "edb8661455f1ec99368a261a12e19a5aeb0ef387535699ce6a5bd845b5138b8b",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "hint",
+      "whole": {
+        "sameDimensions": false,
+        "exact": false,
+        "original": {
+          "width": 296,
+          "height": 47
+        },
+        "actual": {
+          "width": 296,
+          "height": 67
+        }
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "edb8661455f1ec99368a261a12e19a5aeb0ef387535699ce6a5bd845b5138b8b",
+          "installedSha256": "edb8661455f1ec99368a261a12e19a5aeb0ef387535699ce6a5bd845b5138b8b",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "f1c3793b435e530d65fb8002e79253d14f340dc89e4832c9422530c83e80a05d",
+          "installedSha256": "f1c3793b435e530d65fb8002e79253d14f340dc89e4832c9422530c83e80a05d",
+          "exact": true
+        },
+        {
+          "name": "hint",
+          "originalSha256": "4ab06c9ade973ca07e3860d424c2d4dac54349d489a67d3a38747d0455e9e3b0",
+          "installedSha256": "4ab06c9ade973ca07e3860d424c2d4dac54349d489a67d3a38747d0455e9e3b0",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": true
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "long-label",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 21312,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "edb8661455f1ec99368a261a12e19a5aeb0ef387535699ce6a5bd845b5138b8b",
+          "installedSha256": "edb8661455f1ec99368a261a12e19a5aeb0ef387535699ce6a5bd845b5138b8b",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "26a125db3141b5bac134765482f5f1b07b6244f855c3d5882373c75dd41965e2",
+          "installedSha256": "26a125db3141b5bac134765482f5f1b07b6244f855c3d5882373c75dd41965e2",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 0,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "rtl-off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "c21126f9c93bd750c8c5a7880bcba56764fa8061214d21d970f78c8595c4f29c",
+          "installedSha256": "c21126f9c93bd750c8c5a7880bcba56764fa8061214d21d970f78c8595c4f29c",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "c6efff22b04cfea7c8183af618a6be60f38cd1d234ff9742b8cf283494bdbebd",
+          "installedSha256": "c6efff22b04cfea7c8183af618a6be60f38cd1d234ff9742b8cf283494bdbebd",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "rtl-on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "b49361891358b3fc3d19d8537b57f176af8d2f81c84d41c5735fdfea76f521c4",
+          "installedSha256": "b49361891358b3fc3d19d8537b57f176af8d2f81c84d41c5735fdfea76f521c4",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "c6efff22b04cfea7c8183af618a6be60f38cd1d234ff9742b8cf283494bdbebd",
+          "installedSha256": "c6efff22b04cfea7c8183af618a6be60f38cd1d234ff9742b8cf283494bdbebd",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "scaled",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "edb8661455f1ec99368a261a12e19a5aeb0ef387535699ce6a5bd845b5138b8b",
+          "installedSha256": "edb8661455f1ec99368a261a12e19a5aeb0ef387535699ce6a5bd845b5138b8b",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "453a632cf32f6baead652c09daccaf1b40f9d5e7432a9f894bc13a79993e241a",
+          "installedSha256": "453a632cf32f6baead652c09daccaf1b40f9d5e7432a9f894bc13a79993e241a",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "light",
+      "state": "custom-hooks",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "02695cb244bbe45e8c6061021ebe588db42126b92df5ef0ad72a49c333d625ad",
+          "installedSha256": "02695cb244bbe45e8c6061021ebe588db42126b92df5ef0ad72a49c333d625ad",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "22fb564a036a670dc10e02b33879cbc4c45f5387da2e0fa2d63b762a08cd153d",
+          "installedSha256": "22fb564a036a670dc10e02b33879cbc4c45f5387da2e0fa2d63b762a08cd153d",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 16,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "bab0ddb48bec481dcfa245eb0902eff83376c87609ca9954d0414aaa136bf56c",
+          "installedSha256": "bab0ddb48bec481dcfa245eb0902eff83376c87609ca9954d0414aaa136bf56c",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "0f12fc3cfaed5134d4725572b9c4d124b7a39d8565a2f20a03ba4ba6d3a998c5",
+          "installedSha256": "0f12fc3cfaed5134d4725572b9c4d124b7a39d8565a2f20a03ba4ba6d3a998c5",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "5c8120217f9b61b844b093798b8aff16e7f7ddd7a361b12c59f32119b46d3e43",
+          "installedSha256": "5c8120217f9b61b844b093798b8aff16e7f7ddd7a361b12c59f32119b46d3e43",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "0f12fc3cfaed5134d4725572b9c4d124b7a39d8565a2f20a03ba4ba6d3a998c5",
+          "installedSha256": "0f12fc3cfaed5134d4725572b9c4d124b7a39d8565a2f20a03ba4ba6d3a998c5",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "hover-off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "39c0e6ca7113209f44b67af42e8dfc315e4cb1b485277c0d914ccca0534ca509",
+          "installedSha256": "39c0e6ca7113209f44b67af42e8dfc315e4cb1b485277c0d914ccca0534ca509",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "0f12fc3cfaed5134d4725572b9c4d124b7a39d8565a2f20a03ba4ba6d3a998c5",
+          "installedSha256": "0f12fc3cfaed5134d4725572b9c4d124b7a39d8565a2f20a03ba4ba6d3a998c5",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "hover-on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "8a3348198da0b7c20e213896766aced15c9950c951fd9dc68f6a3f5999b8c8d3",
+          "installedSha256": "8a3348198da0b7c20e213896766aced15c9950c951fd9dc68f6a3f5999b8c8d3",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "0f12fc3cfaed5134d4725572b9c4d124b7a39d8565a2f20a03ba4ba6d3a998c5",
+          "installedSha256": "0f12fc3cfaed5134d4725572b9c4d124b7a39d8565a2f20a03ba4ba6d3a998c5",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "focus-off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "c2fd649250ef18d2670972764c95e0814357508b7a53012b96d3963d3d8836f3",
+          "installedSha256": "c2fd649250ef18d2670972764c95e0814357508b7a53012b96d3963d3d8836f3",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "0f12fc3cfaed5134d4725572b9c4d124b7a39d8565a2f20a03ba4ba6d3a998c5",
+          "installedSha256": "0f12fc3cfaed5134d4725572b9c4d124b7a39d8565a2f20a03ba4ba6d3a998c5",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "focus-on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "f90a350f7b22f6c99e3756f3d016054165aa30f9550a6798720d80a52c8a96a7",
+          "installedSha256": "f90a350f7b22f6c99e3756f3d016054165aa30f9550a6798720d80a52c8a96a7",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "0f12fc3cfaed5134d4725572b9c4d124b7a39d8565a2f20a03ba4ba6d3a998c5",
+          "installedSha256": "0f12fc3cfaed5134d4725572b9c4d124b7a39d8565a2f20a03ba4ba6d3a998c5",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "disabled-off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "687ecc0cbf46520c7684cb4b7ec7303bd0f0b9f1848d3e32c765099779b6a8ca",
+          "installedSha256": "687ecc0cbf46520c7684cb4b7ec7303bd0f0b9f1848d3e32c765099779b6a8ca",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "e749c9fff200f7a1b917e51571d6acf8ba04d5ce8c5d8d1cbe70ab17a7bef8d5",
+          "installedSha256": "e749c9fff200f7a1b917e51571d6acf8ba04d5ce8c5d8d1cbe70ab17a7bef8d5",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "disabled-on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "da8d60d020f91948a34f855305243e8a75827a029fd349e9676c488f5a57677e",
+          "installedSha256": "da8d60d020f91948a34f855305243e8a75827a029fd349e9676c488f5a57677e",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "e749c9fff200f7a1b917e51571d6acf8ba04d5ce8c5d8d1cbe70ab17a7bef8d5",
+          "installedSha256": "e749c9fff200f7a1b917e51571d6acf8ba04d5ce8c5d8d1cbe70ab17a7bef8d5",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "required",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "bab0ddb48bec481dcfa245eb0902eff83376c87609ca9954d0414aaa136bf56c",
+          "installedSha256": "bab0ddb48bec481dcfa245eb0902eff83376c87609ca9954d0414aaa136bf56c",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "793beadedb683e7d6db3d515278adfd7f73372afe53bf84e765c966c076c2c6b",
+          "installedSha256": "793beadedb683e7d6db3d515278adfd7f73372afe53bf84e765c966c076c2c6b",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "hidden-label",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "bab0ddb48bec481dcfa245eb0902eff83376c87609ca9954d0414aaa136bf56c",
+          "installedSha256": "bab0ddb48bec481dcfa245eb0902eff83376c87609ca9954d0414aaa136bf56c",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "hint",
+      "whole": {
+        "sameDimensions": false,
+        "exact": false,
+        "original": {
+          "width": 296,
+          "height": 47
+        },
+        "actual": {
+          "width": 296,
+          "height": 67
+        }
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "bab0ddb48bec481dcfa245eb0902eff83376c87609ca9954d0414aaa136bf56c",
+          "installedSha256": "bab0ddb48bec481dcfa245eb0902eff83376c87609ca9954d0414aaa136bf56c",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "0f12fc3cfaed5134d4725572b9c4d124b7a39d8565a2f20a03ba4ba6d3a998c5",
+          "installedSha256": "0f12fc3cfaed5134d4725572b9c4d124b7a39d8565a2f20a03ba4ba6d3a998c5",
+          "exact": true
+        },
+        {
+          "name": "hint",
+          "originalSha256": "7e0033ca3b10931ad8c8984860fcf59ec74ed8c93736f97f0255556a8ab3aac1",
+          "installedSha256": "7e0033ca3b10931ad8c8984860fcf59ec74ed8c93736f97f0255556a8ab3aac1",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": true
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "long-label",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 21312,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "bab0ddb48bec481dcfa245eb0902eff83376c87609ca9954d0414aaa136bf56c",
+          "installedSha256": "bab0ddb48bec481dcfa245eb0902eff83376c87609ca9954d0414aaa136bf56c",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "175b8a570f8cefa1a5c61705d56ca8c1b3bd3a00057d65cc789c2ab58825012d",
+          "installedSha256": "175b8a570f8cefa1a5c61705d56ca8c1b3bd3a00057d65cc789c2ab58825012d",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 0,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "rtl-off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "c3c78be1b1b7e72709c258ad2e744c7fc32b495fd03cb63f5ef1659d7b6f36fd",
+          "installedSha256": "c3c78be1b1b7e72709c258ad2e744c7fc32b495fd03cb63f5ef1659d7b6f36fd",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "e9695d531f3b3e50475bf599adc5e3b98d9154bab84b3d3660d497f918269833",
+          "installedSha256": "e9695d531f3b3e50475bf599adc5e3b98d9154bab84b3d3660d497f918269833",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "rtl-on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "94f1fd5258dd19b55e174606e089331483c190d4f93643009a2842eb71a991b3",
+          "installedSha256": "94f1fd5258dd19b55e174606e089331483c190d4f93643009a2842eb71a991b3",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "e9695d531f3b3e50475bf599adc5e3b98d9154bab84b3d3660d497f918269833",
+          "installedSha256": "e9695d531f3b3e50475bf599adc5e3b98d9154bab84b3d3660d497f918269833",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "scaled",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "bab0ddb48bec481dcfa245eb0902eff83376c87609ca9954d0414aaa136bf56c",
+          "installedSha256": "bab0ddb48bec481dcfa245eb0902eff83376c87609ca9954d0414aaa136bf56c",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "930faff9a76ba48bacf8bbf3bf2c9357cd7662b9f70e586b3453da38fd5311e7",
+          "installedSha256": "930faff9a76ba48bacf8bbf3bf2c9357cd7662b9f70e586b3453da38fd5311e7",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "chromium",
+      "theme": "dark",
+      "state": "custom-hooks",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "6e863f675c04b28d42167e43821326f715853c96a8d5eb5e408821130e589613",
+          "installedSha256": "6e863f675c04b28d42167e43821326f715853c96a8d5eb5e408821130e589613",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "a3546bd700c04864c7e55470e82e744acec2e5118bf9173630436b9c63da6c5a",
+          "installedSha256": "a3546bd700c04864c7e55470e82e744acec2e5118bf9173630436b9c63da6c5a",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 13,
+          "height": 13
+        },
+        "reservedRowDeltaCssPx": 16,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "7d9675e5cb65e545dfe306f0db527ecfe9a37525f74bf7aa8123c0287a3232eb",
+          "installedSha256": "7d9675e5cb65e545dfe306f0db527ecfe9a37525f74bf7aa8123c0287a3232eb",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "69c18caee22938ab177f4f1bd997cebc517647402d765ca1f4d615988c556c24",
+          "installedSha256": "69c18caee22938ab177f4f1bd997cebc517647402d765ca1f4d615988c556c24",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "9d1b1e0d5034fdb0147d974b22b08d6aa10d62cb5c90eda4c93cfa2683ebd896",
+          "installedSha256": "9d1b1e0d5034fdb0147d974b22b08d6aa10d62cb5c90eda4c93cfa2683ebd896",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "69c18caee22938ab177f4f1bd997cebc517647402d765ca1f4d615988c556c24",
+          "installedSha256": "69c18caee22938ab177f4f1bd997cebc517647402d765ca1f4d615988c556c24",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "hover-off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "a6dbb3c550bd8abf1594f6e95af29bd5a6af6e974e9ec2776354cb0756580e47",
+          "installedSha256": "a6dbb3c550bd8abf1594f6e95af29bd5a6af6e974e9ec2776354cb0756580e47",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "69c18caee22938ab177f4f1bd997cebc517647402d765ca1f4d615988c556c24",
+          "installedSha256": "69c18caee22938ab177f4f1bd997cebc517647402d765ca1f4d615988c556c24",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "hover-on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "6165767fcc006275068b87734dade0e38745e5f83501cc6c790a02698ea7042c",
+          "installedSha256": "6165767fcc006275068b87734dade0e38745e5f83501cc6c790a02698ea7042c",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "69c18caee22938ab177f4f1bd997cebc517647402d765ca1f4d615988c556c24",
+          "installedSha256": "69c18caee22938ab177f4f1bd997cebc517647402d765ca1f4d615988c556c24",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "focus-off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "09f0109e728ddaf94f00375fb763084426e9679cf50b2c80d449d1c1ed1f139d",
+          "installedSha256": "09f0109e728ddaf94f00375fb763084426e9679cf50b2c80d449d1c1ed1f139d",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "69c18caee22938ab177f4f1bd997cebc517647402d765ca1f4d615988c556c24",
+          "installedSha256": "69c18caee22938ab177f4f1bd997cebc517647402d765ca1f4d615988c556c24",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "focus-on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "57c0a03abcc48304a15f67c1d9b0e064b22b79a2ebcdbafee0595524570168db",
+          "installedSha256": "57c0a03abcc48304a15f67c1d9b0e064b22b79a2ebcdbafee0595524570168db",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "69c18caee22938ab177f4f1bd997cebc517647402d765ca1f4d615988c556c24",
+          "installedSha256": "69c18caee22938ab177f4f1bd997cebc517647402d765ca1f4d615988c556c24",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "disabled-off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "130cbd8c24fabcbef82859f74df06086486c79741c28cd7591a7ea0e4775606f",
+          "installedSha256": "130cbd8c24fabcbef82859f74df06086486c79741c28cd7591a7ea0e4775606f",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "075d5b5491980f1fad02e9f8a69d0c5410aa3e70c5676edebf138146267a49a7",
+          "installedSha256": "075d5b5491980f1fad02e9f8a69d0c5410aa3e70c5676edebf138146267a49a7",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "disabled-on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "5f8d46907dec9a879163cb6d330cc753c80f083a9b7074e4904dedb884560a11",
+          "installedSha256": "5f8d46907dec9a879163cb6d330cc753c80f083a9b7074e4904dedb884560a11",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "075d5b5491980f1fad02e9f8a69d0c5410aa3e70c5676edebf138146267a49a7",
+          "installedSha256": "075d5b5491980f1fad02e9f8a69d0c5410aa3e70c5676edebf138146267a49a7",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "required",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "7d9675e5cb65e545dfe306f0db527ecfe9a37525f74bf7aa8123c0287a3232eb",
+          "installedSha256": "7d9675e5cb65e545dfe306f0db527ecfe9a37525f74bf7aa8123c0287a3232eb",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "933eb34ac8be76861c8e126a24a611ef8357aef06f423e3c36e3413a17dfe42f",
+          "installedSha256": "933eb34ac8be76861c8e126a24a611ef8357aef06f423e3c36e3413a17dfe42f",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "hidden-label",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "7d9675e5cb65e545dfe306f0db527ecfe9a37525f74bf7aa8123c0287a3232eb",
+          "installedSha256": "7d9675e5cb65e545dfe306f0db527ecfe9a37525f74bf7aa8123c0287a3232eb",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "hint",
+      "whole": {
+        "sameDimensions": false,
+        "exact": false,
+        "original": {
+          "width": 296,
+          "height": 47
+        },
+        "actual": {
+          "width": 296,
+          "height": 67
+        }
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "7d9675e5cb65e545dfe306f0db527ecfe9a37525f74bf7aa8123c0287a3232eb",
+          "installedSha256": "7d9675e5cb65e545dfe306f0db527ecfe9a37525f74bf7aa8123c0287a3232eb",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "69c18caee22938ab177f4f1bd997cebc517647402d765ca1f4d615988c556c24",
+          "installedSha256": "69c18caee22938ab177f4f1bd997cebc517647402d765ca1f4d615988c556c24",
+          "exact": true
+        },
+        {
+          "name": "hint",
+          "originalSha256": "0c487ebe12094ba8c60115b8988d5a47cefd45157a6a8ab1a5699b7dcc3614d5",
+          "installedSha256": "0c487ebe12094ba8c60115b8988d5a47cefd45157a6a8ab1a5699b7dcc3614d5",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": true
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "long-label",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 21312,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "7d9675e5cb65e545dfe306f0db527ecfe9a37525f74bf7aa8123c0287a3232eb",
+          "installedSha256": "7d9675e5cb65e545dfe306f0db527ecfe9a37525f74bf7aa8123c0287a3232eb",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "396e9ae4163754f3ad4186b948f6e998201f6f85e22026168051913704c5dbd0",
+          "installedSha256": "396e9ae4163754f3ad4186b948f6e998201f6f85e22026168051913704c5dbd0",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 0,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "rtl-off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "d0da9529a45814b8ae5a7f789a96e98246cab3f122104b599872506b9d3066d8",
+          "installedSha256": "d0da9529a45814b8ae5a7f789a96e98246cab3f122104b599872506b9d3066d8",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "847ea9c1e22f9149c69f97ab5d59327181c39ec20ebdf6db70f126e3465a250c",
+          "installedSha256": "847ea9c1e22f9149c69f97ab5d59327181c39ec20ebdf6db70f126e3465a250c",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "rtl-on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "1f40093dafe92b70de2961912a8b4b7b28a90486f12844eb3abf3ff3dd9a9399",
+          "installedSha256": "1f40093dafe92b70de2961912a8b4b7b28a90486f12844eb3abf3ff3dd9a9399",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "847ea9c1e22f9149c69f97ab5d59327181c39ec20ebdf6db70f126e3465a250c",
+          "installedSha256": "847ea9c1e22f9149c69f97ab5d59327181c39ec20ebdf6db70f126e3465a250c",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "scaled",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "7d9675e5cb65e545dfe306f0db527ecfe9a37525f74bf7aa8123c0287a3232eb",
+          "installedSha256": "7d9675e5cb65e545dfe306f0db527ecfe9a37525f74bf7aa8123c0287a3232eb",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "382c0f4037317eca735d5c3e4b1423f2d7b92702d3973eb8d261f62893640ec0",
+          "installedSha256": "382c0f4037317eca735d5c3e4b1423f2d7b92702d3973eb8d261f62893640ec0",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "light",
+      "state": "custom-hooks",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "f705bb3fc779aba93993dc883b186ae1216a1417e80c988851f64c8fd98b8f16",
+          "installedSha256": "f705bb3fc779aba93993dc883b186ae1216a1417e80c988851f64c8fd98b8f16",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "0a28939c7ab9007b376505d46045228227bf95282e5ec88e75d68a521ee037b6",
+          "installedSha256": "0a28939c7ab9007b376505d46045228227bf95282e5ec88e75d68a521ee037b6",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 16,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "98a492f70371ead34d77a73bb1a658a5048e2a4ed6bfd34bcca8f0ec9dc320d9",
+          "installedSha256": "98a492f70371ead34d77a73bb1a658a5048e2a4ed6bfd34bcca8f0ec9dc320d9",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "9b5a3eefba92a7d4d34364286154094136ff97b78d41b26e52811e9f293f3b9f",
+          "installedSha256": "9b5a3eefba92a7d4d34364286154094136ff97b78d41b26e52811e9f293f3b9f",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "5599d7b2a4ff9f5b8ef56618779f407618b7b2d58c5b48bc58467033453c0c02",
+          "installedSha256": "5599d7b2a4ff9f5b8ef56618779f407618b7b2d58c5b48bc58467033453c0c02",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "9b5a3eefba92a7d4d34364286154094136ff97b78d41b26e52811e9f293f3b9f",
+          "installedSha256": "9b5a3eefba92a7d4d34364286154094136ff97b78d41b26e52811e9f293f3b9f",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "hover-off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "2e30376768f55a2a8d4f8dfc1f473086e54c35bd5ac5c322742e616efd9638d6",
+          "installedSha256": "2e30376768f55a2a8d4f8dfc1f473086e54c35bd5ac5c322742e616efd9638d6",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "9b5a3eefba92a7d4d34364286154094136ff97b78d41b26e52811e9f293f3b9f",
+          "installedSha256": "9b5a3eefba92a7d4d34364286154094136ff97b78d41b26e52811e9f293f3b9f",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "hover-on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "c988ead1502d094e62665e0d7ca239b26a0fa2c65a5368b22dd9320b38b0c92e",
+          "installedSha256": "c988ead1502d094e62665e0d7ca239b26a0fa2c65a5368b22dd9320b38b0c92e",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "9b5a3eefba92a7d4d34364286154094136ff97b78d41b26e52811e9f293f3b9f",
+          "installedSha256": "9b5a3eefba92a7d4d34364286154094136ff97b78d41b26e52811e9f293f3b9f",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "focus-off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "67944b9d5eca7602a1862de17d91222103b663198e17816b3c8461a4b88f4ae3",
+          "installedSha256": "67944b9d5eca7602a1862de17d91222103b663198e17816b3c8461a4b88f4ae3",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "9b5a3eefba92a7d4d34364286154094136ff97b78d41b26e52811e9f293f3b9f",
+          "installedSha256": "9b5a3eefba92a7d4d34364286154094136ff97b78d41b26e52811e9f293f3b9f",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "focus-on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "851f2c434bd339ea8e6225f1486cdabad5ef52a27e4506b60ac245a92393d585",
+          "installedSha256": "851f2c434bd339ea8e6225f1486cdabad5ef52a27e4506b60ac245a92393d585",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "9b5a3eefba92a7d4d34364286154094136ff97b78d41b26e52811e9f293f3b9f",
+          "installedSha256": "9b5a3eefba92a7d4d34364286154094136ff97b78d41b26e52811e9f293f3b9f",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "disabled-off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "10beb62370b0fea3a1d47fee38b44532241b5986812b1cbde534792c78ea5414",
+          "installedSha256": "10beb62370b0fea3a1d47fee38b44532241b5986812b1cbde534792c78ea5414",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "d188b62727acf3e2105b1c6d854fe36483f052f98900f736fabe55fea9064bf1",
+          "installedSha256": "d188b62727acf3e2105b1c6d854fe36483f052f98900f736fabe55fea9064bf1",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "disabled-on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "e933a28d94c52f377fd3ce8f670c37acec8825de51c4f93063e8276e9186dbaa",
+          "installedSha256": "e933a28d94c52f377fd3ce8f670c37acec8825de51c4f93063e8276e9186dbaa",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "d188b62727acf3e2105b1c6d854fe36483f052f98900f736fabe55fea9064bf1",
+          "installedSha256": "d188b62727acf3e2105b1c6d854fe36483f052f98900f736fabe55fea9064bf1",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "required",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "98a492f70371ead34d77a73bb1a658a5048e2a4ed6bfd34bcca8f0ec9dc320d9",
+          "installedSha256": "98a492f70371ead34d77a73bb1a658a5048e2a4ed6bfd34bcca8f0ec9dc320d9",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "7dcc094450e66b317f9066d5b4c22dfed4178d6140b1c8fabe47640e0c10520d",
+          "installedSha256": "7dcc094450e66b317f9066d5b4c22dfed4178d6140b1c8fabe47640e0c10520d",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "hidden-label",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "98a492f70371ead34d77a73bb1a658a5048e2a4ed6bfd34bcca8f0ec9dc320d9",
+          "installedSha256": "98a492f70371ead34d77a73bb1a658a5048e2a4ed6bfd34bcca8f0ec9dc320d9",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "hint",
+      "whole": {
+        "sameDimensions": false,
+        "exact": false,
+        "original": {
+          "width": 296,
+          "height": 47
+        },
+        "actual": {
+          "width": 296,
+          "height": 67
+        }
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "98a492f70371ead34d77a73bb1a658a5048e2a4ed6bfd34bcca8f0ec9dc320d9",
+          "installedSha256": "98a492f70371ead34d77a73bb1a658a5048e2a4ed6bfd34bcca8f0ec9dc320d9",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "9b5a3eefba92a7d4d34364286154094136ff97b78d41b26e52811e9f293f3b9f",
+          "installedSha256": "9b5a3eefba92a7d4d34364286154094136ff97b78d41b26e52811e9f293f3b9f",
+          "exact": true
+        },
+        {
+          "name": "hint",
+          "originalSha256": "4ca85af9faed1bcfd69c279a0dfcf9d84cab9f78712172d7c8a072080d40dda9",
+          "installedSha256": "4ca85af9faed1bcfd69c279a0dfcf9d84cab9f78712172d7c8a072080d40dda9",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": true
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "long-label",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 21312,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "98a492f70371ead34d77a73bb1a658a5048e2a4ed6bfd34bcca8f0ec9dc320d9",
+          "installedSha256": "98a492f70371ead34d77a73bb1a658a5048e2a4ed6bfd34bcca8f0ec9dc320d9",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "aa76809dd5935a15db8ebcad5db8d90d677bea213a757fab663a1376195a4341",
+          "installedSha256": "aa76809dd5935a15db8ebcad5db8d90d677bea213a757fab663a1376195a4341",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 0,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "rtl-off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "1aa03847f500cd270b5c3a6a24413e33d9d873e8cb55f59648bec0bab000e186",
+          "installedSha256": "1aa03847f500cd270b5c3a6a24413e33d9d873e8cb55f59648bec0bab000e186",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "7983ca12e865aa7a4e8ad2646e373a29d0294c92fb19560de87ac115030978ca",
+          "installedSha256": "7983ca12e865aa7a4e8ad2646e373a29d0294c92fb19560de87ac115030978ca",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "rtl-on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "f6b0b2e2874311e157cc8c843cab3753f659821f40d3a6e21de14bb1e517e83f",
+          "installedSha256": "f6b0b2e2874311e157cc8c843cab3753f659821f40d3a6e21de14bb1e517e83f",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "7983ca12e865aa7a4e8ad2646e373a29d0294c92fb19560de87ac115030978ca",
+          "installedSha256": "7983ca12e865aa7a4e8ad2646e373a29d0294c92fb19560de87ac115030978ca",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "scaled",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "98a492f70371ead34d77a73bb1a658a5048e2a4ed6bfd34bcca8f0ec9dc320d9",
+          "installedSha256": "98a492f70371ead34d77a73bb1a658a5048e2a4ed6bfd34bcca8f0ec9dc320d9",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "1ffdec7400d6c650a657b850a8bbc47b39d381a89ab2ed61c761970b45566cf6",
+          "installedSha256": "1ffdec7400d6c650a657b850a8bbc47b39d381a89ab2ed61c761970b45566cf6",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "theme": "dark",
+      "state": "custom-hooks",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "fe75cb3bfc7c658aa16e663acf8c2185910b04771cb087de251e5dfa99c5197b",
+          "installedSha256": "fe75cb3bfc7c658aa16e663acf8c2185910b04771cb087de251e5dfa99c5197b",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "cec6a60e438f5145606a2f29ce4ee6027bd734e39cd1b6346455f4ac8773b589",
+          "installedSha256": "cec6a60e438f5145606a2f29ce4ee6027bd734e39cd1b6346455f4ac8773b589",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 14,
+          "height": 14
+        },
+        "reservedRowDeltaCssPx": 16,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "6eab0cc9ef86cf3bb1642b1924d24453624c4cd8bb7960095e2ee07ce3bc6b1c",
+          "installedSha256": "6eab0cc9ef86cf3bb1642b1924d24453624c4cd8bb7960095e2ee07ce3bc6b1c",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "5cb618e5c61c42fe5272f5efe9781a101b8439f0e73f0e74e9b44e2912019ac5",
+          "installedSha256": "5cb618e5c61c42fe5272f5efe9781a101b8439f0e73f0e74e9b44e2912019ac5",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "9c15c443861f9b39b4a1a17f84c21892256e69c19f220b3a741d9d7454a58454",
+          "installedSha256": "9c15c443861f9b39b4a1a17f84c21892256e69c19f220b3a741d9d7454a58454",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "5cb618e5c61c42fe5272f5efe9781a101b8439f0e73f0e74e9b44e2912019ac5",
+          "installedSha256": "5cb618e5c61c42fe5272f5efe9781a101b8439f0e73f0e74e9b44e2912019ac5",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "hover-off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "491a61734098d4e6a992e607ba575a3bd640602df7d36d4682c0e5d344b53b79",
+          "installedSha256": "491a61734098d4e6a992e607ba575a3bd640602df7d36d4682c0e5d344b53b79",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "5cb618e5c61c42fe5272f5efe9781a101b8439f0e73f0e74e9b44e2912019ac5",
+          "installedSha256": "5cb618e5c61c42fe5272f5efe9781a101b8439f0e73f0e74e9b44e2912019ac5",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "hover-on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "7cdfce7760203af1f6c59b2d7985c99bc2e80cbca32a9ceb703cd96a8c1752e1",
+          "installedSha256": "7cdfce7760203af1f6c59b2d7985c99bc2e80cbca32a9ceb703cd96a8c1752e1",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "5cb618e5c61c42fe5272f5efe9781a101b8439f0e73f0e74e9b44e2912019ac5",
+          "installedSha256": "5cb618e5c61c42fe5272f5efe9781a101b8439f0e73f0e74e9b44e2912019ac5",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "focus-off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "92a88a1623d8800b7fed1ed795791130e0803bf5cd9500803f7a68f5dfe43abf",
+          "installedSha256": "92a88a1623d8800b7fed1ed795791130e0803bf5cd9500803f7a68f5dfe43abf",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "5cb618e5c61c42fe5272f5efe9781a101b8439f0e73f0e74e9b44e2912019ac5",
+          "installedSha256": "5cb618e5c61c42fe5272f5efe9781a101b8439f0e73f0e74e9b44e2912019ac5",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "focus-on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "e26f0372b8c7f01fb954bbc1a624ea1db43c95d2214996942e82b1caa99ad6cb",
+          "installedSha256": "e26f0372b8c7f01fb954bbc1a624ea1db43c95d2214996942e82b1caa99ad6cb",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "5cb618e5c61c42fe5272f5efe9781a101b8439f0e73f0e74e9b44e2912019ac5",
+          "installedSha256": "5cb618e5c61c42fe5272f5efe9781a101b8439f0e73f0e74e9b44e2912019ac5",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "disabled-off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "75037d1f66eb6fa6e536252bbe0fd2fde6b876a09548877376d9fb8191e130f3",
+          "installedSha256": "75037d1f66eb6fa6e536252bbe0fd2fde6b876a09548877376d9fb8191e130f3",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "af9f1124ab2f76ca038dc2b88a5ca48a408fbf640ee288e02a8421b74abb1dbe",
+          "installedSha256": "af9f1124ab2f76ca038dc2b88a5ca48a408fbf640ee288e02a8421b74abb1dbe",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "disabled-on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "037d566e989155cd60b78f319aaf06538ee93a78add24a4a769dc57ce5c1bfb4",
+          "installedSha256": "037d566e989155cd60b78f319aaf06538ee93a78add24a4a769dc57ce5c1bfb4",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "af9f1124ab2f76ca038dc2b88a5ca48a408fbf640ee288e02a8421b74abb1dbe",
+          "installedSha256": "af9f1124ab2f76ca038dc2b88a5ca48a408fbf640ee288e02a8421b74abb1dbe",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "required",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "6eab0cc9ef86cf3bb1642b1924d24453624c4cd8bb7960095e2ee07ce3bc6b1c",
+          "installedSha256": "6eab0cc9ef86cf3bb1642b1924d24453624c4cd8bb7960095e2ee07ce3bc6b1c",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "18086a7a86b6ea5ffa3a77033a14efa1b3ecf9d676e20a9b41607c32cb32b4e5",
+          "installedSha256": "18086a7a86b6ea5ffa3a77033a14efa1b3ecf9d676e20a9b41607c32cb32b4e5",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "hidden-label",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "6eab0cc9ef86cf3bb1642b1924d24453624c4cd8bb7960095e2ee07ce3bc6b1c",
+          "installedSha256": "6eab0cc9ef86cf3bb1642b1924d24453624c4cd8bb7960095e2ee07ce3bc6b1c",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "hint",
+      "whole": {
+        "sameDimensions": false,
+        "exact": false,
+        "original": {
+          "width": 296,
+          "height": 47
+        },
+        "actual": {
+          "width": 296,
+          "height": 67
+        }
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "6eab0cc9ef86cf3bb1642b1924d24453624c4cd8bb7960095e2ee07ce3bc6b1c",
+          "installedSha256": "6eab0cc9ef86cf3bb1642b1924d24453624c4cd8bb7960095e2ee07ce3bc6b1c",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "5cb618e5c61c42fe5272f5efe9781a101b8439f0e73f0e74e9b44e2912019ac5",
+          "installedSha256": "5cb618e5c61c42fe5272f5efe9781a101b8439f0e73f0e74e9b44e2912019ac5",
+          "exact": true
+        },
+        {
+          "name": "hint",
+          "originalSha256": "9042531f86285635d58a208ba5024d526fe86b9c5fbe0d219b360d1e8d36c7bd",
+          "installedSha256": "9042531f86285635d58a208ba5024d526fe86b9c5fbe0d219b360d1e8d36c7bd",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": true
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "long-label",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 21312,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "6eab0cc9ef86cf3bb1642b1924d24453624c4cd8bb7960095e2ee07ce3bc6b1c",
+          "installedSha256": "6eab0cc9ef86cf3bb1642b1924d24453624c4cd8bb7960095e2ee07ce3bc6b1c",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "c90b197b5cd1b7c8edc720c6bd8301692f45689cd8539204b615a3087a779c47",
+          "installedSha256": "c90b197b5cd1b7c8edc720c6bd8301692f45689cd8539204b615a3087a779c47",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 0,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "rtl-off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "b1aa30d34aa944a932254fc01a23c75c359786b105704bad6c1142f868f22f7f",
+          "installedSha256": "b1aa30d34aa944a932254fc01a23c75c359786b105704bad6c1142f868f22f7f",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "031d62da3f1a6577f13cf1e36342a1820c941f34582a330991c02c9abe3c1174",
+          "installedSha256": "031d62da3f1a6577f13cf1e36342a1820c941f34582a330991c02c9abe3c1174",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "rtl-on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "c6684a3aceef88b479d96d5dd3402c6562580375de8cd21004d4a7ce20314984",
+          "installedSha256": "c6684a3aceef88b479d96d5dd3402c6562580375de8cd21004d4a7ce20314984",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "031d62da3f1a6577f13cf1e36342a1820c941f34582a330991c02c9abe3c1174",
+          "installedSha256": "031d62da3f1a6577f13cf1e36342a1820c941f34582a330991c02c9abe3c1174",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "scaled",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "6eab0cc9ef86cf3bb1642b1924d24453624c4cd8bb7960095e2ee07ce3bc6b1c",
+          "installedSha256": "6eab0cc9ef86cf3bb1642b1924d24453624c4cd8bb7960095e2ee07ce3bc6b1c",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "8c8006f1bb49d77de9027eaac54902dee8516e0029e5c33a936512aefe7081e2",
+          "installedSha256": "8c8006f1bb49d77de9027eaac54902dee8516e0029e5c33a936512aefe7081e2",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "light",
+      "state": "custom-hooks",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "2efa493f0359243f5198dfb2c038ddfcc53af5793137e578d47b189b8afd61d3",
+          "installedSha256": "2efa493f0359243f5198dfb2c038ddfcc53af5793137e578d47b189b8afd61d3",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "d229ba48a4998a53182b8176d4b875ce28a3cdd1fd2a0e1702f4e2b5488b0f03",
+          "installedSha256": "d229ba48a4998a53182b8176d4b875ce28a3cdd1fd2a0e1702f4e2b5488b0f03",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 16,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "3bac12a971e26a4eea040393dcd40ba3d96df654f028985e5df1d45eb67c1703",
+          "installedSha256": "3bac12a971e26a4eea040393dcd40ba3d96df654f028985e5df1d45eb67c1703",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "17670799d1ddf0bbbaab6fd5875e3d3a662da8381fd7b79b21233221dedf2f4d",
+          "installedSha256": "17670799d1ddf0bbbaab6fd5875e3d3a662da8381fd7b79b21233221dedf2f4d",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "8dfb1f82748440e494399f38097f48694f6ed3dd61afa66f3ae501823946a0f3",
+          "installedSha256": "8dfb1f82748440e494399f38097f48694f6ed3dd61afa66f3ae501823946a0f3",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "17670799d1ddf0bbbaab6fd5875e3d3a662da8381fd7b79b21233221dedf2f4d",
+          "installedSha256": "17670799d1ddf0bbbaab6fd5875e3d3a662da8381fd7b79b21233221dedf2f4d",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "hover-off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "e1f7c59ffba93c66dc60cb5300602646d55d20f3d5e2c1a04760d1d23e78a5c2",
+          "installedSha256": "e1f7c59ffba93c66dc60cb5300602646d55d20f3d5e2c1a04760d1d23e78a5c2",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "17670799d1ddf0bbbaab6fd5875e3d3a662da8381fd7b79b21233221dedf2f4d",
+          "installedSha256": "17670799d1ddf0bbbaab6fd5875e3d3a662da8381fd7b79b21233221dedf2f4d",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "hover-on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "e7dd16d8d7da498618341a7c0c89d86888c49c0cea4baa6dc422d6c5ed820197",
+          "installedSha256": "e7dd16d8d7da498618341a7c0c89d86888c49c0cea4baa6dc422d6c5ed820197",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "17670799d1ddf0bbbaab6fd5875e3d3a662da8381fd7b79b21233221dedf2f4d",
+          "installedSha256": "17670799d1ddf0bbbaab6fd5875e3d3a662da8381fd7b79b21233221dedf2f4d",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "focus-off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "361f859b907a168ec941eb2f414627264eec4b986df90d46967f754f9e7982bd",
+          "installedSha256": "361f859b907a168ec941eb2f414627264eec4b986df90d46967f754f9e7982bd",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "17670799d1ddf0bbbaab6fd5875e3d3a662da8381fd7b79b21233221dedf2f4d",
+          "installedSha256": "17670799d1ddf0bbbaab6fd5875e3d3a662da8381fd7b79b21233221dedf2f4d",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "focus-on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "bf110c76fa5097a30f14ce7586cc8592d4c2a41458bc107d3deb79110b832c1e",
+          "installedSha256": "bf110c76fa5097a30f14ce7586cc8592d4c2a41458bc107d3deb79110b832c1e",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "17670799d1ddf0bbbaab6fd5875e3d3a662da8381fd7b79b21233221dedf2f4d",
+          "installedSha256": "17670799d1ddf0bbbaab6fd5875e3d3a662da8381fd7b79b21233221dedf2f4d",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "disabled-off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "64fcec67a74b86675a98332e8d48d90ff2617b6f50258f053d415a574fcb6e8f",
+          "installedSha256": "64fcec67a74b86675a98332e8d48d90ff2617b6f50258f053d415a574fcb6e8f",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "1e505de915be2205115f609db1c4be3be094365117553a7192478c02007fe20a",
+          "installedSha256": "1e505de915be2205115f609db1c4be3be094365117553a7192478c02007fe20a",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "disabled-on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "8bbf63aca65fd9380347ae04e64be0daf396dfc684eba79e131db937f5d0666f",
+          "installedSha256": "8bbf63aca65fd9380347ae04e64be0daf396dfc684eba79e131db937f5d0666f",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "1e505de915be2205115f609db1c4be3be094365117553a7192478c02007fe20a",
+          "installedSha256": "1e505de915be2205115f609db1c4be3be094365117553a7192478c02007fe20a",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "required",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "3bac12a971e26a4eea040393dcd40ba3d96df654f028985e5df1d45eb67c1703",
+          "installedSha256": "3bac12a971e26a4eea040393dcd40ba3d96df654f028985e5df1d45eb67c1703",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "e18aaca117174f6ee0db3566098a009804e4c3d3bd717f41d8a0e14f315aafe5",
+          "installedSha256": "e18aaca117174f6ee0db3566098a009804e4c3d3bd717f41d8a0e14f315aafe5",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "hidden-label",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "3bac12a971e26a4eea040393dcd40ba3d96df654f028985e5df1d45eb67c1703",
+          "installedSha256": "3bac12a971e26a4eea040393dcd40ba3d96df654f028985e5df1d45eb67c1703",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "hint",
+      "whole": {
+        "sameDimensions": false,
+        "exact": false,
+        "original": {
+          "width": 296,
+          "height": 47
+        },
+        "actual": {
+          "width": 296,
+          "height": 67
+        }
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "3bac12a971e26a4eea040393dcd40ba3d96df654f028985e5df1d45eb67c1703",
+          "installedSha256": "3bac12a971e26a4eea040393dcd40ba3d96df654f028985e5df1d45eb67c1703",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "17670799d1ddf0bbbaab6fd5875e3d3a662da8381fd7b79b21233221dedf2f4d",
+          "installedSha256": "17670799d1ddf0bbbaab6fd5875e3d3a662da8381fd7b79b21233221dedf2f4d",
+          "exact": true
+        },
+        {
+          "name": "hint",
+          "originalSha256": "8b8e8ad603ba58ccb404a7142d6436ba986c06ef8159d4abfd111644845bbe70",
+          "installedSha256": "8b8e8ad603ba58ccb404a7142d6436ba986c06ef8159d4abfd111644845bbe70",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": true
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "long-label",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 21312,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "3bac12a971e26a4eea040393dcd40ba3d96df654f028985e5df1d45eb67c1703",
+          "installedSha256": "3bac12a971e26a4eea040393dcd40ba3d96df654f028985e5df1d45eb67c1703",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "bcc6d7a470d93ce57350acfb09fe86676dc2665fd5a28678efecde84559f4dd2",
+          "installedSha256": "bcc6d7a470d93ce57350acfb09fe86676dc2665fd5a28678efecde84559f4dd2",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 0,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "rtl-off",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "bb219232c520cf3dc161734bfa8c1535f6f4dea6150eedc95db3b8f827d98516",
+          "installedSha256": "bb219232c520cf3dc161734bfa8c1535f6f4dea6150eedc95db3b8f827d98516",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "7a0ccb187f27065c6fce272755ca90511c5a6f4e7a6d2e817d363d70a096314f",
+          "installedSha256": "7a0ccb187f27065c6fce272755ca90511c5a6f4e7a6d2e817d363d70a096314f",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "rtl-on",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "3f168d0a4b26ad502c7277a4e4965ab3812cee3524efedf12247c012f937171f",
+          "installedSha256": "3f168d0a4b26ad502c7277a4e4965ab3812cee3524efedf12247c012f937171f",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "7a0ccb187f27065c6fce272755ca90511c5a6f4e7a6d2e817d363d70a096314f",
+          "installedSha256": "7a0ccb187f27065c6fce272755ca90511c5a6f4e7a6d2e817d363d70a096314f",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "scaled",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "3bac12a971e26a4eea040393dcd40ba3d96df654f028985e5df1d45eb67c1703",
+          "installedSha256": "3bac12a971e26a4eea040393dcd40ba3d96df654f028985e5df1d45eb67c1703",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "a67a4d609258d524b034fa24167e001ffbd11fa5edf5736cb848e8ff0ffbf492",
+          "installedSha256": "a67a4d609258d524b034fa24167e001ffbd11fa5edf5736cb848e8ff0ffbf492",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 20,
+        "helpFollowsReservedRow": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "theme": "dark",
+      "state": "custom-hooks",
+      "whole": {
+        "sameDimensions": true,
+        "pixels": 13024,
+        "changedPixels": 0,
+        "peakChannelDelta": 0,
+        "meanChannelDelta": 0,
+        "changedFraction": 0,
+        "alphaChanges": 0,
+        "exact": true,
+        "accepted": true
+      },
+      "parts": [
+        {
+          "name": "track-and-focus",
+          "originalSha256": "a35f442b6673dabbca7a9e057743e51c9637c1653c8f99c1445d8988505b360f",
+          "installedSha256": "a35f442b6673dabbca7a9e057743e51c9637c1653c8f99c1445d8988505b360f",
+          "exact": true
+        },
+        {
+          "name": "label",
+          "originalSha256": "7d88783dde290396365f4738d2ddc2246d44bf5cb7f90aa6b6d744ba19e62c1a",
+          "installedSha256": "7d88783dde290396365f4738d2ddc2246d44bf5cb7f90aa6b6d744ba19e62c1a",
+          "exact": true
+        }
+      ],
+      "intentionalDifference": {
+        "minimumNativeTarget": 44,
+        "originalNativeTarget": {
+          "width": 12,
+          "height": 12
+        },
+        "reservedRowDeltaCssPx": 16,
+        "helpFollowsReservedRow": false
+      }
+    }
+  ],
+  "originalRepeatability": {
+    "upstream": "Home Assistant frontend 20261028.8 / WebAwesome 3.14.0-ha.2",
+    "sourceRevision": "aacd9cd40e48bb9365c67a697f268755bed022f1",
+    "sourceManifestSha256": "64b2cba69441731f5ab1c926a0dc21b339ba370c8d4d9014b38a1249529a9e4c",
+    "originalSourceFiles": 13,
+    "platform": "Linux ARM64",
+    "chromium": "156.0.8078.4",
+    "playwrightImage": "mcr.microsoft.com/playwright@sha256:f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+    "method": "Two separate pages running only the same unmodified HA Switch renderer, shared 296px card, pinned local fonts and zero-motion capture context. Five cycles of six states in two themes; each raw frame settles through the existing three-frame capture helper. Giving both pages foreground status did not remove the variation. No SDK renderer participates.",
+    "observations": {
+      "samples": 60,
+      "differingSamples": 8,
+      "differingState": "hover-on",
+      "peakRgbChannelDelta": 1,
+      "changedPixelsLight": 61,
+      "changedPixelsDark": 37,
+      "alphaChanges": 0,
+      "earlierSeparateCampaign": {
+        "samples": 60,
+        "differingSamples": 7,
+        "sameBounds": true
+      }
+    },
+    "policy": "Only Linux Chromium hover-on whole/track regions allow the observed <=1 RGB channel and <=61 light / <=37 dark changed pixels, with exact dimensions and zero alpha drift. Labels and all other states/engines retain exact equality. No masking, resampling, blur or source-image editing. All legacy visual gates remain unchanged.",
+    "samples": [
+      {
+        "theme": "light",
+        "run": 0,
+        "state": "off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "15b14792871a86da36dfe1423f24392071f0f4e87e99a90e55e17e614313a22a",
+        "originalBSha256": "15b14792871a86da36dfe1423f24392071f0f4e87e99a90e55e17e614313a22a"
+      },
+      {
+        "theme": "light",
+        "run": 0,
+        "state": "on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "2a7285e1ece985e08c38050581a33741a70e2be8d8c00a2c695070caae490224",
+        "originalBSha256": "2a7285e1ece985e08c38050581a33741a70e2be8d8c00a2c695070caae490224"
+      },
+      {
+        "theme": "light",
+        "run": 0,
+        "state": "hover-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "6a02187083421ed84858a51f4a69885336ccb4e00fff39e717312e2c10766de2",
+        "originalBSha256": "6a02187083421ed84858a51f4a69885336ccb4e00fff39e717312e2c10766de2"
+      },
+      {
+        "theme": "light",
+        "run": 0,
+        "state": "hover-on",
+        "pngExact": false,
+        "changed": 61,
+        "peak": 1,
+        "originalASha256": "179375c9f820e786f2c6dd13c88de9d8ba0a93f5142c79515d5b4a1a77a5b946",
+        "originalBSha256": "16bd99d9ad7770189d90b3d4cab64281fad8b5166e3621793bddc460069ed18e"
+      },
+      {
+        "theme": "light",
+        "run": 0,
+        "state": "focus-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "2e1fa41f8a47c38c9586ac3102504bbcc8514bc95e489f67f4538470a67f3bf3",
+        "originalBSha256": "2e1fa41f8a47c38c9586ac3102504bbcc8514bc95e489f67f4538470a67f3bf3"
+      },
+      {
+        "theme": "light",
+        "run": 0,
+        "state": "focus-on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "3d6cbd10a564fc487e735bb67c0dcd3fb46eb03fa6126a02f1d09dc93db8d1cb",
+        "originalBSha256": "3d6cbd10a564fc487e735bb67c0dcd3fb46eb03fa6126a02f1d09dc93db8d1cb"
+      },
+      {
+        "theme": "light",
+        "run": 1,
+        "state": "off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "15b14792871a86da36dfe1423f24392071f0f4e87e99a90e55e17e614313a22a",
+        "originalBSha256": "15b14792871a86da36dfe1423f24392071f0f4e87e99a90e55e17e614313a22a"
+      },
+      {
+        "theme": "light",
+        "run": 1,
+        "state": "on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "2a7285e1ece985e08c38050581a33741a70e2be8d8c00a2c695070caae490224",
+        "originalBSha256": "2a7285e1ece985e08c38050581a33741a70e2be8d8c00a2c695070caae490224"
+      },
+      {
+        "theme": "light",
+        "run": 1,
+        "state": "hover-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "6a02187083421ed84858a51f4a69885336ccb4e00fff39e717312e2c10766de2",
+        "originalBSha256": "6a02187083421ed84858a51f4a69885336ccb4e00fff39e717312e2c10766de2"
+      },
+      {
+        "theme": "light",
+        "run": 1,
+        "state": "hover-on",
+        "pngExact": false,
+        "changed": 61,
+        "peak": 1,
+        "originalASha256": "179375c9f820e786f2c6dd13c88de9d8ba0a93f5142c79515d5b4a1a77a5b946",
+        "originalBSha256": "16bd99d9ad7770189d90b3d4cab64281fad8b5166e3621793bddc460069ed18e"
+      },
+      {
+        "theme": "light",
+        "run": 1,
+        "state": "focus-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "2e1fa41f8a47c38c9586ac3102504bbcc8514bc95e489f67f4538470a67f3bf3",
+        "originalBSha256": "2e1fa41f8a47c38c9586ac3102504bbcc8514bc95e489f67f4538470a67f3bf3"
+      },
+      {
+        "theme": "light",
+        "run": 1,
+        "state": "focus-on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "3d6cbd10a564fc487e735bb67c0dcd3fb46eb03fa6126a02f1d09dc93db8d1cb",
+        "originalBSha256": "3d6cbd10a564fc487e735bb67c0dcd3fb46eb03fa6126a02f1d09dc93db8d1cb"
+      },
+      {
+        "theme": "light",
+        "run": 2,
+        "state": "off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "15b14792871a86da36dfe1423f24392071f0f4e87e99a90e55e17e614313a22a",
+        "originalBSha256": "15b14792871a86da36dfe1423f24392071f0f4e87e99a90e55e17e614313a22a"
+      },
+      {
+        "theme": "light",
+        "run": 2,
+        "state": "on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "2a7285e1ece985e08c38050581a33741a70e2be8d8c00a2c695070caae490224",
+        "originalBSha256": "2a7285e1ece985e08c38050581a33741a70e2be8d8c00a2c695070caae490224"
+      },
+      {
+        "theme": "light",
+        "run": 2,
+        "state": "hover-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "6a02187083421ed84858a51f4a69885336ccb4e00fff39e717312e2c10766de2",
+        "originalBSha256": "6a02187083421ed84858a51f4a69885336ccb4e00fff39e717312e2c10766de2"
+      },
+      {
+        "theme": "light",
+        "run": 2,
+        "state": "hover-on",
+        "pngExact": false,
+        "changed": 61,
+        "peak": 1,
+        "originalASha256": "179375c9f820e786f2c6dd13c88de9d8ba0a93f5142c79515d5b4a1a77a5b946",
+        "originalBSha256": "16bd99d9ad7770189d90b3d4cab64281fad8b5166e3621793bddc460069ed18e"
+      },
+      {
+        "theme": "light",
+        "run": 2,
+        "state": "focus-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "2e1fa41f8a47c38c9586ac3102504bbcc8514bc95e489f67f4538470a67f3bf3",
+        "originalBSha256": "2e1fa41f8a47c38c9586ac3102504bbcc8514bc95e489f67f4538470a67f3bf3"
+      },
+      {
+        "theme": "light",
+        "run": 2,
+        "state": "focus-on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "3d6cbd10a564fc487e735bb67c0dcd3fb46eb03fa6126a02f1d09dc93db8d1cb",
+        "originalBSha256": "3d6cbd10a564fc487e735bb67c0dcd3fb46eb03fa6126a02f1d09dc93db8d1cb"
+      },
+      {
+        "theme": "light",
+        "run": 3,
+        "state": "off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "15b14792871a86da36dfe1423f24392071f0f4e87e99a90e55e17e614313a22a",
+        "originalBSha256": "15b14792871a86da36dfe1423f24392071f0f4e87e99a90e55e17e614313a22a"
+      },
+      {
+        "theme": "light",
+        "run": 3,
+        "state": "on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "2a7285e1ece985e08c38050581a33741a70e2be8d8c00a2c695070caae490224",
+        "originalBSha256": "2a7285e1ece985e08c38050581a33741a70e2be8d8c00a2c695070caae490224"
+      },
+      {
+        "theme": "light",
+        "run": 3,
+        "state": "hover-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "6a02187083421ed84858a51f4a69885336ccb4e00fff39e717312e2c10766de2",
+        "originalBSha256": "6a02187083421ed84858a51f4a69885336ccb4e00fff39e717312e2c10766de2"
+      },
+      {
+        "theme": "light",
+        "run": 3,
+        "state": "hover-on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "179375c9f820e786f2c6dd13c88de9d8ba0a93f5142c79515d5b4a1a77a5b946",
+        "originalBSha256": "179375c9f820e786f2c6dd13c88de9d8ba0a93f5142c79515d5b4a1a77a5b946"
+      },
+      {
+        "theme": "light",
+        "run": 3,
+        "state": "focus-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "2e1fa41f8a47c38c9586ac3102504bbcc8514bc95e489f67f4538470a67f3bf3",
+        "originalBSha256": "2e1fa41f8a47c38c9586ac3102504bbcc8514bc95e489f67f4538470a67f3bf3"
+      },
+      {
+        "theme": "light",
+        "run": 3,
+        "state": "focus-on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "3d6cbd10a564fc487e735bb67c0dcd3fb46eb03fa6126a02f1d09dc93db8d1cb",
+        "originalBSha256": "3d6cbd10a564fc487e735bb67c0dcd3fb46eb03fa6126a02f1d09dc93db8d1cb"
+      },
+      {
+        "theme": "light",
+        "run": 4,
+        "state": "off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "15b14792871a86da36dfe1423f24392071f0f4e87e99a90e55e17e614313a22a",
+        "originalBSha256": "15b14792871a86da36dfe1423f24392071f0f4e87e99a90e55e17e614313a22a"
+      },
+      {
+        "theme": "light",
+        "run": 4,
+        "state": "on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "2a7285e1ece985e08c38050581a33741a70e2be8d8c00a2c695070caae490224",
+        "originalBSha256": "2a7285e1ece985e08c38050581a33741a70e2be8d8c00a2c695070caae490224"
+      },
+      {
+        "theme": "light",
+        "run": 4,
+        "state": "hover-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "6a02187083421ed84858a51f4a69885336ccb4e00fff39e717312e2c10766de2",
+        "originalBSha256": "6a02187083421ed84858a51f4a69885336ccb4e00fff39e717312e2c10766de2"
+      },
+      {
+        "theme": "light",
+        "run": 4,
+        "state": "hover-on",
+        "pngExact": false,
+        "changed": 61,
+        "peak": 1,
+        "originalASha256": "179375c9f820e786f2c6dd13c88de9d8ba0a93f5142c79515d5b4a1a77a5b946",
+        "originalBSha256": "16bd99d9ad7770189d90b3d4cab64281fad8b5166e3621793bddc460069ed18e"
+      },
+      {
+        "theme": "light",
+        "run": 4,
+        "state": "focus-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "2e1fa41f8a47c38c9586ac3102504bbcc8514bc95e489f67f4538470a67f3bf3",
+        "originalBSha256": "2e1fa41f8a47c38c9586ac3102504bbcc8514bc95e489f67f4538470a67f3bf3"
+      },
+      {
+        "theme": "light",
+        "run": 4,
+        "state": "focus-on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "3d6cbd10a564fc487e735bb67c0dcd3fb46eb03fa6126a02f1d09dc93db8d1cb",
+        "originalBSha256": "3d6cbd10a564fc487e735bb67c0dcd3fb46eb03fa6126a02f1d09dc93db8d1cb"
+      },
+      {
+        "theme": "dark",
+        "run": 0,
+        "state": "off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "8059cb054cb408abba1fd10d87763ecf6a820c52b017cedbce2ef86b2e745e25",
+        "originalBSha256": "8059cb054cb408abba1fd10d87763ecf6a820c52b017cedbce2ef86b2e745e25"
+      },
+      {
+        "theme": "dark",
+        "run": 0,
+        "state": "on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "d5dd1f7307bfeaf8384d8ba7a6083fe74f11ad46fbbb7027dd8cfe4d5f98e07b",
+        "originalBSha256": "d5dd1f7307bfeaf8384d8ba7a6083fe74f11ad46fbbb7027dd8cfe4d5f98e07b"
+      },
+      {
+        "theme": "dark",
+        "run": 0,
+        "state": "hover-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "df5f1376542353d3ccb9deeb81aa651d89b2d4f7fae44e8570fa5c954abdc958",
+        "originalBSha256": "df5f1376542353d3ccb9deeb81aa651d89b2d4f7fae44e8570fa5c954abdc958"
+      },
+      {
+        "theme": "dark",
+        "run": 0,
+        "state": "hover-on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "77e7872091f66fa17fffc450b055f60fe01c925fbd4abe8478ea19aa092e1d11",
+        "originalBSha256": "77e7872091f66fa17fffc450b055f60fe01c925fbd4abe8478ea19aa092e1d11"
+      },
+      {
+        "theme": "dark",
+        "run": 0,
+        "state": "focus-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "abff5d2fdc1abbd8c7c09b8dc45d6f0d63a9303d5d3c09d3a461a3c0347a70d8",
+        "originalBSha256": "abff5d2fdc1abbd8c7c09b8dc45d6f0d63a9303d5d3c09d3a461a3c0347a70d8"
+      },
+      {
+        "theme": "dark",
+        "run": 0,
+        "state": "focus-on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "4cd659c8c766a9f9c8a560af5c8c3fed3a4218f81265be6240603fa5126d0bcc",
+        "originalBSha256": "4cd659c8c766a9f9c8a560af5c8c3fed3a4218f81265be6240603fa5126d0bcc"
+      },
+      {
+        "theme": "dark",
+        "run": 1,
+        "state": "off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "8059cb054cb408abba1fd10d87763ecf6a820c52b017cedbce2ef86b2e745e25",
+        "originalBSha256": "8059cb054cb408abba1fd10d87763ecf6a820c52b017cedbce2ef86b2e745e25"
+      },
+      {
+        "theme": "dark",
+        "run": 1,
+        "state": "on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "d5dd1f7307bfeaf8384d8ba7a6083fe74f11ad46fbbb7027dd8cfe4d5f98e07b",
+        "originalBSha256": "d5dd1f7307bfeaf8384d8ba7a6083fe74f11ad46fbbb7027dd8cfe4d5f98e07b"
+      },
+      {
+        "theme": "dark",
+        "run": 1,
+        "state": "hover-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "df5f1376542353d3ccb9deeb81aa651d89b2d4f7fae44e8570fa5c954abdc958",
+        "originalBSha256": "df5f1376542353d3ccb9deeb81aa651d89b2d4f7fae44e8570fa5c954abdc958"
+      },
+      {
+        "theme": "dark",
+        "run": 1,
+        "state": "hover-on",
+        "pngExact": false,
+        "changed": 37,
+        "peak": 1,
+        "originalASha256": "58c97e5042ec9ac7982ddae8d3f4b7055eaa3a7887a3428924b8443bf52ce1a1",
+        "originalBSha256": "77e7872091f66fa17fffc450b055f60fe01c925fbd4abe8478ea19aa092e1d11"
+      },
+      {
+        "theme": "dark",
+        "run": 1,
+        "state": "focus-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "abff5d2fdc1abbd8c7c09b8dc45d6f0d63a9303d5d3c09d3a461a3c0347a70d8",
+        "originalBSha256": "abff5d2fdc1abbd8c7c09b8dc45d6f0d63a9303d5d3c09d3a461a3c0347a70d8"
+      },
+      {
+        "theme": "dark",
+        "run": 1,
+        "state": "focus-on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "4cd659c8c766a9f9c8a560af5c8c3fed3a4218f81265be6240603fa5126d0bcc",
+        "originalBSha256": "4cd659c8c766a9f9c8a560af5c8c3fed3a4218f81265be6240603fa5126d0bcc"
+      },
+      {
+        "theme": "dark",
+        "run": 2,
+        "state": "off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "8059cb054cb408abba1fd10d87763ecf6a820c52b017cedbce2ef86b2e745e25",
+        "originalBSha256": "8059cb054cb408abba1fd10d87763ecf6a820c52b017cedbce2ef86b2e745e25"
+      },
+      {
+        "theme": "dark",
+        "run": 2,
+        "state": "on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "d5dd1f7307bfeaf8384d8ba7a6083fe74f11ad46fbbb7027dd8cfe4d5f98e07b",
+        "originalBSha256": "d5dd1f7307bfeaf8384d8ba7a6083fe74f11ad46fbbb7027dd8cfe4d5f98e07b"
+      },
+      {
+        "theme": "dark",
+        "run": 2,
+        "state": "hover-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "df5f1376542353d3ccb9deeb81aa651d89b2d4f7fae44e8570fa5c954abdc958",
+        "originalBSha256": "df5f1376542353d3ccb9deeb81aa651d89b2d4f7fae44e8570fa5c954abdc958"
+      },
+      {
+        "theme": "dark",
+        "run": 2,
+        "state": "hover-on",
+        "pngExact": false,
+        "changed": 37,
+        "peak": 1,
+        "originalASha256": "58c97e5042ec9ac7982ddae8d3f4b7055eaa3a7887a3428924b8443bf52ce1a1",
+        "originalBSha256": "77e7872091f66fa17fffc450b055f60fe01c925fbd4abe8478ea19aa092e1d11"
+      },
+      {
+        "theme": "dark",
+        "run": 2,
+        "state": "focus-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "abff5d2fdc1abbd8c7c09b8dc45d6f0d63a9303d5d3c09d3a461a3c0347a70d8",
+        "originalBSha256": "abff5d2fdc1abbd8c7c09b8dc45d6f0d63a9303d5d3c09d3a461a3c0347a70d8"
+      },
+      {
+        "theme": "dark",
+        "run": 2,
+        "state": "focus-on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "4cd659c8c766a9f9c8a560af5c8c3fed3a4218f81265be6240603fa5126d0bcc",
+        "originalBSha256": "4cd659c8c766a9f9c8a560af5c8c3fed3a4218f81265be6240603fa5126d0bcc"
+      },
+      {
+        "theme": "dark",
+        "run": 3,
+        "state": "off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "8059cb054cb408abba1fd10d87763ecf6a820c52b017cedbce2ef86b2e745e25",
+        "originalBSha256": "8059cb054cb408abba1fd10d87763ecf6a820c52b017cedbce2ef86b2e745e25"
+      },
+      {
+        "theme": "dark",
+        "run": 3,
+        "state": "on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "d5dd1f7307bfeaf8384d8ba7a6083fe74f11ad46fbbb7027dd8cfe4d5f98e07b",
+        "originalBSha256": "d5dd1f7307bfeaf8384d8ba7a6083fe74f11ad46fbbb7027dd8cfe4d5f98e07b"
+      },
+      {
+        "theme": "dark",
+        "run": 3,
+        "state": "hover-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "df5f1376542353d3ccb9deeb81aa651d89b2d4f7fae44e8570fa5c954abdc958",
+        "originalBSha256": "df5f1376542353d3ccb9deeb81aa651d89b2d4f7fae44e8570fa5c954abdc958"
+      },
+      {
+        "theme": "dark",
+        "run": 3,
+        "state": "hover-on",
+        "pngExact": false,
+        "changed": 37,
+        "peak": 1,
+        "originalASha256": "58c97e5042ec9ac7982ddae8d3f4b7055eaa3a7887a3428924b8443bf52ce1a1",
+        "originalBSha256": "77e7872091f66fa17fffc450b055f60fe01c925fbd4abe8478ea19aa092e1d11"
+      },
+      {
+        "theme": "dark",
+        "run": 3,
+        "state": "focus-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "abff5d2fdc1abbd8c7c09b8dc45d6f0d63a9303d5d3c09d3a461a3c0347a70d8",
+        "originalBSha256": "abff5d2fdc1abbd8c7c09b8dc45d6f0d63a9303d5d3c09d3a461a3c0347a70d8"
+      },
+      {
+        "theme": "dark",
+        "run": 3,
+        "state": "focus-on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "4cd659c8c766a9f9c8a560af5c8c3fed3a4218f81265be6240603fa5126d0bcc",
+        "originalBSha256": "4cd659c8c766a9f9c8a560af5c8c3fed3a4218f81265be6240603fa5126d0bcc"
+      },
+      {
+        "theme": "dark",
+        "run": 4,
+        "state": "off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "8059cb054cb408abba1fd10d87763ecf6a820c52b017cedbce2ef86b2e745e25",
+        "originalBSha256": "8059cb054cb408abba1fd10d87763ecf6a820c52b017cedbce2ef86b2e745e25"
+      },
+      {
+        "theme": "dark",
+        "run": 4,
+        "state": "on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "d5dd1f7307bfeaf8384d8ba7a6083fe74f11ad46fbbb7027dd8cfe4d5f98e07b",
+        "originalBSha256": "d5dd1f7307bfeaf8384d8ba7a6083fe74f11ad46fbbb7027dd8cfe4d5f98e07b"
+      },
+      {
+        "theme": "dark",
+        "run": 4,
+        "state": "hover-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "df5f1376542353d3ccb9deeb81aa651d89b2d4f7fae44e8570fa5c954abdc958",
+        "originalBSha256": "df5f1376542353d3ccb9deeb81aa651d89b2d4f7fae44e8570fa5c954abdc958"
+      },
+      {
+        "theme": "dark",
+        "run": 4,
+        "state": "hover-on",
+        "pngExact": false,
+        "changed": 37,
+        "peak": 1,
+        "originalASha256": "58c97e5042ec9ac7982ddae8d3f4b7055eaa3a7887a3428924b8443bf52ce1a1",
+        "originalBSha256": "77e7872091f66fa17fffc450b055f60fe01c925fbd4abe8478ea19aa092e1d11"
+      },
+      {
+        "theme": "dark",
+        "run": 4,
+        "state": "focus-off",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "abff5d2fdc1abbd8c7c09b8dc45d6f0d63a9303d5d3c09d3a461a3c0347a70d8",
+        "originalBSha256": "abff5d2fdc1abbd8c7c09b8dc45d6f0d63a9303d5d3c09d3a461a3c0347a70d8"
+      },
+      {
+        "theme": "dark",
+        "run": 4,
+        "state": "focus-on",
+        "pngExact": true,
+        "changed": 0,
+        "peak": 0,
+        "originalASha256": "4cd659c8c766a9f9c8a560af5c8c3fed3a4218f81265be6240603fa5126d0bcc",
+        "originalBSha256": "4cd659c8c766a9f9c8a560af5c8c3fed3a4218f81265be6240603fa5126d0bcc"
+      }
+    ]
+  },
+  "linuxQualification": {
+    "source": "Isolated Linux ARM64 copy of aacd9cd plus only the reference-comparison fix; exact published package archives retained",
+    "states": 96,
+    "paintRegions": 192,
+    "exactPaintRegions": 192,
+    "exactWholeFrames": 90,
+    "documentedHintFlowDifferences": 6,
+    "engines": [
+      {
+        "engine": "chromium",
+        "version": "156.0.8078.80",
+        "behavior": {
+          "nativeSwitchRole": true,
+          "spaceAndDirectionalKeys": true,
+          "enterDoesNotSubmit": true,
+          "controlledCancellation": true,
+          "requiredValidation": true,
+          "namedForm": true,
+          "disabled": {
+            "native": true,
+            "entries": []
+          },
+          "fieldsetDisabled": true,
+          "firstLegendEnabled": true,
+          "reset": {
+            "checked": true,
+            "entries": [
+              [
+                "alerts",
+                "on"
+              ]
+            ]
+          },
+          "restored": false,
+          "autocomplete": true
+        },
+        "errors": [],
+        "external": []
+      },
+      {
+        "engine": "firefox",
+        "version": "157.0",
+        "behavior": {
+          "nativeSwitchRole": true,
+          "spaceAndDirectionalKeys": true,
+          "enterDoesNotSubmit": true,
+          "controlledCancellation": true,
+          "requiredValidation": true,
+          "namedForm": true,
+          "disabled": {
+            "native": true,
+            "entries": []
+          },
+          "fieldsetDisabled": true,
+          "firstLegendEnabled": true,
+          "reset": {
+            "checked": true,
+            "entries": [
+              [
+                "alerts",
+                "on"
+              ]
+            ]
+          },
+          "restored": false,
+          "autocomplete": true
+        },
+        "errors": [],
+        "external": []
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "behavior": {
+          "nativeSwitchRole": true,
+          "spaceAndDirectionalKeys": true,
+          "enterDoesNotSubmit": true,
+          "controlledCancellation": true,
+          "requiredValidation": true,
+          "namedForm": true,
+          "disabled": {
+            "native": true,
+            "entries": []
+          },
+          "fieldsetDisabled": true,
+          "firstLegendEnabled": true,
+          "reset": {
+            "checked": true,
+            "entries": [
+              [
+                "alerts",
+                "on"
+              ]
+            ]
+          },
+          "restored": false,
+          "autocomplete": true
+        },
+        "errors": [],
+        "external": []
+      }
+    ],
+    "bounds": "Same-original calibration bound is enforced where the pinned Linux Chromium hover-on border varies; this particular installed run matched exactly in all paint regions.",
+    "strictCheck": "passed",
+    "sourceTestFiles": 114,
+    "sourceTests": 1866,
+    "coverage": "100% global/per-file, 111 complete and 3 empty source files; independent inventory passed",
+    "productArchives": "All five package bytes unchanged from aacd9cd; no production renderer, theme or dependency changed by this correction"
+  }
+}

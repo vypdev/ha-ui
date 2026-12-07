@@ -97,6 +97,23 @@ export async function exerciseDialogVisual(page:Page,origin:string,output:string
   if(Math.abs(actual.scrollTop-row.scrollTop)>1)local.push('scrollTop: '+actual.scrollTop+' vs '+row.scrollTop);
   const path=resolve(output,'ha-dialog-'+row.theme+'-'+config.name+'.png'),raster=await captureSettledElement(page,'#dialog-proof',path);
   const {sameBytes,agreement}=await compareVisualPng(page,original,await readFile(path));if(!agreement.accepted)local.push('Original HA dialog raster exceeds approved quantization bounds');
+  if(config.interaction==='scroll'){
+   await page.evaluate(()=>{
+    const spacer=document.createElement('div');
+    spacer.style.height='100vh';
+    document.body.append(spacer);
+   });
+   await body.evaluate(element=>{element.scrollTop=element.scrollHeight;});
+   await body.hover();
+   const before=await page.evaluate(()=>({offset:window.scrollY,canScroll:document.documentElement.scrollHeight>innerHeight+window.scrollY}));
+   assert.ok(before.canScroll,'The page behind the dialog must have room to scroll');
+   await page.mouse.wheel(0,240);
+   const after=await page.evaluate(async()=>{
+    for(let frame=0;frame<6;frame++)await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));
+    return window.scrollY;
+   });
+   assert.equal(after,before.offset,'Wheel input at the dialog boundary must stay inside the modal');
+  }
   problems.push(...local.map(problem=>row.theme+'/'+config.name+'/'+problem));results.push({platform,architecture,browser,theme:row.theme,name:config.name,identicalPixels:sameBytes,rasterAgreement:agreement,problems:local,referenceImage:row.image,raster,actual});
  }
  await writeFile(resolve(output,'ha-dialog-parity.json'),JSON.stringify({reference:'docs/evidence/ha-dialog-reference.json',scope:'Original HA dialogs compared to the compiled native renderer. Native command hit targets are measured separately from paint.',tolerance:selectorRasterTolerance,results,problems},null,2)+'\n');

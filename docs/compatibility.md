@@ -1,8 +1,9 @@
 # Compatibility and validation status
 
-The current preview covers navigation and local panels, text fields, buttons, checkboxes, typed
-selects, native dialogs, cards, rows, grids and feedback. The same renderers pass source tests and compiled package consumers
-in React, Vue, Angular and Svelte. The compiled browser journeys pass the three engines listed below.
+The native-kit branch extends the foundation controls with Settings and dashboard layouts,
+specialized controls and Home Assistant presentation components. The same renderers power
+the React, Vue, Angular and Svelte adapters. The [native-kit evidence](evidence/native-ui-kit.json)
+records the tested installed journeys, reference comparisons and open gates for each cohort.
 
 | Tool | Exact pin | Current use |
 |---|---|---|
@@ -40,8 +41,9 @@ The packed browser fixture exercises real links, panel slots, keyboard, live Spa
 and reduced motion. The four framework fixtures also exercise text field, button, checkbox,
 select, dialog, card, layout and feedback behavior. The browser-engine checks described below cover specific journeys;
 full cross-browser acceptance remains separate. The [server/client fixtures](framework-adapters.md#server-and-client-boundaries) cover the three named server frameworks.
-Complete component-family/framework fixtures, public Storybook hosting, publication and actual app adoption remain required.
-The [implemented catalog and static browser gates](storybook.md) cover only the current families.
+The [catalog and static browser gates](storybook.md) describe the branch candidate and link to
+the earlier public preview. Publication and application adoption for the native-kit candidate
+remain open.
 
 The clean package fixture derives its runtime-only graph and integrity records from the reviewed
 workspace lock, binds the actual tarball's integrity, and installs offline with a frozen lock. A fresh
