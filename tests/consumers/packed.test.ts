@@ -169,8 +169,12 @@ import {cardState,type CardHeadingLevel} from '@vypdev/ha-ui/card-contracts';
 import {gridState,rowState,type GridState} from '@vypdev/ha-ui/layout-contracts';
 import {feedbackState,type FeedbackState} from '@vypdev/ha-ui/feedback-contracts';
 import {subscribeHomeAssistantCondition,type ConditionAbortSignal} from '@vypdev/ha-ui';
+import {compileHomeAssistantVisibility,watchHomeAssistantVisibility,type HomeAssistantVisibilitySnapshot} from '@vypdev/ha-ui/visibility-live';
 const lifecycle:ConditionAbortSignal={aborted:false,addEventListener(){},removeEventListener(){}};
 await (await subscribeHomeAssistantCondition({subscribeMessage:async()=>()=>{}},{condition:'template'},()=>{},lifecycle))();
+const live=watchHomeAssistantVisibility({plan:compileHomeAssistantVisibility([{condition:'screen'}]),
+  evaluateClient:()=>true,onResult:(snapshot:HomeAssistantVisibilitySnapshot)=>{if(snapshot.visibility!=='visible')throw Error('Expected local visibility');}});
+await live.dispose();
 const feedback:FeedbackState=feedbackState({kind:'empty',title:'No tasks'});if(feedback.kind!=='empty')throw Error('Expected pure feedback contract');
 const layout:GridState=gridState({columns:3,minColumnWidth:150});if(layout.columns!==3||rowState({label:'Inspect'}).description!=='')throw Error('Expected pure layout contract');
 const heading:CardHeadingLevel=3;if(cardState({title:'Household tasks',headingLevel:heading}).headingLevel!==heading)throw Error('Expected pure card contract');
@@ -229,13 +233,21 @@ import {dialogState,dialogRequestDetail} from '@vypdev/ha-ui/dialog-contracts';
 import {cardState} from '@vypdev/ha-ui/card-contracts';
 import {gridState,rowState} from '@vypdev/ha-ui/layout-contracts';
 import {feedbackState} from '@vypdev/ha-ui/feedback-contracts';
-import {testHomeAssistantCondition as publicConditionTest,visibilityEditorState as publicVisibility} from '@vypdev/ha-ui';
+import {compileHomeAssistantVisibility as publicVisibilityPlan,testHomeAssistantCondition as publicConditionTest,visibilityEditorState as publicVisibility} from '@vypdev/ha-ui';
 import {subscribeHomeAssistantCondition,testHomeAssistantCondition,visibilityEditorState} from '@vypdev/ha-ui/visibility-contracts';
+import {compileHomeAssistantVisibility,watchHomeAssistantVisibility} from '@vypdev/ha-ui/visibility-live';
 if (publicVisibility !== visibilityEditorState || publicConditionTest !== testHomeAssistantCondition ||
     typeof subscribeHomeAssistantCondition !== 'function' ||
     !Object.isFrozen(visibilityEditorState({options:[{id:'state',label:'State'}]}))) throw Error('Expected the DOM-free visibility contract');
 const conditionResult=await testHomeAssistantCondition(async request=>({result:request.type==='test_condition'}),{condition:'template',value_template:'{{ true }}'});
 if (conditionResult.visibility!=='visible') throw Error('Expected installed visibility transport to remain DOM-free');
+const mixedPlan=compileHomeAssistantVisibility([{condition:'screen'},{condition:'template',value_template:'{{ true }}'}]);
+if(publicVisibilityPlan!==compileHomeAssistantVisibility||mixedPlan.serverConditions.length!==1)throw Error('Expected the installed mixed visibility planner');
+const statuses=[];
+const mixed=watchHomeAssistantVisibility({plan:mixedPlan,evaluateClient:()=>true,onResult:result=>statuses.push(result.visibility),
+  connection:{subscribeMessage:async (receive,request)=>{receive({result:request.type==='subscribe_condition'});return ()=>{};}}});
+await mixed.dispose();
+if(statuses.join(',')!=='unknown,visible')throw Error('Expected the installed live condition to combine both sources');
 if(!Object.isFrozen(feedbackState({kind:'loading',message:'Loading'})))throw Error('Expected DOM-free feedback contract');
 if(!Object.isFrozen(gridState({}))||!Object.isFrozen(rowState({label:'Inspect'})))throw Error('Expected DOM-free layout contract');
 if(!Object.isFrozen(cardState({title:'Household tasks'}))||cardState({}).headingLevel!==2)throw Error('Expected DOM-free card contract');
@@ -248,7 +260,7 @@ console.log('Packed contract imported without DOM globals');`], {cwd: consumer})
     assert.match(probe.stdout, /Packed contract imported without DOM globals/u);
     const installed = join(consumer, 'node_modules/@vypdev/ha-ui');
     const packageFiles=['styles/theme.d.ts','styles/fonts.d.ts','styles/registry.d.ts','styles/theme.css','styles/registry.css','styles/fonts.css','styles/fonts-roboto.css','styles/fonts/Roboto-Light.woff2','styles/fonts/Roboto-Regular.woff2','styles/fonts/Roboto-Medium.woff2','styles/fonts/Roboto-Bold.woff2','styles/fonts/NotoSansArabic-Regular.ttf','LICENSES/Roboto-Apache-2.0.txt','LICENSES/Noto-Sans-Arabic-OFL-1.1.txt','LICENSE','NOTICE','LICENSES/Home-Assistant-Apache-2.0.txt','LICENSES/Font-Awesome-Free-7.0.0.txt','LICENSES/Web-Awesome-3.14.0-ha.2-MIT.txt'];
-    for (const module of ['dashboard-contracts','components/dashboard','picker-contracts','picker-view','components/picker','search-filters-contracts','components/search-filters','data-table-contracts','data-table-view','components/data-table','date-range-field-contracts','components/date-range-field','components/calendar-month','time-field-contracts','components/time-field','date-field-contracts','calendar-date','components/date-field','components/date-picker-styles','toast-contracts','components/toast','number-field-contracts','components/number-field','slider-contracts','components/slider','decimal-steps','shell-contracts','components/shell','appearance-contracts','appearance','sections-contracts','components/sections','components/section-size-picker','components/section-card-editor','visibility-contracts','components/visibility','progress-contracts','components/progress','menu-contracts','components/menu','expansion-contracts','components/expansion','tooltip-contracts','components/tooltip','components/transient-position','interactive-row-contracts','components/interactive-row','components/list','components/ripple','radio-contracts','components/radio','components/radio-group','icon-button-contracts','components/icon-button','switch-contracts','components/switch','contracts','index','cohort','components/registration','presentation-text','field-contracts','textarea-contracts','components/textarea','components/tabs','components/field','button-contracts','components/button','select-contracts','components/select','components/select-list','checkbox-contracts','checkbox-mark','components/checkbox','components/implicit-submit','dialog-contracts','components/dialog','card-contracts','components/card','layout-contracts','components/layout','feedback-contracts','components/feedback']) {
+    for (const module of ['dashboard-contracts','components/dashboard','picker-contracts','picker-view','components/picker','search-filters-contracts','components/search-filters','data-table-contracts','data-table-view','components/data-table','date-range-field-contracts','components/date-range-field','components/calendar-month','time-field-contracts','components/time-field','date-field-contracts','calendar-date','components/date-field','components/date-picker-styles','toast-contracts','components/toast','number-field-contracts','components/number-field','slider-contracts','components/slider','decimal-steps','shell-contracts','components/shell','appearance-contracts','appearance','sections-contracts','components/sections','components/section-size-picker','components/section-card-editor','visibility-contracts','visibility-live','components/visibility','progress-contracts','components/progress','menu-contracts','components/menu','expansion-contracts','components/expansion','tooltip-contracts','components/tooltip','components/transient-position','interactive-row-contracts','components/interactive-row','components/list','components/ripple','radio-contracts','components/radio','components/radio-group','icon-button-contracts','components/icon-button','switch-contracts','components/switch','contracts','index','cohort','components/registration','presentation-text','field-contracts','textarea-contracts','components/textarea','components/tabs','components/field','button-contracts','components/button','select-contracts','components/select','components/select-list','checkbox-contracts','checkbox-mark','components/checkbox','components/implicit-submit','dialog-contracts','components/dialog','card-contracts','components/card','layout-contracts','components/layout','feedback-contracts','components/feedback']) {
       packageFiles.push('src/'+module+'.ts');
       for (const suffix of ['.js','.js.map','.d.ts','.d.ts.map']) packageFiles.push('dist/'+module+suffix);
     }
@@ -427,7 +439,7 @@ document.querySelector('main')!.append(editor);
     await browserPage.mouse.up();
     assert.equal(await receivingEditor.getByRole('textbox',{name:'Desired state'}).inputValue(),'pending');
     await writeFile(resolve(root,'test-results/packed-visibility.json'),JSON.stringify({
-      publicRegistration:true, domFreeContract:true, keyboardAdd:true, controlledRow:true, projection:true, controlledTreeDrop:true,
+      publicRegistration:true, domFreeContract:true, domFreeLiveConditions:true, keyboardAdd:true, controlledRow:true, projection:true, controlledTreeDrop:true,
     },null,2)+'\n');
     assert.deepEqual(errors,[]);
     await browserPage.close();

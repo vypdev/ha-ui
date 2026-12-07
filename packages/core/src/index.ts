@@ -61,6 +61,10 @@ export {subscribeHomeAssistantCondition, testHomeAssistantCondition, visibilityE
 export type {ConditionAbortSignal, HomeAssistantCondition, HomeAssistantConditionConnection, HomeAssistantConditionResult,
   VisibilityConditionOption, VisibilityConditionRow, VisibilityEditorState, VisibilityEditorRequest,
   VisibilityReorderRequest} from './visibility-contracts.js';
+export {compileHomeAssistantVisibility, watchHomeAssistantVisibility} from './visibility-live.js';
+export type {HomeAssistantVisibilityCondition, HomeAssistantVisibilityPlan, HomeAssistantVisibilitySnapshot,
+  HomeAssistantVisibilitySubscription, HomeAssistantVisibilitySubscriptionOptions, VisibilityClientCondition,
+  VisibilityClientEvaluator, VisibilityValue} from './visibility-live.js';
 
 export {appearanceSnapshot, AppearanceInputError} from './appearance-contracts.js';
 export type {AppearancePaletteKey, AppearanceSnapshot} from './appearance-contracts.js';

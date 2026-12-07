@@ -309,6 +309,10 @@
       "types": "./dist/visibility-contracts.d.ts",
       "import": "./dist/visibility-contracts.js"
     },
+    "./visibility-live": {
+      "types": "./dist/visibility-live.d.ts",
+      "import": "./dist/visibility-live.js"
+    },
     "./visibility": {
       "types": "./dist/components/visibility.d.ts",
       "import": "./dist/components/visibility.js"

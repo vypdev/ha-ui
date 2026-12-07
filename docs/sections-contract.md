@@ -348,12 +348,42 @@ fields. The sample evaluates literal Boolean templates and uses fixed solar
 times and a small registry. Saving applies visibility to the sample dashboard
 and leaves the draft preview available while editing.
 
-For authenticated server evaluation, import `testHomeAssistantCondition()` and
-`subscribeHomeAssistantCondition()` from `@vypdev/ha-ui/visibility-contracts`.
-Pass the application's WebSocket call or connection. The test command accepts
-one or more conditions and optional variables. The subscription accepts one
-server condition or a group of server conditions. Use the same status port to
-show the result and retain template errors alongside it. Abort the subscription
-when the tree or connection changes. Keep the status pending until the current
-tree produces a result. Evaluate browser conditions such as screen or local
-time in the application and combine their results as needed. [Native WebSocket commands](https://github.com/home-assistant/frontend/blob/20261125.4/src/data/automation.ts) · [Native mixed evaluation](https://github.com/home-assistant/frontend/blob/20261125.4/src/common/controllers/condition-evaluator-controller.ts)
+### Live visibility in a connected application
+
+Use `compileHomeAssistantVisibility()` and `watchHomeAssistantVisibility()` from
+`@vypdev/ha-ui/visibility-live` with the application's authenticated Home
+Assistant connection. The plan groups server rules into `subscribe_condition`
+requests and combines their results with the viewer's screen, user, time, view
+columns and location. The watcher emits `unknown` when the required replies
+are pending. A decisive local rule can settle the result earlier. Template
+diagnostics accompany the result.
+
+```ts
+import {compileHomeAssistantVisibility, watchHomeAssistantVisibility} from '@vypdev/ha-ui/visibility-live';
+
+const screen = matchMedia('(min-width: 700px)');
+const plan = compileHomeAssistantVisibility([
+  {condition: 'screen', media_query: screen.media},
+  {condition: 'state', entity_id: 'input_boolean.show_controls', state: 'on'},
+]);
+const live = watchHomeAssistantVisibility({
+  plan,
+  connection: hass.connection,
+  evaluateClient: rule => rule.condition === 'screen' ? screen.matches : undefined,
+  onResult: ({visibility}) => { tile.hidden = visibility !== 'visible'; },
+});
+screen.addEventListener('change', live.refresh);
+
+// When the card is removed, or its rules or connection change:
+screen.removeEventListener('change', live.refresh);
+await live.dispose();
+```
+
+Call `refresh()` when frame measurements or other local inputs change. Use a
+new watcher when replacing the plan or connection. For a dashboard draft, the
+planner accepts a predicate that keeps additional leaves local. This lets a
+preview use synthetic entity states while the installed dashboard uses Home
+Assistant. The older `testHomeAssistantCondition()` and
+`subscribeHomeAssistantCondition()` helpers in `visibility-contracts` remain
+available for individual server commands. Home Assistant requires an
+administrator for `test_condition`. [Core WebSocket commands](https://github.com/home-assistant/core/blob/2026.11.3/homeassistant/components/websocket_api/commands.py) · [Native mixed evaluation](https://github.com/home-assistant/frontend/blob/20261125.4/src/common/condition/split.ts)
