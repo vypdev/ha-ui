@@ -98,7 +98,8 @@ export function renderContextFields(rule: ContextTileRule, locale: keyof typeof 
       const selected = targetSelection(rule.target);
       const options = new Map(targets.map(([key,id], index) => [key + ':' + id,text.places[index]]));
       for (const id of selected) if (!options.has(id)) options.set(id,id);
-      return html`<p class="visibility-target-label">${text.zones}</p>
+      return html`<div class="visibility-location"><div class="visibility-location-target">
+        <p class="visibility-target-label">${text.zones}</p>
         ${rule.locations ? html`<p>${text.legacy} · ${rule.locations.join(', ')}</p>` : nothing}
         <vyp-ha-select .state=${selectState({label:text.target,multiple:true,mode:'dropdown',chipLayout:'inline',
           searchLabel:locale === 'es' ? 'Buscar objetivos' : 'Search targets',
@@ -112,15 +113,15 @@ export function renderContextFields(rule: ContextTileRule, locale: keyof typeof 
             }).filter(([, values]) => values.length));
             change({...rule,locations:null,target:{...target, ...(rule.target?.exclude && {exclude:rule.target.exclude})}});
           }}></vyp-ha-select>
-        <p class="visibility-help">${text.targetHelp}</p>
-        <vyp-ha-radio-group .state=${radioGroupState({label:text.match,appearance:'cards',options:[
+        <p class="visibility-help">${text.targetHelp}</p></div>
+        <vyp-ha-radio-group .state=${radioGroupState({label:text.match,appearance:'cards',columns:1,options:[
           {value:'any_zone',label:text.any,description:text.anyDescription},
           {value:'active_zone',label:text.active,description:text.activeDescription},
         ]})} .value=${rule.match_mode} @ha-radio-group-request=${(event: RadioValueEvent) => {
           change({...rule,match_mode:event.detail.value as 'any_zone'|'active_zone'});
         }}></vyp-ha-radio-group>
         <vyp-ha-switch .state=${switchState({label:text.away,description:text.awayHelp})} .checked=${rule.away}
-          @ha-switch-request=${(event: SwitchChangeEvent) => change({...rule,away:event.detail.checked})}></vyp-ha-switch>`;
+          @ha-switch-request=${(event: SwitchChangeEvent) => change({...rule,away:event.detail.checked})}></vyp-ha-switch></div>`;
     }
   }
 }

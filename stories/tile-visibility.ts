@@ -154,6 +154,9 @@ export function renderTileVisibility(panel: VisibilityPanel) {
       .tile-visibility-fields > vyp-ha-number-field {margin-inline:var(--ha-space-5,20px);}
       .tile-visibility .visibility-options {border:0; min-inline-size:0; margin:0; padding:0; display:grid;}
       .tile-visibility .visibility-options legend {margin-block-end:var(--ha-space-2,8px);}
+      .tile-visibility .visibility-location {display:grid; gap:var(--ha-space-6,24px); padding-inline:var(--ha-space-1,4px);}
+      .tile-visibility .visibility-location-target {display:grid; gap:var(--ha-space-3,12px);}
+      .tile-visibility .visibility-location vyp-ha-radio-group::part(option) {min-block-size:76px;}
       .tile-visibility .visibility-target-label {margin:0;}
       .tile-visibility .visibility-help {margin:0; color:var(--secondary-text-color);}
       .tile-visibility .visibility-person {display:flex; align-items:center; gap:var(--ha-space-2,8px);}

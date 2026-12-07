@@ -340,6 +340,13 @@ async function tileViewerVisibility(page:Page, origin:string) {
  await page.getByRole('radio',{name:'Zona que aparece como su estado',exact:true}).press('Space');
  await visibility(false).waitFor();
  geometry.location=await panel('Ubicación');
+ const matchOptions=await page.locator('.visibility-location vyp-ha-radio-group').locator('[part=option]').evaluateAll(options=>
+  options.map(option=>{const box=option.getBoundingClientRect();return {x:box.x,y:box.y,width:box.width,height:box.height};}));
+ assert.equal(matchOptions.length,2);
+ assert.equal(matchOptions[0].x,matchOptions[1].x);
+ assert.equal(matchOptions[0].width,464);
+ assert.equal(matchOptions[1].width,464);
+ assert.ok(matchOptions[1].y-matchOptions[0].y>=matchOptions[0].height+11.5);
  await add('Hora');
  const after=page.getByRole('group',{name:'Después de',exact:true});
  await after.getByRole('spinbutton',{name:'Minutos',exact:true}).fill('30');
