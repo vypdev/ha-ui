@@ -117,6 +117,13 @@ source and `detail.items` is the proposed complete item array, including
 hidden and fixed items in their original positions. Apply the accepted array
 through `state` to update the layout and its reading order.
 
+Hold the pointer within 30 CSS px of a scrollable edge to reach items outside
+the current viewport. This works horizontally and vertically in scroll panes
+and in the page. Ancestor panes follow the pointer when their edges overlap
+and their CSS allows scroll chaining. While the pointer stays at the edge,
+the preview updates as new cards or sections come into view. Releasing the
+pointer or pressing Escape stops the scrolling.
+
 ```ts
 section.state = sectionsState({
   items: [

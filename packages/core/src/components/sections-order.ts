@@ -1,5 +1,6 @@
 import {css, html, nothing, type LitElement, type ReactiveController} from 'lit';
 import type {SectionItem, SectionsReorderRequest, SectionsViewItem} from '../sections-contracts.js';
+import {scrollSections, sectionScrollInterval, type SectionPointer} from './sections-autoscroll.js';
 
 type OrderedItem = SectionItem | SectionsViewItem;
 type OrderEventName = 'ha-section-cards-reorder-request' | 'ha-sections-reorder-request';
@@ -44,7 +45,7 @@ export function snapshotSectionSlots(surface: HTMLElement) {
     return {id: element.dataset.orderId!, left: bounds.left - x, top: bounds.top - y,
       right: bounds.right - x, bottom: bounds.bottom - y};
   });
-  return ({clientX, clientY}: PointerEvent): string | undefined => {
+  return ({clientX, clientY}: SectionPointer): string | undefined => {
     const bounds = surface.getBoundingClientRect();
     const localX = clientX - bounds.left + surface.scrollLeft;
     const localY = clientY - bounds.top + surface.scrollTop;
@@ -59,16 +60,19 @@ interface PointerDrag {
   readonly x: number;
   readonly y: number;
   readonly surface: HTMLElement;
+  point: SectionPointer;
+  scrollTimer: number;
   hit?: ReturnType<typeof snapshotSectionSlots>;
   moved: boolean;
 }
 
 export interface SectionsOrderTransfer {
   owner: object;
+  scrollScope: HTMLElement;
   reset(): void;
   select(id: string, dragging: boolean): void;
   activate(id: string): boolean;
-  point(event: PointerEvent, commit: boolean): boolean;
+  point(event: SectionPointer, commit: boolean): boolean;
   clear(): void;
 }
 
@@ -209,7 +213,8 @@ export class SectionsOrder<Item extends OrderedItem> implements ReactiveControll
     const button = event.currentTarget as HTMLButtonElement;
     button.setPointerCapture(event.pointerId);
     const surface = button.closest('[data-order-id]')!.parentElement!;
-    this.#drag = {button, pointer: event.pointerId, id, x: event.clientX, y: event.clientY, surface, moved: false};
+    this.#drag = {button, pointer: event.pointerId, id, x: event.clientX, y: event.clientY, surface, point: event,
+      moved: false, scrollTimer: 0};
   }
 
   #move = (event: PointerEvent): void => {
@@ -224,10 +229,28 @@ export class SectionsOrder<Item extends OrderedItem> implements ReactiveControll
       drag.button.focus({preventScroll: true});
       if (this.#drag !== drag) return;
     }
-    this.#setTarget(this.#transfer?.point(event, false) ? -1 : this.#hit(drag, event));
+    drag.point = event;
+    this.#updatePointerTarget(drag);
+    this.#scheduleScroll(drag);
   };
 
-  #hit(drag: PointerDrag, event: PointerEvent): number {
+  #updatePointerTarget(drag: PointerDrag): void {
+    const {point} = drag;
+    this.#setTarget(this.#transfer?.point(point, false) ? -1 : this.#hit(drag, point));
+  }
+
+  #scheduleScroll(drag: PointerDrag): void {
+    if (drag.scrollTimer) return;
+    const view = drag.button.ownerDocument.defaultView!;
+    drag.scrollTimer = view.setTimeout(() => {
+      drag.scrollTimer = 0;
+      if (!scrollSections(this.#transfer?.scrollScope ?? this.host, drag.point)) return;
+      this.#updatePointerTarget(drag);
+      this.#scheduleScroll(drag);
+    }, sectionScrollInterval);
+  }
+
+  #hit(drag: PointerDrag, event: SectionPointer): number {
     const root = this.host.getRootNode() as Document | ShadowRoot;
     if (!this.host.contains(root.elementFromPoint(event.clientX, event.clientY))) return -1;
     const id = drag.hit!(event);
@@ -252,6 +275,7 @@ export class SectionsOrder<Item extends OrderedItem> implements ReactiveControll
   #release(): void {
     const drag = this.#drag;
     this.#drag = null;
+    if (drag?.scrollTimer) drag.button.ownerDocument.defaultView!.clearTimeout(drag.scrollTimer);
     if (drag?.moved) this.#ignorePointerClick = true;
     if (drag?.button.hasPointerCapture(drag.pointer)) drag.button.releasePointerCapture(drag.pointer);
   }

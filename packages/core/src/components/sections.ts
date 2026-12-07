@@ -6,6 +6,7 @@ import {MAX_SECTION_ITEMS, placeSectionCards, SECTION_COLUMNS, sectionsState, se
   type SectionCardTransferRequest, type SectionCreateRequest, type SectionItem, type SectionsViewItem,
   type SectionsReorderRequest, type SectionsState, type SectionsViewState} from '../sections-contracts.js';
 import {SectionsOrder, sectionsOrderStyles, snapshotSectionSlots} from './sections-order.js';
+import type {SectionPointer} from './sections-autoscroll.js';
 export {HaSectionSizePicker, registerSectionSizePicker, type SectionSizeEvent} from './section-size-picker.js';
 export {HaSectionCardEditor, registerSectionCardEditor, type SectionCardEditorEvent} from './section-card-editor.js';
 import {markComponent, registerComponent} from './registration.js';
@@ -369,6 +370,7 @@ export class HaSectionsView extends LitElement {
       if (previous.get(group.id) === group) continue;
       group.section[sectionOrder].setTransfer({
         owner: group,
+        scrollScope: this,
         reset: this.#cancelTransfer,
         select: (id, dragging) => {
           if (this.#selectedCard?.group !== group) this.#cancelTransfer();
@@ -417,7 +419,7 @@ export class HaSectionsView extends LitElement {
       && group.section.state.items.length < MAX_SECTION_ITEMS && !group.section.state.items.some(item => item.id === source.id);
   }
 
-  #pointTransfer(event: PointerEvent, commit: boolean): boolean {
+  #pointTransfer(event: SectionPointer, commit: boolean): boolean {
     const {clientX, clientY} = event;
     const root = this.getRootNode() as Document | ShadowRoot;
     if (root.elementFromPoint(clientX, clientY)?.closest('vyp-ha-sections-view') !== this) {

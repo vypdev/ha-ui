@@ -1,6 +1,7 @@
 import {afterEach, describe, expect, it, vi} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
 import {registerSections, registerSectionsView} from '../../packages/core/src/components/sections.js';
+import {scrollSections} from '../../packages/core/src/components/sections-autoscroll.js';
 import {sectionsState, sectionsViewState} from '../../packages/core/src/sections-contracts.js';
 
 const items = ['one', 'two', 'three', 'four'].map(id => ({id, columns: 6, compactColumns: 12}));
@@ -633,6 +634,51 @@ describe('Dashboard card transfer', () => {
     return {view, a, b, wrap};
   }
 
+  it('updates the destination while a captured pointer scrolls a shadow pane and stops on Escape', async () => {
+    const {view, a, b} = await setup();
+    const shell = document.createElement('div');
+    const pane = document.createElement('div');
+    pane.style.cssText = 'width:360px; height:220px; overflow:auto; scrollbar-width:none';
+    pane.append(document.createElement('slot'));
+    shell.attachShadow({mode:'open'}).append(pane);
+    shell.append(view);
+    document.body.append(shell);
+    view.style.width = '360px';
+    view.style.setProperty('--vyp-ha-motion-duration', '0ms');
+    a.state = sectionsState({items: [hero, {id:'spacer', rows:6}]});
+    b.state = sectionsState({items: [{...lights, rows:3}]});
+    await Promise.all([view.updateComplete, a.updateComplete, b.updateComplete]);
+    const handle = a.shadowRoot!.querySelector('button')!;
+    const before = b.shadowRoot!.querySelector('.cell')!.getBoundingClientRect();
+    const viewport = pane.getBoundingClientRect();
+    const transfer = vi.fn();
+    view.addEventListener('ha-section-card-transfer-request', transfer);
+    vi.spyOn(handle, 'setPointerCapture').mockImplementation(() => {});
+    const emit = (type: string, clientX: number, clientY: number) => handle.dispatchEvent(new PointerEvent(type, {
+      pointerId: 7, isPrimary: true, clientX, clientY,
+    }));
+    const origin = handle.getBoundingClientRect();
+    const x = viewport.x + viewport.width / 2, y = viewport.bottom - 28;
+    expect(before.top).toBeGreaterThan(viewport.bottom);
+    emit('pointerdown', origin.x + 8, origin.y + 8);
+    emit('pointermove', x, y);
+    emit('pointermove', x, y + 1);
+    await expect.poll(() => b.shadowRoot!.querySelector('.transfer-placeholder'), {interval:10}).not.toBeNull();
+    expect(pane.scrollTop).toBeGreaterThan(0);
+    expect(a.shadowRoot!.activeElement).toBe(handle);
+    expect(b.state.items.map(item => item.id)).toEqual(['lights']);
+    expect(transfer).not.toHaveBeenCalled();
+
+    handle.dispatchEvent(new KeyboardEvent('keydown', {key:'Escape', bubbles:true}));
+    await Promise.all([a.updateComplete, b.updateComplete]);
+    const releasedScrollTop = pane.scrollTop;
+    await new Promise(resolve => setTimeout(resolve, 70));
+    expect(pane.scrollTop).toBe(releasedScrollTop);
+    expect(b.shadowRoot!.querySelector('.transfer-placeholder')).toBeNull();
+    expect(handle.getAttribute('aria-pressed')).toBe('false');
+    expect(transfer).not.toHaveBeenCalled();
+  });
+
   it('accepts a keyboard transfer into an empty section and moves focus and the existing draft', async () => {
     const {view, a, b} = await setup();
     b.state = sectionsState({layout:'masonry'});
@@ -893,6 +939,116 @@ describe('Dashboard card transfer', () => {
     nextView.addEventListener('ha-section-card-transfer-request', transfer);
     await page.getByRole('button', {name:'Add to new home'}).click();
     expect(transfer.mock.lastCall?.[0].detail).toEqual({cardId:'climate',fromSectionId:'landing',toSectionId:'next-home',beforeCardId:null});
+  });
+});
+
+describe('Dashboard drag edge scrolling', () => {
+  function panes() {
+    const outer = document.createElement('div');
+    const inner = document.createElement('div');
+    outer.style.cssText = inner.style.cssText = 'width:240px; height:180px; overflow:auto; scrollbar-width:none';
+    const scope = document.createElement('div');
+    scope.style.cssText = 'width:500px; height:420px';
+    const spacer = scope.cloneNode();
+    inner.append(scope);
+    outer.append(inner, spacer);
+    document.body.append(outer);
+    const bounds = inner.getBoundingClientRect();
+    return {outer, inner, scope, bounds, edge: {clientX: bounds.right - 8, clientY: bounds.bottom - 8}};
+  }
+
+  it('scrolls both visible axes and honors per-axis containment in a nested pane', () => {
+    const {inner, outer, scope, bounds, edge} = panes();
+    inner.style.overscrollBehaviorY = 'contain';
+    inner.style.scrollBehavior = 'smooth';
+    expect(scrollSections(scope, {clientX: bounds.x + 80, clientY: bounds.y + 80})).toBe(false);
+    expect(scrollSections(scope, edge)).toBe(true);
+    expect([inner.scrollLeft, inner.scrollTop]).toEqual([20, 20]);
+    expect([outer.scrollLeft, outer.scrollTop]).toEqual([20, 0]);
+
+    outer.scrollTo({left:0, top:0, behavior:'instant'});
+    inner.style.overscrollBehaviorX = 'contain';
+    expect(scrollSections(scope, {clientX: bounds.x + 8, clientY: bounds.y + 8})).toBe(true);
+    expect([inner.scrollLeft, inner.scrollTop, outer.scrollLeft]).toEqual([0, 0, 0]);
+    expect(scrollSections(scope, {clientX: bounds.x + 8, clientY: bounds.y + 8})).toBe(false);
+  });
+
+  it('keeps horizontal dragging physical in RTL and ignores a separate pane above the board', () => {
+    const {inner, scope, bounds, edge} = panes();
+    inner.dir = 'rtl';
+    const leftEdge = {clientX: bounds.x + 8, clientY: bounds.y + 80};
+    expect(scrollSections(scope, leftEdge)).toBe(true);
+    expect(inner.scrollLeft).toBe(-20);
+    expect(scrollSections(scope, {clientX: edge.clientX, clientY: bounds.y + 80})).toBe(true);
+    expect(inner.scrollLeft).toBe(0);
+    const overlay = document.createElement('div');
+    overlay.style.cssText = 'position:fixed; inset:0; z-index:10';
+    document.body.append(overlay);
+    expect(scrollSections(scope, leftEdge)).toBe(false);
+    expect(inner.scrollLeft).toBe(0);
+  });
+
+  it('updates a standalone card reorder after scrolling beyond its first visible row', async () => {
+    const {inner, scope, bounds, edge} = panes();
+    const section = document.createElement('vyp-ha-sections');
+    section.style.setProperty('--vyp-ha-motion-duration', '0ms');
+    section.state = sectionsState({items: ['first','middle','last'].map(id=>({id, rows:3, reorderLabel:'Move '+id}))});
+    scope.append(section);
+    await section.updateComplete;
+    const handle = section.shadowRoot!.querySelector('button')!;
+    vi.spyOn(handle, 'setPointerCapture').mockImplementation(() => {});
+    const {x,y} = handle.getBoundingClientRect();
+    const emit = (type: string, clientX: number, clientY: number) => handle.dispatchEvent(new PointerEvent(type,{
+      pointerId: 7, isPrimary:true, clientX, clientY,
+    }));
+    emit('pointerdown',x+8,y+8);
+    emit('pointermove',bounds.x+90,edge.clientY);
+    await expect.poll(() => section.shadowRoot!.querySelector('[data-order-target]')?.getAttribute('data-order-id')).toBe('middle');
+    const scrolled = inner.scrollTop;
+    expect(scrolled).toBeGreaterThan(0);
+    emit('pointercancel',bounds.x+90,edge.clientY);
+    await new Promise(resolve=>setTimeout(resolve,70));
+    expect(inner.scrollTop).toBe(scrolled);
+    expect(section.shadowRoot!.querySelector('[data-order-target]')).toBeNull();
+  });
+
+  it('uses the enclosing pane when a hit lands on a host with an empty shadow tree', () => {
+    const {inner, scope, edge} = panes();
+    const leaf = document.createElement('div');
+    leaf.style.cssText = 'height:100%; width:100%; background:#fff';
+    leaf.attachShadow({mode:'open'});
+    scope.append(leaf);
+    expect(scrollSections(scope, edge)).toBe(true);
+    expect([inner.scrollLeft, inner.scrollTop]).toEqual([20,20]);
+  });
+
+  it('scrolls the document at both viewport edges when a visual viewport is unavailable', () => {
+    const scope = document.createElement('div');
+    scope.style.cssText = 'width:200vw; height:200vh';
+    document.body.append(scope);
+    const root = document.scrollingElement!;
+    const fakeViewport = vi.spyOn(window, 'visualViewport', 'get').mockReturnValue(null);
+    try {
+      expect(scrollSections(scope, {clientX: document.documentElement.clientWidth - 8,
+        clientY: document.documentElement.clientHeight - 8})).toBe(true);
+      expect([root.scrollLeft, root.scrollTop]).toEqual([20, 20]);
+      expect(scrollSections(scope, {clientX: 8, clientY: 8})).toBe(true);
+      expect([root.scrollLeft, root.scrollTop]).toEqual([0, 0]);
+    } finally { fakeViewport.mockRestore(); }
+  });
+
+  it('respects page scroll locked through the body', () => {
+    const scope = document.createElement('div');
+    scope.style.cssText = 'width:200vw; height:200vh';
+    document.body.append(scope);
+    const root = document.scrollingElement!;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    try {
+      expect(scrollSections(scope,{clientX:document.documentElement.clientWidth-8,
+        clientY:document.documentElement.clientHeight-8})).toBe(false);
+      expect([root.scrollLeft,root.scrollTop]).toEqual([0,0]);
+    } finally { document.body.style.overflow = previous; }
   });
 });
 
