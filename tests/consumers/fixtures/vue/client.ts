@@ -223,6 +223,7 @@ import {dateFieldState,dateRangeFieldState,dateRangeValue,timeFieldState,numberF
 import {registerDateField,type DateFieldEvent} from '@vypdev/ha-ui/date-field';
 import type {PickerIntent} from '@vypdev/ha-ui/picker-contracts';
 import type {DashboardIntent} from '@vypdev/ha-ui/dashboard-contracts';
+import {registerCoverControls} from '@vypdev/ha-ui/cover-controls';
 import {registerHeading,registerStateDisplay,registerTile} from '@vypdev/ha-ui/dashboard';
 import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,installedSectionCards,installedSummaryCards,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
 import {registerPicker} from '@vypdev/ha-ui/picker';
@@ -238,7 +239,7 @@ import {registerTimeField,type TimeFieldEvent} from '@vypdev/ha-ui/time-field';
 import {registerNumberField,type NumberFieldEvent} from '@vypdev/ha-ui/number-field';
 import {registerSlider,type SliderEvent} from '@vypdev/ha-ui/slider';
 import {registerToast} from '@vypdev/ha-ui/toast';
-registerDateField();registerDateRangeField();registerDataTable();registerSearchFilters();registerPicker();registerHeading();registerStateDisplay();registerTile();registerTimeField();registerNumberField();registerSlider();registerToast();
+registerDateField();registerDateRangeField();registerDataTable();registerSearchFilters();registerPicker();registerHeading();registerStateDisplay();registerTile();registerCoverControls();registerTimeField();registerNumberField();registerSlider();registerToast();
 const setpointState=numberFieldState({label:'Installed setpoint',min:-10,max:35,step:0.25,required:true});
 const startDateState=dateFieldState({label:'Installed start date',min:'2024-02-01',max:'2024-04-30',today:'2024-02-28'});
  const startTimeState=timeFieldState({label:'Installed start time',clock:24,precision:'millisecond'});

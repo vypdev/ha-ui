@@ -9,6 +9,7 @@ const contractSources=Object.fromEntries([
   ['@vypdev/ha-ui/visibility-contracts', 'visibility-contracts.ts'],
   ['@vypdev/ha-ui/visibility', 'components/visibility.ts'],
   ['@vypdev/ha-ui/dashboard', 'components/dashboard.ts'],
+  ['@vypdev/ha-ui/cover-controls', 'components/cover-controls.ts'],
   ['@vypdev/ha-ui/picker-contracts', 'picker-contracts.ts'],
   ['@vypdev/ha-ui/picker', 'components/picker.ts'],
   ['@vypdev/ha-ui/search-filters-contracts', 'search-filters-contracts.ts'],

@@ -1,6 +1,6 @@
 import {describe, expect, test} from 'vitest';
 import {
-  DashboardInputError, dashboardIntent, formatStateDisplay, headingIntent, headingState, stateDisplayState, stateTimestampFormat,
+  DashboardInputError, coverControlsState, dashboardIntent, formatStateDisplay, headingIntent, headingState, stateDisplayState, stateTimestampFormat,
   tileIntent, tileState, type StateTimestampFormat,
 } from '../../packages/core/src/dashboard-contracts.js';
 
@@ -192,4 +192,27 @@ test('accepts only canonical literal command names and IDs', () => {
   expect(() => dashboardIntent({kind: 'toggle', id: 'climate'})).toThrow(DashboardInputError);
   expect(() => dashboardIntent({kind: 'tile', id: 1})).toThrow(DashboardInputError);
   expect(() => dashboardIntent({kind: 'heading', id: 'x'.repeat(129)})).toThrow(DashboardInputError);
+});
+describe('cover control presentation', () => {
+  test('prepares immutable defaults and local overrides without any browser input', () => {
+    const raw = {id: 'cover.study', phase: 'opening', actions: {stop: false}, labels: {close: 'Cerrar'}};
+    const state = coverControlsState(raw);
+    expect(state).toEqual({
+      id: raw.id, phase: 'opening', position: null, assumed: false, deviceClass: 'other',
+      actions: {open: true, stop: false, close: true},
+      labels: {group: 'Cover controls', open: 'Open', stop: 'Stop', close: 'Cerrar'},
+    });
+    raw.actions.stop = true;
+    expect(state.actions.stop).toBe(false);
+    expect([state, state.actions, state.labels].every(Object.isFrozen)).toBe(true);
+    expect(coverControlsState(state)).toEqual(state);
+  });
+
+  test.each([
+    {phase: 'stopped'}, {position: '50'}, {position: -1}, {position: 101}, {position: 0.9},
+    {position: Infinity}, {deviceClass: 'sensor'}, {assumed: 'true'}, {actions: {stop: null}},
+    {actions: {toggle: true}}, {labels: {open: ''}}, {labels: {unknown: 'Unknown'}}, {id: 'invalid id'},
+  ])('rejects invalid fields %j', patch => {
+    expect(() => coverControlsState({id: 'cover.study', phase: 'closed', ...patch})).toThrow(DashboardInputError);
+  });
 });

@@ -264,6 +264,7 @@ import {dateFieldState,dateRangeFieldState,dateRangeValue,timeFieldState,numberF
 import {registerDateField,type DateFieldEvent} from '@vypdev/ha-ui/date-field';
 import type {PickerIntent} from '@vypdev/ha-ui/picker-contracts';
 import type {DashboardIntent} from '@vypdev/ha-ui/dashboard-contracts';
+import {registerCoverControls} from '@vypdev/ha-ui/cover-controls';
 import {registerHeading,registerStateDisplay,registerTile} from '@vypdev/ha-ui/dashboard';
 import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,installedSectionCards,installedSummaryCards,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
 import {registerPicker} from '@vypdev/ha-ui/picker';
@@ -280,7 +281,7 @@ import {registerTimeField,type TimeFieldEvent} from '@vypdev/ha-ui/time-field';
 import {registerNumberField,type NumberFieldEvent} from '@vypdev/ha-ui/number-field';
 import {registerSlider,type SliderEvent} from '@vypdev/ha-ui/slider';
 import {registerToast} from '@vypdev/ha-ui/toast';
-registerDateField();registerDateRangeField();registerDataTable();registerSearchFilters();registerPicker();registerHeading();registerStateDisplay();registerTile();registerTimeField();registerNumberField();registerSlider();registerToast();
+registerDateField();registerDateRangeField();registerDataTable();registerSearchFilters();registerPicker();registerHeading();registerStateDisplay();registerTile();registerCoverControls();registerTimeField();registerNumberField();registerSlider();registerToast();
 @Component({selector:'settings-fixture',standalone:true,imports:[SettingsSection,FormRow,PageActions,Sections,SectionsView,Progress,AppShell,DataTable,SearchFilters,Picker,Heading,StateDisplay,Tile,Badge,DateField,DateRangeField,TimeField,NumberField,Slider,Toast,ReactiveFormsModule],template:`
 <section><button type="button" (click)="spanish.set(!spanish())">Settings Spanish</button><button type="button" (click)="visible.set(!visible())">Toggle settings components</button><output aria-label="Settings saved">{{saved()}}</output><output aria-label="Settings submits">{{submits()}}</output>
 <button type="button" (click)="detailsHidden.set(!detailsHidden())">Toggle dashboard details</button>

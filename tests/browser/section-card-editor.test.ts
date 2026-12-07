@@ -4,6 +4,7 @@ import {page, userEvent} from 'vitest/browser';
 import {registerSections, registerSectionCardEditor, type SectionCardEditorEvent} from '../../packages/core/src/components/sections.js';
 import {registerField} from '../../packages/core/src/components/field.js';
 import {registerTile, type HaTile} from '../../packages/core/src/components/dashboard.js';
+import {registerCoverControls} from '../../packages/core/src/components/cover-controls.js';
 import {registerExpansion} from '../../packages/core/src/components/expansion.js';
 import {registerPicker} from '../../packages/core/src/components/picker.js';
 import {registerSelect} from '../../packages/core/src/components/select.js';
@@ -25,6 +26,7 @@ import {initialArgs} from '../../stories/sections.example.js';
 registerSectionCardEditor();
 registerField();
 registerTile();
+registerCoverControls();
 registerExpansion();
 registerPicker();
 registerSelect();
@@ -735,6 +737,50 @@ it('keeps the catalog layout example and live preview localized', async () => {
   await page.getByRole('switch', {name: 'Ajustar altura al contenido'}).click();
   await expect.element(width).toHaveAttribute('aria-valuetext', 'Ancho completo');
   await expect.element(page.getByRole('slider', {name: 'Altura'})).toHaveAttribute('aria-valuetext', 'Ajustar altura al contenido');
+});
+
+it('previews cover commands and saves their placement without running a device operation', async () => {
+  document.body.append(renderCardEditor(initialArgs, {globals: {motion: 'reduced'}}));
+  await page.getByRole('button', {name: 'Edit tile'}).click();
+  await page.getByRole('button', {name: /Entity Reading light/u}).click();
+  await page.getByRole('option', {name: /Shutter/u}).click();
+  await page.getByRole('button', {name: 'Features', exact: true}).click();
+  const enableCover = page.getByRole('switch', {name: 'Cover open and close'});
+  await enableCover.click();
+  const cover = page.getByRole('group', {name: 'Shutter controls'});
+  const open = cover.getByRole('button', {name: 'Open', exact: true});
+  const close = cover.getByRole('button', {name: 'Close', exact: true});
+  await expect.element(close).toBeDisabled();
+  await cover.getByRole('button', {name: 'Stop', exact: true}).click();
+  await expect.element(close).toBeDisabled();
+  await enableCover.click();
+  await expect.element(cover).not.toBeInTheDocument();
+  await enableCover.click();
+  await open.click();
+  await expect.element(open).toBeDisabled();
+  await expect.element(close).toBeEnabled();
+  await cover.getByRole('button', {name: 'Stop', exact: true}).click();
+  await expect.element(open).toBeEnabled();
+  await close.click();
+  await expect.element(close).toBeDisabled();
+  await page.getByRole('combobox', {name: 'Feature position', exact: true}).click();
+  await page.getByRole('option', {name: 'Inline', exact: true}).click();
+  const editor = document.querySelector('vyp-ha-section-card-editor')!;
+  expect(editor.querySelector('vyp-ha-cover-controls')?.slot).toBe('inline-features');
+  await page.getByRole('button', {name: 'Show code editor', exact: true}).click();
+  const code = page.getByRole('textbox', {name: 'Card configuration code'});
+  expect(parseYaml((code.element() as HTMLTextAreaElement).value)).toMatchObject({
+    entity: 'cover.study', coverOpenClose: true, featurePosition: 'inline',
+  });
+  await page.getByRole('button', {name: 'Save', exact: true}).click();
+  await expect.element(close).toBeDisabled();
+  await page.getByRole('button', {name: 'Edit tile'}).click();
+  await page.getByRole('button', {name: /Entity Shutter/u}).click();
+  await page.getByRole('option', {name: /Reading light/u}).click();
+  await page.getByRole('button', {name: 'Show code editor', exact: true}).click();
+  expect(parseYaml((code.element() as HTMLTextAreaElement).value)).toMatchObject({
+    entity: 'light.reading', featurePosition: 'bottom',
+  });
 });
 
 it('composes the native tile controls around an application-owned draft and an isolated live preview', async () => {

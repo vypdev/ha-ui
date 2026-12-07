@@ -177,6 +177,43 @@ export type TileIntent = Readonly<{kind: 'tile' | 'tile-icon'; id: string; gestu
 export type HeadingIntent = Readonly<{kind: 'heading'; id: string}>;
 export type DashboardIntent = TileIntent | HeadingIntent;
 
+export type CoverAction = 'open' | 'stop' | 'close';
+export type CoverPhase = 'open' | 'opening' | 'closed' | 'closing' | 'unknown' | 'unavailable';
+export type CoverDeviceClass = 'awning' | 'curtain' | 'door' | 'gate' | 'other';
+export type CoverIntent = Readonly<{id: string; action: CoverAction}>;
+
+export interface CoverControlsState {
+  readonly id: string;
+  readonly phase: CoverPhase;
+  readonly position: number | null;
+  readonly assumed: boolean;
+  readonly deviceClass: CoverDeviceClass;
+  readonly actions: Readonly<Record<CoverAction, boolean>>;
+  readonly labels: Readonly<Record<CoverAction | 'group', string>>;
+}
+
+export function coverControlsState(raw: unknown): CoverControlsState {
+  const {id, phase, position = null, assumed = false, deviceClass = 'other', actions = {}, labels = {}} =
+    record(raw, ['id', 'phase', 'position', 'assumed', 'deviceClass', 'actions', 'labels']);
+  if (phase !== 'open' && phase !== 'opening' && phase !== 'closed' && phase !== 'closing' &&
+      phase !== 'unknown' && phase !== 'unavailable') throw new DashboardInputError();
+  if (deviceClass !== 'awning' && deviceClass !== 'curtain' && deviceClass !== 'door' && deviceClass !== 'gate' &&
+      deviceClass !== 'other') throw new DashboardInputError();
+  if (position !== null && (typeof position !== 'number' || !Number.isInteger(position) || position < 0 || position > 100)) {
+    throw new DashboardInputError();
+  }
+  const {open = true, stop = true, close = true} = record(actions, ['open', 'stop', 'close']);
+  const copy = record(labels, ['group', 'open', 'stop', 'close']);
+  return Object.freeze({
+    id: commandId(id), phase, position, assumed: boolean(assumed), deviceClass,
+    actions: Object.freeze({open: boolean(open), stop: boolean(stop), close: boolean(close)}),
+    labels: Object.freeze({
+      group: contents(copy.group ?? 'Cover controls', 96), open: contents(copy.open ?? 'Open', 96),
+      stop: contents(copy.stop ?? 'Stop', 96), close: contents(copy.close ?? 'Close', 96),
+    }),
+  });
+}
+
 function commandId(raw: unknown): string {
   if (typeof raw !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/u.test(raw)) throw new DashboardInputError();
   return raw;

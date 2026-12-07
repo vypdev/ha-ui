@@ -25,6 +25,12 @@ describe('the Mosaico example code editor', () => {
     expect(parse({...config, iconHold: undefined})).not.toHaveProperty('iconHold');
   });
 
+  it('round-trips the cover feature and its inline placement', () => {
+    expect(parse({entity: 'cover.study', coverOpenClose: true, featurePosition: 'inline'})).toMatchObject({
+      entity: 'cover.study', coverOpenClose: true, featurePosition: 'inline',
+    });
+  });
+
   it('round-trips both forms of the timestamp format and ordered state content', () => {
     expect(parse({state_content: 'last_changed', time_format: 'relative'})).toMatchObject({
       state_content: 'last_changed', time_format: 'relative',
@@ -44,6 +50,7 @@ describe('the Mosaico example code editor', () => {
     {entity: 'sensor.power', iconDoubleTap: 'toggle'}, {hold: null},
     {state_content: ['state', 'state']}, {state_content: ['invalid']}, {state_content: null}, {time_format: 'yesterday'},
     {featurePosition: 'top'}, {featurePosition: 'inline'}, {featurePosition: 'inline', vertical: true, brightness: true},
+    {coverOpenClose: true}, {entity: 'cover.study', coverOpenClose: 'yes'},
   ])('rejects unsupported field values %j', patch => {
     expect(() => parse(patch)).toThrow();
   });

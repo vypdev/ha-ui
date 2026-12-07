@@ -192,6 +192,11 @@ export class HaTile extends LitElement {
     }
     .availability-badge svg {inline-size: 12px; block-size: 12px;}
     .inline-features::slotted(*) {margin-inline-end: 12px; min-inline-size: 0; max-inline-size: 50%;}
+    .inline-features::slotted(vyp-ha-cover-controls) {
+      flex: none; inline-size: calc(50% - var(--column-gap, 0px) / 2 - var(--ha-space-3, 12px));
+      margin-inline-end: var(--ha-space-3, 12px);
+      --feature-height: var(--ha-space-9, 36px);
+    }
     .features {display: block;}
     .features::slotted(*) {margin: 0 12px 12px;}
     @media (forced-colors: active) {.surface[data-selected] {border-color: Highlight;}}

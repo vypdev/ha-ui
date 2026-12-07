@@ -65,6 +65,26 @@ the main content. React and Svelte call the named input `inlineFeatures`.
 Vue uses the `inlineFeatures` slot. Angular uses the native slot attribute.
 Projected controls keep their own actions and are separate focus targets.
 
+### Cover controls
+
+Register `vyp-ha-cover-controls` with `registerCoverControls()` from
+`@vypdev/ha-ui/cover-controls`. Use the same element in any Tile slot,
+including the slots exposed by all four framework adapters.
+
+Assign `coverControlsState({id, phase, position, actions, assumed, deviceClass, labels})`
+to its `state` property. Map `phase` from the cover state and `position` from
+`current_position`. Use `null` when the integration omits the percentage.
+Set unsupported actions to `false`. Each action defaults to supported.
+Set `assumed` from `assumed_state` and provide translated labels for
+`group`, `open`, `stop` and `close` as needed. Use `other` for standard
+up/down icons. Awnings, curtains, doors and gates have their own icons.
+
+Listen for the bubbling, composed, cancelable `ha-cover-request` event.
+Its detail contains the entity `id` and the requested `action`.
+The app decides whether to execute the command and supplies the next state.
+The [Home Assistant cover feature](https://github.com/home-assistant/frontend/blob/20261125.4/src/panels/lovelace/card-features/hui-cover-open-close-card-feature.ts)
+defines which actions appear and when they are enabled.
+
 ## Headings and badges
 
 `headingState({id, label})` creates an `h2` title. A subtitle defaults

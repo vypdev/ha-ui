@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import type {Page} from 'playwright';
 import type {HaFormRow} from '@vypdev/ha-ui/settings';
 import type {HaDataTable} from '@vypdev/ha-ui/data-table';
+import type {CoverEvent} from '@vypdev/ha-ui/cover-controls';
+import type {CoverControlsState} from '@vypdev/ha-ui/dashboard-contracts';
 /** Execute the actual compiled adapter from an independently installed archive. */
 export async function exerciseFrameworkSettings(page:Page){
  const section=page.locator('#bound-settings'),field=section.getByRole('textbox',{name:'Settings application name'}),save=section.getByRole('button',{name:'Save settings',exact:true});
@@ -333,6 +335,25 @@ export async function exerciseFrameworkSettings(page:Page){
  await dashboardAction.filter({hasText:'tile-icon/double-tap'}).waitFor();
  await presentation.getByRole('button',{name:'Tile feature',exact:true}).click();
  await dashboardAction.filter({hasText:'feature'}).waitFor();
+ const coverTile=presentation.locator('vyp-ha-tile');
+ const coverState={
+  id:'cover.installed',phase:'closed',position:0,assumed:false,deviceClass:'other',
+  actions:{open:true,stop:true,close:true},labels:{group:'Installed cover',open:'Open',stop:'Stop',close:'Close'},
+ } satisfies CoverControlsState;
+ await coverTile.evaluate((tile,state)=>{
+  const control=document.createElement('vyp-ha-cover-controls');
+  control.slot='inline-features';
+  control.state=state;
+  tile.addEventListener('ha-cover-request', event=>{
+   tile.setAttribute('data-cover-action',(event as CoverEvent).detail.action);
+  });
+  tile.append(control);
+ },coverState);
+ const cover=presentation.getByRole('group',{name:'Installed cover'});
+ assert.equal(await cover.getByRole('button',{name:'Close',exact:true}).isEnabled(),false);
+ await cover.getByRole('button',{name:'Open',exact:true}).press('Enter');
+ assert.equal(await coverTile.getAttribute('data-cover-action'),'open');
+ assert.equal(await dashboardAction.textContent(),'feature');
  await presentation.getByRole('button',{name:'Installed climate section',exact:true}).press('Space');
  await dashboardAction.filter({hasText:'heading'}).waitFor();
  assert.equal(await presentation.locator('vyp-ha-state-display bdi').textContent(),'21,5 °C');

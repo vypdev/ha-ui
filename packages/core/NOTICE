@@ -362,3 +362,10 @@ container, icon and info, Lovelace heading card, and blank-before-unit and
 blank-before-percent rules at https://github.com/home-assistant/frontend/tree/20261028.8.
 The kit uses native buttons, logical slots and app-supplied scalar states and
 units. It renders decorative local paths without loading the HA icon registry.
+
+Cover commands reference the Home Assistant frontend 20261125.4 cover
+feature, control button group, control button and cover icon selection,
+licensed under the Apache License, Version 2.0, at
+https://github.com/home-assistant/frontend/tree/20261125.4.
+Cover command icons and the catalog shutter glyph use Material Design Icons
+7.4.47 paths credited above.

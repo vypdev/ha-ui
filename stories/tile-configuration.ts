@@ -1,8 +1,9 @@
 import {html, nothing} from 'lit';
 import {styleMap} from 'lit/directives/style-map.js';
 import {buttonState} from '@vypdev/ha-ui/button-contracts';
-import {stateDisplayState, stateTimestampFormat, stateTimestampFormats, tileState,
+import {coverControlsState, stateDisplayState, stateTimestampFormat, stateTimestampFormats, tileState,
   type StateDisplayValue, type StateTimestampFormat} from '@vypdev/ha-ui/dashboard-contracts';
+import type {CoverEvent} from '@vypdev/ha-ui/cover-controls';
 import type {TileEvent} from '@vypdev/ha-ui/dashboard';
 import {expansionState} from '@vypdev/ha-ui/expansion-contracts';
 import type {ExpansionRequestEvent} from '@vypdev/ha-ui/expansion';
@@ -34,6 +35,8 @@ const labels = {
     addAction: 'Add interaction', removeAction: 'Remove',
     light: 'Reading light', study: 'Study', power: 'Power meter', kitchen: 'Kitchen',
     brightness: 'Light brightness', position: 'Feature position', bottom: 'Bottom', inline: 'Inline',
+    shutter: 'Shutter', coverControls: 'Cover open and close', coverLabels: {group: 'Shutter controls', open: 'Open', stop: 'Stop', close: 'Close'},
+    coverStates: {closed: 'Closed', open: 'Open', opening: 'Opening', closing: 'Closing'},
     unavailableFeatures: 'No features available for this entity.', previewInfo: 'Showing entity information',
   },
   es: {
@@ -53,12 +56,15 @@ const labels = {
     addAction: 'Añadir interacción', removeAction: 'Quitar',
     light: 'Luz de lectura', study: 'Despacho', power: 'Medidor de potencia', kitchen: 'Cocina',
     brightness: 'Brillo de la luz', position: 'Posición de funcionalidades', bottom: 'Inferior', inline: 'En línea',
+    shutter: 'Persiana', coverControls: 'Abrir y cerrar persiana', coverLabels: {group: 'Controles de persiana', open: 'Abrir', stop: 'Detener', close: 'Cerrar'},
+    coverStates: {closed: 'Cerrada', open: 'Abierta', opening: 'Abriendo', closing: 'Cerrando'},
     unavailableFeatures: 'No hay funcionalidades disponibles para esta entidad.', previewInfo: 'Mostrando información de la entidad',
   },
 } as const;
 
 const bulb = 'M9 21C9 21.55 9.45 22 10 22H14C14.55 22 15 21.55 15 21V20H9M12 2A7 7 0 0 0 5 9C5 11.38 6.19 13.47 8 14.74V17A1 1 0 0 0 9 18H15A1 1 0 0 0 16 17V14.74C17.81 13.47 19 11.38 19 9A7 7 0 0 0 12 2Z';
 const flash = 'M7 2V13H10V22L17 10H13L17 2H7Z';
+const shutter = 'M3 4H21V8H19V20H17V8H7V20H5V8H3V4M8 9H16V11H8V9M8 12H16V14H8V12M8 15H16V17H8V15M8 18H16V20H8V18Z';
 const glyphs = {
   content: 'M3 4H21V20H3ZM5 6V12H12V6ZM5 15V17H19V15ZM15 7V9H19V7ZM15 11V13H19V11Z',
   interactions: 'M12 1V5H10V1H12ZM4 5L7 7L6 9L3 7ZM17 7L20 5L21 7L18 9ZM11 7A2 2 0 0 1 13 9V12H17A3 3 0 0 1 20 15L19 19A3 3 0 0 1 16 22H11L5 16L7 14L9 16V9A2 2 0 0 1 11 7Z',
@@ -94,6 +100,7 @@ export interface TileConfiguration extends Readonly<ExtraActions> {
   readonly tap: Action;
   readonly iconTap: Action;
   readonly brightness: boolean;
+  readonly coverOpenClose?: boolean | undefined;
   readonly featurePosition: 'bottom' | 'inline';
 }
 
@@ -102,6 +109,7 @@ export interface TilePreview {
   readonly showInfo: boolean;
   readonly lastChanged: number;
   readonly lastUpdated: number;
+  readonly cover: 'closed' | 'open' | 'opening' | 'closing';
 }
 
 export const initialConfiguration: TileConfiguration = {
@@ -116,6 +124,7 @@ export function tileExampleEntities(locale: Locale) {
   return [
     {id: 'light.reading', label: copy.light, description: copy.study, iconPath: bulb, picture: fixturePicture, dimmable: true},
     {id: 'sensor.power', label: copy.power, description: copy.kitchen, iconPath: flash, picture: null, dimmable: false},
+    {id: 'cover.study', label: copy.shutter, description: copy.study, iconPath: shutter, picture: null, dimmable: false},
   ];
 }
 
@@ -152,7 +161,7 @@ export function readTileConfiguration(raw: unknown, locale: Locale): TileConfigu
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) throw new Error('Invalid tile configuration');
   const options = tileExampleEntities(locale);
   const fields = raw as Record<keyof TileConfiguration, unknown>;
-  const {entity, name, icon, color, showEntityPicture, hideState, vertical, tap, iconTap, brightness, featurePosition,
+  const {entity, name, icon, color, showEntityPicture, hideState, vertical, tap, iconTap, brightness, coverOpenClose, featurePosition,
     state_content, time_format} = fields;
   const matched = options.find(option => option.id === entity);
   const dimmable = matched?.dimmable ?? false;
@@ -161,7 +170,8 @@ export function readTileConfiguration(raw: unknown, locale: Locale): TileConfigu
     || typeof showEntityPicture !== 'boolean' || typeof hideState !== 'boolean' || typeof vertical !== 'boolean'
     || !allowedAction(tap, dimmable) || !allowedAction(iconTap, dimmable)
     || typeof brightness !== 'boolean' || (brightness && !dimmable)
-    || (featurePosition !== 'bottom' && (featurePosition !== 'inline' || vertical || !brightness))) {
+    || (coverOpenClose !== undefined && (typeof coverOpenClose !== 'boolean' || (coverOpenClose && entity !== 'cover.study')))
+    || (featurePosition !== 'bottom' && (featurePosition !== 'inline' || vertical || !(brightness || coverOpenClose)))) {
     throw new Error('Invalid tile configuration');
   }
   const pickedColor = colorPickerState({label: labels[locale].color, locale, value: color});
@@ -177,6 +187,7 @@ export function readTileConfiguration(raw: unknown, locale: Locale): TileConfigu
   return {
     entity: matched?.id ?? null, name, icon: typeof icon === 'string' ? icon : null, color: pickedColor.value,
     showEntityPicture, hideState, vertical, tap, iconTap, brightness, featurePosition, ...configured,
+    ...(coverOpenClose !== undefined && {coverOpenClose}),
     ...(state_content !== undefined && {state_content: parseContent(state_content)}),
     ...(time_format !== undefined && {time_format: stateTimestampFormat(time_format)}),
   };
@@ -208,6 +219,7 @@ export function renderTileConfiguration({config, groups, locale, actionMenuOpen,
   const options = tileExampleEntities(locale);
   const selected = options.find(option => option.id === config.entity);
   const dimmable = selected?.dimmable ?? false;
+  const isCover = selected?.id === 'cover.study';
   const defaultIconAction = dimmable ? 'toggle' : 'none';
   const availableActions = extraActions.filter(key => config[key] === undefined);
   const customName = typeof config.name === 'string';
@@ -221,8 +233,8 @@ export function renderTileConfiguration({config, groups, locale, actionMenuOpen,
     const supportsBrightness = options.some(option => option.id === entity && option.dimmable);
     const compatible: Partial<TileConfiguration> = Object.fromEntries(extraActions.filter(key => config[key] === 'toggle')
       .map(key => [key, 'default']));
-    update(supportsBrightness ? {entity} : {
-      entity, brightness: false, featurePosition: 'bottom',
+    update(supportsBrightness ? {entity, coverOpenClose: undefined, featurePosition: isCover ? 'bottom' : config.featurePosition} : {
+      entity, brightness: false, coverOpenClose: undefined, featurePosition: 'bottom',
       tap: config.tap === 'toggle' ? 'default' : config.tap, iconTap: config.iconTap === 'toggle' ? 'default' : config.iconTap,
       ...compatible,
     });
@@ -316,9 +328,12 @@ export function renderTileConfiguration({config, groups, locale, actionMenuOpen,
             }
           }}></vyp-ha-menu>` : nothing}
       `)}
-      ${disclosure('features', dimmable ? html`
-        ${toggle(copy.brightness, config.brightness, brightness => update(brightness ? {brightness} : {brightness, featurePosition: 'bottom'}))}
-        ${config.brightness ? select(copy.position,
+      ${disclosure('features', dimmable || isCover ? html`
+        ${dimmable
+          ? toggle(copy.brightness, config.brightness, brightness => update(brightness ? {brightness} : {brightness, featurePosition: 'bottom'}))
+          : toggle(copy.coverControls, config.coverOpenClose === true, coverOpenClose =>
+            update(coverOpenClose ? {coverOpenClose} : {coverOpenClose, featurePosition: 'bottom'}))}
+        ${config.brightness || config.coverOpenClose ? select(copy.position,
           [{value: 'bottom', label: copy.bottom, disabled: false}, {value: 'inline', label: copy.inline, disabled: config.vertical}],
           config.featurePosition, featurePosition => update({featurePosition})) : nothing}
       ` : html`<p>${copy.unavailableFeatures}</p>`)}
@@ -330,10 +345,11 @@ export function renderConfiguredTile(config: TileConfiguration, locale: Locale, 
   const item = tileExampleEntities(locale).find(option => option.id === config.entity);
   if (!item) return nothing;
   const copy = labels[locale];
+  const isCover = item.id === 'cover.study';
   const label = typeof config.name === 'string' ? config.name.trim() : config.name.map(part =>
     part === 'device' ? item.description : item.label).join(' ');
   const fallback = config.icon === null ? item.iconPath : icons(locale).find(option => option.id === config.icon)!.iconPath;
-  const active = item.dimmable && preview.level !== 0;
+  const active = isCover ? preview.cover !== 'closed' : item.dimmable && preview.level !== 0;
   const picture = config.showEntityPicture ? item.picture : null;
   const tap = config.tap === 'default' ? 'more' : config.tap;
   const iconTap = config.iconTap === 'default' ? (item.dimmable ? 'toggle' : 'none') : config.iconTap;
@@ -343,7 +359,8 @@ export function renderConfiguredTile(config: TileConfiguration, locale: Locale, 
   const bodyActions = {tap, hold: config.hold, 'double-tap': config.doubleTap};
   const iconActions = {tap: iconTap, hold: config.iconHold, 'double-tap': config.iconDoubleTap};
   const state: StateDisplayValue = item.dimmable ? {kind: 'binary', value: active}
-    : {kind: 'number', value: examplePowerReading, unit: 'W', precision: 1};
+    : isCover ? {kind: 'text', value: copy.coverStates[preview.cover]}
+      : {kind: 'number', value: examplePowerReading, unit: 'W', precision: 1};
   const format = config.time_format ?? 'relative';
   const content = selectedContent(config).flatMap<StateDisplayValue>(key => {
     if (key === 'state') return [state];
@@ -355,6 +372,13 @@ export function renderConfiguredTile(config: TileConfiguration, locale: Locale, 
     const lastUpdated = Date.now();
     const lastChanged = active === (level !== 0) ? preview.lastChanged : lastUpdated;
     update({...preview, level, lastUpdated, lastChanged});
+  };
+  const changeCover = ({detail: {action}}: CoverEvent) => {
+    const cover = action === 'open' ? 'opening' : action === 'close' ? 'closing'
+      : preview.cover === 'closed' ? 'closed' : 'open';
+    const lastUpdated = Date.now();
+    const lastChanged = cover === preview.cover ? preview.lastChanged : lastUpdated;
+    update({...preview, cover, lastChanged, lastUpdated});
   };
   const color = config.color && (config.color.startsWith('#') ? config.color : `var(--${config.color}-color)`);
   return html`<vyp-ha-tile slot="tile" style=${styleMap({'--tile-color': color ?? undefined})}
@@ -373,6 +397,9 @@ export function renderConfiguredTile(config: TileConfiguration, locale: Locale, 
         style=${config.featurePosition === 'inline' ? 'width:34%' : ''}
         .state=${sliderState({label: copy.brightness, min: 0, max: 100, locale, unit: '%', appearance: 'control'})}
         .value=${preview.level} @ha-slider-request=${(event: SliderEvent) => changeLevel(event.detail.value)}></vyp-ha-slider>` : nothing}
+      ${config.coverOpenClose ? html`<vyp-ha-cover-controls slot=${config.featurePosition === 'inline' ? 'inline-features' : nothing}
+        .state=${coverControlsState({id: item.id, phase: preview.cover, position: preview.cover === 'closed' ? 0 : 45, labels: copy.coverLabels})}
+        @ha-cover-request=${changeCover}></vyp-ha-cover-controls>` : nothing}
       ${preview.showInfo ? html`<div role="status">${copy.previewInfo}</div>` : nothing}
     </vyp-ha-tile>`;
 }

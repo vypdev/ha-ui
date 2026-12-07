@@ -91,5 +91,5 @@ export {searchFilterIntent, searchFiltersState, SearchFiltersInputError} from '.
 export type {FilterGroup, FilterGroupOption, FilterOption, SearchFilterIntent, SearchFiltersLabels, SearchFiltersState, SearchResults} from './search-filters-contracts.js';
 export {pickerState, entityPickerState, areaPickerState, areaPickerAddRequest, iconPickerState, colorPickerState, genericPickerState, pickerColorCss, pickerIntent, PickerInputError} from './picker-contracts.js';
 export type {AreaPickerAddRequest, PickerIntent, PickerKind, PickerLabels, PickerOption, PickerState} from './picker-contracts.js';
-export {DashboardInputError, dashboardIntent, formatStateDisplay, headingIntent, headingState, stateDisplayState, stateTimestampFormat, stateTimestampFormats, tileIntent, tileState} from './dashboard-contracts.js';
-export type {DashboardIntent, HeadingIntent, HeadingState, StateDisplayState, StateDisplayValue, StateTimestamp, StateTimestampFormat, TileGesture, TileGestures, TileIntent, TileState} from './dashboard-contracts.js';
+export {DashboardInputError, coverControlsState, dashboardIntent, formatStateDisplay, headingIntent, headingState, stateDisplayState, stateTimestampFormat, stateTimestampFormats, tileIntent, tileState} from './dashboard-contracts.js';
+export type {CoverAction, CoverControlsState, CoverDeviceClass, CoverIntent, CoverPhase, DashboardIntent, HeadingIntent, HeadingState, StateDisplayState, StateDisplayValue, StateTimestamp, StateTimestampFormat, TileGesture, TileGestures, TileIntent, TileState} from './dashboard-contracts.js';

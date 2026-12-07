@@ -73,6 +73,10 @@
         "types": "./dist/components/dashboard.d.ts",
         "import": "./dist/components/dashboard.js"
       },
+      "./cover-controls": {
+        "types": "./dist/components/cover-controls.d.ts",
+        "import": "./dist/components/cover-controls.js"
+      },
     "./picker-contracts": {
         "types": "./dist/picker-contracts.d.ts",
         "import": "./dist/picker-contracts.js"
