@@ -69,7 +69,8 @@ test('architecture policy rejects direct, re-exported, dynamic and CommonJS depe
   expect(imports('require("./local.js"); module.require("lit"); import local = require("./local.js");')).toEqual(['./local.js','lit','./local.js']);
   expect(imports('// require("react")\nconst text = "require(react)"; unrelated.require("react");')).toEqual([]);
 });
-test('every actual core module respects the dependency boundary', () => {
+// The Linux CI worker scans all source files through a host-mounted checkout.
+test('every actual core module respects the dependency boundary', {timeout: 20_000}, () => {
   for (const file of globSync('packages/core/src/**/*.ts')) for (const dependency of imports(readFileSync(file, 'utf8'))) {
     expect(allowed(dependency), `${file}: ${dependency}`).toBe(true);
     if (dependency.startsWith('.')) expect(relative(resolve('packages/core/src'), resolve(dirname(file), dependency)).startsWith('..')).toBe(false);
