@@ -26,6 +26,7 @@ export class HaVisibilityEditor extends LitElement {
     .list {position:relative; display:grid; gap:var(--ha-space-3,12px);}
     .list > [part=summary] {order:-2;}
     .condition {scroll-margin-block-start:48px; --ha-card-border-radius:var(--ha-border-radius-md,8px);}
+    @media (prefers-reduced-motion: reduce) {.condition {--vyp-ha-motion-duration:0ms;}}
     .condition::part(header) {line-height:1.35;}
     .fields {padding-block:var(--ha-space-2,8px) var(--ha-space-4,16px);}
     .state {

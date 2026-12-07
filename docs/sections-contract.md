@@ -326,6 +326,8 @@ insertion position after removing the source. A condition can enter or leave
 an open group. A row-sized preview opens at the insertion position, and the
 neighboring rows slide into place. The transition defaults to 150 ms and
 respects both `--vyp-ha-motion-duration` and reduced-motion preferences.
+The system's reduced-motion preference also opens group disclosures immediately
+so their drop zones are available as soon as the group expands.
 Release outside a destination or press Escape during the drag to restore the
 layout without a request. Apply a cross-group move to the application draft
 in one update so the condition and its subtree travel together.

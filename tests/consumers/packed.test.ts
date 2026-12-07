@@ -431,7 +431,13 @@ document.querySelector('main')!.append(editor);
     assert.equal(await condition.getAttribute('aria-expanded'),'true');
     assert.equal(await browserPage.getByRole('textbox',{name:'Desired state'}).inputValue(),'on');
     await browserPage.getByRole('textbox',{name:'Desired state'}).fill('pending');
-    await browserPage.getByRole('button',{name:'And',exact:true}).click();
+    const group=browserPage.getByRole('button',{name:'And',exact:true});
+    await group.click();
+    const disclosureMotion=await group.evaluate(button=>{
+      const content=(button.getRootNode() as ShadowRoot).querySelector<HTMLElement>('[part=content]')!;
+      return {duration:getComputedStyle(content).transitionDuration,height:content.style.height};
+    });
+    assert.deepEqual(disclosureMotion,{duration:'0s',height:'auto'});
     const source=await browserPage.getByRole('button',{name:'Move · Entity state',exact:true}).boundingBox();
     const receivingEditor=browserPage.locator('vyp-ha-visibility-editor > vyp-ha-visibility-editor');
     const destination=await receivingEditor.getByRole('button',{name:'Add condition',exact:true}).boundingBox();
@@ -440,10 +446,12 @@ document.querySelector('main')!.append(editor);
     await browserPage.mouse.down();
     await browserPage.mouse.move(destination.x+destination.width/2,destination.y+destination.height/2,{steps:10});
     await receivingEditor.locator('[data-visibility-drop]').waitFor();
+    assert.ok((await receivingEditor.locator('.drop-slot:not([hidden])').boundingBox())!.height>0);
     await browserPage.mouse.up();
     assert.equal(await receivingEditor.getByRole('textbox',{name:'Desired state'}).inputValue(),'pending');
     await writeFile(resolve(root,'test-results/packed-visibility.json'),JSON.stringify({
       publicRegistration:true, domFreeContract:true, domFreeLiveConditions:true, keyboardAdd:true, controlledRow:true, projection:true, controlledTreeDrop:true,
+      rowSizedPreview:true, reducedMotionDisclosure:disclosureMotion,
     },null,2)+'\n');
     assert.deepEqual(errors,[]);
     await browserPage.close();
