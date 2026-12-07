@@ -785,6 +785,61 @@ describe('Dashboard card transfer', () => {
     await expect.element(page.getByRole('button', {name: 'Move to kitchen'})).not.toBeInTheDocument();
   });
 
+  it.each(['grid', 'masonry'] as const)('closes the origin gap in %s without moving the card node', async layout => {
+    const viewport = [window.innerWidth, window.innerHeight] as const;
+    await page.viewport(1120, 820);
+    try {
+      const {view, a, b} = await setup();
+      view.style.width = '1000px';
+      view.style.setProperty('--vyp-ha-motion-duration', '0ms');
+      a.state = sectionsState({layout, items: [hero, {id:'weather', rows:1}]});
+      const card = document.createElement('input');
+      card.slot = hero.id;
+      card.value = 'Draft';
+      a.append(card);
+      await expect.poll(() => getComputedStyle(view.shadowRoot!.querySelector('.view')!).getPropertyValue('--columns').trim()).toBe('2');
+      const surface = a.shadowRoot!.querySelector<HTMLElement>('.sections')!;
+      const handle = a.shadowRoot!.querySelector<HTMLButtonElement>('.reorder-handle')!;
+      const holder = handle.closest('.cell')!;
+      const remaining = surface.querySelector('.cell:not([data-order-id])')!;
+      const baseline = surface.getBoundingClientRect();
+      const before = remaining.getBoundingClientRect();
+      const at = (element:Element) => {
+        const {x,y,width,height} = element.getBoundingClientRect();
+        return {clientX:x+width/2,clientY:y+height/2};
+      };
+      const start = at(handle);
+      const to = at(b.shadowRoot!.querySelector('[data-order-id=lights]')!);
+      const transfer = vi.fn();
+      view.addEventListener('ha-section-card-transfer-request',transfer);
+      vi.spyOn(handle,'setPointerCapture').mockImplementation(() => {});
+      const emit = (type:string, point:PointerEventInit) => handle.dispatchEvent(new PointerEvent(type,{pointerId:7,isPrimary:true,...point}));
+
+      emit('pointerdown',start);
+      emit('pointermove',to);
+      await Promise.all([a.updateComplete,b.updateComplete]);
+      expect(holder.getBoundingClientRect().height).toBe(0);
+      expect(remaining.getBoundingClientRect().top).toBeCloseTo(baseline.top,1);
+      expect(surface.getBoundingClientRect().height).toBeLessThan(baseline.height);
+      expect(a.querySelector('input')).toBe(card);
+      expect(card.value).toBe('Draft');
+      expect(a.shadowRoot!.activeElement).toBe(handle);
+      expect(b.shadowRoot!.querySelector('.transfer-placeholder')).not.toBeNull();
+      expect(transfer).not.toHaveBeenCalled();
+
+      emit('pointermove',start);
+      await Promise.all([a.updateComplete,b.updateComplete]);
+      expect(remaining.getBoundingClientRect().top).toBeCloseTo(before.top,1);
+      expect(surface.getBoundingClientRect().height).toBeCloseTo(baseline.height,1);
+      expect(b.shadowRoot!.querySelector('.transfer-placeholder')).toBeNull();
+      handle.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+      await a.updateComplete;
+      expect(handle.getAttribute('aria-pressed')).toBe('false');
+      expect(a.shadowRoot!.activeElement).toBe(handle);
+      expect(transfer).not.toHaveBeenCalled();
+    } finally {await page.viewport(...viewport);}
+  });
+
   it('retargets a captured drag before a card, appends in a panel gap and cancels outside the view', async () => {
     const {view, a, b} = await setup();
     b.style.setProperty('--vyp-ha-motion-duration', '0ms');
@@ -816,7 +871,7 @@ describe('Dashboard card transfer', () => {
     expect(dragSurface.matches(':popover-open')).toBe(true);
     expect(dragSurface.getBoundingClientRect().top).toBeCloseTo(heldBounds.top + anchor.clientY - origin.clientY, 1);
     expect(dragSurface.getBoundingClientRect().height).toBeCloseTo(heldBounds.height, 1);
-    expect(holder.getBoundingClientRect().height).toBeCloseTo(heldBounds.height, 1);
+    expect(holder.getBoundingClientRect().height).toBe(0);
     expect(getComputedStyle(holder).boxShadow).toBe('none');
     expect(a.shadowRoot!.activeElement).toBe(source);
     expect(placeholder()?.getAttribute('aria-hidden')).toBe('true');
@@ -973,13 +1028,56 @@ describe('Dashboard card transfer', () => {
     const outside = at(otherTarget);
     emit('pointermove',outside);
     await Promise.all([a.updateComplete, b.updateComplete]);
-    expect(position(a)).toEqual(original);
+    expect(position(a)[1].y).toBeCloseTo(original[0].y,1);
     expect(b.shadowRoot!.querySelector('.transfer-placeholder')).not.toBeNull();
     emit('pointerup',outside);
     expect(local).not.toHaveBeenCalled();
     expect(transfer).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({detail:{
       cardId:'climate',fromSectionId:'living',toSectionId:'kitchen',beforeCardId:'lights',
     }}));
+  });
+
+  it('uses the shown insertion if the receiving section moves before release', async () => {
+    const {view,a,b} = await setup();
+    view.style.width = '360px';
+    a.state = sectionsState({items:[{...hero,rows:4}]});
+    await Promise.all([view.updateComplete,a.updateComplete,b.updateComplete]);
+    const handle = a.shadowRoot!.querySelector('button')!;
+    const anchor = b.shadowRoot!.querySelector('[data-order-id=lights]')!;
+    const at = (element:Element) => {
+      const {x,y,width,height} = element.getBoundingClientRect();
+      return {clientX:x+width/2,clientY:y+height/2};
+    };
+    vi.spyOn(handle,'setPointerCapture').mockImplementation(() => {});
+    const emit = (type:string,point:PointerEventInit) => handle.dispatchEvent(new PointerEvent(type,{pointerId:7,isPrimary:true,...point}));
+    const transfer = vi.fn();
+    view.addEventListener('ha-section-card-transfer-request',transfer);
+    const target = at(anchor);
+    const panelTop = b.getBoundingClientRect().top;
+    emit('pointerdown',at(handle));
+    emit('pointermove',target);
+    await Promise.all([a.updateComplete,b.updateComplete]);
+    expect(b.shadowRoot!.querySelector('.transfer-placeholder')).not.toBeNull();
+    expect(panelTop - b.getBoundingClientRect().top).toBeGreaterThan(100);
+    emit('pointerup',target);
+    expect(transfer).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({detail:{
+      cardId:'climate',fromSectionId:'living',toSectionId:'kitchen',beforeCardId:'lights',
+    }}));
+    await Promise.all([view.updateComplete,a.updateComplete,b.updateComplete]);
+    emit('pointerdown',at(handle));
+    emit('pointermove',target);
+    emit('pointerup',{...target,clientY:-10});
+    expect(transfer).toHaveBeenCalledTimes(1);
+    await Promise.all([view.updateComplete,a.updateComplete,b.updateComplete]);
+    emit('pointerdown',at(handle));
+    emit('pointermove',target);
+    await Promise.all([a.updateComplete,b.updateComplete]);
+    expect(b.shadowRoot!.querySelector('.transfer-placeholder')).not.toBeNull();
+    b.style.display = 'none';
+    emit('pointerup',target);
+    await b.updateComplete;
+    expect(transfer).toHaveBeenCalledTimes(1);
+    expect(b.shadowRoot!.querySelector('.transfer-placeholder')).toBeNull();
   });
 
   it('updates projected groups while preserving surviving groups and scopes moves to the new view', async () => {
@@ -1234,6 +1332,35 @@ describe('Dashboard section creation', () => {
     expect(button.hasAttribute('data-transfer-target')).toBe(false);
     expect(section.state.items.map(item => item.id)).toEqual(['climate']);
     expect(section.shadowRoot!.activeElement).toBe(handle);
+    await Promise.all([view.updateComplete,section.updateComplete]);
+    emit('pointerdown');
+    emit('pointermove',{clientX:-10,clientY:-10});
+    emit('pointerup',at(button));
+    expect(create).toHaveBeenCalledTimes(2);
+  });
+
+  it('keeps the creation preview if closing the origin gap moves the create button', async () => {
+    const {view,section,button,handle} = await setup();
+    section.state = sectionsState({...section.state,items:[{...climate,rows:4}]});
+    await section.updateComplete;
+    vi.spyOn(handle,'setPointerCapture').mockImplementation(() => {});
+    const at = (element:Element) => {
+      const {x,y,width,height} = element.getBoundingClientRect();
+      return {clientX:x+width/2,clientY:y+height/2};
+    };
+    const emit = (type:string,point:PointerEventInit) => handle.dispatchEvent(new PointerEvent(type,{pointerId:7,isPrimary:true,...point}));
+    const create = vi.fn();
+    view.addEventListener('ha-section-create-request',create);
+    const target = at(button);
+    emit('pointerdown',at(handle));
+    emit('pointermove',target);
+    await section.updateComplete;
+    expect(button.hasAttribute('data-transfer-target')).toBe(true);
+    expect(button.getBoundingClientRect().bottom).toBeLessThan(target.clientY);
+    emit('pointerup',target);
+    expect(create).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({detail:{
+      type:'card',cardId:'climate',fromSectionId:'living',
+    }}));
   });
 
   it('respects focus deliberately assigned by the app when it creates a section', async () => {

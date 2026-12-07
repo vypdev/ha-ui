@@ -158,9 +158,12 @@ Drag the card handle onto another section. Its grid or masonry layout opens
 a space at the proposed insertion point. The space uses the card's spans,
 including its compact span. For a fit-to-content card it uses the measured
 height in the source section. Existing cards move visually during this
-preview, and the app keeps the original nodes and reading order until it
-accepts the request. Moving out of the destination or pressing Escape clears
-the space. A drop onto the position of a movable card inserts before it.
+preview. The origin closes the gap as soon as the card enters another
+section. The app keeps the original nodes and reading order until it accepts
+the request. Moving out of the destination or pressing Escape restores the
+origin and clears the destination. Releasing a stationary pointer uses the
+insertion shown in the preview when reflow moves the section underneath it.
+A drop onto the position of a movable card inserts before it.
 A drop elsewhere in the destination section appends the card.
 You can also activate the source handle with a tap, Enter or Space, then
 activate a destination card handle or the section's destination button.

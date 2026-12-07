@@ -36,7 +36,7 @@ export const sectionsOrderStyles = css`
     box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-color, #03a9f4) 40%, transparent);
     background: color-mix(in srgb, var(--primary-color, #03a9f4) 10%, transparent);
   }
-  [data-order-position]:has(> .order-content:popover-open) { min-block-size: var(--_order-drag-height); }
+  [data-order-position]:not([data-order-transfer]):has(> .order-content:popover-open) { min-block-size: var(--_order-drag-height); }
   .order-content { display: contents; }
   .order-content:popover-open {
     position: fixed;
@@ -304,7 +304,11 @@ export class SectionsOrder<Item extends OrderedItem> implements ReactiveControll
   #updatePointerTarget(drag: PointerDrag): void {
     const {point} = drag;
     const transfer = this.#transfer?.point(point, false) ?? false;
-    drag.holder.toggleAttribute('data-order-transfer', transfer);
+    if (drag.holder.hasAttribute('data-order-transfer') !== transfer) {
+      this.layoutWillChange();
+      drag.holder.toggleAttribute('data-order-transfer', transfer);
+      this.host.requestUpdate();
+    }
     this.#setTarget(transfer ? -1 : this.#hit(drag, point));
   }
 
@@ -388,7 +392,7 @@ export class SectionsOrder<Item extends OrderedItem> implements ReactiveControll
   }
 
   layoutWillChange(): void {
-    this.#previousLayout ??= new Map(Array.from(this.host.renderRoot.querySelectorAll<HTMLElement>('[data-order-position]:not([hidden])'),
+    this.#previousLayout ??= new Map(Array.from(this.host.renderRoot.querySelectorAll<HTMLElement>('[data-order-position]:not([hidden], [data-order-transfer])'),
       element => [element, element.getBoundingClientRect()]));
   }
 
@@ -399,7 +403,7 @@ export class SectionsOrder<Item extends OrderedItem> implements ReactiveControll
     const duration = Number.parseFloat(time) * (time.endsWith('ms') ? 1 : 1000);
     if (!(duration > 0)) return;
     for (const [element, before] of previous) {
-      if (!element.isConnected || element.hidden) continue;
+      if (!element.isConnected || element.hidden || element.hasAttribute('data-order-transfer')) continue;
       const after = element.getBoundingClientRect();
       const x = before.left - after.left, y = before.top - after.top;
       if (x || y) this.#animations.push(element.animate([{translate: `${x}px ${y}px`}, {translate: 'none'}], {duration, easing: 'ease-out'}));

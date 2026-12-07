@@ -624,13 +624,15 @@ async function sectionReordering(page: Page, origin: string) {
   await target.scrollIntoViewIfNeeded();
   const before=await positions(destinationScope);
   const source=(await handle.boundingBox())!,destination=(await target.boundingBox())!;
-  const holder=(await scope.locator('[data-order-id="'+from+'"]').boundingBox())!;
+  const originCell=scope.locator('[data-order-id="'+from+'"]');
+  const holder=(await originCell.boundingBox())!;
   await page.mouse.move(source.x+source.width/2,source.y+source.height/2);
   await page.mouse.down();
   await page.mouse.move(destination.x+destination.width/2,destination.y+destination.height/2,{steps:6});
   const indicator=scope===destinationScope ? target.and(scope.locator('[data-order-target]'))
    : destinationScope.locator('.transfer-placeholder[aria-hidden=true]');
   await indicator.waitFor();
+  if(scope!==destinationScope) assert.equal(await originCell.evaluate(element=>element.getBoundingClientRect().height),0);
   const floating=scope.locator('[data-order-id="'+from+'"] > .order-content:popover-open');
   const dragged=(await floating.boundingBox())!;
   assert.ok(Math.abs(dragged.x-holder.x-(destination.x+destination.width/2-source.x-source.width/2))<1);

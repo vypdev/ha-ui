@@ -95,6 +95,20 @@ export class HaSections extends LitElement {
       inset-inline-start: calc(var(--track-space) * var(--masonry-column, 0) / var(--tracks));
       inline-size: max(0px, calc(var(--track-space) * min(var(--span), var(--tracks)) / var(--tracks) - var(--ha-section-grid-column-gap, 8px)));
     }
+    /* Keep the captured handle and projected card mounted while removing the origin cell from layout. */
+    .sections .cell[data-order-transfer] {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      inline-size: 0;
+      block-size: 0;
+      min-block-size: 0;
+    }
+    .cell[data-order-transfer] > .order-content:not(:popover-open) {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
   `];
 
   #state = sectionsState({});
@@ -135,7 +149,7 @@ export class HaSections extends LitElement {
 
     const surface = this.renderRoot.querySelector<HTMLElement>('.sections')!;
     const gap = surface.querySelector<HTMLElement>('.row-gap')!;
-    const cells = Array.from(surface.querySelectorAll<HTMLElement>('.cell:not([hidden])'))
+    const cells = Array.from(surface.querySelectorAll<HTMLElement>('.cell:not([hidden], [data-order-transfer])'))
       .sort((a, b) => Number(a.style.order) - Number(b.style.order));
     this.#observer = new ResizeObserver(() => {
       // Placing cards changes the measured surface height. Write after observer delivery.
@@ -285,6 +299,7 @@ export class HaSectionsView extends LitElement {
   #transferSlots = new Map<TransferSection, ReturnType<typeof snapshotSectionSlots>>();
   #incoming: {group: TransferSection; beforeCardId: string | null} | null = null;
   #transferMarker: HTMLElement | null = null;
+  #transferPoint: SectionPointer | null = null;
 
   get #creationLabels() {
     return this.state.items.length < MAX_SECTION_ITEMS ? this.state.createSection : undefined;
@@ -405,6 +420,7 @@ export class HaSectionsView extends LitElement {
   #clearPointerDestination(): void {
     this.#clearIncomingCard();
     this.#markTransfer(null);
+    this.#transferPoint = null;
   }
 
   #markTransfer(element: HTMLElement | null): void {
@@ -423,7 +439,20 @@ export class HaSectionsView extends LitElement {
   #pointTransfer(event: SectionPointer, commit: boolean): boolean {
     const {clientX, clientY} = event;
     const root = this.getRootNode() as Document | ShadowRoot;
-    if (root.elementFromPoint(clientX, clientY)?.closest('vyp-ha-sections-view') !== this) {
+    const element = root.elementFromPoint(clientX, clientY);
+    const inside = element?.closest('vyp-ha-sections-view') === this;
+    const sameSurface = !!element && (inside || element.contains(this));
+    // Closing the origin gap can move the receiving section underneath a stationary pointer.
+    const preview = this.#transferPoint;
+    if (commit && sameSurface && preview?.clientX === clientX && preview.clientY === clientY) {
+      const incoming = this.#incoming;
+      if (incoming && this.#canReceive(incoming.group)) return this.#requestTransfer(incoming.group, incoming.beforeCardId);
+      if (this.#transferMarker) {
+        this.#requestCreation();
+        return true;
+      }
+    }
+    if (!inside) {
       this.#clearPointerDestination();
       return false;
     }
@@ -434,6 +463,7 @@ export class HaSectionsView extends LitElement {
       else {
         this.#clearIncomingCard();
         this.#markTransfer(create);
+        this.#transferPoint = event;
       }
       return true;
     }
@@ -450,6 +480,7 @@ export class HaSectionsView extends LitElement {
     }
     const beforeCardId = hit(event) ?? null;
     if (commit) return this.#requestTransfer(group, beforeCardId);
+    this.#transferPoint = event;
     this.#markTransfer(null);
     if (this.#incoming?.group === group && this.#incoming.beforeCardId === beforeCardId) return true;
     if (this.#incoming?.group !== group) this.#clearIncomingCard();
