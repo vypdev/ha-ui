@@ -5,7 +5,7 @@ const meta = {
   title:'Composition/General settings',
   args:initialGeneralSettingsArgs,
   render:renderExample,
-  parameters:{fullBleed:true,docs:{description:{component:'Three settings cards using the package layout stylesheet and controlled fields. The example uses its own settings data and save handler.'}}},
+  parameters:{fullBleed:true,docs:{description:{component:'General settings cards, a Zones view and an editable home zone using the package layout stylesheet and controlled fields. The example uses offline map data and an application-owned save handler.'}}},
 } satisfies Meta<GeneralSettingsArgs>;
 
 export default meta;

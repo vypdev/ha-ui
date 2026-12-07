@@ -1,17 +1,19 @@
 import {afterEach,expect,test,vi} from 'vitest';
-import {page} from 'vitest/browser';
+import {page,userEvent} from 'vitest/browser';
 import {registerButton} from '../../packages/core/src/components/button.js';
 import {registerCard} from '../../packages/core/src/components/card.js';
 import {registerCheckbox} from '../../packages/core/src/components/checkbox.js';
 import {registerDialog} from '../../packages/core/src/components/dialog.js';
 import {registerField} from '../../packages/core/src/components/field.js';
+import {registerInteractiveRow} from '../../packages/core/src/components/interactive-row.js';
 import {registerNumberField} from '../../packages/core/src/components/number-field.js';
 import {registerPicker} from '../../packages/core/src/components/picker.js';
 import {registerRadioGroup} from '../../packages/core/src/components/radio-group.js';
 import {registerToast} from '../../packages/core/src/components/toast.js';
 import {initialGeneralSettingsArgs,renderGeneralSettings} from '../../stories/settings-general.example.js';
+import {exampleLocation} from '../../stories/settings-location-map.js';
 
-registerButton();registerCard();registerCheckbox();registerDialog();registerField();registerNumberField();
+registerButton();registerCard();registerCheckbox();registerDialog();registerField();registerInteractiveRow();registerNumberField();
 registerPicker();registerRadioGroup();registerToast();
 afterEach(()=>document.body.replaceChildren());
 
@@ -24,7 +26,7 @@ test('the settings layout classes center all three cards at the native cap and g
   document.body.append(example);
   await expect.element(card('region').getByRole('heading',{name:'Región',exact:true})).toBeVisible();
   const root=example.querySelector('.ha-settings-page')!;
-  expect(root.getAttribute('dir')).toBe('rtl');
+  expect(root.closest('[dir]')!.getAttribute('dir')).toBe('rtl');
   const cards=[...root.querySelectorAll('vyp-ha-card')];
   const wide=cards.map(card=>card.getBoundingClientRect());
   expect(wide.map(box=>box.width)).toEqual([720,720,720]);
@@ -32,7 +34,13 @@ test('the settings layout classes center all three cards at the native cap and g
   expect(wide[2].top-wide[1].bottom).toBeCloseTo(24,1);
   example.style.inlineSize='360px';
   expect(cards.map(card=>card.getBoundingClientRect().width)).toEqual([328,328,328]);
-  expect((root.querySelector('[role=img]') as HTMLElement).getBoundingClientRect().height).toBe(200);
+  const map=root.querySelector('.ha-settings-location-preview')!;
+  expect(map.getBoundingClientRect().height).toBe(200);
+  const zoom=await page.getByRole('button',{name:'Acercar',exact:true}).element();
+  const ring=map.querySelector('.location-map-zone')!;
+  const path=ring.getAttribute('d');
+  await userEvent.click(zoom);
+  await expect.poll(()=>ring.getAttribute('d')).not.toBe(path);
   await card('name').getByRole('button',{name:'Guardar',exact:true}).click();
   await expect.element(toast().getByRole('status')).toHaveTextContent('Nombre del hogar guardado.');
 });
@@ -74,7 +82,7 @@ test('name and region submit independently, with pending and retry feedback',asy
   await expect.element(toast().getByRole('status')).not.toHaveTextContent('Home name saved.');
 });
 
-test('units can be confirmed or saved without conversion and the location keeps its draft until saved',async()=>{
+test('units can be confirmed or saved without conversion',async()=>{
   const save=vi.fn().mockResolvedValue(undefined);
   document.body.append(renderGeneralSettings(initialGeneralSettingsArgs,{globals:{}},save));
   const region=card('region');
@@ -95,14 +103,86 @@ test('units can be confirmed or saved without conversion and the location keeps 
   await conversion.click();
   await saveRegion.click();
   expect(save).toHaveBeenLastCalledWith(expect.objectContaining({scope:'region',region:expect.objectContaining({units:'metric'}),updateUnits:false}));
-  const location=card('location');
-  const edit=location.getByRole('button',{name:'Edit',exact:true});
-  const locationEditor=page.getByRole('dialog',{name:'Edit location',exact:true});
-  await edit.click();
-  await expect.element(locationEditor).toBeVisible();
-  await page.getByRole('button',{name:'Location City home',exact:true}).click();
-  await page.getByRole('option',{name:'Country home',exact:true}).click();
-  expect(location.element().querySelector('[role=img]')?.getAttribute('aria-label')).toBe('Location preview · City home');
-  await locationEditor.getByRole('button',{name:'Save',exact:true}).click();
-  await expect.element(page.getByRole('img',{name:'Location preview · Country home'})).toBeInTheDocument();
+});
+
+test('location opens the home zone, validates its draft and keeps it available after a failed save',async()=>{
+  const pending=Promise.withResolvers<void>();
+  const save=vi.fn().mockRejectedValueOnce(new Error('Unavailable')).mockReturnValueOnce(pending.promise);
+  document.body.append(renderGeneralSettings(initialGeneralSettingsArgs,{globals:{}},save));
+  await card('location').getByRole('button',{name:'Edit',exact:true}).click();
+  const editor=page.getByRole('dialog',{name:'Edit Example home',exact:true});
+  const confirm=editor.getByRole('button',{name:'Save',exact:true});
+  const cancel=editor.getByRole('button',{name:'Cancel',exact:true});
+  const name=page.getByRole('textbox',{name:'Name',exact:true});
+  const latitude=page.getByRole('spinbutton',{name:'Latitude',exact:true});
+  const longitude=page.getByRole('spinbutton',{name:'Longitude',exact:true});
+  const radius=page.getByRole('spinbutton',{name:'Radius',exact:true});
+  await expect.element(editor).toBeVisible();
+  await expect.element(confirm).toBeDisabled();
+  await expect.element(latitude).toHaveValue(exampleLocation.latitude);
+  await name.fill('');
+  await expect.element(confirm).toBeDisabled();
+  await name.fill('Garden home');
+  await latitude.fill('');
+  await expect.element(confirm).toBeDisabled();
+  await latitude.fill('91');
+  await expect.element(confirm).toBeDisabled();
+  await latitude.fill('40.42');
+  await longitude.fill('-181');
+  await expect.element(confirm).toBeDisabled();
+  await longitude.fill('-3.71');
+  await radius.fill('0');
+  await expect.element(confirm).toBeDisabled();
+  await radius.fill('160');
+  await cancel.click();
+  expect(save).not.toHaveBeenCalled();
+  await expect.element(page.getByRole('heading',{name:'Zones',exact:true})).toBeVisible();
+  const home=page.getByRole('button',{name:'Example home',exact:true});
+  await expect.poll(()=>document.activeElement?.hasAttribute('data-zone-home')).toBe(true);
+  await home.click();
+  await expect.element(radius).toHaveValue(exampleLocation.radius);
+  await name.fill('Garden home');
+  await radius.fill('160');
+  await confirm.click();
+  await expect.element(page.getByText('The settings could not be saved. Try again.',{exact:true})).toBeVisible();
+  await expect.element(radius).toHaveValue(160);
+  await confirm.click();
+  await expect.element(confirm).toHaveAttribute('aria-busy','true');
+  await cancel.click();
+  await expect.element(editor).toBeVisible();
+  expect(save).toHaveBeenLastCalledWith({scope:'location',name:'Garden home',location:{...exampleLocation,radius:160}});
+  pending.resolve();
+  await expect.element(toast().getByRole('status')).toHaveTextContent('Home location saved.');
+  await expect.element(page.getByRole('button',{name:'Garden home',exact:true})).toBeVisible();
+  await expect.poll(()=>document.activeElement?.hasAttribute('data-zone-home')).toBe(true);
+  await page.getByRole('button',{name:'Back to general settings',exact:true}).click();
+  await expect.poll(()=>document.activeElement?.hasAttribute('data-location-edit')).toBe(true);
+  await expect.element(card('name').getByRole('textbox',{name:'Name',exact:true})).toHaveValue('Garden home');
+});
+
+test('map markers reconnect cleanly and both map gestures update the validated coordinates',async()=>{
+  const example=renderGeneralSettings(initialGeneralSettingsArgs,{globals:{}});
+  document.body.append(example);
+  const unconfigured=document.createElement('vyp-catalog-location-map');
+  example.append(unconfigured);
+  unconfigured.remove();
+  const preview=example.querySelector('.ha-settings-location-preview')!;
+  example.remove();
+  document.body.append(example);
+  expect(preview.querySelectorAll('.location-map-marker')).toHaveLength(1);
+  await expect.poll(()=>{
+    const surface=preview.getBoundingClientRect();
+    const marker=preview.querySelector('.location-map-marker')!.getBoundingClientRect();
+    return Math.abs(marker.x + marker.width/2 - surface.x - surface.width/2);
+  }).toBeLessThan(2);
+  await card('location').getByRole('button',{name:'Edit',exact:true}).click();
+  await expect.element(page.getByRole('dialog',{name:'Edit Example home',exact:true})).toBeVisible();
+  const map=example.querySelector('.ha-settings-zone-map')!;
+  const latitude=page.getByRole('spinbutton',{name:'Latitude',exact:true});
+  const longitude=page.getByRole('spinbutton',{name:'Longitude',exact:true});
+  await userEvent.click(map,{position:{x:120,y:160}});
+  await expect.element(latitude).not.toHaveValue(exampleLocation.latitude);
+  const before=Number(longitude.element().getAttribute('value')) || (longitude.element() as HTMLInputElement).valueAsNumber;
+  await userEvent.dragAndDrop(map.querySelector('.location-map-marker')!,map,{targetPosition:{x:220,y:170}});
+  await expect.element(longitude).not.toHaveValue(before);
 });

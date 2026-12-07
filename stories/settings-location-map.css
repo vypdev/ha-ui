@@ -1,0 +1,47 @@
+vyp-catalog-location-map.leaflet-container {
+  --location-map-ground: #e8e9e9;
+  --location-map-park: #b8d5b8;
+  --location-map-road: #fff;
+  --location-map-control: #fff;
+  --location-map-control-text: #141414;
+  display: block;
+  isolation: isolate;
+  background: var(--location-map-ground);
+}
+
+[data-theme='dark'] vyp-catalog-location-map {
+  --location-map-ground: #05060f;
+  --location-map-park: #1c3028;
+  --location-map-road: #424a56;
+  --location-map-control: #20232a;
+  --location-map-control-text: #e1e1e1;
+}
+
+vyp-catalog-location-map .location-map-park { fill: var(--location-map-park); fill-opacity: 1; }
+vyp-catalog-location-map .location-map-road { stroke: var(--location-map-road); stroke-opacity: 1; }
+vyp-catalog-location-map .location-map-zone { stroke: var(--primary-color); fill: var(--primary-color); }
+vyp-catalog-location-map .leaflet-bar a {
+  background: var(--location-map-control);
+  color: var(--location-map-control-text);
+  border-color: var(--divider-color);
+  inline-size: 29px;
+  block-size: 29px;
+  line-height: 29px;
+}
+
+.location-map-marker {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary-color);
+  border: 2px solid var(--card-background-color);
+  box-sizing: border-box;
+}
+
+.location-map-marker::before {
+  content: '';
+  inline-size: 12px;
+  block-size: 12px;
+  background: var(--text-primary-color);
+  clip-path: polygon(50% 4%, 100% 47%, 86% 47%, 86% 95%, 60% 95%, 60% 65%, 40% 65%, 40% 95%, 14% 95%, 14% 47%, 0 47%);
+}

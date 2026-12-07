@@ -18,3 +18,68 @@
   gap: var(--ha-space-4, 16px);
   min-inline-size: 0;
 }
+
+.ha-settings-location-preview {
+  display: block;
+  isolation: isolate;
+  overflow: hidden;
+  block-size: 200px;
+  border-radius: var(--ha-border-radius-md, 8px);
+}
+
+.ha-settings-zone-page {
+  container: ha-settings-zone-page / inline-size;
+}
+
+.ha-settings-zone-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  min-block-size: 0;
+}
+
+.ha-settings-zone-layout > :last-child {
+  border-inline-start: 1px solid var(--divider-color);
+}
+
+.ha-settings-zone-fields {
+  container-type: inline-size;
+  min-inline-size: 0;
+}
+
+.ha-settings-zone-map {
+  display: block;
+  isolation: isolate;
+  overflow: hidden;
+  block-size: 400px;
+  margin-block-end: var(--ha-space-4, 16px);
+}
+
+.ha-settings-zone-coordinates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ha-space-6, 24px) var(--ha-space-2, 8px);
+  margin-block-end: var(--ha-space-6, 24px);
+}
+
+@container (max-width: 400px) {
+  .ha-settings-zone-coordinates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container ha-settings-zone-page (max-width: 600px) {
+  .ha-settings-zone-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ha-settings-zone-layout > :first-child {
+    display: none;
+  }
+
+  .ha-settings-zone-layout > :last-child {
+    align-self: start;
+    margin: var(--ha-content-gutter, 16px);
+    border: 1px solid var(--divider-color);
+    border-radius: var(--ha-card-border-radius, 12px);
+  }
+}

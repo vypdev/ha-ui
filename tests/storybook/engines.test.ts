@@ -768,8 +768,27 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     const conversion=page.getByRole('alertdialog',{name:'¿Actualizar las unidades existentes?',exact:true});
     await conversion.getByRole('button',{name:'Actualizar',exact:true}).click();
     await page.locator('vyp-ha-toast').getByRole('status').filter({hasText:'Ajustes de región guardados.'}).waitFor();
+
+    const preview=page.getByRole('region',{name:'Vista previa de la ubicación',exact:true});
+    assert.ok(Math.abs((await preview.boundingBox())!.height-200)<.125);
+    await page.getByRole('button',{name:'Editar',exact:true}).click();
+    const homeZone=page.getByRole('dialog',{name:'Editar Hogar de ejemplo',exact:true});
+    await homeZone.waitFor();
+    const zoneMap=page.locator('.ha-settings-zone-map');
+    assert.ok(Math.abs((await zoneMap.boundingBox())!.height-400)<.125);
+    const coordinateColumns=()=>page.locator('.ha-settings-zone-coordinates').evaluate(group=>getComputedStyle(group).gridTemplateColumns.split(' ').length);
+    assert.equal(await coordinateColumns(),1);
+    await page.setViewportSize({width:1280,height:844});
+    assert.equal(await coordinateColumns(),2);
+    const coordinates=page.getByRole('spinbutton',{name:'Longitud',exact:true});
+    await coordinates.fill('-3.71');
+    await homeZone.getByRole('button',{name:'Guardar',exact:true}).click();
+    await page.locator('vyp-ha-toast').getByRole('status').filter({hasText:'Ubicación del hogar guardada.'}).waitFor();
+    await page.getByRole('button',{name:'Volver a Ajustes generales',exact:true}).click();
+    await preview.waitFor();
+    await page.setViewportSize({width:360,height:844});
     const settings={nativeControlledField:true,nativeFormSubmission:true,narrow320:true,localizedSpanishDark:true,
-      generalCards:[720,328],regionalConfirmation:true};
+      generalCards:[720,328],regionalConfirmation:true,locationPreviewHeight:200,zoneEditorMapHeight:400,zoneCoordinateSave:true};
 
     await visit(page,origin,'feedback-progress--indeterminate','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
     const bar=page.getByRole('progressbar',{name:'Progreso de importación',exact:true});

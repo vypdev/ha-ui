@@ -52,12 +52,28 @@ application's content area. Use `.ha-settings-fields` in the region card body.
 The layout reads `--ha-content-width-narrow` and `--ha-content-gutter` from the
 surrounding application. Its standalone defaults are 720 px and 16 px.
 
-An application-supplied location preview can occupy a 200 px tall slot in the
-location card. Its map, data and Edit action belong to the application. The
-[General settings composition](../stories/settings-general.example.ts) shows
-independent name and region saves, a location draft and the confirmation for
-converting units of existing entities. The example uses its own data and save
-handler. [General settings measurements](evidence/native-ui-kit.json)
+Place the application's map in `.ha-settings-location-preview` to give the
+location card a 200 px preview with clipped corners. The application supplies
+the zone, map provider and Edit action. A native Home Assistant integration can
+link to `/config/zone/edit/zone.home` when the host exposes that route. A separate
+application can provide its own Zones view and save handler.
+
+For a Zones view, put a map and a list inside `.ha-settings-zone-layout` under
+`.ha-settings-zone-page`. The map takes the available space beside a 250 px list.
+At a container width of 600 px or less the list takes the full width. In a
+medium [Dialog](dialog-contract.md), `.ha-settings-zone-fields` contains the name
+field, a 400 px map in `.ha-settings-zone-map`, a
+`.ha-settings-zone-coordinates` group for the two coordinates, and the radius
+field. The coordinates stack when the dialog content is 400 px wide or less.
+
+The [General settings composition](../stories/settings-general.example.ts)
+shows the Zones workflow with an offline Leaflet demo and application-owned
+coordinates. It validates editing by map and numeric fields, keeps the draft on
+save errors and updates the general settings preview after a successful save.
+The example also shows independent name and region saves and the confirmation
+for converting units of existing entities. The package stylesheet accepts an
+application-provided map element without adding a mapping runtime or tile service.
+[General settings measurements](evidence/native-ui-kit.json) · [Home Assistant zone editor](https://github.com/home-assistant/frontend/blob/20261125.4/src/panels/config/zone/dialog-home-zone-detail.ts)
 
 Use a [RadioGroup with option cards](radio-contract.md#option-cards) for choices
 with supporting text, such as the regional unit system. The application supplies

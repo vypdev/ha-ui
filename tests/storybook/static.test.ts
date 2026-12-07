@@ -115,6 +115,13 @@ test('the complete static catalog works at the repository subpath with local ass
         assert.equal(await frame.getByRole('button',{name:locale==='es'?'Crear sección':'Create section',exact:true}).count(),1);
       }
       let auditScope=frame;
+      if(story==='composition-general-settings--default') {
+        const generalAccessibility=await auditCatalog(frame);
+        assert.deepEqual(generalAccessibility.violations,[],`${story} launch ${locale} ${theme} ${width}`);
+        await frame.getByRole('button',{name:locale==='es'?'Editar':'Edit',exact:true}).click();
+        auditScope=page.getByRole('dialog',{name:locale==='es'?'Editar Hogar de ejemplo':'Edit Example home',exact:true});
+        assert.equal(await auditScope.evaluate(dialog=>dialog.matches(':modal')),true);
+      }
       const cardEditor=story==='composition-sections--card-editor'||story==='composition-sections--card-editor-layout'||story==='composition-sections--card-editor-visibility';
       if(cardEditor) {
        await page.evaluate(()=>Promise.all([document.fonts.load('400 14px Roboto'),document.fonts.load('500 14px Roboto')]));

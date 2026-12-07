@@ -1,0 +1,100 @@
+import 'leaflet/dist/leaflet.css';
+import './settings-location-map.css';
+import {circle,control,divIcon,latLng,map,marker,polygon,polyline,type Circle,type LatLng,type LatLngTuple,
+  type LeafletMouseEvent,type Map as LeafletMap,type Marker} from 'leaflet';
+
+export interface ZoneLocation {
+  readonly latitude:number;
+  readonly longitude:number;
+  readonly radius:number;
+}
+
+interface CatalogMapState extends ZoneLocation {
+  readonly zoomIn:string;
+  readonly zoomOut:string;
+  readonly onMove?: (latitude:number,longitude:number)=>void;
+}
+
+const tag = 'vyp-catalog-location-map';
+export const exampleLocation:ZoneLocation = {latitude:40.4154,longitude:-3.7074,radius:100};
+
+// Synthetic geography around a public square coordinates the visuals, markers and gestures without tiles.
+const streets = [
+  [[-.035,-.028],[-.016,-.024],[-.005,-.019],[.005,-.006],[.016,.005],[.032,.02]],
+  [[-.024,.04],[-.016,.027],[-.013,.009],[-.007,.001],[.001,-.002],[.02,-.005],[.036,-.02]],
+  [[-.03,.016],[-.02,.013],[-.008,.016],[.004,.012],[.019,.01],[.035,.007]],
+  [[-.026,-.036],[-.017,-.015],[-.013,-.009],[-.003,-.006],[.009,-.01],[.022,-.019]],
+  [[-.028,-.007],[-.02,-.003],[-.013,.009],[-.005,.014],[.003,.022],[.012,.03],[.022,.035]],
+  [[-.009,-.036],[-.006,-.024],[-.001,-.015],[.001,-.002],[.006,.006],[.012,.015],[.019,.027]],
+  [[.013,-.037],[.012,-.025],[.01,-.015],[.009,-.01],[.015,.002],[.022,.012],[.032,.023]],
+  [[.027,-.031],[.022,-.019],[.019,-.009],[.024,.006],[.029,.017],[.036,.025]],
+  [[-.021,-.021],[-.014,-.018],[-.005,-.01],[-.002,.007],[.004,.012],[.01,.017]],
+];
+
+const parks = [
+  [[-.021,-.024],[-.015,-.022],[-.014,-.017],[-.019,-.019]],
+  [[.002,.008],[.006,.007],[.01,.012],[.008,.018],[.003,.012]],
+  [[.016,-.011],[.021,-.014],[.024,-.007],[.019,-.004]],
+];
+
+const fixtureCoordinates = (points:number[][]):LatLngTuple[] => points.map(([latitude,longitude])=>
+  [exampleLocation.latitude+latitude,exampleLocation.longitude+longitude]);
+
+class CatalogLocationMap extends HTMLElement {
+  #state?:CatalogMapState;
+  #map?:LeafletMap;
+  #zone?:Circle;
+  #home?:Marker;
+  #observer = new ResizeObserver(()=>this.#map!.invalidateSize({animate:false}));
+
+  set state(value:CatalogMapState) {
+    this.#state = value;
+    if (this.isConnected) this.#paint();
+  }
+
+  connectedCallback():void {
+    if (this.#state) this.#paint();
+  }
+
+  disconnectedCallback():void {
+    this.#observer.disconnect();
+    this.#map?.remove();
+    this.#map = undefined;
+  }
+
+  #paint():void {
+    const state = this.#state!;
+    const point = latLng(state.latitude,state.longitude);
+    if (this.#map) {
+      if (!this.#home!.getLatLng().equals(point)) this.#map.panTo(point,{animate:false});
+      this.#home!.setLatLng(point);
+      this.#zone!.setLatLng(point).setRadius(state.radius);
+      const dragging = this.#home!.dragging!;
+      if (state.onMove) dragging.enable();
+      else dragging.disable();
+      return;
+    }
+
+    const viewport = map(this,{zoomControl:false,attributionControl:false,scrollWheelZoom:false,
+      zoomAnimation:false,fadeAnimation:false,minZoom:3,maxZoom:20}).setView(point,14);
+    control.zoom({zoomInTitle:state.zoomIn,zoomOutTitle:state.zoomOut}).addTo(viewport);
+    for (const park of parks) polygon(fixtureCoordinates(park),{className:'location-map-park',stroke:false,interactive:false}).addTo(viewport);
+    for (const street of streets) polyline(fixtureCoordinates(street),{className:'location-map-road',weight:2,interactive:false}).addTo(viewport);
+    this.#zone = circle(point,{radius:state.radius,className:'location-map-zone',weight:2,interactive:false}).addTo(viewport);
+    const icon = divIcon({className:'location-map-marker',html:'',iconSize:[24,24]});
+    this.#home = marker(point,{icon,draggable:true,keyboard:false}).addTo(viewport);
+    if (!state.onMove) this.#home.dragging!.disable();
+    this.#home.on('dragend',()=>this.#move(this.#home!.getLatLng()));
+    viewport.on('click',(event:LeafletMouseEvent)=>this.#move(event.latlng));
+    this.#map = viewport;
+    this.#observer.observe(this);
+  }
+
+  #move(point:LatLng):void {
+    this.#state!.onMove?.(Number(point.lat.toFixed(7)),Number(point.wrap().lng.toFixed(7)));
+  }
+}
+
+export function registerCatalogLocationMap():void {
+  if (!customElements.get(tag)) customElements.define(tag,CatalogLocationMap);
+}
