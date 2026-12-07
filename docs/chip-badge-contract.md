@@ -144,6 +144,26 @@ Chromium matched 17 of 24, with at most one changed pixel per frame. The two
 iframe differences matched the original chip's own change after hover exit.
 All 24 windowed frames matched after pointer exit. [Frame evidence](evidence/native-ui-kit.json)
 
+A windowed replay at 125% used Chromium 156 on Linux ARM64 with SwiftShader.
+It compared full viewport pixels in light and dark after the first trusted
+Tab, after pointer exit and after returning with Shift+Tab followed by Tab.
+
+| Window system | Exact first Tab | Exact after pointer exit | Exact after keyboard reentry |
+|---|---:|---:|---:|
+| X11 | 12 of 16 | 16 of 16 | 16 of 16 |
+| Wayland with headless Weston | 13 of 16 | 13 of 16 | 16 of 16 |
+| Wayland with Weston on Xvfb | 13 of 16 | 16 of 16 | 16 of 16 |
+
+Headless Weston reported no hover capability, so pointer movement there
+left the Chip background unchanged. With default rasterization, each
+unequal pair differed by one physical pixel in RTL. The 24 first frames
+at 150% and the 24 first frames at 125% with full rasterization matched.
+The minimal HTML button also changed outline pixels on keyboard reentry
+with default rasterization. To run that control, pass `--compare-keyboard-reentry`
+and `--ozone-platform x11` or `--ozone-platform wayland` with `--windowed`
+on Linux. Physical GPU qualification remains open.
+[Window system evidence](evidence/ha-chip-linux-windowing.json) · [CSS hover capability](https://www.w3.org/TR/mediaqueries-4/#hover)
+
 The current installed archive reproduced the difference after two trusted Tabs
 in a fresh window, including with three animation frames between presses.
 Chromium used ZeroCopy when the compositor ran in software. With the same

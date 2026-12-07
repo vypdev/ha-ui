@@ -6,14 +6,21 @@ import {rasterAgreement} from '../../tooling/raster.mjs';
 
 const html = await readFile(new URL('./fixtures/chip/chromium-focus-repro.html', import.meta.url), 'utf8');
 const viewport = {width: 960, height: 400};
-const {values: {windowed = false, executable, 'device-scale-factor': scale = '1',
-  'compare-document-extent': compareDocumentExtent = false}} = parseArgs({options: {
+const {values: {windowed = false, executable, 'device-scale-factor': scale = '1', 'ozone-platform': ozonePlatform,
+  'compare-document-extent': compareDocumentExtent = false, 'compare-keyboard-reentry': compareKeyboardReentry = false}} = parseArgs({options: {
   windowed: {type: 'boolean'}, executable: {type: 'string'}, 'device-scale-factor': {type: 'string'},
-  'compare-document-extent': {type: 'boolean'},
+  'ozone-platform': {type:'string'}, 'compare-document-extent': {type: 'boolean'},
+  'compare-keyboard-reentry': {type:'boolean'},
 }});
 const deviceScaleFactor = Number(scale);
 assert.ok([1, 1.25, 1.5, 2].includes(deviceScaleFactor), 'Use a device scale factor of 1, 1.25, 1.5 or 2');
+assert.ok(!(compareDocumentExtent && compareKeyboardReentry), 'Choose one comparison per run');
 const windowArgs = ['--window-position=0,0', '--window-size=980,600'];
+if (ozonePlatform !== undefined) {
+  assert.ok(windowed && process.platform === 'linux' && ['x11','wayland'].includes(ozonePlatform),
+    'Use --ozone-platform x11 or wayland with --windowed on Linux');
+  windowArgs.push('--ozone-platform=' + ozonePlatform);
+}
 // Surface screenshots use the browser's raster scale, which can differ from the
 // device pixel ratio reported by viewport emulation.
 if (deviceScaleFactor !== 1 || (windowed && process.platform === 'darwin')) {
@@ -38,24 +45,24 @@ async function observe(browser, theme, documentHeight) {
   try {
     await page.bringToFront();
     await page.setContent(html);
-    await page.evaluate(({theme, documentHeight}) => {
+    await page.evaluate(({theme, documentHeight, compareKeyboardReentry}) => {
       const root = document.documentElement;
       root.dataset.simple = '';
       if (theme === 'dark') root.dataset.dark = '';
-      if (documentHeight === undefined) {
+      if (documentHeight !== undefined) {
+        root.style.height = documentHeight + 'px';
+        root.style.scrollbarWidth = 'none';
+      } else if (!compareKeyboardReentry) {
         const neighbor = document.createElement('span');
         neighbor.id = 'repaint-neighbor';
         neighbor.setAttribute('aria-hidden', 'true');
         neighbor.style.cssText = 'pointer-events:none;position:absolute;left:0;top:50px;width:13px;height:7px';
         document.body.append(neighbor);
-      } else {
-        root.style.height = documentHeight + 'px';
-        root.style.scrollbarWidth = 'none';
       }
       const input = [];
       document.addEventListener('keydown', event => {if (event.isTrusted) input.push(event.key);});
       window.readRepaintInput = () => input;
-    }, {theme, documentHeight});
+    }, {theme, documentHeight, compareKeyboardReentry});
     const session = await page.context().newCDPSession(page);
     const capture = async () => {
       const {data} = await session.send('Page.captureScreenshot', {
@@ -82,13 +89,26 @@ async function observe(browser, theme, documentHeight) {
         [true, 0, documentHeight]);
     }
     const images = [await capture()];
-    if (documentHeight === undefined) {
+    if (compareKeyboardReentry) {
+      await page.keyboard.press('Shift+Tab');
+      await settle(page);
+      assert.equal(await page.locator('#previous').evaluate(button => document.activeElement === button), true);
+      await page.keyboard.press('Tab');
+      await settle(page);
+      assert.deepEqual(await focusedAppearance(target), appearance);
+      images.push(await capture());
+    } else if (documentHeight === undefined) {
       await page.locator('#repaint-neighbor').evaluate(element => {element.style.backgroundColor = 'rgb(65, 67, 69)';});
       await settle(page);
       assert.deepEqual(await focusedAppearance(target), appearance);
       images.push(await capture());
     }
-    assert.deepEqual(await page.evaluate(() => window.readRepaintInput()), ['Tab']);
+    const pointer = await page.evaluate(() => ({
+      hover:matchMedia('(hover: hover)').matches, anyHover:matchMedia('(any-hover: hover)').matches,
+      fine:matchMedia('(pointer: fine)').matches,
+    }));
+    assert.deepEqual(await page.evaluate(() => window.readRepaintInput()),
+      compareKeyboardReentry ? ['Tab','Shift','Tab','Tab'] : ['Tab']);
     assert.deepEqual({requests, errors}, {requests: [], errors: []});
 
     const frames = await page.evaluate(async ({images, scale}) => Promise.all(images.map(async source => {
@@ -108,7 +128,7 @@ async function observe(browser, theme, documentHeight) {
         pixel: [...context.getImageData(Math.floor(28 * scale), Math.floor(53 * scale), 1, 1).data],
       };
     })), {images, scale: deviceScaleFactor});
-    return {appearance, frames};
+    return {appearance, frames, pointer};
   } finally {
     await page.close();
   }
@@ -127,7 +147,8 @@ async function compareExtent(browser, theme, repetition) {
   for (const height of orderedHeights) observations.set(height, await observe(browser, theme, height));
   const [short, tall] = documentHeights.map(height => observations.get(height));
   assert.deepEqual(short.appearance, tall.appearance);
-  return {...compareFrames(theme, short.appearance, [...short.frames, ...tall.frames]), documentHeights};
+  assert.deepEqual(short.pointer, tall.pointer);
+  return {...compareFrames(theme, short.appearance, [...short.frames, ...tall.frames]), documentHeights, pointer:short.pointer};
 }
 
 const profiles = [];
@@ -145,8 +166,8 @@ for (const partialRaster of [true, false]) {
         if (compareDocumentExtent) {
           cases.push(await compareExtent(browser, theme, repetition));
         } else {
-          const {appearance, frames} = await observe(browser, theme);
-          cases.push(compareFrames(theme, appearance, frames));
+          const {appearance, frames, pointer} = await observe(browser, theme);
+          cases.push({...compareFrames(theme, appearance, frames), pointer});
         }
       }
     }
@@ -156,4 +177,6 @@ for (const partialRaster of [true, false]) {
     await browser.close();
   }
 }
-process.stdout.write(JSON.stringify({platform: process.platform, arch: process.arch, windowed, deviceScaleFactor, profiles}, null, 2) + '\n');
+const comparison = compareDocumentExtent ? 'document-extent' : compareKeyboardReentry ? 'keyboard-reentry' : 'adjacent-repaint';
+process.stdout.write(JSON.stringify({platform: process.platform, arch: process.arch, windowed, deviceScaleFactor,
+  ozonePlatform, comparison, profiles}, null, 2) + '\n');

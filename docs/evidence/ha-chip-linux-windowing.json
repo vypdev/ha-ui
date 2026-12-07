@@ -1,0 +1,584 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "58a4155d1fc50341dd0709b0e277a9b23e26078e",
+  "archiveSha256": "4372196d0dcf302283a61e0c9826c933aa3e92da4e00a5383a215959e4c98101",
+  "originalFrontend": "20261028.8",
+  "originalProvenanceSha256": "52c47356f793f44f47889f2565a1f8061fe6b85ce5f8f7a7fdabe33b59a19f7d",
+  "environment": {
+    "platform": "Linux ARM64",
+    "chromium": "156.0.8078.80",
+    "chromiumRevision": "fb096c0011f9d50f0a264a9376420cdea9c421e3",
+    "playwrightImage": "mcr.microsoft.com/playwright@sha256:f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+    "westonPackage": "13.0.0-4build3",
+    "rasterDriver": "SwiftShader",
+    "physicalGpu": false
+  },
+  "comparison": "Unmasked viewport RGBA after a trusted Tab, pointer exit, and Shift+Tab followed by Tab",
+  "installed": [
+    {
+      "backend": "x11",
+      "rasterization": "default",
+      "deviceScaleFactor": 1.25,
+      "comparisons": 16,
+      "hoverMedia": true,
+      "exactOnFirstTab": 12,
+      "exactAfterPointerExit": 16,
+      "exactAfterKeyboardReentry": 16,
+      "exactOriginalRepeats": 16,
+      "maxFirstTabChangedPixels": 1,
+      "maxFirstTabChannelDelta": 2,
+      "firstTabDifferences": [
+        {
+          "repeat": 1,
+          "theme": "light",
+          "variant": "assist-rtl-focus",
+          "pixels": [
+            {
+              "x": 1014,
+              "y": 67,
+              "from": [
+                156,
+                156,
+                156,
+                255
+              ],
+              "to": [
+                154,
+                154,
+                154,
+                255
+              ]
+            }
+          ],
+          "originalFrameChangedAfterReentry": false,
+          "packageFrameChangedAfterReentry": true
+        },
+        {
+          "repeat": 1,
+          "theme": "dark",
+          "variant": "assist-rtl-focus",
+          "pixels": [
+            {
+              "x": 1014,
+              "y": 67,
+              "from": [
+                147,
+                147,
+                147,
+                255
+              ],
+              "to": [
+                149,
+                149,
+                149,
+                255
+              ]
+            }
+          ],
+          "originalFrameChangedAfterReentry": false,
+          "packageFrameChangedAfterReentry": true
+        },
+        {
+          "repeat": 2,
+          "theme": "light",
+          "variant": "assist-rtl-focus",
+          "pixels": [
+            {
+              "x": 1014,
+              "y": 67,
+              "from": [
+                156,
+                156,
+                156,
+                255
+              ],
+              "to": [
+                154,
+                154,
+                154,
+                255
+              ]
+            }
+          ],
+          "originalFrameChangedAfterReentry": false,
+          "packageFrameChangedAfterReentry": true
+        },
+        {
+          "repeat": 2,
+          "theme": "dark",
+          "variant": "assist-rtl-focus",
+          "pixels": [
+            {
+              "x": 1014,
+              "y": 67,
+              "from": [
+                147,
+                147,
+                147,
+                255
+              ],
+              "to": [
+                149,
+                149,
+                149,
+                255
+              ]
+            }
+          ],
+          "originalFrameChangedAfterReentry": false,
+          "packageFrameChangedAfterReentry": true
+        }
+      ]
+    },
+    {
+      "backend": "wayland",
+      "rasterization": "default",
+      "deviceScaleFactor": 1.25,
+      "comparisons": 16,
+      "hoverMedia": false,
+      "exactOnFirstTab": 13,
+      "exactAfterPointerExit": 13,
+      "exactAfterKeyboardReentry": 16,
+      "exactOriginalRepeats": 16,
+      "maxFirstTabChangedPixels": 1,
+      "maxFirstTabChannelDelta": 2,
+      "firstTabDifferences": [
+        {
+          "repeat": 1,
+          "theme": "light",
+          "variant": "assist-rtl-focus",
+          "pixels": [
+            {
+              "x": 1014,
+              "y": 67,
+              "from": [
+                156,
+                156,
+                156,
+                255
+              ],
+              "to": [
+                154,
+                154,
+                154,
+                255
+              ]
+            }
+          ],
+          "originalFrameChangedAfterReentry": false,
+          "packageFrameChangedAfterReentry": true
+        },
+        {
+          "repeat": 1,
+          "theme": "dark",
+          "variant": "assist-rtl-focus",
+          "pixels": [
+            {
+              "x": 1014,
+              "y": 67,
+              "from": [
+                147,
+                147,
+                147,
+                255
+              ],
+              "to": [
+                149,
+                149,
+                149,
+                255
+              ]
+            }
+          ],
+          "originalFrameChangedAfterReentry": false,
+          "packageFrameChangedAfterReentry": true
+        },
+        {
+          "repeat": 2,
+          "theme": "light",
+          "variant": "assist-rtl-focus",
+          "pixels": [
+            {
+              "x": 1014,
+              "y": 67,
+              "from": [
+                156,
+                156,
+                156,
+                255
+              ],
+              "to": [
+                154,
+                154,
+                154,
+                255
+              ]
+            }
+          ],
+          "originalFrameChangedAfterReentry": false,
+          "packageFrameChangedAfterReentry": true
+        }
+      ]
+    },
+    {
+      "backend": "wayland-xvfb",
+      "rasterization": "default",
+      "deviceScaleFactor": 1.25,
+      "comparisons": 16,
+      "hoverMedia": true,
+      "exactOnFirstTab": 13,
+      "exactAfterPointerExit": 16,
+      "exactAfterKeyboardReentry": 16,
+      "exactOriginalRepeats": 16,
+      "maxFirstTabChangedPixels": 1,
+      "maxFirstTabChannelDelta": 2,
+      "firstTabDifferences": [
+        {
+          "repeat": 1,
+          "theme": "dark",
+          "variant": "assist-rtl-focus",
+          "pixels": [
+            {
+              "x": 1014,
+              "y": 67,
+              "from": [
+                147,
+                147,
+                147,
+                255
+              ],
+              "to": [
+                149,
+                149,
+                149,
+                255
+              ]
+            }
+          ],
+          "originalFrameChangedAfterReentry": false,
+          "packageFrameChangedAfterReentry": true
+        },
+        {
+          "repeat": 2,
+          "theme": "light",
+          "variant": "assist-rtl-focus",
+          "pixels": [
+            {
+              "x": 1014,
+              "y": 67,
+              "from": [
+                156,
+                156,
+                156,
+                255
+              ],
+              "to": [
+                154,
+                154,
+                154,
+                255
+              ]
+            }
+          ],
+          "originalFrameChangedAfterReentry": false,
+          "packageFrameChangedAfterReentry": true
+        },
+        {
+          "repeat": 2,
+          "theme": "dark",
+          "variant": "assist-rtl-focus",
+          "pixels": [
+            {
+              "x": 1014,
+              "y": 67,
+              "from": [
+                147,
+                147,
+                147,
+                255
+              ],
+              "to": [
+                149,
+                149,
+                149,
+                255
+              ]
+            }
+          ],
+          "originalFrameChangedAfterReentry": false,
+          "packageFrameChangedAfterReentry": true
+        }
+      ]
+    },
+    {
+      "backend": "x11",
+      "rasterization": "full",
+      "deviceScaleFactor": 1.25,
+      "comparisons": 8,
+      "hoverMedia": true,
+      "exactOnFirstTab": 8,
+      "exactAfterPointerExit": 8,
+      "exactAfterKeyboardReentry": 8,
+      "exactOriginalRepeats": 8,
+      "maxFirstTabChangedPixels": 0,
+      "maxFirstTabChannelDelta": 0,
+      "firstTabDifferences": []
+    },
+    {
+      "backend": "wayland",
+      "rasterization": "full",
+      "deviceScaleFactor": 1.25,
+      "comparisons": 8,
+      "hoverMedia": false,
+      "exactOnFirstTab": 8,
+      "exactAfterPointerExit": 8,
+      "exactAfterKeyboardReentry": 8,
+      "exactOriginalRepeats": 8,
+      "maxFirstTabChangedPixels": 0,
+      "maxFirstTabChannelDelta": 0,
+      "firstTabDifferences": []
+    },
+    {
+      "backend": "wayland-xvfb",
+      "rasterization": "full",
+      "deviceScaleFactor": 1.25,
+      "comparisons": 8,
+      "hoverMedia": true,
+      "exactOnFirstTab": 8,
+      "exactAfterPointerExit": 8,
+      "exactAfterKeyboardReentry": 8,
+      "exactOriginalRepeats": 8,
+      "maxFirstTabChangedPixels": 0,
+      "maxFirstTabChannelDelta": 0,
+      "firstTabDifferences": []
+    },
+    {
+      "backend": "x11",
+      "rasterization": "default",
+      "deviceScaleFactor": 1.5,
+      "comparisons": 8,
+      "hoverMedia": true,
+      "exactOnFirstTab": 8,
+      "exactAfterPointerExit": 8,
+      "exactAfterKeyboardReentry": 8,
+      "exactOriginalRepeats": 8,
+      "maxFirstTabChangedPixels": 0,
+      "maxFirstTabChannelDelta": 0,
+      "firstTabDifferences": []
+    },
+    {
+      "backend": "wayland",
+      "rasterization": "default",
+      "deviceScaleFactor": 1.5,
+      "comparisons": 8,
+      "hoverMedia": false,
+      "exactOnFirstTab": 8,
+      "exactAfterPointerExit": 8,
+      "exactAfterKeyboardReentry": 8,
+      "exactOriginalRepeats": 8,
+      "maxFirstTabChangedPixels": 0,
+      "maxFirstTabChannelDelta": 0,
+      "firstTabDifferences": []
+    },
+    {
+      "backend": "wayland-xvfb",
+      "rasterization": "default",
+      "deviceScaleFactor": 1.5,
+      "comparisons": 8,
+      "hoverMedia": true,
+      "exactOnFirstTab": 8,
+      "exactAfterPointerExit": 8,
+      "exactAfterKeyboardReentry": 8,
+      "exactOriginalRepeats": 8,
+      "maxFirstTabChangedPixels": 0,
+      "maxFirstTabChannelDelta": 0,
+      "firstTabDifferences": []
+    }
+  ],
+  "plainHtml": [
+    {
+      "backend": "x11",
+      "comparison": "keyboard-reentry",
+      "results": [
+        {
+          "partialRaster": true,
+          "comparisons": 8,
+          "changedOutlines": 4,
+          "maxOutlineChangedPixels": 52
+        },
+        {
+          "partialRaster": false,
+          "comparisons": 8,
+          "changedOutlines": 0,
+          "maxOutlineChangedPixels": 0
+        }
+      ]
+    },
+    {
+      "backend": "x11",
+      "comparison": "adjacent-repaint",
+      "results": [
+        {
+          "partialRaster": true,
+          "comparisons": 8,
+          "changedOutlines": 1,
+          "maxOutlineChangedPixels": 48
+        },
+        {
+          "partialRaster": false,
+          "comparisons": 8,
+          "changedOutlines": 0,
+          "maxOutlineChangedPixels": 0
+        }
+      ]
+    },
+    {
+      "backend": "x11",
+      "comparison": "document-extent",
+      "results": [
+        {
+          "partialRaster": true,
+          "comparisons": 8,
+          "changedOutlines": 0,
+          "maxOutlineChangedPixels": 0
+        },
+        {
+          "partialRaster": false,
+          "comparisons": 8,
+          "changedOutlines": 0,
+          "maxOutlineChangedPixels": 0
+        }
+      ]
+    },
+    {
+      "backend": "wayland",
+      "comparison": "keyboard-reentry",
+      "results": [
+        {
+          "partialRaster": true,
+          "comparisons": 8,
+          "changedOutlines": 5,
+          "maxOutlineChangedPixels": 52
+        },
+        {
+          "partialRaster": false,
+          "comparisons": 8,
+          "changedOutlines": 0,
+          "maxOutlineChangedPixels": 0
+        }
+      ]
+    },
+    {
+      "backend": "wayland",
+      "comparison": "adjacent-repaint",
+      "results": [
+        {
+          "partialRaster": true,
+          "comparisons": 8,
+          "changedOutlines": 4,
+          "maxOutlineChangedPixels": 48
+        },
+        {
+          "partialRaster": false,
+          "comparisons": 8,
+          "changedOutlines": 0,
+          "maxOutlineChangedPixels": 0
+        }
+      ]
+    },
+    {
+      "backend": "wayland",
+      "comparison": "document-extent",
+      "results": [
+        {
+          "partialRaster": true,
+          "comparisons": 8,
+          "changedOutlines": 2,
+          "maxOutlineChangedPixels": 48
+        },
+        {
+          "partialRaster": false,
+          "comparisons": 8,
+          "changedOutlines": 0,
+          "maxOutlineChangedPixels": 0
+        }
+      ]
+    },
+    {
+      "backend": "wayland-xvfb",
+      "comparison": "keyboard-reentry",
+      "results": [
+        {
+          "partialRaster": true,
+          "comparisons": 8,
+          "changedOutlines": 6,
+          "maxOutlineChangedPixels": 52
+        },
+        {
+          "partialRaster": false,
+          "comparisons": 8,
+          "changedOutlines": 0,
+          "maxOutlineChangedPixels": 0
+        }
+      ]
+    },
+    {
+      "backend": "wayland-xvfb",
+      "comparison": "adjacent-repaint",
+      "results": [
+        {
+          "partialRaster": true,
+          "comparisons": 8,
+          "changedOutlines": 1,
+          "maxOutlineChangedPixels": 48
+        },
+        {
+          "partialRaster": false,
+          "comparisons": 8,
+          "changedOutlines": 0,
+          "maxOutlineChangedPixels": 0
+        }
+      ]
+    },
+    {
+      "backend": "wayland-xvfb",
+      "comparison": "document-extent",
+      "results": [
+        {
+          "partialRaster": true,
+          "comparisons": 8,
+          "changedOutlines": 3,
+          "maxOutlineChangedPixels": 48
+        },
+        {
+          "partialRaster": false,
+          "comparisons": 8,
+          "changedOutlines": 0,
+          "maxOutlineChangedPixels": 0
+        }
+      ]
+    }
+  ],
+  "plainHtmlHeadlessDefaultEntryPoint": true,
+  "replaySha256": {
+    "plain-headless-adjacent.json.gz": "e40c41a9b0cb2e2144658592f59da372cc5e4cb86463e53f23a975e8c770aea5",
+    "plain-wayland-adjacent.json.gz": "054595619c00ed6e2ca66d9ee8c290a4cafd0c3cdd97970c419be875e0aef205",
+    "plain-wayland-extent.json.gz": "267477162331bc60e0f156c7124a5ef5e376618ed0e9907dd22166021d48bd5c",
+    "plain-wayland-reentry.json.gz": "a20b67ff19b2c85ea8330b1271816f7968c9425f244ddc1da5ba0828393d00de",
+    "plain-wayland-xvfb-adjacent.json.gz": "9ff7fc3a380537952d8739ed0d2c99167ab2316ca0469dc384c661a7ca8c7f4e",
+    "plain-wayland-xvfb-extent.json.gz": "85db023cbce9192195eb85010465cd6d6a33d84687e2f3fdb656f29376eac879",
+    "plain-wayland-xvfb-reentry.json.gz": "be3446faf8333f794cd6da40e06f87fab54d2500b3146f8ba90cad555dba117b",
+    "plain-x11-adjacent.json.gz": "3284cb888bc05981558ba89c9e77171e851a8795e54f6b1b8c10e022e42ef785",
+    "plain-x11-extent.json.gz": "3c86ec73aeee4a58ba242239b5372de71e7006a3a4e74aabe7187ff3b5c4bb87",
+    "plain-x11-reentry.json.gz": "50e941c5b8c44487a426660bfd01f7198aee91dd53efb743e39aa63e821184b3",
+    "wayland-default-1.25.json.gz": "76bee717d27e29ba782cdaba504b9797b46ba04af5f2e403736103bddc5590de",
+    "wayland-default-1.5.json.gz": "376ee9db4f2592b81b589919e2cdb91c95d00c4a0181942640101f084d70eef1",
+    "wayland-full-1.25.json.gz": "0c77b4acc1aa723afa4486023e99d3616a303ab7df5af3448b9e1b228fb9245e",
+    "wayland-xvfb-default-1.25.json.gz": "b1da1945b066e0efe9aea5743041dc59585255beacb92ebdcceb7748da7775d8",
+    "wayland-xvfb-default-1.5.json.gz": "9603cab61d6547f851dce5d1ca6470410e747957fa10af927fbd8f6cccd6dc88",
+    "wayland-xvfb-full-1.25.json.gz": "192eb35e749e389cf02490c6b117acf7f0b37519061917b763251bfdb82e56bc",
+    "x11-default-1.25.json.gz": "d4ca3898dac7b4834139b59aae8f751a604d5e7604af6aabfaeb508c664a35b5",
+    "x11-default-1.5.json.gz": "07404537ea7b60214dca7d0da4b963879532bf1ba160383d0027a6673b684da5",
+    "x11-full-1.25.json.gz": "3645cccd6cd9eb64e223141d02789dbac18419a36850e47dc6191879bf17cf04"
+  }
+}
