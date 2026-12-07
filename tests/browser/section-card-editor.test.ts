@@ -596,6 +596,82 @@ it('edits the four Home Assistant server conditions and preserves them in the YA
   } finally {vi.useRealTimers();}
 });
 
+it('searches and replaces the same template draft before, during and after fullscreen editing',async()=>{
+  document.body.append(renderCardEditor({...initialArgs,editorPanel:'visibility'}, {globals:{locale:'es',motion:'reduced'}}));
+  await page.getByRole('button',{name:'Editar mosaico',exact:true}).click();
+  await page.getByRole('button',{name:'Añadir condición',exact:true}).click();
+  await page.getByRole('menuitem',{name:'Plantilla',exact:true}).click();
+  const editor=page.getByRole('textbox',{name:'Valor de la plantilla',exact:true});
+  const undo=page.getByRole('button',{name:'Deshacer',exact:true});
+  const redo=page.getByRole('button',{name:'Rehacer',exact:true});
+  await expect.element(undo).toHaveAttribute('aria-disabled','true');
+  await editor.fill('{{ false or false }}');
+  await page.getByRole('button',{name:'Buscar y reemplazar',exact:true}).click();
+  await page.getByRole('textbox',{name:'Buscar',exact:true}).fill('false');
+  await page.getByRole('textbox',{name:'Reemplazar',exact:true}).fill('true');
+  await page.getByRole('button',{name:/^reemplazar todo$/iu}).click();
+  await expect.element(editor).toHaveTextContent('{{ true or true }}');
+  await undo.click();
+  await expect.element(editor).toHaveTextContent('{{ false or false }}');
+  await redo.click();
+  await expect.element(editor).toHaveTextContent('{{ true or true }}');
+  const open=page.getByRole('button',{name:'Entrar en pantalla completa',exact:true});
+  const dialog=page.getByRole('dialog',{name:'Valor de la plantilla',exact:true});
+  const source=editor.element();
+  await open.click();
+  await expect.element(dialog).toBeVisible();
+  expect(editor.element()).toBe(source);
+  await dialog.getByRole('button',{name:'Salir de pantalla completa',exact:true}).click();
+  await expect.element(dialog).not.toBeInTheDocument();
+  expect(editor.element()).toBe(source);
+  const viewport=[window.innerWidth,window.innerHeight] as const;
+  await page.viewport(350,740);
+  try {
+    (editor.element() as HTMLElement).focus();
+    await userEvent.keyboard('{F11}');
+    await expect.element(dialog).toBeVisible();
+    const expanded=dialog.element();
+    const {left,right}=expanded.getBoundingClientRect();
+    const controls=[...expanded.querySelectorAll('.actions vyp-ha-icon-button, .cm-search button, .cm-search input, .cm-search label')];
+    expect(controls.length).toBeGreaterThan(6);
+    for (const control of controls) {
+      const bounds=control.getBoundingClientRect();
+      expect(bounds.left).toBeGreaterThanOrEqual(left);
+      expect(bounds.right).toBeLessThanOrEqual(right);
+    }
+    await userEvent.keyboard('{Escape}');
+    await expect.element(dialog).toBeVisible();
+    await userEvent.keyboard('{Escape}');
+    await expect.element(dialog).not.toBeInTheDocument();
+    expect((open.element().getRootNode() as ShadowRoot).activeElement).toBe(open.element());
+  } finally {await page.viewport(...viewport);}
+
+  const clipboard=vi.spyOn(navigator.clipboard,'writeText').mockResolvedValueOnce(undefined).mockRejectedValueOnce(new Error('Denied'));
+  try {
+    const copy=page.getByRole('button',{name:'Copiar al portapapeles',exact:true});
+    await copy.click();
+    expect(clipboard).toHaveBeenCalledWith('{{ true or true }}');
+    await expect.element(page.getByText('Copiado al portapapeles',{exact:true})).toBeInTheDocument();
+    await copy.click();
+    await expect.element(page.getByText('No se pudo copiar la plantilla',{exact:true})).toBeInTheDocument();
+  } finally {clipboard.mockRestore();}
+
+  const field=document.querySelector<HTMLElement & {value:string; change:(value:string)=>void}>('vyp-catalog-template-editor')!;
+  const externalChange=vi.spyOn(field,'change');
+  try {
+    field.value='{{ imported }}';
+    await expect.element(editor).toHaveTextContent('{{ imported }}');
+    field.value='{{ true or true }}';
+    await expect.element(editor).toHaveTextContent('{{ true or true }}');
+    expect(externalChange).not.toHaveBeenCalled();
+  } finally {externalChange.mockRestore();}
+  await page.getByRole('button',{name:'Mostrar editor de código',exact:true}).click();
+  const yaml=page.getByRole('textbox',{name:'Código de configuración de la tarjeta',exact:true});
+  expect(parseYaml((yaml.element() as HTMLTextAreaElement).value).visibility).toEqual([
+    {condition:'template',value_template:'{{ true or true }}'},
+  ]);
+});
+
 it('preserves imported device fields and keeps invalid YAML from replacing the last valid configuration', async () => {
   document.body.append(renderCardEditor({...initialArgs,editorPanel:'visibility'}, {globals:{locale:'es',motion:'reduced'}}));
   await page.getByRole('button',{name:'Editar mosaico',exact:true}).click();

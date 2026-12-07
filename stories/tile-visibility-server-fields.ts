@@ -1,5 +1,4 @@
 import {html, nothing} from 'lit';
-import {buttonState} from '@vypdev/ha-ui/button-contracts';
 import {numberFieldState} from '@vypdev/ha-ui/number-field-contracts';
 import type {NumberFieldEvent} from '@vypdev/ha-ui/number-field';
 import {entityPickerState,genericPickerState} from '@vypdev/ha-ui/picker-contracts';
@@ -8,15 +7,14 @@ import {radioGroupState} from '@vypdev/ha-ui/radio-contracts';
 import type {RadioValueEvent} from '@vypdev/ha-ui/radio-group';
 import {selectState,type SelectValue} from '@vypdev/ha-ui/select-contracts';
 import type {SelectValueEvent} from '@vypdev/ha-ui/select';
-import {textAreaState} from '@vypdev/ha-ui/textarea-contracts';
-import type {TextAreaValueEvent} from '@vypdev/ha-ui/textarea';
+import {registerTileTemplateEditor} from './tile-template-editor.js';
 import {demoDevices,demoZones,zoneEntities,type ServerVisibility} from './tile-visibility-server-demo.js';
 import {sunMode,withSunMode,type SunBoundary,type SunEvent,type SunMode} from './tile-visibility-server-rules.js';
 import type {ServerTileRule} from './tile-visibility-rules.js';
 
 const copy = {
   en:{
-    template:'Template value', enableTest:'Enable testing', stopTest:'Disable testing', result:'Template result',
+    result:'Template result',
     pending:'Home Assistant is needed to evaluate this expression.',
     sunMode:'Condition type', before:'Before', after:'After', between:'Between', sunrise:'Sunrise', sunset:'Sunset',
     beforeOffset:'Time before (optional)', afterOffset:'Time after (optional)', none:'No offset',
@@ -26,7 +24,7 @@ const copy = {
     noConditions:'No conditions available',
   },
   es:{
-    template:'Valor de la plantilla', enableTest:'Activar las pruebas', stopTest:'Desactivar las pruebas', result:'Resultado de la plantilla',
+    result:'Resultado de la plantilla',
     pending:'Esta expresión se evalúa en Home Assistant.',
     sunMode:'Tipo de condición', before:'Antes de', after:'Después de', between:'Entre', sunrise:'Amanecer', sunset:'Puesta de sol',
     beforeOffset:'Tiempo antes (opcional)', afterOffset:'Tiempo después (opcional)', none:'Sin desfase',
@@ -69,14 +67,15 @@ export function renderServerFields(rule: ServerTileRule, locale: keyof typeof co
   change: (next: ServerTileRule) => void) {
   const text = copy[locale];
   switch (rule.condition) {
-    case 'template': return html`<div class="visibility-template">
-      <vyp-ha-textarea .state=${textAreaState({label:text.template,rows:2,placeholder:'{{ ... }}',maxLength:8192,resize:'vertical',required:true})}
-        .value=${rule.value_template} @ha-value-request=${(event: TextAreaValueEvent) => change({...rule,value_template:event.detail.value})}>
-      </vyp-ha-textarea>
-      <vyp-ha-button .state=${buttonState({label:rule.testing?text.stopTest:text.enableTest,variant:'plain',pressed:rule.testing})}
-        @ha-press-request=${() => change({...rule,testing:!rule.testing})}></vyp-ha-button>
-      ${rule.testing ? html`<output aria-label=${text.result}>${status === 'unknown' ? text.pending : String(status === 'visible')}</output>` : nothing}
-    </div>`;
+    case 'template': {
+      registerTileTemplateEditor();
+      return html`<div class="visibility-template">
+        <vyp-catalog-template-editor .value=${rule.value_template} .locale=${locale} .testing=${rule.testing}
+          .change=${(value: string) => change({...rule,value_template:value})}
+          .toggleTesting=${() => change({...rule,testing:!rule.testing})}></vyp-catalog-template-editor>
+        ${rule.testing ? html`<output aria-label=${text.result}>${status === 'unknown' ? text.pending : String(status === 'visible')}</output>` : nothing}
+      </div>`;
+    }
     case 'sun': {
       const directionOptions = (['before','after','between'] as const).map(value => ({value,label:text[value]}));
       const events = (['sunrise','sunset'] as const).map(value => ({value,label:text[value]}));

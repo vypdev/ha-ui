@@ -25,3 +25,5 @@ A value is `null`, `HH:mm`, `HH:mm:ss` or `HH:mm:ss.S` through `HH:mm:ss.SSS`. H
 A segment commits on change or Enter. Invalid edits stay visible for correction while the form retains the accepted value and reports invalidity. Escape restores the accepted time. Valid edits, clear, reset and restore emit cancelable `ha-time-value-request` events for the consuming application to accept. Localized display and edits keep the same civil time without a date or time zone conversion.
 
 In the 12-hour display, the hour spinbutton stops at 12. Typing an hour from 13 through 23 explicitly selects that 24-hour time and the accepted value is shown in 12-hour form. A zero or blank hour uses the selected AM or PM period when another segment is filled.
+
+Use `--ha-input-padding-bottom` to adjust the field’s outer spacing when a surrounding form supplies its own gap.

@@ -363,6 +363,14 @@ async function tileViewerVisibility(page:Page, origin:string) {
  await after.getByRole('spinbutton',{name:'Minutos',exact:true}).fill('30');
  await page.keyboard.press('Tab');
  geometry.time=await panel('Hora');
+ const timeFields=await page.locator('.visibility-time').evaluate(form=>Array.from(form.children,field=>{
+  const {width,height,y}=field.getBoundingClientRect();return {width,height,y};
+ }));
+ assert.deepEqual(timeFields.map(field=>field.width),[464,464,464]);
+ assert.ok(Math.abs(timeFields[0].height-78.4)<.125&&Math.abs(timeFields[1].height-78.4)<.125);
+ assert.ok(Math.abs(timeFields[2].height-302.4)<.125);
+ assert.ok(Math.abs(timeFields[1].y-timeFields[0].y-timeFields[0].height-24)<.125);
+ assert.ok(Math.abs(timeFields[2].y-timeFields[1].y-timeFields[1].height-24)<.125);
  await page.getByRole('button',{name:'Mostrar editor de código',exact:true}).click();
  const code=parseYaml(await page.getByRole('textbox',{name:'Código de configuración de la tarjeta',exact:true}).inputValue());
  assert.deepEqual(code.visibility,[
@@ -402,15 +410,33 @@ async function tileServerVisibility(page:Page, origin:string) {
  await page.getByRole('button',{name:'Editar mosaico',exact:true}).click();
  const template=await add('Plantilla');
  const source=page.getByRole('textbox',{name:'Valor de la plantilla',exact:true});
- await source.fill('{{ true }}');
+ const typeTemplate=async (value:string)=>{
+  await source.press('ControlOrMeta+a');
+  await source.pressSequentially(value);
+ };
+ await typeTemplate('{{ false or false }}');
+ await page.getByRole('button',{name:'Buscar y reemplazar',exact:true}).click();
+ await page.getByRole('textbox',{name:'Buscar',exact:true}).fill('false');
+ await page.getByRole('textbox',{name:'Reemplazar',exact:true}).fill('true');
+ await page.getByRole('button',{name:/^reemplazar todo$/iu}).click();
+ assert.equal(await source.innerText(),'{{ true or true }}');
+ const expand=page.getByRole('button',{name:'Entrar en pantalla completa',exact:true});
+ await expand.click();
+ const expanded=page.getByRole('dialog',{name:'Valor de la plantilla',exact:true});
+ await expanded.getByRole('textbox',{name:'Valor de la plantilla',exact:true}).waitFor();
+ const fullscreen=await expanded.boundingBox(); assert.ok(fullscreen);
+ await expanded.getByRole('button',{name:'Salir de pantalla completa',exact:true}).click();
+ await expanded.waitFor({state:'hidden'});
+ assert.equal(await expand.evaluate(button=>button.matches(':focus')),true);
+ await typeTemplate('{{ true }}');
  await page.getByRole('button',{name:'Activar las pruebas',exact:true}).press('Enter');
  const status=page.getByRole('status',{name:'Resultado de la plantilla',exact:true});
  assert.equal(await status.innerText(),'true');
- await source.fill('{{ user }}');
+ await typeTemplate('{{ user }}');
  assert.equal(await status.innerText(),'Esta expresión se evalúa en Home Assistant.');
- await source.fill('{{ false }}');
+ await typeTemplate('{{ false }}');
  assert.equal(await status.innerText(),'false');
- await source.fill('{{ true }}');
+ await typeTemplate('{{ true }}');
  const sun=await add('Sol');
  await choose('Tiempo antes (opcional)','Más tarde');
  const hours=page.getByRole('group',{name:'Tiempo antes (opcional)',exact:true}).getByRole('spinbutton',{name:'Horas',exact:true});
@@ -443,7 +469,7 @@ async function tileServerVisibility(page:Page, origin:string) {
  assert.equal(parseYaml(await code.inputValue()).visibility[1].before_offset,82800);
  await page.getByRole('button',{name:'Cancelar',exact:true}).click();
  await modal.waitFor({state:'hidden'});
- return {geometry:{template,sun,zone,device},templateConsole:true,deviceDependent:true,yamlSaved:true};
+ return {geometry:{template,sun,zone,device},templateConsole:true,templateSearch:true,fullscreen,deviceDependent:true,yamlSaved:true};
 }
 
 async function tileVisibilityTouch(page:Page,origin:string){

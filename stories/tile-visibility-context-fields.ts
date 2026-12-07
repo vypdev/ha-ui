@@ -84,13 +84,13 @@ export function renderContextFields(rule: ContextTileRule, locale: keyof typeof 
       return choices(text.sizes,text.screen.map((label,value) => ({value,label})),selected,
         value => change({...rule,media_query:queryForScreens(value)}));
     }
-    case 'time': return html`
+    case 'time': return html`<div class="visibility-time">
       ${(['after','before'] as const).map(key => html`<vyp-ha-time-field
         .state=${timeFieldState({label:text[key],locale,clearable:true,precision:rule[key] === null ? 'minute' : timeFieldParts(rule[key]).precision})}
         .value=${rule[key]} @ha-time-value-request=${(event: TimeFieldEvent) => change({...rule,[key]:event.detail.value})}>
       </vyp-ha-time-field>`)}
       ${choices(text.weekdays,weekdays.map((value,index) => ({value,label:text.days[index]})),rule.weekdays,
-        value => change({...rule,weekdays:value}))}`;
+        value => change({...rule,weekdays:value}))}</div>`;
     case 'user': {
       const people = new Map<string,string>(Object.entries(text.people));
       for (const id of rule.users) if (!people.has(id)) people.set(id,id);

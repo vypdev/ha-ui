@@ -348,6 +348,10 @@ fields. The sample evaluates literal Boolean templates and uses fixed solar
 times and a small registry. Saving applies visibility to the sample dashboard
 and leaves the draft preview available while editing.
 
+The Template condition in the example uses the CodeMirror Jinja editor. Search,
+replacement, undo and redo work in the inline and expanded views. Both views
+edit the same condition draft and keep its selection and history when switching.
+
 ### Live visibility in a connected application
 
 Use `compileHomeAssistantVisibility()` and `watchHomeAssistantVisibility()` from
