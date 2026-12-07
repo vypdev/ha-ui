@@ -80,6 +80,35 @@ test('follows horizontal tile geometry, paints availability and keeps accepted s
   expect(root.querySelector('svg')).toBeNull();
 });
 
+test.each(['horizontal','vertical'] as const)('truncates the %s tile state in RTL without dropping its full text', async layout => {
+  registerTile();
+  const element = document.createElement('vyp-ha-tile');
+  const unavailable = 'No disponible en este momento por actualización del dispositivo';
+  element.style.inlineSize = '140px';
+  element.dir = 'rtl';
+  element.state = tileState({...tile, layout, actionable:true,
+    display:{locale:'es', state:{kind:'unavailable'}, labels:{unavailable}}});
+  document.body.append(element);
+  await element.updateComplete;
+
+  const root = element.shadowRoot!;
+  const state = root.querySelector<HTMLElement>('[part=state]')!;
+  const style = getComputedStyle(state);
+  expect(style.direction).toBe('rtl');
+  expect(style.whiteSpace).toBe('nowrap');
+  expect(style.overflow).toBe('hidden');
+  expect(style.textOverflow).toBe('ellipsis');
+  expect(state.scrollWidth).toBeGreaterThan(state.clientWidth);
+  expect(state.getBoundingClientRect().height).toBeCloseTo(Number.parseFloat(style.lineHeight),1);
+  expect(state.getBoundingClientRect().width).toBe(root.querySelector('.body')!.getBoundingClientRect().width);
+  expect(state.textContent).toBe(unavailable);
+  await expect.element(button('Temperature '+unavailable)).toBeVisible();
+
+  element.dir = 'ltr';
+  expect(getComputedStyle(state).direction).toBe('ltr');
+  expect(state.textContent).toBe(unavailable);
+});
+
 test('projects an entity picture inside the icon action and restores the decorative icon on removal', async () => {
   registerTile();
   const element = document.createElement('vyp-ha-tile');

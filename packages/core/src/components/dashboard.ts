@@ -113,9 +113,9 @@ export class HaTile extends LitElement {
       letter-spacing: var(--ha-tile-info-secondary-letter-spacing, .4px);
       color: var(--ha-tile-info-secondary-color, inherit);
       direction: inherit;
-      overflow-wrap: anywhere; max-inline-size: 100%;
+      inline-size: 100%; min-inline-size: 0;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
-    .surface:not([data-vertical]) .state {align-self: flex-start;}
     button.body::before {content: ""; position: absolute; inset: 0; border-radius: inherit;}
     button.body:focus-visible {outline: none;}
     button.body:focus-visible::before {outline: 2px solid var(--_focus); outline-offset: -2px;}

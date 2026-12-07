@@ -77,9 +77,16 @@ Supply `precision` to round to a fixed number of decimal places or retain
 trailing zeros. The formatter uses the locale for digits, decimal separators
 and the space before a percent sign. Degrees join
 directly and other units use a nonbreaking space. Tiles display the value
-and unit in the tile's reading direction. The application supplies
-the value and its unit. English and Spanish availability and binary labels
-can be overridden so the application can show domain-specific wording.
+and unit in the tile's reading direction. The secondary text occupies a single
+line and shows an ellipsis when its width is constrained. The full string
+remains in the accessible tile action. The application supplies the value and
+its unit. English and Spanish availability and binary labels can be overridden
+so the application can show domain-specific wording.
+
+In an RTL tile, an English temperature with the logical text `21.5 °C` can
+appear as `C° 21.5` when read from the left edge. Home Assistant Frontend
+`20261125.4` and the kit produced the same order in Chromium, Firefox and WebKit.
+[Native tile info](https://github.com/home-assistant/frontend/blob/20261125.4/src/components/tile/ha-tile-info.ts)
 
 The live HA Overview in Spanish dark mode measured a 56 px horizontal tile,
 a 36 px icon surface and a 16 px section heading. The shared renderer uses
