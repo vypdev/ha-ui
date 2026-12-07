@@ -160,6 +160,8 @@ different ID for each of its existing cards.
 Set `createSection` in `sectionsViewState` to expose the create button at the
 end of the grid. Both labels are localized by the app. A view with one
 participating section can already accept its movable cards at this destination.
+The button uses `--ha-view-sections-row-height` and `--ha-view-sections-row-gap`
+for its minimum height, which defaults to 108 px.
 
 ```ts
 view.state = sectionsViewState({

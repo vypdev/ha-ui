@@ -218,18 +218,19 @@ export class HaSectionsView extends LitElement {
     .create-section {
       appearance: none; box-sizing: border-box; display: grid; place-items: center;
       inline-size: 100%; min-inline-size: 0; margin-block-start: 36px;
-      min-block-size: calc(var(--ha-section-grid-row-height, 56px) + 2 * (var(--_row-gap) + 2px));
+      min-block-size: calc(var(--ha-view-sections-row-height, 56px) + 2 * (var(--_row-gap) + 2px));
       padding: 8px; border: 2px dashed var(--primary-color, #03a9f4);
       border-radius: var(--ha-section-border-radius, var(--ha-border-radius-xl, 24px));
       background: transparent; color: var(--primary-color, #03a9f4);
       font: inherit; overflow-wrap: anywhere; cursor: pointer;
     }
     .create-section:hover {background: var(--ha-color-fill-primary-quiet-hover, #03a9f40a);}
-    .create-section:focus-visible {border-style: solid; outline: none;}
+    .create-section:focus {border-style: solid; outline: none;}
     .create-section[data-transfer-target] {outline: none; background: transparent;}
     .create-section svg {inline-size: 24px; block-size: 24px; fill: currentColor;}
     .create-section span {
       display: none; color: var(--primary-text-color, #141414); font-size: var(--ha-font-size-l, 16px);
+      font-weight: var(--ha-font-weight-normal, 400);
       line-height: var(--ha-line-height-normal, 1.5); text-align: center;
     }
     .create-section:is([data-transfer-target], [data-create-card]) svg {display: none;}

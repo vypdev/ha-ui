@@ -682,6 +682,11 @@ describe('Dashboard section creation', () => {
     const button = view.shadowRoot!.querySelector<HTMLButtonElement>('.create-section')!;
     expect(button.getBoundingClientRect().height).toBe(108);
     expect(getComputedStyle(button).borderBlockStartStyle).toBe('dashed');
+    view.style.setProperty('--ha-view-sections-row-height', '72px');
+    view.style.setProperty('--ha-view-sections-row-gap', '20px');
+    expect(button.getBoundingClientRect().height).toBe(116);
+    button.focus();
+    expect(getComputedStyle(button).borderBlockStartStyle).toBe('solid');
     await page.getByRole('button', {name: createSection.label}).click();
     expect(create.mock.calls.map(([event]) => event.detail)).toEqual([{type: 'empty'}]);
     const [[event]] = create.mock.calls;
