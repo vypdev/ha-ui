@@ -253,6 +253,80 @@ it('proposes one atomic drop between nested and root lists without changing the 
   expect(source.getAttribute('aria-pressed')).toBe('false');
 });
 
+it('opens and animates a row-sized gap and restores the list on Escape',async()=>{
+  const {editor,nested}=await mountOrder();
+  editor.style.removeProperty('--vyp-ha-motion-duration');
+  const source=holder(nested,'humidity');
+  const neighbor=holder(nested,'temperature');
+  const gap=nested.shadowRoot!.querySelector<HTMLElement>('.drop-slot')!;
+  const before=neighbor.getBoundingClientRect().top;
+  const originalHeight=source.getBoundingClientRect().height;
+  const seen=vi.fn();
+  editor.addEventListener('ha-visibility-request',seen);
+  const {emit,release}=gesture(dragHandle(nested,'humidity'));
+  emit('pointerdown');
+  emit('pointermove',at(neighbor,.9));
+  expect(gap.hidden).toBe(false);
+  expect(gap.getBoundingClientRect().height).toBe(originalHeight);
+  expect(nested.state!.rows.map(item=>item.id)).toEqual(['humidity','temperature']);
+  expect(seen).not.toHaveBeenCalled();
+
+  const [animation]=neighbor.getAnimations();
+  expect(animation.effect!.getTiming().duration).toBe(150);
+  animation.pause();
+  animation.currentTime=0;
+  expect(neighbor.getBoundingClientRect().top).toBeCloseTo(before);
+  animation.currentTime=75;
+  const moving=neighbor.getBoundingClientRect().top;
+  expect(moving).toBeLessThan(before);
+  emit('pointermove',at(gap));
+  expect(neighbor.getAnimations()[0]).toBe(animation);
+  animation.currentTime=150;
+  expect(neighbor.getBoundingClientRect().top).toBeLessThan(moving);
+  document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));
+  expect(gap.hidden).toBe(true);
+  expect(neighbor.getAnimations()).toEqual([]);
+  expect(neighbor.getBoundingClientRect().top).toBeCloseTo(before);
+  expect(seen).not.toHaveBeenCalled();
+  expect(release).toHaveBeenCalledOnce();
+});
+
+it('previews a group move immediately with reduced motion and clears it on a draft update',async()=>{
+  const {editor,nested}=await mountOrder();
+  editor.style.setProperty('--vyp-ha-motion-duration','1s');
+  const source=holder(editor,'outside');
+  const neighbor=holder(nested,'humidity');
+  const gap=nested.shadowRoot!.querySelector<HTMLElement>('.drop-slot')!;
+  const target=at(neighbor,.25);
+  const seen=vi.fn();
+  editor.addEventListener('ha-visibility-request',seen);
+  const original=window.matchMedia.bind(window);
+  const media=vi.spyOn(window,'matchMedia').mockImplementation(query=>
+    query==='(prefers-reduced-motion: reduce)' ? {...original(query),matches:true} : original(query));
+  const {emit,release}=gesture(dragHandle(editor,'outside'));
+  try {
+    emit('pointerdown');
+    emit('pointermove',target);
+    expect(gap.hidden).toBe(false);
+    expect(gap.offsetTop).toBeLessThan(neighbor.offsetTop);
+    expect(neighbor.getAnimations()).toEqual([]);
+    expect(source.hasAttribute('data-visibility-displaced')).toBe(true);
+    nested.state=visibilityEditorState({...nested.state!,rows:[other]});
+    await nested.updateComplete;
+    expect(gap.hidden).toBe(true);
+    expect(source.hasAttribute('data-visibility-displaced')).toBe(false);
+    emit('pointerup',target);
+    expect(seen).not.toHaveBeenCalled();
+    expect(release).toHaveBeenCalledOnce();
+
+    media.mockRestore();
+    emit('pointerdown');
+    emit('pointermove',at(holder(nested,'temperature'),.25));
+    expect(holder(nested,'temperature').getAnimations()[0].effect!.getTiming().duration).toBe(1000);
+    emit('pointercancel');
+  } finally {media.mockRestore();}
+});
+
 it('clears markers on cancellation and rejects unrelated lists, descendants and unchanged positions',async()=>{
   const {editor,nested}=await mountOrder();
   const others=await mountOrder();
@@ -291,6 +365,9 @@ it('clears markers on cancellation and rejects unrelated lists, descendants and 
   emit('pointerdown');
   emit('pointermove',earlier);
   emit('pointercancel');
+  emit('pointerdown');
+  emit('pointermove',earlier);
+  emit('pointerup',{clientX:-50,clientY:-30});
   expect(seen).not.toHaveBeenCalled();
 });
 

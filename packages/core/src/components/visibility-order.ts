@@ -15,6 +15,7 @@ interface Target {
   readonly path: readonly string[];
   readonly index: number;
   readonly before: HTMLElement;
+  readonly slot: HTMLElement;
 }
 
 interface Drag {
@@ -26,6 +27,7 @@ interface Drag {
   readonly pointerId: number;
   readonly start: SectionPointer;
   readonly bounds: DOMRect;
+  readonly blockSize: string;
   readonly listeners: AbortController;
   point: SectionPointer;
   preview: HTMLElement | null;
@@ -47,9 +49,14 @@ export const visibilityOrderStyles = css`
   .drag-handle[aria-pressed=true] {background:var(--ha-color-fill-neutral-normal-active,#80808040);}
   .drag-handle svg {display:block; inline-size:24px; block-size:24px; fill:currentColor; pointer-events:none;}
   [data-visibility-dragging] {opacity:.45;}
-  [data-visibility-drop]::before {
-    content:''; position:absolute; z-index:1; pointer-events:none; inset-inline:0; inset-block-start:-7px;
-    block-size:2px; border-radius:2px; background:var(--vyp-ha-primary,var(--primary-color,#039be5));
+  [data-visibility-displaced] {
+    position:absolute; inset-block-start:0; inset-inline:0; block-size:0; overflow:hidden; opacity:0; pointer-events:none;
+  }
+  .drop-slot {
+    box-sizing:border-box; pointer-events:none; border-radius:var(--ha-border-radius-sm,4px);
+    border:2px solid var(--vyp-ha-primary,var(--primary-color,#039be5));
+    background:color-mix(in srgb,var(--vyp-ha-primary,var(--primary-color,#039be5)) 25%,transparent);
+    opacity:.4;
   }
   .drag-instructions {position:absolute; inline-size:1px; block-size:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
   .drag-preview {
@@ -66,18 +73,39 @@ function owningOrder(node: Node): VisibilityOrder | undefined {
   return ((node.getRootNode() as ShadowRoot).host as Editor | undefined)?.[visibilityOrder];
 }
 
+function rowOffsets(anchors: Iterable<HTMLElement>): Map<HTMLElement, number> {
+  const lists = new Set<HTMLElement>();
+  for (const anchor of anchors) for (const ancestor of selectionAncestors(anchor)) {
+    if (ancestor instanceof HTMLElement && ancestor.hasAttribute('data-visibility-list')) lists.add(ancestor);
+  }
+  const offsets = new Map<HTMLElement, number>();
+  for (const list of lists) {
+    const top = list.getBoundingClientRect().top;
+    for (const row of list.querySelectorAll<HTMLElement>(':scope > [data-condition], :scope > .add')) {
+      offsets.set(row,row.getBoundingClientRect().top-top);
+    }
+  }
+  return offsets;
+}
+
 export class VisibilityOrder implements ReactiveController {
   #selected = '';
   #drag?: Drag;
   #pointerOwner?: VisibilityOrder;
+  #targetOwner?: VisibilityOrder;
   #mutedClick?: HTMLButtonElement;
+  #animations: Animation[] = [];
 
   constructor(private readonly host: Editor, private readonly request: (detail: VisibilityEditorRequest) => boolean) {
     host.addController(this);
   }
 
   hostDisconnected(): void {
-    (this.#pointerOwner ?? this).#cancel();
+    (this.#pointerOwner ?? this.#targetOwner ?? this).#cancel();
+  }
+
+  hostUpdate(): void {
+    (this.#pointerOwner ?? this.#targetOwner ?? this).#cancel();
   }
 
   handle(row: VisibilityConditionRow, labels: VisibilityEditorState['labels']) {
@@ -147,7 +175,7 @@ export class VisibilityOrder implements ReactiveController {
     this.#mutedClick = undefined;
     button.setPointerCapture(event.pointerId);
     this.#pointerOwner = root;
-    root.#drag = {origin:this,id,source:[...path,id],button,row,point:event,start:event,bounds:row.getBoundingClientRect(),
+    root.#drag = {origin:this,id,source:[...path,id],button,row,point:event,start:event,bounds:row.getBoundingClientRect(),blockSize:getComputedStyle(row).blockSize,
       listeners,pointerId:event.pointerId,preview:null,target:null,scrollTimer:0};
     root.host.shadowRoot!.querySelector<HTMLElement>('.drag-preview')!.textContent = label;
     button.ownerDocument.addEventListener('keydown', root.#keyWhileDragging, {capture:true,signal:listeners.signal});
@@ -171,22 +199,66 @@ export class VisibilityOrder implements ReactiveController {
     const candidates = Array.from(list.children).filter((node): node is HTMLElement =>
       node !== drag.row && node instanceof HTMLElement && !!node.dataset.condition);
     if (candidates.length >= 128 || candidates.some(row=>row.dataset.condition === drag.id)) return null;
-    const before = candidates.find(row=>{
-      const box = row.getBoundingClientRect();
-      return drag.point.clientY < box.y + box.height/2;
-    });
+    const slot = list.querySelector<HTMLElement>(':scope > .drop-slot')!;
+    const y = drag.point.clientY - list.getBoundingClientRect().top;
+    // Measure the settled grid positions while a neighbor is still translating.
+    if (drag.target?.slot === slot && y >= slot.offsetTop && y < slot.offsetTop + slot.offsetHeight) return drag.target;
+    const before = candidates.find(row=>y < row.offsetTop + row.offsetHeight/2);
     const index = before ? candidates.indexOf(before) : candidates.length;
     if (order === drag.origin && index === order.host.state!.rows.findIndex(row=>row.id === drag.id)) return null;
-    return {order,path,index,before:before ?? list.querySelector<HTMLElement>(':scope > .add')!};
+    return {order,path,index,before:before ?? list.querySelector<HTMLElement>(':scope > .add')!,slot};
   }
 
   #indicate(drag: Drag): void {
     const next = this.#targetAt(drag);
-    if (drag.target?.before !== next?.before) {
-      drag.target?.before.removeAttribute('data-visibility-drop');
-      next?.before.setAttribute('data-visibility-drop','');
-    }
+    if (drag.target?.before === next?.before) return;
+    const anchors = [drag.row];
+    if (drag.target) anchors.push(drag.target.before);
+    if (next) anchors.push(next.before);
+    const duration = this.#motionDuration();
+    const previous = duration > 0 ? rowOffsets(anchors) : null;
+    this.#stopAnimations();
+    this.#clearTarget(drag.target);
     drag.target = next;
+    drag.row.toggleAttribute('data-visibility-displaced',!!next);
+    if (next) {
+      const {slot,before,order} = next;
+      before.setAttribute('data-visibility-drop','');
+      slot.style.order = String(Number(getComputedStyle(before).order)-1);
+      slot.style.blockSize = drag.blockSize;
+      slot.hidden = false;
+      order.#targetOwner = this;
+    }
+    if (previous) {
+      previous.delete(drag.row);
+      this.#animate(previous,rowOffsets(anchors),duration);
+    }
+  }
+
+  #clearTarget(target: Target | null): void {
+    if (!target) return;
+    target.order.#targetOwner = undefined;
+    target.before.removeAttribute('data-visibility-drop');
+    target.slot.hidden = true;
+    target.slot.removeAttribute('style');
+  }
+
+  #motionDuration(): number {
+    if (this.host.ownerDocument.defaultView!.matchMedia('(prefers-reduced-motion: reduce)').matches) return 0;
+    const time = getComputedStyle(this.host).getPropertyValue('--vyp-ha-motion-duration').trim() || '150ms';
+    return Number.parseFloat(time) * (time.endsWith('ms') ? 1 : 1000);
+  }
+
+  #animate(previous: Map<HTMLElement, number>, current: Map<HTMLElement, number>, duration: number): void {
+    for (const [row, before] of previous) {
+      const delta = before - current.get(row)!;
+      if (delta) this.#animations.push(row.animate([{translate: `0 ${delta}px`}, {translate: 'none'}], {duration,easing:'ease'}));
+    }
+  }
+
+  #stopAnimations(): void {
+    for (const animation of this.#animations) animation.cancel();
+    this.#animations = [];
   }
 
   #move = (event: PointerEvent): void => {
@@ -226,8 +298,9 @@ export class VisibilityOrder implements ReactiveController {
     if (!owner) return;
     const drag = owner.#drag!;
     if (drag.pointerId !== event.pointerId) return;
+    const moved = drag.point.clientX !== event.clientX || drag.point.clientY !== event.clientY;
     drag.point = event;
-    const target = drag.preview && owner.#targetAt(drag);
+    const target = drag.preview && (moved ? owner.#targetAt(drag) : drag.target);
     owner.#cancel();
     if (!target || !owner.request({type:'reorder',source:Object.freeze(drag.source),destination:Object.freeze(target.path),index:target.index})) return;
     void owner.host.updateComplete.then(()=>target.order.#focus(drag.id));
@@ -244,7 +317,9 @@ export class VisibilityOrder implements ReactiveController {
     this.#drag = undefined;
     drag.origin.#pointerOwner = undefined;
     drag.listeners.abort();
-    drag.target?.before.removeAttribute('data-visibility-drop');
+    this.#stopAnimations();
+    this.#clearTarget(drag.target);
+    drag.row.removeAttribute('data-visibility-displaced');
     drag.row.removeAttribute('data-visibility-dragging');
     drag.preview?.hidePopover();
     this.host.ownerDocument.defaultView!.clearTimeout(drag.scrollTimer);

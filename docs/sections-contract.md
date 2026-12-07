@@ -323,8 +323,11 @@ A pointer drop emits one `type: 'reorder'` request from the outer editor.
 `source` is the path of row IDs ending in the moving condition. `destination`
 is the path to the receiving group, or `[]` for the outer list. `index` is the
 insertion position after removing the source. A condition can enter or leave
-an open group. Release outside a destination or press Escape during the drag
-to cancel without a request. Apply a cross-group move to the application draft
+an open group. A row-sized preview opens at the insertion position, and the
+neighboring rows slide into place. The transition defaults to 150 ms and
+respects both `--vyp-ha-motion-duration` and reduced-motion preferences.
+Release outside a destination or press Escape during the drag to restore the
+layout without a request. Apply a cross-group move to the application draft
 in one update so the condition and its subtree travel together.
 
 Keep the same row ID through field updates and reordering. Within a group this

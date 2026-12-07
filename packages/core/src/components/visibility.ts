@@ -23,7 +23,8 @@ export class HaVisibilityEditor extends LitElement {
   static properties = {state: {attribute: false, noAccessor: true}};
   static styles = [visibilityOrderStyles, css`
     :host {display:block; min-inline-size:0;}
-    .list {display:grid; gap:var(--ha-space-3,12px);}
+    .list {position:relative; display:grid; gap:var(--ha-space-3,12px);}
+    .list > [part=summary] {order:-2;}
     .condition {scroll-margin-block-start:48px; --ha-card-border-radius:var(--ha-border-radius-md,8px);}
     .condition::part(header) {line-height:1.35;}
     .fields {padding-block:var(--ha-space-2,8px) var(--ha-space-4,16px);}
@@ -35,10 +36,10 @@ export class HaVisibilityEditor extends LitElement {
     .state[data-tone=warning] {background:var(--warning-color,#ffa600);}
     .state[data-tone=error] {background:var(--error-color,#db4437);}
     .add {
-      justify-self:start; max-inline-size:100%;
+      order:256; justify-self:start; max-inline-size:100%;
       --vyp-ha-button-icon-size:20px; --vyp-ha-button-trailing-gap:0px;
     }
-    .list > [part=summary] + .add {margin-block-start:var(--ha-space-3,12px);}
+    .list > [part=summary] + .drop-slot[hidden] + .add {margin-block-start:var(--ha-space-3,12px);}
     .add::part(trigger-surface) {
       flex-direction:row-reverse; padding-inline:var(--ha-space-4,16px);
       border-color:transparent;
@@ -107,7 +108,7 @@ export class HaVisibilityEditor extends LitElement {
     const {id, label, status, tone, expanded} = row;
     const {labels} = state;
     const menuKey = 'condition:' + id;
-    return html`<div part="condition" data-condition=${id}>
+    return html`<div part="condition" data-condition=${id} style=${'order:'+index*2}>
       <vyp-ha-expansion class="condition"
         .state=${expansionState({label, description:status, expanded, outlined:true})}
         @ha-expansion-request=${(event: ExpansionRequestEvent) => {
@@ -137,6 +138,7 @@ export class HaVisibilityEditor extends LitElement {
     <div class="list" part="list" data-visibility-list>
       ${state.summary === null ? nothing : html`<vyp-ha-feedback part="summary" .state=${state.summary}></vyp-ha-feedback>`}
       ${repeat(state.rows, row => row.id, (row, index) => this.#row(row, index, state))}
+      <div class="drop-slot" aria-hidden="true" inert hidden></div>
       <vyp-ha-menu class="add" part="add" .state=${menuState({trigger:'button', label:state.labels.add,
         items:state.options, open:this.#openMenu === 'add'})}
         @ha-menu-request=${(event: MenuRequestEvent) => this.#menu('add', event)}
