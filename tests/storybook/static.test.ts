@@ -133,9 +133,15 @@ test('the complete static catalog works at the repository subpath with local ass
         }
        }
        if(story==='composition-sections--card-editor-visibility'){
-        await page.getByRole('button',{name:locale==='es'?'Añadir condición':'Add condition',exact:true}).press('Enter');
-        await page.getByRole('menuitem',{name:locale==='es'?'Entidad de estado numérico':'Numeric entity state',exact:true}).click();
+        const conditions=locale==='es'?['Entidad de estado numérico','Pantalla','Hora','Usuario','Ubicación']:
+         ['Numeric entity state','Screen','Time','User','Location'];
+        for(const name of conditions){
+         await page.getByRole('button',{name:locale==='es'?'Añadir condición':'Add condition',exact:true}).press('Enter');
+         await page.getByRole('menuitem',{name,exact:true}).click();
+        }
         assert.equal(await page.getByRole('combobox',{name:locale==='es'?'Atributo':'Attribute',exact:true}).isDisabled(),true);
+        assert.equal(await page.getByRole('checkbox',{name:locale==='es'?'Móvil':'Mobile',exact:true}).count(),1);
+        assert.equal(await page.getByRole('switch',{name:locale==='es'?'Ausente':'Away',exact:true}).count(),1);
        }
       }
       await page.waitForFunction(()=>{const controls=[...document.querySelectorAll('vyp-ha-tabs,vyp-ha-field,vyp-ha-date-field,vyp-ha-date-range-field,vyp-ha-tile,vyp-ha-heading,vyp-ha-state-display,vyp-ha-picker,vyp-ha-search-filters,vyp-ha-data-table,vyp-ha-time-field,vyp-ha-number-field,vyp-ha-slider,vyp-ha-toast,vyp-ha-button,vyp-ha-select,vyp-ha-checkbox,vyp-ha-switch,vyp-ha-icon-button,vyp-ha-radio,vyp-ha-radio-group,vyp-ha-interactive-row,vyp-ha-list,vyp-ha-tooltip,vyp-ha-menu,vyp-ha-expansion,vyp-ha-chip,vyp-ha-badge,vyp-ha-settings-section,vyp-ha-form-row,vyp-ha-page-actions,vyp-ha-progress,vyp-ha-sections,vyp-ha-sections-view,vyp-ha-section-size-picker,vyp-ha-section-card-editor,vyp-ha-visibility-editor,vyp-ha-app-shell,vyp-ha-card,vyp-ha-row,vyp-ha-grid,vyp-ha-feedback')];return controls.length>0&&controls.every(control=>Boolean(control.shadowRoot?.childElementCount));});

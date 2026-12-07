@@ -1,7 +1,9 @@
 import {numberFieldValue} from '@vypdev/ha-ui/number-field-contracts';
 import type {VisibilityEditorRequest} from '@vypdev/ha-ui/visibility-contracts';
+import {contextKinds, evaluateContextRule, newContextRule, readContextRule, writeContextRule,
+  type ContextRule, type ViewerContext} from './tile-visibility-context.js';
 
-export const ruleKinds = ['state', 'numeric_state', 'and', 'or', 'not'] as const;
+export const ruleKinds = ['location', 'numeric_state', 'state', 'screen', 'time', 'user', 'and', 'or', 'not'] as const;
 export type RuleKind = typeof ruleKinds[number];
 type LogicalRuleKind = 'and' | 'or' | 'not';
 export type VisibilityOutcome = 'visible' | 'hidden' | 'unknown' | 'invalid';
@@ -11,12 +13,13 @@ interface RuleIdentity {
   readonly expanded: boolean;
 }
 
-export type TileVisibilityRule = RuleIdentity & (
+export type ContextTileRule = RuleIdentity & ContextRule;
+export type TileVisibilityRule = ContextTileRule | (RuleIdentity & (
   | {readonly condition: 'state'; readonly entity_id: string | null; readonly value: string; readonly compare: 'is' | 'is-not'}
   | {readonly condition: 'numeric_state'; readonly entity_id: string | null; readonly attribute: string | null;
     readonly above: number | null; readonly below: number | null}
   | {readonly condition: LogicalRuleKind; readonly conditions: readonly TileVisibilityRule[]}
-);
+));
 
 export interface VisibilityReading {
   readonly state: string;
@@ -26,6 +29,14 @@ export type VisibilityReadings = Readonly<Record<string, VisibilityReading>>;
 
 export function isLogicalRule(rule: TileVisibilityRule): rule is Extract<TileVisibilityRule, {condition: LogicalRuleKind}> {
   return rule.condition === 'and' || rule.condition === 'or' || rule.condition === 'not';
+}
+
+export function isContextRule(rule: TileVisibilityRule): rule is ContextTileRule {
+  return contextKinds.some(kind => kind === rule.condition);
+}
+
+export function activeViewerConditions(rules: readonly TileVisibilityRule[]): readonly ContextRule[] {
+  return rules.flatMap(rule => isLogicalRule(rule) ? activeViewerConditions(rule.conditions) : isContextRule(rule) ? [rule] : []);
 }
 
 function evaluateSet(condition: LogicalRuleKind, results: readonly VisibilityOutcome[]): VisibilityOutcome {
@@ -39,8 +50,9 @@ function evaluateSet(condition: LogicalRuleKind, results: readonly VisibilityOut
   return condition === 'not' ? 'hidden' : 'visible';
 }
 
-export function evaluateTileRule(rule: TileVisibilityRule, readings: VisibilityReadings): VisibilityOutcome {
-  if (isLogicalRule(rule)) return evaluateSet(rule.condition, rule.conditions.map(child => evaluateTileRule(child, readings)));
+export function evaluateTileRule(rule: TileVisibilityRule, readings: VisibilityReadings, viewer?: ViewerContext): VisibilityOutcome {
+  if (isLogicalRule(rule)) return evaluateSet(rule.condition, rule.conditions.map(child => evaluateTileRule(child, readings, viewer)));
+  if (isContextRule(rule)) return evaluateContextRule(rule, viewer);
   if (rule.entity_id === null || (rule.condition === 'state' ? !rule.value : rule.above === null && rule.below === null)) {
     return 'invalid';
   }
@@ -56,15 +68,16 @@ export function evaluateTileRule(rule: TileVisibilityRule, readings: VisibilityR
   return (rule.above === null || value > rule.above) && (rule.below === null || value < rule.below) ? 'visible' : 'hidden';
 }
 
-export function evaluateTileVisibility(rules: readonly TileVisibilityRule[], readings: VisibilityReadings): VisibilityOutcome {
-  return evaluateSet('and', rules.map(rule => evaluateTileRule(rule, readings)));
+export function evaluateTileVisibility(rules: readonly TileVisibilityRule[], readings: VisibilityReadings, viewer?: ViewerContext): VisibilityOutcome {
+  return evaluateSet('and', rules.map(rule => evaluateTileRule(rule, readings, viewer)));
 }
 
 function newRule(kind: RuleKind, id: string): TileVisibilityRule {
   const identity = {id, expanded:true};
   if (kind === 'state') return {...identity, condition:kind, entity_id:null, value:'', compare:'is'};
   if (kind === 'numeric_state') return {...identity, condition:kind, entity_id:null, attribute:null, above:null, below:null};
-  return {...identity, condition:kind, conditions:[]};
+  if (kind === 'and' || kind === 'or' || kind === 'not') return {...identity, condition:kind, conditions:[]};
+  return {...identity, ...newContextRule(kind)};
 }
 
 export function updateTileRules(rules: readonly TileVisibilityRule[], request: VisibilityEditorRequest, fresh: string): readonly TileVisibilityRule[] {
@@ -96,6 +109,7 @@ export function updateTileRules(rules: readonly TileVisibilityRule[], request: V
 export function serializeTileRules(rules: readonly TileVisibilityRule[]): unknown[] {
   return rules.map(rule => {
     if (isLogicalRule(rule)) return {condition:rule.condition, conditions:serializeTileRules(rule.conditions)};
+    if (isContextRule(rule)) return writeContextRule(rule);
     if (rule.condition === 'state') return {
       condition:rule.condition, entity_id:rule.entity_id,
       [rule.compare === 'is' ? 'state' : 'state_not']:rule.value,
@@ -117,11 +131,15 @@ function object(raw: unknown): Record<string, unknown> {
 function entryList(raw: unknown, parent = 'code', depth = 0): TileVisibilityRule[] {
   if (!Array.isArray(raw) || raw.length > 128 || depth > 12) throw new Error('Invalid visibility list');
   return raw.map((rawRule, index) => {
-    const {condition, entity_id, entity, attribute, above, below, state, state_not, conditions} = object(rawRule);
+    const raw = object(rawRule);
+    const {condition, entity_id, entity, attribute, above, below, state, state_not, conditions} = raw;
     const identity = {id:parent + '-' + index, expanded:false};
     if (condition === 'and' || condition === 'or' || condition === 'not') {
-      return {...identity, condition, conditions:entryList(conditions ?? [], identity.id, depth+1)};
+      const children = Array.isArray(conditions) ? conditions : conditions == null ? [] : [conditions];
+      return {...identity, condition, conditions:entryList(children, identity.id, depth+1)};
     }
+    const context = contextKinds.find(kind => kind === condition);
+    if (context) return {...identity, ...readContextRule(context, raw)};
     const target = entity_id ?? entity ?? null;
     if (target !== null && (typeof target !== 'string' || !/^[a-z0-9_]+\.[a-z0-9_]+$/u.test(target) || target.length > 255)) {
       throw new Error('Invalid visibility entity');

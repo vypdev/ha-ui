@@ -8,6 +8,10 @@ import {registerPicker} from '../../packages/core/src/components/picker.js';
 import {registerSelect} from '../../packages/core/src/components/select.js';
 import {registerSlider} from '../../packages/core/src/components/slider.js';
 import {registerNumberField} from '../../packages/core/src/components/number-field.js';
+import {registerCheckbox} from '../../packages/core/src/components/checkbox.js';
+import {registerRadioGroup} from '../../packages/core/src/components/radio-group.js';
+import {registerTimeField} from '../../packages/core/src/components/time-field.js';
+import {screenQueries} from '../../stories/tile-visibility-context.js';
 import {registerVisibilityEditor,type HaVisibilityEditor} from '../../packages/core/src/components/visibility.js';
 import {renderTileVisibility} from '../../stories/tile-visibility.js';
 import {render} from 'lit';
@@ -23,6 +27,9 @@ registerPicker();
 registerSelect();
 registerSlider();
 registerNumberField();
+registerCheckbox();
+registerRadioGroup();
+registerTimeField();
 registerVisibilityEditor();
 registerSections();
 afterEach(() => document.body.replaceChildren());
@@ -360,6 +367,134 @@ it('keeps projected requests local and shows unknown readings or untranslated at
     detail:{type:'remove',id:'two'}, bubbles:true, composed:true,
   }));
   expect(changed).not.toHaveBeenCalled();
+});
+
+it('edits screen, viewer, location and time through the same visibility draft', async () => {
+  document.body.append(renderCardEditor({...initialArgs,editorPanel:'visibility'}, {globals:{motion:'reduced'}}));
+  await page.getByRole('button',{name:'Edit tile',exact:true}).click();
+  const add=async (label:string)=>{
+    await page.getByRole('button',{name:'Add condition',exact:true}).click();
+    await page.getByRole('menuitem',{name:label,exact:true}).click();
+  };
+  const visibility = (value:string) => page.getByText('Current visibility: '+value,{exact:true});
+  const activate = async (control:ReturnType<typeof page.getByRole>) => {
+    await expect.element(control).toBeVisible();
+    (control.element() as HTMLElement).focus();
+    await userEvent.keyboard(' ');
+  };
+  const save = page.getByRole('button',{name:'Save',exact:true});
+  await add('Screen');
+  await expect.element(visibility('Hidden')).toBeVisible();
+  const names = ['Mobile','Tablet (min: 768px)','Desktop (min: 1024px)','Wide (min: 1280px)'];
+  const screen = page.getByRole('checkbox',{name:names[screenQueries.findIndex(query => matchMedia(query).matches)],exact:true});
+  await activate(screen);
+  await expect.element(visibility('Visible')).toBeVisible();
+  await activate(screen);
+  await expect.element(visibility('Hidden')).toBeVisible();
+  await activate(screen);
+
+  await add('User');
+  const guest=page.getByRole('checkbox',{name:'Guest',exact:true});
+  await activate(guest);
+  await expect.element(guest).toBeChecked();
+  await expect.element(visibility('Hidden')).toBeVisible();
+  await activate(guest);
+  await expect.element(guest).not.toBeChecked();
+  await activate(page.getByRole('checkbox',{name:'Home resident',exact:true}));
+  await expect.element(visibility('Visible')).toBeVisible();
+
+  await add('Location');
+  await expect.element(save).toHaveAttribute('aria-disabled','false');
+  await page.getByRole('button',{name:'Add target',exact:true}).click();
+  await page.getByRole('option',{name:'Neighborhood (passive)',exact:true}).click();
+  await expect.element(page.getByRole('button',{name:'Add target',exact:true})).toHaveAttribute('aria-expanded','false');
+  await expect.element(visibility('Visible')).toBeVisible();
+  await activate(page.getByRole('radio',{name:'Zone that is shown as their state',exact:true}));
+  await expect.element(visibility('Hidden')).toBeVisible();
+  await page.getByRole('switch',{name:'Away',exact:true}).click();
+  await page.getByRole('button',{name:'Remove Neighborhood (passive)',exact:true}).click();
+  await expect.element(visibility('Hidden')).toBeVisible();
+
+  await add('Time');
+  const after = page.getByRole('group',{name:'After',exact:true});
+  await after.getByRole('spinbutton',{name:'Minutes',exact:true}).fill('15');
+  await userEvent.keyboard('{Tab}');
+  await activate(page.getByRole('checkbox',{name:'Monday',exact:true}));
+  await page.getByRole('button',{name:'Show code editor',exact:true}).click();
+  const code = page.getByRole('textbox',{name:'Card configuration code',exact:true});
+  const configuration = JSON.parse((code.element() as HTMLTextAreaElement).value);
+  expect(configuration.visibility).toMatchObject([
+    {condition:'screen',media_query:expect.any(String)}, {condition:'user',users:['resident']},
+    {condition:'location',away:true}, {condition:'time',after:'08:15',before:'17:00',weekdays:['mon']},
+  ]);
+  await page.getByRole('button',{name:'Cancel',exact:true}).click();
+  await page.getByRole('button',{name:'Edit tile',exact:true}).click();
+  await expect.element(page.getByText('No visibility conditions have been set.')).toBeVisible();
+});
+
+it('preserves imported media and location fields that are outside the preset lists', async () => {
+  document.body.append(renderCardEditor({...initialArgs,editorPanel:'visibility'}, {globals:{motion:'reduced'}}));
+  await page.getByRole('button',{name:'Edit tile',exact:true}).click();
+  await page.getByRole('button',{name:'Show code editor',exact:true}).click();
+  const code = page.getByRole('textbox',{name:'Card configuration code',exact:true});
+  const current = JSON.parse((code.element() as HTMLTextAreaElement).value);
+  await code.fill(JSON.stringify({...current,visibility:[
+    {condition:'screen',media_query:'(orientation: portrait)'}, {condition:'user',users:['member42']},
+    {condition:'location',locations:['home']},
+    {condition:'location',target:{entity_id:['zone.external'],exclude:{label_id:['nearby']}}},
+    {condition:'time',before:'23:55:10'},
+  ]}));
+  await page.getByRole('button',{name:'Show visual editor',exact:true}).click();
+  for (const label of ['Screen','User','Location','Time']) await page.getByRole('button',{name:label,exact:true}).first().click();
+  await page.getByRole('button',{name:'Location',exact:true}).last().click();
+  await expect.element(page.getByRole('checkbox',{name:'member42',exact:true})).toBeChecked();
+  await expect.element(page.getByText('Legacy zone names · home')).toBeVisible();
+  await expect.element(page.getByRole('button',{name:'Remove entity_id:zone.external',exact:true})).toBeVisible();
+  const query = page.getByRole('textbox',{name:'Media query',exact:true});
+  await expect.element(query).toHaveValue('(orientation: portrait)');
+  await query.fill('(min-width: 20px)');
+  await page.getByRole('switch',{name:'Away',exact:true}).last().click();
+  await page.getByRole('button',{name:'Add target',exact:true}).last().click();
+  await page.getByRole('option',{name:'Home',exact:true}).click();
+  await expect.element(page.getByRole('button',{name:'Add target',exact:true}).last()).toHaveAttribute('aria-expanded','false');
+  await page.getByRole('button',{name:'Show code editor',exact:true}).click();
+  const output = JSON.parse((code.element() as HTMLTextAreaElement).value);
+  expect(output.visibility).toMatchObject([
+    {condition:'screen',media_query:'(min-width: 20px)'}, {condition:'user',users:['member42']},
+    {condition:'location',locations:['home']},
+    {condition:'location',target:{entity_id:['zone.external','zone.home'],exclude:{label_id:['nearby']}},away:true},
+    {condition:'time',before:'23:55:10'},
+  ]);
+});
+
+it('refreshes the saved time rule at a clock boundary and releases its timer on detach', async () => {
+  vi.useFakeTimers({toFake:['Date','setInterval','clearInterval']});
+  vi.setSystemTime(new Date(2026,11,7,7,59,59));
+  const example = renderCardEditor({...initialArgs,editorPanel:'visibility'}, {globals:{locale:'es',motion:'reduced'}});
+  document.body.append(example);
+  try {
+    const launcher=page.getByRole('button',{name:'Editar mosaico',exact:true});
+    await launcher.click();
+    const add=page.getByRole('button',{name:'Añadir condición',exact:true});
+    await add.click();
+    await page.getByRole('menuitem',{name:'Ubicación',exact:true}).click();
+    await expect.element(page.getByRole('button',{name:'Añadir objetivo',exact:true})).toBeVisible();
+    await page.getByRole('button',{name:'Menú de la condición · Ubicación',exact:true}).click();
+    await page.getByRole('menuitem',{name:'Eliminar',exact:true}).click();
+    await add.click();
+    await page.getByRole('menuitem',{name:'Hora',exact:true}).click();
+    await expect.element(page.getByText('Visibilidad actual: Oculta',{exact:true})).toBeVisible();
+    await page.getByRole('button',{name:'Guardar',exact:true}).click();
+    const displayed=()=>example.querySelector('section > vyp-ha-sections vyp-ha-tile');
+    expect(displayed()).toBeNull();
+    vi.advanceTimersByTime(1000);
+    expect(displayed()).toBeInstanceOf(HTMLElement);
+    example.remove();
+    expect(vi.getTimerCount()).toBe(0);
+  } finally {
+    example.remove();
+    vi.useRealTimers();
+  }
 });
 
 it('keeps the catalog layout example and live preview localized', async () => {

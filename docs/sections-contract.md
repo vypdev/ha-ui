@@ -318,7 +318,17 @@ the draft, and supplies the evaluation status from its Home Assistant connection
 or local data. Disable Save on the surrounding card editor when a rule is invalid.
 
 The [Mosaico example](../stories/tile-visibility.ts) includes entity state,
-numeric thresholds or attributes, and nested `and`, `or`, and `not` groups.
-Its code view writes Home Assistant's `visibility` rules with `entity_id`, and
-the example also reads legacy `entity`. Saving applies visibility to the sample
-dashboard. The draft preview remains available while editing.
+numeric thresholds or attributes, screen sizes, civil time and weekdays,
+viewer selection, zone targets, and nested `and`, `or`, and `not` groups.
+Screen rules use the current frame's media queries and update after a resize.
+Time rules use the browser's local clock. The viewer and location controls use
+sample users and zones, with separate results for passive and active zones.
+Use the authenticated viewer, person, and zone registry from your application
+when composing these controls for a connected integration.
+
+The example's code view writes Home Assistant's `visibility` rules with
+`entity_id`, and the example also reads legacy `entity` and location names.
+Saving applies visibility to the sample dashboard. The draft preview remains
+available while editing. For server-evaluated conditions, the application can
+pass the latest server result to the same status port. Keep a pending result
+until the current condition tree has been evaluated.

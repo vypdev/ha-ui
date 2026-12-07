@@ -294,7 +294,73 @@ async function tileVisibility(page:Page, origin:string) {
  return {empty,numeric,attributeDisabledWithoutEntity:true,strictThreshold:true,retainedInRtl:true,hiddenAfterSave:true,cancelRetainedHidden:true};
 }
 
+async function tileViewerVisibility(page:Page, origin:string) {
+ await page.setViewportSize({width:1728,height:996});
+ await visit(page,origin,'composition-sections--card-editor-visibility','&globals=locale:es;theme:dark;motion:reduced');
+ const launch=page.getByRole('button',{name:'Editar mosaico',exact:true});
+ const save=page.getByRole('button',{name:'Guardar',exact:true});
+ const modal=page.getByRole('dialog',{name:'Configuración de tarjeta Mosaico',exact:true});
+ const visibility=(visible:boolean)=>page.getByText('Visibilidad actual: '+(visible?'Visible':'Oculta'),{exact:true});
+ const add=async(label:string)=>{
+  await page.getByRole('button',{name:'Añadir condición',exact:true}).press('Enter');
+  await page.getByRole('menuitem',{name:label,exact:true}).click();
+ };
+ const panel=async(label:string)=>{
+  const row=page.locator('vyp-ha-visibility-editor [part=condition]').filter({has:page.getByRole('button',{name:label,exact:true})});
+  const box=await row.boundingBox(); assert.ok(box);
+  return {width:box.width,height:box.height};
+ };
+ await launch.click();
+ await add('Pantalla');
+ await page.getByRole('checkbox',{name:'Escritorio (mín.: 1024px)',exact:true}).press('Space');
+ await visibility(false).waitFor();
+ const geometry={screen:await panel('Pantalla'),user:{width:0,height:0},location:{width:0,height:0},time:{width:0,height:0}};
+ const widths=[[1023,false],[1024,true],[1279,true],[1280,false],[1160,true]] as const;
+ for(const [width,visible] of widths) {
+  await page.setViewportSize({width,height:996});
+  await visibility(visible).waitFor();
+ }
+ await save.click();
+ await modal.waitFor({state:'hidden'});
+ const dashboardTile=page.locator('vyp-catalog-visibility-environment > section > vyp-ha-sections vyp-ha-tile');
+ await dashboardTile.waitFor();
+ await page.setViewportSize({width:390,height:844});
+ await dashboardTile.waitFor({state:'hidden'});
+ await page.setViewportSize({width:1160,height:996});
+ await dashboardTile.waitFor();
+ await launch.press('Enter');
+ await add('Usuario');
+ await page.getByRole('checkbox',{name:'Residente de casa',exact:true}).press('Space');
+ await visibility(true).waitFor();
+ geometry.user=await panel('Usuario');
+ await add('Ubicación');
+ await page.getByRole('button',{name:'Añadir objetivo',exact:true}).click();
+ await page.getByRole('option',{name:'Barrio (pasiva)',exact:true}).click();
+ await visibility(true).waitFor();
+ await page.getByRole('radio',{name:'Zona que aparece como su estado',exact:true}).press('Space');
+ await visibility(false).waitFor();
+ geometry.location=await panel('Ubicación');
+ await add('Hora');
+ const after=page.getByRole('group',{name:'Después de',exact:true});
+ await after.getByRole('spinbutton',{name:'Minutos',exact:true}).fill('30');
+ await page.keyboard.press('Tab');
+ geometry.time=await panel('Hora');
+ await page.getByRole('button',{name:'Mostrar editor de código',exact:true}).click();
+ const code=JSON.parse(await page.getByRole('textbox',{name:'Código de configuración de la tarjeta',exact:true}).inputValue());
+ assert.deepEqual(code.visibility,[
+  {condition:'screen',media_query:'(min-width: 1024px) and (max-width: 1279px)'},
+  {condition:'user',users:['resident']},
+  {condition:'location',target:{entity_id:['zone.neighborhood']},match_mode:'active_zone'},
+  {condition:'time',after:'08:30',before:'17:00'},
+ ]);
+ await page.getByRole('button',{name:'Cancelar',exact:true}).click();
+ await modal.waitFor({state:'hidden'});
+ await dashboardTile.waitFor();
+ return {geometry,screenResults:widths,savedResized:true,viewer:true,passiveMode:true,time:true,cancel:true};
+}
+
 async function sectionReordering(page: Page, origin: string) {
+ await page.setViewportSize({width:360,height:760});
  await visit(page,origin,'composition-sections--dashboard','&globals=locale:en;theme:light;motion:reduced');
  const view=page.locator('vyp-ha-sections-view');
  const group=view.locator('vyp-ha-sections[slot=climate]');
@@ -500,6 +566,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     const cardEditor = await sectionCardEditor(page, origin);
     const tileEditor = await tileConfiguration(page, origin);
     const visibilityEditor = await tileVisibility(page, origin);
+    const viewerVisibility = await tileViewerVisibility(page, origin);
     const reorderPreview = await sectionReordering(page, origin);
     await visit(page,origin,'composition-application-shell--narrow','&globals=locale:es;theme:light;width:narrow');
     const drawerButton=page.getByRole('button',{name:'Abrir menú',exact:true});
@@ -513,7 +580,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     await visit(page,origin,'composition-application-shell--embedded');
     assert.equal(await page.locator('vyp-ha-app-shell').getByRole('navigation').count(),0);
     const nativeDashboard={staticUnknownProgress:true,spanReflow:true,doubleWidthDesktopAndCompactRtl:true,
-      wideViewTracks,cardSize,cardEditor,tileEditor,visibilityEditor,reorderPreview,localizedSpanishDark:true,modalAndEmbeddedShell:true};
+      wideViewTracks,cardSize,cardEditor,tileEditor,visibilityEditor,viewerVisibility,reorderPreview,localizedSpanishDark:true,modalAndEmbeddedShell:true};
     console.log(`Catalog ${engine}: Settings, Sections and Shell passed`);
 
     await visit(page,origin,'forms-number-field--default','&globals=locale:es;theme:dark;width:narrow;motion:reduced');

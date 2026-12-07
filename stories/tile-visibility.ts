@@ -12,7 +12,9 @@ import type {FieldValueEvent} from '@vypdev/ha-ui/field';
 import {visibilityEditorState} from '@vypdev/ha-ui/visibility-contracts';
 import type {VisibilityEditorEvent} from '@vypdev/ha-ui/visibility';
 import {examplePowerReading, tileExampleEntities, type TilePreview} from './tile-configuration.js';
-import {evaluateTileRule, evaluateTileVisibility, isLogicalRule, ruleKinds, updateTileRules,
+import {renderContextFields} from './tile-visibility-context-fields.js';
+import type {ViewerContext} from './tile-visibility-context.js';
+import {evaluateTileRule, evaluateTileVisibility, isContextRule, isLogicalRule, ruleKinds, updateTileRules,
   type TileVisibilityRule, type VisibilityOutcome, type VisibilityReadings} from './tile-visibility-rules.js';
 
 const copy = {
@@ -20,6 +22,7 @@ const copy = {
     entity: 'Entity', selectEntity: 'Select an entity', value: 'State', attribute:'Attribute', stateValue:'Entity state',
     above: 'Above', below: 'Below', comparison: 'Match', is: 'Is equal to', 'is-not': 'Is not equal to',
     state: 'Entity state', numeric_state: 'Numeric entity state', numericRow:'Numeric state', and: 'And', or: 'Or', not: 'Not',
+    screen:'Screen', time:'Time', user:'User', location:'Location',
     brightness: 'Brightness', voltage:'Voltage', empty:'No visibility conditions have been set.',
     labels: {add:'Add condition', actions:'Condition actions', duplicate:'Duplicate', remove:'Delete', earlier:'Move up', later:'Move down'},
     status: {
@@ -33,6 +36,7 @@ const copy = {
     entity: 'Entidad', selectEntity: 'Selecciona una entidad', value: 'Estado', attribute:'Atributo', stateValue:'Estado de la entidad',
     above: 'Por encima de', below: 'Por debajo de', comparison: 'Coincidencia', is: 'Es igual a', 'is-not': 'No es igual a',
     state: 'Estado de la entidad', numeric_state: 'Entidad de estado numérico', numericRow:'Estado numérico', and: 'Y', or: 'O', not: 'No',
+    screen:'Pantalla', time:'Hora', user:'Usuario', location:'Ubicación',
     brightness: 'Brillo', voltage:'Tensión', empty:'No se han establecido condiciones de visibilidad.',
     labels: {add:'Añadir condición', actions:'Menú de la condición', duplicate:'Duplicar', remove:'Eliminar', earlier:'Mover hacia arriba', later:'Mover hacia abajo'},
     status: {
@@ -49,6 +53,10 @@ const tone: Readonly<Record<VisibilityOutcome, FeedbackTone>> = {
 };
 
 const optionIcons = {
+  location:'M12 2A7 7 0 0 0 5 9C5 14 12 22 12 22S19 14 19 9A7 7 0 0 0 12 2ZM12 6A3 3 0 1 1 12 12A3 3 0 0 1 12 6Z',
+  screen:'M2 3H22V17H14V20H18V22H6V20H10V17H2ZM4 5V15H20V5Z',
+  time:'M12 2A10 10 0 1 0 12 22A10 10 0 0 0 12 2ZM12 4A8 8 0 1 1 12 20A8 8 0 0 1 12 4ZM11 6H13V11L17 14L16 16L11 12Z',
+  user:'M12 3A4 4 0 1 1 12 11A4 4 0 0 1 12 3ZM4 21V17C4 11 20 11 20 17V21Z',
   state:'M3 19H5V9H3ZM7 19H9V5H7ZM11 19H13V12H11ZM15 19H17V7H15ZM19 19H21V3H19Z',
   numeric_state:'M7 3H9L8 9H14L15 3H17L16 9H21V11H15.67L15 15H20V17H14.67L14 21H12L12.67 17H6.67L6 21H4L4.67 17H1V15H5L5.67 11H2V9H6ZM7.67 11L7 15H13L13.67 11Z',
   and:'M3 4H12A8 8 0 0 1 12 20H3ZM5 6V18H12A6 6 0 0 0 12 6Z',
@@ -76,24 +84,25 @@ interface VisibilityPanel {
   readonly locale: Locale;
   readonly rules: readonly TileVisibilityRule[];
   readonly readings: VisibilityReadings;
+  readonly viewer?: ViewerContext;
   readonly freshId: string;
   readonly update: (next: readonly TileVisibilityRule[]) => void;
 }
 
 export function renderTileVisibility(panel: VisibilityPanel) {
-  const {locale, rules, readings, freshId, update} = panel;
+  const {locale, rules, readings, viewer, freshId, update} = panel;
   const text = copy[locale];
   const entities = tileExampleEntities(locale);
   const options = ruleKinds.map(kind => ({id:kind, label:text[kind], iconPath:optionIcons[kind]}));
   const attrLabels: Readonly<Record<string, string>> = {brightness:text.brightness, voltage:text.voltage};
 
   const renderRules = (ruleList: readonly TileVisibilityRule[], apply: VisibilityPanel['update'], top: boolean): TemplateResult => {
-    const outcome = evaluateTileVisibility(ruleList, readings);
+    const outcome = evaluateTileVisibility(ruleList, readings, viewer);
     const [, title, message] = text.status[outcome];
     const summary = top ? feedbackState({kind:'notice', tone:tone[outcome], title, message:ruleList.length ? message : text.empty}) : null;
     return html`<vyp-ha-visibility-editor .state=${visibilityEditorState({
       labels:text.labels, options, summary, rows:ruleList.map(rule => {
-        const status = evaluateTileRule(rule, readings);
+        const status = evaluateTileRule(rule, readings, viewer);
         return {id:rule.id, expanded:rule.expanded, label:rule.condition === 'numeric_state' ? text.numericRow : text[rule.condition],
           status:text.status[status][0], tone:tone[status]};
       }),
@@ -111,6 +120,7 @@ export function renderTileVisibility(panel: VisibilityPanel) {
 
   function renderFields(rule: TileVisibilityRule, change: (next: TileVisibilityRule) => void): TemplateResult {
     if (isLogicalRule(rule)) return renderRules(rule.conditions, conditions => change({...rule, conditions}), false);
+    if (isContextRule(rule)) return renderContextFields(rule, locale, change);
     const picker = html`<vyp-ha-picker .state=${entityPickerState({label:text.entity, locale, value:rule.entity_id,
       options:entities.map(({id,label,description,iconPath})=>({id,label,description,iconPath})),
       labels:{placeholder:text.selectEntity}})}
@@ -142,6 +152,17 @@ export function renderTileVisibility(panel: VisibilityPanel) {
     <style>
       .tile-visibility-fields {display:grid; gap:var(--ha-space-3,12px);}
       .tile-visibility-fields > vyp-ha-number-field {margin-inline:var(--ha-space-5,20px);}
+      .tile-visibility .visibility-options {border:0; min-inline-size:0; margin:0; padding:0; display:grid;}
+      .tile-visibility .visibility-options legend {margin-block-end:var(--ha-space-2,8px);}
+      .tile-visibility .visibility-target-label {margin:0;}
+      .tile-visibility .visibility-help {margin:0; color:var(--secondary-text-color);}
+      .tile-visibility .visibility-person {display:flex; align-items:center; gap:var(--ha-space-2,8px);}
+      .tile-visibility .visibility-person vyp-ha-checkbox {flex:1; min-inline-size:0;}
+      .tile-visibility .visibility-person vyp-ha-checkbox::part(row) {min-block-size:44px;}
+      .tile-visibility .visibility-person span {
+        display:grid; place-items:center; flex:0 0 32px; block-size:32px; border-radius:50%;
+        color:var(--primary-text-color); background:var(--secondary-background-color);
+      }
     </style>
     ${renderRules(rules,update,true)}
   </div>`;

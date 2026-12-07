@@ -9,7 +9,8 @@ import type {SectionsArgs} from './sections.example.js';
 import {closedTileGroups, initialConfiguration, readTileConfiguration, renderConfiguredTile,
   renderTileConfiguration, type TileConfiguration, type TilePreview} from './tile-configuration.js';
 import {renderTileVisibility, tileVisibilityReadings} from './tile-visibility.js';
-import {evaluateTileVisibility, readTileRules, serializeTileRules, type TileVisibilityRule} from './tile-visibility-rules.js';
+import {activeViewerConditions, evaluateTileVisibility, readTileRules, serializeTileRules, type TileVisibilityRule} from './tile-visibility-rules.js';
+import {tileVisibilityEnvironment} from './tile-visibility-environment.js';
 
 const copy = {
   en: {
@@ -61,14 +62,17 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
   const original: TileDraft = {config, size: args.double ? recommendation.size : null, visibility: []};
   const controls: ExampleModel = {saved: original, draft: original, open: false, codeText: null, invalidCode: false,
     groups: closedTileGroups, preview: defaultPreview, dashboard: defaultPreview, nextRule:1};
+  const environment = tileVisibilityEnvironment();
   return catalogExample(controls, (model, update) => {
     const {saved, draft, open, codeText, invalidCode} = model;
     const configWithVisibility = (item: TileDraft) => ({...item.config, visibility:serializeTileRules(item.visibility)});
     const dirty = JSON.stringify(configWithVisibility(saved)) !== JSON.stringify(configWithVisibility(draft))
       || saved.size?.columns !== draft.size?.columns || saved.size?.rows !== draft.size?.rows;
     const previewReadings = tileVisibilityReadings(model.preview);
-    const invalidVisibility = evaluateTileVisibility(draft.visibility, previewReadings) === 'invalid';
-    const dashboardVisible = open || evaluateTileVisibility(saved.visibility, tileVisibilityReadings(model.dashboard)) === 'visible';
+    const viewer = environment.context();
+    environment.observe(activeViewerConditions(open ? draft.visibility : saved.visibility), () => update(model));
+    const invalidVisibility = evaluateTileVisibility(draft.visibility, previewReadings, viewer) === 'invalid';
+    const dashboardVisible = open || evaluateTileVisibility(saved.visibility, tileVisibilityReadings(model.dashboard), viewer) === 'visible';
     const edit = (patch: Partial<TileConfiguration>) => {
       update({...model, draft: {...draft, config: {...draft.config, ...patch}}, codeText: null, invalidCode: false});
     };
@@ -115,7 +119,7 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
         .open=${open} @ha-section-card-editor-request=${onRequest}>
         ${renderTileConfiguration({config: draft.config, locale, groups: model.groups, update: edit,
           expand: (group, expanded) => update({...model, groups: {...model.groups, [group]: expanded}})})}
-        ${renderTileVisibility({locale, rules:draft.visibility, readings:previewReadings, freshId:'rule-' + model.nextRule,
+        ${renderTileVisibility({locale, rules:draft.visibility, readings:previewReadings, viewer, freshId:'rule-' + model.nextRule,
           update:visibility => update({...model, draft:{...draft, visibility}, nextRule:model.nextRule+1, codeText:null, invalidCode:false})})}
         <div slot="code">
           <textarea aria-label=${text.code} aria-invalid=${String(invalidCode)} rows="6"
@@ -126,5 +130,5 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
         <div slot="preview">${tile(draft, 'preview')}</div>
       </vyp-ha-section-card-editor>
     </section>`;
-  });
+  }, environment);
 }
