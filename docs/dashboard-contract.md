@@ -93,7 +93,7 @@ availability and owns routing and device operations.
 
 `StateDisplay` and the tile use the same formatter, which is also exported
 as `formatStateDisplay`. Supply a finite number, literal text, a boolean,
-or an unknown or unavailable state. Without an explicit precision, the
+a timestamp, or an unknown or unavailable state. Without an explicit precision, the
 formatter preserves the numeric reading, including small nonzero values.
 Supply `precision` to round to a fixed number of decimal places or retain
 trailing zeros. The formatter uses the locale for digits, decimal separators
@@ -104,6 +104,31 @@ line and shows an ellipsis when its width is constrained. The full string
 remains in the accessible tile action. The application supplies the value and
 its unit. English and Spanish availability and binary labels can be overridden
 so the application can show domain-specific wording.
+
+Use `content` to display an ordered list of up to 16 values joined by ` · `.
+Keep `state` as the accepted entity reading so the tile can show its availability.
+Each timestamp uses epoch milliseconds. The format can be `relative`, `total`,
+`date`, `time`, or `datetime`. A `{type, style}` format accepts `short` and `long`.
+`total` shows the elapsed or remaining quantity without tense. Relative and
+total values update once a second in a connected tile or standalone display.
+Pass `now` to use an explicit clock reading for server rendering or replay.
+
+Absolute formats use `locale` and the optional `timeZone` and `clock` settings.
+The clock accepts `12` or `24` and defaults to the language preference. Relative
+calendar boundaries use the browser's local day and the locale's start of week.
+Set `firstWeekday` from 0 for Sunday through 6 for Saturday to match a host override.
+[Home Assistant tile time formats](https://www.home-assistant.io/dashboards/tile/)
+
+```js
+const display = stateDisplayState({
+  locale: 'es', timeZone: 'Europe/Madrid', clock: '24',
+  state: {kind: 'binary', value: true},
+  content: [
+    {kind: 'binary', value: true},
+    {kind: 'timestamp', value: Date.UTC(2026, 11, 7, 9, 15, 24), format: {type: 'time', style: 'long'}},
+  ],
+});
+```
 
 In an RTL tile, an English temperature with the logical text `21.5 °C` can
 appear as `C° 21.5` when read from the left edge. Home Assistant Frontend

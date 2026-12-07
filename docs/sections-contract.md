@@ -305,6 +305,11 @@ start at Default (None). The light supports Toggle and the sensor exposes
 More info through the main button by default. Integration apps provide the
 current entity states and handle the tile and feature requests.
 
+The Content disclosure lets users choose the state, last change, last update and
+brightness in display order. Selecting a timestamp reveals the five time formats
+and the style field for explicit formats. The visual and code views share the
+`state_content` and `time_format` draft, including the string and structured YAML forms.
+
 ## Visibility editor
 
 Register `registerVisibilityEditor()` from `@vypdev/ha-ui/visibility`. Mount

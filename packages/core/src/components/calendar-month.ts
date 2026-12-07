@@ -4,6 +4,7 @@ import {
   calendarDateParts, calendarWeekOffset, calendarWeeks, clampCalendarDate, firstCalendarDate, lastCalendarDate,
   shiftCalendarDays, shiftCalendarMonths,
 } from '../calendar-date.js';
+import {calendarWeekStart} from '../calendar-week.js';
 import type {DatePickerLabels} from '../date-field-contracts.js';
 
 const icons = {
@@ -74,19 +75,11 @@ interface CalendarMonthOptions {
   moveFocus: (date: string, focus: boolean) => void;
 }
 
-function weekStart(locale: string, firstWeekday: number | null): number {
-  if (firstWeekday !== null) return firstWeekday;
-  const local = new Intl.Locale(locale) as Intl.Locale & {
-    getWeekInfo?: () => {firstDay: number}; weekInfo?: {firstDay: number};
-  };
-  return (local.getWeekInfo?.().firstDay ?? local.weekInfo?.firstDay ?? (local.maximize().region === 'US' ? 7 : 1)) % 7;
-}
-
 const weekdayDates = Array.from({length: 7}, (_, day) => new Date(Date.UTC(2024, 0, 7 + day)));
 
 export function renderCalendarMonth(options: CalendarMonthOptions) {
   const {host, locale, labels, active, today, min, max, start, end = null, showOutside = false, pick, goToToday, moveFocus} = options;
-  const first = weekStart(locale, options.firstWeekday);
+  const first = calendarWeekStart(locale, options.firstWeekday);
   const month = active.slice(0, 7);
   const monthTitle = calendarFormatter(locale, {month: 'long', year: 'numeric'}).format(calendarDateParts(active));
   const accessibleDate = calendarFormatter(locale, showOutside ? {year: 'numeric', month: 'long', day: 'numeric'} : {month: 'long', day: 'numeric'});

@@ -4,9 +4,12 @@ import {sectionsState, sectionsViewState} from '@vypdev/ha-ui/sections-contracts
 import type {TileEvent} from '@vypdev/ha-ui/dashboard';
 
 export const installedDashboardDisplay = stateDisplayState({locale: 'es', state: {kind: 'number', value: 21.5, unit: '°C', precision: 1}});
+const installedTimeline = stateDisplayState({...installedDashboardDisplay, timeZone: 'Europe/Madrid', clock: '24',
+  content: [installedDashboardDisplay.state, {kind: 'timestamp', value: Date.UTC(2026, 11, 7, 9, 15, 24),
+    format: {type: 'time', style: 'long'}}]});
 export const installedDashboardHeading = headingState({id: 'installed-climate', label: 'Installed climate section', size: 'subtitle', actionable: true});
 export const installedDashboardBadge = badgeState({id: 'installed-zones', value: 'Dashboard badge', kind: 'action', appearance: 'heading-button'});
-const installedDashboardTile = tileState({id: 'installed-temperature', label: 'Installed temperature', display: installedDashboardDisplay,
+const installedDashboardTile = tileState({id: 'installed-temperature', label: 'Installed temperature', display: installedTimeline,
   iconPath: 'M6 4H18V20H6Z', iconLabel: 'Installed adjust temperature', active: true, selected: false, actionable: true,
   gestures: {hold: true}, iconGestures: {doubleTap: true}});
 

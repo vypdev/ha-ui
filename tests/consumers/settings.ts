@@ -336,6 +336,7 @@ export async function exerciseFrameworkSettings(page:Page){
  await presentation.getByRole('button',{name:'Installed climate section',exact:true}).press('Space');
  await dashboardAction.filter({hasText:'heading'}).waitFor();
  assert.equal(await presentation.locator('vyp-ha-state-display bdi').textContent(),'21,5 °C');
+ assert.equal(await presentation.locator('vyp-ha-tile bdi').textContent(),'21,5 °C · 10:15:24');
  const toast=page.locator('#bound-toast');
  await toast.getByRole('alert').getByText('Settings sync paused.',{exact:true}).waitFor();
  await toast.getByRole('button',{name:'Retry settings',exact:true}).press('Enter');

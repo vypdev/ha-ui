@@ -35,6 +35,51 @@ test('requires explicit registration, reuses the canonical definitions and mount
   }
 });
 
+test('refreshes only live timestamps while connected and works in both tile and standalone state', async () => {
+  registerTile();
+  registerStateDisplay();
+  vi.useFakeTimers({toFake: ['Date', 'setInterval', 'clearInterval']});
+  const now = Date.UTC(2026, 11, 7, 9, 15, 24);
+  vi.setSystemTime(now);
+  const label = {kind: 'binary', value: true};
+  const timestamp = {kind: 'timestamp', value: now - 1_000};
+  const live = stateDisplayState({state: label, content: [timestamp, label]});
+  const card = document.createElement('vyp-ha-tile');
+  const standalone = document.createElement('vyp-ha-state-display');
+  card.state = tileState({...tile, display: live});
+  standalone.state = stateDisplayState({state: timestamp});
+  document.body.append(card, standalone);
+  const rendered = (element: HTMLElement) => element.shadowRoot!.querySelector('bdi')?.textContent;
+  await Promise.all([card.updateComplete, standalone.updateComplete]);
+  expect(rendered(card)).toBe('1 second ago · On');
+  expect(rendered(standalone)).toBe('1 second ago');
+  expect(vi.getTimerCount()).toBe(2);
+
+  vi.advanceTimersByTime(2_000);
+  await Promise.all([card.updateComplete, standalone.updateComplete]);
+  expect(rendered(card)).toBe('3 seconds ago · On');
+  expect(rendered(standalone)).toBe('3 seconds ago');
+
+  card.state = tileState({...tile, display: {...live, now}});
+  standalone.remove();
+  standalone.state = stateDisplayState({state: {...timestamp, format: {type: 'total'}}});
+  await Promise.all([card.updateComplete, standalone.updateComplete]);
+  expect(rendered(card)).toBe('1 second ago · On');
+  expect(vi.getTimerCount()).toBe(0);
+
+  vi.advanceTimersByTime(2_000);
+  document.body.append(standalone);
+  await standalone.updateComplete;
+  expect(rendered(standalone)).toBe('5 seconds');
+  standalone.state = stateDisplayState({state: {...timestamp, format: 'date'}, content: [label]});
+  await standalone.updateComplete;
+  expect(rendered(standalone)).toBe('On');
+  expect(vi.getTimerCount()).toBe(0);
+  standalone.state = stateDisplayState({state: {...timestamp, format: 'date'}});
+  await standalone.updateComplete;
+  expect(vi.getTimerCount()).toBe(0);
+});
+
 test('follows horizontal tile geometry, paints availability and keeps accepted state stable', async () => {
   registerTile();
   const element = document.createElement('vyp-ha-tile');

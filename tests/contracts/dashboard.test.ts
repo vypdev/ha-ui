@@ -1,11 +1,86 @@
 import {describe, expect, test} from 'vitest';
 import {
-  DashboardInputError, dashboardIntent, formatStateDisplay, headingIntent, headingState, stateDisplayState, tileIntent, tileState,
+  DashboardInputError, dashboardIntent, formatStateDisplay, headingIntent, headingState, stateDisplayState, stateTimestampFormat,
+  tileIntent, tileState, type StateTimestampFormat,
 } from '../../packages/core/src/dashboard-contracts.js';
 
 const iconPath = 'M3 3H21V18H3Z';
 const bareTile = {id: 'temperature', label: 'Temperature'};
 const bareHeading = {id: 'climate', label: 'Climate'};
+
+const instant = Date.UTC(2026, 11, 7, 9, 15, 24);
+
+test('preserves ordered timestamp and scalar content and calendar preferences', () => {
+  const state = stateDisplayState({locale: 'es', timeZone: 'Europe/Madrid', clock: '24', firstWeekday: 1, now: 0,
+    state: {kind: 'binary', value: true}, content: [
+      {kind: 'timestamp', value: instant, format: {type: 'time', style: 'long'}}, {kind: 'binary', value: true},
+    ]});
+  expect(formatStateDisplay(state)).toBe('10:15:24 · Encendido');
+  expect(Object.isFrozen(state.content)).toBe(true);
+  expect(stateDisplayState(state)).toEqual(state);
+  expect(formatStateDisplay(stateDisplayState({...state, content: []}))).toBe('');
+  expect(stateTimestampFormat({type: 'date'})).toEqual({type: 'date'});
+});
+
+test.each([
+  ['date', 'es', 'Europe/Madrid', undefined, '7 de diciembre de 2026'],
+  [{type: 'date', style: 'short'}, 'en-US', 'UTC', undefined, '12/7/2026'],
+  ['time', 'en-US', 'UTC', undefined, '9:15 AM'],
+  [{type: 'time'}, 'es', 'Europe/Madrid', undefined, '10:15'],
+  [{type: 'time', style: 'short'}, 'en-US', 'UTC', '24', '09:15'],
+  [{type: 'time', style: 'long'}, 'en-US', 'UTC', '12', '9:15:24 AM'],
+  [{type: 'time', style: 'long'}, 'es', 'America/New_York', '24', '04:15:24'],
+  [{type: 'datetime', style: 'short'}, 'en-US', 'UTC', '12', '12/7/2026, 9:15 AM'],
+  ['datetime', 'es', 'Europe/Madrid', '24', '7 de diciembre de 2026 a las 10:15'],
+  [{type: 'datetime', style: 'long'}, 'en-US', 'UTC', '12', 'December 7, 2026 at 9:15 AM'],
+] satisfies readonly [StateTimestampFormat, string, string, '12' | '24' | undefined, string][])(
+  'formats %j in %s with zone %s and clock %s', (format, locale, timeZone, clock, expected) => {
+    expect(formatStateDisplay(stateDisplayState({locale, timeZone, clock, state: {kind: 'timestamp', value: instant, format}})))
+      .toBe(expected);
+  },
+);
+
+test.each([
+  [new Date(2026, 0, 9, 12, 0, 20), new Date(2026, 0, 9, 12), 20, 'second'],
+  [new Date(2026, 0, 9, 12, 1), new Date(2026, 0, 9, 12), 1, 'minute'],
+  [new Date(2026, 0, 9, 13), new Date(2026, 0, 9, 12), 1, 'hour'],
+  [new Date(2026, 0, 9, 23), new Date(2026, 0, 9), 23, 'hour'],
+  [new Date(2026, 0, 10), new Date(2026, 0, 9), 1, 'day'],
+  [new Date(2026, 0, 9), new Date(2026, 0, 4), 5, 'day'],
+  [new Date(2026, 0, 4), new Date(2026, 0, 18), -2, 'week'],
+  [new Date(2026, 0, 1), new Date(2026, 0, 31), -4, 'week'],
+  [new Date(2026, 3, 10), new Date(2026, 0, 9), 3, 'month'],
+  [new Date(2026, 11, 10), new Date(2026, 0, 9), 11, 'month'],
+  [new Date(2026, 11, 10), new Date(2025, 0, 9), 1, 'year'],
+] as const)('uses the original relative unit thresholds for %s and %s', (value, now, amount, unit) => {
+  const state = stateDisplayState({locale: 'en-US', firstWeekday: 0, now: now.getTime(),
+    state: {kind: 'timestamp', value: value.getTime(), format: {type: 'relative', style: 'short'}}});
+  const expected = new Intl.RelativeTimeFormat('en-US', {numeric: 'auto', style: 'short'}).format(amount, unit);
+  expect(formatStateDisplay(state)).toBe(expected[0].toUpperCase() + expected.slice(1));
+});
+
+test('supports default relative time and a total interval without tense', () => {
+  const input = {locale: 'en-US', now: instant + 3_600_000, state: {kind: 'timestamp', value: instant}};
+  expect(formatStateDisplay(stateDisplayState(input))).toBe('1 hour ago');
+  expect(formatStateDisplay(stateDisplayState({...input, state: {...input.state, format: 'total'}}))).toBe('1 hour');
+  const earlier = new Date(2026, 0, 4).getTime();
+  const later = new Date(2026, 0, 18).getTime();
+  expect(formatStateDisplay(stateDisplayState({locale: 'en-US', now: later,
+    state: {kind: 'timestamp', value: earlier}}))).toBe('2 weeks ago');
+});
+
+test.each([
+  {timeZone: 'Not/A/Zone'}, {timeZone: null}, {clock: '13'}, {firstWeekday: '1'}, {firstWeekday: 1.5},
+  {firstWeekday: -1}, {firstWeekday: 7}, {now: Infinity}, {content: 'state'}, {content: new Array(1)},
+  {content: Array.from({length: 17}, () => ({kind: 'unknown'}))},
+  {content: Object.assign([{kind: 'unknown'}], {extra: true})},
+  {content: Object.defineProperty([null], '0', {get: () => {throw Error('must not read');}})},
+  {state: {kind: 'timestamp', value: '2026-12-07'}}, {state: {kind: 'timestamp', value: 8_640_000_000_000_001}},
+  {state: {kind: 'timestamp', value: 0, format: {type: 'wrong'}}},
+  {state: {kind: 'timestamp', value: 0, format: {type: 'time', style: 'narrow'}}},
+])('rejects invalid timestamp and content input', patch => {
+  expect(() => stateDisplayState({state: {kind: 'unknown'}, ...patch})).toThrow(DashboardInputError);
+});
 
 describe('displaying accepted states and units', () => {
   test.each([

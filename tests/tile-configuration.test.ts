@@ -25,6 +25,16 @@ describe('the Mosaico example code editor', () => {
     expect(parse({...config, iconHold: undefined})).not.toHaveProperty('iconHold');
   });
 
+  it('round-trips both forms of the timestamp format and ordered state content', () => {
+    expect(parse({state_content: 'last_changed', time_format: 'relative'})).toMatchObject({
+      state_content: 'last_changed', time_format: 'relative',
+    });
+    expect(parse({state_content: ['last_updated', 'state'], time_format: {type: 'time', style: 'long'}})).toMatchObject({
+      state_content: ['last_updated', 'state'], time_format: {type: 'time', style: 'long'},
+    });
+    expect(parse({state_content: []}).state_content).toEqual([]);
+  });
+
   it.each([
     {entity: 'light.missing'}, {name: null}, {name: ['room']}, {name: ['entity', 'entity']},
     {name: '\uD800'}, {name: 'x'.repeat(101)}, {name: '\u0000'},
@@ -32,6 +42,7 @@ describe('the Mosaico example code editor', () => {
     {showEntityPicture: 'true'}, {hideState: 0}, {vertical: null}, {tap: 'restart'}, {iconTap: null},
     {entity: 'sensor.power', tap: 'toggle'}, {entity: 'sensor.power', brightness: true}, {brightness: 'yes'},
     {entity: 'sensor.power', iconDoubleTap: 'toggle'}, {hold: null},
+    {state_content: ['state', 'state']}, {state_content: ['invalid']}, {state_content: null}, {time_format: 'yesterday'},
     {featurePosition: 'top'}, {featurePosition: 'inline'}, {featurePosition: 'inline', vertical: true, brightness: true},
   ])('rejects unsupported field values %j', patch => {
     expect(() => parse(patch)).toThrow();

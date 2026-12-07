@@ -55,7 +55,8 @@ interface ExampleModel {
   readonly nextRule: number;
 }
 
-const defaultPreview = {level: 55, showInfo: false};
+const defaultPreview: TilePreview = {level: 55, showInfo: false,
+  lastChanged: Date.UTC(2026, 11, 7, 9, 15, 24), lastUpdated: Date.UTC(2026, 11, 7, 9, 18, 30)};
 
 export function renderCardEditor(args: SectionsArgs, context: {globals: Record<string, unknown>}) {
   const {locale, theme, motion} = catalogSettings(context.globals);

@@ -1,15 +1,25 @@
 import {presentationText} from './presentation-text.js';
 import {interactiveRowState} from './interactive-row-contracts.js';
+import {formatDashboardTimestamp, stateTimestampFormats, type StateTimestamp, type StateTimestampFormat} from './dashboard-timestamps.js';
+
+export {stateTimestampFormats};
+export type {StateTimestamp, StateTimestampFormat};
 
 export type StateDisplayValue =
   | Readonly<{kind: 'number'; value: number; unit: string; precision: number | null}>
   | Readonly<{kind: 'text'; value: string}>
   | Readonly<{kind: 'binary'; value: boolean}>
+  | StateTimestamp
   | Readonly<{kind: 'unknown' | 'unavailable'}>;
 
 export interface StateDisplayState {
   readonly locale: string;
   readonly state: StateDisplayValue;
+  readonly content?: readonly StateDisplayValue[];
+  readonly timeZone?: string;
+  readonly clock?: '12' | '24';
+  readonly firstWeekday?: number;
+  readonly now?: number;
   readonly labels: Readonly<{on: string; off: string; unknown: string; unavailable: string}>;
 }
 
@@ -41,6 +51,22 @@ function contents(raw: unknown, max: number, empty = false): string {
   return raw;
 }
 
+function isTimestampFormat(raw: unknown): raw is typeof stateTimestampFormats[number] {
+  return stateTimestampFormats.some(format => format === raw);
+}
+
+export function stateTimestampFormat(raw: unknown): StateTimestampFormat {
+  if (isTimestampFormat(raw)) return raw;
+  const {type, style} = record(raw, ['type', 'style']);
+  if (!isTimestampFormat(type) || (style !== undefined && style !== 'short' && style !== 'long')) throw new DashboardInputError();
+  return Object.freeze(style === undefined ? {type} : {type, style});
+}
+
+function epochMillis(raw: unknown): number {
+  if (typeof raw !== 'number' || !Number.isInteger(raw) || Math.abs(raw) > 8_640_000_000_000_000) throw new DashboardInputError();
+  return raw;
+}
+
 function readValue(raw: unknown): StateDisplayValue {
   if (typeof raw !== 'object' || raw === null) throw new DashboardInputError();
   const kind = Object.getOwnPropertyDescriptor(raw, 'kind')?.value;
@@ -62,6 +88,10 @@ function readValue(raw: unknown): StateDisplayValue {
       if (typeof value !== 'boolean') throw new DashboardInputError();
       return Object.freeze({kind, value});
     }
+    case 'timestamp': {
+      const {value, format = 'relative'} = record(raw, ['kind', 'value', 'format']);
+      return Object.freeze({kind, value: epochMillis(value), format: stateTimestampFormat(format)});
+    }
     case 'unknown':
     case 'unavailable':
       record(raw, ['kind']);
@@ -71,18 +101,39 @@ function readValue(raw: unknown): StateDisplayValue {
   }
 }
 
+function readContent(raw: unknown): readonly StateDisplayValue[] {
+  if (!Array.isArray(raw) || raw.length > 16 || Reflect.ownKeys(raw).length !== raw.length + 1) throw new DashboardInputError();
+  return Object.freeze(Array.from({length: raw.length}, (_, index) => {
+    const entry = Object.getOwnPropertyDescriptor(raw, index);
+    if (!entry || !('value' in entry)) throw new DashboardInputError();
+    return readValue(entry.value);
+  }));
+}
+
 export function stateDisplayState(raw: unknown): StateDisplayState {
-  const {locale = 'en', state, labels = {}} = record(raw, ['locale', 'state', 'labels']);
+  const {locale = 'en', state, labels = {}, content, timeZone, clock, firstWeekday, now} =
+    record(raw, ['locale', 'state', 'labels', 'content', 'timeZone', 'clock', 'firstWeekday', 'now']);
   let language: Intl.Locale;
+  let zone: string | undefined;
   try {
     language = new Intl.Locale(contents(locale, 48));
+    if (timeZone !== undefined) {
+      zone = contents(timeZone, 64);
+      new Intl.DateTimeFormat(language.toString(), {timeZone: zone});
+    }
   } catch {
     throw new DashboardInputError();
   }
+  if (clock !== undefined && clock !== '12' && clock !== '24') throw new DashboardInputError();
+  if (firstWeekday !== undefined && (typeof firstWeekday !== 'number' || !Number.isInteger(firstWeekday)
+    || firstWeekday < 0 || firstWeekday > 6)) throw new DashboardInputError();
   const defaults = language.language === 'es' ? spanish : english;
   const copy = record(labels, Object.keys(defaults));
   return Object.freeze({
     locale: language.toString(), state: readValue(state),
+    ...(content !== undefined && {content: readContent(content)}),
+    ...(zone !== undefined && {timeZone: zone}), ...(clock !== undefined && {clock}),
+    ...(firstWeekday !== undefined && {firstWeekday}), ...(now !== undefined && {now: epochMillis(now)}),
     labels: Object.freeze({
       on: contents(copy.on ?? defaults.on, 96), off: contents(copy.off ?? defaults.off, 96),
       unknown: contents(copy.unknown ?? defaults.unknown, 96), unavailable: contents(copy.unavailable ?? defaults.unavailable, 96),
@@ -219,12 +270,15 @@ export function formatNumberWithUnit(value: number, locale: string, unit: string
 }
 
 export function formatStateDisplay(raw: StateDisplayState): string {
-  const {locale, state, labels} = raw;
-  switch (state.kind) {
-    case 'text': return state.value;
-    case 'binary': return state.value ? labels.on : labels.off;
-    case 'unknown':
-    case 'unavailable': return labels[state.kind];
-    case 'number': return formatNumberWithUnit(state.value, locale, state.unit, state.precision);
-  }
+  const {locale, labels, state, content = [state], now = Date.now()} = raw;
+  return content.map(value => {
+    switch (value.kind) {
+      case 'text': return value.value;
+      case 'binary': return value.value ? labels.on : labels.off;
+      case 'unknown':
+      case 'unavailable': return labels[value.kind];
+      case 'number': return formatNumberWithUnit(value.value, locale, value.unit, value.precision);
+      case 'timestamp': return formatDashboardTimestamp(value, raw, now);
+    }
+  }).join(' · ');
 }

@@ -1,9 +1,10 @@
-import {LitElement, css, html, nothing} from 'lit';
+import {LitElement, css, html, nothing, type ReactiveController} from 'lit';
 import {html as staticHtml, literal} from 'lit/static-html.js';
 import {
   formatStateDisplay, headingIntent, headingState, stateDisplayState, tileIntent, tileState,
   type HeadingIntent, type HeadingState, type StateDisplayState, type TileGesture, type TileIntent, type TileState,
 } from '../dashboard-contracts.js';
+import {isRunningTimestamp} from '../dashboard-timestamps.js';
 import {markComponent, registerComponent} from './registration.js';
 import {TilePointerActions} from './tile-actions.js';
 
@@ -40,6 +41,29 @@ function display(state: StateDisplayState) {
   return html`<bdi part="state" class="state" lang=${state.locale} data-state-kind=${state.state.kind}>${formatStateDisplay(state)}</bdi>`;
 }
 
+class StateClock implements ReactiveController {
+  #timer?: ReturnType<typeof setInterval>;
+
+  constructor(private readonly host: LitElement, private readonly current: () => StateDisplayState | null | undefined) {
+    host.addController(this);
+  }
+
+  hostConnected(): void {this.host.requestUpdate();}
+
+  hostUpdated(): void {
+    const state = this.current();
+    const ticking = state && state.now === undefined && (state.content ?? [state.state])
+      .some(value => value.kind === 'timestamp' && isRunningTimestamp(value.format));
+    if (!ticking || !this.host.isConnected) this.hostDisconnected();
+    else if (this.#timer === undefined) this.#timer = setInterval(() => this.host.requestUpdate(), 1_000);
+  }
+
+  hostDisconnected(): void {
+    clearInterval(this.#timer);
+    this.#timer = undefined;
+  }
+}
+
 export class HaStateDisplay extends LitElement {
   static properties = {state: {attribute: false, noAccessor: true}};
   static styles = [foundation, css`
@@ -48,6 +72,11 @@ export class HaStateDisplay extends LitElement {
     .state[data-state-kind=unavailable], .state[data-state-kind=unknown] {color: var(--_secondary);}
   `];
   #state?: StateDisplayState;
+  constructor() {
+    super();
+    new StateClock(this, () => this.#state);
+  }
+
   get state(): StateDisplayState | undefined {return this.#state;}
   set state(raw: StateDisplayState) {
     const previous = this.#state;
@@ -170,6 +199,11 @@ export class HaTile extends LitElement {
   #state?: TileState;
   readonly #bodyActions = new TilePointerActions(gesture => this.#request('tile', gesture));
   readonly #iconActions = new TilePointerActions(gesture => this.#request('tile-icon', gesture));
+
+  constructor() {
+    super();
+    new StateClock(this, () => this.#state?.display);
+  }
 
   get state(): TileState | undefined {return this.#state;}
   set state(raw: TileState) {

@@ -1,7 +1,8 @@
 import {html, nothing} from 'lit';
 import {styleMap} from 'lit/directives/style-map.js';
 import {buttonState} from '@vypdev/ha-ui/button-contracts';
-import {stateDisplayState, tileState} from '@vypdev/ha-ui/dashboard-contracts';
+import {stateDisplayState, stateTimestampFormat, stateTimestampFormats, tileState,
+  type StateDisplayValue, type StateTimestampFormat} from '@vypdev/ha-ui/dashboard-contracts';
 import type {TileEvent} from '@vypdev/ha-ui/dashboard';
 import {expansionState} from '@vypdev/ha-ui/expansion-contracts';
 import type {ExpansionRequestEvent} from '@vypdev/ha-ui/expansion';
@@ -24,6 +25,10 @@ const labels = {
     name: 'Name', composed: 'Composed', custom: 'Custom', nameParts: 'Name components', device: 'Device',
     icon: 'Icon', selectIcon: 'Select an icon', bulb: 'Light bulb', flash: 'Lightning bolt', color: 'Color',
     stateColor: 'State color', image: 'Show entity picture', hideState: 'Hide state', vertical: 'Display vertically',
+    stateContent: 'State content', timeFormat: 'Time format', timeStyle: 'Time format style', auto: 'Auto', short: 'Short', long: 'Long',
+    state: 'State', last_changed: 'Last changed', last_updated: 'Last updated', timestampFormats: {
+      relative: 'Relative', total: 'Total', date: 'Date', time: 'Time', datetime: 'Date and time',
+    },
     tap: 'Tap behavior', iconTap: 'Icon tap behavior', default: 'Default', more: 'More info', toggle: 'Toggle', none: 'None',
     hold: 'Hold behavior', iconHold: 'Icon hold behavior', doubleTap: 'Double tap behavior', iconDoubleTap: 'Icon double tap behavior',
     addAction: 'Add interaction', removeAction: 'Remove',
@@ -36,6 +41,11 @@ const labels = {
     name: 'Nombre', composed: 'Compuesto', custom: 'Personalizado', nameParts: 'Componentes del nombre', device: 'Dispositivo',
     icon: 'Icono', selectIcon: 'Selecciona un icono', bulb: 'Bombilla', flash: 'Rayo', color: 'Color',
     stateColor: 'Color del estado', image: 'Mostrar imagen de entidad', hideState: 'Ocultar estado', vertical: 'Mostrar verticalmente',
+    stateContent: 'Contenido del estado', timeFormat: 'Formato de hora', timeStyle: 'Estilo del formato de hora',
+    auto: 'Automático', short: 'Corto', long: 'Largo', state: 'Estado', last_changed: 'Último cambio',
+    last_updated: 'Última actualización', timestampFormats: {
+      relative: 'Relativo', total: 'Total', date: 'Fecha', time: 'Hora', datetime: 'Fecha y hora',
+    },
     tap: 'Comportamiento del toque', iconTap: 'Comportamiento del toque del icono', default: 'Predeterminado',
     more: 'Más información', toggle: 'Alternar', none: 'Nada',
     hold: 'Comportamiento de mantener pulsado', iconHold: 'Comportamiento del icono al mantener pulsado',
@@ -64,6 +74,10 @@ type ExtraAction = typeof extraActions[number];
 type ExtraActions = Partial<Record<ExtraAction, Action | undefined>>;
 const nameParts = ['device', 'entity'] as const;
 type NamePart = typeof nameParts[number];
+const contentKeys = ['state', 'last_changed', 'last_updated', 'brightness'] as const;
+type ContentKey = typeof contentKeys[number];
+const defaultContent: readonly ContentKey[] = ['state'];
+type TimeType = typeof stateTimestampFormats[number];
 type Group = keyof typeof glyphs;
 type Locale = keyof typeof labels;
 
@@ -74,6 +88,8 @@ export interface TileConfiguration extends Readonly<ExtraActions> {
   readonly color: string | null;
   readonly showEntityPicture: boolean;
   readonly hideState: boolean;
+  readonly state_content?: ContentKey | readonly ContentKey[] | undefined;
+  readonly time_format?: StateTimestampFormat | undefined;
   readonly vertical: boolean;
   readonly tap: Action;
   readonly iconTap: Action;
@@ -84,6 +100,8 @@ export interface TileConfiguration extends Readonly<ExtraActions> {
 export interface TilePreview {
   readonly level: number;
   readonly showInfo: boolean;
+  readonly lastChanged: number;
+  readonly lastUpdated: number;
 }
 
 export const initialConfiguration: TileConfiguration = {
@@ -118,11 +136,24 @@ function allowedAction(raw: unknown, dimmable: boolean): raw is Action {
   return actions.some(action => raw === action) && (dimmable || raw !== 'toggle');
 }
 
+function parseContent(raw: unknown): NonNullable<TileConfiguration['state_content']> {
+  const allowed = (key: unknown): key is ContentKey => contentKeys.some(value => value === key);
+  if (allowed(raw)) return raw;
+  if (!Array.isArray(raw) || !Array.from(raw).every(allowed) || new Set(raw).size !== raw.length) throw new Error('Invalid tile content');
+  return raw;
+}
+
+function selectedContent(config: TileConfiguration): readonly ContentKey[] {
+  const content = config.state_content;
+  return typeof content === 'string' ? [content] : content ?? defaultContent;
+}
+
 export function readTileConfiguration(raw: unknown, locale: Locale): TileConfiguration {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) throw new Error('Invalid tile configuration');
   const options = tileExampleEntities(locale);
   const fields = raw as Record<keyof TileConfiguration, unknown>;
-  const {entity, name, icon, color, showEntityPicture, hideState, vertical, tap, iconTap, brightness, featurePosition} = fields;
+  const {entity, name, icon, color, showEntityPicture, hideState, vertical, tap, iconTap, brightness, featurePosition,
+    state_content, time_format} = fields;
   const matched = options.find(option => option.id === entity);
   const dimmable = matched?.dimmable ?? false;
   if ((entity !== null && !matched) || !configurationName(name)
@@ -146,6 +177,8 @@ export function readTileConfiguration(raw: unknown, locale: Locale): TileConfigu
   return {
     entity: matched?.id ?? null, name, icon: typeof icon === 'string' ? icon : null, color: pickedColor.value,
     showEntityPicture, hideState, vertical, tap, iconTap, brightness, featurePosition, ...configured,
+    ...(state_content !== undefined && {state_content: parseContent(state_content)}),
+    ...(time_format !== undefined && {time_format: stateTimestampFormat(time_format)}),
   };
 }
 
@@ -178,6 +211,11 @@ export function renderTileConfiguration({config, groups, locale, actionMenuOpen,
   const defaultIconAction = dimmable ? 'toggle' : 'none';
   const availableActions = extraActions.filter(key => config[key] === undefined);
   const customName = typeof config.name === 'string';
+  const selection = selectedContent(config);
+  const showTimeFormat = !config.hideState && (selection.includes('last_changed') || selection.includes('last_updated'));
+  const format = config.time_format;
+  const type = typeof format === 'object' ? format.type : format;
+  const style = typeof format === 'object' ? format.style : undefined;
   const resetEntity = (event: PickerEvent) => {
     const entity = event.detail.value;
     const supportsBrightness = options.some(option => option.id === entity && option.dimmable);
@@ -192,6 +230,16 @@ export function renderTileConfiguration({config, groups, locale, actionMenuOpen,
   const actionOptions = (fallback: 'more' | 'none' | 'toggle') => actions.map(value => ({
     value, label: value === 'default' ? `${copy.default} (${copy[fallback]})` : copy[value], disabled: value === 'toggle' && !dimmable,
   }));
+  const timeControls = showTimeFormat ? html`<div class="tile-time-format">
+    ${select(copy.timeFormat, [{value: 'auto', label: copy.auto, disabled: false},
+      ...stateTimestampFormats.map(value => ({value, label: copy.timestampFormats[value], disabled: false}))],
+      type ?? 'auto', (next: TimeType | 'auto') => {
+        update({time_format: next === 'auto' ? undefined : style ? {type: next, style} : next});
+      })}
+    ${type ? select(copy.timeStyle, (['auto', 'short', 'long'] as const)
+      .map(value => ({value, label: copy[value], disabled: false})), style ?? 'auto',
+      (next: 'auto' | 'short' | 'long') => update({time_format: next === 'auto' ? type : {type, style: next}})) : nothing}
+  </div>` : nothing;
   const disclosure = (group: Group, content: unknown) => html`
     <vyp-ha-expansion .state=${expansionState({label: copy[group], outlined: true, expanded: groups[group]})}
       @ha-expansion-request=${(event: ExpansionRequestEvent) => expand(group, event.detail.expanded)}>
@@ -209,6 +257,8 @@ export function renderTileConfiguration({config, groups, locale, actionMenuOpen,
         }
         .tile-configuration-fields {display:grid; gap:16px; padding-block:8px 16px;}
         .tile-name-mode {display:flex; flex-wrap:wrap; gap:8px;}
+        .tile-time-format {display:flex; gap:12px;}
+        .tile-time-format > * {flex:1; min-inline-size:0;}
         .tile-optional-action {display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px;}
         .tile-configuration-fields > vyp-ha-menu {justify-self:start; max-inline-size:100%;}
       </style>
@@ -235,7 +285,11 @@ export function renderTileConfiguration({config, groups, locale, actionMenuOpen,
         <vyp-ha-picker .state=${colorPickerState({label: copy.color, locale, value: config.color, labels: {placeholder: copy.stateColor}})}
           @ha-picker-request=${(event: PickerEvent) => update({color: event.detail.value})}></vyp-ha-picker>
         ${toggle(copy.image, config.showEntityPicture, showEntityPicture => update({showEntityPicture}))}
-        ${toggle(copy.hideState, config.hideState, hideState => update({hideState}))}
+        ${toggle(copy.hideState, config.hideState, hideState => update(hideState ? {hideState, state_content: undefined} : {hideState}))}
+        ${config.hideState ? nothing : select<readonly ContentKey[]>(copy.stateContent,
+          contentKeys.map(value => ({value, label: copy[value], disabled: value === 'brightness' && !dimmable})), selection,
+          state_content => update({state_content}), true)}
+        ${timeControls}
         ${toggle(copy.vertical, config.vertical, vertical => update(vertical ? {vertical, featurePosition: 'bottom'} : {vertical}))}
       `)}
       ${disclosure('interactions', html`
@@ -288,24 +342,37 @@ export function renderConfiguredTile(config: TileConfiguration, locale: Locale, 
   const iconGestures = {hold: enabled(config.iconHold), doubleTap: enabled(config.iconDoubleTap)};
   const bodyActions = {tap, hold: config.hold, 'double-tap': config.doubleTap};
   const iconActions = {tap: iconTap, hold: config.iconHold, 'double-tap': config.iconDoubleTap};
+  const state: StateDisplayValue = item.dimmable ? {kind: 'binary', value: active}
+    : {kind: 'number', value: examplePowerReading, unit: 'W', precision: 1};
+  const format = config.time_format ?? 'relative';
+  const content = selectedContent(config).flatMap<StateDisplayValue>(key => {
+    if (key === 'state') return [state];
+    if (key === 'brightness') return active ? [{kind: 'number', value: preview.level, unit: '%', precision: 0}] : [];
+    const value = key === 'last_changed' ? preview.lastChanged : preview.lastUpdated;
+    return [{kind: 'timestamp', value, format}];
+  });
+  const changeLevel = (level: number) => {
+    const lastUpdated = Date.now();
+    const lastChanged = active === (level !== 0) ? preview.lastChanged : lastUpdated;
+    update({...preview, level, lastUpdated, lastChanged});
+  };
   const color = config.color && (config.color.startsWith('#') ? config.color : `var(--${config.color}-color)`);
   return html`<vyp-ha-tile slot="tile" style=${styleMap({'--tile-color': color ?? undefined})}
     .state=${tileState({id: item.id, label: label || item.label, iconPath: fallback, layout: config.vertical ? 'vertical' : 'horizontal',
       actionable: tap !== 'none', gestures, iconGestures, active, iconTap: iconTap !== 'none',
       iconLabel: iconTap !== 'none' ? copy[iconTap] : (iconGestures.hold || iconGestures.doubleTap ? copy.icon : ''),
-      display: config.hideState ? null : stateDisplayState({locale, state: item.dimmable ? {kind: 'binary', value: active}
-        : {kind: 'number', value: examplePowerReading, unit: 'W', precision: 1}})})}
+      display: config.hideState || content.length === 0 ? null : stateDisplayState({locale, state, content, timeZone: 'Europe/Madrid'})})}
     @ha-tile-request=${(event: TileEvent) => {
       const actions = event.detail.kind === 'tile' ? bodyActions : iconActions;
       const action = actions[event.detail.gesture ?? 'tap'];
       if (action === 'more') update({...preview, showInfo: !preview.showInfo});
-      else if (action === 'toggle') update({...preview, level: active ? 0 : 55});
+      else if (action === 'toggle') changeLevel(active ? 0 : 55);
     }}>
       ${picture ? html`<img slot="icon" alt="" src=${picture}>` : nothing}
       ${config.brightness ? html`<vyp-ha-slider slot=${config.featurePosition === 'inline' ? 'inline-features' : nothing}
         style=${config.featurePosition === 'inline' ? 'width:34%' : ''}
         .state=${sliderState({label: copy.brightness, min: 0, max: 100, locale, unit: '%', appearance: 'control'})}
-        .value=${preview.level} @ha-slider-request=${(event: SliderEvent) => update({...preview, level: event.detail.value})}></vyp-ha-slider>` : nothing}
+        .value=${preview.level} @ha-slider-request=${(event: SliderEvent) => changeLevel(event.detail.value)}></vyp-ha-slider>` : nothing}
       ${preview.showInfo ? html`<div role="status">${copy.previewInfo}</div>` : nothing}
     </vyp-ha-tile>`;
 }
