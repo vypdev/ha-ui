@@ -108,8 +108,7 @@ function allowedAction(raw: unknown, dimmable: boolean): raw is Action {
   return actions.some(action => raw === action) && (dimmable || raw !== 'toggle');
 }
 
-export function readTileConfiguration(code: string, locale: Locale): TileConfiguration {
-  const raw: unknown = JSON.parse(code);
+export function readTileConfiguration(raw: unknown, locale: Locale): TileConfiguration {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) throw new Error('Invalid tile configuration');
   const options = tileExampleEntities(locale);
   const {entity, name, icon, color, showEntityPicture, hideState, vertical, tap, iconTap, brightness, featurePosition} =

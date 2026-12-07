@@ -226,10 +226,13 @@ import {dialogState,dialogRequestDetail} from '@vypdev/ha-ui/dialog-contracts';
 import {cardState} from '@vypdev/ha-ui/card-contracts';
 import {gridState,rowState} from '@vypdev/ha-ui/layout-contracts';
 import {feedbackState} from '@vypdev/ha-ui/feedback-contracts';
-import {visibilityEditorState as publicVisibility} from '@vypdev/ha-ui';
-import {visibilityEditorState} from '@vypdev/ha-ui/visibility-contracts';
-if (publicVisibility !== visibilityEditorState ||
+import {testHomeAssistantCondition as publicConditionTest,visibilityEditorState as publicVisibility} from '@vypdev/ha-ui';
+import {subscribeHomeAssistantCondition,testHomeAssistantCondition,visibilityEditorState} from '@vypdev/ha-ui/visibility-contracts';
+if (publicVisibility !== visibilityEditorState || publicConditionTest !== testHomeAssistantCondition ||
+    typeof subscribeHomeAssistantCondition !== 'function' ||
     !Object.isFrozen(visibilityEditorState({options:[{id:'state',label:'State'}]}))) throw Error('Expected the DOM-free visibility contract');
+const conditionResult=await testHomeAssistantCondition(async request=>({result:request.type==='test_condition'}),{condition:'template',value_template:'{{ true }}'});
+if (conditionResult.visibility!=='visible') throw Error('Expected installed visibility transport to remain DOM-free');
 if(!Object.isFrozen(feedbackState({kind:'loading',message:'Loading'})))throw Error('Expected DOM-free feedback contract');
 if(!Object.isFrozen(gridState({}))||!Object.isFrozen(rowState({label:'Inspect'})))throw Error('Expected DOM-free layout contract');
 if(!Object.isFrozen(cardState({title:'Household tasks'}))||cardState({}).headingLevel!==2)throw Error('Expected DOM-free card contract');

@@ -1,5 +1,6 @@
-import {describe, expect, it} from 'vitest';
-import {VisibilityInputError, visibilityEditorState} from '../packages/core/src/visibility-contracts.js';
+import {describe, expect, it, vi} from 'vitest';
+import {subscribeHomeAssistantCondition,testHomeAssistantCondition,VisibilityInputError,visibilityEditorState}
+  from '../packages/core/src/visibility-contracts.js';
 
 const options = [{id:'numeric_state', label:'Numeric state', iconPath:'M1 1L4 4'}];
 const row = {id:'rule-1', label:'Humidity', status:'Condition passes'};
@@ -39,5 +40,73 @@ describe('visibility editor view state', () => {
     {summary:{kind:'empty',title:'Missing'}},{summary:{kind:'notice',message:''}},
   ])('rejects invalid option, status or row data %j', patch => {
     expect(()=>make(patch)).toThrow(VisibilityInputError);
+  });
+});
+
+describe('Home Assistant condition evaluation transport', () => {
+  const condition={condition:'template',value_template:'{{ true }}'};
+
+  it('uses the native test command and distinguishes a result from template warnings and transport errors', async () => {
+    const call=vi.fn().mockResolvedValueOnce({result:true,template_errors:['A warning',4]})
+      .mockResolvedValueOnce({result:false,error:{code:'condition',message:'Bad condition'}})
+      .mockResolvedValueOnce({error:'Unavailable'}).mockResolvedValueOnce(null).mockRejectedValueOnce(new Error('Offline'));
+    const tested=await testHomeAssistantCondition(call,[condition],{sample:true});
+    expect(tested).toEqual({visibility:'visible',error:null,templateErrors:['A warning']});
+    expect(Object.isFrozen(tested.templateErrors)).toBe(true);
+    expect(call.mock.calls[0]).toEqual([{type:'test_condition',condition:[condition],variables:{sample:true}}]);
+    expect(await testHomeAssistantCondition(call,condition)).toEqual({visibility:'hidden',error:'Bad condition',templateErrors:[]});
+    expect(call.mock.calls[1]).toEqual([{type:'test_condition',condition}]);
+    expect(await testHomeAssistantCondition(call,condition)).toMatchObject({visibility:'unknown',error:'Unavailable'});
+    expect(await testHomeAssistantCondition(call,condition)).toMatchObject({visibility:'unknown',error:null});
+    await expect(testHomeAssistantCondition(call,condition)).rejects.toThrow('Offline');
+  });
+
+  it('emits live results through a native subscription and closes once even when called twice', async () => {
+    let delivery!: (value:unknown)=>void;
+    const unsubscribe=vi.fn();
+    const subscribeMessage=vi.fn(async receive=>{delivery=receive;return unsubscribe;});
+    const lifecycle=new AbortController();
+    const receive=vi.fn();
+    const stop=await subscribeHomeAssistantCondition({subscribeMessage},condition,receive,lifecycle.signal);
+    expect(subscribeMessage).toHaveBeenCalledWith(expect.any(Function),{type:'subscribe_condition',condition});
+    delivery({result:false});
+    delivery({result:true});
+    await Promise.all([stop(),stop()]);
+    delivery({result:false});
+    lifecycle.abort();
+    expect(receive.mock.calls.map(([state])=>state.visibility)).toEqual(['hidden','visible']);
+    expect(unsubscribe).toHaveBeenCalledOnce();
+  });
+
+  it('silences an aborted request while its socket subscription is still opening', async () => {
+    let delivery!: (value:unknown)=>void;
+    let ready!: () => void;
+    const unsubscribe=vi.fn();
+    const subscribeMessage=vi.fn(async receive=>{
+      delivery=receive;
+      return new Promise<()=>void>(resolve=>{ready=()=>resolve(unsubscribe);});
+    });
+    const lifecycle=new AbortController();
+    const receive=vi.fn();
+    const opening=subscribeHomeAssistantCondition({subscribeMessage},condition,receive,lifecycle.signal);
+    lifecycle.abort();
+    delivery({result:true});
+    ready();
+    const stop=await opening;
+    await stop();
+    await (await subscribeHomeAssistantCondition({subscribeMessage},condition,receive,lifecycle.signal))();
+    expect(subscribeMessage).toHaveBeenCalledOnce();
+    expect(unsubscribe).toHaveBeenCalledOnce();
+    expect(receive).not.toHaveBeenCalled();
+  });
+
+  it('runs teardown on abort and exposes an unsubscribe failure to the disposing caller', async () => {
+    const error=new Error('Disconnected');
+    const unsubscribe=vi.fn().mockRejectedValue(error);
+    const lifecycle=new AbortController();
+    const stop=await subscribeHomeAssistantCondition({subscribeMessage:async()=>unsubscribe},condition,vi.fn(),lifecycle.signal);
+    lifecycle.abort();
+    await expect(stop()).rejects.toBe(error);
+    expect(unsubscribe).toHaveBeenCalledOnce();
   });
 });

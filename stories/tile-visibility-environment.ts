@@ -1,4 +1,5 @@
 import type {ContextRule, ViewerContext} from './tile-visibility-context.js';
+import type {SunRule} from './tile-visibility-server-rules.js';
 
 const registry: ViewerContext['registry'] = {
   entity_id:{'zone.home':['zone.home'], 'zone.office':['zone.office'], 'zone.neighborhood':['zone.neighborhood']},
@@ -18,10 +19,10 @@ class CatalogVisibilityEnvironment extends HTMLElement {
     return {user:'resident', location:resident, registry, now:new Date(), matchesMedia:query => window.matchMedia(query).matches};
   }
 
-  observe(rules: readonly ContextRule[], refresh: () => void): void {
+  observe(rules: readonly (ContextRule | SunRule)[], refresh: () => void): void {
     this.#refresh = refresh;
     const queries = [...new Set(rules.flatMap(rule => rule.condition === 'screen' && rule.media_query ? [rule.media_query] : []))].sort();
-    const clock = rules.some(rule => rule.condition === 'time');
+    const clock = rules.some(rule => rule.condition === 'time' || rule.condition === 'sun');
     const signature = JSON.stringify([clock, queries]);
     if (signature === this.#signature) return;
     this.#signature = signature;

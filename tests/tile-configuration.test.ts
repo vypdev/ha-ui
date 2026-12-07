@@ -2,7 +2,7 @@ import {describe, expect, it} from 'vitest';
 import {initialConfiguration, readTileConfiguration} from '../stories/tile-configuration.js';
 
 describe('the Mosaico example code editor', () => {
-  const parse = (patch: Record<string, unknown> = {}) => readTileConfiguration(JSON.stringify({...initialConfiguration, ...patch}), 'es');
+  const parse = (patch: Record<string, unknown> = {}) => readTileConfiguration({...initialConfiguration, ...patch}, 'es');
 
   it('round-trips the default and preserves empty, custom and composed names', () => {
     expect(parse()).toEqual(initialConfiguration);

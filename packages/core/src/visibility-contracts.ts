@@ -34,6 +34,73 @@ export type VisibilityEditorRequest =
   | {readonly type: 'duplicate' | 'remove'; readonly id: string}
   | {readonly type: 'move'; readonly id: string; readonly direction: 'earlier' | 'later'};
 
+export type HomeAssistantCondition = Readonly<Record<string, unknown>> & {readonly condition: string};
+
+export interface HomeAssistantConditionResult {
+  readonly visibility: 'visible' | 'hidden' | 'unknown';
+  readonly error: string | null;
+  readonly templateErrors: readonly string[];
+}
+
+type HomeAssistantConditionTest = Readonly<Record<string, unknown>> & {
+  readonly type: 'test_condition';
+  readonly condition: HomeAssistantCondition | readonly HomeAssistantCondition[];
+  readonly variables?: Readonly<Record<string, unknown>>;
+};
+
+export interface HomeAssistantConditionConnection {
+  subscribeMessage(
+    receive: (message: unknown) => void,
+    request: Readonly<Record<string, unknown>> & {readonly type: 'subscribe_condition'; readonly condition: HomeAssistantCondition},
+  ): Promise<() => void | Promise<void>>;
+}
+
+function conditionResult(message: unknown): HomeAssistantConditionResult {
+  const data = message as {result?: unknown; error?: unknown; template_errors?: unknown} | null;
+  const error = data?.error;
+  const detail = typeof error === 'object' && error !== null && 'message' in error ? error.message : error;
+  return Object.freeze({
+    visibility: data?.result === true ? 'visible' : data?.result === false ? 'hidden' : 'unknown',
+    error: typeof detail === 'string' ? detail : null,
+    templateErrors: Object.freeze(Array.isArray(data?.template_errors)
+      ? data.template_errors.filter((item): item is string => typeof item === 'string') : []),
+  });
+}
+
+/** Use the application's authenticated Home Assistant WebSocket connection. */
+export async function testHomeAssistantCondition(
+  call: (request: HomeAssistantConditionTest) => Promise<unknown>,
+  condition: HomeAssistantCondition | readonly HomeAssistantCondition[],
+  variables?: Readonly<Record<string, unknown>>,
+): Promise<HomeAssistantConditionResult> {
+  return conditionResult(await call({type:'test_condition', condition, ...(variables && {variables})}));
+}
+
+/** Subscribe to one server condition or a group of server conditions. Aborting silences late results. */
+export async function subscribeHomeAssistantCondition(
+  connection: HomeAssistantConditionConnection,
+  condition: HomeAssistantCondition,
+  receive: (result: HomeAssistantConditionResult) => void,
+  signal: AbortSignal,
+): Promise<() => Promise<void>> {
+  const stopped = async () => {};
+  if (signal.aborted) return stopped;
+  let closed = false;
+  const unsubscribe = await connection.subscribeMessage(message => {
+    if (!closed && !signal.aborted) receive(conditionResult(message));
+  }, {type:'subscribe_condition', condition});
+  let closing: Promise<void> | undefined;
+  const close = () => {
+    closed = true;
+    signal.removeEventListener('abort', onAbort);
+    return closing ??= Promise.resolve().then(unsubscribe);
+  };
+  const onAbort = () => {void close().catch(() => undefined);};
+  if (signal.aborted) await close();
+  else signal.addEventListener('abort', onAbort, {once:true});
+  return close;
+}
+
 export class VisibilityInputError extends Error {
   readonly code = 'invalid_visibility_editor';
 

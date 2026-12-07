@@ -1,3 +1,4 @@
+import {parse as parseYaml} from 'yaml';
 import type {HaDataTable} from '@vypdev/ha-ui/data-table';
 import type {HaSections, HaSectionsView, HaSectionSizePicker} from '@vypdev/ha-ui/sections';
 import assert from 'node:assert/strict';
@@ -215,7 +216,7 @@ async function tileConfiguration(page: Page, origin: string) {
  const showCode = page.getByRole('button', {name: 'Mostrar editor de código'});
  await showCode.click();
  const code = page.getByRole('textbox', {name: 'Código de configuración de la tarjeta'});
- const config = JSON.parse(await code.inputValue());
+ const config = parseYaml(await code.inputValue());
  assert.equal(config.showEntityPicture, true);
  assert.equal(config.featurePosition, 'bottom');
  await code.fill('{');
@@ -353,7 +354,7 @@ async function tileViewerVisibility(page:Page, origin:string) {
  await page.keyboard.press('Tab');
  geometry.time=await panel('Hora');
  await page.getByRole('button',{name:'Mostrar editor de código',exact:true}).click();
- const code=JSON.parse(await page.getByRole('textbox',{name:'Código de configuración de la tarjeta',exact:true}).inputValue());
+ const code=parseYaml(await page.getByRole('textbox',{name:'Código de configuración de la tarjeta',exact:true}).inputValue());
  assert.deepEqual(code.visibility,[
   {condition:'screen',media_query:'(min-width: 1024px) and (max-width: 1279px)'},
   {condition:'user',users:['resident']},
@@ -364,6 +365,75 @@ async function tileViewerVisibility(page:Page, origin:string) {
  await modal.waitFor({state:'hidden'});
  await dashboardTile.waitFor();
  return {geometry,screenResults:widths,savedResized:true,viewer:true,passiveMode:true,time:true,cancel:true};
+}
+
+async function tileServerVisibility(page:Page, origin:string) {
+ await page.setViewportSize({width:1728,height:996});
+ await visit(page,origin,'composition-sections--card-editor-visibility','&globals=locale:es;theme:dark;motion:reduced');
+ const modal=page.getByRole('dialog',{name:'Configuración de tarjeta Mosaico',exact:true});
+ const add=async(label:string)=>{
+  await page.getByRole('button',{name:'Añadir condición',exact:true}).press('Enter');
+  const option=page.getByRole('menuitem',{name:label,exact:true});
+  await option.waitFor();
+  assert.equal(await page.getByRole('menuitem').count(),13);
+  await option.click();
+  const row=page.locator('vyp-ha-visibility-editor [part=condition]').filter({has:page.getByRole('button',{name:label,exact:true})});
+  const box=await row.boundingBox(); assert.ok(box);
+  return {width:box.width,height:box.height};
+ };
+ const choose=async(label:string,value:string)=>{
+  await page.getByRole('combobox',{name:label,exact:true}).click();
+  await page.getByRole('option',{name:value,exact:true}).click();
+ };
+ const pick=async (label:RegExp,option:string)=>{
+  await page.getByRole('button',{name:label}).click();
+  await page.getByRole('option',{name:option,exact:true}).click();
+ };
+ await page.getByRole('button',{name:'Editar mosaico',exact:true}).click();
+ const template=await add('Plantilla');
+ const source=page.getByRole('textbox',{name:'Valor de la plantilla',exact:true});
+ await source.fill('{{ true }}');
+ await page.getByRole('button',{name:'Activar las pruebas',exact:true}).press('Enter');
+ const status=page.getByRole('status',{name:'Resultado de la plantilla',exact:true});
+ assert.equal(await status.innerText(),'true');
+ await source.fill('{{ user }}');
+ assert.equal(await status.innerText(),'Esta expresión se evalúa en Home Assistant.');
+ await source.fill('{{ false }}');
+ assert.equal(await status.innerText(),'false');
+ await source.fill('{{ true }}');
+ const sun=await add('Sol');
+ await choose('Tiempo antes (opcional)','Más tarde');
+ const hours=page.getByRole('group',{name:'Tiempo antes (opcional)',exact:true}).getByRole('spinbutton',{name:'Horas',exact:true});
+ await hours.fill('24');
+ await page.keyboard.press('Tab');
+ const zone=await add('Zona');
+ await pick(/^Entidad con la ubicación /u,'Residente de casa');
+ await pick(/^Zona Selecciona una entidad$/u,'Casa');
+ const device=await add('Dispositivo');
+ assert.equal(await page.getByRole('combobox',{name:'Condición',exact:true}).isDisabled(),true);
+ await pick(/^Dispositivo Selecciona un dispositivo$/u,'Luz de lectura');
+ await choose('Condición','Está encendida');
+ await page.getByText('Visibilidad actual: Visible',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Mostrar editor de código',exact:true}).click();
+ const code=page.getByRole('textbox',{name:'Código de configuración de la tarjeta',exact:true});
+ const yaml=await code.inputValue();
+ assert.ok(yaml.startsWith('entity:'));
+ assert.deepEqual(parseYaml(yaml).visibility,[
+  {condition:'template',value_template:'{{ true }}'},
+  {condition:'sun',before:'sunrise',before_offset:86400},
+  {condition:'zone',entity_id:'person.resident',zone:'zone.home'},
+  {condition:'device',device_id:'reading-light',domain:'light',type:'is_on',entity_id:'light.reading'},
+ ]);
+ await code.fill(yaml.replace('before_offset: 86400','before_offset: 82800'));
+ assert.equal(await code.getAttribute('aria-invalid'),'false');
+ await page.getByRole('button',{name:'Guardar',exact:true}).click();
+ await modal.waitFor({state:'hidden'});
+ await page.getByRole('button',{name:'Editar mosaico',exact:true}).press('Enter');
+ await page.getByRole('button',{name:'Mostrar editor de código',exact:true}).click();
+ assert.equal(parseYaml(await code.inputValue()).visibility[1].before_offset,82800);
+ await page.getByRole('button',{name:'Cancelar',exact:true}).click();
+ await modal.waitFor({state:'hidden'});
+ return {geometry:{template,sun,zone,device},templateConsole:true,deviceDependent:true,yamlSaved:true};
 }
 
 async function sectionReordering(page: Page, origin: string) {
@@ -574,6 +644,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     const tileEditor = await tileConfiguration(page, origin);
     const visibilityEditor = await tileVisibility(page, origin);
     const viewerVisibility = await tileViewerVisibility(page, origin);
+    const serverVisibility = await tileServerVisibility(page, origin);
     const reorderPreview = await sectionReordering(page, origin);
     await visit(page,origin,'composition-application-shell--narrow','&globals=locale:es;theme:light;width:narrow');
     const drawerButton=page.getByRole('button',{name:'Abrir menú',exact:true});
@@ -587,7 +658,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     await visit(page,origin,'composition-application-shell--embedded');
     assert.equal(await page.locator('vyp-ha-app-shell').getByRole('navigation').count(),0);
     const nativeDashboard={staticUnknownProgress:true,spanReflow:true,doubleWidthDesktopAndCompactRtl:true,
-      wideViewTracks,cardSize,cardEditor,tileEditor,visibilityEditor,viewerVisibility,reorderPreview,localizedSpanishDark:true,modalAndEmbeddedShell:true};
+      wideViewTracks,cardSize,cardEditor,tileEditor,visibilityEditor,viewerVisibility,serverVisibility,reorderPreview,localizedSpanishDark:true,modalAndEmbeddedShell:true};
     console.log(`Catalog ${engine}: Settings, Sections and Shell passed`);
 
     await visit(page,origin,'forms-number-field--default','&globals=locale:es;theme:dark;width:narrow;motion:reduced');

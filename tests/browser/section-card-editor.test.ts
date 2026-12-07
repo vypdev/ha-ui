@@ -1,3 +1,4 @@
+import {parse as parseYaml} from 'yaml';
 import {afterEach, expect, it, vi} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
 import {registerSections, registerSectionCardEditor, type SectionCardEditorEvent} from '../../packages/core/src/components/sections.js';
@@ -11,6 +12,7 @@ import {registerNumberField} from '../../packages/core/src/components/number-fie
 import {registerCheckbox} from '../../packages/core/src/components/checkbox.js';
 import {registerRadioGroup} from '../../packages/core/src/components/radio-group.js';
 import {registerTimeField} from '../../packages/core/src/components/time-field.js';
+import {registerTextArea} from '../../packages/core/src/components/textarea.js';
 import {screenQueries} from '../../stories/tile-visibility-context.js';
 import {registerVisibilityEditor,type HaVisibilityEditor} from '../../packages/core/src/components/visibility.js';
 import {renderTileVisibility} from '../../stories/tile-visibility.js';
@@ -30,6 +32,7 @@ registerNumberField();
 registerCheckbox();
 registerRadioGroup();
 registerTimeField();
+registerTextArea();
 registerVisibilityEditor();
 registerSections();
 afterEach(() => document.body.replaceChildren());
@@ -262,7 +265,7 @@ it('uses the editor from a consumer and keeps unsaved projected fields out of th
   await page.getByRole('menuitem', {name: 'Delete',exact:true}).click();
   await page.getByRole('button', {name: 'Show code editor'}).click();
   const code = page.getByRole('textbox', {name: 'Card configuration code'});
-  const draft = JSON.parse((code.element() as HTMLTextAreaElement).value);
+  const draft = parseYaml((code.element() as HTMLTextAreaElement).value);
   await code.fill('{"name":"Porch"}');
   await expect.element(page.getByRole('button', {name: 'Save'})).toHaveAttribute('aria-disabled', 'true');
   await code.fill('{');
@@ -337,7 +340,7 @@ it('evaluates a nested condition draft and applies visibility only to the saved 
   await expect.element(page.getByText('Current visibility: Hidden',{exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Show code editor',exact:true}).click();
   const input=page.getByRole('textbox',{name:'Card configuration code',exact:true});
-  const code=JSON.parse((input.element() as HTMLTextAreaElement).value);
+  const code=parseYaml((input.element() as HTMLTextAreaElement).value);
   expect(code.visibility[0]).toMatchObject({condition:'and',conditions:[{condition:'state',state_not:'on'}]});
   await input.fill(JSON.stringify({...code,visibility:[]}));
   await page.getByRole('button',{name:'Cancel',exact:true}).click();
@@ -357,10 +360,13 @@ it('keeps projected requests local and shows unknown readings or untranslated at
   const changed=vi.fn();
   render(renderTileVisibility({locale:'en',freshId:'test-next',update:changed,
     rules:[{id:'one',expanded:true,condition:'numeric_state',entity_id:'sensor.missing',attribute:null,above:0,below:null},
-      {id:'two',expanded:true,condition:'numeric_state',entity_id:'sensor.power',attribute:'amperage',above:0,below:null}],
+      {id:'two',expanded:true,condition:'numeric_state',entity_id:'sensor.power',attribute:'amperage',above:0,below:null},
+      {id:'three',expanded:true,condition:'template',value_template:'{{ true }}',testing:true}],
     readings:{'sensor.power':{state:'21.5',attributes:{amperage:4.2}}},
   }),target);
   await expect.element(page.getByText('Current visibility: Unknown',{exact:true})).toBeVisible();
+  await expect.element(page.getByRole('status',{name:'Template result',exact:true}))
+    .toHaveTextContent('Home Assistant is needed to evaluate this expression.');
   const second=target.querySelector('[slot=condition-two]')!;
   expect(second.querySelector('vyp-ha-select')!.shadowRoot!.querySelector('[part=value]')!.textContent).toBe('amperage');
   second.dispatchEvent(new CustomEvent('ha-visibility-request',{
@@ -422,7 +428,7 @@ it('edits screen, viewer, location and time through the same visibility draft', 
   await activate(page.getByRole('checkbox',{name:'Monday',exact:true}));
   await page.getByRole('button',{name:'Show code editor',exact:true}).click();
   const code = page.getByRole('textbox',{name:'Card configuration code',exact:true});
-  const configuration = JSON.parse((code.element() as HTMLTextAreaElement).value);
+  const configuration = parseYaml((code.element() as HTMLTextAreaElement).value);
   expect(configuration.visibility).toMatchObject([
     {condition:'screen',media_query:expect.any(String)}, {condition:'user',users:['resident']},
     {condition:'location',away:true}, {condition:'time',after:'08:15',before:'17:00',weekdays:['mon']},
@@ -437,7 +443,7 @@ it('preserves imported media and location fields that are outside the preset lis
   await page.getByRole('button',{name:'Edit tile',exact:true}).click();
   await page.getByRole('button',{name:'Show code editor',exact:true}).click();
   const code = page.getByRole('textbox',{name:'Card configuration code',exact:true});
-  const current = JSON.parse((code.element() as HTMLTextAreaElement).value);
+  const current = parseYaml((code.element() as HTMLTextAreaElement).value);
   await code.fill(JSON.stringify({...current,visibility:[
     {condition:'screen',media_query:'(orientation: portrait)'}, {condition:'user',users:['member42']},
     {condition:'location',locations:['home']},
@@ -458,7 +464,7 @@ it('preserves imported media and location fields that are outside the preset lis
   await page.getByRole('option',{name:'Home',exact:true}).click();
   await expect.element(page.getByRole('button',{name:'Add target',exact:true}).last()).toHaveAttribute('aria-expanded','false');
   await page.getByRole('button',{name:'Show code editor',exact:true}).click();
-  const output = JSON.parse((code.element() as HTMLTextAreaElement).value);
+  const output = parseYaml((code.element() as HTMLTextAreaElement).value);
   expect(output.visibility).toMatchObject([
     {condition:'screen',media_query:'(min-width: 20px)'}, {condition:'user',users:['member42']},
     {condition:'location',locations:['home']},
@@ -495,6 +501,121 @@ it('refreshes the saved time rule at a clock boundary and releases its timer on 
     example.remove();
     vi.useRealTimers();
   }
+});
+
+it('edits the four Home Assistant server conditions and preserves them in the YAML draft', async () => {
+  vi.useFakeTimers({toFake:['Date']});
+  vi.setSystemTime(new Date(2026,11,7,23));
+  try {
+    document.body.append(renderCardEditor({...initialArgs,editorPanel:'visibility'}, {globals:{motion:'reduced'}}));
+    const launch=page.getByRole('button',{name:'Edit tile',exact:true});
+    await launch.click();
+    const add=async (label:string)=>{
+      await page.getByRole('button',{name:'Add condition',exact:true}).click();
+      await page.getByRole('menuitem',{name:label,exact:true}).click();
+    };
+    const choose=async (label:string,value:string)=>{
+      await page.getByRole('combobox',{name:label,exact:true}).click();
+      await page.getByRole('option',{name:value,exact:true}).click();
+    };
+    const pick=async (name:RegExp,label:string)=>{
+      await page.getByRole('button',{name}).click();
+      await page.getByRole('option',{name:label,exact:true}).click();
+    };
+    const save=page.getByRole('button',{name:'Save',exact:true});
+    await add('Template');
+    await expect.element(save).toHaveAttribute('aria-disabled','true');
+    const codeField=page.getByRole('textbox',{name:'Template value',exact:true});
+    await codeField.fill('{{ false }}');
+    await page.getByRole('button',{name:'Enable testing',exact:true}).click();
+    const result=page.getByRole('status',{name:'Template result',exact:true});
+    await expect.element(result).toHaveTextContent('false');
+    await codeField.fill('{{ is_state("light.reading", "on") }}');
+    await expect.element(result).toHaveTextContent('Home Assistant is needed to evaluate this expression.');
+    await page.getByRole('button',{name:'Disable testing',exact:true}).click();
+    await expect.element(result).not.toBeInTheDocument();
+    await codeField.fill('{{ true }}');
+
+    await add('Sun');
+    await choose('Condition type','After');
+    await expect.element(page.getByRole('radiogroup',{name:'Before',exact:true})).not.toBeInTheDocument();
+    await choose('Condition type','Between');
+    await choose('Time after (optional)','Later');
+    const seconds=page.getByRole('group',{name:'Time after (optional)',exact:true}).getByRole('spinbutton',{name:'Seconds',exact:true});
+    await seconds.fill('30');
+    await userEvent.keyboard('{Tab}');
+    await seconds.fill('');
+    await userEvent.keyboard('{Tab}');
+    await seconds.fill('30');
+    await userEvent.keyboard('{Tab}');
+    await choose('Time before (optional)','Earlier');
+    const minutes=page.getByRole('group',{name:'Time before (optional)',exact:true}).getByRole('spinbutton',{name:'Minutes',exact:true});
+    await minutes.fill('15');
+    await userEvent.keyboard('{Tab}');
+    await choose('Time before (optional)','No offset');
+    await expect.element(minutes).not.toBeInTheDocument();
+    const before=page.getByRole('radiogroup',{name:'Before',exact:true});
+    for (const label of ['Sunset','Sunrise']) {
+      const radio=before.getByRole('radio',{name:label,exact:true});
+      (radio.element() as HTMLElement).focus();
+      await userEvent.keyboard(' ');
+      await expect.element(radio).toBeChecked();
+    }
+
+    await add('Zone');
+    await pick(/^Entity with location /u,'Home resident');
+    await pick(/^Zone Select an entity$/u,'Home');
+    await page.getByRole('button',{name:'Clear Zone',exact:true}).click();
+    await expect.element(save).toHaveAttribute('aria-disabled','true');
+    await pick(/^Zone Select an entity$/u,'Home');
+    await add('Device');
+    const condition=page.getByRole('combobox',{name:'Condition',exact:true});
+    await expect.element(condition).toBeDisabled();
+    await pick(/^Device Select a device$/u,'Power meter');
+    await expect.element(condition).toBeDisabled();
+    await page.getByRole('button',{name:'Clear Device',exact:true}).click();
+    await pick(/^Device Select a device$/u,'Reading light');
+    await choose('Condition','Is on');
+    await expect.element(page.getByText('Current visibility: Visible',{exact:true})).toBeVisible();
+    await page.getByRole('button',{name:'Show code editor',exact:true}).click();
+    const code=page.getByRole('textbox',{name:'Card configuration code',exact:true});
+    const yaml=(code.element() as HTMLTextAreaElement).value;
+    expect(yaml).toContain('visibility:\n');
+    const config=parseYaml(yaml);
+    expect(config.visibility).toEqual([
+      {condition:'template',value_template:'{{ true }}'},
+      {condition:'sun',before:'sunrise',after:'sunset',after_offset:30},
+      {condition:'zone',entity_id:'person.resident',zone:'zone.home'},
+      {condition:'device',device_id:'reading-light',domain:'light',type:'is_on',entity_id:'light.reading'},
+    ]);
+    await code.fill(yaml.replace('after_offset: 30','after_offset: 60'));
+    await save.click();
+    await expect.element(page.getByRole('dialog',{name:'Tile card configuration',exact:true})).not.toBeInTheDocument();
+  } finally {vi.useRealTimers();}
+});
+
+it('preserves imported device fields and keeps invalid YAML from replacing the last valid configuration', async () => {
+  document.body.append(renderCardEditor({...initialArgs,editorPanel:'visibility'}, {globals:{locale:'es',motion:'reduced'}}));
+  await page.getByRole('button',{name:'Editar mosaico',exact:true}).click();
+  const codeButton=page.getByRole('button',{name:'Mostrar editor de código',exact:true});
+  await codeButton.click();
+  const code=page.getByRole('textbox',{name:'Código de configuración de la tarjeta',exact:true});
+  const original=(code.element() as HTMLTextAreaElement).value;
+  await code.fill(original.replace('visibility: []','visibility: !unknown []'));
+  await expect.element(code).toHaveAttribute('aria-invalid','true');
+  await code.fill(original.replace('visibility: []','visibility:\n  - condition: device\n    device_id: imported\n    domain: custom\n    type: flag\n    parameters:\n      delay: 5\n'));
+  await expect.element(code).toHaveAttribute('aria-invalid','false');
+  await page.getByRole('button',{name:'Mostrar editor visual',exact:true}).click();
+  await page.getByRole('button',{name:'Dispositivo',exact:true}).click();
+  const field=page.getByRole('combobox',{name:'Condición',exact:true});
+  await expect.element(field).toBeDisabled();
+  expect(field.element().querySelector('[part=value]')?.textContent).toBe('flag');
+  const projection=(field.element().getRootNode() as ShadowRoot).host;
+  projection.dispatchEvent(new CustomEvent('ha-select-request',{detail:{value:'not-present'},bubbles:true,composed:true}));
+  await codeButton.click();
+  expect(parseYaml((code.element() as HTMLTextAreaElement).value).visibility).toEqual([
+    {condition:'device',device_id:'imported',domain:'custom',type:'flag',parameters:{delay:5}},
+  ]);
 });
 
 it('keeps the catalog layout example and live preview localized', async () => {
@@ -586,7 +707,7 @@ it('composes the native tile controls around an application-owned draft and an i
   await expect.element(shown.getByRole('status')).not.toBeInTheDocument();
   await page.getByRole('button', {name: 'Show code editor'}).click();
   const code = page.getByRole('textbox', {name: 'Card configuration code'});
-  const draft = JSON.parse((code.element() as HTMLTextAreaElement).value);
+  const draft = parseYaml((code.element() as HTMLTextAreaElement).value);
   await code.fill(JSON.stringify({...draft, color: '#123456'}));
   expect(preview.style.getPropertyValue('--tile-color')).toBe('#123456');
 });

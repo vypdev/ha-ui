@@ -2,8 +2,11 @@ import {numberFieldValue} from '@vypdev/ha-ui/number-field-contracts';
 import type {VisibilityEditorRequest} from '@vypdev/ha-ui/visibility-contracts';
 import {contextKinds, evaluateContextRule, newContextRule, readContextRule, writeContextRule,
   type ContextRule, type ViewerContext} from './tile-visibility-context.js';
+import {newServerRule, readServerRule, serverKinds, validServerRule, writeServerRule,
+  type ServerRule, type SunRule} from './tile-visibility-server-rules.js';
+import type {ServerConditionEvaluator} from './tile-visibility-server-demo.js';
 
-export const ruleKinds = ['location', 'numeric_state', 'state', 'screen', 'time', 'user', 'and', 'or', 'not'] as const;
+export const ruleKinds = ['location', 'numeric_state', 'state', 'screen', 'time', 'user', ...serverKinds, 'and', 'or', 'not'] as const;
 export type RuleKind = typeof ruleKinds[number];
 type LogicalRuleKind = 'and' | 'or' | 'not';
 export type VisibilityOutcome = 'visible' | 'hidden' | 'unknown' | 'invalid';
@@ -14,7 +17,8 @@ interface RuleIdentity {
 }
 
 export type ContextTileRule = RuleIdentity & ContextRule;
-export type TileVisibilityRule = ContextTileRule | (RuleIdentity & (
+export type ServerTileRule = RuleIdentity & ServerRule;
+export type TileVisibilityRule = ContextTileRule | ServerTileRule | (RuleIdentity & (
   | {readonly condition: 'state'; readonly entity_id: string | null; readonly value: string; readonly compare: 'is' | 'is-not'}
   | {readonly condition: 'numeric_state'; readonly entity_id: string | null; readonly attribute: string | null;
     readonly above: number | null; readonly below: number | null}
@@ -35,8 +39,13 @@ export function isContextRule(rule: TileVisibilityRule): rule is ContextTileRule
   return contextKinds.some(kind => kind === rule.condition);
 }
 
-export function activeViewerConditions(rules: readonly TileVisibilityRule[]): readonly ContextRule[] {
-  return rules.flatMap(rule => isLogicalRule(rule) ? activeViewerConditions(rule.conditions) : isContextRule(rule) ? [rule] : []);
+export function isServerRule(rule: TileVisibilityRule): rule is ServerTileRule {
+  return serverKinds.some(kind => kind === rule.condition);
+}
+
+export function activeViewerConditions(rules: readonly TileVisibilityRule[]): readonly (ContextRule | SunRule)[] {
+  return rules.flatMap(rule => isLogicalRule(rule) ? activeViewerConditions(rule.conditions)
+    : isContextRule(rule) || rule.condition === 'sun' ? [rule] : []);
 }
 
 function evaluateSet(condition: LogicalRuleKind, results: readonly VisibilityOutcome[]): VisibilityOutcome {
@@ -50,9 +59,11 @@ function evaluateSet(condition: LogicalRuleKind, results: readonly VisibilityOut
   return condition === 'not' ? 'hidden' : 'visible';
 }
 
-export function evaluateTileRule(rule: TileVisibilityRule, readings: VisibilityReadings, viewer?: ViewerContext): VisibilityOutcome {
-  if (isLogicalRule(rule)) return evaluateSet(rule.condition, rule.conditions.map(child => evaluateTileRule(child, readings, viewer)));
+export function evaluateTileRule(rule: TileVisibilityRule, readings: VisibilityReadings, viewer?: ViewerContext,
+  evaluateServer?: ServerConditionEvaluator): VisibilityOutcome {
+  if (isLogicalRule(rule)) return evaluateSet(rule.condition, rule.conditions.map(child => evaluateTileRule(child, readings, viewer, evaluateServer)));
   if (isContextRule(rule)) return evaluateContextRule(rule, viewer);
+  if (isServerRule(rule)) return validServerRule(rule) ? evaluateServer?.(rule) ?? 'unknown' : 'invalid';
   if (rule.entity_id === null || (rule.condition === 'state' ? !rule.value : rule.above === null && rule.below === null)) {
     return 'invalid';
   }
@@ -68,8 +79,9 @@ export function evaluateTileRule(rule: TileVisibilityRule, readings: VisibilityR
   return (rule.above === null || value > rule.above) && (rule.below === null || value < rule.below) ? 'visible' : 'hidden';
 }
 
-export function evaluateTileVisibility(rules: readonly TileVisibilityRule[], readings: VisibilityReadings, viewer?: ViewerContext): VisibilityOutcome {
-  return evaluateSet('and', rules.map(rule => evaluateTileRule(rule, readings, viewer)));
+export function evaluateTileVisibility(rules: readonly TileVisibilityRule[], readings: VisibilityReadings, viewer?: ViewerContext,
+  evaluateServer?: ServerConditionEvaluator): VisibilityOutcome {
+  return evaluateSet('and', rules.map(rule => evaluateTileRule(rule, readings, viewer, evaluateServer)));
 }
 
 function newRule(kind: RuleKind, id: string): TileVisibilityRule {
@@ -77,6 +89,7 @@ function newRule(kind: RuleKind, id: string): TileVisibilityRule {
   if (kind === 'state') return {...identity, condition:kind, entity_id:null, value:'', compare:'is'};
   if (kind === 'numeric_state') return {...identity, condition:kind, entity_id:null, attribute:null, above:null, below:null};
   if (kind === 'and' || kind === 'or' || kind === 'not') return {...identity, condition:kind, conditions:[]};
+  if (kind === 'template' || kind === 'sun' || kind === 'zone' || kind === 'device') return {...identity,...newServerRule(kind)};
   return {...identity, ...newContextRule(kind)};
 }
 
@@ -110,6 +123,7 @@ export function serializeTileRules(rules: readonly TileVisibilityRule[]): unknow
   return rules.map(rule => {
     if (isLogicalRule(rule)) return {condition:rule.condition, conditions:serializeTileRules(rule.conditions)};
     if (isContextRule(rule)) return writeContextRule(rule);
+    if (isServerRule(rule)) return writeServerRule(rule);
     if (rule.condition === 'state') return {
       condition:rule.condition, entity_id:rule.entity_id,
       [rule.compare === 'is' ? 'state' : 'state_not']:rule.value,
@@ -140,6 +154,8 @@ function entryList(raw: unknown, parent = 'code', depth = 0): TileVisibilityRule
     }
     const context = contextKinds.find(kind => kind === condition);
     if (context) return {...identity, ...readContextRule(context, raw)};
+    const server = serverKinds.find(kind => kind === condition);
+    if (server) return {...identity, ...readServerRule(server, raw)};
     const target = entity_id ?? entity ?? null;
     if (target !== null && (typeof target !== 'string' || !/^[a-z0-9_]+\.[a-z0-9_]+$/u.test(target) || target.length > 255)) {
       throw new Error('Invalid visibility entity');
@@ -162,7 +178,7 @@ function entryList(raw: unknown, parent = 'code', depth = 0): TileVisibilityRule
   });
 }
 
-export function readTileRules(code: string): readonly TileVisibilityRule[] {
-  const value = object(JSON.parse(code));
+export function readTileRules(raw: unknown): readonly TileVisibilityRule[] {
+  const value = object(raw);
   return entryList(value.visibility ?? []);
 }

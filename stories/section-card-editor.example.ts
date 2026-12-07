@@ -1,4 +1,5 @@
 import {html, nothing} from 'lit';
+import {parseDocument, stringify as writeYaml} from 'yaml';
 import '@vypdev/ha-ui/theme.css';
 import {buttonState} from '@vypdev/ha-ui/button-contracts';
 import {sectionCardEditorState, sectionSizePickerState, sectionsState, type SectionCardSize} from '@vypdev/ha-ui/sections-contracts';
@@ -11,6 +12,7 @@ import {closedTileGroups, initialConfiguration, readTileConfiguration, renderCon
 import {renderTileVisibility, tileVisibilityReadings} from './tile-visibility.js';
 import {activeViewerConditions, evaluateTileVisibility, readTileRules, serializeTileRules, type TileVisibilityRule} from './tile-visibility-rules.js';
 import {tileVisibilityEnvironment} from './tile-visibility-environment.js';
+import {evaluateDemoServerRule,type ServerConditionEvaluator} from './tile-visibility-server-demo.js';
 
 const copy = {
   en: {
@@ -70,9 +72,11 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
       || saved.size?.columns !== draft.size?.columns || saved.size?.rows !== draft.size?.rows;
     const previewReadings = tileVisibilityReadings(model.preview);
     const viewer = environment.context();
+    const previewServer: ServerConditionEvaluator = rule => evaluateDemoServerRule(rule,viewer.now,model.preview.level>0);
+    const dashboardServer: ServerConditionEvaluator = rule => evaluateDemoServerRule(rule,viewer.now,model.dashboard.level>0);
     environment.observe(activeViewerConditions(open ? draft.visibility : saved.visibility), () => update(model));
-    const invalidVisibility = evaluateTileVisibility(draft.visibility, previewReadings, viewer) === 'invalid';
-    const dashboardVisible = open || evaluateTileVisibility(saved.visibility, tileVisibilityReadings(model.dashboard), viewer) === 'visible';
+    const invalidVisibility = evaluateTileVisibility(draft.visibility, previewReadings, viewer, previewServer) === 'invalid';
+    const dashboardVisible = open || evaluateTileVisibility(saved.visibility, tileVisibilityReadings(model.dashboard), viewer, dashboardServer) === 'visible';
     const edit = (patch: Partial<TileConfiguration>) => {
       update({...model, draft: {...draft, config: {...draft.config, ...patch}}, codeText: null, invalidCode: false});
     };
@@ -88,7 +92,11 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
     const editCode = (event: InputEvent) => {
       const next = (event.currentTarget as HTMLTextAreaElement).value;
       try {
-        update({...model, codeText: next, draft: {...draft, config: readTileConfiguration(next, locale), visibility:readTileRules(next)}, invalidCode: false});
+        const document = parseDocument(next);
+        if (document.errors.length || document.warnings.length) throw new Error('Invalid card YAML');
+        const values:unknown = document.toJS({maxAliasCount:0});
+        update({...model, codeText: next, draft: {...draft, config: readTileConfiguration(values, locale),
+          visibility:readTileRules(values)}, invalidCode:false});
       } catch {
         update({...model, codeText: next, invalidCode: true});
       }
@@ -119,12 +127,12 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
         .open=${open} @ha-section-card-editor-request=${onRequest}>
         ${renderTileConfiguration({config: draft.config, locale, groups: model.groups, update: edit,
           expand: (group, expanded) => update({...model, groups: {...model.groups, [group]: expanded}})})}
-        ${renderTileVisibility({locale, rules:draft.visibility, readings:previewReadings, viewer, freshId:'rule-' + model.nextRule,
+        ${renderTileVisibility({locale, rules:draft.visibility, readings:previewReadings, viewer, evaluateServer:previewServer, freshId:'rule-' + model.nextRule,
           update:visibility => update({...model, draft:{...draft, visibility}, nextRule:model.nextRule+1, codeText:null, invalidCode:false})})}
         <div slot="code">
           <textarea aria-label=${text.code} aria-invalid=${String(invalidCode)} rows="6"
-            style="box-sizing:border-box;width:100%;font:inherit;color:inherit;background:var(--card-background-color)"
-            .value=${codeText ?? JSON.stringify(configWithVisibility(draft), null, 2)} @input=${editCode}></textarea>
+            style="box-sizing:border-box;width:100%;font-family:var(--code-font-family,monospace);color:inherit;background:var(--card-background-color)"
+            .value=${codeText ?? writeYaml(configWithVisibility(draft),{aliasDuplicateObjects:false})} @input=${editCode}></textarea>
           ${invalidCode ? html`<p role="alert">${text.invalid}</p>` : nothing}
         </div>
         <div slot="preview">${tile(draft, 'preview')}</div>

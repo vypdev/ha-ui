@@ -1,7 +1,11 @@
 import {describe, expect, it} from 'vitest';
-import {activeViewerConditions, evaluateTileRule, evaluateTileVisibility, readTileRules, serializeTileRules, updateTileRules,
+import {activeViewerConditions, evaluateTileRule, evaluateTileVisibility, readTileRules as readRules, serializeTileRules, updateTileRules,
   type TileVisibilityRule} from '../stories/tile-visibility-rules.js';
 import {queryForScreens, screenQueries, screensForQuery, type ViewerContext} from '../stories/tile-visibility-context.js';
+import {evaluateDemoServerRule} from '../stories/tile-visibility-server-demo.js';
+import {readServerRule, sunMode, withSunMode, writeServerRule, type SunRule} from '../stories/tile-visibility-server-rules.js';
+
+const readTileRules = (code: string) => readRules(JSON.parse(code));
 
 const light={state:'on',attributes:{brightness:55}};
 const readings={'light.reading':light,'sensor.power':{state:'21.5',attributes:{voltage:230.4}}};
@@ -51,7 +55,7 @@ describe('the Mosaico example visibility rules',()=>{
     expect(updateTileRules(rules,{type:'expand',id:'a',expanded:false},'c')[0]).toMatchObject({id:'a',expanded:false});
     expect(updateTileRules(rules,{type:'duplicate',id:'a'},'c')[2]).toEqual({...state,id:'c',expanded:false});
     expect(updateTileRules(rules,{type:'remove',id:'a'},'c')).toEqual(rules.slice(1));
-    for (const option of ['state','numeric_state','and','or','not','screen','time','user','location']) {
+    for (const option of ['state','numeric_state','and','or','not','screen','time','user','location','template','sun','zone','device']) {
       expect(updateTileRules(rules,{type:'add',option},'c')[2]).toMatchObject({id:'c',condition:option});
     }
   });
@@ -79,7 +83,7 @@ describe('the Mosaico example visibility rules',()=>{
 
   it.each([
     null,[],{visibility:{}},{visibility:Array(129).fill({condition:'and'})},{visibility:[null]},
-    {visibility:[{condition:'template'}]},{visibility:[{condition:'state',entity_id:1,state:'on'}]},
+    {visibility:[{condition:'unsupported'}]},{visibility:[{condition:'state',entity_id:1,state:'on'}]},
     {visibility:[{condition:'state',entity_id:'not-an-entity',state:'on'}]},
     {visibility:[{condition:'state',entity_id:'light.'+'a'.repeat(260),state:'on'}]},
     {visibility:[{condition:'state',state:'on',state_not:'off'}]},
@@ -92,6 +96,85 @@ describe('the Mosaico example visibility rules',()=>{
   ])('rejects invalid code input %j', value => {
     expect(()=>readTileRules(JSON.stringify(value))).toThrow();
   });
+});
+
+const template = {condition:'template',value_template:'{{ true }}'};
+const solar = {condition:'sun',before:'sunrise',after:'sunset',before_offset:'-01:05:03.5',after_offset:0};
+const inZone = {condition:'zone',entity_id:'person.resident',zone:'zone.home'};
+const lamp = {condition:'device',device_id:'reading-light',domain:'light',type:'is_on',entity_id:'light.reading'};
+
+describe('server-side Tile conditions', () => {
+  it('round-trips the native condition keys, offsets, references and device capability fields', () => {
+    const device = {...lamp, integration_options:{mintime:15}, entity_id:'registry-entity-id'};
+    const rules = [template,solar,inZone,device,{condition:'sun',after:'sunset',after_offset:'+00:30:00'}].map(read);
+    expect(serializeTileRules(rules)).toEqual([
+      template,{...solar,before_offset:-3903.5},inZone,device,{condition:'sun',after:'sunset',after_offset:1800},
+    ]);
+    expect(serializeTileRules([read({condition:'sun',before:'sunrise'}),read({condition:'sun'})])).toEqual([
+      {condition:'sun',before:'sunrise'},{condition:'sun'},
+    ]);
+    expect(serializeTileRules([read({condition:'zone'}),read({condition:'device'}),read({condition:'template'})])).toEqual([
+      {condition:'zone',entity_id:'',zone:''},{condition:'device',device_id:'',domain:'',type:''},{condition:'template',value_template:''},
+    ]);
+    expect(activeViewerConditions(rules).map(rule=>rule.condition)).toEqual(['sun','sun']);
+  });
+
+  it('removes controls for the unused solar boundary and preserves the selected boundary and its offset', () => {
+    const original=readServerRule('sun',solar) as SunRule;
+    expect(sunMode(original)).toBe('between');
+    const before=withSunMode(original,'before');
+    const after=withSunMode(original,'after');
+    expect(sunMode(before)).toBe('before');
+    expect(sunMode(after)).toBe('after');
+    expect(writeServerRule(before)).toEqual({condition:'sun',before:'sunrise',before_offset:-3903.5});
+    expect(writeServerRule(after)).toEqual({condition:'sun',after:'sunset',after_offset:0});
+    expect(writeServerRule(withSunMode(before,'between'))).toEqual({condition:'sun',before:'sunrise',before_offset:-3903.5,after:'sunset'});
+    expect(writeServerRule(withSunMode(after,'between'))).toEqual({condition:'sun',before:'sunrise',after:'sunset',after_offset:0});
+  });
+
+  it('holds unevaluated server rules and uses the caller callback in nested groups', () => {
+    const known=read(template);
+    const invalid=[{...template,value_template:' '},{condition:'sun'}, {...inZone,entity_id:''},{...inZone,zone:''},
+      {...lamp,device_id:''},{...lamp,domain:''},{...lamp,type:''}].map(read);
+    expect(evaluateTileRule(known,readings)).toBe('unknown');
+    expect(evaluateTileRule(known,readings,undefined,()=> 'visible')).toBe('visible');
+    for(const rule of invalid) expect(evaluateTileRule(rule,readings,undefined,()=> 'visible')).toBe('invalid');
+    expect(evaluateTileVisibility([group('not',known)],readings,undefined,()=> 'hidden')).toBe('visible');
+  });
+
+  it('uses the disconnected fixture for literal templates, fixed daylight, zone membership and device state', () => {
+    const at = (hours:number,minute=0) => new Date(2026,11,7,hours,minute);
+    const simulate=(rule:object, date=at(20), on=true)=>evaluateTileRule(read(rule),readings,undefined,
+      condition=>evaluateDemoServerRule(condition,date,on));
+    expect(simulate(template)).toBe('visible');
+    expect(simulate({...template,value_template:'{{ false }}'})).toBe('hidden');
+    expect(simulate({...template,value_template:"{{ states('sensor.power') }}"})).toBe('unknown');
+    expect(simulate(solar,at(23))).toBe('visible');
+    expect(simulate(solar,at(6))).toBe('visible');
+    expect(simulate(solar,at(7))).toBe('hidden');
+    expect(simulate({condition:'sun',before:'sunrise'},at(7))).toBe('visible');
+    expect(simulate({condition:'sun',after:'sunset',after_offset:1800},at(18,55))).toBe('hidden');
+    expect(simulate({condition:'sun',after:'sunrise',before:'sunset'},at(12))).toBe('visible');
+    expect(simulate(inZone)).toBe('visible');
+    expect(simulate({...inZone,zone:'zone.office'})).toBe('hidden');
+    expect(simulate({...inZone,zone:'zone.missing'})).toBe('unknown');
+    expect(simulate({...inZone,entity_id:'person.missing'})).toBe('unknown');
+    expect(simulate(lamp)).toBe('visible');
+    expect(simulate(lamp,at(20),false)).toBe('hidden');
+    expect(simulate({...lamp,type:'is_off'},at(20),false)).toBe('visible');
+    expect(simulate({...lamp,device_id:'missing'})).toBe('unknown');
+    expect(simulate({...lamp,domain:'switch'})).toBe('unknown');
+    expect(simulate({...lamp,entity_id:'light.other'})).toBe('unknown');
+    const door={condition:'device',device_id:'entry-door',domain:'binary_sensor',type:'is_not_open',entity_id:'binary_sensor.entrance'};
+    expect(simulate(door)).toBe('visible');
+    expect(simulate({...door,type:'is_open'})).toBe('hidden');
+  });
+
+  it.each([
+    {...template,value_template:5},{...template,value_template:'a'.repeat(8193)},{...template,value_template:'\uD800'},
+    {...solar,before:'moonrise'},{...solar,after_offset:{}},{...solar,before_offset:'88:61:00'},
+    {...solar,after_offset:Number.MAX_SAFE_INTEGER+10},{...inZone,entity_id:'not-an-entity'},{...inZone,zone:'light.room'},
+  ])('rejects malformed configuration %j', rule=>expect(()=>read(rule)).toThrow('Invalid server condition'));
 });
 
 const viewer: ViewerContext = {

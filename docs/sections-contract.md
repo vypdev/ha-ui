@@ -319,16 +319,27 @@ or local data. Disable Save on the surrounding card editor when a rule is invali
 
 The [Mosaico example](../stories/tile-visibility.ts) includes entity state,
 numeric thresholds or attributes, screen sizes, civil time and weekdays,
-viewer selection, zone targets, and nested `and`, `or`, and `not` groups.
+viewer selection, zone targets, templates, solar boundaries, zone membership,
+device conditions, and nested `and`, `or`, and `not` groups.
 Screen rules use the current frame's media queries and update after a resize.
 Time rules use the browser's local clock. The viewer and location controls use
 sample users and zones, with separate results for passive and active zones.
 Use the authenticated viewer, person, and zone registry from your application
 when composing these controls for a connected integration.
 
-The example's code view writes Home Assistant's `visibility` rules with
-`entity_id`, and the example also reads legacy `entity` and location names.
-Saving applies visibility to the sample dashboard. The draft preview remains
-available while editing. For server-evaluated conditions, the application can
-pass the latest server result to the same status port. Keep a pending result
-until the current condition tree has been evaluated.
+The example's code view reads YAML or JSON and writes Home Assistant's
+`visibility` rules as YAML. It accepts legacy `entity` and location names,
+normalizes solar offsets to seconds, and preserves imported device capability
+fields. The sample evaluates literal Boolean templates and uses fixed solar
+times and a small registry. Saving applies visibility to the sample dashboard
+and leaves the draft preview available while editing.
+
+For authenticated server evaluation, import `testHomeAssistantCondition()` and
+`subscribeHomeAssistantCondition()` from `@vypdev/ha-ui/visibility-contracts`.
+Pass the application's WebSocket call or connection. The test command accepts
+one or more conditions and optional variables. The subscription accepts one
+server condition or a group of server conditions. Use the same status port to
+show the result and retain template errors alongside it. Abort the subscription
+when the tree or connection changes. Keep the status pending until the current
+tree produces a result. Evaluate browser conditions such as screen or local
+time in the application and combine their results as needed. [Native WebSocket commands](https://github.com/home-assistant/frontend/blob/20261125.4/src/data/automation.ts) · [Native mixed evaluation](https://github.com/home-assistant/frontend/blob/20261125.4/src/common/controllers/condition-evaluator-controller.ts)
