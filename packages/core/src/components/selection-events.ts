@@ -1,5 +1,5 @@
 /** Follow the rendered ancestry across slots and shadow roots. */
-export function* selectionAncestors(anchor:HTMLElement):Iterable<Node>{
+export function* selectionAncestors(anchor:Element):Iterable<Node>{
  for(let node:Node|null=anchor;node;node=node instanceof Element&&node.assignedSlot?node.assignedSlot:node.parentNode??(node instanceof ShadowRoot?node.host:null)){
   yield node;
  }

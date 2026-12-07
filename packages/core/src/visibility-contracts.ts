@@ -19,6 +19,7 @@ export interface VisibilityConditionRow {
 const defaultLabels = {
   add: 'Add condition', actions: 'Condition actions', duplicate: 'Duplicate',
   remove: 'Delete', earlier: 'Move up', later: 'Move down',
+  drag: 'Move', dragInstructions: 'Press Space and then Up or Down to move a condition. Press Escape to stop moving.',
 };
 
 export interface VisibilityEditorState {
@@ -28,11 +29,22 @@ export interface VisibilityEditorState {
   readonly labels: Readonly<typeof defaultLabels>;
 }
 
+export interface VisibilityReorderRequest {
+  readonly type: 'reorder';
+  /** Path of stable row IDs from the root editor to the source rule. */
+  readonly source: readonly string[];
+  /** Path to the destination group. An empty path denotes the root editor. */
+  readonly destination: readonly string[];
+  /** Insertion index after the source rule is removed. */
+  readonly index: number;
+}
+
 export type VisibilityEditorRequest =
   | {readonly type: 'add'; readonly option: string}
   | {readonly type: 'expand'; readonly id: string; readonly expanded: boolean}
   | {readonly type: 'duplicate' | 'remove'; readonly id: string}
-  | {readonly type: 'move'; readonly id: string; readonly direction: 'earlier' | 'later'};
+  | {readonly type: 'move'; readonly id: string; readonly direction: 'earlier' | 'later'}
+  | VisibilityReorderRequest;
 
 export type HomeAssistantCondition = Readonly<Record<string, unknown>> & {readonly condition: string};
 

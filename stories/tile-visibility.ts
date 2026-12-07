@@ -40,7 +40,8 @@ const copy = {
     state: 'Estado de la entidad', numeric_state: 'Entidad de estado numérico', numericRow:'Estado numérico', and: 'Y', or: 'O', not: 'No',
     screen:'Pantalla', time:'Hora', user:'Usuario', location:'Ubicación', template:'Plantilla', sun:'Sol', zone:'Zona', device:'Dispositivo',
     brightness: 'Brillo', voltage:'Tensión', empty:'No se han establecido condiciones de visibilidad.',
-    labels: {add:'Añadir condición', actions:'Menú de la condición', duplicate:'Duplicar', remove:'Eliminar', earlier:'Mover hacia arriba', later:'Mover hacia abajo'},
+    labels: {add:'Añadir condición', actions:'Menú de la condición', duplicate:'Duplicar', remove:'Eliminar', earlier:'Mover hacia arriba', later:'Mover hacia abajo',
+      drag:'Mover', dragInstructions:'Pulsa Espacio y después Arriba o Abajo para mover una condición. Pulsa Escape para salir.'},
     status: {
       visible: ['La condición pasó', 'Visibilidad actual: Visible', 'Se cumplen las condiciones de visibilidad.'],
       hidden: ['La condición no pasó', 'Visibilidad actual: Oculta', 'Las condiciones de visibilidad no se cumplen.'],

@@ -59,7 +59,8 @@ export type {SectionCardSize, SectionSizePickerState, SectionSizeRequest} from '
 export type {SectionCardEditorState, SectionCardEditorPanel, SectionCardEditorRequest} from './sections-contracts.js';
 export {subscribeHomeAssistantCondition, testHomeAssistantCondition, visibilityEditorState, VisibilityInputError} from './visibility-contracts.js';
 export type {ConditionAbortSignal, HomeAssistantCondition, HomeAssistantConditionConnection, HomeAssistantConditionResult,
-  VisibilityConditionOption, VisibilityConditionRow, VisibilityEditorState, VisibilityEditorRequest} from './visibility-contracts.js';
+  VisibilityConditionOption, VisibilityConditionRow, VisibilityEditorState, VisibilityEditorRequest,
+  VisibilityReorderRequest} from './visibility-contracts.js';
 
 export {appearanceSnapshot, AppearanceInputError} from './appearance-contracts.js';
 export type {AppearancePaletteKey, AppearanceSnapshot} from './appearance-contracts.js';

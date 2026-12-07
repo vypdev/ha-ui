@@ -1,4 +1,4 @@
-import {parse as parseYaml} from 'yaml';
+import {parse as parseYaml,stringify as writeYaml} from 'yaml';
 import type {HaDataTable} from '@vypdev/ha-ui/data-table';
 import type {HaSelect} from '@vypdev/ha-ui/select';
 import type {HaSections, HaSectionsView, HaSectionSizePicker} from '@vypdev/ha-ui/sections';
@@ -472,6 +472,87 @@ async function tileVisibilityTouch(page:Page,origin:string){
  return {deviceProfile:'iPhone 13',physical:false,frame,touchActions:true,yamlSaved:true,multipleSelection:true};
 }
 
+async function tileVisibilityOrder(page:Page,origin:string){
+ await page.setViewportSize({width:1728,height:996});
+ await visit(page,origin,'composition-sections--card-editor-visibility','&globals=locale:es;theme:dark;motion:reduced');
+ const launcher=page.getByRole('button',{name:'Editar mosaico',exact:true});
+ const modal=page.getByRole('dialog',{name:'Configuración de tarjeta Mosaico',exact:true});
+ const showCode=page.getByRole('button',{name:'Mostrar editor de código',exact:true});
+ const code=page.getByRole('textbox',{name:'Código de configuración de la tarjeta',exact:true});
+ const row=(name:string)=>page.getByRole('button',{name,exact:true});
+ const handle=(name:string)=>row('Mover · '+name);
+ const box=async(locator:Locator)=>{const rect=await locator.boundingBox();assert.ok(rect);return rect;};
+ const drag=async(name:string,target:string,cancel=false)=>{
+  const source=handle(name),destination=row(target);
+  await source.scrollIntoViewIfNeeded();
+  await destination.scrollIntoViewIfNeeded();
+  const from=await box(source),to=await box(destination);
+  await page.mouse.move(from.x+from.width/2,from.y+from.height/2);
+  await page.mouse.down();
+  await page.mouse.move(to.x+to.width/2,to.y+to.height/4,{steps:10});
+  await page.locator('[part=drag-preview]:popover-open').waitFor();
+  await page.locator('[data-visibility-drop]').waitFor();
+  if(cancel)await page.keyboard.press('Escape');
+  await page.mouse.up();
+  await page.locator('[part=drag-preview]:popover-open').waitFor({state:'hidden'});
+  assert.equal(await page.locator('[data-visibility-drop]').count(),0);
+ };
+ const screen={condition:'screen',media_query:'(min-width: 1px)'};
+ const template={condition:'template',value_template:'{{ true }}'};
+ const sun={condition:'sun',before:'sunrise'};
+ const zone={condition:'zone',entity_id:'person.resident',zone:'zone.home'};
+ await launcher.click();await showCode.click();
+ await code.fill(writeYaml({...parseYaml(await code.inputValue()),visibility:[screen,template,{condition:'and',conditions:[sun,zone]}]}));
+ assert.equal(await code.getAttribute('aria-invalid'),'false');
+ await row('Mostrar editor visual').click();
+ await row('Y').click();
+ const dimension=await box(handle('Plantilla'));
+ assert.deepEqual([dimension.width,dimension.height],[32,32]);
+ await drag('Zona','Sol');
+ await drag('Plantilla','Pantalla');
+ await drag('Zona','Plantilla');
+ await drag('Pantalla','Sol');
+ await handle('Pantalla').press('Alt+ArrowDown');
+ await drag('Plantilla','Zona',true);
+ await showCode.click();
+ assert.deepEqual(parseYaml(await code.inputValue()).visibility,[zone,template,{condition:'and',conditions:[sun,screen]}]);
+ await row('Guardar').click();
+ await modal.waitFor({state:'hidden'});
+ await launcher.click();await showCode.click();
+ assert.deepEqual(parseYaml(await code.inputValue()).visibility,[zone,template,{condition:'and',conditions:[sun,screen]}]);
+ await row('Cancelar').click();
+ await modal.waitFor({state:'hidden'});
+ return {handle:[dimension.width,dimension.height],nested:true,root:true,inAndOut:true,keyboard:true,cancel:true,saved:true};
+}
+
+async function tileVisibilityOrderTouch(page:Page,origin:string){
+ await visit(page,origin,'composition-sections--card-editor-visibility','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
+ const button=(name:string)=>page.getByRole('button',{name,exact:true});
+ const code=page.getByRole('textbox',{name:'Código de configuración de la tarjeta',exact:true});
+ const rule={condition:'template',value_template:'{{ true }}'};
+ await button('Editar mosaico').tap();await button('Mostrar editor de código').tap();
+ await code.fill(writeYaml({...parseYaml(await code.inputValue()),visibility:[rule,{condition:'and',conditions:[]}]}));
+ await button('Mostrar editor visual').tap();await button('Y').tap();
+ const group=page.locator('vyp-ha-visibility-editor vyp-ha-visibility-editor');
+ const target=group.getByRole('button',{name:'Añadir condición',exact:true});
+ await target.scrollIntoViewIfNeeded();
+ const start=await button('Mover · Plantilla').boundingBox();
+ const end=await target.boundingBox();
+ assert.ok(start&&end);
+ const from={x:start.x+start.width/2,y:start.y+start.height/2};
+ const to={x:end.x+end.width/2,y:end.y+end.height/2};
+ const touch=await page.context().newCDPSession(page);
+ try{
+  await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[from]});
+  await touch.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[to]});
+  await group.locator('[data-visibility-drop]').waitFor();
+  await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+ }finally{await touch.detach();}
+ await button('Mostrar editor de código').tap();
+ assert.deepEqual(parseYaml(await code.inputValue()).visibility,[{condition:'and',conditions:[rule]}]);
+ return {engine:'chromium',viewport:page.viewportSize(),physical:false,emptyGroup:true,touch:true};
+}
+
 async function sectionReordering(page: Page, origin: string) {
  await page.setViewportSize({width:360,height:760});
  await visit(page,origin,'composition-sections--dashboard','&globals=locale:en;theme:light;motion:reduced');
@@ -681,6 +762,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     const visibilityEditor = await tileVisibility(page, origin);
     const viewerVisibility = await tileViewerVisibility(page, origin);
     const serverVisibility = await tileServerVisibility(page, origin);
+    const visibilityOrder = await tileVisibilityOrder(page, origin);
     const reorderPreview = await sectionReordering(page, origin);
     await visit(page,origin,'composition-application-shell--narrow','&globals=locale:es;theme:light;width:narrow');
     const drawerButton=page.getByRole('button',{name:'Abrir menú',exact:true});
@@ -694,7 +776,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     await visit(page,origin,'composition-application-shell--embedded');
     assert.equal(await page.locator('vyp-ha-app-shell').getByRole('navigation').count(),0);
     const nativeDashboard={staticUnknownProgress:true,spanReflow:true,doubleWidthDesktopAndCompactRtl:true,
-      wideViewTracks,cardSize,cardEditor,tileEditor,visibilityEditor,viewerVisibility,serverVisibility,reorderPreview,localizedSpanishDark:true,modalAndEmbeddedShell:true};
+      wideViewTracks,cardSize,cardEditor,tileEditor,visibilityEditor,viewerVisibility,serverVisibility,visibilityOrder,reorderPreview,localizedSpanishDark:true,modalAndEmbeddedShell:true};
     console.log(`Catalog ${engine}: Settings, Sections and Shell passed`);
 
     await visit(page,origin,'forms-number-field--default','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
@@ -919,13 +1001,19 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     const toastNotice={nativeTopLayer:true,spanish:true,keyboardCloseAndReopen:true};
 
     let mobileVisibility;
+    let mobileVisibilityOrder;
+    if(engine==='chromium'){
+     const mobile=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'reduce'});
+     mobile.on('pageerror',error=>errors.push(error.message));
+     try{mobileVisibilityOrder=await tileVisibilityOrderTouch(mobile,origin);}finally{await mobile.close();}
+    }
     if(engine==='webkit'){
      const mobile=await browser.newPage({...devices['iPhone 13'],reducedMotion:'reduce'});
      mobile.on('pageerror',error=>errors.push(error.message));
      try{mobileVisibility=await tileVisibilityTouch(mobile,origin);}finally{await mobile.close();}
     }
     assert.deepEqual({errors,external,badAssets},{errors:[],external:[],badAssets:[]});
-    evidence.push({engine,version:browser.version(),panels,overflow,forms,implicitSubmit,decimalField,textArea,checkbox,select,dialog,card,layout,feedback,compact,settings,nativeDashboard,numberField,dateField,dateRangeField,dataTable,searchFilters,pickers,dashboardPresentation,timeField,sliderField,toastNotice,mobileVisibility,errors,external,badAssets});
+    evidence.push({engine,version:browser.version(),panels,overflow,forms,implicitSubmit,decimalField,textArea,checkbox,select,dialog,card,layout,feedback,compact,settings,nativeDashboard,numberField,dateField,dateRangeField,dataTable,searchFilters,pickers,dashboardPresentation,timeField,sliderField,toastNotice,mobileVisibility,mobileVisibilityOrder,errors,external,badAssets});
    }finally{await browser?.close();await isolated?.dispose();}
   });
   assert.equal(evidence.length,3,'Every supported browser family must pass');

@@ -293,15 +293,28 @@ import {visibilityEditorState} from '@vypdev/ha-ui/visibility-contracts';
 registerVisibilityEditor();
 const editor=document.createElement('vyp-ha-visibility-editor');
 const options=[{id:'state',label:'Entity state'}];
+const rule={id:'rule-1', label:'Entity state', status:'Condition passes', expanded:true};
+const group={id:'group',label:'And',status:'Condition passes',expanded:false};
+const nested=document.createElement('vyp-ha-visibility-editor');
+nested.slot='condition-group';
+nested.state=visibilityEditorState({options});
+const field=document.createElement('input');
+field.slot='condition-rule-1';
+field.setAttribute('aria-label','Desired state');
+field.value='on';
 editor.state=visibilityEditorState({options});
 editor.addEventListener('ha-visibility-request', ({detail})=>{
   if(detail.type==='add') {
-    const field=document.createElement('input');
-    field.slot='condition-rule-1';
-    field.setAttribute('aria-label','Desired state');
-    field.value='on';
-    editor.append(field);
-    editor.state=visibilityEditorState({options, rows:[{id:'rule-1', label:'Entity state', status:'Condition passes', expanded:true}]});
+    editor.append(field,nested);
+    editor.state=visibilityEditorState({options, rows:[rule,group]});
+  }
+  if(detail.type==='expand'&&detail.id===group.id) {
+    editor.state=visibilityEditorState({options,rows:[rule,{...group,expanded:detail.expanded}]});
+  }
+  if(detail.type==='reorder'&&detail.source.join('/')===rule.id&&detail.destination.join('/')===group.id&&detail.index===0) {
+    nested.append(field);
+    nested.state=visibilityEditorState({options,rows:[rule]});
+    editor.state=visibilityEditorState({options,rows:[{...group,expanded:true}]});
   }
 });
 document.querySelector('main')!.append(editor);
@@ -401,8 +414,20 @@ document.querySelector('main')!.append(editor);
     await condition.waitFor();
     assert.equal(await condition.getAttribute('aria-expanded'),'true');
     assert.equal(await browserPage.getByRole('textbox',{name:'Desired state'}).inputValue(),'on');
+    await browserPage.getByRole('textbox',{name:'Desired state'}).fill('pending');
+    await browserPage.getByRole('button',{name:'And',exact:true}).click();
+    const source=await browserPage.getByRole('button',{name:'Move · Entity state',exact:true}).boundingBox();
+    const receivingEditor=browserPage.locator('vyp-ha-visibility-editor > vyp-ha-visibility-editor');
+    const destination=await receivingEditor.getByRole('button',{name:'Add condition',exact:true}).boundingBox();
+    assert.ok(source&&destination);
+    await browserPage.mouse.move(source.x+source.width/2,source.y+source.height/2);
+    await browserPage.mouse.down();
+    await browserPage.mouse.move(destination.x+destination.width/2,destination.y+destination.height/2,{steps:10});
+    await receivingEditor.locator('[data-visibility-drop]').waitFor();
+    await browserPage.mouse.up();
+    assert.equal(await receivingEditor.getByRole('textbox',{name:'Desired state'}).inputValue(),'pending');
     await writeFile(resolve(root,'test-results/packed-visibility.json'),JSON.stringify({
-      publicRegistration:true, domFreeContract:true, keyboardAdd:true, controlledRow:true, projection:true,
+      publicRegistration:true, domFreeContract:true, keyboardAdd:true, controlledRow:true, projection:true, controlledTreeDrop:true,
     },null,2)+'\n');
     assert.deepEqual(errors,[]);
     await browserPage.close();

@@ -7,6 +7,7 @@ import {registerExpansion, type ExpansionRequestEvent} from './expansion.js';
 import {registerFeedback} from './feedback.js';
 import {registerMenu, type MenuRequestEvent, type MenuSelectEvent} from './menu.js';
 import {markComponent, registerComponent} from './registration.js';
+import {VisibilityOrder, visibilityOrder, visibilityOrderStyles} from './visibility-order.js';
 
 export type VisibilityEditorEvent = CustomEvent<VisibilityEditorRequest>;
 
@@ -20,7 +21,7 @@ const addIcon = 'M19 11H13V5H11V11H5V13H11V19H13V13H19Z';
 
 export class HaVisibilityEditor extends LitElement {
   static properties = {state: {attribute: false, noAccessor: true}};
-  static styles = css`
+  static styles = [visibilityOrderStyles, css`
     :host {display:block; min-inline-size:0;}
     .list {display:grid; gap:var(--ha-space-3,12px);}
     .condition {scroll-margin-block-start:48px; --ha-card-border-radius:var(--ha-border-radius-md,8px);}
@@ -44,8 +45,9 @@ export class HaVisibilityEditor extends LitElement {
       color:var(--ha-color-on-primary-normal,var(--vyp-ha-primary,var(--primary-color,#00639c)));
       background:var(--ha-color-fill-primary-normal-resting,var(--secondary-background-color,#f3f3f3));
     }
-  `;
+  `];
 
+  readonly [visibilityOrder]: VisibilityOrder = new VisibilityOrder(this, detail => this.#request(detail));
   #state?: VisibilityEditorState;
   #openMenu: string | null = null;
 
@@ -112,6 +114,7 @@ export class HaVisibilityEditor extends LitElement {
           if (owned(event)) this.#request({type:'expand', id, expanded:event.detail.expanded});
         }}>
         <span slot="leading-icon" class="state" part="condition-status" data-tone=${tone}></span>
+        ${this[visibilityOrder].handle(row,labels)}
           <vyp-ha-menu slot="actions" .state=${menuState({label:labels.actions + ' · ' + label,
             placement:'bottom-end', open:this.#openMenu === menuKey, items:[
               {id:'earlier', label:labels.earlier, disabled:index === 0},
@@ -129,7 +132,9 @@ export class HaVisibilityEditor extends LitElement {
   protected render() {
     const state = this.state;
     if (!state) return nothing;
-    return html`<div class="list" part="list">
+    return html`<span class="drag-instructions" id="visibility-drag-instructions">${state.labels.dragInstructions}</span>
+    <div class="drag-preview" part="drag-preview" popover="manual" aria-hidden="true" inert></div>
+    <div class="list" part="list" data-visibility-list>
       ${state.summary === null ? nothing : html`<vyp-ha-feedback part="summary" .state=${state.summary}></vyp-ha-feedback>`}
       ${repeat(state.rows, row => row.id, (row, index) => this.#row(row, index, state))}
       <vyp-ha-menu class="add" part="add" .state=${menuState({trigger:'button', label:state.labels.add,

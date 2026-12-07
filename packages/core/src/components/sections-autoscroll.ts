@@ -5,6 +5,16 @@ const scrollStep = 20;
 export const sectionScrollInterval = 24;
 const scrollable = /^(auto|scroll)$/u;
 
+export function dragElementAt(scope: HTMLElement, {clientX, clientY}: SectionPointer): Element | null {
+  let pointed = (scope.getRootNode() as Document | ShadowRoot).elementFromPoint(clientX, clientY);
+  while (pointed?.shadowRoot) {
+    const child = pointed.shadowRoot.elementFromPoint(clientX, clientY);
+    if (!child || child === pointed) break;
+    pointed = child;
+  }
+  return pointed;
+}
+
 function composedParent(element: Element): Element | null {
   return element.assignedSlot ?? element.parentElement ?? (element.getRootNode() as ShadowRoot).host ?? null;
 }
@@ -24,12 +34,7 @@ export function scrollSections(scope: HTMLElement, {clientX, clientY}: SectionPo
   const right = left + (viewport?.width ?? document.documentElement.clientWidth);
   const bottom = top + (viewport?.height ?? document.documentElement.clientHeight);
 
-  let pointed = (scope.getRootNode() as Document | ShadowRoot).elementFromPoint(clientX, clientY);
-  while (pointed?.shadowRoot) {
-    const child = pointed.shadowRoot.elementFromPoint(clientX, clientY);
-    if (!child || child === pointed) break;
-    pointed = child;
-  }
+  const pointed = dragElementAt(scope, {clientX, clientY});
   const chain: Element[] = [];
   for (let element = pointed; element; element = composedParent(element)) chain.push(element);
   if (!chain.includes(scope)) return false;

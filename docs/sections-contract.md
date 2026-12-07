@@ -311,11 +311,25 @@ overall status. Put each form in the slot named `condition-` followed by its row
 ID. The same element can be projected into a row for a logical group.
 
 Handle the cancelable `ha-visibility-request` event and return accepted changes
-through `state`. It requests an add, expansion, duplication, move, or deletion.
-Keep the same row ID through field updates and reordering so the existing field
-and its draft stay mounted. The application owns the condition schema, validates
-the draft, and supplies the evaluation status from its Home Assistant connection
-or local data. Disable Save on the surrounding card editor when a rule is invalid.
+through `state`. A menu move or a keyboard move uses `type: 'move'` on the
+editor that owns the row. Press Space or Enter on the move handle and then Up
+or Down to reorder siblings. Alt+Up and Alt+Down also move a row. Escape exits
+keyboard reordering and keeps each accepted change.
+
+A pointer drop emits one `type: 'reorder'` request from the outer editor.
+`source` is the path of row IDs ending in the moving condition. `destination`
+is the path to the receiving group, or `[]` for the outer list. `index` is the
+insertion position after removing the source. A condition can enter or leave
+an open group. Release outside a destination or press Escape during the drag
+to cancel without a request. Apply a cross-group move to the application draft
+in one update so the condition and its subtree travel together.
+
+Keep the same row ID through field updates and reordering. Within a group this
+keeps the existing fields mounted. Across groups, render the fields from the
+same controlled draft values in the receiving slot. The application owns the
+condition schema, validates the draft, and supplies evaluation status from its
+Home Assistant connection or local data. Disable Save on the surrounding card
+editor when a rule is invalid.
 
 The [Mosaico example](../stories/tile-visibility.ts) includes entity state,
 numeric thresholds or attributes, screen sizes, civil time and weekdays,

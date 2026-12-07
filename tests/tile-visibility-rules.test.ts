@@ -60,6 +60,37 @@ describe('the Mosaico example visibility rules',()=>{
     }
   });
 
+  it('moves complete branches between lists without losing drafts or allowing cyclic destinations',()=>{
+    const watts={...numeric,id:'b'};
+    const source={...group('and',state,watts),id:'g'};
+    const target={...group('or'),id:'h'};
+    const root=[source,target,{...state,id:'g2'}];
+    const move=(input:readonly TileVisibilityRule[],sourcePath:string[],destination:string[],index:number)=>
+      updateTileRules(input,{type:'reorder',source:sourcePath,destination,index},'fresh');
+    const cross=move(root,['g','b'],['h'],0);
+    expect(cross[0]).toMatchObject({conditions:[state]});
+    expect(cross[1]).toMatchObject({conditions:[watts]});
+    const up=move(cross,['h','b'],[],0);
+    expect(up[0]).toBe(watts);
+    expect(up[2]).toMatchObject({conditions:[]});
+    expect(move(up,['b'],[],2)[2]).toBe(watts);
+    expect(move(up,['b'],[],0)).toBe(up);
+    expect(move(up,['g'],['g'],0)).toBe(up);
+    expect(move(up,['missing','b'],[],0)).toBe(up);
+    expect(move(up,['g','missing'],[],0)).toBe(up);
+    expect(move(up,['b'],['h','missing'],0)).toBe(up);
+    expect(move(up,['b'],['g2'],0)).toBe(up);
+    expect(move(up,['b'],['h'],-1)).toBe(up);
+    expect(move(up,['b'],['h'],2)).toBe(up);
+    expect(move(up,['b'],['h'],.5)).toBe(up);
+    const full=[source,{...group('or',...Array.from({length:128},(_,index)=>({...state,id:'entry-'+index}))),id:'h'}];
+    expect(move(full,['g','b'],['h'],0)).toBe(full);
+    const duplicate=[source,{...group('or',watts),id:'h'}];
+    expect(move(duplicate,['g','b'],['h'],0)).toBe(duplicate);
+    const copied=updateTileRules(root,{type:'duplicate',id:'g'},'copy').at(-1);
+    expect(copied).toMatchObject({id:'copy',expanded:false,conditions:[{...state,id:'copy.0'},{...watts,id:'copy.1'}]});
+  });
+
   it('reads legacy entities and writes native condition keys without UI identity',()=>{
     const rules=[group('and',state,group('not',{...numeric,attribute:'voltage',above:null})),{...state,compare:'is-not' as const}];
     const native=serializeTileRules(rules);

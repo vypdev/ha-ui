@@ -10,7 +10,8 @@ describe('visibility editor view state', () => {
   it('accepts localized commands and snapshots options, rows and notice', () => {
     const input = {
       options, rows:[{...row, expanded:true, tone:'warning'}],
-      labels:{actions:'Condition menu', add:'Add a rule', duplicate:'Copy', remove:'Remove', earlier:'Earlier', later:'Later'},
+      labels:{actions:'Condition menu', add:'Add a rule', duplicate:'Copy', remove:'Remove', earlier:'Earlier', later:'Later',
+        drag:'Move rule', dragInstructions:'Use the arrow keys to move.'},
       summary:{kind:'notice',title:'Current visibility',message:'Waiting for an update'},
     };
     const accepted=visibilityEditorState(input);

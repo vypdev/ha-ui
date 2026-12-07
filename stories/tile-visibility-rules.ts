@@ -1,5 +1,5 @@
 import {numberFieldValue} from '@vypdev/ha-ui/number-field-contracts';
-import type {VisibilityEditorRequest} from '@vypdev/ha-ui/visibility-contracts';
+import type {VisibilityEditorRequest, VisibilityReorderRequest} from '@vypdev/ha-ui/visibility-contracts';
 import {contextKinds, evaluateContextRule, newContextRule, readContextRule, writeContextRule,
   type ContextRule, type ViewerContext} from './tile-visibility-context.js';
 import {newServerRule, readServerRule, serverKinds, validServerRule, writeServerRule,
@@ -93,7 +93,43 @@ function newRule(kind: RuleKind, id: string): TileVisibilityRule {
   return {...identity, ...newContextRule(kind)};
 }
 
+function rulesAt(rules: readonly TileVisibilityRule[], path: readonly string[]): readonly TileVisibilityRule[] | undefined {
+  if (!path.length) return rules;
+  const [id,...rest] = path;
+  const group = rules.find(rule=>rule.id === id);
+  return group && isLogicalRule(group) ? rulesAt(group.conditions,rest) : undefined;
+}
+
+function replaceRules(rules: readonly TileVisibilityRule[], path: readonly string[], replacement: readonly TileVisibilityRule[]): readonly TileVisibilityRule[] {
+  if (!path.length) return replacement;
+  const [id,...rest] = path;
+  return rules.map(rule=>rule.id === id && isLogicalRule(rule) ? {...rule,conditions:replaceRules(rule.conditions,rest,replacement)} : rule);
+}
+
+function reorderRules(rules: readonly TileVisibilityRule[], {source,destination,index}: VisibilityReorderRequest): readonly TileVisibilityRule[] {
+  if (source.every((id,i)=>destination[i] === id)) return rules;
+  const parent = source.slice(0,-1);
+  const origin = rulesAt(rules,parent);
+  const target = rulesAt(rules,destination);
+  const rule = origin?.find(item=>item.id === source.at(-1));
+  if (!origin || !target || !rule) return rules;
+  const same = parent.length === destination.length && parent.every((id,i)=>destination[i] === id);
+  if (same && origin[index] === rule) return rules;
+  if (!same && target.some(item=>item.id === rule.id)) return rules;
+  const remaining = origin.filter(item=>item !== rule);
+  const removed = replaceRules(rules,parent,remaining);
+  const next = [...rulesAt(removed,destination)!];
+  if (!Number.isInteger(index) || index < 0 || index > next.length || next.length === 128) return rules;
+  next.splice(index,0,rule);
+  return replaceRules(removed,destination,next);
+}
+
+function copyRule(rule: TileVisibilityRule, id: string): TileVisibilityRule {
+  return isLogicalRule(rule) ? {...rule,id,conditions:rule.conditions.map((child,index)=>copyRule(child,id + '.' + index))} : {...rule,id};
+}
+
 export function updateTileRules(rules: readonly TileVisibilityRule[], request: VisibilityEditorRequest, fresh: string): readonly TileVisibilityRule[] {
+  if (request.type === 'reorder') return reorderRules(rules,request);
   if (request.type === 'add') {
     const kind = ruleKinds.find(kind => kind === request.option);
     return kind === undefined ? rules : [...rules, newRule(kind, fresh)];
@@ -107,7 +143,7 @@ export function updateTileRules(rules: readonly TileVisibilityRule[], request: V
     case 'remove':
       return rules.filter(item => item !== rule);
     case 'duplicate':
-      return [...rules, {...rule, id:fresh, expanded:false}];
+      return [...rules, {...copyRule(rule,fresh),expanded:false}];
     case 'move': {
       const to = from + (request.direction === 'earlier' ? -1 : 1);
       if (to < 0 || to === rules.length) return rules;
