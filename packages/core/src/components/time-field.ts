@@ -32,7 +32,13 @@ export class HaTimeField extends LitElement {
       max-inline-size: 100%;
       --_time-field-surface: var(--vyp-ha-surface, var(--ha-color-form-background, var(--card-background-color, #f3f3f3)));
     }
-    .group-label { display: block; padding-inline-start: var(--ha-space-1, 4px); font-size: var(--ha-font-size-s, 12px); }
+    .group-label {
+      padding-inline-start: var(--ha-space-1, 4px);
+      font-size: var(--ha-font-size-s, 12px);
+      line-height: var(--ha-line-height-condensed, 1.2);
+      letter-spacing: .0178571429em;
+      color: var(--mdc-theme-text-primary-on-background, var(--vyp-ha-text, var(--primary-text-color, #141414)));
+    }
     .segments {
       display: flex; align-items: stretch; box-sizing: border-box; direction: ltr;
       max-inline-size: 100%; padding-inline-end: 3px; overflow: clip;
@@ -44,7 +50,7 @@ export class HaTimeField extends LitElement {
     .segments:has(#second) { --_time-segment-count: 3; }
     .segments:has(#millisecond) { --_time-segment-count: 4; }
     .segments:has(vyp-ha-select) { inline-size: max-content; }
-    .segments:has(.clear) { --_time-clear-width: 36px; }
+    .segments:has(.clear) { --_time-clear-width: calc(36px - var(--ha-space-1, 4px)); }
     .segments .control {
       flex: 0 1 60px; min-inline-size: 0; inline-size: 60px;
       padding: var(--ha-space-1, 4px);
@@ -73,7 +79,7 @@ export class HaTimeField extends LitElement {
     vyp-ha-select::part(label) { display: none; }
     vyp-ha-select::part(control) { border-radius: 0; }
     vyp-ha-select::part(select) { padding-inline: var(--ha-space-4, 16px) var(--ha-space-2, 8px); gap: var(--ha-space-2, 8px); }
-    .clear { display: grid; place-items: center; flex: none; inline-size: 36px; border: 0; border-block-end: 1px solid var(--vyp-ha-border, var(--ha-color-border-neutral-loud, #5e5e5e)); border-start-end-radius: var(--ha-border-radius-sm, 4px); cursor: pointer; }
+    .clear { display: grid; place-items: center; flex: none; inline-size: 36px; margin-inline-start: calc(-1 * var(--ha-space-1, 4px)); border: 0; border-block-end: 1px solid var(--vyp-ha-border, var(--ha-color-border-neutral-loud, #5e5e5e)); border-start-end-radius: var(--ha-border-radius-sm, 4px); cursor: pointer; }
     .clear:focus-visible { outline: 2px solid var(--vyp-ha-primary, var(--primary-color, #00639c)); outline-offset: -2px; }
     .clear svg { width: 20px; height: 20px; fill: currentColor; }
     .field[data-disabled] .separator { opacity: .5; }
@@ -92,6 +98,8 @@ export class HaTimeField extends LitElement {
   #showValidation = false;
   #editing = false;
   #invalidDraft = false;
+  #draftValue: TimeFieldValue | undefined;
+  #draftPeriod: TimePeriod | undefined;
   #emptyPeriod: TimePeriod = 'AM';
 
   constructor() {
@@ -112,7 +120,7 @@ export class HaTimeField extends LitElement {
     if (this.#inactive || timeFieldClock(next) !== timeFieldClock(previous) || next.precision !== previous.precision) {
       this.#stopEditing();
       this.#emptyPeriod = 'AM';
-    }
+    } else if (this.#editing) this.#readDraft();
     this.#sync();
     this.requestUpdate('state', previous);
   }
@@ -176,24 +184,32 @@ export class HaTimeField extends LitElement {
   }
 
   protected updated(): void { this.#sync(); }
-  #stopEditing(): void { this.#editing = false; this.#invalidDraft = false; }
+  #stopEditing(): void {
+    this.#editing = false;
+    this.#invalidDraft = false;
+    this.#draftValue = undefined;
+    this.#draftPeriod = undefined;
+  }
+  #validation() {
+    const value = this.#draftValue === undefined ? this.value : this.#draftValue;
+    const {flags, message} = timeFieldValidity(value, this.state);
+    return {flags: {...flags, badInput: this.#invalidDraft}, message: this.#invalidDraft ? this.state.labels.invalid : message};
+  }
   #sync(): void {
     const disabled = this.disabled || this.#formDisabled;
     const value = this.value ?? '';
-    const {flags, message} = timeFieldValidity(this.value, this.state);
     this.toggleAttribute('readonly', this.state.readOnly);
     this.#internals.setFormValue(disabled ? null : value, value);
     if (this.#inactive) this.#stopEditing();
-    const invalid = this.#invalidDraft;
-    this.#internals.setValidity(this.#inactive ? {} : {...flags, badInput: invalid},
-      this.#inactive ? '' : invalid ? this.state.labels.invalid : message, this.#hour ?? undefined);
+    const {flags, message} = this.#validation();
+    this.#internals.setValidity(this.#inactive ? {} : flags, this.#inactive ? '' : message, this.#hour ?? undefined);
   }
   #request(value: TimeFieldValue, reason: TimeFieldReason): void {
     this.dispatchEvent(new CustomEvent('ha-time-value-request', {
       detail: timeFieldIntent({value, reason}), bubbles: true, composed: true, cancelable: true,
     }));
   }
-  #proposal(period?: TimePeriod): TimeFieldValue {
+  #proposal(): TimeFieldValue {
     const clock = timeFieldClock(this.state);
     const display = {...timeFieldSegments(this.value, clock)};
     for (const input of this.#inputs) {
@@ -203,36 +219,44 @@ export class HaTimeField extends LitElement {
     const empty = [...this.#inputs].every(input => input.value === '');
     // Any undisplayed precision belongs to the last accepted time. A completely empty group clears it.
     return empty ? null : timeFieldEdit(this.value, this.state, {
-      ...display, period: period ?? (this.value === null ? this.#emptyPeriod : display.period),
+      ...display, period: this.#draftPeriod ?? (this.value === null ? this.#emptyPeriod : display.period),
     });
   }
-  #input(): void {
-    if (this.#inactive) return;
+  #readDraft(): TimeFieldValue | undefined {
     this.#editing = true;
-    try { this.#proposal(); this.#invalidDraft = false; }
+    this.#invalidDraft = false;
+    this.#draftValue = undefined;
+    try {
+      const next = this.#proposal();
+      const {flags} = timeFieldValidity(next, this.state);
+      if (flags.valueMissing || flags.rangeUnderflow || flags.rangeOverflow || flags.stepMismatch) {
+        this.#draftValue = next;
+        return undefined;
+      }
+      return next;
+    }
     catch (error) {
       if (!(error instanceof TimeFieldInputError)) throw error;
       this.#invalidDraft = true;
+      return undefined;
     }
+  }
+  #input(): void {
+    if (this.#inactive) return;
+    this.#readDraft();
     this.#sync();
     this.requestUpdate();
   }
   #commit(period?: TimePeriod): void {
     if (this.#inactive) return;
-    let next: TimeFieldValue;
-    try { next = this.#proposal(period); }
-    catch (error) {
-      if (!(error instanceof TimeFieldInputError)) throw error;
-      this.#editing = true;
-      this.#invalidDraft = true;
-      this.#sync();
-      this.requestUpdate();
-      return;
-    }
-    this.#stopEditing();
+    this.#draftPeriod = period ?? this.#draftPeriod;
+    const next = this.#readDraft();
     this.#showValidation = true;
-    if (next === null && this.value === null && period !== undefined) this.#emptyPeriod = period;
-    if (next !== this.value) this.#request(next, next === null ? 'clear' : 'input');
+    if (next !== undefined) {
+      if (next === null && this.value === null && this.#draftPeriod !== undefined) this.#emptyPeriod = this.#draftPeriod;
+      this.#stopEditing();
+      if (next !== this.value) this.#request(next, next === null ? 'clear' : 'input');
+    }
     this.#sync();
     this.requestUpdate();
   }
@@ -281,19 +305,19 @@ export class HaTimeField extends LitElement {
   protected render() {
     const state = this.state, clock = timeFieldClock(state), values = timeFieldSegments(this.value, clock);
     const disabled = this.disabled || this.#formDisabled;
-    const message = this.#inactive ? '' : this.#invalidDraft ? state.labels.invalid
-      : this.#showValidation || state.error ? timeFieldValidity(this.value, state).message : '';
+    const showValidation = this.#invalidDraft || this.#showValidation || state.error;
+    const message = !this.#inactive && showValidation ? this.#validation().message : '';
     const described = [state.description ? 'help' : '', message ? 'error' : ''].filter(Boolean).join(' ');
     const separator = html`<span class="separator" aria-hidden="true">:</span>`;
     return html`<div class="field" part="field" lang=${state.locale} ?data-disabled=${disabled} ?data-invalid=${!!message}>
-      ${state.hideLabel ? nothing : html`<span class="group-label" part="label">${state.label}</span>`}
+      ${state.hideLabel ? nothing : html`<span class="group-label" part="label">${state.label}${state.required ? ' *' : ''}</span>`}
       <div class="segments" part="control" ?data-placeholder-labels=${state.placeholderLabels} role="group"
         aria-label=${state.label} aria-describedby=${described || nothing}>
         ${this.#segment('hour', values, described, !!message, clock === 12 ? 12 : maximum.hour)}${separator}${this.#segment('minute', values, described, !!message)}
         ${state.precision === 'minute' ? nothing : html`${separator}${this.#segment('second', values, described, !!message)}`}
         ${state.precision !== 'millisecond' ? nothing : html`${separator}${this.#segment('millisecond', values, described, !!message)}`}
         ${clock === 24 ? nothing : html`<vyp-ha-select part="period" .state=${selectState({label: state.labels.period,
-          options: periodOptions, clearable: false, mode: 'dropdown'})} .value=${this.value === null ? this.#emptyPeriod : values.period}
+          options: periodOptions, clearable: false, mode: 'dropdown'})} .value=${this.#draftPeriod ?? (this.value === null ? this.#emptyPeriod : values.period)}
           .disabled=${this.#inactive} @ha-select-request=${this.#period}></vyp-ha-select>`}
         ${state.clearable && !state.required && !this.#inactive && this.value !== null ? html`<button class="clear" part="clear" type="button"
           aria-label=${state.labels.clear} @click=${this.#clear}><svg viewBox="0 0 24 24" aria-hidden="true">

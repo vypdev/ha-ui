@@ -128,6 +128,85 @@ test('chooses a time period before a blank hour and recovers after veto', async 
   expect(new FormData(form).get('start')).toBe('12:05');
 });
 
+test('keeps the accepted time through invalid bounds and step drafts', async () => {
+  const {field, form} = await mount('22:15', timeFieldState({...state, min: '22:00', max: '06:00', step: 900, required: true}));
+  const requests = vi.fn();
+  field.addEventListener('ha-time-value-request', requests);
+  accept(field);
+  const hour = input(field, 'hour');
+  const minute = input(field, 'minute');
+  expect(field.shadowRoot?.querySelector('[part=label]')?.textContent?.trim()).toBe('Start time *');
+  change(hour, '12');
+  await field.updateComplete;
+  expect(field.validity).toMatchObject({rangeUnderflow: true, rangeOverflow: true});
+  expect(field.validationMessage).toBe('Enter a time within the allowed range.');
+  expect(hour.value).toBe('12');
+  expect(new FormData(form).get('start')).toBe('22:15');
+  expect(requests).not.toHaveBeenCalled();
+
+  change(hour, '22');
+  change(minute, '17');
+  await field.updateComplete;
+  expect(field.validity.stepMismatch).toBe(true);
+  expect(minute.value).toBe('17');
+  expect(new FormData(form).get('start')).toBe('22:15');
+  expect(requests).not.toHaveBeenCalled();
+  minute.focus();
+  await userEvent.keyboard('{Escape}');
+  expect(minute.value).toBe('15');
+  expect(field.checkValidity()).toBe(true);
+
+  hour.value = '';
+  change(minute, '');
+  await field.updateComplete;
+  expect(field.validity.valueMissing).toBe(true);
+  expect(new FormData(form).get('start')).toBe('22:15');
+  expect(requests).not.toHaveBeenCalled();
+  hour.value = '22';
+  change(minute, '30');
+  expect(new FormData(form).get('start')).toBe('22:30');
+  expect(field.checkValidity()).toBe(true);
+  expect(requests).toHaveBeenCalledOnce();
+});
+
+test('retains the selected period while an invalid minute is corrected', async () => {
+  const {field, form} = await mount('03:05', timeFieldState({...state, clock: 12}));
+  const requests = vi.fn();
+  field.addEventListener('ha-time-value-request', requests);
+  accept(field);
+  const minute = input(field, 'minute');
+  change(minute, '62');
+  const period = page.getByRole('combobox', {name: 'Time period'});
+  await userEvent.click(period);
+  await userEvent.click(page.getByRole('option', {name: 'PM'}));
+  await field.updateComplete;
+  expect(field.shadowRoot?.querySelector('vyp-ha-select')?.value).toBe('PM');
+  expect(field.validity.badInput).toBe(true);
+  expect(new FormData(form).get('start')).toBe('03:05');
+  expect(requests).not.toHaveBeenCalled();
+  change(minute, '50');
+  await field.updateComplete;
+  expect(field.value).toBe('15:50');
+  expect(requests).toHaveBeenCalledOnce();
+});
+
+test('revalidates a draft when the application changes its constraints', async () => {
+  const {field, form} = await mount('23:00', timeFieldState({...state, max: '23:00'}));
+  accept(field);
+  const minute = input(field, 'minute');
+  change(minute, '15');
+  expect(field.validity).toMatchObject({rangeUnderflow: false, rangeOverflow: true});
+  expect(new FormData(form).get('start')).toBe('23:00');
+  field.state = {...field.state, max: null, error: 'Try a different starting time.'};
+  expect(field.validity.rangeOverflow).toBe(false);
+  expect(field.validity.customError).toBe(true);
+  expect(minute.value).toBe('15');
+  expect(new FormData(form).get('start')).toBe('23:00');
+  minute.focus();
+  await userEvent.keyboard('{Enter}');
+  expect(new FormData(form).get('start')).toBe('23:15');
+});
+
 test('centers numbers over placeholder captions and leaves the time period readable', async () => {
   const {field, form} = await mount(null, timeFieldState({...state, clock: 12, placeholderLabels: true}));
   const hour = input(field, 'hour');
@@ -254,6 +333,11 @@ test('matches the Home Assistant time group and inset native inputs', async () =
   expect(field.shadowRoot?.activeElement).toBe(input(field, 'minute'));
   field.dir = 'rtl';
   expect(input(field, 'hour').getBoundingClientRect().left).toBeLessThan(input(field, 'minute').getBoundingClientRect().left);
+  field.state = timeFieldState({...field.state, clearable: true});
+  await field.updateComplete;
+  const clearableGroup = field.shadowRoot!.querySelector('.segments')!.getBoundingClientRect();
+  const clear = field.shadowRoot!.querySelector('.clear')!.getBoundingClientRect();
+  expect([clearableGroup.width, clear.width, clear.left - clearableGroup.left]).toEqual([159, 36, 120]);
 });
 
 test('corrects malformed native drafts and clears the accepted value when all segments are erased', async () => {
