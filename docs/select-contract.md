@@ -59,6 +59,13 @@ with whichever of black or white gives greater contrast. The visible label and
 accessible names still come from the localized strings. These properties affect
 presentation and keep the same primitive values, requests and form entries.
 
+Set `categoryFilter: {label, options}` on a multiple dropdown to display a row of
+filter buttons beneath the search field. Each filter option supplies a string `id`
+and a localized `label`. Use `category` on a select option to associate it with
+one of those IDs. A filter narrows the search results, and activating it again
+clears the filter. The active category persists when the picker closes and reopens.
+Filtering keeps accepted selections and form entries intact.
+
 Configuration and model updates may arrive in either order. A well-typed current/default model
 value missing from the current options, selecting a disabled option, or using the wrong mode is
 preserved, displayed without an invented replacement and explicitly invalid. `selectValidity`

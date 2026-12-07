@@ -2,6 +2,20 @@ import {expect,test} from 'vitest';
 import {selectState,selectSelection,selectEntries,selectName,selectValidity,selectValueDetail,selectRestoreState,selectRestoreValue,SelectInputError} from '../../packages/core/src/select-contracts.js';
 const options=[{value:1,label:'One'},{value:'1',label:'String one'},{value:false,label:'False'},{value:'',label:'Empty literal'}];
 const state=(patch:Record<string,unknown>={})=>selectState({label:'Category',options,...patch});
+
+test('validates category filters and does not change successful form entries',()=>{
+ const categoryFilter={label:'Filter targets',options:[{id:'entity',label:'Entities'},{id:'empty',label:'Empty'}]};
+ const categorized=[{value:1,label:'Home',category:'entity'}];
+ const model=state({multiple:true,mode:'dropdown',categoryFilter,options:categorized});
+ expect(model.categoryFilter).toEqual(categoryFilter);
+ expect(model.options[0].category).toBe('entity');
+ expect(Object.isFrozen(model.categoryFilter?.options[0])).toBe(true);
+ expect(selectEntries([1],model)).toEqual(['1']);
+ invalid(()=>state({options:categorized}));
+ invalid(()=>state({categoryFilter:{...categoryFilter,options:[]}}));
+ invalid(()=>state({categoryFilter,options:[{value:1,label:'Home',category:'missing'}]}));
+ invalid(()=>state({categoryFilter:{...categoryFilter,options:[categoryFilter.options[0],categoryFilter.options[0]]}}));
+});
 const invalid=(fn:()=>unknown)=>{try{fn();throw Error('Expected rejection');}catch(error){expect(error).toBeInstanceOf(SelectInputError);expect((error as SelectInputError).code).toBe('invalid_select');expect((error as Error).message).toBe('invalid_select');}};
 test('closed defaults keep one typed frozen configuration and multiple defaults use a native listbox',()=>{
  const value=state();expect(value).toEqual({label:'Category',options:options.map(option=>({...option,disabled:false})),description:'',placeholder:'Select an option',emptyMessage:'No options available.',error:'',required:false,multiple:false,size:1,requiredMessage:'Select an option.',unavailableMessage:'Select an available option.',clearable:true,clearLabel:'Clear selection',mode:'auto',searchLabel:'Search options',searchPlaceholder:'Search',notFoundMessage:'No matching options.',removeLabel:'Remove'});

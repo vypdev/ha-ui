@@ -21,6 +21,8 @@ const copy = {
     people:{resident:'Home resident', family:'Family member', visitor:'Guest', tablet:'Wall tablet'},
     days:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],
     zones:'Zones', target:'Add target', match:'Match', away:'Away', legacy:'Legacy zone names',
+    targetCategories:{label:'Filter targets by category',entity:'Entities',device:'Devices',area:'Areas',labelled:'Labels'},
+    noTargets:'No targets available.', noTargetMatches:'No targets found.',
     any:'Any zone the person is in', anyDescription:'Includes passive zones and zones that are not the current person state.',
     active:'Zone that is shown as their state', activeDescription:'Matches the active zone. Passive zones never match.',
     targetHelp:'Matches the viewer’s person in a selected zone, or in one reached by label, area, or floor. Match controls which zones count.',
@@ -33,6 +35,8 @@ const copy = {
     people:{resident:'Residente de casa', family:'Familiar', visitor:'Invitado', tablet:'Tableta de pared'},
     days:['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'],
     zones:'Zonas', target:'Añadir objetivo', match:'Coincidencia', away:'Ausente', legacy:'Nombres de zona anteriores',
+    targetCategories:{label:'Filtrar objetivos por categoría',entity:'Entidades',device:'Dispositivos',area:'Áreas',labelled:'Etiquetas'},
+    noTargets:'No hay objetivos disponibles.', noTargetMatches:'No se han encontrado objetivos.',
     any:'Cualquier zona en la que se encuentre', anyDescription:'Incluye zonas pasivas y zonas que no sean el estado actual de la persona.',
     active:'Zona que aparece como su estado', activeDescription:'Coincide con la zona activa. Las zonas pasivas nunca coinciden.',
     targetHelp:'Coincide si la persona que está viendo el panel se encuentra en una zona elegida o en una zona de la etiqueta, área o planta seleccionada. El modo de coincidencia indica qué zonas cuentan.',
@@ -45,6 +49,8 @@ const targets: readonly (readonly [TargetKey, string])[] = [
   ['entity_id','zone.home'], ['entity_id','zone.office'], ['entity_id','zone.neighborhood'],
   ['area_id','study'], ['floor_id','ground'], ['label_id','nearby'],
 ];
+const targetCategory = {entity_id:'entity',device_id:'device',area_id:'area',floor_id:'area',label_id:'labelled'} as const;
+const targetCategories = ['entity','device','area','labelled'] as const;
 
 function toggle<T>(values: readonly T[], item: T, checked: boolean): readonly T[] {
   return checked ? [...values, item] : values.filter(value => value !== item);
@@ -96,15 +102,23 @@ export function renderContextFields(rule: ContextTileRule, locale: keyof typeof 
     }
     case 'location': {
       const selected = targetSelection(rule.target);
-      const options = new Map(targets.map(([key,id], index) => [key + ':' + id,text.places[index]]));
-      for (const id of selected) if (!options.has(id)) options.set(id,id);
+      const options = new Map(targets.map(([key,id], index) => {
+        const value = key + ':' + id;
+        return [value,{value,label:text.places[index],category:targetCategory[key]}] as const;
+      }));
+      for (const key of targetKeys) for (const id of rule.target?.[key] ?? []) {
+        const value = key + ':' + id;
+        if (!options.has(value)) options.set(value,{value,label:value,category:targetCategory[key]});
+      }
       return html`<div class="visibility-location"><div class="visibility-location-target">
         <p class="visibility-target-label">${text.zones}</p>
         ${rule.locations ? html`<p>${text.legacy} · ${rule.locations.join(', ')}</p>` : nothing}
         <vyp-ha-select .state=${selectState({label:text.target,multiple:true,mode:'dropdown',chipLayout:'inline',
           searchLabel:locale === 'es' ? 'Buscar objetivos' : 'Search targets',
           searchPlaceholder:locale === 'es' ? 'Buscar' : 'Search', closeLabel:locale === 'es' ? 'Cerrar' : 'Close',
-          options:[...options].map(([value,label])=>({value,label}))})} .value=${selected}
+          emptyMessage:text.noTargets, notFoundMessage:text.noTargetMatches,
+          categoryFilter:{label:text.targetCategories.label,options:targetCategories.map(id=>({id,label:text.targetCategories[id]}))},
+          options:[...options.values()]})} .value=${selected}
           @ha-select-request=${(event: SelectValueEvent) => {
             const values = event.detail.value as readonly string[];
             const target = Object.fromEntries(targetKeys.map(key => {

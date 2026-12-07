@@ -338,6 +338,14 @@ async function tileViewerVisibility(page:Page, origin:string) {
  geometry.user=await panel('Usuario');
  await add('Ubicación');
  await page.getByRole('button',{name:'Añadir objetivo',exact:true}).click();
+ const categories=page.getByRole('group',{name:'Filtrar objetivos por categoría'});
+ assert.deepEqual(await categories.getByRole('button').allTextContents().then(labels=>labels.map(label=>label.trim())),
+  ['Entidades','Dispositivos','Áreas','Etiquetas']);
+ await categories.getByRole('button',{name:'Áreas',exact:true}).click();
+ await page.getByRole('option',{name:'Planta baja · Planta',exact:true}).waitFor();
+ await page.getByRole('option',{name:'Barrio (pasiva)',exact:true}).waitFor({state:'hidden'});
+ await categories.getByRole('button',{name:'Entidades',exact:true}).click();
+ await page.getByRole('option',{name:'Planta baja · Planta',exact:true}).waitFor({state:'hidden'});
  await page.getByRole('option',{name:'Barrio (pasiva)',exact:true}).click();
  await visibility(true).waitFor();
  await page.getByRole('radio',{name:'Zona que aparece como su estado',exact:true}).press('Space');

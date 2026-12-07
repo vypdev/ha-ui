@@ -5,7 +5,11 @@ export type SelectMode='auto'|'dropdown'|'list';
 export type SelectChipLayout='stacked'|'inline';
 export interface SelectOption {
  readonly value:SelectValue;readonly label:string;readonly disabled:boolean;
- readonly iconPath?:string;readonly color?:string;
+ readonly iconPath?:string;readonly color?:string;readonly category?:string;
+}
+export interface SelectCategoryFilter {
+ readonly label:string;
+ readonly options:readonly {readonly id:string;readonly label:string}[];
 }
 export interface SelectCreateOption {
  readonly label:string;
@@ -21,6 +25,7 @@ export interface SelectState {
  readonly closeLabel?:string;
  readonly createOption?:SelectCreateOption;
  readonly editChipLabel?:string;
+ readonly categoryFilter?:SelectCategoryFilter;
 }
 export class SelectInputError extends Error {readonly code='invalid_select';constructor(){super('invalid_select');this.name='SelectInputError';}}
 function invalid():never{throw new SelectInputError();}
@@ -41,16 +46,19 @@ function boolean(raw:unknown):boolean{if(raw===undefined)return false;if(typeof 
 function text(raw:unknown,maximum:number,empty:boolean,fallback:string):string{const value=raw===undefined?fallback:raw;if(!presentationText(value,maximum,empty))invalid();return value;}
 /** Closed immutable options/configuration; selection has its own independently ordered model port. */
 export function selectState(raw:unknown):SelectState{
- const source=object(raw,['label','options','description','placeholder','emptyMessage','error','required','multiple','size','requiredMessage','unavailableMessage','clearable','clearLabel','mode','searchLabel','searchPlaceholder','notFoundMessage','removeLabel','chipLayout','closeLabel','createOption','editChipLabel'],['label','options']);
+ const source=object(raw,['label','options','description','placeholder','emptyMessage','error','required','multiple','size','requiredMessage','unavailableMessage','clearable','clearLabel','mode','searchLabel','searchPlaceholder','notFoundMessage','removeLabel','chipLayout','closeLabel','createOption','editChipLabel','categoryFilter'],['label','options']);
+ const categoryFilter=source.categoryFilter===undefined?undefined:selectCategoryFilter(source.categoryFilter);
+ const categoryIds=new Set(categoryFilter?.options.map(option=>option.id));
  const seen=new Set<SelectValue>(),options:SelectOption[]=[];
  for(const item of array(source.options)){
-  const option=object(item,['value','label','disabled','iconPath','color'],['value','label']),value=primitive(option.value);
+  const option=object(item,['value','label','disabled','iconPath','color','category'],['value','label']),value=primitive(option.value);
   if(seen.has(value))invalid();seen.add(value);
-  const {color,iconPath}=option;
+  const {color,iconPath,category}=option;
   if(color!=null&&(typeof color!=='string'||color.length!==7||!/^#[0-9a-f]{6}$/iu.test(color)))invalid();
   if(iconPath!=null&&!presentationIconPath(iconPath))invalid();
+  if(category!==undefined&&(typeof category!=='string'||!categoryIds.has(category)))invalid();
   options.push(Object.freeze({value,label:text(option.label,256,false,''),disabled:boolean(option.disabled),
-   ...(iconPath==null?{}:{iconPath}),...(color==null?{}:{color})}));
+   ...(iconPath==null?{}:{iconPath}),...(color==null?{}:{color}),...(category===undefined?{}:{category})}));
  }
  const multiple=boolean(source.multiple),size=source.size===undefined?(multiple?4:1):source.size;
  if(typeof size!=='number'||!Number.isSafeInteger(size)||size<1||size>20)invalid();
@@ -58,7 +66,20 @@ export function selectState(raw:unknown):SelectState{
  const {chipLayout}=source;
  if(chipLayout!==undefined&&chipLayout!=='stacked'&&chipLayout!=='inline')invalid();
  const {createOption,editChipLabel}=source;
- return Object.freeze({label:text(source.label,256,false,''),options:Object.freeze(options),description:text(source.description,512,true,''),placeholder:text(source.placeholder,256,true,'Select an option'),emptyMessage:text(source.emptyMessage,512,false,'No options available.'),error:text(source.error,512,true,''),required:boolean(source.required),multiple,size,requiredMessage:text(source.requiredMessage,512,false,'Select an option.'),unavailableMessage:text(source.unavailableMessage,512,false,'Select an available option.'),clearable:source.clearable===undefined?true:boolean(source.clearable),clearLabel:text(source.clearLabel,256,false,'Clear selection'),mode:mode as SelectMode,searchLabel:text(source.searchLabel,256,false,'Search options'),searchPlaceholder:text(source.searchPlaceholder,256,true,'Search'),notFoundMessage:text(source.notFoundMessage,512,false,'No matching options.'),removeLabel:text(source.removeLabel,256,false,'Remove'),...(chipLayout===undefined?{}:{chipLayout}),...(source.closeLabel===undefined?{}:{closeLabel:text(source.closeLabel,256,false,'')}),...(createOption===undefined?{}:{createOption:selectCreateOption(createOption)}),...(editChipLabel===undefined?{}:{editChipLabel:text(editChipLabel,256,false,'')})});
+ return Object.freeze({label:text(source.label,256,false,''),options:Object.freeze(options),description:text(source.description,512,true,''),placeholder:text(source.placeholder,256,true,'Select an option'),emptyMessage:text(source.emptyMessage,512,false,'No options available.'),error:text(source.error,512,true,''),required:boolean(source.required),multiple,size,requiredMessage:text(source.requiredMessage,512,false,'Select an option.'),unavailableMessage:text(source.unavailableMessage,512,false,'Select an available option.'),clearable:source.clearable===undefined?true:boolean(source.clearable),clearLabel:text(source.clearLabel,256,false,'Clear selection'),mode:mode as SelectMode,searchLabel:text(source.searchLabel,256,false,'Search options'),searchPlaceholder:text(source.searchPlaceholder,256,true,'Search'),notFoundMessage:text(source.notFoundMessage,512,false,'No matching options.'),removeLabel:text(source.removeLabel,256,false,'Remove'),...(chipLayout===undefined?{}:{chipLayout}),...(source.closeLabel===undefined?{}:{closeLabel:text(source.closeLabel,256,false,'')}),...(createOption===undefined?{}:{createOption:selectCreateOption(createOption)}),...(editChipLabel===undefined?{}:{editChipLabel:text(editChipLabel,256,false,'')}),...(categoryFilter===undefined?{}:{categoryFilter})});
+}
+function selectCategoryFilter(raw:unknown):SelectCategoryFilter{
+ const source=object(raw,['label','options'],['label','options']);
+ const ids=new Set<string>();
+ const options=array(source.options).map(rawOption=>{
+  const option=object(rawOption,['id','label'],['id','label']);
+  const id=text(option.id,80,false,'');
+  if(ids.has(id))invalid();
+  ids.add(id);
+  return Object.freeze({id,label:text(option.label,128,false,'')});
+ });
+ if(!options.length)invalid();
+ return Object.freeze({label:text(source.label,256,false,''),options:Object.freeze(options)});
 }
 function selectCreateOption(raw:unknown):SelectCreateOption{
  const {label,suggestion}=object(raw,['label','suggestion'],['label']);

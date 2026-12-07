@@ -22,6 +22,64 @@ test('search and keyboard commit propose one immutable typed addition without ac
  const{host,seen,form}=await mount();await add(host).click();await search(host).fill('shop');await userEvent.keyboard('{ArrowDown}{Enter}');
  expect(seen).toHaveLength(1);expect(seen[0].detail).toEqual({value:[1,false,'1'],reason:'change'});expect(Object.isFrozen(seen[0].detail.value)).toBe(true);expect(host.value).toEqual([1,false]);expect([...new FormData(form)]).toEqual([['category','1'],['category','false']]);await expect.element(dialog(host)).not.toBeVisible();expect(host.shadowRoot!.activeElement).toBe(add(host).element());
 });
+test('category buttons combine with search, preserve selection and restore trigger focus',async()=>{
+ const {host,seen,form}=await mount({chipLayout:'inline',categoryFilter:{label:'Filter targets',options:[
+  {id:'people',label:'People'},{id:'places',label:'Places'},{id:'empty',label:'Devices'},
+ ]},options:[
+  {value:1,label:'Home resident',category:'people'},{value:false,label:'Office',category:'places'},
+  {value:2,label:'Home visitor',category:'people'},{value:3,label:'Home zone',category:'places'},
+ ]});
+ const scope=page.elementLocator(host);
+ const categories=scope.getByRole('group',{name:'Filter targets'});
+ const places=categories.getByRole('button',{name:'Places',exact:true});
+ const visitor=scope.getByRole('option',{name:'Home visitor'});
+ const zone=scope.getByRole('option',{name:'Home zone'});
+ await add(host).click();
+ await search(host).fill('home');
+ await expect.element(visitor).toBeVisible();
+ await userEvent.keyboard('{Tab}{Tab}{Tab}');
+ expect(host.shadowRoot!.activeElement).toBe(places.element());
+ await userEvent.keyboard('{Space}');
+ await expect.element(places).toHaveAttribute('aria-pressed','true');
+ await expect.element(visitor).not.toBeInTheDocument();
+ await expect.element(zone).toBeVisible();
+ expect((search(host).element() as HTMLInputElement).value).toBe('home');
+ expect([...new FormData(form)]).toEqual([['category','1'],['category','false']]);
+ await userEvent.keyboard('{Escape}');
+ await expect.element(dialog(host)).not.toBeVisible();
+ expect(host.shadowRoot!.activeElement).toBe(add(host).element());
+ expect(seen).toHaveLength(0);
+ await add(host).click();
+ await expect.element(places).toHaveAttribute('aria-pressed','true');
+ await categories.getByRole('button',{name:'Devices'}).click();
+ await expect.element(scope.getByRole('status')).toHaveTextContent('No options available.');
+ await categories.getByRole('button',{name:'Devices'}).click();
+ await expect.element(visitor).toBeVisible();
+ await visitor.click();
+ expect(seen.map(event=>event.detail.value)).toEqual([[1,false,2]]);
+ expect(host.shadowRoot!.activeElement).toBe(add(host).element());
+});
+test('a replaced category configuration ignores retired controls and clears obsolete filters',async()=>{
+ const {host,seen}=await mount({chipLayout:'inline',categoryFilter:{label:'Filter targets',options:[
+  {id:'places',label:'Places'},{id:'people',label:'People'},
+ ]},options:[
+  {value:1,label:'Home resident',category:'people'},{value:false,label:'Office',category:'places'},
+  {value:2,label:'Home visitor',category:'people'},{value:3,label:'Home zone',category:'places'},
+ ]});
+ const scope=page.elementLocator(host);
+ const places=scope.getByRole('button',{name:'Places',exact:true});
+ await add(host).click();
+ await places.click();
+ await expect.element(places).toHaveAttribute('aria-pressed','true');
+ const retired=places.element() as HTMLButtonElement;
+ host.state=selectState({label:'Category',multiple:true,mode:'dropdown',chipLayout:'inline',options});
+ retired.click();
+ await host.updateComplete;
+ await add(host).click();
+ await expect.element(scope.getByRole('group',{name:'Filter targets'})).not.toBeInTheDocument();
+ await expect.element(scope.getByRole('option',{name:'Shopping'})).toBeVisible();
+ expect(seen).toHaveLength(0);
+});
 test('chip removal stays cancelable and successful entries follow option order after accepted changes',async()=>{
  const{host,seen,form}=await mount();const remove=page.elementLocator(host).getByRole('button',{name:'Remove Maintenance',exact:true});const cancel=(event:SelectValueEvent)=>event.preventDefault();host.addEventListener('ha-select-request',cancel);
  await remove.click();expect(seen[0].detail).toEqual({value:[false],reason:'change'});expect(host.value).toEqual([1,false]);host.removeEventListener('ha-select-request',cancel);host.addEventListener('ha-select-request',event=>{host.value=event.detail.value;});await remove.click();await host.updateComplete;expect(host.value).toEqual([false]);

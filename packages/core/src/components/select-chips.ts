@@ -12,6 +12,7 @@ type Frame={state:SelectState;value:SelectSelection;disabled:boolean};
 const closePath='M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z';
 const addPath='M3 16H10V14H3M18 14V10H16V14H12V16H16V20H18V16H22V14M14 6H3V8H14M14 10H3V12H14V10Z';
 const plusPath='M19 13H13V19H11V13H5V11H11V5H13V11H19Z';
+const checkPath='M21 7L9 19L3.5 13.5L4.91 12.09L9 16.17L19.59 5.59L21 7Z';
 const searchPath='M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z';
 const icon=(path:string)=>html`<span class="multi-icon">${svg`<svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" focusable="false" role="img" aria-hidden="true"><g><path class="primary-path" d=${path}></path></g></svg>`}</span>`;
 function chipTextColor(color:string):string{
@@ -98,6 +99,13 @@ export const selectChipsStyles=css`
  .multi-search-box .multi-icon{width:18px;height:18px;}.multi-search-input{box-sizing:border-box;flex:1;min-width:0;width:100%;height:38px;padding:0;padding-inline-start:4px;border:0;outline:0;background:transparent;color:inherit;font:var(--ha-font-weight-normal,400) var(--ha-font-size-m,14px)/1.2 var(--vyp-ha-font-family,var(--ha-font-family-body,var(--primary-font-family,Roboto,Noto,sans-serif)));}
  .multi-search-input::placeholder{color:var(--vyp-ha-search-placeholder,var(--ha-color-text-disabled,#989898));opacity:1;}
  .multi-search-clear-space{flex:none;width:24px;}.multi-search-clear{position:absolute;inset-inline-end:-2px;top:-3px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:var(--vyp-ha-search-placeholder,var(--wa-form-control-placeholder-color,#5e5e5e));cursor:pointer;}.multi-search-clear:focus-visible{outline:var(--vyp-ha-focus-ring,var(--wa-focus-ring,solid 2px #989898));outline-offset:-4px;}
+ .multi-categories{display:flex;align-items:flex-start;flex:none;gap:var(--ha-space-2,8px);min-block-size:46px;padding:2px var(--ha-space-3,12px) 12px;box-sizing:border-box;overflow:auto;scrollbar-width:none;}
+ .multi-popup[data-placement=sheet] .multi-categories{padding-inline:var(--ha-space-4,16px);}
+ .multi-category{display:inline-flex;align-items:center;flex:none;gap:var(--ha-space-2,8px);box-sizing:border-box;min-block-size:32px;padding-inline:var(--ha-space-4,16px);border:1px solid var(--outline-color,#d5d5d5);border-radius:var(--ha-border-radius-pill,9999px);background:transparent;color:var(--vyp-ha-text,var(--primary-text-color,#141414));font:inherit;white-space:nowrap;cursor:pointer;}
+ .multi-category[aria-pressed=true]{padding-inline-start:var(--ha-space-2,8px);background:var(--ha-color-fill-primary-normal-hover,#b9e6fc);color:var(--ha-color-on-primary-normal,#00639c);}
+ .multi-category:hover:not([aria-pressed=true]){background:var(--ha-color-fill-neutral-quiet-hover,rgba(0,0,0,.08));}
+ .multi-category:focus-visible{outline:var(--vyp-ha-focus-ring,var(--wa-focus-ring,solid 2px #989898));outline-offset:-2px;}
+ .multi-category .multi-icon{width:var(--ha-chip-icon-size,18px);height:var(--ha-chip-icon-size,18px);}
  .multi-option{box-sizing:border-box;display:flex;align-items:center;min-height:48px;padding-inline:16px;cursor:pointer;overflow:hidden;}.multi-option-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
  .multi-option:has(.multi-option-color),.multi-option:has(.multi-option-leading){gap:var(--ha-space-4,16px);}
  .multi-option-leading{display:flex;flex:none;color:var(--vyp-ha-text-secondary,var(--secondary-text-color,#5e5e5e));}
@@ -108,6 +116,7 @@ export const selectChipsStyles=css`
 /** Core-owned chip/search presentation. The owner remains the sole native-form and controlled-value bridge. */
 export class SelectChips implements ReactiveController {
  #frame:Frame|null=null;#rendered:Frame|null=null;#opened=false;#query='';#active=-1;#dialog:SelectionDialog;
+ #category:string|null=null;
  #sheetSwipe=new SelectionSheetSwipe(()=>this.#dismiss());
  constructor(private readonly host:Host,private readonly propose:(value:readonly SelectValue[])=>void,private readonly enabled:()=>boolean){host.addController(this);this.#dialog=new SelectionDialog(host,()=>this.#dismiss());}
  get #root():ShadowRoot{return this.host.shadowRoot!;}
@@ -115,7 +124,8 @@ export class SelectChips implements ReactiveController {
  #values(frame:Frame):readonly SelectValue[]{return typeof frame.value==='object'?frame.value??[]:[];}
  #choices(frame:Frame):readonly number[]{
   const {options,createOption}=frame.state;
-  const matches=multipleSelectOptions(options,frame.value,this.#query);
+  const search=multipleSelectOptions(options,frame.value,this.#query);
+  const matches=this.#category===null?search:search.filter(index=>options[index].category===this.#category);
   return createOption?[...matches,options.length]:matches;
  }
  #suggestedQuery(state:SelectState):string{
@@ -145,6 +155,23 @@ export class SelectChips implements ReactiveController {
   if(!this.#valid(frame)||!this.#opened||origin!==this.#root.querySelector('.multi-search-clear'))return;
   this.#root.querySelector<HTMLInputElement>('#multi-search')!.focus();if(!this.#valid(frame))return;
   this.#query='';this.#active=-1;this.host.requestUpdate();
+ }
+ #toggleCategory(frame:Frame,category:string):void{
+  if(!this.#valid(frame)||!this.#dialog.opened)return;
+  this.#category=this.#category===category?null:category;
+  this.#active=-1;
+  this.#root.getElementById('multi-options')?.scrollTo({top:0});
+  this.host.requestUpdate();
+ }
+ #renderCategories(frame:Frame){
+  const categories=frame.state.categoryFilter;
+  if(!categories)return nothing;
+  return html`<div class="multi-categories" part="categories" role="group" aria-label=${categories.label}>
+   ${repeat(categories.options,option=>option.id,option=>html`<button class="multi-category" part="category" type="button"
+    aria-pressed=${String(this.#category===option.id)} aria-controls="multi-options" ?disabled=${frame.disabled}
+    @pointerdown=${preserveSelectionFocus} @click=${()=>this.#toggleCategory(frame,option.id)}>
+    ${this.#category===option.id?icon(checkPath):nothing}${option.label}</button>`)}
+  </div>`;
  }
  #remove(frame:Frame,index:number,origin:EventTarget|null):void{
   if(!this.#valid(frame)||origin!==this.#root.getElementById('multi-remove-'+index))return;
@@ -187,8 +214,10 @@ export class SelectChips implements ReactiveController {
   this.#root.getElementById('multi-option-'+this.#active)?.scrollIntoView({block:'nearest'});
  }
  hostConnected():void{this.host.requestUpdate();}
- hostDisconnected():void{this.close();this.#rendered=null;}
+ hostDisconnected():void{this.close();this.#rendered=null;this.#category=null;}
  render(state:SelectState,value:SelectSelection,disabled:boolean,described:string,invalid:boolean){
+  const categories=state.categoryFilter;
+  if(this.#category!==null&&!categories?.options.some(option=>option.id===this.#category))this.#category=null;
   const frame:Frame={state,value,disabled};this.#frame=frame;const values=this.#values(frame),choices=this.#choices(frame);
   described=[described,state.required?'multi-required':''].filter(Boolean).join(' ');
   const inline=state.chipLayout==='inline';
@@ -221,6 +250,7 @@ export class SelectChips implements ReactiveController {
     @touchcancel=${inline?this.#sheetSwipe.reset:nothing}>
     ${inline?html`<button class="multi-sheet-close" part="sheet-close" type="button" aria-label=${state.closeLabel??'Close'} @click=${this.#dismiss}></button>`:nothing}
     <div class="multi-search-wrap"><div class="multi-search-box">${icon(searchPath)}<input class="multi-search-input" id="multi-search" part="search" type="text" role="combobox" aria-label=${state.searchLabel} aria-describedby=${described||nothing} aria-required=${String(state.required&&values.length===0)} placeholder=${state.searchPlaceholder} maxlength="256" autocomplete="off" autofocus aria-autocomplete="list" aria-expanded=${String(this.#opened)} aria-controls="multi-options" aria-activedescendant=${this.#active>=0?'multi-option-'+this.#active:nothing} .value=${this.#query} @input=${(event:Event)=>this.#input(frame,event)} @keydown=${(event:KeyboardEvent)=>this.#key(frame,event)}>${this.#query?html`<span class="multi-search-clear-space"></span><button class="multi-search-clear" type="button" aria-label=${state.clearLabel} @click=${(event:MouseEvent)=>this.#clear(frame,event.currentTarget)}>${icon(closePath)}</button>`:nothing}</div></div>
+    ${this.#renderCategories(frame)}
     <div id="multi-options" role="listbox" aria-label=${state.label}>${choices.map(index=>{
      const option=state.options[index];
      const query=option===undefined?this.#suggestedQuery(state):'';
