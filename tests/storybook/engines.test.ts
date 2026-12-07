@@ -153,38 +153,50 @@ async function sectionReordering(page: Page, origin: string) {
  await visit(page,origin,'composition-sections--dashboard','&globals=locale:en;theme:light;motion:reduced');
  const view=page.locator('vyp-ha-sections-view');
  const group=view.locator('vyp-ha-sections[slot=climate]');
- await group.evaluate(element=>{
+ const other=view.locator('vyp-ha-sections[slot=lighting]');
+ await view.locator('vyp-ha-sections:is([slot=climate],[slot=lighting])').evaluateAll(elements=>elements.forEach(element=>{
   const section=element as HaSections;
-  section.state={...section.state,items:section.state.items.map(item=>({...item,reorderLabel:'Move '+item.id}))};
- });
+  const tileId=section.slot+'-tile';
+  section.querySelector('[slot=tile]')?.setAttribute('slot',tileId);
+  section.state={...section.state,items:section.state.items.map(item=>{
+   const id=item.id==='tile'?tileId:item.id;
+   return {...item,id,reorderLabel:'Move '+id};
+  })};
+ }));
  await view.evaluate(element=>{
   const dashboard=element as HaSectionsView;
-  dashboard.state={...dashboard.state,items:dashboard.state.items.map(item=>({...item,reorderLabel:'Move '+item.id}))};
+  dashboard.state={...dashboard.state,items:dashboard.state.items.map(item=>({...item,reorderLabel:'Move '+item.id,
+   transferLabel:'Move to '+item.id}))};
  });
  const positions=(scope:Locator)=>scope.evaluate(element=>Array.from(element.shadowRoot!.querySelectorAll('[data-order-id]'),node=>{
   const {left,top}=node.getBoundingClientRect();
   return {id:node.getAttribute('data-order-id'),left,top};
  }));
- async function preview(scope:Locator,from:string,to:string) {
+ async function preview(scope:Locator,from:string,to:string,destinationScope=scope) {
   const handle=scope.getByRole('button',{name:'Move '+from,exact:true});
-  const target=scope.locator('[data-order-id="'+to+'"]');
+  const target=destinationScope.locator('[data-order-id="'+to+'"]');
   await target.scrollIntoViewIfNeeded();
-  const before=await positions(scope);
+  const before=await positions(destinationScope);
   const source=(await handle.boundingBox())!,destination=(await target.boundingBox())!;
   await page.mouse.move(source.x+source.width/2,source.y+source.height/2);
   await page.mouse.down();
   await page.mouse.move(destination.x+destination.width/2,destination.y+destination.height/2,{steps:6});
-  await scope.locator('[data-order-id="'+to+'"][data-order-target]').waitFor();
-  const after=await positions(scope);
+  const indicator=scope===destinationScope ? target.and(scope.locator('[data-order-target]'))
+   : destinationScope.locator('.transfer-placeholder[aria-hidden=true]');
+  await indicator.waitFor();
+  const after=await positions(destinationScope);
   assert.notDeepEqual(after,before);
   assert.deepEqual(after.map(item=>item.id),before.map(item=>item.id));
   await page.keyboard.press('Escape');
   await page.mouse.up();
-  assert.deepEqual(await positions(scope),before);
+  await indicator.waitFor({state:'detached'});
+  assert.deepEqual(await positions(destinationScope),before);
  }
- await preview(group,'heading','tile');
+ await preview(group,'heading','climate-tile');
  await preview(view,'climate','lighting');
- return {cardsReflowBeforeDrop:true,sectionsReflowBeforeDrop:true,readingOrderPreserved:true,escapeRestoresPositions:true};
+ await preview(group,'climate-tile','heading',other);
+ return {cardsReflowBeforeDrop:true,sectionsReflowBeforeDrop:true,receivingSectionReflowsBeforeDrop:true,
+  readingOrderPreserved:true,escapeRestoresPositions:true};
 }
 
 const subpath='/ha-ui/';

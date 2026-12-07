@@ -688,6 +688,7 @@ describe('Dashboard card transfer', () => {
 
   it('retargets a captured drag before a card, appends in a panel gap and cancels outside the view', async () => {
     const {view, a, b} = await setup();
+    b.style.setProperty('--vyp-ha-motion-duration', '0ms');
     await expect.poll(() => Number.parseInt(getComputedStyle(view.shadowRoot!.querySelector('.view')!).getPropertyValue('--columns'))).toBe(1);
     const transfer = vi.fn<(event: HTMLElementEventMap['ha-section-card-transfer-request']) => void>();
     view.addEventListener('ha-section-card-transfer-request', transfer);
@@ -702,29 +703,45 @@ describe('Dashboard card transfer', () => {
     }));
     const before = b.shadowRoot!.querySelector('[data-order-id="lights"]')!;
     const fixed = b.shadowRoot!.querySelector('.cell')!;
+    const original = position(b);
+    const anchor = at(before);
+    const placeholder = () => b.shadowRoot!.querySelector<HTMLElement>('.transfer-placeholder');
     source.click();
     emit('pointerdown');
-    emit('pointermove', at(before));
-    expect(before.hasAttribute('data-transfer-target')).toBe(true);
-    await view.updateComplete;
+    emit('pointermove', anchor);
+    await Promise.all([view.updateComplete, b.updateComplete]);
+    expect(placeholder()?.getAttribute('aria-hidden')).toBe('true');
+    expect(before.getBoundingClientRect().top).toBeGreaterThan(anchor.clientY);
+    expect(b.state.items.map(item => item.id)).toEqual(['fixed', 'lights']);
+    expect(transfer).not.toHaveBeenCalled();
     expect(view.shadowRoot!.querySelector('.transfer-destination')).toBeNull();
+    emit('pointermove', anchor);
+    await b.updateComplete;
+    expect(placeholder()!.getBoundingClientRect().top).toBeLessThan(before.getBoundingClientRect().top);
     emit('pointermove', at(source));
-    expect(before.hasAttribute('data-transfer-target')).toBe(false);
+    await b.updateComplete;
+    expect(placeholder()).toBeNull();
+    expect(position(b)).toEqual(original);
     emit('pointermove', at(fixed));
-    expect(before.hasAttribute('data-transfer-target')).toBe(false);
-    expect(view.shadowRoot!.querySelector('[data-transfer-target]')?.getAttribute('data-transfer-panel')).toBe('kitchen');
+    await b.updateComplete;
+    expect(placeholder()!.getBoundingClientRect().top).toBeGreaterThan(before.getBoundingClientRect().top);
     emit('pointerup', at(fixed));
     expect(transfer.mock.lastCall?.[0].detail.beforeCardId).toBeNull();
+    await b.updateComplete;
     emit('pointerdown');
-    emit('pointermove', at(before));
-    emit('pointerup', at(before));
+    emit('pointermove', anchor);
+    await b.updateComplete;
+    emit('pointerup', anchor);
     expect(transfer.mock.lastCall?.[0].detail.beforeCardId).toBe('lights');
+    await b.updateComplete;
     emit('pointerdown');
-    emit('pointermove', at(before));
+    emit('pointermove', anchor);
     emit('pointermove', {clientX:-10, clientY:-10});
     emit('pointerup', {clientX:-10, clientY:-10});
     expect(transfer).toHaveBeenCalledTimes(2);
-    expect(before.hasAttribute('data-transfer-target')).toBe(false);
+    await b.updateComplete;
+    expect(placeholder()).toBeNull();
+    expect(position(b)).toEqual(original);
     const overlay = document.createElement('div');
     const {clientX, clientY} = at(before);
     overlay.style.cssText = `position:fixed; z-index:10; left:${clientX - 2}px; top:${clientY - 2}px; width:12px; height:12px;`;
@@ -776,6 +793,40 @@ describe('Dashboard card transfer', () => {
     expect(transfer).not.toHaveBeenCalled();
   });
 
+  it.each(['grid', 'masonry'] as const)('reserves the compact size of an automatic card in an empty %s section', async layout => {
+    const {view, a, b} = await setup();
+    view.style.width = '360px';
+    a.state = sectionsState({items: [{...hero, rows: 0, columns: 8, compactColumns: 6}]});
+    b.state = sectionsState({layout});
+    const content = document.createElement('div');
+    content.slot = hero.id;
+    content.style.blockSize = '67.5px';
+    a.append(content);
+    await Promise.all([view.updateComplete, a.updateComplete, b.updateComplete]);
+    const handle = a.shadowRoot!.querySelector('button')!;
+    const source = handle.closest('.cell')!.getBoundingClientRect();
+    const panel = view.shadowRoot!.querySelector('[data-transfer-panel=kitchen]')!.getBoundingClientRect();
+    const transfer = vi.fn();
+    view.addEventListener('ha-section-card-transfer-request', transfer);
+    vi.spyOn(handle, 'setPointerCapture').mockImplementation(() => {});
+    handle.dispatchEvent(new PointerEvent('pointerdown', {pointerId: 7, isPrimary: true,
+      clientX: source.x + 8, clientY: source.y + 8}));
+    handle.dispatchEvent(new PointerEvent('pointermove', {pointerId: 7, isPrimary: true,
+      clientX: panel.x + 8, clientY: panel.y + 8}));
+    await b.updateComplete;
+    const placeholder = b.shadowRoot!.querySelector('.transfer-placeholder')!;
+    const bounds = placeholder.getBoundingClientRect();
+    expect(bounds.width).toBeCloseTo(source.width, 1);
+    expect(bounds.height).toBeCloseTo(source.height, 1);
+    expect(b.state.items).toEqual([]);
+    b.state = sectionsState({layout, items: [lights]});
+    await Promise.all([b.updateComplete, a.updateComplete]);
+    expect(placeholder.isConnected).toBe(false);
+    expect(handle.getAttribute('aria-pressed')).toBe('false');
+    expect(a.shadowRoot!.activeElement).toBe(handle);
+    expect(transfer).not.toHaveBeenCalled();
+  });
+
   it('restores a local preview before committing a transfer to another section', async () => {
     const {view, a, b} = await setup();
     a.style.setProperty('--vyp-ha-motion-duration','0ms');
@@ -802,9 +853,9 @@ describe('Dashboard card transfer', () => {
     expect(position(a)[0].y).toBeGreaterThan(original[0].y);
     const outside = at(otherTarget);
     emit('pointermove',outside);
-    await a.updateComplete;
+    await Promise.all([a.updateComplete, b.updateComplete]);
     expect(position(a)).toEqual(original);
-    expect(otherTarget.hasAttribute('data-transfer-target')).toBe(true);
+    expect(b.shadowRoot!.querySelector('.transfer-placeholder')).not.toBeNull();
     emit('pointerup',outside);
     expect(local).not.toHaveBeenCalled();
     expect(transfer).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({detail:{

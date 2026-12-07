@@ -141,8 +141,14 @@ into each participating slot, either directly or through light-DOM wrappers.
 A visible card with a `reorderLabel` can move across these sections, including
 from a section with a single card and into an empty section.
 
-Drag the card handle onto another section. A drop onto a movable card inserts
-before it. A drop elsewhere in the destination section appends the card.
+Drag the card handle onto another section. Its grid or masonry layout opens
+a space at the proposed insertion point. The space uses the card's spans,
+including its compact span. For a fit-to-content card it uses the measured
+height in the source section. Existing cards move visually during this
+preview, and the app keeps the original nodes and reading order until it
+accepts the request. Moving out of the destination or pressing Escape clears
+the space. A drop onto the position of a movable card inserts before it.
+A drop elsewhere in the destination section appends the card.
 You can also activate the source handle with a tap, Enter or Space, then
 activate a destination card handle or the section's destination button.
 Use Tab or Shift+Tab to reach those controls and Escape to cancel.

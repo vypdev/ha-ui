@@ -5,7 +5,7 @@ import {componentCohort} from '../cohort.js';
 import {MAX_SECTION_ITEMS, placeSectionCards, SECTION_COLUMNS, sectionsState, sectionsViewState,
   type SectionCardTransferRequest, type SectionCreateRequest, type SectionItem, type SectionsViewItem,
   type SectionsReorderRequest, type SectionsState, type SectionsViewState} from '../sections-contracts.js';
-import {SectionsOrder, sectionsOrderStyles} from './sections-order.js';
+import {SectionsOrder, sectionsOrderStyles, snapshotSectionSlots} from './sections-order.js';
 export {HaSectionSizePicker, registerSectionSizePicker, type SectionSizeEvent} from './section-size-picker.js';
 export {HaSectionCardEditor, registerSectionCardEditor, type SectionCardEditorEvent} from './section-card-editor.js';
 import {markComponent, registerComponent} from './registration.js';
@@ -16,6 +16,17 @@ export type SectionCardTransferEvent = CustomEvent<SectionCardTransferRequest>;
 export type SectionCreateEvent = CustomEvent<SectionCreateRequest>;
 // Compatible package copies can independently register the view and its sections.
 const sectionOrder = Symbol.for('@vypdev/ha-ui/section-order/' + componentCohort.fingerprint);
+const sectionTransferPreview = Symbol.for('@vypdev/ha-ui/section-transfer-preview/' + componentCohort.fingerprint);
+
+interface IncomingCard {
+  item: SectionItem;
+  height: number;
+  beforeCardId: string | null;
+}
+
+function cardSize(item: SectionItem) {
+  return {'--columns': String(item.columns), '--compact-columns': String(item.compactColumns), '--rows': String(item.rows)};
+}
 
 export class HaSections extends LitElement {
   static properties = {state: {attribute: false, noAccessor: true}};
@@ -43,14 +54,24 @@ export class HaSections extends LitElement {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       min-inline-size: 0;
-      min-block-size: max(0px, calc(var(--rows) *
+      --minimum-card-height: max(0px, calc(var(--rows) *
         (var(--ha-section-grid-row-height, 56px) + var(--ha-section-grid-row-gap, 8px)) -
         var(--ha-section-grid-row-gap, 8px)));
+      min-block-size: var(--minimum-card-height);
       grid-column: span min(var(--span), var(--tracks));
       grid-row: span max(1, var(--rows));
       overflow-wrap: anywhere;
     }
     .cell[hidden] {display: none;}
+    .transfer-placeholder {
+      min-block-size: max(var(--minimum-card-height), var(--incoming-card-height));
+      border-radius: var(--ha-card-border-radius, var(--ha-border-radius-lg, 12px));
+      outline: none;
+      box-shadow: 0 0 0 2px var(--primary-color, #03a9f4);
+      background: color-mix(in srgb, var(--primary-color, #03a9f4) 25%, transparent);
+      opacity: .4;
+      pointer-events: none;
+    }
     .sections:not([data-masonry]) .cell[data-sized] {
       --_tile-fixed-info-gap: 2px;
       --_tile-fixed-info-primary-min-height: var(--ha-space-8, 32px);
@@ -79,6 +100,13 @@ export class HaSections extends LitElement {
   readonly [sectionOrder] = new SectionsOrder(this, () => this.state.items, 'ha-section-cards-reorder-request');
   #observer: ResizeObserver | undefined;
   #placementFrame = 0;
+  #incoming: IncomingCard | null = null;
+
+  [sectionTransferPreview](incoming: IncomingCard | null): void {
+    this[sectionOrder].layoutWillChange();
+    this.#incoming = incoming;
+    this.requestUpdate();
+  }
 
   get state(): SectionsState {return this.#state;}
 
@@ -147,22 +175,23 @@ export class HaSections extends LitElement {
     const order = this[sectionOrder];
     const editable = order.enabled, destination = order.targetId;
     const previewPositions = order.previewPositions, dragged = order.draggedId;
+    const incoming = this.#incoming;
+    const insertion = items.findIndex(item => item.id === incoming?.beforeCardId);
     return html`
       ${editable ? order.assistance(reorderInstructions) : nothing}
       <div class="sections" part="sections" role=${label ? 'region' : nothing}
         aria-label=${label || nothing} ?data-masonry=${layout === 'masonry'} style=${styleMap({'--section-tracks': String(columns)})}>
         ${layout === 'masonry' ? html`<span aria-hidden="true" class="row-gap"></span>` : nothing}
-        ${repeat(items, item => item.id, item => html`
+        ${repeat(items, item => item.id, (item, index) => html`
           <div class="cell" part="card" ?hidden=${item.hidden} ?data-sized=${item.rows > 0}
             data-order-id=${editable && item.reorderLabel && !item.hidden ? item.id : nothing} ?data-order-target=${item.id === destination}
             data-order-position ?data-order-dragged=${item.id === dragged}
-            style=${styleMap({
-            '--columns': String(item.columns),
-            '--compact-columns': String(item.compactColumns),
-            '--rows': String(item.rows),
-            order: previewPositions?.get(item.id),
+            style=${styleMap({...cardSize(item),
+            order: incoming && insertion >= 0 && index >= insertion ? '2' : previewPositions?.get(item.id),
           })}>${editable ? order.handle(item) : nothing}<slot name=${item.id}></slot></div>
         `)}
+        ${incoming ? html`<div class="cell transfer-placeholder" data-transfer-target aria-hidden="true"
+          style=${styleMap({...cardSize(incoming.item), order: '1', '--incoming-card-height': `${incoming.height}px`})}></div>` : nothing}
       </div>
     `;
   }
@@ -251,6 +280,8 @@ export class HaSectionsView extends LitElement {
   #projection?: MutationObserver;
   #transferSections = new Map<string, TransferSection>();
   #selectedCard: {group: TransferSection; id: string; dragging: boolean} | null = null;
+  #transferSlots = new Map<TransferSection, ReturnType<typeof snapshotSectionSlots>>();
+  #incoming: {group: TransferSection; beforeCardId: string | null} | null = null;
   #transferMarker: HTMLElement | null = null;
 
   get #creationLabels() {
@@ -358,11 +389,23 @@ export class HaSectionsView extends LitElement {
 
   #clearTransfer(): void {
     this.#selectedCard = null;
-    this.#markTransfer(null);
+    this.#clearPointerDestination();
+    this.#transferSlots.clear();
     this.requestUpdate();
   }
 
+  #clearIncomingCard(): void {
+    this.#incoming?.group.section[sectionTransferPreview](null);
+    this.#incoming = null;
+  }
+
+  #clearPointerDestination(): void {
+    this.#clearIncomingCard();
+    this.#markTransfer(null);
+  }
+
   #markTransfer(element: HTMLElement | null): void {
+    if (this.#transferMarker === element) return;
     this.#transferMarker?.removeAttribute('data-transfer-target');
     this.#transferMarker = element;
     element?.setAttribute('data-transfer-target', '');
@@ -374,28 +417,47 @@ export class HaSectionsView extends LitElement {
       && group.section.state.items.length < MAX_SECTION_ITEMS && !group.section.state.items.some(item => item.id === source.id);
   }
 
-  #pointTransfer({clientX, clientY}: PointerEvent, commit: boolean): boolean {
+  #pointTransfer(event: PointerEvent, commit: boolean): boolean {
+    const {clientX, clientY} = event;
     const root = this.getRootNode() as Document | ShadowRoot;
     if (root.elementFromPoint(clientX, clientY)?.closest('vyp-ha-sections-view') !== this) {
-      this.#markTransfer(null);
+      this.#clearPointerDestination();
       return false;
     }
     const hits = this.shadowRoot!.elementsFromPoint(clientX, clientY);
     const create = hits[0]?.closest<HTMLButtonElement>('.create-section');
     if (create && this.#creationLabels) {
       if (commit) this.#requestCreation();
-      else this.#markTransfer(create);
+      else {
+        this.#clearIncomingCard();
+        this.#markTransfer(create);
+      }
       return true;
     }
     const group = [...this.#transferSections.values()].find(entry => hits.includes(entry.panel) && this.#canReceive(entry));
     if (!group) {
-      this.#markTransfer(null);
+      this.#clearPointerDestination();
       return false;
     }
-    const card = group.section.shadowRoot?.elementsFromPoint(clientX, clientY)
-      .find((element): element is HTMLElement => element instanceof HTMLElement && element.hasAttribute('data-order-id'));
-    if (commit) return this.#requestTransfer(group, card?.dataset.orderId ?? null);
-    this.#markTransfer(card ?? group.panel);
+    const surface = group.section.shadowRoot!.querySelector<HTMLElement>('.sections')!;
+    let hit = this.#transferSlots.get(group);
+    if (!hit) {
+      hit = snapshotSectionSlots(surface);
+      this.#transferSlots.set(group, hit);
+    }
+    const beforeCardId = hit(event) ?? null;
+    if (commit) return this.#requestTransfer(group, beforeCardId);
+    this.#markTransfer(null);
+    if (this.#incoming?.group === group && this.#incoming.beforeCardId === beforeCardId) return true;
+    if (this.#incoming?.group !== group) this.#clearIncomingCard();
+    const source = this.#selectedCard!;
+    const item = source.group.section.state.items.find(entry => entry.id === source.id)!;
+    const style = getComputedStyle(cardHandle(source.group.section, source.id)!.closest('.cell')!);
+    const blockSize = Number.parseFloat(style.blockSize);
+    // Let the destination's row tokens size fixed cards unless their content needs more room.
+    const height = blockSize > Number.parseFloat(style.minBlockSize) ? blockSize : 0;
+    group.section[sectionTransferPreview]({item, height, beforeCardId});
+    this.#incoming = {group, beforeCardId};
     return true;
   }
 
