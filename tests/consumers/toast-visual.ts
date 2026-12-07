@@ -11,6 +11,7 @@ const views: readonly View[] = [
   {id:'offset',bottomOffset:32},
   {id:'narrow',narrow:true},
   {id:'inline',inline:true},
+  {id:'narrow-inline',inline:true,narrow:true},
   {id:'rtl',rtl:true},
 ];
 
@@ -24,10 +25,10 @@ async function arrange(page:Page,reference:boolean,view:View){
     const root=document.documentElement;
     root.style.height=height+'px';
     root.style.setProperty('--scale-direction',view.rtl?'-1':'1');
-    root.style.setProperty('--safe-width','100vw');
     const fixture=document.getElementById('fixture')!;
     fixture.style.display='block';
     if(view.inline)fixture.style.width='min(660px,100%)';
+    root.style.setProperty('--safe-width',view.inline&&view.narrow?fixture.clientWidth+'px':'100vw');
     const host=document.createElement(reference?'ha-toast':'vyp-ha-toast') as HaToast&{show:()=>Promise<void>};
     host.style.setProperty('--ha-animation-duration-fast','0ms');
     host.style.setProperty('--vyp-ha-motion-duration','0ms');
