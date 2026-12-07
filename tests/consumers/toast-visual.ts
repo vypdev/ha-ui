@@ -25,10 +25,11 @@ async function arrange(page:Page,reference:boolean,view:View){
     const root=document.documentElement;
     root.style.height=height+'px';
     root.style.setProperty('--scale-direction',view.rtl?'-1':'1');
+    root.style.setProperty('--safe-width','100vw');
+    document.body.style.paddingInline=view.inline&&view.narrow?'0px':'';
     const fixture=document.getElementById('fixture')!;
     fixture.style.display='block';
     if(view.inline)fixture.style.width='min(660px,100%)';
-    root.style.setProperty('--safe-width',view.inline&&view.narrow?fixture.clientWidth+'px':'100vw');
     const host=document.createElement(reference?'ha-toast':'vyp-ha-toast') as HaToast&{show:()=>Promise<void>};
     host.style.setProperty('--ha-animation-duration-fast','0ms');
     host.style.setProperty('--vyp-ha-motion-duration','0ms');
@@ -53,6 +54,7 @@ async function visual(original:Page,candidate:Page,output:string,engine:string,t
     const frames=await transientFrames(reference,installed,output,'toast',engine,theme,view.id,{expected,actual});
     assert.deepEqual(actual,expected);
     assert.equal(actual.scroll,actual.viewport);
+    if(view.inline&&view.narrow)assert.equal(actual.width,actual.viewport);
     return {engine,theme,state:view.id,expected,actual,...frames};
   }));
   return receipts;
