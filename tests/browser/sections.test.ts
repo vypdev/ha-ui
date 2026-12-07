@@ -990,6 +990,7 @@ describe('Dashboard drag edge scrolling', () => {
 
   it('updates a standalone card reorder after scrolling beyond its first visible row', async () => {
     const {inner, scope, bounds, edge} = panes();
+    inner.style.overscrollBehaviorY = 'contain';
     const section = document.createElement('vyp-ha-sections');
     section.style.setProperty('--vyp-ha-motion-duration', '0ms');
     section.state = sectionsState({items: ['first','middle','last'].map(id=>({id, rows:3, reorderLabel:'Move '+id}))});
@@ -1003,7 +1004,7 @@ describe('Dashboard drag edge scrolling', () => {
     }));
     emit('pointerdown',x+8,y+8);
     emit('pointermove',bounds.x+90,edge.clientY);
-    await expect.poll(() => section.shadowRoot!.querySelector('[data-order-target]')?.getAttribute('data-order-id')).toBe('middle');
+    await expect.poll(() => section.shadowRoot!.querySelector('[data-order-target]')?.getAttribute('data-order-id')).toBe('last');
     const scrolled = inner.scrollTop;
     expect(scrolled).toBeGreaterThan(0);
     emit('pointercancel',bounds.x+90,edge.clientY);

@@ -28,6 +28,8 @@ export const sectionsOrderStyles = css`
     background: var(--ha-color-fill-primary-quiet-hover, #03a9f41a);
   }
   .reorder-handle svg { inline-size: 20px; block-size: 20px; fill: currentColor; }
+  /* A moving card or section must not pull the scroll position along with it. */
+  [data-order-id] { overflow-anchor: none; }
   [data-order-target], [data-transfer-target] { outline: 2px dashed var(--primary-color, #03a9f4); outline-offset: -2px; }
   [data-order-dragged] { opacity: .8; }
   .reorder-assistance {

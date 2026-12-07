@@ -195,8 +195,28 @@ async function sectionReordering(page: Page, origin: string) {
  await preview(group,'heading','climate-tile');
  await preview(view,'climate','lighting');
  await preview(group,'climate-tile','heading',other);
+ await view.evaluate(element=>{
+  const pane=document.createElement('div');
+  pane.id='section-scroll-pane';
+  pane.style.cssText='block-size:240px;overflow:auto;scrollbar-width:none;overscroll-behavior:contain';
+  element.before(pane);
+  pane.append(element);
+ });
+ const pane=page.locator('#section-scroll-pane');
+ const source=await view.getByRole('button',{name:'Move climate',exact:true}).boundingBox();
+ const destination=await view.locator('[data-order-id="security"]').boundingBox();
+ const viewport=await pane.boundingBox();
+ assert.ok(source&&destination&&viewport&&destination.y>viewport.y+viewport.height);
+ await page.mouse.move(source.x+source.width/2,source.y+source.height/2);
+ await page.mouse.down();
+ await page.mouse.move(viewport.x+viewport.width/2,viewport.y+viewport.height-26,{steps:6});
+ await view.locator('[data-order-id="security"][data-order-target]').waitFor();
+ assert.ok(await pane.evaluate(element=>element.scrollTop)>0);
+ await page.keyboard.press('Escape');
+ await page.mouse.up();
+ assert.equal(await view.locator('[data-order-target]').count(),0);
  return {cardsReflowBeforeDrop:true,sectionsReflowBeforeDrop:true,receivingSectionReflowsBeforeDrop:true,
-  readingOrderPreserved:true,escapeRestoresPositions:true};
+  readingOrderPreserved:true,escapeRestoresPositions:true,sectionsAutoScrollUnderHeldPointer:true};
 }
 
 const subpath='/ha-ui/';
