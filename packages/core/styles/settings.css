@@ -1,0 +1,20 @@
+.ha-settings-page {
+  --_settings-gutter: var(--ha-content-gutter, var(--ha-space-4, 16px));
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--ha-space-6, 24px);
+  inline-size: 100%;
+  max-inline-size: calc(var(--ha-content-width-narrow, 720px) + 2 * var(--_settings-gutter));
+  margin-inline: auto;
+  padding: var(--ha-space-7, 28px) var(--_settings-gutter) 0;
+}
+
+.ha-settings-page > * {
+  min-inline-size: 0;
+}
+
+.ha-settings-fields {
+  display: grid;
+  gap: var(--ha-space-4, 16px);
+  min-inline-size: 0;
+}

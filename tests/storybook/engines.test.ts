@@ -753,7 +753,23 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     await visit(page,origin,'composition-settings--narrow','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
     await page.getByRole('textbox',{name:'Nombre de la aplicación',exact:true}).waitFor();
     assert.equal(await page.locator('vyp-ha-form-row').first().evaluate(host=>getComputedStyle(host.shadowRoot!.querySelector('.row')!).flexDirection),'column');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
-    const settings={nativeControlledField:true,nativeFormSubmission:true,narrow320:true,localizedSpanishDark:true};
+    await page.setViewportSize({width:1280,height:844});
+    await visit(page,origin,'composition-general-settings--default','&globals=locale:es;theme:dark;width:wide;motion:reduced');
+    const settingsCards=page.locator('vyp-ha-card[data-settings-card]');
+    await settingsCards.last().getByRole('heading',{name:'Región',exact:true}).waitFor();
+    const cardWidths=()=>settingsCards.evaluateAll(cards=>cards.map(card=>card.getBoundingClientRect().width));
+    assert.deepEqual(await cardWidths(),[720,720,720]);
+    await page.setViewportSize({width:360,height:844});
+    assert.deepEqual(await cardWidths(),[328,328,328]);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    const region=page.locator('vyp-ha-card[data-settings-card="region"]');
+    await region.getByRole('radio',{name:'Fahrenheit, libras',exact:true}).click();
+    await region.getByRole('button',{name:'Guardar',exact:true}).click();
+    const conversion=page.getByRole('alertdialog',{name:'¿Actualizar las unidades existentes?',exact:true});
+    await conversion.getByRole('button',{name:'Actualizar',exact:true}).click();
+    await page.locator('vyp-ha-toast').getByRole('status').filter({hasText:'Ajustes de región guardados.'}).waitFor();
+    const settings={nativeControlledField:true,nativeFormSubmission:true,narrow320:true,localizedSpanishDark:true,
+      generalCards:[720,328],regionalConfirmation:true};
 
     await visit(page,origin,'feedback-progress--indeterminate','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
     const bar=page.getByRole('progressbar',{name:'Progreso de importación',exact:true});

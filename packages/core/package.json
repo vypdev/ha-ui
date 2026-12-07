@@ -193,6 +193,10 @@
       "types": "./styles/registry.d.ts",
       "default": "./styles/registry.css"
     },
+    "./settings.css": {
+      "types": "./styles/settings.d.ts",
+      "default": "./styles/settings.css"
+    },
     "./fonts.css": {
       "types": "./styles/fonts.d.ts",
       "default": "./styles/fonts.css"

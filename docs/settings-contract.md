@@ -40,38 +40,24 @@ footer outside the card.
 
 ### General settings page
 
-Place the name, location and region cards in `.ha-settings-page` inside the
-application's content area. Use `.ha-settings-fields` inside the body of the
-region card. This keeps the page's spacing separate from each card's body
-padding and lets the fields wrap as their translated labels grow.
+Import the layout stylesheet alongside your theme.
 
-```css
-.ha-settings-page {
-  box-sizing: border-box;
-  display: grid;
-  gap: var(--ha-space-6);
-  inline-size: 100%;
-  max-inline-size: calc(720px + 2 * var(--ha-space-4));
-  margin-inline: auto;
-  padding: var(--ha-space-7) var(--ha-space-4) 0;
-}
-
-.ha-settings-page > * {
-  min-inline-size: 0;
-}
-
-.ha-settings-fields {
-  display: grid;
-  gap: var(--ha-space-4);
-  min-inline-size: 0;
-}
+```ts
+import '@vypdev/ha-ui/theme.css';
+import '@vypdev/ha-ui/settings.css';
 ```
+
+Place the name, location and region cards in `.ha-settings-page` inside the
+application's content area. Use `.ha-settings-fields` in the region card body.
+The layout reads `--ha-content-width-narrow` and `--ha-content-gutter` from the
+surrounding application. Its standalone defaults are 720 px and 16 px.
 
 An application-supplied location preview can occupy a 200 px tall slot in the
 location card. Its map, data and Edit action belong to the application. The
-measured General settings page uses a 720 px card limit, 16 px gutters and
-24 px gaps. Use the corresponding dimensions when targeting a Home Assistant
-frontend with a different page layout. [General settings measurements](evidence/native-ui-kit.json)
+[General settings composition](../stories/settings-general.example.ts) shows
+independent name and region saves, a location draft and the confirmation for
+converting units of existing entities. The example uses its own data and save
+handler. [General settings measurements](evidence/native-ui-kit.json)
 
 Use a [RadioGroup with option cards](radio-contract.md#option-cards) for choices
 with supporting text, such as the regional unit system. The application supplies

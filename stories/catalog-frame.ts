@@ -14,6 +14,7 @@ export const catalogFrame:Decorator=(Story,context)=>{
     @font-face {font-family:Roboto;font-style:normal;font-weight:500;font-display:block;src:url(${mediumFont}) format("woff2");}
     @font-face {font-family:Noto;font-style:normal;font-weight:400;font-display:block;src:url(${arabicFont}) format("truetype");unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF;}
     .catalog-frame {box-sizing:border-box;width:100%;margin:0 auto;padding:16px;min-height:160px;font:400 14px/1.4 Roboto,Noto,sans-serif;-webkit-font-smoothing:var(--ha-font-smoothing,antialiased);-moz-osx-font-smoothing:grayscale;color:var(--primary-text-color);background:var(--card-background-color);}
+    .catalog-frame[data-full-bleed] {padding:0;background:var(--secondary-background-color);}
     .catalog-frame[data-motion=reduced] {--vyp-ha-motion-duration:0ms;}
     @media(prefers-reduced-motion:reduce){.catalog-frame {--vyp-ha-motion-duration:0ms;}}
     /* Explicit accessible demo accents; original HA palettes are measured independently. */
@@ -29,6 +30,6 @@ export const catalogFrame:Decorator=(Story,context)=>{
     .example-content {padding:16px 0;} .example-content h2 {font-size:20px;margin:0 0 8px;} .example-content p {margin:0;}
     .example-form {display:grid;gap:16px;} .example-actions {display:flex;flex-wrap:wrap;gap:8px;}
     .example-actions > button {min-height:44px;padding:8px 16px;font:inherit;}
-  </style><${frameTag} class="catalog-frame" lang=${settings.locale} data-theme=${settings.theme} data-motion=${settings.motion}
+  </style><${frameTag} class="catalog-frame" lang=${settings.locale} data-theme=${settings.theme} data-motion=${settings.motion} ?data-full-bleed=${context.parameters.fullBleed}
     style=${styleMap({...catalogPalettes[settings.theme],maxWidth:settings.width+'px'})}>${Story()}</${frameTag}>`;
 };
