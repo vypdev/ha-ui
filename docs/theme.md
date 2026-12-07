@@ -90,6 +90,10 @@ placeholder role adapts neutral hint text for the accessible profile; explicit
 resting and hovered form surfaces. Actual state/background
 measurements determine the supported contrast claim.
 
+For an embedded light theme with a legacy accent, see the scoped profile
+example and the foreground and surface tokens for each variant.
+[Legacy Home Assistant button themes](button-contract.md#legacy-home-assistant-themes)
+
 `data-vyp-ha-motion="reduced"` disables smooth scrolling and pauses local spinners.
 System reduced motion applies regardless of the attribute. Status labels remain
 available when animation is paused. No animation is needed to understand state.
