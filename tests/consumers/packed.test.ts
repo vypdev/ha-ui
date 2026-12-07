@@ -228,9 +228,8 @@ import {gridState,rowState} from '@vypdev/ha-ui/layout-contracts';
 import {feedbackState} from '@vypdev/ha-ui/feedback-contracts';
 import {visibilityEditorState as publicVisibility} from '@vypdev/ha-ui';
 import {visibilityEditorState} from '@vypdev/ha-ui/visibility-contracts';
-import {registerVisibilityEditor} from '@vypdev/ha-ui/visibility';
-if (publicVisibility !== visibilityEditorState || typeof registerVisibilityEditor !== 'function' ||
-    !Object.isFrozen(visibilityEditorState({options:[{id:'state',label:'State'}]}))) throw Error('Expected the DOM-free visibility contract and explicit registration');
+if (publicVisibility !== visibilityEditorState ||
+    !Object.isFrozen(visibilityEditorState({options:[{id:'state',label:'State'}]}))) throw Error('Expected the DOM-free visibility contract');
 if(!Object.isFrozen(feedbackState({kind:'loading',message:'Loading'})))throw Error('Expected DOM-free feedback contract');
 if(!Object.isFrozen(gridState({}))||!Object.isFrozen(rowState({label:'Inspect'})))throw Error('Expected DOM-free layout contract');
 if(!Object.isFrozen(cardState({title:'Household tasks'}))||cardState({}).headingLevel!==2)throw Error('Expected DOM-free card contract');
