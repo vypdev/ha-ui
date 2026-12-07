@@ -93,7 +93,7 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
         ${renderConfiguredTile(configuration.config, locale, model[port], state => update({...model, [port]: state}))}
       </vyp-ha-sections>`;
     };
-    return html`<section data-vyp-ha-context="standalone" data-vyp-ha-theme=${theme} data-vyp-ha-motion=${motion}
+    return html`<section data-vyp-ha-context="standalone" data-vyp-ha-profile="accessible" data-vyp-ha-theme=${theme} data-vyp-ha-motion=${motion}
       lang=${locale} dir=${args.rtl ? 'rtl' : nothing}>
       ${tile(saved, 'dashboard')}
       <vyp-ha-button .state=${buttonState({label: text.edit, variant: 'primary'})}

@@ -295,5 +295,6 @@ entity picker with three disclosures for content, interactions, and features.
 It uses the integration's inventory to resolve the tile name, icon, entity
 picture and availability of features. Configuration changes update the draft
 preview. Save accepts the draft and Cancel restores the previously accepted
-configuration. The example uses simulated entities and actions. Integration
-apps provide the current entity states and handle the tile and feature requests.
+configuration. The example uses simulated entities and actions and applies the
+accessible theme profile to the editor. Integration apps provide the current
+entity states and handle the tile and feature requests.
