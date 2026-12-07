@@ -227,6 +227,18 @@ using full rasterization matched on the first Tab. The default 16 px first
 frame and physical GPU qualification remain open.
 [Fractional-scale measurements](evidence/ha-chip-fractional-first-tab.json)
 
+The December replay used Chromium's Page zoom setting in a fresh desktop
+profile. The 16px Assist Chip matched all 16 first-Tab comparisons at each of
+100%, 150% and 200%, and 12 of 16 at 125%. All four differences were the same
+RTL pixel in light and dark, with a peak of two RGB levels per channel. The
+same pixel changed when only the display scale was set to 1.25. In each
+unequal pair the installed first frame was identical to Home Assistant's frame
+after pointer exit. Both full-raster diagnostics and every keyboard reentry
+matched exactly. The 10px radius used in Entities matched all 16 first-Tab
+frames at 125% with default rasterization. The replay used SwiftShader and
+leaves physical Linux GPU behavior open.
+[Page zoom evidence](evidence/ha-chip-native-page-zoom.json)
+
 The pinned [original chips](https://github.com/home-assistant/frontend/tree/20261028.8/src/components/chips)
 mutate filter selection before dispatch and remove their own host after an
 accepted removal. The SDK keeps those operations application-owned. The original
