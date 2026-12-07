@@ -20,8 +20,16 @@ test('empty construction, canonical registration and invalid replacement preserv
  const{menu}=await mount(),accepted=menu.state;expect(()=>{menu.state={} as typeof accepted&{};}).toThrow(MenuInputError);expect(menu.state).toBe(accepted);expect(opened(menu)).toBe(false);expect(trigger(menu).getAttribute('aria-haspopup')).toBe('menu');
 });
 test('the actual native trigger controls the real menu and ArrowDown opens with first enabled focus',async()=>{
- const{menu,requests}=await mount();trigger(menu).focus();await userEvent.keyboard('{ArrowDown}');await settled(menu);expect(opened(menu)).toBe(true);expect(active(menu)).toBe('one');expect(trigger(menu).ariaExpanded).toBe('true');expect(trigger(menu).ariaControlsElements).toEqual([surface(menu)]);expect(requests.map(event=>event.detail)).toEqual([{open:true,reason:'keyboard'}]);expect(Object.isFrozen(requests[0].detail)&&requests[0].cancelable&&requests[0].composed&&requests[0].bubbles).toBe(true);
+ const{menu,requests}=await mount();
+ const icon=menu.shadowRoot!.querySelector('[data-trigger]')!;
+ const background=()=>getComputedStyle(icon,'::after');
+ expect(icon.matches(':hover')).toBe(false);
+ expect(background().content).toBe('none');
+ trigger(menu).focus();await userEvent.keyboard('{ArrowDown}');await settled(menu);expect(opened(menu)).toBe(true);expect(active(menu)).toBe('one');expect(trigger(menu).ariaExpanded).toBe('true');expect(trigger(menu).ariaControlsElements).toEqual([surface(menu)]);expect(requests.map(event=>event.detail)).toEqual([{open:true,reason:'keyboard'}]);expect(Object.isFrozen(requests[0].detail)&&requests[0].cancelable&&requests[0].composed&&requests[0].bubbles).toBe(true);
+ expect(background().content).toBe('""');
+ expect(background().opacity).toBe('0.1');
  await userEvent.keyboard('{Escape}');await settled(menu);expect(menu.state!.open).toBe(false);expect(opened(menu)).toBe(false);expect((trigger(menu).getRootNode() as ShadowRoot).activeElement).toBe(trigger(menu));expect(requests.at(-1)!.detail.reason).toBe('escape');
+ expect(background().content).toBe('none');
 });
 test('ArrowUp, arrows, Home and End wrap and skip disabled entries without activating them',async()=>{
  const{menu,selects}=await mount();trigger(menu).focus();await userEvent.keyboard('{ArrowUp}');await settled(menu);expect(active(menu)).toBe('last');await userEvent.keyboard('{ArrowDown}');await settled(menu);expect(active(menu)).toBe('one');await userEvent.keyboard('{ArrowDown}');await settled(menu);expect(active(menu)).toBe('link');await userEvent.keyboard('{ArrowUp}');await settled(menu);expect(active(menu)).toBe('one');await userEvent.keyboard('{End}');expect(active(menu)).toBe('last');await userEvent.keyboard('{Home}');expect(active(menu)).toBe('one');expect(selects).toEqual([]);expect(menu.shadowRoot!.querySelectorAll('[data-item][tabindex="0"]')).toHaveLength(1);

@@ -17,7 +17,7 @@ export class HaMenu extends LitElement {
  static properties={state:{attribute:false,noAccessor:true}};
  static styles=css`
   :host{display:inline-block;vertical-align:middle;}
-  vyp-ha-icon-button[data-menu-open]::after{opacity:.1;}
+  vyp-ha-icon-button[data-menu-open]:not([data-unavailable])::after{content:"";}
   .popup{box-sizing:border-box;position:absolute;isolation:isolate;inset:auto;width:max-content;max-width:var(--vyp-ha-transient-width,calc(100vw - 20px));margin:0;padding:0;border:0;background:transparent;color:inherit;overflow:visible;z-index:200;}
   .popup:not(:popover-open){display:none;}
   .menu{box-sizing:border-box;display:flex;flex-direction:column;width:max-content;max-height:inherit;max-width:min(var(--vyp-ha-transient-width,calc(100vw - 20px)),calc(var(--safe-width,100vw) - var(--ha-space-5,20px)));margin:0;padding:var(--ha-space-1,4px);border:1px solid var(--ha-color-border-neutral-quiet,var(--divider-color,#d5d5d5));border-radius:var(--ha-border-radius-md,8px);background:var(--card-background-color,#fff);color:var(--primary-text-color,#212121);box-shadow:var(--ha-box-shadow-m,0 3px 6px -1px #0000000d,0 8px 16px -2px #0000001a);font-family:var(--vyp-ha-font-family,var(--ha-font-family-body,Roboto,Noto,sans-serif));font-size:var(--ha-dropdown-font-size,var(--ha-font-size-m,14px));font-weight:var(--ha-font-weight-normal,400);line-height:var(--ha-line-height-normal,1.6);text-align:start;user-select:none;-webkit-user-select:none;overflow:auto;outline:none;}
