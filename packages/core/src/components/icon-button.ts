@@ -7,7 +7,7 @@ export type {ButtonPressEvent,ButtonPressDetail} from './button.js';
 export class HaIconButton extends HaButton {
  static styles=css`${HaButton.styles}
   :host{position:relative;isolation:isolate;vertical-align:middle;line-height:0;color:inherit;--vyp-ha-button-height:var(--ha-icon-button-size,48px);}
-  :host::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:var(--ha-icon-button-size,48px);height:var(--ha-icon-button-size,48px);z-index:-1;border-radius:50%;background-color:currentColor;opacity:0;pointer-events:none;}
+  :host::after{content:"";position:absolute;inset:0;margin:auto;width:var(--ha-icon-button-size,48px);height:var(--ha-icon-button-size,48px);z-index:-1;border-radius:50%;background-color:currentColor;opacity:0;pointer-events:none;}
   :host([data-selected])::after{opacity:.1;}
   :host([data-native-disabled]){opacity:.5;}
   @media(hover:hover){:host(:hover:not([data-unavailable]))::after{opacity:.1;}}
