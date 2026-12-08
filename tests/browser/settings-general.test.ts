@@ -36,11 +36,20 @@ test('the settings layout classes center all three cards at the native cap and g
   expect(cards.map(card=>card.getBoundingClientRect().width)).toEqual([328,328,328]);
   const map=root.querySelector('.ha-settings-location-preview')!;
   expect(map.getBoundingClientRect().height).toBe(200);
-  const zoom=await page.getByRole('button',{name:'Acercar',exact:true}).element();
-  const ring=map.querySelector('.location-map-zone')!;
-  const path=ring.getAttribute('d');
-  await userEvent.click(zoom);
-  await expect.poll(()=>ring.getAttribute('d')).not.toBe(path);
+  const zoom=page.getByRole('button',{name:'Acercar',exact:true});
+  const zoomOut=page.getByRole('button',{name:'Alejar',exact:true});
+  await expect.element(zoomOut).toBeVisible();
+  const zoomGroup=map.querySelector('.leaflet-control-zoom')!;
+  const controls=zoomGroup.getBoundingClientRect();
+  expect([controls.width,controls.height]).toEqual([29,58]);
+  const ring=map.querySelector<SVGPathElement>('.location-map-zone')!;
+  const diameter=()=>ring.getBBox().width;
+  const originalDiameter=diameter();
+  await zoom.click();
+  await expect.poll(diameter).toBeGreaterThan(originalDiameter);
+  (zoomOut.element() as HTMLElement).focus();
+  await userEvent.keyboard('{Enter}');
+  await expect.poll(diameter).toBe(originalDiameter);
   await card('name').getByRole('button',{name:'Guardar',exact:true}).click();
   await expect.element(toast().getByRole('status')).toHaveTextContent('Nombre del hogar guardado.');
 });
@@ -227,10 +236,15 @@ test('map markers reconnect cleanly and both map gestures update the validated c
   const preview=example.querySelector('.ha-settings-location-preview')!;
   example.remove();
   document.body.append(example);
-  expect(preview.querySelectorAll('.location-map-marker')).toHaveLength(1);
+  expect(preview.querySelectorAll('.location-map-pin')).toHaveLength(1);
+  const pin=preview.querySelector('.location-map-pin')!;
+  await expect.poll(()=>{
+    const {width,height}=pin.getBoundingClientRect();
+    return [width,height];
+  }).toEqual([36,36]);
   await expect.poll(()=>{
     const surface=preview.getBoundingClientRect();
-    const marker=preview.querySelector('.location-map-marker')!.getBoundingClientRect();
+    const marker=pin.getBoundingClientRect();
     return Math.abs(marker.x + marker.width/2 - surface.x - surface.width/2);
   }).toBeLessThan(2);
   await card('location').getByRole('button',{name:'Edit',exact:true}).click();
@@ -241,6 +255,6 @@ test('map markers reconnect cleanly and both map gestures update the validated c
   await userEvent.click(map,{position:{x:120,y:160}});
   await expect.element(latitude).not.toHaveValue(exampleLocation.latitude);
   const before=Number(longitude.element().getAttribute('value')) || (longitude.element() as HTMLInputElement).valueAsNumber;
-  await userEvent.dragAndDrop(map.querySelector('.location-map-marker')!,map,{targetPosition:{x:220,y:170}});
+  await userEvent.dragAndDrop(map.querySelector('.location-map-pin')!,map,{targetPosition:{x:220,y:170}});
   await expect.element(longitude).not.toHaveValue(before);
 });
