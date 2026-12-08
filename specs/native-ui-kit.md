@@ -367,3 +367,111 @@ HAUI-I52-R1 is exercised by HAUI-CoverPosition-I52-C001, HAUI-CoverPosition-I52-
 - Decisions: extend the existing shared Control slider with an opt-in inverted rendering mode; retain semantic percentage, keyboard, accessibility, form, and commit contracts; gate cover position on set-position capability; keep position and Open/Stop/Close options independent; and leave service calls and accepted state with the application. Use the supplied independent measurements and preserve the specified inline/bottom feature ordering.
 - The supplied implementation and evidence paths are prospective updates, not claims about installed behavior: `packages/core/src/components/slider.ts`, `packages/core/src/slider-contracts.ts`, `stories/tile-configuration.ts`, `stories/section-card-editor.example.ts`, `tests/contracts/slider.test.ts`, `tests/browser/slider.test.ts`, `tests/tile-configuration.test.ts`, `tests/browser/section-card-editor.test.ts`, `docs/slider-contract.md`, and `docs/dashboard-contract.md`.
 - Physical mobile/Companion qualification and existing focus reference differences remain outside this bounded delta and stay subject to the overall library acceptance gates.
+## Home Assistant progress indicator tip theming
+
+### 1. Executive summary
+
+Extend the existing Home Assistant presentation capability with the native themed indicator tip on determinate Progress bars. The implementation and theme contract belong to the shared core, so React, Vue, Svelte, Angular and direct DOM consumers use the same result.
+
+### 2. Problem, current behavior, and evidence
+
+The published prerelease ignores three native theme properties. An installed consumer compared with the pinned Home Assistant component in Chromium, Firefox and WebKit matches all 480 frames without an image, while all 576 frames with a determinate image omit the native tip. The 1,056 pairs cover macOS and Linux ARM64, standalone and a separate-origin iframe.
+
+### 3. Actors, surfaces, and terminology
+
+A theme author supplies the tip image and optional dimensions. An application supplies the existing immutable Progress state. A determinate bar has a known numeric value. Loading adds an activity highlight. Indeterminate progress has no numeric value.
+
+### 4. Goals, non-goals, and fixed invariants
+
+| Requirement | Behavior |
+|---|---|
+| HAUI-I62-R1 | An installed Progress bar honors the three native CSS indicator tip properties with native paint and normalized placement in LTR and RTL, preserves numeric ARIA and reduced motion, and hides the decorative marker while progress is indeterminate. |
+
+The existing ring scope, adapter API, state normalization and progress lifecycle remain outside this extension.
+
+### 5. Current versus proposed product journey
+
+Applying an existing Home Assistant theme to an integrated surface shows the same themed tip at the same determinate positions. Updating the theme or direction on an existing instance updates its appearance. Switching to unknown progress removes the tip.
+
+### 6. Functional behavior and state model
+
+Position the image on the normalized determinate value divided by the maximum. Reproduce the pinned stock endpoint clamping and the actual RTL placement, including known loading progress. Respect system reduced motion and zero inherited duration. Preserve value and maximum in the existing ARIA surface.
+
+### 7. User-facing configuration
+
+Read the inherited CSS properties `--ha-progress-bar-indicator-highlight-image`, `--ha-progress-bar-indicator-highlight-width` and `--ha-progress-bar-indicator-highlight-height`. Default to no image. Each unset dimension defaults independently to twice the current track height, which is 24 CSS pixels with the stock 12-pixel track. A custom image applies to the bar only through its theme.
+
+### 8. Clean Architecture design
+
+The shared core renders and positions a decorative marker with CSS and the same normalized percentage as the track. Contain its layout so marker positioning cannot introduce scroll overflow. Keep the track clipping, the state model and the framework bindings intact.
+
+### 9. UI/UX and content contract
+
+The marker may paint beyond the track height. The marker is hidden from assistive technology and does not receive pointer input or focus. Known progress retains its accessible label, numeric value, maximum and optional app-supplied value text. Unknown progress omits the numeric value.
+
+### 10. Failure, recovery, and cleanup
+
+With the default theme or a missing image resource the established track is still visible. Switching the theme, removing the image or unmounting the element requires no listener or timer cleanup. A cropped or scrolled consumer must retain its prior scroll dimensions at either determinate endpoint.
+
+### 11. Security, permissions, and privacy
+
+Only CSS supplied by the existing application theme can supply the image. No new JS parsing, permissions, credentials, data collection, user-supplied markup or application network calls are required.
+
+### 12. Observability and operational UX
+
+Record the published or packed archive digest, pin of the original frontend, browser and context for comparisons. Report painted differences with retained representative evidence. No runtime logging is needed.
+
+### 13. Compatibility, migration, rollout, and rollback
+
+Include the hook with the existing Progress family in a matching five-package prerelease. Existing consumers use the same state and markup entry points. Rollback uses the previous matched package set and its theme styles.
+
+### 14. Testing strategy and numeric budget
+
+| Area | Minimum distinct cases | Behaviors/risks covered |
+|---|---:|---|
+| Common primitives | 1 | Observable scenarios in the case inventory. |
+| Total | 1 | Distinct inventory cases; repeated executions do not add cases. |
+
+| Case ID | Area | Requirements | Scenario |
+|---|---|---|---|
+| HAUI-NativeKit-I46-C062 | Common primitives | HAUI-I62-R1 | Compare installed and pinned original progress tips at start, intermediate values and completion with default and custom dimensions in both directions. Verify independent dimension defaults after changing the track height. Check known loading, unknown progress, theme updates, normal and reduced motion, numeric ARIA and layout containment. |
+
+Retain the existing progress coverage in HAUI-NativeKit-I46-C035. Run installed comparisons in Chromium, Firefox and WebKit and exercise live theme, direction and state changes without remounting. Include standalone and cross-origin frames in the reference qualification. Repeated executions across browsers and appearances keep one distinct case.
+
+### 15. Documentation and discoverability
+
+| Path | Change |
+|---|---|
+| specs/native-ui-kit.md | update |
+| packages/core/src/components/progress.ts | update |
+| packages/core/src/cohort.ts | update |
+| tests/browser/progress.test.ts | update |
+| tests/consumers/progress-visual.ts | update |
+| docs/progress-contract.md | update |
+| tests/original-controls/upstream/components/progress/ha-progress-bar.ts | reference |
+
+[specs/native-ui-kit.md](native-ui-kit.md) · [packages/core/src/components/progress.ts](../packages/core/src/components/progress.ts) · [packages/core/src/cohort.ts](../packages/core/src/cohort.ts) · [tests/browser/progress.test.ts](../tests/browser/progress.test.ts) · [tests/consumers/progress-visual.ts](../tests/consumers/progress-visual.ts) · [docs/progress-contract.md](../docs/progress-contract.md) · [tests/original-controls/upstream/components/progress/ha-progress-bar.ts](../tests/original-controls/upstream/components/progress/ha-progress-bar.ts)
+
+Document the three theme hooks, default size, state visibility and accessible behavior in the Progress contract.
+
+### 16. Acceptance scenarios
+
+Given a determinate value and a themed image, the original and the installed component agree on the image and placement within the tested range. Given a change of state, locale direction or appearance, the mounted bar updates with the same label and numeric semantics. Given indeterminate progress or an unthemed display, the existing appearance remains. At either endpoint the containing application does not acquire a scrollbar from the decoration.
+
+### 17. Requirements traceability
+
+| Requirement | Cases |
+|---|---|
+| HAUI-I62-R1 | HAUI-NativeKit-I46-C062 |
+
+### 18. Implementation sequence
+
+Keep the reference source fixed. Add the CSS decoration in the core render path, build the shared artifact, assert semantics in the browser fixture, qualify installed comparisons, then document the theme contract and retain the evidence.
+
+### 19. Definition of Done
+
+Complete strict checks, existing progress scenarios, the new installed case and cross-engine comparisons on the exact candidate. Keep the earlier specification and acceptance evidence. The open device and Companion acceptance conditions for the wider kit remain separate work.
+
+### 20. References and decisions
+
+Reference Home Assistant Core 2026.12.1 and frontend 20261125.5 at commit `da96e343e71a4b6eebcff664a3e6b1eedcc91d48`, Web Awesome version 3.14.0-ha.2 and source blob `734f1146cb81d14b9cca9002e8beca7830b72562`. The unmodified original defines placement, including its RTL behavior. Containment protects the embedding application's layout.
