@@ -35,6 +35,23 @@ describe('the Mosaico example visibility rules',()=>{
     expect(evaluateTileRule(numeric,{'sensor.power':{state:' ',attributes:{}}})).toBe('unknown');
   });
 
+  it('uses live entity states for numeric bounds and delegates value templates',()=>{
+    const withLimits={...numeric,above:'input_number.floor',below:'input_number.ceiling'};
+    const bounded={...readings,'input_number.floor':{state:'20',attributes:{}},'input_number.ceiling':{state:'30',attributes:{}}};
+    expect(evaluateTileRule(withLimits,bounded)).toBe('visible');
+    expect(evaluateTileRule(withLimits,{...bounded,'input_number.floor':{state:'21.5',attributes:{}}})).toBe('hidden');
+    expect(evaluateTileRule(withLimits,readings)).toBe('unknown');
+    expect(evaluateTileRule(withLimits,{...bounded,'input_number.ceiling':{state:'unavailable',attributes:{}}})).toBe('unknown');
+    expect(evaluateTileRule({...withLimits,value_template:' '},bounded)).toBe('visible');
+    const rule={...withLimits,value_template:'{{ state.state | float + 2.5 }}'};
+    expect(evaluateTileRule(rule,bounded)).toBe('unknown');
+    expect(evaluateTileRule(rule,bounded,undefined,rule=>{
+      expect(rule).toMatchObject({condition:'numeric_state',value_template:'{{ state.state | float + 2.5 }}'});
+      return 'visible';
+    })).toBe('visible');
+    expect(evaluateDemoServerRule(rule,new Date(),false)).toBe('unknown');
+  });
+
   it.each([
     [group('and'), 'visible'], [group('and',state,hidden), 'hidden'], [group('and',state,unknown),'unknown'],
     [group('or',state,unknown),'visible'], [group('or',hidden,unknown),'unknown'], [group('or',hidden),'hidden'],
@@ -112,6 +129,14 @@ describe('the Mosaico example visibility rules',()=>{
     ]);
   });
 
+  it('round-trips numeric entity bounds and the complete value template',()=>{
+    const condition={condition:'numeric_state',entity_id:'sensor.power',above:'input_number.floor',
+      below:'input_number.ceiling',value_template:' {{ state.state | float + 2.5 }}\n'};
+    expect(serializeTileRules(readRules({visibility:[condition]}))).toEqual([condition]);
+    expect(serializeTileRules(readRules({visibility:[{...condition,above:'21.5',below:30,value_template:' '}]})))
+      .toEqual([{condition:'numeric_state',entity_id:'sensor.power',above:21.5,below:30}]);
+  });
+
   it.each([
     null,[],{visibility:{}},{visibility:Array(129).fill({condition:'and'})},{visibility:[null]},
     {visibility:[{condition:'unsupported'}]},{visibility:[{condition:'state',entity_id:1,state:'on'}]},
@@ -123,6 +148,10 @@ describe('the Mosaico example visibility rules',()=>{
     {visibility:[{condition:'numeric_state',attribute:'invalid space'}]},
     {visibility:[{condition:'numeric_state',attribute:1}]},
     {visibility:[{condition:'numeric_state',above:'bad'}]},
+    {visibility:[{condition:'numeric_state',above:'sensor.'+'a'.repeat(250)}]},
+    {visibility:[{condition:'numeric_state',value_template:false}]},
+    {visibility:[{condition:'numeric_state',value_template:'x'.repeat(8193)}]},
+    {visibility:[{condition:'numeric_state',value_template:'\uD800'}]},
     {visibility:[Array.from({length:14}).reduce(node=>({condition:'and',conditions:[node]}),{condition:'and',conditions:[]})]},
   ])('rejects invalid code input %j', value => {
     expect(()=>readTileRules(JSON.stringify(value))).toThrow();
