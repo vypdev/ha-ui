@@ -18,7 +18,7 @@ const copy = {
   en: {
     title: 'Tile card configuration', edit: 'Edit tile', code: 'Card configuration code',
     invalid: 'Enter a valid configuration for this tile.',
-    labels: {recommendation: '6 columns × 2 rows'},
+    labels: {},
     picker: {columns: 'Width', rows: 'Height', autoHeight: 'Fit height to content'},
   },
   es: {
@@ -27,7 +27,7 @@ const copy = {
     invalid: 'Introduce una configuración válida para este mosaico.',
     labels: {
       configuration: 'Configuración', visibility: 'Visibilidad', layout: 'Diseño', recommended: 'Utilizar el tamaño recomendado',
-      recommendation: '6 columnas × 2 filas', autoHeightHelp: 'Ajustar la altura de la tarjeta a su contenido',
+      autoHeightHelp: 'Ajustar la altura de la tarjeta a su contenido',
       fullWidthHelp: 'Ocupa siempre todo el ancho de la sección, independientemente de su tamaño', preview: 'Vista previa',
       showCode: 'Mostrar editor de código', showVisual: 'Mostrar editor visual', close: 'Cerrar',
       cancel: 'Cancelar', save: 'Guardar', saving: 'Guardando…',
@@ -58,17 +58,38 @@ interface ExampleModel {
 const defaultPreview: TilePreview = {level: 55, showInfo: false, cover: 'closed',
   lastChanged: Date.UTC(2026, 11, 7, 9, 15, 24), lastUpdated: Date.UTC(2026, 11, 7, 9, 18, 30)};
 
+function tileSizeRecommendation(config: TileConfiguration, labels: typeof copy.en.picker | typeof copy.es.picker) {
+  const hasFeature = config.brightness || config.coverOpenClose === true;
+  const inline = hasFeature && config.featurePosition === 'inline';
+  const rows = 1 + Number(config.vertical) + Number(hasFeature && !inline);
+  const minColumns = config.vertical ? 3 : inline ? 12 : 6;
+  return sectionSizePickerState({columnCount: 48, minColumns, minRows: rows, autoRows: rows, labels,
+    size: {columns: Math.max(6, minColumns), rows}});
+}
+
+function customTileSize(size: SectionCardSize | null, recommendation: ReturnType<typeof tileSizeRecommendation>) {
+  if (!size) return null;
+  const columns = size.columns === 'full' ? size.columns : Math.max(size.columns, recommendation.minColumns);
+  const rows = size.rows === 'auto' ? size.rows : Math.max(size.rows, recommendation.minRows);
+  return {columns, rows};
+}
+
+function describeRecommendation(locale: keyof typeof copy, {columns, rows}: SectionCardSize) {
+  return locale === 'es' ? `${columns} columnas × ${rows} ${rows === 1 ? 'fila' : 'filas'}` :
+    `${columns} columns × ${rows} ${rows === 1 ? 'row' : 'rows'}`;
+}
+
 export function renderCardEditor(args: SectionsArgs, context: {globals: Record<string, unknown>}) {
   const {locale, theme, motion} = catalogSettings(context.globals);
   const text = copy[locale];
-  const recommendation = sectionSizePickerState({columnCount: 48, minRows: 2, autoRows: 2, labels: text.picker});
   const config = {...initialConfiguration, vertical: args.editorPanel === 'layout'};
-  const original: TileDraft = {config, size: args.double ? recommendation.size : null, visibility: []};
+  const original: TileDraft = {config, size: args.double ? tileSizeRecommendation(config, text.picker).size : null, visibility: []};
   const controls: ExampleModel = {saved: original, draft: original, open: false, codeText: null, invalidCode: false,
     groups: closedTileGroups, actionMenuOpen: false, preview: defaultPreview, dashboard: defaultPreview, nextRule:1};
   const environment = tileVisibilityEnvironment();
   return catalogExample(controls, (model, update) => {
     const {saved, draft, open, codeText, invalidCode} = model;
+    const recommendation = tileSizeRecommendation(draft.config, text.picker);
     const configWithVisibility = (item: TileDraft) => ({...item.config, visibility:serializeTileRules(item.visibility)});
     const dirty = JSON.stringify(configWithVisibility(saved)) !== JSON.stringify(configWithVisibility(draft))
       || saved.size?.columns !== draft.size?.columns || saved.size?.rows !== draft.size?.rows;
@@ -104,7 +125,8 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
       }
     };
     const tile = (configuration: TileDraft, port: 'dashboard' | 'preview') => {
-      const actual = configuration.size ?? recommendation.size;
+      const defaults = tileSizeRecommendation(configuration.config, text.picker);
+      const actual = customTileSize(configuration.size, defaults) ?? defaults.size;
       const columns = actual.columns === 'full' ? 12 : Math.min(12, actual.columns);
       const items = configuration.config.entity === null ? [] : [{id: 'tile', columns, compactColumns: columns,
         rows: actual.rows === 'auto' ? 0 : actual.rows}];
@@ -114,6 +136,12 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
     };
     return html`<section data-vyp-ha-context="standalone" data-vyp-ha-profile="accessible" data-vyp-ha-theme=${theme} data-vyp-ha-motion=${motion}
       lang=${locale} dir=${args.rtl ? 'rtl' : nothing}>
+      <style>
+        .tile-editor-preview vyp-ha-tile::part(label) {
+          white-space: nowrap;
+          text-overflow: ellipsis;
+        }
+      </style>
       ${dashboardVisible ? tile(saved, 'dashboard') : nothing}
       <vyp-ha-button .state=${buttonState({label: text.edit, variant: 'primary'})}
         style=${theme === 'dark' ? '--vyp-ha-primary:#90caf9;--vyp-ha-on-accent:#141414' : '--vyp-ha-primary:#006fae;--vyp-ha-on-accent:#fff'}
@@ -124,9 +152,10 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
             preview: {...model.dashboard, showInfo: false}});
         }}></vyp-ha-button>
       <vyp-ha-section-card-editor
-        .state=${sectionCardEditorState({title: text.title, size: draft.size, picker: recommendation,
+        .state=${sectionCardEditorState({title: text.title, size: customTileSize(draft.size, recommendation), picker: recommendation,
           initialPanel: args.editorPanel, codeEnabled: true, dirty,
-          saveDisabled: draft.config.entity === null || invalidCode || invalidVisibility, labels: text.labels})}
+          saveDisabled: draft.config.entity === null || invalidCode || invalidVisibility,
+          labels: {...text.labels, recommendation: describeRecommendation(locale, recommendation.size)}})}
         .open=${open} @ha-section-card-editor-request=${onRequest}>
         ${renderTileConfiguration({config: draft.config, locale, groups: model.groups, actionMenuOpen: model.actionMenuOpen,
           setActionMenuOpen: actionMenuOpen => update({...model, actionMenuOpen}), update: edit,
@@ -139,7 +168,7 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
             .value=${codeText ?? writeYaml(configWithVisibility(draft),{aliasDuplicateObjects:false})} @input=${editCode}></textarea>
           ${invalidCode ? html`<p role="alert">${text.invalid}</p>` : nothing}
         </div>
-        <div slot="preview">${tile(draft, 'preview')}</div>
+        <div class="tile-editor-preview" slot="preview">${tile(draft, 'preview')}</div>
       </vyp-ha-section-card-editor>
     </section>`;
   }, environment);

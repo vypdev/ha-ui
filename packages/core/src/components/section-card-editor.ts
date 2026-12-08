@@ -111,11 +111,12 @@ export class HaSectionCardEditor extends LitElement {
     .code-toggle svg {display: block; inline-size: 20px; block-size: 20px; fill: none; stroke: currentColor; stroke-width: 2;}
     @media (min-width: 1000px) {
       .editor, .preview {max-block-size: calc(100dvh - 209px); overflow: auto;}
+      .preview {align-self: stretch;}
     }
     @media (max-width: 999px) {
       .content {grid-template-columns: minmax(0, 1fr);}
       .editor {padding-inline-end: var(--ha-space-2, 8px);}
-      .preview {padding: 8px 8px 0;}
+      .preview {padding: 8px;}
     }
     @media (max-width: 450px) {
       .code-toggle {--vyp-ha-button-padding: 10px;}
