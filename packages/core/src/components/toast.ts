@@ -76,7 +76,8 @@ export class HaToast extends LitElement {
       overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
     }
     @media (max-width: 450px), (max-height: 500px) {
-      .toast:not([data-inline]) {min-inline-size: var(--safe-width, 100vw); max-inline-size: var(--safe-width, 100vw); border-radius: 0;}
+      .toast {border-radius: var(--ha-border-radius-square, 0px);}
+      .toast:not([data-inline]) {min-inline-size: var(--safe-width, 100vw); max-inline-size: var(--safe-width, 100vw);}
     }
     @media (prefers-reduced-motion: reduce) {.toast {animation: none;}}
     @media (forced-colors: active) {.toast {border: 1px solid CanvasText;}}
