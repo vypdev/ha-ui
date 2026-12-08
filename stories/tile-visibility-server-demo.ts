@@ -1,4 +1,5 @@
 import type {ServerRule} from './tile-visibility-server-rules.js';
+import type {NumericVisibilityRule} from './tile-visibility-rules.js';
 
 export const zoneEntities = [
   {id:'person.resident', en:'Home resident', es:'Residente de casa', zone:'zone.home'},
@@ -23,13 +24,14 @@ export const demoDevices = [
 ] as const;
 
 export type ServerVisibility = 'visible' | 'hidden' | 'unknown';
-export type ServerConditionEvaluator = (rule: ServerRule) => ServerVisibility;
+export type ServerConditionEvaluator = (rule: ServerRule | NumericVisibilityRule) => ServerVisibility;
 
 function outcome(match: boolean): ServerVisibility {return match ? 'visible' : 'hidden';}
 
 /** Fixed daylight and registry data for the disconnected catalog. Template execution belongs to Home Assistant. */
-export function evaluateDemoServerRule(rule: ServerRule, now: Date, lightOn: boolean): ServerVisibility {
+export function evaluateDemoServerRule(rule: ServerRule | NumericVisibilityRule, now: Date, lightOn: boolean): ServerVisibility {
   switch (rule.condition) {
+    case 'numeric_state': return 'unknown';
     case 'template': {
       const literal = /^\s*\{\{\s*(true|false)\s*\}\}\s*$/u.exec(rule.value_template)?.[1];
       return literal === undefined ? 'unknown' : outcome(literal === 'true');
