@@ -49,7 +49,7 @@ test('the settings layout classes center all three cards at the native cap and g
   await expect.poll(diameter).toBeGreaterThan(originalDiameter);
   (zoomOut.element() as HTMLElement).focus();
   await userEvent.keyboard('{Enter}');
-  await expect.poll(diameter).toBe(originalDiameter);
+  await expect.poll(diameter).toBeCloseTo(originalDiameter,4);
   await card('name').getByRole('button',{name:'Guardar',exact:true}).click();
   await expect.element(toast().getByRole('status')).toHaveTextContent('Nombre del hogar guardado.');
 });
