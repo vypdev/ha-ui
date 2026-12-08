@@ -16,6 +16,8 @@ import {registerGrid,registerRow} from '../../packages/core/src/components/layou
 import {registerFeedback} from '../../packages/core/src/components/feedback.js';
 import {registerTabs} from '../../packages/core/src/components/tabs.js';
 import {registerDialog} from '../../packages/core/src/components/dialog.js';
+import {registerTile} from '../../packages/core/src/components/dashboard.js';
+import {tileState} from '../../packages/core/src/dashboard-contracts.js';
 import {mountAppearance} from '../../packages/core/src/appearance.js';
 
 afterEach(()=>document.body.replaceChildren());
@@ -43,6 +45,31 @@ test('consumer hooks override versioned defaults and adjacent subtrees stay inde
  expect(getComputedStyle(surface(second)).backgroundColor).toBe('rgb(0, 154, 199)');
  a.dataset.vypHaTheme='dark';expect(getComputedStyle(a).backgroundColor).toBe('rgb(17, 17, 17)');expect(getComputedStyle(surface(first)).backgroundColor).toBe('rgb(80, 30, 140)');
  expect(getComputedStyle(b).getPropertyValue('--vyp-ha-primary')).toBe('');
+});
+test('active cover tiles use the current standalone state color and honor host overrides',async()=>{
+ registerTile();
+ const light=root(),dark=root('standalone','dark'),embedded=root('embedded');
+ const host=document.createElement('section');
+ host.style.setProperty('--state-cover-active-color','#c37850');
+ host.append(embedded);
+ document.body.append(host);
+
+ const [lightTile,darkTile,embeddedTile]=[light,dark,embedded].map(holder=>{
+  const tile=document.createElement('vyp-ha-tile');
+  tile.state=tileState({id:'cover',label:'Living room blind',active:true,iconPath:'M3 3H21V5H3Z'});
+  tile.style.setProperty('--tile-color','var(--state-cover-active-color)');
+  holder.append(tile);
+  return tile;
+ });
+ await Promise.all([lightTile,darkTile,embeddedTile].map(tile=>tile.updateComplete));
+ const iconColor=(tile:HTMLElement)=>getComputedStyle(tile.shadowRoot!.querySelector('.icon-shape')!).color;
+ expect(iconColor(lightTile)).toBe('rgb(33, 150, 243)');
+ expect(iconColor(darkTile)).toBe('rgb(33, 150, 243)');
+ expect(iconColor(embeddedTile)).toBe('rgb(195, 120, 80)');
+
+ light.style.setProperty('--state-cover-active-color','var(--purple-color)');
+ expect(iconColor(lightTile)).toBe('rgb(146, 107, 199)');
+ expect(iconColor(darkTile)).toBe('rgb(33, 150, 243)');
 });
 test('applies HA scrollbars to the standalone root while respecting embedded scrolling',()=>{
  const section=root();
