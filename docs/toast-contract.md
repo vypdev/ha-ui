@@ -29,3 +29,6 @@ The surface exposes `toast`, `message`, `supporting-text`, `actions`, `action`
 and `dismiss` parts. It inherits the HA neutral surface and motion tokens. Override
 `bottomOffset` when the app has a fixed footer, or use the inline
 placement in an existing notification stack.
+
+Both placements use `--ha-border-radius-square` at viewport widths up to 450px
+or heights up to 500px. An inline Toast sizes to its stack.
