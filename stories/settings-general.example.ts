@@ -48,8 +48,8 @@ const copy = {
   },
   es: {
     home: 'Nombre del hogar', name: 'Nombre', location: 'Ubicación', preview: 'Vista previa de la ubicación', region: 'Región',
-    timeZone: 'Zona horaria', elevation: 'Elevación sobre el nivel del mar', meters: 'metros', currency: 'Moneda',
-    country: 'País', language: 'Idioma', findCurrency: 'Buscar el código ISO de mi moneda',
+    timeZone: 'Zona horaria', elevation: 'Elevación sobre el nivel del mar', meters: 'metros', currency: 'Divisa',
+    country: 'País', language: 'Idioma', findCurrency: 'Encuentra mi código ISO',
     units: 'Sistema de unidades', metric: 'Métrico', customary: 'Sistema de unidades de EE.UU.', celsius: 'Celsius, kilogramos', fahrenheit: 'Fahrenheit, libras',
     updateUnits: 'Actualizar las unidades de las entidades existentes', unitHelp: 'Convierte las entidades compatibles al sistema de unidades elegido.',
     confirmUnits: '¿Actualizar las unidades existentes?', confirmHelp: 'Las entidades compatibles usarán las nuevas unidades al guardar.', update: 'Actualizar',
@@ -63,21 +63,35 @@ const copy = {
   },
 } as const;
 
-type Choice = Pick<PickerOption, 'id' | 'label'> & {keywords?: readonly string[]};
+type Choice = Pick<PickerOption, 'id' | 'label'> & Partial<Pick<PickerOption, 'description'>>;
+const timeZones: readonly Choice[] = [
+  {id:'America/New_York',label:'-05:00 Eastern Time - New York City, Brooklyn, Queens, Philadelphia',description:'America/New_York'},
+  {id:'Etc/UTC',label:'+00:00 Coordinated Universal Time (UTC)',description:'Etc/UTC'},
+  {id:'Europe/Madrid',label:'+01:00 Central European Time - Madrid, Barcelona, Valencia, Zaragoza',description:'Europe/Madrid'},
+  {id:'UTC',label:'+00:00 UTC',description:'UTC'},
+];
+
+function currencyChoices(locale: 'en' | 'es'): Choice[] {
+  const names = new Intl.DisplayNames(locale, {type:'currency', fallback:'code'});
+  return ['EUR','USD'].map(id => {
+    const symbol = new Intl.NumberFormat(locale, {style:'currency', currency:id}).formatToParts(1)
+      .find(part => part.type === 'currency')!.value;
+    return {id,label:`${names.of(id)} (${symbol})`,description:id};
+  }).sort((left,right) => left.label.localeCompare(right.label,locale,{sensitivity:'base'}));
+}
+
 const catalogs: Record<'en' | 'es', Record<RegionPicker, readonly Choice[]>> = {
   en: {
-    timeZone: [{id:'Europe/Madrid',label:'Central European Time – Madrid',keywords:['Europe/Madrid']},{id:'Etc/UTC',label:'UTC'},
-      {id:'America/New_York',label:'Eastern Time – New York',keywords:['America/New_York']}],
-    currency: [{id:'EUR',label:'Euro',keywords:['EUR']},{id:'USD',label:'US Dollar',keywords:['USD']}],
-    country: [{id:'ES',label:'Spain'},{id:'US',label:'United States'}],
-    language: [{id:'en',label:'English'},{id:'es',label:'Español',keywords:['Spanish']}],
+    timeZone: timeZones,
+    currency: currencyChoices('en'),
+    country: [{id:'ES',label:'Spain',description:'ES'},{id:'US',label:'United States',description:'US'}],
+    language: [{id:'en',label:'English'},{id:'es',label:'Español',description:'Spanish'}],
   },
   es: {
-    timeZone: [{id:'Europe/Madrid',label:'Hora de Europa central – Madrid',keywords:['Europe/Madrid']},{id:'Etc/UTC',label:'UTC'},
-      {id:'America/New_York',label:'Hora del este – Nueva York',keywords:['America/New_York']}],
-    currency: [{id:'EUR',label:'Euro',keywords:['EUR']},{id:'USD',label:'Dólar estadounidense',keywords:['USD']}],
-    country: [{id:'ES',label:'España'},{id:'US',label:'Estados Unidos'}],
-    language: [{id:'en',label:'English',keywords:['Inglés']},{id:'es',label:'Español'}],
+    timeZone: timeZones,
+    currency: currencyChoices('es'),
+    country: [{id:'ES',label:'España',description:'ES'},{id:'US',label:'Estados Unidos',description:'US'}],
+    language: [{id:'en',label:'English',description:'inglés'},{id:'es',label:'Español',description:'español'}],
   },
 };
 
@@ -154,7 +168,7 @@ export function renderGeneralSettings(args: GeneralSettingsArgs, context: {globa
         else finish({notice:{tone:'alert',text:text.failed}});
       }
     };
-    const saveRegion = () => void persist({scope:'region',region:current.region,
+    const saveRegion = () => void persist({scope:'region',region:{...current.region,elevation:current.region.elevation ?? 0},
       updateUnits:current.updateUnits&&current.region.units!==current.savedUnits});
     const submitRegion = (event: SubmitEvent) => {
       event.preventDefault();
@@ -245,7 +259,7 @@ export function renderGeneralSettings(args: GeneralSettingsArgs, context: {globa
       ${model.view==='settings' ? html`<div class="ha-settings-page">
       <form @submit=${(event: SubmitEvent) => {event.preventDefault();void persist({scope:'name',name:current.name});}}>
         <vyp-ha-card data-settings-card="name" .state=${cardState({title:text.home,actionsLayout:'settings'})}>
-          <vyp-ha-field name="location-name" .state=${textFieldState({label:text.name,required:true,maxLength:128})}
+          <vyp-ha-field name="location-name" .state=${textFieldState({label:text.name,maxLength:128})}
             .value=${model.name} .disabled=${model.pending.name}
             @ha-value-request=${(event: FieldValueEvent) => change({name:event.detail.value,notice:null})}></vyp-ha-field>
           ${saveButton('name')}
@@ -260,7 +274,7 @@ export function renderGeneralSettings(args: GeneralSettingsArgs, context: {globa
         <vyp-ha-card data-settings-card="region" .state=${cardState({title:text.region,actionsLayout:'settings'})}>
           <div class="ha-settings-fields">
             ${picker('timeZone')}
-            <vyp-ha-number-field name="elevation" .state=${numberFieldState({label:text.elevation,unit:text.meters,step:'any',hideSpinButtons:true,required:true})}
+            <vyp-ha-number-field name="elevation" .state=${numberFieldState({label:text.elevation,unit:text.meters,step:'any',hideSpinButtons:true})}
               .value=${model.region.elevation} .disabled=${model.pending.region}
               @ha-number-value-request=${(event: NumberFieldEvent) => changeRegion({elevation:event.detail.value})}></vyp-ha-number-field>
             <div>
