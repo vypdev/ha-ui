@@ -38,6 +38,11 @@ export const EditableDashboard: Story = {
 };
 export const EditableDashboardRTL: Story = {...EditableDashboard, args: {masonry: true, rtl: true}};
 export const CardSize: Story = {render: renderSizeEditor};
-export const CardEditor: Story = {render: renderCardEditor};
+export const CardEditor: Story = {
+  render: renderCardEditor,
+  args: {editorAvailability: 'available'},
+  argTypes: {editorAvailability: {name: 'Example entity availability', control: 'select',
+    options: ['available', 'unavailable', 'unknown']}},
+};
 export const CardEditorLayout: Story = {render: renderCardEditor, args: {editorPanel: 'layout', double: true}};
 export const CardEditorVisibility: Story = {render: renderCardEditor, args: {editorPanel: 'visibility'}};

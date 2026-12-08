@@ -36,11 +36,20 @@ test('the settings layout classes center all three cards at the native cap and g
   expect(cards.map(card=>card.getBoundingClientRect().width)).toEqual([328,328,328]);
   const map=root.querySelector('.ha-settings-location-preview')!;
   expect(map.getBoundingClientRect().height).toBe(200);
-  const zoom=await page.getByRole('button',{name:'Acercar',exact:true}).element();
-  const ring=map.querySelector('.location-map-zone')!;
-  const path=ring.getAttribute('d');
-  await userEvent.click(zoom);
-  await expect.poll(()=>ring.getAttribute('d')).not.toBe(path);
+  const zoom=page.getByRole('button',{name:'Acercar',exact:true});
+  const zoomOut=page.getByRole('button',{name:'Alejar',exact:true});
+  await expect.element(zoomOut).toBeVisible();
+  const zoomGroup=map.querySelector('.leaflet-control-zoom')!;
+  const controls=zoomGroup.getBoundingClientRect();
+  expect([controls.width,controls.height]).toEqual([29,58]);
+  const ring=map.querySelector<SVGPathElement>('.location-map-zone')!;
+  const diameter=()=>ring.getBBox().width;
+  const originalDiameter=diameter();
+  await zoom.click();
+  await expect.poll(diameter).toBeGreaterThan(originalDiameter);
+  (zoomOut.element() as HTMLElement).focus();
+  await userEvent.keyboard('{Enter}');
+  await expect.poll(diameter).toBeCloseTo(originalDiameter,4);
   await card('name').getByRole('button',{name:'Guardar',exact:true}).click();
   await expect.element(toast().getByRole('status')).toHaveTextContent('Nombre del hogar guardado.');
 });
@@ -62,7 +71,7 @@ test('name and region submit independently, with pending and retry feedback',asy
   expect(save).toHaveBeenCalledTimes(1);
   const region=card('region');
   await region.getByRole('button',{name:/^Country /u}).click();
-  await page.getByRole('option',{name:'United States',exact:true}).click();
+  await page.getByRole('option',{name:'United States US',exact:true}).click();
   await region.getByRole('spinbutton',{name:'Elevation above sea level',exact:true}).fill('-12');
   const saveRegion=region.getByRole('button',{name:'Save',exact:true});
   await saveRegion.click();
@@ -80,6 +89,33 @@ test('name and region submit independently, with pending and retry feedback',asy
   expect(save).toHaveBeenNthCalledWith(3,{scope:'name',name:'Garden home'});
   await page.getByRole('button',{name:'Close',exact:true}).click();
   await expect.element(toast().getByRole('status')).not.toHaveTextContent('Home name saved.');
+});
+
+test('optional fields and localized regional labels preserve the values sent to Home Assistant',async()=>{
+  const save=vi.fn().mockResolvedValue(undefined);
+  document.body.append(renderGeneralSettings(initialGeneralSettingsArgs,{globals:{locale:'es',theme:'dark'}},save));
+  const name=card('name');
+  await name.getByRole('textbox',{name:'Nombre',exact:true}).fill('');
+  await name.getByRole('button',{name:'Guardar',exact:true}).click();
+  await expect.element(toast().getByRole('status')).toHaveTextContent('Nombre del hogar guardado.');
+  expect(save).toHaveBeenLastCalledWith({scope:'name',name:''});
+
+  const timeZone=page.getByRole('button',{name:/^Zona horaria \+01:00 Central European Time - Madrid/u});
+  await timeZone.click();
+  await page.getByRole('combobox').fill('Etc/UTC');
+  await page.getByRole('option',{name:/^\+00:00 Coordinated Universal Time \(UTC\) Etc\/UTC$/u}).click();
+  await expect.element(page.getByRole('button',{name:'Zona horaria +00:00 Coordinated Universal Time (UTC)',exact:true})).toBeVisible();
+  await expect.element(page.getByRole('link',{name:'Encuentra mi código ISO',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Divisa euro (€)',exact:true}).click();
+  await page.getByRole('combobox').fill('USD');
+  await page.getByRole('option',{name:'dólar estadounidense (US$) USD',exact:true}).click();
+  await expect.element(page.getByRole('button',{name:'Divisa dólar estadounidense (US$)',exact:true})).toBeVisible();
+  await page.getByRole('spinbutton',{name:'Elevación sobre el nivel del mar',exact:true}).fill('');
+  await card('region').getByRole('button',{name:'Guardar',exact:true}).click();
+  await expect.element(toast().getByRole('status')).toHaveTextContent('Ajustes de región guardados.');
+  expect(save).toHaveBeenLastCalledWith({
+    scope:'region',region:{timeZone:'Etc/UTC',currency:'USD',country:'ES',language:'es',elevation:0,units:'metric'},updateUnits:false,
+  });
 });
 
 test('units can be confirmed or saved without conversion',async()=>{
@@ -227,10 +263,15 @@ test('map markers reconnect cleanly and both map gestures update the validated c
   const preview=example.querySelector('.ha-settings-location-preview')!;
   example.remove();
   document.body.append(example);
-  expect(preview.querySelectorAll('.location-map-marker')).toHaveLength(1);
+  expect(preview.querySelectorAll('.location-map-pin')).toHaveLength(1);
+  const pin=preview.querySelector('.location-map-pin')!;
+  await expect.poll(()=>{
+    const {width,height}=pin.getBoundingClientRect();
+    return [width,height];
+  }).toEqual([36,36]);
   await expect.poll(()=>{
     const surface=preview.getBoundingClientRect();
-    const marker=preview.querySelector('.location-map-marker')!.getBoundingClientRect();
+    const marker=pin.getBoundingClientRect();
     return Math.abs(marker.x + marker.width/2 - surface.x - surface.width/2);
   }).toBeLessThan(2);
   await card('location').getByRole('button',{name:'Edit',exact:true}).click();
@@ -241,6 +282,6 @@ test('map markers reconnect cleanly and both map gestures update the validated c
   await userEvent.click(map,{position:{x:120,y:160}});
   await expect.element(latitude).not.toHaveValue(exampleLocation.latitude);
   const before=Number(longitude.element().getAttribute('value')) || (longitude.element() as HTMLInputElement).valueAsNumber;
-  await userEvent.dragAndDrop(map.querySelector('.location-map-marker')!,map,{targetPosition:{x:220,y:170}});
+  await userEvent.dragAndDrop(map.querySelector('.location-map-pin')!,map,{targetPosition:{x:220,y:170}});
   await expect.element(longitude).not.toHaveValue(before);
 });

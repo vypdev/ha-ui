@@ -816,6 +816,7 @@ it('previews cover commands and saves their placement without running a device o
   await open.click();
   await expect.element(open).toBeDisabled();
   await expect.element(close).toBeEnabled();
+  await expect.element(page.getByText('Opening · 45%', {exact: true})).toBeVisible();
   await cover.getByRole('button', {name: 'Stop', exact: true}).click();
   await expect.element(open).toBeEnabled();
   await close.click();
@@ -824,10 +825,16 @@ it('previews cover commands and saves their placement without running a device o
   await page.getByRole('option', {name: 'Inline', exact: true}).click();
   const editor = document.querySelector('vyp-ha-section-card-editor')!;
   expect(editor.querySelector('vyp-ha-cover-controls')?.slot).toBe('inline-features');
+  await page.getByRole('button', {name:'Content',exact:true}).click();
+  const content = page.getByRole('button', {name:'State content',exact:true});
+  await content.click();
+  await page.getByRole('option', {name:'Current position',exact:true}).click();
+  if (content.element().getAttribute('aria-expanded') === 'true') await userEvent.keyboard('{Escape}');
+  await expect.element(page.getByText('45%', {exact: true})).toBeVisible();
   await page.getByRole('button', {name: 'Show code editor', exact: true}).click();
   const code = page.getByRole('textbox', {name: 'Card configuration code'});
   expect(parseYaml((code.element() as HTMLTextAreaElement).value)).toMatchObject({
-    entity: 'cover.study', coverOpenClose: true, featurePosition: 'inline',
+    entity: 'cover.study', coverOpenClose: true, featurePosition: 'inline', state_content: 'current_position',
   });
   await page.getByRole('button', {name: 'Save', exact: true}).click();
   await expect.element(close).toBeDisabled();
@@ -920,6 +927,26 @@ it('presents the native fallback readings and only disables unavailable cover po
   expect(update).not.toHaveBeenCalled();
 });
 
+it('uses the accepted position for automatic cover state and omits unavailable or missing readings', async () => {
+  const holder = document.createElement('div');
+  document.body.append(holder);
+  const config = {...initialConfiguration, entity: 'cover.study', coverPosition: true};
+  const preview: TilePreview = {level: 55, showInfo: false, lastChanged: 0, lastUpdated: 0, cover: 'open', coverPosition: 72};
+  const show = (patch: Partial<TilePreview>, overrides = config) =>
+    render(renderConfiguredTile(overrides, 'en', {...preview, ...patch}, vi.fn()), holder);
+  const state = (text: string) => page.getByText(text, {exact: true});
+  const slider = page.getByRole('slider', {name: 'Cover position'});
+
+  show({});
+  await expect.element(state('Open · 72%')).toBeVisible();
+  await expect.element(slider).toHaveValue('72');
+  show({coverPosition: null}, {...config, state_content: 'current_position'});
+  await expect.element(state('Open')).toBeVisible();
+  show({availability: 'unavailable'});
+  await expect.element(state('Unavailable')).toBeVisible();
+  await expect.element(slider).toBeDisabled();
+});
+
 it('composes the native tile controls around an application-owned draft and an isolated live preview', async () => {
   document.body.append(renderCardEditor(initialArgs, {globals: {motion: 'reduced'}}));
   await page.getByRole('button', {name: 'Edit tile'}).click();
@@ -967,7 +994,7 @@ it('composes the native tile controls around an application-owned draft and an i
   await shown.getByRole('button', {name: 'Toggle', exact: true}).click();
   await expect.element(shown.getByText('Off', {exact: true})).toBeVisible();
   await shown.getByRole('button', {name: /Reading light Off/u}).click();
-  await expect.element(shown.getByText('On', {exact: true})).toBeVisible();
+  await expect.element(shown.getByText('55%', {exact: true})).toBeVisible();
   await expand('Features');
   const brightness = page.getByRole('switch', {name: 'Light brightness'});
   await brightness.click();
@@ -1048,6 +1075,7 @@ it('edits ordered state content, reveals timestamp options and preserves the dra
   };
   const card = document.querySelector<HaTile>('vyp-ha-section-card-editor vyp-ha-tile')!;
   await expect.element(format).not.toBeInTheDocument();
+  await choose(content, 'State');
   await choose(content, 'Last changed');
   await choose(content, 'Last updated');
   await choose(content, 'Light brightness');
@@ -1085,9 +1113,48 @@ it('edits ordered state content, reveals timestamp options and preserves the dra
   await page.getByRole('button', {name: 'Show visual editor', exact: true}).click();
   await page.getByRole('button', {name: 'Remove Last updated', exact: true}).click();
   await expect.element(format).not.toBeInTheDocument();
-  expect(card.state?.display).toBeNull();
+  expect(card.shadowRoot?.querySelector('[part=state]')?.textContent).toBe('55%');
   await page.getByRole('switch', {name: 'Hide state', exact: true}).click();
   await expect.element(content).not.toBeInTheDocument();
   await expect.element(format).not.toBeInTheDocument();
   expect(card.state?.display).toBeNull();
+});
+
+it('uses automatic light brightness until an explicit State choice is saved', async()=>{
+  const example=renderCardEditor({...initialArgs,editorAvailability:'available'}, {globals:{motion:'reduced'}});
+  document.body.append(example);
+  const saved=example.querySelector<HaTile>('vyp-ha-tile')!;
+  await expect.element(page.elementLocator(saved).getByText('55%',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Edit tile',exact:true}).click();
+  const editor=example.querySelector('vyp-ha-section-card-editor')!;
+  const preview=page.elementLocator(editor.querySelector('vyp-ha-tile')!);
+  await expect.element(preview.getByText('55%',{exact:true})).toBeVisible();
+  const toggle=preview.getByRole('button',{name:'Toggle',exact:true});
+  await toggle.click();
+  await expect.element(preview.getByText('Off',{exact:true})).toBeVisible();
+  await toggle.click();
+  await expect.element(preview.getByText('55%',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Content',exact:true}).click();
+  const content=page.getByRole('button',{name:'State content',exact:true});
+  await content.click();
+  await page.getByRole('option',{name:'State',exact:true}).click();
+  if (content.element().getAttribute('aria-expanded') === 'true') await userEvent.keyboard('{Escape}');
+  await expect.element(preview.getByText('On',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Save',exact:true}).click();
+  await expect.element(page.getByRole('dialog',{name:'Tile card configuration',exact:true})).not.toBeInTheDocument();
+  expect(saved.shadowRoot?.querySelector('[part=state]')?.textContent).toBe('On');
+});
+
+it.each([
+  ['unavailable','No disponible',true],
+  ['unknown','Desconocido',false],
+] as const)('shows localized %s states in the saved tile and the editor preview',async(availability,message,badge)=>{
+  const example=renderCardEditor({...initialArgs,editorAvailability:availability}, {globals:{locale:'es',motion:'reduced'}});
+  document.body.append(example);
+  const saved=example.querySelector<HaTile>('vyp-ha-tile')!;
+  await expect.element(page.elementLocator(saved).getByText(message,{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Editar mosaico',exact:true}).click();
+  const preview=example.querySelector<HaTile>('vyp-ha-section-card-editor vyp-ha-tile')!;
+  await expect.element(page.elementLocator(preview).getByText(message,{exact:true})).toBeVisible();
+  expect(Boolean(preview.shadowRoot?.querySelector('[part=availability-badge]'))).toBe(badge);
 });

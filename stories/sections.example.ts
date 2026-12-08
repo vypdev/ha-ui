@@ -11,7 +11,7 @@ import {catalogExample} from './catalog-example.js';
 import {catalogSettings} from './catalog-state.js';
 
 export interface SectionsArgs {masonry: boolean; rtl: boolean; compact: boolean; double: boolean; view: boolean; dense: boolean;
-  editorPanel?: SectionCardEditorPanel}
+  editorPanel?: SectionCardEditorPanel; editorAvailability?: 'available' | 'unavailable' | 'unknown'}
 export const initialArgs: SectionsArgs = {masonry: false, rtl: false, compact: false, double: false, view: false, dense: false};
 const copy = {
   en: {dashboard: 'Home overview', climate: 'Climate', temperature: '21 °C · Heating', lighting: 'Lighting', lights: '3 lights on', energy: 'Energy', usage: '4.8 kWh today', security: 'Entry', door: 'Front door closed'},
