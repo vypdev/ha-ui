@@ -62,7 +62,7 @@ test('name and region submit independently, with pending and retry feedback',asy
   expect(save).toHaveBeenCalledTimes(1);
   const region=card('region');
   await region.getByRole('button',{name:/^Country /u}).click();
-  await page.getByRole('option',{name:'United States',exact:true}).click();
+  await page.getByRole('option',{name:'United States US',exact:true}).click();
   await region.getByRole('spinbutton',{name:'Elevation above sea level',exact:true}).fill('-12');
   const saveRegion=region.getByRole('button',{name:'Save',exact:true});
   await saveRegion.click();
@@ -80,6 +80,33 @@ test('name and region submit independently, with pending and retry feedback',asy
   expect(save).toHaveBeenNthCalledWith(3,{scope:'name',name:'Garden home'});
   await page.getByRole('button',{name:'Close',exact:true}).click();
   await expect.element(toast().getByRole('status')).not.toHaveTextContent('Home name saved.');
+});
+
+test('optional fields and localized regional labels preserve the values sent to Home Assistant',async()=>{
+  const save=vi.fn().mockResolvedValue(undefined);
+  document.body.append(renderGeneralSettings(initialGeneralSettingsArgs,{globals:{locale:'es',theme:'dark'}},save));
+  const name=card('name');
+  await name.getByRole('textbox',{name:'Nombre',exact:true}).fill('');
+  await name.getByRole('button',{name:'Guardar',exact:true}).click();
+  await expect.element(toast().getByRole('status')).toHaveTextContent('Nombre del hogar guardado.');
+  expect(save).toHaveBeenLastCalledWith({scope:'name',name:''});
+
+  const timeZone=page.getByRole('button',{name:/^Zona horaria \+01:00 Central European Time - Madrid/u});
+  await timeZone.click();
+  await page.getByRole('combobox').fill('Etc/UTC');
+  await page.getByRole('option',{name:/^\+00:00 Coordinated Universal Time \(UTC\) Etc\/UTC$/u}).click();
+  await expect.element(page.getByRole('button',{name:'Zona horaria +00:00 Coordinated Universal Time (UTC)',exact:true})).toBeVisible();
+  await expect.element(page.getByRole('link',{name:'Encuentra mi código ISO',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Divisa euro (€)',exact:true}).click();
+  await page.getByRole('combobox').fill('USD');
+  await page.getByRole('option',{name:'dólar estadounidense (US$) USD',exact:true}).click();
+  await expect.element(page.getByRole('button',{name:'Divisa dólar estadounidense (US$)',exact:true})).toBeVisible();
+  await page.getByRole('spinbutton',{name:'Elevación sobre el nivel del mar',exact:true}).fill('');
+  await card('region').getByRole('button',{name:'Guardar',exact:true}).click();
+  await expect.element(toast().getByRole('status')).toHaveTextContent('Ajustes de región guardados.');
+  expect(save).toHaveBeenLastCalledWith({
+    scope:'region',region:{timeZone:'Etc/UTC',currency:'USD',country:'ES',language:'es',elevation:0,units:'metric'},updateUnits:false,
+  });
 });
 
 test('units can be confirmed or saved without conversion',async()=>{
