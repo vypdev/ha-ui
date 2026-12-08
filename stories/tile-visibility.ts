@@ -5,6 +5,8 @@ import {entityPickerState} from '@vypdev/ha-ui/picker-contracts';
 import type {PickerEvent} from '@vypdev/ha-ui/picker';
 import {numberFieldState} from '@vypdev/ha-ui/number-field-contracts';
 import type {NumberFieldEvent} from '@vypdev/ha-ui/number-field';
+import {radioGroupState} from '@vypdev/ha-ui/radio-contracts';
+import type {RadioValueEvent} from '@vypdev/ha-ui/radio-group';
 import {selectState, type SelectValue} from '@vypdev/ha-ui/select-contracts';
 import type {SelectValueEvent} from '@vypdev/ha-ui/select';
 import {textFieldState} from '@vypdev/ha-ui/field-contracts';
@@ -15,14 +17,17 @@ import {examplePowerReading, tileExampleEntities, type TilePreview} from './tile
 import {renderContextFields} from './tile-visibility-context-fields.js';
 import {renderServerFields} from './tile-visibility-server-fields.js';
 import type {ServerConditionEvaluator} from './tile-visibility-server-demo.js';
+import {registerTileTemplateEditor} from './tile-template-editor.js';
 import type {ViewerContext} from './tile-visibility-context.js';
 import {evaluateTileRule, evaluateTileVisibility, isContextRule, isLogicalRule, isServerRule, ruleKinds, updateTileRules,
-  type TileVisibilityRule, type VisibilityOutcome, type VisibilityReadings} from './tile-visibility-rules.js';
+  type NumericBound, type NumericVisibilityRule, type TileVisibilityRule, type VisibilityOutcome, type VisibilityReadings} from './tile-visibility-rules.js';
 
 const copy = {
   en: {
     entity: 'Entity', selectEntity: 'Select an entity', value: 'State', attribute:'Attribute', stateValue:'Entity state',
     above: 'Above', below: 'Below', comparison: 'Match', is: 'Is equal to', 'is-not': 'Is not equal to',
+    lower: 'Lower limit', upper: 'Upper limit', fixedNumber: 'Fixed number', entityValue: 'Value of an entity',
+    floor: 'Reading floor', ceiling: 'Reading ceiling', templateResult: 'Condition result', templatePending: 'This expression is evaluated in Home Assistant.',
     state: 'Entity state', numeric_state: 'Numeric entity state', numericRow:'Numeric state', and: 'And', or: 'Or', not: 'Not',
     screen:'Screen', time:'Time', user:'User', location:'Location', template:'Template', sun:'Sun', zone:'Zone', device:'Device',
     brightness: 'Brightness', voltage:'Voltage', empty:'No visibility conditions have been set.',
@@ -37,6 +42,8 @@ const copy = {
   es: {
     entity: 'Entidad', selectEntity: 'Selecciona una entidad', value: 'Estado', attribute:'Atributo', stateValue:'Estado de la entidad',
     above: 'Por encima de', below: 'Por debajo de', comparison: 'Coincidencia', is: 'Es igual a', 'is-not': 'No es igual a',
+    lower: 'Límite inferior', upper: 'Límite superior', fixedNumber: 'Número fijo', entityValue: 'Valor de una entidad',
+    floor: 'Límite inferior de lectura', ceiling: 'Límite superior de lectura', templateResult: 'Resultado de la condición', templatePending: 'Esta expresión se evalúa en Home Assistant.',
     state: 'Estado de la entidad', numeric_state: 'Entidad de estado numérico', numericRow:'Estado numérico', and: 'Y', or: 'O', not: 'No',
     screen:'Pantalla', time:'Hora', user:'Usuario', location:'Ubicación', template:'Plantilla', sun:'Sol', zone:'Zona', device:'Dispositivo',
     brightness: 'Brillo', voltage:'Tensión', empty:'No se han establecido condiciones de visibilidad.',
@@ -77,6 +84,8 @@ export function tileVisibilityReadings(preview: TilePreview): VisibilityReadings
   return {
     'light.reading': {state:preview.level === 0 ? 'off' : 'on', attributes:{brightness:preview.level}},
     'sensor.power': {state:String(examplePowerReading), attributes:{voltage:230.4}},
+    'input_number.fixture_floor': {state:'20', attributes:{}},
+    'input_number.fixture_ceiling': {state:'30', attributes:{}},
   };
 }
 
@@ -101,8 +110,31 @@ export function renderTileVisibility(panel: VisibilityPanel) {
   const {locale, rules, readings, viewer, evaluateServer, freshId, update} = panel;
   const text = copy[locale];
   const entities = tileExampleEntities(locale);
+  const numericEntities = [...entities.filter(entity => entity.id === 'sensor.power').map(({id,label}) => ({id,label})),
+    {id:'input_number.fixture_floor',label:text.floor}, {id:'input_number.fixture_ceiling',label:text.ceiling}];
   const options = ruleKinds.map(kind => ({id:kind, label:text[kind], iconPath:optionIcons[kind]}));
   const attrLabels: Readonly<Record<string, string>> = {brightness:text.brightness, voltage:text.voltage};
+
+  function renderBound(rule: NumericVisibilityRule, key: NumericBound, change: (next: NumericVisibilityRule) => void) {
+    const value = rule[key];
+    const usesEntity = typeof value === 'string' || (value === null && rule.entityLimits?.[key] === true);
+    const pickerOptions = typeof value === 'string' && !numericEntities.some(entry => entry.id === value)
+      ? [...numericEntities,{id:value,label:value}] : numericEntities;
+    return html`<div class="visibility-numeric-bound">
+      <vyp-ha-radio-group .state=${radioGroupState({label:key === 'above' ? text.lower : text.upper, appearance:'cards', columns:2,
+        options:[{value:'fixed',label:text.fixedNumber},{value:'entity',label:text.entityValue}]})}
+        .value=${usesEntity ? 'entity' : 'fixed'} @ha-radio-group-request=${(event: RadioValueEvent) => {
+          const entity = event.detail.value === 'entity';
+          change({...rule, [key]:null, entityLimits:{...rule.entityLimits,[key]:entity}});
+        }}></vyp-ha-radio-group>
+      ${usesEntity ? html`<vyp-ha-picker .state=${entityPickerState({label:text[key],locale,value:typeof value === 'string' ? value : null,
+        options:pickerOptions, labels:{placeholder:text.selectEntity}})}
+        @ha-picker-request=${(event: PickerEvent) => change({...rule,[key]:event.detail.value})}></vyp-ha-picker>` :
+        html`<vyp-ha-number-field .state=${numberFieldState({label:text[key],step:'any',hideSpinButtons:true})}
+          .value=${typeof value === 'number' ? value : null}
+          @ha-number-value-request=${(event: NumberFieldEvent) => change({...rule,[key]:event.detail.value})}></vyp-ha-number-field>`}
+    </div>`;
+  }
 
   const renderRules = (ruleList: readonly TileVisibilityRule[], apply: VisibilityPanel['update'], top: boolean): TemplateResult => {
     const outcome = evaluateTileVisibility(ruleList, readings, viewer, evaluateServer);
@@ -149,18 +181,27 @@ export function renderTileVisibility(panel: VisibilityPanel) {
     }
     const attributes = Object.keys(rule.entity_id === null ? {} : readings[rule.entity_id]?.attributes ?? {});
     const choices = [{value:'',label:text.stateValue}, ...attributes.map(value => ({value, label:attrLabels[value] ?? value}))];
+    registerTileTemplateEditor();
+    const templateStatus = rule.testing ? evaluateTileRule(rule, readings, viewer, evaluateServer) : 'unknown';
     return html`${picker}
       ${select(text.attribute, rule.entity_id === null ? null : rule.attribute ?? '', choices,
         attribute=>change({...rule,attribute:attribute || null}), rule.entity_id === null)}
-      ${(['above', 'below'] as const).map(key => html`<vyp-ha-number-field
-        .state=${numberFieldState({label:text[key],step:'any',hideSpinButtons:true})} .value=${rule[key]}
-        @ha-number-value-request=${(event: NumberFieldEvent) => change({...rule,[key]:event.detail.value})}></vyp-ha-number-field>`)}`;
+      ${renderBound(rule, 'above', change)}
+      ${renderBound(rule, 'below', change)}
+      <div class="visibility-template">
+        <vyp-catalog-template-editor .value=${rule.value_template ?? ''} .locale=${locale} .optional=${true} .testing=${rule.testing ?? false}
+          .change=${(value_template: string) => change({...rule,value_template})}
+          .toggleTesting=${() => change({...rule,testing:!rule.testing})}></vyp-catalog-template-editor>
+        ${rule.testing ? html`<output aria-label=${text.templateResult}>${templateStatus === 'unknown'
+          ? text.templatePending : text.status[templateStatus][0]}</output>` : ''}
+      </div>`;
   }
 
   return html`<div slot="visibility" class="tile-visibility">
     <style>
       .tile-visibility-fields {display:grid; gap:var(--ha-space-3,12px);}
       .tile-visibility-fields > vyp-ha-number-field {margin-inline:var(--ha-space-5,20px);}
+      .tile-visibility .visibility-numeric-bound {display:grid; min-inline-size:0; gap:var(--ha-space-3,12px);}
       .tile-visibility .visibility-options {border:0; min-inline-size:0; margin:0; padding:0; display:grid;}
       .tile-visibility .visibility-options legend {margin-block-end:var(--ha-space-2,8px);}
       .tile-visibility .visibility-time {display:grid; gap:var(--ha-space-6,24px); margin-inline:var(--ha-space-1,4px);}

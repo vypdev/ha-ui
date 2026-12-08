@@ -35,7 +35,71 @@ const disclosure=document.createElement('vyp-ha-button');disclosure.id='foundati
 const details=document.createElement('section');details.id='foundation-details';details.hidden=true;details.textContent='Application-owned integration details';
 disclosure.addEventListener('ha-press-request',()=>{disclosure.dataset.requests=String(Number(disclosure.dataset.requests)+1);disclosure.state=buttonState({...disclosure.state,expanded:!disclosure.state.expanded});const panel=document.getElementById('foundation-details');if(panel)panel.hidden=!disclosure.state.expanded;});root.append(disclosure,details);
 const arabic=document.createElement('p');arabic.lang='ar';arabic.textContent='إعدادات المنزل';root.append(arabic);
-document.getElementById('mount')!.append(root);
-await Promise.all([...root.querySelectorAll('*')].map(element=>'updateComplete' in element?(element as typeof card).updateComplete:undefined));
+const mount=document.getElementById('mount')!;
+mount.append(root);
+if(query.has('legacy'))mount.append(reportedIntegration());
+await Promise.all([...mount.querySelectorAll('*')].map(element=>'updateComplete' in element?(element as typeof card).updateComplete:undefined));
 const fontLoads=await Promise.allSettled([document.fonts.load('300 14px Roboto'),document.fonts.load('400 14px Roboto'),document.fonts.load('700 14px Roboto'),document.fonts.load('500 14px Roboto'),document.fonts.load('400 14px Noto','إعدادات')]);await document.fonts.ready;root.dataset.fontLoadErrors=String(fontLoads.filter(result=>result.status==='rejected').length);
 root.dataset.ready='true';
+
+function reportedIntegration(){
+ const integration=document.createElement('section');
+ integration.dataset.vypHaContext='embedded';
+ integration.dataset.vypHaTheme='light';
+ integration.lang='es';
+ integration.style.cssText='background:white;--primary-color:rgb(24,188,242)';
+
+ for(const clearable of [true,false]){
+  const form=document.createElement('form');
+  form.dataset.reportedSelect=clearable?'default':'without-clear';
+  form.style.cssText='display:flex;flex-wrap:wrap;gap:8px 16px;width:296px;margin-block:8px';
+  const period=document.createElement('vyp-ha-select');
+  period.style.cssText='display:block;flex:1;min-width:0;max-width:100%';
+  period.name='period';
+  period.state=selectState({
+   label:'Periodo',mode:'dropdown',
+   options:[{value:'10',label:'Últimos 10 días'},{value:'30',label:'Últimos 30 días'}],
+   ...(clearable?{}:{clearable:false}),
+  });
+  period.value='10';
+  period.addEventListener('ha-select-request',event=>{period.value=event.detail.value;});
+  const label=document.createElement('label');
+  label.style.cssText='display:inline-flex;align-items:center;gap:8px;min-height:44px';
+  const checkbox=document.createElement('input');
+  checkbox.type='checkbox';
+  label.append(checkbox,' Incluir limpiezas breves canceladas');
+  form.append(period,label);
+  integration.append(form);
+ }
+
+ for(const profile of ['legacy','accessible','semantic']){
+  const actions=document.createElement('section');
+  actions.dataset.legacyPalette=profile;
+  actions.dataset.vypHaContext='embedded';
+  actions.dataset.vypHaTheme='light';
+  actions.dataset.vypHaProfile=profile==='accessible'?'accessible':'ha';
+  actions.style.backgroundColor='white';
+  if(profile==='semantic'){
+   // Keep in sync with the scoped example in docs/button-contract.md.
+   actions.style.setProperty('--ha-color-on-primary-quiet','#005582');
+   actions.style.setProperty('--ha-color-on-primary-normal','#005582');
+   actions.style.setProperty('--ha-color-fill-primary-normal-resting','#def6fc');
+   actions.style.setProperty('--ha-color-fill-primary-normal-hover','#c5edf9');
+   actions.style.setProperty('--ha-color-fill-primary-normal-active','#b5e5f4');
+   actions.style.setProperty('--ha-color-fill-primary-quiet-active','#eff9fe');
+  }
+  for(const variant of ['outlined','filled','plain'] as const){
+   const button=document.createElement('vyp-ha-button');
+   button.dataset.variant=variant;
+   button.state=buttonState({label:variant,variant});
+   actions.append(button);
+  }
+  integration.append(actions);
+ }
+ // Keep keyboard traversal inside the document after the last measured action.
+ const next=document.createElement('button');
+ next.type='button';
+ next.textContent='Continuar';
+ integration.append(next);
+ return integration;
+}

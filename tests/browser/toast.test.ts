@@ -101,6 +101,31 @@ test('renders supporting text and announces it once unless the app supplies a sp
   expect(getComputedStyle(panel(toast).querySelector('[part=message]')!).fontWeight).toBe('400');
 });
 
+test('uses the compact corner role for inline toasts at either viewport breakpoint', async () => {
+  const previous = [innerWidth, innerHeight] as const;
+  const toast = await mount({open:true, placement:'inline', supportingText:'Six items were updated'});
+  const stack = document.createElement('section');
+  stack.style.width = '256px';
+  toast.before(stack);
+  stack.append(toast);
+  await toast.updateComplete;
+
+  try {
+    for (const [width, height] of [[450, 700], [960, 500]]) {
+      await page.viewport(width, height);
+      expect(getComputedStyle(panel(toast)).borderRadius).toBe('0px');
+      expect(panel(toast).getBoundingClientRect().width).toBe(256);
+    }
+
+    await page.viewport(451, 501);
+    expect(getComputedStyle(panel(toast)).borderRadius).toBe('4px');
+
+    stack.style.setProperty('--ha-border-radius-square','2px');
+    await page.viewport(450, 700);
+    expect(getComputedStyle(panel(toast)).borderRadius).toBe('2px');
+  } finally {await page.viewport(...previous);}
+});
+
 test('keeps notification regions inside an embedded root when its direction changes', async () => {
   const toast = await mount({open:true, placement:'inline'});
   const root = document.createElement('section');
