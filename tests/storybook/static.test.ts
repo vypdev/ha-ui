@@ -149,8 +149,13 @@ test('the complete static catalog works at the repository subpath with local ass
         assert.equal(await page.getByRole('combobox',{name:locale==='es'?'Atributo':'Attribute',exact:true}).isDisabled(),true);
         assert.equal(await page.getByRole('checkbox',{name:locale==='es'?'Móvil':'Mobile',exact:true}).count(),1);
         assert.equal(await page.getByRole('switch',{name:locale==='es'?'Ausente':'Away',exact:true}).count(),1);
-        await page.getByRole('textbox',{name:locale==='es'?'Valor de la plantilla':'Template value',exact:true}).fill('{{ true }}');
-        await page.getByRole('button',{name:locale==='es'?'Activar las pruebas':'Enable testing',exact:true}).press('Enter');
+        const editorName=locale==='es'?'Valor de la plantilla':'Template value';
+        const editors=frame.locator('vyp-catalog-template-editor');
+        const requiredTemplate=editors.filter({has:page.getByRole('textbox',{name:editorName,exact:true}).and(page.locator('[aria-required=true]'))});
+        const optionalTemplate=editors.filter({has:page.getByRole('textbox',{name:editorName,exact:true}).and(page.locator('[aria-required=false]'))});
+        await optionalTemplate.getByRole('textbox',{name:editorName,exact:true}).waitFor();
+        await requiredTemplate.getByRole('textbox',{name:editorName,exact:true}).fill('{{ true }}');
+        await requiredTemplate.getByRole('button',{name:locale==='es'?'Activar las pruebas':'Enable testing',exact:true}).press('Enter');
         assert.equal(await page.getByRole('status',{name:locale==='es'?'Resultado de la plantilla':'Template result',exact:true}).innerText(),'true');
         assert.equal(await page.getByRole('combobox',{name:locale==='es'?'Condición':'Condition',exact:true}).isDisabled(),true);
        }
