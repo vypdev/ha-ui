@@ -314,8 +314,11 @@ More info through the main button by default. Integration apps provide the
 current entity states and handle the tile and feature requests.
 
 The Content disclosure lets users choose the state, last change, last update and
-brightness in display order. Selecting a timestamp reveals the five time formats
-and the style field for explicit formats. The visual and code views share the
+brightness or cover position in display order. With no explicit selection,
+the example shows brightness for lights, state and position for covers, and
+the formatted state for a sensor. When the selected content yields no values,
+the example uses the localized entity state. Selecting a timestamp reveals the
+five time formats and the style field for explicit formats. The visual and code views share the
 `state_content` and `time_format` draft, including the string and structured YAML forms.
 
 ## Visibility editor

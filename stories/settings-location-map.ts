@@ -92,7 +92,8 @@ class CatalogLocationMap extends HTMLElement {
     for (const park of parks) polygon(fixtureCoordinates(park),{className:'location-map-park',stroke:false,interactive:false}).addTo(viewport);
     for (const street of streets) polyline(fixtureCoordinates(street),{className:'location-map-road',weight:2,interactive:false}).addTo(viewport);
     this.#zone = circle(point,{radius:state.radius,className:'location-map-zone',weight:2,interactive:false}).addTo(viewport);
-    const icon = divIcon({className:'location-map-marker',html:'',iconSize:[24,24]});
+    const icon = divIcon({className:'location-map-pin',iconSize:[36,36],
+      html:'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>'});
     this.#home = marker(point,{icon,draggable:true,keyboard:false}).addTo(viewport);
     if (!state.onMove) this.#home.dragging!.disable();
     this.#home.on('dragend',()=>this.#move(this.#home!.getLatLng()));
