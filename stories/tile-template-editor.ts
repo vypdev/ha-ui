@@ -48,7 +48,7 @@ const icon = {
 
 class TileTemplateEditor extends LitElement {
   static properties = {
-    value: {attribute: false}, locale: {attribute: false}, testing: {type: Boolean},
+    value: {attribute: false}, locale: {attribute: false}, testing: {type: Boolean}, optional: {type: Boolean},
   };
 
   static styles = css`
@@ -68,6 +68,7 @@ class TileTemplateEditor extends LitElement {
     .mount .cm-editor.cm-focused {outline:none;}
     .mount .cm-scroller {max-block-size:240px; font-family:var(--code-font-family,monospace);}
     .mount .cm-content {min-inline-size:0; padding-block:8px;}
+    .mount .cm-placeholder {color:var(--ha-color-text-secondary,var(--secondary-text-color,#5e5e5e));}
     .mount .cm-line {padding-inline:var(--ha-space-2,8px);}
     .mount .cm-panels {background:var(--card-background-color); color:inherit; border-color:var(--divider-color);}
     .mount .cm-panel.cm-search {display:flex; flex-wrap:wrap; align-items:center; gap:4px; padding:8px 36px 8px 8px;}
@@ -92,6 +93,7 @@ class TileTemplateEditor extends LitElement {
   declare value: string;
   declare locale: 'en' | 'es';
   declare testing: boolean;
+  declare optional: boolean | undefined;
   declare change: (value: string) => void;
   declare toggleTesting: () => void;
   #view?: EditorView;
@@ -116,7 +118,7 @@ class TileTemplateEditor extends LitElement {
 
   #localized() {
     return [EditorState.phrases.of(this.locale === 'es' ? spanishSearch : {}),
-      EditorView.contentAttributes.of({'aria-label':this.#labels.label,'aria-required':'true'})];
+      EditorView.contentAttributes.of({'aria-label':this.#labels.label,'aria-required':String(!this.optional)})];
   }
 
   #createView(parent: HTMLElement) {
@@ -150,7 +152,7 @@ class TileTemplateEditor extends LitElement {
       }
       view.requestMeasure();
     }
-    if (changed.has('locale')) view.dispatch({effects:this.#translations.reconfigure(this.#localized())});
+    if (changed.has('locale') || changed.has('optional')) view.dispatch({effects:this.#translations.reconfigure(this.#localized())});
     const text = view.state.toText(this.value);
     if (!view.state.doc.eq(text)) view.dispatch({changes:{from:0,to:view.state.doc.length,insert:text},
       annotations:[externalValue.of(true),Transaction.addToHistory.of(false)]});
@@ -193,7 +195,7 @@ class TileTemplateEditor extends LitElement {
     const text = this.#labels;
     const view = this.#view;
     return html`<div class="actions">
-      ${this.#button(this.testing ? text.disable : text.enable,icon.test,this.toggleTesting,false,this.testing)}
+      ${this.#button(this.testing ? text.disable : text.enable,icon.test,() => this.toggleTesting(),false,this.testing)}
       ${this.#button(text.undo,icon.undo,() => undo(this.#view!),!view || !undoDepth(view.state))}
       ${this.#button(text.redo,icon.redo,() => redo(this.#view!),!view || !redoDepth(view.state))}
       ${this.#button(text.copy,icon.copy,() => {void this.#copy();},!this.value)}
@@ -205,7 +207,7 @@ class TileTemplateEditor extends LitElement {
   }
 
   protected render() {
-    return html`<span class="caption">${this.#labels.label} <span aria-hidden="true">*</span></span>
+    return html`<span class="caption">${this.#labels.label}${this.optional ? nothing : html` <span aria-hidden="true">*</span>`}</span>
       <div class="frame inline" ?hidden=${this.#expanded} @keydown=${this.#keyboard}>
         ${this.#toolbar(false)}<div class="mount"></div>
       </div>

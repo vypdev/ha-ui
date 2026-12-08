@@ -93,6 +93,53 @@ The OS reduced-motion preference bounds surface transitions to at most 1ms, foll
 HA's effective reduced duration; an explicit zero-duration host token remains zero.
 Spinner motion stops completely. The compiled gate verifies this outside catalog styles.
 
+## Legacy Home Assistant themes
+
+Some embedded light themes provide only `--primary-color`. With
+`rgb(24, 188, 242)`, enabled `outlined` and `filled` labels measured 2.21:1
+and 1.93:1 on their resting surfaces. The minimum for normal text is 4.5:1.
+[WCAG 2.2 contrast minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+
+Import `@vypdev/ha-ui/theme.css` and opt in on your integration's root. Set
+`data-vyp-ha-theme` to `light` or `dark` to match the host color scheme and
+update it when the host changes.
+
+```html
+<section data-vyp-ha-context="embedded"
+         data-vyp-ha-theme="light"
+         data-vyp-ha-profile="accessible">
+  <!-- Integration controls -->
+</section>
+```
+
+For a custom palette, set the HA semantic tokens on the integration's root.
+The foreground must meet the contrast minimum on every surface the variant uses.
+
+| Variant | Foreground | Resting surface | Hover surface | Active surface |
+| --- | --- | --- | --- | --- |
+| `outlined` | `--ha-color-on-primary-quiet` | Inherited backdrop | `--ha-color-fill-primary-normal-resting` | Inherited backdrop |
+| `filled` | `--ha-color-on-primary-normal` | `--ha-color-fill-primary-normal-resting` | `--ha-color-fill-primary-normal-hover` | `--ha-color-fill-primary-normal-active` |
+| `plain` | `--ha-color-on-primary-normal` | Inherited backdrop | `--ha-color-fill-primary-normal-resting` | `--ha-color-fill-primary-quiet-active` |
+
+This example keeps the host's accent and scopes a readable light palette to a
+root with class `my-integration` on a white backdrop.
+
+```css
+.my-integration {
+  --ha-color-on-primary-quiet: #005582;
+  --ha-color-on-primary-normal: #005582;
+  --ha-color-fill-primary-normal-resting: #def6fc;
+  --ha-color-fill-primary-normal-hover: #c5edf9;
+  --ha-color-fill-primary-normal-active: #b5e5f4;
+  --ha-color-fill-primary-quiet-active: #eff9fe;
+}
+```
+
+The installed-package check measures the enabled variants at rest, on hover,
+during activation and with keyboard focus. Explicit `--vyp-ha-*` component
+overrides take precedence. Check the effective colors if you use those overrides
+or a different backdrop.
+
 ## Controlled disclosure
 
 The optional `expanded: boolean | null` and `controlsId: string` state members

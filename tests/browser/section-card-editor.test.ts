@@ -359,6 +359,62 @@ it('evaluates a nested condition draft and applies visibility only to the saved 
   expect(tileOutside()).toBeDefined();
 });
 
+it('edits numeric entity limits and preserves the optional value template through save and reopen', async () => {
+  document.body.append(renderCardEditor({...initialArgs,editorPanel:'visibility'}, {globals:{motion:'reduced'}}));
+  const launcher=page.getByRole('button',{name:'Edit tile',exact:true});
+  const codeButton=page.getByRole('button',{name:'Show code editor',exact:true});
+  const codeField=page.getByRole('textbox',{name:'Card configuration code',exact:true});
+  const visualButton=page.getByRole('button',{name:'Show visual editor',exact:true});
+  const lower=page.getByRole('radiogroup',{name:'Lower limit',exact:true});
+  const upper=page.getByRole('radiogroup',{name:'Upper limit',exact:true});
+  const chooseLimit=async (group:typeof lower, label:string, option:string) => {
+    const radio=group.getByRole('radio',{name:'Value of an entity',exact:true});
+    (radio.element() as HTMLElement).focus();
+    await userEvent.keyboard(' ');
+    await page.getByRole('button',{name:label+' Select an entity',exact:true}).click();
+    await page.getByRole('option',{name:option,exact:true}).click();
+  };
+  await launcher.click();
+  await page.getByRole('button',{name:'Add condition',exact:true}).click();
+  await page.getByRole('menuitem',{name:'Numeric entity state',exact:true}).click();
+  await page.getByRole('button',{name:'Entity Select an entity'}).click();
+  await page.getByRole('option',{name:/Power meter/u}).click();
+  await chooseLimit(lower,'Above','Reading floor');
+  await chooseLimit(upper,'Below','Reading ceiling');
+  await lower.getByRole('radio',{name:'Value of an entity',exact:true}).click();
+  await expect.element(page.getByRole('button',{name:'Above Reading floor',exact:true})).toBeVisible();
+  await expect.element(page.getByText('Current visibility: Visible',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Enable testing',exact:true}).click();
+  const result=page.getByRole('status',{name:'Condition result',exact:true});
+  await expect.element(result).toHaveTextContent('Condition passes');
+  const template=page.getByRole('textbox',{name:'Template value',exact:true});
+  await expect.element(template).toHaveAttribute('aria-required','false');
+  const value_template='{{ state.state | float + 2.5 }}';
+  await template.fill(value_template);
+  await expect.element(result).toHaveTextContent('This expression is evaluated in Home Assistant.');
+  await page.getByRole('button',{name:'Disable testing',exact:true}).click();
+  await expect.element(result).not.toBeInTheDocument();
+
+  await codeButton.click();
+  const configuration=parseYaml((codeField.element() as HTMLTextAreaElement).value);
+  const condition={condition:'numeric_state',entity_id:'sensor.power',above:'input_number.fixture_floor',
+    below:'input_number.fixture_ceiling',value_template};
+  expect(configuration.visibility).toEqual([condition]);
+  const imported={...condition,above:'sensor.custom_limit'};
+  await codeField.fill(JSON.stringify({...configuration,visibility:[imported]}));
+  await visualButton.click();
+  await page.getByRole('button',{name:'Numeric state',exact:true}).click();
+  await expect.element(page.getByRole('button',{name:'Above sensor.custom_limit',exact:true})).toBeVisible();
+  const fixed=lower.getByRole('radio',{name:'Fixed number',exact:true});
+  (fixed.element() as HTMLElement).focus();
+  await userEvent.keyboard(' ');
+  await page.getByRole('spinbutton',{name:'Above',exact:true}).fill('20');
+  await page.getByRole('button',{name:'Save',exact:true}).click();
+  await launcher.click();
+  await codeButton.click();
+  expect(parseYaml((codeField.element() as HTMLTextAreaElement).value).visibility).toEqual([{...condition,above:20}]);
+});
+
 it('keeps projected requests local and shows unknown readings or untranslated attribute identifiers',async()=>{
   const target=document.createElement('main');
   document.body.append(target);

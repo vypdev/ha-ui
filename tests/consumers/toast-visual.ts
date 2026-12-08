@@ -11,6 +11,7 @@ const views: readonly View[] = [
   {id:'offset',bottomOffset:32},
   {id:'narrow',narrow:true},
   {id:'inline',inline:true},
+  {id:'narrow-inline',inline:true,narrow:true},
   {id:'rtl',rtl:true},
 ];
 
@@ -25,6 +26,7 @@ async function arrange(page:Page,reference:boolean,view:View){
     root.style.height=height+'px';
     root.style.setProperty('--scale-direction',view.rtl?'-1':'1');
     root.style.setProperty('--safe-width','100vw');
+    document.body.style.paddingInline=view.inline&&view.narrow?'0px':'';
     const fixture=document.getElementById('fixture')!;
     fixture.style.display='block';
     if(view.inline)fixture.style.width='min(660px,100%)';
@@ -52,6 +54,7 @@ async function visual(original:Page,candidate:Page,output:string,engine:string,t
     const frames=await transientFrames(reference,installed,output,'toast',engine,theme,view.id,{expected,actual});
     assert.deepEqual(actual,expected);
     assert.equal(actual.scroll,actual.viewport);
+    if(view.inline&&view.narrow)assert.equal(actual.width,actual.viewport);
     return {engine,theme,state:view.id,expected,actual,...frames};
   }));
   return receipts;
