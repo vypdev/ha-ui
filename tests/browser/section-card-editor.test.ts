@@ -303,7 +303,7 @@ it('evaluates a nested condition draft and applies visibility only to the saved 
     await page.getByRole('menuitem',{name:label,exact:true}).click();
   };
   await launcher.click();
-  await expect.element(page.getByText('No visibility conditions have been set.')).toBeVisible();
+  await expect.element(page.getByText('No visibility conditions are set')).toBeVisible();
   await add('Numeric entity state');
   const numeric=page.getByRole('button',{name:'Numeric state',exact:true});
   await expect.element(numeric).toHaveAttribute('aria-expanded','true');
@@ -442,7 +442,7 @@ it('edits screen, viewer, location and time through the same visibility draft', 
   ]);
   await page.getByRole('button',{name:'Cancel',exact:true}).click();
   await page.getByRole('button',{name:'Edit tile',exact:true}).click();
-  await expect.element(page.getByText('No visibility conditions have been set.')).toBeVisible();
+  await expect.element(page.getByText('No visibility conditions are set')).toBeVisible();
 });
 
 it('preserves imported media and location fields that are outside the preset lists', async () => {
