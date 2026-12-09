@@ -28,8 +28,16 @@ Native hooks include `--ha-progress-bar-indicator-color`,
 `--ha-progress-bar-indicator-background`, `--ha-progress-bar-track-color`,
 `--ha-progress-bar-track-height`, `--ha-progress-bar-border-radius` and
 `--ha-progress-bar-animation-duration`. Explicit `--vyp-ha-progress-color` and
-`--vyp-ha-progress-track` override the corresponding inherited colors. This first
-public bar does not expose HA's decorative tip-image extension or a ring variant.
+`--vyp-ha-progress-track` override the corresponding inherited colors.
+
+Set `--ha-progress-bar-indicator-highlight-image` to an image or CSS gradient
+to display a decorative marker at the determinate value. The optional
+`--ha-progress-bar-indicator-highlight-width` and
+`--ha-progress-bar-indicator-highlight-height` each default to twice the
+track height. The marker follows Home Assistant's endpoint placement in LTR
+and RTL. It also appears while known progress is loading and disappears
+when the value is unknown. The marker is hidden from assistive technology,
+ignores pointer input and follows the shared reduced-motion settings.
 
 Label text is bounded to 256 code units and localized value text to 512; unknown
 keys, malformed records and invalid numeric domains throw `invalid_progress`

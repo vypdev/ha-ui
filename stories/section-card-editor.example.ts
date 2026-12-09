@@ -55,7 +55,7 @@ interface ExampleModel {
   readonly nextRule: number;
 }
 
-const defaultPreview: TilePreview = {level: 55, showInfo: false, cover: 'closed',
+const defaultPreview: TilePreview = {level: 55, showInfo: false, cover: 'closed', coverPosition: 0,
   lastChanged: Date.UTC(2026, 11, 7, 9, 15, 24), lastUpdated: Date.UTC(2026, 11, 7, 9, 18, 30)};
 
 function tileSizeRecommendation(config: TileConfiguration, labels: typeof copy.en.picker | typeof copy.es.picker) {

@@ -41,6 +41,7 @@ export class HaSections extends LitElement {
       --view-tracks: var(--_sections-view-track-limit, var(--section-tracks));
       --tracks: min(var(--width-tracks), var(--view-tracks));
       grid-template-columns: repeat(var(--tracks), minmax(0, 1fr));
+      grid-auto-rows: minmax(0, auto);
       grid-auto-flow: row;
       align-items: start;
       row-gap: var(--ha-section-grid-row-gap, 8px);
