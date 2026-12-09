@@ -20,13 +20,54 @@ vyp-catalog-location-map.leaflet-container {
 vyp-catalog-location-map .location-map-park { fill: var(--location-map-park); fill-opacity: 1; }
 vyp-catalog-location-map .location-map-road { stroke: var(--location-map-road); stroke-opacity: 1; }
 vyp-catalog-location-map .location-map-zone { stroke: var(--primary-color); fill: var(--primary-color); }
-vyp-catalog-location-map .leaflet-bar a {
-  background: var(--location-map-control);
-  color: var(--location-map-control-text);
-  border-color: var(--divider-color);
+vyp-catalog-location-map .leaflet-control-zoom.leaflet-bar {
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--ha-border-radius-sm, 4px);
+  background: var(--card-background-color, var(--location-map-control));
+  box-shadow: 0 0 0 2px rgb(0 0 0 / 10%);
+}
+
+vyp-catalog-location-map .leaflet-control-zoom.leaflet-bar a {
+  position: relative;
+  box-sizing: border-box;
+  background: transparent;
+  color: var(--primary-text-color, var(--location-map-control-text));
+  border: 0;
   inline-size: 29px;
   block-size: 29px;
-  line-height: 29px;
+  font-size: 0;
+}
+
+vyp-catalog-location-map .leaflet-control-zoom.leaflet-bar a + a { border-block-start: 1px solid var(--divider-color); }
+vyp-catalog-location-map .leaflet-control-zoom.leaflet-bar a:hover { background: var(--ha-color-fill-neutral-quiet-hover); }
+vyp-catalog-location-map .leaflet-control-zoom.leaflet-bar a:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+vyp-catalog-location-map .leaflet-control-zoom.leaflet-bar a.leaflet-disabled { opacity: .5; }
+
+vyp-catalog-location-map .leaflet-control-zoom a::before,
+vyp-catalog-location-map .leaflet-control-zoom-in::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  left: 50%;
+  inline-size: 12px;
+  block-size: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  translate: -50% -50%;
+}
+
+vyp-catalog-location-map .leaflet-control-zoom-in::after { rotate: 90deg; }
+
+vyp-catalog-location-map .location-map-pin {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  border: 2px solid var(--card-background-color);
+  border-radius: 50%;
+  color: var(--ha-color-on-primary-loud, white);
+  background: var(--ha-color-fill-primary-loud-resting, var(--primary-color));
+  box-shadow: var(--ha-box-shadow-s);
 }
 
 .location-map-marker {

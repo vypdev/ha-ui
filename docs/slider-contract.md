@@ -21,6 +21,14 @@ Use `appearance: 'control'` in the feature slot of a tile. The control fills
 the available width and its 40 px track follows the Home Assistant control
 slider. Use `showHandle: true` to reserve space for the grip at the start of
 the brightness or volume range.
+
+For a cover position use `appearance: 'control'`, `inverted: true`,
+`showHandle: true` and `unit: '%'`. The pointer value decreases from left
+to right in LTR and increases from left to right in RTL. At 0% the fill spans
+the control. At 100% the grip remains at the logical start. Keyboard,
+accessibility and form values follow the opening percentage. Home sets 0,
+End sets 100 and the horizontal increase key is Right in LTR or Left in RTL.
+
 Apply `--control-slider-color`, `--control-slider-background`,
 `--control-slider-background-opacity`, `--control-slider-thickness` and
 `--control-slider-border-radius` for host overrides. Vertical touch motion can

@@ -4,7 +4,8 @@ import type {HaProgress} from '@vypdev/ha-ui/progress';
 import {transientView, transientFrames, isolatedTransientState} from './transient-visual.ts';
 import {exerciseInstalledTransient, qualifyPackedTransient} from './transients.ts';
 
-type View = {id: string; value: number | null; phase?: number; loading?: boolean; rtl?: boolean; narrow?: boolean; custom?: boolean};
+type Tip = {trackHeight?: number; width?: number; height?: number};
+type View = {id: string; value: number | null; phase?: number; loading?: boolean; rtl?: boolean; narrow?: boolean; custom?: boolean; tip?: Tip};
 const views: readonly View[] = [
   {id: 'empty', value: 0},
   {id: 'partial', value: 37.5},
@@ -14,6 +15,10 @@ const views: readonly View[] = [
   {id: 'indeterminate', value: null, phase: 920},
   {id: 'indeterminate-rtl', value: null, phase: 1250, rtl: true},
   {id: 'loading', value: 62.5, phase: 1200, loading: true},
+  {id: 'tip-start-scaled', value: 0, tip: {trackHeight: 8}},
+  {id: 'tip-loading-narrow', value: 62.5, phase: 1200, loading: true, narrow: true, tip: {height: 20}},
+  {id: 'tip-complete-rtl', value: 100, rtl: true, tip: {trackHeight: 9, width: 38}},
+  {id: 'tip-indeterminate', value: null, phase: 920, tip: {width: 38, height: 28}},
 ];
 
 async function arrange(page: Page, reference: boolean, view: View) {
@@ -33,6 +38,13 @@ async function arrange(page: Page, reference: boolean, view: View) {
       host.style.setProperty('--ha-progress-bar-indicator-color', '#176b48');
       host.style.setProperty('--ha-progress-bar-track-color', '#d8e8df');
     }
+    if (view.tip) {
+      const {trackHeight, width, height} = view.tip;
+      host.style.setProperty('--ha-progress-bar-indicator-highlight-image', 'linear-gradient(90deg, #f11799 0% 50%, #21e37c 50% 100%)');
+      if (trackHeight !== undefined) host.style.setProperty('--ha-progress-bar-track-height', trackHeight + 'px');
+      if (width !== undefined) host.style.setProperty('--ha-progress-bar-indicator-highlight-width', width + 'px');
+      if (height !== undefined) host.style.setProperty('--ha-progress-bar-indicator-highlight-height', height + 'px');
+    }
     const value = view.value ?? 0;
     if (reference) {
       Object.assign(host, {label, value, indeterminate: view.value === null, loading: view.loading === true});
@@ -51,6 +63,18 @@ async function arrange(page: Page, reference: boolean, view: View) {
         animation.currentTime = view.phase;
       }
     }
+    if (view.tip) {
+      // Some engines animate the original tip on mount. Settle that transition
+      // while keeping the track's loading animation at the reference phase.
+      for (const transition of host.getAnimations({subtree: true})) {
+        if (transition instanceof CSSTransition && !animations.includes(transition)) transition.finish();
+      }
+    }
+    const tip = host.shadowRoot!.querySelector<HTMLElement>('.progress-tip');
+    const paint = reference ? getComputedStyle(host, '::after') : tip && getComputedStyle(tip);
+    const marker = paint && paint.display !== 'none'
+      ? {image: paint.backgroundImage, width: paint.width, height: paint.height, inset: paint.insetInlineStart}
+      : null;
     const box = (element: HTMLElement) => {
       const {x, y, width, height} = element.getBoundingClientRect();
       return {x, y, width, height};
@@ -60,6 +84,7 @@ async function arrange(page: Page, reference: boolean, view: View) {
       fill: getComputedStyle(indicator).backgroundColor, background: getComputedStyle(track).backgroundColor,
       animations: animations.map(animation => Number(animation.currentTime)),
       viewport: innerWidth, scroll: document.documentElement.scrollWidth,
+      ...(view.tip ? {marker} : {}),
     };
   }, {reference, view});
 }
@@ -74,6 +99,10 @@ async function visual(original: Page, candidate: Page, output: string, engine: s
       assert.deepEqual(actual, expected);
       assert.equal(actual.scroll, actual.viewport);
       assert.deepEqual(actual.animations, view.phase === undefined ? [] : [view.phase]);
+      if (view.tip) {
+        if (view.value === null) assert.equal(actual.marker, null);
+        else assert.match(actual.marker?.image ?? '', /^linear-gradient\(/u);
+      }
       return {engine, theme, state: view.id, expected, actual, ...frames};
     }));
   }
