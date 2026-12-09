@@ -30,6 +30,7 @@ export class HaTimeField extends LitElement {
   static styles = [HaTextField.styles, css`
     :host {
       max-inline-size: 100%;
+      padding-bottom: var(--ha-input-padding-bottom, 0px);
       --_time-field-surface: var(--vyp-ha-surface, var(--ha-color-form-background, var(--card-background-color, #f3f3f3)));
     }
     .group-label {
