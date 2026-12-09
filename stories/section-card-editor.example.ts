@@ -59,9 +59,10 @@ const defaultPreview: TilePreview = {level: 55, showInfo: false, cover: 'closed'
   lastChanged: Date.UTC(2026, 11, 7, 9, 15, 24), lastUpdated: Date.UTC(2026, 11, 7, 9, 18, 30)};
 
 function tileSizeRecommendation(config: TileConfiguration, labels: typeof copy.en.picker | typeof copy.es.picker) {
-  const hasFeature = config.brightness || config.coverOpenClose === true;
-  const inline = hasFeature && config.featurePosition === 'inline';
-  const rows = 1 + Number(config.vertical) + Number(hasFeature && !inline);
+  const featureCount = Number(config.brightness) + Number(config.coverOpenClose === true) + Number(config.coverPosition === true);
+  const inline = featureCount > 0 && !config.vertical && config.featurePosition === 'inline';
+  const featureRows = inline ? Math.ceil((featureCount - 1) / 2) : featureCount;
+  const rows = 1 + Number(config.vertical) + featureRows;
   const minColumns = config.vertical ? 3 : inline ? 12 : 6;
   return sectionSizePickerState({columnCount: 48, minColumns, minRows: rows, autoRows: rows, labels,
     size: {columns: Math.max(6, minColumns), rows}});

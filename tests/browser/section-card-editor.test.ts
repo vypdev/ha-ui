@@ -917,13 +917,21 @@ it('composes cover position in either order and isolates accepted preview values
     await page.getByRole('combobox', {name: label, exact: true}).click();
     await page.getByRole('option', {name: value, exact: true}).click();
   };
+  const expectRecommended = async (description: string) => {
+    await page.getByRole('tab', {name: 'Layout', exact: true}).click();
+    await expect.element(page.getByRole('switch', {name: 'Use recommended size', exact: true})).toHaveAccessibleDescription(description);
+    await page.getByRole('tab', {name: 'Configuration', exact: true}).click();
+  };
   await position.click();
   expect(slider()?.value).toBe(0);
+  await expectRecommended('6 columns × 2 rows');
   await choose('Feature position', 'Inline');
   expect(preview.querySelector('vyp-ha-slider')!.slot).toBe('inline-features');
+  await expectRecommended('12 columns × 1 row');
   await controls.click();
   expect(preview.querySelector('vyp-ha-slider')!.slot).toBe('');
   expect(preview.querySelector('vyp-ha-cover-controls')!.slot).toBe('inline-features');
+  await expectRecommended('12 columns × 2 rows');
   await choose('First feature', 'Cover position');
   expect(preview.querySelector('vyp-ha-slider')!.slot).toBe('inline-features');
   expect(preview.querySelector('vyp-ha-cover-controls')!.slot).toBe('');
@@ -933,6 +941,7 @@ it('composes cover position in either order and isolates accepted preview values
   await vertical.click();
   expect(preview.querySelector('vyp-ha-slider')!.slot).toBe('');
   expect(Array.from(preview.children, feature => feature.localName)).toEqual(['vyp-ha-slider', 'vyp-ha-cover-controls']);
+  await expectRecommended('6 columns × 4 rows');
   await vertical.click();
   await choose('Feature position', 'Inline');
   slider()!.focus();
