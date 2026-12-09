@@ -85,6 +85,29 @@ The app decides whether to execute the command and supplies the next state.
 The [Home Assistant cover feature](https://github.com/home-assistant/frontend/blob/20261125.4/src/panels/lovelace/card-features/hui-cover-open-close-card-feature.ts)
 defines which actions appear and when they are enabled.
 
+### Cover position
+
+Use the Control slider when a `cover` entity advertises
+`SET_POSITION` in `supported_features` (bit 4). Pass the localized position
+label and `sliderState({label, locale, appearance: 'control', inverted: true,
+showHandle: true, unit: '%'})`. Supply an integer opening percentage as the
+accepted `value`. Round `current_position` and clamp it to 0–100. Closed,
+unknown and unavailable covers use 0, as does a missing reading. Set
+`disabled` when the cover is unavailable.
+
+Listen for `ha-slider-commit` to request `cover.set_cover_position` with
+`{entity_id, position: event.detail.value}` through your application's Home
+Assistant connection. Supply the updated value when the application accepts
+it. The app can show progress while Home Assistant confirms the reading.
+
+Position and Open/Stop/Close may appear independently or together. With
+inline placement, put the first feature in `inline-features` and the remainder
+in the default slot. Place both in order in the default slot for bottom
+placement and for vertical Tiles. Match the color to the Tile by setting
+`--control-slider-color` and `--control-slider-background`. The original
+position feature uses the open-state tint for a closed cover.
+[Slider contract](./slider-contract.md) · [Home Assistant position feature](https://github.com/home-assistant/frontend/blob/20261125.4/src/panels/lovelace/card-features/hui-cover-position-card-feature.ts)
+
 ## Headings and badges
 
 `headingState({id, label})` creates an `h2` title. A subtitle defaults
