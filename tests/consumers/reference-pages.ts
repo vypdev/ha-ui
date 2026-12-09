@@ -2081,6 +2081,12 @@ async function exerciseRegistryHeader(page: Page, url: string) {
   const search = page.getByRole('searchbox', {name: 'Search devices', exact: true});
   const back = page.getByRole('link', {name: 'Back to integrations', exact: true});
   const overflow = await assertWideList(page);
+  const searchToolbar = page.locator('vyp-ha-data-table[data-vyp-ha-registry-list] vyp-ha-search-filters [part=toolbar]');
+  const toolbarCorners = () => searchToolbar.evaluate(element => {
+    const style = getComputedStyle(element);
+    return [style.borderTopLeftRadius, style.borderTopRightRadius, style.borderBottomLeftRadius, style.borderBottomRightRadius];
+  });
+  assert.deepEqual(await toolbarCorners(), ['4px', '4px', '0px', '0px']);
   assert.equal(await back.getAttribute('href'), '#/integrations');
   assert.equal(await page.getByRole('button', {name: 'Reset view', exact: true}).count(), 0);
   assert.equal(await search.evaluate(input => getComputedStyle(input, '::placeholder').color), 'rgb(152, 152, 152)');
@@ -2112,6 +2118,7 @@ async function exerciseRegistryHeader(page: Page, url: string) {
   await back.focus();
   await page.setViewportSize({width: 360, height: 760});
   await assertCompactList(page, 52);
+  assert.deepEqual(await toolbarCorners(), ['0px', '0px', '0px', '0px']);
   assert.deepEqual(await leadOffset(back), [4, 3.5, 48, 48]);
   const filters = page.getByRole('button', {name: 'Filters', exact: true});
   assert.equal((await filters.boundingBox())?.y, 68);

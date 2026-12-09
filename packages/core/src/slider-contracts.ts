@@ -12,6 +12,7 @@ export interface SliderState {
   readonly withMarkers: boolean;
   readonly withTooltip: boolean;
   readonly appearance?: 'form' | 'control';
+  readonly inverted?: boolean;
   readonly showHandle?: boolean;
   readonly valueKnown?: boolean;
   readonly unknownValueText?: string;
@@ -36,7 +37,7 @@ export function sliderValue(raw: unknown): number {
 }
 
 const stateKeys = ['label', 'description', 'valueText', 'min', 'max', 'step', 'size', 'withMarkers', 'withTooltip',
-  'appearance', 'showHandle', 'valueKnown', 'unknownValueText', 'locale', 'unit'];
+  'appearance', 'inverted', 'showHandle', 'valueKnown', 'unknownValueText', 'locale', 'unit'];
 
 export function sliderState(raw: unknown): SliderState {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) throw new SliderInputError();
@@ -60,6 +61,7 @@ export function sliderState(raw: unknown): SliderState {
   const step = sliderValue(value('step', 1));
   const size = value('size', 's');
   const appearance = value('appearance', 'form');
+  const inverted = flag('inverted', false);
   const unknownValueText = text('unknownValueText', 256);
   const unit = text('unit', 24);
   let locale: string | undefined;
@@ -68,7 +70,9 @@ export function sliderState(raw: unknown): SliderState {
     catch {throw new SliderInputError();}
   }
   if (min >= max || !Number.isFinite(max - min) || step <= 0 || (size !== 's' && size !== 'm')
-    || (appearance !== 'form' && appearance !== 'control')) throw new SliderInputError();
+    || (appearance !== 'form' && appearance !== 'control') || (inverted && appearance !== 'control')) {
+    throw new SliderInputError();
+  }
   return Object.freeze({
     label: text('label', 256, false),
     description: text('description', 512),
@@ -77,6 +81,7 @@ export function sliderState(raw: unknown): SliderState {
     withMarkers: flag('withMarkers', false),
     withTooltip: flag('withTooltip', true),
     ...(appearance === 'control' ? {appearance} : {}),
+    ...(inverted ? {inverted} : {}),
     ...(flag('showHandle', false) ? {showHandle: true} : {}),
     ...(flag('valueKnown', true) ? {} : {valueKnown: false}),
     ...(unknownValueText ? {unknownValueText} : {}),
