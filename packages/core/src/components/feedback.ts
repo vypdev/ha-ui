@@ -81,7 +81,7 @@ export class HaFeedback extends LitElement {
   const icon=state.kind==='loading'?spinner:state.icon?html`<div class="icon" part="icon" aria-hidden="true">
    <slot name="icon">${glyph(icons[state.kind==='empty'?'empty':state.tone])}</slot></div>`:nothing;
   const text=state.kind==='empty'?html`<h2>${state.title}</h2>${state.message?html`<p>${state.message}</p>`:nothing}`:
-   html`${state.title?html`<div class="title">${state.title}</div>`:nothing}<span>${state.message}</span>`;
+   html`${state.title?html`<div class="title" part="title">${state.title}</div>`:nothing}<span part="supporting-text">${state.message}</span>`;
   return html`<div part="surface" class=${'surface '+state.kind} data-tone=${state.tone} ?data-narrow=${state.narrow} ?data-title=${Boolean(state.title)}>
    <div class="content"><div part="message" class="announcement" role=${state.tone==='error'?'alert':'status'} aria-atomic="true">
     ${icon}<div class="text">${text}</div>

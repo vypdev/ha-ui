@@ -21,6 +21,13 @@ https://github.com/home-assistant/frontend/blob/20261125.4/src/panels/lovelace/e
 The modal composes local dialog, tabs, switches and a size picker with
 application-projected configuration, visibility, code and preview content.
 
+The visibility status banner and add-condition geometry follow Home Assistant
+frontend 20261125.5, Apache License 2.0:
+https://github.com/home-assistant/frontend/blob/20261125.5/src/panels/lovelace/editor/conditions/ha-visibility-status.ts
+https://github.com/home-assistant/frontend/blob/20261125.5/src/panels/lovelace/editor/conditions/ha-card-conditions-editor.ts
+The eye, eye-off, help-circle and alert-circle paths are unmodified Material
+Design Icons 7.4.47. See LICENSES/Material-Design-Icons-7.4.47.txt.
+
 Menu appearance adapts Home Assistant frontend 20261028.8 ha-dropdown and
 ha-dropdown-item, Apache License 2.0:
 https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-dropdown.ts

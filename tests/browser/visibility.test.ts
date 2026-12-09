@@ -30,6 +30,37 @@ it('registers independently and leaves an unconfigured element empty', async()=>
   expect(element.state).toEqual(snapshot());
 });
 
+it('matches the visibility banner and reserves a compact row around the add hit target', async()=>{
+  registerVisibilityEditor();
+  const editor=document.createElement('vyp-ha-visibility-editor');
+  editor.style.inlineSize='292px';
+  document.body.append(editor);
+  const paths=new Set<string>();
+  const message='Hay condiciones sin cumplir.';
+  for (const tone of ['success','warning','info','error'] as const) {
+    editor.state=snapshot({summary:{kind:'notice',tone,title:'Visibilidad actual',message}});
+    await expect.element(page.getByRole(tone==='error'?'alert':'status').getByText(message,{exact:true})).toBeVisible();
+    const notice=editor.shadowRoot!.querySelector('vyp-ha-feedback')!;
+    const title=notice.shadowRoot!.querySelector<HTMLElement>('[part=title]')!;
+    const supporting=notice.shadowRoot!.querySelector<HTMLElement>('[part=supporting-text]')!;
+    const icon=notice.shadowRoot!.querySelector<HTMLElement>('[part=icon]')!;
+    expect(getComputedStyle(title).fontWeight).toBe('500');
+    expect(getComputedStyle(supporting).fontSize).toBe('12px');
+    expect(getComputedStyle(supporting).fontWeight).toBe('400');
+    expect(getComputedStyle(icon).alignSelf).toBe('center');
+    paths.add(notice.querySelector('svg[slot=icon] path')!.getAttribute('d')!);
+  }
+  expect(paths.size).toBe(4);
+  const add=page.getByRole('button',{name:'Add condition',exact:true});
+  const hit=add.element().getBoundingClientRect();
+  const paint=add.element().querySelector('[part=surface]')!.getBoundingClientRect();
+  expect(hit.height).toBe(44);
+  expect(paint.height).toBe(40);
+  expect(paint.top-hit.top).toBe(2);
+  await add.click({position:{x:hit.width/2,y:1}});
+  await expect.element(page.getByRole('menuitem',{name:'Numeric state',exact:true})).toBeVisible();
+});
+
 it('requests native row actions, retains projected drafts, and focuses the add trigger after deletion',async()=>{
   registerVisibilityEditor();
   const editor=document.createElement('vyp-ha-visibility-editor');
