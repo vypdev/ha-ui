@@ -55,7 +55,7 @@ interface ExampleModel {
   readonly nextRule: number;
 }
 
-const defaultPreview: TilePreview = {level: 55, showInfo: false, cover: 'closed',
+const defaultPreview: TilePreview = {level: 55, showInfo: false, cover: 'closed', coverPosition: 0,
   lastChanged: Date.UTC(2026, 11, 7, 9, 15, 24), lastUpdated: Date.UTC(2026, 11, 7, 9, 18, 30)};
 
 export function renderCardEditor(args: SectionsArgs, context: {globals: Record<string, unknown>}) {
@@ -63,22 +63,29 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
   const text = copy[locale];
   const recommendation = sectionSizePickerState({columnCount: 48, minRows: 2, autoRows: 2, labels: text.picker});
   const config = {...initialConfiguration, vertical: args.editorPanel === 'layout'};
+  const availability = args.editorAvailability;
+  const preview = availability && availability !== 'available' ? {...defaultPreview, availability} : defaultPreview;
   const original: TileDraft = {config, size: args.double ? recommendation.size : null, visibility: []};
   const controls: ExampleModel = {saved: original, draft: original, open: false, codeText: null, invalidCode: false,
-    groups: closedTileGroups, actionMenuOpen: false, preview: defaultPreview, dashboard: defaultPreview, nextRule:1};
+    groups: closedTileGroups, actionMenuOpen: false, preview, dashboard: preview, nextRule:1};
   const environment = tileVisibilityEnvironment();
+  const readingsFor = (draft: TileDraft, preview: TilePreview) => {
+    const readings = tileVisibilityReadings(preview);
+    const {entity} = draft.config;
+    return entity && preview.availability ? {...readings, [entity]: {state: preview.availability, attributes: {}}} : readings;
+  };
   return catalogExample(controls, (model, update) => {
     const {saved, draft, open, codeText, invalidCode} = model;
     const configWithVisibility = (item: TileDraft) => ({...item.config, visibility:serializeTileRules(item.visibility)});
     const dirty = JSON.stringify(configWithVisibility(saved)) !== JSON.stringify(configWithVisibility(draft))
       || saved.size?.columns !== draft.size?.columns || saved.size?.rows !== draft.size?.rows;
-    const previewReadings = tileVisibilityReadings(model.preview);
+    const previewReadings = readingsFor(draft, model.preview);
     const viewer = environment.context();
-    const previewServer: ServerConditionEvaluator = rule => evaluateDemoServerRule(rule,viewer.now,model.preview.level>0);
-    const dashboardServer: ServerConditionEvaluator = rule => evaluateDemoServerRule(rule,viewer.now,model.dashboard.level>0);
+    const previewServer: ServerConditionEvaluator = rule => evaluateDemoServerRule(rule,viewer.now,!model.preview.availability && model.preview.level>0);
+    const dashboardServer: ServerConditionEvaluator = rule => evaluateDemoServerRule(rule,viewer.now,!model.dashboard.availability && model.dashboard.level>0);
     environment.observe(activeViewerConditions(open ? draft.visibility : saved.visibility), () => update(model));
     const invalidVisibility = evaluateTileVisibility(draft.visibility, previewReadings, viewer, previewServer) === 'invalid';
-    const dashboardVisible = open || evaluateTileVisibility(saved.visibility, tileVisibilityReadings(model.dashboard), viewer, dashboardServer) === 'visible';
+    const dashboardVisible = open || evaluateTileVisibility(saved.visibility, readingsFor(saved, model.dashboard), viewer, dashboardServer) === 'visible';
     const edit = (patch: Partial<TileConfiguration>) => {
       update({...model, actionMenuOpen: false, draft: {...draft, config: {...draft.config, ...patch}}, codeText: null, invalidCode: false});
     };
