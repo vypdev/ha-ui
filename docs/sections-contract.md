@@ -271,6 +271,14 @@ custom controls reveals the default dimensions. The first size change proposes
 an override. Resetting to recommended proposes `size: null`. Turning off full
 width or automatic height restores the card's defaults.
 
+The Tile example computes its recommended size from the draft orientation and
+the placement of controls such as light brightness. It recommends six columns
+and one row for a horizontal Tile without controls. It adds one row for vertical
+orientation and one row for controls below the Tile. The example keeps custom
+dimensions in the draft and applies the current card limits to the preview and
+size picker. The shared editor uses the dimensions supplied through `picker`
+and manages the responsive placement of the preview.
+
 Project the integration's own controls into the `configuration`, `visibility`,
 `preview`, `code` and `help` slots. Set `codeEnabled` when you supply a code
 editor. Use the title to expand the dialog or Ctrl/Command+Shift+Y to switch

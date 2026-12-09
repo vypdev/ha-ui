@@ -794,6 +794,62 @@ it('keeps the catalog layout example and live preview localized', async () => {
   await page.getByRole('switch', {name: 'Ajustar altura al contenido'}).click();
   await expect.element(width).toHaveAttribute('aria-valuetext', 'Ancho completo');
   await expect.element(page.getByRole('slider', {name: 'Altura'})).toHaveAttribute('aria-valuetext', 'Ajustar altura al contenido');
+  await page.getByRole('tab', {name: 'Configuración'}).click();
+  await page.getByRole('button', {name: 'Contenido', exact: true}).click();
+  await page.getByRole('switch', {name: 'Mostrar verticalmente'}).click();
+  await page.getByRole('tab', {name: 'Diseño'}).click();
+  await expect.element(page.getByRole('switch', {name: 'Utilizar el tamaño recomendado'}))
+    .toHaveAccessibleDescription('6 columnas × 1 fila');
+});
+
+it('recommends native Tile sizes and preserves valid custom values through editing', async () => {
+  document.body.append(renderCardEditor(initialArgs,{globals:{motion:'reduced'}}));
+  await page.getByRole('button',{name:'Edit tile',exact:true}).click();
+  const configuration=page.getByRole('tab',{name:'Configuration',exact:true});
+  const layout=page.getByRole('tab',{name:'Layout',exact:true});
+  const recommended=page.getByRole('switch',{name:'Use recommended size',exact:true});
+  const width=page.getByRole('slider',{name:'Width',exact:true});
+  const height=page.getByRole('slider',{name:'Height',exact:true});
+  const vertical=page.getByRole('switch',{name:'Display vertically',exact:true});
+  const chooseFeaturePosition=async (name:string)=>{
+    await page.getByRole('combobox',{name:'Feature position',exact:true}).click();
+    await page.getByRole('option',{name,exact:true}).click();
+  };
+  await layout.click();
+  await expect.element(recommended).toHaveAccessibleDescription('6 columns × 1 row');
+  await configuration.click();
+  await page.getByRole('button',{name:'Content',exact:true}).click();
+  await vertical.click();
+  await layout.click();
+  await expect.element(recommended).toHaveAccessibleDescription('6 columns × 2 rows');
+  await configuration.click();
+  await vertical.click();
+  await layout.click();
+  await expect.element(recommended).toHaveAccessibleDescription('6 columns × 1 row');
+
+  await recommended.click();
+  (width.element() as HTMLElement).focus();
+  await userEvent.keyboard('{ArrowRight}');
+  (height.element() as HTMLElement).focus();
+  await userEvent.keyboard('{ArrowUp}{ArrowUp}');
+  await expect.element(width).toHaveAttribute('aria-valuenow','9');
+  await expect.element(height).toHaveAttribute('aria-valuenow','3');
+
+  await configuration.click();
+  await page.getByRole('button',{name:'Features',exact:true}).click();
+  await page.getByRole('switch',{name:'Light brightness',exact:true}).click();
+  await chooseFeaturePosition('Inline');
+  await layout.click();
+  await expect.element(recommended).toHaveAccessibleDescription('12 columns × 1 row');
+  await expect.element(width).toHaveAttribute('aria-valuenow','12');
+  await expect.element(height).toHaveAttribute('aria-valuenow','3');
+  await configuration.click();
+  await chooseFeaturePosition('Bottom');
+  await vertical.click();
+  await layout.click();
+  await expect.element(recommended).toHaveAccessibleDescription('6 columns × 3 rows');
+  await expect.element(width).toHaveAttribute('aria-valuenow','9');
+  await expect.element(height).toHaveAttribute('aria-valuenow','3');
 });
 
 it('previews cover commands and saves their placement without running a device operation', async () => {
@@ -861,13 +917,21 @@ it('composes cover position in either order and isolates accepted preview values
     await page.getByRole('combobox', {name: label, exact: true}).click();
     await page.getByRole('option', {name: value, exact: true}).click();
   };
+  const expectRecommended = async (description: string) => {
+    await page.getByRole('tab', {name: 'Layout', exact: true}).click();
+    await expect.element(page.getByRole('switch', {name: 'Use recommended size', exact: true})).toHaveAccessibleDescription(description);
+    await page.getByRole('tab', {name: 'Configuration', exact: true}).click();
+  };
   await position.click();
   expect(slider()?.value).toBe(0);
+  await expectRecommended('6 columns × 2 rows');
   await choose('Feature position', 'Inline');
   expect(preview.querySelector('vyp-ha-slider')!.slot).toBe('inline-features');
+  await expectRecommended('12 columns × 1 row');
   await controls.click();
   expect(preview.querySelector('vyp-ha-slider')!.slot).toBe('');
   expect(preview.querySelector('vyp-ha-cover-controls')!.slot).toBe('inline-features');
+  await expectRecommended('12 columns × 2 rows');
   await choose('First feature', 'Cover position');
   expect(preview.querySelector('vyp-ha-slider')!.slot).toBe('inline-features');
   expect(preview.querySelector('vyp-ha-cover-controls')!.slot).toBe('');
@@ -877,6 +941,7 @@ it('composes cover position in either order and isolates accepted preview values
   await vertical.click();
   expect(preview.querySelector('vyp-ha-slider')!.slot).toBe('');
   expect(Array.from(preview.children, feature => feature.localName)).toEqual(['vyp-ha-slider', 'vyp-ha-cover-controls']);
+  await expectRecommended('6 columns × 4 rows');
   await vertical.click();
   await choose('Feature position', 'Inline');
   slider()!.focus();
