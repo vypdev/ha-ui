@@ -22,6 +22,7 @@ import {render} from 'lit';
 import {sectionCardEditorState} from '../../packages/core/src/sections-contracts.js';
 import {renderCardEditor} from '../../stories/section-card-editor.example.js';
 import {initialArgs} from '../../stories/sections.example.js';
+import {initialConfiguration, renderConfiguredTile, type TilePreview} from '../../stories/tile-configuration.js';
 
 registerSectionCardEditor();
 registerField();
@@ -303,7 +304,7 @@ it('evaluates a nested condition draft and applies visibility only to the saved 
     await page.getByRole('menuitem',{name:label,exact:true}).click();
   };
   await launcher.click();
-  await expect.element(page.getByText('No visibility conditions have been set.')).toBeVisible();
+  await expect.element(page.getByText('No visibility conditions are set')).toBeVisible();
   await add('Numeric entity state');
   const numeric=page.getByRole('button',{name:'Numeric state',exact:true});
   await expect.element(numeric).toHaveAttribute('aria-expanded','true');
@@ -356,6 +357,62 @@ it('evaluates a nested condition draft and applies visibility only to the saved 
   await save.click();
   await expect.element(dialog).not.toBeInTheDocument();
   expect(tileOutside()).toBeDefined();
+});
+
+it('edits numeric entity limits and preserves the optional value template through save and reopen', async () => {
+  document.body.append(renderCardEditor({...initialArgs,editorPanel:'visibility'}, {globals:{motion:'reduced'}}));
+  const launcher=page.getByRole('button',{name:'Edit tile',exact:true});
+  const codeButton=page.getByRole('button',{name:'Show code editor',exact:true});
+  const codeField=page.getByRole('textbox',{name:'Card configuration code',exact:true});
+  const visualButton=page.getByRole('button',{name:'Show visual editor',exact:true});
+  const lower=page.getByRole('radiogroup',{name:'Lower limit',exact:true});
+  const upper=page.getByRole('radiogroup',{name:'Upper limit',exact:true});
+  const chooseLimit=async (group:typeof lower, label:string, option:string) => {
+    const radio=group.getByRole('radio',{name:'Value of an entity',exact:true});
+    (radio.element() as HTMLElement).focus();
+    await userEvent.keyboard(' ');
+    await page.getByRole('button',{name:label+' Select an entity',exact:true}).click();
+    await page.getByRole('option',{name:option,exact:true}).click();
+  };
+  await launcher.click();
+  await page.getByRole('button',{name:'Add condition',exact:true}).click();
+  await page.getByRole('menuitem',{name:'Numeric entity state',exact:true}).click();
+  await page.getByRole('button',{name:'Entity Select an entity'}).click();
+  await page.getByRole('option',{name:/Power meter/u}).click();
+  await chooseLimit(lower,'Above','Reading floor');
+  await chooseLimit(upper,'Below','Reading ceiling');
+  await lower.getByRole('radio',{name:'Value of an entity',exact:true}).click();
+  await expect.element(page.getByRole('button',{name:'Above Reading floor',exact:true})).toBeVisible();
+  await expect.element(page.getByText('Current visibility: Visible',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Enable testing',exact:true}).click();
+  const result=page.getByRole('status',{name:'Condition result',exact:true});
+  await expect.element(result).toHaveTextContent('Condition passes');
+  const template=page.getByRole('textbox',{name:'Template value',exact:true});
+  await expect.element(template).toHaveAttribute('aria-required','false');
+  const value_template='{{ state.state | float + 2.5 }}';
+  await template.fill(value_template);
+  await expect.element(result).toHaveTextContent('This expression is evaluated in Home Assistant.');
+  await page.getByRole('button',{name:'Disable testing',exact:true}).click();
+  await expect.element(result).not.toBeInTheDocument();
+
+  await codeButton.click();
+  const configuration=parseYaml((codeField.element() as HTMLTextAreaElement).value);
+  const condition={condition:'numeric_state',entity_id:'sensor.power',above:'input_number.fixture_floor',
+    below:'input_number.fixture_ceiling',value_template};
+  expect(configuration.visibility).toEqual([condition]);
+  const imported={...condition,above:'sensor.custom_limit'};
+  await codeField.fill(JSON.stringify({...configuration,visibility:[imported]}));
+  await visualButton.click();
+  await page.getByRole('button',{name:'Numeric state',exact:true}).click();
+  await expect.element(page.getByRole('button',{name:'Above sensor.custom_limit',exact:true})).toBeVisible();
+  const fixed=lower.getByRole('radio',{name:'Fixed number',exact:true});
+  (fixed.element() as HTMLElement).focus();
+  await userEvent.keyboard(' ');
+  await page.getByRole('spinbutton',{name:'Above',exact:true}).fill('20');
+  await page.getByRole('button',{name:'Save',exact:true}).click();
+  await launcher.click();
+  await codeButton.click();
+  expect(parseYaml((codeField.element() as HTMLTextAreaElement).value).visibility).toEqual([{...condition,above:20}]);
 });
 
 it('keeps projected requests local and shows unknown readings or untranslated attribute identifiers',async()=>{
@@ -442,7 +499,7 @@ it('edits screen, viewer, location and time through the same visibility draft', 
   ]);
   await page.getByRole('button',{name:'Cancel',exact:true}).click();
   await page.getByRole('button',{name:'Edit tile',exact:true}).click();
-  await expect.element(page.getByText('No visibility conditions have been set.')).toBeVisible();
+  await expect.element(page.getByText('No visibility conditions are set')).toBeVisible();
 });
 
 it('preserves imported media and location fields that are outside the preset lists', async () => {
@@ -737,6 +794,62 @@ it('keeps the catalog layout example and live preview localized', async () => {
   await page.getByRole('switch', {name: 'Ajustar altura al contenido'}).click();
   await expect.element(width).toHaveAttribute('aria-valuetext', 'Ancho completo');
   await expect.element(page.getByRole('slider', {name: 'Altura'})).toHaveAttribute('aria-valuetext', 'Ajustar altura al contenido');
+  await page.getByRole('tab', {name: 'Configuración'}).click();
+  await page.getByRole('button', {name: 'Contenido', exact: true}).click();
+  await page.getByRole('switch', {name: 'Mostrar verticalmente'}).click();
+  await page.getByRole('tab', {name: 'Diseño'}).click();
+  await expect.element(page.getByRole('switch', {name: 'Utilizar el tamaño recomendado'}))
+    .toHaveAccessibleDescription('6 columnas × 1 fila');
+});
+
+it('recommends native Tile sizes and preserves valid custom values through editing', async () => {
+  document.body.append(renderCardEditor(initialArgs,{globals:{motion:'reduced'}}));
+  await page.getByRole('button',{name:'Edit tile',exact:true}).click();
+  const configuration=page.getByRole('tab',{name:'Configuration',exact:true});
+  const layout=page.getByRole('tab',{name:'Layout',exact:true});
+  const recommended=page.getByRole('switch',{name:'Use recommended size',exact:true});
+  const width=page.getByRole('slider',{name:'Width',exact:true});
+  const height=page.getByRole('slider',{name:'Height',exact:true});
+  const vertical=page.getByRole('switch',{name:'Display vertically',exact:true});
+  const chooseFeaturePosition=async (name:string)=>{
+    await page.getByRole('combobox',{name:'Feature position',exact:true}).click();
+    await page.getByRole('option',{name,exact:true}).click();
+  };
+  await layout.click();
+  await expect.element(recommended).toHaveAccessibleDescription('6 columns × 1 row');
+  await configuration.click();
+  await page.getByRole('button',{name:'Content',exact:true}).click();
+  await vertical.click();
+  await layout.click();
+  await expect.element(recommended).toHaveAccessibleDescription('6 columns × 2 rows');
+  await configuration.click();
+  await vertical.click();
+  await layout.click();
+  await expect.element(recommended).toHaveAccessibleDescription('6 columns × 1 row');
+
+  await recommended.click();
+  (width.element() as HTMLElement).focus();
+  await userEvent.keyboard('{ArrowRight}');
+  (height.element() as HTMLElement).focus();
+  await userEvent.keyboard('{ArrowUp}{ArrowUp}');
+  await expect.element(width).toHaveAttribute('aria-valuenow','9');
+  await expect.element(height).toHaveAttribute('aria-valuenow','3');
+
+  await configuration.click();
+  await page.getByRole('button',{name:'Features',exact:true}).click();
+  await page.getByRole('switch',{name:'Light brightness',exact:true}).click();
+  await chooseFeaturePosition('Inline');
+  await layout.click();
+  await expect.element(recommended).toHaveAccessibleDescription('12 columns × 1 row');
+  await expect.element(width).toHaveAttribute('aria-valuenow','12');
+  await expect.element(height).toHaveAttribute('aria-valuenow','3');
+  await configuration.click();
+  await chooseFeaturePosition('Bottom');
+  await vertical.click();
+  await layout.click();
+  await expect.element(recommended).toHaveAccessibleDescription('6 columns × 3 rows');
+  await expect.element(width).toHaveAttribute('aria-valuenow','9');
+  await expect.element(height).toHaveAttribute('aria-valuenow','3');
 });
 
 it('previews cover commands and saves their placement without running a device operation', async () => {
@@ -759,6 +872,7 @@ it('previews cover commands and saves their placement without running a device o
   await open.click();
   await expect.element(open).toBeDisabled();
   await expect.element(close).toBeEnabled();
+  await expect.element(page.getByText('Opening · 45%', {exact: true})).toBeVisible();
   await cover.getByRole('button', {name: 'Stop', exact: true}).click();
   await expect.element(open).toBeEnabled();
   await close.click();
@@ -767,10 +881,16 @@ it('previews cover commands and saves their placement without running a device o
   await page.getByRole('option', {name: 'Inline', exact: true}).click();
   const editor = document.querySelector('vyp-ha-section-card-editor')!;
   expect(editor.querySelector('vyp-ha-cover-controls')?.slot).toBe('inline-features');
+  await page.getByRole('button', {name:'Content',exact:true}).click();
+  const content = page.getByRole('button', {name:'State content',exact:true});
+  await content.click();
+  await page.getByRole('option', {name:'Current position',exact:true}).click();
+  if (content.element().getAttribute('aria-expanded') === 'true') await userEvent.keyboard('{Escape}');
+  await expect.element(page.getByText('45%', {exact: true})).toBeVisible();
   await page.getByRole('button', {name: 'Show code editor', exact: true}).click();
   const code = page.getByRole('textbox', {name: 'Card configuration code'});
   expect(parseYaml((code.element() as HTMLTextAreaElement).value)).toMatchObject({
-    entity: 'cover.study', coverOpenClose: true, featurePosition: 'inline',
+    entity: 'cover.study', coverOpenClose: true, featurePosition: 'inline', state_content: 'current_position',
   });
   await page.getByRole('button', {name: 'Save', exact: true}).click();
   await expect.element(close).toBeDisabled();
@@ -781,6 +901,115 @@ it('previews cover commands and saves their placement without running a device o
   expect(parseYaml((code.element() as HTMLTextAreaElement).value)).toMatchObject({
     entity: 'light.reading', featurePosition: 'bottom',
   });
+});
+
+it('composes cover position in either order and isolates accepted preview values from the dashboard', async () => {
+  document.body.append(renderCardEditor(initialArgs, {globals: {motion: 'reduced'}}));
+  await page.getByRole('button', {name: 'Edit tile'}).click();
+  await page.getByRole('button', {name: /Entity Reading light/u}).click();
+  await page.getByRole('option', {name: /Shutter/u}).click();
+  await page.getByRole('button', {name: 'Features', exact: true}).click();
+  const position = page.getByRole('switch', {name: 'Cover position', exact: true});
+  const controls = page.getByRole('switch', {name: 'Cover open and close', exact: true});
+  const preview = document.querySelector<HaTile>('vyp-ha-section-card-editor [slot=preview] vyp-ha-tile')!;
+  const slider = () => preview.querySelector('vyp-ha-slider');
+  const choose = async (label: string, value: string) => {
+    await page.getByRole('combobox', {name: label, exact: true}).click();
+    await page.getByRole('option', {name: value, exact: true}).click();
+  };
+  const expectRecommended = async (description: string) => {
+    await page.getByRole('tab', {name: 'Layout', exact: true}).click();
+    await expect.element(page.getByRole('switch', {name: 'Use recommended size', exact: true})).toHaveAccessibleDescription(description);
+    await page.getByRole('tab', {name: 'Configuration', exact: true}).click();
+  };
+  await position.click();
+  expect(slider()?.value).toBe(0);
+  await expectRecommended('6 columns × 2 rows');
+  await choose('Feature position', 'Inline');
+  expect(preview.querySelector('vyp-ha-slider')!.slot).toBe('inline-features');
+  await expectRecommended('12 columns × 1 row');
+  await controls.click();
+  expect(preview.querySelector('vyp-ha-slider')!.slot).toBe('');
+  expect(preview.querySelector('vyp-ha-cover-controls')!.slot).toBe('inline-features');
+  await expectRecommended('12 columns × 2 rows');
+  await choose('First feature', 'Cover position');
+  expect(preview.querySelector('vyp-ha-slider')!.slot).toBe('inline-features');
+  expect(preview.querySelector('vyp-ha-cover-controls')!.slot).toBe('');
+
+  await page.getByRole('button', {name: 'Content', exact: true}).click();
+  const vertical = page.getByRole('switch', {name: 'Display vertically'});
+  await vertical.click();
+  expect(preview.querySelector('vyp-ha-slider')!.slot).toBe('');
+  expect(Array.from(preview.children, feature => feature.localName)).toEqual(['vyp-ha-slider', 'vyp-ha-cover-controls']);
+  await expectRecommended('6 columns × 4 rows');
+  await vertical.click();
+  await choose('Feature position', 'Inline');
+  slider()!.focus();
+  await userEvent.keyboard('{PageUp}');
+  expect(slider()?.value).toBe(10);
+  await userEvent.keyboard('{Home}');
+  expect(slider()?.value).toBe(0);
+  await userEvent.keyboard('{PageUp}');
+  expect(slider()?.value).toBe(10);
+  await page.getByRole('button', {name: 'Show code editor', exact: true}).click();
+  const code = page.getByRole('textbox', {name: 'Card configuration code'});
+  const yaml = (code.element() as HTMLTextAreaElement).value;
+  expect(parseYaml(yaml)).toMatchObject({entity: 'cover.study', coverPosition: true, coverOpenClose: true,
+    firstCoverFeature: 'cover-position', featurePosition: 'inline'});
+  await code.fill(yaml.replace('firstCoverFeature: cover-position', 'firstCoverFeature: cover-open-close'));
+  expect(preview.querySelector('vyp-ha-cover-controls')!.slot).toBe('inline-features');
+  await page.getByRole('button', {name: 'Save', exact: true}).click();
+  await page.getByRole('button', {name: 'Edit tile'}).click();
+  expect(slider()?.value).toBe(0);
+  await page.getByRole('button', {name: 'Features', exact: true}).click();
+  await controls.click();
+  expect(preview.querySelector('vyp-ha-slider')!.slot).toBe('inline-features');
+  await position.click();
+  expect(slider()).toBeNull();
+  await page.getByRole('button', {name: 'Show code editor', exact: true}).click();
+  expect(parseYaml((code.element() as HTMLTextAreaElement).value)).toMatchObject({coverPosition: false,
+    coverOpenClose: false, featurePosition: 'bottom'});
+});
+
+it('presents the native fallback readings and only disables unavailable cover position', async () => {
+  const holder = document.createElement('div');
+  document.body.append(holder);
+  const config = {...initialConfiguration, entity: 'cover.study', coverPosition: true};
+  const model: TilePreview = {level: 55, showInfo: false, lastChanged: 0, lastUpdated: 0, cover: 'open', coverPosition: 0};
+  const update = vi.fn();
+  const slider = page.getByRole('slider', {name: 'Cover position'});
+  const cases: ReadonlyArray<readonly [TilePreview['cover'], number | null, string, boolean]> = [
+    ['closed', 45, '0', false], ['unknown', 45, '0', false], ['unavailable', 45, '0', true],
+    ['open', null, '0', false], ['open', 45.6, '46', false], ['opening', 101, '100', false],
+    ['closing', -2, '0', false], ['open', NaN, '0', false],
+  ];
+  for (const [cover, coverPosition, value, disabled] of cases) {
+    render(renderConfiguredTile(config, 'en', {...model, cover, coverPosition}, update), holder);
+    await expect.element(slider).toHaveValue(value);
+    if (disabled) await expect.element(slider).toBeDisabled();
+    else await expect.element(slider).toBeEnabled();
+  }
+  expect(update).not.toHaveBeenCalled();
+});
+
+it('uses the accepted position for automatic cover state and omits unavailable or missing readings', async () => {
+  const holder = document.createElement('div');
+  document.body.append(holder);
+  const config = {...initialConfiguration, entity: 'cover.study', coverPosition: true};
+  const preview: TilePreview = {level: 55, showInfo: false, lastChanged: 0, lastUpdated: 0, cover: 'open', coverPosition: 72};
+  const show = (patch: Partial<TilePreview>, overrides = config) =>
+    render(renderConfiguredTile(overrides, 'en', {...preview, ...patch}, vi.fn()), holder);
+  const state = (text: string) => page.getByText(text, {exact: true});
+  const slider = page.getByRole('slider', {name: 'Cover position'});
+
+  show({});
+  await expect.element(state('Open · 72%')).toBeVisible();
+  await expect.element(slider).toHaveValue('72');
+  show({coverPosition: null}, {...config, state_content: 'current_position'});
+  await expect.element(state('Open')).toBeVisible();
+  show({availability: 'unavailable'});
+  await expect.element(state('Unavailable')).toBeVisible();
+  await expect.element(slider).toBeDisabled();
 });
 
 it('composes the native tile controls around an application-owned draft and an isolated live preview', async () => {
@@ -830,7 +1059,7 @@ it('composes the native tile controls around an application-owned draft and an i
   await shown.getByRole('button', {name: 'Toggle', exact: true}).click();
   await expect.element(shown.getByText('Off', {exact: true})).toBeVisible();
   await shown.getByRole('button', {name: /Reading light Off/u}).click();
-  await expect.element(shown.getByText('On', {exact: true})).toBeVisible();
+  await expect.element(shown.getByText('55%', {exact: true})).toBeVisible();
   await expand('Features');
   const brightness = page.getByRole('switch', {name: 'Light brightness'});
   await brightness.click();
@@ -911,6 +1140,7 @@ it('edits ordered state content, reveals timestamp options and preserves the dra
   };
   const card = document.querySelector<HaTile>('vyp-ha-section-card-editor vyp-ha-tile')!;
   await expect.element(format).not.toBeInTheDocument();
+  await choose(content, 'State');
   await choose(content, 'Last changed');
   await choose(content, 'Last updated');
   await choose(content, 'Light brightness');
@@ -948,9 +1178,48 @@ it('edits ordered state content, reveals timestamp options and preserves the dra
   await page.getByRole('button', {name: 'Show visual editor', exact: true}).click();
   await page.getByRole('button', {name: 'Remove Last updated', exact: true}).click();
   await expect.element(format).not.toBeInTheDocument();
-  expect(card.state?.display).toBeNull();
+  expect(card.shadowRoot?.querySelector('[part=state]')?.textContent).toBe('55%');
   await page.getByRole('switch', {name: 'Hide state', exact: true}).click();
   await expect.element(content).not.toBeInTheDocument();
   await expect.element(format).not.toBeInTheDocument();
   expect(card.state?.display).toBeNull();
+});
+
+it('uses automatic light brightness until an explicit State choice is saved', async()=>{
+  const example=renderCardEditor({...initialArgs,editorAvailability:'available'}, {globals:{motion:'reduced'}});
+  document.body.append(example);
+  const saved=example.querySelector<HaTile>('vyp-ha-tile')!;
+  await expect.element(page.elementLocator(saved).getByText('55%',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Edit tile',exact:true}).click();
+  const editor=example.querySelector('vyp-ha-section-card-editor')!;
+  const preview=page.elementLocator(editor.querySelector('vyp-ha-tile')!);
+  await expect.element(preview.getByText('55%',{exact:true})).toBeVisible();
+  const toggle=preview.getByRole('button',{name:'Toggle',exact:true});
+  await toggle.click();
+  await expect.element(preview.getByText('Off',{exact:true})).toBeVisible();
+  await toggle.click();
+  await expect.element(preview.getByText('55%',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Content',exact:true}).click();
+  const content=page.getByRole('button',{name:'State content',exact:true});
+  await content.click();
+  await page.getByRole('option',{name:'State',exact:true}).click();
+  if (content.element().getAttribute('aria-expanded') === 'true') await userEvent.keyboard('{Escape}');
+  await expect.element(preview.getByText('On',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Save',exact:true}).click();
+  await expect.element(page.getByRole('dialog',{name:'Tile card configuration',exact:true})).not.toBeInTheDocument();
+  expect(saved.shadowRoot?.querySelector('[part=state]')?.textContent).toBe('On');
+});
+
+it.each([
+  ['unavailable','No disponible',true],
+  ['unknown','Desconocido',false],
+] as const)('shows localized %s states in the saved tile and the editor preview',async(availability,message,badge)=>{
+  const example=renderCardEditor({...initialArgs,editorAvailability:availability}, {globals:{locale:'es',motion:'reduced'}});
+  document.body.append(example);
+  const saved=example.querySelector<HaTile>('vyp-ha-tile')!;
+  await expect.element(page.elementLocator(saved).getByText(message,{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Editar mosaico',exact:true}).click();
+  const preview=example.querySelector<HaTile>('vyp-ha-section-card-editor vyp-ha-tile')!;
+  await expect.element(page.elementLocator(preview).getByText(message,{exact:true})).toBeVisible();
+  expect(Boolean(preview.shadowRoot?.querySelector('[part=availability-badge]'))).toBe(badge);
 });

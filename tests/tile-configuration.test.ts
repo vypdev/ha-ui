@@ -31,6 +31,19 @@ describe('the Mosaico example code editor', () => {
     });
   });
 
+  it('round-trips cover position independently and preserves feature order', () => {
+    const position = {entity: 'cover.study', coverPosition: true, featurePosition: 'inline'};
+    expect(parse(position)).toMatchObject(position);
+    expect(parse(position)).not.toHaveProperty('coverOpenClose');
+    const both = {...position, coverOpenClose: true, firstCoverFeature: 'cover-position'};
+    expect(parse(both)).toMatchObject(both);
+    expect(parse({coverPosition: false})).toMatchObject({coverPosition: false});
+    for (const invalid of [{coverPosition: true}, {entity: 'cover.study', coverPosition: 'yes'},
+      {...position, firstCoverFeature: 'cover-open-close'}, {...both, firstCoverFeature: 'none'}]) {
+      expect(() => parse(invalid)).toThrow('Invalid tile configuration');
+    }
+  });
+
   it('round-trips both forms of the timestamp format and ordered state content', () => {
     expect(parse({state_content: 'last_changed', time_format: 'relative'})).toMatchObject({
       state_content: 'last_changed', time_format: 'relative',

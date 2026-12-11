@@ -99,7 +99,7 @@ test('the actual packed package is reproducible and passes clean DOM-free and re
         const path=join(destination,name);
         await writeFile(path,canonicalPackageArchive(await readFile(path)));
       }
-      archives.push(join(destination, 'vypdev-ha-ui-0.1.0-next.6.tgz'));
+      archives.push(join(destination, 'vypdev-ha-ui-0.1.0-next.7.tgz'));
       if(index===2)for(const file of names)assert.deepEqual(await readFile(join(scratch,'pack-1',file)),await readFile(join(destination,file)),'Every cohort coordinate must reproduce: '+file);
     }
     const cohort=[];
@@ -108,7 +108,7 @@ test('the actual packed package is reproducible and passes clean DOM-free and re
       const bytes=await readFile(join(scratch,'pack-1',file));
       const packedMetadata=await execute('tar',['-xOf',join(scratch,'pack-1',file),'package/package.json']);
       const manifest=JSON.parse(packedMetadata.stdout);
-      assert.equal(manifest.version,'0.1.0-next.6');assert.doesNotMatch(packedMetadata.stdout,/workspace:|file:/u);
+      assert.equal(manifest.version,'0.1.0-next.7');assert.doesNotMatch(packedMetadata.stdout,/workspace:|file:/u);
       cohort.push({coordinate:manifest.name,version:manifest.version,sha256:digest(bytes),bytes:bytes.byteLength});
       artifacts.push({coordinate:manifest.name,version:manifest.version,bytes});
     }

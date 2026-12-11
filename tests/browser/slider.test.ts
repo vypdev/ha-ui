@@ -271,6 +271,42 @@ test('the card slider fits the feature slot in both directions', async () => {
   }
 });
 
+test('an inverted control mirrors the painted grip and pointer while retaining semantic keyboard and form values', async () => {
+  const {slider, form} = await mount({appearance: 'control', inverted: true, showHandle: true, unit: '%'});
+  slider.style.inlineSize = '200px';
+  const commits = vi.fn();
+  slider.addEventListener('ha-slider-commit', event => {commits(event.detail.value); slider.value = event.detail.value;});
+  const track = slider.shadowRoot!.querySelector<HTMLElement>('[part=track]')!;
+  const indicator = track.querySelector<HTMLElement>('[part=indicator]')!;
+  const tooltip = slider.shadowRoot!.querySelector<HTMLElement>('[part=tooltip]')!;
+  indicator.style.transition = 'none';
+  for (const dir of ['ltr', 'rtl']) {
+    form.dir = dir;
+    for (const [value, shift] of [[0, 0], [25, 46.5], [100, 186]]) {
+      slider.value = value;
+      await slider.updateComplete;
+      expect(indicator.getBoundingClientRect().left - track.getBoundingClientRect().left)
+        .toBeCloseTo(dir === 'ltr' ? -shift : shift, 2);
+      const tooltipBox = tooltip.getBoundingClientRect();
+      expect(tooltipBox.left + tooltipBox.width / 2 - track.getBoundingClientRect().left)
+        .toBeCloseTo(dir === 'ltr' ? Math.max(0, 179 - shift) : 7 + shift, 2);
+      expect(new FormData(form).get('brightness')).toBe(String(value));
+      expect(input(slider).getAttribute('aria-valuetext')).toBe(`${value}%`);
+    }
+    await control().click({position: {x: dir === 'ltr' ? 50 : 150, y: 20}});
+    await userEvent.keyboard(dir === 'ltr' ? '{ArrowRight}' : '{ArrowLeft}');
+    await userEvent.keyboard('{Home}');
+    await userEvent.keyboard('{End}');
+  }
+  expect(commits.mock.calls.flat()).toEqual([75, 76, 0, 100, 75, 76, 0, 100]);
+
+  // A change in the control's coordinate system cancels an uncommitted proposal.
+  input(slider).addEventListener('pointerdown', () => {slider.state = {...slider.state, inverted: false};}, {once: true});
+  await control().click({position: {x: 150, y: 20}});
+  expect(commits).toHaveBeenCalledTimes(8);
+  expect(slider.value).toBe(100);
+});
+
 test('commits completed pointer and native input, while veto and interrupted gestures preserve the model', async () => {
   const {slider} = await mount({appearance: 'control', step: 25});
   const commits = vi.fn();

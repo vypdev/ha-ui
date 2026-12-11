@@ -123,7 +123,12 @@ export class HaSlider extends LitElement {
       --_control-radius: var(--control-slider-border-radius, var(--ha-border-radius-md, 8px));
       --_control-color: var(--control-slider-color, var(--primary-color, #009ac7));
     }
-    :host([data-control]) .control {min-block-size: var(--_control-thickness);}
+    :host([data-control]) .control {
+      min-block-size: var(--_control-thickness);
+      --_handle-margin: calc(var(--_control-thickness) / 8);
+      --_handle-spacing: calc(2 * var(--_handle-margin) + 4px);
+    }
+    :host([data-control]) .control[data-handle] {--_handle-space: var(--_handle-spacing);}
     :host([data-control]) input {touch-action: pan-y;}
     :host([data-control]) .track {
       block-size: var(--_control-thickness); border-radius: var(--_control-radius);
@@ -138,7 +143,6 @@ export class HaSlider extends LitElement {
     }
     :host([data-control]) .track::after {border-radius: inherit; box-shadow: var(--control-slider-inset-shadow, none);}
     :host([data-control]) .indicator {
-      --_handle-margin: calc(var(--_control-thickness) / 8);
       --_travel: calc(100% - var(--_handle-space, 0px));
       --_shift: calc((var(--fraction) - 1) * var(--_travel));
       inset-inline: 0 auto; inline-size: 100%; background: var(--_control-color);
@@ -148,7 +152,6 @@ export class HaSlider extends LitElement {
       will-change: transform;
     }
     :host([data-control]) .indicator:dir(rtl) {transform: translate3d(calc(-1 * var(--_shift)), 0, 0);}
-    :host([data-control]) .indicator[data-handle] {--_handle-space: calc(2 * var(--_handle-margin) + 4px);}
     :host([data-control]) .indicator::after {
       content: ''; position: absolute; inset-block: 0; inset-inline-end: var(--_handle-margin);
       margin-block: auto; inline-size: 4px; block-size: 50%; border-radius: 4px; background: white;
@@ -160,6 +163,13 @@ export class HaSlider extends LitElement {
       line-height: inherit; border-radius: var(--ha-border-radius-lg, 12px); padding: .2em .4em;
       background: var(--clear-background-color, var(--card-background-color, #fff));
       box-shadow: 0 2px 5px rgb(0 0 0 / .2);
+    }
+    :host([data-control]) .control[data-inverted] .tooltip {
+      --_tooltip-offset: calc(var(--_handle-spacing) / -2);
+      inset-inline-start: clamp(0%, calc(var(--fraction) * (100% - var(--_handle-space, 0px)) + var(--_tooltip-offset)), 100%);
+    }
+    :host([data-control]) .control[data-inverted] .tooltip:dir(rtl) {
+      --_tooltip-offset: calc(var(--_handle-space, 0px) - var(--_handle-spacing) / 2);
     }
     :host([data-control]) input:focus-visible ~ .tooltip {visibility: hidden;}
     :host([data-control]) .control[data-changing] .tooltip {visibility: visible;}
@@ -194,8 +204,9 @@ export class HaSlider extends LitElement {
     const previous = this.#state;
     this.#state = sliderState(raw);
     this.toggleAttribute('data-control', this.state.appearance === 'control');
-    const {min, max, step, appearance} = this.state;
-    if (previous.min !== min || previous.max !== max || previous.step !== step || previous.appearance !== appearance) {
+    const {min, max, step, appearance, inverted} = this.state;
+    if (previous.min !== min || previous.max !== max || previous.step !== step || previous.appearance !== appearance
+      || previous.inverted !== inverted) {
       this.#finishGesture(false);
     }
     this.#sync();
@@ -371,8 +382,9 @@ export class HaSlider extends LitElement {
     const {left, right, width} = input.getBoundingClientRect();
     if (width === 0) return;
     const offset = input.matches(':dir(rtl)') ? right - event.clientX : event.clientX - left;
-    const fraction = Math.max(0, Math.min(1, offset / width));
-    const {min, max} = this.state;
+    const trackFraction = Math.max(0, Math.min(1, offset / width));
+    const {min, max, inverted} = this.state;
+    const fraction = inverted ? 1 - trackFraction : trackFraction;
     const value = sliderPosition(fraction === 1 ? max : min + (max - min) * fraction, this.state);
     if (value !== pointer.last) this.#propose(value);
     pointer.last = value;
@@ -405,7 +417,8 @@ export class HaSlider extends LitElement {
     const state = this.state;
     const value = this.#preview ?? this.value;
     const known = state.valueKnown !== false || this.#preview !== undefined;
-    const fraction = (value - state.min) / (state.max - state.min);
+    const valueFraction = (value - state.min) / (state.max - state.min);
+    const fraction = state.inverted ? 1 - valueFraction : valueFraction;
     const position = fraction * 100;
     const tile = state.appearance === 'control';
     const valueText = known
@@ -414,6 +427,7 @@ export class HaSlider extends LitElement {
     return html`
       <div class="control" part="control" style=${styleMap({'--position': position + '%', '--fraction': tile ? fraction : undefined})}
         ?data-medium=${state.size === 'm'} ?data-disabled=${this.#unavailable}
+        ?data-inverted=${state.inverted === true} ?data-handle=${tile && state.showHandle === true}
         ?data-dragging=${this.#gesture?.kind === 'pointer'} ?data-changing=${this.#gesture?.value !== undefined}>
         <input type="range" part="input" aria-label=${state.label}
           aria-describedby=${state.description ? 'hint' : nothing} aria-valuetext=${valueText}

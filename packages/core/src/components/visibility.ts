@@ -7,6 +7,7 @@ import {registerExpansion, type ExpansionRequestEvent} from './expansion.js';
 import {registerFeedback} from './feedback.js';
 import {registerMenu, type MenuRequestEvent, type MenuSelectEvent} from './menu.js';
 import {markComponent, registerComponent} from './registration.js';
+import {visibilityStatusIcons} from './visibility-icons.js';
 import {VisibilityOrder, visibilityOrder, visibilityOrderStyles} from './visibility-order.js';
 
 export type VisibilityEditorEvent = CustomEvent<VisibilityEditorRequest>;
@@ -25,6 +26,16 @@ export class HaVisibilityEditor extends LitElement {
     :host {display:block; min-inline-size:0;}
     .list {position:relative; display:grid; gap:var(--ha-space-3,12px);}
     .list > [part=summary] {order:-2;}
+    [part=summary]::part(icon) {align-self:center;}
+    [part=summary]::part(title) {
+      margin-block:0 var(--ha-space-1,4px);
+      font-weight:var(--ha-font-weight-medium,500);
+    }
+    [part=summary]::part(supporting-text) {
+      display:block; font-size:var(--ha-font-size-s,12px); font-weight:var(--ha-font-weight-normal,400);
+      color:var(--vyp-ha-text-secondary,var(--secondary-text-color,#5e5e5e));
+    }
+    .status-icon {display:block; inline-size:100%; block-size:100%;}
     .condition {scroll-margin-block-start:48px; --ha-card-border-radius:var(--ha-border-radius-md,8px);}
     @media (prefers-reduced-motion: reduce) {.condition {--vyp-ha-motion-duration:0ms;}}
     .condition::part(header) {line-height:1.35;}
@@ -38,9 +49,11 @@ export class HaVisibilityEditor extends LitElement {
     .state[data-tone=error] {background:var(--error-color,#db4437);}
     .add {
       order:256; justify-self:start; max-inline-size:100%;
-      --vyp-ha-button-icon-size:20px; --vyp-ha-button-trailing-gap:0px;
+      /* Keep the native button's 44 px hit target within the 40 px visual layout. */
+      margin-block:-2px;
+      --vyp-ha-button-height:40px; --vyp-ha-button-icon-size:20px; --vyp-ha-button-trailing-gap:0px;
     }
-    .list > [part=summary] + .drop-slot[hidden] + .add {margin-block-start:var(--ha-space-3,12px);}
+    .list > [part=summary] + .drop-slot[hidden] + .add {margin-block-start:calc(var(--ha-space-3,12px) - 2px);}
     .add::part(trigger-surface) {
       flex-direction:row-reverse; padding-inline:var(--ha-space-4,16px);
       border-color:transparent;
@@ -134,10 +147,15 @@ export class HaVisibilityEditor extends LitElement {
   protected render() {
     const state = this.state;
     if (!state) return nothing;
+    const {summary} = state;
     return html`<span class="drag-instructions" id="visibility-drag-instructions">${state.labels.dragInstructions}</span>
     <div class="drag-preview" part="drag-preview" popover="manual" aria-hidden="true" inert></div>
     <div class="list" part="list" data-visibility-list>
-      ${state.summary === null ? nothing : html`<vyp-ha-feedback part="summary" .state=${state.summary}></vyp-ha-feedback>`}
+      ${summary === null ? nothing : html`<vyp-ha-feedback part="summary" .state=${summary}>
+        <svg slot="icon" class="status-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+          <path d=${visibilityStatusIcons[summary.tone]}></path>
+        </svg>
+      </vyp-ha-feedback>`}
       ${repeat(state.rows, row => row.id, (row, index) => this.#row(row, index, state))}
       <div class="drop-slot" aria-hidden="true" inert hidden></div>
       <vyp-ha-menu class="add" part="add" .state=${menuState({trigger:'button', label:state.labels.add,

@@ -339,7 +339,11 @@ export class HaSearchFilters extends LitElement {
     }
     @container ((width > 870px) or style(--ha-integrated-table-layout: wide)) {
       :host([data-vyp-ha-table-toolbar]) :is(.toolbar, .commands) {gap: var(--ha-space-4, 16px);}
-      :host([data-vyp-ha-table-toolbar]) .toolbar {flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;}
+      :host([data-vyp-ha-table-toolbar]) .toolbar {
+        flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+        border-start-start-radius: var(--_registry-toolbar-radius, 0);
+        border-start-end-radius: var(--_registry-toolbar-radius, 0);
+      }
       :host([data-vyp-ha-table-toolbar]) .commands {flex: none; flex-wrap: nowrap;}
       :host([data-vyp-ha-table-toolbar]) .toggle {flex: none; white-space: nowrap;}
       :host([data-vyp-ha-table-toolbar]) .search {

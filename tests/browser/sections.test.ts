@@ -69,6 +69,50 @@ describe('Dashboard Sections', () => {
     expect(bounds()).toEqual([[0, 0, 120], [0, 128, 56], [0, 192, 56], [0, 256, 56]]);
   });
 
+  it('lets mixed row tracks collapse and grows oversized cards without moving focus', async () => {
+    const cards = [
+      {id: 'fixed', columns: 7, rows: 1, height: 56}, {id: 'auto', columns: 5, height: 140},
+      {id: 'short', columns: 4, height: 52}, {id: 'growing', columns: 8, height: 96},
+      {id: 'two-rows', columns: 12, rows: 2, height: 120}, {id: 'beside', columns: 6, height: 78},
+      {id: 'full', columns: 48, height: 60},
+    ];
+    const host = document.createElement('vyp-ha-sections');
+    host.style.inlineSize = '1408px';
+    host.state = sectionsState({columns: 48, items: cards.map(({id,columns,rows}) => ({id,columns,rows}))});
+    const input = document.createElement('input');
+    for (const {id,height} of cards) {
+      const card = document.createElement('div');
+      card.slot = id;
+      card.style.blockSize = height + 'px';
+      if (id === 'growing') card.append(input);
+      host.append(card);
+    }
+    document.body.append(host);
+    await host.updateComplete;
+    const surface = host.shadowRoot!.querySelector<HTMLElement>('[part=sections]')!;
+    const fullTop = () => position(host).at(-1)!.y;
+    for (const direction of ['ltr','rtl']) {
+      host.dir = direction;
+      expect(getComputedStyle(surface).gridTemplateRows).toBe('140px 0px 60px');
+      expect(fullTop()).toBe(156);
+    }
+
+    input.focus();
+    input.value = 'Draft';
+    (input.parentElement as HTMLElement).style.blockSize = '232px';
+    expect(fullTop()).toBe(248);
+
+    (input.parentElement as HTMLElement).style.blockSize = '96px';
+    host.style.inlineSize = '344px';
+    const before = fullTop();
+    host.querySelector<HTMLElement>('[slot=fixed]')!.style.blockSize = '160px';
+    expect(position(host)[0].height).toBe(160);
+    expect(fullTop() - before).toBe(20);
+    expect(host.querySelector('input')).toBe(input);
+    expect(document.activeElement).toBe(input);
+    expect(input.value).toBe('Draft');
+  });
+
   it('repacks changed content and width while leaving keyboard order and focus in place', async () => {
     const host = await dashboard('masonry');
     expect(position(host).map(cell => [cell.x, cell.y])).toEqual([[0, 0], [304, 0], [304, 48], [304, 96]]);

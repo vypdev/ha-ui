@@ -54,6 +54,23 @@ test('registration preserves a literal form value and native spinbuttons', async
   expect(input(field, 'millisecond').value).toBe('001');
 });
 
+test('matches native time field spacing and honors the form padding token', async () => {
+  const {field, form} = await mount('08:01');
+  const control = field.shadowRoot!.querySelector('[part=control]')!;
+  const next = document.createElement('button');
+  next.type = 'button';
+  next.style.display = 'block';
+  form.append(next);
+  const gap = () => next.getBoundingClientRect().top - control.getBoundingClientRect().bottom;
+
+  expect(getComputedStyle(field).paddingBottom).toBe('0px');
+  expect(gap()).toBe(0);
+
+  form.style.setProperty('--ha-input-padding-bottom', '12px');
+  expect(getComputedStyle(field).paddingBottom).toBe('12px');
+  expect(gap()).toBe(12);
+});
+
 test('commits typed edits once, corrects invalid drafts and preserves finer accepted precision', async () => {
   const {field, form} = await mount('08:01:07.04', timeFieldState({...state, step: 'any'}));
   const events = vi.fn();

@@ -18,10 +18,19 @@ interface RuleIdentity {
 
 export type ContextTileRule = RuleIdentity & ContextRule;
 export type ServerTileRule = RuleIdentity & ServerRule;
-export type TileVisibilityRule = ContextTileRule | ServerTileRule | (RuleIdentity & (
+export type NumericBound = 'above' | 'below';
+export type NumericVisibilityRule = RuleIdentity & {
+  readonly condition: 'numeric_state';
+  readonly entity_id: string | null;
+  readonly attribute: string | null;
+  readonly above: number | string | null;
+  readonly below: number | string | null;
+  readonly entityLimits?: Readonly<Partial<Record<NumericBound, boolean>>>;
+  readonly value_template?: string;
+  readonly testing?: boolean;
+};
+export type TileVisibilityRule = ContextTileRule | ServerTileRule | NumericVisibilityRule | (RuleIdentity & (
   | {readonly condition: 'state'; readonly entity_id: string | null; readonly value: string; readonly compare: 'is' | 'is-not'}
-  | {readonly condition: 'numeric_state'; readonly entity_id: string | null; readonly attribute: string | null;
-    readonly above: number | null; readonly below: number | null}
   | {readonly condition: LogicalRuleKind; readonly conditions: readonly TileVisibilityRule[]}
 ));
 
@@ -67,6 +76,7 @@ export function evaluateTileRule(rule: TileVisibilityRule, readings: VisibilityR
   if (rule.entity_id === null || (rule.condition === 'state' ? !rule.value : rule.above === null && rule.below === null)) {
     return 'invalid';
   }
+  if (rule.condition === 'numeric_state' && rule.value_template?.trim()) return evaluateServer?.(rule) ?? 'unknown';
   const reading = readings[rule.entity_id];
   if (!reading) return 'unknown';
   if (rule.condition === 'state') {
@@ -74,9 +84,22 @@ export function evaluateTileRule(rule: TileVisibilityRule, readings: VisibilityR
     return (matches === (rule.compare === 'is')) ? 'visible' : 'hidden';
   }
   const source = rule.attribute === null ? reading.state : reading.attributes[rule.attribute];
-  const value = typeof source === 'string' && !source.trim() ? NaN : Number(source);
-  if (!Number.isFinite(value)) return 'unknown';
-  return (rule.above === null || value > rule.above) && (rule.below === null || value < rule.below) ? 'visible' : 'hidden';
+  const value = numericReading(source);
+  const minimum = readLimit(rule.above, readings, -Infinity);
+  const maximum = readLimit(rule.below, readings, Infinity);
+  if (value === undefined || minimum === undefined || maximum === undefined) return 'unknown';
+  return value > minimum && value < maximum ? 'visible' : 'hidden';
+}
+
+function numericReading(value: string | number | undefined): number | undefined {
+  if (value === undefined || typeof value === 'string' && !value.trim()) return undefined;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : undefined;
+}
+
+function readLimit(value: number | string | null, readings: VisibilityReadings, unbounded: number) {
+  if (value === null) return unbounded;
+  return typeof value === 'string' ? numericReading(readings[value]?.state) : value;
 }
 
 export function evaluateTileVisibility(rules: readonly TileVisibilityRule[], readings: VisibilityReadings, viewer?: ViewerContext,
@@ -169,6 +192,7 @@ export function serializeTileRules(rules: readonly TileVisibilityRule[]): unknow
       ...(rule.attribute === null ? {} : {attribute:rule.attribute}),
       ...(rule.above === null ? {} : {above:rule.above}),
       ...(rule.below === null ? {} : {below:rule.below}),
+      ...(rule.value_template?.trim() ? {value_template:rule.value_template} : {}),
     };
   });
 }
@@ -176,6 +200,19 @@ export function serializeTileRules(rules: readonly TileVisibilityRule[]): unknow
 function object(raw: unknown): Record<string, unknown> {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) throw new Error('Invalid visibility data');
   return raw as Record<string, unknown>;
+}
+
+function isEntityId(value: unknown): value is string {
+  return typeof value === 'string' && value.length <= 255 && /^[a-z0-9_]+\.[a-z0-9_]+$/u.test(value);
+}
+
+function numericBound(value: unknown): number | string | null {
+  if (typeof value === 'string' && value.length <= 255) {
+    const parsed = numericReading(value);
+    if (parsed !== undefined) return numberFieldValue(parsed);
+    if (isEntityId(value)) return value;
+  }
+  return numberFieldValue(value ?? null);
 }
 
 function entryList(raw: unknown, parent = 'code', depth = 0): TileVisibilityRule[] {
@@ -193,7 +230,7 @@ function entryList(raw: unknown, parent = 'code', depth = 0): TileVisibilityRule
     const server = serverKinds.find(kind => kind === condition);
     if (server) return {...identity, ...readServerRule(server, raw)};
     const target = entity_id ?? entity ?? null;
-    if (target !== null && (typeof target !== 'string' || !/^[a-z0-9_]+\.[a-z0-9_]+$/u.test(target) || target.length > 255)) {
+    if (target !== null && !isEntityId(target)) {
       throw new Error('Invalid visibility entity');
     }
     if (condition === 'state') {
@@ -208,7 +245,12 @@ function entryList(raw: unknown, parent = 'code', depth = 0): TileVisibilityRule
       if (field !== null && (typeof field !== 'string' || !/^[a-z0-9_]{1,80}$/u.test(field))) {
         throw new Error('Invalid visibility attribute');
       }
-      return {...identity, condition, entity_id:target, attribute:field, above:numberFieldValue(above ?? null), below:numberFieldValue(below ?? null)};
+      const {value_template} = raw;
+      if (value_template != null && (typeof value_template !== 'string' || value_template.length > 8192 || !value_template.isWellFormed())) {
+        throw new Error('Invalid numeric visibility template');
+      }
+      return {...identity, condition, entity_id:target, attribute:field, above:numericBound(above), below:numericBound(below),
+        ...(value_template?.trim() ? {value_template} : {})};
     }
     throw new Error('Unsupported visibility condition');
   });
