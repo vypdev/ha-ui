@@ -63,3 +63,32 @@ GPU retained the same difference in the tested controls. The installed registry
 also passed search, navigation and editing in three engines as a standalone
 page, in the same document, and in a separately served iframe.
 [Comparison results](evidence/ha-registry-current-visual.json)
+
+### December 2026 standalone comparison
+
+A package built from `0f59981` rendered the same Demo device list, AC device
+page, and editor as Home Assistant Core 2026.12.0 and Frontend 20261125.4.
+Chromium, Firefox and WebKit each ran both themes with Spanish (LTR) and
+Arabic (RTL) at widths of 320, 390, 768, 871 and 1280 CSS px. The 60 browser
+profiles produced 180 unmasked, whole-viewport image comparisons.
+
+| View | Pixel-identical | Passed the comparison tolerance | Largest changed share |
+| --- | ---: | ---: | ---: |
+| Device list | 12 / 60 | 60 / 60 | 0.267% |
+| Device detail | 20 / 60 | 60 / 60 | 0.181% |
+| Editor and background | 20 / 60 | 60 / 60 | 0.119% |
+
+Every Firefox detail and editor frame was pixel-identical. Every editor
+interior was also pixel-identical across the three engines. The bounds and
+initial name-field focus matched in all 60 profiles, and cancelling returned
+focus to the opener in the installed application.
+
+The fixture's neutral Backup icon produced a peak difference of 161 levels
+per channel. With the same Backup artwork in both applications, the peak
+list difference dropped to six. Chromium also loaded byte-identical Roboto
+Regular, Medium and Bold in both languages in the 871 px light run.
+
+The results apply to the standalone Demo pages and CSS viewports in this
+matrix. [Embedding and appearance](appearance-contract.md) have separate
+verification. Physical mobile and Companion remain pending for this revision.
+[Comparison profiles and inputs](evidence/ha-registry-whole-page-202612.json)
