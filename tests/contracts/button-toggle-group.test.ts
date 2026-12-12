@@ -1,5 +1,5 @@
 import {describe, expect, test} from 'vitest';
-import {ButtonToggleGroupInputError, buttonToggleGroupState, buttonToggleGroupValue} from '../../packages/core/src/button-toggle-group-contracts.js';
+import {ButtonToggleGroupInputError, buttonToggleGroupRequest, buttonToggleGroupState, buttonToggleGroupValue} from '../../packages/core/src/button-toggle-group-contracts.js';
 
 const options = [
   {value: 'one', label: 'One'},
@@ -41,5 +41,16 @@ describe('button toggle group contracts', () => {
     expect(buttonToggleGroupValue(0)).toBe(0);
     expect(() => buttonToggleGroupValue(['one'])).toThrow(ButtonToggleGroupInputError);
     expect(() => buttonToggleGroupValue({})).toThrow(ButtonToggleGroupInputError);
+  });
+
+  test('snapshots one selected scalar in a frozen request', () => {
+    const source = {value: false};
+    const request = buttonToggleGroupRequest(source);
+    expect(request).toEqual({value: false});
+    expect(Object.isFrozen(request)).toBe(true);
+    expect(buttonToggleGroupRequest({value: 0}).value).toBe(0);
+    for (const raw of [0, null, [], {}, {extra: 1}, {value: 1, extra: 1}, {value: null}, {value: [1]}]) {
+      expect(() => buttonToggleGroupRequest(raw)).toThrow(ButtonToggleGroupInputError);
+    }
   });
 });

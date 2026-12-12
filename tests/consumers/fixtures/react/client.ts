@@ -5,7 +5,9 @@ import {InteractiveRow,List} from '@vypdev/ha-ui-react';
 import {interactiveRowState,listState,type RowPressDetail} from '@vypdev/ha-ui/interactive-row-contracts';
 import {registerList} from '@vypdev/ha-ui/list';
 import type {RowPressEvent} from '@vypdev/ha-ui/interactive-row';
-import {Radio,RadioGroup} from '@vypdev/ha-ui-react';
+import {ButtonToggleGroup,Radio,RadioGroup} from '@vypdev/ha-ui-react';
+import {toggleGroupFixtureState,rejectList,type ButtonToggleGroupValue} from './toggle-group-model.js';
+import {registerButtonToggleGroup} from '@vypdev/ha-ui/button-toggle-group';
 import {radioState,radioGroupState,type RadioSelection} from '@vypdev/ha-ui/radio-contracts';
 import {registerRadioGroup,type RadioValueEvent} from '@vypdev/ha-ui/radio-group';
 import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
@@ -136,6 +138,16 @@ function RadioFixture(){
    createElement('button',{type:'submit'},'Save radios'),createElement('button',{type:'reset'},'Reset radios')));
 }
 const radioTarget=document.createElement('section');document.body.append(radioTarget);createRoot(radioTarget).render(createElement(RadioFixture));
+
+registerButtonToggleGroup();
+function ToggleGroupFixture() {
+  const [value,setValue] = useState<ButtonToggleGroupValue>(1);
+  return createElement(ButtonToggleGroup, {id:'bound-toggle-group', state:toggleGroupFixtureState, value,
+    onValueRequest:rejectList, onValueChange:setValue});
+}
+const toggleGroupTarget = document.createElement('section');
+document.body.append(toggleGroupTarget);
+createRoot(toggleGroupTarget).render(createElement(ToggleGroupFixture));
 
 registerList();
 function ListFixture(){

@@ -2,7 +2,7 @@ import {LitElement, css, html, nothing} from 'lit';
 import {repeat} from 'lit/directives/repeat.js';
 import {styleMap} from 'lit/directives/style-map.js';
 import {buttonState} from '../button-contracts.js';
-import {buttonToggleGroupState, buttonToggleGroupValue, type ButtonToggleGroupRequest,
+import {buttonToggleGroupRequest, buttonToggleGroupState, buttonToggleGroupValue, type ButtonToggleGroupRequest,
   type ButtonToggleGroupState, type ButtonToggleGroupTone, type ButtonToggleGroupValue} from '../button-toggle-group-contracts.js';
 import type {SelectOption} from '../select-contracts.js';
 import {registerButton, type ButtonPressEvent} from './button.js';
@@ -111,7 +111,7 @@ export class HaButtonToggleGroup extends LitElement {
     event.stopPropagation();
     if (event.defaultPrevented || state !== this.state || state.disabled || option.disabled || !this.isConnected) return;
     if (!this.dispatchEvent(new CustomEvent<ButtonToggleGroupRequest>('ha-button-toggle-request', {
-      detail: Object.freeze({value: option.value}),
+      detail: buttonToggleGroupRequest({value: option.value}),
       bubbles: true,
       composed: true,
       cancelable: true,

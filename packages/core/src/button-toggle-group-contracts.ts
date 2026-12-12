@@ -62,6 +62,16 @@ export function buttonToggleGroupState(raw: unknown): ButtonToggleGroupState {
   }
 }
 
+export function buttonToggleGroupRequest(raw: unknown): ButtonToggleGroupRequest {
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)
+    || Reflect.ownKeys(raw).length !== 1 || !Object.hasOwn(raw, 'value')) {
+    throw new ButtonToggleGroupInputError();
+  }
+  const value = buttonToggleGroupValue((raw as {value: unknown}).value);
+  if (value === null) throw new ButtonToggleGroupInputError();
+  return Object.freeze({value});
+}
+
 export function buttonToggleGroupValue(raw: unknown): ButtonToggleGroupValue {
   try {
     const value = selectSelection(raw);

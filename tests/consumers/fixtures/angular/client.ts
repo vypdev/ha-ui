@@ -5,7 +5,9 @@ import {InteractiveRow,List} from '@vypdev/ha-ui-angular';
 import {interactiveRowState,listState,type RowPressDetail} from '@vypdev/ha-ui/interactive-row-contracts';
 import {registerList} from '@vypdev/ha-ui/list';
 import type {RowPressEvent} from '@vypdev/ha-ui/interactive-row';
-import {Radio,RadioGroup} from '@vypdev/ha-ui-angular';
+import {ButtonToggleGroup,Radio,RadioGroup} from '@vypdev/ha-ui-angular';
+import {toggleGroupFixtureState,rejectList,type ButtonToggleGroupValue} from './toggle-group-model.js';
+import {registerButtonToggleGroup} from '@vypdev/ha-ui/button-toggle-group';
 import {radioState,radioGroupState,type RadioSelection} from '@vypdev/ha-ui/radio-contracts';
 import {registerRadioGroup,type RadioValueEvent} from '@vypdev/ha-ui/radio-group';
 import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
@@ -158,6 +160,21 @@ class RadioFixture{
  save(event:Event){event.preventDefault();this.saved.set(JSON.stringify([...new FormData(event.currentTarget as HTMLFormElement)]));}
 }
 document.body.append(document.createElement('radio-fixture'));void bootstrapApplication(RadioFixture);
+
+registerButtonToggleGroup();
+@Component({
+  selector:'toggle-group-fixture',
+  standalone:true,
+  imports:[ButtonToggleGroup],
+  template:'<vyp-ha-button-toggle-group id="bound-toggle-group" [state]="state" [(value)]="value" (valueRequest)="rejectList($event)" />',
+})
+class ToggleGroupFixture {
+  state = toggleGroupFixtureState;
+  value: ButtonToggleGroupValue = 1;
+  rejectList = rejectList;
+}
+document.body.append(document.createElement('toggle-group-fixture'));
+void bootstrapApplication(ToggleGroupFixture);
 
 registerList();
 @Component({selector:'list-fixture',standalone:true,imports:[InteractiveRow,List],template:`
