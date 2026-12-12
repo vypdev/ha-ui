@@ -175,6 +175,8 @@ test('uses the HA field, search and row sizes in the compact sheet and desktop p
   const root = element.shadowRoot!;
   element.style.setProperty('--primary-color', '#009ac7');
   element.style.setProperty('--ha-color-focus', '#989898');
+  element.style.setProperty('--wa-shadow-l', '4px 8px 12px rgba(0, 0, 0, 0.3)');
+  element.style.setProperty('--ha-box-shadow-l', '0 6px 12px -3px rgba(0, 0, 0, 0.12), 0 16px 32px -6px rgba(0, 0, 0, 0.2)');
   const field = root.querySelector('.field')!;
   expect(field.getBoundingClientRect().height).toBe(56);
   expect(getComputedStyle(field).borderRadius).toBe('4px 4px 0px 0px');
@@ -184,6 +186,10 @@ test('uses the HA field, search and row sizes in the compact sheet and desktop p
   const surface = sheet.getBoundingClientRect();
   expect([surface.x, surface.y, surface.width, surface.height]).toEqual([0, 48, 360, 752]);
   expect(getComputedStyle(sheet, '::before').pointerEvents).toBe('none');
+  const shadow = () => getComputedStyle(sheet, '::before').boxShadow;
+  expect(shadow()).toBe('rgba(0, 0, 0, 0.12) 0px 6px 12px -3px, rgba(0, 0, 0, 0.2) 0px 16px 32px -6px');
+  element.style.removeProperty('--ha-box-shadow-l');
+  expect(shadow()).toBe('rgba(0, 0, 0, 0.3) 4px 8px 12px 0px');
   const box = root.querySelector('.search')!.getBoundingClientRect();
   expect([box.x, box.y, box.width, box.height]).toEqual([16, 64, 328, 40]);
   expect(getComputedStyle(root.querySelector('.search')!).borderBlockStartColor).toBe('rgb(0, 154, 199)');

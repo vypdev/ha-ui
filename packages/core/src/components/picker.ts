@@ -133,7 +133,7 @@ export class HaPicker extends LitElement {
     @media (prefers-reduced-motion: reduce) {dialog.panel {transition: none;}}
     dialog.panel::before {
       content: ""; position: absolute; inset-block: 0; left: 50%; width: 100vw; translate: -50% 0;
-      box-shadow: var(--wa-shadow-l, var(--ha-box-shadow-l, 0 6px 12px -3px rgb(0 0 0 / .12), 0 16px 32px -6px rgb(0 0 0 / .2)));
+      box-shadow: var(--ha-box-shadow-l, var(--wa-shadow-l, 0 6px 12px -3px rgb(0 0 0 / .12), 0 16px 32px -6px rgb(0 0 0 / .2)));
       pointer-events: none;
     }
     dialog::backdrop {
