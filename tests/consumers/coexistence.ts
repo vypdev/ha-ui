@@ -62,7 +62,7 @@ export async function exerciseInstalledCoexistence(root:string,consumer:string,c
      assert.equal(await filters.inputValue(),'Device '+name);
      const picker=page.locator('form[data-app='+name+'] vyp-ha-picker');
      await picker.getByRole('button',{name:'Clear selection',exact:true}).click();
-     await picker.getByRole('button',{name:'Room '+name+' Choose an option',exact:true}).waitFor();
+     await picker.getByRole('button',{name:'Room '+name,exact:true}).waitFor();
      const tile=page.locator('form[data-app='+name+'] vyp-ha-tile').getByRole('button',{name:'Device '+name,exact:true});
      await tile.press('Enter');
      assert.equal(await tile.getAttribute('aria-pressed'),'true');

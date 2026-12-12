@@ -252,20 +252,21 @@ export async function exerciseFrameworkSettings(page:Page){
  await entitySearch.fill('sensor.rejected');
  await entitySearch.press('Enter');
  assert.equal(await entities.isVisible(),true);
- assert.match(await entityPicker.textContent()??'',/Choose an option/u);
+ assert.match(await entityPicker.textContent()??'',/Select an entity/u);
  await entitySearch.fill('watts');
  await entities.getByRole('option',{name:/Power meter.*Unavailable/}).waitFor();
  await entitySearch.press('Enter');
  await entities.waitFor({state:'hidden'});
  await page.getByRole('button',{name:/^Installed entity picker Power meter/}).waitFor();
- for(const {type,query,option,value} of [
-  {type:'area',query:'ground',option:'Hall Ground floor',value:'Hall Ground floor'},
-  {type:'icon',query:'mdi:lamp',option:'Lamp',value:'Lamp'},
-  {type:'icon',query:'local:desk-lamp',option:'local:desk-lamp',value:'local:desk-lamp'},
-  {type:'color',query:'#abc',option:'Custom color',value:'#aabbcc'},
+ for(const {type,current,query,option,value} of [
+  {type:'area',current:'',query:'ground',option:'Hall Ground floor',value:'Hall Ground floor'},
+  {type:'icon',current:'',query:'mdi:lamp',option:'Lamp',value:'Lamp'},
+  {type:'icon',current:'Lamp',query:'local:desk-lamp',option:'local:desk-lamp',value:'local:desk-lamp'},
+  {type:'color',current:'Choose an option',query:'#abc',option:'Custom color',value:'#aabbcc'},
  ]){
   const label='Installed '+type+' picker';
-  await page.getByRole('button',{name:new RegExp('^'+label+' ','u')}).click();
+  const triggerName=current?`${label} ${current}`:label;
+  await page.getByRole('button',{name:triggerName,exact:true}).click();
   const dialog=page.getByRole('dialog',{name:label,exact:true});
   await dialog.getByRole('combobox',{name:'Search',exact:true}).fill(query);
   const row=dialog.getByRole('option',{name:new RegExp('^'+option,'u')});

@@ -12,7 +12,7 @@ const examples = [
 ];
 const entity = (options = {}) => entityPickerState({label: 'Entidad', description: 'Configuración de ejemplo', locale: 'es', options: examples, ...options});
 const button = (name: string) => page.getByRole('button', {name, exact: true});
-const trigger = (name: string) => page.getByRole('button', {name: new RegExp(`^${name} `, 'u')});
+const trigger = (name: string) => page.getByRole('button', {name: new RegExp(`^${name}(?: |$)`, 'u')});
 const search = (name = 'Buscar') => page.getByRole('combobox', {name, exact: true});
 const popup = (name: string) => page.getByRole('dialog', {name, exact: true});
 const match = (name: string | RegExp) => page.getByRole('option', {name});
@@ -80,6 +80,42 @@ test('keeps the anchored palette at its opening height and scrolls the last opti
   expect(flipped.getBoundingClientRect().bottom).toBe(630);
 });
 
+test('keeps the desktop popup aligned with its field when the page scrolls in both axes', async () => {
+  const element = await mount(entity());
+  const rootStyle = document.documentElement.style;
+  const previous = {width: rootStyle.width, height: rootStyle.height};
+  Object.assign(rootStyle, {width: '2400px', height: '2600px'});
+  Object.assign(element.style, {position: 'absolute', top: '410px', left: '300px', inlineSize: '380px'});
+  const root = element.shadowRoot!;
+  const field = root.querySelector<HTMLElement>('.field')!;
+  const scroll = () => [window.scrollX, window.scrollY];
+
+  try {
+    window.scrollTo(80, 120);
+    await expect.poll(scroll).toEqual([80, 120]);
+    root.querySelector<HTMLButtonElement>('.trigger')!.click();
+    await element.updateComplete;
+    const surface = root.querySelector<HTMLElement>('.popup')!;
+    const gap = () => {
+      const panel = surface.getBoundingClientRect();
+      const anchor = field.getBoundingClientRect();
+      return [panel.x - anchor.x, panel.y - anchor.bottom];
+    };
+    expect(scroll()).toEqual([80, 120]);
+    expect(gap()).toEqual([0, 0]);
+
+    window.scrollTo(140, 180);
+    await expect.poll(scroll).toEqual([140, 180]);
+    await expect.poll(gap).toEqual([0, 0]);
+    await userEvent.fill(search(), 'potencia');
+    await userEvent.keyboard('{Enter}');
+    await expect.element(search()).not.toBeInTheDocument();
+  } finally {
+    window.scrollTo(0, 0);
+    Object.assign(rootStyle, previous);
+  }
+});
+
 test('generic fields keep secondary text in the results and hide clear independently of required state', async () => {
   const state = genericPickerState({label: 'Time zone', options: [
     {id: 'Europe/Madrid', label: 'Madrid', description: 'Central European Time'},
@@ -109,6 +145,26 @@ test('generic fields keep secondary text in the results and hide clear independe
   expect(root.querySelector('.trigger path')?.getAttribute('d')).toBe(iconPath);
   element.state = {...element.state!, disabled: true};
   await expect.element(button('Time zone Eastern Time Unavailable')).toBeDisabled();
+});
+
+test('projects the field label and uses the native hover layer and font override', async () => {
+  const element = await mount(areaPickerState({label: 'Area'}));
+  element.style.cssText += ';color:#141414;--ha-color-form-background:#f3f3f3;--ha-picker-font-family:Arial,sans-serif';
+  const field = element.shadowRoot!.querySelector<HTMLElement>('.field')!;
+  const action = button('Area');
+  await expect.element(action).toBeVisible();
+  expect(getComputedStyle(action.element()).fontFamily).toBe('Arial, sans-serif');
+  expect(getComputedStyle(field).backgroundColor).toBe('rgb(243, 243, 243)');
+  expect(getComputedStyle(field, '::before').content).toBe('none');
+  await userEvent.hover(action.element());
+  const hover = getComputedStyle(field, '::before');
+  expect(hover.backgroundColor).toBe('rgb(20, 20, 20)');
+  expect(hover.opacity).toBe('0.08');
+  element.style.setProperty('--vyp-ha-font-family', 'Georgia, serif');
+  expect(getComputedStyle(action.element()).fontFamily).toBe('Georgia, serif');
+  element.state = areaPickerState({...element.state!, disabled: true});
+  await element.updateComplete;
+  expect(getComputedStyle(field, '::before').content).toBe('none');
 });
 
 test('uses the HA field, search and row sizes in the compact sheet and desktop popup', async () => {
@@ -155,9 +211,13 @@ test('uses the HA field, search and row sizes in the compact sheet and desktop p
   await userEvent.fill(search('Search'), 'Porch');
   const filledBox = root.querySelector('.search')!.getBoundingClientRect();
   const filledInput = root.querySelector('input')!.getBoundingClientRect();
-  const searchClear = root.querySelector('.search-clear')!.getBoundingClientRect();
-  expect([filledInput.x - filledBox.x, filledInput.width, searchClear.width, searchClear.height])
+  const clearSearch = root.querySelector('.search-clear')!;
+  const clearBounds = clearSearch.getBoundingClientRect();
+  expect([filledInput.x - filledBox.x, filledInput.width, clearBounds.width, clearBounds.height])
     .toEqual([27, filledBox.width - 60, 24, 38]);
+  element.style.setProperty('--vyp-ha-text-secondary', '#9b9b9b');
+  element.style.setProperty('--ha-color-text-secondary', '#ccc');
+  expect(getComputedStyle(clearSearch).color).toBe('rgb(204, 204, 204)');
   element.dir = 'rtl';
   const rtlBox = root.querySelector('.search')!.getBoundingClientRect();
   const rtlInput = root.querySelector('input')!.getBoundingClientRect();

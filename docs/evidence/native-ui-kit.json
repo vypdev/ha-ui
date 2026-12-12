@@ -13634,6 +13634,7 @@
     "receiptSha256": "09057f166f6d632ff8011bc941d805ae255d87320792adb99a3679e3c613d6a9"
   },
   "installedPickerComparison": {
+    "followUpReport": "ha-picker-current-202612.json",
     "reference": "Unmodified ha-entity-picker, ha-area-picker and ha-icon-picker in Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The disposable lab supplies four inert entity states and three temporary areas. The native icon picker uses its own MDI list.",
     "candidate": "Standalone fixture imports the installed core archive, reproduced byte for byte in a second pack. The app supplies entity IDs as supporting text, local MDI paths and area data. The icon fixture includes enough supplied entries to exercise the capped desktop list. Native and installed captures use matching CSS viewports and browser appearances.",
     "cohort": "sha256:4ac1482d017f121a46b23e87f41f177127a2c605b690d150f90e0c0fdd0e158a",

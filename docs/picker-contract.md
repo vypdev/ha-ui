@@ -27,6 +27,13 @@ with the current `locale`. Stock interface messages are provided in English
 and Spanish and can be overridden with `labels`. Use `labels.clearSearch`
 for the accessible name of the search reset button.
 
+The empty entity field uses Home Assistant's entity prompt in English,
+Spanish, and Arabic. Area and icon fields display the supplied field label.
+Set `labels.placeholder` to supply a different prompt. In standalone apps,
+these three pickers use Roboto with the browser's script fallback, matching
+Home Assistant's field metrics. Set `--ha-picker-font-family` or
+`--vyp-ha-font-family` to use an integration's own font family.
+
 An area option can carry its translated floor name as `floor`. The picker
 shows it under the area name in the list and in the selected field, and
 includes it in search. The field keeps its accessible name when the area
@@ -108,6 +115,10 @@ to its resting position. A touch that starts in a scrolled list scrolls
 the list, and dismissing the sheet preserves the accepted selection.
 The application supplies the registry data and owns any Home Assistant
 operations.
+
+The [visual comparison record](evidence/ha-picker-current-202612.json)
+covers Home Assistant Core 2026.12.0 and Frontend 20261125.4. It records
+the tested picker states, browsers, palette, and remaining rendering differences.
 
 ## Generic
 
