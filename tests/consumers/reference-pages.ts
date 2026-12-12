@@ -1939,7 +1939,17 @@ async function exerciseRegistryFacetFilters(page: Page, url: string) {
   const dialog = page.getByRole('dialog', {name: 'Filters', exact: true});
   const command = (name: string) => dialog.getByRole('button', {name, exact: true});
   const option = (name: string) => dialog.getByRole('checkbox', {name, exact: true});
-  await table.getByRole('button', {name: 'Filters', exact: true}).click();
+  const filterToggle = table.getByRole('button', {name: 'Filters', exact: true});
+  await filterToggle.click();
+  const closeFilters = command('Close filters');
+  assert.deepEqual(await closeFilters.evaluate(button => {
+    const {width, height} = button.getBoundingClientRect();
+    return [width, height, getComputedStyle(button).borderRadius];
+  }), [48, 48, '50%']);
+  await closeFilters.press('Enter');
+  await dialog.waitFor({state: 'hidden'});
+  assert.equal(await filterToggle.evaluate(button => button.matches(':focus')), true);
+  await filterToggle.click();
   for (const name of ['Areas', 'Integrations', 'Status', 'Labels']) await command(name).waitFor();
   await command('Areas').click();
   await option('Workshop').waitFor();
