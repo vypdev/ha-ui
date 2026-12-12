@@ -49,7 +49,10 @@ async function setPageZoom(context) {
 
 async function setNativeViewport(page, session) {
   const {windowId} = await session.send('Browser.getWindowForTarget');
-  const currentViewport = () => page.evaluate(() => [innerWidth, innerHeight, devicePixelRatio, visualViewport.scale]);
+  // At fractional CSS sizes, innerHeight can round away a physical pixel.
+  const currentViewport = () => page.evaluate(() => [
+    visualViewport.width, visualViewport.height, devicePixelRatio, visualViewport.scale,
+  ]);
   for (let attempt = 0; attempt < 5; attempt++) {
     const [width, height] = await currentViewport();
     if (width === viewport.width && height === viewport.height) break;
