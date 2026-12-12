@@ -56,10 +56,12 @@ HA/WA token, then documented legacy aliases and a standalone fallback. A semanti
 HA token wins over its legacy alias when both are supplied. Existing component
 specific shape/surface hooks retain their precedence.
 
-Font family resolves `--vyp-ha-font-family`, then the role alias
-`--ha-font-family-action`, `--ha-font-family-heading`, or the existing MDC
-caption family where applicable, then
+Font family resolves `--vyp-ha-font-family` first. The action and heading roles
+then use `--ha-font-family-action` and `--ha-font-family-heading`, and caption
+roles use the existing MDC caption family. The shared fallbacks are
 `--ha-font-family-body`, then `--primary-font-family`, then `Roboto, Noto, sans-serif`.
+Entity, area, and icon pickers also check `--ha-picker-font-family` before
+inheriting the picker host font.
 The existing card header family hook remains available. `--ha-font-size-scale`
 scales the shipped size tokens; setting `--ha-font-size-m` directly overrides that
 size. Set family aliases on the owned root to affect all its controls.

@@ -1,0 +1,300 @@
+{
+  "reference": {
+    "core": "2026.12.0",
+    "frontend": "20261125.4",
+    "fixture": "Official ARM64 Home Assistant container with synthetic entity, area, and icon records",
+    "imageDigest": "sha256:c9919da0a62f34530d1c640e15c4ec145e86360e22c30d6c55fb59304824f6b6"
+  },
+  "candidate": {
+    "baseRevision": "d90872f08ece15e25ba4d5efc91f637bef76d930",
+    "archiveSha256": "48fc28a7c36462a4815fce6eb6b6abbf6ee78ba54ee8402f3ecd9efd9ef054ea"
+  },
+  "viewports": [
+    [
+      1280,
+      840
+    ],
+    [
+      871,
+      840
+    ],
+    [
+      390,
+      723
+    ],
+    [
+      412,
+      828
+    ],
+    [
+      412,
+      514
+    ]
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "locales": [
+    "es",
+    "ar"
+  ],
+  "kinds": [
+    "entity",
+    "area",
+    "icon"
+  ],
+  "baselineFieldCenterRGB": {
+    "light": {
+      "rest": {
+        "native": [
+          243,
+          243,
+          243
+        ],
+        "product": [
+          243,
+          243,
+          243
+        ]
+      },
+      "hover": {
+        "native": [
+          225,
+          225,
+          225
+        ],
+        "product": [
+          230,
+          230,
+          230
+        ]
+      }
+    },
+    "dark": {
+      "rest": {
+        "native": [
+          54,
+          54,
+          54
+        ],
+        "product": [
+          54,
+          54,
+          54
+        ]
+      },
+      "hover": {
+        "native": [
+          68,
+          68,
+          68
+        ],
+        "product": [
+          74,
+          74,
+          74
+        ]
+      }
+    }
+  },
+  "rasterTolerance": {
+    "maximumChannelDelta": 6,
+    "meanChannelDelta": 0.01,
+    "changedFraction": 0.01,
+    "alphaChanges": 0
+  },
+  "filteredAndSelected": {
+    "chrome": {
+      "browser": "158.0.8127.108",
+      "profiles": 60,
+      "acceptedSelections": 60,
+      "matchingOpenPanelBounds": 60,
+      "closedField": {
+        "matchingBounds": 60,
+        "accepted": 60,
+        "exact": 60,
+        "mostChangedPixels": 0,
+        "maximumChannelDelta": 0
+      },
+      "filteredSearch": {
+        "matchingBounds": 60,
+        "accepted": 0,
+        "exact": 0,
+        "mostChangedPixels": 45,
+        "maximumChannelDelta": 43
+      },
+      "firstResult": {
+        "matchingBounds": 60,
+        "accepted": 60,
+        "exact": 30,
+        "mostChangedPixels": 8,
+        "maximumChannelDelta": 1
+      }
+    },
+    "firefox": {
+      "browser": "157.0",
+      "profiles": 60,
+      "acceptedSelections": 60,
+      "matchingOpenPanelBounds": 60,
+      "closedField": {
+        "matchingBounds": 60,
+        "accepted": 60,
+        "exact": 60,
+        "mostChangedPixels": 0,
+        "maximumChannelDelta": 0
+      },
+      "filteredSearch": {
+        "matchingBounds": 60,
+        "accepted": 60,
+        "exact": 60,
+        "mostChangedPixels": 0,
+        "maximumChannelDelta": 0
+      },
+      "firstResult": {
+        "matchingBounds": 60,
+        "accepted": 56,
+        "exact": 56,
+        "mostChangedPixels": 896,
+        "maximumChannelDelta": 105
+      }
+    },
+    "webkit": {
+      "browser": "27.2",
+      "profiles": 60,
+      "acceptedSelections": 60,
+      "matchingOpenPanelBounds": 60,
+      "closedField": {
+        "matchingBounds": 60,
+        "accepted": 60,
+        "exact": 60,
+        "mostChangedPixels": 0,
+        "maximumChannelDelta": 0
+      },
+      "filteredSearch": {
+        "matchingBounds": 60,
+        "accepted": 60,
+        "exact": 60,
+        "mostChangedPixels": 0,
+        "maximumChannelDelta": 0
+      },
+      "firstResult": {
+        "matchingBounds": 60,
+        "accepted": 60,
+        "exact": 60,
+        "mostChangedPixels": 0,
+        "maximumChannelDelta": 0
+      }
+    }
+  },
+  "nativeReadinessRetests": [
+    {
+      "browser": "webkit",
+      "viewport": [
+        871,
+        840
+      ],
+      "locale": "es",
+      "theme": "light",
+      "kind": "icon",
+      "initialOpenPanelBoundsMatch": false,
+      "openPanelBoundsMatchWithIconListReady": true,
+      "firstResultRasterAcceptedWithIconListReady": true
+    }
+  ],
+  "closedFieldInteraction": {
+    "chrome": {
+      "browser": "158.0.8127.108",
+      "profiles": 24,
+      "viewports": [
+        [
+          390,
+          723
+        ],
+        [
+          1280,
+          840
+        ]
+      ],
+      "states": {
+        "rest": {
+          "accepted": 24,
+          "exact": 24
+        },
+        "hover": {
+          "accepted": 24,
+          "exact": 24
+        },
+        "focus": {
+          "accepted": 24,
+          "exact": 24
+        }
+      }
+    },
+    "firefox": {
+      "browser": "157.0",
+      "profiles": 24,
+      "viewports": [
+        [
+          390,
+          723
+        ],
+        [
+          1280,
+          840
+        ]
+      ],
+      "states": {
+        "rest": {
+          "accepted": 24,
+          "exact": 24
+        },
+        "hover": {
+          "accepted": 24,
+          "exact": 0
+        },
+        "focus": {
+          "accepted": 24,
+          "exact": 24
+        }
+      }
+    },
+    "webkit": {
+      "browser": "27.2",
+      "profiles": 24,
+      "viewports": [
+        [
+          390,
+          723
+        ],
+        [
+          1280,
+          840
+        ]
+      ],
+      "states": {
+        "rest": {
+          "accepted": 24,
+          "exact": 24
+        },
+        "hover": {
+          "accepted": 24,
+          "exact": 0
+        },
+        "focus": {
+          "accepted": 24,
+          "exact": 24
+        }
+      }
+    }
+  },
+  "notes": [
+    "The picker compares the open panel after filtering and activating the first result with the keyboard. The expected selection must be accepted in both implementations.",
+    "The native navigation drawer is hidden outside the picker fixture so sticky navigation cannot cover the component.",
+    "The comparison samples each component region at device scale factor 1 and preserves the same raster tolerance for every engine.",
+    "Both sides start with the same two entities and four areas. The icon list exceeds the popup height cap in both implementations.",
+    "Desktop panel geometry uses the native combo content rectangle plus its 1 px popover border. The compact sheet uses the full combo rectangle.",
+    "The fixture supplies each native search prompt and the filtered option icon path. Application-wide search localization and icon catalogs are outside the comparison.",
+    "The stock icon picker can present a custom entry for an already-known identifier. Application options require unique identifiers."
+  ]
+}

@@ -154,7 +154,7 @@ export async function exerciseSsrBoundary(browser,origin,framework){
   await page.waitForFunction(()=>document.querySelector('#ssr-search').state?.query==='');
   assert.equal(await query.evaluate(input=>input.matches(':focus')),true);
   const picker=page.locator('#ssr-picker');
-  await picker.getByRole('button',{name:'SSR room Choose an option',exact:true}).click();
+  await picker.getByRole('button',{name:'SSR room',exact:true}).click();
   const pickerSearch=picker.getByRole('combobox',{name:'Search',exact:true});
   await pickerSearch.fill('office');
   await pickerSearch.press('Enter');
