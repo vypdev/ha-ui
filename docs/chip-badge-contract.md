@@ -239,6 +239,28 @@ frames at 125% with default rasterization. The replay used SwiftShader and
 leaves physical Linux GPU behavior open.
 [Page zoom evidence](evidence/ha-chip-native-page-zoom.json)
 
+The same physical pixel also varies in the standalone HTML button at 125%
+Chrome Page zoom. Its RTL bounds match the original Assist Chip in a
+960 × 400 CSS-pixel viewport. The probe opens a fresh Chrome profile, uses
+native Page zoom and compares 1200 × 500 RGBA pixels before and after
+Shift+Tab and Tab. The pointer stays outside the button throughout.
+
+```sh
+xvfb-run -a -s '-screen 0 2200x1300x24' node tests/consumers/reproduce-chromium-focus.mjs \
+  --windowed --ozone-platform x11 --page-zoom 1.25 --rtl --compare-keyboard-reentry
+```
+
+With Chromium 156.0.8078.80 on Linux ARM64 and software rasterization, all
+eight native button comparisons changed exactly pixel (1014, 67). Light
+changed from RGB (154, 154, 154) to (156, 156, 156) and dark from
+(149, 149, 149) to (147, 147, 147). The computed outline and geometry
+stayed equal. All eight comparisons matched exactly with full rasterization.
+In a separate replay of the packed SDK and pinned Home Assistant 20261028.8,
+three of 16 default first-Tab pairs differed at that same pixel by the same
+two RGB levels. All 16 pairs matched after pointer exit and after keyboard
+reentry. The exact first-frame discrepancy remains tracked in
+[#87](https://github.com/vypdev/ha-ui/issues/87).
+
 The pinned [original chips](https://github.com/home-assistant/frontend/tree/20261028.8/src/components/chips)
 mutate filter selection before dispatch and remove their own host after an
 accepted removal. The SDK keeps those operations application-owned. The original
