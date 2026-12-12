@@ -23,7 +23,9 @@ Toasts are persistent by default. A positive `timeoutMs` is available
 for passive status messages. Alerts and messages with a recovery action
 stay available until the application responds. Hover and focus postpone
 the passive timeout. When a timeout is vetoed it emits once per message
-and open state. Hidden and detached toasts release their timers.
+and open state. Hidden and detached toasts release their timers. The same
+open toast keeps its original deadline when moved between containers. If
+it reconnects after that deadline, it requests dismissal on reconnect.
 
 The surface exposes `toast`, `message`, `supporting-text`, `actions`, `action`
 and `dismiss` parts. It inherits the HA neutral surface and motion tokens. Override
