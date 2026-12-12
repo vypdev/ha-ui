@@ -5,6 +5,7 @@ import {registerCard} from '../../packages/core/src/components/card.js';
 import {registerButton} from '../../packages/core/src/components/button.js';
 import {buttonState} from '../../packages/core/src/button-contracts.js';
 import '../../packages/core/styles/settings.css';
+import {initialArgs,renderExample} from '../../stories/application-cards.example.js';
 
 async function mount(input:Record<string,unknown>={}){
  registerCard();const card=document.createElement('vyp-ha-card');card.state=cardState(input);document.body.append(card);await card.updateComplete;return card;
@@ -90,16 +91,16 @@ test('application cards fit a narrow grid and preserve native navigation in RTL'
  const grid = document.createElement('section');
  grid.className = 'ha-settings-app-grid';
  grid.innerHTML = `
-  <a class="ha-settings-app-card" href="#archive-detail" aria-labelledby="archive-title">
+  <a class="ha-settings-app-card" href="#archive-detail" aria-labelledby="archive-summary archive-footer">
    <vyp-ha-card>
-    <div class="ha-settings-app-card-summary">
+    <div class="ha-settings-app-card-summary" id="archive-summary">
      <span class="ha-settings-app-card-icon" aria-hidden="true">A</span>
      <div class="ha-settings-app-card-copy">
-      <h2 class="ha-settings-app-card-title" id="archive-title">Archive of continuous local measurements</h2>
+      <h2 class="ha-settings-app-card-title">Archive of continuous local measurements</h2>
       <p class="ha-settings-app-card-description">Keep the long description available without widening the application card.</p>
      </div>
     </div>
-    <div class="ha-settings-app-card-footer">
+    <div class="ha-settings-app-card-footer" id="archive-footer">
      <span class="ha-settings-app-card-status" data-tone="running">Running</span>
      <div class="ha-settings-app-card-tags"><span class="ha-settings-app-card-tag">Experimental</span></div>
     </div>
@@ -135,11 +136,26 @@ test('application cards fit a narrow grid and preserve native navigation in RTL'
  const originalUrl = location.href;
  try {
   grid.querySelector('a')!.focus();
-  await expect.element(page.getByRole('link', {name:'Archive of continuous local measurements'})).toHaveFocus();
+  await expect.element(page.getByRole('link', {name:/Archive of continuous local measurements/u})).toHaveFocus();
   await userEvent.keyboard('{Enter}');
   await expect.poll(() => location.hash).toBe('#archive-detail');
   await expect.poll(() => document.activeElement).toBe(destination);
  } finally {
   history.replaceState(null, '', originalUrl);
  }
+});
+
+test('the application card catalog localizes its content and links to the correct details', async () => {
+ registerCard();
+ const spanish = renderExample(initialArgs, {globals:{locale:'es'}});
+ document.body.append(spanish);
+ await expect.element(page.getByRole('region', {name:'Aplicaciones'})).toBeVisible();
+ await expect.element(page.getByRole('link', {name:/Copias de seguridad/u})).toHaveAttribute('href','#app-detail-0');
+ await expect.element(page.getByText('Experimental', {exact:true})).toBeVisible();
+ expect(spanish.querySelectorAll('.ha-settings-app-card-tag')).toHaveLength(1);
+
+ const arabic = renderExample({rtl:true}, {globals:{locale:'es'}});
+ spanish.replaceWith(arabic);
+ expect(arabic.querySelector('[dir=rtl]')?.getAttribute('lang')).toBe('ar');
+ await expect.element(page.getByRole('link', {name:/النسخ الاحتياطي/u})).toBeVisible();
 });

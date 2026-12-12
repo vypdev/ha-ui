@@ -113,24 +113,23 @@ Use the existing settings stylesheet to arrange a catalog of linked Cards.
 The grid fits its container, with 16 px gutters and gaps and a minimum column
 width of 336 px where space permits. The native link provides one focus stop
 and owns the destination. Supply the link name, description, icon, state and
-tags in the application markup.
+tags in the application markup. Use `aria-labelledby` to link the accessible name to the visible summary and footer.
 
 ```html
 <section class="ha-settings-app-grid" aria-label="Applications">
-  <a class="ha-settings-app-card" href="/apps/backups"
-     aria-labelledby="backups-title" aria-describedby="backups-copy backups-status">
+  <a class="ha-settings-app-card" href="/apps/backups" aria-labelledby="backups-summary backups-footer">
     <vyp-ha-card>
-      <div class="ha-settings-app-card-summary">
+      <div class="ha-settings-app-card-summary" id="backups-summary">
         <span class="ha-settings-app-card-icon" aria-hidden="true">
           <img src="/icons/backups.png" alt="">
         </span>
         <div class="ha-settings-app-card-copy">
-          <h2 class="ha-settings-app-card-title" id="backups-title">Backups</h2>
-          <p class="ha-settings-app-card-description" id="backups-copy">Restore saved settings.</p>
+          <h2 class="ha-settings-app-card-title">Backups</h2>
+          <p class="ha-settings-app-card-description">Restore saved settings.</p>
         </div>
       </div>
-      <div class="ha-settings-app-card-footer">
-        <span class="ha-settings-app-card-status" id="backups-status" data-tone="running">Running</span>
+      <div class="ha-settings-app-card-footer" id="backups-footer">
+        <span class="ha-settings-app-card-status" data-tone="running">Running</span>
         <div class="ha-settings-app-card-tags">
           <span class="ha-settings-app-card-tag">Experimental</span>
         </div>
