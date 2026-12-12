@@ -131,8 +131,9 @@ export class HaPicker extends LitElement {
     }
     dialog.panel[data-dragging] {transition: none;}
     @media (prefers-reduced-motion: reduce) {dialog.panel {transition: none;}}
+    /* Paint the viewport-wide shadow before the search border and sheet contents. */
     dialog.panel::before {
-      content: ""; position: absolute; inset-block: 0; left: 50%; width: 100vw; translate: -50% 0;
+      content: ""; position: absolute; inset-block: 0; left: 50%; width: 100vw; translate: -50% 0; z-index: -1;
       box-shadow: var(--ha-box-shadow-l, var(--wa-shadow-l, 0 6px 12px -3px rgb(0 0 0 / .12), 0 16px 32px -6px rgb(0 0 0 / .2)));
       pointer-events: none;
     }
