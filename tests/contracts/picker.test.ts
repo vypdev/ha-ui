@@ -29,6 +29,17 @@ test('builds immutable typed state and structurally reuses certified option arra
   expect(() => areaPickerState(state)).toThrow(PickerInputError);
 });
 
+test('uses the native field copy and preserves a supplied placeholder', () => {
+  for (const [locale, placeholder] of [['en', 'Select an entity'], ['es-ES', 'Selecciona una entidad'], ['ar', 'اختر كياناً'], ['fr', 'Select an entity']]) {
+    expect(entityPickerState({label: 'Entity', locale}).labels.placeholder).toBe(placeholder);
+  }
+  expect(entityPickerState({label: 'Entity', labels: {placeholder: 'Choose a sensor'}}).labels.placeholder).toBe('Choose a sensor');
+  expect(areaPickerState({label: 'Area'}).labels.placeholder).toBe('Area');
+  expect(iconPickerState({label: 'Icon'}).labels.placeholder).toBe('Icon');
+  expect(genericPickerState({label: 'Time zone'}).labels.placeholder).toBe('Time zone');
+  expect(colorPickerState({label: 'Color'}).labels.placeholder).toBe('Choose an option');
+});
+
 describe('bounded data and typed intents', () => {
   test.each([
     null, [], {}, {...{kind: 'entity', label: 'Entity'}, get options() {throw Error('must not read');}},

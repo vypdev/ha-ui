@@ -72,6 +72,9 @@ const spanish: DefaultLabels = {
   placeholder: 'Seleccionar una opción', search: 'Buscar', clearSearch: 'Borrar búsqueda', clear: 'Borrar selección', close: 'Cerrar',
   empty: 'No hay opciones disponibles', noMatches: 'No hay coincidencias', unavailable: 'No disponible', missing: 'No está en la lista',
 };
+const entityPlaceholders: Readonly<Record<string, string>> = {
+  en: 'Select an entity', es: 'Selecciona una entidad', ar: 'اختر كياناً',
+};
 const identifiers: Record<Exclude<PickerKind, 'generic'>, RegExp> = {
   entity: /^[a-z0-9_]+\.[a-z0-9_]+$/u,
   area: /^[A-Za-z0-9_-]+$/u,
@@ -127,7 +130,8 @@ function flag(raw: unknown): boolean {
   return raw;
 }
 
-function pickerLabels(raw: unknown, isSpanish: boolean, kind: PickerKind, title: string, customIcon: boolean): PickerLabels {
+function pickerLabels(raw: unknown, language: string, kind: PickerKind, title: string, customIcon: boolean): PickerLabels {
+  const isSpanish = language === 'es';
   const defaults = isSpanish ? spanish : english;
   const color = kind === 'color';
   const area = kind === 'area';
@@ -135,9 +139,11 @@ function pickerLabels(raw: unknown, isSpanish: boolean, kind: PickerKind, title:
   if (color) keys.push('customColor');
   if (area) keys.push('addArea', 'addAreaSuggestion');
   const values = record(raw, keys);
-  const read = (key: keyof DefaultLabels) => label(Object.hasOwn(values, key) ? values[key] : defaults[key], 192);
+  const read = (key: keyof DefaultLabels, fallback = defaults[key]) => label(Object.hasOwn(values, key) ? values[key] : fallback, 192);
+  const placeholder = kind === 'entity' ? (entityPlaceholders[language] ?? entityPlaceholders.en)
+    : color ? defaults.placeholder : title;
   return Object.freeze({
-    placeholder: kind === 'generic' && !Object.hasOwn(values, 'placeholder') ? title : read('placeholder'),
+    placeholder: read('placeholder', placeholder),
     search: customIcon && !Object.hasOwn(values, 'search')
       ? (isSpanish ? 'Buscar | Añadir elemento personalizado' : 'Search | Add custom item') : read('search'),
     clearSearch: read('clearSearch'), clear: read('clear'), close: read('close'),
@@ -198,7 +204,7 @@ function parse<Kind extends PickerKind>(kind: Kind, raw: unknown): PickerState<K
   return Object.freeze({
     kind, label: fieldLabel, description: label(description, 384, true), locale: language.toString(),
     value: value === null ? null : id(kind, value), options: entries(kind, options === undefined ? defaults : options),
-    labels: pickerLabels(labels, isSpanish, kind, fieldLabel, allowCustomValue === true), disabled: flag(disabled), required: flag(required),
+    labels: pickerLabels(labels, language.language, kind, fieldLabel, allowCustomValue === true), disabled: flag(disabled), required: flag(required),
     ...(clearable === undefined ? {} : {clearable: flag(clearable)}),
     ...(allowCustomValue === undefined ? {} : {allowCustomValue: flag(allowCustomValue)}),
     ...(allowAddArea === undefined ? {} : {allowAddArea: flag(allowAddArea)}),

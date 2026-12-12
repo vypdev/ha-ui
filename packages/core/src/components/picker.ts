@@ -46,17 +46,21 @@ export class HaPicker extends LitElement {
       --_context: var(--vyp-ha-text-secondary, var(--secondary-text-color, #595959));
       --_focus: var(--mdc-theme-primary, var(--primary-color, #00639c));
       --_hover: var(--ha-color-fill-neutral-quiet-hover, color-mix(in srgb, currentColor 8%, transparent));
-      --_row-highlight: var(--_hover);
+      --_row-highlight: light-dark(var(--_hover), var(--ha-color-fill-neutral-normal-hover, var(--_hover)));
       --_active: var(--ha-color-fill-primary-quiet-resting, color-mix(in srgb, var(--primary-color, #0377af) 13%, transparent));
     }
     :host([hidden]) {display: none;}
+    :is([data-kind=entity], [data-kind=area], [data-kind=icon]) {
+      font-family: var(--vyp-ha-font-family, var(--ha-picker-font-family, inherit));
+    }
     .field {
-      box-sizing: border-box; display: flex; align-items: center; position: relative; min-block-size: 56px;
+      box-sizing: border-box; display: flex; align-items: center; position: relative; isolation: isolate; min-block-size: 56px;
       gap: var(--ha-space-2, 8px); padding-inline-end: var(--ha-space-2, 8px);
       border-radius: var(--ha-border-radius-sm, 4px) var(--ha-border-radius-sm, 4px) 0 0;
-      background: var(--ha-color-form-background, var(--_surface)); cursor: pointer;
+      --_field-fill: var(--ha-color-form-background, var(--_surface));
+      background: var(--_field-fill); cursor: pointer;
     }
-    .field[data-missing] {background: var(--ha-color-fill-warning-quiet-resting, var(--_surface));}
+    .field[data-missing] {--_field-fill: var(--ha-color-fill-warning-quiet-resting, var(--_surface));}
     .field[data-disabled] {background: var(--ha-color-form-background-disabled, var(--_surface)); opacity: .5; cursor: not-allowed;}
     .field::after {
       content: ""; pointer-events: none; position: absolute; inset: auto 0 0;
@@ -84,7 +88,12 @@ export class HaPicker extends LitElement {
     .trigger:focus-visible {outline: none;}
     .trigger:disabled {opacity: 1;}
     [data-kind=generic] .field[data-disabled] .trigger > :is(.copy, svg) {opacity: .5;}
-    .field:not([data-disabled]):hover {background: var(--ha-color-form-background-hover, var(--_surface));}
+    .field:not([data-disabled]):hover::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      border-radius: inherit; pointer-events: none;
+      background: var(--ha-ripple-hover-color, var(--ha-ripple-color, currentColor));
+      opacity: var(--ha-ripple-hover-opacity, .08);
+    }
     .icon-button:hover:not(:disabled), .option:hover:not([aria-disabled=true]) {background: var(--_hover);}
     svg {display: block; inline-size: 24px; block-size: 24px; flex: none; fill: currentColor;}
     .trigger > svg, .option > svg, .arrow, .icon-button {color: var(--_context);}
@@ -103,7 +112,7 @@ export class HaPicker extends LitElement {
     .panel:is(:popover-open,[open]) {display: flex; flex-direction: column;}
     .popup {
       --_picker-popup-height: 500px;
-      position: fixed; inset: auto; margin: 0; width: min(250px, calc(100vw - 16px));
+      position: absolute; inset: auto; margin: 0; width: min(250px, calc(100vw - 16px));
       min-height: min(var(--_picker-open-height, 0px), var(--_selection-popup-available-height, 100dvh));
       border: 1px solid var(--wa-color-surface-border, var(--ha-color-border-neutral-quiet, var(--_divider)));
       border-radius: var(--ha-border-radius-md, 8px);
@@ -134,15 +143,19 @@ export class HaPicker extends LitElement {
     .search {
       box-sizing: border-box; align-items: center; display: flex; block-size: 40px;
       margin: 16px 12px 12px; padding-inline: var(--ha-space-2, 8px);
-      border: 1px solid var(--_divider); border-radius: var(--ha-border-radius-md, 8px);
-      background: var(--_surface);
-      flex: none;
+      border: 1px solid var(--ha-color-border-neutral-quiet, var(--_divider));
+      border-radius: var(--ha-border-radius-md, 8px); background: var(--_surface); flex: none;
     }
+    .popup .search {position: relative;}
     dialog .search {margin-inline: 16px;}
     .search svg {inline-size: 18px; block-size: 18px;}
     .search-clear {
       display: grid; place-items: center; inline-size: 24px; align-self: stretch; flex: none;
-      color: var(--_context); border-radius: 50%;
+      color: var(--ha-color-text-secondary, var(--_context)); border-radius: 50%;
+    }
+    .search:hover {
+      border-color: var(--ha-color-border-neutral-normal, var(--_divider));
+      background: var(--ha-color-form-background-hover, var(--_surface));
     }
     .search:focus-within {border-color: var(--_focus);}
     .search input {
@@ -180,6 +193,8 @@ export class HaPicker extends LitElement {
       display: flex; align-items: center; gap: var(--ha-space-4, 16px);
       cursor: pointer;
     }
+    /* Match the native virtual icon rows when the popup starts on a fractional pixel. */
+    [data-kind=icon] .popup .option {transform: translateY(0);}
     [data-kind=entity] .option > svg:first-child {margin-inline: 4px;}
     [data-kind=entity] .option + .option {box-shadow: inset 0 1px var(--_divider);}
     [data-kind=entity] .detail[data-identifier] {
@@ -206,9 +221,6 @@ export class HaPicker extends LitElement {
       line-height: var(--ha-line-height-normal, 1.6); overflow-wrap: anywhere;
     }
     .empty > svg {color: var(--_context);}
-    @media (prefers-color-scheme: dark) {
-      :host {--_row-highlight: var(--ha-color-fill-neutral-normal-hover, var(--_hover));}
-    }
     .sheet-close {
       position: absolute; inset-block-start: -28px; left: 50%; translate: -50% 0;
       inline-size: 56px; block-size: 44px; display: grid; place-items: end center; padding-block-end: 6px;
