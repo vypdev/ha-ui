@@ -31,11 +31,56 @@ import {svelte} from '@sveltejs/vite-plugin-svelte';
 import {transformAsync} from '@babel/core';
 import linker from '@angular/compiler-cli/linker/babel';
 import {needsLinking} from '@angular/compiler-cli/linker';
-import type {Browser} from 'playwright';
+import type {Browser,Page} from 'playwright';
 import type {HaTabs} from '@vypdev/ha-ui/tabs';
 import type {HaButtonToggleGroup} from '@vypdev/ha-ui/button-toggle-group';
 
 const execute=promisify(execFile);
+
+async function exerciseDashboardSidebar(page: Page) {
+  const view = page.locator('#bound-sections-sidebar');
+  const fixture = page.locator('#sections-sidebar-fixture');
+  await fixture.evaluate(element => {element.removeAttribute('hidden');});
+  try {
+    await view.scrollIntoViewIfNeeded();
+    const mainOption = view.getByRole('radio', {name: 'Main panel'});
+    const sideOption = view.getByRole('radio', {name: 'Side panel'});
+    const main = view.getByLabel('Installed main draft');
+    const side = view.getByLabel('Installed sidebar draft');
+    await mainOption.waitFor();
+    assert.equal(await mainOption.getAttribute('aria-checked'), 'true');
+    await main.fill('Main draft');
+    const initialURL = page.url();
+    await main.evaluate(input => input.dispatchEvent(new CustomEvent('ha-sections-view-panel-change', {
+      detail: {panel: 'sidebar'}, bubbles: true, composed: true,
+    })));
+    assert.equal(await mainOption.getAttribute('aria-checked'), 'true');
+    await mainOption.focus();
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await sideOption.evaluate(radio => radio.matches(':focus')), true);
+    assert.equal(await sideOption.getAttribute('aria-checked'), 'false');
+    await sideOption.press('Enter');
+    await side.waitFor();
+    assert.equal(await sideOption.getAttribute('aria-checked'), 'true');
+    assert.equal(await main.isVisible(), false);
+    await side.fill('Sidebar draft');
+    await view.evaluate(host => {host.style.width = '736px';});
+    await main.waitFor();
+    assert.equal(await sideOption.count(), 0);
+    assert.equal(await side.evaluate(input => input.matches(':focus')), true);
+    await view.evaluate(host => {host.style.width = '320px';});
+    await sideOption.waitFor();
+    assert.equal(await sideOption.getAttribute('aria-checked'), 'true');
+    assert.equal(await side.inputValue(), 'Sidebar draft');
+    await mainOption.click();
+    await main.waitFor();
+    assert.equal(await main.inputValue(), 'Main draft');
+    assert.equal(await side.isVisible(), false);
+    assert.equal(page.url(), initialURL);
+    return {controlledSelection:true, projectedDrafts:true, logicalArrowFocus:true, responsive:true, historyOwnedByApp:true};
+  } finally {await fixture.evaluate(element => {element.setAttribute('hidden', '');});}
+}
+
 export async function exerciseFrameworks(root:string,scratch:string,browser:Browser) {
   const sourceLock=parse(await readFile(join(root,'pnpm-lock.yaml'),'utf8'));
   const frameworks=['react','vue','angular','svelte'];
@@ -164,6 +209,7 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
       const transients=await measure('transients',()=>exerciseFrameworkTransients(page));
       const compact=await measure('compact',()=>exerciseFrameworkCompact(page));
       const settings=await measure('settings',()=>exerciseFrameworkSettings(page));
+      const dashboardSidebar=await measure('dashboard-sidebar',()=>exerciseDashboardSidebar(page));
       const dialog=await measure('dialog',()=>exerciseFrameworkDialog(page,root,framework));
       const card=await measure('card',()=>exerciseFrameworkCard(page,root,framework));
       const layout=await measure('layout',()=>exerciseFrameworkLayout(page,root,framework));
@@ -257,7 +303,7 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
       }finally{await notePage.close();}
       assert.deepEqual(errors,[]);
       console.log('Packed '+framework+' compiler, bindings and real Chromium lifecycle passed in '+Math.round(performance.now()-started)+'ms');
-      return {framework,timingsMs,compiled:true,frozenOfflineInstall:true,noForeignFramework:true,candidateArchives,props:true,events:true,slots:true,disabled:true,runtimeSpanishAndTheme:true,keyboard:true,teardownAndRemount:true,nativeHostAttributes,navigationIcons,nestedSelectionIsolated:true,textArea,textField,button,disclosure,select,checkbox,binarySwitch,iconButton,radio,interactiveList,tooltip,transients,compact,settings,dialog,card,layout,feedback,colorPicker,browser:browser.version(),errors};
+      return {framework,timingsMs,compiled:true,frozenOfflineInstall:true,noForeignFramework:true,candidateArchives,props:true,events:true,slots:true,disabled:true,runtimeSpanishAndTheme:true,keyboard:true,teardownAndRemount:true,nativeHostAttributes,navigationIcons,nestedSelectionIsolated:true,textArea,textField,button,disclosure,select,checkbox,binarySwitch,iconButton,radio,interactiveList,tooltip,transients,compact,settings,dashboardSidebar,dialog,card,layout,feedback,colorPicker,browser:browser.version(),errors};
     } finally {await page.close();await server.close();}
   };
   // Separate browser processes keep the two real keyboard and focus journeys isolated.

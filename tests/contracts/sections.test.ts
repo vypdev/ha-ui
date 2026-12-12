@@ -71,6 +71,28 @@ describe('Sections state', () => {
 });
 
 describe('Sections view state', () => {
+  it('validates and freezes only an explicitly supplied sidebar (HAUI-SectionsSidebar-I93-C001)', () => {
+    const items = [{id: 'room'}, {id: 'sidebar'}];
+    const existing = sectionsViewState({items});
+    expect(existing).not.toHaveProperty('sidebar');
+    expect(existing.items.map(({id}) => id)).toEqual(['room', 'sidebar']);
+    const input = {slot: `s${'_'.repeat(62)}9`, contentLabel: '  ', sidebarLabel: 'Controles'};
+    const state = sectionsViewState({items, sidebar: input});
+    expect(state.sidebar).toEqual({slot: input.slot, activePanel: 'content', hidden: false, contentLabel: '', sidebarLabel: 'Controles'});
+    expect(Object.isFrozen(state.sidebar)).toBe(true);
+    expect(sectionsViewState(state)).toEqual(state);
+    input.sidebarLabel = 'Changed';
+    expect(state.sidebar?.sidebarLabel).toBe('Controles');
+    expect(sectionsViewState({sidebar: {slot: 'valid-sidebar', hidden: true, activePanel: 'sidebar'}}).sidebar)
+      .toEqual({slot: 'valid-sidebar', hidden: true, activePanel: 'sidebar'});
+    for (const sidebar of [null, [], {}, ...['header', 'footer', 'room', 'sidebar', '-bad', 'x'.repeat(65), 'àrea', 4].map(slot => ({slot})),
+      {slot: 'valid', hidden: 'false'}, {slot: 'valid', activePanel: 'main'}, {slot: 'valid', contentLabel: null},
+      {slot: 'valid', sidebarLabel: 'x'.repeat(257)}, {slot: 'valid', sidebarLabel: ' '.repeat(257)},
+      {slot: 'valid', sidebarLabel: 'broken\t'}, {slot: 'valid', contentLabel: '\n'}, {slot: 'valid', extra: true}]) {
+      expect(() => sectionsViewState({items, sidebar})).toThrow(SectionsInputError);
+    }
+  });
+
   it('snapshots the localized creation labels as a validated opt-in', () => {
     const createSection = {label: 'Crear sección', dropLabel: 'Suelta la tarjeta para crear una sección'};
     const state = sectionsViewState({createSection});

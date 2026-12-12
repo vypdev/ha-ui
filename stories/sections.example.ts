@@ -3,15 +3,19 @@ import '@vypdev/ha-ui/theme.css';
 import {cardState} from '@vypdev/ha-ui/card-contracts';
 import {headingState, stateDisplayState, tileState} from '@vypdev/ha-ui/dashboard-contracts';
 import {sectionsState, sectionsViewState, SECTION_COLUMNS, sectionSizePickerState,
-  type SectionCardSize, type SectionSizeRequest, type SectionCardEditorPanel} from '@vypdev/ha-ui/sections-contracts';
-import type {SectionCardTransferEvent, SectionCreateEvent, SectionSizeEvent} from '@vypdev/ha-ui/sections';
+  type SectionCardSize, type SectionSizeRequest, type SectionCardEditorPanel, type SectionsViewPanel} from '@vypdev/ha-ui/sections-contracts';
+import type {SectionCardTransferEvent, SectionCreateEvent, SectionSizeEvent, SectionsViewPanelChangeEvent} from '@vypdev/ha-ui/sections';
 import type {SwitchChangeEvent} from '@vypdev/ha-ui/switch';
 import {switchState} from '@vypdev/ha-ui/switch-contracts';
+import {shellState} from '@vypdev/ha-ui/shell-contracts';
+import type {ShellRequestEvent} from '@vypdev/ha-ui/shell';
+import {listState} from '@vypdev/ha-ui/interactive-row-contracts';
 import {catalogExample} from './catalog-example.js';
 import {catalogSettings} from './catalog-state.js';
 
 export interface SectionsArgs {masonry: boolean; rtl: boolean; compact: boolean; double: boolean; view: boolean; dense: boolean;
-  editorPanel?: SectionCardEditorPanel; editorAvailability?: 'available' | 'unavailable' | 'unknown'}
+  editorPanel?: SectionCardEditorPanel; editorAvailability?: 'available' | 'unavailable' | 'unknown';
+  sidebarMode?: 'switch' | 'stack' | 'hidden'; sidebarLanguage?: 'auto' | 'ar'}
 export const initialArgs: SectionsArgs = {masonry: false, rtl: false, compact: false, double: false, view: false, dense: false};
 const copy = {
   en: {dashboard: 'Home overview', climate: 'Climate', temperature: '21 °C · Heating', lighting: 'Lighting', lights: '3 lights on', energy: 'Energy', usage: '4.8 kWh today', security: 'Entry', door: 'Front door closed'},
@@ -55,6 +59,49 @@ export const renderEditableDashboard = (args: SectionsArgs, context: {globals: R
         </vyp-ha-sections>`;
       })}
     </vyp-ha-sections-view>`;
+  });
+};
+
+const sidebarCopy = {
+  en: {dashboard: 'Home overview', content: 'Main', sidebar: 'Side cards', mainCard: 'Living room', sideCard: 'Entry',
+    mainState: '21 °C', sideState: 'Door closed', navigation: 'Home navigation', open: 'Open navigation', close: 'Close navigation'},
+  es: {dashboard: 'Resumen del hogar', content: 'Principal', sidebar: 'Tarjetas laterales', mainCard: 'Salón', sideCard: 'Entrada',
+    mainState: '21 °C', sideState: 'Puerta cerrada', navigation: 'Navegación del hogar', open: 'Abrir menú', close: 'Cerrar menú'},
+  ar: {dashboard: 'نظرة عامة على المنزل', content: 'رئيسي', sidebar: 'بطاقات جانبية', mainCard: 'غرفة المعيشة', sideCard: 'المدخل',
+    mainState: '٢١ °م', sideState: 'الباب مغلق', navigation: 'التنقل في المنزل', open: 'فتح القائمة', close: 'إغلاق القائمة'},
+};
+
+export const renderDashboardSidebar = (args: SectionsArgs, context: {globals: Record<string, unknown>}) => {
+  const settings = catalogSettings(context.globals);
+  const locale = args.sidebarLanguage === 'ar' ? 'ar' : settings.locale;
+  const text = sidebarCopy[locale];
+  const direction = locale === 'ar' || args.rtl ? 'rtl' : 'ltr';
+  return catalogExample<{panel: SectionsViewPanel; drawerOpen: boolean}>({panel: 'content', drawerOpen: false}, (draft, update) => {
+    const shell = shellState({title: text.dashboard, context: 'standalone', sidebarTitle: 'Home Assistant',
+      navigationLabel: text.navigation, openLabel: text.open, closeLabel: text.close, drawerOpen: draft.drawerOpen});
+    const state = sectionsViewState({label: text.dashboard, maxColumns: 3, items: [{id: 'main', columns: 2}],
+      sidebar: {slot: 'dashboard-side', activePanel: draft.panel, hidden: args.sidebarMode === 'hidden',
+        contentLabel: args.sidebarMode === 'stack' ? '' : text.content, sidebarLabel: text.sidebar}});
+    function cards(id: string, title: string, value: string, columns = SECTION_COLUMNS) {
+      return html`<vyp-ha-sections slot=${id} .state=${sectionsState({columns, layout: args.masonry ? 'masonry' : 'grid',
+        items: [{id: 'heading'}, {id: 'tile', rows: 1}]})}>
+        <vyp-ha-heading slot="heading" .state=${headingState({id, label: title})}></vyp-ha-heading>
+        <vyp-ha-tile slot="tile" .state=${tileState({id, label: title,
+          display: stateDisplayState({locale, state: {kind: 'text', value}})})}></vyp-ha-tile>
+      </vyp-ha-sections>`;
+    }
+    return html`<vyp-ha-app-shell data-vyp-ha-theme=${settings.theme} lang=${locale} dir=${direction}
+      style="inline-size:100vw;margin-inline:calc((100% - 100vw) / 2)" .state=${shell}
+      @ha-shell-request=${({detail}: ShellRequestEvent) => update({...draft, drawerOpen: detail.open})}>
+      <vyp-ha-list slot="sidebar" .state=${listState({label: text.navigation, items: [
+        {id: 'overview', label: text.dashboard, href: '#dashboard-sidebar', current: true},
+      ]})}></vyp-ha-list>
+      <vyp-ha-sections-view id="dashboard-sidebar" style="min-block-size:calc(100dvh - 56px);--ha-sections-view-switch-selected-background:#006787" .state=${state}
+        @ha-sections-view-panel-change=${({detail}: SectionsViewPanelChangeEvent) => update({...draft, panel: detail.panel})}>
+        ${cards('main', text.mainCard, text.mainState, 2 * SECTION_COLUMNS)}
+        ${cards('dashboard-side', text.sideCard, text.sideState)}
+      </vyp-ha-sections-view>
+    </vyp-ha-app-shell>`;
   });
 };
 

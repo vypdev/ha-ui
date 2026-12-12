@@ -4,7 +4,7 @@ import {styleMap} from 'lit/directives/style-map.js';
 import {componentCohort} from '../cohort.js';
 import {MAX_SECTION_ITEMS, placeSectionCards, SECTION_COLUMNS, sectionsState, sectionsViewState,
   type SectionCardTransferRequest, type SectionCreateRequest, type SectionItem, type SectionsViewItem,
-  type SectionsReorderRequest, type SectionsState, type SectionsViewState} from '../sections-contracts.js';
+  type SectionsReorderRequest, type SectionsState, type SectionsViewPanel, type SectionsViewPanelChange, type SectionsViewState} from '../sections-contracts.js';
 import {SectionsOrder, sectionsOrderStyles, snapshotSectionSlots} from './sections-order.js';
 import type {SectionPointer} from './sections-autoscroll.js';
 export {HaSectionSizePicker, registerSectionSizePicker, type SectionSizeEvent} from './section-size-picker.js';
@@ -15,6 +15,7 @@ export type SectionCardsReorderEvent = CustomEvent<SectionsReorderRequest<Sectio
 export type SectionsReorderEvent = CustomEvent<SectionsReorderRequest<SectionsViewItem>>;
 export type SectionCardTransferEvent = CustomEvent<SectionCardTransferRequest>;
 export type SectionCreateEvent = CustomEvent<SectionCreateRequest>;
+export type SectionsViewPanelChangeEvent = CustomEvent<SectionsViewPanelChange>;
 // Compatible package copies can independently register the view and its sections.
 const sectionOrder = Symbol.for('@vypdev/ha-ui/section-order/' + componentCohort.fingerprint);
 const sectionTransferPreview = Symbol.for('@vypdev/ha-ui/section-transfer-preview/' + componentCohort.fingerprint);
@@ -254,6 +255,40 @@ export class HaSectionsView extends LitElement {
       padding-block: var(--_row-gap);
     }
     .grid[data-dense] {grid-auto-flow: row dense;}
+    .layout {display: contents;}
+    .view[data-sidebar] {display: flex; flex-direction: column; min-block-size: inherit;}
+    .view[data-sidebar] .layout {
+      display: grid; flex: 1 0 auto; align-items: start; gap: var(--_row-gap) var(--_column-gap);
+      grid-template-columns: minmax(0, 1fr); padding-block: var(--_row-gap);
+    }
+    .view[data-sidebar] .layout[data-docked] {grid-template-columns: repeat(var(--columns), minmax(0, 1fr));}
+    .layout[data-docked] .grid {grid-column: span var(--main-columns); min-inline-size: 0;}
+    .view[data-sidebar] .grid {padding-block: 0;}
+    .sidebar {min-inline-size: 0; --_sections-view-track-limit: 12;}
+    .grid[hidden], .sidebar[hidden] {display: none;}
+    .view[data-panel-switch] :is(.grid, .sidebar):not([hidden]) {
+      padding-block-end: calc(68px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+    }
+    .panel-switch {
+      position: fixed; z-index: 1; bottom: calc(12px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+      left: 50%; transform: translateX(-50%); box-sizing: border-box;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 6px;
+      inline-size: min(280px, 90vw); block-size: 56px;
+      border-radius: var(--ha-border-radius-pill, 9999px); background: var(--card-background-color, #fff);
+      box-shadow: 0 4px 10px rgb(0 0 0 / 30%);
+    }
+    .panel-option {
+      min-inline-size: 0; border: 0; padding: 0 12px; border-radius: inherit;
+      background: transparent; color: var(--primary-text-color, #141414); cursor: pointer;
+      font: var(--ha-font-weight-medium, 500) var(--ha-font-size-m, 14px)/var(--ha-line-height-normal, 1.5)
+        var(--ha-font-family-body, Roboto, sans-serif);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .panel-option[aria-checked=true] {
+      background: var(--ha-sections-view-switch-selected-background, var(--ha-color-fill-primary-loud-resting, var(--primary-color, #009ac7)));
+      color: var(--ha-sections-view-switch-selected-color, var(--ha-color-on-primary-loud, var(--text-primary-color, #fff)));
+    }
+    .panel-option:focus-visible {outline: 2px solid var(--ha-color-focus, #989898); outline-offset: -2px;}
     .panel {grid-column: span var(--span); grid-row: span var(--rows); min-inline-size: 0;}
     .panel[data-order-dragged] {border-radius: var(--ha-section-border-radius, var(--ha-border-radius-xl, 24px));}
     .panel[hidden] {display: none;}
@@ -293,6 +328,7 @@ export class HaSectionsView extends LitElement {
   readonly #order = new SectionsOrder(this, () => this.state.items, 'ha-sections-reorder-request');
   #observer?: ResizeObserver;
   #availableColumns = 1;
+  #focusedRegion: HTMLElement | null = null;
   #resizeFrame = 0;
   #projection?: MutationObserver;
   #transferSections = new Map<string, TransferSection>();
@@ -332,7 +368,22 @@ export class HaSectionsView extends LitElement {
     super.disconnectedCallback();
   }
 
+  protected willUpdate(): void {
+    this.#focusedRegion = null;
+    const root = this.shadowRoot!;
+    const active = root.activeElement ?? (this.getRootNode() as Document | ShadowRoot).activeElement;
+    if (!active) return;
+    for (const region of root.querySelectorAll<HTMLElement>('.grid, .sidebar, .panel-switch')) {
+      if (region.contains(active) || [...region.querySelectorAll('slot')].some(slot =>
+        slot.assignedElements({flatten: true}).some(projected => projected.contains(active)))) {
+        this.#focusedRegion = region;
+        break;
+      }
+    }
+  }
+
   protected updated(): void {
+    this.#restorePanelFocus();
     this.#syncTransferSections();
     if (!this.isConnected || this.#observer) return;
     const metrics = this.renderRoot.querySelector<HTMLElement>('.metrics')!;
@@ -354,6 +405,53 @@ export class HaSectionsView extends LitElement {
     });
     this.#observer.observe(this);
     this.#observer.observe(metrics);
+  }
+
+  #restorePanelFocus(): void {
+    const region = this.#focusedRegion;
+    if (!region || (region.isConnected && !region.hidden)) return;
+    this.renderRoot.querySelector<HTMLElement>('.panel-option[aria-checked=true], .layout > .grid:not([hidden]), .layout > .sidebar:not([hidden])')!
+      .focus({preventScroll: true});
+  }
+
+  #requestPanel(panel: SectionsViewPanel): void {
+    const sidebar = this.state.sidebar;
+    if (!sidebar || sidebar.hidden || sidebar.activePanel === panel) return;
+    const detail: SectionsViewPanelChange = Object.freeze({panel});
+    this.dispatchEvent(new CustomEvent('ha-sections-view-panel-change', {detail, bubbles: true, composed: true}));
+  }
+
+  #movePanelFocus(event: KeyboardEvent): void {
+    if (event.isComposing) return;
+    const buttons = [...(event.currentTarget as HTMLElement).querySelectorAll('button')];
+    let next: HTMLButtonElement;
+    switch (event.key) {
+      case 'Home': next = buttons[0]; break;
+      case 'End': next = buttons[1]; break;
+      case 'ArrowLeft': case 'ArrowRight': case 'ArrowUp': case 'ArrowDown':
+        next = buttons.find(button => button !== event.target)!;
+        break;
+      default: return;
+    }
+    event.preventDefault();
+    next.focus();
+  }
+
+  #setPanelTabStop(group: HTMLElement, target: EventTarget | null): void {
+    for (const button of group.querySelectorAll('button')) button.tabIndex = button === target ? 0 : -1;
+  }
+
+  #resetPanelTabStop(event: FocusEvent): void {
+    const group = event.currentTarget as HTMLElement;
+    if (group.contains(event.relatedTarget as Node | null)) return;
+    this.#setPanelTabStop(group, group.querySelector('[aria-checked=true]'));
+  }
+
+  #panelOption(panel: SectionsViewPanel, label: string, activePanel: SectionsViewPanel) {
+    const active = panel === activePanel;
+    return html`<button class="panel-option" part="panel-option" type="button" role="radio"
+      aria-controls=${`sections-${panel}`} aria-checked=${String(active)} tabindex=${active ? 0 : -1}
+      @click=${() => this.#requestPanel(panel)}>${label}</button>`;
   }
 
   #syncTransferSections = (): void => {
@@ -546,41 +644,60 @@ export class HaSectionsView extends LitElement {
   }
 
   protected render() {
-    const {items, layout, label, maxColumns, reorderInstructions} = this.state;
+    const {items, layout, label, maxColumns, reorderInstructions, sidebar} = this.state;
     const creation = this.#creationLabels;
     const selected = this.#selectedCard !== null && !this.#selectedCard.dragging;
-    const total = items.reduce((sum, item) => sum + (item.hidden ? 0 : item.columns), creation ? 1 : 0);
+    const hasSidebar = Boolean(sidebar && !sidebar.hidden);
+    const total = items.reduce((sum, item) => sum + (item.hidden ? 0 : item.columns), Number(Boolean(creation)) + Number(hasSidebar));
     const columns = Math.max(1, Math.min(this.#availableColumns, maxColumns, total));
+    const docked = hasSidebar && columns > 1;
+    const mainColumns = columns - Number(docked);
+    const {contentLabel, sidebarLabel, activePanel = 'content'} = sidebar ?? {};
+    const switchPanels = hasSidebar && !docked && Boolean(contentLabel && sidebarLabel);
+    const sidebarSelected = switchPanels && activePanel === 'sidebar';
     const editable = this.#order.enabled, destination = this.#order.targetId;
     const previewPositions = this.#order.previewPositions, dragged = this.#order.draggedId;
     return html`
       ${editable ? this.#order.assistance(reorderInstructions) : nothing}
       <div class="measurement" aria-hidden="true"><div class="metrics"></div></div>
       <div class="view" part="view" role=${label ? 'region' : nothing} aria-label=${label || nothing}
-        style=${styleMap({'--columns': String(columns)})} @keydown=${this.#escapeTransfer}>
+        style=${styleMap({'--columns': String(columns)})} ?data-sidebar=${hasSidebar} ?data-panel-switch=${switchPanels}
+        @keydown=${this.#escapeTransfer}>
         <slot name="header"></slot>
-        <div class="grid" part="grid" ?data-dense=${layout === 'dense'}>
-          ${repeat(items, item => item.id, item => {
-            const span = Math.min(item.columns, columns);
-            const group = this.#transferSections.get(item.id);
-            return html`<div class="panel" part="section" ?hidden=${item.hidden}
-              data-transfer-panel=${!item.hidden && item.transferLabel ? item.id : nothing}
-              data-order-id=${editable && item.reorderLabel && !item.hidden ? item.id : nothing} ?data-order-target=${item.id === destination}
-              data-order-position ?data-order-dragged=${item.id === dragged}
-              style=${styleMap({'--span': String(span), '--rows': String(item.rows),
-                '--_sections-view-track-limit': String(span * SECTION_COLUMNS), order: previewPositions?.get(item.id)})}>
-              <div class="order-content">
-                ${editable ? this.#order.handle(item) : nothing}<slot name=${item.id} @slotchange=${this.#syncTransferSections}></slot>
-                ${group && !this.#selectedCard?.dragging && this.#canReceive(group) ? html`<button class="transfer-destination" part="transfer-destination"
-                  type="button" @click=${() => this.#requestTransfer(group, null)}>${item.transferLabel}</button>` : nothing}
-              </div></div>`;
-          })}
-          ${creation ? html`<button class="create-section" part="create-section" type="button"
-            aria-label=${selected ? creation.dropLabel : creation.label} title=${selected ? creation.dropLabel : creation.label}
-            ?data-create-card=${selected} @click=${this.#requestCreation}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3V3m10 0h8v8h-8V3M3 13h8v8H3v-8m13 0h2v3h3v2h-3v3h-2v-3h-3v-2h3v-3Z"></path></svg>
-            <span aria-hidden="true">${creation.dropLabel}</span>
-          </button>` : nothing}
+        ${switchPanels ? html`<div class="panel-switch" part="panel-switch" role="radiogroup"
+          aria-label=${label || `${contentLabel}, ${sidebarLabel}`} @keydown=${this.#movePanelFocus}
+          @focusin=${(event: FocusEvent) => this.#setPanelTabStop(event.currentTarget as HTMLElement, event.target)}
+          @focusout=${this.#resetPanelTabStop}>
+          ${this.#panelOption('content', contentLabel!, activePanel)}
+          ${this.#panelOption('sidebar', sidebarLabel!, activePanel)}
+        </div>` : nothing}
+        <div class="layout" ?data-docked=${docked} style=${styleMap({'--main-columns': String(mainColumns)})}>
+          <div class="grid" id="sections-content" part="grid" ?data-dense=${layout === 'dense'} ?hidden=${sidebarSelected}
+            tabindex="-1" style=${styleMap({'--columns': String(mainColumns)})}>
+            ${repeat(items, item => item.id, item => {
+              const span = Math.min(item.columns, mainColumns);
+              const group = this.#transferSections.get(item.id);
+              return html`<div class="panel" part="section" ?hidden=${item.hidden}
+                data-transfer-panel=${!item.hidden && item.transferLabel ? item.id : nothing}
+                data-order-id=${editable && item.reorderLabel && !item.hidden ? item.id : nothing} ?data-order-target=${item.id === destination}
+                data-order-position ?data-order-dragged=${item.id === dragged}
+                style=${styleMap({'--span': String(span), '--rows': String(item.rows),
+                  '--_sections-view-track-limit': String(span * SECTION_COLUMNS), order: previewPositions?.get(item.id)})}>
+                <div class="order-content">
+                  ${editable ? this.#order.handle(item) : nothing}<slot name=${item.id} @slotchange=${this.#syncTransferSections}></slot>
+                  ${group && !this.#selectedCard?.dragging && this.#canReceive(group) ? html`<button class="transfer-destination" part="transfer-destination"
+                    type="button" @click=${() => this.#requestTransfer(group, null)}>${item.transferLabel}</button>` : nothing}
+                </div></div>`;
+            })}
+            ${creation ? html`<button class="create-section" part="create-section" type="button"
+              aria-label=${selected ? creation.dropLabel : creation.label} title=${selected ? creation.dropLabel : creation.label}
+              ?data-create-card=${selected} @click=${this.#requestCreation}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3V3m10 0h8v8h-8V3M3 13h8v8H3v-8m13 0h2v3h3v2h-3v3h-2v-3h-3v-2h3v-3Z"></path></svg>
+              <span aria-hidden="true">${creation.dropLabel}</span>
+            </button>` : nothing}
+          </div>
+          ${sidebar ? html`<div class="sidebar" id="sections-sidebar" part="sidebar" tabindex="-1"
+            ?hidden=${!hasSidebar || (switchPanels && !sidebarSelected)}><slot name=${sidebar.slot}></slot></div>` : nothing}
         </div>
         <slot name="footer"></slot>
       </div>`;
@@ -603,5 +720,6 @@ declare global {
     'ha-section-create-request': SectionCreateEvent;
     'ha-section-card-transfer-request': SectionCardTransferEvent;
     'ha-sections-reorder-request': SectionsReorderEvent;
+    'ha-sections-view-panel-change': SectionsViewPanelChangeEvent;
   }
 }
