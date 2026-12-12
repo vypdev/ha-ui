@@ -296,5 +296,129 @@
     "Desktop panel geometry uses the native combo content rectangle plus its 1 px popover border. The compact sheet uses the full combo rectangle.",
     "The fixture supplies each native search prompt and the filtered option icon path. Application-wide search localization and icon catalogs are outside the comparison.",
     "The stock icon picker can present a custom entry for an already-known identifier. Application options require unique identifiers."
-  ]
+  ],
+  "fractionalIconRowFollowUp": {
+    "candidateArchiveSha256": "2e333a38ed145e3eae822f365857c2fb2e5e18a52ef39add7d384a299618a90f",
+    "firefox": {
+      "browser": "157.0",
+      "viewportWidthsAt840CssPx": [
+        871,
+        872,
+        873
+      ],
+      "previous": {
+        "profiles": 12,
+        "matchingBounds": 12,
+        "accepted": 4,
+        "exact": 4,
+        "mostChangedPixels": 896,
+        "maximumChannelDelta": 105
+      },
+      "desktopIconTransform": {
+        "profiles": 12,
+        "matchingBounds": 12,
+        "accepted": 12,
+        "exact": 12,
+        "mostChangedPixels": 0,
+        "maximumChannelDelta": 0
+      },
+      "repeatedNativeComparisons": 36,
+      "exactRepeatedNativeComparisons": 36
+    },
+    "fullReplay": {
+      "chrome": {
+        "sameSelection": 60,
+        "matchingOpenPanelBounds": 60,
+        "closedField": {
+          "profiles": 60,
+          "matchingBounds": 60,
+          "accepted": 60,
+          "exact": 60,
+          "mostChangedPixels": 0,
+          "maximumChannelDelta": 0
+        },
+        "filteredSearch": {
+          "profiles": 60,
+          "matchingBounds": 60,
+          "accepted": 0,
+          "exact": 0,
+          "mostChangedPixels": 45,
+          "maximumChannelDelta": 58
+        },
+        "firstResult": {
+          "profiles": 60,
+          "matchingBounds": 60,
+          "accepted": 60,
+          "exact": 30,
+          "mostChangedPixels": 8,
+          "maximumChannelDelta": 1
+        }
+      },
+      "firefox": {
+        "sameSelection": 60,
+        "matchingOpenPanelBounds": 60,
+        "closedField": {
+          "profiles": 60,
+          "matchingBounds": 60,
+          "accepted": 60,
+          "exact": 60,
+          "mostChangedPixels": 0,
+          "maximumChannelDelta": 0
+        },
+        "filteredSearch": {
+          "profiles": 60,
+          "matchingBounds": 60,
+          "accepted": 60,
+          "exact": 60,
+          "mostChangedPixels": 0,
+          "maximumChannelDelta": 0
+        },
+        "firstResult": {
+          "profiles": 60,
+          "matchingBounds": 60,
+          "accepted": 60,
+          "exact": 60,
+          "mostChangedPixels": 0,
+          "maximumChannelDelta": 0
+        }
+      },
+      "webkit": {
+        "sameSelection": 60,
+        "matchingOpenPanelBounds": 60,
+        "closedField": {
+          "profiles": 60,
+          "matchingBounds": 60,
+          "accepted": 60,
+          "exact": 60,
+          "mostChangedPixels": 0,
+          "maximumChannelDelta": 0
+        },
+        "filteredSearch": {
+          "profiles": 60,
+          "matchingBounds": 60,
+          "accepted": 60,
+          "exact": 60,
+          "mostChangedPixels": 0,
+          "maximumChannelDelta": 0
+        },
+        "firstResult": {
+          "profiles": 60,
+          "matchingBounds": 60,
+          "accepted": 60,
+          "exact": 60,
+          "mostChangedPixels": 0,
+          "maximumChannelDelta": 0
+        }
+      }
+    },
+    "chromeSearchRepeatability": {
+      "browser": "158.0.8127.108",
+      "profiles": 16,
+      "nativeRepeatPairs": 32,
+      "nativeRepeatPairsOutsideOriginalTolerance": 22,
+      "nativeMaximumRepeatChannelDelta": 42,
+      "installedRepeatPairsOutsideOriginalTolerance": 0,
+      "notes": "The controlled search captures include two consecutive comparisons per profile with the page state held fixed. Native corner changes account for part of the Chrome difference. Stable corner discrepancies remain."
+    }
+  }
 }

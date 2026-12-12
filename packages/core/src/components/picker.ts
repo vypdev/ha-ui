@@ -192,6 +192,8 @@ export class HaPicker extends LitElement {
       display: flex; align-items: center; gap: var(--ha-space-4, 16px);
       cursor: pointer;
     }
+    /* Match the native virtual icon rows when the popup starts on a fractional pixel. */
+    [data-kind=icon] .popup .option {transform: translateY(0);}
     [data-kind=entity] .option > svg:first-child {margin-inline: 4px;}
     [data-kind=entity] .option + .option {box-shadow: inset 0 1px var(--_divider);}
     [data-kind=entity] .detail[data-identifier] {
