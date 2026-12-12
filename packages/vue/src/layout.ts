@@ -1,5 +1,5 @@
 import type {SectionsState, SectionsViewState, SectionSizePickerState, SectionCardEditorState} from '@vypdev/ha-ui/sections-contracts';
-import type {HaSections, HaSectionsView, SectionCardsReorderEvent, SectionsReorderEvent, SectionCardTransferEvent, SectionCreateEvent, HaSectionSizePicker,
+import type {HaSections, HaSectionsView, SectionCardsReorderEvent, SectionsReorderEvent, SectionCardTransferEvent, SectionCreateEvent, SectionsViewPanelChangeEvent, HaSectionSizePicker,
   SectionSizeEvent, HaSectionCardEditor, SectionCardEditorEvent} from '@vypdev/ha-ui/sections';
 import {defineComponent,h,onBeforeUnmount,onMounted,shallowRef,watch,type PropType,type ShallowRef} from 'vue';
 import type {GridState,RowState} from '@vypdev/ha-ui/layout-contracts';
@@ -55,12 +55,13 @@ export const SectionsView = defineComponent({
   inheritAttrs: false,
   props: {state: {type: Object as PropType<SectionsViewState>, required: true}},
   emits: {reorderRequest: (_event: SectionsReorderEvent) => true, transferRequest: (_event: SectionCardTransferEvent) => true,
-    createRequest: (_event: SectionCreateEvent) => true},
+    createRequest: (_event: SectionCreateEvent) => true, panelChange: (_event: SectionsViewPanelChangeEvent) => true},
   setup(props, {attrs, slots, emit}) {
     const ref = useHost<HaSectionsView, SectionsViewState>(() => props.state);
     useLayoutRequest(ref, 'ha-sections-reorder-request', event => emit('reorderRequest', event));
     useLayoutRequest(ref, 'ha-section-card-transfer-request', event => emit('transferRequest', event));
     useLayoutRequest(ref, 'ha-section-create-request', event => emit('createRequest', event));
+    useLayoutRequest(ref, 'ha-sections-view-panel-change', event => emit('panelChange', event));
     return () => h('vyp-ha-sections-view', {...nativeHostAttributes(attrs), ref}, slots.default?.());
   },
 });

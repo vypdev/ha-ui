@@ -34,6 +34,20 @@ export interface SectionsViewItem {
   readonly transferLabel?: string;
 }
 
+export type SectionsViewPanel = 'content' | 'sidebar';
+
+export interface SectionsViewSidebar {
+  readonly slot: string;
+  readonly hidden?: boolean;
+  readonly activePanel?: SectionsViewPanel;
+  readonly contentLabel?: string;
+  readonly sidebarLabel?: string;
+}
+
+export interface SectionsViewPanelChange {
+  readonly panel: SectionsViewPanel;
+}
+
 export interface SectionsViewState {
   readonly items: readonly SectionsViewItem[];
   readonly maxColumns: number;
@@ -41,6 +55,7 @@ export interface SectionsViewState {
   readonly label: string;
   readonly reorderInstructions?: string;
   readonly createSection?: SectionCreationLabels;
+  readonly sidebar?: SectionsViewSidebar;
 }
 
 export interface SectionCreationLabels {
@@ -220,8 +235,8 @@ export function sectionsState(raw: unknown): SectionsState {
 }
 
 export function sectionsViewState(raw: unknown): SectionsViewState {
-  const {items = [], maxColumns = 4, layout = 'grid', label = '', reorderInstructions, createSection} =
-    record(raw, ['items', 'maxColumns', 'layout', 'label', 'reorderInstructions', 'createSection']);
+  const {items = [], maxColumns = 4, layout = 'grid', label = '', reorderInstructions, createSection, sidebar} =
+    record(raw, ['items', 'maxColumns', 'layout', 'label', 'reorderInstructions', 'createSection', 'sidebar']);
   if (!Array.isArray(items) || items.length > MAX_SECTION_ITEMS || !span(maxColumns, 1, MAX_VIEW_COLUMNS)
     || (layout !== 'grid' && layout !== 'dense') || !presentationText(label, 256, true)) throw new SectionsInputError();
 
@@ -235,11 +250,28 @@ export function sectionsViewState(raw: unknown): SectionsViewState {
       ...optionalText('transferLabel', transferLabel)});
   });
   const normalized: SectionsViewState = {items: Object.freeze(entries), maxColumns, layout, label,
-    ...optionalText('reorderInstructions', reorderInstructions)};
+    ...optionalText('reorderInstructions', reorderInstructions),
+    ...(sidebar === undefined ? {} : {sidebar: sectionsViewSidebar(sidebar, ids)})};
   if (createSection === undefined) return Object.freeze(normalized);
   const {label: createLabel, dropLabel} = record(createSection, ['label', 'dropLabel']);
   if (!presentationText(createLabel, 256) || !presentationText(dropLabel, 256)) throw new SectionsInputError();
   return Object.freeze({...normalized, createSection: Object.freeze({label: createLabel, dropLabel})});
+}
+
+function sectionsViewSidebar(raw: unknown, ids: Set<string>): SectionsViewSidebar {
+  const {slot, hidden = false, activePanel = 'content', contentLabel, sidebarLabel} =
+    record(raw, ['slot', 'hidden', 'activePanel', 'contentLabel', 'sidebarLabel']);
+  if (!uniqueId(slot, ids) || typeof hidden !== 'boolean'
+    || (activePanel !== 'content' && activePanel !== 'sidebar')) throw new SectionsInputError();
+  return Object.freeze({slot, hidden, activePanel, ...compactLabel('contentLabel', contentLabel), ...compactLabel('sidebarLabel', sidebarLabel)});
+}
+
+function compactLabel<K extends 'contentLabel' | 'sidebarLabel'>(key: K, value: unknown): Partial<Record<K, string>> {
+  if (value === undefined) return {};
+  if (typeof value !== 'string') throw new SectionsInputError();
+  const blank = value.trim() === '';
+  if (!presentationText(blank ? value + '.' : value, blank ? 257 : 256)) throw new SectionsInputError();
+  return {[key]: blank ? '' : value} as Record<K, string>;
 }
 
 /** Pack along the logical inline axis while preserving row-major reading order. */

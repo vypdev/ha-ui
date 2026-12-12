@@ -4,7 +4,7 @@ import {gridState,rowState,type GridState,type RowState} from '../../packages/co
 import {registerGrid,registerRow} from '../../packages/core/src/components/layout.js';
 
 import {registerSections,registerSectionsView,registerSectionSizePicker,registerSectionCardEditor,
- type SectionSizeEvent,type SectionCardEditorEvent,type SectionCardTransferEvent,type SectionCreateEvent,type SectionCardsReorderEvent,type SectionsReorderEvent} from '../../packages/core/src/components/sections.js';
+ type SectionSizeEvent,type SectionCardEditorEvent,type SectionCardTransferEvent,type SectionCreateEvent,type SectionCardsReorderEvent,type SectionsReorderEvent,type SectionsViewPanelChangeEvent} from '../../packages/core/src/components/sections.js';
 import {sectionsState, sectionsViewState, sectionSizePickerState, type SectionsState, type SectionsViewState,
   type SectionSizePickerState, sectionCardEditorState, type SectionCardEditorState} from '../../packages/core/src/sections-contracts.js';
 
@@ -15,6 +15,7 @@ export interface LayoutOptions{dashboard?: SectionsState;view?: SectionsViewStat
  onCardsReorder?: (event: SectionCardsReorderEvent) => void; onSectionsReorder?: (event: SectionsReorderEvent) => void;
  otherSection?: SectionsState; onTransfer?: (event: SectionCardTransferEvent) => void; onCreate?: (event: SectionCreateEvent) => void;
  sizePicker?: SectionSizePickerState; onSizeRequest?: (event: SectionSizeEvent) => void;
+ sidebar?: string; onPanelChange?: (event: SectionsViewPanelChangeEvent) => void;
  editor?: SectionCardEditorState; editorOpen?: boolean; onEditorRequest?: (event: SectionCardEditorEvent) => void;}
 type Mount={update(patch:Partial<LayoutOptions>):Promise<void>;unmount():Promise<void>;};
 
@@ -152,6 +153,38 @@ export function layoutAdapterCases(mount:(target:HTMLElement,initial:LayoutOptio
    expect(next).toHaveBeenCalledTimes(1);
    expect(a.state.items).toHaveLength(0);
    expect(b.state.items[0].id).toBe('main');
+  } finally {await app.unmount();}
+ });
+ test('forwards only its own compact panel changes and retains the projected draft', async () => {
+  registerGrid(); registerRow(); registerSections(); registerSectionsView();
+  const target = document.createElement('main');
+  target.style.width = '390px';
+  document.body.append(target);
+  const view = sectionsViewState({...dashboardView, sidebar: {slot: 'side', contentLabel: 'Content', sidebarLabel: 'Sidebar'}});
+  const first = vi.fn<(event: SectionsViewPanelChangeEvent) => void>();
+  const app = await mount(target, {grid:gridState({}), row:rowState({label:'Tasks'}), project:false, onReview:vi.fn(), view, sidebar:'side', onPanelChange:first});
+  const host = target.querySelector('vyp-ha-sections-view')!;
+  try {
+   const content = page.getByRole('radio', {name:'Content', exact:true});
+   const side = page.getByRole('radio', {name:'Sidebar', exact:true});
+   const projected = target.querySelector<HTMLInputElement>('[aria-label="Sidebar test draft"]')!;
+   expect(projected).not.toBeNull();
+   projected.value = 'Draft';
+   projected.dispatchEvent(new CustomEvent('ha-sections-view-panel-change',{bubbles:true,composed:true,detail:{panel:'sidebar'}}));
+   expect(first).not.toHaveBeenCalled();
+   await side.click();
+   expect(first.mock.calls.map(([event]) => [event.target,event.detail.panel])).toEqual([[host,'sidebar']]);
+   await expect.element(content).toHaveAttribute('aria-checked','true');
+   const next = vi.fn<(event: SectionsViewPanelChangeEvent) => void>();
+   await app.update({onPanelChange:next,view:{...view,sidebar:{...view.sidebar!,activePanel:'sidebar'}}});
+   await expect.element(side).toHaveAttribute('aria-checked','true');
+   await content.click();
+   expect(next.mock.calls.map(([event])=>event.detail.panel)).toEqual(['content']);
+   await app.update({onPanelChange:undefined});
+   await content.click();
+   expect(next).toHaveBeenCalledTimes(1);
+   expect(target.querySelector('[aria-label="Sidebar test draft"]')).toBe(projected);
+   expect(projected.value).toBe('Draft');
   } finally {await app.unmount();}
  });
  test('forwards only its own creation requests and preserves their cancelability', async () => {
