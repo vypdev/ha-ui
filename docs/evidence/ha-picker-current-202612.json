@@ -507,5 +507,59 @@
       "triggerFocusRestored": true
     },
     "scope": "Desktop pickers use absolute positioning with document scroll offsets. The search dimensions, tolerance, and compact sheet styling are unchanged."
+  },
+  "compactSheetShadowFollowUp": {
+    "baseRevision": "c9a90c7d2e05e976ed252c8e489c4b7e7b43f0dc",
+    "archiveSha256": "3213b69fb08bcac8a0e841d24ff523e6bf0a031fbe113ef12684f2e9f304317c",
+    "referenceCore": "2026.12.0",
+    "referenceFrontend": "20261125.4",
+    "isolatedEntityShadowBand": {
+      "browser": "158.0.8127.108",
+      "viewports": [
+        [
+          390,
+          723
+        ],
+        [
+          412,
+          828
+        ],
+        [
+          412,
+          514
+        ],
+        [
+          1280,
+          480
+        ]
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "sampleXFractions": [
+        0.2,
+        0.4
+      ],
+      "sampleYAndHeightCssPx": [
+        0,
+        47
+      ],
+      "nativeShadowValueMatches": 32,
+      "comparisons": 32,
+      "exact": 32,
+      "baselineChangedPixelsRange": [
+        307,
+        2694
+      ]
+    },
+    "fullSelectorMatrix": {
+      "profiles": 180,
+      "selectedIdsMatched": 180,
+      "firstResultWithinToleranceFirstCapture": 179,
+      "firefoxLightEntity390x723IndependentRetestsExact": 3,
+      "chromeSearchMaximumChangedPixels": 13,
+      "notes": "Firefox omitted native input and first-result text in one initial capture. Both regions were exact in three fresh sessions and in the control run with the previous archive. Native Chrome search-corner repeatability and its remaining difference use the unchanged unmasked tolerance."
+    }
   }
 }
