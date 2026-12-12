@@ -106,3 +106,44 @@ matched. The captured cards still differ in text and paint, with the largest
 differences in the map preview. The installed workflow passed in Chromium,
 Firefox and WebKit and in simulated iPhone WebKit.
 [Settings workflow evidence](evidence/ha-settings-installed-workflow.json)
+
+### Application cards
+
+Use the existing settings stylesheet to arrange a catalog of linked Cards.
+The grid fits its container, with 16 px gutters and gaps and a minimum column
+width of 336 px where space permits. The native link provides one focus stop
+and owns the destination. Supply the link name, description, icon, state and
+tags in the application markup.
+
+```html
+<section class="ha-settings-app-grid" aria-label="Applications">
+  <a class="ha-settings-app-card" href="/apps/backups"
+     aria-labelledby="backups-title" aria-describedby="backups-copy backups-status">
+    <vyp-ha-card>
+      <div class="ha-settings-app-card-summary">
+        <span class="ha-settings-app-card-icon" aria-hidden="true">
+          <img src="/icons/backups.png" alt="">
+        </span>
+        <div class="ha-settings-app-card-copy">
+          <h2 class="ha-settings-app-card-title" id="backups-title">Backups</h2>
+          <p class="ha-settings-app-card-description" id="backups-copy">Restore saved settings.</p>
+        </div>
+      </div>
+      <div class="ha-settings-app-card-footer">
+        <span class="ha-settings-app-card-status" id="backups-status" data-tone="running">Running</span>
+        <div class="ha-settings-app-card-tags">
+          <span class="ha-settings-app-card-tag">Experimental</span>
+        </div>
+      </div>
+    </vyp-ha-card>
+  </a>
+</section>
+```
+
+Omit the footer when there is no state or tag. Use `data-tone="running"` or
+`data-tone="pending"` for the indicator and provide the state in text. Keep other
+interactive controls outside the link. Titles and descriptions stay available
+to assistive technology when they are visually shortened. The same CSS works
+with the Card bindings in all four adapters.
+
+[Application cards in Storybook](https://vypdev.github.io/ha-ui/?path=/story/composition-application-cards--default) · [Home Assistant reference](https://github.com/home-assistant/frontend/blob/da96e343e71a4b6eebcff664a3e6b1eedcc91d48/src/panels/config/apps/components/supervisor-apps-card-content.ts)
