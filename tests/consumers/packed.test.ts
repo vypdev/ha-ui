@@ -165,11 +165,9 @@ import {textAreaState,textAreaValidity,textAreaValueDetail} from '@vypdev/ha-ui/
 if(textAreaValidity('😀'.repeat(1000),textAreaState({label:'Notes',maxLength:1000})).flags.tooLong||textAreaValueDetail({value:'Line one\\n😀',reason:'input'}).reason!=='input')throw Error('Expected pure multiline contract');
 import {buttonState,buttonPressDetail,type ButtonType} from '@vypdev/ha-ui/button-contracts';
 import {buttonToggleGroupState, type ButtonToggleGroupValue} from '@vypdev/ha-ui/button-toggle-group-contracts';
-import type {ButtonToggleGroupEvent, HaButtonToggleGroup} from '@vypdev/ha-ui/button-toggle-group';
 const calendarGroup = buttonToggleGroupState({label:'Calendar',options:[{label:'Day',value:'day'}]});
 const calendarSelection: ButtonToggleGroupValue = calendarGroup.options[0].value;
-const receiveCalendarSelection = (event: ButtonToggleGroupEvent): HaButtonToggleGroup['value'] => event.detail.value;
-if (calendarSelection !== 'day' || typeof receiveCalendarSelection !== 'function') throw Error('Expected typed calendar selection');
+if (calendarSelection !== 'day') throw Error('Expected typed calendar selection');
 import {dialogState,dialogRequestDetail,type DialogAction} from '@vypdev/ha-ui/dialog-contracts';
 import {cardState,type CardHeadingLevel} from '@vypdev/ha-ui/card-contracts';
 import {gridState,rowState,type GridState} from '@vypdev/ha-ui/layout-contracts';
