@@ -452,6 +452,8 @@
         "docs/evidence/multiline-textarea.json",
         "docs/component-cohort.md",
         "docs/evidence/native-ui-kit.json",
+        "docs/sections-contract.md",
+        "docs/evidence/ha-sections-sidebar-202612.json",
         "docs/theme.md",
         "docs/evidence/theme-reference.json",
         "docs/native-controls.md",

@@ -41,6 +41,7 @@ async function exerciseDashboardSidebar(page: Page) {
   const view = page.locator('#bound-sections-sidebar');
   await view.evaluate(host => {host.style.display = '';});
   try {
+    await view.scrollIntoViewIfNeeded();
     const mainOption = view.getByRole('radio', {name: 'Main panel'});
     const sideOption = view.getByRole('radio', {name: 'Side panel'});
     const main = view.getByLabel('Installed main draft');
@@ -57,7 +58,7 @@ async function exerciseDashboardSidebar(page: Page) {
     await page.keyboard.press('ArrowRight');
     assert.equal(await sideOption.evaluate(radio => radio.matches(':focus')), true);
     assert.equal(await sideOption.getAttribute('aria-checked'), 'false');
-    await page.keyboard.press('Enter');
+    await sideOption.press('Enter');
     await side.waitFor();
     assert.equal(await sideOption.getAttribute('aria-checked'), 'true');
     assert.equal(await main.isVisible(), false);
