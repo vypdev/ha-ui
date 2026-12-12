@@ -283,7 +283,8 @@ import type {PickerIntent} from '@vypdev/ha-ui/picker-contracts';
 import type {DashboardIntent} from '@vypdev/ha-ui/dashboard-contracts';
 import {registerCoverControls} from '@vypdev/ha-ui/cover-controls';
 import {registerHeading,registerStateDisplay,registerTile} from '@vypdev/ha-ui/dashboard';
-import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,installedSectionCards,installedSummaryCards,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
+import type {SectionsViewPanel} from '@vypdev/ha-ui/sections-contracts';
+import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,installedSidebarView,installedSectionCards,installedSummaryCards,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
 import {registerPicker} from '@vypdev/ha-ui/picker';
 import {installedPickers,acceptInstalledArea,acceptInstalledPicker,guardInstalledPicker,openInstalledAreaEditor} from './picker-fixture.js';
 import type {AreaPickerAddEvent} from '@vypdev/ha-ui/picker';
@@ -315,7 +316,11 @@ registerDateField();registerDateRangeField();registerDataTable();registerSearchF
 <vyp-ha-sections id="bound-dashboard-summary" slot="summary" [state]="summaryCards()">
  <div slot="heading">Import summary</div>
  @if(jobInSummary()){<div slot="job"><vyp-ha-progress [state]="progress()"></vyp-ha-progress></div>}
-</vyp-ha-sections></vyp-ha-sections-view>}
+</vyp-ha-sections></vyp-ha-sections-view>
+<div id="sections-sidebar-fixture" hidden><vyp-ha-sections-view id="bound-sections-sidebar" style="width:320px" [state]="sidebarView()" (panelChange)="activePanel.set($event.detail.panel)">
+  <input slot="main" aria-label="Installed main draft" />
+  <input slot="dashboard-side" aria-label="Installed sidebar draft" />
+</vyp-ha-sections-view></div>}
 <form (submit)="save($event)">@if(visible()){<vyp-ha-settings-section id="bound-settings" [attr.lang]="spanish()?'es':'en'" style="width:800px" [state]="section()"><vyp-ha-form-row [state]="row()"><input aria-label="Settings application name" name="application" [value]="name()" (input)="edit($event)" /></vyp-ha-form-row><vyp-ha-page-actions [state]="actions()"><button type="submit">Save settings</button></vyp-ha-page-actions></vyp-ha-settings-section>}</form>
 @if(visible()){<form id="bound-numeric-form" [attr.dir]="spanish()?'rtl':'ltr'" [formGroup]="numeric">
  <vyp-ha-number-field [state]="setpointState" [defaultValue]="2.5" name="setpoint" formControlName="setpoint" (valueRequest)="checkSetpoint($event)" />
@@ -385,6 +390,8 @@ class SettingsFixture{
  readonly cardsOrder=signal<readonly string[] | undefined>(undefined);
  readonly sectionsOrder=signal<readonly string[] | undefined>(undefined);
  readonly jobInSummary=signal(false);
+ readonly activePanel=signal<SectionsViewPanel>('content');
+ readonly sidebarView=computed(()=>installedSidebarView(this.activePanel()));
  editDashboardOrder(){this.cardsOrder.set(['job','controls']);this.sectionsOrder.set(['activity','summary']);}
  reorderCards(event:SectionCardsReorderEvent){this.cardsOrder.set(event.detail.items.map(item=>item.id));}
  reorderSections(event:SectionsReorderEvent){this.sectionsOrder.set(event.detail.items.map(item=>item.id));}

@@ -3,6 +3,10 @@ import {page, userEvent} from 'vitest/browser';
 import {registerSections, registerSectionsView} from '../../packages/core/src/components/sections.js';
 import {scrollSections} from '../../packages/core/src/components/sections-autoscroll.js';
 import {sectionsState, sectionsViewState} from '../../packages/core/src/sections-contracts.js';
+import {initialArgs, renderDashboardSidebar} from '../../stories/sections.example.js';
+import {registerAppShell} from '../../packages/core/src/components/shell.js';
+import {registerList} from '../../packages/core/src/components/list.js';
+import {registerHeading, registerTile} from '../../packages/core/src/components/dashboard.js';
 
 const items = ['one', 'two', 'three', 'four'].map(id => ({id, columns: 6, compactColumns: 12}));
 registerSections();
@@ -1427,4 +1431,187 @@ describe('Dashboard section creation', () => {
     await expect.element(page.getByRole('button', {name: 'Mover clima'})).toBeVisible();
     expect(document.activeElement).toBe(action);
   });
+});
+
+async function sidebarDashboard(width: number, labels = true) {
+  const view = document.createElement('vyp-ha-sections-view');
+  view.style.inlineSize = `${width}px`;
+  view.state = sectionsViewState({label: 'Dashboard', maxColumns: 3, items: [{id: 'main', columns: 2}],
+    sidebar: {slot: 'side', contentLabel: 'Main', sidebarLabel: labels ? 'Side cards' : ''}});
+  function panel(slot: string) {
+    const section = document.createElement('vyp-ha-sections');
+    section.slot = slot;
+    section.state = sectionsState({columns: 24, layout: 'masonry', items: [{id: 'draft', columns: 24}]});
+    const input = document.createElement('input');
+    input.slot = 'draft';
+    input.setAttribute('aria-label', `${slot} draft`);
+    section.append(input);
+    view.append(section);
+    return {section, input};
+  }
+  const main = panel('main'), side = panel('side');
+  document.body.append(view);
+  await Promise.all([view.updateComplete, main.section.updateComplete, side.section.updateComplete]);
+  const root = view.shadowRoot!;
+  return {view, root, main, side, content: root.querySelector<HTMLElement>('[part=grid]')!, sidebar: root.querySelector<HTMLElement>('[part=sidebar]')!};
+}
+
+function box(node: Element) {return node.getBoundingClientRect();}
+
+describe('Dashboard sidebar', () => {
+  it('docks in the final logical column and constrains sidebar cards to 12 tracks (HAUI-SectionsSidebar-I93-C002)', async () => {
+    const {view, root, main, side, content, sidebar} = await sidebarDashboard(1088);
+    await expect.poll(() => box(sidebar).width).toBe(320);
+    expect(box(content).width).toBe(672);
+    expect(box(sidebar).left - box(content).right).toBe(32);
+    expect(getComputedStyle(main.section).getPropertyValue('--_sections-view-track-limit').trim()).toBe('24');
+    expect(getComputedStyle(side.section).getPropertyValue('--_sections-view-track-limit').trim()).toBe('12');
+    expect(position(main.section)[0].width).toBe(672);
+    expect(position(side.section)[0].width).toBe(320);
+    expect(root.querySelector('[role=radiogroup]')).toBeNull();
+    view.dir = 'rtl';
+    expect(box(content).left - box(sidebar).right).toBe(32);
+    view.style.inlineSize = '736px';
+    await expect.poll(() => box(content).width).toBe(320);
+    expect(box(sidebar).width).toBe(320);
+    expect(getComputedStyle(main.section).getPropertyValue('--_sections-view-track-limit').trim()).toBe('12');
+  });
+
+  it('stacks without both labels, and hiding restores the ordinary main span (HAUI-SectionsSidebar-I93-C003)', async () => {
+    const {view, root, content, sidebar} = await sidebarDashboard(735, false);
+    expect(box(content).width).toBe(500);
+    expect(box(sidebar).width).toBe(500);
+    expect(box(sidebar).top - box(content).bottom).toBe(24);
+    expect(root.querySelector('[role=radiogroup]')).toBeNull();
+    view.style.inlineSize = '390px';
+    expect(box(sidebar).width).toBe(374);
+    view.style.inlineSize = '1024px';
+    await expect.poll(() => box(content).width).toBe(464);
+    view.state = {...view.state, sidebar: {...view.state.sidebar!, hidden: true}};
+    await view.updateComplete;
+    expect(sidebar.hidden).toBe(true);
+    expect(box(sidebar).width).toBe(0);
+    expect(box(content).width).toBe(960);
+    view.style.inlineSize = '390px';
+    await expect.poll(() => box(content).width).toBe(374);
+    expect(box(sidebar).height).toBe(0);
+  });
+
+  it('uses a named compact radio group, safe-area clearance and controlled keyboard activation (HAUI-SectionsSidebar-I93-C004)', async () => {
+    const {view, root, content, sidebar} = await sidebarDashboard(390);
+    view.style.setProperty('--safe-area-inset-bottom', '21px');
+    const group = root.querySelector<HTMLElement>('[role=radiogroup]')!;
+    const [mainOption, sideOption] = group.querySelectorAll('button');
+    expect(group.getAttribute('aria-label')).toBe('Dashboard');
+    expect([box(group).width, box(group).height]).toEqual([280, 56]);
+    expect(innerHeight - box(group).bottom).toBe(33);
+    expect([box(sideOption).width, box(sideOption).height]).toEqual([131, 44]);
+    const onChange = vi.fn<(event: HTMLElementEventMap['ha-sections-view-panel-change']) => void>();
+    document.body.addEventListener('ha-sections-view-panel-change', onChange);
+    try {
+      mainOption.focus();
+      mainOption.dispatchEvent(new KeyboardEvent('keydown', {bubbles: true, key: 'ArrowRight', isComposing: true}));
+      expect(root.activeElement).toBe(mainOption);
+      await userEvent.keyboard('{ArrowRight}');
+      expect(root.activeElement).toBe(sideOption);
+      expect([mainOption.tabIndex, sideOption.tabIndex]).toEqual([-1, 0]);
+      expect(onChange).not.toHaveBeenCalled();
+      await userEvent.keyboard('{Home}{End}{ArrowDown}{ArrowUp}');
+      expect(root.activeElement).toBe(sideOption);
+      await userEvent.keyboard(' ');
+      expect(onChange).toHaveBeenCalledTimes(1);
+      const event = onChange.mock.calls[0][0];
+      expect(event.detail).toEqual({panel: 'sidebar'});
+      expect(Object.isFrozen(event.detail)).toBe(true);
+      expect(event.bubbles && event.composed).toBe(true);
+      expect(sidebar.hidden).toBe(true);
+      view.state = {...view.state, sidebar: {...view.state.sidebar!, activePanel: event.detail.panel}};
+      await view.updateComplete;
+      expect(sidebar.hidden).toBe(false);
+      expect(content.hidden).toBe(true);
+      expect(sideOption.getAttribute('aria-checked')).toBe('true');
+      await userEvent.keyboard('{Enter}');
+      expect(onChange).toHaveBeenCalledTimes(1);
+      await userEvent.keyboard('{ArrowLeft}{Enter}');
+      expect(onChange.mock.calls.at(-1)?.[0].detail.panel).toBe('content');
+      view.state = {...view.state, label: ''};
+      await view.updateComplete;
+      expect(group.getAttribute('aria-label')).toBe('Main, Side cards');
+      view.state = {...view.state, sidebar: {...view.state.sidebar!, hidden: true}};
+      mainOption.click();
+      view.state = {...view.state, sidebar: undefined};
+      mainOption.click();
+      expect(onChange).toHaveBeenCalledTimes(2);
+      await view.updateComplete;
+    } finally {document.body.removeEventListener('ha-sections-view-panel-change', onChange);}
+  });
+
+  it('preserves both drafts and recovers focus when a panel or its selector hides (HAUI-SectionsSidebar-I93-C005)', async () => {
+    const {view, root, main, side, sidebar} = await sidebarDashboard(1024);
+    const onChange = vi.fn();
+    view.addEventListener('ha-sections-view-panel-change', onChange);
+    await expect.poll(() => box(sidebar).width).toBe(464);
+    const originalHistory = [location.href, history.length];
+    main.input.value = 'Main draft';
+    side.input.value = 'Sidebar draft';
+    side.input.focus();
+    view.style.inlineSize = '390px';
+    await expect.poll(() => root.activeElement?.getAttribute('aria-checked')).toBe('true');
+    expect(root.activeElement?.textContent).toBe('Main');
+    expect(sidebar.hidden).toBe(true);
+    view.state = {...view.state, sidebar: {...view.state.sidebar!, activePanel: 'sidebar'}};
+    await view.updateComplete;
+    side.input.focus();
+    view.style.inlineSize = '1024px';
+    await expect.poll(() => root.querySelector('[role=radiogroup]')).toBeNull();
+    expect(document.activeElement).toBe(side.input);
+    view.state = {...view.state, sidebar: {...view.state.sidebar!, hidden: true}};
+    await view.updateComplete;
+    expect(root.activeElement?.getAttribute('part')).toBe('grid');
+    expect(side.section.querySelector('input')).toBe(side.input);
+    expect(main.section.querySelector('input')).toBe(main.input);
+    expect([main.input.value, side.input.value]).toEqual(['Main draft', 'Sidebar draft']);
+    expect([location.href, history.length]).toEqual(originalHistory);
+    expect(onChange).not.toHaveBeenCalled();
+  });
+});
+
+it('composes the real catalog dashboard sidebar with app-owned navigation and compact state', async () => {
+  registerAppShell(); registerList(); registerHeading(); registerTile();
+  const example = renderDashboardSidebar({...initialArgs, sidebarMode:'switch', sidebarLanguage:'ar', masonry:true}, {globals:{theme:'dark'}});
+  document.body.append(example);
+  const shell = example.querySelector('vyp-ha-app-shell')!;
+  shell.style.inlineSize = '390px';
+  shell.style.marginInline = '0';
+  const view = example.querySelector('vyp-ha-sections-view')!;
+  await expect.element(page.getByRole('radio',{name:'رئيسي'})).toHaveAttribute('aria-checked','true');
+  expect(shell.dir).toBe('rtl');
+  await page.getByRole('button',{name:'فتح القائمة'}).click();
+  await expect.poll(() => shell.state?.drawerOpen).toBe(true);
+  await page.getByRole('button',{name:'إغلاق القائمة'}).click();
+  await expect.poll(() => shell.state?.drawerOpen).toBe(false);
+  await page.getByRole('radio',{name:'بطاقات جانبية'}).click();
+  await expect.poll(() => view.state.sidebar?.activePanel).toBe('sidebar');
+  expect(view.querySelector('vyp-ha-sections')!.state.layout).toBe('masonry');
+  example.remove();
+
+  const stacked = renderDashboardSidebar({...initialArgs, sidebarMode:'stack', rtl:true}, {globals:{locale:'es'}});
+  const stackedShell = stacked.querySelector('vyp-ha-app-shell')!;
+  stackedShell.style.inlineSize = '390px';
+  stackedShell.style.marginInline = '0';
+  document.body.append(stacked);
+  const stackedView = stacked.querySelector('vyp-ha-sections-view')!;
+  await stackedView.updateComplete;
+  expect(stackedShell.dir).toBe('rtl');
+  expect(stackedView.state.sidebar?.contentLabel).toBe('');
+  expect(stackedView.querySelector('vyp-ha-sections')!.state.layout).toBe('grid');
+  expect(stackedView.shadowRoot!.querySelector('[role=radiogroup]')).toBeNull();
+  stacked.remove();
+
+  const hidden = renderDashboardSidebar({...initialArgs, sidebarMode:'hidden'}, {globals:{}});
+  document.body.append(hidden);
+  const hiddenView = hidden.querySelector('vyp-ha-sections-view')!;
+  await hiddenView.updateComplete;
+  expect(hidden.querySelector('vyp-ha-app-shell')!.dir).toBe('ltr');
+  expect(hiddenView.state.sidebar?.hidden).toBe(true);
 });
