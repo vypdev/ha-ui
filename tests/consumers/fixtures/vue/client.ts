@@ -236,7 +236,8 @@ import type {PickerIntent} from '@vypdev/ha-ui/picker-contracts';
 import type {DashboardIntent} from '@vypdev/ha-ui/dashboard-contracts';
 import {registerCoverControls} from '@vypdev/ha-ui/cover-controls';
 import {registerHeading,registerStateDisplay,registerTile} from '@vypdev/ha-ui/dashboard';
-import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,installedSectionCards,installedSummaryCards,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
+import type {SectionsViewPanel} from '@vypdev/ha-ui/sections-contracts';
+import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,installedSidebarView,installedSectionCards,installedSummaryCards,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
 import {registerPicker} from '@vypdev/ha-ui/picker';
 import {installedPickers,acceptInstalledArea,acceptInstalledPicker,guardInstalledPicker,openInstalledAreaEditor} from './picker-fixture.js';
 import {registerSearchFilters,type SearchFilterEvent} from '@vypdev/ha-ui/search-filters';
@@ -262,6 +263,7 @@ createApp(defineComponent({setup(){const drawerOpen=ref(false),spanish=ref(false
  const detailsHidden=ref(false);
  const cardsOrder=shallowRef<readonly string[]>(),sectionsOrder=shallowRef<readonly string[]>();
  const jobInSummary=ref(false);
+ const activePanel=ref<SectionsViewPanel>('content');
  const dashboard=shallowRef(installedDashboard);
  const acceptDashboard=(intent:DashboardIntent)=>{dashboard.value=acceptInstalledDashboard(dashboard.value,intent);};
  const pickers=shallowRef(installedPickers);
@@ -289,6 +291,10 @@ createApp(defineComponent({setup(){const drawerOpen=ref(false),spanish=ref(false
    h('div',{slot:'heading'},'Import summary'),
    jobInSummary.value&&h('div',{slot:'job'},[h(Progress,{state:progressState(spanish.value?{label:'Importación',value:3,max:4}:{label:'Import'})})]),
   ]})])]}):null,
+ visible.value?h(SectionsView,{id:'bound-sections-sidebar',style:{width:'320px'},state:installedSidebarView(activePanel.value),
+  onPanelChange:event=>{activePanel.value=event.detail.panel;}},{default:()=>[
+   h('input',{slot:'main','aria-label':'Installed main draft'}),
+   h('input',{slot:'dashboard-side','aria-label':'Installed sidebar draft'})]}):null,
  h('form',{onSubmit:(event:SubmitEvent)=>{event.preventDefault();saved.value=JSON.stringify([...new FormData(event.currentTarget as HTMLFormElement)]);submits.value++;}},visible.value?[h(SettingsSection,{id:'bound-settings',lang:spanish.value?'es':'en',style:{width:'800px'},state:settingsSectionState({heading:spanish.value?'Preferencias de integración':'Integration preferences',description:spanish.value?'Solo esta app':'This app only'})},{default:()=>[
  h(FormRow,{state:formRowState({heading:spanish.value?'Nombre para mostrar':'Display name',description:name.value})},{default:()=>h('input',{'aria-label':'Settings application name',name:'application',value:name.value,onInput:(event:Event)=>name.value=(event.target as HTMLInputElement).value})}),
  h(PageActions,{state:pageActionsState({label:spanish.value?'Acciones de preferencias':'Preference actions'})},{default:()=>h('button',{type:'submit'},'Save settings')})]})]:[]),

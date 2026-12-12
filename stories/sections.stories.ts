@@ -1,7 +1,7 @@
 import type {Meta, StoryObj} from '@storybook/web-components-vite';
 import {expect, userEvent, waitFor} from 'storybook/test';
 import type {HaSections} from '@vypdev/ha-ui/sections';
-import {renderEditableDashboard, renderExample, renderSizeEditor, initialArgs, type SectionsArgs} from './sections.example.js';
+import {renderDashboardSidebar, renderEditableDashboard, renderExample, renderSizeEditor, initialArgs, type SectionsArgs} from './sections.example.js';
 import {renderCardEditor} from './section-card-editor.example.js';
 
 const meta = {title: 'Composition/Sections', component: 'vyp-ha-sections', tags: ['autodocs'], args: initialArgs, render: renderExample} satisfies Meta<SectionsArgs>;
@@ -14,6 +14,11 @@ export const RTL: Story = {args: {masonry: true, rtl: true}};
 export const DoubleWidth: Story = {args: {double: true, masonry: true}};
 export const Dashboard: Story = {args: {view: true}};
 export const DenseDashboard: Story = {args: {view: true, dense: true, masonry: true, rtl: true}};
+export const DashboardSidebar: Story = {render: renderDashboardSidebar, args: {sidebarMode: 'switch', sidebarLanguage: 'auto', masonry: true},
+  argTypes: {sidebarLanguage: {name: 'Dashboard language', control: 'select', options: ['auto', 'ar']}},
+  parameters: {ownsMainLandmark: true, fullBleed: true}};
+export const DashboardSidebarStacked: Story = {...DashboardSidebar, args: {...DashboardSidebar.args, sidebarMode: 'stack'}};
+export const DashboardSidebarHidden: Story = {...DashboardSidebar, args: {...DashboardSidebar.args, sidebarMode: 'hidden'}};
 export const EditableDashboard: Story = {
   render: renderEditableDashboard,
   play: async ({canvasElement}) => {
