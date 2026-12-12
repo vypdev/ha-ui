@@ -125,6 +125,14 @@
       "types": "./dist/components/toast.d.ts",
       "import": "./dist/components/toast.js"
     },
+    "./button-toggle-group-contracts": {
+      "types": "./dist/button-toggle-group-contracts.d.ts",
+      "import": "./dist/button-toggle-group-contracts.js"
+    },
+    "./button-toggle-group": {
+      "types": "./dist/components/button-toggle-group.d.ts",
+      "import": "./dist/components/button-toggle-group.js"
+    },
     "./button-contracts": {
       "types": "./dist/button-contracts.d.ts",
       "import": "./dist/button-contracts.js"
