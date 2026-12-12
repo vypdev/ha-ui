@@ -85,6 +85,7 @@ export class HaToast extends LitElement {
 
   #state: ToastState | undefined;
   #timer: ReturnType<typeof setTimeout> | undefined;
+  #deadline: number | undefined;
   #expired = false;
 
   get state(): ToastState | undefined {return this.#state;}
@@ -94,7 +95,7 @@ export class HaToast extends LitElement {
     this.#state = next;
     if (!previous || previous.open !== next.open || previous.message !== next.message || previous.timeoutMs !== next.timeoutMs) {
       this.#expired = false;
-      this.#clearTimer();
+      this.#resetTimer();
     }
     this.requestUpdate('state', previous);
   }
@@ -113,7 +114,7 @@ export class HaToast extends LitElement {
 
   attributeChangedCallback(name: string, previous: string | null, next: string | null): void {
     super.attributeChangedCallback(name, previous, next);
-    if (this.hidden) this.#clearTimer();
+    if (this.hidden) this.#resetTimer();
     this.requestUpdate();
   }
 
@@ -135,15 +136,23 @@ export class HaToast extends LitElement {
     this.#timer = undefined;
   }
 
+  #resetTimer(): void {
+    this.#clearTimer();
+    this.#deadline = undefined;
+  }
+
   #armTimer(): void {
     const state = this.state;
     if (!this.isConnected || this.hidden || !state?.open || state.timeoutMs === 0 || this.#expired || this.#timer !== undefined
       || this.#panel?.matches(':hover, :focus-within')) return;
+    const now = Date.now();
+    const deadline = this.#deadline ?? now + state.timeoutMs;
+    this.#deadline = deadline;
     this.#timer = setTimeout(() => {
-      this.#timer = undefined;
+      this.#resetTimer();
       this.#expired = true;
       this.#request('timeout');
-    }, state.timeoutMs);
+    }, Math.max(0, deadline - now));
   }
 
   #request(reason: ToastIntent['reason']): void {
@@ -166,7 +175,7 @@ export class HaToast extends LitElement {
       ${state ? html`
         <div class="toast" part="toast" ?hidden=${!active} ?data-inline=${state.placement === 'inline'}
           popover=${viewport ? 'manual' : nothing} style=${styleMap({'--_bottom-offset': state.bottomOffset + 'px'})}
-          @pointerenter=${this.#clearTimer} @pointerleave=${this.#armTimer} @focusin=${this.#clearTimer}
+          @pointerenter=${this.#resetTimer} @pointerleave=${this.#armTimer} @focusin=${this.#resetTimer}
           @focusout=${() => queueMicrotask(() => this.#armTimer())}>
           ${supportingText ? html`<div class="text">
             ${message}<span class="supporting-text" part="supporting-text">${supportingText}</span>
