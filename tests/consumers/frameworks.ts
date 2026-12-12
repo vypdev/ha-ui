@@ -39,7 +39,8 @@ const execute=promisify(execFile);
 
 async function exerciseDashboardSidebar(page: Page) {
   const view = page.locator('#bound-sections-sidebar');
-  await view.evaluate(host => {host.style.display = '';});
+  const fixture = page.locator('#sections-sidebar-fixture');
+  await fixture.evaluate(element => {element.hidden = false;});
   try {
     await view.scrollIntoViewIfNeeded();
     const mainOption = view.getByRole('radio', {name: 'Main panel'});
@@ -77,7 +78,7 @@ async function exerciseDashboardSidebar(page: Page) {
     assert.equal(await side.isVisible(), false);
     assert.equal(page.url(), initialURL);
     return {controlledSelection:true, projectedDrafts:true, logicalArrowFocus:true, responsive:true, historyOwnedByApp:true};
-  } finally {await view.evaluate(host => {host.style.display = 'none';});}
+  } finally {await fixture.evaluate(element => {element.hidden = true;});}
 }
 
 export async function exerciseFrameworks(root:string,scratch:string,browser:Browser) {

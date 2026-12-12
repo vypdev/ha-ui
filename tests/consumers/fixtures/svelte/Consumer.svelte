@@ -278,8 +278,8 @@ import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
   onTransferRequest={event=>{if(event.detail.cardId==='job')jobInSummary=event.detail.toSectionId==='summary';}}/>{/if}
  {#snippet mainDraft()}<input aria-label="Installed main draft" />{/snippet}
  {#snippet sideDraft()}<input aria-label="Installed sidebar draft" />{/snippet}
- {#if settingsVisible}<SectionsView id="bound-sections-sidebar" style="width:320px;display:none" state={installedSidebarView(activePanel)}
-  sections={{main:mainDraft}} sidebar={sideDraft} onPanelChange={event=>activePanel=event.detail.panel}/>{/if}
+ {#if settingsVisible}<div id="sections-sidebar-fixture" hidden><SectionsView id="bound-sections-sidebar" style="width:320px" state={installedSidebarView(activePanel)}
+  sections={{main:mainDraft}} sidebar={sideDraft} onPanelChange={event=>activePanel=event.detail.panel}/></div>{/if}
 <form onsubmit={settingsSave}>{#if settingsVisible}<SettingsSection id="bound-settings" lang={settingsSpanish?'es':'en'} style="width:800px" state={settingsSectionState({heading:settingsSpanish?'Preferencias de integración':'Integration preferences',description:settingsSpanish?'Solo esta app':'This app only'})}><FormRow state={formRowState({heading:settingsSpanish?'Nombre para mostrar':'Display name',description:settingsName})}><input aria-label="Settings application name" name="application" bind:value={settingsName}/></FormRow><PageActions state={pageActionsState({label:settingsSpanish?'Acciones de preferencias':'Preference actions'})}><button type="submit">Save settings</button></PageActions></SettingsSection>{/if}</form>
 {#if settingsVisible}
  <form id="bound-numeric-form" dir={settingsSpanish?'rtl':'ltr'}>

@@ -317,10 +317,10 @@ registerDateField();registerDateRangeField();registerDataTable();registerSearchF
  <div slot="heading">Import summary</div>
  @if(jobInSummary()){<div slot="job"><vyp-ha-progress [state]="progress()"></vyp-ha-progress></div>}
 </vyp-ha-sections></vyp-ha-sections-view>
-<vyp-ha-sections-view id="bound-sections-sidebar" style="width:320px;display:none" [state]="sidebarView()" (panelChange)="activePanel.set($event.detail.panel)">
+<div id="sections-sidebar-fixture" hidden><vyp-ha-sections-view id="bound-sections-sidebar" style="width:320px" [state]="sidebarView()" (panelChange)="activePanel.set($event.detail.panel)">
   <input slot="main" aria-label="Installed main draft" />
   <input slot="dashboard-side" aria-label="Installed sidebar draft" />
-</vyp-ha-sections-view>}
+</vyp-ha-sections-view></div>}
 <form (submit)="save($event)">@if(visible()){<vyp-ha-settings-section id="bound-settings" [attr.lang]="spanish()?'es':'en'" style="width:800px" [state]="section()"><vyp-ha-form-row [state]="row()"><input aria-label="Settings application name" name="application" [value]="name()" (input)="edit($event)" /></vyp-ha-form-row><vyp-ha-page-actions [state]="actions()"><button type="submit">Save settings</button></vyp-ha-page-actions></vyp-ha-settings-section>}</form>
 @if(visible()){<form id="bound-numeric-form" [attr.dir]="spanish()?'rtl':'ltr'" [formGroup]="numeric">
  <vyp-ha-number-field [state]="setpointState" [defaultValue]="2.5" name="setpoint" formControlName="setpoint" (valueRequest)="checkSetpoint($event)" />

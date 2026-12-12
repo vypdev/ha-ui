@@ -291,10 +291,11 @@ createApp(defineComponent({setup(){const drawerOpen=ref(false),spanish=ref(false
    h('div',{slot:'heading'},'Import summary'),
    jobInSummary.value&&h('div',{slot:'job'},[h(Progress,{state:progressState(spanish.value?{label:'Importación',value:3,max:4}:{label:'Import'})})]),
   ]})])]}):null,
- visible.value?h(SectionsView,{id:'bound-sections-sidebar',style:{width:'320px',display:'none'},state:installedSidebarView(activePanel.value),
+ visible.value?h('div',{id:'sections-sidebar-fixture',hidden:true},[
+ h(SectionsView,{id:'bound-sections-sidebar',style:{width:'320px'},state:installedSidebarView(activePanel.value),
   onPanelChange:event=>{activePanel.value=event.detail.panel;}},{default:()=>[
    h('input',{slot:'main','aria-label':'Installed main draft'}),
-   h('input',{slot:'dashboard-side','aria-label':'Installed sidebar draft'})]}):null,
+   h('input',{slot:'dashboard-side','aria-label':'Installed sidebar draft'})]})]):null,
  h('form',{onSubmit:(event:SubmitEvent)=>{event.preventDefault();saved.value=JSON.stringify([...new FormData(event.currentTarget as HTMLFormElement)]);submits.value++;}},visible.value?[h(SettingsSection,{id:'bound-settings',lang:spanish.value?'es':'en',style:{width:'800px'},state:settingsSectionState({heading:spanish.value?'Preferencias de integración':'Integration preferences',description:spanish.value?'Solo esta app':'This app only'})},{default:()=>[
  h(FormRow,{state:formRowState({heading:spanish.value?'Nombre para mostrar':'Display name',description:name.value})},{default:()=>h('input',{'aria-label':'Settings application name',name:'application',value:name.value,onInput:(event:Event)=>name.value=(event.target as HTMLInputElement).value})}),
  h(PageActions,{state:pageActionsState({label:spanish.value?'Acciones de preferencias':'Preference actions'})},{default:()=>h('button',{type:'submit'},'Save settings')})]})]:[]),
