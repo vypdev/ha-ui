@@ -51,8 +51,11 @@ export class SelectionPopup implements ReactiveController {
    surface.style.maxHeight=Math.max(40,opensBelow?below:above)+'px';
    surface.style.setProperty('--_selection-popup-available-height',surface.style.maxHeight);
   }
-  surface.style.left=Math.max(edge,Math.min(width-rectangle.width-edge,box.left+(box.width-rectangle.width)/2))+'px';
-  surface.style.top=top+'px';
+  // An absolute popover in the top layer uses document coordinates.
+  const absolute=getComputedStyle(surface).position==='absolute';
+  const left=Math.max(edge,Math.min(width-rectangle.width-edge,box.left+(box.width-rectangle.width)/2));
+  surface.style.left=(left+(absolute?window.scrollX:0))+'px';
+  surface.style.top=(top+(absolute?window.scrollY:0))+'px';
   surface.dataset.placement=opensBelow?'bottom':'top';
   // The unconstrained measurement can clamp scrollTop; only the final viewport should do so.
   surface.scrollTop=scrollTop;

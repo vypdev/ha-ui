@@ -112,7 +112,7 @@ export class HaPicker extends LitElement {
     .panel:is(:popover-open,[open]) {display: flex; flex-direction: column;}
     .popup {
       --_picker-popup-height: 500px;
-      position: fixed; inset: auto; margin: 0; width: min(250px, calc(100vw - 16px));
+      position: absolute; inset: auto; margin: 0; width: min(250px, calc(100vw - 16px));
       min-height: min(var(--_picker-open-height, 0px), var(--_selection-popup-available-height, 100dvh));
       border: 1px solid var(--wa-color-surface-border, var(--ha-color-border-neutral-quiet, var(--_divider)));
       border-radius: var(--ha-border-radius-md, 8px);
@@ -146,6 +146,7 @@ export class HaPicker extends LitElement {
       border: 1px solid var(--ha-color-border-neutral-quiet, var(--_divider));
       border-radius: var(--ha-border-radius-md, 8px); background: var(--_surface); flex: none;
     }
+    .popup .search {position: relative;}
     dialog .search {margin-inline: 16px;}
     .search svg {inline-size: 18px; block-size: 18px;}
     .search-clear {

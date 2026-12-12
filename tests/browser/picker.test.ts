@@ -80,6 +80,42 @@ test('keeps the anchored palette at its opening height and scrolls the last opti
   expect(flipped.getBoundingClientRect().bottom).toBe(630);
 });
 
+test('keeps the desktop popup aligned with its field when the page scrolls in both axes', async () => {
+  const element = await mount(entity());
+  const rootStyle = document.documentElement.style;
+  const previous = {width: rootStyle.width, height: rootStyle.height};
+  Object.assign(rootStyle, {width: '2400px', height: '2600px'});
+  Object.assign(element.style, {position: 'absolute', top: '410px', left: '300px', inlineSize: '380px'});
+  const root = element.shadowRoot!;
+  const field = root.querySelector<HTMLElement>('.field')!;
+  const scroll = () => [window.scrollX, window.scrollY];
+
+  try {
+    window.scrollTo(80, 120);
+    await expect.poll(scroll).toEqual([80, 120]);
+    root.querySelector<HTMLButtonElement>('.trigger')!.click();
+    await element.updateComplete;
+    const surface = root.querySelector<HTMLElement>('.popup')!;
+    const gap = () => {
+      const panel = surface.getBoundingClientRect();
+      const anchor = field.getBoundingClientRect();
+      return [panel.x - anchor.x, panel.y - anchor.bottom];
+    };
+    expect(scroll()).toEqual([80, 120]);
+    expect(gap()).toEqual([0, 0]);
+
+    window.scrollTo(140, 180);
+    await expect.poll(scroll).toEqual([140, 180]);
+    await expect.poll(gap).toEqual([0, 0]);
+    await userEvent.fill(search(), 'potencia');
+    await userEvent.keyboard('{Enter}');
+    await expect.element(search()).not.toBeInTheDocument();
+  } finally {
+    window.scrollTo(0, 0);
+    Object.assign(rootStyle, previous);
+  }
+});
+
 test('generic fields keep secondary text in the results and hide clear independently of required state', async () => {
   const state = genericPickerState({label: 'Time zone', options: [
     {id: 'Europe/Madrid', label: 'Madrid', description: 'Central European Time'},

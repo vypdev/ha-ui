@@ -420,5 +420,92 @@
       "installedRepeatPairsOutsideOriginalTolerance": 0,
       "notes": "The controlled search captures include two consecutive comparisons per profile with the page state held fixed. Native corner changes account for part of the Chrome difference. Stable corner discrepancies remain."
     }
+  },
+  "desktopSearchAnchorFollowUp": {
+    "baseRevision": "6c9ffc1b762437b6ddbee5e911b7eed77da35d9a",
+    "archiveSha256": "185c36e5494a86bd5d42a9700a21ba9834d94b9b14b0736343029b29a5706446",
+    "referenceCore": "2026.12.0",
+    "referenceFrontend": "20261125.4",
+    "desktopChromeBefore": {
+      "profiles": 24,
+      "matchingSearchAndResultBounds": 24,
+      "firstResultWithinTolerance": 24,
+      "searchWithinTolerance": 0,
+      "maximumSearchDifferencePixels": 45,
+      "maximumSearchChannelDelta": 43
+    },
+    "desktopAfter": {
+      "chrome": {
+        "profiles": 24,
+        "matchingSearchAndResultBounds": 24,
+        "firstResultWithinTolerance": 24,
+        "searchWithinTolerance": 0,
+        "maximumSearchDifferencePixels": 3,
+        "maximumSearchChannelDelta": 36
+      },
+      "firefox": {
+        "profiles": 24,
+        "matchingSearchAndResultBounds": 24,
+        "firstResultWithinTolerance": 24,
+        "searchWithinTolerance": 24,
+        "maximumSearchDifferencePixels": 0,
+        "maximumSearchChannelDelta": 0
+      },
+      "webkit": {
+        "profiles": 24,
+        "matchingSearchAndResultBounds": 24,
+        "firstResultWithinTolerance": 24,
+        "searchWithinTolerance": 24,
+        "maximumSearchDifferencePixels": 0,
+        "maximumSearchChannelDelta": 0
+      }
+    },
+    "compactAfter": {
+      "chrome": {
+        "profiles": 36,
+        "matchingSearchAndResultBounds": 36,
+        "firstResultWithinTolerance": 36,
+        "searchWithinTolerance": 0,
+        "maximumSearchDifferencePixels": 12,
+        "maximumSearchChannelDelta": 58
+      },
+      "firefox": {
+        "profiles": 36,
+        "matchingSearchAndResultBounds": 36,
+        "firstResultWithinTolerance": 36,
+        "searchWithinTolerance": 36,
+        "maximumSearchDifferencePixels": 0,
+        "maximumSearchChannelDelta": 0
+      },
+      "webkit": {
+        "profiles": 36,
+        "matchingSearchAndResultBounds": 36,
+        "firstResultWithinTolerance": 36,
+        "searchWithinTolerance": 36,
+        "maximumSearchDifferencePixels": 0,
+        "maximumSearchChannelDelta": 0
+      }
+    },
+    "scrollAnchor": {
+      "browsers": [
+        "chrome 158.0.8127.108",
+        "firefox 157.0",
+        "webkit 27.2"
+      ],
+      "firstScrollXY": [
+        80,
+        120
+      ],
+      "secondScrollXY": [
+        140,
+        180
+      ],
+      "bottomAndTopGapsCssPixels": [
+        0,
+        0
+      ],
+      "triggerFocusRestored": true
+    },
+    "scope": "Desktop pickers use absolute positioning with document scroll offsets. The search dimensions, tolerance, and compact sheet styling are unchanged."
   }
 }
