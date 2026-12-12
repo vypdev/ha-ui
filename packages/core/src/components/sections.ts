@@ -410,12 +410,13 @@ export class HaSectionsView extends LitElement {
   #restorePanelFocus(): void {
     const region = this.#focusedRegion;
     if (!region || (region.isConnected && !region.hidden)) return;
-    this.renderRoot.querySelector<HTMLElement>('.panel-option[aria-checked=true], .layout > .grid:not([hidden]), .layout > .sidebar:not([hidden])')
-      ?.focus({preventScroll: true});
+    this.renderRoot.querySelector<HTMLElement>('.panel-option[aria-checked=true], .layout > .grid:not([hidden]), .layout > .sidebar:not([hidden])')!
+      .focus({preventScroll: true});
   }
 
   #requestPanel(panel: SectionsViewPanel): void {
-    if ((this.state.sidebar?.activePanel ?? 'content') === panel) return;
+    const sidebar = this.state.sidebar;
+    if (!sidebar || sidebar.hidden || sidebar.activePanel === panel) return;
     const detail: SectionsViewPanelChange = Object.freeze({panel});
     this.dispatchEvent(new CustomEvent('ha-sections-view-panel-change', {detail, bubbles: true, composed: true}));
   }

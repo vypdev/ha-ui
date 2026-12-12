@@ -292,7 +292,7 @@ function SettingsFixture(){
   createElement('div',{slot:'summary'},createElement(Sections,{id:'bound-dashboard-summary',state:installedSummaryCards(jobInSummary)},
    createElement('div',{slot:'heading'},'Import summary'),
    jobInSummary&&createElement('div',{slot:'job'},createElement(Progress,{state:progressState(spanish?{label:'Importación',value:3,max:4}:{label:'Import'})}))))):null,
- visible?createElement(SectionsView,{id:'bound-sections-sidebar',style:{width:320},state:installedSidebarView(activePanel),
+ visible?createElement(SectionsView,{id:'bound-sections-sidebar',style:{width:320,display:'none'},state:installedSidebarView(activePanel),
   onPanelChange:event=>setActivePanel(event.detail.panel)},
   createElement('input',{slot:'main','aria-label':'Installed main draft'}),
   createElement('input',{slot:'dashboard-side','aria-label':'Installed sidebar draft'})):null,

@@ -39,41 +39,44 @@ const execute=promisify(execFile);
 
 async function exerciseDashboardSidebar(page: Page) {
   const view = page.locator('#bound-sections-sidebar');
-  const mainOption = view.getByRole('radio', {name: 'Main panel'});
-  const sideOption = view.getByRole('radio', {name: 'Side panel'});
-  const main = view.getByLabel('Installed main draft');
-  const side = view.getByLabel('Installed sidebar draft');
-  await mainOption.waitFor();
-  assert.equal(await mainOption.getAttribute('aria-checked'), 'true');
-  await main.fill('Main draft');
-  const initialURL = page.url();
-  await main.evaluate(input => input.dispatchEvent(new CustomEvent('ha-sections-view-panel-change', {
-    detail: {panel: 'sidebar'}, bubbles: true, composed: true,
-  })));
-  assert.equal(await mainOption.getAttribute('aria-checked'), 'true');
-  await mainOption.focus();
-  await page.keyboard.press('ArrowRight');
-  assert.equal(await sideOption.evaluate(radio => radio.matches(':focus')), true);
-  assert.equal(await sideOption.getAttribute('aria-checked'), 'false');
-  await page.keyboard.press('Enter');
-  await side.waitFor();
-  assert.equal(await sideOption.getAttribute('aria-checked'), 'true');
-  assert.equal(await main.isVisible(), false);
-  await side.fill('Sidebar draft');
-  await view.evaluate(host => {host.style.width = '736px';});
-  await main.waitFor();
-  assert.equal(await sideOption.count(), 0);
-  assert.equal(await side.evaluate(input => input.matches(':focus')), true);
-  await view.evaluate(host => {host.style.width = '320px';});
-  await sideOption.waitFor();
-  assert.equal(await sideOption.getAttribute('aria-checked'), 'true');
-  assert.equal(await side.inputValue(), 'Sidebar draft');
-  await mainOption.click();
-  await main.waitFor();
-  assert.equal(await main.inputValue(), 'Main draft');
-  assert.equal(await side.isVisible(), false);
-  assert.equal(page.url(), initialURL);
-  return {controlledSelection:true, projectedDrafts:true, logicalArrowFocus:true, responsive:true, historyOwnedByApp:true};
+  await view.evaluate(host => {host.style.display = '';});
+  try {
+    const mainOption = view.getByRole('radio', {name: 'Main panel'});
+    const sideOption = view.getByRole('radio', {name: 'Side panel'});
+    const main = view.getByLabel('Installed main draft');
+    const side = view.getByLabel('Installed sidebar draft');
+    await mainOption.waitFor();
+    assert.equal(await mainOption.getAttribute('aria-checked'), 'true');
+    await main.fill('Main draft');
+    const initialURL = page.url();
+    await main.evaluate(input => input.dispatchEvent(new CustomEvent('ha-sections-view-panel-change', {
+      detail: {panel: 'sidebar'}, bubbles: true, composed: true,
+    })));
+    assert.equal(await mainOption.getAttribute('aria-checked'), 'true');
+    await mainOption.focus();
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await sideOption.evaluate(radio => radio.matches(':focus')), true);
+    assert.equal(await sideOption.getAttribute('aria-checked'), 'false');
+    await page.keyboard.press('Enter');
+    await side.waitFor();
+    assert.equal(await sideOption.getAttribute('aria-checked'), 'true');
+    assert.equal(await main.isVisible(), false);
+    await side.fill('Sidebar draft');
+    await view.evaluate(host => {host.style.width = '736px';});
+    await main.waitFor();
+    assert.equal(await sideOption.count(), 0);
+    assert.equal(await side.evaluate(input => input.matches(':focus')), true);
+    await view.evaluate(host => {host.style.width = '320px';});
+    await sideOption.waitFor();
+    assert.equal(await sideOption.getAttribute('aria-checked'), 'true');
+    assert.equal(await side.inputValue(), 'Sidebar draft');
+    await mainOption.click();
+    await main.waitFor();
+    assert.equal(await main.inputValue(), 'Main draft');
+    assert.equal(await side.isVisible(), false);
+    assert.equal(page.url(), initialURL);
+    return {controlledSelection:true, projectedDrafts:true, logicalArrowFocus:true, responsive:true, historyOwnedByApp:true};
+  } finally {await view.evaluate(host => {host.style.display = 'none';});}
 }
 
 export async function exerciseFrameworks(root:string,scratch:string,browser:Browser) {

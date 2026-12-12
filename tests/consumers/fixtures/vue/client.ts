@@ -291,7 +291,7 @@ createApp(defineComponent({setup(){const drawerOpen=ref(false),spanish=ref(false
    h('div',{slot:'heading'},'Import summary'),
    jobInSummary.value&&h('div',{slot:'job'},[h(Progress,{state:progressState(spanish.value?{label:'Importación',value:3,max:4}:{label:'Import'})})]),
   ]})])]}):null,
- visible.value?h(SectionsView,{id:'bound-sections-sidebar',style:{width:'320px'},state:installedSidebarView(activePanel.value),
+ visible.value?h(SectionsView,{id:'bound-sections-sidebar',style:{width:'320px',display:'none'},state:installedSidebarView(activePanel.value),
   onPanelChange:event=>{activePanel.value=event.detail.panel;}},{default:()=>[
    h('input',{slot:'main','aria-label':'Installed main draft'}),
    h('input',{slot:'dashboard-side','aria-label':'Installed sidebar draft'})]}):null,

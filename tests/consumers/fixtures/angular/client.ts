@@ -317,7 +317,7 @@ registerDateField();registerDateRangeField();registerDataTable();registerSearchF
  <div slot="heading">Import summary</div>
  @if(jobInSummary()){<div slot="job"><vyp-ha-progress [state]="progress()"></vyp-ha-progress></div>}
 </vyp-ha-sections></vyp-ha-sections-view>
-<vyp-ha-sections-view id="bound-sections-sidebar" style="width:320px" [state]="sidebarView()" (panelChange)="activePanel.set($event.detail.panel)">
+<vyp-ha-sections-view id="bound-sections-sidebar" style="width:320px;display:none" [state]="sidebarView()" (panelChange)="activePanel.set($event.detail.panel)">
   <input slot="main" aria-label="Installed main draft" />
   <input slot="dashboard-side" aria-label="Installed sidebar draft" />
 </vyp-ha-sections-view>}

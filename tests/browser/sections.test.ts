@@ -3,6 +3,10 @@ import {page, userEvent} from 'vitest/browser';
 import {registerSections, registerSectionsView} from '../../packages/core/src/components/sections.js';
 import {scrollSections} from '../../packages/core/src/components/sections-autoscroll.js';
 import {sectionsState, sectionsViewState} from '../../packages/core/src/sections-contracts.js';
+import {initialArgs, renderDashboardSidebar} from '../../stories/sections.example.js';
+import {registerAppShell} from '../../packages/core/src/components/shell.js';
+import {registerList} from '../../packages/core/src/components/list.js';
+import {registerHeading, registerTile} from '../../packages/core/src/components/dashboard.js';
 
 const items = ['one', 'two', 'three', 'four'].map(id => ({id, columns: 6, compactColumns: 12}));
 registerSections();
@@ -1506,6 +1510,8 @@ describe('Dashboard sidebar', () => {
     document.body.addEventListener('ha-sections-view-panel-change', onChange);
     try {
       mainOption.focus();
+      mainOption.dispatchEvent(new KeyboardEvent('keydown', {bubbles: true, key: 'ArrowRight', isComposing: true}));
+      expect(root.activeElement).toBe(mainOption);
       await userEvent.keyboard('{ArrowRight}');
       expect(root.activeElement).toBe(sideOption);
       expect([mainOption.tabIndex, sideOption.tabIndex]).toEqual([-1, 0]);
@@ -1528,6 +1534,15 @@ describe('Dashboard sidebar', () => {
       expect(onChange).toHaveBeenCalledTimes(1);
       await userEvent.keyboard('{ArrowLeft}{Enter}');
       expect(onChange.mock.calls.at(-1)?.[0].detail.panel).toBe('content');
+      view.state = {...view.state, label: ''};
+      await view.updateComplete;
+      expect(group.getAttribute('aria-label')).toBe('Main, Side cards');
+      view.state = {...view.state, sidebar: {...view.state.sidebar!, hidden: true}};
+      mainOption.click();
+      view.state = {...view.state, sidebar: undefined};
+      mainOption.click();
+      expect(onChange).toHaveBeenCalledTimes(2);
+      await view.updateComplete;
     } finally {document.body.removeEventListener('ha-sections-view-panel-change', onChange);}
   });
 
@@ -1559,4 +1574,44 @@ describe('Dashboard sidebar', () => {
     expect([location.href, history.length]).toEqual(originalHistory);
     expect(onChange).not.toHaveBeenCalled();
   });
+});
+
+it('composes the real catalog dashboard sidebar with app-owned navigation and compact state', async () => {
+  registerAppShell(); registerList(); registerHeading(); registerTile();
+  const example = renderDashboardSidebar({...initialArgs, sidebarMode:'switch', sidebarLanguage:'ar', masonry:true}, {globals:{theme:'dark'}});
+  document.body.append(example);
+  const shell = example.querySelector('vyp-ha-app-shell')!;
+  shell.style.inlineSize = '390px';
+  shell.style.marginInline = '0';
+  const view = example.querySelector('vyp-ha-sections-view')!;
+  await expect.element(page.getByRole('radio',{name:'رئيسي'})).toHaveAttribute('aria-checked','true');
+  expect(shell.dir).toBe('rtl');
+  await page.getByRole('button',{name:'فتح القائمة'}).click();
+  await expect.poll(() => shell.state?.drawerOpen).toBe(true);
+  await page.getByRole('button',{name:'إغلاق القائمة'}).click();
+  await expect.poll(() => shell.state?.drawerOpen).toBe(false);
+  await page.getByRole('radio',{name:'بطاقات جانبية'}).click();
+  await expect.poll(() => view.state.sidebar?.activePanel).toBe('sidebar');
+  expect(view.querySelector('vyp-ha-sections')!.state.layout).toBe('masonry');
+  example.remove();
+
+  const stacked = renderDashboardSidebar({...initialArgs, sidebarMode:'stack', rtl:true}, {globals:{locale:'es'}});
+  const stackedShell = stacked.querySelector('vyp-ha-app-shell')!;
+  stackedShell.style.inlineSize = '390px';
+  stackedShell.style.marginInline = '0';
+  document.body.append(stacked);
+  const stackedView = stacked.querySelector('vyp-ha-sections-view')!;
+  await stackedView.updateComplete;
+  expect(stackedShell.dir).toBe('rtl');
+  expect(stackedView.state.sidebar?.contentLabel).toBe('');
+  expect(stackedView.querySelector('vyp-ha-sections')!.state.layout).toBe('grid');
+  expect(stackedView.shadowRoot!.querySelector('[role=radiogroup]')).toBeNull();
+  stacked.remove();
+
+  const hidden = renderDashboardSidebar({...initialArgs, sidebarMode:'hidden'}, {globals:{}});
+  document.body.append(hidden);
+  const hiddenView = hidden.querySelector('vyp-ha-sections-view')!;
+  await hiddenView.updateComplete;
+  expect(hidden.querySelector('vyp-ha-app-shell')!.dir).toBe('ltr');
+  expect(hiddenView.state.sidebar?.hidden).toBe(true);
 });
