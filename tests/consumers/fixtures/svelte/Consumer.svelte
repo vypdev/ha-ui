@@ -77,7 +77,9 @@
  function listObserve(event:RowPressEvent){listRequests++;if(listReject)event.preventDefault();}
  function listAccept(detail:RowPressDetail){listAccepted++;if(detail.kind==='action')rowPressed=!rowPressed;else listCurrent=detail.id;}
 
-import {Radio,RadioGroup} from '@vypdev/ha-ui-svelte';
+import {ButtonToggleGroup,Radio,RadioGroup} from '@vypdev/ha-ui-svelte';
+import {toggleGroupFixtureState,rejectList,type ButtonToggleGroupValue} from './toggle-group-model.js';
+let toggleGroupValue = $state<ButtonToggleGroupValue>(1);
 import {radioState,radioGroupState,type RadioSelection} from '@vypdev/ha-ui/radio-contracts';
 import type {RadioValueEvent} from '@vypdev/ha-ui/radio-group';
 import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
@@ -208,6 +210,9 @@ import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
 <Radio id="bound-radio-off" state={radioState({label:'Disable digest'})} checked={digestMode==='off'} value="off" name="digest" disabled={radioDisabled} onCheckedRequest={digestObserve} onCheckedChange={checked=>digestMode=checked?'off':null} />
 <Radio id="bound-radio-on" state={radioState({label:'Enable digest'})} checked={digestMode==='on'} value="on" name="digest" disabled={radioDisabled} onCheckedRequest={digestObserve} onCheckedChange={checked=>digestMode=checked?'on':null} />
 {/if}<button type="submit">Save radios</button><button type="reset">Reset radios</button></form></section>
+
+<ButtonToggleGroup id="bound-toggle-group" state={toggleGroupFixtureState} value={toggleGroupValue}
+  onValueRequest={rejectList} onValueChange={value => toggleGroupValue = value} />
 
 <section aria-label="Interactive list example">
  <button onclick={()=>listReject=!listReject}>Reject list changes</button><button onclick={()=>listDisabled=!listDisabled}>Toggle list disabled</button><button onclick={()=>listVisible=!listVisible}>Toggle interactive list</button><button onclick={()=>listSpanish=!listSpanish}>Translate list</button>

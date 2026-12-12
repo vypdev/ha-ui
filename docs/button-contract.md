@@ -187,3 +187,35 @@ the actual AX `controls` related node against the external panel's DOM backend
 identity; DOM attributes alone do not establish that relation. A collapsed hidden
 panel can be omitted from an engine's exposed AX tree while the live element
 reference remains valid. Human assistive-technology qualification stays separate.
+
+## Selection groups
+
+Register `vyp-ha-button-toggle-group` through the client-only
+`@vypdev/ha-ui/button-toggle-group` entrypoint. The DOM-free
+`@vypdev/ha-ui/button-toggle-group-contracts` entrypoint normalizes a group label,
+options and appearance settings. The component uses the shared Button renderer
+for each native button.
+
+Set `state` to `buttonToggleGroupState({label, options, size?, variant?,
+activeVariant?, fullWidth?, nowrap?, disabled?})`. An option has a unique
+`value`, an accessible `label`, an optional `iconPath` and an optional disabled
+flag. Values can be strings, numbers or booleans. Choose small or medium and use
+the brand, neutral, success, warning or danger palette. The default active
+palette follows the group's palette.
+
+Set `value` to the accepted option's value, or `null` for no selection. A native
+click or keyboard activation emits the cancelable, bubbling, composed
+`ha-button-toggle-request` with a frozen `{value}` detail. The application accepts
+the request by setting `value`. Programmatic changes are silent, and the button
+for the accepted value exposes `aria-pressed="true"`. The group uses ordinary
+button Tab order and preserves the native minimum 44 px hit target.
+
+The small icon presentation follows the observed HA 46 × 32 px paint with a
+1 px separation. Corner rounding follows the document direction. Full width
+shares the available space, and the no-wrap mode keeps any scrolling inside
+the group. The shared motion and focus styles apply to each button.
+
+[Home Assistant reference](https://github.com/home-assistant/frontend/blob/da96e343e71a4b6eebcff664a3e6b1eedcc91d48/src/components/ha-button-toggle-group.ts)
+
+The Storybook text example uses the existing `accessible` theme profile for contrast at rest,
+on hover and during activation. The icon example uses the original Home Assistant palette.

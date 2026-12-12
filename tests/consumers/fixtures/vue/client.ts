@@ -5,7 +5,9 @@ import {InteractiveRow,List} from '@vypdev/ha-ui-vue';
 import {interactiveRowState,listState,type RowPressDetail} from '@vypdev/ha-ui/interactive-row-contracts';
 import {registerList} from '@vypdev/ha-ui/list';
 import type {RowPressEvent} from '@vypdev/ha-ui/interactive-row';
-import {Radio,RadioGroup} from '@vypdev/ha-ui-vue';
+import {ButtonToggleGroup,Radio,RadioGroup} from '@vypdev/ha-ui-vue';
+import {toggleGroupFixtureState,rejectList,type ButtonToggleGroupValue} from './toggle-group-model.js';
+import {registerButtonToggleGroup} from '@vypdev/ha-ui/button-toggle-group';
 import {radioState,radioGroupState,type RadioSelection} from '@vypdev/ha-ui/radio-contracts';
 import {registerRadioGroup,type RadioValueEvent} from '@vypdev/ha-ui/radio-group';
 import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
@@ -134,6 +136,15 @@ createApp({setup(){
  ...(visible.value?['off','on'].map((value,index)=>h(Radio,{key:value,id:'bound-radio-'+value,state:radioState({label:index===0?'Disable digest':'Enable digest'}),name:'digest',value,modelValue:digest.value===value,disabled:disabled.value,onCheckedRequest:digestObserve,'onUpdate:modelValue':(checked:boolean)=>digest.value=checked?value:null})):[]),
  h('button',{type:'submit'},'Save radios'),h('button',{type:'reset'},'Reset radios')])]);
 }}).mount(radioTarget);
+
+registerButtonToggleGroup();
+const toggleGroupTarget = document.createElement('section');
+document.body.append(toggleGroupTarget);
+createApp({setup() {
+  const value = shallowRef<ButtonToggleGroupValue>(1);
+  return () => h(ButtonToggleGroup, {id:'bound-toggle-group', state:toggleGroupFixtureState, modelValue:value.value,
+    onValueRequest:rejectList, 'onUpdate:modelValue':next => { value.value = next; }});
+}}).mount(toggleGroupTarget);
 
 registerList();
 const listTarget=document.createElement('section');document.body.append(listTarget);

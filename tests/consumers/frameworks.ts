@@ -33,6 +33,7 @@ import linker from '@angular/compiler-cli/linker/babel';
 import {needsLinking} from '@angular/compiler-cli/linker';
 import type {Browser} from 'playwright';
 import type {HaTabs} from '@vypdev/ha-ui/tabs';
+import type {HaButtonToggleGroup} from '@vypdev/ha-ui/button-toggle-group';
 
 const execute=promisify(execFile);
 export async function exerciseFrameworks(root:string,scratch:string,browser:Browser) {
@@ -46,6 +47,7 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
     await cp(join(root,'tests/consumers/search-filters-fixture.ts'),join(folder,'search-filters-fixture.ts'));
     await cp(join(root,'tests/consumers/picker-fixture.ts'),join(folder,'picker-fixture.ts'));
     await cp(join(root,'tests/consumers/dashboard-fixture.ts'),join(folder,'dashboard-fixture.ts'));
+    await cp(join(root,'tests/consumers/toggle-group-model.ts'),join(folder,'toggle-group-model.ts'));
     await fixtureFonts(root,folder);
     const lock=parse(await readFile(join(folder,'pnpm-lock.yaml'),'utf8'));
     const candidateArchives=[];
@@ -127,6 +129,36 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
       const binarySwitch=await measure('binarySwitch',()=>exerciseFrameworkSwitch(page));
       const iconButton=await measure('iconButton',()=>exerciseFrameworkIconButton(page));
       const radio=await measure('radio',()=>exerciseFrameworkRadio(page));
+      await measure('buttonToggleGroup', async () => {
+        const group = page.locator('#bound-toggle-group');
+        const month = group.getByRole('button', {name:'Month', exact:true});
+        const week = group.getByRole('button', {name:'Week', exact:true});
+        const day = group.getByRole('button', {name:'Day', exact:true});
+        const list = group.getByRole('button', {name:'List', exact:true});
+        await month.waitFor();
+        assert.equal(await month.getAttribute('aria-pressed'),'true');
+        await week.press('Space');
+        await page.waitForFunction(() => document.querySelector<HaButtonToggleGroup>('#bound-toggle-group')?.value === '1');
+        assert.equal(await week.getAttribute('aria-pressed'),'true');
+        await day.click();
+        await page.waitForFunction(() => document.querySelector<HaButtonToggleGroup>('#bound-toggle-group')?.value === false);
+        assert.equal(await day.getAttribute('aria-pressed'),'true');
+        let requestCanceled = false;
+        const listener = await group.evaluateHandle(host => {
+          const outcome = {canceled:false};
+          host.addEventListener('ha-button-toggle-request', event => { outcome.canceled = event.defaultPrevented; }, {once:true});
+          return outcome;
+        });
+        try {
+          await list.press('Enter');
+          requestCanceled = (await listener.jsonValue()).canceled;
+        } finally {
+          await listener.dispose();
+        }
+        assert.equal(requestCanceled,true);
+        assert.equal(await day.getAttribute('aria-pressed'),'true');
+        assert.equal(await group.getAttribute('value'),null);
+      });
       const interactiveList=await measure('interactiveList',()=>exerciseFrameworkInteractiveList(page));
       const tooltip=await measure('tooltip',()=>exerciseFrameworkTooltip(page));
       const transients=await measure('transients',()=>exerciseFrameworkTransients(page));

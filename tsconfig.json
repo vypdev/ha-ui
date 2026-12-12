@@ -96,6 +96,12 @@
       "@vypdev/ha-ui/toast": [
         "./packages/core/src/components/toast.ts"
       ],
+      "@vypdev/ha-ui/button-toggle-group-contracts": [
+        "./packages/core/src/button-toggle-group-contracts.ts"
+      ],
+      "@vypdev/ha-ui/button-toggle-group": [
+        "./packages/core/src/components/button-toggle-group.ts"
+      ],
       "@vypdev/ha-ui/button-contracts": [
         "./packages/core/src/button-contracts.ts"
       ],

@@ -161,6 +161,15 @@ import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
 export interface RadioProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'|'style'|'lang'|'dir'> {state:RadioState;checked:boolean;defaultChecked?:boolean;value?:string;name?:string;disabled?:boolean;form?:string;onCheckedRequest?:(event:RadioChangeEvent)=>void;onCheckedChange?:(checked:boolean)=>void;}
 
 
+import type {ButtonToggleGroupRequest, ButtonToggleGroupState, ButtonToggleGroupValue} from '@vypdev/ha-ui/button-toggle-group-contracts';
+import type {ButtonToggleGroupEvent} from '@vypdev/ha-ui/button-toggle-group';
+export interface ButtonToggleGroupProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'class' | 'style' | 'lang' | 'dir'> {
+  state: ButtonToggleGroupState;
+  value: ButtonToggleGroupValue;
+  onValueRequest?: (event: ButtonToggleGroupEvent) => void;
+  onValueChange?: (value: ButtonToggleGroupRequest['value']) => void;
+}
+
 import type {RadioGroupState,RadioSelection} from '@vypdev/ha-ui/radio-contracts';
 import type {RadioValueEvent} from '@vypdev/ha-ui/radio-group';
 export interface RadioGroupProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'|'style'|'lang'|'dir'> {state:RadioGroupState;value:RadioSelection;name?:string;defaultValue?:RadioSelection;disabled?:boolean;form?:string;onValueRequest?:(event:RadioValueEvent)=>void;onValueChange?:(value:RadioSelection)=>void;}
