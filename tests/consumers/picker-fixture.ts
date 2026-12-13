@@ -10,7 +10,8 @@ export const installedPickers: readonly PickerState[] = [
     ],
   }),
   areaPickerState({label: 'Installed area picker', allowAddArea: true, options: [{id: 'hall', label: 'Hall', floor: 'Ground floor'}]}),
-  iconPickerState({label: 'Installed icon picker', allowCustomValue: true, labels: {search: 'Search'}, options: [{id: 'mdi:lamp', label: 'Lamp', iconPath: 'M3 3H21V18H3Z'}]}),
+  iconPickerState({label: 'Installed icon picker', allowCustomValue: true, labels: {search: 'Search'},
+    suggestedIcons: ['mdi:lamp', 'local:porch'], options: [{id: 'mdi:lamp', label: 'Lamp', iconPath: 'M3 3H21V18H3Z'}, {id: 'mdi:lock', label: 'Lock'}]}),
   colorPickerState({label: 'Installed color picker'}),
   genericPickerState({label: 'Installed time zone', clearable: false, options: [
     {id: 'Europe/Madrid', label: 'Madrid', description: 'Central European Time'},

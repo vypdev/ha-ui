@@ -225,6 +225,45 @@ test('ranks catalog name parts ahead of name and alias matches and sorts ties na
   expect(optionRows(index, '\u0301')).toEqual([]);
 });
 
+test('keeps preferred icon IDs ordered and separates suggestions from the searchable catalog', () => {
+  const suggestedIcons = ['mdi:lamp', 'local:porch', 'mdi:lock'];
+  const state = iconPickerState({label: 'Icono', locale: 'es', suggestedIcons, options: [
+    {id: 'mdi:lamp-10', label: 'Lamp 10'},
+    {id: 'mdi:lock', label: 'Lock', disabled: true},
+    {id: 'mdi:lamp', label: 'Lamp'},
+    {id: 'mdi:lamp-2', label: 'Lamp 2', group: 'Lighting'},
+  ]});
+  expect(state.labels).toMatchObject({suggestedIcons: 'Sugeridos', allIcons: 'Todos los iconos'});
+  expect(Object.isFrozen(state.suggestedIcons)).toBe(true);
+  expect(pickerState(state).suggestedIcons).toBe(state.suggestedIcons);
+  expect(iconPickerState({label: 'Icon', labels: {suggestedIcons: 'Preferred', allIcons: 'Catalog'}}).labels)
+    .toMatchObject({suggestedIcons: 'Preferred', allIcons: 'Catalog'});
+  expect(iconPickerState({label: 'Icon', suggestedIcons: []}).labels).toMatchObject({suggestedIcons: 'Suggested', allIcons: 'All icons'});
+  for (const invalid of [['mdi:lamp', 'mdi:lamp'], ['lamp'], Array(1), Array(15_001), 'mdi:lamp']) {
+    expect(() => iconPickerState({label: 'Icon', suggestedIcons: invalid})).toThrow(PickerInputError);
+  }
+  expect(() => areaPickerState({label: 'Area', suggestedIcons})).toThrow(PickerInputError);
+  expect(() => entityPickerState({label: 'Entity', labels: {allIcons: 'Catalog'}})).toThrow(PickerInputError);
+  expect(() => iconPickerState({label: 'Icon', labels: {suggestedIcons: ''}})).toThrow(PickerInputError);
+  const index = pickerIndex(state);
+  expect(index.unfilteredRowCount).toBe(7);
+  const initial = pickerView(index, '');
+  expect(initial.rows).toMatchObject([
+    {iconSection: 'suggestedIcons', height: 24},
+    {iconSection: 'suggestedIcons', option: {id: 'mdi:lamp'}},
+    {iconSection: 'suggestedIcons', option: {id: 'local:porch'}},
+    {iconSection: 'suggestedIcons', option: {id: 'mdi:lock', disabled: true}},
+    {iconSection: 'allIcons', height: 24},
+    {iconSection: 'allIcons', option: {id: 'mdi:lamp-2'}},
+    {iconSection: 'allIcons', option: {id: 'mdi:lamp-10'}},
+  ]);
+  expect(initial.selectable).toHaveLength(4);
+  expect(pickerView(index, 'local').count).toBe(0);
+  expect(pickerView(index, 'lamp').rows.map(row => 'option' in row ? [row.option.id, row.iconSection] : null))
+    .toEqual([['mdi:lamp', undefined], ['mdi:lamp-2', undefined], ['mdi:lamp-10', undefined]]);
+  expect(pickerIndex(iconPickerState({...state, suggestedIcons: []})).iconSections).toBeUndefined();
+});
+
 test('uses a bounded window even for an installed icon registry with thousands of entries', () => {
   const state = iconPickerState({label: 'Icon', options: Array.from({length: 8_000}, (_, i) => ({id: `mdi:icon-${i}`, label: `Icon ${i}`}))});
   const view = pickerView(pickerIndex(state), '');

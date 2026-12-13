@@ -237,6 +237,12 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
         await icon.locator('.trigger').click();
         const picker=icon.getByRole('dialog',{name:'Installed icon picker',exact:true});
         const search=picker.getByRole('combobox',{name:'Search',exact:true});
+        await picker.locator('.group-title').filter({hasText:'Suggested'}).waitFor();
+        await picker.getByRole('option',{name:'local:porch',exact:true}).waitFor();
+        await search.fill('local');
+        await picker.getByRole('option',{name:'local',exact:true}).waitFor();
+        assert.equal(await picker.locator('.group-title').count(),0);
+        assert.equal(await picker.getByRole('option',{name:'local:porch',exact:true}).count(),0);
         await search.fill('Blocked icon');
         await picker.getByRole('option',{name:'Blocked icon',exact:true}).waitFor();
         await search.press('Enter');
@@ -247,7 +253,7 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
         await search.press('Enter');
         await picker.waitFor({state:'hidden'});
         await page.getByRole('button',{name:'Installed icon picker Back arrow',exact:true}).waitFor();
-        return {literalIntent:true,vetoKeepsFocus:true,controlledValue:true};
+        return {literalIntent:true,vetoKeepsFocus:true,controlledValue:true,suggestions:true};
       });
       const navigationIcons=await assertBoundNavigationIcons(page);
       const nestedSelection=await page.locator('vyp-ha-tabs').evaluate(async host=>{

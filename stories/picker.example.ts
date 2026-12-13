@@ -66,6 +66,7 @@ export function renderExample(controls: PickerArgs, context: {globals: Record<st
     const state = pickerState({
       kind: args.kind, label: t[args.kind], value: args.value, disabled: args.disabled, locale,
       description: t.details, options: args.empty ? [] : entries[args.kind],
+      ...(args.kind === 'icon' && !args.empty ? {suggestedIcons: ['mdi:lightbulb', 'mdi:white-balance-sunny']} : {}),
       labels: {placeholder: placeholders[args.kind]},
     });
     return html`<div dir=${args.rtl ? 'rtl' : nothing} style="inline-size:min(100%,400px)">
