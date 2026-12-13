@@ -151,6 +151,28 @@ test('uses the History toolbar order, logical anchoring and a tablet preset colu
   expect(getComputedStyle(shadow(field).querySelector('.picker')!).paddingBlockStart).toBe('0px');
 });
 
+test('scrolls the complete History sheet below its native 90vh cap', async () => {
+  const timed = dateRangeValue({start: {date: '2024-02-28', time: '08:05'}, end: {date: '2024-03-01', time: '16:50'}})!;
+  const presets = Array.from({length: 10}, (_, index) => ({id: `preset-${index}`, label: `Preset ${index}`, value: timed}));
+  for (const [width, height] of [[390, 723], [412, 514]]) {
+    await page.viewport(width, height);
+    const {field, form, trigger} = await mount({appearance: 'toolbar', timePicker: true, presets}, timed);
+    await userEvent.click(page.getByRole('button', {name: /Date range/}));
+    const surface = shadow(field).querySelector<HTMLElement>('.surface')!;
+    const bounds = surface.getBoundingClientRect();
+    expect(bounds.height).toBeCloseTo(height * .9, 0);
+    expect(bounds.bottom).toBe(height);
+    expect(surface.scrollHeight).toBeGreaterThan(surface.clientHeight);
+    surface.scrollTop = surface.scrollHeight;
+    await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+    expect(shadow(field).querySelector('footer')!.getBoundingClientRect().bottom).toBeLessThanOrEqual(height + 1);
+    await userEvent.click(page.getByRole('button', {name: 'Cancelar', exact: true}));
+    expect(shadow(field).activeElement).toBe(trigger);
+    expect(new FormData(form).get('window')).toBe(dateRangeFormValue(timed));
+    form.remove();
+  }
+});
+
 test('updates the History clock in the caption and both inputs without changing a time draft', async () => {
   const original = dateRangeValue({start: {...seed.start, time: '08:05'}, end: {...seed.end, time: '16:50'}})!;
   const {field, form, trigger} = await mount({appearance: 'toolbar', locale: 'en-US', timePicker: true, clock: 24}, original);
