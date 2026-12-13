@@ -225,6 +225,10 @@ test('uses the HA field, search and row sizes in the compact sheet and desktop p
   const sheet = root.querySelector('dialog')!;
   const surface = sheet.getBoundingClientRect();
   expect([surface.x, surface.y, surface.width, surface.height]).toEqual([0, 48, 360, 752]);
+  const contents = sheet.querySelector('.sheet-content')!;
+  expect(contents.getBoundingClientRect().toJSON()).toEqual(surface.toJSON());
+  expect(getComputedStyle(contents).overflow).toBe('clip');
+  expect(getComputedStyle(sheet).overflow).toBe('visible');
   expect(getComputedStyle(sheet, '::before').pointerEvents).toBe('none');
   const shadow = () => getComputedStyle(sheet, '::before').boxShadow;
   expect(shadow()).toBe('rgba(0, 0, 0, 0.12) 0px 6px 12px -3px, rgba(0, 0, 0, 0.2) 0px 16px 32px -6px');
