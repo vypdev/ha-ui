@@ -28,7 +28,9 @@ Use `embedded` for a panel or card in the same document. It inherits the
 surrounding palette. Use `ingress` in an iframe and `standalone` in an independent
 app. Both load the shipped default palette, because neither inherits the
 surrounding page's CSS variables. The surrounding app decides which navigation
-to render.
+to render. Declare `<meta name="color-scheme" content="dark light">` in
+standalone and Ingress documents so the browser can choose either system
+palette in forced colors.
 
 Snapshots require version 1, a nonnegative safe integer revision, and a valid
 locale identifier up to 48 characters. They default to system theme and motion,

@@ -282,6 +282,12 @@ export class HaPicker extends LitElement {
         block-size: 24px; border: 1px solid ButtonText; border-radius: 50%; pointer-events: none;
       }
       .option[data-active], button:focus-visible {outline: 2px solid Highlight; outline-offset: -2px;}
+      :is([data-kind=entity], [data-kind=area], [data-kind=icon]) .option[data-active] {
+        outline-color: transparent;
+      }
+      @supports (forced-color-adjust: auto) {
+        :is([data-kind=entity], [data-kind=area], [data-kind=icon]) .option > svg {color: CanvasText;}
+      }
     }
   `;
 

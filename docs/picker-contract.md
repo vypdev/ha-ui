@@ -133,6 +133,8 @@ reading directions as the Home Assistant picker. Its default search text and
 action labels are available in English, Spanish and Arabic. The icon search
 also localizes the hint for entering a custom value. In forced colors, the
 compact sheet, search outline and clear-button ring use system colors.
+Entity, area and icon options let the browser color the active outline
+and use the system text color for their icons.
 The list shows a short fade at an edge when more options are available in
 that direction. The fades update when the list scrolls, filters or resizes.
 
