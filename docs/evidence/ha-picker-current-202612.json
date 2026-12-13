@@ -561,5 +561,250 @@
       "chromeSearchMaximumChangedPixels": 13,
       "notes": "Firefox omitted native input and first-result text in one initial capture. Both regions were exact in three fresh sessions and in the control run with the previous archive. Native Chrome search-corner repeatability and its remaining difference use the unchanged unmasked tolerance."
     }
+  },
+  "compactSheetScrollContainment": {
+    "reference": {
+      "frontend": "20261125.4",
+      "wheelSha256": "ba8da715c1a4bb38c269f99c4a715c44806c8c07d1d74a375d5c63456e3d0e28",
+      "fixture": "Published Home Assistant Frontend served locally with synthetic WebSocket state"
+    },
+    "baselineArchiveSha256": "1b701a03a6fddf1ebd922a9e34bb6e68bb133094f82122d35841bd233278232d",
+    "candidateArchiveSha256": "722320dec183b3ecb8db045a24a0485f885108780e79f035f63f18ed343198e2",
+    "sampledStates": "Filtered search with the first result active in both components before each capture",
+    "chrome": {
+      "browser": "158.0.8127.108",
+      "viewports": [
+        [
+          390,
+          723
+        ],
+        [
+          412,
+          828
+        ],
+        [
+          412,
+          514
+        ]
+      ],
+      "deviceScaleFactors": [
+        {
+          "scale": 1,
+          "baseline": {
+            "profiles": 36,
+            "matchingSelections": 36,
+            "matchingGeometry": 36,
+            "search": {
+              "firstOpening": {
+                "withinTolerance": 0,
+                "exact": 0
+              },
+              "reopening": {
+                "withinTolerance": 0,
+                "exact": 0
+              }
+            },
+            "firstResult": {
+              "firstOpening": {
+                "withinTolerance": 36,
+                "exact": 18
+              },
+              "reopening": {
+                "withinTolerance": 36,
+                "exact": 18
+              }
+            }
+          },
+          "candidate": {
+            "profiles": 36,
+            "matchingSelections": 36,
+            "matchingGeometry": 36,
+            "search": {
+              "firstOpening": {
+                "withinTolerance": 0,
+                "exact": 0
+              },
+              "reopening": {
+                "withinTolerance": 0,
+                "exact": 0
+              }
+            },
+            "firstResult": {
+              "firstOpening": {
+                "withinTolerance": 36,
+                "exact": 36
+              },
+              "reopening": {
+                "withinTolerance": 36,
+                "exact": 36
+              }
+            }
+          }
+        },
+        {
+          "scale": 2.625,
+          "baseline": {
+            "profiles": 36,
+            "matchingSelections": 36,
+            "matchingGeometry": 36,
+            "search": {
+              "firstOpening": {
+                "withinTolerance": 33,
+                "exact": 27
+              },
+              "reopening": {
+                "withinTolerance": 33,
+                "exact": 27
+              }
+            },
+            "firstResult": {
+              "firstOpening": {
+                "withinTolerance": 0,
+                "exact": 0
+              },
+              "reopening": {
+                "withinTolerance": 0,
+                "exact": 0
+              }
+            }
+          },
+          "candidate": {
+            "profiles": 36,
+            "matchingSelections": 36,
+            "matchingGeometry": 36,
+            "search": {
+              "firstOpening": {
+                "withinTolerance": 36,
+                "exact": 26
+              },
+              "reopening": {
+                "withinTolerance": 34,
+                "exact": 28
+              }
+            },
+            "firstResult": {
+              "firstOpening": {
+                "withinTolerance": 36,
+                "exact": 0
+              },
+              "reopening": {
+                "withinTolerance": 35,
+                "exact": 0
+              }
+            }
+          }
+        },
+        {
+          "scale": 3,
+          "baseline": {
+            "profiles": 36,
+            "matchingSelections": 36,
+            "matchingGeometry": 36,
+            "search": {
+              "firstOpening": {
+                "withinTolerance": 36,
+                "exact": 36
+              },
+              "reopening": {
+                "withinTolerance": 36,
+                "exact": 36
+              }
+            },
+            "firstResult": {
+              "firstOpening": {
+                "withinTolerance": 36,
+                "exact": 0
+              },
+              "reopening": {
+                "withinTolerance": 36,
+                "exact": 0
+              }
+            }
+          },
+          "candidate": {
+            "profiles": 36,
+            "matchingSelections": 36,
+            "matchingGeometry": 36,
+            "search": {
+              "firstOpening": {
+                "withinTolerance": 36,
+                "exact": 35
+              },
+              "reopening": {
+                "withinTolerance": 36,
+                "exact": 34
+              }
+            },
+            "firstResult": {
+              "firstOpening": {
+                "withinTolerance": 36,
+                "exact": 36
+              },
+              "reopening": {
+                "withinTolerance": 36,
+                "exact": 36
+              }
+            }
+          }
+        }
+      ]
+    },
+    "otherEngines": [
+      {
+        "engine": "firefox",
+        "browser": "157.0",
+        "profiles": 60,
+        "matchingSelections": 60,
+        "matchingGeometry": 60,
+        "search": {
+          "firstOpening": {
+            "withinTolerance": 60,
+            "exact": 60
+          },
+          "reopening": {
+            "withinTolerance": 60,
+            "exact": 60
+          }
+        },
+        "firstResult": {
+          "firstOpening": {
+            "withinTolerance": 60,
+            "exact": 60
+          },
+          "reopening": {
+            "withinTolerance": 60,
+            "exact": 60
+          }
+        }
+      },
+      {
+        "engine": "webkit",
+        "browser": "27.2",
+        "profiles": 60,
+        "matchingSelections": 60,
+        "matchingGeometry": 60,
+        "search": {
+          "firstOpening": {
+            "withinTolerance": 60,
+            "exact": 60
+          },
+          "reopening": {
+            "withinTolerance": 60,
+            "exact": 60
+          }
+        },
+        "firstResult": {
+          "firstOpening": {
+            "withinTolerance": 60,
+            "exact": 60
+          },
+          "reopening": {
+            "withinTolerance": 60,
+            "exact": 60
+          }
+        }
+      }
+    ],
+    "notes": "The compact list starts its scroll containment at the search gap. The virtualized options retain their own scroll position. The Chrome search border at DPR 1 remains outside the existing tolerance."
   }
 }
