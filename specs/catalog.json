@@ -14,7 +14,8 @@
         "specs/numeric-text-field.md",
         "specs/multiline-textarea.md",
         "specs/native-ui-kit.md",
-        "specs/sections-sidebar.md"
+        "specs/sections-sidebar.md",
+        "specs/stable-npm-publication.md"
       ],
       "workflows": [
         ".github/workflows/copilot_issue.yml",
