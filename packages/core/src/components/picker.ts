@@ -537,9 +537,12 @@ export class HaPicker extends LitElement {
       this.#movePage(key === 'PageDown' ? 1 : -1);
     } else if (key === 'Home' || key === 'End') {
       this.#move(key === 'Home' ? 0 : this.#view!.selectable.length - 1);
-    } else if (key === 'Enter' && this.#active >= 0) {
+    } else if (key === 'Enter') {
+      const {count, selectable} = this.#view!;
+      const option = selectable[this.#active] ?? (count === 1 ? selectable[0] : undefined);
+      if (!option) return;
       event.preventDefault();
-      this.#activate(this.#view!.selectable[this.#active]);
+      this.#activate(option);
     }
   }
 

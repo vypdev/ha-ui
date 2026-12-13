@@ -91,8 +91,9 @@ The picker accepts up to 15,000 supplied entries, renders a scroll window,
 and connects the active option to the search input. Arrow keys move between
 available options. Home and End reach the first and last available options.
 Page Up and Page Down move by a page, skip disabled entries and leave the
-keyboard focus in the search field. Enter selects and Escape closes. Clearing the search leaves the accepted
-selection in place and returns focus to the search input.
+keyboard focus in the search field. Enter selects the active option or the
+only option in the list if it is enabled. Escape closes. Clearing the search
+leaves the accepted selection in place and returns focus to the search input.
 An empty catalog and a query with zero matches show distinct status messages.
 The 40 px search control uses the same text inset and clear target in both
 reading directions as the Home Assistant picker.
