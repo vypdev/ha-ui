@@ -122,8 +122,10 @@ when the list is filtered. Near the viewport edge, the scrollable list
 fits within the visible part of that surface so every option can be reached.
 At 870 CSS px or less, or below 501 CSS px of
 height, the picker uses a bottom-sheet dialog with a 600 px width cap and
-at least 48 px above the sheet. The shadow spans the viewport, including
-when the sheet is narrower than the viewport. The sheet handle, Escape and backdrop
+at least 48 px above the sheet. The search and scrollable options respect
+physical left, right and bottom safe-area insets in both reading directions.
+The unfiltered list also includes a scrollable spacer after its final option.
+The shadow spans the viewport, including when the sheet is narrower than the viewport. The sheet handle, Escape and backdrop
 dismiss the dialog. A downward swipe from the handle or from the list at
 its top also closes the sheet. Short or canceled drags return the sheet
 to its resting position. While the sheet is open, scrolling stays inside

@@ -143,6 +143,9 @@ export class HaPicker extends LitElement {
     dialog.panel {
       position: fixed; inset: auto 0 0; margin: 0 auto; max-inline-size: none;
       --_sheet-top: max(var(--ha-space-12, 48px), var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
+      --_sheet-safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+      padding: 0 var(--safe-area-inset-right, env(safe-area-inset-right, 0px)) var(--_sheet-safe-bottom)
+        var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
       inline-size: min(100%, 600px); block-size: calc(100dvh - var(--_sheet-top));
       max-block-size: calc(100dvh - var(--_sheet-top));
       border-radius: var(--ha-border-radius-2xl, 20px) var(--ha-border-radius-2xl, 20px) 0 0;
@@ -206,11 +209,7 @@ export class HaPicker extends LitElement {
     }
     dialog .search + .list-wrapper > .list {overscroll-behavior: auto;}
     dialog .search + .list-wrapper > .fade-top {inset-block-start: var(--_picker-search-gap);}
-    dialog .list {
-      --_list-safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
-      padding-block-end: var(--_list-safe-bottom);
-    }
-    dialog .list:not([data-filtered]) {padding-block-end: max(var(--ha-space-8, 32px), var(--_list-safe-bottom));}
+    dialog .list:not([data-filtered]) {padding-block-end: max(var(--ha-space-8, 32px), var(--_sheet-safe-bottom));}
     ${scrollFadeStyles}
     .group-title {
       box-sizing: border-box; display: flex; align-items: center; padding-inline: 16px; height: 32px;
