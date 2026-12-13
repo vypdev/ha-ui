@@ -161,9 +161,10 @@ the accepted selection.
 The application supplies the registry data and owns any Home Assistant
 operations.
 
-The [visual comparison record](evidence/ha-picker-current-202612.json)
-covers Home Assistant Core 2026.12.0 and Frontend 20261125.4. It records
-the tested picker states, browsers, palette, and remaining rendering differences.
+The latest [visual comparison](evidence/ha-picker-current-202612.json)
+uses Home Assistant Core 2026.12.2 and Frontend 20261125.5. It records field,
+search and result measurements in Chrome, Firefox and WebKit, including
+forced colors, keyboard focus and the remaining Chrome border differences.
 
 ## Generic
 
