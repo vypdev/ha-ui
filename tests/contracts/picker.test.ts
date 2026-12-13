@@ -40,6 +40,20 @@ test('uses the native field copy and preserves a supplied placeholder', () => {
   expect(colorPickerState({label: 'Color'}).labels.placeholder).toBe('Choose an option');
 });
 
+test('localizes missing registry selections and keeps supplied warning text', () => {
+  for (const [locale, entity, area] of [
+    ['en', 'Unknown entity selected', 'Unknown area selected'],
+    ['es-ES', 'Entidad desconocida seleccionada', 'Área desconocida seleccionada'],
+    ['ar-SA', 'تم تحديد كيان غير معروف', 'تم تحديد غرفة غير معروفة'],
+    ['fr', 'Unknown entity selected', 'Unknown area selected'],
+  ]) {
+    expect(entityPickerState({label: 'Entity', locale, value: 'sensor.removed'}).labels.missing).toBe(entity);
+    expect(areaPickerState({label: 'Area', locale, value: 'removed'}).labels.missing).toBe(area);
+  }
+  expect(areaPickerState({label: 'Area', labels: {missing: 'Room was removed'}}).labels.missing).toBe('Room was removed');
+  expect(genericPickerState({label: 'Time zone'}).labels.missing).toBe('Missing from the list');
+});
+
 test('uses Arabic search and action labels by default and preserves supplied labels', () => {
   const locale = 'ar-SA';
   const actions = {search: 'بحث', clearSearch: 'مسح البحث', clear: 'مسح', close: 'إغلاق'};

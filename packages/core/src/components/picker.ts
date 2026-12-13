@@ -15,6 +15,7 @@ export type AreaPickerAddEvent = CustomEvent<AreaPickerAddRequest>;
 const paths = {
   add: 'M19 13H13V19H11V13H5V11H11V5H13V11H19V13Z',
   entity: 'M4 5H20V19H4ZM6 7V17H18V7ZM8 10H16V12H8ZM8 14H13V16H8Z',
+  missingEntity: 'M11,13.5V21.5H3V13.5H11M12,2L17.5,11H6.5L12,2M17.5,13C20,13 22,15 22,17.5C22,20 20,22 17.5,22C15,22 13,20 13,17.5C13,15 15,13 17.5,13Z',
   area: 'M20 2H4C2.9 2 2 2.9 2 4V20C2 21.11 2.9 22 4 22H20C21.11 22 22 21.11 22 20V4C22 2.9 21.11 2 20 2M4 6L6 4H10.9L4 10.9V6M4 13.7L13.7 4H18.6L4 18.6V13.7M20 18L18 20H13.1L20 13.1V18M20 10.3L10.3 20H5.4L20 5.4V10.3Z',
   icon: 'M12 3 21 12 12 21 3 12ZM12 6 6 12 12 18 18 12Z',
   color: 'M12 3C7 3 3 6.7 3 11.5S7 20 12 20H13.5A1.5 1.5 0 0 0 15 18.5V17A1.5 1.5 0 0 1 16.5 15.5H18A3 3 0 0 0 21 12.5C21 7 17 3 12 3M7 12A1.5 1.5 0 1 1 7 9A1.5 1.5 0 0 1 7 12M10 8A1.5 1.5 0 1 1 10 5A1.5 1.5 0 0 1 10 8M15 8A1.5 1.5 0 1 1 15 5A1.5 1.5 0 0 1 15 8M18 12A1.5 1.5 0 1 1 18 9A1.5 1.5 0 0 1 18 12Z',
@@ -125,6 +126,10 @@ export class HaPicker extends LitElement {
     .copy > * {overflow: hidden; white-space: nowrap; text-overflow: ellipsis;}
     .detail, .placeholder {color: var(--_context);}
     .detail {font-size: var(--ha-font-size-s, 12px);}
+    :is([data-kind=entity], [data-kind=area]) .field[data-missing] .detail {
+      color: var(--ha-color-on-warning-normal, var(--_context));
+    }
+    [data-kind=entity] .field[data-missing] .trigger > svg {margin-inline: 4px;}
     .required {color: var(--vyp-ha-danger, var(--error-color, #b3261e));}
     .panel {
       --_picker-search-gap: 12px;
@@ -710,22 +715,25 @@ export class HaPicker extends LitElement {
     const hasColor = kind === 'color' && value !== null && pickerColorCss(value) !== undefined;
     const missing = value !== null && !selection && !hasColor && !allowCustomValue && !suggestedIcons?.includes(value);
     const detail = selection ? this.#detail(selection, kind === 'generic') : missing ? labels.missing : '';
+    const missingArea = kind === 'area' && missing;
     const topLabel = kind === 'entity';
     const requiredMark = required ? html` <span aria-hidden="true" class="required">*</span>` : nothing;
     const fieldLabel = html`${label}${requiredMark}`;
     const nameRefs = value === null && labels.placeholder === label ? 'picker-label' : 'picker-label picker-value';
+    const descriptionRefs = [description ? 'picker-description' : '', missingArea ? 'picker-missing-id' : ''].filter(Boolean).join(' ');
     return html`<div lang=${locale} data-kind=${kind}>
       ${topLabel ? html`<span id="picker-label" class="label">${fieldLabel}</span>` : nothing}
       <div class="field" part="field" ?data-missing=${missing} ?data-disabled=${disabled} @click=${this.#start}>
         <button type="button" class="trigger" part="trigger" aria-haspopup="dialog" aria-expanded=${this.#open}
           aria-controls=${this.#open ? 'picker-panel' : nothing} aria-labelledby=${nameRefs}
-          aria-describedby=${description ? 'picker-description' : nothing}
+          aria-describedby=${descriptionRefs || nothing}
           ?disabled=${disabled}>
-          ${value === null ? nothing : this.#leading(selection, value)}
+          ${value === null ? nothing : missing && topLabel ? glyph(paths.missingEntity) : this.#leading(selection, value)}
           <span class="copy">
             ${topLabel ? nothing : html`<span id="picker-label" class="overline" ?hidden=${value === null || !!selection?.floor}>${fieldLabel}</span>`}
-            <span class="copy" id="picker-value">
-              <span class=${value === null ? 'placeholder' : ''}>${selection?.label ?? value ?? labels.placeholder}${value === null && !topLabel ? requiredMark : nothing}</span>
+            <span class="copy" id="picker-value" title=${missingArea ? value : nothing}>
+              <span id=${missingArea ? 'picker-missing-id' : nothing} ?hidden=${missingArea}
+                class=${value === null ? 'placeholder' : ''}>${selection?.label ?? value ?? labels.placeholder}${value === null && !topLabel ? requiredMark : nothing}</span>
               ${detail ? html`<span class="detail">${detail}</span>` : nothing}
             </span>
           </span>
