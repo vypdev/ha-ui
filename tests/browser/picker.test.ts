@@ -430,6 +430,8 @@ test('matches name, description, alias or ID, skips disabled rows and retains st
   const status = page.getByRole('status');
   await expect.element(status).toHaveTextContent('No se han encontrado entidades para ‘not an option $& <b>’');
   expect([...status.element().querySelectorAll('b')].map(term => term.textContent)).toEqual(['‘not an option $& <b>’']);
+  const caption = status.element().querySelector('span')!;
+  expect(status.element().getBoundingClientRect().right - caption.getBoundingClientRect().right).toBe(16);
   const longQuery = 'unknown item '.repeat(12).trim();
   await userEvent.fill(search(), longQuery);
   await expect.element(status).toHaveTextContent(`No se han encontrado entidades para ‘${longQuery}’`);

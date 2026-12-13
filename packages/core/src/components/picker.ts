@@ -254,7 +254,7 @@ export class HaPicker extends LitElement {
     }
     .empty > svg {color: var(--_context);}
     .empty > [data-search-term] {
-      min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     .sheet-close {
       position: absolute; inset-block-start: -28px; left: 50%; translate: -50% 0;
