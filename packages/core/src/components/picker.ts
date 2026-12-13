@@ -202,13 +202,9 @@ export class HaPicker extends LitElement {
     }
     @media (max-height: 1000px) {.popup {--_picker-popup-height: 400px;}}
     dialog .list-wrapper {flex: 1;}
-    /* Keep scroll containment outside the options and start it at the search gap. */
-    dialog .search:has(+ .list-wrapper) {margin-block-end: 0;}
-    dialog .search + .list-wrapper {
-      padding-block-start: var(--_picker-search-gap); overflow: hidden; overscroll-behavior: contain;
-    }
+    /* Clip the scrolling layer from the options edge, below the search margin. */
+    dialog .search + .list-wrapper {overflow: hidden; overscroll-behavior: contain;}
     dialog .search + .list-wrapper > .list {overscroll-behavior: auto;}
-    dialog .search + .list-wrapper > .fade-top {inset-block-start: var(--_picker-search-gap);}
     dialog .list:not([data-filtered]) {padding-block-end: max(var(--ha-space-8, 32px), var(--_sheet-safe-bottom));}
     ${scrollFadeStyles}
     .group-title {

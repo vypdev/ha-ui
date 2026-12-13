@@ -737,6 +737,9 @@ test.each(['ltr', 'rtl'])('keeps compact picker controls inside physical safe ar
   expect([field.left, field.right, field.top]).toEqual([169, 633, 73]);
   const list = bounds('list');
   expect([list.left, list.right, list.bottom]).toEqual([153, 649, 391]);
+  const clip = root.querySelector('.list-wrapper')!.getBoundingClientRect();
+  expect(clip.top).toBe(list.top);
+  expect(clip.top - field.bottom).toBe(12);
 
   await userEvent.fill(search('Search'), 'Workshop');
   await userEvent.keyboard('{End}');
