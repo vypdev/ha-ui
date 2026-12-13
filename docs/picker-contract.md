@@ -79,6 +79,13 @@ if you want a preview. This accepts the kit's bounded SVG path grammar.
 The renderer places that string in the `d` attribute of a decorative path.
 All labels are literal text.
 
+Pass `suggestedIcons: ['mdi:lightbulb', 'mdi:door']` to an icon picker to
+show suggestions in that order. The remaining catalog appears underneath
+in identifier order. Searching shows one list from the full supplied catalog.
+An identifier supplied only as a suggestion remains selectable while the
+search is empty. Set `labels.suggestedIcons` and `labels.allIcons` to
+translate the section headings.
+
 For editors that accept typed icon values, use
 `iconPickerState({label: 'Icon', allowCustomValue: true, options})`.
 The last search result offers the entered text, such as `local:porch`

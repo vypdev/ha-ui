@@ -30,6 +30,8 @@ export interface PickerLabels {
   readonly customColor?: string;
   readonly addArea?: string;
   readonly addAreaSuggestion?: string;
+  readonly suggestedIcons?: string;
+  readonly allIcons?: string;
 }
 
 export interface PickerState<Kind extends PickerKind = PickerKind> {
@@ -45,6 +47,7 @@ export interface PickerState<Kind extends PickerKind = PickerKind> {
   readonly clearable?: boolean;
   readonly allowCustomValue?: boolean;
   readonly allowAddArea?: boolean;
+  readonly suggestedIcons?: readonly string[];
 }
 
 export type PickerIntent = Readonly<
@@ -65,7 +68,7 @@ export class PickerInputError extends Error {
   }
 }
 
-type DefaultLabels = Required<Omit<PickerLabels, 'customColor' | 'addArea' | 'addAreaSuggestion'>>;
+type DefaultLabels = Required<Omit<PickerLabels, 'customColor' | 'addArea' | 'addAreaSuggestion' | 'suggestedIcons' | 'allIcons'>>;
 const english: DefaultLabels = {
   placeholder: 'Choose an option', search: 'Search', clearSearch: 'Clear search', clear: 'Clear selection', close: 'Close',
   empty: 'No options available', noMatches: 'No matching options', unavailable: 'Unavailable', missing: 'Missing from the list',
@@ -83,8 +86,9 @@ const identifiers: Record<Exclude<PickerKind, 'generic'>, RegExp> = {
   icon: /^[A-Za-z0-9_-]+:[A-Za-z0-9_-]+$/u,
   color: /^(?:[a-z][a-z0-9_-]*|#[0-9a-f]{6})$/iu,
 };
-const stateKeys = ['label', 'description', 'locale', 'value', 'options', 'labels', 'disabled', 'required', 'clearable', 'allowCustomValue', 'allowAddArea'];
+const stateKeys = ['label', 'description', 'locale', 'value', 'options', 'labels', 'disabled', 'required', 'clearable', 'allowCustomValue', 'allowAddArea', 'suggestedIcons'];
 const validatedOptions = new WeakMap<object, PickerKind>();
+const validatedSuggestions = new WeakSet<readonly string[]>();
 const colorOptions = [paletteOptions(false), paletteOptions(true)].map(options => entries('color', options));
 
 function record(raw: unknown, keys: readonly string[]): Record<string, unknown> {
@@ -136,7 +140,7 @@ function flag(raw: unknown): boolean {
   return raw;
 }
 
-function pickerLabels(raw: unknown, language: string, kind: PickerKind, title: string, customIcon: boolean): PickerLabels {
+function pickerLabels(raw: unknown, language: string, kind: PickerKind, title: string, customIcon: boolean, suggestions: boolean): PickerLabels {
   const isSpanish = language === 'es';
   const defaults = isSpanish ? spanish : english;
   const color = kind === 'color';
@@ -144,6 +148,7 @@ function pickerLabels(raw: unknown, language: string, kind: PickerKind, title: s
   const keys = Object.keys(defaults);
   if (color) keys.push('customColor');
   if (area) keys.push('addArea', 'addAreaSuggestion');
+  if (kind === 'icon') keys.push('suggestedIcons', 'allIcons');
   const values = record(raw, keys);
   const read = (key: keyof DefaultLabels, fallback = defaults[key]) => label(Object.hasOwn(values, key) ? values[key] : fallback, 192);
   const placeholder = kind === 'entity' ? (entityPlaceholders[language] ?? entityPlaceholders.en)
@@ -157,6 +162,10 @@ function pickerLabels(raw: unknown, language: string, kind: PickerKind, title: s
     noMatches: color && !Object.hasOwn(values, 'noMatches')
       ? (isSpanish ? 'No se encontraron colores coincidentes' : 'No matching colors found') : read('noMatches'),
     unavailable: read('unavailable'), missing: read('missing'),
+    ...(suggestions || Object.hasOwn(values, 'suggestedIcons') || Object.hasOwn(values, 'allIcons') ? {
+      suggestedIcons: label(values.suggestedIcons ?? (isSpanish ? 'Sugeridos' : 'Suggested'), 192),
+      allIcons: label(values.allIcons ?? (isSpanish ? 'Todos los iconos' : 'All icons'), 192),
+    } : {}),
     ...(color ? {customColor: label(values.customColor ?? (isSpanish ? 'Color personalizado' : 'Custom color'), 192)} : {}),
     ...(area ? {
       addArea: label(values.addArea ?? (isSpanish ? 'Añade una nueva área…' : 'Add new area…'), 192),
@@ -194,10 +203,19 @@ function entries(kind: PickerKind, raw: unknown): readonly PickerOption[] {
   return options;
 }
 
+function iconSuggestions(raw: unknown): readonly string[] {
+  if (Array.isArray(raw) && validatedSuggestions.has(raw)) return raw;
+  const suggestions = list(raw, 15_000, value => id('icon', value));
+  if (new Set(suggestions).size !== suggestions.length) throw new PickerInputError();
+  validatedSuggestions.add(suggestions);
+  return suggestions;
+}
+
 function parse<Kind extends PickerKind>(kind: Kind, raw: unknown): PickerState<Kind> {
   const {kind: supplied = kind, label: title, description = '', locale = 'en', value = null, options,
-    labels = {}, disabled = false, required = false, clearable, allowCustomValue, allowAddArea} = record(raw, ['kind', ...stateKeys]);
-  if (supplied !== kind || (allowCustomValue !== undefined && kind !== 'icon') || (allowAddArea !== undefined && kind !== 'area')) throw new PickerInputError();
+    labels = {}, disabled = false, required = false, clearable, allowCustomValue, allowAddArea, suggestedIcons} = record(raw, ['kind', ...stateKeys]);
+  if (supplied !== kind || (kind !== 'icon' && (allowCustomValue !== undefined || suggestedIcons !== undefined))
+    || (allowAddArea !== undefined && kind !== 'area')) throw new PickerInputError();
   let language: Intl.Locale;
   try {
     language = new Intl.Locale(label(locale, 48));
@@ -212,10 +230,12 @@ function parse<Kind extends PickerKind>(kind: Kind, raw: unknown): PickerState<K
   return Object.freeze({
     kind, label: fieldLabel, description: label(description, 384, true), locale: language.toString(),
     value: selection, options: entries(kind, options === undefined ? defaults : options),
-    labels: pickerLabels(labels, language.language, kind, fieldLabel, allowCustomValue === true), disabled: flag(disabled), required: flag(required),
+    labels: pickerLabels(labels, language.language, kind, fieldLabel, allowCustomValue === true, suggestedIcons !== undefined),
+    disabled: flag(disabled), required: flag(required),
     ...(clearable === undefined ? {} : {clearable: flag(clearable)}),
     ...(allowCustomValue === undefined ? {} : {allowCustomValue: flag(allowCustomValue)}),
     ...(allowAddArea === undefined ? {} : {allowAddArea: flag(allowAddArea)}),
+    ...(suggestedIcons === undefined ? {} : {suggestedIcons: iconSuggestions(suggestedIcons)}),
   });
 }
 

@@ -11,7 +11,14 @@ export interface PickerIndex {
   readonly locale: string;
   readonly entries: readonly PickerSearchEntry[];
   readonly unfilteredRowCount: number;
+  readonly iconSections?: {
+    readonly suggested: readonly PickerOption[];
+    readonly catalog: readonly PickerOption[];
+  };
 }
+
+type IconSection = 'suggestedIcons' | 'allIcons';
+export const minIconSectionHeight = 24;
 
 export function customIconOption(index: PickerIndex, query: string): PickerOption | undefined {
   const value = query.trim();
@@ -23,6 +30,7 @@ export function customIconOption(index: PickerIndex, query: string): PickerOptio
 
 interface PickerGroupRow {
   readonly group: string;
+  readonly iconSection?: IconSection;
   readonly offset: number;
   readonly height: number;
 }
@@ -30,6 +38,7 @@ interface PickerGroupRow {
 export interface PickerOptionRow {
   readonly option: PickerOption;
   readonly customIcon?: true;
+  readonly iconSection?: IconSection;
   readonly offset: number;
   readonly height: number;
   readonly position: number;
@@ -57,15 +66,29 @@ function fold(value: string, locale: string): string {
   return value.toLocaleLowerCase(locale).normalize('NFD').replace(/\p{M}/gu, '').trim().replace(/\s+/gu, ' ');
 }
 
+const iconOrder = new Intl.Collator(undefined, {sensitivity: 'accent', numeric: true});
+
+function iconSections(options: readonly PickerOption[], suggestions: readonly string[]): NonNullable<PickerIndex['iconSections']> {
+  const catalog = new Map(options.map(option => [option.id, option]));
+  const suggested = suggestions.map(id => {
+    const option = catalog.get(id);
+    catalog.delete(id);
+    return option ?? {id, label: id, description: '', group: '', keywords: [], iconPath: null, disabled: false, unavailable: false};
+  });
+  return {suggested, catalog: [...catalog.values()].sort((a, b) => iconOrder.compare(a.id, b.id))};
+}
+
 export function pickerIndex(state: PickerState): PickerIndex {
   const {kind, locale, options} = state;
   const value = state.value;
   const choices = kind === 'color' && value?.startsWith('#') && !options.some(option => option.id === value)
     ? [...options, colorPickerOption(value)] : options;
+  const sections = state.suggestedIcons?.length ? iconSections(options, state.suggestedIcons) : undefined;
   const groups = new Set(choices.map(({group}) => group));
   groups.delete('');
+  const unfilteredRowCount = sections ? sections.suggested.length + sections.catalog.length + 2 : choices.length + groups.size;
   return {
-    kind, locale, unfilteredRowCount: choices.length + groups.size, entries: choices.map(option => {
+    kind, locale, unfilteredRowCount, ...(sections ? {iconSections: sections} : {}), entries: choices.map(option => {
       const id = fold(option.id, locale);
       const name = fold(option.label, locale);
       const description = fold(option.description, locale);
@@ -76,40 +99,56 @@ export function pickerIndex(state: PickerState): PickerIndex {
   };
 }
 
-const iconOrder = new Intl.Collator(undefined, {sensitivity: 'accent', numeric: true});
-
-function iconRank(item: PickerSearchEntry, identifier: string, query: string, tokens: readonly string[]): number {
+function indexIcon(entry: PickerSearchEntry) {
+  const id = entry.option.id.toLowerCase();
+  const name = id.slice(id.indexOf(':') + 1);
   // Applications can supply friendly names and supporting text alongside catalog identifiers.
-  const friendlyName = item.name === item.id ? '' : item.name;
+  const friendlyName = entry.name === entry.id ? '' : entry.name;
+  const supporting = friendlyName || entry.group || entry.description
+    ? [entry.id, friendlyName, entry.group, entry.description, ...entry.keywords] : undefined;
+  return {entry, id, name, friendlyName, supporting, parts: name.split('-'),
+    aliases: entry.option.keywords.map(keyword => keyword.toLowerCase())};
+}
+
+const indexedIcons = new WeakMap<readonly PickerSearchEntry[], readonly ReturnType<typeof indexIcon>[]>();
+
+function iconRank(icon: ReturnType<typeof indexIcon>, identifier: string, query: string, tokens: readonly string[]): number {
+  const {entry, id, name, parts, aliases, friendlyName, supporting} = icon;
   if (friendlyName && query) {
-    if (item.id === identifier || friendlyName === query) return 0;
+    if (entry.id === identifier || friendlyName === query) return 0;
     if (friendlyName.startsWith(query)) return 1;
   }
-  const id = item.option.id.toLowerCase();
-  const name = id.slice(id.indexOf(':') + 1);
-  const parts = name.split('-');
   if (parts.includes(identifier)) return 2;
-  const aliases = item.option.keywords.map(keyword => keyword.toLowerCase());
   if (name === identifier || aliases.includes(identifier)) return 3;
   if (id.includes(identifier)) return 4;
   if (aliases.some(alias => alias.includes(identifier))) return 5;
-  if (!tokens.length || !(friendlyName || item.group || item.description)) return -1;
-  const fields = [item.id, friendlyName, item.group, item.description, ...item.keywords];
-  return tokens.every(token => fields.some(field => field.includes(token))) ? 6 : -1;
+  return supporting && tokens.length && tokens.every(token => supporting.some(field => field.includes(token))) ? 6 : -1;
 }
 
-export function pickerView(index: PickerIndex, value: string, custom?: PickerOption, addArea = false): PickerView {
+function searchIcons(entries: readonly PickerSearchEntry[], identifier: string, query: string): PickerSearchEntry[] {
+  let icons = indexedIcons.get(entries);
+  if (!icons) {
+    icons = entries.map(indexIcon).sort((a, b) => iconOrder.compare(a.entry.option.id, b.entry.option.id));
+    indexedIcons.set(entries, icons);
+  }
+  const tokens = query ? query.split(' ') : [];
+  const ranks: PickerSearchEntry[][] = [[], [], [], [], [], [], []];
+  for (const icon of icons) {
+    const rank = iconRank(icon, identifier, query, tokens);
+    if (rank >= 0) ranks[rank].push(icon.entry);
+  }
+  return ranks.flat();
+}
+
+export function pickerView(index: PickerIndex, value: string, custom?: PickerOption, addArea = false,
+  iconSectionHeight = minIconSectionHeight): PickerView {
   const query = fold(value, index.locale);
+  const searching = value.trim() !== '';
+  const sections = index.iconSections;
   let entries = index.entries;
   if (index.kind === 'icon') {
     const identifier = value.trim().toLowerCase().replace(/\s+/gu, '-');
-    if (identifier) {
-      const tokens = query ? query.split(' ') : [];
-      entries = entries.map(entry => ({entry, rank: iconRank(entry, identifier, query, tokens)}))
-        .filter(match => match.rank >= 0)
-        .sort((a, b) => a.rank - b.rank || iconOrder.compare(a.entry.option.id, b.entry.option.id))
-        .map(match => match.entry);
-    }
+    if (identifier) entries = searchIcons(entries, identifier, query);
   } else if (query) {
     entries = searchPickerEntries(entries, index.kind, query);
   }
@@ -117,30 +156,42 @@ export function pickerView(index: PickerIndex, value: string, custom?: PickerOpt
   const customIcon = index.kind === 'icon' ? custom : undefined;
   const emptyBeforeActions = matches.length === 0 && (addArea || (index.kind !== 'icon' && custom !== undefined));
   if (custom && index.kind !== 'icon' && !matches.some(option => option.id === custom.id)) matches.push(custom);
-  const groups = new Map<string, PickerOption[]>();
-  for (const option of matches) {
-    const bucket = groups.get(option.group);
-    if (bucket) bucket.push(option);
-    else groups.set(option.group, [option]);
-  }
   const rows: PickerRow[] = [], selectable: PickerSelectableRow[] = [];
   const detailedRowHeight = index.kind === 'color' || index.kind === 'generic' ? 65.6 : 64;
   let offset = 0, position = 0;
-  const addOption = (option: PickerOption, syntheticIcon?: true) => {
+  const addOption = (option: PickerOption, meta?: Pick<PickerOptionRow, 'customIcon' | 'iconSection'>) => {
     const height = option.floor ? 65.6 : option.description || option.unavailable ? detailedRowHeight : 48;
-    const row = {option, offset, height, position: ++position, ...(syntheticIcon ? {customIcon: syntheticIcon} : {})};
+    const row = {option, offset, height, position: ++position, ...meta};
     rows.push(row);
     if (!option.disabled) selectable.push(row);
     offset += row.height;
   };
-  for (const [group, options] of groups) {
-    if (group) {
-      rows.push({group, offset, height: 32});
-      offset += 32;
+  const addGroup = (group: string, height: number, iconSection?: IconSection) => {
+    rows.push({group, offset, height, ...(iconSection ? {iconSection} : {})});
+    offset += height;
+  };
+  if (sections) {
+    if (searching) {
+      for (const option of matches) addOption(option);
+    } else {
+      addGroup('', iconSectionHeight, 'suggestedIcons');
+      for (const option of sections.suggested) addOption(option, {iconSection: 'suggestedIcons'});
+      addGroup('', iconSectionHeight, 'allIcons');
+      for (const option of sections.catalog) addOption(option, {iconSection: 'allIcons'});
     }
-    for (const option of options) addOption(option);
+  } else {
+    const groups = new Map<string, PickerOption[]>();
+    for (const option of matches) {
+      const bucket = groups.get(option.group);
+      if (bucket) bucket.push(option);
+      else groups.set(option.group, [option]);
+    }
+    for (const [group, options] of groups) {
+      if (group) addGroup(group, 32);
+      for (const option of options) addOption(option);
+    }
   }
-  if (customIcon) addOption(customIcon, true);
+  if (customIcon) addOption(customIcon, {customIcon: true});
   if (addArea) {
     const name = value.trim();
     const folded = name.toLowerCase();

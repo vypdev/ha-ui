@@ -845,6 +845,58 @@ test('accepts a bounded custom icon as an app-owned value and preserves focus on
   expect(fetch).not.toHaveBeenCalled();
 });
 
+test('shows localized icon sections until the catalog is filtered', async () => {
+  const state = iconPickerState({label: 'Icono', locale: 'es', value: 'local:porch', suggestedIcons: ['mdi:lamp', 'local:porch'], options: [
+    {id: 'mdi:lamp', label: 'Lámpara', iconPath}, {id: 'mdi:lock', label: 'Cerradura'},
+  ]});
+  const element = await mount(state, 390, 723);
+  const root = element.shadowRoot!;
+  const titles = () => [...root.querySelectorAll('.group-title')].map(title => title.textContent.trim());
+  const customFontMetrics = document.createElement('style');
+  customFontMetrics.textContent = '.list .group-title[data-icon-section] {line-height: 20px;}';
+  root.append(customFontMetrics);
+  await expect.element(trigger('Icono')).toHaveAccessibleName('Icono local:porch');
+  const vetoClear = vi.fn((event: CustomEvent) => event.preventDefault());
+  element.addEventListener('ha-picker-request', vetoClear, {once: true});
+  await button('Borrar selección').click();
+  expect(vetoClear).toHaveBeenCalledOnce();
+  expect(element.state?.value).toBe('local:porch');
+  await trigger('Icono').click();
+  expect(titles()).toEqual(['Sugeridos', 'Todos los iconos']);
+  expect(root.querySelector('[data-icon-section]')!.getBoundingClientRect().height).toBe(28);
+  await expect.element(match('Lámpara')).toHaveAccessibleDescription('Sugeridos');
+  await expect.element(match('Cerradura')).toHaveAccessibleDescription('Todos los iconos');
+  const input = search();
+  await userEvent.fill(input, 'local');
+  await expect.element(page.getByRole('status')).toHaveTextContent('No hay coincidencias');
+  expect(titles()).toEqual([]);
+  await button('Borrar búsqueda').click();
+  await expect.element(match('local:porch')).toHaveAttribute('aria-selected', 'true');
+  element.state = iconPickerState({...state, suggestedIcons: ['mdi:lock'], labels: {...state.labels, suggestedIcons: 'Favoritos'}});
+  await expect.poll(titles).toEqual(['Favoritos', 'Todos los iconos']);
+  await expect.element(match('local:porch')).not.toBeInTheDocument();
+});
+
+test('aligns a suggested icon at the end of the scroller on opening and after clearing search', async () => {
+  const options = Array.from({length: 24}, (_, index) => ({id: 'mdi:sample-'+index, label: 'Icon '+index}));
+  const value = 'mdi:sample-16';
+  const element = await mount(iconPickerState({label: 'Icon', value, suggestedIcons: options.slice(0, 20).map(option => option.id), options}), 412, 514);
+  const root = element.shadowRoot!;
+  const listBottomGap = () => {
+    const row = root.querySelector('.option[aria-selected="true"]');
+    const list = root.querySelector('.list');
+    return row && list ? list.getBoundingClientRect().bottom - row.getBoundingClientRect().bottom : Infinity;
+  };
+  await trigger('Icon').click();
+  await expect.poll(listBottomGap).toBeCloseTo(0, 1);
+  const input = search('Search');
+  await userEvent.fill(input, 'mdi:sample-23');
+  await expect.element(match('Icon 23')).toBeVisible();
+  await button('Clear search').click();
+  await expect.poll(listBottomGap).toBeCloseTo(0, 1);
+  expect(root.activeElement).toBe(input.element());
+});
+
 test('closes anchored panels when focus leaves and keeps the accepted value or composed query intact', async () => {
   const element = await mount(entity({value: 'sensor.meter'}));
   const root = element.shadowRoot!;
