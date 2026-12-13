@@ -3,7 +3,7 @@ import {repeat} from 'lit/directives/repeat.js';
 import {styleMap} from 'lit/directives/style-map.js';
 import {areaPickerAddRequest, isIconPickerIdentifier, pickerColorCss, pickerIntent, pickerState, type AreaPickerAddRequest, type PickerIntent, type PickerOption, type PickerState} from '../picker-contracts.js';
 import {opaqueCssColor as opaquePickerColor} from '../opaque-css-color.js';
-import {colorPickerOption, customIconOption, minIconSectionHeight, pickerIndex, pickerView, pickerWindow, type PickerIndex, type PickerRow, type PickerSelectableRow, type PickerView} from '../picker-view.js';
+import {colorPickerOption, customIconOption, minIconSectionHeight, pickerIndex, pickerView, pickerWindow, type PickerIndex, type PickerOptionRow, type PickerRow, type PickerSelectableRow, type PickerView} from '../picker-view.js';
 import {markComponent, registerComponent} from './registration.js';
 import {scrollFadeStyles, scrollFadeThreshold, updateScrollFades} from './scroll-fades.js';
 import {SelectionPopup} from './selection-popup.js';
@@ -290,7 +290,7 @@ export class HaPicker extends LitElement {
   #scroll = 0;
   #height = defaultViewportHeight;
   #iconSectionHeight: number = minIconSectionHeight;
-  #pendingScroll?: 'restore' | 'reveal';
+  #pendingScroll?: 'restore' | 'reveal' | 'pin';
   #pageRange?: {start: number; end: number; count: number};
   #sheetSwipe = new SelectionSheetSwipe(() => this.#close());
   #releaseSheetScroll?: () => void;
@@ -327,6 +327,29 @@ export class HaPicker extends LitElement {
     return this.shadowRoot!.querySelector('.list');
   }
 
+  get #usesNativeSelection(): boolean {
+    const {kind} = this.#state!;
+    return kind === 'entity' || kind === 'area' || kind === 'icon';
+  }
+
+  get #usesVirtualPages(): boolean {
+    // The full catalog sets the list mode, even when the query matches a few rows.
+    const count = this.#index!.unfilteredRowCount + Number(this.#state!.allowAddArea === true) + Number(this.#compact);
+    return count > maxPlainListItems;
+  }
+
+  #selectedRow(): PickerOptionRow | undefined {
+    const {value} = this.#state!;
+    if (value === null) return;
+    return this.#view!.rows.find((row): row is PickerOptionRow => 'option' in row && row.option.id === value);
+  }
+
+  #initialActiveIndex(): number {
+    if (!this.#usesNativeSelection || this.#query.trim()) return -1;
+    const row = this.#selectedRow();
+    return row && this.#view!.rows[0] !== row ? this.#view!.selectable.indexOf(row) : -1;
+  }
+
   focus(options?: FocusOptions): void {this.#trigger?.focus(options);}
 
   disconnectedCallback(): void {
@@ -357,12 +380,7 @@ export class HaPicker extends LitElement {
       this.#pendingScroll = 'restore';
       this.requestUpdate();
     }, {signal: this.#layout.signal});
-    this.#filter('');
-    if (this.#active < 0) {
-      const index = this.#view!.selectable.findIndex(row => 'option' in row && row.option.id === this.#state!.value);
-      if (index >= 0) this.#move(index);
-    }
-    this.requestUpdate();
+    this.#filter('', true);
   }
 
   #closeSurface(): void {
@@ -434,6 +452,14 @@ export class HaPicker extends LitElement {
       // Include the divider if bringing the option into view will show it.
       const revealBottom = bottom + (bottom > scrollFadeThreshold ? scrollDividerWidth : 0);
       scroll = Math.min(offset, Math.max(scroll, revealBottom));
+    } else if (this.#pendingScroll === 'pin') {
+      const row = this.#selectedRow();
+      if (row) {
+        const alignment = row.iconSection === 'suggestedIcons' ? 1 : 0.5;
+        scroll = row.offset + (row.height - list.clientHeight - list.clientTop) * alignment;
+        if (scroll > scrollFadeThreshold) scroll += scrollDividerWidth * alignment;
+        scroll = Math.max(0, scroll);
+      }
     }
     list.scrollTop = scroll;
     if (list.scrollTop < scroll) {
@@ -459,7 +485,7 @@ export class HaPicker extends LitElement {
     }
   }
 
-  #filter(query: string): void {
+  #filter(query: string, opening = false): void {
     this.#query = query;
     const custom = this.#state!.allowCustomValue ? customIconOption(this.#index!, query) : this.#customColor(query);
     this.#view = pickerView(this.#index!, query, custom, this.#state!.allowAddArea, this.#iconSectionHeight);
@@ -468,10 +494,12 @@ export class HaPicker extends LitElement {
     this.#scroll = 0;
     this.#pendingScroll = 'restore';
     if (query.trim()) this.#move(0);
-    else if (this.#index!.iconSections) {
-      const selected = this.#view.selectable.findIndex(row =>
-        'option' in row && row.iconSection === 'suggestedIcons' && row.option.id === this.#state!.value);
-      if (selected >= 0) this.#move(selected);
+    else if (this.#usesNativeSelection) {
+      if (opening || this.#usesVirtualPages) this.#pendingScroll = 'pin';
+    } else if (opening) {
+      const selected = this.#selectedRow();
+      const index = selected ? this.#view.selectable.indexOf(selected) : -1;
+      if (index >= 0) this.#move(index);
     }
     this.requestUpdate();
   }
@@ -508,9 +536,7 @@ export class HaPicker extends LitElement {
   }
 
   #syncPageRange(list: HTMLElement): void {
-    // The full catalog sets the list mode, even when the query matches a few rows.
-    const fullCount = this.#index!.unfilteredRowCount + Number(this.#state!.allowAddArea === true) + Number(this.#compact);
-    if (fullCount <= maxPlainListItems) return;
+    if (!this.#usesVirtualPages) return;
 
     const view = this.#view!;
     const {scrollTop, clientHeight} = list;
@@ -558,8 +584,12 @@ export class HaPicker extends LitElement {
       this.#close();
     } else if (key === 'ArrowDown' || key === 'ArrowUp') {
       event.preventDefault();
-      const step = key === 'ArrowDown' ? 1 : -1;
-      this.#move(this.#active < 0 && step < 0 ? this.#view!.selectable.length - 1 : this.#active + step);
+      if (this.#active < 0) {
+        if (key === 'ArrowDown') this.#move(Math.max(0, this.#initialActiveIndex()));
+        else if (!this.#usesNativeSelection) this.#move(this.#view!.selectable.length - 1);
+      } else {
+        this.#move(this.#active + (key === 'ArrowDown' ? 1 : -1));
+      }
     } else if (key === 'PageDown' || key === 'PageUp') {
       event.stopPropagation();
       event.preventDefault();
@@ -568,7 +598,7 @@ export class HaPicker extends LitElement {
       this.#move(key === 'Home' ? 0 : this.#view!.selectable.length - 1);
     } else if (key === 'Enter') {
       const {count, selectable} = this.#view!;
-      const option = selectable[this.#active] ?? (count === 1 ? selectable[0] : undefined);
+      const option = selectable[this.#active] ?? (count === 1 ? selectable[0] : selectable[this.#initialActiveIndex()]);
       if (!option) return;
       event.preventDefault();
       this.#activate(option);
