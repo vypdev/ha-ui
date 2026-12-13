@@ -271,6 +271,10 @@ packages:
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
     os: [darwin]
 
+  fuse.js@7.5.0:
+    resolution: {integrity: sha512-sQtrEfA+ez/3G0cCZecF70oqpCRttCexYUG4mUrtWL49ULUzUyxokt5kyqwtKzj1270RaKih+hcP3qLcumccow==}
+    engines: {node: '>=10'}
+
   is-reference@3.0.3:
     resolution: {integrity: sha512-ixkJoqQvAP88E6wLydLGGqCJsrFUnqoH6HnaczB8XmDH1oaWU+xxdptvikTgaEhtZ53Ky6YXiBuUI2WXLMCwjw==}
 
@@ -591,6 +595,7 @@ snapshots:
 
   '@vypdev/ha-ui@file:../pack-1/vypdev-ha-ui-0.1.0-next.7.tgz':
     dependencies:
+      fuse.js: 7.5.0
       lit: 3.3.3
 
   acorn@8.19.0: {}
@@ -621,6 +626,8 @@ snapshots:
 
   fsevents@2.3.3:
     optional: true
+
+  fuse.js@7.5.0: {}
 
   is-reference@3.0.3:
     dependencies:

@@ -69,8 +69,10 @@ and `intent`. A canceled selection keeps the picker open. Update state
 after accepting a request.
 
 The search compares identifiers, labels, descriptions, groups and keywords.
-It ignores case and diacritics and prefers exact matches. Icon search also
-matches a name without its namespace. Supply a local 24-unit `iconPath`
+It ignores case and diacritics. Entity, area, generic and color pickers allow
+near matches, rank results by relevance and require every search term to
+match. An exact entity identifier appears first. Icon search matches a name
+without its namespace. Supply a local 24-unit `iconPath`
 if you want a preview. This accepts the kit's bounded SVG path grammar.
 The renderer places that string in the `d` attribute of a decorative path.
 All labels are literal text.
