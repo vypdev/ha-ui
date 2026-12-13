@@ -202,9 +202,12 @@ export class HaPicker extends LitElement {
     }
     @media (max-height: 1000px) {.popup {--_picker-popup-height: 400px;}}
     dialog .list-wrapper {flex: 1;}
-    /* Clip the scrolling layer from the options edge, below the search margin. */
     dialog .search + .list-wrapper {overflow: hidden; overscroll-behavior: contain;}
     dialog .search + .list-wrapper > .list {overscroll-behavior: auto;}
+    /* Clip icon sections below the search margin so their heading text aligns at fractional densities. */
+    dialog .search:has(+ .list-wrapper:not([data-icon-sections])) {margin-block-end: 0;}
+    dialog .search + .list-wrapper:not([data-icon-sections]) {padding-block-start: var(--_picker-search-gap);}
+    dialog .search + .list-wrapper:not([data-icon-sections]) > .fade-top {inset-block-start: var(--_picker-search-gap);}
     dialog .list:not([data-filtered]) {padding-block-end: max(var(--ha-space-8, 32px), var(--_sheet-safe-bottom));}
     ${scrollFadeStyles}
     .group-title {
@@ -656,6 +659,7 @@ export class HaPicker extends LitElement {
     const active = view.selectable[this.#active];
     const first = shown[0], last = shown[shown.length - 1];
     const searching = this.#query.trim() !== '';
+    const iconSections = !searching && this.#index!.iconSections !== undefined;
     return html`
       ${this.#compact ? html`<button class="sheet-close" type="button" aria-label=${state.labels.close} @click=${() => this.#close()}></button>` : nothing}
       <div class="search" part="search">
@@ -672,7 +676,7 @@ export class HaPicker extends LitElement {
         ${glyph(searching ? paths.search : paths.empty)}
         <span>${searching ? state.labels.noMatches : state.labels.empty}</span>
       </p>` : nothing}
-      ${first ? html`<div class="list-wrapper scroll-fades">
+      ${first ? html`<div class="list-wrapper scroll-fades" ?data-icon-sections=${iconSections}>
         <div class="list" part="list" id="picker-options" role="listbox" aria-label=${state.label} ?data-filtered=${searching} @scroll=${this.#onScroll}>
           <div aria-hidden="true" style=${styleMap({blockSize: `${first.offset}px`})}></div>
           ${repeat(shown, row => 'group' in row ? (row.iconSection ?? `group/${row.group}`)

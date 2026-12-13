@@ -738,8 +738,8 @@ test.each(['ltr', 'rtl'])('keeps compact picker controls inside physical safe ar
   const list = bounds('list');
   expect([list.left, list.right, list.bottom]).toEqual([153, 649, 391]);
   const clip = root.querySelector('.list-wrapper')!.getBoundingClientRect();
-  expect(clip.top).toBe(list.top);
-  expect(clip.top - field.bottom).toBe(12);
+  expect(clip.top).toBe(field.bottom);
+  expect(list.top - clip.top).toBe(12);
 
   await userEvent.fill(search('Search'), 'Workshop');
   await userEvent.keyboard('{End}');
@@ -899,10 +899,16 @@ test('shows localized icon sections until the catalog is filtered', async () => 
   expect(element.state?.value).toBe('local:porch');
   await trigger('Icono').click();
   expect(titles()).toEqual(['Sugeridos', 'Todos los iconos']);
+  const clipTop = () => root.querySelector('.list-wrapper')!.getBoundingClientRect().top;
+  const searchBottom = root.querySelector('.search')!.getBoundingClientRect().bottom;
+  expect(clipTop() - searchBottom).toBe(12);
   expect(root.querySelector('[data-icon-section]')!.getBoundingClientRect().height).toBe(28);
   await expect.element(match('Lámpara')).toHaveAccessibleDescription('Sugeridos');
   await expect.element(match('Cerradura')).toHaveAccessibleDescription('Todos los iconos');
   const input = search();
+  await userEvent.fill(input, 'cerradura');
+  await expect.element(match('Cerradura')).toBeVisible();
+  expect(clipTop()).toBe(searchBottom);
   await userEvent.fill(input, 'local');
   await expect.element(page.getByRole('status')).toHaveTextContent('No hay coincidencias');
   expect(titles()).toEqual([]);
