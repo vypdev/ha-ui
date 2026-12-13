@@ -551,6 +551,59 @@ test('withdraws the area creation action from a live list and ignores its old ro
   expect(element.state?.value).toBeNull();
 });
 
+test('keeps entity IDs in the matching options and contextual descriptions in the field', async () => {
+  const option = {id: 'sensor.meter', label: 'Meter', description: 'sensor.meter', iconPath};
+  const state = entityPickerState({label: 'Entity', value: option.id, options: [option]});
+  const element = await mount(state, 390, 723);
+  const control = trigger('Entity');
+  await expect.element(control).toHaveAccessibleName('Entity Meter');
+  const icon = control.element().querySelector('svg')!;
+  expect(getComputedStyle(icon).marginInlineStart).toBe('4px');
+  await control.click();
+  await search('Search').fill(option.id);
+  await expect.element(page.getByRole('option', {name: 'Meter sensor.meter'})).toBeVisible();
+  await userEvent.keyboard('{Escape}');
+  element.state = entityPickerState({...state, options: [{...option, description: 'Kitchen'}]});
+  await expect.element(control).toHaveAccessibleName('Entity Meter Kitchen');
+});
+
+test('places the required marker in the field and retains a disabled registry warning', async () => {
+  const state = entityPickerState({label: 'Entity', required: true});
+  const element = await mount(state, 390, 723);
+  const root = element.shadowRoot!;
+  const label = root.querySelector('#picker-label')!;
+  const mark = root.querySelector<HTMLElement>('.placeholder .required')!;
+  expect(label.textContent).toBe('Entity');
+  expect(mark.textContent).toBe('*');
+  expect(getComputedStyle(mark).color).toBe(getComputedStyle(mark.parentElement!).color);
+
+  element.style.setProperty('--ha-color-fill-warning-quiet-resting', '#fff0e4');
+  element.style.setProperty('--mdc-text-field-disabled-ink-color', '#a0a0a0');
+  element.state = entityPickerState({...state, value: 'sensor.removed', disabled: true});
+  await element.updateComplete;
+  const control = trigger('Entity');
+  await expect.element(control).toBeDisabled();
+  expect(root.querySelector('.required')).toBeNull();
+  expect(root.querySelector('.icon-button')).toBeNull();
+  expect(getComputedStyle(label).color).toBe('rgb(160, 160, 160)');
+  const field = root.querySelector<HTMLElement>('[part=field]')!;
+  expect(getComputedStyle(field).backgroundColor).toBe('rgb(255, 240, 228)');
+  expect(getComputedStyle(field).opacity).toBe('0.5');
+  expect(getComputedStyle(control.element()).opacity).toBe('0.5');
+  field.click();
+  expect(root.querySelector('[part=panel]')).toBeNull();
+  expect(element.state?.value).toBe('sensor.removed');
+
+  element.state = areaPickerState({label: 'Area', value: 'removed', required: true, disabled: true});
+  await element.updateComplete;
+  const areaMark = root.querySelector<HTMLElement>('.overline .required')!;
+  expect(areaMark.textContent).toBe('*');
+  expect(getComputedStyle(areaMark).color).toBe(getComputedStyle(areaMark.parentElement!).color);
+  await expect.element(trigger('Area')).toBeDisabled();
+  await expect.element(trigger('Area')).toHaveAccessibleDescription('removed');
+  expect(getComputedStyle(field).backgroundColor).toBe('rgb(255, 240, 228)');
+});
+
 test('keeps an unknown entity ID visible and restores its label when it reappears', async () => {
   const value = 'sensor.removed';
   const state = entityPickerState({label: 'الكيان', description: 'اختر مستشعرًا', locale: 'ar', value});

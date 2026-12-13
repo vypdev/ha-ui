@@ -58,12 +58,16 @@ to its ID. Until then the picker keeps the accepted selection.
 The value is an ID or `null`. If an accepted ID is missing from the current
 data, the field shows a warning and keeps the accepted value. Entity and
 area pickers use the Home Assistant message in English, Spanish and Arabic.
-The entity ID stays visible. For a missing area, the field keeps the ID in
-its accessible description and displays it on hover.
+The missing entity ID stays visible. When an entity is present, a description
+equal to its ID appears in the results. The selected field shows the name
+and any contextual description. For a missing area, the field keeps the ID
+in its accessible description and displays it on hover.
 Unavailable options show their status and can still be selected. To prevent
 selection, set the option's `disabled` flag. Set `required` to hide the clear
-control and mark the selection as required. Set `clearable: false` to hide
-clear for an optional field, and `disabled` to disable the picker. Application
+control. An empty field marks its prompt as required. A selected area or icon
+marks its inline label when shown. Set `clearable: false` to hide clear for
+an optional field, and `disabled` to disable the picker. Disabled entity and
+area fields keep their warning when the accepted item is missing. Application
 forms can use the accepted state to decide whether to save.
 
 The UI emits a cancelable `ha-picker-request` with `kind`, `value` and

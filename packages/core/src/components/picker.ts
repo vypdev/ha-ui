@@ -83,6 +83,7 @@ export class HaPicker extends LitElement {
     }
     .field[data-missing] {--_field-fill: var(--ha-color-fill-warning-quiet-resting, var(--_surface));}
     .field[data-disabled] {background: var(--ha-color-form-background-disabled, var(--_surface)); opacity: .5; cursor: not-allowed;}
+    :is([data-kind=entity], [data-kind=area]) .field[data-disabled][data-missing] {background: var(--_field-fill);}
     .field::after {
       content: ""; pointer-events: none; position: absolute; inset: auto 0 0;
       block-size: 1px; background: var(--ha-color-border-neutral-loud, var(--_divider));
@@ -92,6 +93,7 @@ export class HaPicker extends LitElement {
       display: block; margin: 0 0 var(--ha-space-2, 8px);
       line-height: normal; overflow-wrap: anywhere;
     }
+    .label[data-disabled] {color: var(--mdc-text-field-disabled-ink-color, rgb(0 0 0 / .6));}
     .overline {
       font-size: .75em; line-height: calc(1.15 * var(--ha-font-size-m, 14px));
       color: var(--mdc-select-label-ink-color, var(--_context));
@@ -108,6 +110,7 @@ export class HaPicker extends LitElement {
     }
     .trigger:focus-visible {outline: none;}
     .trigger:disabled {opacity: 1;}
+    :is([data-kind=entity], [data-kind=area], [data-kind=icon]) .trigger:disabled {opacity: .5;}
     [data-kind=generic] .field[data-disabled] .trigger > :is(.copy, svg) {opacity: .5;}
     .field:not([data-disabled]):hover::before {
       content: ""; position: absolute; inset: 0; z-index: -1;
@@ -129,8 +132,9 @@ export class HaPicker extends LitElement {
     :is([data-kind=entity], [data-kind=area]) .field[data-missing] .detail {
       color: var(--ha-color-on-warning-normal, var(--_context));
     }
-    [data-kind=entity] .field[data-missing] .trigger > svg {margin-inline: 4px;}
+    [data-kind=entity] .trigger > svg {margin-inline: 4px;}
     .required {color: var(--vyp-ha-danger, var(--error-color, #b3261e));}
+    :is([data-kind=entity], [data-kind=area], [data-kind=icon]) .required {color: inherit;}
     .panel {
       --_picker-search-gap: 12px;
       box-sizing: border-box; padding: 0; border: 0; color: inherit; background: var(--_surface);
@@ -619,9 +623,11 @@ export class HaPicker extends LitElement {
     if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) this.#close();
   }
 
-  #detail(option: PickerOption, selectedGenericLabel = false): string {
-    const supportingText = selectedGenericLabel ? '' : option.floor ?? option.description;
-    return [supportingText, option.unavailable ? this.#state!.labels.unavailable : ''].filter(Boolean).join(' · ');
+  #detail(option: PickerOption, inField = false): string {
+    const {kind, labels} = this.#state!;
+    const showDescription = !inField || (kind !== 'generic' && (kind !== 'entity' || option.description !== option.id));
+    const supportingText = showDescription ? option.floor ?? option.description : '';
+    return [supportingText, option.unavailable ? labels.unavailable : ''].filter(Boolean).join(' · ');
   }
 
   #leading(option: PickerOption | undefined, id: string) {
@@ -714,7 +720,7 @@ export class HaPicker extends LitElement {
     const selection = value === null ? undefined : options.find(option => option.id === value);
     const hasColor = kind === 'color' && value !== null && pickerColorCss(value) !== undefined;
     const missing = value !== null && !selection && !hasColor && !allowCustomValue && !suggestedIcons?.includes(value);
-    const detail = selection ? this.#detail(selection, kind === 'generic') : missing ? labels.missing : '';
+    const detail = selection ? this.#detail(selection, true) : missing ? labels.missing : '';
     const missingArea = kind === 'area' && missing;
     const topLabel = kind === 'entity';
     const requiredMark = required ? html` <span aria-hidden="true" class="required">*</span>` : nothing;
@@ -722,7 +728,7 @@ export class HaPicker extends LitElement {
     const nameRefs = value === null && labels.placeholder === label ? 'picker-label' : 'picker-label picker-value';
     const descriptionRefs = [description ? 'picker-description' : '', missingArea ? 'picker-missing-id' : ''].filter(Boolean).join(' ');
     return html`<div lang=${locale} data-kind=${kind}>
-      ${topLabel ? html`<span id="picker-label" class="label">${fieldLabel}</span>` : nothing}
+      ${topLabel ? html`<span id="picker-label" class="label" ?data-disabled=${disabled}>${label}</span>` : nothing}
       <div class="field" part="field" ?data-missing=${missing} ?data-disabled=${disabled} @click=${this.#start}>
         <button type="button" class="trigger" part="trigger" aria-haspopup="dialog" aria-expanded=${this.#open}
           aria-controls=${this.#open ? 'picker-panel' : nothing} aria-labelledby=${nameRefs}
@@ -733,7 +739,7 @@ export class HaPicker extends LitElement {
             ${topLabel ? nothing : html`<span id="picker-label" class="overline" ?hidden=${value === null || !!selection?.floor}>${fieldLabel}</span>`}
             <span class="copy" id="picker-value" title=${missingArea ? value : nothing}>
               <span id=${missingArea ? 'picker-missing-id' : nothing} ?hidden=${missingArea}
-                class=${value === null ? 'placeholder' : ''}>${selection?.label ?? value ?? labels.placeholder}${value === null && !topLabel ? requiredMark : nothing}</span>
+                class=${value === null ? 'placeholder' : ''}>${selection?.label ?? value ?? labels.placeholder}${value === null ? requiredMark : nothing}</span>
               ${detail ? html`<span class="detail">${detail}</span>` : nothing}
             </span>
           </span>
