@@ -166,6 +166,7 @@ test('generic fields keep secondary text in the results and hide clear independe
   await expect.element(button('Time zone')).toBeVisible();
   element.addEventListener('ha-picker-request', event => {element.state = {...element.state!, value: event.detail.value};});
   await button('Time zone').click();
+  expect(root.querySelector('input')!.spellcheck).toBe(false);
   await userEvent.fill(search('Search'), 'Central European');
   await expect.element(match('Madrid Central European Time')).toBeVisible();
   await userEvent.keyboard('{Enter}');
@@ -245,6 +246,7 @@ test('uses the HA field, search and row sizes in the compact sheet and desktop p
   const searchField = root.querySelector('input')!;
   const initialInput = searchField.getBoundingClientRect();
   expect([initialInput.x, initialInput.y, initialInput.width, initialInput.height]).toEqual([43, 65, 292, 38]);
+  expect(searchField.spellcheck).toBe(true);
   expect(getComputedStyle(searchField).paddingInlineStart).toBe('4px');
   expect([...root.querySelectorAll('.option')].map(row => row.getBoundingClientRect().height)).toEqual([48, 64]);
   const list = root.querySelector('.list')!;
