@@ -19,6 +19,10 @@ export interface PickerIndex {
 
 type IconSection = 'suggestedIcons' | 'allIcons';
 export const minIconSectionHeight = 24;
+export const defaultIconSectionHeights: Readonly<Record<IconSection, number>> = {
+  suggestedIcons: minIconSectionHeight,
+  allIcons: minIconSectionHeight,
+};
 
 export function customIconOption(index: PickerIndex, query: string): PickerOption | undefined {
   const value = query.trim();
@@ -141,7 +145,7 @@ function searchIcons(entries: readonly PickerSearchEntry[], identifier: string, 
 }
 
 export function pickerView(index: PickerIndex, value: string, custom?: PickerOption, addArea = false,
-  iconSectionHeight = minIconSectionHeight): PickerView {
+  iconSectionHeights = defaultIconSectionHeights): PickerView {
   const query = fold(value, index.locale);
   const searching = value.trim() !== '';
   const sections = index.iconSections;
@@ -174,9 +178,9 @@ export function pickerView(index: PickerIndex, value: string, custom?: PickerOpt
     if (searching) {
       for (const option of matches) addOption(option);
     } else {
-      addGroup('', iconSectionHeight, 'suggestedIcons');
+      addGroup('', iconSectionHeights.suggestedIcons, 'suggestedIcons');
       for (const option of sections.suggested) addOption(option, {iconSection: 'suggestedIcons'});
-      addGroup('', iconSectionHeight, 'allIcons');
+      addGroup('', iconSectionHeights.allIcons, 'allIcons');
       for (const option of sections.catalog) addOption(option, {iconSection: 'allIcons'});
     }
   } else {
