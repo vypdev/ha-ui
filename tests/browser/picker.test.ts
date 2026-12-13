@@ -409,7 +409,7 @@ test('matches name, description, alias or ID, skips disabled rows and retains st
   await expect.element(popup('Entidad')).toBeVisible();
   expect(element.shadowRoot!.querySelector('.panel')?.matches(':popover-open')).toBe(true);
   expect(element.shadowRoot!.activeElement?.getAttribute('role')).toBe('combobox');
-  expect(element.shadowRoot!.querySelector('input')?.getAttribute('aria-activedescendant')).toBe('option-1');
+  expect(element.shadowRoot!.querySelector('input')?.hasAttribute('aria-activedescendant')).toBe(false);
   await userEvent.keyboard('{End}');
   expect(element.shadowRoot!.querySelector('input')?.getAttribute('aria-activedescendant')).toBe('option-3');
   await userEvent.keyboard('{Home}');
@@ -700,6 +700,13 @@ test('moves by a keyboard page in short lists and skips disabled options', async
     await userEvent.keyboard('{PageUp}');
     expect(active()).toBe('option-1');
     expect(documentKey).not.toHaveBeenCalled();
+    await userEvent.keyboard('{Escape}');
+    await trigger('Item').click();
+    expect(active()).toBeNull();
+    await userEvent.keyboard('{ArrowUp}');
+    expect(active()).toBe('option-12');
+    await userEvent.keyboard('{ArrowUp}');
+    expect(active()).toBe('option-11');
   } finally {
     listener.abort();
   }
@@ -802,7 +809,7 @@ test('virtualizes large icon catalogs and keeps the ARIA active row mounted duri
   expect(list.scrollTop).toBe(0);
   await trigger('Icon').click();
   await trigger('Icon').click();
-  await userEvent.keyboard('{ArrowUp}');
+  await userEvent.keyboard('{End}');
   const input = root.querySelector('input')!;
   const target = root.getElementById(input.getAttribute('aria-activedescendant')!)!;
   expect(target.getAttribute('aria-posinset')).toBe('5000');
@@ -1012,6 +1019,50 @@ test('shows localized icon sections until the catalog is filtered', async () => 
   element.state = iconPickerState({...state, suggestedIcons: ['mdi:lock'], labels: {...state.labels, suggestedIcons: 'Favoritos'}});
   await expect.poll(titles).toEqual(['Favoritos', 'Todos los iconos']);
   await expect.element(match('local:porch')).not.toBeInTheDocument();
+});
+
+test('centers the accepted area and starts keyboard navigation from it after clearing search', async () => {
+  const options = Array.from({length: 72}, (_, index) => ({id: 'area_'+index, label: 'Area '+index, disabled: index === 37}));
+  const state = areaPickerState({label: 'Area', value: 'area_36', options});
+  const element = await mount(state, 412, 514);
+  const root = element.shadowRoot!;
+  const input = search('Search');
+  const currentOption = () => input.element().getAttribute('aria-activedescendant');
+  const centerDifference = () => {
+    const row = root.querySelector('.option[aria-selected="true"]');
+    const list = root.querySelector('.list');
+    if (!row || !list) return Infinity;
+    const {top, bottom} = row.getBoundingClientRect();
+    const viewport = list.getBoundingClientRect();
+    return Math.abs((top + bottom - viewport.top - viewport.bottom) / 2);
+  };
+  const requests = vi.fn();
+  element.addEventListener('ha-picker-request', requests);
+  await trigger('Area').click();
+  await expect.poll(centerDifference).toBeLessThanOrEqual(1);
+  expect(currentOption()).toBeNull();
+  await userEvent.keyboard('{ArrowUp}');
+  expect(currentOption()).toBeNull();
+  await userEvent.keyboard('{ArrowDown}');
+  expect(currentOption()).toBe('option-37');
+  await userEvent.keyboard('{ArrowDown}');
+  expect(currentOption()).toBe('option-39');
+  await userEvent.fill(input, 'Area 10');
+  await expect.element(match('Area 10')).toBeVisible();
+  expect(currentOption()).toBe('option-1');
+  await button('Clear search').click();
+  await expect.poll(centerDifference).toBeLessThanOrEqual(1);
+  expect(currentOption()).toBeNull();
+  await userEvent.keyboard('{Enter}');
+  await expect.element(input).not.toBeInTheDocument();
+  expect(requests).not.toHaveBeenCalled();
+
+  element.state = areaPickerState({...state, value: 'area_0'});
+  await trigger('Area').click();
+  await userEvent.keyboard('{Enter}');
+  await expect.element(input).toBeVisible();
+  await userEvent.keyboard('{ArrowDown}');
+  expect(currentOption()).toBe('option-1');
 });
 
 test('aligns a suggested icon at the end of the scroller on opening and after clearing search', async () => {
