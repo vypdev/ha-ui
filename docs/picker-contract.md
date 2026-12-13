@@ -43,9 +43,10 @@ metadata and continue to use the area ID as the accepted value.
 Set `allowAddArea: true` to show the Home Assistant action for adding an
 area. A new search term supplies a suggested name to the application's
 form. The unfiltered action and a search for an existing area open the
-form with an empty name. Use `labels.addArea` and
-`labels.addAreaSuggestion` to translate the action. In a suggestion label,
-`{name}` is replaced by the literal search text.
+form with an empty name. English, Spanish and Arabic use the Home Assistant
+action texts. Use `labels.addArea` and `labels.addAreaSuggestion` to provide
+your own labels. In a suggestion label, `{name}` is replaced by the literal
+search text.
 
 The cancelable `ha-area-picker-add-request` event carries `suggestedName`
 as text or `null`. A veto keeps the picker open with its search intact.

@@ -95,6 +95,12 @@ const registryStatusLabels: Readonly<Record<string, Partial<Record<PickerKind, P
     area: {empty: 'لا توجد غرف متاحة', noMatches: 'لم يتم العثور على غرف لـ {term}'},
   },
 };
+type AreaCreationLabels = Required<Pick<PickerLabels, 'addArea' | 'addAreaSuggestion'>>;
+const areaCreationLabels: Readonly<Record<string, AreaCreationLabels>> = {
+  en: {addArea: 'Add new area…', addAreaSuggestion: "Add new area '{name}'"},
+  es: {addArea: 'Añade una nueva área…', addAreaSuggestion: "Añadir nueva área '{name}'"},
+  ar: {addArea: 'اضف غرفة جديدة…', addAreaSuggestion: "إضافة غرفة جديدة '{name}'"},
+};
 const identifiers: Record<Exclude<PickerKind, 'generic'>, RegExp> = {
   entity: /^[a-z0-9_]+\.[a-z0-9_]+$/u,
   area: /^[A-Za-z0-9_-]+$/u,
@@ -161,6 +167,7 @@ function pickerLabels(raw: unknown, language: string, kind: PickerKind, title: s
   const status = (registryStatusLabels[language] ?? registryStatusLabels.en)[kind];
   const color = kind === 'color';
   const area = kind === 'area';
+  const areaCreation = areaCreationLabels[language] ?? areaCreationLabels.en;
   const keys = Object.keys(defaults);
   if (color) keys.push('customColor');
   if (area) keys.push('addArea', 'addAreaSuggestion');
@@ -184,8 +191,8 @@ function pickerLabels(raw: unknown, language: string, kind: PickerKind, title: s
     } : {}),
     ...(color ? {customColor: label(values.customColor ?? (isSpanish ? 'Color personalizado' : 'Custom color'), 192)} : {}),
     ...(area ? {
-      addArea: label(values.addArea ?? (isSpanish ? 'Añade una nueva área…' : 'Add new area…'), 192),
-      addAreaSuggestion: label(values.addAreaSuggestion ?? (isSpanish ? "Añadir nueva área '{name}'" : "Add new area '{name}'"), 192),
+      addArea: label(values.addArea ?? areaCreation.addArea, 192),
+      addAreaSuggestion: label(values.addAreaSuggestion ?? areaCreation.addAreaSuggestion, 192),
     } : {}),
   });
 }
