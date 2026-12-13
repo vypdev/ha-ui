@@ -769,7 +769,7 @@ export class HaPicker extends LitElement {
           aria-activedescendant=${active && shown.includes(active) ? `option-${active.position}` : nothing}
           aria-label=${state.labels.search} placeholder=${state.labels.search} @input=${this.#search}
           @compositionend=${this.#search} @keydown=${this.#key}>
-        ${this.#query ? html`<button class="search-clear" type="button" aria-label=${state.labels.clearSearch}
+        ${this.#query ? html`<button class="search-clear" type="button" tabindex="0" aria-label=${state.labels.clearSearch}
           @mousedown=${(event: MouseEvent) => event.preventDefault()} @click=${this.#resetSearch}>${glyph(paths.close)}</button>` : nothing}
       </div>
       ${view.emptyBeforeActions || !first ? html`<p class="empty" role="status">

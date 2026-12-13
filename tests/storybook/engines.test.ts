@@ -1014,6 +1014,11 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     const entitySearch=entityPanel.getByRole('combobox',{name:'Buscar',exact:true});
     await entitySearch.fill('persiana');
     await entityPanel.getByRole('option',{name:/Persiana.*No disponible/}).waitFor();
+    await entitySearch.press('Tab');
+    const entityClear=entityPanel.getByRole('button',{name:'Borrar búsqueda',exact:true});
+    assert.equal(await entityClear.evaluate(button=>button.matches(':focus')),true);
+    await page.keyboard.press('Shift+Tab');
+    assert.equal(await entitySearch.evaluate(input=>input.matches(':focus')),true);
     await entitySearch.press('Enter');
     await entityPanel.waitFor({state:'hidden'});
     await page.getByRole('button',{name:/^Entidad Persiana/}).waitFor();
@@ -1031,10 +1036,19 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     const iconPanel=page.getByRole('dialog',{name:'Icono',exact:true});
     const iconSearch=iconPanel.getByRole('combobox',{name:'Buscar',exact:true});
     await iconSearch.fill('weather');
+    const iconClear=iconPanel.getByRole('button',{name:'Borrar búsqueda',exact:true});
+    await iconClear.waitFor();
+    await iconSearch.press('Tab');
+    assert.equal(await iconClear.evaluate(button=>button.matches(':focus')),true);
+    await page.keyboard.press('Enter');
+    await iconClear.waitFor({state:'hidden'});
+    assert.equal(await iconSearch.inputValue(),'');
+    assert.equal(await iconSearch.evaluate(input=>input.matches(':focus')),true);
+    await iconSearch.fill('weather');
     assert.match(await iconPanel.getByRole('option',{name:'Sol',exact:true}).locator('path').getAttribute('d')??'',/^M/u);
     await iconSearch.press('Enter');
     await page.getByRole('button',{name:/^Icono Sol/}).waitFor();
-    const pickers={localizedEntity:true,unavailableStatus:true,rtlAreaSheet:true,disabledArea:true,iconAliasAndSafePath:true};
+    const pickers={localizedEntity:true,unavailableStatus:true,rtlAreaSheet:true,disabledArea:true,iconAliasAndSafePath:true,keyboardSearchClear:true};
 
     const dashboardGlobals='&globals=locale:es;theme:dark;width:narrow;motion:reduced';
     await visit(page,origin,'home-assistant-dashboard-presentation--horizontal',dashboardGlobals);
