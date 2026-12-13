@@ -56,7 +56,10 @@ After the user saves, add the returned area to `options` and set `value`
 to its ID. Until then the picker keeps the accepted selection.
 
 The value is an ID or `null`. If an accepted ID is missing from the current
-data, its literal identifier and a localized missing message stay visible.
+data, the field shows a warning and keeps the accepted value. Entity and
+area pickers use the Home Assistant message in English, Spanish and Arabic.
+The entity ID stays visible. For a missing area, the field keeps the ID in
+its accessible description and displays it on hover.
 Unavailable options show their status and can still be selected. To prevent
 selection, set the option's `disabled` flag. Set `required` to hide the clear
 control and mark the selection as required. Set `clearable: false` to hide

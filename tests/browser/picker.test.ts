@@ -551,12 +551,38 @@ test('withdraws the area creation action from a live list and ignores its old ro
   expect(element.state?.value).toBeNull();
 });
 
+test('keeps an unknown entity ID visible and restores its label when it reappears', async () => {
+  const value = 'sensor.removed';
+  const state = entityPickerState({label: 'الكيان', description: 'اختر مستشعرًا', locale: 'ar', value});
+  const element = await mount(state, 390, 723);
+  element.dir = 'rtl';
+  const observed = vi.fn();
+  element.addEventListener('ha-picker-request', observed);
+  const control = trigger('الكيان');
+  const field = element.shadowRoot!.querySelector('[part=field]')!;
+  await expect.element(control).toHaveAccessibleName('الكيان sensor.removed تم تحديد كيان غير معروف');
+  await expect.element(control).toHaveAccessibleDescription('اختر مستشعرًا');
+  await expect.element(page.getByText(value, {exact: true})).toBeVisible();
+  expect(field.hasAttribute('data-missing')).toBe(true);
+  element.state = entityPickerState({...state, options: [{id: value, label: 'الطاقة'}]});
+  await expect.element(control).toHaveAccessibleName('الكيان الطاقة');
+  expect(field.hasAttribute('data-missing')).toBe(false);
+  expect(element.state?.value).toBe(value);
+  expect(observed).not.toHaveBeenCalled();
+});
+
 test('renders missing and empty area data, reuses the query across layout changes and closes safely', async () => {
   const element = await mount(areaPickerState({label: 'Area', value: 'missing', options: []}), 360, 760);
   element.dir = 'rtl';
   const observed = vi.fn();
   element.addEventListener('ha-picker-request', event => observed(event.detail));
-  await expect.element(trigger('Area')).toHaveAccessibleName('Area missing Missing from the list');
+  await expect.element(trigger('Area')).toHaveAccessibleName('Area Unknown area selected');
+  await expect.element(trigger('Area')).toHaveAccessibleDescription('missing');
+  expect(element.state?.value).toBe('missing');
+  const field = element.shadowRoot!.querySelector('[part=field]')!;
+  expect(field.getBoundingClientRect().height).toBe(56);
+  expect(field.querySelector('#picker-value')?.getAttribute('title')).toBe('missing');
+  expect(field.querySelector('#picker-missing-id')?.hasAttribute('hidden')).toBe(true);
   await trigger('Area').click();
   const sheet = element.shadowRoot!.querySelector('dialog')!;
   expect(sheet.matches(':modal')).toBe(true);

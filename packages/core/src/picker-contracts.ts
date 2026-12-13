@@ -90,19 +90,19 @@ const customSearchLabels: Readonly<Record<string, string>> = {
 const entityPlaceholders: Readonly<Record<string, string>> = {
   en: 'Select an entity', es: 'Selecciona una entidad', ar: 'اختر كياناً',
 };
-type PickerStatusLabels = Pick<PickerLabels, 'empty' | 'noMatches'>;
+type PickerStatusLabels = Pick<PickerLabels, 'empty' | 'noMatches' | 'missing'>;
 const registryStatusLabels: Readonly<Record<string, Partial<Record<PickerKind, PickerStatusLabels>>>> = {
   en: {
-    entity: {empty: 'No items available', noMatches: 'No entities found for {term}'},
-    area: {empty: 'No areas available', noMatches: 'No areas found for {term}'},
+    entity: {empty: 'No items available', noMatches: 'No entities found for {term}', missing: 'Unknown entity selected'},
+    area: {empty: 'No areas available', noMatches: 'No areas found for {term}', missing: 'Unknown area selected'},
   },
   es: {
-    entity: {empty: 'No hay artículos disponibles', noMatches: 'No se han encontrado entidades para {term}'},
-    area: {empty: 'No hay áreas disponibles', noMatches: 'No se han encontrado áreas para {term}'},
+    entity: {empty: 'No hay artículos disponibles', noMatches: 'No se han encontrado entidades para {term}', missing: 'Entidad desconocida seleccionada'},
+    area: {empty: 'No hay áreas disponibles', noMatches: 'No se han encontrado áreas para {term}', missing: 'Área desconocida seleccionada'},
   },
   ar: {
-    entity: {empty: 'لا توجد عناصر متوفرة', noMatches: 'لم يتم العثور على أي كيان لـ {term}'},
-    area: {empty: 'لا توجد غرف متاحة', noMatches: 'لم يتم العثور على غرف لـ {term}'},
+    entity: {empty: 'لا توجد عناصر متوفرة', noMatches: 'لم يتم العثور على أي كيان لـ {term}', missing: 'تم تحديد كيان غير معروف'},
+    area: {empty: 'لا توجد غرف متاحة', noMatches: 'لم يتم العثور على غرف لـ {term}', missing: 'تم تحديد غرفة غير معروفة'},
   },
 };
 type AreaCreationLabels = Required<Pick<PickerLabels, 'addArea' | 'addAreaSuggestion'>>;
@@ -193,7 +193,7 @@ function pickerLabels(raw: unknown, language: string, kind: PickerKind, title: s
     empty: read('empty', status?.empty),
     noMatches: color && !Object.hasOwn(values, 'noMatches')
       ? (isSpanish ? 'No se encontraron colores coincidentes' : 'No matching colors found') : read('noMatches', status?.noMatches),
-    unavailable: read('unavailable'), missing: read('missing'),
+    unavailable: read('unavailable'), missing: read('missing', status?.missing),
     ...(suggestions || Object.hasOwn(values, 'suggestedIcons') || Object.hasOwn(values, 'allIcons') ? {
       suggestedIcons: label(values.suggestedIcons ?? (isSpanish ? 'Sugeridos' : 'Suggested'), 192),
       allIcons: label(values.allIcons ?? (isSpanish ? 'Todos los iconos' : 'All icons'), 192),
