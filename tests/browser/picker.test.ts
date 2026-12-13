@@ -675,7 +675,8 @@ test('selects a sole enabled option with Enter before any navigation', async () 
   expect(observed).toHaveBeenCalledTimes(1);
   await expect.element(popup('Item')).toBeVisible();
 
-  await userEvent.fill(search('Search'), 'Primary');
+  await userEvent.keyboard('Primary');
+  await expect.element(search('Search')).toHaveValue('Primary');
   await userEvent.keyboard('{Enter}');
   expect(observed).toHaveBeenCalledTimes(2);
   expect(observed).toHaveBeenLastCalledWith({kind: 'generic', reason: 'select', value: 'one'});
