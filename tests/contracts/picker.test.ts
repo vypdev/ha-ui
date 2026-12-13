@@ -40,6 +40,18 @@ test('uses the native field copy and preserves a supplied placeholder', () => {
   expect(colorPickerState({label: 'Color'}).labels.placeholder).toBe('Choose an option');
 });
 
+test('uses Arabic search and action labels by default and preserves supplied labels', () => {
+  const locale = 'ar-SA';
+  const actions = {search: 'بحث', clearSearch: 'مسح البحث', clear: 'مسح', close: 'إغلاق'};
+  expect(entityPickerState({label: 'الكيان', locale}).labels).toMatchObject(actions);
+  expect(areaPickerState({label: 'الغرفة', locale}).labels).toMatchObject(actions);
+  expect(iconPickerState({label: 'الأيقونة', locale}).labels).toMatchObject(actions);
+  const icon = {label: 'الأيقونة', locale, allowCustomValue: true};
+  expect(iconPickerState(icon).labels).toMatchObject({...actions, search: 'بحث | إضافة عنصر مخصص'});
+  const labels = {search: 'Filter icons', clearSearch: 'Clear the filter', clear: 'Clear the icon', close: 'Close the list'};
+  expect(iconPickerState({...icon, labels}).labels).toMatchObject(labels);
+});
+
 describe('bounded data and typed intents', () => {
   test.each([
     null, [], {}, {...{kind: 'entity', label: 'Entity'}, get options() {throw Error('must not read');}},

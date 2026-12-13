@@ -77,6 +77,16 @@ const spanish: DefaultLabels = {
   placeholder: 'Seleccionar una opción', search: 'Buscar', clearSearch: 'Borrar búsqueda', clear: 'Borrar selección', close: 'Cerrar',
   empty: 'No hay opciones disponibles', noMatches: 'No hay coincidencias', unavailable: 'No disponible', missing: 'No está en la lista',
 };
+const defaultsByLanguage: Readonly<Record<string, DefaultLabels>> = {
+  en: english,
+  es: spanish,
+  ar: {...english, search: 'بحث', clearSearch: 'مسح البحث', clear: 'مسح', close: 'إغلاق'},
+};
+const customSearchLabels: Readonly<Record<string, string>> = {
+  en: 'Search | Add custom item',
+  es: 'Buscar | Añadir elemento personalizado',
+  ar: 'بحث | إضافة عنصر مخصص',
+};
 const entityPlaceholders: Readonly<Record<string, string>> = {
   en: 'Select an entity', es: 'Selecciona una entidad', ar: 'اختر كياناً',
 };
@@ -163,7 +173,7 @@ function flag(raw: unknown): boolean {
 
 function pickerLabels(raw: unknown, language: string, kind: PickerKind, title: string, customIcon: boolean, suggestions: boolean): PickerLabels {
   const isSpanish = language === 'es';
-  const defaults = isSpanish ? spanish : english;
+  const defaults = defaultsByLanguage[language] ?? english;
   const status = (registryStatusLabels[language] ?? registryStatusLabels.en)[kind];
   const color = kind === 'color';
   const area = kind === 'area';
@@ -178,8 +188,7 @@ function pickerLabels(raw: unknown, language: string, kind: PickerKind, title: s
     : color ? defaults.placeholder : title;
   return Object.freeze({
     placeholder: read('placeholder', placeholder),
-    search: customIcon && !Object.hasOwn(values, 'search')
-      ? (isSpanish ? 'Buscar | Añadir elemento personalizado' : 'Search | Add custom item') : read('search'),
+    search: read('search', customIcon ? (customSearchLabels[language] ?? customSearchLabels.en) : defaults.search),
     clearSearch: read('clearSearch'), clear: read('clear'), close: read('close'),
     empty: read('empty', status?.empty),
     noMatches: color && !Object.hasOwn(values, 'noMatches')
