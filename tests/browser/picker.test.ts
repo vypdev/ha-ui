@@ -1065,7 +1065,7 @@ test('centers the accepted area and starts keyboard navigation from it after cle
   expect(currentOption()).toBe('option-1');
 });
 
-test('aligns a suggested icon at the end of the scroller on opening and after clearing search', async () => {
+test('aligns a suggested icon at the end of the scroller after font metrics change and search clears', async () => {
   const options = Array.from({length: 24}, (_, index) => ({id: 'mdi:sample-'+index, label: 'Icon '+index}));
   const value = 'mdi:sample-16';
   const element = await mount(iconPickerState({label: 'Icon', value, suggestedIcons: options.slice(0, 20).map(option => option.id), options}), 412, 514);
@@ -1075,14 +1075,56 @@ test('aligns a suggested icon at the end of the scroller on opening and after cl
     const list = root.querySelector('.list');
     return row && list ? list.getBoundingClientRect().bottom - row.getBoundingClientRect().bottom : Infinity;
   };
+  const headingMetrics = document.createElement('style');
+  headingMetrics.textContent = `
+    .list :is(.group-title[data-icon-section], .icon-section-metrics > div) {
+      line-height: var(--test-icon-heading-line-height, 20px);
+    }
+    .list .icon-section-metrics > div:nth-child(2) {
+      line-height: var(--test-catalog-heading-line-height, 20px);
+    }`;
+  root.append(headingMetrics);
+
   await trigger('Icon').click();
   await expect.poll(listBottomGap).toBeCloseTo(0, 1);
+  const list = root.querySelector<HTMLElement>('.list')!;
   const input = search('Search');
+  const initialScroll = list.scrollTop;
+  const heightOf = (position: number) => root.querySelector('.icon-section-metrics')?.children[position].getBoundingClientRect().height;
+  const settleMetrics = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  element.style.setProperty('--test-catalog-heading-line-height', '24px');
+  await expect.poll(() => heightOf(1)).toBe(32);
+  await settleMetrics();
+  expect(list.scrollTop).toBe(initialScroll);
+  const activeId = () => input.element().getAttribute('aria-activedescendant');
+  await userEvent.keyboard('{ArrowDown}');
+  expect(activeId()).toBe('option-17');
+  element.style.setProperty('--test-icon-heading-line-height', '16px');
+  await expect.poll(() => list.scrollTop).toBe(initialScroll - 4);
+  await expect.poll(listBottomGap).toBeCloseTo(0, 1);
+  expect(activeId()).toBe('option-17');
+
+  list.scrollTop -= 60;
+  list.dispatchEvent(new Event('scroll'));
+  await element.updateComplete;
+  const manualScroll = list.scrollTop;
+  element.style.setProperty('--test-icon-heading-line-height', '20px');
+  await expect.poll(() => heightOf(0)).toBe(28);
+  await settleMetrics();
+  expect(list.scrollTop).toBe(manualScroll);
   await userEvent.fill(input, 'mdi:sample-23');
   await expect.element(match('Icon 23')).toBeVisible();
   await button('Clear search').click();
   await expect.poll(listBottomGap).toBeCloseTo(0, 1);
   expect(root.activeElement).toBe(input.element());
+
+  await userEvent.keyboard('{ArrowDown}{ArrowDown}');
+  expect(activeId()).toBe('option-18');
+  const movedScroll = list.scrollTop;
+  element.style.setProperty('--test-icon-heading-line-height', '16px');
+  await expect.poll(() => heightOf(0)).toBe(24);
+  await settleMetrics();
+  expect(list.scrollTop).toBe(movedScroll);
 });
 
 test('closes anchored panels when focus leaves and keeps the accepted value or composed query intact', async () => {

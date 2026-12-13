@@ -3,7 +3,7 @@ import {repeat} from 'lit/directives/repeat.js';
 import {styleMap} from 'lit/directives/style-map.js';
 import {areaPickerAddRequest, isIconPickerIdentifier, pickerColorCss, pickerIntent, pickerState, type AreaPickerAddRequest, type PickerIntent, type PickerOption, type PickerState} from '../picker-contracts.js';
 import {opaqueCssColor as opaquePickerColor} from '../opaque-css-color.js';
-import {colorPickerOption, customIconOption, minIconSectionHeight, pickerIndex, pickerView, pickerWindow, type PickerIndex, type PickerOptionRow, type PickerRow, type PickerSelectableRow, type PickerView} from '../picker-view.js';
+import {colorPickerOption, customIconOption, defaultIconSectionHeights, minIconSectionHeight, pickerIndex, pickerView, pickerWindow, type PickerIndex, type PickerOptionRow, type PickerRow, type PickerSelectableRow, type PickerView} from '../picker-view.js';
 import {markComponent, registerComponent} from './registration.js';
 import {scrollFadeStyles, scrollFadeThreshold, updateScrollFades} from './scroll-fades.js';
 import {SelectionPopup} from './selection-popup.js';
@@ -219,12 +219,14 @@ export class HaPicker extends LitElement {
     dialog .search + .list-wrapper:not([data-icon-sections]) > .fade-top {inset-block-start: var(--_picker-search-gap);}
     dialog .list:not([data-filtered]) {padding-block-end: max(var(--ha-space-8, 32px), var(--_sheet-safe-bottom));}
     ${scrollFadeStyles}
-    .group-title {
+    /* Keep both heading sizes measurable when their rows leave the scroll window. */
+    .icon-section-metrics {block-size: 0; overflow: clip; visibility: hidden;}
+    :is(.group-title, .icon-section-metrics > div) {
       box-sizing: border-box; display: flex; align-items: center; padding-inline: 16px; height: 32px;
       color: var(--_context); font-weight: var(--ha-font-weight-medium, 500);
       overflow: hidden;
     }
-    .group-title[data-icon-section] {
+    :is(.group-title[data-icon-section], .icon-section-metrics > div) {
       height: auto; min-block-size: ${minIconSectionHeight}px; padding-block: 4px; line-height: normal;
       background: var(--ha-color-fill-neutral-quiet-resting, var(--_surface));
       color: var(--secondary-text-color, var(--_context)); font-weight: var(--ha-font-weight-bold, 700);
@@ -283,13 +285,15 @@ export class HaPicker extends LitElement {
   #layout?: AbortController;
   #visibility?: ResizeObserver;
   #observedList: HTMLElement | null = null;
+  #observedIconMetrics: Element | null = null;
   #open = false;
   #compact = false;
   #query = '';
   #active = -1;
   #scroll = 0;
   #height = defaultViewportHeight;
-  #iconSectionHeight: number = minIconSectionHeight;
+  #iconSectionHeights = defaultIconSectionHeights;
+  #pinIcon = false;
   #pendingScroll?: 'restore' | 'reveal' | 'pin';
   #pageRange?: {start: number; end: number; count: number};
   #sheetSwipe = new SelectionSheetSwipe(() => this.#close());
@@ -370,7 +374,10 @@ export class HaPicker extends LitElement {
     this.#layout = new AbortController();
     this.#visibility = new ResizeObserver(entries => {
       if (entries.some(({target, contentRect}) => target === this && contentRect.width === 0)) this.#close(false);
-      else this.#syncViewport();
+      else {
+        this.#measureIconSections();
+        this.#syncViewport();
+      }
     });
     this.#visibility.observe(this);
     media.addEventListener('change', event => {
@@ -400,6 +407,7 @@ export class HaPicker extends LitElement {
     this.#layout?.abort();
     this.#visibility?.disconnect();
     this.#observedList = null;
+    this.#observedIconMetrics = null;
     this.#closeSurface();
     if (restore && inside) this.focus({preventScroll: true});
     this.requestUpdate();
@@ -432,15 +440,33 @@ export class HaPicker extends LitElement {
       this.#observedList = list;
       if (list) this.#visibility!.observe(list);
     }
-    const iconSectionHeight = list?.querySelector('[data-icon-section]')?.getBoundingClientRect().height;
-    if (iconSectionHeight && iconSectionHeight !== this.#iconSectionHeight) {
-      this.#iconSectionHeight = iconSectionHeight;
-      this.#view = pickerView(this.#index!, '', undefined, false, iconSectionHeight);
-      this.requestUpdate();
+    const iconMetrics = list?.querySelector('.icon-section-metrics') ?? null;
+    if (iconMetrics !== this.#observedIconMetrics) {
+      for (const heading of this.#observedIconMetrics?.children ?? []) this.#visibility!.unobserve(heading);
+      this.#observedIconMetrics = iconMetrics;
+      for (const heading of iconMetrics?.children ?? []) this.#visibility!.observe(heading, {box: 'border-box'});
+      // Render the new spacer sizes before applying a scroll calculated with them.
+      if (this.#measureIconSections()) return;
     }
     if (list && this.#pendingScroll) this.#applyScroll(list);
     this.#pendingScroll = undefined;
     this.#syncViewport();
+  }
+
+  #measureIconSections(): boolean {
+    const metrics = this.#observedIconMetrics;
+    if (!metrics) return false;
+    const [suggested, catalog] = metrics.children;
+    const suggestedIcons = Math.max(minIconSectionHeight, suggested.getBoundingClientRect().height);
+    const allIcons = Math.max(minIconSectionHeight, catalog.getBoundingClientRect().height);
+    if (suggestedIcons === this.#iconSectionHeights.suggestedIcons && allIcons === this.#iconSectionHeights.allIcons) return false;
+
+    this.#iconSectionHeights = {suggestedIcons, allIcons};
+    this.#view = pickerView(this.#index!, '', undefined, false, this.#iconSectionHeights);
+    this.#pageRange = undefined;
+    if (this.#pinIcon) this.#pendingScroll = 'pin';
+    this.requestUpdate();
+    return true;
   }
 
   #applyScroll(list: HTMLElement): void {
@@ -488,14 +514,18 @@ export class HaPicker extends LitElement {
   #filter(query: string, opening = false): void {
     this.#query = query;
     const custom = this.#state!.allowCustomValue ? customIconOption(this.#index!, query) : this.#customColor(query);
-    this.#view = pickerView(this.#index!, query, custom, this.#state!.allowAddArea, this.#iconSectionHeight);
+    this.#view = pickerView(this.#index!, query, custom, this.#state!.allowAddArea, this.#iconSectionHeights);
     this.#pageRange = undefined;
     this.#active = -1;
     this.#scroll = 0;
     this.#pendingScroll = 'restore';
+    this.#pinIcon = false;
     if (query.trim()) this.#move(0);
     else if (this.#usesNativeSelection) {
-      if (opening || this.#usesVirtualPages) this.#pendingScroll = 'pin';
+      if (opening || this.#usesVirtualPages) {
+        this.#pendingScroll = 'pin';
+        this.#pinIcon = this.#index!.iconSections !== undefined && this.#state!.value !== null;
+      }
     } else if (opening) {
       const selected = this.#selectedRow();
       const index = selected ? this.#view.selectable.indexOf(selected) : -1;
@@ -531,6 +561,7 @@ export class HaPicker extends LitElement {
     const rows = this.#view!.selectable;
     if (!rows.length) return;
     this.#active = Math.max(0, Math.min(index, rows.length - 1));
+    if (this.#pinIcon && rows[this.#active] !== this.#selectedRow()) this.#pinIcon = false;
     this.#pendingScroll = 'reveal';
     this.requestUpdate();
   }
@@ -572,6 +603,7 @@ export class HaPicker extends LitElement {
   #onScroll(event: Event): void {
     const scroll = (event.currentTarget as HTMLElement).scrollTop;
     if (this.#pendingScroll || scroll === this.#scroll) return;
+    this.#pinIcon = false;
     this.#scroll = scroll;
     this.requestUpdate();
   }
@@ -736,6 +768,9 @@ export class HaPicker extends LitElement {
           ${repeat(shown, row => 'group' in row ? (row.iconSection ?? `group/${row.group}`)
             : 'option' in row ? (row.customIcon ? 'custom-icon' : `option/${row.option.id}`) : 'add-area',
             row => this.#paint(row, state.value, active, view.count))}
+          ${iconSections ? html`<div class="icon-section-metrics" aria-hidden="true">
+            <div>${state.labels.suggestedIcons}</div><div>${state.labels.allIcons}</div>
+          </div>` : nothing}
           <div aria-hidden="true" style=${styleMap({blockSize: `${Math.max(0, view.height - last.offset - last.height)}px`})}></div>
         </div>
         <div class="fade-top" aria-hidden="true"></div><div class="fade-bottom" aria-hidden="true"></div>
