@@ -300,6 +300,12 @@ test('stable completion observes the public latest tag for the exact package',as
  await expect(observeNpmDistTag(packageCoordinates[0],'next',request)).rejects.toThrow('npm_dist_tag_invalid');
  request.mockResolvedValueOnce(Response.json({...metadata,name:'@other/ha-ui'}));
  await expect(observeNpmDistTag(packageCoordinates[0],'latest',request)).rejects.toThrow('npm_dist_tag_unavailable');
+ request.mockResolvedValueOnce(new Response(null,{status:503}));
+ await expect(observeNpmDistTag(packageCoordinates[0],'latest',request)).rejects.toThrow('npm_dist_tag_unavailable');
+ request.mockResolvedValueOnce(Response.json({name:packageCoordinates[0],'dist-tags':{}}));
+ await expect(observeNpmDistTag(packageCoordinates[0],'latest',request)).rejects.toThrow('npm_dist_tag_unavailable');
+ request.mockResolvedValueOnce(Response.json(null));
+ await expect(observeNpmDistTag(packageCoordinates[0],'latest',request)).rejects.toThrow('npm_dist_tag_unavailable');
 });
 
 test('stable workflow keeps the reviewed artifact and separate environment evidence gates',()=>{
