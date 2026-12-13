@@ -107,6 +107,7 @@ export class HaPicker extends LitElement {
     .detail {font-size: var(--ha-font-size-s, 12px);}
     .required {color: var(--vyp-ha-danger, var(--error-color, #b3261e));}
     .panel {
+      --_picker-search-gap: 12px;
       box-sizing: border-box; padding: 0; border: 0; color: inherit; background: var(--_surface);
     }
     .panel:is(:popover-open,[open]) {display: flex; flex-direction: column;}
@@ -143,7 +144,7 @@ export class HaPicker extends LitElement {
     }
     .search {
       box-sizing: border-box; align-items: center; display: flex; block-size: 40px;
-      margin: 16px 12px 12px; padding-inline: var(--ha-space-2, 8px);
+      margin: 16px 12px var(--_picker-search-gap); padding-inline: var(--ha-space-2, 8px);
       border: 1px solid var(--ha-color-border-neutral-quiet, var(--_divider));
       border-radius: var(--ha-border-radius-md, 8px); background: var(--_surface); flex: none;
     }
@@ -178,6 +179,13 @@ export class HaPicker extends LitElement {
     }
     @media (max-height: 1000px) {.popup {--_picker-popup-height: 400px;}}
     dialog .list-wrapper {flex: 1;}
+    /* Keep scroll containment outside the options and start it at the search gap. */
+    dialog .search:has(+ .list-wrapper) {margin-block-end: 0;}
+    dialog .search + .list-wrapper {
+      padding-block-start: var(--_picker-search-gap); overflow: hidden; overscroll-behavior: contain;
+    }
+    dialog .search + .list-wrapper > .list {overscroll-behavior: auto;}
+    dialog .search + .list-wrapper > .fade-top {inset-block-start: var(--_picker-search-gap);}
     dialog .list {
       --_list-safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
       padding-block-end: var(--_list-safe-bottom);
