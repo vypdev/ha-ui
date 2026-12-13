@@ -208,6 +208,8 @@ export class HaPicker extends LitElement {
     }
     .list-wrapper {position: relative; display: flex; flex-direction: column; min-block-size: 0;}
     .list {flex: 1; min-block-size: 0; overflow: auto; overscroll-behavior: contain; overflow-anchor: none;}
+    /* The native list clips its rows at the content edge inside the scroller. */
+    .list-content {overflow: clip;}
     .list-wrapper[data-top] > .list {
       border-block-start: ${scrollDividerWidth}px solid var(--ha-color-border-neutral-quiet, var(--_divider));
     }
@@ -765,6 +767,16 @@ export class HaPicker extends LitElement {
     const term = this.#query.trim();
     const searching = term !== '';
     const iconSections = !searching && this.#index!.iconSections !== undefined;
+    const listContent = first && last ? html`
+      <div aria-hidden="true" style=${styleMap({blockSize: `${first.offset}px`})}></div>
+      ${repeat(shown, row => 'group' in row ? (row.iconSection ?? `group/${row.group}`)
+        : 'option' in row ? (row.customIcon ? 'custom-icon' : `option/${row.option.id}`) : 'add-area',
+        row => this.#paint(row, state.value, active, view.count))}
+      ${iconSections ? html`<div class="icon-section-metrics" aria-hidden="true">
+        <div>${state.labels.suggestedIcons}</div><div>${state.labels.allIcons}</div>
+      </div>` : nothing}
+      <div aria-hidden="true" style=${styleMap({blockSize: `${Math.max(0, view.height - last.offset - last.height)}px`})}></div>
+    ` : nothing;
     return html`
       <div class="search" part="search">
         ${glyph(paths.search)}
@@ -782,14 +794,7 @@ export class HaPicker extends LitElement {
       </p>` : nothing}
       ${first ? html`<div class="list-wrapper scroll-fades" ?data-icon-sections=${iconSections}>
         <div class="list" part="list" id="picker-options" role="listbox" aria-label=${state.label} ?data-filtered=${searching} @scroll=${this.#onScroll}>
-          <div aria-hidden="true" style=${styleMap({blockSize: `${first.offset}px`})}></div>
-          ${repeat(shown, row => 'group' in row ? (row.iconSection ?? `group/${row.group}`)
-            : 'option' in row ? (row.customIcon ? 'custom-icon' : `option/${row.option.id}`) : 'add-area',
-            row => this.#paint(row, state.value, active, view.count))}
-          ${iconSections ? html`<div class="icon-section-metrics" aria-hidden="true">
-            <div>${state.labels.suggestedIcons}</div><div>${state.labels.allIcons}</div>
-          </div>` : nothing}
-          <div aria-hidden="true" style=${styleMap({blockSize: `${Math.max(0, view.height - last.offset - last.height)}px`})}></div>
+          ${this.#compact && this.#usesNativeSelection ? html`<div class="list-content">${listContent}</div>` : listContent}
         </div>
         <div class="fade-top" aria-hidden="true"></div><div class="fade-bottom" aria-hidden="true"></div>
       </div>` : nothing}

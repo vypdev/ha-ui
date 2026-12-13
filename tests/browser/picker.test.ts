@@ -242,6 +242,11 @@ test('uses the HA field, search and row sizes in the compact sheet and desktop p
   expect([initialInput.x, initialInput.y, initialInput.width, initialInput.height]).toEqual([43, 65, 292, 38]);
   expect(getComputedStyle(searchField).paddingInlineStart).toBe('4px');
   expect([...root.querySelectorAll('.option')].map(row => row.getBoundingClientRect().height)).toEqual([48, 64]);
+  const list = root.querySelector('.list')!;
+  const listContent = list.querySelector('.list-content')!;
+  expect(listContent.getBoundingClientRect().height).toBe(112);
+  expect(getComputedStyle(listContent).overflow).toBe('clip');
+  expect(getComputedStyle(list).overflow).toBe('auto');
   await button('Close').click();
 
   await page.viewport(1280, 480);
