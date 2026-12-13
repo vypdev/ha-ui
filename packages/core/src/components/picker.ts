@@ -162,6 +162,11 @@ export class HaPicker extends LitElement {
       translate: 0 var(--_sheet-offset, 0px);
       transition: translate var(--vyp-ha-motion-duration, 300ms) ease-out;
     }
+    /* Clip the sheet contents independently from the dialog and its drag handle. */
+    .sheet-content {
+      display: flex; flex-direction: column; flex: 1; min-block-size: 0;
+      border-radius: inherit; overflow: clip;
+    }
     dialog.panel[data-dragging] {transition: none;}
     @media (prefers-reduced-motion: reduce) {dialog.panel {transition: none;}}
     /* Paint the viewport-wide shadow before the search border and sheet contents. */
@@ -761,7 +766,6 @@ export class HaPicker extends LitElement {
     const searching = term !== '';
     const iconSections = !searching && this.#index!.iconSections !== undefined;
     return html`
-      ${this.#compact ? html`<button class="sheet-close" type="button" aria-label=${state.labels.close} @click=${() => this.#close()}></button>` : nothing}
       <div class="search" part="search">
         ${glyph(paths.search)}
         <input type="text" role="combobox" autocomplete="off" spellcheck="false" maxlength=${state.allowCustomValue ? 255 : 192} aria-expanded=${view.count > 0}
@@ -832,7 +836,10 @@ export class HaPicker extends LitElement {
         ? html`<dialog class="panel" part="panel" id="picker-panel" aria-labelledby="picker-label"
           @cancel=${this.#cancel} @click=${this.#outside}
           @touchstart=${(event: TouchEvent) => this.#sheetSwipe.start(event, this.#list)} @touchmove=${this.#sheetSwipe.move}
-          @touchend=${this.#sheetSwipe.finish} @touchcancel=${this.#sheetSwipe.reset}>${this.#body(state)}</dialog>`
+          @touchend=${this.#sheetSwipe.finish} @touchcancel=${this.#sheetSwipe.reset}>
+          <button class="sheet-close" type="button" aria-label=${labels.close} @click=${() => this.#close()}></button>
+          <div class="sheet-content">${this.#body(state)}</div>
+        </dialog>`
         : html`<div popover="manual" class="panel popup" part="panel" id="picker-panel" role="dialog"
           aria-labelledby="picker-label" @focusout=${this.#leave}>${this.#body(state)}</div>`) : nothing}
     </div>`;
