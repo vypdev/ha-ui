@@ -63,6 +63,7 @@
 
   :where([data-vyp-ha-context="standalone"]) {
     --ha-font-family-body: Roboto, Noto, sans-serif;
+    --ha-picker-font-family: Roboto, sans-serif;
     --ha-font-family-code: monospace;
     --ha-font-family-longform: ui-sans-serif, system-ui, sans-serif;
 

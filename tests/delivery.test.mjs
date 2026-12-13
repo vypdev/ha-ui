@@ -1,9 +1,11 @@
 import {readFileSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
 import {gzipSync,gunzipSync} from 'node:zlib';
 import {beforeEach,expect,test,vi} from 'vitest';
 import {parse} from 'yaml';
 import {inspectToolchain} from '../tooling/compatibility.mjs';
 import {observeNpmVersion,publishNpmPrerelease} from '../tooling/npm-prerelease.mjs';
+import {observeNpmDistTag,publishNpmStable} from '../tooling/npm-stable.mjs';
 import {captureCandidate,verifyCandidate,assertShippedManifest,resumePublication,packageCoordinates,sha256,canonicalPackageArchive} from '../tooling/packaging.mjs';
 
 test('the gzip OS marker cannot change a candidate’s bytes across pack hosts',()=>{
@@ -257,4 +259,72 @@ test('npm prerelease rejects stale tags and an absent workflow identity before w
  });
  expect(ports.publish).not.toHaveBeenCalled();
  await expect(publishNpmPrerelease(input)).resolves.toMatchObject({state:'published',published:preview.artifacts});
+});
+
+test('inventory2-C01 rechecks stable evidence and OIDC before any cohort publication',async()=>{
+ const input={record,sourceRevision,lockSha256,tag:'v0.1.0',archives,...ports};
+ await expect(publishNpmStable({...input,gateway:null,domus:record.id,oidc:true})).resolves.toMatchObject({state:'blocked',reason:'consumer_evidence_missing',published:[]});
+ await expect(publishNpmStable({...input,gateway:record.id,domus:'stale',oidc:true})).resolves.toMatchObject({state:'blocked',reason:'consumer_evidence_missing',published:[]});
+ expect(ports.authorize).not.toHaveBeenCalled();
+ expect(ports.publish).not.toHaveBeenCalled();
+ await expect(publishNpmStable({...input,gateway:record.id,domus:record.id,oidc:false})).resolves.toMatchObject({state:'blocked',reason:'publisher_rights_unverified',published:[]});
+ expect(ports.publish).not.toHaveBeenCalled();
+ await expect(publishNpmStable({...input,gateway:record.id,domus:record.id,oidc:true})).resolves.toMatchObject({state:'published',published:record.artifacts});
+ expect(ports.publish.mock.calls.map(([entry])=>entry.coordinate)).toEqual(packageCoordinates);
+});
+
+test('stable publication rejects non-stable or mismatched tags before any write',async()=>{
+ const input={record,sourceRevision,lockSha256,gateway:record.id,domus:record.id,oidc:true,archives,...ports};
+ for(const tag of ['v0.1.0-next.7','v0.1.1','v00.1.0','v0.01.0','v0.1.00','v0.1.0-beta.1'])
+  await expect(publishNpmStable({...input,tag})).rejects.toThrow('npm_release_tag_mismatch');
+ expect(ports.authorize).not.toHaveBeenCalled();
+ expect(ports.publish).not.toHaveBeenCalled();
+});
+
+test('stable publication never reports a complete cohort after a registry conflict or denied npm write',async()=>{
+ const input={record,sourceRevision,lockSha256,tag:'v0.1.0',gateway:record.id,domus:record.id,oidc:true,archives,...ports};
+ registry.set(packageCoordinates[0],{version,sha256:'f'.repeat(64)});
+ await expect(publishNpmStable(input)).resolves.toMatchObject({state:'blocked',reason:'registry_identity_conflict',published:[]});
+ expect(ports.publish).not.toHaveBeenCalled();
+ registry.clear();
+ ports.publish.mockRejectedValueOnce(new Error('npm Trusted Publisher denied the write'));
+ await expect(publishNpmStable(input)).resolves.toMatchObject({state:'partial',reason:'publish_unconfirmed',published:[]});
+ expect(registry.size).toBe(0);
+});
+
+test('stable completion observes the public latest tag for the exact package',async()=>{
+ const metadata={name:packageCoordinates[0],'dist-tags':{latest:'0.1.0',next:'0.1.0-next.7'}};
+ const request=vi.fn().mockResolvedValue(Response.json(metadata));
+ await expect(observeNpmDistTag(packageCoordinates[0],'latest',request)).resolves.toBe('0.1.0');
+ expect(request).toHaveBeenCalledWith('https://registry.npmjs.org/%40vypdev%2Fha-ui',expect.objectContaining({redirect:'error'}));
+ await expect(observeNpmDistTag(packageCoordinates[0],'next',request)).rejects.toThrow('npm_dist_tag_invalid');
+ request.mockResolvedValueOnce(Response.json({...metadata,name:'@other/ha-ui'}));
+ await expect(observeNpmDistTag(packageCoordinates[0],'latest',request)).rejects.toThrow('npm_dist_tag_unavailable');
+ request.mockResolvedValueOnce(new Response(null,{status:503}));
+ await expect(observeNpmDistTag(packageCoordinates[0],'latest',request)).rejects.toThrow('npm_dist_tag_unavailable');
+ request.mockResolvedValueOnce(Response.json({name:packageCoordinates[0],'dist-tags':{}}));
+ await expect(observeNpmDistTag(packageCoordinates[0],'latest',request)).rejects.toThrow('npm_dist_tag_unavailable');
+ request.mockResolvedValueOnce(Response.json(null));
+ await expect(observeNpmDistTag(packageCoordinates[0],'latest',request)).rejects.toThrow('npm_dist_tag_unavailable');
+});
+
+test('stable workflow keeps the reviewed artifact and separate environment evidence gates',()=>{
+ const workflow=parse(readFileSync('.github/workflows/npm_release.yml','utf8'));
+ expect(workflow.on.push.tags).toContain('v*.*.*');
+ expect(workflow.jobs.candidate.steps[0].run).toContain('branch=master&head_sha=$GITHUB_SHA&status=success');
+ const publish=workflow.jobs.publish;
+ expect(publish.environment).toBe('npm');
+ expect(publish['runs-on']).toBe('ubuntu-latest');
+ expect(publish.permissions['id-token']).toBe('write');
+ const step=publish.steps.at(-1);
+ expect(step.env.HA_UI_GATEWAY_ACCEPTED_CANDIDATE_ID).toBe('${{ vars.HA_UI_GATEWAY_ACCEPTED_CANDIDATE_ID }}');
+ expect(step.env.HA_UI_DOMUS_ACCEPTED_CANDIDATE_ID).toBe('${{ vars.HA_UI_DOMUS_ACCEPTED_CANDIDATE_ID }}');
+ expect(step.run).toContain('publishNpmStable');
+ expect(step.run).toContain('observeNpmDistTag');
+ expect(step.run).toContain("'--tag',channel");
+ expect(step.run).toContain("const channel=stable?'latest':'next'");
+ const inline=step.run.match(/^node --input-type=module <<'NODE'\n([\s\S]*)\nNODE\n?$/u);
+ expect(inline).not.toBeNull();
+ expect(spawnSync(process.execPath,['--check','--input-type=module'],{input:inline[1],encoding:'utf8'}).status).toBe(0);
+ expect(spawnSync('bash',['-n'],{input:workflow.jobs.candidate.steps[0].run,encoding:'utf8'}).status).toBe(0);
 });

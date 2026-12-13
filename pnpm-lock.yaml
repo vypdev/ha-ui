@@ -164,7 +164,7 @@ importers:
   packages/angular:
     dependencies:
       '@vypdev/ha-ui':
-        specifier: 0.1.0-next.7
+        specifier: 0.1.0
         version: link:../core
       tslib:
         specifier: 2.8.1
@@ -172,6 +172,9 @@ importers:
 
   packages/core:
     dependencies:
+      fuse.js:
+        specifier: 7.5.0
+        version: 7.5.0
       lit:
         specifier: 3.3.3
         version: 3.3.3

@@ -31,10 +31,56 @@ import {svelte} from '@sveltejs/vite-plugin-svelte';
 import {transformAsync} from '@babel/core';
 import linker from '@angular/compiler-cli/linker/babel';
 import {needsLinking} from '@angular/compiler-cli/linker';
-import type {Browser} from 'playwright';
+import type {Browser,Page} from 'playwright';
 import type {HaTabs} from '@vypdev/ha-ui/tabs';
+import type {HaButtonToggleGroup} from '@vypdev/ha-ui/button-toggle-group';
 
 const execute=promisify(execFile);
+
+async function exerciseDashboardSidebar(page: Page) {
+  const view = page.locator('#bound-sections-sidebar');
+  const fixture = page.locator('#sections-sidebar-fixture');
+  await fixture.evaluate(element => {element.removeAttribute('hidden');});
+  try {
+    await view.scrollIntoViewIfNeeded();
+    const mainOption = view.getByRole('radio', {name: 'Main panel'});
+    const sideOption = view.getByRole('radio', {name: 'Side panel'});
+    const main = view.getByLabel('Installed main draft');
+    const side = view.getByLabel('Installed sidebar draft');
+    await mainOption.waitFor();
+    assert.equal(await mainOption.getAttribute('aria-checked'), 'true');
+    await main.fill('Main draft');
+    const initialURL = page.url();
+    await main.evaluate(input => input.dispatchEvent(new CustomEvent('ha-sections-view-panel-change', {
+      detail: {panel: 'sidebar'}, bubbles: true, composed: true,
+    })));
+    assert.equal(await mainOption.getAttribute('aria-checked'), 'true');
+    await mainOption.focus();
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await sideOption.evaluate(radio => radio.matches(':focus')), true);
+    assert.equal(await sideOption.getAttribute('aria-checked'), 'false');
+    await sideOption.press('Enter');
+    await side.waitFor();
+    assert.equal(await sideOption.getAttribute('aria-checked'), 'true');
+    assert.equal(await main.isVisible(), false);
+    await side.fill('Sidebar draft');
+    await view.evaluate(host => {host.style.width = '736px';});
+    await main.waitFor();
+    assert.equal(await sideOption.count(), 0);
+    assert.equal(await side.evaluate(input => input.matches(':focus')), true);
+    await view.evaluate(host => {host.style.width = '320px';});
+    await sideOption.waitFor();
+    assert.equal(await sideOption.getAttribute('aria-checked'), 'true');
+    assert.equal(await side.inputValue(), 'Sidebar draft');
+    await mainOption.click();
+    await main.waitFor();
+    assert.equal(await main.inputValue(), 'Main draft');
+    assert.equal(await side.isVisible(), false);
+    assert.equal(page.url(), initialURL);
+    return {controlledSelection:true, projectedDrafts:true, logicalArrowFocus:true, responsive:true, historyOwnedByApp:true};
+  } finally {await fixture.evaluate(element => {element.setAttribute('hidden', '');});}
+}
+
 export async function exerciseFrameworks(root:string,scratch:string,browser:Browser) {
   const sourceLock=parse(await readFile(join(root,'pnpm-lock.yaml'),'utf8'));
   const frameworks=['react','vue','angular','svelte'];
@@ -46,6 +92,7 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
     await cp(join(root,'tests/consumers/search-filters-fixture.ts'),join(folder,'search-filters-fixture.ts'));
     await cp(join(root,'tests/consumers/picker-fixture.ts'),join(folder,'picker-fixture.ts'));
     await cp(join(root,'tests/consumers/dashboard-fixture.ts'),join(folder,'dashboard-fixture.ts'));
+    await cp(join(root,'tests/consumers/toggle-group-model.ts'),join(folder,'toggle-group-model.ts'));
     await fixtureFonts(root,folder);
     const lock=parse(await readFile(join(folder,'pnpm-lock.yaml'),'utf8'));
     const candidateArchives=[];
@@ -66,8 +113,8 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
     assert.equal(await readFile(join(folder,'pnpm-lock.yaml'),'utf8'),frozen);
     const installedRoot=join(folder,'node_modules/@vypdev/ha-ui-'+framework);
     const published=JSON.parse(await readFile(join(installedRoot,'package.json'),'utf8'));
-    assert.equal(published.version,'0.1.0-next.7');
-    assert.equal(published.dependencies['@vypdev/ha-ui'],'0.1.0-next.7');
+    assert.equal(published.version,'0.1.0');
+    assert.equal(published.dependencies['@vypdev/ha-ui'],'0.1.0');
     assert.doesNotMatch(JSON.stringify(published),/workspace:|file:/u,'Published metadata cannot retain fixture or workspace references');
     for (const source of globSync('packages/'+framework+'/src/**/*.{ts,svelte}',{cwd:root}))
       assert.deepEqual(await readFile(join(installedRoot,relative(join(root,'packages',framework),join(root,source)))),await readFile(join(root,source)),'Installed authored source must match '+source);
@@ -127,11 +174,42 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
       const binarySwitch=await measure('binarySwitch',()=>exerciseFrameworkSwitch(page));
       const iconButton=await measure('iconButton',()=>exerciseFrameworkIconButton(page));
       const radio=await measure('radio',()=>exerciseFrameworkRadio(page));
+      await measure('buttonToggleGroup', async () => {
+        const group = page.locator('#bound-toggle-group');
+        const month = group.getByRole('button', {name:'Month', exact:true});
+        const week = group.getByRole('button', {name:'Week', exact:true});
+        const day = group.getByRole('button', {name:'Day', exact:true});
+        const list = group.getByRole('button', {name:'List', exact:true});
+        await month.waitFor();
+        assert.equal(await month.getAttribute('aria-pressed'),'true');
+        await week.press('Space');
+        await page.waitForFunction(() => document.querySelector<HaButtonToggleGroup>('#bound-toggle-group')?.value === '1');
+        assert.equal(await week.getAttribute('aria-pressed'),'true');
+        await day.click();
+        await page.waitForFunction(() => document.querySelector<HaButtonToggleGroup>('#bound-toggle-group')?.value === false);
+        assert.equal(await day.getAttribute('aria-pressed'),'true');
+        let requestCanceled = false;
+        const listener = await group.evaluateHandle(host => {
+          const outcome = {canceled:false};
+          host.addEventListener('ha-button-toggle-request', event => { outcome.canceled = event.defaultPrevented; }, {once:true});
+          return outcome;
+        });
+        try {
+          await list.press('Enter');
+          requestCanceled = (await listener.jsonValue()).canceled;
+        } finally {
+          await listener.dispose();
+        }
+        assert.equal(requestCanceled,true);
+        assert.equal(await day.getAttribute('aria-pressed'),'true');
+        assert.equal(await group.getAttribute('value'),null);
+      });
       const interactiveList=await measure('interactiveList',()=>exerciseFrameworkInteractiveList(page));
       const tooltip=await measure('tooltip',()=>exerciseFrameworkTooltip(page));
       const transients=await measure('transients',()=>exerciseFrameworkTransients(page));
       const compact=await measure('compact',()=>exerciseFrameworkCompact(page));
       const settings=await measure('settings',()=>exerciseFrameworkSettings(page));
+      const dashboardSidebar=await measure('dashboard-sidebar',()=>exerciseDashboardSidebar(page));
       const dialog=await measure('dialog',()=>exerciseFrameworkDialog(page,root,framework));
       const card=await measure('card',()=>exerciseFrameworkCard(page,root,framework));
       const layout=await measure('layout',()=>exerciseFrameworkLayout(page,root,framework));
@@ -153,6 +231,62 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
         await palette.waitFor({state:'hidden'});
         await page.getByRole('button',{name:'Installed color picker #223344',exact:true}).waitFor();
         return {emptyStatus:true,clearRestoresFocus:true,controlledCustomColor:true};
+      });
+      const iconPicker=await measure('iconPicker',async()=>{
+        const icon=page.locator('vyp-ha-picker [data-kind=icon]');
+        await icon.locator('.trigger').click();
+        const picker=icon.getByRole('dialog',{name:'Installed icon picker',exact:true});
+        const search=picker.getByRole('combobox',{name:'Search',exact:true});
+        await picker.locator('.group-title').filter({hasText:'Suggested'}).waitFor();
+        await picker.getByRole('option',{name:'local:porch',exact:true}).waitFor();
+        await page.emulateMedia({forcedColors:'active'});
+        try {
+          assert.equal(await picker.evaluate(el=>getComputedStyle(el).borderTopWidth),'1px');
+          await search.fill('lam');
+          const lamp=picker.getByRole('option',{name:'Lamp',exact:true});
+          await lamp.waitFor();
+          await search.press('Home');
+          assert.equal(await search.getAttribute('aria-activedescendant'),await lamp.getAttribute('id'));
+          assert.equal(await search.evaluate(el=>el.matches(':focus')),true);
+          assert.deepEqual(await lamp.evaluate(option=>{
+            const style=getComputedStyle(option);
+            const svg=option.querySelector('svg');
+            if (!svg) throw new Error('The active option must render its supplied icon');
+            return [style.outlineWidth,style.outlineOffset,style.outlineColor===style.color,
+              getComputedStyle(svg).fill===style.color];
+          }),['2px','-2px',true,true]);
+          await search.fill('local');
+          const clear=picker.getByRole('button',{name:'Clear search',exact:true});
+          assert.deepEqual(await clear.evaluate(el=>{
+            const ring=getComputedStyle(el,'::before');
+            return [ring.height,ring.borderTopWidth,ring.borderTopStyle];
+          }),['24px','1px','solid']);
+          await picker.locator('.sheet-close').focus();
+          assert.deepEqual(await picker.locator('.search').evaluate(el=>{
+            const style=getComputedStyle(el);
+            return [style.outlineWidth,style.outlineOffset];
+          }),['2px','2px']);
+          await clear.press('Enter');
+          assert.equal(await search.inputValue(),'');
+          assert.equal(await search.evaluate(el=>el.matches(':focus')),true);
+        } finally {
+          await page.emulateMedia({forcedColors:null});
+        }
+        await search.fill('local');
+        await picker.getByRole('option',{name:'local',exact:true}).waitFor();
+        assert.equal(await picker.locator('.group-title').count(),0);
+        assert.equal(await picker.getByRole('option',{name:'local:porch',exact:true}).count(),0);
+        await search.fill('Blocked icon');
+        await picker.getByRole('option',{name:'Blocked icon',exact:true}).waitFor();
+        await search.press('Enter');
+        assert.equal(await search.evaluate(input=>input.matches(':focus')),true);
+        assert.equal(await search.inputValue(),'Blocked icon');
+        await search.fill('Back arrow');
+        await picker.getByRole('option',{name:'Back arrow',exact:true}).waitFor();
+        await search.press('Enter');
+        await picker.waitFor({state:'hidden'});
+        await page.getByRole('button',{name:'Installed icon picker Back arrow',exact:true}).waitFor();
+        return {literalIntent:true,vetoKeepsFocus:true,controlledValue:true,suggestions:true,forcedColors:true};
       });
       const navigationIcons=await assertBoundNavigationIcons(page);
       const nestedSelection=await page.locator('vyp-ha-tabs').evaluate(async host=>{
@@ -225,7 +359,7 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
       }finally{await notePage.close();}
       assert.deepEqual(errors,[]);
       console.log('Packed '+framework+' compiler, bindings and real Chromium lifecycle passed in '+Math.round(performance.now()-started)+'ms');
-      return {framework,timingsMs,compiled:true,frozenOfflineInstall:true,noForeignFramework:true,candidateArchives,props:true,events:true,slots:true,disabled:true,runtimeSpanishAndTheme:true,keyboard:true,teardownAndRemount:true,nativeHostAttributes,navigationIcons,nestedSelectionIsolated:true,textArea,textField,button,disclosure,select,checkbox,binarySwitch,iconButton,radio,interactiveList,tooltip,transients,compact,settings,dialog,card,layout,feedback,colorPicker,browser:browser.version(),errors};
+      return {framework,timingsMs,compiled:true,frozenOfflineInstall:true,noForeignFramework:true,candidateArchives,props:true,events:true,slots:true,disabled:true,runtimeSpanishAndTheme:true,keyboard:true,teardownAndRemount:true,nativeHostAttributes,navigationIcons,nestedSelectionIsolated:true,textArea,textField,button,disclosure,select,checkbox,binarySwitch,iconButton,radio,interactiveList,tooltip,transients,compact,settings,dashboardSidebar,dialog,card,layout,feedback,colorPicker,iconPicker,browser:browser.version(),errors};
     } finally {await page.close();await server.close();}
   };
   // Separate browser processes keep the two real keyboard and focus journeys isolated.

@@ -15,6 +15,7 @@ export const arabic: Copy = {
   scrollSectionsStart: 'التمرير إلى القسم الأول', scrollSectionsEnd: 'التمرير إلى القسم الأخير',
   closeNavigation: 'إغلاق التنقل', back: 'عودة إلى الأجهزة', search: 'البحث في الأجهزة',
   registrySearchOne: 'البحث في جهاز واحد', registrySearchMany: 'البحث في الأجهزة ({count})',
+  registryCloseFilters: 'إغلاق عوامل التصفية',
   registryResultsOne: 'عرض نتيجة واحدة', registryResultsMany: 'عرض النتائج ({count})', registryAreas: 'الغرف',
   registryNoRows: 'لا توجد صفوف تطابق عوامل التصفية الحالية', registryNoData: 'لا توجد بيانات',
   registryState: 'الحالة', registryDisabledFilter: 'معطل', registryLabels: 'التسميات', registryGroundFloor: 'الطابق الأرضي',

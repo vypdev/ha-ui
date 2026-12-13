@@ -1,6 +1,6 @@
 {
   "name": "@vypdev/ha-ui",
-  "version": "0.1.0-next.7",
+  "version": "0.1.0",
   "description": "Shared presentation contracts and components for Home Assistant applications",
   "type": "module",
   "license": "(MIT AND Apache-2.0 AND CC-BY-4.0 AND OFL-1.1)",
@@ -124,6 +124,14 @@
     "./toast": {
       "types": "./dist/components/toast.d.ts",
       "import": "./dist/components/toast.js"
+    },
+    "./button-toggle-group-contracts": {
+      "types": "./dist/button-toggle-group-contracts.d.ts",
+      "import": "./dist/button-toggle-group-contracts.js"
+    },
+    "./button-toggle-group": {
+      "types": "./dist/components/button-toggle-group.d.ts",
+      "import": "./dist/components/button-toggle-group.js"
     },
     "./button-contracts": {
       "types": "./dist/button-contracts.d.ts",
@@ -346,6 +354,7 @@
     "access": "public"
   },
   "dependencies": {
+    "fuse.js": "7.5.0",
     "lit": "3.3.3"
   },
   "scripts": {

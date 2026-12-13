@@ -1,6 +1,6 @@
 import {headingState, stateDisplayState, tileState, type DashboardIntent} from '@vypdev/ha-ui/dashboard-contracts';
 import {badgeState} from '@vypdev/ha-ui/chip-badge-contracts';
-import {sectionsState, sectionsViewState} from '@vypdev/ha-ui/sections-contracts';
+import {sectionsState, sectionsViewState, type SectionsViewPanel} from '@vypdev/ha-ui/sections-contracts';
 import type {TileEvent} from '@vypdev/ha-ui/dashboard';
 
 export const installedDashboardDisplay = stateDisplayState({locale: 'es', state: {kind: 'number', value: 21.5, unit: '°C', precision: 1}});
@@ -25,6 +25,11 @@ export function installedSectionsView(spanish: boolean, detailsHidden: boolean, 
   return sectionsViewState({label: spanish ? 'Panel instalado' : 'Installed sections view',
     layout: spanish ? 'dense' : 'grid',
     items: order ? items.map(item => ({...item, transferLabel: 'Move to ' + item.id})) : items});
+}
+
+export function installedSidebarView(activePanel: SectionsViewPanel) {
+  return sectionsViewState({label: 'Installed sidebar dashboard', items: [{id: 'main', columns: 2}],
+    sidebar: {slot: 'dashboard-side', activePanel, contentLabel: 'Main panel', sidebarLabel: 'Side panel'}});
 }
 
 export function installedSectionCards(detailsHidden: boolean, order?: readonly string[], jobInSummary = false) {

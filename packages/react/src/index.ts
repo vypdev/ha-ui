@@ -63,6 +63,7 @@ export type {IconButtonProps} from './icon-button.js';
 
 export {Radio} from './radio.js';
 export {RadioGroup} from './radio-group.js';
+export {ButtonToggleGroup, type ButtonToggleGroupProps} from './button-toggle-group.js';
 export type {RadioProps} from './radio.js';
 export type {RadioGroupProps} from './radio-group.js';
 

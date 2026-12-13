@@ -15,7 +15,9 @@
  import type {PickerIntent} from '@vypdev/ha-ui/picker-contracts';
  import {installedPickers,acceptInstalledArea,acceptInstalledPicker,guardInstalledPicker,openInstalledAreaEditor} from './picker-fixture.js';
  import type {DashboardIntent} from '@vypdev/ha-ui/dashboard-contracts';
- import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,installedSectionCards,installedSummaryCards,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
+ import type {SectionsViewPanel} from '@vypdev/ha-ui/sections-contracts';
+ let activePanel=$state<SectionsViewPanel>('content');
+import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,installedSidebarView,installedSectionCards,installedSummaryCards,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
  let detailsHidden=$state(false);
  let cardsOrder=$state.raw<readonly string[] | undefined>(undefined),sectionsOrder=$state.raw<readonly string[] | undefined>(undefined);
  let jobInSummary=$state(false);
@@ -77,7 +79,9 @@
  function listObserve(event:RowPressEvent){listRequests++;if(listReject)event.preventDefault();}
  function listAccept(detail:RowPressDetail){listAccepted++;if(detail.kind==='action')rowPressed=!rowPressed;else listCurrent=detail.id;}
 
-import {Radio,RadioGroup} from '@vypdev/ha-ui-svelte';
+import {ButtonToggleGroup,Radio,RadioGroup} from '@vypdev/ha-ui-svelte';
+import {toggleGroupFixtureState,rejectList,type ButtonToggleGroupValue} from './toggle-group-model.js';
+let toggleGroupValue = $state<ButtonToggleGroupValue>(1);
 import {radioState,radioGroupState,type RadioSelection} from '@vypdev/ha-ui/radio-contracts';
 import type {RadioValueEvent} from '@vypdev/ha-ui/radio-group';
 import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
@@ -209,6 +213,9 @@ import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
 <Radio id="bound-radio-on" state={radioState({label:'Enable digest'})} checked={digestMode==='on'} value="on" name="digest" disabled={radioDisabled} onCheckedRequest={digestObserve} onCheckedChange={checked=>digestMode=checked?'on':null} />
 {/if}<button type="submit">Save radios</button><button type="reset">Reset radios</button></form></section>
 
+<ButtonToggleGroup id="bound-toggle-group" state={toggleGroupFixtureState} value={toggleGroupValue}
+  onValueRequest={rejectList} onValueChange={value => toggleGroupValue = value} />
+
 <section aria-label="Interactive list example">
  <button onclick={()=>listReject=!listReject}>Reject list changes</button><button onclick={()=>listDisabled=!listDisabled}>Toggle list disabled</button><button onclick={()=>listVisible=!listVisible}>Toggle interactive list</button><button onclick={()=>listSpanish=!listSpanish}>Translate list</button>
  <output aria-label="List current">{listCurrent}</output><output aria-label="Row pressed">{String(rowPressed)}</output><output aria-label="List requests">{listRequests}</output><output aria-label="List accepted">{listAccepted}</output><output aria-label="List secondary">{listSecondary}</output>
@@ -269,6 +276,10 @@ import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
  {#if settingsVisible}<SectionsView id="bound-sections-view" style="width:800px" state={installedSectionsView(settingsSpanish,detailsHidden,sectionsOrder)} sections={{activity,summary}}
   onReorderRequest={event=>sectionsOrder=event.detail.items.map(item=>item.id)}
   onTransferRequest={event=>{if(event.detail.cardId==='job')jobInSummary=event.detail.toSectionId==='summary';}}/>{/if}
+ {#snippet mainDraft()}<input aria-label="Installed main draft" />{/snippet}
+ {#snippet sideDraft()}<input aria-label="Installed sidebar draft" />{/snippet}
+ {#if settingsVisible}<div id="sections-sidebar-fixture" hidden><SectionsView id="bound-sections-sidebar" style="width:320px" state={installedSidebarView(activePanel)}
+  sections={{main:mainDraft}} sidebar={sideDraft} onPanelChange={event=>activePanel=event.detail.panel}/></div>{/if}
 <form onsubmit={settingsSave}>{#if settingsVisible}<SettingsSection id="bound-settings" lang={settingsSpanish?'es':'en'} style="width:800px" state={settingsSectionState({heading:settingsSpanish?'Preferencias de integración':'Integration preferences',description:settingsSpanish?'Solo esta app':'This app only'})}><FormRow state={formRowState({heading:settingsSpanish?'Nombre para mostrar':'Display name',description:settingsName})}><input aria-label="Settings application name" name="application" bind:value={settingsName}/></FormRow><PageActions state={pageActionsState({label:settingsSpanish?'Acciones de preferencias':'Preference actions'})}><button type="submit">Save settings</button></PageActions></SettingsSection>{/if}</form>
 {#if settingsVisible}
  <form id="bound-numeric-form" dir={settingsSpanish?'rtl':'ltr'}>

@@ -13634,6 +13634,12 @@
     "receiptSha256": "09057f166f6d632ff8011bc941d805ae255d87320792adb99a3679e3c613d6a9"
   },
   "installedPickerComparison": {
+    "followUpReport": "ha-picker-current-202612.json",
+    "latestQualification": {
+      "report": "ha-picker-current-202612.json",
+      "entry": "developQualification",
+      "issue": 95
+    },
     "reference": "Unmodified ha-entity-picker, ha-area-picker and ha-icon-picker in Home Assistant OS 18.4, Core 2026.11.3 and frontend 20261028.8. The disposable lab supplies four inert entity states and three temporary areas. The native icon picker uses its own MDI list.",
     "candidate": "Standalone fixture imports the installed core archive, reproduced byte for byte in a second pack. The app supplies entity IDs as supporting text, local MDI paths and area data. The icon fixture includes enough supplied entries to exercise the capped desktop list. Native and installed captures use matching CSS viewports and browser appearances.",
     "cohort": "sha256:4ac1482d017f121a46b23e87f41f177127a2c605b690d150f90e0c0fdd0e158a",
@@ -21824,6 +21830,17 @@
     "comparisonBeforeAndAfter": {"sameCoreArchiveAndSyntheticRegistry": true, "initialChildLinks": [0, 10], "initialConnectedLinks": [0, 10], "desktopColumnWidthCssPixels": [405.328125, 416]},
     "installedVerification": {"engines": ["Chromium 156.0.8078.4", "Firefox 157.0", "WebKit 27.2"], "pages": ["list", "detail", "edit"], "pageContexts": ["standalone", "same document", "separately served frame"], "relationshipWidthsCssPixels": [390, 768, 1728], "expandedCounts": [12, 70, 258], "checks": ["native card order", "inherited area", "localized entity count", "focus on the first newly shown row after keyboard expansion", "RTL", "detail navigation", "browser Back and collapsed state reset"]},
     "scope": "Native observations use actual registry entries. The installed geometry and navigation use a fictional registry and the original packaged library. Full-screen pixel equality and physical Companion remain open."
+  },
+  "historyDateRangeShortSheet": {
+    "issue": "https://github.com/vypdev/ha-ui/issues/120",
+    "reference": "Isolated Home Assistant Core 2026.12.2, frontend 20261125.5, History date-range panel with fixed dates and times. The independent stock panel and both packed library revisions were rendered in the same authenticated browser session for each profile; Cancel restored the original Home Assistant locale and theme.",
+    "upstreamChangeCheck": "The frontend 20261125.4 to 20261125.5 comparison did not change the date picker or History implementation.",
+    "archivesSha256": {"baseline": "23f1509e5a4ddde931bb8637aaf0571ca0f65088d0466efd46e79e7ae91827cd", "candidate": "e3090d841fefca1425c84a9c652d92f75e7a7adfd791354f1a7cf8f7393763a3"},
+    "fontProfile": "The packed consumer loads fonts-roboto.css, which matches Home Assistant's Roboto registration and platform fallback. The optional Noto Arabic font bundle was excluded from this parity comparison.",
+    "desktop": {"browsers": ["Chromium 156.0.8078.4", "Firefox 157.0", "WebKit 27.2"], "widthsCssPixels": [360, 768, 1280], "heightCssPixels": 900, "locales": ["en", "es", "ar", "he"], "themes": ["light", "dark"], "profiles": 72, "matchingStockRootGeometry": 72, "matchingPeriodLabelsChoicesClocksPresetDescriptorsAndCaption": 72, "changedPixelsAgainstStock": {"baseline": 92636, "candidate": 69148, "improvedProfiles": 16, "unchangedProfiles": 56, "regressedProfiles": 0}, "receiptSha256": "ed14aede85a967c488b43b999cd3985ebd6b67a5ebf895163c862d0eb1a2d9bf"},
+    "chromeMobileViewports": {"browser": "Google Chrome 158.0.8127.108 through the installed Playwright channel", "sizesCssPixels": [[390, 723], [412, 828], [412, 514]], "locales": ["en", "es", "ar", "he"], "themes": ["light", "dark"], "profiles": 24, "matchingStockRootGeometry": 24, "matchingPeriodLabelsChoicesClocksPresetDescriptorsAndCaption": 24, "cancelRestoresFocusAndPreservesValue": 24, "changedPixelsAgainstStock": {"baseline": 90692, "candidate": 69849, "improvedProfiles": 23, "regressedProfiles": 1}, "regressedRawPixelCount": "At 390 by 723 in dark Hebrew the raw changed-pixel count is 3894 to 4209 on exact repeat. The large-difference count improves from 2761 to 2281 and maximum RGB-channel difference from 197 to 83; the preset strip becomes exact and stock root geometry matches. This is a remaining calendar antialiasing difference, not a layout or behavior regression.", "receiptSha256": {"390x723": "18a6af23a9180e3f7975ff05d63fbf673c556b4846137505e30481e2d8ab9639", "412x828": "c11455c21a6c5a7b2c1c212368a50d0568f36b06f9d7327e3ad2ef18d3441ceb", "412x514": "7bdb70d9037c179d7f6ccf1dda5ca0e9b4be447dbd5881d2c84b1958e3133557"}},
+    "correction": "Only the toolbar History sheet receives the native 90vh maximum and scrolls the complete surface, including its footer. The regular form sheet and anchored desktop popover retain their existing layouts.",
+    "scope": "Chrome viewport emulation is the mobile acceptance method for this iteration. Physical devices and Companion are outside this run. Pixel counts are cropped panel comparisons, not full-page equality."
   },
   "chipTrailingActionFocus": {
     "baselineRevision": "08bcaaf8857f84f46305b5eba222ea71002472a5",

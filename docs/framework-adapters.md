@@ -93,6 +93,25 @@ Svelte source validation uses `tsconfig.svelte-source.json`; Svelte package emis
 compiler project and follows the core build in pnpm's dependency graph. This prevents a local
 declaration cache from hiding a fresh-checkout CI failure.
 
+## Button toggle group binding contract
+
+Register the shared `vyp-ha-button-toggle-group` with `registerButtonToggleGroup()`
+at the client boundary. All four adapters export `ButtonToggleGroup` and accept the
+same `buttonToggleGroupState({label, options, ...})`. The app owns the selected value,
+which can be a string, number, boolean or `null` for no selection.
+
+| Adapter | Value and request API |
+| --- | --- |
+| React | `value`, `onValueChange(value)`, `onValueRequest(event)` |
+| Vue | `v-model`, `update:modelValue`, `valueRequest(event)` |
+| Svelte | `value`, `onValueChange(value)`, `onValueRequest(event)` |
+| Angular | Standalone `ButtonToggleGroup` on `<vyp-ha-button-toggle-group>` with `[(value)]` and `(valueRequest)` |
+
+The request callback receives the original native event before the value callback.
+Calling `event.preventDefault()` synchronously cancels the proposed update.
+Programmatic writes update the shared renderer and emit no requests. The core owns
+focus, keyboard and touch behavior, disabled options, sizing and theme tokens.
+
 ## Text-field binding contract
 
 `TextField` is exported by each adapter. All use the explicitly registered

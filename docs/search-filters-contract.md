@@ -77,7 +77,8 @@ and its children remain independent choices with stable IDs. An application
 can interpret a parent choice as a location including all of its children.
 
 The data table uses an adaptive pane at its own 750 px breakpoint and
-exposes filters as expandable groups. The expanded group uses the available
+exposes filters as expandable groups. Set `labels.close` to a localized
+name such as “Close filters” for the circular close button. The expanded group uses the available
 space and scrolls its options within the pane. Clearing one group requests
 a `filter` intent with an empty selection for that group.
 See the [data table contract](data-table-contract.md#search-and-filters-in-the-table-toolbar).

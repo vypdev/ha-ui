@@ -6,6 +6,8 @@ export type {TextFieldState,TextFieldValidity,FieldValueReason,FieldValueDetail}
 
 export {buttonState,buttonType,buttonName,buttonValue,buttonPressDetail,ButtonInputError} from './button-contracts.js';
 export type {ButtonType,ButtonVariant,ButtonSize,ButtonState,ButtonPressDetail} from './button-contracts.js';
+export {buttonToggleGroupState, buttonToggleGroupValue, ButtonToggleGroupInputError} from './button-toggle-group-contracts.js';
+export type {ButtonToggleGroupState, ButtonToggleGroupValue, ButtonToggleGroupTone, ButtonToggleGroupRequest} from './button-toggle-group-contracts.js';
 export {SelectInputError,selectState,selectSelection,selectName,selectValidity,selectEntries,selectValueDetail,selectRestoreState,selectRestoreValue} from './select-contracts.js';
 export type {SelectValue,SelectSelection,SelectOption,SelectState,SelectMode,SelectChipLayout,SelectValidity,SelectValueReason,SelectValueDetail} from './select-contracts.js';
 export {CheckboxInputError,checkboxState,checkboxChecked,checkboxName,checkboxValue,checkboxValidity,checkboxChangeDetail,checkboxRestoreState,checkboxRestoreValue} from './checkbox-contracts.js';
@@ -54,7 +56,7 @@ export {SECTION_COLUMNS, SectionsInputError, sectionsState, sectionsViewState, s
   sectionCardEditorState} from './sections-contracts.js';
 export type {SectionColumns} from './sections-contracts.js';
 export type {SectionItem, SectionsState, SectionsViewItem, SectionsViewState, SectionsReorderRequest, SectionCardTransferRequest,
-  SectionCreateRequest, SectionCreationLabels} from './sections-contracts.js';
+  SectionCreateRequest, SectionCreationLabels, SectionsViewSidebar, SectionsViewPanel, SectionsViewPanelChange} from './sections-contracts.js';
 export type {SectionCardSize, SectionSizePickerState, SectionSizeRequest} from './sections-contracts.js';
 export type {SectionCardEditorState, SectionCardEditorPanel, SectionCardEditorRequest} from './sections-contracts.js';
 export {migrateLegacyLocationCondition, subscribeHomeAssistantCondition, testHomeAssistantCondition, visibilityEditorState,

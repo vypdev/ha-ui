@@ -314,6 +314,7 @@ export class HaSearchFilters extends LitElement {
       min-block-size: 68px; padding-inline: var(--ha-space-1, 4px) var(--ha-space-3, 12px);
     }
     .pane-header h2 {padding: 0; line-height: var(--ha-dialog-header-title-line-height, 1.2);}
+    .pane-header [data-panel-control=close] {border-radius: 50%;}
     .pane-table-modal {flex: 1; min-block-size: 0;}
     .pane-table-modal .groups {flex: 1;}
     .pane-table-modal .footer {flex: none; border: 0; background: transparent; padding: 12px 16px 16px;}

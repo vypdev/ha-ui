@@ -5,6 +5,8 @@ import {playwright} from '@vitest/browser-playwright';
 import {svelte} from '@sveltejs/vite-plugin-svelte';
 import {completeCoverage} from './tooling/coverage.mjs';
 const contractSources=Object.fromEntries([
+  ['@vypdev/ha-ui/button-toggle-group-contracts', 'button-toggle-group-contracts.ts'],
+  ['@vypdev/ha-ui/button-toggle-group', 'components/button-toggle-group.ts'],
   ['@vypdev/ha-ui/dashboard-contracts', 'dashboard-contracts.ts'],
   ['@vypdev/ha-ui/visibility-contracts', 'visibility-contracts.ts'],
   ['@vypdev/ha-ui/visibility', 'components/visibility.ts'],
@@ -21,8 +23,8 @@ export default defineConfig({test: {
   maxWorkers:2,
   projects: [
     {resolve:{alias:contractSources},test: {name:'node', include:['tests/**/*.test.{ts,mjs}'], exclude:['tests/browser/**','tests/coverage-evidence.test.mjs','tests/consumers/packed.test.ts','tests/consumers/ssr.test.mjs','tests/storybook/**']}},
-    {resolve:{alias:contractSources},optimizeDeps:{include:['react','react-dom','react-dom/client','storybook/internal/core-events','storybook/internal/channels','axe-core','lit/static-html.js','lit/directives/style-map.js','lit/directives/repeat.js','lit/directives/ref.js','lit/directives/live.js','lit/directives/keyed.js']},plugins:[svelte({configFile:'packages/svelte/svelte.config.js'})],test: {name:'browser', include:['tests/browser/**/*.test.{ts,mjs}'], browser:{enabled:true,provider:playwright(),headless:true,instances:[{browser:'chromium'}]}}},
-    {extends:true,resolve:{alias:contractSources},optimizeDeps:{include:['lit','lit/static-html.js','lit/directives/style-map.js','lit/directives/repeat.js','lit/directives/ref.js','lit/directives/live.js','lit/directives/keyed.js','storybook/internal/core-events']},plugins:[storybookTest({configDir:fileURLToPath(new URL('./.storybook',import.meta.url))})],test:{name:'storybook',browser:{enabled:true,provider:playwright(),headless:true,instances:[{browser:'chromium'}]}}},
+    {resolve:{alias:contractSources},optimizeDeps:{include:['react','react-dom','react-dom/client','storybook/internal/core-events','storybook/internal/channels','axe-core','fuse.js','lit/static-html.js','lit/directives/style-map.js','lit/directives/repeat.js','lit/directives/ref.js','lit/directives/live.js','lit/directives/keyed.js']},plugins:[svelte({configFile:'packages/svelte/svelte.config.js'})],test: {name:'browser', include:['tests/browser/**/*.test.{ts,mjs}'], browser:{enabled:true,provider:playwright(),headless:true,instances:[{browser:'chromium'}]}}},
+    {extends:true,resolve:{alias:contractSources},optimizeDeps:{include:['fuse.js','lit','lit/static-html.js','lit/directives/style-map.js','lit/directives/repeat.js','lit/directives/ref.js','lit/directives/live.js','lit/directives/keyed.js','storybook/internal/core-events']},plugins:[storybookTest({configDir:fileURLToPath(new URL('./.storybook',import.meta.url))})],test:{name:'storybook',browser:{enabled:true,provider:playwright(),headless:true,instances:[{browser:'chromium'}]}}},
   ],
   coverage: {...completeCoverage(['packages/*/src', 'tooling', 'stories', '.storybook'], 'coverage'),exclude:['stories/**/*.stories.ts']},
 }});

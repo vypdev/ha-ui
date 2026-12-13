@@ -203,6 +203,43 @@ test('a passive timeout is deferred while reading, emitted once and cleaned up o
   expect(onRequest).toHaveBeenCalledTimes(1);
 });
 
+test('retains the passive timeout when the same toast moves between containers', async () => {
+  const outside = document.createElement('button');
+  outside.textContent = 'Outside the toast';
+  outside.style.cssText = 'position:fixed;right:4px;bottom:4px';
+  document.body.append(outside);
+  await page.getByRole('button', {name:'Outside the toast'}).hover();
+  vi.useFakeTimers();
+
+  const destination = document.createElement('div');
+  document.body.append(destination);
+  const toast = await mount({open:true, placement:'inline', timeoutMs:1200});
+  const requests = vi.fn();
+  toast.addEventListener('ha-toast-request', requests);
+
+  await vi.advanceTimersByTimeAsync(500);
+  toast.remove();
+  await vi.advanceTimersByTimeAsync(200);
+  expect(requests).not.toHaveBeenCalled();
+  destination.append(toast);
+  await toast.updateComplete;
+  await vi.advanceTimersByTimeAsync(499);
+  expect(requests).not.toHaveBeenCalled();
+  await vi.advanceTimersByTimeAsync(1);
+  expect(requests).toHaveBeenCalledTimes(1);
+  expect(requests.mock.calls[0][0].detail).toEqual({reason:'timeout'});
+
+  toast.state = {...toast.state!, message:'Another passive notice'};
+  await toast.updateComplete;
+  toast.remove();
+  await vi.advanceTimersByTimeAsync(2000);
+  expect(requests).toHaveBeenCalledTimes(1);
+  destination.append(toast);
+  await toast.updateComplete;
+  await vi.advanceTimersByTimeAsync(1);
+  expect(requests).toHaveBeenCalledTimes(2);
+});
+
 test('renders a fixed viewport fallback when browser popovers are unavailable', async () => {
   const original = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'showPopover')!;
   Object.defineProperty(HTMLElement.prototype, 'showPopover', {...original, value:undefined});

@@ -38,6 +38,7 @@ export {IconButton} from './icon-button.js';
 
 export {Radio} from './radio.js';
 export {RadioGroup} from './radio-group.js';
+export {ButtonToggleGroup} from './button-toggle-group.js';
 
 export {InteractiveRow,List} from './interactive-list.js';
 export {Tooltip} from './tooltip.js';

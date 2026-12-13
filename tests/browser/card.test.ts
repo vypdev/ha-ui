@@ -4,6 +4,8 @@ import {CardInputError,cardState} from '../../packages/core/src/card-contracts.j
 import {registerCard} from '../../packages/core/src/components/card.js';
 import {registerButton} from '../../packages/core/src/components/button.js';
 import {buttonState} from '../../packages/core/src/button-contracts.js';
+import '../../packages/core/styles/settings.css';
+import {initialArgs,renderExample} from '../../stories/application-cards.example.js';
 
 async function mount(input:Record<string,unknown>={}){
  registerCard();const card=document.createElement('vyp-ha-card');card.state=cardState(input);document.body.append(card);await card.updateComplete;return card;
@@ -83,4 +85,77 @@ test('uses local theme tokens, raised paint and narrow wrapping without adding h
 test('reuses its browser registration and rejects an incompatible constructor',()=>{
  registerCard();registerCard(customElements);class ForeignCard extends HTMLElement{}
  expect(()=>registerCard({get:()=>ForeignCard} as unknown as CustomElementRegistry)).toThrow(/registration conflict/u);
+});
+
+test('application cards fit a narrow grid and preserve native navigation in RTL', async () => {
+ const grid = document.createElement('section');
+ grid.className = 'ha-settings-app-grid';
+ grid.innerHTML = `
+  <a class="ha-settings-app-card" href="#archive-detail" aria-labelledby="archive-summary archive-footer">
+   <vyp-ha-card>
+    <div class="ha-settings-app-card-summary" id="archive-summary">
+     <span class="ha-settings-app-card-icon" aria-hidden="true">A</span>
+     <div class="ha-settings-app-card-copy">
+      <h2 class="ha-settings-app-card-title">Archive of continuous local measurements</h2>
+      <p class="ha-settings-app-card-description">Keep the long description available without widening the application card.</p>
+     </div>
+    </div>
+    <div class="ha-settings-app-card-footer" id="archive-footer">
+     <span class="ha-settings-app-card-status" data-tone="running">Running</span>
+     <div class="ha-settings-app-card-tags"><span class="ha-settings-app-card-tag">Experimental</span></div>
+    </div>
+   </vyp-ha-card>
+  </a>
+  <a class="ha-settings-app-card" href="#archive-detail"><vyp-ha-card>History</vyp-ha-card></a>
+ `;
+ const destination = document.createElement('h2');
+ destination.id = 'archive-detail';
+ destination.tabIndex = -1;
+ destination.textContent = 'Archive details';
+ registerCard();
+ document.body.append(grid, destination);
+ const card = grid.querySelector('vyp-ha-card')!;
+ await card.updateComplete;
+ const surface = card.shadowRoot!.querySelector<HTMLElement>('[part=card]')!;
+ const icon = grid.querySelector<HTMLElement>('.ha-settings-app-card-icon')!;
+ const body = card.shadowRoot!.querySelector<HTMLElement>('[part=body]')!;
+ await expect.poll(() => body.hidden).toBe(false);
+
+ for (const width of [390, 412]) {
+  grid.style.inlineSize = width + 'px';
+  expect(surface.getBoundingClientRect().width).toBe(width - 32);
+  expect(grid.scrollWidth).toBe(grid.clientWidth);
+  expect(getComputedStyle(surface).borderRadius).toBe('12px');
+  expect(icon.getBoundingClientRect().left - surface.getBoundingClientRect().left).toBe(17);
+ }
+ grid.dir = 'rtl';
+ expect(surface.getBoundingClientRect().right - icon.getBoundingClientRect().right).toBe(17);
+ grid.style.inlineSize = '1000px';
+ expect(getComputedStyle(grid).gridTemplateColumns).toBe('476px 476px');
+
+ const originalUrl = location.href;
+ try {
+  grid.querySelector('a')!.focus();
+  await expect.element(page.getByRole('link', {name:/Archive of continuous local measurements/u})).toHaveFocus();
+  await userEvent.keyboard('{Enter}');
+  await expect.poll(() => location.hash).toBe('#archive-detail');
+  await expect.poll(() => document.activeElement).toBe(destination);
+ } finally {
+  history.replaceState(null, '', originalUrl);
+ }
+});
+
+test('the application card catalog localizes its content and links to the correct details', async () => {
+ registerCard();
+ const spanish = renderExample(initialArgs, {globals:{locale:'es'}});
+ document.body.append(spanish);
+ await expect.element(page.getByRole('region', {name:'Aplicaciones'})).toBeVisible();
+ await expect.element(page.getByRole('link', {name:/Copias de seguridad/u})).toHaveAttribute('href','#app-detail-0');
+ await expect.element(page.getByText('Experimental', {exact:true})).toBeVisible();
+ expect(spanish.querySelectorAll('.ha-settings-app-card-tag')).toHaveLength(1);
+
+ const arabic = renderExample({rtl:true}, {globals:{locale:'es'}});
+ spanish.replaceWith(arabic);
+ expect(arabic.querySelector('[dir=rtl]')?.getAttribute('lang')).toBe('ar');
+ await expect.element(page.getByRole('link', {name:/النسخ الاحتياطي/u})).toBeVisible();
 });

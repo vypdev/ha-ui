@@ -27,6 +27,13 @@ with the current `locale`. Stock interface messages are provided in English
 and Spanish and can be overridden with `labels`. Use `labels.clearSearch`
 for the accessible name of the search reset button.
 
+The empty entity field uses Home Assistant's entity prompt in English,
+Spanish, and Arabic. Area and icon fields display the supplied field label.
+Set `labels.placeholder` to supply a different prompt. In standalone apps,
+these three pickers use Roboto with the browser's script fallback, matching
+Home Assistant's field metrics. Set `--ha-picker-font-family` or
+`--vyp-ha-font-family` to use an integration's own font family.
+
 An area option can carry its translated floor name as `floor`. The picker
 shows it under the area name in the list and in the selected field, and
 includes it in search. The field keeps its accessible name when the area
@@ -36,9 +43,10 @@ metadata and continue to use the area ID as the accepted value.
 Set `allowAddArea: true` to show the Home Assistant action for adding an
 area. A new search term supplies a suggested name to the application's
 form. The unfiltered action and a search for an existing area open the
-form with an empty name. Use `labels.addArea` and
-`labels.addAreaSuggestion` to translate the action. In a suggestion label,
-`{name}` is replaced by the literal search text.
+form with an empty name. English, Spanish and Arabic use the Home Assistant
+action texts. Use `labels.addArea` and `labels.addAreaSuggestion` to provide
+your own labels. In a suggestion label, `{name}` is replaced by the literal
+search text.
 
 The cancelable `ha-area-picker-add-request` event carries `suggestedName`
 as text or `null`. A veto keeps the picker open with its search intact.
@@ -48,11 +56,18 @@ After the user saves, add the returned area to `options` and set `value`
 to its ID. Until then the picker keeps the accepted selection.
 
 The value is an ID or `null`. If an accepted ID is missing from the current
-data, its literal identifier and a localized missing message stay visible.
+data, the field shows a warning and keeps the accepted value. Entity and
+area pickers use the Home Assistant message in English, Spanish and Arabic.
+The missing entity ID stays visible. When an entity is present, a description
+equal to its ID appears in the results. The selected field shows the name
+and any contextual description. For a missing area, the field keeps the ID
+in its accessible description and displays it on hover.
 Unavailable options show their status and can still be selected. To prevent
 selection, set the option's `disabled` flag. Set `required` to hide the clear
-control and mark the selection as required. Set `clearable: false` to hide
-clear for an optional field, and `disabled` to disable the picker. Application
+control. An empty field marks its prompt as required. A selected area or icon
+marks its inline label when shown. Set `clearable: false` to hide clear for
+an optional field, and `disabled` to disable the picker. Disabled entity and
+area fields keep their warning when the accepted item is missing. Application
 forms can use the accepted state to decide whether to save.
 
 The UI emits a cancelable `ha-picker-request` with `kind`, `value` and
@@ -62,32 +77,65 @@ and `intent`. A canceled selection keeps the picker open. Update state
 after accepting a request.
 
 The search compares identifiers, labels, descriptions, groups and keywords.
-It ignores case and diacritics and prefers exact matches. Icon search also
-matches a name without its namespace. Supply a local 24-unit `iconPath`
+It ignores case and diacritics. Entity, area, generic and color pickers allow
+near matches, rank results by relevance and require every search term to
+match. An exact entity identifier appears first. Icon results use Home
+Assistant's ordering by name segment, name, identifier and alias, with
+natural identifier order for ties. Application labels and supporting text
+remain searchable. Supply a local 24-unit `iconPath`
 if you want a preview. This accepts the kit's bounded SVG path grammar.
 The renderer places that string in the `d` attribute of a decorative path.
 All labels are literal text.
 
-For editors that accept custom icon identifiers, use
+Pass `suggestedIcons: ['mdi:lightbulb', 'mdi:door']` to an icon picker to
+show suggestions in that order. The remaining catalog appears underneath
+in identifier order. Searching shows one list from the full supplied catalog.
+An identifier supplied only as a suggestion remains selectable while the
+search is empty. Set `labels.suggestedIcons` and `labels.allIcons` to
+translate the section headings.
+
+For editors that accept typed icon values, use
 `iconPickerState({label: 'Icon', allowCustomValue: true, options})`.
-Typing an unlisted prefixed identifier such as `local:porch` adds it to the
-search results. The usual cancelable selection request carries that identifier.
-The identifier stays visible in the result and after selection. When no
-preview path is available, both use the same text inset as Home Assistant.
-Supply a local `iconPath` in the option catalog to show a preview.
+The last search result offers the entered text, such as `local:porch`
+or `Back arrow`. A disabled catalog identifier stays disabled.
+The usual cancelable request carries the accepted value. A literal without
+the `namespace:name` format also carries `custom: true`. Keep
+`allowCustomValue` enabled when reflecting a literal in the controlled state.
+The result and the selected field display the value as text. Supply a local
+`iconPath` in the option catalog to show a preview.
 
 In its compact layout the picker uses the Home Assistant bottom sheet backdrop.
 Theme it with `--ha-bottom-sheet-scrim-color` and
 `--ha-bottom-sheet-scrim-backdrop-filter`.
 
 The picker accepts up to 15,000 supplied entries, renders a scroll window,
-and connects the active option to the search input. Arrow keys move between
-available options. Home and End reach the first and last available options.
-Enter selects and Escape closes. Clearing the search leaves the accepted
-selection in place and returns focus to the search input.
+and connects the active option to the search input. Entity, area and icon
+pickers center the accepted option when opened if the list can scroll that far.
+A suggested icon aligns with the bottom of the list as the section headings
+settle after a font change. Scrolling or moving to another option releases that
+alignment. The first Down Arrow starts at the accepted option when enabled,
+or at the first available option. Up Arrow waits until an option is active.
+Home and End reach the first and last available options. Page Up and Page Down skip disabled entries and leave
+keyboard focus in the search field. Enter selects the active or sole enabled
+option. In entity, area and icon pickers with several options, it also confirms
+the accepted option if it follows the first row and no option is active.
+Escape closes. Clearing the search preserves the accepted selection and
+returns focus to the search input. Long entity, area and icon lists scroll
+back to the accepted option.
 An empty catalog and a query with zero matches show distinct status messages.
+Entity and area pickers use the Home Assistant messages in English, Spanish
+and Arabic. In an entity or area `labels.noMatches` message, `{term}` shows
+the trimmed search text in bold and quotation marks. Long terms are truncated
+visually while the full text remains available to assistive technology. Text
+entered by the user stays literal.
 The 40 px search control uses the same text inset and clear target in both
-reading directions as the Home Assistant picker.
+reading directions as the Home Assistant picker. Its default search text and
+action labels are available in English, Spanish and Arabic. The icon search
+also localizes the hint for entering a custom value. In forced colors, the
+compact sheet uses a system border and the clear button uses the system
+button border. The browser resolves the resting search outline and the
+active option outline for entity, area and icon pickers. These options
+use the system text color for their icons.
 The list shows a short fade at an edge when more options are available in
 that direction. The fades update when the list scrolls, filters or resizes.
 
@@ -100,14 +148,23 @@ when the list is filtered. Near the viewport edge, the scrollable list
 fits within the visible part of that surface so every option can be reached.
 At 870 CSS px or less, or below 501 CSS px of
 height, the picker uses a bottom-sheet dialog with a 600 px width cap and
-at least 48 px above the sheet. The shadow spans the viewport, including
-when the sheet is narrower than the viewport. The sheet handle, Escape and backdrop
+at least 48 px above the sheet. The search and scrollable options respect
+physical left, right and bottom safe-area insets in both reading directions.
+The unfiltered list also includes a scrollable spacer after its final option.
+The shadow spans the viewport, including when the sheet is narrower than the viewport. The sheet handle, Escape and backdrop
 dismiss the dialog. A downward swipe from the handle or from the list at
 its top also closes the sheet. Short or canceled drags return the sheet
-to its resting position. A touch that starts in a scrolled list scrolls
-the list, and dismissing the sheet preserves the accepted selection.
+to its resting position. While the sheet is open, scrolling stays inside
+the sheet and the page behind it keeps its position. A touch that starts
+in a scrolled list scrolls the list, and dismissing the sheet preserves
+the accepted selection.
 The application supplies the registry data and owns any Home Assistant
 operations.
+
+The latest [visual comparison](evidence/ha-picker-current-202612.json)
+uses Home Assistant Core 2026.12.2 and Frontend 20261125.5. It records field,
+search and result measurements in Chrome, Firefox and WebKit, including
+forced colors, keyboard focus and the remaining Chrome border differences.
 
 ## Generic
 

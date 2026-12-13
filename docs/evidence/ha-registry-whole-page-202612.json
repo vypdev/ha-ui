@@ -1,0 +1,228 @@
+{
+  "date": "2026-12-12",
+  "candidate": {
+    "package": "@vypdev/ha-ui",
+    "revision": "0f59981d60c19721c1554b0a41eccb23255a829c",
+    "packageVersion": "0.1.0-next.7",
+    "packageSha256": "d00d32b4c14c04f012e42356f4b83bd2980ef92b411d48b6974d4b46f7dcffdb"
+  },
+  "reference": {
+    "core": "2026.12.0",
+    "frontend": "20261125.4",
+    "image": "ghcr.io/home-assistant/home-assistant@sha256:c9919da0a62f34530d1c640e15c4ec145e86360e22c30d6c55fb59304824f6b6",
+    "deviceRegistrySource": "https://github.com/home-assistant/frontend/blob/20261125.4/src/panels/config/devices/ha-config-devices-dashboard.ts",
+    "inventory": "Official ARM64 Core container with the Demo integration, synthetic records, and loopback access"
+  },
+  "fixture": {
+    "context": "Standalone installed-package reference application",
+    "listRoute": "/config/devices/dashboard",
+    "devices": 66,
+    "query": "AC",
+    "matchedRows": 12,
+    "deviceOpened": "AC",
+    "editorActions": "Open with Enter, then cancel and verify focus returns to the installed editor opener",
+    "activity": "Logbook was disabled in the Demo reference. Both pages omit the Activity card.",
+    "backupArtwork": {
+      "sourcePaths": [
+        "/api/brands/integration/backup/icon.png",
+        "/api/brands/integration/backup/dark_icon.png"
+      ],
+      "width": 256,
+      "height": 256,
+      "sha256": "ba081074a489037dfc1577e04373a67ae1d72b846d2cde0b53b13da8c4600d83"
+    }
+  },
+  "matrix": {
+    "platform": "macOS ARM64",
+    "browsers": {
+      "chromium": "156.0.8078.4",
+      "firefox": "157.0",
+      "webkit": "27.2"
+    },
+    "locales": {
+      "es": "ltr",
+      "ar": "rtl"
+    },
+    "viewportWidths": [
+      320,
+      390,
+      768,
+      871,
+      1280
+    ],
+    "viewportHeight": 840,
+    "deviceScaleFactor": 1,
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "profiles": 60,
+    "wholeViewportPairs": 180
+  },
+  "method": {
+    "comparison": "Compare uncropped RGBA viewport screenshots after layout, fonts and visible list/detail artwork settle. Only the separate editor interior metric uses a crop.",
+    "editorInteriorInsetPixels": 12,
+    "tolerance": {
+      "maximumChannelDelta": 6,
+      "meanChannelDelta": 0.01,
+      "changedFraction": 0.01,
+      "alphaChanges": 0
+    }
+  },
+  "wholeViewport": {
+    "list": {
+      "accepted": 60,
+      "exactByBrowser": {
+        "chromium": 0,
+        "firefox": 0,
+        "webkit": 12
+      },
+      "changedPixelsAcrossFrames": 7214,
+      "maximumChannelDelta": 6,
+      "largestChangedFraction": {
+        "locale": "es",
+        "browser": "chromium",
+        "width": 871,
+        "theme": "dark",
+        "changedPixels": 1951,
+        "framePixels": 731640
+      }
+    },
+    "detail": {
+      "accepted": 60,
+      "exactByBrowser": {
+        "chromium": 0,
+        "firefox": 20,
+        "webkit": 0
+      },
+      "changedPixelsAcrossFrames": 8331,
+      "maximumChannelDelta": 3,
+      "largestChangedFraction": {
+        "locale": "es",
+        "browser": "chromium",
+        "width": 871,
+        "theme": "dark",
+        "changedPixels": 1324,
+        "framePixels": 731640
+      }
+    },
+    "editor": {
+      "accepted": 60,
+      "exactByBrowser": {
+        "chromium": 0,
+        "firefox": 20,
+        "webkit": 0
+      },
+      "changedPixelsAcrossFrames": 5044,
+      "maximumChannelDelta": 2,
+      "largestChangedFraction": {
+        "locale": "ar",
+        "browser": "chromium",
+        "width": 320,
+        "theme": "dark",
+        "changedPixels": 320,
+        "framePixels": 268800
+      }
+    }
+  },
+  "exactWholeViewportPairs": 52,
+  "matchingSearchBounds": 60,
+  "matchingDetailColumnsAndEditButtonBounds": 60,
+  "exactEditorInteriors": 60,
+  "matchingEditorBounds": 60,
+  "matchingInitialNameFieldFocus": 60,
+  "installedFocusReturnsAfterCancel": 60,
+  "pageErrors": 0,
+  "listWithNeutralBackupFallback": {
+    "accepted": 0,
+    "changedPixelsAcrossFrames": 20984,
+    "maximumChannelDelta": 161
+  },
+  "robotoInChromium871Light": {
+    "locales": [
+      "es",
+      "ar"
+    ],
+    "matchingServedWoff2Sha256": {
+      "Roboto-Bold.woff2": "8e44376b735dcc9027acbcc8a0df64c3f886a23529eff27b022f344d719e90f2",
+      "Roboto-Medium.woff2": "96025fe9db6578d8bc7f4b8be739750b1490e07221c2b1f16acde2ea7669cedf",
+      "Roboto-Regular.woff2": "47107401d0adb375ab9aa167f9d62489a849d510e740a307b5a4db60e5db3562"
+    }
+  },
+  "scope": "This run covers the Demo device list, detail and editor in the standalone context. Live appearance changes, embedding, Supervisor Ingress, native browser zoom, mobile touch and physical Companion are outside this run.",
+  "profileFields": [
+    "locale",
+    "browser",
+    "width",
+    "theme",
+    "list",
+    "detail",
+    "editor"
+  ],
+  "viewFields": [
+    "changedPixels",
+    "maximumChannelDelta"
+  ],
+  "profiles": [
+    ["es", "chromium", 320, "light", [4, 1], [114, 2], [44, 2]],
+    ["es", "chromium", 320, "dark", [27, 1], [69, 1], [20, 1]],
+    ["es", "chromium", 390, "light", [4, 1], [114, 2], [47, 2]],
+    ["es", "chromium", 390, "dark", [27, 1], [69, 1], [23, 1]],
+    ["es", "chromium", 768, "light", [38, 6], [114, 2], [78, 2]],
+    ["es", "chromium", 768, "dark", [46, 5], [69, 1], [37, 1]],
+    ["es", "chromium", 871, "light", [92, 3], [148, 3], [88, 2]],
+    ["es", "chromium", 871, "dark", [1951, 3], [1324, 3], [715, 2]],
+    ["es", "chromium", 1280, "light", [53, 4], [140, 3], [77, 2]],
+    ["es", "chromium", 1280, "dark", [1288, 5], [1323, 3], [888, 2]],
+    ["es", "firefox", 320, "light", [4, 1], [0, 0], [0, 0]],
+    ["es", "firefox", 320, "dark", [5, 2], [0, 0], [0, 0]],
+    ["es", "firefox", 390, "light", [4, 1], [0, 0], [0, 0]],
+    ["es", "firefox", 390, "dark", [5, 2], [0, 0], [0, 0]],
+    ["es", "firefox", 768, "light", [4, 1], [0, 0], [0, 0]],
+    ["es", "firefox", 768, "dark", [5, 2], [0, 0], [0, 0]],
+    ["es", "firefox", 871, "light", [14, 4], [0, 0], [0, 0]],
+    ["es", "firefox", 871, "dark", [27, 5], [0, 0], [0, 0]],
+    ["es", "firefox", 1280, "light", [13, 4], [0, 0], [0, 0]],
+    ["es", "firefox", 1280, "dark", [26, 5], [0, 0], [0, 0]],
+    ["es", "webkit", 320, "light", [0, 0], [5, 1], [5, 1]],
+    ["es", "webkit", 320, "dark", [0, 0], [2, 1], [2, 1]],
+    ["es", "webkit", 390, "light", [0, 0], [5, 1], [5, 1]],
+    ["es", "webkit", 390, "dark", [0, 0], [2, 1], [2, 1]],
+    ["es", "webkit", 768, "light", [0, 0], [5, 1], [5, 1]],
+    ["es", "webkit", 768, "dark", [0, 0], [2, 1], [2, 1]],
+    ["es", "webkit", 871, "light", [124, 1], [17, 1], [17, 1]],
+    ["es", "webkit", 871, "dark", [100, 2], [14, 1], [14, 1]],
+    ["es", "webkit", 1280, "light", [172, 1], [17, 1], [12, 1]],
+    ["es", "webkit", 1280, "dark", [130, 2], [14, 1], [12, 1]],
+    ["ar", "chromium", 320, "light", [4, 1], [191, 2], [117, 2]],
+    ["ar", "chromium", 320, "dark", [29, 1], [440, 2], [320, 1]],
+    ["ar", "chromium", 390, "light", [4, 1], [191, 2], [117, 2]],
+    ["ar", "chromium", 390, "dark", [29, 1], [440, 2], [320, 1]],
+    ["ar", "chromium", 768, "light", [40, 6], [191, 2], [148, 2]],
+    ["ar", "chromium", 768, "dark", [102, 5], [440, 2], [332, 1]],
+    ["ar", "chromium", 871, "light", [126, 3], [243, 3], [131, 2]],
+    ["ar", "chromium", 871, "dark", [1257, 3], [1150, 3], [572, 2]],
+    ["ar", "chromium", 1280, "light", [71, 4], [237, 3], [109, 2]],
+    ["ar", "chromium", 1280, "dark", [743, 5], [1153, 3], [705, 2]],
+    ["ar", "firefox", 320, "light", [4, 1], [0, 0], [0, 0]],
+    ["ar", "firefox", 320, "dark", [5, 2], [0, 0], [0, 0]],
+    ["ar", "firefox", 390, "light", [4, 1], [0, 0], [0, 0]],
+    ["ar", "firefox", 390, "dark", [5, 2], [0, 0], [0, 0]],
+    ["ar", "firefox", 768, "light", [4, 1], [0, 0], [0, 0]],
+    ["ar", "firefox", 768, "dark", [5, 2], [0, 0], [0, 0]],
+    ["ar", "firefox", 871, "light", [14, 4], [0, 0], [0, 0]],
+    ["ar", "firefox", 871, "dark", [27, 5], [0, 0], [0, 0]],
+    ["ar", "firefox", 1280, "light", [13, 4], [0, 0], [0, 0]],
+    ["ar", "firefox", 1280, "dark", [26, 5], [0, 0], [0, 0]],
+    ["ar", "webkit", 320, "light", [0, 0], [6, 1], [6, 1]],
+    ["ar", "webkit", 320, "dark", [0, 0], [2, 1], [2, 1]],
+    ["ar", "webkit", 390, "light", [0, 0], [6, 1], [6, 1]],
+    ["ar", "webkit", 390, "dark", [0, 0], [2, 1], [2, 1]],
+    ["ar", "webkit", 768, "light", [0, 0], [6, 1], [6, 1]],
+    ["ar", "webkit", 768, "dark", [0, 0], [2, 1], [2, 1]],
+    ["ar", "webkit", 871, "light", [124, 1], [18, 1], [18, 1]],
+    ["ar", "webkit", 871, "dark", [112, 2], [14, 1], [14, 1]],
+    ["ar", "webkit", 1280, "light", [172, 1], [18, 1], [12, 1]],
+    ["ar", "webkit", 1280, "dark", [131, 2], [14, 1], [12, 1]]
+  ]
+}

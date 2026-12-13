@@ -99,7 +99,7 @@ test('the actual packed package is reproducible and passes clean DOM-free and re
         const path=join(destination,name);
         await writeFile(path,canonicalPackageArchive(await readFile(path)));
       }
-      archives.push(join(destination, 'vypdev-ha-ui-0.1.0-next.7.tgz'));
+      archives.push(join(destination, 'vypdev-ha-ui-0.1.0.tgz'));
       if(index===2)for(const file of names)assert.deepEqual(await readFile(join(scratch,'pack-1',file)),await readFile(join(destination,file)),'Every cohort coordinate must reproduce: '+file);
     }
     const cohort=[];
@@ -108,7 +108,7 @@ test('the actual packed package is reproducible and passes clean DOM-free and re
       const bytes=await readFile(join(scratch,'pack-1',file));
       const packedMetadata=await execute('tar',['-xOf',join(scratch,'pack-1',file),'package/package.json']);
       const manifest=JSON.parse(packedMetadata.stdout);
-      assert.equal(manifest.version,'0.1.0-next.7');assert.doesNotMatch(packedMetadata.stdout,/workspace:|file:/u);
+      assert.equal(manifest.version,'0.1.0');assert.doesNotMatch(packedMetadata.stdout,/workspace:|file:/u);
       cohort.push({coordinate:manifest.name,version:manifest.version,sha256:digest(bytes),bytes:bytes.byteLength});
       artifacts.push({coordinate:manifest.name,version:manifest.version,bytes});
     }
@@ -164,6 +164,10 @@ import {textFieldState,textFieldValidity,fieldValueDetail} from '@vypdev/ha-ui/f
 import {textAreaState,textAreaValidity,textAreaValueDetail} from '@vypdev/ha-ui/textarea-contracts';
 if(textAreaValidity('😀'.repeat(1000),textAreaState({label:'Notes',maxLength:1000})).flags.tooLong||textAreaValueDetail({value:'Line one\\n😀',reason:'input'}).reason!=='input')throw Error('Expected pure multiline contract');
 import {buttonState,buttonPressDetail,type ButtonType} from '@vypdev/ha-ui/button-contracts';
+import {buttonToggleGroupState, type ButtonToggleGroupValue} from '@vypdev/ha-ui/button-toggle-group-contracts';
+const calendarGroup = buttonToggleGroupState({label:'Calendar',options:[{label:'Day',value:'day'}]});
+const calendarSelection: ButtonToggleGroupValue = calendarGroup.options[0].value;
+if (calendarSelection !== 'day') throw Error('Expected typed calendar selection');
 import {dialogState,dialogRequestDetail,type DialogAction} from '@vypdev/ha-ui/dialog-contracts';
 import {cardState,type CardHeadingLevel} from '@vypdev/ha-ui/card-contracts';
 import {gridState,rowState,type GridState} from '@vypdev/ha-ui/layout-contracts';
@@ -232,6 +236,11 @@ if(!Object.isFrozen(checkboxState({label:'Notify'}))||checkboxChecked(true)!==tr
 import {selectSelection,selectRestoreValue,selectRestoreState} from '@vypdev/ha-ui/select-contracts';
 if(!Object.isFrozen(selectSelection([1,'1',false]))||selectRestoreValue(selectRestoreState(false))!==false)throw Error('Expected DOM-free select policy');
 import {buttonState,buttonPressDetail} from '@vypdev/ha-ui/button-contracts';
+import {buttonToggleGroupState as toggleGroupFromRoot} from '@vypdev/ha-ui';
+import {buttonToggleGroupState,buttonToggleGroupValue} from '@vypdev/ha-ui/button-toggle-group-contracts';
+const calendarGroup = buttonToggleGroupState({label:'Calendar',options:[{label:'Day',value:'day'}]});
+if (toggleGroupFromRoot !== buttonToggleGroupState || !Object.isFrozen(calendarGroup.options) ||
+    buttonToggleGroupValue(calendarGroup.options[0].value) !== 'day') throw Error('Expected DOM-free button toggle group contracts');
 if(!Object.isFrozen(buttonState({label:'Save'}))||buttonPressDetail({type:'button'}).type!=='button')throw Error('Expected DOM-free button policy');
 import {dialogState,dialogRequestDetail} from '@vypdev/ha-ui/dialog-contracts';
 import {cardState} from '@vypdev/ha-ui/card-contracts';
@@ -264,7 +273,7 @@ console.log('Packed contract imported without DOM globals');`], {cwd: consumer})
     assert.match(probe.stdout, /Packed contract imported without DOM globals/u);
     const installed = join(consumer, 'node_modules/@vypdev/ha-ui');
     const packageFiles=['styles/theme.d.ts','styles/fonts.d.ts','styles/registry.d.ts','styles/settings.d.ts','styles/theme.css','styles/registry.css','styles/settings.css','styles/fonts.css','styles/fonts-roboto.css','styles/fonts/Roboto-Light.woff2','styles/fonts/Roboto-Regular.woff2','styles/fonts/Roboto-Medium.woff2','styles/fonts/Roboto-Bold.woff2','styles/fonts/NotoSansArabic-Regular.ttf','LICENSES/Roboto-Apache-2.0.txt','LICENSES/Noto-Sans-Arabic-OFL-1.1.txt','LICENSE','NOTICE','LICENSES/Home-Assistant-Apache-2.0.txt','LICENSES/Font-Awesome-Free-7.0.0.txt','LICENSES/Web-Awesome-3.14.0-ha.2-MIT.txt'];
-    for (const module of ['dashboard-contracts','components/dashboard','picker-contracts','picker-view','components/picker','search-filters-contracts','components/search-filters','data-table-contracts','data-table-view','components/data-table','date-range-field-contracts','components/date-range-field','components/calendar-month','time-field-contracts','components/time-field','date-field-contracts','calendar-date','components/date-field','components/date-picker-styles','toast-contracts','components/toast','number-field-contracts','components/number-field','slider-contracts','components/slider','decimal-steps','shell-contracts','components/shell','appearance-contracts','appearance','sections-contracts','components/sections','components/section-size-picker','components/section-card-editor','visibility-contracts','visibility-live','components/visibility','progress-contracts','components/progress','menu-contracts','components/menu','expansion-contracts','components/expansion','tooltip-contracts','components/tooltip','components/transient-position','interactive-row-contracts','components/interactive-row','components/list','components/ripple','radio-contracts','components/radio','components/radio-group','icon-button-contracts','components/icon-button','switch-contracts','components/switch','contracts','index','cohort','components/registration','presentation-text','field-contracts','textarea-contracts','components/textarea','components/tabs','components/field','button-contracts','components/button','select-contracts','components/select','components/select-list','checkbox-contracts','checkbox-mark','components/checkbox','components/implicit-submit','dialog-contracts','components/dialog','card-contracts','components/card','layout-contracts','components/layout','feedback-contracts','components/feedback']) {
+    for (const module of ['dashboard-contracts','components/dashboard','picker-contracts','picker-view','components/picker','search-filters-contracts','components/search-filters','data-table-contracts','data-table-view','components/data-table','date-range-field-contracts','components/date-range-field','components/calendar-month','time-field-contracts','components/time-field','date-field-contracts','calendar-date','components/date-field','components/date-picker-styles','toast-contracts','components/toast','number-field-contracts','components/number-field','slider-contracts','components/slider','decimal-steps','shell-contracts','components/shell','appearance-contracts','appearance','sections-contracts','components/sections','components/section-size-picker','components/section-card-editor','visibility-contracts','visibility-live','components/visibility','progress-contracts','components/progress','menu-contracts','components/menu','expansion-contracts','components/expansion','tooltip-contracts','components/tooltip','components/transient-position','interactive-row-contracts','components/interactive-row','components/list','components/ripple','radio-contracts','components/radio','components/radio-group','icon-button-contracts','components/icon-button','switch-contracts','components/switch','contracts','index','cohort','components/registration','presentation-text','field-contracts','textarea-contracts','components/textarea','components/tabs','components/field','button-contracts','components/button','button-toggle-group-contracts','components/button-toggle-group','select-contracts','components/select','components/select-list','checkbox-contracts','checkbox-mark','components/checkbox','components/implicit-submit','dialog-contracts','components/dialog','card-contracts','components/card','layout-contracts','components/layout','feedback-contracts','components/feedback']) {
       packageFiles.push('src/'+module+'.ts');
       for (const suffix of ['.js','.js.map','.d.ts','.d.ts.map']) packageFiles.push('dist/'+module+suffix);
     }

@@ -5,7 +5,9 @@ import {InteractiveRow,List} from '@vypdev/ha-ui-react';
 import {interactiveRowState,listState,type RowPressDetail} from '@vypdev/ha-ui/interactive-row-contracts';
 import {registerList} from '@vypdev/ha-ui/list';
 import type {RowPressEvent} from '@vypdev/ha-ui/interactive-row';
-import {Radio,RadioGroup} from '@vypdev/ha-ui-react';
+import {ButtonToggleGroup,Radio,RadioGroup} from '@vypdev/ha-ui-react';
+import {toggleGroupFixtureState,rejectList,type ButtonToggleGroupValue} from './toggle-group-model.js';
+import {registerButtonToggleGroup} from '@vypdev/ha-ui/button-toggle-group';
 import {radioState,radioGroupState,type RadioSelection} from '@vypdev/ha-ui/radio-contracts';
 import {registerRadioGroup,type RadioValueEvent} from '@vypdev/ha-ui/radio-group';
 import type {RadioChangeEvent} from '@vypdev/ha-ui/radio';
@@ -137,6 +139,16 @@ function RadioFixture(){
 }
 const radioTarget=document.createElement('section');document.body.append(radioTarget);createRoot(radioTarget).render(createElement(RadioFixture));
 
+registerButtonToggleGroup();
+function ToggleGroupFixture() {
+  const [value,setValue] = useState<ButtonToggleGroupValue>(1);
+  return createElement(ButtonToggleGroup, {id:'bound-toggle-group', state:toggleGroupFixtureState, value,
+    onValueRequest:rejectList, onValueChange:setValue});
+}
+const toggleGroupTarget = document.createElement('section');
+document.body.append(toggleGroupTarget);
+createRoot(toggleGroupTarget).render(createElement(ToggleGroupFixture));
+
 registerList();
 function ListFixture(){
  const [current,setCurrent]=useState('first'),[pressed,setPressed]=useState(false),[reject,setReject]=useState(false),[disabled,setDisabled]=useState(false),[visible,setVisible]=useState(true),[spanish,setSpanish]=useState(false),[requests,setRequests]=useState(0),[accepted,setAccepted]=useState(0),[secondary,setSecondary]=useState(0);
@@ -226,7 +238,8 @@ import {dateFieldState,dateRangeFieldState,dateRangeValue,timeFieldState,numberF
 import {registerDateField} from '@vypdev/ha-ui/date-field';
 import {registerCoverControls} from '@vypdev/ha-ui/cover-controls';
 import {registerHeading,registerStateDisplay,registerTile} from '@vypdev/ha-ui/dashboard';
-import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,installedSectionCards,installedSummaryCards,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
+import type {SectionsViewPanel} from '@vypdev/ha-ui/sections-contracts';
+import {installedDashboard,installedDashboardDisplay,installedDashboardHeading,installedDashboardBadge,installedSectionsView,installedSidebarView,installedSectionCards,installedSummaryCards,acceptInstalledDashboard,guardInstalledDashboard} from './dashboard-fixture.js';
 import {registerPicker} from '@vypdev/ha-ui/picker';
 import {installedPickers,acceptInstalledArea,acceptInstalledPicker,guardInstalledPicker,openInstalledAreaEditor} from './picker-fixture.js';
 import {registerSearchFilters} from '@vypdev/ha-ui/search-filters';
@@ -251,6 +264,7 @@ function SettingsFixture(){
  const [detailsHidden,setDetailsHidden]=useState(false);
  const [cardsOrder,setCardsOrder]=useState<readonly string[]>(),[sectionsOrder,setSectionsOrder]=useState<readonly string[]>();
  const [jobInSummary,setJobInSummary]=useState(false);
+ const [activePanel,setActivePanel]=useState<SectionsViewPanel>('content');
  const [pickers,setPickers]=useState(installedPickers);
  const [search,setSearch]=useState(installedSearch);
  const [table,setTable]=useState(installedTable),[tableAction,setTableAction]=useState('');
@@ -278,6 +292,11 @@ function SettingsFixture(){
   createElement('div',{slot:'summary'},createElement(Sections,{id:'bound-dashboard-summary',state:installedSummaryCards(jobInSummary)},
    createElement('div',{slot:'heading'},'Import summary'),
    jobInSummary&&createElement('div',{slot:'job'},createElement(Progress,{state:progressState(spanish?{label:'Importación',value:3,max:4}:{label:'Import'})}))))):null,
+ visible?createElement('div',{id:'sections-sidebar-fixture',hidden:true},
+ createElement(SectionsView,{id:'bound-sections-sidebar',style:{width:320},state:installedSidebarView(activePanel),
+  onPanelChange:event=>setActivePanel(event.detail.panel)},
+  createElement('input',{slot:'main','aria-label':'Installed main draft'}),
+  createElement('input',{slot:'dashboard-side','aria-label':'Installed sidebar draft'}))):null,
  createElement('form',{onSubmit:(event:SyntheticEvent<HTMLFormElement>)=>{event.preventDefault();setSaved(JSON.stringify([...new FormData(event.currentTarget)]));setSubmits(v=>v+1);}},visible?createElement(SettingsSection,{id:'bound-settings',lang:spanish?'es':'en',style:{width:800},state:settingsSectionState({heading:spanish?'Preferencias de integración':'Integration preferences',description:spanish?'Solo esta app':'This app only'})},
  createElement(FormRow,{state:formRowState({heading:spanish?'Nombre para mostrar':'Display name',description:name})},createElement('input',{'aria-label':'Settings application name',name:'application',value:name,onInput:(event:SyntheticEvent<HTMLInputElement>)=>setName(event.currentTarget.value)})),
  createElement(PageActions,{state:pageActionsState({label:spanish?'Acciones de preferencias':'Preference actions'})},createElement('button',{type:'submit'},'Save settings'))):null),

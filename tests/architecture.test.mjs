@@ -25,7 +25,8 @@ function imports(code) {
   }
   visit(source); return results;
 }
-function allowed(specifier) {
+function allowed(specifier, file) {
+  if (specifier === 'fuse.js') return file === 'packages/core/src/picker-search.ts';
   return (specifier.startsWith('.')||specifier==='lit'||specifier.startsWith('lit/'))
     && !specifier.includes('domus') && !specifier.includes('gateway');
 }
@@ -67,15 +68,35 @@ test('architecture policy rejects direct, re-exported, dynamic and CommonJS depe
     'import framework = require("@angular/core");'])
     expect(imports(code).some(specifier => !allowed(specifier))).toBe(true);
   expect(imports('require("./local.js"); module.require("lit"); import local = require("./local.js");')).toEqual(['./local.js','lit','./local.js']);
+  expect(allowed('fuse.js', 'packages/core/src/index.ts')).toBe(false);
   expect(imports('// require("react")\nconst text = "require(react)"; unrelated.require("react");')).toEqual([]);
 });
 // The Linux CI worker scans all source files through a host-mounted checkout.
 test('every actual core module respects the dependency boundary', {timeout: 20_000}, () => {
   for (const file of globSync('packages/core/src/**/*.ts')) for (const dependency of imports(readFileSync(file, 'utf8'))) {
-    expect(allowed(dependency), `${file}: ${dependency}`).toBe(true);
+    expect(allowed(dependency, file), `${file}: ${dependency}`).toBe(true);
     if (dependency.startsWith('.')) expect(relative(resolve('packages/core/src'), resolve(dirname(file), dependency)).startsWith('..')).toBe(false);
   }
 });
+test('packed framework and SSR fixtures install the exact Core runtime dependencies', () => {
+  const sourceLock = parse(readFileSync('pnpm-lock.yaml', 'utf8'));
+  const runtime = Object.fromEntries(Object.entries(sourceLock.importers['packages/core'].dependencies)
+    .map(([name, pin]) => [name, pin.version]));
+  const fixtures = globSync(['tests/consumers/fixtures/*/pnpm-lock.yaml', 'tests/consumers/ssr/fixtures/*/pnpm-lock.yaml']);
+  expect(fixtures).toHaveLength(7);
+  for (const fixture of fixtures) {
+    const lock = parse(readFileSync(fixture, 'utf8'));
+    const core = Object.keys(lock.snapshots).filter(key => key.startsWith('@vypdev/ha-ui@file:'));
+    expect(core, fixture).toHaveLength(1);
+    expect(lock.snapshots[core[0]].dependencies, fixture).toEqual(runtime);
+    for (const [name, version] of Object.entries(runtime)) {
+      const key = name + '@' + version;
+      expect(lock.packages[key], fixture + ': ' + key).toEqual(sourceLock.packages[key]);
+      expect(lock.snapshots[key], fixture + ': ' + key).toEqual(sourceLock.snapshots[key]);
+    }
+  }
+});
+
 test('CI Check runs on branch pushes with frozen tools and all implemented quality gates', () => {
   const workflow = parse(readFileSync('.github/workflows/ci_check.yml', 'utf8'));
   expect(workflow.name).toBe('CI Check');
@@ -143,7 +164,7 @@ test('framework entrypoints never import the core DOM renderer at runtime or reg
     const code=file.endsWith('.svelte')?original.match(/<script[^>]*>([\s\S]*?)<\/script>/u)[1]:original;
     const parsed=ts.createSourceFile('source.ts',code,ts.ScriptTarget.Latest,true);
     for (const node of parsed.statements) if (ts.isImportDeclaration(node) && node.moduleSpecifier.text.startsWith('@vypdev/ha-ui'))
-      expect(node.importClause.isTypeOnly||['@vypdev/ha-ui/dashboard-contracts','@vypdev/ha-ui/picker-contracts','@vypdev/ha-ui/search-filters-contracts','@vypdev/ha-ui/data-table-contracts','@vypdev/ha-ui/date-range-field-contracts','@vypdev/ha-ui/time-field-contracts','@vypdev/ha-ui/date-field-contracts','@vypdev/ha-ui/toast-contracts','@vypdev/ha-ui/slider-contracts','@vypdev/ha-ui/number-field-contracts','@vypdev/ha-ui/shell-contracts','@vypdev/ha-ui/chip-badge-contracts','@vypdev/ha-ui/menu-contracts','@vypdev/ha-ui/expansion-contracts','@vypdev/ha-ui/tooltip-contracts','@vypdev/ha-ui/interactive-row-contracts','@vypdev/ha-ui/radio-contracts','@vypdev/ha-ui/icon-button-contracts','@vypdev/ha-ui/switch-contracts','@vypdev/ha-ui/textarea-contracts','@vypdev/ha-ui/field-contracts','@vypdev/ha-ui/button-contracts','@vypdev/ha-ui/select-contracts','@vypdev/ha-ui/checkbox-contracts','@vypdev/ha-ui/dialog-contracts'].includes(node.moduleSpecifier.text),file).toBe(true);
+      expect(node.importClause.isTypeOnly||['@vypdev/ha-ui/button-toggle-group-contracts','@vypdev/ha-ui/dashboard-contracts','@vypdev/ha-ui/picker-contracts','@vypdev/ha-ui/search-filters-contracts','@vypdev/ha-ui/data-table-contracts','@vypdev/ha-ui/date-range-field-contracts','@vypdev/ha-ui/time-field-contracts','@vypdev/ha-ui/date-field-contracts','@vypdev/ha-ui/toast-contracts','@vypdev/ha-ui/slider-contracts','@vypdev/ha-ui/number-field-contracts','@vypdev/ha-ui/shell-contracts','@vypdev/ha-ui/chip-badge-contracts','@vypdev/ha-ui/menu-contracts','@vypdev/ha-ui/expansion-contracts','@vypdev/ha-ui/tooltip-contracts','@vypdev/ha-ui/interactive-row-contracts','@vypdev/ha-ui/radio-contracts','@vypdev/ha-ui/icon-button-contracts','@vypdev/ha-ui/switch-contracts','@vypdev/ha-ui/textarea-contracts','@vypdev/ha-ui/field-contracts','@vypdev/ha-ui/button-contracts','@vypdev/ha-ui/select-contracts','@vypdev/ha-ui/checkbox-contracts','@vypdev/ha-ui/dialog-contracts'].includes(node.moduleSpecifier.text),file).toBe(true);
     expect(code).not.toMatch(/customElements|registerTabs/u);
   }
 });
@@ -152,7 +173,7 @@ test('adapter manifests keep other frameworks out and retain the exact shared co
     const manifest=JSON.parse(readFileSync('packages/'+framework+'/package.json','utf8'));
     expect(Object.keys(manifest.peerDependencies)).toEqual(framework==='angular'?[peer,'@angular/forms']:framework==='react'?[peer,'react-dom']:[peer]);
     if(framework==='react')expect(manifest.peerDependencies['react-dom']).toBe('19.3.1');
-    expect(manifest.dependencies['@vypdev/ha-ui']).toBe(framework==='angular'?'0.1.0-next.7':'workspace:*');
+    expect(manifest.dependencies['@vypdev/ha-ui']).toBe(framework==='angular'?'0.1.0':'workspace:*');
     expect(Object.keys(manifest.dependencies).sort()).toEqual(framework==='angular'?['@vypdev/ha-ui','tslib']:['@vypdev/ha-ui']);
     expect(manifest.version).toBe(JSON.parse(readFileSync('packages/core/package.json','utf8')).version);
   }

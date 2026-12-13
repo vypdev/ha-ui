@@ -99,6 +99,10 @@
         outline-offset: 2px;
       }
 
+      /* Match the RTL reference button bounds at the 960 × 400 viewport. */
+      :root[dir="rtl"] #wrap,
+      :root[dir="rtl"] button#target { width: 113.8125px; }
+
       :root[data-simple] #wrap::after { display: none; }
       :root[data-layer] #sample { will-change: transform; }
     </style>

@@ -212,6 +212,58 @@ configuration flow for an empty request. If the new section participates in
 card transfers, the view moves keyboard focus to the card's new handle when
 the app applies the change synchronously and focus remains available.
 
+## Dashboard sidebar
+
+Pass `sidebar` to `sectionsViewState()` to project a separate dashboard column.
+The application supplies the slot content and owns its visibility and selection.
+For example, project `<vyp-ha-sections slot="dashboard-side">` next to the named
+main sections.
+
+```ts
+const state = sectionsViewState({
+  label: 'Home overview',
+  maxColumns: 3,
+  items: [{id: 'main', columns: 2}],
+  sidebar: {
+    slot: 'dashboard-side',
+    contentLabel: 'Main',
+    sidebarLabel: 'Side cards',
+    activePanel: 'content',
+  },
+});
+
+view.state = state;
+view.addEventListener('ha-sections-view-panel-change', event => {
+  view.state = {...view.state, sidebar: {...view.state.sidebar!, activePanel: event.detail.panel}};
+});
+```
+
+The sidebar docks in the final logical column and uses 12 tracks. At a single
+column, omit either compact label to stack the full-width panels. Supplying two
+nonempty labels enables the compact selector. Arrow keys move focus in the
+radio group. Space, Enter and touch request selection. The group uses the view's
+label when supplied. Set `hidden: true` to release the sidebar's space at any
+width. A visible selector leaves room below the active panel and accounts for
+`--safe-area-inset-bottom`.
+
+The slot follows the same ID policy as the main sections. Use 1–64 ASCII letters,
+digits, underscores or hyphens, starting with a letter or digit. Choose a slot
+other than `header`, `footer` or a current section ID. The labels accept up to
+256 characters of presentation text. `activePanel` defaults to `content`.
+
+The typed `SectionsViewPanelChangeEvent` bubbles across shadow boundaries.
+Projected cards stay mounted and retain their state through layout changes.
+Only explicit selection of another panel emits the event. Update `activePanel`
+to accept it. The application controls the URL and history. React and Svelte
+expose `onPanelChange`, Vue exposes `@panel-change`, and Angular exposes
+`(panelChange)`. React, Vue and Angular use a projected child with the configured
+slot name. Svelte accepts the content as the `sidebar` snippet.
+
+The default selector uses the shared accent tokens. Override
+`--ha-sections-view-switch-selected-background` and
+`--ha-sections-view-switch-selected-color` to adapt the active option to the
+host palette. See the [Chrome layout comparison](evidence/ha-sections-sidebar-202612.json).
+
 ## Card-size picker
 
 Register `registerSectionSizePicker()` from `@vypdev/ha-ui/sections`. Use
