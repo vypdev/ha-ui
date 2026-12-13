@@ -80,6 +80,21 @@ const spanish: DefaultLabels = {
 const entityPlaceholders: Readonly<Record<string, string>> = {
   en: 'Select an entity', es: 'Selecciona una entidad', ar: 'اختر كياناً',
 };
+type PickerStatusLabels = Pick<PickerLabels, 'empty' | 'noMatches'>;
+const registryStatusLabels: Readonly<Record<string, Partial<Record<PickerKind, PickerStatusLabels>>>> = {
+  en: {
+    entity: {empty: 'No items available', noMatches: 'No entities found for {term}'},
+    area: {empty: 'No areas available', noMatches: 'No areas found for {term}'},
+  },
+  es: {
+    entity: {empty: 'No hay artículos disponibles', noMatches: 'No se han encontrado entidades para {term}'},
+    area: {empty: 'No hay áreas disponibles', noMatches: 'No se han encontrado áreas para {term}'},
+  },
+  ar: {
+    entity: {empty: 'لا توجد عناصر متوفرة', noMatches: 'لم يتم العثور على أي كيان لـ {term}'},
+    area: {empty: 'لا توجد غرف متاحة', noMatches: 'لم يتم العثور على غرف لـ {term}'},
+  },
+};
 const identifiers: Record<Exclude<PickerKind, 'generic'>, RegExp> = {
   entity: /^[a-z0-9_]+\.[a-z0-9_]+$/u,
   area: /^[A-Za-z0-9_-]+$/u,
@@ -143,6 +158,7 @@ function flag(raw: unknown): boolean {
 function pickerLabels(raw: unknown, language: string, kind: PickerKind, title: string, customIcon: boolean, suggestions: boolean): PickerLabels {
   const isSpanish = language === 'es';
   const defaults = isSpanish ? spanish : english;
+  const status = (registryStatusLabels[language] ?? registryStatusLabels.en)[kind];
   const color = kind === 'color';
   const area = kind === 'area';
   const keys = Object.keys(defaults);
@@ -158,9 +174,9 @@ function pickerLabels(raw: unknown, language: string, kind: PickerKind, title: s
     search: customIcon && !Object.hasOwn(values, 'search')
       ? (isSpanish ? 'Buscar | Añadir elemento personalizado' : 'Search | Add custom item') : read('search'),
     clearSearch: read('clearSearch'), clear: read('clear'), close: read('close'),
-    empty: read('empty'),
+    empty: read('empty', status?.empty),
     noMatches: color && !Object.hasOwn(values, 'noMatches')
-      ? (isSpanish ? 'No se encontraron colores coincidentes' : 'No matching colors found') : read('noMatches'),
+      ? (isSpanish ? 'No se encontraron colores coincidentes' : 'No matching colors found') : read('noMatches', status?.noMatches),
     unavailable: read('unavailable'), missing: read('missing'),
     ...(suggestions || Object.hasOwn(values, 'suggestedIcons') || Object.hasOwn(values, 'allIcons') ? {
       suggestedIcons: label(values.suggestedIcons ?? (isSpanish ? 'Sugeridos' : 'Suggested'), 192),

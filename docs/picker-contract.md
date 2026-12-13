@@ -108,6 +108,11 @@ keyboard focus in the search field. Enter selects the active option or the
 only option in the list if it is enabled. Escape closes. Clearing the search
 leaves the accepted selection in place and returns focus to the search input.
 An empty catalog and a query with zero matches show distinct status messages.
+Entity and area pickers use the Home Assistant messages in English, Spanish
+and Arabic. In an entity or area `labels.noMatches` message, `{term}` shows
+the trimmed search text in bold and quotation marks. Long terms are truncated
+visually while the full text remains available to assistive technology. Text
+entered by the user stays literal.
 The 40 px search control uses the same text inset and clear target in both
 reading directions as the Home Assistant picker.
 The list shows a short fade at an edge when more options are available in

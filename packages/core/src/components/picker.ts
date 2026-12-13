@@ -253,6 +253,9 @@ export class HaPicker extends LitElement {
       line-height: var(--ha-line-height-normal, 1.6); overflow-wrap: anywhere;
     }
     .empty > svg {color: var(--_context);}
+    .empty > [data-search-term] {
+      min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
     .sheet-close {
       position: absolute; inset-block-start: -28px; left: 50%; translate: -50% 0;
       inline-size: 56px; block-size: 44px; display: grid; place-items: end center; padding-block-end: 6px;
@@ -653,12 +656,22 @@ export class HaPicker extends LitElement {
     </div>`;
   }
 
+  #emptyMessage(state: PickerState, term: string) {
+    const {empty, noMatches} = state.labels;
+    if (!term) return html`<span>${empty}</span>`;
+    if (state.kind !== 'entity' && state.kind !== 'area') return html`<span>${noMatches}</span>`;
+    const parts = noMatches.split('{term}');
+    return html`<span ?data-search-term=${parts.length > 1}>${parts.map((text, index) =>
+      index ? html`<b>‘${term}’</b>${text}` : text)}</span>`;
+  }
+
   #body(state: PickerState) {
     const view = this.#view!;
     const shown = pickerWindow(view, this.#scroll, this.#height);
     const active = view.selectable[this.#active];
     const first = shown[0], last = shown[shown.length - 1];
-    const searching = this.#query.trim() !== '';
+    const term = this.#query.trim();
+    const searching = term !== '';
     const iconSections = !searching && this.#index!.iconSections !== undefined;
     return html`
       ${this.#compact ? html`<button class="sheet-close" type="button" aria-label=${state.labels.close} @click=${() => this.#close()}></button>` : nothing}
@@ -674,7 +687,7 @@ export class HaPicker extends LitElement {
       </div>
       ${view.emptyBeforeActions || !first ? html`<p class="empty" role="status">
         ${glyph(searching ? paths.search : paths.empty)}
-        <span>${searching ? state.labels.noMatches : state.labels.empty}</span>
+        ${this.#emptyMessage(state, term)}
       </p>` : nothing}
       ${first ? html`<div class="list-wrapper scroll-fades" ?data-icon-sections=${iconSections}>
         <div class="list" part="list" id="picker-options" role="listbox" aria-label=${state.label} ?data-filtered=${searching} @scroll=${this.#onScroll}>
