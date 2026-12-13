@@ -720,6 +720,40 @@ test('virtualizes large icon catalogs and keeps the ARIA active row mounted duri
   expect(persist).not.toHaveBeenCalled();
 });
 
+test.each(['ltr', 'rtl'])('keeps compact picker controls inside physical safe areas in %s', async direction => {
+  const options = Array.from({length: 32}, (_, index) => ({id: `area-${index}`, label: `Workshop ${index}`}));
+  const element = await mount(areaPickerState({label: 'Area', options}), 828, 412);
+  element.dir = direction;
+  element.style.setProperty('--safe-area-inset-top', '57px');
+  element.style.setProperty('--safe-area-inset-right', '65px');
+  element.style.setProperty('--safe-area-inset-bottom', '21px');
+  element.style.setProperty('--safe-area-inset-left', '39px');
+
+  await trigger('Area').click();
+  const root = element.shadowRoot!;
+  const sheet = bounds('panel');
+  expect([sheet.left, sheet.right, sheet.top, sheet.bottom]).toEqual([114, 714, 57, 412]);
+  const field = bounds('search');
+  expect([field.left, field.right, field.top]).toEqual([169, 633, 73]);
+  const list = bounds('list');
+  expect([list.left, list.right, list.bottom]).toEqual([153, 649, 391]);
+  const clip = root.querySelector('.list-wrapper')!.getBoundingClientRect();
+  expect(clip.top).toBe(field.bottom);
+  expect(list.top - clip.top).toBe(12);
+
+  await userEvent.fill(search('Search'), 'Workshop');
+  await userEvent.keyboard('{End}');
+  const input = root.querySelector('input')!;
+  const active = root.getElementById(input.getAttribute('aria-activedescendant')!)!;
+  expect(active.textContent).toContain('Workshop 31');
+  expect(active.getBoundingClientRect().bottom).toBeLessThanOrEqual(list.bottom);
+  expect(list.bottom - active.getBoundingClientRect().bottom).toBeLessThanOrEqual(1);
+
+  function bounds(part: string) {
+    return root.querySelector(`[part="${part}"]`)!.getBoundingClientRect();
+  }
+});
+
 test('shows scroll fades only where options can be reached beyond the visible list', async () => {
   const options = Array.from({length: 16}, (_, index) => ({
     id: `example-${index}`, label: index === 3 ? 'Unique filter needle' : `Example entry ${index}`,
@@ -765,14 +799,16 @@ test('shows scroll fades only where options can be reached beyond the visible li
   await expect.poll(fades).toEqual([false, true]);
 
   element.style.setProperty('--safe-area-inset-bottom', '40px');
+  expect(list.getBoundingClientRect().bottom).toBe(760);
   expect(getComputedStyle(list).paddingBlockEnd).toBe('40px');
   list.scrollTop = list.scrollHeight;
   await expect.poll(lastOptionGap).toBe(40);
   await userEvent.fill(search('Search'), 'Unique filter needle');
-  expect(getComputedStyle(list).paddingBlockEnd).toBe('40px');
+  expect(list.getBoundingClientRect().bottom).toBe(760);
+  expect(getComputedStyle(list).paddingBlockEnd).toBe('0px');
   await button('Clear search').click();
 
-  await page.viewport(360, 920);
+  await page.viewport(360, 980);
   await expect.poll(fades).toEqual([false, false]);
   await page.viewport(360, 800);
   await expect.poll(fades).toEqual([false, true]);
@@ -863,10 +899,16 @@ test('shows localized icon sections until the catalog is filtered', async () => 
   expect(element.state?.value).toBe('local:porch');
   await trigger('Icono').click();
   expect(titles()).toEqual(['Sugeridos', 'Todos los iconos']);
+  const clipTop = () => root.querySelector('.list-wrapper')!.getBoundingClientRect().top;
+  const searchBottom = root.querySelector('.search')!.getBoundingClientRect().bottom;
+  expect(clipTop() - searchBottom).toBe(12);
   expect(root.querySelector('[data-icon-section]')!.getBoundingClientRect().height).toBe(28);
   await expect.element(match('Lámpara')).toHaveAccessibleDescription('Sugeridos');
   await expect.element(match('Cerradura')).toHaveAccessibleDescription('Todos los iconos');
   const input = search();
+  await userEvent.fill(input, 'cerradura');
+  await expect.element(match('Cerradura')).toBeVisible();
+  expect(clipTop()).toBe(searchBottom);
   await userEvent.fill(input, 'local');
   await expect.element(page.getByRole('status')).toHaveTextContent('No hay coincidencias');
   expect(titles()).toEqual([]);
