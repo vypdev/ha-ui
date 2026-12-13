@@ -806,5 +806,448 @@
       }
     ],
     "notes": "The compact list starts its scroll containment at the search gap. The virtualized options retain their own scroll position. The Chrome search border at DPR 1 remains outside the existing tolerance."
+  },
+  "developQualification": {
+    "issue": 95,
+    "reference": {
+      "core": "2026.12.2",
+      "frontend": "20261125.5",
+      "wheelSha256": "a926b04318d8a086a86892f6ca69b81e0d8cad70f2408ceeb3303be86b6d1b74",
+      "fixture": "Official frontend served locally with synthetic registry data. Both controls receive the same names, tested identifiers, search text, locale, theme and active row. Native icon results use the frontend catalog."
+    },
+    "candidate": {
+      "sourceRevision": "26a41aa092346ead8dc2a72c993ba681e5b01af0",
+      "developRevision": "fe6e23e967886e8ae36838c7939d427229920c8c",
+      "tree": "50b5bdd51d99a72b4c465ea9a7b873fed02a7f5a",
+      "browserArchiveSha256": "bbe66547f78b1daa99dfa7f5cc15e84a8a28ae89c50cd5614ae431a75bd3d59b",
+      "canonicalCoreArchiveSha256": "f72595f1736afadf32a3f2cbf12b2b07561247637674fad3da756eb6f299961a",
+      "candidateCI": "https://github.com/vypdev/ha-ui/actions/runs/49116292441"
+    },
+    "rasterComparison": "Unmasked CSS-region captures use the existing raster tolerance. The caret is hidden and animations finish before each capture.",
+    "ordinaryColors": {
+      "platform": "macOS ARM64 at DPR 1",
+      "viewportsCssPixels": [
+        [
+          1280,
+          840
+        ],
+        [
+          871,
+          840
+        ],
+        [
+          390,
+          723
+        ],
+        [
+          412,
+          828
+        ],
+        [
+          412,
+          514
+        ]
+      ],
+      "localesAndDirection": {
+        "es": "ltr",
+        "ar": "rtl"
+      },
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "kinds": [
+        "entity",
+        "area",
+        "icon"
+      ],
+      "engines": {
+        "chrome": {
+          "version": "158.0.8127.108",
+          "profiles": 60,
+          "matchingAcceptedIds": 60,
+          "closedField": {
+            "matchingBounds": 60,
+            "withinTolerance": 60,
+            "exact": 60,
+            "peakChannelDelta": 0,
+            "maximumChangedPixels": 0
+          },
+          "firstOpening": {
+            "search": {
+              "matchingBounds": 60,
+              "withinTolerance": 1,
+              "exact": 1,
+              "peakChannelDelta": 58,
+              "maximumChangedPixels": 12
+            },
+            "input": {
+              "matchingBounds": 60,
+              "withinTolerance": 60,
+              "exact": 60,
+              "peakChannelDelta": 0,
+              "maximumChangedPixels": 0
+            },
+            "row": {
+              "matchingBounds": 60,
+              "withinTolerance": 60,
+              "exact": 44,
+              "peakChannelDelta": 4,
+              "maximumChangedPixels": 8
+            }
+          },
+          "reopening": {
+            "search": {
+              "matchingBounds": 60,
+              "withinTolerance": 1,
+              "exact": 1,
+              "peakChannelDelta": 58,
+              "maximumChangedPixels": 12
+            },
+            "input": {
+              "matchingBounds": 60,
+              "withinTolerance": 60,
+              "exact": 60,
+              "peakChannelDelta": 0,
+              "maximumChangedPixels": 0
+            },
+            "row": {
+              "matchingBounds": 60,
+              "withinTolerance": 60,
+              "exact": 44,
+              "peakChannelDelta": 4,
+              "maximumChangedPixels": 8
+            }
+          }
+        },
+        "firefox": {
+          "version": "157.0",
+          "profiles": 60,
+          "matchingAcceptedIds": 60,
+          "closedField": {
+            "matchingBounds": 60,
+            "withinTolerance": 60,
+            "exact": 60,
+            "peakChannelDelta": 0,
+            "maximumChangedPixels": 0
+          },
+          "firstOpening": {
+            "search": {
+              "matchingBounds": 60,
+              "withinTolerance": 60,
+              "exact": 60,
+              "peakChannelDelta": 0,
+              "maximumChangedPixels": 0
+            },
+            "input": {
+              "matchingBounds": 60,
+              "withinTolerance": 60,
+              "exact": 60,
+              "peakChannelDelta": 0,
+              "maximumChangedPixels": 0
+            },
+            "row": {
+              "matchingBounds": 60,
+              "withinTolerance": 60,
+              "exact": 60,
+              "peakChannelDelta": 0,
+              "maximumChangedPixels": 0
+            }
+          },
+          "reopening": {
+            "search": {
+              "matchingBounds": 60,
+              "withinTolerance": 60,
+              "exact": 60,
+              "peakChannelDelta": 0,
+              "maximumChangedPixels": 0
+            },
+            "input": {
+              "matchingBounds": 60,
+              "withinTolerance": 60,
+              "exact": 60,
+              "peakChannelDelta": 0,
+              "maximumChangedPixels": 0
+            },
+            "row": {
+              "matchingBounds": 60,
+              "withinTolerance": 60,
+              "exact": 60,
+              "peakChannelDelta": 0,
+              "maximumChangedPixels": 0
+            }
+          }
+        },
+        "webkit": {
+          "version": "27.2",
+          "profiles": 60,
+          "matchingAcceptedIds": 60,
+          "closedField": {
+            "matchingBounds": 60,
+            "withinTolerance": 60,
+            "exact": 60,
+            "peakChannelDelta": 0,
+            "maximumChangedPixels": 0
+          },
+          "firstOpening": {
+            "search": {
+              "matchingBounds": 60,
+              "withinTolerance": 60,
+              "exact": 60,
+              "peakChannelDelta": 0,
+              "maximumChangedPixels": 0
+            },
+            "input": {
+              "matchingBounds": 60,
+              "withinTolerance": 60,
+              "exact": 60,
+              "peakChannelDelta": 0,
+              "maximumChangedPixels": 0
+            },
+            "row": {
+              "matchingBounds": 60,
+              "withinTolerance": 60,
+              "exact": 60,
+              "peakChannelDelta": 0,
+              "maximumChangedPixels": 0
+            }
+          },
+          "reopening": {
+            "search": {
+              "matchingBounds": 60,
+              "withinTolerance": 60,
+              "exact": 60,
+              "peakChannelDelta": 0,
+              "maximumChangedPixels": 0
+            },
+            "input": {
+              "matchingBounds": 60,
+              "withinTolerance": 60,
+              "exact": 60,
+              "peakChannelDelta": 0,
+              "maximumChangedPixels": 0
+            },
+            "row": {
+              "matchingBounds": 60,
+              "withinTolerance": 60,
+              "exact": 60,
+              "peakChannelDelta": 0,
+              "maximumChangedPixels": 0
+            }
+          }
+        }
+      },
+      "receiptSha256": {
+        "chrome": "d19098a5dcd013689798c7558813bc7bc97a803042efbb0122166598ad510d89",
+        "firefox": "b24194b15548cba5cd25a7dbb773194f82091bac04d3302f37317234c1e40aac",
+        "webkit": "a10c811b307d55e085dfa313b44b37e217352da4420f14bae4ce54fb3254e813"
+      }
+    },
+    "mobileChrome": {
+      "viewportsCssPixels": [
+        [
+          390,
+          723
+        ],
+        [
+          412,
+          828
+        ],
+        [
+          412,
+          514
+        ]
+      ],
+      "devicePixelRatios": [
+        1,
+        2.625,
+        3
+      ],
+      "touchEmulation": "Enabled at DPR 2.625 and 3.",
+      "matchedGeometry": 108,
+      "firstOpeningAndReopening": {
+        "1": {
+          "open": {
+            "search": 0,
+            "input": 36,
+            "row": 36
+          },
+          "repeat": {
+            "search": 0,
+            "input": 36,
+            "row": 36
+          }
+        },
+        "2.625": {
+          "open": {
+            "search": 36,
+            "input": 36,
+            "row": 36
+          },
+          "repeat": {
+            "search": 36,
+            "input": 36,
+            "row": 36
+          }
+        },
+        "3": {
+          "open": {
+            "search": 36,
+            "input": 36,
+            "row": 36
+          },
+          "repeat": {
+            "search": 36,
+            "input": 36,
+            "row": 36
+          }
+        }
+      }
+    },
+    "forcedColors": {
+      "profiles": 180,
+      "geometryMatches": 180,
+      "engines": {
+        "chrome": {
+          "profiles": 60,
+          "focusedExactCaptures": {
+            "search": 17,
+            "input": 35,
+            "row": 12,
+            "clear": 25
+          },
+          "unfocusedExactCaptures": {
+            "search": 24,
+            "input": 58,
+            "row": 12,
+            "clear": 24
+          }
+        },
+        "firefox": {
+          "profiles": 60,
+          "focusedExactCaptures": {
+            "search": 60,
+            "input": 60,
+            "row": 52,
+            "clear": 60
+          },
+          "unfocusedExactCaptures": {
+            "search": 60,
+            "input": 60,
+            "row": 22,
+            "clear": 60
+          }
+        },
+        "webkit": {
+          "profiles": 60,
+          "focusedExactCaptures": {
+            "search": 60,
+            "input": 60,
+            "row": 52,
+            "clear": 60
+          },
+          "unfocusedExactCaptures": {
+            "search": 60,
+            "input": 60,
+            "row": 0,
+            "clear": 60
+          }
+        }
+      },
+      "chromeActiveRowsAtDpr3Exact": 12,
+      "diagnosticFractionalRowsWithinTolerance": 24,
+      "diagnosticScope": "Assigning DPR 2.625 when Chrome launches improves active-row paint and increases the search raster difference. Default emulation is retained in the main matrix."
+    },
+    "keyboard": {
+      "profiles": 18,
+      "matchingTabOrder": 18,
+      "clearReturnsToSearch": 18,
+      "compactAndWideRegression": "The compiled catalog tests the clear button reached by Tab in a compact dialog and an anchored popup in Chromium, Firefox and WebKit.",
+      "clearAction": "The library clears the search and returns focus to the input. The reference picker closed when activated from the clear button with Enter in these cases."
+    },
+    "installedAcceptance": {
+      "mobileReferencePages": 36,
+      "appearanceChangesDuringEditing": 27,
+      "forcedColorChanges": 36,
+      "controlTouchJourneys": 27,
+      "compositionTouchJourneys": 27,
+      "adapterTouchProfiles": 12,
+      "packedPackages": 5,
+      "productionSsrShells": [
+        "Next.js",
+        "Nuxt",
+        "SvelteKit"
+      ],
+      "storybookStaticChecks": 17,
+      "sourceTestsPassed": 3680,
+      "allFourCoverageMetricsPercent": 100
+    },
+    "stockIngress": {
+      "host": {
+        "os": "18.4",
+        "core": "2026.12.2",
+        "frontend": "20261125.5"
+      },
+      "addonArchiveSha256": "11650b26372f86ddeeccde8fbeea8f4d3dd4a0c7db7f59c4690d7f260135a805",
+      "protectedAssetsPerProfile": 8,
+      "anonymousAssetHttpStatus": 401,
+      "profiles": [
+        "chrome-1280x840",
+        "chrome-390x723",
+        "chrome-412x514",
+        "chrome-412x828",
+        "firefox-1280x840",
+        "webkit-1280x840"
+      ],
+      "completedRegistryJourneys": 6,
+      "chromeMobileTouchProfiles": 3,
+      "changesInHostWhileEditing": {
+        "theme": "dark",
+        "locale": "es",
+        "direction": "rtl",
+        "draftAndFocusPreserved": 6
+      },
+      "journeys": "The real Supervisor-served package retained the list search, discarded a canceled edit and persisted a retried save. On touch, closing the filters also restored focus to the trigger."
+    },
+    "companionAndroid": {
+      "client": "Companion 2026.11.1-minimal",
+      "platform": "Android 17",
+      "device": "Pixel 7 emulator",
+      "physicalViewport": [
+        1080,
+        2400
+      ],
+      "androidDensityDpi": 420,
+      "webView": "145.0.7632.218",
+      "officialApkSha256": "28abf486cd489ae796c3b4072b2af42b3efdfd149cf82643e92f5ff7656e0215",
+      "observations": [
+        "Opened the protected Ingress panel from the real Companion sidebar after authenticating.",
+        "Filtered the list to one device and opened its detail and editor.",
+        "Searched the nested area picker and cleared the query. The original options returned while the software keyboard stayed visible.",
+        "Canceled an edited name and verified that the original name was retained.",
+        "Saved a different name with the software keyboard visible and returned to the list with the original filter and updated device."
+      ]
+    },
+    "companionIos": {
+      "client": "Companion 2026.12.0",
+      "simulator": {
+        "platform": "iOS 27.2",
+        "device": "iPhone 18 Pro",
+        "viewportCssPixels": [
+          402,
+          874
+        ]
+      },
+      "officialBuild": "https://github.com/home-assistant/iOS/actions/runs/46364817405",
+      "officialSimulatorArtifactSha256": "0be86cdd602b5c1b29f42f7cab2fb6b2c3deed40fa75cfeab70bdc8692056c4d",
+      "observations": [
+        "Opened the protected Ingress panel from the official simulator build by using its registered navigation link.",
+        "Filtered the nested area picker and cleared the query. The original options returned while the software keyboard stayed visible.",
+        "Canceled an edited name and verified that the original name and visible Edit focus returned.",
+        "Saved a different name with the software keyboard visible and returned to the list with the current filter and updated device.",
+        "Filtered to one matching Hall device, reopened the saved detail, and returned to the list with the Hall filter intact."
+      ]
+    },
+    "remaining": "The Chrome search border at DPR 1 remains outside tolerance under the default renderer. The field, text input and active result bounds match. First-row paint also differs in forced colors at fractional DPR with page-level emulation. The same-element HTML reproduction changes the DPR 1 pixels after repaint without changing its final CSS."
   }
 }
