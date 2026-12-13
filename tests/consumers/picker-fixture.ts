@@ -18,7 +18,7 @@ export const installedPickers: readonly PickerState[] = [
 ];
 
 export function guardInstalledPicker(event: PickerEvent): void {
-  if (event.detail.value === 'sensor.rejected') event.preventDefault();
+  if (event.detail.value === 'sensor.rejected' || (event.detail.custom && event.detail.value === 'Blocked icon')) event.preventDefault();
 }
 
 export function acceptInstalledPicker(states: readonly PickerState[], intent: PickerIntent): readonly PickerState[] {

@@ -47,9 +47,11 @@ export interface PickerState<Kind extends PickerKind = PickerKind> {
   readonly allowAddArea?: boolean;
 }
 
-export type PickerIntent = Readonly<{
-  kind: PickerKind;
-} & ({reason: 'select'; value: string} | {reason: 'clear'; value: null})>;
+export type PickerIntent = Readonly<
+  {kind: PickerKind; reason: 'select'; value: string; custom?: never}
+  | {kind: 'icon'; reason: 'select'; value: string; custom: true}
+  | {kind: PickerKind; reason: 'clear'; value: null; custom?: never}
+>;
 
 export interface AreaPickerAddRequest {
   readonly suggestedName: string | null;
@@ -112,6 +114,10 @@ function pickerKind(raw: unknown): PickerKind {
 
 export function isIconPickerIdentifier(value: string): boolean {
   return value.length <= 255 && identifiers.icon.test(value);
+}
+
+export function isCustomIconValue(value: unknown): value is string {
+  return presentationText(value, 255) && value.length <= 255 && value === value.trim();
 }
 
 function id(kind: PickerKind, raw: unknown): string {
@@ -201,9 +207,11 @@ function parse<Kind extends PickerKind>(kind: Kind, raw: unknown): PickerState<K
   const isSpanish = language.language === 'es';
   const defaults = kind === 'color' ? colorOptions[Number(isSpanish)] : [];
   const fieldLabel = label(title, 192);
+  const allowLiteral = kind === 'icon' && allowCustomValue === true;
+  const selection = value === null || (allowLiteral && isCustomIconValue(value)) ? value : id(kind, value);
   return Object.freeze({
     kind, label: fieldLabel, description: label(description, 384, true), locale: language.toString(),
-    value: value === null ? null : id(kind, value), options: entries(kind, options === undefined ? defaults : options),
+    value: selection, options: entries(kind, options === undefined ? defaults : options),
     labels: pickerLabels(labels, language.language, kind, fieldLabel, allowCustomValue === true), disabled: flag(disabled), required: flag(required),
     ...(clearable === undefined ? {} : {clearable: flag(clearable)}),
     ...(allowCustomValue === undefined ? {} : {allowCustomValue: flag(allowCustomValue)}),
@@ -224,8 +232,12 @@ export function genericPickerState(raw: unknown): PickerState<'generic'> {return
 export {pickerColorCss} from './picker-colors.js';
 
 export function pickerIntent(raw: unknown): PickerIntent {
-  const {kind: rawKind, reason, value} = record(raw, ['kind', 'reason', 'value']);
+  const {kind: rawKind, reason, value, custom} = record(raw, ['kind', 'reason', 'value', 'custom']);
   const kind = pickerKind(rawKind);
+  if (custom !== undefined) {
+    if (custom !== true || kind !== 'icon' || reason !== 'select' || !isCustomIconValue(value)) throw new PickerInputError();
+    return Object.freeze({kind, reason, value, custom});
+  }
   if (reason === 'select') return Object.freeze({kind, reason, value: id(kind, value)});
   if (reason === 'clear' && value === null) return Object.freeze({kind, reason, value});
   throw new PickerInputError();

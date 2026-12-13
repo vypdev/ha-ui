@@ -1,4 +1,4 @@
-import {isIconPickerIdentifier, type PickerKind, type PickerOption, type PickerState} from './picker-contracts.js';
+import {isCustomIconValue, type PickerKind, type PickerOption, type PickerState} from './picker-contracts.js';
 import {searchPickerEntries, type PickerSearchEntry} from './picker-search.js';
 import {presentationText} from './presentation-text.js';
 
@@ -15,9 +15,9 @@ export interface PickerIndex {
 
 export function customIconOption(index: PickerIndex, query: string): PickerOption | undefined {
   const value = query.trim();
-  if (!isIconPickerIdentifier(value)) return undefined;
+  if (!isCustomIconValue(value)) return undefined;
   const identifier = value.toLowerCase();
-  if (index.entries.some(({option}) => option.id.toLowerCase() === identifier)) return undefined;
+  if (index.entries.some(({option}) => option.disabled && option.id.toLowerCase() === identifier)) return undefined;
   return {id: value, label: value, description: '', group: '', keywords: [], iconPath: null, disabled: false, unavailable: false};
 }
 
@@ -29,6 +29,7 @@ interface PickerGroupRow {
 
 export interface PickerOptionRow {
   readonly option: PickerOption;
+  readonly customIcon?: true;
   readonly offset: number;
   readonly height: number;
   readonly position: number;
@@ -75,33 +76,47 @@ export function pickerIndex(state: PickerState): PickerIndex {
   };
 }
 
-function iconRank(item: PickerSearchEntry, query: string, tokens: readonly string[]): number {
-  const identifier = query.replaceAll(' ', '-');
-  if (item.id === identifier || item.name === query) return 0;
-  if (item.id.split(':')[1] === identifier) return 1;
-  if (item.id.startsWith(identifier) || item.name.startsWith(query)) return 2;
-  if (item.id.includes(identifier) || item.name.includes(query)) return 3;
-  const fields = [item.id, item.name, item.group, item.description, item.floor, ...item.keywords];
-  return tokens.every(token => fields.some(field => field.includes(token))) ? 4 : -1;
+const iconOrder = new Intl.Collator(undefined, {sensitivity: 'accent', numeric: true});
+
+function iconRank(item: PickerSearchEntry, identifier: string, query: string, tokens: readonly string[]): number {
+  // Applications can supply friendly names and supporting text alongside catalog identifiers.
+  const friendlyName = item.name === item.id ? '' : item.name;
+  if (friendlyName && query) {
+    if (item.id === identifier || friendlyName === query) return 0;
+    if (friendlyName.startsWith(query)) return 1;
+  }
+  const id = item.option.id.toLowerCase();
+  const name = id.slice(id.indexOf(':') + 1);
+  const parts = name.split('-');
+  if (parts.includes(identifier)) return 2;
+  const aliases = item.option.keywords.map(keyword => keyword.toLowerCase());
+  if (name === identifier || aliases.includes(identifier)) return 3;
+  if (id.includes(identifier)) return 4;
+  if (aliases.some(alias => alias.includes(identifier))) return 5;
+  if (!tokens.length || !(friendlyName || item.group || item.description)) return -1;
+  const fields = [item.id, friendlyName, item.group, item.description, ...item.keywords];
+  return tokens.every(token => fields.some(field => field.includes(token))) ? 6 : -1;
 }
 
 export function pickerView(index: PickerIndex, value: string, custom?: PickerOption, addArea = false): PickerView {
   const query = fold(value, index.locale);
   let entries = index.entries;
-  if (query) {
-    if (index.kind === 'icon') {
-      const tokens = query.split(' ');
-      entries = entries.map(entry => ({entry, rank: iconRank(entry, query, tokens)}))
-        .filter(match => match.rank >= 0).sort((a, b) => a.rank - b.rank).map(match => match.entry);
-    } else {
-      entries = searchPickerEntries(entries, index.kind, query);
+  if (index.kind === 'icon') {
+    const identifier = value.trim().toLowerCase().replace(/\s+/gu, '-');
+    if (identifier) {
+      const tokens = query ? query.split(' ') : [];
+      entries = entries.map(entry => ({entry, rank: iconRank(entry, identifier, query, tokens)}))
+        .filter(match => match.rank >= 0)
+        .sort((a, b) => a.rank - b.rank || iconOrder.compare(a.entry.option.id, b.entry.option.id))
+        .map(match => match.entry);
     }
+  } else if (query) {
+    entries = searchPickerEntries(entries, index.kind, query);
   }
   const matches = entries.map(({option}) => option);
-  const append = custom && !matches.some(option => option.id === custom.id) ? custom : undefined;
-  const customIcon = index.kind === 'icon' ? append : undefined;
+  const customIcon = index.kind === 'icon' ? custom : undefined;
   const emptyBeforeActions = matches.length === 0 && (addArea || (index.kind !== 'icon' && custom !== undefined));
-  if (append && !customIcon) matches.push(append);
+  if (custom && index.kind !== 'icon' && !matches.some(option => option.id === custom.id)) matches.push(custom);
   const groups = new Map<string, PickerOption[]>();
   for (const option of matches) {
     const bucket = groups.get(option.group);
@@ -111,9 +126,9 @@ export function pickerView(index: PickerIndex, value: string, custom?: PickerOpt
   const rows: PickerRow[] = [], selectable: PickerSelectableRow[] = [];
   const detailedRowHeight = index.kind === 'color' || index.kind === 'generic' ? 65.6 : 64;
   let offset = 0, position = 0;
-  const addOption = (option: PickerOption) => {
+  const addOption = (option: PickerOption, syntheticIcon?: true) => {
     const height = option.floor ? 65.6 : option.description || option.unavailable ? detailedRowHeight : 48;
-    const row = {option, offset, height, position: ++position};
+    const row = {option, offset, height, position: ++position, ...(syntheticIcon ? {customIcon: syntheticIcon} : {})};
     rows.push(row);
     if (!option.disabled) selectable.push(row);
     offset += row.height;
@@ -125,7 +140,7 @@ export function pickerView(index: PickerIndex, value: string, custom?: PickerOpt
     }
     for (const option of options) addOption(option);
   }
-  if (customIcon) addOption(customIcon);
+  if (customIcon) addOption(customIcon, true);
   if (addArea) {
     const name = value.trim();
     const folded = name.toLowerCase();

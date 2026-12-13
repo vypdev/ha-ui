@@ -71,19 +71,23 @@ after accepting a request.
 The search compares identifiers, labels, descriptions, groups and keywords.
 It ignores case and diacritics. Entity, area, generic and color pickers allow
 near matches, rank results by relevance and require every search term to
-match. An exact entity identifier appears first. Icon search matches a name
-without its namespace. Supply a local 24-unit `iconPath`
+match. An exact entity identifier appears first. Icon results use Home
+Assistant's ordering by name segment, name, identifier and alias, with
+natural identifier order for ties. Application labels and supporting text
+remain searchable. Supply a local 24-unit `iconPath`
 if you want a preview. This accepts the kit's bounded SVG path grammar.
 The renderer places that string in the `d` attribute of a decorative path.
 All labels are literal text.
 
-For editors that accept custom icon identifiers, use
+For editors that accept typed icon values, use
 `iconPickerState({label: 'Icon', allowCustomValue: true, options})`.
-Typing an unlisted prefixed identifier such as `local:porch` adds it to the
-search results. The usual cancelable selection request carries that identifier.
-The identifier stays visible in the result and after selection. When no
-preview path is available, both use the same text inset as Home Assistant.
-Supply a local `iconPath` in the option catalog to show a preview.
+The last search result offers the entered text, such as `local:porch`
+or `Back arrow`. A disabled catalog identifier stays disabled.
+The usual cancelable request carries the accepted value. A literal without
+the `namespace:name` format also carries `custom: true`. Keep
+`allowCustomValue` enabled when reflecting a literal in the controlled state.
+The result and the selected field display the value as text. Supply a local
+`iconPath` in the option catalog to show a preview.
 
 In its compact layout the picker uses the Home Assistant bottom sheet backdrop.
 Theme it with `--ha-bottom-sheet-scrim-color` and
