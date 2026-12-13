@@ -584,6 +584,104 @@ test('renders missing and empty area data, reuses the query across layout change
   expect(dialog.open).toBe(false);
 });
 
+test('moves by a keyboard page in short lists and skips disabled options', async () => {
+  const options = Array.from({length: 12}, (_, index) => ({
+    id: `item-${index}`, label: `Item ${index}`, disabled: index === 1,
+  }));
+  const element = await mount(genericPickerState({label: 'Item', options}));
+  const root = element.shadowRoot!;
+  const active = () => root.querySelector('input')!.getAttribute('aria-activedescendant');
+  const documentKey = vi.fn();
+  const listener = new AbortController();
+  document.addEventListener('keydown', documentKey, {signal: listener.signal});
+  try {
+    await trigger('Item').click();
+    await userEvent.keyboard('{PageUp}');
+    expect(active()).toBeNull();
+    await userEvent.keyboard('{PageDown}');
+    expect(active()).toBe('option-11');
+    await userEvent.keyboard('{PageDown}');
+    expect(active()).toBe('option-12');
+    await userEvent.keyboard('{PageUp}');
+    expect(active()).toBe('option-1');
+    expect(documentKey).not.toHaveBeenCalled();
+  } finally {
+    listener.abort();
+  }
+});
+
+test('keeps the virtual keyboard page range when filtering and reversing direction', async () => {
+  const options = Array.from({length: 72}, (_, index) => ({
+    id: `item-${index}`, label: `${index % 2 === 0 ? 'Sample' : 'Other'} ${String(index).padStart(3, '0')}`,
+    disabled: index === 1 || index % 13 === 4,
+  }));
+  const element = await mount(genericPickerState({label: 'Item', options}), 412, 514);
+  const root = element.shadowRoot!;
+  const input = () => root.querySelector('input')!;
+  const active = () => root.getElementById(input().getAttribute('aria-activedescendant') ?? '')?.textContent?.trim();
+  const list = () => root.querySelector<HTMLElement>('.list')!;
+  await trigger('Item').click();
+  await userEvent.keyboard('{PageDown}');
+  expect(active()).toBe('Other 033');
+  expect(list().scrollTop).toBeGreaterThan(0);
+  expect(root.activeElement).toBe(input());
+
+  const scrollList = list();
+  const scrollTop = vi.spyOn(scrollList, 'scrollTop', 'get').mockReturnValue(scrollList.scrollHeight + 2000);
+  input().dispatchEvent(new KeyboardEvent('keydown', {key: 'PageUp', cancelable: true}));
+  scrollTop.mockRestore();
+  await element.updateComplete;
+  expect(active()).toBe('Sample 032');
+
+  await userEvent.fill(search('Search'), 'Sample');
+  expect(list().scrollTop).toBe(0);
+  await userEvent.keyboard('{PageDown}');
+  expect(active()).toBe('Sample 066');
+  await userEvent.keyboard('{PageDown}');
+  expect(active()).toBe('Sample 070');
+  await userEvent.keyboard('{PageUp}');
+  expect(active()).toBe('Sample 000');
+  const requests = vi.fn();
+  element.addEventListener('ha-picker-request', event => requests(event.detail));
+  await userEvent.fill(search('Search'), 'Nothing matches');
+  await userEvent.keyboard('{PageDown}{Enter}');
+  expect(active()).toBeUndefined();
+  expect(requests).not.toHaveBeenCalled();
+});
+
+test('selects a sole enabled option with Enter before any navigation', async () => {
+  const primary = {id: 'one', label: 'Primary'};
+  const single = genericPickerState({label: 'Item', options: [primary]});
+  const element = await mount(single, 390, 723);
+  const observed = vi.fn();
+  element.addEventListener('ha-picker-request', event => observed(event.detail));
+  const active = () => element.shadowRoot!.querySelector('input')?.getAttribute('aria-activedescendant');
+
+  await trigger('Item').click();
+  expect(active()).toBeNull();
+  await userEvent.keyboard('{Enter}');
+  expect(observed).toHaveBeenCalledExactlyOnceWith({kind: 'generic', reason: 'select', value: 'one'});
+  await expect.element(popup('Item')).not.toBeInTheDocument();
+
+  element.state = genericPickerState({...single, options: [{...primary, disabled: true}]});
+  await trigger('Item').click();
+  await userEvent.keyboard('{Enter}');
+  expect(observed).toHaveBeenCalledTimes(1);
+  await expect.element(popup('Item')).toBeVisible();
+
+  element.state = genericPickerState({...single, options: [primary, {id: 'two', label: 'Secondary', disabled: true}]});
+  await element.updateComplete;
+  await userEvent.keyboard('{Enter}');
+  expect(observed).toHaveBeenCalledTimes(1);
+  await expect.element(popup('Item')).toBeVisible();
+
+  await userEvent.keyboard('Primary');
+  await expect.element(search('Search')).toHaveValue('Primary');
+  await userEvent.keyboard('{Enter}');
+  expect(observed).toHaveBeenCalledTimes(2);
+  expect(observed).toHaveBeenLastCalledWith({kind: 'generic', reason: 'select', value: 'one'});
+});
+
 test('virtualizes large icon catalogs and keeps the ARIA active row mounted during keyboard scroll', async () => {
   const state = iconPickerState({
     label: 'Icon', required: true,
