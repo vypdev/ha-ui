@@ -1,7 +1,7 @@
 import {LitElement, css, html, nothing} from 'lit';
 import {repeat} from 'lit/directives/repeat.js';
 import {styleMap} from 'lit/directives/style-map.js';
-import {areaPickerAddRequest, pickerColorCss, pickerIntent, pickerState, type AreaPickerAddRequest, type PickerIntent, type PickerOption, type PickerState} from '../picker-contracts.js';
+import {areaPickerAddRequest, isIconPickerIdentifier, pickerColorCss, pickerIntent, pickerState, type AreaPickerAddRequest, type PickerIntent, type PickerOption, type PickerState} from '../picker-contracts.js';
 import {opaqueCssColor as opaquePickerColor} from '../opaque-css-color.js';
 import {colorPickerOption, customIconOption, pickerIndex, pickerView, pickerWindow, type PickerIndex, type PickerRow, type PickerSelectableRow, type PickerView} from '../picker-view.js';
 import {markComponent, registerComponent} from './registration.js';
@@ -552,18 +552,17 @@ export class HaPicker extends LitElement {
     }));
   }
 
-  #choose(id: string): void {
-    const state = this.#state!;
-    if (!this.#open || state.disabled || !this.#view!.selectable.some(row => 'option' in row && row.option.id === id)) return;
-    if (state.value === id || this.#request({kind: state.kind, value: id, reason: 'select'})) this.#close();
-  }
-
   #activate(row: PickerSelectableRow): void {
+    const state = this.#state!;
+    if (!this.#open || state.disabled || !this.#view!.selectable.includes(row)) return;
     if ('option' in row) {
-      this.#choose(row.option.id);
+      const value = row.option.id;
+      const intent: PickerIntent = row.customIcon && !isIconPickerIdentifier(value)
+        ? {kind: 'icon', reason: 'select', value, custom: true}
+        : {kind: state.kind, reason: 'select', value};
+      if (state.value === value || this.#request(intent)) this.#close();
       return;
     }
-    if (!this.#open || !this.#view!.selectable.includes(row)) return;
     const detail = areaPickerAddRequest({suggestedName: row.suggestedName});
     if (this.dispatchEvent(new CustomEvent('ha-area-picker-add-request', {detail, bubbles: true, composed: true, cancelable: true}))) this.#close();
   }
@@ -622,7 +621,8 @@ export class HaPicker extends LitElement {
     const title = addArea ? (row.suggestedName === null ? labels.addArea :
       labels.addAreaSuggestion!.replace('{name}', () => row.suggestedName!)) : row.option.label;
     const detail = option ? this.#detail(option) : '';
-    const selectedOption = option?.id === selected;
+    const selectedOption = !addArea && option?.id === selected
+      && (!row.customIcon || !this.#state!.options.some(entry => entry.id === selected));
     const {position} = row;
     return html`<div class="option" part="option" role="option" id=${`option-${position}`} aria-posinset=${position} aria-setsize=${count}
       aria-selected=${selectedOption} aria-disabled=${option?.disabled ?? false} aria-description=${option?.group || nothing}
@@ -659,7 +659,8 @@ export class HaPicker extends LitElement {
       ${first ? html`<div class="list-wrapper scroll-fades">
         <div class="list" part="list" id="picker-options" role="listbox" aria-label=${state.label} ?data-filtered=${searching} @scroll=${this.#onScroll}>
           <div aria-hidden="true" style=${styleMap({blockSize: `${first.offset}px`})}></div>
-          ${repeat(shown, row => 'group' in row ? `group/${row.group}` : 'option' in row ? `option/${row.option.id}` : 'add-area',
+          ${repeat(shown, row => 'group' in row ? `group/${row.group}`
+            : 'option' in row ? (row.customIcon ? 'custom-icon' : `option/${row.option.id}`) : 'add-area',
             row => this.#paint(row, state.value, active, view.count))}
           <div aria-hidden="true" style=${styleMap({blockSize: `${Math.max(0, view.height - last.offset - last.height)}px`})}></div>
         </div>

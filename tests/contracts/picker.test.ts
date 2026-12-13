@@ -65,6 +65,7 @@ describe('bounded data and typed intents', () => {
     {kind: 'entity', reason: 'select', value: 'sensor.energy'},
     {kind: 'area', reason: 'clear', value: null},
     {kind: 'icon', reason: 'select', value: 'mdi:lamp'},
+    {kind: 'icon', reason: 'select', value: 'Back arrow', custom: true},
   ])('normalizes $kind $reason', raw => {
     const intent = pickerIntent(raw);
     expect(intent).toEqual(raw);
@@ -75,6 +76,11 @@ describe('bounded data and typed intents', () => {
     {kind: 'entity', reason: 'clear', value: 'sensor.energy'},
     {kind: 'entity', reason: 'open', value: null},
     {kind: 'icon', reason: 'select', value: 'svg tag'},
+    {kind: 'icon', reason: 'select', value: 'svg tag', custom: false},
+    {kind: 'entity', reason: 'select', value: 'sensor.energy', custom: true},
+    {kind: 'icon', reason: 'clear', value: null, custom: true},
+    {kind: 'icon', reason: 'select', value: ' back arrow ', custom: true},
+    {kind: 'icon', reason: 'select', value: '😀'.repeat(128), custom: true},
   ])('rejects malformed or contradictory requests', raw => {
     expect(() => pickerIntent(raw)).toThrow(PickerInputError);
   });
@@ -198,6 +204,27 @@ test('prioritizes exact icon identifiers and names before partial identifiers an
   expect(optionRows(index, 'home').map(row => row.option.id)).toEqual(['mdi:home', 'mdi:assistant', 'mdi:home-assistant', 'mdi:lamp']);
 });
 
+test('ranks catalog name parts ahead of name and alias matches and sorts ties naturally', () => {
+  const index = pickerIndex(iconPickerState({label: 'Icon', locale: 'tr', options: [
+    {id: 'mdi:lamp-10', label: 'mdi:lamp-10'},
+    {id: 'mdi:lamp', label: 'mdi:lamp'},
+    {id: 'mdi:lamp-2', label: 'mdi:lamp-2'},
+    {id: 'mdi:coach-lamp', label: 'mdi:coach-lamp'},
+    {id: 'mdi:desktop-classic', label: 'mdi:desktop-classic', keywords: ['desktop computer']},
+    {id: 'mdi:laptop', label: 'mdi:laptop', keywords: ['computer', 'mdi:laminate']},
+    {id: 'mdi:arrow-left', label: 'mdi:arrow-left', keywords: ['back arrow']},
+    {id: 'mdi:lightbulb', label: 'mdi:lightbulb', group: 'Kitchen', description: 'Main lamp'},
+  ]}));
+  expect(optionRows(index, 'LAMP').map(row => row.option.id)).toEqual([
+    'mdi:coach-lamp', 'mdi:lamp', 'mdi:lamp-2', 'mdi:lamp-10', 'mdi:lightbulb',
+  ]);
+  expect(optionRows(index, 'computer').map(row => row.option.id)).toEqual(['mdi:laptop', 'mdi:desktop-classic']);
+  expect(optionRows(index, 'mdi:lam').map(row => row.option.id)).toEqual(['mdi:lamp', 'mdi:lamp-2', 'mdi:lamp-10', 'mdi:laptop']);
+  expect(optionRows(index, 'back arrow')).toEqual([]);
+  expect(optionRows(index, 'kitchen main').map(row => row.option.id)).toEqual(['mdi:lightbulb']);
+  expect(optionRows(index, '\u0301')).toEqual([]);
+});
+
 test('uses a bounded window even for an installed icon registry with thousands of entries', () => {
   const state = iconPickerState({label: 'Icon', options: Array.from({length: 8_000}, (_, i) => ({id: `mdi:icon-${i}`, label: `Icon ${i}`}))});
   const view = pickerView(pickerIndex(state), '');
@@ -246,6 +273,11 @@ test('carries the icon-only custom value policy through immutable state', () => 
   expect(iconPickerState({label: 'Icon', allowCustomValue: true, labels: {search: 'Find icon'}}).labels.search).toBe('Find icon');
   expect(() => iconPickerState({label: 'Icon', allowCustomValue: 'true'})).toThrow(PickerInputError);
   expect(() => areaPickerState({label: 'Area', allowCustomValue: true})).toThrow(PickerInputError);
+  const literal = iconPickerState({label: 'Icon', allowCustomValue: true, value: 'Back arrow'});
+  expect(pickerState(literal)).toEqual(literal);
+  expect(() => iconPickerState({label: 'Icon', value: 'Back arrow'})).toThrow(PickerInputError);
+  expect(() => iconPickerState({label: 'Icon', allowCustomValue: true, options: [{id: 'Back arrow', label: 'Arrow'}]}))
+    .toThrow(PickerInputError);
 });
 
 test('lists a valid custom icon after supplied matches without replacing disabled choices', () => {
@@ -253,6 +285,7 @@ test('lists a valid custom icon after supplied matches without replacing disable
     {id: 'local:front', label: 'Front', keywords: ['local:porch']},
     {id: 'local:garage', label: 'Garage', group: 'Outside', keywords: ['local:porch']},
     {id: 'mdi:lamp', label: 'Lamp', disabled: true},
+    {id: 'mdi:arrow-left', label: 'Arrow left'},
   ]}));
   const custom = customIconOption(index, '  local:porch  ');
   expect(custom).toMatchObject({id: 'local:porch', label: 'local:porch', iconPath: null});
@@ -264,7 +297,14 @@ test('lists a valid custom icon after supplied matches without replacing disable
   expect(pickerView(index, 'local:attic', customIconOption(index, 'local:attic')).emptyBeforeActions).toBeUndefined();
   expect(customIconOption(index, 'MDI:LAMP')).toBeUndefined();
   expect(customIconOption(index, 'local:' + 'a'.repeat(249))?.id).toHaveLength(255);
-  for (const invalid of ['', 'porch', 'mdi:<svg>', 'http://example.test', 'local:' + 'a'.repeat(250)]) {
+  for (const invalid of ['', 'bad\u007fvalue', 'local:' + 'a'.repeat(250)]) {
     expect(customIconOption(index, invalid)).toBeUndefined();
   }
+  expect(customIconOption(index, '  Back arrow  ')?.id).toBe('Back arrow');
+  expect(customIconOption(index, 'mdi:<svg>')?.id).toBe('mdi:<svg>');
+  const duplicate = customIconOption(index, 'mdi:arrow-left');
+  expect(pickerView(index, 'mdi:arrow-left', duplicate).selectable).toMatchObject([
+    {position: 1, option: {id: 'mdi:arrow-left', label: 'Arrow left'}},
+    {position: 2, customIcon: true, option: {id: 'mdi:arrow-left', label: 'mdi:arrow-left'}},
+  ]);
 });

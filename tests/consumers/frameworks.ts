@@ -232,6 +232,23 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
         await page.getByRole('button',{name:'Installed color picker #223344',exact:true}).waitFor();
         return {emptyStatus:true,clearRestoresFocus:true,controlledCustomColor:true};
       });
+      const iconPicker=await measure('iconPicker',async()=>{
+        const icon=page.locator('vyp-ha-picker [data-kind=icon]');
+        await icon.locator('.trigger').click();
+        const picker=icon.getByRole('dialog',{name:'Installed icon picker',exact:true});
+        const search=picker.getByRole('combobox',{name:'Search',exact:true});
+        await search.fill('Blocked icon');
+        await picker.getByRole('option',{name:'Blocked icon',exact:true}).waitFor();
+        await search.press('Enter');
+        assert.equal(await search.evaluate(input=>input.matches(':focus')),true);
+        assert.equal(await search.inputValue(),'Blocked icon');
+        await search.fill('Back arrow');
+        await picker.getByRole('option',{name:'Back arrow',exact:true}).waitFor();
+        await search.press('Enter');
+        await picker.waitFor({state:'hidden'});
+        await page.getByRole('button',{name:'Installed icon picker Back arrow',exact:true}).waitFor();
+        return {literalIntent:true,vetoKeepsFocus:true,controlledValue:true};
+      });
       const navigationIcons=await assertBoundNavigationIcons(page);
       const nestedSelection=await page.locator('vyp-ha-tabs').evaluate(async host=>{
         const nested=document.createElement('vyp-ha-tabs');let bubbled=0;
@@ -303,7 +320,7 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
       }finally{await notePage.close();}
       assert.deepEqual(errors,[]);
       console.log('Packed '+framework+' compiler, bindings and real Chromium lifecycle passed in '+Math.round(performance.now()-started)+'ms');
-      return {framework,timingsMs,compiled:true,frozenOfflineInstall:true,noForeignFramework:true,candidateArchives,props:true,events:true,slots:true,disabled:true,runtimeSpanishAndTheme:true,keyboard:true,teardownAndRemount:true,nativeHostAttributes,navigationIcons,nestedSelectionIsolated:true,textArea,textField,button,disclosure,select,checkbox,binarySwitch,iconButton,radio,interactiveList,tooltip,transients,compact,settings,dashboardSidebar,dialog,card,layout,feedback,colorPicker,browser:browser.version(),errors};
+      return {framework,timingsMs,compiled:true,frozenOfflineInstall:true,noForeignFramework:true,candidateArchives,props:true,events:true,slots:true,disabled:true,runtimeSpanishAndTheme:true,keyboard:true,teardownAndRemount:true,nativeHostAttributes,navigationIcons,nestedSelectionIsolated:true,textArea,textField,button,disclosure,select,checkbox,binarySwitch,iconButton,radio,interactiveList,tooltip,transients,compact,settings,dashboardSidebar,dialog,card,layout,feedback,colorPicker,iconPicker,browser:browser.version(),errors};
     } finally {await page.close();await server.close();}
   };
   // Separate browser processes keep the two real keyboard and focus journeys isolated.

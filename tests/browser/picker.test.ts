@@ -801,9 +801,11 @@ test('accepts a bounded custom icon as an app-owned value and preserves focus on
   await trigger('Icon').click();
   const input = search('Search | Add custom item');
   await userEvent.fill(input, 'mdi:<svg>');
-  await expect.element(page.getByRole('status')).toHaveTextContent('No matching options');
-  await userEvent.keyboard('{Enter}');
-  expect(request).not.toHaveBeenCalled();
+  await expect.element(match('mdi:<svg>')).toHaveTextContent('mdi:<svg>');
+  expect(match('mdi:<svg>').element().querySelector('svg')).toBeNull();
+  await userEvent.fill(input, 'mdi:home');
+  await expect.element(match('Home')).toHaveAttribute('aria-selected', 'true');
+  await expect.element(match('mdi:home')).toHaveAttribute('aria-selected', 'false');
   await userEvent.fill(input, 'mdi:lock');
   await expect.element(match('Lock')).toHaveAttribute('aria-disabled', 'true');
   expect(element.shadowRoot!.querySelectorAll('[role=option]')).toHaveLength(1);
@@ -829,6 +831,17 @@ test('accepts a bounded custom icon as an app-owned value and preserves focus on
   expect(trigger('Icon').element().firstElementChild!.getBoundingClientRect().width).toBe(0);
   expect(element.shadowRoot!.activeElement).toBe(trigger('Icon').element());
   expect(request.mock.calls).toEqual(Array.from({length: 2}, () => [{kind: 'icon', reason: 'select', value: 'local:porch'}]));
+
+  await trigger('Icon').click();
+  await userEvent.fill(input, 'Back arrow');
+  await expect.element(match('Back arrow')).toBeVisible();
+  await userEvent.keyboard('{Enter}');
+  expect(request).toHaveBeenLastCalledWith({kind: 'icon', reason: 'select', value: 'Back arrow', custom: true});
+  await expect.element(trigger('Icon')).toHaveAccessibleName('Icon Back arrow');
+  await trigger('Icon').click();
+  await userEvent.fill(input, 'Back arrow');
+  await expect.element(match('Back arrow')).toHaveAttribute('aria-selected', 'true');
+  await userEvent.keyboard('{Escape}');
   expect(fetch).not.toHaveBeenCalled();
 });
 
