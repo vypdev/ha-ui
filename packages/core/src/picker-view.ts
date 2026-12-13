@@ -1,21 +1,15 @@
 import {isIconPickerIdentifier, type PickerKind, type PickerOption, type PickerState} from './picker-contracts.js';
+import {searchPickerEntries, type PickerSearchEntry} from './picker-search.js';
 import {presentationText} from './presentation-text.js';
 
 export function colorPickerOption(id: string, label = id, description = ''): PickerOption {
   return {id, label, description, color: id, group: '', keywords: [], iconPath: null, disabled: false, unavailable: false};
 }
 
-interface IndexedOption {
-  readonly option: PickerOption;
-  readonly id: string;
-  readonly name: string;
-  readonly fields: readonly string[];
-}
-
 export interface PickerIndex {
   readonly kind: PickerKind;
   readonly locale: string;
-  readonly entries: readonly IndexedOption[];
+  readonly entries: readonly PickerSearchEntry[];
   readonly unfilteredRowCount: number;
 }
 
@@ -73,28 +67,37 @@ export function pickerIndex(state: PickerState): PickerIndex {
     kind, locale, unfilteredRowCount: choices.length + groups.size, entries: choices.map(option => {
       const id = fold(option.id, locale);
       const name = fold(option.label, locale);
-      const supportingFields = [option.group, option.description, option.floor ?? '', ...option.keywords];
-      return {option, id, name, fields: [id, name, ...supportingFields.map(field => fold(field, locale))]};
+      const description = fold(option.description, locale);
+      return {option, id, name, description: kind === 'entity' && description === id ? '' : description,
+        floor: fold(option.floor ?? '', locale), group: fold(option.group, locale),
+        keywords: option.keywords.map(keyword => fold(keyword, locale))};
     }),
   };
 }
 
-function match(item: IndexedOption, query: string, tokens: readonly string[], kind: PickerKind): number {
-  const identifier = kind === 'icon' ? query.replaceAll(' ', '-') : query;
+function iconRank(item: PickerSearchEntry, query: string, tokens: readonly string[]): number {
+  const identifier = query.replaceAll(' ', '-');
   if (item.id === identifier || item.name === query) return 0;
-  if (kind === 'icon' && item.id.split(':')[1] === identifier) return 1;
+  if (item.id.split(':')[1] === identifier) return 1;
   if (item.id.startsWith(identifier) || item.name.startsWith(query)) return 2;
   if (item.id.includes(identifier) || item.name.includes(query)) return 3;
-  return tokens.every(token => item.fields.some(field => field.includes(token))) ? 4 : -1;
+  const fields = [item.id, item.name, item.group, item.description, item.floor, ...item.keywords];
+  return tokens.every(token => fields.some(field => field.includes(token))) ? 4 : -1;
 }
 
 export function pickerView(index: PickerIndex, value: string, custom?: PickerOption, addArea = false): PickerView {
   const query = fold(value, index.locale);
-  const tokens = query.split(' ');
-  const matches = (query
-    ? index.entries.map(entry => ({entry, rank: match(entry, query, tokens, index.kind)}))
-      .filter(match => match.rank >= 0).sort((a, b) => a.rank - b.rank).map(match => match.entry)
-    : index.entries).map(({option}) => option);
+  let entries = index.entries;
+  if (query) {
+    if (index.kind === 'icon') {
+      const tokens = query.split(' ');
+      entries = entries.map(entry => ({entry, rank: iconRank(entry, query, tokens)}))
+        .filter(match => match.rank >= 0).sort((a, b) => a.rank - b.rank).map(match => match.entry);
+    } else {
+      entries = searchPickerEntries(entries, index.kind, query);
+    }
+  }
+  const matches = entries.map(({option}) => option);
   const append = custom && !matches.some(option => option.id === custom.id) ? custom : undefined;
   const customIcon = index.kind === 'icon' ? append : undefined;
   const emptyBeforeActions = matches.length === 0 && (addArea || (index.kind !== 'icon' && custom !== undefined));

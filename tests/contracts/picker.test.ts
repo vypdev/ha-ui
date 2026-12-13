@@ -146,11 +146,42 @@ test('matches IDs, names, context and aliases with locale folding and stable gro
     {option: {id: 'sensor.other'}, position: 4, offset: 240, height: 48},
   ]});
   expect(view.selectable.map(row => row.position)).toEqual([1, 3, 4]);
-  expect(optionRows(index, '  ENERGIA  ').map(row => row.option.id)).toEqual(['sensor.office']);
+  expect(optionRows(index, '  ENERGIA  ').map(row => row.option.id)).toEqual(['sensor.office', 'sensor.energy']);
   expect(optionRows(index, 'vatios cocina').map(row => row.option.id)).toEqual(['sensor.energy']);
   expect(optionRows(index, 'sensor').map(row => row.option.id)).toEqual(['sensor.energy', 'sensor.office', 'sensor.other']);
   expect(optionRows(index, 'armario').map(row => row.option.id)).toEqual(['light.cabinet']);
   expect(optionRows(index, 'no match')).toEqual([]);
+});
+
+test('matches typos in Home Assistant picker searches and gives an exact entity ID precedence', () => {
+  const entity = pickerIndex(entityPickerState({label: 'Entity', options: [
+    {id: 'sensor.alias', label: 'sensor.raster_power'},
+    {id: 'sensor.raster_power', label: 'Raster meter', description: 'sensor.raster_power'},
+    {id: 'sensor.raster_noise', label: 'Raster noise'},
+  ]}));
+  expect(optionRows(entity, 'sensor.raster_power').map(({option}) => option.id))
+    .toEqual(['sensor.raster_power', 'sensor.alias', 'sensor.raster_noise']);
+  expect(optionRows(entity, 'rastr metr').map(({option}) => option.id)).toEqual(['sensor.raster_power']);
+  expect(optionRows(entity, 'noise raster').map(({option}) => option.id)).toEqual(['sensor.raster_noise']);
+  expect(optionRows(entity, 'r').map(({option}) => option.id))
+    .toEqual(['sensor.alias', 'sensor.raster_power', 'sensor.raster_noise']);
+
+  const area = pickerIndex(areaPickerState({label: 'Area', options: [
+    {id: 'cafe', label: 'Café central', floor: 'Planta norte', keywords: ['Coffee room']},
+    {id: 'garden', label: 'Jardín'},
+  ]}));
+  expect(optionRows(area, 'caf centrl').map(({option}) => option.id)).toEqual(['cafe']);
+  expect(optionRows(area, 'coffee norte').map(({option}) => option.id)).toEqual(['cafe']);
+  expect(optionRows(area, 'coffee jardin')).toEqual([]);
+
+  const generic = pickerIndex(genericPickerState({label: 'Items', options: [
+    {id: 'one', label: 'Kitchen temperature'},
+    {id: 'two', label: 'Kitchen light'},
+  ]}));
+  expect(optionRows(generic, 'kithen temperatue').map(({option}) => option.id)).toEqual(['one']);
+  expect(optionRows(generic, 'zzzz qqqq')).toEqual([]);
+  expect(optionRows(pickerIndex(colorPickerState({label: 'Color'})), 'primry').map(({option}) => option.id))
+    .toEqual(['primary']);
 });
 
 test('prioritizes exact icon identifiers and names before partial identifiers and aliases', () => {
