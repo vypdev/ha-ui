@@ -48,6 +48,7 @@ test('uses Arabic search and action labels by default and preserves supplied lab
   expect(iconPickerState({label: 'الأيقونة', locale}).labels).toMatchObject(actions);
   const icon = {label: 'الأيقونة', locale, allowCustomValue: true};
   expect(iconPickerState(icon).labels).toMatchObject({...actions, search: 'بحث | إضافة عنصر مخصص'});
+  expect(iconPickerState({...icon, locale: 'fr'}).labels.search).toBe('Search | Add custom item');
   const labels = {search: 'Filter icons', clearSearch: 'Clear the filter', clear: 'Clear the icon', close: 'Close the list'};
   expect(iconPickerState({...icon, labels}).labels).toMatchObject(labels);
 });
