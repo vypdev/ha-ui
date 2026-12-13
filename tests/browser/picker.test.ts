@@ -700,6 +700,13 @@ test('moves by a keyboard page in short lists and skips disabled options', async
     await userEvent.keyboard('{PageUp}');
     expect(active()).toBe('option-1');
     expect(documentKey).not.toHaveBeenCalled();
+    await userEvent.keyboard('{Escape}');
+    await trigger('Item').click();
+    expect(active()).toBeNull();
+    await userEvent.keyboard('{ArrowUp}');
+    expect(active()).toBe('option-12');
+    await userEvent.keyboard('{ArrowUp}');
+    expect(active()).toBe('option-11');
   } finally {
     listener.abort();
   }
