@@ -31,6 +31,23 @@ function glyph(path: string) {
   return html`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d=${path}></path></svg>`;
 }
 
+function lockPickerPageScroll(document: Document): () => void {
+  const view = document.defaultView!;
+  const root = document.documentElement;
+  const currentGutter = view.getComputedStyle(root).scrollbarGutter;
+  const gutter = currentGutter === 'auto' && view.innerWidth > root.clientWidth ? 'stable' : currentGutter;
+  const sheet = new view.CSSStyleSheet();
+  sheet.replaceSync(`
+    :root body {overflow: hidden !important;}
+    :root {scrollbar-gutter: ${gutter} !important;}
+  `);
+  document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+  // Each sheet owns its lock, so another open picker can keep the document locked.
+  return () => {
+    document.adoptedStyleSheets = document.adoptedStyleSheets.filter(active => active !== sheet);
+  };
+}
+
 export {opaquePickerColor};
 
 export class HaPicker extends LitElement {
@@ -256,6 +273,7 @@ export class HaPicker extends LitElement {
   #height = defaultViewportHeight;
   #pendingScroll?: 'restore' | 'reveal';
   #sheetSwipe = new SelectionSheetSwipe(() => this.#close());
+  #releaseSheetScroll?: () => void;
 
   get state(): PickerState | undefined {return this.#state;}
 
@@ -329,6 +347,8 @@ export class HaPicker extends LitElement {
     this.#popup.close();
     const panel = this.#panel;
     if (panel instanceof HTMLDialogElement && panel.open) panel.close();
+    this.#releaseSheetScroll?.();
+    this.#releaseSheetScroll = undefined;
   }
 
   #close(restore = true): void {
@@ -351,6 +371,7 @@ export class HaPicker extends LitElement {
     if (panel instanceof HTMLDialogElement) {
       if (!panel.open) {
         panel.showModal();
+        this.#releaseSheetScroll = lockPickerPageScroll(this.ownerDocument);
         this.#input.focus({preventScroll: true});
       }
     } else if (!this.#popup.opened) {

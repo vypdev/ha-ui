@@ -116,6 +116,46 @@ test('keeps the desktop popup aligned with its field when the page scrolls in bo
   }
 });
 
+test('locks page scroll while any compact picker remains open and preserves the page styles', async () => {
+  const first = await mount(entity({label: 'Primera entidad'}), 390, 723);
+  const second = document.createElement('vyp-ha-picker');
+  second.state = entity({label: 'Segunda entidad'});
+  document.body.append(second);
+  await second.updateComplete;
+  const authorStyles = new CSSStyleSheet();
+  authorStyles.replaceSync('body {overflow: auto;} :root {scrollbar-gutter: auto;}');
+  document.adoptedStyleSheets = [...document.adoptedStyleSheets, authorStyles];
+  const root = document.documentElement;
+  vi.spyOn(root, 'clientWidth', 'get').mockReturnValue(window.innerWidth - 16);
+  const pageOverflow = () => getComputedStyle(document.body).overflowY;
+  const gutter = () => getComputedStyle(root).scrollbarGutter;
+
+  try {
+    expect(pageOverflow()).toBe('auto');
+    expect(gutter()).toBe('auto');
+    first.shadowRoot!.querySelector<HTMLButtonElement>('.trigger')!.click();
+    await first.updateComplete;
+    expect(pageOverflow()).toBe('hidden');
+    expect(gutter()).toBe('stable');
+
+    second.shadowRoot!.querySelector<HTMLButtonElement>('.trigger')!.click();
+    await second.updateComplete;
+    first.remove();
+    expect(pageOverflow()).toBe('hidden');
+    expect(gutter()).toBe('stable');
+
+    second.shadowRoot!.querySelector<HTMLButtonElement>('.sheet-close')!.click();
+    await second.updateComplete;
+    expect(pageOverflow()).toBe('auto');
+    expect(gutter()).toBe('auto');
+    expect(document.adoptedStyleSheets).toContain(authorStyles);
+  } finally {
+    first.remove();
+    second.remove();
+    document.adoptedStyleSheets = document.adoptedStyleSheets.filter(sheet => sheet !== authorStyles);
+  }
+});
+
 test('generic fields keep secondary text in the results and hide clear independently of required state', async () => {
   const state = genericPickerState({label: 'Time zone', options: [
     {id: 'Europe/Madrid', label: 'Madrid', description: 'Central European Time'},
@@ -523,12 +563,16 @@ test('renders missing and empty area data, reuses the query across layout change
   await userEvent.fill(search('Search'), 'floor');
   await expect.element(match(/Porch/)).toBeVisible();
   expect((await axe.run(element)).violations.map(({id}) => id)).toEqual([]);
+  expect(getComputedStyle(document.body).overflowY).toBe('hidden');
   await page.viewport(1280, 800);
   await expect.poll(() => element.shadowRoot?.querySelector('.popup')?.matches(':popover-open')).toBe(true);
+  expect(getComputedStyle(document.body).overflowY).not.toBe('hidden');
   await expect.element(search('Search')).toHaveValue('floor');
   await page.viewport(360, 760);
   await expect.poll(() => element.shadowRoot?.querySelector('dialog')?.matches(':modal')).toBe(true);
+  expect(getComputedStyle(document.body).overflowY).toBe('hidden');
   await button('Close').click();
+  expect(getComputedStyle(document.body).overflowY).not.toBe('hidden');
   expect(element.shadowRoot!.activeElement?.className).toBe('trigger');
   expect(observed).not.toHaveBeenCalled();
   await trigger('Area').click();
