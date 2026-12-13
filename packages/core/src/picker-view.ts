@@ -16,6 +16,7 @@ export interface PickerIndex {
   readonly kind: PickerKind;
   readonly locale: string;
   readonly entries: readonly IndexedOption[];
+  readonly unfilteredRowCount: number;
 }
 
 export function customIconOption(index: PickerIndex, query: string): PickerOption | undefined {
@@ -66,8 +67,10 @@ export function pickerIndex(state: PickerState): PickerIndex {
   const value = state.value;
   const choices = kind === 'color' && value?.startsWith('#') && !options.some(option => option.id === value)
     ? [...options, colorPickerOption(value)] : options;
+  const groups = new Set(choices.map(({group}) => group));
+  groups.delete('');
   return {
-    kind, locale, entries: choices.map(option => {
+    kind, locale, unfilteredRowCount: choices.length + groups.size, entries: choices.map(option => {
       const id = fold(option.id, locale);
       const name = fold(option.label, locale);
       const supportingFields = [option.group, option.description, option.floor ?? '', ...option.keywords];
@@ -133,8 +136,8 @@ export function pickerView(index: PickerIndex, value: string, custom?: PickerOpt
 }
 
 /** Render the list viewport with a buffer on either side. */
-export function pickerWindow(view: PickerView, scrollTop: number, height: number): readonly PickerRow[] {
-  const start = scrollTop - 144, end = scrollTop + height + 144;
+export function pickerWindow(view: PickerView, scrollTop: number, height: number, buffer = 144): readonly PickerRow[] {
+  const start = scrollTop - buffer, end = scrollTop + height + buffer;
   let lower = 0, upper = view.rows.length;
   while (lower < upper) {
     const median = Math.floor((lower + upper) / 2);

@@ -26,6 +26,9 @@ const paths = {
 };
 const defaultViewportHeight = 336;
 const scrollDividerWidth = 1;
+const maxPlainListItems = 12;
+const plainPageSize = 10;
+const virtualPageBuffer = 1000;
 
 function glyph(path: string) {
   return html`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d=${path}></path></svg>`;
@@ -272,6 +275,7 @@ export class HaPicker extends LitElement {
   #scroll = 0;
   #height = defaultViewportHeight;
   #pendingScroll?: 'restore' | 'reveal';
+  #pageRange?: {start: number; end: number; count: number};
   #sheetSwipe = new SelectionSheetSwipe(() => this.#close());
   #releaseSheetScroll?: () => void;
 
@@ -333,6 +337,7 @@ export class HaPicker extends LitElement {
     media.addEventListener('change', event => {
       this.#closeSurface();
       this.#compact = event.matches;
+      this.#pageRange = undefined;
       this.#pendingScroll = 'restore';
       this.requestUpdate();
     }, {signal: this.#layout.signal});
@@ -422,6 +427,7 @@ export class HaPicker extends LitElement {
     const list = this.#observedList;
     if (!list) return;
     updateScrollFades(list);
+    this.#syncPageRange(list);
     const height = list.clientHeight;
     if (height > 0 && height !== this.#height) {
       this.#height = height;
@@ -433,6 +439,7 @@ export class HaPicker extends LitElement {
     this.#query = query;
     const custom = this.#state!.allowCustomValue ? customIconOption(this.#index!, query) : this.#customColor(query);
     this.#view = pickerView(this.#index!, query, custom, this.#state!.allowAddArea);
+    this.#pageRange = undefined;
     this.#active = -1;
     this.#scroll = 0;
     this.#pendingScroll = 'restore';
@@ -471,6 +478,42 @@ export class HaPicker extends LitElement {
     this.requestUpdate();
   }
 
+  #syncPageRange(list: HTMLElement): void {
+    // The full catalog sets the list mode, even when the query matches a few rows.
+    const fullCount = this.#index!.unfilteredRowCount + Number(this.#state!.allowAddArea === true) + Number(this.#compact);
+    if (fullCount <= maxPlainListItems) return;
+
+    const view = this.#view!;
+    const {scrollTop, clientHeight} = list;
+    const hasPadding = this.#compact && !this.#query.trim();
+    const contentEnd = hasPadding ? list.scrollHeight : view.height;
+    const start = Math.max(0, scrollTop - virtualPageBuffer);
+    const end = Math.min(contentEnd, scrollTop + clientHeight + virtualPageBuffer);
+    const range = this.#pageRange;
+    // A scroll within the current virtual range keeps its page size, like the source list.
+    if (range && range.start <= start && range.end >= end) return;
+
+    const rows = pickerWindow(view, scrollTop, clientHeight, virtualPageBuffer);
+    const last = rows.at(-1);
+    if (!last) {
+      this.#pageRange = {start: view.height, end: contentEnd, count: 1};
+      return;
+    }
+    const includesPadding = hasPadding && end > view.height;
+    this.#pageRange = {
+      start: rows[0].offset,
+      end: includesPadding ? contentEnd : last.offset + last.height,
+      count: rows.length + Number(includesPadding),
+    };
+  }
+
+  #movePage(direction: 1 | -1): void {
+    const list = this.#list;
+    if (!list || (this.#active < 0 && direction < 0)) return;
+    this.#syncPageRange(list);
+    this.#move(this.#active + direction * (this.#pageRange?.count ?? plainPageSize));
+  }
+
   #onScroll(event: Event): void {
     const scroll = (event.currentTarget as HTMLElement).scrollTop;
     if (this.#pendingScroll || scroll === this.#scroll) return;
@@ -488,6 +531,10 @@ export class HaPicker extends LitElement {
       event.preventDefault();
       const step = key === 'ArrowDown' ? 1 : -1;
       this.#move(this.#active < 0 && step < 0 ? this.#view!.selectable.length - 1 : this.#active + step);
+    } else if (key === 'PageDown' || key === 'PageUp') {
+      event.stopPropagation();
+      event.preventDefault();
+      this.#movePage(key === 'PageDown' ? 1 : -1);
     } else if (key === 'Home' || key === 'End') {
       this.#move(key === 'Home' ? 0 : this.#view!.selectable.length - 1);
     } else if (key === 'Enter' && this.#active >= 0) {
