@@ -112,6 +112,10 @@ packages:
     resolution: {integrity: sha512-eQ0pPhKQBB9PEJkyeOMiRnWl6o3X6QdxH/mop65f0RSFtuQQX7OQLGMtsupDUziFzcqhigZUKDDV85berl8Cig==, tarball: file:../pack-1/vypdev-ha-ui-0.1.0-next.7.tgz}
     version: 0.1.0-next.7
 
+  fuse.js@7.5.0:
+    resolution: {integrity: sha512-sQtrEfA+ez/3G0cCZecF70oqpCRttCexYUG4mUrtWL49ULUzUyxokt5kyqwtKzj1270RaKih+hcP3qLcumccow==}
+    engines: {node: '>=10'}
+
   lit-element@4.2.2:
     resolution: {integrity: sha512-aFKhNToWxoyhkNDmWZwEva2SlQia+jfG0fjIWV//YeTaWrVnOxD89dPKfigCUspXFmjzOEUQpOkejH5Ly6sG0w==}
 
@@ -189,7 +193,10 @@ snapshots:
 
   '@vypdev/ha-ui@file:../pack-1/vypdev-ha-ui-0.1.0-next.7.tgz':
     dependencies:
+      fuse.js: 7.5.0
       lit: 3.3.3
+
+  fuse.js@7.5.0: {}
 
   lit-element@4.2.2:
     dependencies:

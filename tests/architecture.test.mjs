@@ -78,6 +78,25 @@ test('every actual core module respects the dependency boundary', {timeout: 20_0
     if (dependency.startsWith('.')) expect(relative(resolve('packages/core/src'), resolve(dirname(file), dependency)).startsWith('..')).toBe(false);
   }
 });
+test('packed framework and SSR fixtures install the exact Core runtime dependencies', () => {
+  const sourceLock = parse(readFileSync('pnpm-lock.yaml', 'utf8'));
+  const runtime = Object.fromEntries(Object.entries(sourceLock.importers['packages/core'].dependencies)
+    .map(([name, pin]) => [name, pin.version]));
+  const fixtures = globSync(['tests/consumers/fixtures/*/pnpm-lock.yaml', 'tests/consumers/ssr/fixtures/*/pnpm-lock.yaml']);
+  expect(fixtures).toHaveLength(7);
+  for (const fixture of fixtures) {
+    const lock = parse(readFileSync(fixture, 'utf8'));
+    const core = Object.keys(lock.snapshots).filter(key => key.startsWith('@vypdev/ha-ui@file:'));
+    expect(core, fixture).toHaveLength(1);
+    expect(lock.snapshots[core[0]].dependencies, fixture).toEqual(runtime);
+    for (const [name, version] of Object.entries(runtime)) {
+      const key = name + '@' + version;
+      expect(lock.packages[key], fixture + ': ' + key).toEqual(sourceLock.packages[key]);
+      expect(lock.snapshots[key], fixture + ': ' + key).toEqual(sourceLock.snapshots[key]);
+    }
+  }
+});
+
 test('CI Check runs on branch pushes with frozen tools and all implemented quality gates', () => {
   const workflow = parse(readFileSync('.github/workflows/ci_check.yml', 'utf8'));
   expect(workflow.name).toBe('CI Check');
