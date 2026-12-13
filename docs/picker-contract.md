@@ -111,8 +111,10 @@ at least 48 px above the sheet. The shadow spans the viewport, including
 when the sheet is narrower than the viewport. The sheet handle, Escape and backdrop
 dismiss the dialog. A downward swipe from the handle or from the list at
 its top also closes the sheet. Short or canceled drags return the sheet
-to its resting position. A touch that starts in a scrolled list scrolls
-the list, and dismissing the sheet preserves the accepted selection.
+to its resting position. While the sheet is open, scrolling stays inside
+the sheet and the page behind it keeps its position. A touch that starts
+in a scrolled list scrolls the list, and dismissing the sheet preserves
+the accepted selection.
 The application supplies the registry data and owns any Home Assistant
 operations.
 
