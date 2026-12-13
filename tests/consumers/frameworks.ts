@@ -239,6 +239,26 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
         const search=picker.getByRole('combobox',{name:'Search',exact:true});
         await picker.locator('.group-title').filter({hasText:'Suggested'}).waitFor();
         await picker.getByRole('option',{name:'local:porch',exact:true}).waitFor();
+        await page.emulateMedia({forcedColors:'active'});
+        try {
+          assert.equal(await picker.evaluate(el=>getComputedStyle(el).borderTopWidth),'1px');
+          await search.fill('local');
+          const clear=picker.getByRole('button',{name:'Clear search',exact:true});
+          assert.deepEqual(await clear.evaluate(el=>{
+            const ring=getComputedStyle(el,'::before');
+            return [ring.height,ring.borderTopWidth,ring.borderTopStyle];
+          }),['24px','1px','solid']);
+          await picker.locator('.sheet-close').focus();
+          assert.deepEqual(await picker.locator('.search').evaluate(el=>{
+            const style=getComputedStyle(el);
+            return [style.outlineWidth,style.outlineOffset];
+          }),['2px','2px']);
+          await clear.press('Enter');
+          assert.equal(await search.inputValue(),'');
+          assert.equal(await search.evaluate(el=>el.matches(':focus')),true);
+        } finally {
+          await page.emulateMedia({forcedColors:null});
+        }
         await search.fill('local');
         await picker.getByRole('option',{name:'local',exact:true}).waitFor();
         assert.equal(await picker.locator('.group-title').count(),0);
@@ -253,7 +273,7 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
         await search.press('Enter');
         await picker.waitFor({state:'hidden'});
         await page.getByRole('button',{name:'Installed icon picker Back arrow',exact:true}).waitFor();
-        return {literalIntent:true,vetoKeepsFocus:true,controlledValue:true,suggestions:true};
+        return {literalIntent:true,vetoKeepsFocus:true,controlledValue:true,suggestions:true,forcedColors:true};
       });
       const navigationIcons=await assertBoundNavigationIcons(page);
       const nestedSelection=await page.locator('vyp-ha-tabs').evaluate(async host=>{
