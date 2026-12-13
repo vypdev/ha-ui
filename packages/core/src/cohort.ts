@@ -2,5 +2,5 @@
 export const componentCohort=Object.freeze({
   "protocol": 1,
   "fingerprint": "sha256:d9d58ea81076f610de3413f60db3cb496a8449b5b9590a2f23aadd1ec0e7d1f2",
-  "version": "0.1.0-next.7"
+  "version": "0.1.0"
 } as const);
