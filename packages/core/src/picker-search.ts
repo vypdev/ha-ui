@@ -1,4 +1,4 @@
-import Fuse, {type FuseIndex, type FuseOptionKey} from 'fuse.js';
+import Fuse, {type FuseIndex, type FuseOptionKey, type FuseResult} from 'fuse.js';
 import type {PickerKind, PickerOption} from './picker-contracts.js';
 
 export interface PickerSearchEntry {
@@ -39,23 +39,34 @@ const searchKeys: Record<SearchKind, FuseOptionKey<PickerSearchEntry>[]> = {
     {name: 'id', weight: 3},
   ],
 };
-const indexes = new WeakMap<readonly PickerSearchEntry[], FuseIndex<PickerSearchEntry>>();
+interface PickerSearchCache {
+  readonly index: FuseIndex<PickerSearchEntry>;
+  first?: {term: string; results: FuseResult<PickerSearchEntry>[]};
+}
+
+const indexes = new WeakMap<readonly PickerSearchEntry[], PickerSearchCache>();
 
 export function searchPickerEntries(entries: readonly PickerSearchEntry[], kind: SearchKind, query: string): PickerSearchEntry[] {
   const keys = searchKeys[kind];
   let cached = indexes.get(entries);
   if (!cached) {
-    cached = Fuse.createIndex(keys, entries);
+    cached = {index: Fuse.createIndex(keys, entries)};
     indexes.set(entries, cached);
   }
   let matches: Map<PickerSearchEntry, number> | undefined;
-  for (const term of query.split(' ')) {
+  for (const [position, term] of query.split(' ').entries()) {
     const next = new Map<PickerSearchEntry, number>();
-    const fuse = new Fuse(entries, {
-      keys, threshold: 0.3, minMatchCharLength: Math.min(2, term.length), ignoreLocation: true,
-      includeScore: true, shouldSort: false,
-    }, cached);
-    for (const {item, score} of fuse.search(term)) {
+    // Keep only the leading term so typing later terms reuses that scan without growing the cache.
+    let results = position === 0 && cached.first?.term === term ? cached.first.results : undefined;
+    if (!results) {
+      const fuse = new Fuse(entries, {
+        keys, threshold: 0.3, minMatchCharLength: Math.min(2, term.length), ignoreLocation: true,
+        includeScore: true, shouldSort: false,
+      }, cached.index);
+      results = fuse.search(term);
+      if (position === 0) cached.first = {term, results};
+    }
+    for (const {item, score} of results) {
       const previous = matches?.get(item);
       if (!matches || previous !== undefined) {
         // Scores multiply across all terms. A log sum keeps long queries in range.

@@ -179,6 +179,8 @@ test('matches typos in Home Assistant picker searches and gives an exact entity 
     {id: 'two', label: 'Kitchen light'},
   ]}));
   expect(optionRows(generic, 'kithen temperatue').map(({option}) => option.id)).toEqual(['one']);
+  expect(optionRows(generic, 'kithen liht').map(({option}) => option.id)).toEqual(['two']);
+  expect(optionRows(generic, 'kithen').map(({option}) => option.id)).toEqual(['one', 'two']);
   expect(optionRows(generic, 'zzzz qqqq')).toEqual([]);
   expect(optionRows(pickerIndex(colorPickerState({label: 'Color'})), 'primry').map(({option}) => option.id))
     .toEqual(['primary']);
