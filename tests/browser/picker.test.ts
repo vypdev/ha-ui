@@ -228,9 +228,14 @@ test('uses the HA field, search and row sizes in the compact sheet and desktop p
   const contents = sheet.querySelector('.sheet-content')!;
   expect(contents.getBoundingClientRect().toJSON()).toEqual(surface.toJSON());
   expect(getComputedStyle(contents).overflow).toBe('clip');
-  expect(getComputedStyle(sheet).overflow).toBe('visible');
-  expect(getComputedStyle(sheet, '::before').pointerEvents).toBe('none');
-  const shadow = () => getComputedStyle(sheet, '::before').boxShadow;
+  expect(getComputedStyle(contents).borderRadius).toBe('20px 20px 0px 0px');
+  expect(getComputedStyle(sheet).overflow).toBe('clip visible');
+  expect(getComputedStyle(sheet).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+  expect(getComputedStyle(sheet, '::before').content).toBe('none');
+  const closeHandle = sheet.querySelector('.sheet-close')!;
+  const handle = closeHandle.getBoundingClientRect();
+  expect(root.elementFromPoint(handle.x + handle.width / 2, surface.y - 10)).toBe(closeHandle);
+  const shadow = () => getComputedStyle(sheet).boxShadow;
   expect(shadow()).toBe('rgba(0, 0, 0, 0.12) 0px 6px 12px -3px, rgba(0, 0, 0, 0.2) 0px 16px 32px -6px');
   element.style.removeProperty('--ha-box-shadow-l');
   expect(shadow()).toBe('rgba(0, 0, 0, 0.3) 4px 8px 12px 0px');

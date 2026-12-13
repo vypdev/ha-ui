@@ -153,11 +153,14 @@ export class HaPicker extends LitElement {
       position: fixed; inset: auto 0 0; margin: 0 auto; max-inline-size: none;
       --_sheet-top: max(var(--ha-space-12, 48px), var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
       --_sheet-safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
-      padding: 0 var(--safe-area-inset-right, env(safe-area-inset-right, 0px)) var(--_sheet-safe-bottom)
+      --_sheet-padding: 0 var(--safe-area-inset-right, env(safe-area-inset-right, 0px)) var(--_sheet-safe-bottom)
         var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+      --_sheet-radius: var(--ha-border-radius-2xl, 20px) var(--ha-border-radius-2xl, 20px) 0 0;
+      --_sheet-shadow: var(--ha-box-shadow-l, var(--wa-shadow-l, 0 6px 12px -3px rgb(0 0 0 / .12), 0 16px 32px -6px rgb(0 0 0 / .2)));
+      padding: var(--_sheet-padding);
       inline-size: min(100%, 600px); block-size: calc(100dvh - var(--_sheet-top));
       max-block-size: calc(100dvh - var(--_sheet-top));
-      border-radius: var(--ha-border-radius-2xl, 20px) var(--ha-border-radius-2xl, 20px) 0 0;
+      border-radius: var(--_sheet-radius);
       overflow: visible;
       translate: 0 var(--_sheet-offset, 0px);
       transition: translate var(--vyp-ha-motion-duration, 300ms) ease-out;
@@ -172,8 +175,20 @@ export class HaPicker extends LitElement {
     /* Paint the viewport-wide shadow before the search border and sheet contents. */
     dialog.panel::before {
       content: ""; position: absolute; inset-block: 0; left: 50%; width: 100vw; translate: -50% 0; z-index: -1;
-      box-shadow: var(--ha-box-shadow-l, var(--wa-shadow-l, 0 6px 12px -3px rgb(0 0 0 / .12), 0 16px 32px -6px rgb(0 0 0 / .2)));
+      box-shadow: var(--_sheet-shadow);
       pointer-events: none;
+    }
+    @media (max-width: 600px) and (forced-colors: none) {
+      /* Clip the lateral edge while keeping the handle's touch area above the sheet. */
+      :is([data-kind=entity], [data-kind=area], [data-kind=icon]) dialog.panel {
+        background: transparent; padding: 0; border-radius: 0;
+        overflow: clip visible; box-shadow: var(--_sheet-shadow);
+      }
+      :is([data-kind=entity], [data-kind=area], [data-kind=icon]) dialog.panel::before {content: none;}
+      :is([data-kind=entity], [data-kind=area], [data-kind=icon]) dialog.panel .sheet-content {
+        box-sizing: border-box; background: var(--_surface);
+        border-radius: var(--_sheet-radius); padding: var(--_sheet-padding);
+      }
     }
     dialog::backdrop {
       background: var(--ha-bottom-sheet-scrim-color, var(--mdc-dialog-scrim-color, transparent));
