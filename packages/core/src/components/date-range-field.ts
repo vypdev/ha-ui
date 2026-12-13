@@ -101,6 +101,8 @@ export class HaDateRangeField extends LitElement {
       text-overflow: ellipsis;
     }
     [data-mode=sheet] .surface { inline-size: 100%; border-radius: var(--ha-bottom-sheet-border-radius, 20px) var(--ha-bottom-sheet-border-radius, 20px) 0 0; }
+    [data-mode=sheet] .surface[data-toolbar] { max-block-size: 90vh; overflow: auto; }
+    [data-mode=sheet] .surface[data-toolbar] .picker { flex: none; overflow: visible; }
     .picker { display: flex; min-block-size: 0; overflow: auto; overscroll-behavior: contain; }
     .presets { box-sizing: border-box; flex: 0 1 145px; min-inline-size: 140px; border-inline-end: 1px solid var(--divider-color, #d5d5d5); }
     .preset-list { display: flex; flex-direction: column; padding: 8px 0; }
