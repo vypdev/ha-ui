@@ -43,9 +43,10 @@ metadata and continue to use the area ID as the accepted value.
 Set `allowAddArea: true` to show the Home Assistant action for adding an
 area. A new search term supplies a suggested name to the application's
 form. The unfiltered action and a search for an existing area open the
-form with an empty name. Use `labels.addArea` and
-`labels.addAreaSuggestion` to translate the action. In a suggestion label,
-`{name}` is replaced by the literal search text.
+form with an empty name. English, Spanish and Arabic use the Home Assistant
+action texts. Use `labels.addArea` and `labels.addAreaSuggestion` to provide
+your own labels. In a suggestion label, `{name}` is replaced by the literal
+search text.
 
 The cancelable `ha-area-picker-add-request` event carries `suggestedName`
 as text or `null`. A veto keeps the picker open with its search intact.
@@ -108,8 +109,15 @@ keyboard focus in the search field. Enter selects the active option or the
 only option in the list if it is enabled. Escape closes. Clearing the search
 leaves the accepted selection in place and returns focus to the search input.
 An empty catalog and a query with zero matches show distinct status messages.
+Entity and area pickers use the Home Assistant messages in English, Spanish
+and Arabic. In an entity or area `labels.noMatches` message, `{term}` shows
+the trimmed search text in bold and quotation marks. Long terms are truncated
+visually while the full text remains available to assistive technology. Text
+entered by the user stays literal.
 The 40 px search control uses the same text inset and clear target in both
-reading directions as the Home Assistant picker.
+reading directions as the Home Assistant picker. Its default search text and
+action labels are available in English, Spanish and Arabic. The icon search
+also localizes the hint for entering a custom value.
 The list shows a short fade at an edge when more options are available in
 that direction. The fades update when the list scrolls, filters or resizes.
 

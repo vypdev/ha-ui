@@ -40,6 +40,19 @@ test('uses the native field copy and preserves a supplied placeholder', () => {
   expect(colorPickerState({label: 'Color'}).labels.placeholder).toBe('Choose an option');
 });
 
+test('uses Arabic search and action labels by default and preserves supplied labels', () => {
+  const locale = 'ar-SA';
+  const actions = {search: 'بحث', clearSearch: 'مسح البحث', clear: 'مسح', close: 'إغلاق'};
+  expect(entityPickerState({label: 'الكيان', locale}).labels).toMatchObject(actions);
+  expect(areaPickerState({label: 'الغرفة', locale}).labels).toMatchObject(actions);
+  expect(iconPickerState({label: 'الأيقونة', locale}).labels).toMatchObject(actions);
+  const icon = {label: 'الأيقونة', locale, allowCustomValue: true};
+  expect(iconPickerState(icon).labels).toMatchObject({...actions, search: 'بحث | إضافة عنصر مخصص'});
+  expect(iconPickerState({...icon, locale: 'fr'}).labels.search).toBe('Search | Add custom item');
+  const labels = {search: 'Filter icons', clearSearch: 'Clear the filter', clear: 'Clear the icon', close: 'Close the list'};
+  expect(iconPickerState({...icon, labels}).labels).toMatchObject(labels);
+});
+
 describe('bounded data and typed intents', () => {
   test.each([
     null, [], {}, {...{kind: 'entity', label: 'Entity'}, get options() {throw Error('must not read');}},
@@ -95,6 +108,16 @@ test('keeps new area actions and their bounded name suggestions separate from se
   expect(pickerState(state)).toEqual(state);
   expect(state.labels.addArea).toBe('Añade una nueva área…');
   expect(state.labels.addAreaSuggestion).toBe("Añadir nueva área '{name}'");
+  const arabic = areaPickerState({label: 'الغرفة', locale: 'ar-SA', allowAddArea: true});
+  expect(pickerState(arabic)).toEqual(arabic);
+  expect(arabic.labels).toMatchObject({
+    addArea: 'اضف غرفة جديدة…', addAreaSuggestion: "إضافة غرفة جديدة '{name}'",
+  });
+  const labels = {addArea: 'Create a room', addAreaSuggestion: 'Create {name}'};
+  expect(areaPickerState({label: 'الغرفة', locale: 'ar-SA', labels}).labels).toMatchObject(labels);
+  expect(areaPickerState({label: 'Zone', locale: 'fr'}).labels).toMatchObject({
+    addArea: 'Add new area…', addAreaSuggestion: "Add new area '{name}'",
+  });
   const index = pickerIndex(state);
   expect(pickerView(index, ' HALL ', undefined, state.allowAddArea).rows.at(-1)).toMatchObject({suggestedName: null, position: 2, offset: 48});
   const unmatched = pickerView(index, ' Annex ', undefined, true);

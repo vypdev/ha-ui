@@ -77,8 +77,39 @@ const spanish: DefaultLabels = {
   placeholder: 'Seleccionar una opción', search: 'Buscar', clearSearch: 'Borrar búsqueda', clear: 'Borrar selección', close: 'Cerrar',
   empty: 'No hay opciones disponibles', noMatches: 'No hay coincidencias', unavailable: 'No disponible', missing: 'No está en la lista',
 };
+const defaultsByLanguage: Readonly<Record<string, DefaultLabels>> = {
+  en: english,
+  es: spanish,
+  ar: {...english, search: 'بحث', clearSearch: 'مسح البحث', clear: 'مسح', close: 'إغلاق'},
+};
+const customSearchLabels: Readonly<Record<string, string>> = {
+  en: 'Search | Add custom item',
+  es: 'Buscar | Añadir elemento personalizado',
+  ar: 'بحث | إضافة عنصر مخصص',
+};
 const entityPlaceholders: Readonly<Record<string, string>> = {
   en: 'Select an entity', es: 'Selecciona una entidad', ar: 'اختر كياناً',
+};
+type PickerStatusLabels = Pick<PickerLabels, 'empty' | 'noMatches'>;
+const registryStatusLabels: Readonly<Record<string, Partial<Record<PickerKind, PickerStatusLabels>>>> = {
+  en: {
+    entity: {empty: 'No items available', noMatches: 'No entities found for {term}'},
+    area: {empty: 'No areas available', noMatches: 'No areas found for {term}'},
+  },
+  es: {
+    entity: {empty: 'No hay artículos disponibles', noMatches: 'No se han encontrado entidades para {term}'},
+    area: {empty: 'No hay áreas disponibles', noMatches: 'No se han encontrado áreas para {term}'},
+  },
+  ar: {
+    entity: {empty: 'لا توجد عناصر متوفرة', noMatches: 'لم يتم العثور على أي كيان لـ {term}'},
+    area: {empty: 'لا توجد غرف متاحة', noMatches: 'لم يتم العثور على غرف لـ {term}'},
+  },
+};
+type AreaCreationLabels = Required<Pick<PickerLabels, 'addArea' | 'addAreaSuggestion'>>;
+const areaCreationLabels: Readonly<Record<string, AreaCreationLabels>> = {
+  en: {addArea: 'Add new area…', addAreaSuggestion: "Add new area '{name}'"},
+  es: {addArea: 'Añade una nueva área…', addAreaSuggestion: "Añadir nueva área '{name}'"},
+  ar: {addArea: 'اضف غرفة جديدة…', addAreaSuggestion: "إضافة غرفة جديدة '{name}'"},
 };
 const identifiers: Record<Exclude<PickerKind, 'generic'>, RegExp> = {
   entity: /^[a-z0-9_]+\.[a-z0-9_]+$/u,
@@ -142,9 +173,11 @@ function flag(raw: unknown): boolean {
 
 function pickerLabels(raw: unknown, language: string, kind: PickerKind, title: string, customIcon: boolean, suggestions: boolean): PickerLabels {
   const isSpanish = language === 'es';
-  const defaults = isSpanish ? spanish : english;
+  const defaults = defaultsByLanguage[language] ?? english;
+  const status = (registryStatusLabels[language] ?? registryStatusLabels.en)[kind];
   const color = kind === 'color';
   const area = kind === 'area';
+  const areaCreation = areaCreationLabels[language] ?? areaCreationLabels.en;
   const keys = Object.keys(defaults);
   if (color) keys.push('customColor');
   if (area) keys.push('addArea', 'addAreaSuggestion');
@@ -155,12 +188,11 @@ function pickerLabels(raw: unknown, language: string, kind: PickerKind, title: s
     : color ? defaults.placeholder : title;
   return Object.freeze({
     placeholder: read('placeholder', placeholder),
-    search: customIcon && !Object.hasOwn(values, 'search')
-      ? (isSpanish ? 'Buscar | Añadir elemento personalizado' : 'Search | Add custom item') : read('search'),
+    search: read('search', customIcon ? (customSearchLabels[language] ?? customSearchLabels.en) : defaults.search),
     clearSearch: read('clearSearch'), clear: read('clear'), close: read('close'),
-    empty: read('empty'),
+    empty: read('empty', status?.empty),
     noMatches: color && !Object.hasOwn(values, 'noMatches')
-      ? (isSpanish ? 'No se encontraron colores coincidentes' : 'No matching colors found') : read('noMatches'),
+      ? (isSpanish ? 'No se encontraron colores coincidentes' : 'No matching colors found') : read('noMatches', status?.noMatches),
     unavailable: read('unavailable'), missing: read('missing'),
     ...(suggestions || Object.hasOwn(values, 'suggestedIcons') || Object.hasOwn(values, 'allIcons') ? {
       suggestedIcons: label(values.suggestedIcons ?? (isSpanish ? 'Sugeridos' : 'Suggested'), 192),
@@ -168,8 +200,8 @@ function pickerLabels(raw: unknown, language: string, kind: PickerKind, title: s
     } : {}),
     ...(color ? {customColor: label(values.customColor ?? (isSpanish ? 'Color personalizado' : 'Custom color'), 192)} : {}),
     ...(area ? {
-      addArea: label(values.addArea ?? (isSpanish ? 'Añade una nueva área…' : 'Add new area…'), 192),
-      addAreaSuggestion: label(values.addAreaSuggestion ?? (isSpanish ? "Añadir nueva área '{name}'" : "Add new area '{name}'"), 192),
+      addArea: label(values.addArea ?? areaCreation.addArea, 192),
+      addAreaSuggestion: label(values.addAreaSuggestion ?? areaCreation.addAreaSuggestion, 192),
     } : {}),
   });
 }
