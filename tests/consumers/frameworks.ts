@@ -242,6 +242,19 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
         await page.emulateMedia({forcedColors:'active'});
         try {
           assert.equal(await picker.evaluate(el=>getComputedStyle(el).borderTopWidth),'1px');
+          await search.fill('lam');
+          const lamp=picker.getByRole('option',{name:'Lamp',exact:true});
+          await lamp.waitFor();
+          await search.press('Home');
+          assert.equal(await search.getAttribute('aria-activedescendant'),await lamp.getAttribute('id'));
+          assert.equal(await search.evaluate(el=>el.matches(':focus')),true);
+          assert.deepEqual(await lamp.evaluate(option=>{
+            const style=getComputedStyle(option);
+            const svg=option.querySelector('svg');
+            if (!svg) throw new Error('The active option must render its supplied icon');
+            return [style.outlineWidth,style.outlineOffset,style.outlineColor===style.color,
+              getComputedStyle(svg).fill===style.color];
+          }),['2px','-2px',true,true]);
           await search.fill('local');
           const clear=picker.getByRole('button',{name:'Clear search',exact:true});
           assert.deepEqual(await clear.evaluate(el=>{

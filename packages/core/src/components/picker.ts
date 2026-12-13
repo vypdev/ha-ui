@@ -275,13 +275,20 @@ export class HaPicker extends LitElement {
     .sheet-close::before {content: ""; inline-size: 40px; block-size: 4px; border-radius: 2px; background: var(--_divider);}
     @media (forced-colors: active) {
       dialog.panel {border: 1px solid CanvasText;}
-      .search:not(:focus-within) {outline: 2px solid CanvasText; outline-offset: 2px;}
+      .search:not(:focus-within) {outline: 2px solid transparent; outline-offset: 2px;}
       .search-clear {position: relative;}
       .search-clear::before {
         content: ""; position: absolute; inset: 50% 0 auto; translate: 0 -50%; box-sizing: border-box;
-        block-size: 24px; border: 1px solid ButtonText; border-radius: 50%; pointer-events: none;
+        block-size: 24px; border: 1px solid transparent; border-radius: 50%; pointer-events: none;
       }
       .option[data-active], button:focus-visible {outline: 2px solid Highlight; outline-offset: -2px;}
+      :is([data-kind=entity], [data-kind=area], [data-kind=icon]) .option[data-active] {
+        outline-color: transparent;
+      }
+      @supports (forced-color-adjust: auto) {
+        .search-clear::before {border-color: ButtonBorder;}
+        :is([data-kind=entity], [data-kind=area], [data-kind=icon]) .option > svg {color: CanvasText;}
+      }
     }
   `;
 
@@ -762,7 +769,7 @@ export class HaPicker extends LitElement {
           aria-activedescendant=${active && shown.includes(active) ? `option-${active.position}` : nothing}
           aria-label=${state.labels.search} placeholder=${state.labels.search} @input=${this.#search}
           @compositionend=${this.#search} @keydown=${this.#key}>
-        ${this.#query ? html`<button class="search-clear" type="button" aria-label=${state.labels.clearSearch}
+        ${this.#query ? html`<button class="search-clear" type="button" tabindex="0" aria-label=${state.labels.clearSearch}
           @mousedown=${(event: MouseEvent) => event.preventDefault()} @click=${this.#resetSearch}>${glyph(paths.close)}</button>` : nothing}
       </div>
       ${view.emptyBeforeActions || !first ? html`<p class="empty" role="status">
