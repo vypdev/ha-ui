@@ -30,6 +30,11 @@ const historyLabels = {
     hour: 'Última hora', twelveHours: 'Últimas 12 horas', day: 'Últimas 24 horas', sevenDays: 'Últimos 7 días', thirtyDays: 'Últimos 30 días'},
 };
 
+const historyWeekDates = {
+  en: ['2024-02-25', '2024-03-02'],
+  es: ['2024-02-26', '2024-03-03'],
+} as const;
+
 // Freeze the catalog's clock at 2024-02-29 10:00 so each relative choice remains reproducible.
 function fixedRange(startDate: string, endDate: string, startTime = '00:00', endTime = '23:59:59.999') {
   return dateRangeValue({start: {date: startDate, time: startTime}, end: {date: endDate, time: endTime}})!;
@@ -44,10 +49,11 @@ export function renderExample(controls: DateRangeArgs, context: {globals: Record
     {id: 'last-seven', label: t.last, value: dateRangeValue({start: {date: '2024-02-23'}, end: {date: '2024-02-29'}})},
   ];
   const h = historyLabels[locale];
+  const [weekStart, weekEnd] = historyWeekDates[locale];
   const extendedPresets = [
     {id: 'today', label: h.today, value: fixedRange('2024-02-29', '2024-02-29')},
     {id: 'yesterday', label: h.yesterday, value: fixedRange('2024-02-28', '2024-02-28')},
-    {id: 'this_week', label: h.week, value: fixedRange(locale === 'es' ? '2024-02-26' : '2024-02-25', locale === 'es' ? '2024-03-03' : '2024-03-02')},
+    {id: 'this_week', label: h.week, value: fixedRange(weekStart, weekEnd)},
     {id: 'this_month', label: h.month, value: fixedRange('2024-02-01', '2024-02-29')},
     {id: 'this_year', label: h.year, value: fixedRange('2024-01-01', '2024-12-31')},
     {id: 'now-1h', label: h.hour, value: fixedRange('2024-02-29', '2024-02-29', '09:00', '10:00')},
