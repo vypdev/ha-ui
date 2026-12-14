@@ -267,3 +267,39 @@ until the workflow confirms all five archives.
 
 See [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) for configuring
 the publisher and [consumer adoption](migration.md) for testing the installed version.
+
+### Prepare a stable cohort for npm
+
+The guarded stable route uses the same workflow, repository, `npm` environment and
+Trusted Publisher identity. First review one `0.1.0` version change for Core and all
+four adapters, including exact consumer pins and fixture lockfiles. Merge that
+cohort to `master` and wait for `CI Check` on its exact commit. The workflow accepts
+`v0.1.0` only when the tag version matches the five archives retained by that CI
+run. It does not rebuild or substitute an archive during publication.
+
+Gateway and Domus acceptance is separate work. Review each application's installed
+acceptance for the *same* candidate ID from `packed-cohort.json` before setting the
+`npm` environment variables `HA_UI_GATEWAY_ACCEPTED_CANDIDATE_ID` and
+`HA_UI_DOMUS_ACCEPTED_CANDIDATE_ID`. Each variable records an independently
+accepted candidate; keep the two evidence links in the release review. An absent
+or mismatched ID blocks publication before any npm write. Setting these variables
+without reviewing the corresponding application evidence does not establish
+acceptance. This route does not create a tag or publish a version when merged.
+
+After both acceptances, an authorized release operator may create `v0.1.0` at that
+verified `master` commit. The `publish` job runs on GitHub's hosted runner with
+`id-token: write` and uses `npm publish --tag latest` for each exact archive.
+It rechecks OIDC availability on every run. npm itself enforces Trusted Publisher
+rights on each publish; [npm does not treat `npm whoami` as a rights check for
+OIDC](https://docs.npmjs.com/trusted-publishers/). A rejected write leaves an
+unconfirmed partial outcome. When all five versions already exist with matching
+hashes, the idempotent retry does not perform an npm write, so it cannot recheck
+publisher rights. The job
+observes each immutable version and its hash, then verifies that every public
+`latest` dist-tag resolves to the stable version before reporting completion.
+If any step fails, inspect the run summary and registry observations and rerun
+against the same accepted candidate after correcting the gate. If versions exist
+but a `latest` tag is missing or points elsewhere, retry alone cannot repair it:
+an npm owner must correct the dist-tag through a separately authorized operation.
+A conflicting version hash blocks recovery. The existing prerelease route still
+uses `next`.
