@@ -150,6 +150,10 @@ At 870 CSS px or less, or below 501 CSS px of
 height, the picker uses a bottom-sheet dialog with a 600 px width cap and
 at least 48 px above the sheet. The search and scrollable options respect
 physical left, right and bottom safe-area insets in both reading directions.
+The picker chooses its surface when it opens and keeps that surface until it
+closes, matching the native Home Assistant picker when the viewport crosses
+the breakpoint during a search. Resizing cancels an in-progress sheet drag
+without discarding the query.
 The unfiltered list also includes a scrollable spacer after its final option.
 The shadow spans the viewport, including when the sheet is narrower than the viewport. The sheet handle, Escape and backdrop
 dismiss the dialog. A downward swipe from the handle or from the list at

@@ -412,8 +412,9 @@ test('tracks a downward sheet gesture, restores its position on cancellation and
   touch(emptyHandle, 'touchmove', 2160, 180, 156);
   expect(emptySheet.getBoundingClientRect().top).toBe(148);
   await page.viewport(1280, 900);
-  await expect.poll(() => root.querySelector('.popup')?.matches(':popover-open')).toBe(true);
-  expect(emptySheet.style.getPropertyValue('--_sheet-offset')).toBe('');
+  expect(root.querySelector('dialog')).toBe(emptySheet);
+  expect(emptySheet.matches(':modal')).toBe(true);
+  await expect.poll(() => emptySheet.style.getPropertyValue('--_sheet-offset')).toBe('');
 });
 
 test('matches name, description, alias or ID, skips disabled rows and retains state on veto', async () => {
@@ -640,7 +641,7 @@ test('keeps an unknown entity ID visible and restores its label when it reappear
   expect(observed).not.toHaveBeenCalled();
 });
 
-test('renders missing and empty area data, reuses the query across layout changes and closes safely', async () => {
+test('renders missing and empty area data, keeps the opening surface across resize and closes safely', async () => {
   const element = await mount(areaPickerState({label: 'Area', value: 'missing', options: []}), 360, 760);
   element.dir = 'rtl';
   const observed = vi.fn();
@@ -676,17 +677,28 @@ test('renders missing and empty area data, reuses the query across layout change
   expect((await axe.run(element)).violations.map(({id}) => id)).toEqual([]);
   expect(getComputedStyle(document.body).overflowY).toBe('hidden');
   await page.viewport(1280, 800);
-  await expect.poll(() => element.shadowRoot?.querySelector('.popup')?.matches(':popover-open')).toBe(true);
-  expect(getComputedStyle(document.body).overflowY).not.toBe('hidden');
+  expect(element.shadowRoot?.querySelector('dialog')).toBe(sheet);
+  expect(sheet.matches(':modal')).toBe(true);
+  expect(getComputedStyle(document.body).overflowY).toBe('hidden');
   await expect.element(search('Search')).toHaveValue('floor');
   await page.viewport(360, 760);
-  await expect.poll(() => element.shadowRoot?.querySelector('dialog')?.matches(':modal')).toBe(true);
+  expect(element.shadowRoot?.querySelector('dialog')).toBe(sheet);
+  expect(sheet.matches(':modal')).toBe(true);
   expect(getComputedStyle(document.body).overflowY).toBe('hidden');
   await button('Close').click();
   expect(getComputedStyle(document.body).overflowY).not.toBe('hidden');
   expect(element.shadowRoot!.activeElement?.className).toBe('trigger');
   expect(observed).not.toHaveBeenCalled();
+
+  await page.viewport(1280, 800);
   await trigger('Area').click();
+  const anchored = element.shadowRoot!.querySelector('.popup')!;
+  expect(anchored.matches(':popover-open')).toBe(true);
+  await userEvent.fill(search('Search'), 'floor');
+  await page.viewport(360, 760);
+  expect(element.shadowRoot!.querySelector('.popup')).toBe(anchored);
+  expect(anchored.matches(':popover-open')).toBe(true);
+  await expect.element(search('Search')).toHaveValue('floor');
   await userEvent.keyboard('{Escape}');
   await expect.element(popup('Area')).not.toBeInTheDocument();
   await trigger('Area').click();
@@ -694,6 +706,31 @@ test('renders missing and empty area data, reuses the query across layout change
   element.remove();
   expect(dialog.open).toBe(false);
 });
+
+test.each([[390, 723], [412, 828], [412, 514]])(
+  'keeps the native opening surface and search at %i × %i when crossing the breakpoint',
+  async (width, height) => {
+    const element = await mount(areaPickerState({
+      label: 'Area', options: [{id: 'porch', label: 'Porch'}],
+    }), width, height);
+    await trigger('Area').click();
+    const sheet = element.shadowRoot!.querySelector('dialog')!;
+    await userEvent.fill(search('Search'), 'Porch');
+    await page.viewport(1280, 840);
+    expect(element.shadowRoot!.querySelector('dialog')).toBe(sheet);
+    expect(sheet.matches(':modal')).toBe(true);
+    await expect.element(search('Search')).toHaveValue('Porch');
+    await button('Close').click();
+
+    await trigger('Area').click();
+    const anchored = element.shadowRoot!.querySelector('.popup')!;
+    await userEvent.fill(search('Search'), 'Porch');
+    await page.viewport(width, height);
+    expect(element.shadowRoot!.querySelector('.popup')).toBe(anchored);
+    expect(anchored.matches(':popover-open')).toBe(true);
+    await expect.element(search('Search')).toHaveValue('Porch');
+  },
+);
 
 test('moves by a keyboard page in short lists and skips disabled options', async () => {
   const options = Array.from({length: 12}, (_, index) => ({
