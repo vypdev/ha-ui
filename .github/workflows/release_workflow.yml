@@ -312,6 +312,10 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ vars.MAIN_BRANCH || 'master' }}
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
       - name: Wait for successful CI on the exact production commit
         id: production-ci
         env:
