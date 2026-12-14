@@ -30,7 +30,11 @@ import {semanticStyles,darkSemanticStyles} from './upstream/resources/theme/sema
 import {waMainStyles} from './upstream/resources/theme/wa.globals';
 import {waColorStyles} from './upstream/resources/theme/color/wa.globals';
 const query=new URLSearchParams(location.search),dark=query.get('theme')==='dark',rtl=query.get('dir')==='rtl';
+// The live HA 20261125.5 theme resolves these aliases after the pinned original
+// styles load. Apply the observed host theme without changing original components.
+const liveDarkRgb=dark?'--rgb-primary-text-color:225, 225, 225;--rgb-secondary-text-color:155, 155, 155;--rgb-card-background-color:28, 28, 28;':'';
 const sheet=document.createElement('style');sheet.textContent=[coreStyles,mainStyles,typographyStyles,coreColorStyles,semanticColorStyles,colorStyles,semanticStyles,waMainStyles,waColorStyles,...(dark?[darkSemanticColorStyles,darkColorStyles,darkSemanticStyles]:[])].map(value=>value.cssText).join('\n')+`
+html{--wa-shadow-l:var(--ha-box-shadow-l);${liveDarkRgb}}
 body{margin:0;padding:32px;background:var(--primary-background-color);color:var(--primary-text-color);font:var(--ha-font-weight-normal) var(--ha-font-size-m)/var(--ha-line-height-normal) var(--ha-font-family-body);-webkit-font-smoothing:var(--ha-font-smoothing);-moz-osx-font-smoothing:var(--ha-moz-osx-font-smoothing)}
 #fixture{display:flex;align-items:center;width:296px;min-height:44px;background:var(--card-background-color);position:relative}
 `;
