@@ -1,0 +1,47 @@
+# Native UI kit: 0.1.0 qualification snapshot
+
+This snapshot records what has been built and checked for the five-package `0.1.0` candidate. It is not a declaration that the entire [native UI kit contract](../specs/native-ui-kit.md) has passed. The [61-case evidence record](evidence/native-ui-kit.json) contains historical revisions as well as current observations; its original `0.1.0-next.5` source identity must not be read as the identity of the later candidate.
+
+## Available surfaces
+
+| Surface | Shipped implementation | Evidence and limit |
+| --- | --- | --- |
+| Shared primitives | Chip, Badge, selection groups, number, slider, date, time, date range, toast, progress, data table, and search/filter/actions | [Component contracts](component-library.md) and [native-kit evidence](evidence/native-ui-kit.json). The first-Tab Assist Chip paint remains open in [#87](https://github.com/vypdev/ha-ui/issues/87). |
+| Page composition | Shell, header, toolbar, sidebar/drawer, settings sections and form rows, and 12-column dashboard Sections | [Reference application](../examples/consumers/native-ui-kit), [Sections contract](sections-contract.md), and [shell contract](shell-contract.md). The reference pages are list, device detail and editor. |
+| HA presentation | Entity, area and icon pickers; tiles, headings, states and units | [Picker contract](picker-contract.md), [dashboard contract](dashboard-contract.md), and [#95](https://github.com/vypdev/ha-ui/issues/95). Picker field and RTL glyph raster acceptance is incomplete. |
+| Frameworks | One Core renderer with React, Vue, Angular and Svelte bindings | [Framework guide](framework-adapters.md). All five `0.1.0-next.7` packages are published on npm; Core and each adapter have an unpublished `0.1.0` candidate. |
+| Contexts | Standalone, same document and separately served iframe; authenticated Supervisor Ingress has separate observations | [Appearance contract](appearance-contract.md) and [context evidence](evidence/native-ui-kit.json). The host supplies appearance, locale and direction snapshots; the library does not own HA authentication or application operations. |
+
+## Nine-control inventory
+
+All nine families are implemented in Core and mapped by the four framework adapters. Their contracts and the [versioned evidence record](evidence/native-ui-kit.json) describe controlled values, forms and installed journeys. Independent pixel acceptance for the final candidate is narrower than functional coverage.
+
+| Control | Contract | Recorded comparison or remaining work |
+| --- | --- | --- |
+| Number | [Number field](number-field-contract.md) | Bounds, decimal steps and native forms are covered; final-candidate original raster remains part of the wider qualification gate. |
+| Slider | [Slider](slider-contract.md) | The installed cohort recorded 54 exact original frames in three engines; current HA and physical touch remain separate gates. |
+| Date | [Date field](date-field-contract.md) | Calendar selection, drafts and forms are checked; the live nested-dialog geometry is recorded, with full-frame equivalence still open. |
+| Time | [Time field](time-field-contract.md) | Segmented editing, precision and forms are checked; the live desktop reference records geometry rather than whole-frame pixels. |
+| Date range | [Date range field](date-range-field-contract.md) | The newer History panel has 96 matched-geometry profiles; calendar raster remains nonexact. |
+| Toast | [Toast](toast-contract.md) | The installed cohort recorded 30 exact original frames and recovery/dismissal journeys; final-candidate whole-page acceptance is separate. |
+| Progress | [Progress](progress-contract.md) | Known/unknown values and reduced motion are implemented; independent final-candidate visual acceptance remains open. |
+| Data table | [Data table](data-table-contract.md) | Sorting, grouping and selection are implemented; the registry list participates in the 180-pair page comparison. |
+| Search, filters and actions | [Search/filter/actions](search-filters-contract.md) | Adaptive controls are implemented and the registry list participates in the page comparison; picker-specific raster differences remain in #95. |
+
+## Visual and interaction checks
+
+- The [whole-page registry comparison](evidence/ha-registry-whole-page-202612.json) used the installed `0.1.0-next.7` Core package against Home Assistant Core 2026.12.0/frontend 20261125.4. It accepted 180 list/detail/editor viewport pairs across Chromium, Firefox and WebKit, five widths, two themes and Spanish LTR/Arabic RTL. Fifty-two pairs were exact. The largest changed-pixel count was 1,951 of 731,640 pixels in a Chromium list frame (about 0.27%). This run covered the standalone fixture; it did not cover live appearance changes, embedding, Ingress, mobile touch or Companion.
+- The [History date-range comparison](evidence/native-ui-kit.json) used Home Assistant Core 2026.12.2/frontend 20261125.5. The corrected sheet matched root geometry and labels in 72 desktop profiles across three engines and 24 Google Chrome profiles at 390 × 723, 412 × 828 and 412 × 514. Changed pixels fell from 92,636 to 69,148 across desktop captures and from 90,692 to 69,849 across Chrome mobile captures. Calendar antialiasing remains visible; one dark Hebrew mobile profile increased its raw changed-pixel count while reducing large differences.
+- The [reference-page zoom matrix](evidence/native-ui-kit.json) exercised list, detail and editor in the three contexts with theme, locale and direction transitions at real 200% page zoom. It recorded 288 journeys across Chromium, Firefox and WebKit, with no horizontal overflow or application errors. This is interaction evidence, not exact whole-page raster acceptance for every context.
+- [Chip/Badge installed evidence](evidence/native-ui-kit.json) records 156 exact Chip frames, 60 exact Badge frames and compiled journeys for all four adapters on Linux ARM64. Eight default Chromium first-Tab frames retained a one- or two-pixel difference. The user has deferred that pixel; [#87](https://github.com/vypdev/ha-ui/issues/87) remains open.
+
+## Remaining gates
+
+1. Finish [#95](https://github.com/vypdev/ha-ui/issues/95) against the full picker field, row and popup raster matrix. Current focused borders vary between repeated native Chrome captures; the RTL magnifier has an intermittent Chromium/Linux difference. Do not equate matching geometry with exact raster acceptance.
+2. Retain the [#87](https://github.com/vypdev/ha-ui/issues/87) Assist Chip pixel as deferred. Keep the date-range calendar antialiasing and any other nonexact whole-page comparisons visible in the evidence instead of reporting universal pixel parity.
+3. Complete final-candidate, matching-revision qualification for the three reference pages and all three contexts, including live theme, locale and direction updates. Physical mobile devices and VoiceOver are deferred by the user; Chrome's 390 × 723, 412 × 828 and 412 × 514 viewports are the current mobile check.
+4. Publish stable npm only after the external Gateway and Domus acceptance records independently match the production candidate ID. Those app acceptances are handled separately. Then verify all five npm `latest` tags, make the GitHub Release visible, and deploy the public Storybook from the accepted revision. A successful CI run alone does not publish the package.
+
+## Release identity
+
+The `v0.1.0` tag points to `master` commit `2b19a0a2e2d7c11019f9454dd834e66eca7788c4`; the GitHub Release is a draft. The successful [production CI run](https://github.com/vypdev/ha-ui/actions/runs/49177312629) retained the five candidate archives. Their verified candidate ID is `84494020cf79826de3a80052291bf8675c9129aa578a259f899b78e43a276ec5`. The protected npm environment has no Gateway or Domus acceptance variables as of 2026-12-14, and `@vypdev/ha-ui@0.1.0` is absent from npm. The [release safety gate](https://github.com/vypdev/ha-ui/pull/130) is merged into `develop` for future release promotions; it does not retroactively alter this draft.
