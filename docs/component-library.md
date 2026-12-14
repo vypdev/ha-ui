@@ -8,8 +8,12 @@ and SvelteKit shells verify the server/client boundary. The
 [native-kit evidence](evidence/native-ui-kit.json) records the verified states, candidate revisions,
 remaining visual differences and device checks.
 
-The [public Storybook](https://vypdev.github.io/ha-ui/) and npm preview `0.1.0-next.5` cover the
-earlier baseline. The native-kit candidate and application migrations remain open.
+Core and the four framework adapters are published at `0.1.0-next.7`. The `v0.1.0`
+GitHub Release is a draft and stable npm publication awaits separate Gateway and Domus
+acceptance of the exact production candidate. The [qualification snapshot](qualification-0.1.0.md)
+lists current visual results, mobile viewports and open gates. The
+[public Storybook](https://vypdev.github.io/ha-ui/) is available; application migrations remain
+separate work.
 The [primary Draft](../specs/shared-ui-foundation.md),
 [capability catalog](../specs/CATALOG.md) and [feature issue #7](https://github.com/vypdev/ha-ui/issues/7)
 hold the proposed contract and pending acceptance gates.
