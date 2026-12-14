@@ -143,3 +143,24 @@ test.each(['light','dark'])('accessible %s form text remains readable in invalid
   expect(result.violations.map(item=>({id:item.id,targets:item.nodes.map(node=>({target:node.target,summary:node.failureSummary}))})),appearance+' '+control.state.label+' '+mode).toEqual([]);
  }
 });
+
+test('standalone RGB aliases and large shadows track the active theme without leaking into an embedded host',()=>{
+ const light=root(),dark=root('standalone','dark'),system=root('standalone','system'),embedded=root('embedded','dark');
+ embedded.style.setProperty('--rgb-primary-text-color','9, 8, 7');
+ const token=(element:HTMLElement,name:string)=>getComputedStyle(element).getPropertyValue(name).trim();
+ const rgb=(element:HTMLElement)=>['--rgb-primary-text-color','--rgb-secondary-text-color','--rgb-card-background-color'].map(name=>token(element,name));
+ expect(rgb(light)).toEqual(['33, 33, 33','114, 114, 114','255, 255, 255']);
+ expect(rgb(dark)).toEqual(['225, 225, 225','155, 155, 155','28, 28, 28']);
+ expect(rgb(system)).toEqual(rgb(window.matchMedia('(prefers-color-scheme: dark)').matches?dark:light));
+ expect(token(dark,'--chip-background-color')).toBe('rgba(225, 225, 225, 0.15)');
+ expect(token(dark,'--ha-assist-chip-filled-container-color')).toBe('rgba(225, 225, 225, 0.15)');
+ expect(token(dark,'--label-badge-text-color')).toBe('rgba(225, 225, 225, 0.8)');
+ for(const element of [light,dark,system])expect(token(element,'--wa-shadow-l')).toBe(token(element,'--ha-box-shadow-l'));
+ light.dataset.vypHaTheme='dark';
+ expect(rgb(light)).toEqual(rgb(dark));
+ expect(token(light,'--chip-background-color')).toBe(token(dark,'--chip-background-color'));
+ light.dataset.vypHaTheme='light';
+ expect(rgb(light)).toEqual(['33, 33, 33','114, 114, 114','255, 255, 255']);
+ expect(token(embedded,'--rgb-primary-text-color')).toBe('9, 8, 7');
+ expect(token(embedded,'--chip-background-color')).toBe('');
+});

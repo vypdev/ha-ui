@@ -795,7 +795,7 @@
     --wa-color-surface-border: var(--ha-color-border-neutral-quiet);
 
     --wa-focus-ring-color: var(--ha-color-focus);
-    --wa-shadow-l: 4px 8px 12px 0 rgba(0, 0, 0, 0.3);
+    --wa-shadow-l: var(--ha-box-shadow-l);
 
     --wa-form-control-background-color: var(--wa-color-surface-raised);
     --wa-form-control-border-color: var(--ha-color-border-neutral-quiet);
@@ -1117,6 +1117,9 @@
     --clear-background-color: #111111;
     --primary-text-color: #e1e1e1;
     --secondary-text-color: #9b9b9b;
+    --rgb-primary-text-color: 225, 225, 225;
+    --rgb-secondary-text-color: 155, 155, 155;
+    --rgb-card-background-color: 28, 28, 28;
     --sidebar-icon-color: rgba(225, 225, 225, 0.6);
     --disabled-text-color: #6f6f6f;
     --divider-color: rgba(225, 225, 225, 0.12);
@@ -1181,6 +1184,9 @@
     --clear-background-color: #111111;
     --primary-text-color: #e1e1e1;
     --secondary-text-color: #9b9b9b;
+    --rgb-primary-text-color: 225, 225, 225;
+    --rgb-secondary-text-color: 155, 155, 155;
+    --rgb-card-background-color: 28, 28, 28;
     --sidebar-icon-color: rgba(225, 225, 225, 0.6);
     --disabled-text-color: #6f6f6f;
     --divider-color: rgba(225, 225, 225, 0.12);
