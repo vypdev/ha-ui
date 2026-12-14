@@ -405,9 +405,10 @@ export class HaPicker extends LitElement {
     }
     this.#open = true;
     this.#height = defaultViewportHeight;
-    const media = window.matchMedia(selectionSheetViewport);
-    this.#compact = media.matches;
+    // Home Assistant keeps the chosen surface for the lifetime of an open picker.
+    this.#compact = window.matchMedia(selectionSheetViewport).matches;
     this.#layout = new AbortController();
+    window.addEventListener('resize', this.#sheetSwipe.reset, {signal: this.#layout.signal});
     this.#visibility = new ResizeObserver(entries => {
       if (entries.some(({target, contentRect}) => target === this && contentRect.width === 0)) this.#close(false);
       else {
@@ -416,13 +417,6 @@ export class HaPicker extends LitElement {
       }
     });
     this.#visibility.observe(this);
-    media.addEventListener('change', event => {
-      this.#closeSurface();
-      this.#compact = event.matches;
-      this.#pageRange = undefined;
-      this.#pendingScroll = 'restore';
-      this.requestUpdate();
-    }, {signal: this.#layout.signal});
     this.#filter('', true);
   }
 
