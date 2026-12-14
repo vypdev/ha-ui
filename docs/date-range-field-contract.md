@@ -28,6 +28,8 @@ Set `appearance: 'toolbar'` for the Home Assistant History layout. Previous and 
 
 The History bottom sheet occupies at most 90% of the viewport height. On shorter screens, the preset rail, calendar, time controls and footer scroll together so the footer remains reachable. The ordinary form appearance keeps its own sheet layout.
 
+The **History Toolbar** catalog story shows the ten ranges in Home Assistant's extended History menu using a fixed example clock at 2024-02-29 10:00. Applications provide their own live preset values; the component does not query Home Assistant or calculate relative intervals.
+
 The desktop History popover can widen for long preset labels up to the available viewport width. Preset rows start at the top of the list and use the same inset as other Home Assistant action rows. The list shows a single line per preset and clips long text with an ellipsis while retaining the full accessible name. Localized month captions can wrap within the calendar header. The popover realigns to its opener when its size changes.
 
 The anchored History popover initially focuses the dialog. The preset list takes one Tab stop while it is visible. Arrow Up and Arrow Down move between enabled presets, Home and End reach the first and last, and Page Up and Page Down move by up to ten presets. Enter or Space requests the focused preset. Escape returns focus to the trigger.
