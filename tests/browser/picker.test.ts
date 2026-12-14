@@ -996,6 +996,7 @@ test('accepts a bounded custom icon as an app-owned value and preserves focus on
   expect(match('mdi:<svg>').element().querySelector('svg')).toBeNull();
   await userEvent.fill(input, 'mdi:home');
   await expect.element(match('Home')).toHaveAttribute('aria-selected', 'true');
+  expect(match('Home').element().querySelectorAll('svg')).toHaveLength(1);
   await expect.element(match('mdi:home')).toHaveAttribute('aria-selected', 'false');
   await userEvent.fill(input, 'mdi:lock');
   await expect.element(match('Lock')).toHaveAttribute('aria-disabled', 'true');
