@@ -300,8 +300,10 @@ jobs:
       group: vypdev
       labels: [self-hosted, codex, Linux]
     needs: validate
+    environment: npm
     timeout-minutes: 30
     permissions:
+      actions: read
       contents: write
       issues: write
       pull-requests: write
@@ -310,6 +312,76 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ vars.MAIN_BRANCH || 'master' }}
+      - name: Wait for successful CI on the exact production commit
+        id: production-ci
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRODUCTION_BRANCH: ${{ vars.MAIN_BRANCH || 'master' }}
+        run: |
+          production_sha=$(git rev-parse HEAD)
+          echo "## Stable publication gate" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Production SHA: $production_sha" >> "$GITHUB_STEP_SUMMARY"
+          for attempt in {1..60}; do
+            run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci_check.yml/runs?event=push&branch=$PRODUCTION_BRANCH&head_sha=$production_sha&status=success&per_page=10" \
+              --jq '.workflow_runs[0].id // empty')
+            if [[ "$run_id" =~ ^[1-9][0-9]*$ ]]; then
+              echo "sha=$production_sha" >> "$GITHUB_OUTPUT"
+              echo "run-id=$run_id" >> "$GITHUB_OUTPUT"
+              echo "- Successful CI run: $run_id" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "No successful master CI run was found for this exact production commit." >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+      - name: Download the verified production candidate
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: npm-candidate-${{ steps.production-ci.outputs.sha }}
+          path: ${{ runner.temp }}/ha-ui-release-candidate
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.production-ci.outputs.run-id }}
+      - name: Require Gateway and Domus acceptance of that candidate
+        env:
+          CANDIDATE_DIR: ${{ runner.temp }}/ha-ui-release-candidate
+          PRODUCTION_SHA: ${{ steps.production-ci.outputs.sha }}
+          RELEASE_VERSION: ${{ inputs.version }}
+          HA_UI_GATEWAY_ACCEPTED_CANDIDATE_ID: ${{ vars.HA_UI_GATEWAY_ACCEPTED_CANDIDATE_ID }}
+          HA_UI_DOMUS_ACCEPTED_CANDIDATE_ID: ${{ vars.HA_UI_DOMUS_ACCEPTED_CANDIDATE_ID }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync,appendFileSync} from 'node:fs';
+          import {join} from 'node:path';
+          import {packageCoordinates,sha256,verifyCandidate} from './tooling/packaging.mjs';
+
+          const directory=process.env.CANDIDATE_DIR;
+          const version=process.env.RELEASE_VERSION;
+          const {candidate}=JSON.parse(readFileSync(join(directory,'packed-cohort.json'),'utf8'));
+          if(candidate.artifacts[0]?.version!==version)throw new Error('release_candidate_version_mismatch');
+          const archive=coordinate=>readFileSync(join(directory,'packages',
+            coordinate.slice(1).replace('/','-')+'-'+version+'.tgz'));
+          verifyCandidate(candidate,{
+            sourceRevision:process.env.PRODUCTION_SHA,
+            lockSha256:sha256(readFileSync('pnpm-lock.yaml')),
+          },archive);
+          if(candidate.artifacts.length!==packageCoordinates.length)throw new Error('release_cohort_incomplete');
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY,'- Candidate ID: '+candidate.id+'\n');
+          if(process.env.HA_UI_GATEWAY_ACCEPTED_CANDIDATE_ID!==candidate.id ||
+             process.env.HA_UI_DOMUS_ACCEPTED_CANDIDATE_ID!==candidate.id)
+            throw new Error('gateway_domus_candidate_acceptance_missing_or_mismatched');
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY,'- Gateway and Domus accepted the exact candidate.\n');
+          NODE
+      - name: Confirm production has not moved before tagging
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRODUCTION_BRANCH: ${{ vars.MAIN_BRANCH || 'master' }}
+          PRODUCTION_SHA: ${{ steps.production-ci.outputs.sha }}
+        run: |
+          current_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$PRODUCTION_BRANCH" --jq '.object.sha')
+          if [[ "$current_sha" != "$PRODUCTION_SHA" ]]; then
+            echo "Production moved after candidate verification." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
       - name: Create or verify production tag
         uses: vypdev/copilot@v3.10.13
         with:
