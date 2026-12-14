@@ -181,7 +181,7 @@ export class HaDateRangeField extends LitElement {
   get #trigger(): HTMLButtonElement | null { return this.shadowRoot?.querySelector('#trigger') ?? null; }
   get #unavailable(): boolean { return this.disabled || this.#formDisabled || this.state.readOnly; }
   get #dayHasFocus(): boolean { return this.shadowRoot?.activeElement?.classList.contains('day') === true; }
-  get #focusHistoryDialog(): boolean { return this.state.appearance === 'toolbar' && this.#picker?.mode === 'anchored'; }
+  get #focusToolbarSurface(): boolean { return this.state.appearance === 'toolbar'; }
   get state(): DateRangeFieldState { return this.#state; }
   set state(raw: DateRangeFieldState) {
     const previous = this.#state, next = dateRangeFieldState(raw);
@@ -279,7 +279,7 @@ export class HaDateRangeField extends LitElement {
     const active = clampCalendarDate(this.value?.start.date ?? today, min, max);
     this.#picker = {days: emptyDateRangeDraft, times: {start: null, end: null}, active, activePreset: null, today, mode: calendarPickerMode(this)};
     this.#resetDraft(this.#picker, this.value);
-    this.#focusDay = !this.#focusHistoryDialog;
+    this.#focusDay = !this.#focusToolbarSurface;
     this.focus({preventScroll: true});
     this.requestUpdate();
   };
@@ -377,7 +377,7 @@ export class HaDateRangeField extends LitElement {
     const rows = presets.map(preset => ({preset, disabled: !this.#bounds(preset.value)}));
     const available = rows.filter(row => !row.disabled);
     const activePreset = available.find(row => row.preset.id === picker.activePreset) ?? available[0];
-    const focusSurface = this.#focusHistoryDialog;
+    const focusSurface = this.#focusToolbarSurface;
     return html`<dialog id="picker" part="dialog" data-mode=${picker.mode} aria-modal="true" aria-label=${labels.title}>
       <div class="surface" part="surface" ?data-presets=${presets.length > 0}
         ?data-toolbar=${toolbar} ?data-range-complete=${completeRange}

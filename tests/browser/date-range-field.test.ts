@@ -226,6 +226,28 @@ test('focuses the anchored History dialog before tabbing into its presets', asyn
   expect(shadow(field).activeElement).toBe(trigger);
 });
 
+test('focuses the History sheet before its preset chips at mobile viewport sizes', async () => {
+  await page.viewport(390, 723);
+  const {field, trigger} = await mount({appearance: 'toolbar', presets: [
+    {id: 'today', label: 'Hoy', value: dates('2024-02-15', '2024-02-15')},
+  ]});
+  for (const [width, height] of [[390, 723], [412, 828], [412, 514]]) {
+    await page.viewport(width, height);
+    await click(field, '#trigger');
+    expect(shadow(field).querySelector('dialog')?.dataset.mode).toBe('sheet');
+    expect(shadow(field).activeElement?.className).toBe('surface');
+    expect(shadow(field).querySelector('.day:focus-visible')).toBeNull();
+    await userEvent.keyboard('{Tab}');
+    expect(shadow(field).activeElement?.tagName).toBe('VYP-HA-CHIP');
+    await userEvent.keyboard('{Escape}');
+    expect(shadow(field).activeElement).toBe(trigger);
+  }
+  await click(field, '#trigger');
+  button(field, '.day[tabindex="0"]').focus();
+  await userEvent.keyboard('{ArrowRight}');
+  expect(shadow(field).activeElement?.getAttribute('data-date')).toBe('2024-02-29');
+});
+
 test('moves History preset focus without accepting a range until activation', async () => {
   const presets = [
     {id: 'past', label: 'Anterior', value: dates('2024-02-01', '2024-02-01')},
