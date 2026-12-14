@@ -346,7 +346,7 @@ document.querySelector('main')!.append(editor);
 `);
     server=await createServer({configFile:false,root:consumer,logLevel:'error',server:{host:'127.0.0.1',port:0}});
     await server.listen(); const address=server.httpServer!.address(); assert.ok(address && typeof address==='object');
-    browser=await chromium.launch(); const browserPage=await browser.newPage({viewport:{width:360,height:640},reducedMotion:'reduce'});
+    browser=await chromium.launch(process.env.HA_UI_BROWSER_CHANNEL==='chrome'?{channel:'chrome'}:{}); const browserPage=await browser.newPage({viewport:{width:360,height:640},reducedMotion:'reduce'});
     const errors: string[]=[]; browserPage.on('pageerror',error=>errors.push(error.message));
     await browserPage.goto('http://127.0.0.1:'+address.port);
     assert.equal(await browserPage.getByRole('navigation',{name:'Household sections'}).isVisible(),true);
@@ -476,8 +476,9 @@ document.querySelector('main')!.append(editor);
     if(!verifiedCore)return;
     const {sourceRevision,sourceLockSha256,cohort,artifacts,toolchain,browser:coreBrowser,consumer,origin}=verifiedCore;
     let referenceConsumersQualified=false;
-    await t.test('installed reference pages and independent component registrations',{timeout:180_000},async phase=>{
-      await exerciseReferencePages(root,consumer,coreBrowser,origin);
+    await t.test('installed reference pages and independent component registrations',{timeout:240_000},async phase=>{
+      const coreArchiveSha256=cohort.find(item=>item.coordinate==='@vypdev/ha-ui')!.sha256;
+      await exerciseReferencePages(root,consumer,coreBrowser,origin,{sourceRevision,coreArchiveSha256});
       phase.signal.throwIfAborted();
       const coexistence=await exerciseInstalledCoexistence(root,consumer,coreBrowser,origin);
       phase.signal.throwIfAborted();

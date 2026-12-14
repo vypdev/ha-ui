@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {exerciseMobileReferenceContexts} from './mobile-contexts.ts';
 import {cp, mkdir, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -2300,7 +2301,7 @@ async function exercisePackedRegistryStyles(page: Page, url: string) {
   }
 }
 
-export async function exerciseReferencePages(root: string, consumer: string, browser: Browser, parent: string) {
+export async function exerciseReferencePages(root: string, consumer: string, browser: Browser, parent: string, candidate: {sourceRevision: string | null; coreArchiveSha256: string}) {
   const source = join(consumer, 'reference-pages');
   await mkdir(source);
   for (const name of ['index.html', 'main.ts', 'configuration.ts', 'model.ts', 'arabic.ts', 'device-list.ts', 'device-view.ts', 'label-view.ts', 'registry-view.ts', 'registry-filters.ts', 'registry-label-rows.ts']) {
@@ -2403,6 +2404,48 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
       document.querySelector('#update').addEventListener('click', () => first.updateAppearance({version: 1, revision: 1, locale: 'es', direction: 'rtl', theme: 'dark'}));
       document.querySelector('#update-arabic').addEventListener('click', () => first.updateAppearance({version: 1, revision: 2, locale: 'ar', direction: 'rtl', theme: 'dark'}));
       document.querySelector('#unmount').addEventListener('click', () => first.dispose());
+    </script></html>`);
+  const mobileContextHtml = join(source, 'mobile-context.html');
+  await writeFile(mobileContextHtml, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Mobile reference context</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0}</style>
+    <button id="appearance" type="button">Change host appearance</button><div id="ha-host"><div id="configuration"></div><div id="neighbor"></div></div>
+    <script type="module">
+      import '@vypdev/ha-ui/fonts-roboto.css';
+      import {receiveFrameAppearance} from '@vypdev/ha-ui/appearance';
+      import {mountConfiguration} from './configuration.ts';
+      import {parseRoute, routeHref} from './model.ts';
+      const query = new URLSearchParams(location.search);
+      const context = query.get('context');
+      const host = document.querySelector('#ha-host');
+      const root = document.querySelector('#configuration');
+      if (context === 'embedded') {
+        host.setAttribute('data-vyp-ha-context', 'standalone');
+        host.setAttribute('data-vyp-ha-theme', 'light');
+      }
+      const initial = {version: 1, revision: 0, theme: 'light', locale: 'en', direction: 'ltr'};
+      const app = mountConfiguration(root, {
+        context, appearance: initial, deviceList: 'registry', route: parseRoute(location.hash), save: async () => {},
+        onNavigate(next, replace) {
+          const route = routeHref(next);
+          if (replace) history.replaceState(null, '', route);
+          else history.pushState(null, '', route);
+        },
+      });
+      const neighbor = document.querySelector('#neighbor');
+      if (context === 'embedded') mountConfiguration(neighbor, {context: 'embedded', appearance: initial, deviceList: 'registry', save: async () => {}});
+      else neighbor.remove();
+      window.addEventListener('popstate', () => app.show(parseRoute(location.hash), true));
+      window.addEventListener('hashchange', () => app.show(parseRoute(location.hash), true));
+      const update = snapshot => {
+        app.updateAppearance(snapshot);
+        root.dataset.appearanceRevision = String(snapshot.revision);
+        if (context === 'embedded') host.setAttribute('data-vyp-ha-theme', snapshot.theme);
+      };
+      root.dataset.appearanceRevision = '0';
+      document.querySelector('#appearance').addEventListener('click', () =>
+        update({version: 1, revision: 1, theme: 'dark', locale: 'es', direction: 'rtl'}));
+      const parentOrigin = query.get('parentOrigin');
+      if (parentOrigin) receiveFrameAppearance(window, parentOrigin, update, code => {root.dataset.appearanceError = code;});
     </script></html>`);
   const registryScrollHtml = join(source, 'registry-scroll.html');
   await writeFile(registryScrollHtml, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Registry scroll</title>
@@ -2562,7 +2605,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
   const base = '/api/hassio_ingress/reference-pages/';
   await build({root: source, configFile: false, base: './', logLevel: 'error',
     resolve: {alias: {'fuse.js': fileURLToPath(import.meta.resolve('fuse.js'))}}, build: {
-    outDir, rolldownOptions: {input: [join(source, 'index.html'), registryStylesHtml, sameDocumentHtml, registryScrollHtml, registryDeviceContextHtml, registryDeviceRelationshipsHtml]},
+    outDir, rolldownOptions: {input: [join(source, 'index.html'), registryStylesHtml, sameDocumentHtml, registryScrollHtml, registryDeviceContextHtml, registryDeviceRelationshipsHtml, mobileContextHtml]},
   }});
   const server = await preview({root: source, configFile: false, base, build: {outDir}, logLevel: 'error', preview: {host: '127.0.0.1', port: 0}});
   const address = server.httpServer.address();
@@ -2594,6 +2637,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     await exerciseFrame(page, parent, url);
     await exerciseStockIngressAppearance(page, parent, url);
     await exerciseSameDocument(page, url);
+    const mobileContextMatrix = await exerciseMobileReferenceContexts(page, url, parent);
     await exerciseDeviceContext(page, url);
     await exerciseDeviceRelationships(page, url);
     await exerciseDeviceRelationCards(page, url);
@@ -2608,7 +2652,7 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
     assert.deepEqual(errors, []);
     assert.deepEqual(dataRequests, []);
     assert.deepEqual([...requestOrigins].sort(), [parent, new URL(url).origin].sort());
-    const receipt = {production: true, engine: browser.browserType().name(), pages: ['list', 'detail', 'edit'], standalone: true, separatelyServedFrame: true, sameDocument: true,
+    const receipt = {production: true, candidate, mobileContextMatrix, engine: browser.browserType().name(), pages: ['list', 'detail', 'edit'], standalone: true, separatelyServedFrame: true, sameDocument: true,
       packagedRegistryStyles: {independentConsumer: true, standalone: true, embedded: true, scopedToOptInRoot: true, editorReturnsFocus: true,
         proportionalCells: {widths: [390, 1280], directions: ['ltr', 'rtl'], localizedPlainText: true, projectedControl: true}},
       arabicAppearance: {standaloneWidths: [360, 1280], defaultRtl: true, explicitLtr: true,
