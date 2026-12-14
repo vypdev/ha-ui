@@ -93,6 +93,8 @@ in identifier order. Searching shows one list from the full supplied catalog.
 An identifier supplied only as a suggestion remains selectable while the
 search is empty. Set `labels.suggestedIcons` and `labels.allIcons` to
 translate the section headings.
+The accepted icon option keeps `aria-selected="true"` without a trailing
+check mark, matching the native icon list.
 
 For editors that accept typed icon values, use
 `iconPickerState({label: 'Icon', allowCustomValue: true, options})`.

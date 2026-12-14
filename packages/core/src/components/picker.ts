@@ -753,7 +753,7 @@ export class HaPicker extends LitElement {
       @mousedown=${(event: MouseEvent) => event.preventDefault()} @click=${() => this.#activate(row)}>
       ${option ? this.#leading(option, option.id) : glyph(paths.add)}
       <span class="copy"><span>${title}</span>${detail ? html`<span class="detail" ?data-identifier=${detail === option?.id}>${detail}</span>` : nothing}</span>
-      ${selectedOption && kind !== 'generic' ? glyph(paths.check) : nothing}
+      ${selectedOption && kind !== 'generic' && kind !== 'icon' ? glyph(paths.check) : nothing}
     </div>`;
   }
 
