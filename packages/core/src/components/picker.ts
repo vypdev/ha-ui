@@ -463,8 +463,6 @@ export class HaPicker extends LitElement {
       this.#popup.position();
       if (list) list.scrollTop = scroll;
     }
-    const input = this.#input;
-    if (input.value !== this.#query && this.#pendingScroll) input.value = this.#query;
     if (list !== this.#observedList) {
       if (this.#observedList) this.#visibility!.unobserve(this.#observedList);
       this.#observedList = list;
