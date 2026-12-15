@@ -990,6 +990,29 @@ test('shows scroll fades only where options can be reached beyond the visible li
   }
 });
 
+test('retains the native lower fade when filtering a long compact icon catalog', async () => {
+  const options = Array.from({length: 40}, (_, index) => ({
+    id: `mdi:sample-${index}`, label: `Sample ${index}`, iconPath,
+  }));
+  const long = await mount(iconPickerState({label: 'Icon', options, allowCustomValue: true}), 390, 723);
+  await button('Icon').click();
+  const longRoot = long.shadowRoot!;
+  const longFade = longRoot.querySelector<HTMLElement>('.fade-bottom')!;
+  await expect.poll(() => getComputedStyle(longFade).opacity).toBe('1');
+  await userEvent.fill(search('Search | Add custom item'), 'laboratory:unknown-zeta');
+  await expect.element(match('laboratory:unknown-zeta')).toBeVisible();
+  await expect.poll(() => getComputedStyle(longFade).opacity).toBe('1');
+  longRoot.querySelector<HTMLButtonElement>('.sheet-close')!.click();
+  long.remove();
+
+  const short = await mount(iconPickerState({label: 'Icon', options: options.slice(0, 1), allowCustomValue: true}), 412, 828);
+  await button('Icon').click();
+  const shortRoot = short.shadowRoot!;
+  await userEvent.fill(search('Search | Add custom item'), 'laboratory:unknown-zeta');
+  await expect.element(match('laboratory:unknown-zeta')).toBeVisible();
+  expect(getComputedStyle(shortRoot.querySelector('.fade-bottom')!).opacity).toBe('0');
+});
+
 test('accepts a bounded custom icon as an app-owned value and preserves focus on veto', async () => {
   const config = {label: 'Icon', value: 'mdi:home', options: [
     {id: 'mdi:home', label: 'Home', iconPath},
