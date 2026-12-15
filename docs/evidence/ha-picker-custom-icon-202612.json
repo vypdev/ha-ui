@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "scope": "Authenticated Home Assistant icon picker inside an area editor versus the compiled Storybook Picker, in Google Chrome at device scale factor 2. No area changes were saved.",
+  "scope": "Authenticated Home Assistant icon picker inside an area editor versus the compiled Storybook Picker in Google Chrome. Device scale factors are recorded for each comparison. No area changes were saved.",
   "matchedInputs": [
     "dark theme and 733 computed Home Assistant CSS custom properties",
     "Spanish labels, Roboto weights, field and panel geometry",
@@ -28,5 +28,18 @@
     ],
     "crop": "The full 48 CSS px custom-value row, captured at DPR 2 without a mask."
   },
-  "limits": "These matched icon states do not establish parity for entity and area pickers, light theme, Arabic RTL, forced colors, all filtered whole-sheet pixels, Firefox, WebKit or final authenticated Ingress. The synthetic inert entries match virtual-list length but are not the complete native icon catalog."
+  "forcedColorsFollowUp": {
+    "method": "Chrome forced-colors: active with the same Spanish labels, public mdi:abacus path, native resolved CSS variables and filtered query. The local virtual list had 21 options including inert probe entries. The unmasked crop contains both 48 CSS px result rows.",
+    "nativeRowStyle": {"outline": "2px solid CanvasText", "outlineOffset": "-2px", "borderRadius": "4px", "appliesTo": "active catalog and inactive custom-value rows"},
+    "beforeFix": [
+      {"viewport": [390, 723], "dpr": 1, "changedPixels": 1736, "maximumChannelDelta": 255},
+      {"viewport": [412, 514], "dpr": 2, "changedPixels": 7263, "maximumChannelDelta": 255}
+    ],
+    "compiledAfterFix": [
+      {"viewport": [390, 723], "dpr": 1, "changedPixels": 0},
+      {"viewport": [412, 828], "dpr": 2, "changedPixels": 5, "maximumChannelDelta": 44},
+      {"viewport": [412, 514], "dpr": 2, "changedPixels": 13, "maximumChannelDelta": 44}
+    ]
+  },
+  "limits": "These matched icon states do not establish parity for entity and area pickers, light theme, Arabic RTL, the full forced-colors matrix, all filtered whole-sheet pixels, Firefox, WebKit or final authenticated Ingress. The synthetic inert entries reproduce virtual-list behavior but are not the complete native icon catalog."
 }

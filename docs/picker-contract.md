@@ -196,6 +196,12 @@ search, the native custom-value row reserves a 24 px icon slot. The kit now
 uses the same slot, placing its text 56 px from the row edge; this row has an
 exact raster match at all three compact Chrome viewports. The broader #95
 theme, direction, browser and whole-panel acceptance remains open.
+The same live comparison also isolated a forced-colors difference: HA outlines
+every interactive icon row with a 2 px system-text border and 4 px radius.
+Applying that style to every entity, area and icon row made the two filtered
+icon rows [pixel-exact at 390 × 723 DPR 1](evidence/ha-picker-custom-icon-202612.json)
+and left 5 and 13 changed pixels at the two 412 px Chrome viewports at DPR 2.
+The full forced-colors matrix remains part of #95.
 
 ## Generic
 

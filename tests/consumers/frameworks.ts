@@ -242,6 +242,10 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
         await page.emulateMedia({forcedColors:'active'});
         try {
           assert.equal(await picker.evaluate(el=>getComputedStyle(el).borderTopWidth),'1px');
+          assert.deepEqual(await picker.getByRole('option',{name:'local:porch',exact:true}).evaluate(option=>{
+            const style=getComputedStyle(option);
+            return [style.outlineWidth,style.outlineOffset,style.borderRadius,style.outlineColor===style.color];
+          }),['2px','-2px','4px',true]);
           await search.fill('lam');
           const lamp=picker.getByRole('option',{name:'Lamp',exact:true});
           await lamp.waitFor();
