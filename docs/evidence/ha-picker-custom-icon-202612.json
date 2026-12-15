@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-15",
+  "scope": "Authenticated Home Assistant icon picker inside an area editor versus the compiled Storybook Picker, in Google Chrome at device scale factor 2. No area changes were saved.",
+  "matchedInputs": [
+    "dark theme and 733 computed Home Assistant CSS custom properties",
+    "Spanish labels, Roboto weights, field and panel geometry",
+    "six suggested public MDI icons and the first visible catalog icons with their rendered paths",
+    "7,447 local options to reproduce the native virtual-list size, including inert probe entries after the matched visible icons"
+  ],
+  "unfiltered": {
+    "desktopPanel": {"changedPixels": 0, "note": "Matched 532 × 400 CSS px popup at DPR 2, with equal backdrop and the transient search caret hidden."},
+    "mobileSheets": [
+      {"viewport": [390, 723], "bounds": [0, 48, 390, 675], "changedPixels": 66, "difference": "Blinking native search caret only"},
+      {"viewport": [412, 828], "bounds": [0, 48, 412, 780], "changedPixels": 0},
+      {"viewport": [412, 514], "bounds": [0, 48, 412, 466], "changedPixels": 0}
+    ]
+  },
+  "filteredCustomIcon": {
+    "query": "abacus",
+    "nativeFirstResult": "mdi:abacus",
+    "nativeSecondResult": "abacus",
+    "beforeFixTextLeftCssPx": {"native": 56, "kit": 32},
+    "afterFixTextLeftCssPx": {"native": 56, "kit": 56},
+    "customRowChangedPixelsAfterFix": [
+      {"viewport": [390, 723], "changedPixels": 0},
+      {"viewport": [412, 828], "changedPixels": 0},
+      {"viewport": [412, 514], "changedPixels": 0}
+    ],
+    "crop": "The full 48 CSS px custom-value row, captured at DPR 2 without a mask."
+  },
+  "limits": "These matched icon states do not establish parity for entity and area pickers, light theme, Arabic RTL, forced colors, all filtered whole-sheet pixels, Firefox, WebKit or final authenticated Ingress. The synthetic inert entries match virtual-list length but are not the complete native icon catalog."
+}

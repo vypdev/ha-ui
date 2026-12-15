@@ -189,6 +189,13 @@ resolved border and shadow; the dark values come from the recorded HA palette.
 This aligns the standalone Storybook surface without declaring the full popup
 frame pixel-exact. The three compact Chrome viewports keep a full-width sheet
 without horizontal overflow in both schemes.
+The [live icon comparison](evidence/ha-picker-custom-icon-202612.json) matches
+the dark Spanish desktop popup and unfiltered Chrome mobile sheets when their
+public icon paths, labels, fonts and theme are identical. In a filtered icon
+search, the native custom-value row reserves a 24 px icon slot. The kit now
+uses the same slot, placing its text 56 px from the row edge; this row has an
+exact raster match at all three compact Chrome viewports. The broader #95
+theme, direction, browser and whole-panel acceptance remains open.
 
 ## Generic
 
