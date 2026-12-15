@@ -175,6 +175,11 @@ The [focused search-input comparison](evidence/ha-picker-input-baseline-202612.j
 records an exact desktop Chrome raster after aligning the input baseline with
 the live picker. Its three mobile viewport checks still show a small,
 variable search-corner difference; the full picker raster matrix remains open.
+The [current icon-sheet comparison](evidence/ha-picker-icon-fade-202612.json)
+records 36 synthetic mobile profiles against Core 2026.12.2. Retaining the
+native lower fade while filtering reduces changed whole-frame pixels from
+100,506 to 698; 30 frames are exact. Chrome's search-corner and the desktop
+popup-shadow differences remain outside this compact-sheet correction.
 
 ## Generic
 

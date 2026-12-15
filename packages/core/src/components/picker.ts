@@ -325,6 +325,7 @@ export class HaPicker extends LitElement {
   #observedIconMetrics: Element | null = null;
   #open = false;
   #compact = false;
+  #iconBottomFade = false;
   #query = '';
   #active = -1;
   #scroll = 0;
@@ -406,6 +407,7 @@ export class HaPicker extends LitElement {
     }
     this.#open = true;
     this.#height = defaultViewportHeight;
+    this.#iconBottomFade = false;
     // Home Assistant keeps the chosen surface for the lifetime of an open picker.
     this.#compact = window.matchMedia(selectionSheetViewport).matches;
     this.#layout = new AbortController();
@@ -532,6 +534,13 @@ export class HaPicker extends LitElement {
     const list = this.#observedList;
     if (!list) return;
     updateScrollFades(list);
+    if (this.#compact && this.#state!.kind === 'icon') {
+      const wrapper = list.parentElement!;
+      const bottomFade = wrapper.querySelector<HTMLElement>(':scope > .fade-bottom')!;
+      // The native virtual icon list retains its lower fade during filtering.
+      if (!this.#query.trim()) this.#iconBottomFade = wrapper.hasAttribute('data-bottom');
+      bottomFade.style.opacity = this.#query.trim() && this.#iconBottomFade ? '1' : '';
+    }
     this.#syncPageRange(list);
     const height = list.clientHeight;
     if (height > 0 && height !== this.#height) {
