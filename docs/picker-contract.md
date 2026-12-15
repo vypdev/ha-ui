@@ -171,6 +171,10 @@ The latest [visual comparison](evidence/ha-picker-current-202612.json)
 uses Home Assistant Core 2026.12.2 and Frontend 20261125.5. It records field,
 search and result measurements in Chrome, Firefox and WebKit, including
 forced colors, keyboard focus and the remaining Chrome border differences.
+The [focused search-input comparison](evidence/ha-picker-input-baseline-202612.json)
+records an exact desktop Chrome raster after aligning the input baseline with
+the live picker. Its three mobile viewport checks still show a small,
+variable search-corner difference; the full picker raster matrix remains open.
 
 ## Generic
 

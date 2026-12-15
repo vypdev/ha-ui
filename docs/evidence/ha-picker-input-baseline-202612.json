@@ -1,0 +1,49 @@
+{
+  "issue": 95,
+  "scope": "Focused icon-picker search input in the live Home Assistant area editor versus a separate consumer of packed Core, in the same Google Chrome macOS profile. No household identifiers or private instance URL are retained.",
+  "baseline": {
+    "coreCiRun": 49333772150,
+    "coreSourceRevision": "02e89e6cdaed48db94d42ba34e941c3495f7f5f8",
+    "desktop": {
+      "viewportCssPixels": [1728, 940],
+      "devicePixelRatio": 2,
+      "theme": "light",
+      "locale": "es",
+      "direction": "ltr",
+      "searchBoundsCssPixels": [611, 337, 506, 40],
+      "searchGlyphBoundsCssPixels": [620, 348, 18, 18],
+      "inputBoundsCssPixels": [638, 338, 470, 38],
+      "nativeInput": {"boxSizing": "border-box", "alignSelf": "auto", "font": "14px / 16.8px Roboto, Noto, sans-serif"},
+      "installedInput": {"boxSizing": "content-box", "alignSelf": "stretch", "font": "14px / 16.8px Roboto, sans-serif"},
+      "initialWholeSearchChangedPixels": 3369,
+      "diagnostic": "Moving only the installed image one physical pixel upward makes all placeholder glyph pixels equal. The remaining 66 changed pixels are the blinking text caret. The search corner and glyph also matched as exact PNGs when theme, viewport and capture scale matched."
+    }
+  },
+  "candidate": {
+    "coreArchiveSha256": "c99e7a78ccbd1942c274d05a90c8198757f888bc5a747be6f88fa794e3ffa5d0",
+    "status": "Local packed candidate; not a published release",
+    "change": "The search input uses border-box sizing, full available block size and natural flex-item alignment. Its visible bounds remain unchanged.",
+    "desktopChrome": {
+      "viewportCssPixels": [1728, 940],
+      "devicePixelRatio": 2,
+      "theme": "light",
+      "locale": "es",
+      "direction": "ltr",
+      "nativePngCaptures": 16,
+      "candidatePngCaptures": 24,
+      "sameSizePixels": [1012, 80],
+      "searchBoundsCssPixels": [611, 337, 506, 40],
+      "inputBoundsCssPixels": [638, 338, 470, 38],
+      "exactWholeSearchCaptures": 9,
+      "caretOnlyDifferenceCaptures": 15,
+      "caretOnlyChangedPixels": 66
+    },
+    "mobileChrome": [
+      {"viewportCssPixels": [390, 723], "devicePixelRatio": 1, "searchBoundsCssPixels": [16, 64, 358, 40], "nativePngCaptures": 16, "candidatePngCaptures": 16, "minimumChangedPixels": 2, "peakChannelDeltaAtMinimum": 11, "nativeRepeatChangedPixels": [10, 27], "candidateRepeatChangedPixels": 6, "horizontalOverflow": false},
+      {"viewportCssPixels": [412, 828], "devicePixelRatio": 1, "searchBoundsCssPixels": [16, 64, 380, 40], "nativePngCaptures": 16, "candidatePngCaptures": 16, "minimumChangedPixels": 2, "peakChannelDeltaAtMinimum": 11, "nativeRepeatChangedPixels": [10, 27], "candidateRepeatChangedPixels": 6, "horizontalOverflow": false},
+      {"viewportCssPixels": [412, 514], "devicePixelRatio": 1, "searchBoundsCssPixels": [16, 64, 380, 40], "nativePngCaptures": 16, "candidatePngCaptures": 16, "minimumChangedPixels": 2, "peakChannelDeltaAtMinimum": 11, "horizontalOverflow": false}
+    ]
+  },
+  "method": "Unmasked lossless PNG crops from Chrome DevTools Protocol were decoded to RGB and compared channel by channel. The native and installed controls used the same theme, locale, direction, placeholder and browser profile. Captures used an active tab and equal CSS crop bounds; viewport and device scale were checked before comparison. The raw images were not retained.",
+  "remaining": "The two mobile corner pixels exceed the existing maximum channel-delta tolerance of 6, and the native corner varies between repeated captures. The full entity, area and icon matrix, RTL glyph in Chromium/Linux, and cross-engine acceptance remain open under #95. This record qualifies the desktop Spanish light input baseline only."
+}
