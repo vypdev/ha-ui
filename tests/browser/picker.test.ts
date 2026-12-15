@@ -1064,7 +1064,9 @@ test('accepts a bounded custom icon as an app-owned value and preserves focus on
 
   await userEvent.fill(input, 'local:porch');
   await expect.element(match('local:porch')).toBeVisible();
-  expect(match('local:porch').element().firstElementChild!.getBoundingClientRect().width).toBe(0);
+  const customRow = match('local:porch').element();
+  expect(customRow.firstElementChild!.getBoundingClientRect().width).toBe(24);
+  expect(customRow.querySelector('.copy')!.getBoundingClientRect().x - customRow.getBoundingClientRect().x).toBe(56);
   await expect.element(page.getByRole('status')).not.toBeInTheDocument();
   await userEvent.keyboard('{Enter}');
   expect(element.state!.value).toBe('mdi:home');
@@ -1078,7 +1080,7 @@ test('accepts a bounded custom icon as an app-owned value and preserves focus on
   await userEvent.keyboard('{Enter}');
   await expect.element(popup('Icon')).not.toBeInTheDocument();
   await expect.element(trigger('Icon')).toHaveAccessibleName('Icon local:porch');
-  expect(trigger('Icon').element().firstElementChild!.getBoundingClientRect().width).toBe(0);
+  expect(trigger('Icon').element().firstElementChild!.getBoundingClientRect().width).toBe(24);
   expect(element.shadowRoot!.activeElement).toBe(trigger('Icon').element());
   expect(request.mock.calls).toEqual(Array.from({length: 2}, () => [{kind: 'icon', reason: 'select', value: 'local:porch'}]));
 

@@ -120,6 +120,7 @@ export class HaPicker extends LitElement {
     }
     .icon-button:hover:not(:disabled), .option:hover:not([aria-disabled=true]) {background: var(--_hover);}
     svg {display: block; inline-size: 24px; block-size: 24px; flex: none; fill: currentColor;}
+    .icon-placeholder {display: block; inline-size: 24px; block-size: 24px; flex: none;}
     .trigger > svg, .option > svg, .arrow, .icon-button {color: var(--_context);}
     .arrow {display: grid; place-items: center; inline-size: 32px; flex: none; pointer-events: none;}
     .arrow svg {inline-size: 20px; block-size: 20px;}
@@ -738,7 +739,7 @@ export class HaPicker extends LitElement {
     const kind = this.#state!.kind;
     if (kind === 'generic') return option?.iconPath ? glyph(option.iconPath) : nothing;
     if (kind === 'icon' && this.#state!.allowCustomValue && !option?.iconPath) {
-      return html`<span aria-hidden="true"></span>`;
+      return html`<span class="icon-placeholder" aria-hidden="true"></span>`;
     }
     if (kind === 'color' && !option?.iconPath) {
       const color = pickerColorCss(option?.color ?? id);
