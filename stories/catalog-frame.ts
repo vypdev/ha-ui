@@ -10,10 +10,14 @@ import {catalogSettings,catalogPalettes} from './catalog-state.js';
 export const catalogFrame:Decorator=(Story,context)=>{
   const settings=catalogSettings(context.globals);
   const frameTag=context.parameters.ownsMainLandmark ? literal`div` : literal`main`;
+  // Keep existing catalog raster references stable while matching HA's picker headings.
+  const pickerBoldFace=context.id.startsWith('home-assistant-pickers--')
+    ? `@font-face {font-family:Roboto;font-style:normal;font-weight:700;font-display:block;src:url("${boldFont}") format("woff2");}`
+    : '';
   return html`<style>
     @font-face {font-family:Roboto;font-style:normal;font-weight:400;font-display:block;src:url(${regularFont}) format("woff2");}
     @font-face {font-family:Roboto;font-style:normal;font-weight:500;font-display:block;src:url(${mediumFont}) format("woff2");}
-    @font-face {font-family:Roboto;font-style:normal;font-weight:700;font-display:block;src:url(${boldFont}) format("woff2");}
+    ${pickerBoldFace}
     @font-face {font-family:Noto;font-style:normal;font-weight:400;font-display:block;src:url(${arabicFont}) format("truetype");unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF;}
     .catalog-frame {box-sizing:border-box;width:100%;margin:0 auto;padding:16px;min-height:160px;font:400 14px/1.4 Roboto,Noto,sans-serif;-webkit-font-smoothing:var(--ha-font-smoothing,antialiased);-moz-osx-font-smoothing:grayscale;color:var(--primary-text-color);background:var(--card-background-color);}
     .catalog-frame[data-theme=light] {color-scheme:light;--ha-color-border-neutral-quiet:#e6e6e6;}
