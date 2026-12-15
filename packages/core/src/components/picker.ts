@@ -207,7 +207,7 @@ export class HaPicker extends LitElement {
       display: grid; place-items: center; inline-size: 24px; align-self: stretch; flex: none;
       color: var(--ha-color-text-secondary, var(--_context)); border-radius: 50%;
     }
-    .search:hover {
+    .search:hover:not(:focus-within) {
       border-color: var(--ha-color-border-neutral-normal, var(--_divider));
       background: var(--ha-color-form-background-hover, var(--_surface));
     }

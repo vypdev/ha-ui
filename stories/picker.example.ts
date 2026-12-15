@@ -69,7 +69,8 @@ export function renderExample(controls: PickerArgs, context: {globals: Record<st
       ...(args.kind === 'icon' && !args.empty ? {suggestedIcons: ['mdi:lightbulb', 'mdi:white-balance-sunny']} : {}),
       labels: {placeholder: placeholders[args.kind]},
     });
-    return html`<div dir=${args.rtl ? 'rtl' : nothing} style="inline-size:min(100%,400px)">
+    // The catalog's contrast-safe legacy primary differs from HA's current picker accent.
+    return html`<div dir=${args.rtl ? 'rtl' : nothing} style="inline-size:min(100%,400px);--primary-color:var(--ha-color-fill-primary-loud-resting,#009ac7)">
       <vyp-ha-picker .state=${state} @ha-picker-request=${(event: PickerEvent) => {
         update({...args, value: event.detail.value});
       }}></vyp-ha-picker>

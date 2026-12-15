@@ -208,6 +208,22 @@ test('projects the field label and uses the native hover layer and font override
   expect(getComputedStyle(field, '::before').content).toBe('none');
 });
 
+test('keeps the picker search surface while it is focused and hovered', async () => {
+  const element = await mount(iconPickerState({
+    label: 'Icon', options: [{id: 'mdi:door', label: 'mdi:door'}],
+  }), 390, 723);
+  element.style.setProperty('--vyp-ha-surface-raised', '#fff');
+  element.style.setProperty('--ha-color-form-background-hover', '#e6e6e6');
+  await trigger('Icon').click();
+  const input = search('Search');
+  await input.click();
+  await userEvent.hover(input.element());
+  const box = element.shadowRoot!.querySelector('.search')!;
+  expect(box.matches(':hover')).toBe(true);
+  expect(box.matches(':focus-within')).toBe(true);
+  expect(getComputedStyle(box).backgroundColor).toBe('rgb(255, 255, 255)');
+});
+
 test('uses the HA field, search and row sizes in the compact sheet and desktop popup', async () => {
   const element = await mount(areaPickerState({
     label: 'Area',
