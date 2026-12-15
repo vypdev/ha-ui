@@ -213,9 +213,10 @@ export class HaPicker extends LitElement {
     }
     .search:focus-within {border-color: var(--_focus);}
     .search input {
-      appearance: none; background: transparent; color: var(--vyp-ha-text, var(--primary-text-color, #141414));
+      appearance: none; box-sizing: border-box; block-size: 100%;
+      background: transparent; color: var(--vyp-ha-text, var(--primary-text-color, #141414));
       border: 0; outline: 0; padding: 0; padding-inline-start: var(--ha-space-1, 4px);
-      min-inline-size: 0; flex: 1; align-self: stretch; font: inherit;
+      min-inline-size: 0; flex: 1; align-self: auto; font: inherit;
     }
     .search input::placeholder {
       color: var(--vyp-ha-field-placeholder, var(--ha-color-neutral-60, var(--_context)));
