@@ -80,6 +80,25 @@ test('keeps the anchored palette at its opening height and scrolls the last opti
   expect(flipped.getBoundingClientRect().bottom).toBe(630);
 });
 
+test('preserves consumer popup border tokens while preferring the HA theme border', async () => {
+  const element = await mount(iconPickerState({label: 'Icon', options: [{id: 'mdi:home', label: 'Home', iconPath}]}));
+  element.style.setProperty('--wa-color-surface-border', '#123456');
+  await button('Icon').click();
+  const panel = element.shadowRoot!.querySelector<HTMLElement>('.popup')!;
+  expect(getComputedStyle(panel).borderColor).toBe('rgb(18, 52, 86)');
+
+  element.style.setProperty('--vyp-ha-border', '#654321');
+  expect(getComputedStyle(panel).borderColor).toBe('rgb(101, 67, 33)');
+  element.style.setProperty('--ha-color-border-neutral-quiet', '#abcdef');
+  expect(getComputedStyle(panel).borderColor).toBe('rgb(171, 205, 239)');
+
+  element.style.removeProperty('--ha-color-border-neutral-quiet');
+  element.style.removeProperty('--vyp-ha-border');
+  element.style.removeProperty('--wa-color-surface-border');
+  element.style.setProperty('--divider-color', '#fedcba');
+  expect(getComputedStyle(panel).borderColor).toBe('rgb(254, 220, 186)');
+});
+
 test('keeps the desktop popup aligned with its field when the page scrolls in both axes', async () => {
   const element = await mount(entity());
   const rootStyle = document.documentElement.style;

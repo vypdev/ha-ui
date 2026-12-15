@@ -144,7 +144,9 @@ export class HaPicker extends LitElement {
       --_picker-popup-height: 500px;
       position: absolute; inset: auto; margin: 0; width: min(250px, calc(100vw - 16px));
       min-height: min(var(--_picker-open-height, 0px), var(--_selection-popup-available-height, 100dvh));
-      border: 1px solid var(--ha-color-border-neutral-quiet, light-dark(#e6e6e6, #5e5e5e));
+      border: 1px solid var(--ha-color-border-neutral-quiet,
+        var(--vyp-ha-border, var(--wa-color-surface-border,
+          var(--divider-color, light-dark(#e6e6e6, #5e5e5e)))));
       border-radius: var(--ha-border-radius-md, 8px);
       box-shadow: var(--ha-box-shadow-m,
         0 3px 6px -1px light-dark(#0000001a, #00000059),

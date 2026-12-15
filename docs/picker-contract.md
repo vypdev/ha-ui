@@ -180,8 +180,10 @@ records 36 synthetic mobile profiles against Core 2026.12.2. Retaining the
 native lower fade while filtering reduces changed whole-frame pixels from
 100,506 to 698; 30 frames are exact. Chrome's search-corner and the desktop
 popup-shadow differences remain outside this compact-sheet correction.
-For standalone pages without HA theme tokens, the desktop popup falls back to
-HA's quiet border and medium shadow in light and dark color schemes. A live
+The desktop popup prefers HA's quiet border, then an application border
+override, Web Awesome's surface border and the legacy divider, before using
+the light or dark HA fallback. Its medium shadow uses the HA token or a
+matching color-scheme fallback. A live
 Chrome comparison of the light icon picker in the Labels dialog confirmed the
 resolved border and shadow; the dark values come from the recorded HA palette.
 This aligns the standalone Storybook surface without declaring the full popup
