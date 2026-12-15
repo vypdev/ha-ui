@@ -51,16 +51,16 @@ export const datePickerStyles = css`
   .month-navigation { min-block-size: 48px; margin-block-end: 14px; }
   .month-name { flex: 1; min-inline-size: 0; font-weight: var(--ha-font-weight-medium, 500); line-height: normal; margin-inline-start: min(48px, 15%); text-align: center; overflow-wrap: anywhere; }
   .month-body { min-block-size: calc(42px * 7); }
-  table { box-sizing: border-box; inline-size: min(100%, 280px); table-layout: fixed; border-spacing: 0; margin-inline: auto; text-align: center; }
-  th { box-sizing: border-box; block-size: 31.5px; padding: 1px 0; color: var(--disabled-text-color, #808080); font-weight: var(--ha-font-weight-bold, 700); line-height: normal; }
-  td { block-size: 42px; padding: 0; }
+  table { box-sizing: border-box; inline-size: min(100%, 280px); table-layout: fixed; border-collapse: collapse; margin-inline: auto; text-align: center; font-size: .875em; line-height: 1.6; }
+  th { box-sizing: border-box; block-size: 31.5px; padding: 1px; color: var(--disabled-text-color, #bdbdbd); font-size: var(--ha-font-size-m, 14px); font-weight: var(--ha-font-weight-bold, 700); line-height: 1.6; }
+  td { box-sizing: border-box; block-size: 42px; padding: 1px 0; }
   button { appearance: none; box-sizing: border-box; margin: 0; padding: 0; border: 0; outline: none; background: transparent; color: inherit; font: inherit; cursor: pointer; }
   button:focus-visible { outline: 2px solid var(--accent-color, var(--primary-color, #03a9f4)); outline-offset: -2px; }
   button:disabled { opacity: .5; cursor: not-allowed; }
   .icon { flex: none; display: grid; place-items: center; inline-size: min(48px, 16%); block-size: 48px; border-radius: 50%; }
   .icon:not(:disabled):hover, .day:not(:disabled, [aria-pressed=true]):hover { background-color: var(--ha-color-fill-primary-quiet-hover, #03a9f41a); }
   :host(:dir(rtl)) .directional svg { transform: scaleX(-1); }
-  .day { display: grid; place-items: center; margin-inline: auto; inline-size: min(100%, 32px); block-size: 32px; border-radius: 50%; line-height: normal; }
+  .day { display: grid; place-items: center; margin-inline: auto; inline-size: min(100%, 32px); block-size: 32px; border-radius: 50%; font-size: var(--ha-font-size-m, 14px); line-height: normal; }
   .day:focus-visible { outline-offset: 2px; }
   .day[aria-current=date] { color: var(--primary-color, #03a9f4); }
   .day[aria-pressed=true] { inline-size: min(100%, 40px); block-size: 40px; background: var(--primary-color, #03a9f4); color: var(--text-primary-color, #fff); }
