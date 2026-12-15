@@ -1,0 +1,494 @@
+{
+  "production": true,
+  "candidate": {
+    "sourceRevision": "02e89e6cdaed48db94d42ba34e941c3495f7f5f8",
+    "coreArchiveSha256": "e9d77c4690b2b0c938bfbbb33bfa93fc45ff2f5c68bee9a47efa1334669b61c1"
+  },
+  "mobileContextMatrix": {
+    "engine": "chromium",
+    "channel": "bundled",
+    "cases": [
+      {
+        "context": "standalone",
+        "viewport": [
+          390,
+          723
+        ],
+        "pages": [
+          "list",
+          "detail",
+          "editor"
+        ],
+        "appearance": "light/en/ltr → dark/es/rtl",
+        "draftAndFocusPreserved": true,
+        "horizontalOverflow": false
+      },
+      {
+        "context": "embedded",
+        "viewport": [
+          390,
+          723
+        ],
+        "pages": [
+          "list",
+          "detail",
+          "editor"
+        ],
+        "appearance": "light/en/ltr → dark/es/rtl",
+        "draftAndFocusPreserved": true,
+        "horizontalOverflow": false
+      },
+      {
+        "context": "ingress",
+        "viewport": [
+          390,
+          723
+        ],
+        "pages": [
+          "list",
+          "detail",
+          "editor"
+        ],
+        "appearance": "light/en/ltr → dark/es/rtl",
+        "draftAndFocusPreserved": true,
+        "horizontalOverflow": false
+      },
+      {
+        "context": "standalone",
+        "viewport": [
+          412,
+          828
+        ],
+        "pages": [
+          "list",
+          "detail",
+          "editor"
+        ],
+        "appearance": "light/en/ltr → dark/es/rtl",
+        "draftAndFocusPreserved": true,
+        "horizontalOverflow": false
+      },
+      {
+        "context": "embedded",
+        "viewport": [
+          412,
+          828
+        ],
+        "pages": [
+          "list",
+          "detail",
+          "editor"
+        ],
+        "appearance": "light/en/ltr → dark/es/rtl",
+        "draftAndFocusPreserved": true,
+        "horizontalOverflow": false
+      },
+      {
+        "context": "ingress",
+        "viewport": [
+          412,
+          828
+        ],
+        "pages": [
+          "list",
+          "detail",
+          "editor"
+        ],
+        "appearance": "light/en/ltr → dark/es/rtl",
+        "draftAndFocusPreserved": true,
+        "horizontalOverflow": false
+      },
+      {
+        "context": "standalone",
+        "viewport": [
+          412,
+          514
+        ],
+        "pages": [
+          "list",
+          "detail",
+          "editor"
+        ],
+        "appearance": "light/en/ltr → dark/es/rtl",
+        "draftAndFocusPreserved": true,
+        "horizontalOverflow": false
+      },
+      {
+        "context": "embedded",
+        "viewport": [
+          412,
+          514
+        ],
+        "pages": [
+          "list",
+          "detail",
+          "editor"
+        ],
+        "appearance": "light/en/ltr → dark/es/rtl",
+        "draftAndFocusPreserved": true,
+        "horizontalOverflow": false
+      },
+      {
+        "context": "ingress",
+        "viewport": [
+          412,
+          514
+        ],
+        "pages": [
+          "list",
+          "detail",
+          "editor"
+        ],
+        "appearance": "light/en/ltr → dark/es/rtl",
+        "draftAndFocusPreserved": true,
+        "horizontalOverflow": false
+      }
+    ]
+  },
+  "engine": "chromium",
+  "pages": [
+    "list",
+    "detail",
+    "edit"
+  ],
+  "standalone": true,
+  "separatelyServedFrame": true,
+  "sameDocument": true,
+  "packagedRegistryStyles": {
+    "independentConsumer": true,
+    "standalone": true,
+    "embedded": true,
+    "scopedToOptInRoot": true,
+    "editorReturnsFocus": true,
+    "proportionalCells": {
+      "widths": [
+        390,
+        1280
+      ],
+      "directions": [
+        "ltr",
+        "rtl"
+      ],
+      "localizedPlainText": true,
+      "projectedControl": true
+    }
+  },
+  "arabicAppearance": {
+    "standaloneWidths": [
+      360,
+      1280
+    ],
+    "defaultRtl": true,
+    "explicitLtr": true,
+    "localizedEditorAndPicker": true,
+    "framedDraftAndFocusPreserved": true,
+    "sameDocumentNeighborIsolated": true
+  },
+  "standaloneSidebar": {
+    "desktopWidths": [
+      256,
+      56
+    ],
+    "keyboardCollapseAndExpand": true,
+    "stableFocus": true,
+    "accessibleLinkNames": true,
+    "fixedFooter": true,
+    "compactRtlDrawer": true,
+    "initiallyUnpaintedCloseButton": true,
+    "keyboardRevealsCloseButton": true,
+    "preservesFooterFocusWhenDocked": true,
+    "keyboardNavigationFocusesDestination": true
+  },
+  "ingressStyleSubpath": "/api/hassio_ingress/reference-pages/",
+  "stockIngressAppearance": {
+    "theme": true,
+    "localeAndDirection": true,
+    "palette": true,
+    "focusedDraftRetained": true,
+    "fixedAppearanceQueryPreserved": true,
+    "separateOriginDefaultsPreserved": true
+  },
+  "clippedFrameSortMenu": {
+    "viewportWidth": 195,
+    "frameWidth": 400,
+    "directions": [
+      "ltr",
+      "rtl"
+    ],
+    "hostScrollPreserved": true,
+    "escapeRestoresFocus": true
+  },
+  "integratedTableToolbar": true,
+  "compactHeaderSearch": true,
+  "compactQueryTouch": true,
+  "wideQueryTouch": true,
+  "wideBreakpointQueryTouch": true,
+  "searchFocusAndSelectionOnResize": true,
+  "compactHeaderOverflow": {
+    "trailingSpace": 52,
+    "nativeTarget": 48,
+    "ltrAndRtl": true,
+    "tabOrder": true,
+    "keyboardClosureAndFocusReturn": true,
+    "appCommand": true
+  },
+  "wideHeaderOverflow": {
+    "nativeTarget": 48,
+    "inlineEndInset": 12,
+    "breakpoint": [
+      870,
+      871
+    ],
+    "singleVisibleCommand": true,
+    "closedOnBreakpointChange": true,
+    "wideSearchHeight": 32,
+    "wideRowHeight": 60,
+    "scrollableToolbar": true,
+    "populatedSearchExpansionCssPixels": 24,
+    "appCommand": true
+  },
+  "registrySectionNavigation": {
+    "routes": [
+      "integrations",
+      "devices",
+      "entities",
+      "helpers"
+    ],
+    "breakpoint": [
+      870,
+      871
+    ],
+    "reloadAndHistory": true,
+    "keyboardActivationPreservedFocus": true,
+    "stickyBottomBar": true,
+    "localizedIframe": true,
+    "isolatedSameDocumentRoutes": true
+  },
+  "localizedTableGrouping": {
+    "iframeCollapseAfterEditorUpdate": true,
+    "sameDocumentCollapseAndFocus": true,
+    "otherInstanceUnaffected": true,
+    "standaloneKeepsOneGroupForSameIntegration": true
+  },
+  "registryScroll": {
+    "rows": 62,
+    "widths": [
+      320,
+      871,
+      1280
+    ],
+    "separateOriginIframe": true,
+    "onePageWithoutPager": true,
+    "fixedSearchAndNavigation": true,
+    "lastRowOpens": true,
+    "horizontalScrollBelowOneResult": true,
+    "framedViewportHeight": 680,
+    "framedHorizontalScrollBelowOneResult": true,
+    "wideBreakpointHorizontalScrollKeepsSearchAndAddDeviceFixed": true,
+    "wideBreakpointRestoresHeaderAndScroll": true,
+    "returnsFromEditorWithAcceptedSearchFiltersScrollAndFocus": true,
+    "emptyAfterSaveFocusesMain": true
+  },
+  "registryColumns": {
+    "wideProportionalSizing": true,
+    "compactFixedBatteryWidth": 101,
+    "retainedHiddenColumn": true,
+    "metadataSearch": true,
+    "secondaryCellOpensDetailWithSearchRetained": true,
+    "searchPlaceholderUsesFilterCount": true,
+    "localizedSearchPlaceholder": true,
+    "trustedColumnReorderOnTouch": [
+      "en-ltr-light",
+      "es-rtl-dark"
+    ]
+  },
+  "registrySearch": {
+    "crossColumnTerms": true,
+    "accentInsensitive": true,
+    "fuzzyFallback": true,
+    "emptyTableAndRecovery": true
+  },
+  "registrySurface": {
+    "matchesTable": true,
+    "listFillsWideAndCompactViewport": true,
+    "darkRtl": true,
+    "scopedAcrossNavigation": true,
+    "standaloneAndSeparateOriginFrame": true
+  },
+  "registryHeader": {
+    "leadingLink": true,
+    "compactRtl": true,
+    "focusOnResize": true,
+    "resetInOverflow": true
+  },
+  "registryAdd": {
+    "compactAndWideOffsets": true,
+    "projectedIconBoundsCssPixels": [
+      24,
+      24
+    ],
+    "brandSearchAndKeyboard": true,
+    "localizedBrandChooser": true,
+    "cancelRestoresFocus": true,
+    "saveRetry": true,
+    "selectedBrandOnNewDevice": true,
+    "itemAddedToList": true
+  },
+  "compactReadings": {
+    "widths": [
+      320,
+      360,
+      411,
+      768
+    ],
+    "localizedSingleLineStatus": true,
+    "longRowName": true,
+    "containedSelection": true
+  },
+  "registryEditor": {
+    "optionalAlias": true,
+    "labels": true,
+    "wrappedLabelsAt320": true,
+    "keyboardLabelRemoval": true,
+    "openingModeRetainedOnResize": true,
+    "initialFocus": "name in desktop dialog, surface in sheet",
+    "switchLabelGapCssPixels": 16,
+    "decoratedLabelChipsAndOptions": true,
+    "compactLabelSheet": true,
+    "compactSwitch": {
+      "paintedTrackCssPixels": [
+        48,
+        24
+      ],
+      "minimumTargetCssPixels": 44,
+      "keyboardToggleKeepsFocus": true
+    },
+    "localizedRtlSheetInIframe": true,
+    "localizedSwitchCopy": true,
+    "enabled": true,
+    "discardDraft": true,
+    "createAndEditLabel": true,
+    "labelRegistryIndependentOfDeviceDraft": true,
+    "labelDialogFocusRestored": true,
+    "localizedLabelEditorInIframe": true,
+    "localizedCustomLabelIcon": true,
+    "searchableLabelColor": true,
+    "localizedLabelColor": true,
+    "updatedLabelPaletteInIframe": true
+  },
+  "registryDetail": {
+    "columnCounts": [
+      3,
+      2,
+      1
+    ],
+    "sourceOrder": true,
+    "focusOnResize": true,
+    "links": true,
+    "menu": true,
+    "detailToolbarTitle": {
+      "widths": [
+        360,
+        768
+      ],
+      "headerHeight": 56,
+      "lines": [
+        2,
+        1
+      ],
+      "rtl": true
+    },
+    "nativeEntityIds": {
+      "controlledToggle": true,
+      "activityToEntityDetails": true
+    },
+    "additionalEntityCategories": {
+      "localized": true,
+      "nativeOrder": true,
+      "controlledSwitch": true,
+      "detailAndFocusReturn": true,
+      "disabledDisclosure": true,
+      "statePreservedOnAppearanceChange": true,
+      "disabledDeviceExpandsDisabledEntities": true
+    },
+    "standaloneDetailScroll": {
+      "fixedHeader": true,
+      "retainedAfterCancel": true,
+      "resetOnReentry": true
+    },
+    "customAreaCatalogInDetailAndEditor": true,
+    "sameOriginArtworkAndDarkFallback": true,
+    "deviceRelationships": {
+      "inheritedArea": true,
+      "directAssignmentAndRestore": true,
+      "parentLink": true,
+      "primaryIntegrationOrderAndLogo": true,
+      "secondaryIntegrationSearchAndFilter": true,
+      "liveArtworkAndDirection": true
+    },
+    "linkedDevices": {
+      "appSuppliedIds": true,
+      "sortedUniqueLinks": true,
+      "arrowNavigation": true,
+      "browserBack": true,
+      "hiddenWithNoLinks": true,
+      "localizedRtlAndTheme": true,
+      "twoLineRowAndArtwork": true
+    },
+    "deviceRelationCards": {
+      "childAndConnected": true,
+      "nativeOrderAndGeometry": true,
+      "viewportWidths": [
+        390,
+        768,
+        1728
+      ],
+      "areaAndEntityCount": true,
+      "collapsedCount": 10,
+      "expandedCounts": [
+        12,
+        70,
+        258
+      ],
+      "focusOnReveal": true,
+      "localizedRtl": true,
+      "navigationAndBrowserBack": true
+    },
+    "toolbar": {
+      "adjacentIconTargets": 48,
+      "localizedRtl": true,
+      "groups": true,
+      "navigationChevron": true,
+      "commandVeto": true,
+      "restoresTriggerFocus": true
+    },
+    "relatedDialog": true,
+    "disabledEntities": true,
+    "activeToggle": true,
+    "vetoedToggle": true,
+    "entityDialogAndFocusReturn": true,
+    "groupedRelatedLinks": true,
+    "activity": {
+      "datedGroups": true,
+      "narrowScroll": true,
+      "detailsAndFocusReturn": true,
+      "openOnResize": true,
+      "localizedRtl": true,
+      "empty": true,
+      "causeChain": true,
+      "independentTraceAndEntityActions": true,
+      "localizedTraceKeepsFocus": true
+    }
+  },
+  "selection": true,
+  "filterRetention": true,
+  "validation": true,
+  "pendingAndRetry": true,
+  "deferredHistoryTraversal": true,
+  "restoredFocus": true,
+  "narrowScrollingDialog": true,
+  "dynamicAppearance": true,
+  "adaptiveDialogShadowFollowsIframeTheme": true,
+  "isolatedDocument": true,
+  "externalRequests": 0
+}
