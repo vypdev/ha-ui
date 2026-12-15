@@ -28,6 +28,8 @@ Set `appearance: 'toolbar'` for the Home Assistant History layout. Previous and 
 
 The History bottom sheet occupies at most 90% of the viewport height. On shorter screens, the preset rail, calendar, time controls and footer scroll together so the footer remains reachable. The ordinary form appearance keeps its own sheet layout.
 
+The shared calendar grid follows the History picker in Home Assistant frontend `20261125.5`: a 280 px table with 40 px columns, 42 px date rows, 12.25 px table text, 14 px weekday and date button text, and 1 px cell padding. The weekday color follows `--disabled-text-color` (`#bdbdbd` in the standalone light theme). Both date fields use these grid styles.
+
 The **History Toolbar** catalog story shows the ten ranges in Home Assistant's extended History menu using a fixed example clock at 2024-02-29 10:00. Applications provide their own live preset values; the component does not query Home Assistant or calculate relative intervals.
 
 The desktop History popover can widen for long preset labels up to the available viewport width. Preset rows start at the top of the list and use the same inset as other Home Assistant action rows. The list shows a single line per preset and clips long text with an ellipsis while retaining the full accessible name. Localized month captions can wrap within the calendar header. The popover realigns to its opener when its size changes.
