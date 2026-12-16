@@ -6,7 +6,8 @@ const contexts = ['standalone', 'embedded', 'ingress'] as const;
 const device = 'Workshop temperature sensor';
 
 export async function exerciseMobileReferenceContexts(page: Page, url: string, parent: string) {
-  const cases: {context: typeof contexts[number]; viewport: readonly [number, number]; pages: string[]; appearance: string; draftAndFocusPreserved: boolean; horizontalOverflow: boolean}[] = [];
+  const cases: {context: typeof contexts[number]; viewport: readonly [number, number]; pages: string[]; appearance: string;
+    draftAndFocusPreserved: boolean; historyAppearance: string; historyDraftAndFocusPreserved: boolean; horizontalOverflow: boolean}[] = [];
   const childOrigin = new URL(url).origin;
   for (const [width, height] of widths) {
     for (const context of contexts) {
@@ -71,8 +72,50 @@ export async function exerciseMobileReferenceContexts(page: Page, url: string, p
       await root.getByRole('button', {name: 'Volver a los dispositivos', exact: true}).click();
       await root.getByRole('button', {name: device, exact: true}).waitFor();
       assert.equal(await noOverflow(), true, context + ' returned list overflows at ' + width + 'x' + height);
+
+      const historyForm = root.locator('#history-form');
+      await historyForm.evaluate(element => {(element as HTMLFormElement).hidden = false;});
+      const history = historyForm.locator('vyp-ha-date-range-field');
+      const trigger = history.locator('#trigger');
+      const originalHistory = await historyForm.evaluate(element => new FormData(element as HTMLFormElement).get('history'));
+      await trigger.click();
+      const historyDialog = history.getByRole('dialog');
+      await historyDialog.waitFor();
+      assert.equal(await history.evaluate(element => element.shadowRoot!.querySelector('dialog')?.dataset.mode), 'sheet');
+      const minute = history.locator('vyp-ha-time-field').nth(1).locator('#minute');
+      await minute.waitFor();
+      await minute.evaluate(element => {
+        const input = element as HTMLInputElement;
+        input.value = '51';
+        input.dispatchEvent(new Event('change', {bubbles: true}));
+        input.focus();
+      });
+      await history.evaluate(element => (element as HTMLElement & {updateComplete: Promise<boolean>}).updateComplete);
+      assert.equal(await historyForm.evaluate(element => new FormData(element as HTMLFormElement).get('history')), originalHistory);
+      const reset = {version: 1, revision: 2, theme: 'light', locale: 'en', direction: 'ltr'};
+      if (context === 'ingress') {
+        await page.locator('#mobile-reference').evaluate((element, payload) => {
+          (element as HTMLIFrameElement).contentWindow!.postMessage({type: 'ha-ui:appearance', snapshot: payload.snapshot}, payload.origin);
+        }, {origin: childOrigin, snapshot: reset});
+      } else {
+        await page.locator('#appearance-reset').evaluate(element => (element as HTMLButtonElement).click());
+      }
+      await scope.locator('#configuration[data-appearance-revision="2"][lang="en"][dir="ltr"][data-vyp-ha-theme="light"]').waitFor();
+      assert.equal(await historyDialog.isVisible(), true);
+      assert.equal(await historyDialog.getAttribute('aria-label'), 'Select date range');
+      assert.equal(await minute.inputValue(), '51');
+      assert.equal(await minute.evaluate(element => element.matches(':focus')), true);
+      assert.equal(await historyForm.evaluate(element => new FormData(element as HTMLFormElement).get('history')), originalHistory);
+      await historyDialog.getByRole('button', {name: 'Select', exact: true}).click();
+      await historyDialog.waitFor({state: 'hidden'});
+      assert.deepEqual(await historyForm.evaluate(element => JSON.parse(String(new FormData(element as HTMLFormElement).get('history')))),
+        {start: {date: '2024-02-28', time: '08:05'}, end: {date: '2024-03-01', time: '10:51'}});
+      assert.equal(await trigger.evaluate(element => element.matches(':focus')), true);
+      assert.equal(await noOverflow(), true, context + ' accepted History range overflows at ' + width + 'x' + height);
+      await historyForm.evaluate(element => element.remove());
       cases.push({context, viewport: [width, height], pages: ['list', 'detail', 'editor'],
-        appearance: 'light/en/ltr → dark/es/rtl', draftAndFocusPreserved: true, horizontalOverflow: false});
+        appearance: 'light/en/ltr → dark/es/rtl', draftAndFocusPreserved: true,
+        historyAppearance: 'dark/es/rtl → light/en/ltr', historyDraftAndFocusPreserved: true, horizontalOverflow: false});
     }
   }
   assert.equal(cases.length, widths.length * contexts.length);
