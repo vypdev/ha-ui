@@ -17,13 +17,13 @@ export const initialArgs: PickerArgs = {kind: 'entity', value: null, empty: fals
 const translations = {
   en: {
     entity: 'Entity', area: 'Area', icon: 'Icon', color: 'Color', generic: 'Time zone', lamp: 'Desk lamp', power: 'Power meter', blind: 'Window shade',
-    hallway: 'Hallway', upstairs: 'Upstairs', kitchen: 'Kitchen', office: 'Study',
+    hallway: 'Hallway', upstairs: 'Upstairs', mainFloor: 'Main floor', kitchen: 'Kitchen', office: 'Study',
     selectEntity: 'Select an entity', selectArea: 'Select an area', selectIcon: 'Select an icon', selectColor: 'Select a color', details: 'Reference devices',
     bulb: 'Light bulb', door: 'Door', sun: 'Sun', mexicoCity: 'Mexico City',
   },
   es: {
     entity: 'Entidad', area: 'Área', icon: 'Icono', color: 'Color', generic: 'Zona horaria', lamp: 'Lámpara de escritorio', power: 'Medidor de potencia', blind: 'Persiana',
-    hallway: 'Recibidor', upstairs: 'Primera planta', kitchen: 'Cocina', office: 'Despacho',
+    hallway: 'Recibidor', upstairs: 'Primera planta', mainFloor: 'Planta principal', kitchen: 'Cocina', office: 'Despacho',
     selectEntity: 'Seleccionar una entidad', selectArea: 'Seleccionar un área', selectIcon: 'Seleccionar un icono', selectColor: 'Seleccionar un color', details: 'Dispositivos de referencia',
     bulb: 'Bombilla', door: 'Puerta', sun: 'Sol', mexicoCity: 'Ciudad de México',
   },
@@ -45,10 +45,10 @@ export function renderExample(controls: PickerArgs, context: {globals: Record<st
       {id: 'cover.window', label: t.blind, description: t.office, group: t.upstairs, unavailable: true},
     ],
     area: [
-      {id: 'hallway', label: t.hallway, group: t.upstairs},
-      {id: 'kitchen', label: t.kitchen, keywords: ['galley']},
-      {id: 'office', label: t.office, group: t.upstairs, disabled: true},
-    ],
+      {id: 'hallway', label: t.hallway, floor: t.upstairs},
+      {id: 'kitchen', label: t.kitchen, floor: t.mainFloor, keywords: ['galley']},
+      {id: 'office', label: t.office, floor: t.upstairs, disabled: true},
+    ].sort((a, b) => a.label.localeCompare(b.label, locale)),
     icon: [
       {id: 'mdi:lightbulb', label: t.bulb, iconPath: glyphs.bulb, keywords: ['lighting']},
       {id: 'mdi:door', label: t.door, iconPath: glyphs.door},

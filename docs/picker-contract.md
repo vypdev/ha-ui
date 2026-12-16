@@ -39,6 +39,10 @@ shows it under the area name in the list and in the selected field, and
 includes it in search. The field keeps its accessible name when the area
 and floor occupy the two visible lines. Supply the floor from your area's
 metadata and continue to use the area ID as the accepted value.
+The Area Storybook example supplies `floor` for each option and sorts the
+localized labels. A selected area uses the host's
+`--ha-color-fill-primary-quiet-resting` and has no trailing check mark,
+matching the [live Chrome area comparison](evidence/ha-picker-area-floor-202612.json).
 
 Set `allowAddArea: true` to show the Home Assistant action for adding an
 area. A new search term supplies a suggested name to the application's
