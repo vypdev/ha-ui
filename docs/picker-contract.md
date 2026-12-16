@@ -106,6 +106,12 @@ the `namespace:name` format also carries `custom: true`. Keep
 The result and the selected field display the value as text. Supply a local
 `iconPath` in the option catalog to show a preview.
 
+The Icon Storybook example enables `allowCustomValue`, including the native
+search hint for a typed identifier. The search placeholder consumes
+`--ha-color-neutral-60` from the host theme. Standalone previews can supply
+that token to reproduce HA's placeholder color; the [live Chrome comparison](evidence/ha-picker-search-palette-202612.json)
+records the remaining corner raster differences separately.
+
 In its compact layout the picker uses the Home Assistant bottom sheet backdrop.
 Theme it with `--ha-bottom-sheet-scrim-color` and
 `--ha-bottom-sheet-scrim-backdrop-filter`.
