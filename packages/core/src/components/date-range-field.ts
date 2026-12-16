@@ -387,7 +387,7 @@ export class HaDateRangeField extends LitElement {
           ${presets.length === 0 ? nothing : html`<div class="presets" part="presets" role="group" aria-label=${labels.presets}>
             <div class="preset-list" @keydown=${toolbar ? this.#presetKey : nothing}>${repeat(rows, ({preset}) => preset.id, row => {
               const {preset, disabled} = row;
-              return html`<button type="button" class="preset" aria-pressed=${String(selected(preset))} ?disabled=${disabled}
+              return html`<button type="button" class="preset" aria-pressed=${toolbar ? nothing : String(selected(preset))} ?disabled=${disabled}
                 tabindex=${toolbar ? (row === activePreset ? 0 : -1) : nothing}
                 @focus=${toolbar ? () => {picker.activePreset = preset.id; this.requestUpdate();} : nothing}
                 @click=${() => this.#preset(preset)}>${preset.label}</button>`;
