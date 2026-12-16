@@ -1,0 +1,30 @@
+{
+  "issue": 120,
+  "reference": "Authenticated Home Assistant History page in Efra's Google Chrome on macOS, observed 2026-12-16 with the Europe/Madrid time zone. The private remote address is intentionally omitted.",
+  "candidate": "Local Storybook History Toolbar on the current Core source build. Its reproducible 2024 fixture was temporarily supplied with the observed 2026 app-owned range, today and presets in the browser; the story was reloaded afterward.",
+  "viewportCssPixels": [390, 723],
+  "relativeAnchorLocal": "2026-12-16 16:09:29.198",
+  "nativePresets": [
+    {"id": "today", "label": "Hoy", "start": "2026-12-16 00:00:00.000", "end": "2026-12-16 23:59:59.999", "caption": "16 dic, 00:00 – 16 dic, 23:59"},
+    {"id": "yesterday", "label": "Ayer", "start": "2026-12-15 00:00:00.000", "end": "2026-12-15 23:59:59.999", "caption": "15 dic, 00:00 – 15 dic, 23:59"},
+    {"id": "this_week", "label": "Esta semana", "start": "2026-12-14 00:00:00.000", "end": "2026-12-20 23:59:59.999", "caption": "14 dic, 00:00 – 20 dic, 23:59"},
+    {"id": "this_month", "label": "Este mes", "start": "2026-12-01 00:00:00.000", "end": "2026-12-31 23:59:59.999", "caption": "1 dic, 00:00 – 31 dic, 23:59"},
+    {"id": "this_year", "label": "Este año", "start": "2026-01-01 00:00:00.000", "end": "2026-12-31 23:59:59.999", "caption": "1 ene, 00:00 – 31 dic, 23:59"},
+    {"id": "now-1h", "label": "Última hora", "start": "2026-12-16 15:09:29.198", "end": "2026-12-16 16:09:29.198", "caption": "16 dic, 15:09 – 16 dic, 16:09"},
+    {"id": "now-12h", "label": "Últimas 12 horas", "start": "2026-12-16 04:09:29.198", "end": "2026-12-16 16:09:29.198", "caption": "16 dic, 04:09 – 16 dic, 16:09"},
+    {"id": "now-24h", "label": "Últimas 24 horas", "start": "2026-12-15 16:09:29.198", "end": "2026-12-16 16:09:29.198", "caption": "15 dic, 16:09 – 16 dic, 16:09"},
+    {"id": "now-7d", "label": "Últimos 7 días", "start": "2026-12-09 16:09:29.198", "end": "2026-12-16 16:09:29.198", "caption": "9 dic, 16:09 – 16 dic, 16:09"},
+    {"id": "now-30d", "label": "Últimos 30 días", "start": "2026-11-16 16:09:29.198", "end": "2026-12-16 16:09:29.198", "caption": "16 nov, 16:09 – 16 dic, 16:09"}
+  ],
+  "directCandidateChecks": {
+    "today": {"caption": "16 dic, 00:00 – 16 dic, 23:59", "storedEnd": "2026-12-16 23:59:59.999", "matchesNative": true},
+    "now-1h": {"caption": "16 dic, 15:09 – 16 dic, 16:09", "requestedStart": "2026-12-16 15:09:29.198", "requestedEnd": "2026-12-16 16:09:29.198", "matchesNative": true},
+    "chromeMobile": [
+      {"viewport": [390, 723], "captionMatches": true},
+      {"viewport": [412, 828], "captionMatches": true, "panelMode": "anchored", "panelCssRect": [8, 49, 380, 680.796875]},
+      {"viewport": [412, 514], "captionMatches": true, "panelMode": "anchored", "panelCssRect": [8, 49, 380, 680.796875], "dialogScrollTopForVisibleFooter": 216, "footerBottomCssPixels": 512.796875}
+    ]
+  },
+  "change": "The History toolbar caption now displays hour and minute even when app-owned range endpoints contain seconds or milliseconds. The value and ha-date-range-request keep their full precision. Regular field captions still display the supplied precision.",
+  "limits": "Only Today and Last hour were replayed directly in the candidate against the live 2026 values. All ten native preset outcomes were observed. The complete candidate preset, locale, theme, direction, browser-engine and integration-context matrix for issue #120 remains open. Browser viewport emulation substitutes for physical devices; VoiceOver and the separate Chip focus pixel are excluded."
+}
