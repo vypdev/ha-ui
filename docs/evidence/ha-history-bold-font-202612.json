@@ -1,0 +1,19 @@
+{
+  "issue": 120,
+  "date": "2026-12-16",
+  "browser": "Installed Google Chrome 159 on macOS, DPR 1",
+  "reference": "Authenticated current Home Assistant History in Efra's browser, read only",
+  "candidate": "Local Storybook History Toolbar built from develop 3431c4da486311ce9ed868dd585e0e9a4d022a1a",
+  "inputs": "Dark Spanish LTR; 2026-12-16 21:00 to 2026-12-17 00:00; native cyan and on-primary theme tokens supplied to the candidate component; tab-scoped viewports verified on both pages",
+  "method": "Lossless CDP PNG crops from the first whole CSS pixel inside the sheet top to the viewport bottom. Compare unmasked RGB pixels. Load the repository's Roboto-Bold.woff2 as a 700 FontFace into the Storybook page only; keep the same native captures and all other inputs fixed.",
+  "profiles": [
+    {"viewport": [390, 723], "cropPixels": 253500, "changedBefore": 4312, "changedWithBold": 3971, "aboveSixBefore": 1914, "aboveSixWithBold": 1683},
+    {"viewport": [412, 828], "cropPixels": 279336, "changedBefore": 1273, "changedWithBold": 853, "aboveSixBefore": 876, "aboveSixWithBold": 643},
+    {"viewport": [412, 514], "cropPixels": 190344, "changedBefore": 8002, "changedWithBold": 7661, "aboveSixBefore": 1847, "aboveSixWithBold": 1616}
+  ],
+  "finding": "Storybook's catalog frame registered Roboto 700 only for picker stories. History weekday cells request weight 700, so the browser synthesized bold. Adding the existing real font face removed all 420 changed weekday-band pixels in the 412 by 828 crop and improved all three full crops. A repeated baseline candidate capture had the same SHA-256 as the first, confirming that the measured change came from the font experiment.",
+  "change": "Register Roboto 700 for the History Toolbar Storybook story. The distributed Core component and framework adapters do not change.",
+  "sourceValidation": "pnpm check and CI=true pnpm storybook:build passed; pnpm test:storybook passed 17/17 static-catalog checks. The edited Storybook source loaded Roboto weights 400, 500 and 700 in Chrome. Its lossless candidate PNG was byte-identical to the test-only FontFace injection at each of the three viewports, and the same before/after raster counts were reproduced.",
+  "localOriginalAndCandidateReceipt": "work/history-current-raster-20261216/font-probe.json; SHA-256 90e295b332c1ffabc88128c0f3c8d55578f0dd7ec6bb43b64521963b89a2b7cc",
+  "limits": "Only dark Spanish Chrome mobile raster was compared here. The Storybook host differs from HA behind the rounded sheet. The remaining calendar text, corners, handle and footer pixels need a wider matrix before another source correction. Candidate preset labels matched, but their underlying values were not selected. This source Storybook probe does not establish packed-archive or authenticated Supervisor Ingress Date Range parity; physical mobile and VoiceOver are excluded, and the separate Chip pixel remains deferred."
+}
