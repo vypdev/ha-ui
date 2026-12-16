@@ -1032,7 +1032,8 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     await areaPanel.getByRole('combobox',{name:'Buscar',exact:true}).press('Escape');
     await areaPanel.waitFor({state:'hidden'});
     await visit(page,origin,'home-assistant-pickers--icon','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
-    await page.getByRole('button',{name:/^Icono Bombilla/}).click();
+    const iconTrigger=page.getByRole('button',{name:/^Icono Bombilla/});
+    await iconTrigger.click();
     const iconPanel=page.getByRole('dialog',{name:'Icono',exact:true});
     const iconSearch=iconPanel.getByRole('combobox',{name:'Buscar',exact:true});
     await iconSearch.fill('weather');
@@ -1041,7 +1042,10 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     await iconSearch.press('Tab');
     assert.equal(await iconClear.evaluate(button=>button.matches(':focus')),true);
     await page.keyboard.press('Enter');
-    await iconClear.waitFor({state:'hidden'});
+    await iconPanel.waitFor({state:'hidden'});
+    assert.equal(await iconTrigger.evaluate(button=>button.matches(':focus')),true);
+    await iconTrigger.click();
+    await iconPanel.waitFor({state:'visible'});
     assert.equal(await iconSearch.inputValue(),'');
     assert.equal(await iconSearch.evaluate(input=>input.matches(':focus')),true);
     await iconSearch.fill('weather');
