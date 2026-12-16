@@ -170,6 +170,50 @@ test('exposes History preset rows as action buttons even when their range is cur
   }
 });
 
+test('accepts the ten observed History presets with full values and minute-only captions at Chrome mobile widths', async () => {
+  const observed = [
+    ['today', 'Hoy', '2026-12-16 00:00:00.000', '2026-12-16 23:59:59.999', '16 dic, 00:00 – 16 dic, 23:59'],
+    ['yesterday', 'Ayer', '2026-12-15 00:00:00.000', '2026-12-15 23:59:59.999', '15 dic, 00:00 – 15 dic, 23:59'],
+    ['this_week', 'Esta semana', '2026-12-14 00:00:00.000', '2026-12-20 23:59:59.999', '14 dic, 00:00 – 20 dic, 23:59'],
+    ['this_month', 'Este mes', '2026-12-01 00:00:00.000', '2026-12-31 23:59:59.999', '1 dic, 00:00 – 31 dic, 23:59'],
+    ['this_year', 'Este año', '2026-01-01 00:00:00.000', '2026-12-31 23:59:59.999', '1 ene, 00:00 – 31 dic, 23:59'],
+    ['now-1h', 'Última hora', '2026-12-16 15:09:29.198', '2026-12-16 16:09:29.198', '16 dic, 15:09 – 16 dic, 16:09'],
+    ['now-12h', 'Últimas 12 horas', '2026-12-16 04:09:29.198', '2026-12-16 16:09:29.198', '16 dic, 04:09 – 16 dic, 16:09'],
+    ['now-24h', 'Últimas 24 horas', '2026-12-15 16:09:29.198', '2026-12-16 16:09:29.198', '15 dic, 16:09 – 16 dic, 16:09'],
+    ['now-7d', 'Últimos 7 días', '2026-12-09 16:09:29.198', '2026-12-16 16:09:29.198', '9 dic, 16:09 – 16 dic, 16:09'],
+    ['now-30d', 'Últimos 30 días', '2026-11-16 16:09:29.198', '2026-12-16 16:09:29.198', '16 nov, 16:09 – 16 dic, 16:09'],
+  ] as const;
+  const point = (raw: string) => {
+    const [date, time] = raw.split(' ');
+    return {date, time};
+  };
+  const presets = observed.map(([id, label, start, end]) => ({id, label,
+    value: dateRangeValue({start: point(start), end: point(end)})!}));
+  for (const [width, height] of [[390, 723], [412, 828], [412, 514]]) {
+    await page.viewport(width, height);
+    const {field, form} = await mount({appearance: 'toolbar', timePicker: true, today: '2026-12-16', presets}, presets[0].value);
+    const requests: Array<{reason: string; presetId?: string; value: DateRangeValue}> = [];
+    field.addEventListener('ha-date-range-request', event => {requests.push(event.detail); field.value = event.detail.value;});
+    for (const [index, [id, label, , , caption]] of observed.entries()) {
+      await click(field, '#trigger');
+      expect(shadow(field).querySelector('dialog')?.dataset.mode).toBe('anchored');
+      expect(getComputedStyle(shadow(field).querySelector('.preset-list')!).display).toBe('none');
+      const strip = shadow(field).querySelector<HTMLElement>('.preset-chips')!;
+      expect(getComputedStyle(strip).display).toBe('flex');
+      const chip = strip.querySelectorAll<HTMLElement>('vyp-ha-chip')[index];
+      expect(chip.shadowRoot?.querySelector('.label')?.textContent).toBe(label);
+      chip.scrollIntoView({block: 'nearest', inline: 'center'});
+      await userEvent.click(chip.shadowRoot!.querySelector<HTMLButtonElement>('button')!);
+      await field.updateComplete;
+      expect(requests.at(-1)).toEqual({reason: 'preset', presetId: id, value: presets[index].value});
+      expect(field.value).toEqual(presets[index].value);
+      expect(new FormData(form).get('window')).toBe(dateRangeFormValue(presets[index].value));
+      expect(button(field, '#trigger').textContent?.replace(/\s+/gu, ' ').trim()).toBe(caption);
+    }
+    form.remove();
+  }
+});
+
 test('keeps the complete anchored History panel scrollable below a short viewport', async () => {
   const timed = dateRangeValue({start: {date: '2024-02-28', time: '08:05'}, end: {date: '2024-03-01', time: '16:50'}})!;
   const presets = Array.from({length: 10}, (_, index) => ({id: `preset-${index}`, label: `Preset ${index}`, value: timed}));

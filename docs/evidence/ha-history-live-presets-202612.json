@@ -17,14 +17,17 @@
     {"id": "now-30d", "label": "Últimos 30 días", "start": "2026-11-16 16:09:29.198", "end": "2026-12-16 16:09:29.198", "caption": "16 nov, 16:09 – 16 dic, 16:09"}
   ],
   "directCandidateChecks": {
-    "today": {"caption": "16 dic, 00:00 – 16 dic, 23:59", "storedEnd": "2026-12-16 23:59:59.999", "matchesNative": true},
-    "now-1h": {"caption": "16 dic, 15:09 – 16 dic, 16:09", "requestedStart": "2026-12-16 15:09:29.198", "requestedEnd": "2026-12-16 16:09:29.198", "matchesNative": true},
+    "method": "In Efra's Google Chrome on macOS, each of the ten app-owned presets was selected through its visible mobile chip after scrolling the chip strip as needed. The candidate's ha-date-range-request, accepted value and toolbar caption were checked against the observed native range. The effective window.innerWidth and window.innerHeight were checked before each viewport run.",
+    "matchedPresetIds": ["today", "yesterday", "this_week", "this_month", "this_year", "now-1h", "now-12h", "now-24h", "now-7d", "now-30d"],
+    "matchingRequests": 30,
+    "matchingAcceptedValues": 30,
+    "matchingNativeCaptions": 30,
     "chromeMobile": [
-      {"viewport": [390, 723], "captionMatches": true},
-      {"viewport": [412, 828], "captionMatches": true, "panelMode": "anchored", "panelCssRect": [8, 49, 380, 680.796875]},
-      {"viewport": [412, 514], "captionMatches": true, "panelMode": "anchored", "panelCssRect": [8, 49, 380, 680.796875], "dialogScrollTopForVisibleFooter": 216, "footerBottomCssPixels": 512.796875}
+      {"viewport": [390, 723], "presetsChecked": 10, "matchingRequests": 10, "matchingAcceptedValues": 10, "matchingNativeCaptions": 10},
+      {"viewport": [412, 828], "presetsChecked": 10, "matchingRequests": 10, "matchingAcceptedValues": 10, "matchingNativeCaptions": 10, "panelMode": "anchored", "panelCssRect": [8, 49, 380, 680.796875]},
+      {"viewport": [412, 514], "presetsChecked": 10, "matchingRequests": 10, "matchingAcceptedValues": 10, "matchingNativeCaptions": 10, "panelMode": "anchored", "panelCssRect": [8, 49, 380, 680.796875], "dialogScrollTopForVisibleFooter": 216, "footerBottomCssPixels": 512.796875}
     ]
   },
   "change": "The History toolbar caption now displays hour and minute even when app-owned range endpoints contain seconds or milliseconds. The value and ha-date-range-request keep their full precision. Regular field captions still display the supplied precision.",
-  "limits": "Only Today and Last hour were replayed directly in the candidate against the live 2026 values. All ten native preset outcomes were observed. The complete candidate preset, locale, theme, direction, browser-engine and integration-context matrix for issue #120 remains open. Browser viewport emulation substitutes for physical devices; VoiceOver and the separate Chip focus pixel are excluded."
+  "limits": "All ten observed native presets were replayed in the candidate at three Chrome mobile viewports. The remaining locale, theme, direction, browser-engine and integration-context matrix for issue #120 remains open. Browser viewport emulation substitutes for physical devices; VoiceOver and the separate Chip focus pixel are excluded."
 }
