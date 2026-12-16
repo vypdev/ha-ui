@@ -421,7 +421,7 @@ test('sizes the History popover from preset labels and realigns it while open', 
   expect(new FormData(form).get('window')).toBe(dateRangeFormValue(seed));
 });
 
-test('fits a long localized month and keeps the History popover aligned as it changes', async () => {
+test('fits a long localized month in the History popover and mobile sheet', async () => {
   await page.viewport(1280, 900);
   const preset = {id: 'today', label: 'Hoy', value: seed};
   const january = dates('2027-01-02', '2027-01-06');
@@ -446,8 +446,11 @@ test('fits a long localized month and keeps the History popover aligned as it ch
 
   field.state = config({appearance: 'toolbar', presets: [preset]});
   await field.updateComplete;
+  await userEvent.keyboard('{Escape}');
   await page.viewport(360, 760);
-  const table = surface.querySelector('table')!;
+  await click(field, '#trigger');
+  expect(shadow(field).querySelector('dialog')?.dataset.mode).toBe('sheet');
+  const table = shadow(field).querySelector('table')!;
   await expect.poll(() => table.getBoundingClientRect().width).toBe(280);
   await userEvent.keyboard('{Escape}');
   expect(shadow(field).activeElement).toBe(trigger);
