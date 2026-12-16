@@ -197,6 +197,29 @@ test('keeps the complete anchored History panel scrollable below a short viewpor
   }
 });
 
+test('keeps the compact RTL History panel inset when viewport and zoom APIs are unavailable', async () => {
+  await page.viewport(390, 723);
+  const {field} = await mount({appearance: 'toolbar'});
+  field.dir = 'rtl';
+  await click(field, '#trigger');
+  const surface = shadow(field).querySelector<HTMLElement>('.surface')!;
+  const prototype = Object.getPrototypeOf(surface);
+  const viewportDescriptor = Object.getOwnPropertyDescriptor(window, 'visualViewport');
+  try {
+    Object.setPrototypeOf(surface, new Proxy(prototype, {
+      has(target, property) { return property === 'currentCSSZoom' ? false : property in target; },
+    }));
+    Object.defineProperty(window, 'visualViewport', {configurable: true, value: undefined});
+    window.dispatchEvent(new Event('resize'));
+    await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+    expect(surface.getBoundingClientRect().right).toBeCloseTo(382, 0);
+  } finally {
+    Object.setPrototypeOf(surface, prototype);
+    if (viewportDescriptor) Object.defineProperty(window, 'visualViewport', viewportDescriptor);
+    else Reflect.deleteProperty(window, 'visualViewport');
+  }
+});
+
 test('updates the History clock in the caption and both inputs without changing a time draft', async () => {
   const original = dateRangeValue({start: {...seed.start, time: '08:05'}, end: {...seed.end, time: '16:50'}})!;
   const {field, form, trigger} = await mount({appearance: 'toolbar', locale: 'en-US', timePicker: true, clock: 24}, original);
