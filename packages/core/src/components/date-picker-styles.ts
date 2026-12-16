@@ -65,7 +65,7 @@ export const datePickerStyles = css`
   .day[aria-current=date] { color: var(--primary-color, #03a9f4); }
   .day[aria-pressed=true] { inline-size: min(100%, 40px); block-size: 40px; background: var(--primary-color, #03a9f4); color: var(--text-primary-color, #fff); }
   footer { justify-content: flex-end; gap: var(--ha-space-3, 12px); padding: var(--ha-space-3, 12px) var(--ha-space-4, 16px) var(--ha-space-4, 16px); }
-  footer button { min-block-size: 40px; min-inline-size: 52px; max-inline-size: 60%; padding: 4px 16px; border-radius: var(--ha-border-radius-pill, 9999px); font-weight: var(--ha-font-weight-medium, 500); overflow-wrap: anywhere; }
+  footer button { min-block-size: 40px; min-inline-size: 52px; max-inline-size: 60%; padding: 4px 16px; border-radius: var(--ha-border-radius-pill, 9999px); font-weight: var(--ha-font-weight-medium, 500); line-height: 1; overflow-wrap: anywhere; }
   .cancel { color: var(--vyp-ha-primary, var(--ha-color-on-primary-normal, var(--primary-color, #03a9f4))); }
   .cancel:hover { background: var(--ha-color-fill-primary-quiet-hover, #03a9f41a); }
   .confirm { background: var(--ha-color-fill-primary-loud-resting, var(--primary-color, #03a9f4)); color: var(--ha-color-on-primary-loud, var(--text-primary-color, #fff)); }

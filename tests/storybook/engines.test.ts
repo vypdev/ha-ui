@@ -953,6 +953,24 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     await page.setViewportSize({width:360,height:760});
     const dateRangeField={modes:['sheet','anchored'],localizedSpanishDark:true,presetListAndChips:true,timeCorrection:true,nativeFormAndReset:true,focusRestored:true};
 
+    await page.setViewportSize({width:390,height:723});
+    await visit(page,origin,'forms-date-range--history-toolbar','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
+    const history=page.locator('vyp-ha-date-range-field');
+    const historyTrigger=history.locator('#trigger');
+    await historyTrigger.click();
+    const historyDialog=history.getByRole('dialog',{name:'Seleccionar intervalo de fechas'});
+    assert.equal(await historyDialog.getAttribute('data-mode'),'anchored');
+    assert.equal(await historyDialog.locator('.surface').evaluate(surface=>surface.getBoundingClientRect().left),8);
+    await page.setViewportSize({width:412,height:514});
+    assert.equal(await historyDialog.evaluate(dialog=>dialog.scrollHeight>dialog.clientHeight),true);
+    await historyDialog.evaluate(dialog=>{dialog.scrollTop=dialog.scrollHeight;});
+    await page.waitForFunction(()=>(document.querySelector('vyp-ha-date-range-field')?.shadowRoot?.querySelector('footer')?.getBoundingClientRect().bottom??Infinity)<=innerHeight+1);
+    await historyDialog.getByRole('button',{name:'Cancelar',exact:true}).click();
+    await historyDialog.waitFor({state:'hidden'});
+    assert.equal(await historyTrigger.evaluate(trigger=>(trigger.getRootNode() as ShadowRoot).activeElement===trigger),true);
+    const historyRangeMobile={anchoredAt390:true,scrollableAt412x514:true,cancelRestoresFocus:true};
+    await page.setViewportSize({width:360,height:760});
+
     await visit(page,origin,'tables-data-table--compact','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
     const table=page.getByRole('table',{name:'Dispositivos de la integración',exact:true});
     assert.equal(await table.getByRole('columnheader',{name:'Área',exact:true}).count(),0);
@@ -1120,7 +1138,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
      try{mobileVisibility=await tileVisibilityTouch(mobile,origin);}finally{await mobile.close();}
     }
     assert.deepEqual({errors,external,badAssets},{errors:[],external:[],badAssets:[]});
-    evidence.push({engine,version:browser.version(),panels,overflow,forms,implicitSubmit,decimalField,textArea,checkbox,select,dialog,card,layout,feedback,compact,settings,nativeDashboard,numberField,dateField,dateRangeField,dataTable,searchFilters,pickers,dashboardPresentation,timeField,sliderField,toastNotice,mobileVisibility,mobileVisibilityOrder,errors,external,badAssets});
+    evidence.push({engine,version:browser.version(),panels,overflow,forms,implicitSubmit,decimalField,textArea,checkbox,select,dialog,card,layout,feedback,compact,settings,nativeDashboard,numberField,dateField,dateRangeField,historyRangeMobile,dataTable,searchFilters,pickers,dashboardPresentation,timeField,sliderField,toastNotice,mobileVisibility,mobileVisibilityOrder,errors,external,badAssets});
    }finally{await browser?.close();await isolated?.dispose();}
   });
   assert.equal(evidence.length,3,'Every supported browser family must pass');

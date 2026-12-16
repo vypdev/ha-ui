@@ -130,9 +130,9 @@ test('uses the History toolbar order, logical anchoring and a tablet preset colu
   await userEvent.keyboard('{Escape}');
   await page.viewport(768, 900);
   await click(field, '#trigger');
-  expect(shadow(field).querySelector('dialog')?.dataset.mode).toBe('sheet');
+  expect(shadow(field).querySelector('dialog')?.dataset.mode).toBe('anchored');
   expect(surfaceShadow()).toBe('rgb(1, 2, 3) 0px 0px 3px 0px');
-  expect(shadow(field).querySelector('.presets')?.getBoundingClientRect().width).toBeCloseTo(231.4, 1);
+  expect(shadow(field).querySelector('.presets')?.getBoundingClientRect().width).toBeCloseTo(141, 0);
   const presetStyle = getComputedStyle(shadow(field).querySelector('.preset')!);
   expect([presetStyle.paddingInlineStart, presetStyle.paddingInlineEnd, presetStyle.letterSpacing]).toEqual(['16px', '16px', 'normal']);
   expect(getComputedStyle(shadow(field).querySelector('.preset-list')!).paddingBlockStart).toBe('0px');
@@ -163,32 +163,60 @@ test('exposes History preset rows as action buttons even when their range is cur
     await page.viewport(width, height);
     const {field: compact} = await mount({appearance: 'toolbar', presets: [preset]});
     await click(compact, '#trigger');
-    expect(shadow(compact).querySelector('dialog')?.dataset.mode).toBe('sheet');
+    expect(shadow(compact).querySelector('dialog')?.dataset.mode).toBe('anchored');
     const chip = shadow(compact).querySelector<HTMLElement & {state: {selected: boolean}}>('vyp-ha-chip');
     expect(chip?.state.selected).toBe(false);
     compact.parentElement?.remove();
   }
 });
 
-test('scrolls the complete History sheet below its native 90vh cap', async () => {
+test('keeps the complete anchored History panel scrollable below a short viewport', async () => {
   const timed = dateRangeValue({start: {date: '2024-02-28', time: '08:05'}, end: {date: '2024-03-01', time: '16:50'}})!;
   const presets = Array.from({length: 10}, (_, index) => ({id: `preset-${index}`, label: `Preset ${index}`, value: timed}));
   for (const [width, height] of [[390, 723], [412, 514]]) {
     await page.viewport(width, height);
     const {field, form, trigger} = await mount({appearance: 'toolbar', timePicker: true, presets}, timed);
     await userEvent.click(page.getByRole('button', {name: /Date range/}));
+    const dialog = shadow(field).querySelector<HTMLDialogElement>('dialog')!;
     const surface = shadow(field).querySelector<HTMLElement>('.surface')!;
     const bounds = surface.getBoundingClientRect();
-    expect(bounds.height).toBeCloseTo(height * .9, 0);
-    expect(bounds.bottom).toBe(height);
-    expect(surface.scrollHeight).toBeGreaterThan(surface.clientHeight);
-    surface.scrollTop = surface.scrollHeight;
-    await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
-    expect(shadow(field).querySelector('footer')!.getBoundingClientRect().bottom).toBeLessThanOrEqual(height + 1);
+    expect(dialog.dataset.mode).toBe('anchored');
+    expect(bounds.left).toBe(8);
+    expect(bounds.height).toBeGreaterThan(height * .9);
+    if (bounds.bottom > height) {
+      expect(dialog.scrollHeight).toBeGreaterThan(dialog.clientHeight);
+      await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+      dialog.scrollTop = 1000;
+      await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+      expect(shadow(field).querySelector('footer')!.getBoundingClientRect().bottom).toBeLessThanOrEqual(height + 1);
+    }
     await userEvent.click(page.getByRole('button', {name: 'Cancelar', exact: true}));
     expect(shadow(field).activeElement).toBe(trigger);
     expect(new FormData(form).get('window')).toBe(dateRangeFormValue(timed));
     form.remove();
+  }
+});
+
+test('keeps the compact RTL History panel inset when viewport and zoom APIs are unavailable', async () => {
+  await page.viewport(390, 723);
+  const {field} = await mount({appearance: 'toolbar'});
+  field.dir = 'rtl';
+  await click(field, '#trigger');
+  const surface = shadow(field).querySelector<HTMLElement>('.surface')!;
+  const prototype = Object.getPrototypeOf(surface);
+  const viewportDescriptor = Object.getOwnPropertyDescriptor(window, 'visualViewport');
+  try {
+    Object.setPrototypeOf(surface, new Proxy(prototype, {
+      has(target, property) { return property === 'currentCSSZoom' ? false : property in target; },
+    }));
+    Object.defineProperty(window, 'visualViewport', {configurable: true, value: undefined});
+    window.dispatchEvent(new Event('resize'));
+    await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+    expect(surface.getBoundingClientRect().right).toBeCloseTo(382, 0);
+  } finally {
+    Object.setPrototypeOf(surface, prototype);
+    if (viewportDescriptor) Object.defineProperty(window, 'visualViewport', viewportDescriptor);
+    else Reflect.deleteProperty(window, 'visualViewport');
   }
 });
 
@@ -245,7 +273,7 @@ test('focuses the anchored History dialog before tabbing into its presets', asyn
   expect(shadow(field).activeElement).toBe(trigger);
 });
 
-test('focuses the History sheet before its preset chips at mobile viewport sizes', async () => {
+test('focuses the anchored History panel before its preset chips at mobile viewport sizes', async () => {
   await page.viewport(390, 723);
   const {field, trigger} = await mount({appearance: 'toolbar', presets: [
     {id: 'today', label: 'Hoy', value: dates('2024-02-15', '2024-02-15')},
@@ -253,7 +281,7 @@ test('focuses the History sheet before its preset chips at mobile viewport sizes
   for (const [width, height] of [[390, 723], [412, 828], [412, 514]]) {
     await page.viewport(width, height);
     await click(field, '#trigger');
-    expect(shadow(field).querySelector('dialog')?.dataset.mode).toBe('sheet');
+    expect(shadow(field).querySelector('dialog')?.dataset.mode).toBe('anchored');
     expect(shadow(field).activeElement?.className).toBe('surface');
     expect(shadow(field).querySelector('.day:focus-visible')).toBeNull();
     await userEvent.keyboard('{Tab}');

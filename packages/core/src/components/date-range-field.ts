@@ -155,11 +155,27 @@ export class HaDateRangeField extends LitElement {
       [data-mode=anchored] .surface[data-toolbar][data-presets] .range { max-inline-size: 100%; }
       [data-mode=anchored] .surface[data-toolbar] .month-navigation { min-inline-size: 0; }
     }
+    @media (max-width: 870px), (max-height: 500px) {
+      dialog[data-mode=anchored]:has(.surface[data-toolbar]) { overflow-y: auto; }
+    }
   `];
 
   readonly #internals = this.attachInternals();
   readonly #modal = new SelectionDialog(this, () => this.#dismiss(), (anchor, surface) => {
-    if (this.#picker?.mode === 'anchored') positionCalendarPicker(anchor, surface, this.state.appearance === 'toolbar' ? 'start' : 'center');
+    if (this.#picker?.mode !== 'anchored') return;
+    const toolbar = this.state.appearance === 'toolbar';
+    positionCalendarPicker(anchor, surface, toolbar ? 'start' : 'center');
+    const view = anchor.ownerDocument.defaultView!;
+    if (toolbar && view.matchMedia('(max-width: 870px), (max-height: 500px)').matches) {
+      surface.style.maxHeight = 'none';
+      if (view.matchMedia('(max-width: 450px)').matches) {
+        const viewport = view.visualViewport;
+        const zoom = 'currentCSSZoom' in surface ? surface.currentCSSZoom : 1;
+        const left = (viewport?.offsetLeft ?? 0) + (view.getComputedStyle(anchor).direction === 'rtl'
+          ? (viewport?.width ?? view.innerWidth) - surface.getBoundingClientRect().width - 8 : 8);
+        surface.style.left = `${left / zoom}px`;
+      }
+    }
   });
   readonly #surfaceResize = new ResizeObserver(this.#modal.position);
   #state = dateRangeFieldState({label: 'Date range'});
@@ -277,7 +293,9 @@ export class HaDateRangeField extends LitElement {
     const {min, max, today: suppliedToday} = this.state;
     const today = suppliedToday ?? localCalendarToday(new Date());
     const active = clampCalendarDate(this.value?.start.date ?? today, min, max);
-    this.#picker = {days: emptyDateRangeDraft, times: {start: null, end: null}, active, activePreset: null, today, mode: calendarPickerMode(this)};
+    const adaptiveMode = calendarPickerMode(this);
+    const mode = this.state.appearance === 'toolbar' && adaptiveMode === 'sheet' ? 'anchored' : adaptiveMode;
+    this.#picker = {days: emptyDateRangeDraft, times: {start: null, end: null}, active, activePreset: null, today, mode};
     this.#resetDraft(this.#picker, this.value);
     this.#focusDay = !this.#focusToolbarSurface;
     this.focus({preventScroll: true});
