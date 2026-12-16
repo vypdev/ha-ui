@@ -28,6 +28,6 @@
   "limits": [
     "The native pointer journey was observed on desktop and the library pointer journey was repeated on a compact sheet.",
     "Space activation of the search-clear button was not compared with Home Assistant.",
-    "The Chrome DPR1 search-corner raster and complete forced-color matrix remain pending under issue #95."
+    "The Chrome DPR1 search-corner raster and forced-color raster parity remain pending under issue #95."
   ]
 }
