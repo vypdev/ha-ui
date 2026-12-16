@@ -385,6 +385,15 @@ test.each([[1280, 840], [390, 723], [412, 828], [412, 514]])(
       await page.elementLocator(root.querySelector('.trigger')!).click();
       await element.updateComplete;
       expect(root.querySelector('input')?.value).toBe('');
+      await input.fill('lab');
+      root.querySelector<HTMLButtonElement>('.search-clear')!.focus();
+      await userEvent.keyboard(' ');
+      await element.updateComplete;
+      expect((input.element() as HTMLInputElement).value).toBe('');
+      expect(root.querySelector('.panel')).not.toBeNull();
+      expect(root.activeElement).toBe(input.element());
+      expect(element.state?.value).toBe(state.value);
+      expect(requests).not.toHaveBeenCalled();
       element.remove();
     }
   },
