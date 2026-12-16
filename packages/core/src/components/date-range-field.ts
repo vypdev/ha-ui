@@ -151,15 +151,14 @@ export class HaDateRangeField extends LitElement {
       .preset-chips { display: flex; gap: var(--ha-space-2, 8px); padding: var(--ha-space-3, 12px); overflow: auto; scrollbar-width: none; }
       .preset-chips vyp-ha-chip { flex: none; }
       .range { flex: none; }
-      [data-mode=anchored] .surface[data-toolbar] .range { flex: none; }
-      [data-mode=anchored] .surface[data-toolbar][data-presets] .range { max-inline-size: 100%; }
-      [data-mode=anchored] .surface[data-toolbar] .month-navigation { min-inline-size: 0; }
     }
   `];
 
   readonly #internals = this.attachInternals();
   readonly #modal = new SelectionDialog(this, () => this.#dismiss(), (anchor, surface) => {
-    if (this.#picker?.mode === 'anchored') positionCalendarPicker(anchor, surface, this.state.appearance === 'toolbar' ? 'start' : 'center');
+    if (this.#picker?.mode !== 'anchored') return;
+    const toolbar = this.state.appearance === 'toolbar';
+    positionCalendarPicker(anchor, surface, toolbar ? 'start' : 'center');
   });
   readonly #surfaceResize = new ResizeObserver(this.#modal.position);
   #state = dateRangeFieldState({label: 'Date range'});
@@ -277,7 +276,8 @@ export class HaDateRangeField extends LitElement {
     const {min, max, today: suppliedToday} = this.state;
     const today = suppliedToday ?? localCalendarToday(new Date());
     const active = clampCalendarDate(this.value?.start.date ?? today, min, max);
-    this.#picker = {days: emptyDateRangeDraft, times: {start: null, end: null}, active, activePreset: null, today, mode: calendarPickerMode(this)};
+    const mode = calendarPickerMode(this);
+    this.#picker = {days: emptyDateRangeDraft, times: {start: null, end: null}, active, activePreset: null, today, mode};
     this.#resetDraft(this.#picker, this.value);
     this.#focusDay = !this.#focusToolbarSurface;
     this.focus({preventScroll: true});
@@ -387,13 +387,13 @@ export class HaDateRangeField extends LitElement {
           ${presets.length === 0 ? nothing : html`<div class="presets" part="presets" role="group" aria-label=${labels.presets}>
             <div class="preset-list" @keydown=${toolbar ? this.#presetKey : nothing}>${repeat(rows, ({preset}) => preset.id, row => {
               const {preset, disabled} = row;
-              return html`<button type="button" class="preset" aria-pressed=${String(selected(preset))} ?disabled=${disabled}
+              return html`<button type="button" class="preset" aria-pressed=${toolbar ? nothing : String(selected(preset))} ?disabled=${disabled}
                 tabindex=${toolbar ? (row === activePreset ? 0 : -1) : nothing}
                 @focus=${toolbar ? () => {picker.activePreset = preset.id; this.requestUpdate();} : nothing}
                 @click=${() => this.#preset(preset)}>${preset.label}</button>`;
             })}</div>
             <div class="preset-chips">${repeat(rows, ({preset}) => preset.id, ({preset, disabled}) => html`<vyp-ha-chip
-              .state=${chipState({id: preset.id, label: preset.label, kind: 'filter', selected: selected(preset), disabled})}
+              .state=${chipState({id: preset.id, label: preset.label, kind: 'filter', selected: toolbar ? false : selected(preset), disabled})}
               @ha-chip-request=${(event: Event) => {event.stopPropagation(); this.#preset(preset);}}></vyp-ha-chip>`)}</div>
           </div>`}
           <div class="range" part="calendar">

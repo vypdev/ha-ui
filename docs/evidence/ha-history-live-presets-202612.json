@@ -1,0 +1,33 @@
+{
+  "issue": 120,
+  "reference": "Authenticated Home Assistant History page in Efra's Google Chrome on macOS, observed 2026-12-16 with the Europe/Madrid time zone. The private remote address is intentionally omitted.",
+  "candidate": "Local Storybook History Toolbar on the corrected Core source build. Its reproducible 2024 fixture was temporarily supplied with the observed 2026 app-owned range, today and presets in the browser; the story was reloaded afterward.",
+  "viewportCssPixels": [390, 723],
+  "relativeAnchorLocal": "2026-12-16 16:09:29.198",
+  "nativePresets": [
+    {"id": "today", "label": "Hoy", "start": "2026-12-16 00:00:00.000", "end": "2026-12-16 23:59:59.999", "caption": "16 dic, 00:00 – 16 dic, 23:59"},
+    {"id": "yesterday", "label": "Ayer", "start": "2026-12-15 00:00:00.000", "end": "2026-12-15 23:59:59.999", "caption": "15 dic, 00:00 – 15 dic, 23:59"},
+    {"id": "this_week", "label": "Esta semana", "start": "2026-12-14 00:00:00.000", "end": "2026-12-20 23:59:59.999", "caption": "14 dic, 00:00 – 20 dic, 23:59"},
+    {"id": "this_month", "label": "Este mes", "start": "2026-12-01 00:00:00.000", "end": "2026-12-31 23:59:59.999", "caption": "1 dic, 00:00 – 31 dic, 23:59"},
+    {"id": "this_year", "label": "Este año", "start": "2026-01-01 00:00:00.000", "end": "2026-12-31 23:59:59.999", "caption": "1 ene, 00:00 – 31 dic, 23:59"},
+    {"id": "now-1h", "label": "Última hora", "start": "2026-12-16 15:09:29.198", "end": "2026-12-16 16:09:29.198", "caption": "16 dic, 15:09 – 16 dic, 16:09"},
+    {"id": "now-12h", "label": "Últimas 12 horas", "start": "2026-12-16 04:09:29.198", "end": "2026-12-16 16:09:29.198", "caption": "16 dic, 04:09 – 16 dic, 16:09"},
+    {"id": "now-24h", "label": "Últimas 24 horas", "start": "2026-12-15 16:09:29.198", "end": "2026-12-16 16:09:29.198", "caption": "15 dic, 16:09 – 16 dic, 16:09"},
+    {"id": "now-7d", "label": "Últimos 7 días", "start": "2026-12-09 16:09:29.198", "end": "2026-12-16 16:09:29.198", "caption": "9 dic, 16:09 – 16 dic, 16:09"},
+    {"id": "now-30d", "label": "Últimos 30 días", "start": "2026-11-16 16:09:29.198", "end": "2026-12-16 16:09:29.198", "caption": "16 nov, 16:09 – 16 dic, 16:09"}
+  ],
+  "directCandidateChecks": {
+    "method": "In Efra's Google Chrome on macOS, each of the ten app-owned presets was selected through its visible mobile chip after scrolling the chip strip as needed. The candidate's ha-date-range-request, accepted value and toolbar caption were checked against the observed native range. The effective window.innerWidth and window.innerHeight were checked before each viewport run.",
+    "matchedPresetIds": ["today", "yesterday", "this_week", "this_month", "this_year", "now-1h", "now-12h", "now-24h", "now-7d", "now-30d"],
+    "matchingRequests": 30,
+    "matchingAcceptedValues": 30,
+    "matchingNativeCaptions": 30,
+    "chromeMobile": [
+      {"viewport": [390, 723], "presetsChecked": 10, "matchingRequests": 10, "matchingAcceptedValues": 10, "matchingNativeCaptions": 10, "panelMode": "sheet", "nativeAndCandidateCssRect": [0, 72.3046875, 390, 650.6953125]},
+      {"viewport": [412, 828], "presetsChecked": 10, "matchingRequests": 10, "matchingAcceptedValues": 10, "matchingNativeCaptions": 10, "panelMode": "sheet", "nativeAndCandidateCssRect": [0, 149.203125, 412, 678.796875]},
+      {"viewport": [412, 514], "presetsChecked": 10, "matchingRequests": 10, "matchingAcceptedValues": 10, "matchingNativeCaptions": 10, "panelMode": "sheet", "nativeAndCandidateCssRect": [0, 51.40625, 412, 462.59375], "candidateSurfaceScrollHeightAndClientHeight": [679, 463]}
+    ]
+  },
+  "change": "The History toolbar caption displays hour and minute even when app-owned endpoints contain seconds or milliseconds. Values and ha-date-range-request keep full precision. The compact History picker uses the native bottom sheet at the three requested Chrome viewports; desktop remains anchored.",
+  "limits": "All ten observed native presets were replayed in the corrected candidate at three verified Chrome mobile viewports. The sheet geometry matches the live native panel, but theme colors were not matched for an unmasked raster comparison. The remaining locale, theme, direction, browser-engine and integration-context matrix for issue #120 remains open. Browser viewport emulation substitutes for physical devices; VoiceOver and the separate Chip focus pixel are excluded."
+}

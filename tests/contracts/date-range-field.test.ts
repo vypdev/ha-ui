@@ -92,6 +92,12 @@ test('formats toolbar ranges like History and validates the optional appearance'
   expect(formatDateRange(value, {...toolbar, clock: 24})).toBe('Dec 31, 2024, 23:30 – Jan 1, 08:05');
   expect(formatDateRange(value, {...toolbar, locale: 'es-ES', clock: 12})).toMatch(/8:05 a\.\s*m\./u);
   expect(formatDateRange(value, {...toolbar, locale: 'es-ES'})).toContain('08:05');
+  const liveHour = dateRangeValue({start: {date: '2026-12-16', time: '15:09:29.198'},
+    end: {date: '2026-12-16', time: '16:09:29.198'}})!;
+  const spanishToolbar = {...toolbar, locale: 'es-ES', today: '2026-12-16'};
+  expect(formatDateRange(liveHour, spanishToolbar)).toBe('16 dic, 15:09 – 16 dic, 16:09');
+  expect(formatDateRange(liveHour, {...spanishToolbar, appearance: 'field'})).toContain('15:09:29,198');
+  expect(dateRangeFormValue(liveHour)).toContain('15:09:29.198');
   const current = dateRangeFieldState({label, locale: 'en-US', appearance: 'toolbar'});
   expect(formatDateRange(value, current)).toContain('Dec 31');
   expect(dateRangeFieldState({label}).appearance).toBe('field');
