@@ -604,6 +604,14 @@ export class HaPicker extends LitElement {
     this.#input.focus({preventScroll: true});
   }
 
+  #clearSearchKey(event: KeyboardEvent): void {
+    if (!this.#usesNativeSelection || event.key !== 'Enter') return;
+    // HA closes the registry picker when its clear control is activated from the keyboard.
+    // A pointer activation clears the query and leaves the search field ready for input.
+    event.preventDefault();
+    this.#close();
+  }
+
   #move(index: number): void {
     const rows = this.#view!.selectable;
     if (!rows.length) return;
@@ -813,7 +821,8 @@ export class HaPicker extends LitElement {
           aria-label=${state.labels.search} placeholder=${state.labels.search} @input=${this.#search}
           @compositionend=${this.#search} @keydown=${this.#key}>
         ${this.#query ? html`<button class="search-clear" type="button" tabindex="0" aria-label=${state.labels.clearSearch}
-          @mousedown=${(event: MouseEvent) => event.preventDefault()} @click=${this.#resetSearch}>${glyph(paths.close)}</button>` : nothing}
+          @mousedown=${(event: MouseEvent) => event.preventDefault()} @keydown=${this.#clearSearchKey}
+          @click=${this.#resetSearch}>${glyph(paths.close)}</button>` : nothing}
       </div>
       ${view.emptyBeforeActions || !first ? html`<p class="empty" role="status">
         ${glyph(searching ? paths.search : paths.empty)}

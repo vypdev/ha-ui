@@ -351,6 +351,45 @@ test('uses the HA field, search and row sizes in the compact sheet and desktop p
   }
 });
 
+test.each([[1280, 840], [390, 723], [412, 828], [412, 514]])(
+  'registry search clear follows HA pointer and keyboard behavior at %i × %i', async (width, height) => {
+    const states = [
+      entityPickerState({label: 'Entity', value: 'light.lab', options: [{id: 'light.lab', label: 'Laboratory'}]}),
+      areaPickerState({label: 'Area', value: 'lab', options: [{id: 'lab', label: 'Laboratory'}], allowAddArea: true}),
+      iconPickerState({label: 'Icon', value: 'mdi:lab-flask', options: [{id: 'mdi:lab-flask', label: 'Laboratory flask', iconPath}]}),
+    ];
+    for (const state of states) {
+      const element = await mount(state, width, height);
+      const root = element.shadowRoot!;
+      const requests = vi.fn();
+      element.addEventListener('ha-picker-request', requests);
+      await page.elementLocator(root.querySelector('.trigger')!).click();
+      await element.updateComplete;
+      const input = page.elementLocator(root.querySelector('input')!);
+      await input.fill('lab');
+      await page.elementLocator(root.querySelector('.search-clear')!).click();
+      await element.updateComplete;
+      expect((input.element() as HTMLInputElement).value).toBe('');
+      expect(root.querySelector('.panel')).not.toBeNull();
+      expect(root.activeElement).toBe(input.element());
+
+      await input.fill('lab');
+      root.querySelector<HTMLButtonElement>('.search-clear')!.focus();
+      await userEvent.keyboard('{Enter}');
+      await element.updateComplete;
+      expect(root.querySelector('.panel')).toBeNull();
+      expect(root.activeElement).toBe(root.querySelector('.trigger'));
+      expect(element.state?.value).toBe(state.value);
+      expect(requests).not.toHaveBeenCalled();
+
+      await page.elementLocator(root.querySelector('.trigger')!).click();
+      await element.updateComplete;
+      expect(root.querySelector('input')?.value).toBe('');
+      element.remove();
+    }
+  },
+);
+
 function touch(target: Element, type: string, time: number, x: number, y: number, contacts = 1, cancelable = true) {
   const points = Array.from({length: contacts}, (_, index) =>
     new Touch({identifier: index, target, clientX: x + index * 10, clientY: y}));
