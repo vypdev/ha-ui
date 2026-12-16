@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-16",
+  "scope": "Search-clear keyboard and pointer behavior for entity, area, and icon pickers",
+  "reference": {
+    "surface": "Authenticated current Home Assistant device editor, area picker, Google Chrome in the Efra profile",
+    "viewports": [
+      "desktop",
+      "390x723",
+      "412x828",
+      "412x514"
+    ],
+    "keyboard": "After filtering, Tab focuses Clear. Enter closes the picker and returns focus to the selected area field without changing its value.",
+    "pointer": "Clicking Clear removes the query, restores focus to the search input, and keeps the picker open.",
+    "dataChanges": "None; the device editor was not saved."
+  },
+  "library": {
+    "surface": "Area picker Storybook story in installed Google Chrome",
+    "viewports": [
+      "desktop",
+      "390x723",
+      "412x828",
+      "412x514"
+    ],
+    "keyboard": "Tab focuses Clear search. Enter closes the picker and restores focus to the Area Kitchen trigger at all four viewports.",
+    "pointer": "Clicking Clear search on the 412x514 sheet removes the query, restores search focus, and keeps the sheet open."
+  },
+  "automatedCoverage": "Browser cases exercise entity, area, and icon pickers at all four viewports; the packed framework consumer exercises icon picker keyboard behavior across React, Vue, Angular, and Svelte.",
+  "limits": [
+    "The native pointer journey was observed on desktop and the library pointer journey was repeated on a compact sheet.",
+    "Space activation of the search-clear button was not compared with Home Assistant.",
+    "The Chrome DPR1 search-corner raster and forced-color raster parity remain pending under issue #95."
+  ]
+}

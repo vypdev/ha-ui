@@ -121,9 +121,11 @@ Home and End reach the first and last available options. Page Up and Page Down s
 keyboard focus in the search field. Enter selects the active or sole enabled
 option. In entity, area and icon pickers with several options, it also confirms
 the accepted option if it follows the first row and no option is active.
-Escape closes. Clearing the search preserves the accepted selection and
-returns focus to the search input. Long entity, area and icon lists scroll
-back to the accepted option.
+Escape closes. Clicking the search-clear control preserves the accepted
+selection and returns focus to the search input. In entity, area and icon
+pickers, activating that control with Enter closes the surface and restores
+focus to the field, matching the native keyboard behavior. Long entity, area
+and icon lists scroll back to the accepted option.
 An empty catalog and a query with zero matches show distinct status messages.
 Entity and area pickers use the Home Assistant messages in English, Spanish
 and Arabic. In an entity or area `labels.noMatches` message, `{term}` shows
