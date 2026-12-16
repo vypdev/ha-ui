@@ -959,16 +959,16 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     const historyTrigger=history.locator('#trigger');
     await historyTrigger.click();
     const historyDialog=history.getByRole('dialog',{name:'Seleccionar intervalo de fechas'});
-    assert.equal(await historyDialog.getAttribute('data-mode'),'anchored');
-    assert.equal(await historyDialog.locator('.surface').evaluate(surface=>surface.getBoundingClientRect().left),8);
+    assert.equal(await historyDialog.getAttribute('data-mode'),'sheet');
+    assert.equal(await historyDialog.locator('.surface').evaluate(surface=>surface.getBoundingClientRect().left),0);
     await page.setViewportSize({width:412,height:514});
-    assert.equal(await historyDialog.evaluate(dialog=>dialog.scrollHeight>dialog.clientHeight),true);
-    await historyDialog.evaluate(dialog=>{dialog.scrollTop=dialog.scrollHeight;});
+    assert.equal(await historyDialog.locator('.surface').evaluate(surface=>surface.scrollHeight>surface.clientHeight),true);
+    await historyDialog.locator('.surface').evaluate(surface=>{surface.scrollTop=surface.scrollHeight;});
     await page.waitForFunction(()=>(document.querySelector('vyp-ha-date-range-field')?.shadowRoot?.querySelector('footer')?.getBoundingClientRect().bottom??Infinity)<=innerHeight+1);
     await historyDialog.getByRole('button',{name:'Cancelar',exact:true}).click();
     await historyDialog.waitFor({state:'hidden'});
     assert.equal(await historyTrigger.evaluate(trigger=>(trigger.getRootNode() as ShadowRoot).activeElement===trigger),true);
-    const historyRangeMobile={anchoredAt390:true,scrollableAt412x514:true,cancelRestoresFocus:true};
+    const historyRangeMobile={sheetAt390:true,scrollableAt412x514:true,cancelRestoresFocus:true};
     await page.setViewportSize({width:360,height:760});
 
     await visit(page,origin,'tables-data-table--compact','&globals=locale:es;theme:dark;width:narrow;motion:reduced');

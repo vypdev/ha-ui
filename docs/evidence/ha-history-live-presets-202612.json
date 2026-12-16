@@ -1,7 +1,7 @@
 {
   "issue": 120,
   "reference": "Authenticated Home Assistant History page in Efra's Google Chrome on macOS, observed 2026-12-16 with the Europe/Madrid time zone. The private remote address is intentionally omitted.",
-  "candidate": "Local Storybook History Toolbar on the current Core source build. Its reproducible 2024 fixture was temporarily supplied with the observed 2026 app-owned range, today and presets in the browser; the story was reloaded afterward.",
+  "candidate": "Local Storybook History Toolbar on the corrected Core source build. Its reproducible 2024 fixture was temporarily supplied with the observed 2026 app-owned range, today and presets in the browser; the story was reloaded afterward.",
   "viewportCssPixels": [390, 723],
   "relativeAnchorLocal": "2026-12-16 16:09:29.198",
   "nativePresets": [
@@ -23,11 +23,11 @@
     "matchingAcceptedValues": 30,
     "matchingNativeCaptions": 30,
     "chromeMobile": [
-      {"viewport": [390, 723], "presetsChecked": 10, "matchingRequests": 10, "matchingAcceptedValues": 10, "matchingNativeCaptions": 10},
-      {"viewport": [412, 828], "presetsChecked": 10, "matchingRequests": 10, "matchingAcceptedValues": 10, "matchingNativeCaptions": 10, "panelMode": "anchored", "panelCssRect": [8, 49, 380, 680.796875]},
-      {"viewport": [412, 514], "presetsChecked": 10, "matchingRequests": 10, "matchingAcceptedValues": 10, "matchingNativeCaptions": 10, "panelMode": "anchored", "panelCssRect": [8, 49, 380, 680.796875], "dialogScrollTopForVisibleFooter": 216, "footerBottomCssPixels": 512.796875}
+      {"viewport": [390, 723], "presetsChecked": 10, "matchingRequests": 10, "matchingAcceptedValues": 10, "matchingNativeCaptions": 10, "panelMode": "sheet", "nativeAndCandidateCssRect": [0, 72.3046875, 390, 650.6953125]},
+      {"viewport": [412, 828], "presetsChecked": 10, "matchingRequests": 10, "matchingAcceptedValues": 10, "matchingNativeCaptions": 10, "panelMode": "sheet", "nativeAndCandidateCssRect": [0, 149.203125, 412, 678.796875]},
+      {"viewport": [412, 514], "presetsChecked": 10, "matchingRequests": 10, "matchingAcceptedValues": 10, "matchingNativeCaptions": 10, "panelMode": "sheet", "nativeAndCandidateCssRect": [0, 51.40625, 412, 462.59375], "candidateSurfaceScrollHeightAndClientHeight": [679, 463]}
     ]
   },
-  "change": "The History toolbar caption now displays hour and minute even when app-owned range endpoints contain seconds or milliseconds. The value and ha-date-range-request keep their full precision. Regular field captions still display the supplied precision.",
-  "limits": "All ten observed native presets were replayed in the candidate at three Chrome mobile viewports. The remaining locale, theme, direction, browser-engine and integration-context matrix for issue #120 remains open. Browser viewport emulation substitutes for physical devices; VoiceOver and the separate Chip focus pixel are excluded."
+  "change": "The History toolbar caption displays hour and minute even when app-owned endpoints contain seconds or milliseconds. Values and ha-date-range-request keep full precision. The compact History picker uses the native bottom sheet at the three requested Chrome viewports; desktop remains anchored.",
+  "limits": "All ten observed native presets were replayed in the corrected candidate at three verified Chrome mobile viewports. The sheet geometry matches the live native panel, but theme colors were not matched for an unmasked raster comparison. The remaining locale, theme, direction, browser-engine and integration-context matrix for issue #120 remains open. Browser viewport emulation substitutes for physical devices; VoiceOver and the separate Chip focus pixel are excluded."
 }
