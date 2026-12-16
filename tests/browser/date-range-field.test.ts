@@ -151,6 +151,25 @@ test('uses the History toolbar order, logical anchoring and a tablet preset colu
   expect(getComputedStyle(shadow(field).querySelector('.picker')!).paddingBlockStart).toBe('0px');
 });
 
+test('exposes History preset rows as action buttons even when their range is current', async () => {
+  const preset = {id: 'today', label: 'Hoy', value: seed};
+  const {field} = await mount({appearance: 'toolbar', presets: [preset]});
+  await click(field, '#trigger');
+  const action = button(field, '.preset');
+  expect(action.getAttribute('aria-pressed')).toBeNull();
+  expect(getComputedStyle(action).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+  field.parentElement?.remove();
+  for (const [width, height] of [[390, 723], [412, 828], [412, 514]]) {
+    await page.viewport(width, height);
+    const {field: compact} = await mount({appearance: 'toolbar', presets: [preset]});
+    await click(compact, '#trigger');
+    expect(shadow(compact).querySelector('dialog')?.dataset.mode).toBe('sheet');
+    const chip = shadow(compact).querySelector<HTMLElement & {state: {selected: boolean}}>('vyp-ha-chip');
+    expect(chip?.state.selected).toBe(false);
+    compact.parentElement?.remove();
+  }
+});
+
 test('scrolls the complete History sheet below its native 90vh cap', async () => {
   const timed = dateRangeValue({start: {date: '2024-02-28', time: '08:05'}, end: {date: '2024-03-01', time: '16:50'}})!;
   const presets = Array.from({length: 10}, (_, index) => ({id: `preset-${index}`, label: `Preset ${index}`, value: timed}));

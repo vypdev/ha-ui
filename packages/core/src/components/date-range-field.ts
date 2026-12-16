@@ -387,13 +387,13 @@ export class HaDateRangeField extends LitElement {
           ${presets.length === 0 ? nothing : html`<div class="presets" part="presets" role="group" aria-label=${labels.presets}>
             <div class="preset-list" @keydown=${toolbar ? this.#presetKey : nothing}>${repeat(rows, ({preset}) => preset.id, row => {
               const {preset, disabled} = row;
-              return html`<button type="button" class="preset" aria-pressed=${String(selected(preset))} ?disabled=${disabled}
+              return html`<button type="button" class="preset" aria-pressed=${toolbar ? nothing : String(selected(preset))} ?disabled=${disabled}
                 tabindex=${toolbar ? (row === activePreset ? 0 : -1) : nothing}
                 @focus=${toolbar ? () => {picker.activePreset = preset.id; this.requestUpdate();} : nothing}
                 @click=${() => this.#preset(preset)}>${preset.label}</button>`;
             })}</div>
             <div class="preset-chips">${repeat(rows, ({preset}) => preset.id, ({preset, disabled}) => html`<vyp-ha-chip
-              .state=${chipState({id: preset.id, label: preset.label, kind: 'filter', selected: selected(preset), disabled})}
+              .state=${chipState({id: preset.id, label: preset.label, kind: 'filter', selected: toolbar ? false : selected(preset), disabled})}
               @ha-chip-request=${(event: Event) => {event.stopPropagation(); this.#preset(preset);}}></vyp-ha-chip>`)}</div>
           </div>`}
           <div class="range" part="calendar">
