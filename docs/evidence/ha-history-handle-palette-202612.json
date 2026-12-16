@@ -1,0 +1,47 @@
+{
+  "issue": 120,
+  "date": "2026-12-16",
+  "base": "fc785afd4b056a84f53a282e3d6e20fe638f9030",
+  "reference": "Authenticated current Home Assistant History in Efra's Google Chrome 159 on macOS",
+  "candidate": "Static Storybook History Toolbar built from the managed issue branch with the catalog palette change",
+  "inputs": "Dark Spanish LTR; 2026-12-16 22:00 to 2026-12-17 01:00; DPR 1; both tabs set to each requested CSS viewport; native cyan primary/on-primary tokens supplied to the candidate through temporary tab-local overrides, without overriding its RGB primary-text token",
+  "finding": "The catalog dark palette omitted --rgb-primary-text-color, so the shared mobile sheet handle fell back to rgba(20,20,20,.12). Native HA publishes 225,225,225 and paints rgba(225,225,225,.12). The Core component already uses the HA token. Add the exact light and dark RGB primary-text values from packages/core/styles/theme.css to the Storybook palette.",
+  "method": "Lossless CDP Page.captureScreenshot PNGs. For each viewport, compare unmasked RGB pixels from the first whole CSS pixel inside the sheet top through the viewport bottom. In the same live Storybook page, remove only --rgb-primary-text-color from the catalog frame for the before capture, then restore it for the source capture. Compare a centered 42x12 handle clip separately. Neither HA selection nor Storybook values were saved; temporary tabs and viewport overrides were closed.",
+  "profiles": [
+    {
+      "viewport": [390, 723],
+      "fullCropPixels": 253500,
+      "changedBefore": 5614,
+      "changedWithPalette": 5502,
+      "aboveSixBefore": 2232,
+      "aboveSixWithPalette": 2114,
+      "handleClipChangedBefore": 200,
+      "handleClipChangedWithPalette": 88,
+      "handleClipMaxDeltaWithPalette": 12
+    },
+    {
+      "viewport": [412, 828],
+      "fullCropPixels": 279336,
+      "changedBefore": 853,
+      "changedWithPalette": 693,
+      "aboveSixBefore": 653,
+      "aboveSixWithPalette": 493,
+      "handleClipChangedBefore": 160,
+      "handleClipChangedWithPalette": 0,
+      "handleClipMaxDeltaWithPalette": 0
+    },
+    {
+      "viewport": [412, 514],
+      "fullCropPixels": 190344,
+      "changedBefore": 7662,
+      "changedWithPalette": 7550,
+      "aboveSixBefore": 3865,
+      "aboveSixWithPalette": 3747,
+      "handleClipChangedBefore": 200,
+      "handleClipChangedWithPalette": 88,
+      "handleClipMaxDeltaWithPalette": 12
+    }
+  ],
+  "sourceValidation": "pnpm check, CI=true pnpm storybook:build and pnpm test:storybook passed (17/17). The built source inherited --rgb-primary-text-color: 225, 225, 225 in dark mode and painted the handle with rgba(225,225,225,.12). Its centered handle PNG was byte-identical to the test-only token injection at all three viewports; at 412x828 it was also byte-identical to native HA. Removing/restoring this token changed exactly 160 pixels in each full candidate crop.",
+  "limits": "Only dark Spanish Chrome mobile raster was compared against live HA here. At 390x723 and 412x514 the remaining 88 changed handle pixels are subpixel edge paint with matching dimensions and computed color. A repeated restored 412x514 capture changed 17 RGB pixels from the first source capture, maximum channel delta 6 and none above 6. The Storybook host behind rounded corners differs from native HA. This fixture change does not alter the distributed Core or adapters and does not complete the desktop, alternate locale/theme/browser or authenticated Ingress acceptance for #120."
+}
