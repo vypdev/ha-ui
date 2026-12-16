@@ -130,9 +130,9 @@ test('uses the History toolbar order, logical anchoring and a tablet preset colu
   await userEvent.keyboard('{Escape}');
   await page.viewport(768, 900);
   await click(field, '#trigger');
-  expect(shadow(field).querySelector('dialog')?.dataset.mode).toBe('anchored');
+  expect(shadow(field).querySelector('dialog')?.dataset.mode).toBe('sheet');
   expect(surfaceShadow()).toBe('rgb(1, 2, 3) 0px 0px 3px 0px');
-  expect(shadow(field).querySelector('.presets')?.getBoundingClientRect().width).toBeCloseTo(141, 0);
+  expect(getComputedStyle(shadow(field).querySelector('.preset-list')!).display).toBe('flex');
   const presetStyle = getComputedStyle(shadow(field).querySelector('.preset')!);
   expect([presetStyle.paddingInlineStart, presetStyle.paddingInlineEnd, presetStyle.letterSpacing]).toEqual(['16px', '16px', 'normal']);
   expect(getComputedStyle(shadow(field).querySelector('.preset-list')!).paddingBlockStart).toBe('0px');
@@ -163,14 +163,58 @@ test('exposes History preset rows as action buttons even when their range is cur
     await page.viewport(width, height);
     const {field: compact} = await mount({appearance: 'toolbar', presets: [preset]});
     await click(compact, '#trigger');
-    expect(shadow(compact).querySelector('dialog')?.dataset.mode).toBe('anchored');
+    expect(shadow(compact).querySelector('dialog')?.dataset.mode).toBe('sheet');
     const chip = shadow(compact).querySelector<HTMLElement & {state: {selected: boolean}}>('vyp-ha-chip');
     expect(chip?.state.selected).toBe(false);
     compact.parentElement?.remove();
   }
 });
 
-test('keeps the complete anchored History panel scrollable below a short viewport', async () => {
+test('accepts the ten observed History presets with full values and minute-only captions at Chrome mobile widths', async () => {
+  const observed = [
+    ['today', 'Hoy', '2026-12-16 00:00:00.000', '2026-12-16 23:59:59.999', '16 dic, 00:00 – 16 dic, 23:59'],
+    ['yesterday', 'Ayer', '2026-12-15 00:00:00.000', '2026-12-15 23:59:59.999', '15 dic, 00:00 – 15 dic, 23:59'],
+    ['this_week', 'Esta semana', '2026-12-14 00:00:00.000', '2026-12-20 23:59:59.999', '14 dic, 00:00 – 20 dic, 23:59'],
+    ['this_month', 'Este mes', '2026-12-01 00:00:00.000', '2026-12-31 23:59:59.999', '1 dic, 00:00 – 31 dic, 23:59'],
+    ['this_year', 'Este año', '2026-01-01 00:00:00.000', '2026-12-31 23:59:59.999', '1 ene, 00:00 – 31 dic, 23:59'],
+    ['now-1h', 'Última hora', '2026-12-16 15:09:29.198', '2026-12-16 16:09:29.198', '16 dic, 15:09 – 16 dic, 16:09'],
+    ['now-12h', 'Últimas 12 horas', '2026-12-16 04:09:29.198', '2026-12-16 16:09:29.198', '16 dic, 04:09 – 16 dic, 16:09'],
+    ['now-24h', 'Últimas 24 horas', '2026-12-15 16:09:29.198', '2026-12-16 16:09:29.198', '15 dic, 16:09 – 16 dic, 16:09'],
+    ['now-7d', 'Últimos 7 días', '2026-12-09 16:09:29.198', '2026-12-16 16:09:29.198', '9 dic, 16:09 – 16 dic, 16:09'],
+    ['now-30d', 'Últimos 30 días', '2026-11-16 16:09:29.198', '2026-12-16 16:09:29.198', '16 nov, 16:09 – 16 dic, 16:09'],
+  ] as const;
+  const point = (raw: string) => {
+    const [date, time] = raw.split(' ');
+    return {date, time};
+  };
+  const presets = observed.map(([id, label, start, end]) => ({id, label,
+    value: dateRangeValue({start: point(start), end: point(end)})!}));
+  for (const [width, height] of [[390, 723], [412, 828], [412, 514]]) {
+    await page.viewport(width, height);
+    const {field, form} = await mount({appearance: 'toolbar', timePicker: true, today: '2026-12-16', presets}, presets[0].value);
+    const requests: Array<{reason: string; presetId?: string; value: DateRangeValue}> = [];
+    field.addEventListener('ha-date-range-request', event => {requests.push(event.detail); field.value = event.detail.value;});
+    for (const [index, [id, label, , , caption]] of observed.entries()) {
+      await click(field, '#trigger');
+      expect(shadow(field).querySelector('dialog')?.dataset.mode).toBe('sheet');
+      expect(getComputedStyle(shadow(field).querySelector('.preset-list')!).display).toBe('none');
+      const strip = shadow(field).querySelector<HTMLElement>('.preset-chips')!;
+      expect(getComputedStyle(strip).display).toBe('flex');
+      const chip = strip.querySelectorAll<HTMLElement>('vyp-ha-chip')[index];
+      expect(chip.shadowRoot?.querySelector('.label')?.textContent).toBe(label);
+      chip.scrollIntoView({block: 'nearest', inline: 'center'});
+      await userEvent.click(chip.shadowRoot!.querySelector<HTMLButtonElement>('button')!);
+      await field.updateComplete;
+      expect(requests.at(-1)).toEqual({reason: 'preset', presetId: id, value: presets[index].value});
+      expect(field.value).toEqual(presets[index].value);
+      expect(new FormData(form).get('window')).toBe(dateRangeFormValue(presets[index].value));
+      expect(button(field, '#trigger').textContent?.replace(/\s+/gu, ' ').trim()).toBe(caption);
+    }
+    form.remove();
+  }
+});
+
+test('keeps the complete History sheet scrollable below a short viewport', async () => {
   const timed = dateRangeValue({start: {date: '2024-02-28', time: '08:05'}, end: {date: '2024-03-01', time: '16:50'}})!;
   const presets = Array.from({length: 10}, (_, index) => ({id: `preset-${index}`, label: `Preset ${index}`, value: timed}));
   for (const [width, height] of [[390, 723], [412, 514]]) {
@@ -180,13 +224,13 @@ test('keeps the complete anchored History panel scrollable below a short viewpor
     const dialog = shadow(field).querySelector<HTMLDialogElement>('dialog')!;
     const surface = shadow(field).querySelector<HTMLElement>('.surface')!;
     const bounds = surface.getBoundingClientRect();
-    expect(dialog.dataset.mode).toBe('anchored');
-    expect(bounds.left).toBe(8);
-    expect(bounds.height).toBeGreaterThan(height * .9);
-    if (bounds.bottom > height) {
-      expect(dialog.scrollHeight).toBeGreaterThan(dialog.clientHeight);
+    expect(dialog.dataset.mode).toBe('sheet');
+    expect(bounds.left).toBe(0);
+    expect(bounds.bottom).toBeCloseTo(height, 0);
+    expect(bounds.height).toBeLessThanOrEqual(height * .9 + 1);
+    if (surface.scrollHeight > surface.clientHeight) {
       await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
-      dialog.scrollTop = 1000;
+      surface.scrollTop = surface.scrollHeight;
       await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
       expect(shadow(field).querySelector('footer')!.getBoundingClientRect().bottom).toBeLessThanOrEqual(height + 1);
     }
@@ -194,29 +238,6 @@ test('keeps the complete anchored History panel scrollable below a short viewpor
     expect(shadow(field).activeElement).toBe(trigger);
     expect(new FormData(form).get('window')).toBe(dateRangeFormValue(timed));
     form.remove();
-  }
-});
-
-test('keeps the compact RTL History panel inset when viewport and zoom APIs are unavailable', async () => {
-  await page.viewport(390, 723);
-  const {field} = await mount({appearance: 'toolbar'});
-  field.dir = 'rtl';
-  await click(field, '#trigger');
-  const surface = shadow(field).querySelector<HTMLElement>('.surface')!;
-  const prototype = Object.getPrototypeOf(surface);
-  const viewportDescriptor = Object.getOwnPropertyDescriptor(window, 'visualViewport');
-  try {
-    Object.setPrototypeOf(surface, new Proxy(prototype, {
-      has(target, property) { return property === 'currentCSSZoom' ? false : property in target; },
-    }));
-    Object.defineProperty(window, 'visualViewport', {configurable: true, value: undefined});
-    window.dispatchEvent(new Event('resize'));
-    await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
-    expect(surface.getBoundingClientRect().right).toBeCloseTo(382, 0);
-  } finally {
-    Object.setPrototypeOf(surface, prototype);
-    if (viewportDescriptor) Object.defineProperty(window, 'visualViewport', viewportDescriptor);
-    else Reflect.deleteProperty(window, 'visualViewport');
   }
 });
 
@@ -273,7 +294,7 @@ test('focuses the anchored History dialog before tabbing into its presets', asyn
   expect(shadow(field).activeElement).toBe(trigger);
 });
 
-test('focuses the anchored History panel before its preset chips at mobile viewport sizes', async () => {
+test('focuses the History sheet before its preset chips at mobile viewport sizes', async () => {
   await page.viewport(390, 723);
   const {field, trigger} = await mount({appearance: 'toolbar', presets: [
     {id: 'today', label: 'Hoy', value: dates('2024-02-15', '2024-02-15')},
@@ -281,7 +302,7 @@ test('focuses the anchored History panel before its preset chips at mobile viewp
   for (const [width, height] of [[390, 723], [412, 828], [412, 514]]) {
     await page.viewport(width, height);
     await click(field, '#trigger');
-    expect(shadow(field).querySelector('dialog')?.dataset.mode).toBe('anchored');
+    expect(shadow(field).querySelector('dialog')?.dataset.mode).toBe('sheet');
     expect(shadow(field).activeElement?.className).toBe('surface');
     expect(shadow(field).querySelector('.day:focus-visible')).toBeNull();
     await userEvent.keyboard('{Tab}');
@@ -400,7 +421,7 @@ test('sizes the History popover from preset labels and realigns it while open', 
   expect(new FormData(form).get('window')).toBe(dateRangeFormValue(seed));
 });
 
-test('fits a long localized month and keeps the History popover aligned as it changes', async () => {
+test('fits a long localized month in the History popover and mobile sheet', async () => {
   await page.viewport(1280, 900);
   const preset = {id: 'today', label: 'Hoy', value: seed};
   const january = dates('2027-01-02', '2027-01-06');
@@ -425,8 +446,11 @@ test('fits a long localized month and keeps the History popover aligned as it ch
 
   field.state = config({appearance: 'toolbar', presets: [preset]});
   await field.updateComplete;
+  await userEvent.keyboard('{Escape}');
   await page.viewport(360, 760);
-  const table = surface.querySelector('table')!;
+  await click(field, '#trigger');
+  expect(shadow(field).querySelector('dialog')?.dataset.mode).toBe('sheet');
+  const table = shadow(field).querySelector('table')!;
   await expect.poll(() => table.getBoundingClientRect().width).toBe(280);
   await userEvent.keyboard('{Escape}');
   expect(shadow(field).activeElement).toBe(trigger);
