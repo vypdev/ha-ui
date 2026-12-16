@@ -393,7 +393,7 @@ export class HaDateRangeField extends LitElement {
                 @click=${() => this.#preset(preset)}>${preset.label}</button>`;
             })}</div>
             <div class="preset-chips">${repeat(rows, ({preset}) => preset.id, ({preset, disabled}) => html`<vyp-ha-chip
-              .state=${chipState({id: preset.id, label: preset.label, kind: 'filter', selected: selected(preset), disabled})}
+              .state=${chipState({id: preset.id, label: preset.label, kind: 'filter', selected: toolbar ? false : selected(preset), disabled})}
               @ha-chip-request=${(event: Event) => {event.stopPropagation(); this.#preset(preset);}}></vyp-ha-chip>`)}</div>
           </div>`}
           <div class="range" part="calendar">

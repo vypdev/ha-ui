@@ -165,7 +165,7 @@ test('exposes History preset rows as action buttons even when their range is cur
     await click(compact, '#trigger');
     expect(shadow(compact).querySelector('dialog')?.dataset.mode).toBe('sheet');
     const chip = shadow(compact).querySelector<HTMLElement & {state: {selected: boolean}}>('vyp-ha-chip');
-    expect(chip?.state.selected).toBe(true);
+    expect(chip?.state.selected).toBe(false);
     compact.parentElement?.remove();
   }
 });
