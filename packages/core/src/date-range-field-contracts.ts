@@ -237,7 +237,8 @@ export function formatDateRange(value: DateRange | null, state: DateRangeFieldSt
     const {hour, minute, second, millisecond, precision} = timeFieldParts(point.time);
     calendarDay.setUTCHours(hour, minute, second, millisecond);
     const time: Intl.DateTimeFormatOptions = {timeZone: 'UTC', hour: displayClock === 24 ? '2-digit' : 'numeric', hourCycle, minute: '2-digit',
-      second: precision === 'minute' ? undefined : '2-digit', fractionalSecondDigits: precision === 'millisecond' ? 3 : undefined};
+      second: toolbar || precision === 'minute' ? undefined : '2-digit',
+      fractionalSecondDigits: !toolbar && precision === 'millisecond' ? 3 : undefined};
     if (toolbar) return new Intl.DateTimeFormat(locale, {...date, ...time}).format(calendarDay);
     return `${new Intl.DateTimeFormat(locale, date).format(calendarDay)}, ${new Intl.DateTimeFormat(locale, time).format(calendarDay)}`;
   };
