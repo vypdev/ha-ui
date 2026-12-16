@@ -23,7 +23,10 @@ export class SelectionDialog implements ReactiveController {
    viewport?.addEventListener('resize',this.position,options);
    viewport?.addEventListener('scroll',this.position,options);
   }
-  for(const root of selectionScrollRoots(anchor))root.addEventListener('scroll',this.position,options);
+  for(const root of selectionScrollRoots(anchor))root.addEventListener('scroll',event=>{
+   // Scrolling the dialog moves its contents, not its anchor.
+   if(!dialog.contains(event.target as Node))this.position();
+  },options);
   // An appearance update can move an anchor without resizing the viewport or popup.
   const direction=new MutationObserver(this.position);
   for(const node of selectionAncestors(anchor)){
