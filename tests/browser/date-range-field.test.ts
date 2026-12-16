@@ -387,6 +387,56 @@ test('realigns the open History popover when its host changes reading direction'
   expect(shadow(field).activeElement).toBe(active);
 });
 
+test('preserves an open History time draft and focus through live appearance updates', async () => {
+  const original = dateRangeValue({start: {date: '2024-02-28', time: '08:05'},
+    end: {date: '2024-03-01', time: '16:50'}})!;
+  const current = {version: 1, revision: 0, locale: 'en-US', theme: 'light', direction: 'ltr'} as const;
+  for (const [width, height] of [[1280, 900], [390, 723], [412, 828], [412, 514]]) {
+    await page.viewport(width, height);
+    const {field, form, trigger} = await mount({appearance: 'toolbar', locale: 'en-US', timePicker: true}, original);
+    const appearance = mountAppearance(form, 'embedded', current);
+    const requests = vi.fn(event => {field.value = event.detail.value;});
+    field.addEventListener('ha-date-range-request', requests);
+    await click(field, '#trigger');
+    const dialog = shadow(field).querySelector('dialog')!;
+    expect(dialog.open).toBe(true);
+    expect(dialog.dataset.mode).toBe(width < 800 ? 'sheet' : 'anchored');
+    const time = shadow(field).querySelectorAll('vyp-ha-time-field')[1];
+    await time.updateComplete;
+    const minute = time.shadowRoot!.querySelector<HTMLInputElement>('#minute')!;
+    minute.focus();
+    minute.value = '51';
+    minute.dispatchEvent(new Event('change', {bubbles: true}));
+    await field.updateComplete;
+    expect(new FormData(form).get('window')).toBe(dateRangeFormValue(original));
+
+    appearance.update({version: 1, revision: 1, locale: 'es-ES', theme: 'dark', direction: 'rtl',
+      palette: {primary: '#0a6b80'}});
+    field.state = config({appearance: 'toolbar', locale: 'es-ES', timePicker: true});
+    await field.updateComplete;
+    await time.updateComplete;
+    expect(shadow(field).querySelector('dialog')).toBe(dialog);
+    expect(dialog.open).toBe(true);
+    expect(form.lang).toBe('es-ES');
+    expect(getComputedStyle(dialog).direction).toBe('rtl');
+    expect(getComputedStyle(field).getPropertyValue('--primary-color').trim()).toBe('#0a6b80');
+    expect(shadow(field).querySelector('.confirm')?.textContent?.trim()).toBe('Seleccionar');
+    expect(time.shadowRoot!.activeElement).toBe(minute);
+    expect(minute.value).toBe('51');
+    expect(requests).not.toHaveBeenCalled();
+    expect(new FormData(form).get('window')).toBe(dateRangeFormValue(original));
+
+    await click(field, '.confirm');
+    expect(requests).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({detail: {
+      reason: 'select', value: dateRangeValue({start: original.start, end: {...original.end, time: '16:51'}}),
+    }}));
+    expect(field.value?.end.time).toBe('16:51');
+    expect(shadow(field).activeElement).toBe(trigger);
+    appearance.dispose();
+    form.remove();
+  }
+});
+
 test('sizes the History popover from preset labels and realigns it while open', async () => {
   await page.viewport(1280, 900);
   const preset = {id: 'today', label: 'Today', value: seed};
