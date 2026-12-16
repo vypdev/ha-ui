@@ -1,0 +1,22 @@
+{
+  "issue": 120,
+  "date": "2026-12-16",
+  "browser": "Installed Google Chrome 159.0.8154.60 on macOS, Playwright channel chrome",
+  "command": "HA_UI_BROWSER_CHANNEL=chrome pnpm test:package",
+  "result": "19/19 packed consumer suites passed",
+  "coreArchiveSha256": "ff52110c51acfd1840ac2ee0d0e3d48487b7204235646599a13ea55e82a99999",
+  "contexts": ["standalone", "embedded same document", "separately served Ingress-style iframe"],
+  "viewportsCssPixels": [[390, 723], [412, 828], [412, 514]],
+  "historyCases": 9,
+  "checksPerCase": [
+    "The installed Core History toolbar opened the compact bottom sheet after the list/detail/editor journey.",
+    "Editing the end minute to 51 left the accepted form value unchanged while the dialog was open.",
+    "The app-owned appearance changed dark/es/RTL to light/en/LTR; the iframe received this snapshot through postMessage from its host.",
+    "The open dialog, focused minute input and draft 51 survived the appearance update.",
+    "Select accepted the range 2024-02-28 08:05 to 2024-03-01 10:51, closed the dialog and returned focus to the trigger.",
+    "The page retained no horizontal overflow."
+  ],
+  "frameworks": "The same packed test installed, compiled and exercised React, Vue, Svelte and Angular consumers; their Date Range form selection/reset checks passed separately from the nine hosting journeys.",
+  "receipt": "test-results/packed-reference-pages.json, generated locally and excluded from Git; the nine case summaries are reproduced in this file.",
+  "limits": "The package was built from a working tree with this test change, so the generated local receipt has sourceRevision null. CI on the PR will bind the same test to an exact commit. The iframe is an Ingress-style fixture, not an authenticated Home Assistant Supervisor Ingress session. These checks cover behavior, focus, form values and overflow; they do not establish native panel raster parity. No physical mobile or VoiceOver test was performed, and the separate Chip pixel remains deferred."
+}

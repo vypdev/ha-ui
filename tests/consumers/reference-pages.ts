@@ -2408,10 +2408,12 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
   const mobileContextHtml = join(source, 'mobile-context.html');
   await writeFile(mobileContextHtml, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Mobile reference context</title>
     <meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0}</style>
-    <button id="appearance" type="button">Change host appearance</button><div id="ha-host"><div id="configuration"></div><div id="neighbor"></div></div>
+    <button id="appearance" type="button">Change host appearance</button><button id="appearance-reset" type="button" hidden>Reset host appearance</button><div id="ha-host"><div id="configuration"></div><div id="neighbor"></div></div>
     <script type="module">
       import '@vypdev/ha-ui/fonts-roboto.css';
       import {receiveFrameAppearance} from '@vypdev/ha-ui/appearance';
+      import {dateRangeFieldState, dateRangeValue} from '@vypdev/ha-ui/date-range-field-contracts';
+      import {registerDateRangeField} from '@vypdev/ha-ui/date-range-field';
       import {mountConfiguration} from './configuration.ts';
       import {parseRoute, routeHref} from './model.ts';
       const query = new URLSearchParams(location.search);
@@ -2431,6 +2433,19 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
           else history.pushState(null, '', route);
         },
       });
+      registerDateRangeField();
+      const historyForm = document.createElement('form');
+      historyForm.id = 'history-form';
+      historyForm.hidden = true;
+      historyForm.style.cssText = 'position:fixed;top:8px;inset-inline-start:8px;z-index:1000';
+      const historyField = document.createElement('vyp-ha-date-range-field');
+      historyField.id = 'history-probe';
+      historyField.name = 'history';
+      historyField.state = dateRangeFieldState({label: 'History range', locale: 'en', today: '2024-02-28', appearance: 'toolbar', timePicker: true});
+      historyField.defaultValue = dateRangeValue({start: {date: '2024-02-28', time: '08:05'}, end: {date: '2024-03-01', time: '10:00'}});
+      historyField.addEventListener('ha-date-range-request', event => {historyField.value = event.detail.value;});
+      historyForm.append(historyField);
+      root.append(historyForm);
       const neighbor = document.querySelector('#neighbor');
       if (context === 'embedded') mountConfiguration(neighbor, {context: 'embedded', appearance: initial, deviceList: 'registry', save: async () => {}});
       else neighbor.remove();
@@ -2438,12 +2453,16 @@ export async function exerciseReferencePages(root: string, consumer: string, bro
       window.addEventListener('hashchange', () => app.show(parseRoute(location.hash), true));
       const update = snapshot => {
         app.updateAppearance(snapshot);
+        historyField.state = dateRangeFieldState({label: snapshot.locale === 'es' ? 'Intervalo de historial' : 'History range',
+          locale: snapshot.locale, today: '2024-02-28', appearance: 'toolbar', timePicker: true});
         root.dataset.appearanceRevision = String(snapshot.revision);
         if (context === 'embedded') host.setAttribute('data-vyp-ha-theme', snapshot.theme);
       };
       root.dataset.appearanceRevision = '0';
       document.querySelector('#appearance').addEventListener('click', () =>
         update({version: 1, revision: 1, theme: 'dark', locale: 'es', direction: 'rtl'}));
+      document.querySelector('#appearance-reset').addEventListener('click', () =>
+        update({version: 1, revision: 2, theme: 'light', locale: 'en', direction: 'ltr'}));
       const parentOrigin = query.get('parentOrigin');
       if (parentOrigin) receiveFrameAppearance(window, parentOrigin, update, code => {root.dataset.appearanceError = code;});
     </script></html>`);
