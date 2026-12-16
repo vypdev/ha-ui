@@ -9,7 +9,10 @@
   "method": "Lossless CDP Page.captureScreenshot PNGs. For each viewport, compare unmasked RGB pixels from the first whole CSS pixel inside the sheet top through the viewport bottom. In the same live Storybook page, remove only --rgb-primary-text-color from the catalog frame for the before capture, then restore it for the source capture. Compare a centered 42x12 handle clip separately. Neither HA selection nor Storybook values were saved; temporary tabs and viewport overrides were closed.",
   "profiles": [
     {
-      "viewport": [390, 723],
+      "viewport": [
+        390,
+        723
+      ],
       "fullCropPixels": 253500,
       "changedBefore": 5614,
       "changedWithPalette": 5502,
@@ -20,7 +23,10 @@
       "handleClipMaxDeltaWithPalette": 12
     },
     {
-      "viewport": [412, 828],
+      "viewport": [
+        412,
+        828
+      ],
       "fullCropPixels": 279336,
       "changedBefore": 853,
       "changedWithPalette": 693,
@@ -31,7 +37,10 @@
       "handleClipMaxDeltaWithPalette": 0
     },
     {
-      "viewport": [412, 514],
+      "viewport": [
+        412,
+        514
+      ],
       "fullCropPixels": 190344,
       "changedBefore": 7662,
       "changedWithPalette": 7550,
@@ -42,6 +51,36 @@
       "handleClipMaxDeltaWithPalette": 12
     }
   ],
-  "sourceValidation": "pnpm check, CI=true pnpm storybook:build and pnpm test:storybook passed (17/17). The built source inherited --rgb-primary-text-color: 225, 225, 225 in dark mode and painted the handle with rgba(225,225,225,.12). Its centered handle PNG was byte-identical to the test-only token injection at all three viewports; at 412x828 it was also byte-identical to native HA. Removing/restoring this token changed exactly 160 pixels in each full candidate crop.",
-  "limits": "Only dark Spanish Chrome mobile raster was compared against live HA here. At 390x723 and 412x514 the remaining 88 changed handle pixels are subpixel edge paint with matching dimensions and computed color. A repeated restored 412x514 capture changed 17 RGB pixels from the first source capture, maximum channel delta 6 and none above 6. The Storybook host behind rounded corners differs from native HA. This fixture change does not alter the distributed Core or adapters and does not complete the desktop, alternate locale/theme/browser or authenticated Ingress acceptance for #120."
+  "sourceValidation": "pnpm check, CI=true pnpm storybook:build and pnpm test:storybook passed (17/17) after both palette tokens. The built dark source inherited --rgb-primary-text-color: 225, 225, 225 and --ha-color-on-primary-normal: #37c8fd; its handle painted rgba(225,225,225,.12) and Cancelar computed rgb(55,200,253). The built 412x828 full-sheet PNG was byte-identical to the test-only footer-token injection. Earlier, the built handle PNG was byte-identical to the test-only RGB primary-text injection at all three viewports; at 412x828 that handle clip was also byte-identical to native HA. Removing/restoring only the RGB text token changed exactly 160 pixels in each full candidate crop.",
+  "limits": "Only dark Spanish Chrome mobile raster was compared against live HA here. At 390x723 and 412x514 the remaining 88 changed handle pixels are subpixel edge paint with matching dimensions and computed color. A repeated restored 412x514 capture changed 17 RGB pixels from the first source capture, maximum channel delta 6 and none above 6. The Storybook host behind rounded corners differs from native HA. This fixture change does not alter the distributed Core or adapters and does not complete the desktop, alternate locale/theme/browser or authenticated Ingress acceptance for #120. The footer measurement at 390x723 shows a reduction in pixels above six channel delta but not in total changed pixels; the footer is below the initial viewport at 412x514.",
+  "footerFinding": "Current HA dark History renders Cancelar through ha-button with --ha-color-on-primary-normal: #37c8fd. The catalog omitted that public theme token, so the Core date-range cancel button fell back to --primary-color: #009ac7. The computed button rectangles and 500-weight typography match; adding the native token addresses the color difference.",
+  "footerProbe": {
+    "viewport412x828": {
+      "fullCropChangedBefore": 693,
+      "fullCropChangedWithToken": 336,
+      "fullCropAboveSixBefore": 493,
+      "fullCropAboveSixWithToken": 201,
+      "cancelRegionChangedBefore": 360,
+      "cancelRegionChangedWithToken": 3,
+      "cancelRegionAboveSixBefore": 294,
+      "cancelRegionAboveSixWithToken": 2
+    },
+    "viewport390x723": {
+      "fullCropChangedBefore": 5502,
+      "fullCropChangedWithToken": 5503,
+      "fullCropAboveSixBefore": 2114,
+      "fullCropAboveSixWithToken": 2071,
+      "note": "Only the upper portion of the footer is visible. The total changed-pixel count does not improve at this height, while material channel differences decrease."
+    },
+    "viewport412x514": {
+      "nativeAndCandidateCancelRect": [
+        207.046875,
+        682.203125,
+        89.4140625,
+        40
+      ],
+      "note": "Both Cancelar buttons are below the 514px viewport; no visible raster change is claimed."
+    },
+    "method": "Test-only --ha-color-on-primary-normal injection on the candidate after matching dark/es/LTR, native range, cyan accents and DPR 1; lossless unmasked CDP PNG comparison. The token exists in the installed Core theme.css as #00639c in light mode and #37c8fd in dark mode."
+  }
 }
