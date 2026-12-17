@@ -271,6 +271,13 @@ export class HaPicker extends LitElement {
     [data-kind=entity] .detail[data-identifier] {
       font: var(--ha-font-size-xs, 10px)/var(--ha-line-height-normal, 1.6) var(--ha-font-family-code, monospace);
     }
+    [data-kind=entity] .domain-label {
+      flex: 0 1 auto; align-self: flex-end; max-inline-size: 30%; margin-block-end: var(--ha-space-3, 12px);
+      color: var(--vyp-ha-picker-domain-color, var(--secondary-text-color, var(--_context)));
+      font-size: var(--ha-font-size-s, 12px); font-weight: var(--ha-font-weight-normal, 400);
+      line-height: var(--ha-line-height-normal, 1.6);
+      overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    }
     .option[aria-disabled=true] {opacity: .55; cursor: not-allowed;}
     .option[aria-selected=true] {background: var(--_active);}
     .option[data-active]:not([aria-selected=true]) {
@@ -780,7 +787,8 @@ export class HaPicker extends LitElement {
       @mousedown=${(event: MouseEvent) => event.preventDefault()} @click=${() => this.#activate(row)}>
       ${option ? this.#leading(option, option.id) : glyph(paths.add)}
       <span class="copy"><span>${title}</span>${detail ? html`<span class="detail" ?data-identifier=${detail === option?.id}>${detail}</span>` : nothing}</span>
-      ${selectedOption && (kind === 'entity' || kind === 'color') ? glyph(paths.check) : nothing}
+      ${kind === 'entity' && option?.domainLabel ? html`<span class="domain-label">${option.domainLabel}</span>` : nothing}
+      ${selectedOption && kind === 'color' ? glyph(paths.check) : nothing}
     </div>`;
   }
 
