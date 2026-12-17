@@ -134,6 +134,7 @@ export class HaDateRangeField extends LitElement {
     .surface[data-toolbar] .month-name { margin-inline-start: min(48px, 30%); line-height: var(--ha-line-height-normal, 1.6); }
     .month-body { min-block-size: 294px; }
     .month-body .day { position: relative; z-index: 1; }
+    .surface[data-toolbar] .day { font-variant-numeric: tabular-nums; }
     .surface:not([data-toolbar]) .day[data-outside]:not([aria-pressed=true]) { color: var(--vyp-ha-text-secondary, var(--secondary-text-color, #595959)); }
     .surface[data-toolbar] .day[data-outside]:not([aria-pressed=true], :disabled) { opacity: var(--_vyp-ha-date-range-adjacent-day-opacity, .5); }
     /* Match Cally's inline day buttons in the narrow History sheet. */
