@@ -97,7 +97,7 @@ export function pickerIndex(state: PickerState): PickerIndex {
       const name = fold(option.label, locale);
       const description = fold(option.description, locale);
       return {option, id, name, description: kind === 'entity' && description === id ? '' : description,
-        floor: fold(option.floor ?? '', locale), group: fold(option.group, locale),
+        domainLabel: fold(option.domainLabel ?? '', locale), floor: fold(option.floor ?? '', locale), group: fold(option.group, locale),
         keywords: option.keywords.map(keyword => fold(keyword, locale))};
     }),
   };
@@ -161,10 +161,11 @@ export function pickerView(index: PickerIndex, value: string, custom?: PickerOpt
   const emptyBeforeActions = matches.length === 0 && (addArea || (index.kind !== 'icon' && custom !== undefined));
   if (custom && index.kind !== 'icon' && !matches.some(option => option.id === custom.id)) matches.push(custom);
   const rows: PickerRow[] = [], selectable: PickerSelectableRow[] = [];
-  const detailedRowHeight = index.kind === 'color' || index.kind === 'generic' ? 65.6 : 64;
+  const detailedRowHeight = index.kind === 'color' || index.kind === 'generic' || index.kind === 'entity' ? 65.6 : 64;
   let offset = 0, position = 0;
   const addOption = (option: PickerOption, meta?: Pick<PickerOptionRow, 'customIcon' | 'iconSection'>) => {
-    const height = option.floor ? 65.6 : option.description || option.unavailable ? detailedRowHeight : 48;
+    const baseHeight = option.floor ? 65.6 : option.description || option.unavailable ? detailedRowHeight : 48;
+    const height = baseHeight + (index.kind === 'entity' && rows.length > 0 && 'option' in rows[rows.length - 1] ? 1 : 0);
     const row = {option, offset, height, position: ++position, ...meta};
     rows.push(row);
     if (!option.disabled) selectable.push(row);

@@ -6,6 +6,7 @@ export interface PickerSearchEntry {
   readonly id: string;
   readonly name: string;
   readonly description: string;
+  readonly domainLabel: string;
   readonly floor: string;
   readonly group: string;
   readonly keywords: readonly string[];
@@ -35,6 +36,7 @@ const searchKeys: Record<SearchKind, FuseOptionKey<PickerSearchEntry>[]> = {
     {name: 'name', weight: 10},
     {name: 'keywords', weight: 8},
     {name: 'description', weight: 7},
+    {name: 'domainLabel', weight: 6},
     {name: 'group', weight: 6},
     {name: 'id', weight: 3},
   ],

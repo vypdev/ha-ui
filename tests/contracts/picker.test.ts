@@ -161,6 +161,18 @@ test('keeps the floor as searchable area metadata and validates it at the contra
   expect(() => genericPickerState({label: 'Item', options: [{id: 'utility', label: 'Utility', floor: 'Basement'}]})).toThrow(PickerInputError);
 });
 
+test('accepts a translated entity domain label and searches it without accepting it on other picker kinds', () => {
+  const state = entityPickerState({label: 'Entity', locale: 'en', options: [
+    {id: 'sensor.power', label: 'Power meter', description: 'Utility room', domainLabel: 'Energy meter'},
+  ]});
+  expect(state.options[0].domainLabel).toBe('Energy meter');
+  expect(optionRows(pickerIndex(state), 'energy meter').map(row => row.option.id)).toEqual(['sensor.power']);
+  for (const domainLabel of ['', 'Meter\n', null, 2, 'x'.repeat(97)]) {
+    expect(() => entityPickerState({label: 'Entity', options: [{id: 'sensor.power', label: 'Power', domainLabel}]})).toThrow(PickerInputError);
+  }
+  expect(() => areaPickerState({label: 'Area', options: [{id: 'utility', label: 'Utility', domainLabel: 'Sensor'}]})).toThrow(PickerInputError);
+});
+
 test('preserves application IDs and ordered supporting data for a generic picker', () => {
   const state = genericPickerState({label: 'Zona horaria', locale: 'es', value: 'Europe/Madrid', clearable: false, options: [
     {id: 'Europe/Madrid', label: 'Madrid', description: 'Hora central europea', keywords: ['CET']},
@@ -182,11 +194,11 @@ test('preserves application IDs and ordered supporting data for a generic picker
 test('matches IDs, names, context and aliases with locale folding and stable group order', () => {
   const index = pickerIndex(entityPickerState({label: 'Entidad', locale: 'es', options}));
   const view = pickerView(index, '');
-  expect(view).toMatchObject({count: 4, height: 288, rows: [
-    {group: 'Cocina', offset: 0}, {option: {id: 'sensor.energy'}, position: 1, offset: 32, height: 64},
-    {option: {id: 'light.cabinet'}, position: 2, offset: 96, height: 48},
-    {group: 'Despacho', offset: 144}, {option: {id: 'sensor.office'}, position: 3, offset: 176, height: 64},
-    {option: {id: 'sensor.other'}, position: 4, offset: 240, height: 48},
+  expect(view).toMatchObject({count: 4, height: 293.2, rows: [
+    {group: 'Cocina', offset: 0}, {option: {id: 'sensor.energy'}, position: 1, offset: 32, height: 65.6},
+    {option: {id: 'light.cabinet'}, position: 2, offset: 97.6, height: 49},
+    {group: 'Despacho', offset: 146.6}, {option: {id: 'sensor.office'}, position: 3, offset: 178.6, height: 65.6},
+    {option: {id: 'sensor.other'}, position: 4, offset: 244.2, height: 49},
   ]});
   expect(view.selectable.map(row => row.position)).toEqual([1, 3, 4]);
   expect(optionRows(index, '  ENERGIA  ').map(row => row.option.id)).toEqual(['sensor.office', 'sensor.energy']);

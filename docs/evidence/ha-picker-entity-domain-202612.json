@@ -1,0 +1,17 @@
+{
+  "issue": 95,
+  "date": "2026-12-17",
+  "reference": "Authenticated Home Assistant automation editor's Entity picker in Efra's Google Chrome on macOS; no household identifiers or instance URL are retained",
+  "candidate": "Source-built Storybook Entity picker in the same Chrome profile",
+  "scope": "Spanish LTR, selected two-line entity with a translated domain name, dark theme, DPR 1; viewport sizes in CSS pixels",
+  "finding": "The Core Entity picker drew a check mark on the accepted row, did not accept a translated domain name, and used a 64px detailed row. Home Assistant uses a selected fill without an end icon, shows the domain at the trailing edge, and uses a 66.59375px row after a divider. The Storybook dark palette used #ccc for --secondary-text-color while both the live host and the kit's standalone theme use #9b9b9b.",
+  "change": "Entity options accept domainLabel, render and search it; the accepted row omits the check mark. Entity row heights account for the two-line content and one-pixel divider. The Entity Storybook example supplies translated domain names and locale-sorted options and sets the domain-only color token to the live host's value. The standalone theme already supplies the live host's secondary-text-color.",
+  "method": "Compared the native picker in an unsaved automation draft and the Storybook Entity story in temporary Chrome tab groups. Selected an entity in each list and reopened it. Chrome DevTools viewport overrides applied the same dimensions to each tab; native row and domain positions were read from the DOM, as were the candidate positions and computed colors. The HA draft was closed without saving and the test tabs and viewport overrides were cleared.",
+  "profiles": [
+    {"viewport": [390, 723], "nativeSelectedRow": [0, 386.5, 390, 66.59375], "candidateSelectedRow": [0, 181.59375, 390, 66.59375], "nativeDomainOffset": [336.8046875, 35.3984375], "candidateDomainOffset": [336.8046875, 35.3984375]},
+    {"viewport": [412, 828], "nativeSelectedRow": [0, 439, 412, 66.59375], "candidateSelectedRow": [0, 181.59375, 412, 66.59375], "nativeDomainOffset": [358.8046875, 35.3984375], "candidateDomainOffset": [358.8046875, 35.3984375]},
+    {"viewport": [412, 514], "nativeSelectedRow": [0, 282, 412, 66.59375], "candidateSelectedRow": [0, 181.59375, 412, 66.59375], "nativeDomainOffset": [358.8046875, 35.3984375], "candidateDomainOffset": [358.8046875, 35.3984375]}
+  ],
+  "results": "Selected-row sizes and domain offsets matched exactly at all three viewports. Both selected rows kept aria-selected and had no trailing check. Native and candidate domain text both resolved to rgb(155, 155, 155); the candidate selected fill resolved to rgb(0, 23, 33).",
+  "limits": "The example uses a small synthetic entity catalog and generic icon paths, and its field sits at a different vertical page position than the HA automation editor. This comparison does not establish full-page raster parity, other languages/directions, installed-package Ingress parity, or a physical-mobile result. The separately tracked one-pixel Chip focus issue #87 remains deferred."
+}
