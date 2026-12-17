@@ -222,7 +222,7 @@ test('accepts the ten observed History presets with full values and minute-only 
 test('keeps the complete History sheet scrollable below a short viewport', async () => {
   const timed = dateRangeValue({start: {date: '2024-02-28', time: '08:05'}, end: {date: '2024-03-01', time: '16:50'}})!;
   const presets = Array.from({length: 10}, (_, index) => ({id: `preset-${index}`, label: `Preset ${index}`, value: timed}));
-  for (const [width, height] of [[390, 723], [412, 514]]) {
+  for (const [width, height] of [[390, 723], [412, 828], [412, 514]]) {
     await page.viewport(width, height);
     const {field, form, trigger} = await mount({appearance: 'toolbar', timePicker: true, presets}, timed);
     await userEvent.click(page.getByRole('button', {name: /Date range/}));
@@ -233,10 +233,12 @@ test('keeps the complete History sheet scrollable below a short viewport', async
     expect(bounds.left).toBe(0);
     expect(bounds.bottom).toBeCloseTo(height, 0);
     expect(bounds.height).toBeLessThanOrEqual(height * .9 + 1);
+    await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+    expect(dialog.hasAttribute('data-sheet-fade')).toBe(surface.scrollHeight > surface.clientHeight + 1);
     if (surface.scrollHeight > surface.clientHeight) {
-      await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
       surface.scrollTop = surface.scrollHeight;
       await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+      expect(dialog.hasAttribute('data-sheet-fade')).toBe(false);
       expect(shadow(field).querySelector('footer')!.getBoundingClientRect().bottom).toBeLessThanOrEqual(height + 1);
     }
     await userEvent.click(page.getByRole('button', {name: 'Cancelar', exact: true}));

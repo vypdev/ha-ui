@@ -26,7 +26,7 @@ The native form uses one named JSON entry containing the accepted pair. The empt
 
 Set `appearance: 'toolbar'` for the Home Assistant History layout. Previous and next flank the calendar button in keyboard order. The compact caption omits the year for dates in the current year. Supply `today` to fix the reference date across server and browser rendering. On desktop the calendar aligns to the button's inline start, and on tablets the bottom sheet keeps the preset column beside the calendar. The trigger retains the supplied field label in its accessible name. The default `appearance: 'field'` presents the labeled form control.
 
-The History bottom sheet occupies at most 90% of the viewport height. On shorter screens, the preset rail, calendar, time controls and footer scroll together so the footer remains reachable. The ordinary form appearance keeps its own sheet layout.
+The History bottom sheet occupies at most 90% of the viewport height. On shorter screens, the preset rail, calendar, time controls and footer scroll together so the footer remains reachable. An 8 px bottom fade indicates content below the visible region and clears at the scroll end. The ordinary form appearance keeps its own sheet layout.
 
 The shared calendar grid follows the History picker in Home Assistant frontend `20261125.5`: a 280 px table with 40 px columns, 42 px date rows, 12.25 px table text, 14 px weekday and date button text, and 1 px cell padding. The weekday color follows `--disabled-text-color` (`#bdbdbd` in the standalone light theme). Both date fields use these grid styles.
 
