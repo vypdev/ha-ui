@@ -260,17 +260,29 @@ also covers identifiers with an unknown namespace. HA gives those values no
 icon box, so their row text begins 32 px from the edge and their accepted
 field text begins 24 px from the field edge. The native MDI and HA icon
 prefixes retain the slot, and a matching supplied catalog path can paint its
-icon. The broader #95 entity, area, direction, browser and whole-panel
-acceptance remains open.
+icon. The full Icon catalog and genuine Ingress acceptance remain open in #95.
 The [current desktop icon comparison](evidence/ha-picker-desktop-icon-fade-202612.json)
 keeps the filtered popup list at its original height and retains the native
 8 px lower fade. In 24 desktop browser profiles, the unmasked whole-frame
 difference fell from 53,292 to 3,908 pixels; all Firefox and WebKit frames
 in the 60-profile matrix are exact. The three compact Chrome viewports keep
 their existing row, field, focus and selection geometry. Strict desktop
-Chromium raster, installed Chrome corner paint, Entity/Area comparisons and
-genuine Ingress remain open in #95.
-The same live comparison also isolated a forced-colors difference: HA outlines
+Chromium raster, installed Chrome corner paint, the full native Icon catalog
+and genuine Ingress remain open in #95.
+The [packed known-icon panel comparison](evidence/ha-picker-known-icon-full-panel-202612.json)
+aligns the two visible `mdi:abacus` rows after an exact search against Core
+2026.12.2/frontend 20261125.5. All 60 bundled-browser and 20 installed
+Google Chrome profiles accept the same ID, return focus and match field,
+search-input and custom-row bounds. Forty-six bundled whole frames are exact;
+all 36 bundled mobile custom rows are exact. In installed Chrome the 12
+custom rows at 390 × 723, 412 × 828 and 412 × 514 are exact, while no complete
+Chrome frame is. Repeated desktop Chrome reference captures changed by two
+or three pixels; the remaining focused-search border pixel can differ by up
+to 36 RGB levels. The dark desktop custom-row text differs only by one RGB
+level. This is a filtered known-ID journey, so the complete native MDI
+catalog, suggestions, unfiltered scrolling and authenticated Supervisor
+Ingress still require acceptance.
+An earlier live comparison also isolated a forced-colors difference: HA outlines
 every interactive icon row with a 2 px system-text border and 4 px radius.
 Applying that style to every entity, area and icon row made the two filtered
 icon rows [pixel-exact at 390 × 723 DPR 1](evidence/ha-picker-custom-icon-202612.json)
