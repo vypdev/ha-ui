@@ -21853,6 +21853,17 @@
     "verification": {"dateRangeBrowserTestsAfterModeCorrection": 18, "directChromePresetSelectionsAfterModeCorrection": 30, "matchingMobileSheetGeometry": 3, "desktopVerificationFromPreviousIncrement": {"dateRangeBrowserTests": 17, "dateFieldBrowserTests": 13, "staticCatalogChecks": 17, "compiledCatalogEngines": ["Chromium", "Firefox", "WebKit"]}},
     "remaining": "The current mobile sheet has matching outer geometry and accepted preset values, but its full unmasked raster has not been remeasured after this correction. The full locale, theme, direction and packed-consumer raster matrix remains open. Browser viewports stand in for physical devices; VoiceOver and the separate Chip focus pixel are excluded."
   },
+  "pickerCustomIconSlot20261217": {
+    "issue": "https://github.com/vypdev/ha-ui/issues/95",
+    "receipt": "ha-picker-custom-icon-slot-202612.json",
+    "native": "Home Assistant Core 2026.12.2, frontend 20261125.5, disposable authenticated loopback instance",
+    "correctedCoreArchiveSha256": "4dff8a13fa0b151efeaffa9a1d88935020889f80909bf47b5d14aa68a5eb6b72dd",
+    "unmaskedUnknownNamespaceRowMatrix": {"profiles": 60, "engines": ["Chromium", "Firefox", "WebKit"], "languages": ["es", "ar"], "themes": ["light", "dark"], "changedPixelsBefore": 78608, "changedPixelsAfter": 48, "exactProfilesAfter": 56},
+    "installedChromeMobile": {"profiles": 12, "viewportsCssPixels": [[390, 723], [412, 828], [412, 514]], "changedPixelsBefore": 15882, "changedPixelsAfter": 0},
+    "knownIconRegression": "Bare abacus retains the native blank slot; mdi:abacus paints the supplied icon path. Both custom rows are pixel exact in the checked Chrome mobile profile.",
+    "sourceValidation": {"typeCheck": "passed", "testFiles": 256, "tests": 3703, "coverageAllFourMetricsPercent": 100},
+    "remaining": "Issue #95 remains open for entity and area parity, full icon panel raster and genuine Ingress."
+  },
   "chipTrailingActionFocus": {
     "baselineRevision": "08bcaaf8857f84f46305b5eba222ea71002472a5",
     "baselineCoreArchiveSha256": "4f676a88b96b9fdae2706e2127795da2d5ef8fc78fb6c6976e112f8199032403",

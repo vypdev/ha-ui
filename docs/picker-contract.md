@@ -222,10 +222,16 @@ without horizontal overflow in both schemes.
 The [live icon comparison](evidence/ha-picker-custom-icon-202612.json) matches
 the dark Spanish desktop popup and unfiltered Chrome mobile sheets when their
 public icon paths, labels, fonts and theme are identical. In a filtered icon
-search, the native custom-value row reserves a 24 px icon slot. The kit now
-uses the same slot, placing its text 56 px from the row edge; this row has an
-exact raster match at all three compact Chrome viewports. The broader #95
-theme, direction, browser and whole-panel acceptance remains open.
+search for a bare name such as `abacus`, the native custom-value row reserves
+a 24 px icon slot. The kit uses the same slot, placing its text 56 px from the
+row edge; this row has an exact raster match at all three compact Chrome
+viewports. A later [current Core comparison](evidence/ha-picker-custom-icon-slot-202612.json)
+also covers identifiers with an unknown namespace. HA gives those values no
+icon box, so their row text begins 32 px from the edge and their accepted
+field text begins 24 px from the field edge. The native MDI and HA icon
+prefixes retain the slot, and a matching supplied catalog path can paint its
+icon. The broader #95 entity, area, direction, browser and whole-panel
+acceptance remains open.
 The same live comparison also isolated a forced-colors difference: HA outlines
 every interactive icon row with a 2 px system-text border and 4 px radius.
 Applying that style to every entity, area and icon row made the two filtered

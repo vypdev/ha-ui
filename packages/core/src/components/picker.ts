@@ -108,6 +108,7 @@ export class HaPicker extends LitElement {
       display: flex; gap: var(--ha-space-2, 8px); align-items: center; align-self: stretch; flex: 1 1 auto;
       min-inline-size: 0; padding-inline-start: var(--ha-space-4, 16px); text-align: start;
     }
+    [data-kind=icon] .trigger[data-custom-no-icon] {padding-inline-start: 24px;}
     .trigger:focus-visible {outline: none;}
     .trigger:disabled {opacity: 1;}
     :is([data-kind=entity], [data-kind=area], [data-kind=icon]) .trigger:disabled {opacity: .5;}
@@ -264,6 +265,7 @@ export class HaPicker extends LitElement {
       display: flex; align-items: center; gap: var(--ha-space-4, 16px);
       cursor: pointer;
     }
+    [data-kind=icon] .option[data-custom-no-icon] {padding-inline-start: 32px;}
     /* Match the native virtual icon rows when the popup starts on a fractional pixel. */
     [data-kind=icon] .popup .option {transform: translateY(0);}
     [data-kind=entity] .option > svg:first-child {margin-inline: 4px;}
@@ -768,12 +770,19 @@ export class HaPicker extends LitElement {
     return glyph(option?.iconPath ?? paths[kind]);
   }
 
+  #customIconHasSlot(id: string) {
+    return !id.includes(':') || ['mdi', 'hass', 'hassio', 'hademo'].includes(id.split(':', 1)[0]!);
+  }
+
   #paint(row: PickerRow, selected: string | null, active: PickerSelectableRow | undefined, count: number) {
     const {labels, kind} = this.#state!;
     if ('group' in row) return html`<div class="group-title" aria-hidden="true" ?data-icon-section=${row.iconSection !== undefined}>${row.iconSection
       ? labels[row.iconSection] : row.group}</div>`;
     const addArea = 'suggestedName' in row;
+    const customIcon = !addArea && !!row.customIcon;
     const option = addArea ? undefined : row.option;
+    const customPath = customIcon ? this.#state!.options.find(entry => entry.id.toLowerCase() === option!.id.toLowerCase())?.iconPath : undefined;
+    const customNoIcon = customIcon && !customPath && !this.#customIconHasSlot(option!.id);
     const groupLabel = !addArea && row.iconSection ? labels[row.iconSection] : option?.group;
     const title = addArea ? (row.suggestedName === null ? labels.addArea :
       labels.addAreaSuggestion!.replace('{name}', () => row.suggestedName!)) : row.option.label;
@@ -783,9 +792,9 @@ export class HaPicker extends LitElement {
     const {position} = row;
     return html`<div class="option" part="option" role="option" id=${`option-${position}`} aria-posinset=${position} aria-setsize=${count}
       aria-selected=${selectedOption} aria-disabled=${option?.disabled ?? false} aria-description=${groupLabel || nothing}
-      ?data-active=${row === active} style=${styleMap({blockSize: `${row.height}px`})}
+      ?data-active=${row === active} ?data-custom-no-icon=${customNoIcon} style=${styleMap({blockSize: `${row.height}px`})}
       @mousedown=${(event: MouseEvent) => event.preventDefault()} @click=${() => this.#activate(row)}>
-      ${option ? this.#leading(option, option.id) : glyph(paths.add)}
+      ${customNoIcon ? nothing : customPath ? glyph(customPath) : option ? this.#leading(option, option.id) : glyph(paths.add)}
       <span class="copy"><span>${title}</span>${detail ? html`<span class="detail" ?data-identifier=${detail === option?.id}>${detail}</span>` : nothing}</span>
       ${kind === 'entity' && option?.domainLabel ? html`<span class="domain-label">${option.domainLabel}</span>` : nothing}
       ${selectedOption && kind === 'color' ? glyph(paths.check) : nothing}
@@ -852,6 +861,8 @@ export class HaPicker extends LitElement {
     const selection = value === null ? undefined : options.find(option => option.id === value);
     const hasColor = kind === 'color' && value !== null && pickerColorCss(value) !== undefined;
     const missing = value !== null && !selection && !hasColor && !allowCustomValue && !suggestedIcons?.includes(value);
+    const customIconValue = kind === 'icon' && allowCustomValue && value !== null && !selection;
+    const customIconNoSlot = customIconValue && !this.#customIconHasSlot(value!);
     const detail = selection ? this.#detail(selection, true) : missing ? labels.missing : '';
     const missingArea = kind === 'area' && missing;
     const topLabel = kind === 'entity';
@@ -862,11 +873,11 @@ export class HaPicker extends LitElement {
     return html`<div lang=${locale} data-kind=${kind}>
       ${topLabel ? html`<span id="picker-label" class="label" ?data-disabled=${disabled}>${label}</span>` : nothing}
       <div class="field" part="field" ?data-missing=${missing} ?data-disabled=${disabled} @click=${this.#start}>
-        <button type="button" class="trigger" part="trigger" aria-haspopup="dialog" aria-expanded=${this.#open}
+        <button type="button" class="trigger" part="trigger" ?data-custom-no-icon=${customIconNoSlot} aria-haspopup="dialog" aria-expanded=${this.#open}
           aria-controls=${this.#open ? 'picker-panel' : nothing} aria-labelledby=${nameRefs}
           aria-describedby=${descriptionRefs || nothing}
           ?disabled=${disabled}>
-          ${value === null ? nothing : missing && topLabel ? glyph(paths.missingEntity) : this.#leading(selection, value)}
+          ${value === null || customIconNoSlot ? nothing : missing && topLabel ? glyph(paths.missingEntity) : this.#leading(selection, value)}
           <span class="copy">
             ${topLabel ? nothing : html`<span id="picker-label" class="overline" ?hidden=${value === null || !!selection?.floor}>${fieldLabel}</span>`}
             <span class="copy" id="picker-value" title=${missingArea ? value : nothing}>

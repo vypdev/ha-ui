@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-17",
+  "issue": "https://github.com/vypdev/ha-ui/issues/95",
+  "reference": {
+    "homeAssistantCore": "2026.12.2",
+    "frontend": "20261125.5",
+    "imageDigest": "sha256:03c0f60f78b6957be16883a996aca11ba3b8bb9cdde4110e6f926a85cdcb2c6d",
+    "setup": "Disposable loopback Home Assistant instance with a fictional account. Its actual icon picker and an independently served consumer built from each Core archive were rendered in the same authenticated browser session. Captures used matching fonts, colors, locale, theme, DPR 1, hidden caret and disabled animations."
+  },
+  "archivesSha256": {
+    "baseline": "f19972bfaa33a981f80c5be4a9a16f64c24b1a29b484601d7dae9c1e0dc1873d",
+    "corrected": "4dff8a13fa0b151efeaffa9a1d88935020889f80909bf47b5d14aa68a5eb6b72dd"
+  },
+  "upstreamIconRule": {
+    "source": "https://github.com/home-assistant/frontend/blob/20261125.5/src/components/ha-icon.ts",
+    "knownPrefixes": ["mdi", "hass", "hassio", "hademo"],
+    "unknownNamespace": "The native custom row has a zero-size ha-icon and starts text 32 CSS pixels from the row edge. Its accepted field starts text 24 CSS pixels from the field edge.",
+    "bareName": "The native custom row keeps a 24 CSS pixel blank icon slot and starts text 56 CSS pixels from the row edge. Its accepted field starts text 80 CSS pixels from the viewport edge in the 390 CSS pixel fixture.",
+    "knownMdi": "A supplied catalog icon path paints the MDI custom row and selected field."
+  },
+  "unknownNamespaceMatrix": {
+    "query": "laboratory:unknown-zeta",
+    "profiles": 60,
+    "engines": ["Chromium 156.0.8078.4", "Firefox 157.0", "WebKit 27.2"],
+    "languages": ["es", "ar"],
+    "themes": ["light", "dark"],
+    "viewportsCssPixels": [[1280, 840], [871, 840], [390, 723], [412, 828], [412, 514]],
+    "unmaskedCustomRowChangedPixels": {"baseline": 78608, "corrected": 48, "improvedProfiles": 60, "regressedProfiles": 0, "exactProfiles": 56},
+    "unmaskedWholeFrameChangedPixels": {"baseline": 132550, "corrected": 53888},
+    "unmaskedSelectedFieldChangedPixels": {"baseline": 90120, "corrected": 100},
+    "selectionAndSearchGeometryPreserved": true,
+    "remainingRowDifference": "Four dark desktop Chromium profiles have 12 changed pixels each, with no large channel differences.",
+    "rawReportSha256": {"baseline": "f7c3c36da6759aa7052348fb575d7a0a652a697278e509bdb8b49abfb468fc9d", "corrected": "8bb9e4e8ae3d281ea2a23142f47e7aa9b3bca561048ad68a94e48f68e52bc888"}
+  },
+  "installedGoogleChromeMobile": {
+    "version": "159.0.8154.60",
+    "viewportsCssPixels": [[390, 723], [412, 828], [412, 514]],
+    "languages": ["es", "ar"],
+    "themes": ["light", "dark"],
+    "profiles": 12,
+    "unmaskedCustomRowChangedPixels": {"baseline": 15882, "corrected": 0},
+    "unmaskedWholeFrameChangedPixels": {"baseline": 17018, "corrected": 1136},
+    "unmaskedSelectedFieldChangedPixels": {"baseline": 18234, "corrected": 72},
+    "acceptedValueAndFocus": "All 12 profiles accepted the custom value and returned focus to the trigger.",
+    "rawReportSha256": {"baseline": "004012af714db92d56840eff88d342c8e53ed50478ea79011585b141aea1f1bd", "corrected": "220a440bc380dfead20ac65fb42a8364b7b1fa9baa7a4831797df68d12b533cc"}
+  },
+  "knownIconSpotChecks": {
+    "profile": "Google Chrome 159.0.8154.60, Spanish, dark, 390 by 723 CSS pixels",
+    "bareAbacus": {"customRowChangedPixels": 0, "selectedFieldChangedPixels": 4, "acceptedValue": "abacus", "rawReportSha256": "b74e29fe7950e543cda886e0f7023b7e2a8cd6fe407d28a35c0efb6201e05919"},
+    "mdiAbacus": {"customRowChangedPixels": 0, "selectedFieldChangedPixels": 4, "acceptedValue": "mdi:abacus", "rawReportSha256": "bc90a71a25b0d86fd10582aac0c20fb353d4c299fd99c1964fa31a711c275ac0"}
+  },
+  "remaining": "The full entity and area selector matrices, strict whole-panel icon equality, genuine Supervisor Ingress, physical mobile devices and VoiceOver are outside this result. The separate Chromium/Linux Chip focus pixel remains deferred."
+}
