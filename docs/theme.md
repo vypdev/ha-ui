@@ -61,7 +61,10 @@ then use `--ha-font-family-action` and `--ha-font-family-heading`, and caption
 roles use the existing MDC caption family. The shared fallbacks are
 `--ha-font-family-body`, then `--primary-font-family`, then `Roboto, Noto, sans-serif`.
 Entity, area, and icon pickers also check `--ha-picker-font-family` before
-inheriting the picker host font.
+inheriting the picker host font. The standalone picker default is
+`Roboto, Noto, sans-serif`, matching the current Home Assistant computed family
+for its icon search and result rows. `Noto` remains a fallback when Roboto has
+the requested glyph.
 The existing card header family hook remains available. `--ha-font-size-scale`
 scales the shipped size tokens; setting `--ha-font-size-m` directly overrides that
 size. Set family aliases on the owned root to affect all its controls.
