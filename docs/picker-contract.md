@@ -282,6 +282,17 @@ to 36 RGB levels. The dark desktop custom-row text differs only by one RGB
 level. This is a filtered known-ID journey, so the complete native MDI
 catalog, suggestions, unfiltered scrolling and authenticated Supervisor
 Ingress still require acceptance.
+The [live full-MDI Chrome comparison](evidence/ha-picker-full-mdi-live-chrome-202612.json)
+fed the packed Core picker the 7,447 names, SVG paths, tag keywords and aliases
+from HA's pinned MDI 7.4.47 package. The live HA picker exposed the same 7,447
+IDs. For `user`, all 191 icon IDs and their order matched; both pickers added a
+separate custom command. A multiword search for `home automation` returned the
+same single catalog icon, and `End` plus selection accepted `mdi:zodiac-virgo`
+in both. In installed Chrome the compact panel and first-row bounds matched
+at 390 × 723, 412 × 828 and 412 × 514. This live comparison did not record
+the remote frontend version, compare every unfiltered row's raster, or run the
+kit inside Supervisor Ingress. The native unfiltered virtual scroll extent was
+one CSS pixel taller; these limits remain in #95.
 An earlier live comparison also isolated a forced-colors difference: HA outlines
 every interactive icon row with a 2 px system-text border and 4 px radius.
 Applying that style to every entity, area and icon row made the two filtered
