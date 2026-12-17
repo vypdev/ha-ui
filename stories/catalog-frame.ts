@@ -10,6 +10,8 @@ import {catalogSettings,catalogPalettes} from './catalog-state.js';
 export const catalogFrame:Decorator=(Story,context)=>{
   const settings=catalogSettings(context.globals);
   const frameTag=context.parameters.ownsMainLandmark ? literal`div` : literal`main`;
+  // The History reference follows HA's live action palette instead of the demo accents.
+  const nativeHistory=context.id === 'forms-date-range--history-toolbar';
   // Match HA's real bold face in the picker headings and History weekday row.
   const referenceBoldFace=(context.id.startsWith('home-assistant-pickers--')
     || context.id === 'forms-date-range--history-toolbar')
@@ -29,8 +31,8 @@ export const catalogFrame:Decorator=(Story,context)=>{
     /* Explicit accessible demo accents; original HA palettes are measured independently. */
     .catalog-frame vyp-ha-button {--vyp-ha-primary:var(--primary-color);--vyp-ha-on-accent:var(--text-primary-color);--vyp-ha-danger:var(--error-color);--vyp-ha-success:var(--success-color);--vyp-ha-warning:var(--warning-color,#ffcc80);--vyp-ha-on-warning:#241b0c;}
     .catalog-frame[data-theme=light] vyp-ha-button {--vyp-ha-primary:#00639c;}
-    .catalog-frame[data-theme=light] :is(vyp-ha-date-field,vyp-ha-date-range-field) {--vyp-ha-primary:#00639c;--ha-color-fill-primary-loud-resting:#006fae;--ha-color-fill-primary-loud-hover:#005887;--ha-color-fill-primary-loud-active:#00639c;--ha-color-on-primary-loud:#fff;}
-    .catalog-frame[data-theme=dark] :is(vyp-ha-date-field,vyp-ha-date-range-field) {--ha-color-fill-primary-loud-resting:#90caf9;--ha-color-fill-primary-loud-hover:#b9e6fc;--ha-color-fill-primary-loud-active:#7bd4fb;--ha-color-on-primary-loud:#141414;}
+    .catalog-frame:not([data-native-history])[data-theme=light] :is(vyp-ha-date-field,vyp-ha-date-range-field) {--vyp-ha-primary:#00639c;--ha-color-fill-primary-loud-resting:#006fae;--ha-color-fill-primary-loud-hover:#005887;--ha-color-fill-primary-loud-active:#00639c;--ha-color-on-primary-loud:#fff;}
+    .catalog-frame:not([data-native-history])[data-theme=dark] :is(vyp-ha-date-field,vyp-ha-date-range-field) {--ha-color-fill-primary-loud-resting:#90caf9;--ha-color-fill-primary-loud-hover:#b9e6fc;--ha-color-fill-primary-loud-active:#7bd4fb;--ha-color-on-primary-loud:#141414;}
     .catalog-frame :is(vyp-ha-field,vyp-ha-textarea) {--vyp-ha-primary:var(--primary-color);--vyp-ha-danger:var(--error-color);--vyp-ha-placeholder:var(--secondary-text-color);}
     .catalog-frame[data-theme=light] :is(vyp-ha-field,vyp-ha-textarea) {--vyp-ha-primary:#00639c;--ha-color-form-background:#f3f3f3;--ha-color-form-background-disabled:#ccc;}
     .catalog-frame[data-theme=dark] :is(vyp-ha-field,vyp-ha-textarea) {--vyp-ha-primary:#90caf9;--vyp-ha-danger:#ffb4ab;--ha-color-form-background:#363636;--ha-color-form-background-disabled:#363636;}
@@ -39,6 +41,9 @@ export const catalogFrame:Decorator=(Story,context)=>{
     .example-content {padding:16px 0;} .example-content h2 {font-size:20px;margin:0 0 8px;} .example-content p {margin:0;}
     .example-form {display:grid;gap:16px;} .example-actions {display:flex;flex-wrap:wrap;gap:8px;}
     .example-actions > button {min-height:44px;padding:8px 16px;font:inherit;}
-  </style><${frameTag} class="catalog-frame" lang=${settings.locale} data-theme=${settings.theme} data-motion=${settings.motion} ?data-full-bleed=${context.parameters.fullBleed}
-    style=${styleMap({...catalogPalettes[settings.theme],maxWidth:settings.width+'px'})}>${Story()}</${frameTag}>`;
+  </style><${frameTag} class="catalog-frame" lang=${settings.locale} data-theme=${settings.theme} data-motion=${settings.motion} ?data-native-history=${nativeHistory} ?data-full-bleed=${context.parameters.fullBleed}
+    style=${styleMap({...catalogPalettes[settings.theme],
+      ...(nativeHistory ? {'--primary-color':'var(--ha-color-fill-primary-loud-resting)',
+        '--text-primary-color':'var(--ha-color-on-primary-loud)'} : {}),
+      maxWidth:settings.width+'px'})}>${Story()}</${frameTag}>`;
 };

@@ -1,0 +1,21 @@
+{
+  "issue": 120,
+  "date": "2026-12-17",
+  "reference": "Authenticated current Home Assistant History in Efra's Google Chrome on macOS; private instance URL omitted",
+  "candidate": "Static Storybook History Toolbar built from the managed issue branch",
+  "scope": "Dark Spanish LTR, DPR 1, compact sheet, CSS viewports 390x723, 412x828 and 412x514",
+  "finding": "The catalog frame supplied the native --ha-color-fill-primary-loud-resting: #009ac7 and --ha-color-on-primary-loud: #fff, but a date-field demonstration selector overrode both on the History date-range host with #90caf9 and #141414. At 412x828, the candidate Seleccionar button painted rgb(144, 202, 249) with rgb(20, 20, 20) text while native Home Assistant supplied #009ac7 and #fff. Both buttons occupied exactly [296.4609375, 780, 107.5390625, 40] CSS pixels. The calendar also read the catalog's generic --primary-color and --text-primary-color rather than the measured native pair.",
+  "change": "The generic date-field demo accent override no longer applies to the History Toolbar story. That story inherits the frame's HA reference action tokens and uses them for the selected calendar day. Other date stories retain their existing demo accents.",
+  "validation": {
+    "browser": "Google Chrome 159 on macOS in Efra's profile",
+    "method": "Built static Storybook, opened native History and the candidate in temporary Chrome tabs, opened the compact panels at each viewport, and read computed public tokens, painted candidate button colors and button rectangles from the DOM. After the calendar token change, compared the selected day's computed colors at 412x828. The native range was left unchanged and all temporary tabs and viewport overrides were cleared.",
+    "profiles": [
+      {"viewport": [390, 723], "nativeButton": [274.4609375, 703.1015625, 107.5390625, 40], "candidateButton": [274.4609375, 703.1015625, 107.5390625, 40]},
+      {"viewport": [412, 828], "nativeButton": [296.4609375, 780, 107.5390625, 40], "candidateButton": [296.4609375, 780, 107.5390625, 40]},
+      {"viewport": [412, 514], "nativeButton": [296.4609375, 682.203125, 107.5390625, 40], "candidateButton": [296.4609375, 682.203125, 107.5390625, 40]}
+    ],
+    "candidateAfter": {"confirmBackground": "rgb(0, 154, 199)", "confirmText": "rgb(255, 255, 255)", "selectedDayBackground412x828": "rgb(0, 154, 199)", "selectedDayText412x828": "rgb(255, 255, 255)", "fillToken": "#009ac7", "onFillToken": "#fff"},
+    "nativeTokens": {"fill": "#009ac7", "onFill": "#fff", "selectedDayBackground412x828": "rgb(0, 154, 199)", "selectedDayText412x828": "rgb(255, 255, 255)"}
+  },
+  "limits": "This qualifies the History confirm button's public palette and geometry in three Chrome mobile viewports and the selected day's colors at 412x828. It does not establish full unmasked raster parity, other locales/themes/browsers, an installed-package comparison or authenticated Supervisor Ingress. Physical mobile, VoiceOver and the separate Chip focus pixel are deferred."
+}
