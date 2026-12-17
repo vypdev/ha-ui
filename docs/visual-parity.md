@@ -566,5 +566,14 @@ border and radius matched, while its fallback shadow used the light-theme
 opacity. The toolbar popup now follows the host color scheme when HA has not
 supplied its shadow token; Chrome confirms the dark native value and retains
 the light fallback. The desktop whole-panel raster remains unqualified.
-Installed-package, other themes/locales/directions, browser engines and a genuine
-authenticated Ingress journey remain open in issue #120.
+The subsequent [packed package matrix](evidence/ha-history-sheet-fade-202612.json)
+compares the isolated HA 2026.12.2 History panel against a packed Core fade candidate
+in 72 desktop and 24 installed Chrome mobile profiles. HA adds an 8 px fade at the
+bottom of a sheet with more content below the viewport. Matching that layer cut
+the mobile aggregate from 63,379 to 18,714 changed pixels; 16 profiles improved
+and eight stayed unchanged. Desktop geometry and semantics matched in all 72
+profiles, while the strict unmasked raster remained nonexact in every profile.
+The receipt identifies the later coverage-only source simplification and its
+separate archive; that exact archive was not part of the full raster matrix.
+The isolated synthetic panel does not complete the genuine authenticated
+Supervisor Ingress journey or the remaining raster work in issue #120.
