@@ -1,0 +1,41 @@
+{
+  "issue": 95,
+  "date": "2026-12-17",
+  "base": "52f8a1a5944965bacaf0902c9d6c62466172dea1",
+  "reference": "Authenticated current Home Assistant area-editor icon picker in Efra's Google Chrome 159 on macOS; no household identifiers or instance URL are retained",
+  "candidate": "Static Storybook Icon picker built from the managed issue branch",
+  "inputs": "Dark Spanish LTR; DPR 1; matching native empty-search placeholder and hidden carets; the same Chrome profile and CSS viewport on both tabs",
+  "finding": "The catalog dark palette omitted --ha-color-neutral-60. The Core search placeholder consumes this public HA token, so the Storybook fallback used --secondary-text-color: #cccccc while the current native picker used --ha-color-neutral-60: #989898. The catalog Icon example also had not opted into the supported exact-identifier command, leaving its search label at Buscar instead of the native Buscar | Añadir elemento personalizado. Core and the framework adapters already support the host-supplied token and custom icon command.",
+  "method": "Lossless CDP Page.captureScreenshot PNGs of the unmasked 40px search field. The first candidate capture received a temporary native placeholder label and hidden caret; the baseline omitted only --ha-color-neutral-60. The after capture supplied #989898 to the candidate host. Geometry, border, radius, fill and native/candidate input bounds were checked in the live DOM. The source change adds the token to both Storybook palettes and opts the Icon example into its existing custom-value contract. Nothing was saved in HA; temporary tabs and viewport overrides were closed.",
+  "profiles": [
+    {
+      "viewportCssPixels": [390, 723],
+      "searchRectCssPixels": [16, 64, 358, 40],
+      "changedWithoutToken": 1413,
+      "changedWithToken": 12,
+      "aboveSixWithoutToken": 1154,
+      "aboveSixWithToken": 12,
+      "maxChannelDeltaWithToken": 9
+    },
+    {
+      "viewportCssPixels": [412, 828],
+      "searchRectCssPixels": [16, 64, 380, 40],
+      "changedWithoutToken": 1403,
+      "changedWithToken": 2,
+      "aboveSixWithoutToken": 1144,
+      "aboveSixWithToken": 2,
+      "maxChannelDeltaWithToken": 9
+    },
+    {
+      "viewportCssPixels": [412, 514],
+      "searchRectCssPixels": [16, 64, 380, 40],
+      "changedWithoutToken": 1403,
+      "changedWithToken": 2,
+      "aboveSixWithoutToken": 1144,
+      "aboveSixWithToken": 2,
+      "maxChannelDeltaWithToken": 9
+    }
+  ],
+  "sourceValidation": "pnpm check passed; the package build and CI=true pnpm exec storybook build --output-dir build/storybook passed; pnpm test:storybook passed 17/17 with localhost binding. In the source-built Icon story, the search hint, --ha-color-neutral-60: #989898 and computed placeholder rgb(152,152,152) matched native HA without token or label injection. Lossless unmasked search-field PNGs had two changed corner pixels at each of 390x723, 412x828 and 412x514 (maximum RGB-channel delta 9), with matching field and input bounds. Searching local:porch exposed one exact-identifier choice in both pickers; no choice was selected or saved.",
+  "limits": "This qualifies the dark Spanish Chrome Icon Storybook fixture against the live picker search field. The remaining two source-built pixels are lower-left border-corner raster differences despite matching bounds and computed styles; the Chrome border has varied on repeated captures in prior issue evidence. This does not establish full entity/area/icon, light, RTL, desktop, installed-package or authenticated Ingress parity for #95."
+}

@@ -1,0 +1,17 @@
+{
+  "issue": 95,
+  "date": "2026-12-17",
+  "reference": "Authenticated Home Assistant device-editor Area picker in Efra's Google Chrome on macOS; no household identifiers or instance URL are retained",
+  "candidate": "Source-built Storybook Area picker in the same Chrome profile",
+  "scope": "Spanish LTR, selected Area with a floor name, dark and light themes, DPR 1; viewport sizes in CSS pixels",
+  "finding": "The catalog Area example used group labels, producing a separate heading and single-line rows instead of the native floor subtitle and 65.6px rows. The Core selected Area row also drew a trailing check mark, while current HA uses only a selected background. Core already consumed --ha-color-fill-primary-quiet-resting, but the Storybook palettes omitted it and fell back to a translucent accent.",
+  "change": "The example now supplies floor names and locale-sorted labels. The Core Area selected row keeps aria-selected but omits the trailing mark. Storybook light and dark palettes expose HA's selected-fill token; the standalone theme already defines it.",
+  "method": "Compared the native device editor and the Storybook Area story in a temporary Chrome tab group. A selected area was set in the unsaved HA editor, the picker reopened, and its selected row was read through the DOM and visually inspected. Chrome DevTools viewport overrides applied the same dimensions to each tab. The light scheme was emulated for the native page and the Storybook global was set to light. No HA change was saved; the editor was canceled, media and viewport overrides cleared, and test tabs closed.",
+  "profiles": [
+    {"viewport": [390, 723], "darkSelectedRow": [0, 116, 390, 65.59375], "lightSelectedRow": [0, 116, 390, 65.59375]},
+    {"viewport": [412, 828], "darkSelectedRow": [0, 116, 412, 65.59375], "lightSelectedRow": [0, 116, 412, 65.59375]},
+    {"viewport": [412, 514], "darkSelectedRow": [0, 116, 412, 65.59375], "lightSelectedRow": [0, 116, 412, 65.59375]}
+  ],
+  "results": "Native and candidate selected-row bounds matched exactly in all six theme/viewport profiles. Both displayed the floor below the area name, with one leading icon and no trailing check. The native and candidate selected backgrounds resolved to rgb(0, 23, 33) in dark mode and rgb(239, 249, 254) in light mode.",
+  "limits": "The example uses a small synthetic catalog and different icon paths from the live home. This comparison does not establish full-area, entity or icon whole-panel raster parity, other languages/directions, installed-package Ingress parity, or a physical-mobile result. The separately tracked one-pixel Chip focus issue #87 remains deferred."
+}
