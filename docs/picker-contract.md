@@ -54,7 +54,7 @@ fill and rounded corners in both light and dark themes; otherwise it keeps
 the selected fill. The [current Entity and Area comparison](evidence/ha-picker-entity-area-current-202612.json)
 records 120 synthetic browser profiles and 24 installed Chrome mobile profiles
 against Core 2026.12.2. It establishes exact mobile search and row crops in
-the bundled browsers, with small Chrome border and desktop popup differences
+the bundled browsers, with small Chrome border and desktop popup raster differences
 still open.
 The [matched-catalog full-frame comparison](evidence/ha-picker-full-catalog-202612.json)
 passes the native Entity and Area catalogs to the same packed Core archive.
@@ -302,7 +302,10 @@ first filtered row bounds matched, and all 16 selections accepted
 `mdi:abacus` and returned focus. All 12 filtered mobile first rows were pixel
 exact. The unfiltered full frames still differed by 2–315 mobile pixels or
 6–10 desktop pixels, concentrated outside the icon rows; no complete Chrome
-frame was exact. Desktop popup edges and small border/text differences, every
+frame was exact. An earlier one-pixel desktop popup edge claim compared HA's
+inner combo box with the kit's outer panel. The actual outer border boxes match
+in all 32 archived desktop profiles for the known-icon matrix and all four
+desktop profiles for the full-MDI matrix. Search border/text differences, every
 unfiltered row, and authenticated Supervisor Ingress remain open in #95.
 An earlier live comparison also isolated a forced-colors difference: HA outlines
 every interactive icon row with a 2 px system-text border and 4 px radius.
