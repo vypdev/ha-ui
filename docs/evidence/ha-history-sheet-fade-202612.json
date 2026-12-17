@@ -18,9 +18,11 @@
   "archives": {
     "beforeFadeSha256": "aef3a0610ca493290e34a02f08896baad226a8589b44900ae380bcd96dd2b8a1",
     "measuredAfterFadeSha256": "3e646a577f381b68e01a01ac2542249df75c46b1dd4f8a78c18c9f915c89a70e",
-    "finalAfterFadeSha256": "f39f8acfbbf678d8fd96ef26823315963fc664cf659b2b9ba0d84b4ee51c49be",
-    "finalArchiveDifference": "Only dist/cohort.d.ts, dist/cohort.js, dist/cohort.js.map and src/cohort.ts differ between measured and final after-fade packages. All component and style files are byte-identical.",
-    "finalArchiveSpotCheck": "Pixel-identical panel PNG SHA-256 for measured and final after-fade packages in Chrome 390x723 es/dark and Chromium, Firefox, WebKit 1280x900 es/dark.",
+    "postCohortArchiveSha256": "f39f8acfbbf678d8fd96ef26823315963fc664cf659b2b9ba0d84b4ee51c49be",
+    "coverageFixArchiveSha256": "3281c786ddf1c73d7064f574d9d891dfb846b254a4cb559d45caada63d150bb7",
+    "postCohortArchiveDifference": "Only dist/cohort.d.ts, dist/cohort.js, dist/cohort.js.map and src/cohort.ts differ between measured and post-cohort after-fade packages. All component and style files are byte-identical.",
+    "postCohortArchiveSpotCheck": "Pixel-identical panel PNG SHA-256 for measured and post-cohort after-fade packages in Chrome 390x723 es/dark and Chromium, Firefox, WebKit 1280x900 es/dark.",
+    "coverageFixScope": "The first CI run required 100% branch coverage. The follow-up removed an unreachable null guard around the sheet's guaranteed .picker child and regenerated cohort metadata. The 96-profile raster matrix was not repeated for this exact archive; its CSS, markup, scroll threshold and fade logic are unchanged. The final archive passed the local type check and full test suite.",
     "spotCheckReceiptSha256": [
       "9a19c454809fc7a04b0644805666a94e63587f3b440b3d4c7f022161a4c15419",
       "b939df497d563fa74b8ce7be84ccbecb2e855c5fbd4543d1f3d60b759c41d161"
@@ -3318,7 +3320,8 @@
   "verification": {
     "accountLocaleRestored": true,
     "sourceBrowserTests": "19 passed in tests/browser/date-range-field.test.ts",
-    "typeAndCohortCheck": "pnpm check passed"
+    "typeAndCohortCheck": "pnpm check passed",
+    "fullTestSuite": "pnpm test: 3703 tests in 256 files passed; statements, branches, functions and lines all 100%"
   },
   "limitations": "The strict whole-panel raster comparator still fails every profile. This run uses synthetic Home Assistant data and an isolated authenticated panel, not the user private instance or genuine Supervisor Ingress. Desktop native Cancel did not return focus in 24 of 72 profiles at 1280px; the candidate returned focus in all 72. Chrome mobile viewports replace physical devices for this iteration; Companion and VoiceOver are deferred. The separate Assist Chip pixel remains in #87; picker raster remains in #95."
 }

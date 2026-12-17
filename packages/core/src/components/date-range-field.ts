@@ -346,8 +346,7 @@ export class HaDateRangeField extends LitElement {
       if (this.#modal.opened && dialog.dataset.mode === 'anchored') this.#surfaceResize.observe(surface);
       if (this.#modal.opened && dialog.dataset.mode === 'sheet' && surface.hasAttribute('data-toolbar')) {
         this.#sheetResize.observe(surface);
-        const picker = surface.querySelector<HTMLElement>('.picker');
-        if (picker) this.#sheetResize.observe(picker);
+        this.#sheetResize.observe(surface.querySelector<HTMLElement>('.picker')!);
       }
     }
     this.#updateSheetFade();
