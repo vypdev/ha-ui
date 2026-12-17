@@ -1046,14 +1046,14 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     await page.getByRole('button',{name:/^Área Cocina/}).click();
     const areaPanel=page.getByRole('dialog',{name:'Área',exact:true});
     assert.equal(await areaPanel.evaluate(panel=>panel.matches(':modal')&&getComputedStyle(panel).direction==='rtl'),true);
-    assert.equal(await areaPanel.getByRole('option',{name:'Despacho',exact:true}).getAttribute('aria-disabled'),'true');
+    assert.equal(await areaPanel.getByRole('option',{name:/^Despacho.*Primera planta$/}).getAttribute('aria-disabled'),'true');
     await areaPanel.getByRole('combobox',{name:'Buscar',exact:true}).press('Escape');
     await areaPanel.waitFor({state:'hidden'});
     await visit(page,origin,'home-assistant-pickers--icon','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
     const iconTrigger=page.getByRole('button',{name:/^Icono Bombilla/});
     await iconTrigger.click();
     const iconPanel=page.getByRole('dialog',{name:'Icono',exact:true});
-    const iconSearch=iconPanel.getByRole('combobox',{name:'Buscar',exact:true});
+    const iconSearch=iconPanel.getByRole('combobox',{name:'Buscar | Añadir elemento personalizado',exact:true});
     await iconSearch.fill('weather');
     const iconClear=iconPanel.getByRole('button',{name:'Borrar búsqueda',exact:true});
     await iconClear.waitFor();
