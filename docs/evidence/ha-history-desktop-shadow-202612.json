@@ -1,0 +1,51 @@
+{
+  "issue": 120,
+  "scope": "Read-only desktop measurement of the authenticated Home Assistant History date-range popup, followed by source-built Storybook validation in the same Google Chrome macOS profile. No Home Assistant value was saved and no private instance data is retained.",
+  "reference": {
+    "browser": "Google Chrome 159.0.8154.60",
+    "viewportCssPixels": [1280, 900],
+    "devicePixelRatio": 1,
+    "theme": "dark",
+    "locale": "es",
+    "direction": "ltr",
+    "range": "2026-12-17 04:00–07:00",
+    "surfaceBoundsCssPixels": [645, 99.5, 475.484375, 603.796875],
+    "surfaceBackground": "rgb(28, 28, 28)",
+    "surfaceBorderColor": "rgb(94, 94, 94)",
+    "surfaceBorderWidth": "1px",
+    "surfaceBorderRadius": "24px",
+    "surfaceShadow": "rgba(0, 0, 0, 0.4) 0px 6px 12px -3px, rgba(0, 0, 0, 0.55) 0px 16px 32px -6px",
+    "inheritedHaBoxShadowL": "0 6px 12px -3px #0006, 0 16px 32px -6px #0000008c"
+  },
+  "before": {
+    "sourceRevision": "3e0c723e8a7b974f1e0de2cbf73698d8a983f2e9",
+    "pickerSourceBlob": "1b350d62e33777b879c071153862c9982a84dd51",
+    "surfaceSizeCssPixels": [475.484375, 603.796875],
+    "surfaceBackground": "rgb(28, 28, 28)",
+    "surfaceBorderColor": "rgb(94, 94, 94)",
+    "surfaceBorderWidth": "1px",
+    "surfaceBorderRadius": "24px",
+    "surfaceShadow": "rgba(0, 0, 0, 0.12) 0px 6px 12px -3px, rgba(0, 0, 0, 0.2) 0px 16px 32px -6px",
+    "host": "Storybook manager in full-screen preview mode. The iframe was 1280 × 860 CSS px inside the 1280 × 900 browser viewport. The popup size matched HA, but its origin and surrounding page did not."
+  },
+  "after": {
+    "pickerSourceBlob": "2322a55047901b622c9c8498cda6ea2edde624ef",
+    "change": "The History toolbar popup uses light-dark() for the fallback shadow colors while preserving application --dialog-box-shadow and HA --ha-box-shadow-l overrides.",
+    "chromeCandidate": {
+      "surface": "Source-built isolated Storybook History toolbar",
+      "viewportCssPixels": [1280, 900],
+      "devicePixelRatio": 1,
+      "darkColorScheme": "dark",
+      "darkShadow": "rgba(0, 0, 0, 0.4) 0px 6px 12px -3px, rgba(0, 0, 0, 0.55) 0px 16px 32px -6px",
+      "lightColorScheme": "light",
+      "lightShadow": "rgba(0, 0, 0, 0.12) 0px 6px 12px -3px, rgba(0, 0, 0, 0.2) 0px 16px 32px -6px"
+    },
+    "checks": [
+      "pnpm exec vitest run tests/browser/date-range-field.test.ts: 19/19 passed",
+      "pnpm check: passed",
+      "pnpm build: Core, React, Vue, Svelte and Angular passed",
+      "CI=true pnpm exec storybook build --output-dir build/storybook: passed"
+    ]
+  },
+  "remaining": "This qualifies the dark desktop shadow fallback and confirms the light fallback is retained. It does not claim whole-panel raster parity, a matched light HA reference, the installed-package matrix, other desktop or mobile viewports, or authenticated Ingress acceptance."
+}

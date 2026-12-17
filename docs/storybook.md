@@ -16,7 +16,8 @@ pnpm storybook:preview
 ```
 
 The last command serves the complete static catalog at `http://localhost:6006/ha-ui/`.
-`pnpm storybook` runs the editable development catalog. Neither mode connects to Home Assistant,
+`pnpm storybook` builds the Core workspace package before running the editable development catalog,
+so it also starts after generated `dist` directories have been cleaned. Neither mode connects to Home Assistant,
 uses household records or requires a token. All household content is fictional. Fonts and assets
 are local to the static build; the browser gate rejects external requests and failed asset loads.
 
