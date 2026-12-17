@@ -293,6 +293,17 @@ at 390 × 723, 412 × 828 and 412 × 514. This live comparison did not record
 the remote frontend version, compare every unfiltered row's raster, or run the
 kit inside Supervisor Ingress. The native unfiltered virtual scroll extent was
 one CSS pixel taller; these limits remain in #95.
+The [paired full-MDI PNG matrix](evidence/ha-picker-full-mdi-raster-202612.json)
+used the same complete catalog in isolated HA 2026.12.2 and a packed consumer
+in installed Chrome. After allowing the native opening feedback to settle,
+all visible unfiltered icon rows rendered identically in 16 Spanish/Arabic,
+light/dark and mobile/desktop profiles. The search prompt, field, input and
+first filtered row bounds matched, and all 16 selections accepted
+`mdi:abacus` and returned focus. All 12 filtered mobile first rows were pixel
+exact. The unfiltered full frames still differed by 2–315 mobile pixels or
+6–10 desktop pixels, concentrated outside the icon rows; no complete Chrome
+frame was exact. Desktop popup edges and small border/text differences, every
+unfiltered row, and authenticated Supervisor Ingress remain open in #95.
 An earlier live comparison also isolated a forced-colors difference: HA outlines
 every interactive icon row with a 2 px system-text border and 4 px radius.
 Applying that style to every entity, area and icon row made the two filtered

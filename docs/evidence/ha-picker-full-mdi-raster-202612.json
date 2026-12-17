@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-17",
+  "issue": "https://github.com/vypdev/ha-ui/issues/95",
+  "reference": {
+    "homeAssistantCore": "2026.12.2",
+    "frontend": "20261125.5",
+    "imageDigest": "sha256:03c0f60f78b6957be16883a996aca11ba3b8bb9cdde4110e6f926a85cdcb2c6d",
+    "environment": "Disposable loopback Home Assistant instance with a fictional account"
+  },
+  "candidate": {
+    "package": "@vypdev/ha-ui@0.1.0 packed locally and installed into a separately served Vite consumer",
+    "sourceRevision": "c9113297b94010fe40189dbe28415ffe602737cb",
+    "coreArchiveSha256": "326cc823bc937d71e99c9c77d106b41784a51179063b9128aa45e9e750c4aaae",
+    "catalog": "All 7,447 MDI 7.4.47 IDs, paths, tag keywords and aliases used by the pinned Home Assistant frontend"
+  },
+  "method": {
+    "browser": "Installed Google Chrome 159.0.8154.60 on macOS",
+    "locales": {"es": "ltr", "ar": "rtl"},
+    "themes": ["light", "dark"],
+    "viewportsCssPixels": [[390, 723], [412, 828], [412, 514], [1280, 840]],
+    "profiles": 16,
+    "capture": "Paired unmasked viewport PNG at DPR 1 with animations disabled and caret hidden. The empty catalog was captured after 750 ms of settling; then both pickers were filtered to the known mdi:abacus option and captured at rest and after ArrowDown. The selected ID and returned focus were asserted.",
+    "controls": "Same catalog, icon path, query, theme, locale, direction, viewport, font input and browser engine on both pages. The native source and consumer ran on separate loopback origins.",
+    "replay": "work/picker-current-20261217/compare-search.mjs with FULL_CATALOG=1, MATCH_ABACUS=1, QUERY=mdi:abacus, SITE=full-site, SETTLE_DELAY_MS=750, ENGINE=chromium, CHROME=1, LANGUAGES=es,ar, THEMES=light,dark, SIZES=390x723,412x828,412x514,1280x840"
+  },
+  "result": {
+    "matchingSearchPromptFieldInputAndFirstRowBounds": 16,
+    "sameAcceptedIdAndReturnedFocus": 16,
+    "unfilteredVisibleRowsPixelExact": 16,
+    "unfilteredFrameChangedPixels": {"mobileProfiles": 12, "mobileRange": [2, 315], "desktopProfiles": 4, "desktopRange": [6, 10]},
+    "filteredWholeFrameChangedPixels": {"mobileRange": [3, 209], "desktopRange": [21, 524]},
+    "filteredFirstRowPixelExact": {"mobile": 12, "desktop": 2},
+    "focusedFirstRowPixelExact": {"mobile": 12, "desktop": 2},
+    "exactWholeFrames": 0,
+    "desktopPopupOuterBounds": "One CSS pixel difference on each edge in four desktop profiles; the search input and first row bounds match.",
+    "transientOpenFeedback": "Without settling, the empty Spanish light desktop frame had 17,581 changed pixels, concentrated in the trigger. Waiting 750 ms reduced it to 10. This transient opening paint is not a persistent picker styling gap."
+  },
+  "liveRemoteKeyboard": {
+    "environment": "Authenticated remote Home Assistant in the user's Chrome profile, compared with the same full-catalog consumer; frontend version was not read",
+    "unfilteredPageDown": {"native": {"activeIndex": 28, "id": "mdi:account-box", "scrollTop": 1014}, "candidate": {"activeIndex": 28, "id": "mdi:account-box", "scrollTop": 1015}},
+    "pageUpAndHome": "Both returned to index 1, mdi:ab-testing, at scrollTop 0.",
+    "end": "Both activated index 7,447, mdi:zodiac-virgo, at scrollTop 357127.",
+    "arrowUp": "Both activated index 7,446, mdi:zodiac-taurus, at scrollTop 357127.",
+    "difference": "The native virtualizer reported a scroll extent one CSS pixel taller; the active ID and ARIA position matched. The test canceled the HA label dialog without saving."
+  },
+  "rawMatrix": {
+    "archive": "docs/evidence/ha-picker-full-mdi-raster-202612.json.gz",
+    "rawSha256": "afe9c27789ec0a384750c0e3b31847fd2e90922fab37512a846f2fcb9c7955ec",
+    "archiveSha256": "3035982af5ef1cc233f6b3a0a8f8232450c29ed6d2e32a4fd4816b67e126f1d1"
+  },
+  "limits": [
+    "The raster matrix uses isolated Home Assistant 2026.12.2, not the user's remote instance or authenticated Supervisor Ingress.",
+    "An exact query measures a known icon and its separate custom command; every unfiltered catalog row and suggestion was not raster-checked.",
+    "No complete installed-Chrome frame is pixel exact. Search corner/border, desktop popup edge and small desktop row antialiasing differences remain in #95.",
+    "Physical mobile devices and VoiceOver are deferred by the owner; the separate Chip focus pixel remains deferred in #87."
+  ]
+}
