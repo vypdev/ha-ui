@@ -144,6 +144,13 @@ the `namespace:name` format also carries `custom: true`. Keep
 The result and the selected field display the value as text. Supply a local
 `iconPath` in the option catalog to show a preview.
 
+When an exact identifier is both a catalog match and the typed-value action,
+the two rows share that identifier. If it is the accepted value, both expose
+`aria-selected="true"`, as in Home Assistant's icon picker; they remain separate
+actions so an application can accept either row. The [live exact-identifier
+observation](evidence/ha-picker-icon-exact-selection-202612.json) records the
+native and Storybook states at the three requested Chrome mobile viewports.
+
 The Icon Storybook example enables `allowCustomValue`, including the native
 search hint for a typed identifier. The search placeholder consumes
 `--ha-color-neutral-60` from the host theme. Standalone previews can supply

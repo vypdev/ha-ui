@@ -791,8 +791,7 @@ export class HaPicker extends LitElement {
     const title = addArea ? (row.suggestedName === null ? labels.addArea :
       labels.addAreaSuggestion!.replace('{name}', () => row.suggestedName!)) : row.option.label;
     const detail = option ? this.#detail(option) : '';
-    const selectedOption = !addArea && option?.id === selected
-      && (!row.customIcon || !this.#state!.options.some(entry => entry.id === selected));
+    const selectedOption = !addArea && option?.id === selected;
     const {position} = row;
     return html`<div class="option" part="option" role="option" id=${`option-${position}`} aria-posinset=${position} aria-setsize=${count}
       aria-selected=${selectedOption} aria-disabled=${option?.disabled ?? false} aria-description=${groupLabel || nothing}
