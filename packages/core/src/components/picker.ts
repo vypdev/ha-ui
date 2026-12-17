@@ -238,6 +238,7 @@ export class HaPicker extends LitElement {
     .popup .list-wrapper {
       max-block-size: calc(min(70vh, var(--_picker-popup-height), var(--_selection-popup-visible-height, 100dvh)) - 70px);
     }
+    [data-kind=icon] .popup .list-wrapper {flex: 1;}
     @media (max-height: 1000px) {.popup {--_picker-popup-height: 400px;}}
     dialog .list-wrapper {flex: 1;}
     dialog .search + .list-wrapper {overflow: hidden; overscroll-behavior: contain;}
@@ -552,7 +553,7 @@ export class HaPicker extends LitElement {
     const list = this.#observedList;
     if (!list) return;
     updateScrollFades(list);
-    if (this.#compact && this.#state!.kind === 'icon') {
+    if (this.#state!.kind === 'icon') {
       const wrapper = list.parentElement!;
       const bottomFade = wrapper.querySelector<HTMLElement>(':scope > .fade-bottom')!;
       // The native virtual icon list retains its lower fade during filtering.

@@ -33,6 +33,11 @@ Set `labels.placeholder` to supply a different prompt. In standalone apps,
 these three pickers use Roboto with the browser's script fallback, matching
 Home Assistant's field metrics. Set `--ha-picker-font-family` or
 `--vyp-ha-font-family` to use an integration's own font family.
+For native Arabic raster comparisons, import `fonts-roboto.css`: it lets the
+browser choose the same script fallback as Home Assistant. The optional
+`fonts.css` registers a bundled Noto Sans Arabic face and can deliberately
+render a wider placeholder. The [controlled font comparison](evidence/ha-picker-desktop-icon-fade-202612.json)
+measures the difference with the same packed Core archive.
 
 An entity option can carry its translated domain name as `domainLabel`.
 It appears at the trailing edge of the result row and participates in search,
@@ -232,6 +237,14 @@ field text begins 24 px from the field edge. The native MDI and HA icon
 prefixes retain the slot, and a matching supplied catalog path can paint its
 icon. The broader #95 entity, area, direction, browser and whole-panel
 acceptance remains open.
+The [current desktop icon comparison](evidence/ha-picker-desktop-icon-fade-202612.json)
+keeps the filtered popup list at its original height and retains the native
+8 px lower fade. In 24 desktop browser profiles, the unmasked whole-frame
+difference fell from 53,292 to 3,908 pixels; all Firefox and WebKit frames
+in the 60-profile matrix are exact. The three compact Chrome viewports keep
+their existing row, field, focus and selection geometry. Strict desktop
+Chromium raster, installed Chrome corner paint, Entity/Area comparisons and
+genuine Ingress remain open in #95.
 The same live comparison also isolated a forced-colors difference: HA outlines
 every interactive icon row with a 2 px system-text border and 4 px radius.
 Applying that style to every entity, area and icon row made the two filtered

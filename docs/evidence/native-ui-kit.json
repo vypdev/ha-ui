@@ -21864,6 +21864,16 @@
     "sourceValidation": {"typeCheck": "passed", "testFiles": 256, "tests": 3703, "coverageAllFourMetricsPercent": 100},
     "remaining": "Issue #95 remains open for entity and area parity, full icon panel raster and genuine Ingress."
   },
+  "pickerDesktopIconFade20261217": {
+    "issue": "https://github.com/vypdev/ha-ui/issues/95",
+    "receipt": "ha-picker-desktop-icon-fade-202612.json",
+    "reference": "Isolated Home Assistant Core 2026.12.2/frontend 20261125.5 with a synthetic authenticated Icon picker; baseline and corrected packed Core consumers use the same browser session and fonts-roboto.css.",
+    "fontControl": {"unchangedCoreArchiveSha256": "bfbf8461678e6e4fdfbdef5d599b9244886e22491b0f129df18928233d583593", "profiles": 60, "emptySearchChangedPixelsWithBundledNotoAndPlatformFallback": [27900, 480], "installedChromeMobileChangedPixels": [5533, 49], "interpretation": "The large Arabic placeholder gap was caused by the optional bundled Noto face in the test consumer; the native instance uses the browser platform fallback."},
+    "desktopFade": {"correctedCoreArchiveSha256": "9ad17bb9ee6adcf3acb2dde88dade10454227a259d376951f7ca0e30d667e3bd", "profiles": 60, "desktopImproved": 24, "mobileUnchanged": 36, "regressed": 0, "desktopWholeFrameChangedPixelsBeforeAndAfter": [53292, 3908], "exactWholeFramesBeforeAndAfter": [30, 46], "correctedFirefoxAndWebKitExactWholeFrames": 40, "peakDesktopRgbChannelDifference": 2},
+    "installedChromeMobile": {"profiles": 12, "exactCustomRows": 12, "matchingSelectionAndFocus": 12, "wholeFrameCountsNotStrictlyStable": true},
+    "sourceValidation": {"strictTypeCheck": "passed", "sourceTests": 3704, "testFiles": 256, "coverageAllFourMetricsPercent": 100},
+    "remaining": "Entity and Area selector matrices, strict Chromium/installed Chrome corner paint and genuine Supervisor Ingress remain open under #95."
+  },
   "historyDateRangeSheetFade20261217": {
     "issue": "https://github.com/vypdev/ha-ui/issues/120",
     "receipt": "ha-history-sheet-fade-202612.json",
