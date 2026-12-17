@@ -1080,6 +1080,31 @@ test('retains the native lower fade when filtering a long compact icon catalog',
   expect(getComputedStyle(shortRoot.querySelector('.fade-bottom')!).opacity).toBe('0');
 });
 
+test('keeps the native desktop icon list height and lower fade after filtering', async () => {
+  const options = Array.from({length: 40}, (_, index) => ({
+    id: `mdi:sample-${index}`, label: `Sample ${index}`, iconPath,
+  }));
+  const element = await mount(iconPickerState({label: 'Icon', options, allowCustomValue: true}), 1280, 840);
+  await button('Icon').click();
+  const root = element.shadowRoot!;
+  const wrapper = root.querySelector<HTMLElement>('.popup .list-wrapper')!;
+  const fade = root.querySelector<HTMLElement>('.popup .fade-bottom')!;
+  await expect.poll(() => getComputedStyle(fade).opacity).toBe('1');
+  const initialHeight = wrapper.getBoundingClientRect().height;
+  await userEvent.fill(search('Search | Add custom item'), 'laboratory:unknown-zeta');
+  await expect.element(match('laboratory:unknown-zeta')).toBeVisible();
+  expect(wrapper.getBoundingClientRect().height).toBe(initialHeight);
+  await expect.poll(() => getComputedStyle(fade).opacity).toBe('1');
+  element.remove();
+
+  const short = await mount(iconPickerState({label: 'Icon', options: options.slice(0, 1), allowCustomValue: true}), 1280, 840);
+  await button('Icon').click();
+  const shortFade = short.shadowRoot!.querySelector<HTMLElement>('.popup .fade-bottom')!;
+  await userEvent.fill(search('Search | Add custom item'), 'laboratory:unknown-zeta');
+  await expect.element(match('laboratory:unknown-zeta')).toBeVisible();
+  expect(getComputedStyle(shortFade).opacity).toBe('0');
+});
+
 test('accepts a bounded custom icon as an app-owned value and preserves focus on veto', async () => {
   const config = {label: 'Icon', value: 'mdi:home', options: [
     {id: 'mdi:home', label: 'Home', iconPath},
