@@ -56,6 +56,14 @@ records 120 synthetic browser profiles and 24 installed Chrome mobile profiles
 against Core 2026.12.2. It establishes exact mobile search and row crops in
 the bundled browsers, with small Chrome border and desktop popup differences
 still open.
+The [matched-catalog full-frame comparison](evidence/ha-picker-full-catalog-202612.json)
+passes the native Entity and Area catalogs to the same packed Core archive.
+All 72 bundled mobile viewport frames are exact and 96 of 120 bundled frames
+are exact across three engines, two languages and two themes. The apparent
+large desktop Entity popup gap in the previous one-option fixture was caused
+by unequal opening catalogs, not a component change. Installed Google Chrome
+retains small corner and shadow differences; Icon and authenticated Ingress
+acceptance remain separate.
 The domain label inherits `--secondary-text-color` from HA; a standalone
 preview can set `--vyp-ha-picker-domain-color` without changing field text.
 
