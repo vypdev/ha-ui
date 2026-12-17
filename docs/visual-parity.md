@@ -577,3 +577,11 @@ The receipt identifies the later coverage-only source simplification and its
 separate archive; that exact archive was not part of the full raster matrix.
 The isolated synthetic panel does not complete the genuine authenticated
 Supervisor Ingress journey or the remaining raster work in issue #120.
+The [Cally day-button comparison](evidence/ha-history-cally-days-202612.json)
+then checked a packed History toolbar sheet against the same isolated HA build.
+At 360 CSS pixels, four WebKit English and Spanish profiles improve by a total
+of 3,124 changed RGB pixels; the other 20 narrow profiles retain their previous
+scores. All 24 Google Chrome profiles at 390×723, 412×828 and 412×514 retain
+their previous panel raster, geometry and semantic results. A transient native
+font measurement in one Firefox desktop capture passed on an exact repeat.
+The strict whole-panel raster and genuine Supervisor Ingress journey remain open.

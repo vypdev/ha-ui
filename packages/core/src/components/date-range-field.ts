@@ -136,6 +136,11 @@ export class HaDateRangeField extends LitElement {
     .month-body .day { position: relative; z-index: 1; }
     .surface:not([data-toolbar]) .day[data-outside]:not([aria-pressed=true]) { color: var(--vyp-ha-text-secondary, var(--secondary-text-color, #595959)); }
     .surface[data-toolbar] .day[data-outside]:not([aria-pressed=true], :disabled) { opacity: var(--_vyp-ha-date-range-adjacent-day-opacity, .5); }
+    /* Match Cally's inline day buttons in the narrow History sheet. */
+    @media (max-width: 450px) {
+      :host(:dir(ltr)) [data-mode=sheet] .surface[data-toolbar] .day:not([aria-pressed=true]) { display: inline-block; margin: 4px; }
+      :host(:dir(ltr)) [data-mode=sheet] .surface[data-toolbar] .day[aria-pressed=true] { display: block; margin: 0; }
+    }
     td[data-band] .day { inline-size: 100%; block-size: 40px; border-radius: 0; }
     .surface[data-toolbar][data-range-complete] .day[aria-pressed=true]:hover { color: var(--primary-text-color, #141414); }
     td[data-band=start] .day { border-start-start-radius: 50%; border-end-start-radius: 50%; }

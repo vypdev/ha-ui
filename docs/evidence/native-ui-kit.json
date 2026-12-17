@@ -21862,6 +21862,15 @@
     "change": "The History sheet shows Home Assistant's 8 px bottom fade only while content remains below the visible scroll region. It clears when scrolled to the end or when the sheet fits.",
     "remaining": "Every panel still fails strict exact raster comparison. Genuine Supervisor Ingress acceptance and the separate picker issue remain open. Chrome viewports stand in for physical devices; VoiceOver and the Assist Chip pixel are deferred."
   },
+  "historyDateRangeCallyDays20261217": {
+    "issue": "https://github.com/vypdev/ha-ui/issues/120",
+    "receipt": "ha-history-cally-days-202612.json",
+    "reference": "Isolated Home Assistant Core 2026.12.2/frontend 20261125.5 with synthetic authenticated History data; the candidate is a separately packed Core consumer.",
+    "desktop": {"profiles": 72, "narrowProfiles": 24, "improved": 4, "unchanged": 20, "regressed": 0, "narrowChangedRgbPixelsBeforeAndAfter": [14358, 11234], "matchingRootGeometry": 72},
+    "googleChromeMobile": {"profiles": 24, "viewportsCssPixels": [[390, 723], [412, 828], [412, 514]], "locales": ["en", "es", "ar", "he"], "themes": ["light", "dark"], "changedRgbPixelsFromPreviousPackedBaseline": 0, "matchingRootGeometryAndSemanticParity": 24},
+    "change": "Only the narrow LTR History toolbar sheet matches the native Cally inline button display and margins for calendar days.",
+    "remaining": "Every desktop panel still fails strict exact raster comparison. Genuine Supervisor Ingress acceptance remains open. Chrome viewport emulation stands in for physical devices; the separate Assist Chip pixel remains deferred."
+  },
   "chipTrailingActionFocus": {
     "baselineRevision": "08bcaaf8857f84f46305b5eba222ea71002472a5",
     "baselineCoreArchiveSha256": "4f676a88b96b9fdae2706e2127795da2d5ef8fc78fb6c6976e112f8199032403",
