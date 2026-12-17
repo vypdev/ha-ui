@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-17",
+  "issue": "https://github.com/vypdev/ha-ui/issues/95",
+  "reference": {
+    "homeAssistantCore": "2026.12.2",
+    "frontend": "20261125.5",
+    "officialImageDigest": "sha256:03c0f60f78b6957be16883a996aca11ba3b8bb9cdde4110e6f926a85cdcb2c6d",
+    "environment": "Disposable loopback HA with a fictional account and synthetic entity and area registries"
+  },
+  "candidate": {
+    "coreSourceRevision": "fc09ed6b0aeba0fb26b4cfb57a0f41bac4aee766",
+    "coreArchiveSha256": "23c0372d20e878af43dc3fc3ddd8fd5f604434be30c6d7e83286c641a060afd2",
+    "package": "@vypdev/ha-ui@0.1.0 packed locally and installed into independent Vite consumers"
+  },
+  "method": {
+    "engines": ["Chromium 156.0.8078.4", "Firefox 157.0", "WebKit 27.2", "installed Google Chrome 159.0.8154.108"],
+    "locales": ["Spanish LTR", "Arabic RTL"],
+    "themes": ["light", "dark"],
+    "viewportsCssPixels": [[1280, 840], [871, 840], [390, 723], [412, 828], [412, 514]],
+    "capture": "Paired unmasked PNG at DPR 1 with animations disabled and caret hidden. Entity and Area used the actual native catalog in both pickers; Icon used all 7,447 MDI 7.4.47 IDs, paths and keywords. Bounds match when each coordinate differs by less than 0.02 CSS px. Changed pixels count any unequal RGBA channel; large pixels differ by more than one level.",
+    "replay": ["work/picker-entity-area-current/compare.mjs with FULL_CATALOG=1", "work/picker-current-20261217/compare-search.mjs with FULL_CATALOG=1, MATCH_ABACUS=1, QUERY=mdi:abacus, SITE=full-site, SETTLE_DELAY_MS=750", "work/picker-current-20261217/sweep-all-icons.mjs with MATCH_NATIVE_LOGO=1"]
+  },
+  "entityArea": {
+    "bundled": {"profiles": 120, "closedBoundsMatched": 120, "searchBoundsMatched": 120, "firstResultBoundsMatched": 120, "activeMatched": 120, "closedExact": 80, "searchExact": 112, "firstResultExact": 96, "mobileSearchExact": 72, "mobileFirstResultExact": 72, "wholeFrameExact": 96, "maxClosedChangedPixels": 4, "maxSearchChangedPixels": 34, "maxFirstResultChangedPixels": 30, "maxWholeFrameChangedPixels": 195, "maxWholeFrameRgbChannelDelta": 5},
+    "installedChrome": {"profiles": 40, "closedBoundsMatched": 40, "searchBoundsMatched": 40, "firstResultBoundsMatched": 40, "activeMatched": 40, "closedExact": 0, "searchExact": 0, "firstResultExact": 28, "mobileFirstResultExact": 24, "wholeFrameExact": 0, "maxClosedChangedPixels": 4, "maxSearchChangedPixels": 9, "maxFirstResultChangedPixels": 8, "maxWholeFrameChangedPixels": 326, "maxWholeFrameRgbChannelDelta": 43},
+    "largestChromeFrame": "Entity, Spanish light, 390x723: 326 changed pixels. Of these, 256 one-level pixels are in the host header at y=0..47 outside the picker. Four pixels at the sheet corner differ by more than one RGB level."
+  },
+  "icon": {
+    "bundled": {"profiles": 60, "fieldBoundsMatched": 60, "searchBoundsMatched": 60, "searchInputBoundsMatched": 60, "firstResultBoundsMatched": 60, "selectedIdAndFocusReturned": 60, "filteredSearchExact": 52, "filteredFirstResultExact": 56, "focusedFirstResultExact": 55, "wholeFrameExact": 46, "maxWholeFrameChangedPixels": 719, "maxWholeFrameLargePixels": 5},
+    "installedChrome": {"profiles": 20, "fieldBoundsMatched": 20, "searchBoundsMatched": 20, "searchInputBoundsMatched": 20, "firstResultBoundsMatched": 20, "selectedIdAndFocusReturned": 20, "filteredSearchExact": 3, "filteredFirstResultExact": 16, "focusedFirstResultExact": 16, "mobileFirstResultExact": 12, "wholeFrameExact": 0, "maxWholeFrameChangedPixels": 524, "maxWholeFrameLargePixels": 17},
+    "largestChromeFrame": "Icon, Spanish dark, 1280x840: 524 changed pixels. The lower scroll fade accounts for 394 one-level pixels, active-row text for 123 one-level pixels, field top border for four one-level pixels, and one search-corner pixel differs by 12 RGB levels."
+  },
+  "fullMdiSweep": {
+    "receipt": "ha-picker-full-mdi-exhaustive-202612.json",
+    "catalogIds": 7447,
+    "visibleListPngPairs": 745,
+    "exactListPngPairs": 745,
+    "uniqueIdsCoveredByExactPairs": 7447,
+    "orderedIdsSha256": "fdafd3db510ca0e5c794eacafdf23546662d4a485131d444f0f6836ca64eae96",
+    "catalogException": "Native HA uses a branded SVG for mdi:home-assistant. The MDI path initially caused 208 changed icon pixels; providing the native SVG in the existing iconPath input made the list exact."
+  },
+  "rawMatrices": {
+    "entityAreaBundled": {"file": "ha-picker-final-entity-area-bundled-202612.json.gz", "sha256": "79196b54b2fc0f78622a35bd9eecb551cf5ac6121784c5a8a9c7b69515779186"},
+    "entityAreaChrome": {"file": "ha-picker-final-entity-area-chrome-202612.json.gz", "sha256": "37d66156ece1746faab53797a21fbef65ff09f01ea6abdb2135b321bee096fc2"},
+    "iconBundled": {"file": "ha-picker-final-icon-bundled-202612.json.gz", "sha256": "ddc76b9b24fb5c215109f7d73fa6257497a9b04055b8ea4d0eca45fe3017ecc1"},
+    "iconChrome": {"file": "ha-picker-final-icon-chrome-202612.json.gz", "sha256": "0243f9365bd1b356a2f1df12b76607bcb396b974e5d69baf4da9ec8c39625234"}
+  },
+  "limits": ["Complete installed-Chrome frames are not pixel exact; border corners, host header input and fade antialiasing account for the measured small differences.", "The 7,447-row sweep is exhaustive in one installed-Chrome Spanish dark mobile viewport; the wider matrix checks the first filtered result across all locales, themes and sizes.", "Equal numerical scrollTop can land on different native and candidate rows. The sweep aligns by visible ID and does not claim matching virtualizer internals.", "The earlier authenticated Supervisor Ingress qualification used a prior Core archive; this exact archive has not been installed inside Ingress.", "Physical devices and VoiceOver are deferred by the owner; the separate Assist Chip first-Tab pixel remains open in #87."]
+}
