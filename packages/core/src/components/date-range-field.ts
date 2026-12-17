@@ -72,7 +72,9 @@ export class HaDateRangeField extends LitElement {
     .surface[data-presets] { inline-size: min(481px, var(--date-picker-available-width, 100%)); }
     .surface[data-toolbar] {
       --_date-range-preset-min-width: 141px;
-      box-shadow: var(--dialog-box-shadow, var(--ha-box-shadow-l, 0 6px 12px -3px #0000001f, 0 16px 32px -6px #0003));
+      box-shadow: var(--dialog-box-shadow, var(--ha-box-shadow-l,
+        0 6px 12px -3px light-dark(#0000001f, #0006),
+        0 16px 32px -6px light-dark(#0003, #0000008c)));
     }
     .surface[autofocus] { outline: none; }
     [data-mode=anchored] .surface[data-toolbar] {
