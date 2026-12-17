@@ -1,0 +1,29 @@
+{
+  "issue": 95,
+  "scope": "Current native Icon picker and isolated standalone Core in the same Chrome macOS profile. No private instance or account identifiers retained.",
+  "native": {
+    "theme": "dark",
+    "locale": "es",
+    "query": "mdi:door",
+    "searchFontFamily": "Roboto, Noto, sans-serif",
+    "optionFontFamily": "Roboto, Noto, sans-serif",
+    "firstResultActive": true,
+    "stableActiveRowBackground": "rgb(54, 54, 54)",
+    "keyboard": "ArrowDown moved the active attribute to the second result. The first result's shadow base background was sampled after its transition completed."
+  },
+  "candidate": {
+    "context": "standalone",
+    "theme": "dark",
+    "locale": "ar",
+    "direction": "rtl",
+    "source": "Core build served through a temporary Vite consumer, not a packed release archive",
+    "searchFontFamily": "Roboto, Noto, sans-serif",
+    "optionFontFamily": "Roboto, Noto, sans-serif",
+    "mobileChrome": [
+      {"viewportCssPixels": [390, 723], "panelTag": "DIALOG", "panelTopCssPixels": 48, "panelBottomCssPixels": 723, "horizontalOverflow": false},
+      {"viewportCssPixels": [412, 828], "panelTag": "DIALOG", "panelTopCssPixels": 48, "panelBottomCssPixels": 828, "horizontalOverflow": false},
+      {"viewportCssPixels": [412, 514], "panelTag": "DIALOG", "panelTopCssPixels": 48, "panelBottomCssPixels": 514, "horizontalOverflow": false}
+    ]
+  },
+  "limit": "Computed font stacks and candidate mobile geometry were checked. Arabic glyph font loading and matched native-versus-candidate raster were not measured; the full issue matrix remains open."
+}
