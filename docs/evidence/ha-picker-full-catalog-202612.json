@@ -1,0 +1,73 @@
+{
+  "status": "Entity and Area full-frame synthetic comparison; no product source change",
+  "date": "2026-12-17",
+  "issue": "https://github.com/vypdev/ha-ui/issues/95",
+  "reference": {
+    "product": "Home Assistant Core 2026.12.2, Frontend 20261125.5",
+    "imageDigest": "sha256:03c0f60f78b6957be16883a996aca11ba3b8bb9cdde4110e6f926a85cdcb2c6d",
+    "environment": "Isolated authenticated Home Assistant with fictitious entities, area and floor",
+    "catalogLengths": {"entity": 13, "area": 1}
+  },
+  "candidate": {
+    "package": "@vypdev/ha-ui@0.1.0 packed locally from the merged #181 source tree",
+    "coreArchiveSha256": "53eaac0a9b7b6c6b8a16de3840e9cfc0b0d0e719e383002f506b7984eaf22368",
+    "sourceRevision": "292c61a0b2c4f2cfcef310095554d040acb3be3b",
+    "coreDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "method": {
+    "input": "Native ha-entity-picker and ha-area-picker getItems() catalogs are passed to the packed kit with the same labels, IDs, selected value, translated domain/floor, SVG path, theme, locale, direction, search term and keyboard-active result",
+    "capture": "Unmasked entire viewport screenshot after fonts settle; animation disabled, device scale 1, reduced motion; three component rectangles also measured",
+    "bundledMatrix": "Entity/Area × Chromium/Firefox/WebKit × Spanish/Arabic × light/dark × 390x723, 412x828, 412x514, 871x840 and 1280x840 CSS px",
+    "installedChromeMatrix": "Entity/Area × Spanish/Arabic × light/dark × three mobile CSS viewports; eight desktop profiles at 1280x840",
+    "priorFixtureError": "The prior Entity fixture supplied only one candidate option while native HA had 13. At Chromium Spanish light 1280x840, its full screenshot had 102375 changed pixels; with the catalog matched, the same packed Core archive has 130 changed pixels. The difference was in test input, not product code."
+  },
+  "bundledResults": {
+    "profiles": 120,
+    "matchingFieldSearchRowGeometryAndActiveState": 120,
+    "fullFrameExact": 96,
+    "fullFrameWithinOneRgb": 104,
+    "fullFrameMaxChangedPixels": 195,
+    "fullFrameMaxPixelsAboveOneRgb": 11,
+    "fullFrameMaxChannelDelta": 5,
+    "mobile": {"profiles": 72, "fullFrameExact": 72},
+    "desktop": {"profiles": 48, "fullFrameExact": 24},
+    "engines": {
+      "chromium": {"profiles": 40, "fullFrameExact": 24, "maxChangedPixels": 195},
+      "firefox": {"profiles": 40, "fullFrameExact": 40},
+      "webkit": {"profiles": 40, "fullFrameExact": 32, "maxChangedPixels": 25, "maxChannelDelta": 1}
+    },
+    "rawMatrixSha256": "a3c84df048001b95ecbc53523292bd32edf53611737c1e39b57a5c3b59b9de6d",
+    "archive": "docs/evidence/ha-picker-full-catalog-matrix-202612.json.gz",
+    "archiveSha256": "c4d492933696cd098e370294aec37d84b14cc7e940e494a000def45b75bf94a3"
+  },
+  "installedChromeMobile": {
+    "profiles": 24,
+    "matchingRowGeometryAndPixelExactRow": 24,
+    "fullFrameExact": 2,
+    "fullFrameMaxChangedPixels": 325,
+    "fullFrameMaxPixelsAboveOneRgb": 8,
+    "fullFrameMaxChannelDelta": 43,
+    "rawMatrixSha256": "2bc8732104a8adb43354f5d371416dc9df6d2841256baf9f458d4fbf5c4e0f09",
+    "archive": "docs/evidence/ha-picker-full-catalog-chrome-202612.json.gz",
+    "archiveSha256": "db98e75329f01ec819c1b04f88756dd2b211b20889563e4efab4ac6027dcd9fe"
+  },
+  "installedChromeDesktop": {
+    "profiles": 8,
+    "maxChangedPixels": 96,
+    "maxPixelsAboveOneRgb": 3,
+    "maxChannelDelta": 42,
+    "rawMatrixSha256": "f40ad6bf84b2896ed1a798eb197c452f5be9c3016536beed343861182c5b3bcd",
+    "archive": "docs/evidence/ha-picker-full-catalog-chrome-desktop-202612.json.gz",
+    "archiveSha256": "93047ef5489fdbe5634d3dccc758fc1f249acb2ea2eedac05812973cd90cc221"
+  },
+  "representativeDesktopEntity": {
+    "previousCandidatePngSha256": "84fecfd5e5415cc9c110ec4f8b563a5e3df7d814f1e7950d4df7eebba98cf7ec",
+    "matchedCatalogCandidatePngSha256": "183fde08660e8e32d7c95dea46027fb8dc232ed0e3cb4a5e5011bd1f6c15a846",
+    "nativePngSha256": "bf883e4f4a9ae080db68c984ce6a6a1b1ca3499a58c23ee451eb8a5a33f77cce"
+  },
+  "limits": [
+    "The fixture uses synthetic catalogs, not the user's real registry. Native catalog items other than the filtered selected item affect opening height but are not all independently compared for icon and text paint.",
+    "The Icon picker and authenticated Supervisor Ingress are separate acceptance work in #95. Installed Chrome keeps small variable border and shadow pixels, so universal pixel equality is not claimed.",
+    "Physical mobile and VoiceOver are deferred by the user. The separate Chip focus pixel in Chromium/Linux remains deferred in #87."
+  ]
+}
