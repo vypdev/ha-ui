@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "issue": "https://github.com/vypdev/ha-ui/issues/120",
+  "reference": {
+    "product": "Official Home Assistant Core 2026.12.2, frontend 20261125.5",
+    "imageDigest": "sha256:03c0f60f78b6957be16883a996aca11ba3b8bb9cdde4110e6f926a85cdcb2c6d",
+    "environment": "Authenticated disposable instance with a fictional account and synthetic History range",
+    "clockUtc": "2026-12-02T12:00:00Z",
+    "rangeUtc": ["2026-12-02T08:05:00Z", "2026-12-06T16:50:00Z"],
+    "font": "fonts-roboto.css",
+    "capture": "DPR 1, equal native and consumer inputs, identical viewport and panel origin, animations disabled, no masks or relaxed pixel threshold",
+    "comparator": "Changed pixels at any RGB difference and pixels above one RGB level, on the whole open panel"
+  },
+  "archives": {
+    "beforeSha256": "53eaac0a9b7b6c6b8a16de3840e9cfc0b0d0e719e383002f506b7984eaf22368",
+    "afterSha256": "a2e6e9f7856d21c5a33c5a742c28f3b384b1dd7be05af0ceabcc1662edde3589",
+    "afterIncludesRegeneratedComponentCohort": true
+  },
+  "finding": "The native Cally day buttons computed font-variant-numeric: tabular-nums in all 96 baseline profiles; the packed History toolbar day buttons computed normal in all 96. The scoped Core correction makes the 96 candidate profiles compute tabular-nums.",
+  "desktop": {
+    "browsers": ["Chromium 156.0.8078.4", "Firefox 157.0", "WebKit 27.2"],
+    "viewportsCssPixels": [[360, 900], [768, 900], [1280, 900]],
+    "locales": ["en", "es", "ar", "he"],
+    "themes": ["light", "dark"],
+    "profiles": 72,
+    "improved": 72,
+    "unchanged": 0,
+    "regressed": 0,
+    "changedPixels": [48195, 37785],
+    "pixelsAboveOneRgbLevel": [22007, 12614],
+    "matchingPanelGeometryAfter": 72,
+    "matchingLabelsChoicesClocksPresetDescriptorsAndCaptionAfter": 72,
+    "cancelPreservedValueAfter": 72,
+    "candidateCancelReturnedFocusAfter": 72,
+    "nativeFrameSha256StableAcrossBeforeAndAfter": 70
+  },
+  "installedChromeMobile": {
+    "browser": "Google Chrome 159.0.8154.60",
+    "viewportsCssPixels": [[390, 723], [412, 828], [412, 514]],
+    "locales": ["en", "es", "ar", "he"],
+    "themes": ["light", "dark"],
+    "profiles": 24,
+    "improved": 24,
+    "unchanged": 0,
+    "regressed": 0,
+    "changedPixels": [18714, 15362],
+    "pixelsAboveOneRgbLevel": [8217, 5057],
+    "byViewport": [
+      {"cssPixels": [390, 723], "changedPixels": [7970, 6890], "pixelsAboveOneRgbLevel": [2646, 1590]},
+      {"cssPixels": [412, 828], "changedPixels": [3228, 2036], "pixelsAboveOneRgbLevel": [2532, 1484]},
+      {"cssPixels": [412, 514], "changedPixels": [7516, 6436], "pixelsAboveOneRgbLevel": [3039, 1983]}
+    ],
+    "matchingPanelGeometryAfter": 24,
+    "matchingLabelsChoicesClocksPresetDescriptorsAndCaptionAfter": 24,
+    "cancelPreservedValueAfter": 24,
+    "candidateCancelReturnedFocusAfter": 24,
+    "nativeFrameSha256StableAcrossBeforeAndAfter": 24
+  },
+  "remainingDifference": "The open panel is still not pixel exact. Two native desktop PNG hashes varied between repeats, and Firefox RTL text bounds can vary by fractions of a CSS pixel between captures. No screenshots were discarded or adjusted for that variability. Authenticated Supervisor Ingress on a production installation and physical mobile devices are outside this comparison.",
+  "rawReceipts": [
+    {"file": "ha-history-numeric-baseline-72-202612.json.gz", "sha256": "078d0ebeaa7adb2dad0a1db6d242cc65115d28c1604864aa4f070b90cd1ae1c2"},
+    {"file": "ha-history-tabular-final-72-202612.json.gz", "sha256": "54661167e8d676adeba4751e161906ce506bc0874f4c4788a276817f34aa9271"},
+    {"file": "ha-history-numeric-chrome-base-390x723-202612.json.gz", "sha256": "700f86afa1bf61d685688795e567fa13a24afe31c31c5a9688ebadbb47d760e1"},
+    {"file": "ha-history-tabular-final-chrome-390x723-202612.json.gz", "sha256": "3d11574d523044c147456cd94a97d6da3dfbcb5febb1f81b42187fe2baa5cc01"},
+    {"file": "ha-history-numeric-chrome-base-412x828-202612.json.gz", "sha256": "a9846fa92ead1f20844fb7857c6e0f325f5c54a96dc59056f7fefd2a3c4c3dd5"},
+    {"file": "ha-history-tabular-final-chrome-412x828-202612.json.gz", "sha256": "bde2a8c0c21fd04867b4eef16893c8ec8c01ca845dda97fc4abcacd60e5cec94"},
+    {"file": "ha-history-numeric-chrome-base-412x514-202612.json.gz", "sha256": "518e527a274122d14ff3833c77d3e4226da743d90258fefe8de50514539b9e8d"},
+    {"file": "ha-history-tabular-final-chrome-412x514-202612.json.gz", "sha256": "68d61d3ba94e80ec30176a9a7f3e05fd6a651b1be0b2f7efa376a37aee9768cc"}
+  ]
+}
