@@ -1,0 +1,43 @@
+{
+  "issue": 95,
+  "scope": "Read-only comparison of the authenticated Home Assistant area-editor icon picker and the current source-built Storybook icon picker in the same Google Chrome macOS profile. No area value was saved and no private instance data is retained.",
+  "reference": {
+    "app": "Home Assistant area editor",
+    "browser": "Google Chrome 159.0.8154.60",
+    "viewportCssPixels": [1280, 840],
+    "devicePixelRatio": 1,
+    "locale": "es",
+    "direction": "ltr",
+    "theme": "dark"
+  },
+  "candidate": {
+    "sourceRevision": "489c187b21b4a224bada3891be5d14fcbd96156f",
+    "surface": "Source-built Storybook icon-picker story"
+  },
+  "computedStyles": {
+    "popup": {
+      "nativeBoundsCssPixels": [374, 320, 532, 400],
+      "candidateBoundsCssPixels": [176, 72, 400, 263],
+      "both": {
+        "background": "rgb(28, 28, 28)",
+        "borderColor": "rgb(94, 94, 94)",
+        "boxShadow": "rgba(0, 0, 0, 0.35) 0px 3px 6px -1px, rgba(0, 0, 0, 0.45) 0px 8px 16px -2px"
+      }
+    },
+    "focusedSearch": {
+      "nativeBoundsCssPixels": [387, 337, 506, 40],
+      "candidateWidthCssPixels": 374,
+      "both": {
+        "background": "rgb(28, 28, 28)",
+        "borderColor": "rgb(0, 154, 199)",
+        "borderRadius": "8px",
+        "heightCssPixels": 40
+      },
+      "nativeInputBoundsCssPixels": [414, 338, 470, 38],
+      "candidateInputWidthCssPixels": 338,
+      "candidateInputHeightCssPixels": 38
+    }
+  },
+  "interpretation": "The desktop popup surface and focused-search palette match. The Storybook field is narrower and its synthetic catalog is shorter, so the two whole frames are not equivalent raster inputs. The earlier synthetic desktop full-frame shadow mismatch cannot be corrected from this comparison alone.",
+  "remaining": "The complete installed-package entity/area/icon matrix, desktop full-frame raster under matching host dimensions, and authenticated Ingress qualification remain open under #95. This comparison does not certify those gates."
+}
