@@ -32,7 +32,7 @@
     "filteredFirstRowPixelExact": {"mobile": 12, "desktop": 2},
     "focusedFirstRowPixelExact": {"mobile": 12, "desktop": 2},
     "exactWholeFrames": 0,
-    "desktopPopupOuterBounds": "One CSS pixel difference on each edge in four desktop profiles; the search input and first row bounds match.",
+    "desktopPopupOuterBounds": "Native wa-popover .body and candidate .panel outer border boxes match in all four desktop profiles. The earlier one-pixel claim compared the native inner ha-picker-combo-box with the candidate outer panel. Search input and first row bounds also match.",
     "transientOpenFeedback": "Without settling, the empty Spanish light desktop frame had 17,581 changed pixels, concentrated in the trigger. Waiting 750 ms reduced it to 10. This transient opening paint is not a persistent picker styling gap."
   },
   "liveRemoteKeyboard": {
@@ -51,7 +51,7 @@
   "limits": [
     "The raster matrix uses isolated Home Assistant 2026.12.2, not the user's remote instance or authenticated Supervisor Ingress.",
     "An exact query measures a known icon and its separate custom command; every unfiltered catalog row and suggestion was not raster-checked.",
-    "No complete installed-Chrome frame is pixel exact. Search corner/border, desktop popup edge and small desktop row antialiasing differences remain in #95.",
+    "No complete installed-Chrome frame is pixel exact. Search corner/border and small desktop row antialiasing differences remain in #95.",
     "Physical mobile devices and VoiceOver are deferred by the owner; the separate Chip focus pixel remains deferred in #87."
   ]
 }
