@@ -21919,5 +21919,16 @@
       "receiptSha256": "e3e4484fc899b514f287e0516b6c36bbfb96cd812f3ce7f896b23ffd6870ebef"
     },
     "remaining": "Strict default first-Tab parity for a fitted root in Chromium/Linux and physical device qualification remain open."
+  },
+  "pickerFinalCandidate20261217": {
+    "coreSourceRevision": "fc09ed6b0aeba0fb26b4cfb57a0f41bac4aee766",
+    "coreArchiveSha256": "23c0372d20e878af43dc3fc3ddd8fd5f604434be30c6d7e83286c641a060afd2",
+    "summary": "docs/evidence/ha-picker-final-candidate-202612.json",
+    "exhaustiveIconRows": "docs/evidence/ha-picker-full-mdi-exhaustive-202612.json",
+    "bundledProfiles": 180,
+    "installedChromeProfiles": 60,
+    "exhaustiveIconIds": 7447,
+    "exhaustiveMatchedListFrames": 745,
+    "remaining": "Installed Chrome whole-frame raster is not pixel exact. This archive has not been rerun inside authenticated Supervisor Ingress."
   }
 }
