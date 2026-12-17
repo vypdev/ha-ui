@@ -13,7 +13,7 @@ const state = entityPickerState({
     id: 'sensor.energy',
     label: 'Energy meter',
     description: 'Utility room',
-    group: 'Meters',
+    domainLabel: 'Sensor',
     keywords: ['consumption'],
   }],
 });
@@ -34,11 +34,26 @@ these three pickers use Roboto with the browser's script fallback, matching
 Home Assistant's field metrics. Set `--ha-picker-font-family` or
 `--vyp-ha-font-family` to use an integration's own font family.
 
+An entity option can carry its translated domain name as `domainLabel`.
+It appears at the trailing edge of the result row and participates in search,
+matching Home Assistant's entity list. Supply it from your entity metadata;
+the picker does not infer a localized name from the ID. The accepted entity
+keeps its selected fill and `aria-selected="true"` without a trailing check
+mark. Entity rows with supporting text have a 65.6 px first row and a
+66.6 px row after a divider, as recorded in the
+[live Chrome entity comparison](evidence/ha-picker-entity-domain-202612.json).
+The domain label inherits `--secondary-text-color` from HA; a standalone
+preview can set `--vyp-ha-picker-domain-color` without changing field text.
+
 An area option can carry its translated floor name as `floor`. The picker
 shows it under the area name in the list and in the selected field, and
 includes it in search. The field keeps its accessible name when the area
 and floor occupy the two visible lines. Supply the floor from your area's
 metadata and continue to use the area ID as the accepted value.
+The Area Storybook example supplies `floor` for each option and sorts the
+localized labels. A selected area uses the host's
+`--ha-color-fill-primary-quiet-resting` and has no trailing check mark,
+matching the [live Chrome area comparison](evidence/ha-picker-area-floor-202612.json).
 
 Set `allowAddArea: true` to show the Home Assistant action for adding an
 area. A new search term supplies a suggested name to the application's
@@ -77,6 +92,7 @@ and `intent`. A canceled selection keeps the picker open. Update state
 after accepting a request.
 
 The search compares identifiers, labels, descriptions, groups and keywords.
+Entity search also compares translated domain labels.
 It ignores case and diacritics. Entity, area, generic and color pickers allow
 near matches, rank results by relevance and require every search term to
 match. An exact entity identifier appears first. Icon results use Home
@@ -105,6 +121,12 @@ the `namespace:name` format also carries `custom: true`. Keep
 `allowCustomValue` enabled when reflecting a literal in the controlled state.
 The result and the selected field display the value as text. Supply a local
 `iconPath` in the option catalog to show a preview.
+
+The Icon Storybook example enables `allowCustomValue`, including the native
+search hint for a typed identifier. The search placeholder consumes
+`--ha-color-neutral-60` from the host theme. Standalone previews can supply
+that token to reproduce HA's placeholder color; the [live Chrome comparison](evidence/ha-picker-search-palette-202612.json)
+records the remaining corner raster differences separately.
 
 In its compact layout the picker uses the Home Assistant bottom sheet backdrop.
 Theme it with `--ha-bottom-sheet-scrim-color` and
@@ -146,8 +168,9 @@ that direction. The fades update when the list scrolls, filters or resizes.
 
 The field uses a 56 px minimum height. Entity fields show the label above
 the field. Area, icon and color fields show the label inside the field.
-Single-line options are 48 px high. Supporting text gives entity, area
-and icon rows 64 px, and color rows approximately 66 px.
+Single-line options are 48 px high before an entity divider. Supporting text
+gives entity rows about 66 px, area and icon rows 64 px, and color rows
+approximately 66 px.
 Wide viewports use an anchored surface that keeps its opening height
 when the list is filtered. Near the viewport edge, the scrollable list
 fits within the visible part of that surface so every option can be reached.
