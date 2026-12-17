@@ -21925,10 +21925,11 @@
     "coreArchiveSha256": "23c0372d20e878af43dc3fc3ddd8fd5f604434be30c6d7e83286c641a060afd2",
     "summary": "docs/evidence/ha-picker-final-candidate-202612.json",
     "exhaustiveIconRows": "docs/evidence/ha-picker-full-mdi-exhaustive-202612.json",
+    "authenticatedIngress": "docs/evidence/ha-picker-ingress-final-core-202612.json",
     "bundledProfiles": 180,
     "installedChromeProfiles": 60,
     "exhaustiveIconIds": 7447,
     "exhaustiveMatchedListFrames": 745,
-    "remaining": "Installed Chrome whole-frame raster is not pixel exact. This archive has not been rerun inside authenticated Supervisor Ingress."
+    "remaining": "Installed Chrome whole-frame raster is not pixel exact. Authenticated Ingress passed representative interactions but has no native whole-frame raster comparison."
   }
 }
