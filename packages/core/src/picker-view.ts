@@ -91,15 +91,17 @@ export function pickerIndex(state: PickerState): PickerIndex {
   const groups = new Set(choices.map(({group}) => group));
   groups.delete('');
   const unfilteredRowCount = sections ? sections.suggested.length + sections.catalog.length + 2 : choices.length + groups.size;
+  const entries = choices.map(option => {
+    const id = fold(option.id, locale);
+    const name = fold(option.label, locale);
+    const description = fold(option.description, locale);
+    return {option, id, name, description: kind === 'entity' && description === id ? '' : description,
+      domainLabel: fold(option.domainLabel ?? '', locale), floor: fold(option.floor ?? '', locale), group: fold(option.group, locale),
+      keywords: option.keywords.map(keyword => fold(keyword, locale))};
+  });
+  if (kind === 'icon') entries.sort((a, b) => iconOrder.compare(a.option.id, b.option.id));
   return {
-    kind, locale, unfilteredRowCount, ...(sections ? {iconSections: sections} : {}), entries: choices.map(option => {
-      const id = fold(option.id, locale);
-      const name = fold(option.label, locale);
-      const description = fold(option.description, locale);
-      return {option, id, name, description: kind === 'entity' && description === id ? '' : description,
-        domainLabel: fold(option.domainLabel ?? '', locale), floor: fold(option.floor ?? '', locale), group: fold(option.group, locale),
-        keywords: option.keywords.map(keyword => fold(keyword, locale))};
-    }),
+    kind, locale, unfilteredRowCount, ...(sections ? {iconSections: sections} : {}), entries,
   };
 }
 

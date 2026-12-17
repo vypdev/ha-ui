@@ -127,7 +127,12 @@ All labels are literal text.
 
 Pass `suggestedIcons: ['mdi:lightbulb', 'mdi:door']` to an icon picker to
 show suggestions in that order. The remaining catalog appears underneath
-in identifier order. Searching shows one list from the full supplied catalog.
+in natural identifier order (for example, `mdi:battery-2` before
+`mdi:battery-10`), regardless of the supplied array order. An unfiltered icon
+catalog without suggestions uses the same order. Searching shows one list from
+the full supplied catalog. The [full-MDI Chrome scroll comparison](evidence/ha-picker-full-mdi-scroll-202612.json)
+matches all 7,447 ordered IDs against HA and has pixel-exact visible list crops
+at the start and three aligned scroll positions in the tested mobile viewports.
 An identifier supplied only as a suggestion remains selectable while the
 search is empty. Set `labels.suggestedIcons` and `labels.allIcons` to
 translate the section headings.

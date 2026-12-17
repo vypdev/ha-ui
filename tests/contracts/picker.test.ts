@@ -281,6 +281,21 @@ test('ranks catalog name parts ahead of name and alias matches and sorts ties na
   expect(optionRows(index, '\u0301')).toEqual([]);
 });
 
+test('orders an unfiltered icon catalog naturally without changing the supplied options', () => {
+  const state = iconPickerState({label: 'Icon', options: [
+    {id: 'mdi:battery-100', label: 'Battery 100'},
+    {id: 'mdi:battery-20', label: 'Battery 20'},
+    {id: 'mdi:battery-10', label: 'Battery 10'},
+    {id: 'mdi:abacus', label: 'Abacus'},
+  ]});
+  const supplied = state.options.map(option => option.id);
+  const index = pickerIndex(state);
+  expect(pickerView(index, '').rows.map(row => 'option' in row ? row.option.id : null)).toEqual([
+    'mdi:abacus', 'mdi:battery-10', 'mdi:battery-20', 'mdi:battery-100',
+  ]);
+  expect(state.options.map(option => option.id)).toEqual(supplied);
+});
+
 test('keeps preferred icon IDs ordered and separates suggestions from the searchable catalog', () => {
   const suggestedIcons = ['mdi:lamp', 'local:porch', 'mdi:lock'];
   const state = iconPickerState({label: 'Icono', locale: 'es', suggestedIcons, options: [
