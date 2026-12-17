@@ -211,7 +211,11 @@ override, Web Awesome's surface border and the legacy divider, before using
 the light or dark HA fallback. Its medium shadow uses the HA token or a
 matching color-scheme fallback. A live
 Chrome comparison of the light icon picker in the Labels dialog confirmed the
-resolved border and shadow; the dark values come from the recorded HA palette.
+resolved border and shadow. A [dark desktop comparison](evidence/ha-picker-desktop-popup-202612.json)
+of the live area editor and current source-built Storybook confirmed the same
+popup background, border and shadow, plus the same focused-search palette,
+height and corner radius. Their host field widths and catalog lengths differ,
+so this does not establish a whole-frame raster match.
 This aligns the standalone Storybook surface without declaring the full popup
 frame pixel-exact. The three compact Chrome viewports keep a full-width sheet
 without horizontal overflow in both schemes.
