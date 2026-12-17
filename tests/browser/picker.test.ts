@@ -1080,9 +1080,35 @@ test('retains the native lower fade when filtering a long compact icon catalog',
   expect(getComputedStyle(shortRoot.querySelector('.fade-bottom')!).opacity).toBe('0');
 });
 
+test('keeps the native desktop icon list height and lower fade after filtering', async () => {
+  const options = Array.from({length: 40}, (_, index) => ({
+    id: `mdi:sample-${index}`, label: `Sample ${index}`, iconPath,
+  }));
+  const element = await mount(iconPickerState({label: 'Icon', options, allowCustomValue: true}), 1280, 840);
+  await button('Icon').click();
+  const root = element.shadowRoot!;
+  const wrapper = root.querySelector<HTMLElement>('.popup .list-wrapper')!;
+  const fade = root.querySelector<HTMLElement>('.popup .fade-bottom')!;
+  await expect.poll(() => getComputedStyle(fade).opacity).toBe('1');
+  const initialHeight = wrapper.getBoundingClientRect().height;
+  await userEvent.fill(search('Search | Add custom item'), 'laboratory:unknown-zeta');
+  await expect.element(match('laboratory:unknown-zeta')).toBeVisible();
+  expect(wrapper.getBoundingClientRect().height).toBe(initialHeight);
+  await expect.poll(() => getComputedStyle(fade).opacity).toBe('1');
+  element.remove();
+
+  const short = await mount(iconPickerState({label: 'Icon', options: options.slice(0, 1), allowCustomValue: true}), 1280, 840);
+  await button('Icon').click();
+  const shortFade = short.shadowRoot!.querySelector<HTMLElement>('.popup .fade-bottom')!;
+  await userEvent.fill(search('Search | Add custom item'), 'laboratory:unknown-zeta');
+  await expect.element(match('laboratory:unknown-zeta')).toBeVisible();
+  expect(getComputedStyle(shortFade).opacity).toBe('0');
+});
+
 test('accepts a bounded custom icon as an app-owned value and preserves focus on veto', async () => {
   const config = {label: 'Icon', value: 'mdi:home', options: [
     {id: 'mdi:home', label: 'Home', iconPath},
+    {id: 'mdi:unmapped', label: 'Unmapped'},
     {id: 'mdi:lock', label: 'Lock', iconPath, disabled: true},
   ]};
   const state = iconPickerState({...config, allowCustomValue: true});
@@ -1104,6 +1130,10 @@ test('accepts a bounded custom icon as an app-owned value and preserves focus on
   await expect.element(match('Home')).toHaveAttribute('aria-selected', 'true');
   expect(match('Home').element().querySelectorAll('svg')).toHaveLength(1);
   await expect.element(match('mdi:home')).toHaveAttribute('aria-selected', 'false');
+  expect(match('mdi:home').element().querySelectorAll('svg')).toHaveLength(1);
+  await userEvent.fill(input, 'mdi:unmapped');
+  await expect.element(match('Unmapped')).toBeVisible();
+  expect(match('Unmapped').element().querySelector('.icon-placeholder')).not.toBeNull();
   await userEvent.fill(input, 'mdi:lock');
   await expect.element(match('Lock')).toHaveAttribute('aria-disabled', 'true');
   expect(element.shadowRoot!.querySelectorAll('[role=option]')).toHaveLength(1);
@@ -1113,8 +1143,8 @@ test('accepts a bounded custom icon as an app-owned value and preserves focus on
   await userEvent.fill(input, 'local:porch');
   await expect.element(match('local:porch')).toBeVisible();
   const customRow = match('local:porch').element();
-  expect(customRow.firstElementChild!.getBoundingClientRect().width).toBe(24);
-  expect(customRow.querySelector('.copy')!.getBoundingClientRect().x - customRow.getBoundingClientRect().x).toBe(56);
+  expect(customRow.querySelector('.icon-placeholder')).toBeNull();
+  expect(customRow.querySelector('.copy')!.getBoundingClientRect().x - customRow.getBoundingClientRect().x).toBe(32);
   await expect.element(page.getByRole('status')).not.toBeInTheDocument();
   await userEvent.keyboard('{Enter}');
   expect(element.state!.value).toBe('mdi:home');
@@ -1128,7 +1158,8 @@ test('accepts a bounded custom icon as an app-owned value and preserves focus on
   await userEvent.keyboard('{Enter}');
   await expect.element(popup('Icon')).not.toBeInTheDocument();
   await expect.element(trigger('Icon')).toHaveAccessibleName('Icon local:porch');
-  expect(trigger('Icon').element().firstElementChild!.getBoundingClientRect().width).toBe(24);
+  expect(trigger('Icon').element().querySelector('.icon-placeholder')).toBeNull();
+  expect(trigger('Icon').element().querySelector('.copy')!.getBoundingClientRect().x - trigger('Icon').element().getBoundingClientRect().x).toBe(24);
   expect(element.shadowRoot!.activeElement).toBe(trigger('Icon').element());
   expect(request.mock.calls).toEqual(Array.from({length: 2}, () => [{kind: 'icon', reason: 'select', value: 'local:porch'}]));
 
@@ -1138,9 +1169,11 @@ test('accepts a bounded custom icon as an app-owned value and preserves focus on
   await userEvent.keyboard('{Enter}');
   expect(request).toHaveBeenLastCalledWith({kind: 'icon', reason: 'select', value: 'Back arrow', custom: true});
   await expect.element(trigger('Icon')).toHaveAccessibleName('Icon Back arrow');
+  expect(trigger('Icon').element().querySelector('.icon-placeholder')).not.toBeNull();
   await trigger('Icon').click();
   await userEvent.fill(input, 'Back arrow');
   await expect.element(match('Back arrow')).toHaveAttribute('aria-selected', 'true');
+  expect(match('Back arrow').element().querySelector('.icon-placeholder')).not.toBeNull();
   await userEvent.keyboard('{Escape}');
   expect(fetch).not.toHaveBeenCalled();
 });

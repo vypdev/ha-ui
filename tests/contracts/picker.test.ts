@@ -166,6 +166,13 @@ test('accepts a translated entity domain label and searches it without accepting
     {id: 'sensor.power', label: 'Power meter', description: 'Utility room', domainLabel: 'Energy meter'},
   ]});
   expect(state.options[0].domainLabel).toBe('Energy meter');
+  expect(optionRows(pickerIndex(entityPickerState({label: 'Entity', options: [
+    {id: 'input_boolean.lab', label: 'Lab', domainLabel: 'Input boolean'},
+    {id: 'input_boolean.lab_two', label: 'Lab two', domainLabel: 'Input boolean'},
+  ]})), 'Lab')).toMatchObject([
+    {height: 56, offset: 0, option: {id: 'input_boolean.lab'}},
+    {height: 57, offset: 56, option: {id: 'input_boolean.lab_two'}},
+  ]);
   expect(optionRows(pickerIndex(state), 'energy meter').map(row => row.option.id)).toEqual(['sensor.power']);
   for (const domainLabel of ['', 'Meter\n', null, 2, 'x'.repeat(97)]) {
     expect(() => entityPickerState({label: 'Entity', options: [{id: 'sensor.power', label: 'Power', domainLabel}]})).toThrow(PickerInputError);
