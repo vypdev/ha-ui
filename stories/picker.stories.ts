@@ -10,6 +10,7 @@ export default meta;
 type Story = StoryObj<PickerArgs>;
 
 export const Entity: Story = {};
+export const EntitySpanishDarkNarrow: Story = {globals: {locale: 'es', theme: 'dark', width: 'narrow', motion: 'reduced'}};
 export const Area: Story = {args: {kind: 'area', value: 'kitchen', rtl: true}};
 export const Icon: Story = {args: {kind: 'icon', value: 'mdi:lightbulb'}};
 export const Color: Story = {args: {kind: 'color', value: 'teal'}};
