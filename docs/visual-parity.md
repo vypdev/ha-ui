@@ -549,3 +549,16 @@ controls. Chromium/Linux uses unmodified first Tab and pointer-exit originals
 in the default matrix. A supplemental check compares the unmodified first Tab
 frames directly with partial rasterization disabled on both pages. See the
 [contract](chip-badge-contract.md) for the recorded keyboard and state behavior.
+
+## Current History sheet in Chrome
+
+The [current History raster receipt](evidence/ha-history-current-raster-202612.json)
+compares unmasked, lossless PNG captures from authenticated HA and the source-built
+catalog after the confirm-button palette correction. At 390×723, 412×828 and
+412×514 CSS pixels, the dark Spanish sheet still fails the strict whole-panel
+raster gate. The 412×828 body differs in 170 of 270,136 pixels; the peak delta
+comes from the page visible behind its rounded corner. The 390×723 footer is
+clipped at the viewport edge and accounts for 2,177 changed pixels in its last
+20 rows. These host and edge effects do not establish a component correction.
+Installed-package, other themes/locales/directions, browser engines and a genuine
+authenticated Ingress journey remain open in issue #120.
