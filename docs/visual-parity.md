@@ -560,5 +560,11 @@ raster gate. The 412×828 body differs in 170 of 270,136 pixels; the peak delta
 comes from the page visible behind its rounded corner. The 390×723 footer is
 clipped at the viewport edge and accounts for 2,177 changed pixels in its last
 20 rows. These host and edge effects do not establish a component correction.
+The subsequent [desktop shadow comparison](evidence/ha-history-desktop-shadow-202612.json)
+isolated a real dark-theme difference at 1280×900: the popup geometry, fill,
+border and radius matched, while its fallback shadow used the light-theme
+opacity. The toolbar popup now follows the host color scheme when HA has not
+supplied its shadow token; Chrome confirms the dark native value and retains
+the light fallback. The desktop whole-panel raster remains unqualified.
 Installed-package, other themes/locales/directions, browser engines and a genuine
 authenticated Ingress journey remain open in issue #120.

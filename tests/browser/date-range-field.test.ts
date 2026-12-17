@@ -106,11 +106,16 @@ test('uses the History toolbar order, logical anchoring and a tablet preset colu
   expect(trigger.getAttribute('aria-label')).toMatch(/^Date range: /u);
   expect(trigger.getAttribute('aria-label')).not.toContain('2024');
 
-  form.style.cssText = 'width:800px;margin-inline: auto';
-  form.style.setProperty('--ha-box-shadow-l', '0 0 3px rgb(1, 2, 3)');
+  form.style.cssText = 'width:800px;margin-inline: auto;color-scheme:light';
   await click(field, '#trigger');
   const surface = () => shadow(field).querySelector('.surface')!;
   const surfaceShadow = () => getComputedStyle(surface()).boxShadow;
+  expect(surfaceShadow()).toContain('rgba(0, 0, 0, 0.12)');
+  expect(surfaceShadow()).toContain('rgba(0, 0, 0, 0.2)');
+  form.style.colorScheme = 'dark';
+  expect(surfaceShadow()).toContain('rgba(0, 0, 0, 0.4)');
+  expect(surfaceShadow()).toContain('rgba(0, 0, 0, 0.55)');
+  form.style.setProperty('--ha-box-shadow-l', '0 0 3px rgb(1, 2, 3)');
   expect(surface().getBoundingClientRect().left).toBe(trigger.getBoundingClientRect().left);
   expect(surface().getBoundingClientRect().top).toBe(trigger.getBoundingClientRect().bottom);
   expect(surfaceShadow()).toBe('rgb(1, 2, 3) 0px 0px 3px 0px');
