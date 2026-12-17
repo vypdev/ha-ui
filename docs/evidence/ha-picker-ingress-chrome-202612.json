@@ -1,0 +1,260 @@
+{
+  "date": "2026-12-17",
+  "issue": "https://github.com/vypdev/ha-ui/issues/95",
+  "reference": {
+    "platform": "Disposable Home Assistant OS 18.4 ARM64 VM with a fictional account and loopback-only ports",
+    "homeAssistantCore": "2026.12.2",
+    "supervisor": "2026.12.2",
+    "haosImageSha256": "1616dd368542591f7b144fc4b21fae51c8d1d23b4545a5b3904011d11ed724a3",
+    "frontendVersion": "Not separately read in this VM; the user remote instance reports Frontend 20261125.5 with the same Core 2026.12.2"
+  },
+  "candidate": {
+    "package": "@vypdev/ha-ui@0.1.0 packed locally from the CI-qualified issue branch; not published as stable",
+    "sourceRevision": "1ed3c00ea93aeb0272ddb0217e6b4145fc4a111b",
+    "packageSha256": "326cc823bc937d71e99c9c77d106b41784a51179063b9128aa45e9e750c4aaae",
+    "addon": "Local HA UI reference app built with the packed Core; it includes the Area picker and a label editor with the Icon picker",
+    "addonArchiveSha256": "25c76a5633538db923b77e5869146441ee59d0f2ee5cd430e6872d039aa31bab",
+    "assets": 8,
+    "entityProbe": "A synthetic Entity picker was mounted from the same packed component inside the authenticated frame after the app dialogs closed"
+  },
+  "method": {
+    "browser": "Installed Google Chrome 159.0.8154.60 on macOS, DPR 1",
+    "viewportsCssPixels": [
+      [
+        390,
+        723
+      ],
+      [
+        412,
+        828
+      ],
+      [
+        412,
+        514
+      ],
+      [
+        1280,
+        840
+      ]
+    ],
+    "entry": "The stock Home Assistant app panel served the candidate through ha-panel-app iframe and Supervisor /api/hassio_ingress/, with a fresh fictional session.",
+    "protection": "The same Ingress URL returned HTTP 401 without a session in each profile. All eight served addon assets matched their SHA-256 manifest in each profile.",
+    "journey": "Open the Workshop device editor; search and select Patio in the Area picker. Change the host from light/en-GB/LTR to dark/es/RTL and verify the accepted area remains localized. In the label editor, filter the Icon picker to mdi:star (known and custom rows), select the known ID, then select mdi:lab-example through the custom command. Cancel the label and device drafts. Mount a synthetic Entity picker from the packed component in the protected frame, filter to the lab sensor, select it, and verify focus returns to its trigger.",
+    "interaction": "Trusted Google Chrome clicks and input; no physical mobile or Companion device."
+  },
+  "result": {
+    "profiles": 4,
+    "passed": 4,
+    "matchedAssetResponses": 32,
+    "anonymous401Responses": 4,
+    "appearanceUpdates": 4,
+    "selectedAreas": 4,
+    "selectedKnownIcons": 4,
+    "selectedCustomIcons": 4,
+    "selectedEntities": 4,
+    "entityFocusReturned": 4,
+    "zeroHorizontalOverflow": 4,
+    "pageErrors": 0,
+    "mobileSheets": "Area and Icon sheets filled the three mobile viewport widths and extended from y=88 to the bottom edge; desktop used anchored popups."
+  },
+  "profiles": [
+    {
+      "viewport": [
+        390,
+        723
+      ],
+      "chrome": "159.0.8154.60",
+      "before": {
+        "revision": "1",
+        "locale": "en-GB",
+        "direction": "ltr",
+        "theme": "light",
+        "overflow": 0
+      },
+      "after": {
+        "revision": "2",
+        "locale": "es",
+        "direction": "rtl",
+        "theme": "dark",
+        "overflow": 0
+      },
+      "areaBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 390,
+        "height": 635
+      },
+      "iconBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 390,
+        "height": 635
+      },
+      "entityBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 390,
+        "height": 635
+      },
+      "entityOverflow": 0,
+      "entitySelected": "sensor.lab_temperature",
+      "areaSelected": "patio",
+      "iconSelected": "mdi:star",
+      "customIconSelected": "mdi:lab-example",
+      "assets": 8,
+      "anonymousStatus": 401,
+      "errors": []
+    },
+    {
+      "viewport": [
+        412,
+        828
+      ],
+      "chrome": "159.0.8154.60",
+      "before": {
+        "revision": "1",
+        "locale": "en-GB",
+        "direction": "ltr",
+        "theme": "light",
+        "overflow": 0
+      },
+      "after": {
+        "revision": "3",
+        "locale": "es",
+        "direction": "rtl",
+        "theme": "dark",
+        "overflow": 0
+      },
+      "areaBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 412,
+        "height": 740
+      },
+      "iconBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 412,
+        "height": 740
+      },
+      "entityBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 412,
+        "height": 740
+      },
+      "entityOverflow": 0,
+      "entitySelected": "sensor.lab_temperature",
+      "areaSelected": "patio",
+      "iconSelected": "mdi:star",
+      "customIconSelected": "mdi:lab-example",
+      "assets": 8,
+      "anonymousStatus": 401,
+      "errors": []
+    },
+    {
+      "viewport": [
+        412,
+        514
+      ],
+      "chrome": "159.0.8154.60",
+      "before": {
+        "revision": "1",
+        "locale": "en-GB",
+        "direction": "ltr",
+        "theme": "light",
+        "overflow": 0
+      },
+      "after": {
+        "revision": "3",
+        "locale": "es",
+        "direction": "rtl",
+        "theme": "dark",
+        "overflow": 0
+      },
+      "areaBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 412,
+        "height": 426
+      },
+      "iconBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 412,
+        "height": 426
+      },
+      "entityBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 412,
+        "height": 426
+      },
+      "entityOverflow": 0,
+      "entitySelected": "sensor.lab_temperature",
+      "areaSelected": "patio",
+      "iconSelected": "mdi:star",
+      "customIconSelected": "mdi:lab-example",
+      "assets": 8,
+      "anonymousStatus": 401,
+      "errors": []
+    },
+    {
+      "viewport": [
+        1280,
+        840
+      ],
+      "chrome": "159.0.8154.60",
+      "before": {
+        "revision": "1",
+        "locale": "en-GB",
+        "direction": "ltr",
+        "theme": "light",
+        "overflow": 0
+      },
+      "after": {
+        "revision": "2",
+        "locale": "es",
+        "direction": "rtl",
+        "theme": "dark",
+        "overflow": 0
+      },
+      "areaBounds": {
+        "x": 502,
+        "y": 393.90625,
+        "width": 532,
+        "height": 249.1875
+      },
+      "iconBounds": {
+        "x": 502,
+        "y": 368,
+        "width": 532,
+        "height": 214
+      },
+      "entityBounds": {
+        "x": 264,
+        "y": 666,
+        "width": 1008,
+        "height": 118
+      },
+      "entityOverflow": 0,
+      "entitySelected": "sensor.lab_temperature",
+      "areaSelected": "patio",
+      "iconSelected": "mdi:star",
+      "customIconSelected": "mdi:lab-example",
+      "assets": 8,
+      "anonymousStatus": 401,
+      "errors": []
+    }
+  ],
+  "limits": [
+    "This qualifies representative picker behavior and layout in authenticated Supervisor Ingress on the CI-qualified Core archive. It does not establish pixel-exact parity with native HA picker screenshots inside Ingress.",
+    "The reference app has three Icon choices and a three-area fixture; the Entity picker used a synthetic one-option state mounted by the test. The complete 7,447-icon raster matrix is separate evidence.",
+    "The user remote instance was inspected read-only; the test addon ran only in the disposable VM. Physical mobile devices and VoiceOver are deferred by the owner; the separate Chip first-Tab pixel remains deferred in #87."
+  ],
+  "rawReceipt": {
+    "archive": "docs/evidence/ha-picker-ingress-chrome-raw-202612.json.gz",
+    "rawSha256": "f8352972cb40edd38335cd34d240ab4a516c2ad01c3c2ff3ee07c1e5f54c1195",
+    "archiveSha256": "2eb4ce55491ccdbbc006b6459b55b0b50376a85513280678f4e068b9c2284166"
+  }
+}
