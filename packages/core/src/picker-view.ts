@@ -164,7 +164,8 @@ export function pickerView(index: PickerIndex, value: string, custom?: PickerOpt
   const detailedRowHeight = index.kind === 'color' || index.kind === 'generic' || index.kind === 'entity' ? 65.6 : 64;
   let offset = 0, position = 0;
   const addOption = (option: PickerOption, meta?: Pick<PickerOptionRow, 'customIcon' | 'iconSection'>) => {
-    const baseHeight = option.floor ? 65.6 : option.description || option.unavailable ? detailedRowHeight : 48;
+    const baseHeight = option.floor ? 65.6 : option.description || option.unavailable ? detailedRowHeight
+      : index.kind === 'entity' && option.domainLabel ? 56 : 48;
     const height = baseHeight + (index.kind === 'entity' && rows.length > 0 && 'option' in rows[rows.length - 1] ? 1 : 0);
     const row = {option, offset, height, position: ++position, ...meta};
     rows.push(row);

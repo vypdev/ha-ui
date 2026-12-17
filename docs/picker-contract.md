@@ -47,6 +47,15 @@ keeps its selected fill and `aria-selected="true"` without a trailing check
 mark. Entity rows with supporting text have a 65.6 px first row and a
 66.6 px row after a divider, as recorded in the
 [live Chrome entity comparison](evidence/ha-picker-entity-domain-202612.json).
+An entity row with only a trailing domain label is 56 px high. In entity
+and area pickers, a selected row reached through filtered keyboard navigation
+uses the neutral active
+fill and rounded corners in both light and dark themes; otherwise it keeps
+the selected fill. The [current Entity and Area comparison](evidence/ha-picker-entity-area-current-202612.json)
+records 120 synthetic browser profiles and 24 installed Chrome mobile profiles
+against Core 2026.12.2. It establishes exact mobile search and row crops in
+the bundled browsers, with small Chrome border and desktop popup differences
+still open.
 The domain label inherits `--secondary-text-color` from HA; a standalone
 preview can set `--vyp-ha-picker-domain-color` without changing field text.
 
@@ -173,7 +182,8 @@ that direction. The fades update when the list scrolls, filters or resizes.
 
 The field uses a 56 px minimum height. Entity fields show the label above
 the field. Area, icon and color fields show the label inside the field.
-Single-line options are 48 px high before an entity divider. Supporting text
+Single-line options are 48 px high before an entity divider, except entity
+rows with a trailing domain label, which are 56 px high. Supporting text
 gives entity rows about 66 px, area and icon rows 64 px, and color rows
 approximately 66 px.
 Wide viewports use an anchored surface that keeps its opening height
