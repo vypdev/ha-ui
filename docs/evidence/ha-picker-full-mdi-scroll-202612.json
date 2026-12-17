@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-17",
+  "reference": "Home Assistant Core 2026.12.2, frontend 20261125.5, isolated official container",
+  "candidate": "@vypdev/ha-ui 0.1.0 packed Core archive, SHA-256 23c0372d20e878af43dc3fc3ddd8fd5f604434be30c6d7e83286c641a060afd2",
+  "browser": "installed Google Chrome, Playwright channel chrome, device scale factor 1",
+  "catalog": {
+    "source": "Material Design Icons 7.4.47",
+    "count": 7447,
+    "orderedIdsSha256": "fdafd3db510ca0e5c794eacafdf23546662d4a485131d444f0f6836ca64eae96",
+    "orderedIdMismatches": 0
+  },
+  "method": "Compared identical unfiltered full catalogs in Spanish. Each list crop includes all visible rows. Start and three scroll samples were captured before and after aligning the same visible catalog rows; changedPixels counts unequal RGBA pixels in the list crop.",
+  "profiles": [
+    {"viewport": "390x723", "theme": "dark", "startChangedPixels": 0, "rawScrollChangedPixels": [7471, 9274, 9813], "alignedRowsChangedPixels": [0, 0, 0], "endChangedPixels": 1073},
+    {"viewport": "412x828", "theme": "dark", "startChangedPixels": 0, "rawScrollChangedPixels": [8570, 11121, 10780], "alignedRowsChangedPixels": [0, 0, 0], "endChangedPixels": 2030},
+    {"viewport": "412x514", "theme": "dark", "startChangedPixels": 0, "rawScrollChangedPixels": [4608, 5353, 6253], "alignedRowsChangedPixels": [0, 0, 0], "endChangedPixels": 1172},
+    {"viewport": "390x723", "theme": "light", "startChangedPixels": 0, "rawScrollChangedPixels": [7470, 9281, 9815], "alignedRowsChangedPixels": [0, 0, 0], "endChangedPixels": 1073}
+  ],
+  "sampleCatalogIndices": [1862, 3724, 5586],
+  "remainingDifference": "Equal numerical scrollTop values show different rows in HA's lit-virtualizer and the kit's windowed list; End also lands at a fractional native row offset. This evidence establishes identical ordered IDs and exact visible list raster when corresponding rows are aligned, not equal scrollTop semantics or whole-frame parity."
+}
