@@ -21853,6 +21853,15 @@
     "verification": {"dateRangeBrowserTestsAfterModeCorrection": 18, "directChromePresetSelectionsAfterModeCorrection": 30, "matchingMobileSheetGeometry": 3, "desktopVerificationFromPreviousIncrement": {"dateRangeBrowserTests": 17, "dateFieldBrowserTests": 13, "staticCatalogChecks": 17, "compiledCatalogEngines": ["Chromium", "Firefox", "WebKit"]}},
     "remaining": "The current mobile sheet has matching outer geometry and accepted preset values, but its full unmasked raster has not been remeasured after this correction. The full locale, theme, direction and packed-consumer raster matrix remains open. Browser viewports stand in for physical devices; VoiceOver and the separate Chip focus pixel are excluded."
   },
+  "historyDateRangeSheetFade20261217": {
+    "issue": "https://github.com/vypdev/ha-ui/issues/120",
+    "receipt": "ha-history-sheet-fade-202612.json",
+    "reference": "Isolated Home Assistant Core 2026.12.2/frontend 20261125.5 with a synthetic authenticated History range; the candidate is a separately packed Core consumer.",
+    "chromeMobile": {"profiles": 24, "viewportsCssPixels": [[390, 723], [412, 828], [412, 514]], "locales": ["en", "es", "ar", "he"], "themes": ["light", "dark"], "changedPixelsBeforeAndAfter": [63379, 18714], "improved": 16, "unchanged": 8, "regressed": 0, "matchingRootGeometryAndSemanticLabels": 24},
+    "desktop": {"profiles": 72, "engines": ["Chromium", "Firefox", "WebKit"], "changedPixelsBeforeAndAfter": [51319, 51277], "improved": 1, "unchanged": 71, "regressed": 0, "matchingRootGeometryAndSemanticLabels": 72},
+    "change": "The History sheet shows Home Assistant's 8 px bottom fade only while content remains below the visible scroll region. It clears when scrolled to the end or when the sheet fits.",
+    "remaining": "Every panel still fails strict exact raster comparison. Genuine Supervisor Ingress acceptance and the separate picker issue remain open. Chrome viewports stand in for physical devices; VoiceOver and the Assist Chip pixel are deferred."
+  },
   "chipTrailingActionFocus": {
     "baselineRevision": "08bcaaf8857f84f46305b5eba222ea71002472a5",
     "baselineCoreArchiveSha256": "4f676a88b96b9fdae2706e2127795da2d5ef8fc78fb6c6976e112f8199032403",

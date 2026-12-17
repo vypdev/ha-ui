@@ -104,6 +104,11 @@ export class HaDateRangeField extends LitElement {
     }
     [data-mode=sheet] .surface { inline-size: 100%; border-radius: var(--ha-bottom-sheet-border-radius, 20px) var(--ha-bottom-sheet-border-radius, 20px) 0 0; }
     [data-mode=sheet] .surface[data-toolbar] { max-block-size: 90vh; overflow: auto; }
+    [data-mode=sheet][data-sheet-fade]::after {
+      content: ''; position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 8px;
+      pointer-events: none; background: linear-gradient(rgba(0, 0, 0, .08), transparent);
+      transform: rotate(180deg);
+    }
     [data-mode=sheet] .surface[data-toolbar] .picker { flex: none; overflow: visible; }
     .picker { display: flex; min-block-size: 0; overflow: auto; overscroll-behavior: contain; }
     .presets { box-sizing: border-box; flex: 0 1 145px; min-inline-size: 140px; border-inline-end: 1px solid var(--divider-color, #d5d5d5); }
@@ -163,6 +168,7 @@ export class HaDateRangeField extends LitElement {
     positionCalendarPicker(anchor, surface, toolbar ? 'start' : 'center');
   });
   readonly #surfaceResize = new ResizeObserver(this.#modal.position);
+  readonly #sheetResize = new ResizeObserver(() => this.#updateSheetFade());
   #state = dateRangeFieldState({label: 'Date range'});
   #value: DateRange | null = null;
   #defaultValue: DateRange | null = null;
@@ -290,6 +296,7 @@ export class HaDateRangeField extends LitElement {
     this.#picker = null;
     this.#focusDay = false;
     this.#surfaceResize.disconnect();
+    this.#sheetResize.disconnect();
     this.#modal.close();
     this.requestUpdate();
   };
@@ -337,11 +344,23 @@ export class HaDateRangeField extends LitElement {
       const surface = dialog.querySelector<HTMLElement>('.surface')!;
       this.#modal.show(this.#trigger!, dialog, surface);
       if (this.#modal.opened && dialog.dataset.mode === 'anchored') this.#surfaceResize.observe(surface);
+      if (this.#modal.opened && dialog.dataset.mode === 'sheet' && surface.hasAttribute('data-toolbar')) {
+        this.#sheetResize.observe(surface);
+        const picker = surface.querySelector<HTMLElement>('.picker');
+        if (picker) this.#sheetResize.observe(picker);
+      }
     }
+    this.#updateSheetFade();
     if (!this.#modal.opened || !this.#focusDay) return;
     this.#focusDay = false;
     dialog.querySelector<HTMLElement>('.day[tabindex="0"]')!.focus();
   }
+  #updateSheetFade = (): void => {
+    const dialog = this.renderRoot.querySelector<HTMLDialogElement>('dialog[data-mode="sheet"]');
+    const surface = dialog?.querySelector<HTMLElement>('.surface[data-toolbar]');
+    if (!dialog || !surface) return;
+    dialog.toggleAttribute('data-sheet-fade', surface.scrollTop + surface.clientHeight < surface.scrollHeight - 1);
+  };
   #preset(preset: DateRangePreset) { this.#finish(preset.value, 'preset', preset.id); }
   #presetKey = (event: KeyboardEvent): void => {
     if (event.isComposing || ['Alt', 'Control', 'Meta', 'Shift'].some(modifier => event.getModifierState(modifier))) return;
@@ -383,7 +402,7 @@ export class HaDateRangeField extends LitElement {
     return html`<dialog id="picker" part="dialog" data-mode=${picker.mode} aria-modal="true" aria-label=${labels.title}>
       <div class="surface" part="surface" ?data-presets=${presets.length > 0}
         ?data-toolbar=${toolbar} ?data-range-complete=${completeRange}
-        ?autofocus=${focusSurface} tabindex=${focusSurface ? -1 : nothing}>
+        ?autofocus=${focusSurface} tabindex=${focusSurface ? -1 : nothing} @scroll=${this.#updateSheetFade}>
         ${picker.mode === 'sheet' ? html`<div class="handle" aria-hidden="true"></div>` : nothing}
         <div class="picker" part="picker">
           ${presets.length === 0 ? nothing : html`<div class="presets" part="presets" role="group" aria-label=${labels.presets}>

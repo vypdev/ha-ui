@@ -1,0 +1,3324 @@
+{
+  "schemaVersion": 1,
+  "issue": "https://github.com/vypdev/ha-ui/issues/120",
+  "reference": {
+    "product": "Official Home Assistant Core 2026.12.2, frontend 20261125.5",
+    "imageDigest": "sha256:03c0f60f78b6957be16883a996aca11ba3b8bb9cdde4110e6f926a85cdcb2c6d",
+    "environment": "Isolated, authenticated, disposable Home Assistant instance with synthetic account and range",
+    "clock": "2026-12-02T12:00:00Z",
+    "rangeUtc": [
+      "2026-12-02T08:05:00Z",
+      "2026-12-06T16:50:00Z"
+    ],
+    "font": "fonts-roboto.css",
+    "direction": "Derived from the active Home Assistant locale",
+    "capture": "DPR 1, independent stock and candidate origins in each paired browser session, unmasked panel crops at the same viewport coordinates with screenshot animations disabled; desktop candidate surface aligned to the native root",
+    "comparator": "Changed RGB pixels and maximum per-channel RGB delta; no threshold or mask relaxed"
+  },
+  "archives": {
+    "beforeFadeSha256": "aef3a0610ca493290e34a02f08896baad226a8589b44900ae380bcd96dd2b8a1",
+    "measuredAfterFadeSha256": "3e646a577f381b68e01a01ac2542249df75c46b1dd4f8a78c18c9f915c89a70e",
+    "finalAfterFadeSha256": "f39f8acfbbf678d8fd96ef26823315963fc664cf659b2b9ba0d84b4ee51c49be",
+    "finalArchiveDifference": "Only dist/cohort.d.ts, dist/cohort.js, dist/cohort.js.map and src/cohort.ts differ between measured and final after-fade packages. All component and style files are byte-identical.",
+    "finalArchiveSpotCheck": "Pixel-identical panel PNG SHA-256 for measured and final after-fade packages in Chrome 390x723 es/dark and Chromium, Firefox, WebKit 1280x900 es/dark.",
+    "spotCheckReceiptSha256": [
+      "9a19c454809fc7a04b0644805666a94e63587f3b440b3d4c7f022161a4c15419",
+      "b939df497d563fa74b8ce7be84ccbecb2e855c5fbd4543d1f3d60b759c41d161"
+    ]
+  },
+  "change": "History toolbar sheet reproduces the native 8 CSS pixel bottom fade only when its scrollable content continues below the visible surface. The fade disappears at the scroll end and when the sheet fits.",
+  "nativeFade": {
+    "rectCssPixels": [
+      0,
+      715,
+      390,
+      8
+    ],
+    "viewportCssPixels": [
+      390,
+      723
+    ],
+    "background": "linear-gradient(rgba(0, 0, 0, .08), transparent)",
+    "transform": "rotate(180deg)",
+    "visibility": "Only while additional sheet content is below the viewport"
+  },
+  "desktop": {
+    "engines": [
+      "Chromium 156.0.8078.4",
+      "Firefox 157.0",
+      "WebKit 27.2"
+    ],
+    "viewportsCssPixels": [
+      [
+        360,
+        900
+      ],
+      [
+        768,
+        900
+      ],
+      [
+        1280,
+        900
+      ]
+    ],
+    "locales": [
+      "en",
+      "es",
+      "ar",
+      "he"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "summary": {
+      "profiles": 72,
+      "matchingRootGeometry": 72,
+      "matchingLabelsChoicesClocksPresetsAndCaption": 72,
+      "stockCancelPreservesValue": 72,
+      "candidateCancelPreservesValue": 72,
+      "stockCancelReturnsFocus": 48,
+      "candidateCancelReturnsFocus": 72,
+      "changedPixels": [
+        51319,
+        51277
+      ],
+      "pixelsAboveOneRgbLevel": [
+        25008,
+        25008
+      ],
+      "exactPanels": [
+        0,
+        0
+      ],
+      "improved": 1,
+      "unchanged": 71,
+      "regressed": 0
+    },
+    "rawReceiptSha256": "698b10d807af97e4241fbcd6ac9484a547e4620c46d4bdacd1734030705b4ae8",
+    "profiles": [
+      {
+        "engine": "chromium",
+        "browser": "156.0.8078.4",
+        "locale": "en",
+        "theme": "light",
+        "viewport": [
+          360,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 221.21875,
+          "width": 360,
+          "height": 678.78125
+        },
+        "changedPixels": [
+          585,
+          585
+        ],
+        "pixelsAboveOneRgbLevel": [
+          359,
+          359
+        ],
+        "peakRgbDelta": [
+          66,
+          66
+        ],
+        "footerChangedPixels": [
+          44,
+          44
+        ]
+      },
+      {
+        "engine": "chromium",
+        "browser": "156.0.8078.4",
+        "locale": "en",
+        "theme": "dark",
+        "viewport": [
+          360,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 221.21875,
+          "width": 360,
+          "height": 678.78125
+        },
+        "changedPixels": [
+          285,
+          285
+        ],
+        "pixelsAboveOneRgbLevel": [
+          161,
+          161
+        ],
+        "peakRgbDelta": [
+          45,
+          45
+        ],
+        "footerChangedPixels": [
+          26,
+          26
+        ]
+      },
+      {
+        "engine": "chromium",
+        "browser": "156.0.8078.4",
+        "locale": "en",
+        "theme": "light",
+        "viewport": [
+          768,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 298.21875,
+          "width": 768,
+          "height": 601.78125
+        },
+        "changedPixels": [
+          555,
+          555
+        ],
+        "pixelsAboveOneRgbLevel": [
+          347,
+          347
+        ],
+        "peakRgbDelta": [
+          15,
+          15
+        ],
+        "footerChangedPixels": [
+          44,
+          44
+        ]
+      },
+      {
+        "engine": "chromium",
+        "browser": "156.0.8078.4",
+        "locale": "en",
+        "theme": "dark",
+        "viewport": [
+          768,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 298.21875,
+          "width": 768,
+          "height": 601.78125
+        },
+        "changedPixels": [
+          263,
+          263
+        ],
+        "pixelsAboveOneRgbLevel": [
+          152,
+          152
+        ],
+        "peakRgbDelta": [
+          13,
+          13
+        ],
+        "footerChangedPixels": [
+          26,
+          26
+        ]
+      },
+      {
+        "engine": "chromium",
+        "browser": "156.0.8078.4",
+        "locale": "en",
+        "theme": "light",
+        "viewport": [
+          1280,
+          900
+        ],
+        "root": {
+          "x": 645,
+          "y": 99.5,
+          "width": 467,
+          "height": 603.78125
+        },
+        "changedPixels": [
+          389,
+          389
+        ],
+        "pixelsAboveOneRgbLevel": [
+          222,
+          222
+        ],
+        "peakRgbDelta": [
+          30,
+          30
+        ],
+        "footerChangedPixels": [
+          24,
+          24
+        ]
+      },
+      {
+        "engine": "chromium",
+        "browser": "156.0.8078.4",
+        "locale": "en",
+        "theme": "dark",
+        "viewport": [
+          1280,
+          900
+        ],
+        "root": {
+          "x": 645,
+          "y": 99.5,
+          "width": 467,
+          "height": 603.78125
+        },
+        "changedPixels": [
+          4805,
+          4805
+        ],
+        "pixelsAboveOneRgbLevel": [
+          223,
+          223
+        ],
+        "peakRgbDelta": [
+          25,
+          25
+        ],
+        "footerChangedPixels": [
+          670,
+          670
+        ]
+      },
+      {
+        "engine": "firefox",
+        "browser": "157.0",
+        "locale": "en",
+        "theme": "light",
+        "viewport": [
+          360,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 221.1999969482422,
+          "width": 360,
+          "height": 678.8000030517578
+        },
+        "changedPixels": [
+          494,
+          494
+        ],
+        "pixelsAboveOneRgbLevel": [
+          449,
+          449
+        ],
+        "peakRgbDelta": [
+          11,
+          11
+        ],
+        "footerChangedPixels": [
+          0,
+          0
+        ]
+      },
+      {
+        "engine": "firefox",
+        "browser": "157.0",
+        "locale": "en",
+        "theme": "dark",
+        "viewport": [
+          360,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 221.1999969482422,
+          "width": 360,
+          "height": 678.8000030517578
+        },
+        "changedPixels": [
+          256,
+          256
+        ],
+        "pixelsAboveOneRgbLevel": [
+          158,
+          158
+        ],
+        "peakRgbDelta": [
+          11,
+          11
+        ],
+        "footerChangedPixels": [
+          0,
+          0
+        ]
+      },
+      {
+        "engine": "firefox",
+        "browser": "157.0",
+        "locale": "en",
+        "theme": "light",
+        "viewport": [
+          768,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 298.20001220703125,
+          "width": 768,
+          "height": 601.7999877929688
+        },
+        "changedPixels": [
+          494,
+          494
+        ],
+        "pixelsAboveOneRgbLevel": [
+          445,
+          445
+        ],
+        "peakRgbDelta": [
+          11,
+          11
+        ],
+        "footerChangedPixels": [
+          0,
+          0
+        ]
+      },
+      {
+        "engine": "firefox",
+        "browser": "157.0",
+        "locale": "en",
+        "theme": "dark",
+        "viewport": [
+          768,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 298.20001220703125,
+          "width": 768,
+          "height": 601.7999877929688
+        },
+        "changedPixels": [
+          254,
+          254
+        ],
+        "pixelsAboveOneRgbLevel": [
+          158,
+          158
+        ],
+        "peakRgbDelta": [
+          11,
+          11
+        ],
+        "footerChangedPixels": [
+          0,
+          0
+        ]
+      },
+      {
+        "engine": "firefox",
+        "browser": "157.0",
+        "locale": "en",
+        "theme": "light",
+        "viewport": [
+          1280,
+          900
+        ],
+        "root": {
+          "x": 645,
+          "y": 99.5,
+          "width": 467,
+          "height": 603.7999877929688
+        },
+        "changedPixels": [
+          222,
+          222
+        ],
+        "pixelsAboveOneRgbLevel": [
+          200,
+          200
+        ],
+        "peakRgbDelta": [
+          31,
+          31
+        ],
+        "footerChangedPixels": [
+          0,
+          0
+        ]
+      },
+      {
+        "engine": "firefox",
+        "browser": "157.0",
+        "locale": "en",
+        "theme": "dark",
+        "viewport": [
+          1280,
+          900
+        ],
+        "root": {
+          "x": 645,
+          "y": 99.5,
+          "width": 467,
+          "height": 603.7999877929688
+        },
+        "changedPixels": [
+          248,
+          248
+        ],
+        "pixelsAboveOneRgbLevel": [
+          198,
+          198
+        ],
+        "peakRgbDelta": [
+          24,
+          24
+        ],
+        "footerChangedPixels": [
+          0,
+          0
+        ]
+      },
+      {
+        "engine": "webkit",
+        "browser": "27.2",
+        "locale": "en",
+        "theme": "light",
+        "viewport": [
+          360,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 221.21875,
+          "width": 360,
+          "height": 678.78125
+        },
+        "changedPixels": [
+          1565,
+          1565
+        ],
+        "pixelsAboveOneRgbLevel": [
+          1316,
+          1316
+        ],
+        "peakRgbDelta": [
+          80,
+          80
+        ],
+        "footerChangedPixels": [
+          93,
+          93
+        ]
+      },
+      {
+        "engine": "webkit",
+        "browser": "27.2",
+        "locale": "en",
+        "theme": "dark",
+        "viewport": [
+          360,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 221.21875,
+          "width": 360,
+          "height": 678.78125
+        },
+        "changedPixels": [
+          1243,
+          1243
+        ],
+        "pixelsAboveOneRgbLevel": [
+          1061,
+          1061
+        ],
+        "peakRgbDelta": [
+          67,
+          67
+        ],
+        "footerChangedPixels": [
+          118,
+          118
+        ]
+      },
+      {
+        "engine": "webkit",
+        "browser": "27.2",
+        "locale": "en",
+        "theme": "light",
+        "viewport": [
+          768,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 298.21875,
+          "width": 768,
+          "height": 601.78125
+        },
+        "changedPixels": [
+          600,
+          600
+        ],
+        "pixelsAboveOneRgbLevel": [
+          383,
+          383
+        ],
+        "peakRgbDelta": [
+          11,
+          11
+        ],
+        "footerChangedPixels": [
+          93,
+          93
+        ]
+      },
+      {
+        "engine": "webkit",
+        "browser": "27.2",
+        "locale": "en",
+        "theme": "dark",
+        "viewport": [
+          768,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 298.21875,
+          "width": 768,
+          "height": 601.78125
+        },
+        "changedPixels": [
+          297,
+          297
+        ],
+        "pixelsAboveOneRgbLevel": [
+          147,
+          147
+        ],
+        "peakRgbDelta": [
+          11,
+          11
+        ],
+        "footerChangedPixels": [
+          118,
+          118
+        ]
+      },
+      {
+        "engine": "webkit",
+        "browser": "27.2",
+        "locale": "en",
+        "theme": "light",
+        "viewport": [
+          1280,
+          900
+        ],
+        "root": {
+          "x": 645,
+          "y": 99.5,
+          "width": 467,
+          "height": 603.78125
+        },
+        "changedPixels": [
+          1300,
+          1300
+        ],
+        "pixelsAboveOneRgbLevel": [
+          1148,
+          1148
+        ],
+        "peakRgbDelta": [
+          80,
+          80
+        ],
+        "footerChangedPixels": [
+          93,
+          93
+        ]
+      },
+      {
+        "engine": "webkit",
+        "browser": "27.2",
+        "locale": "en",
+        "theme": "dark",
+        "viewport": [
+          1280,
+          900
+        ],
+        "root": {
+          "x": 645,
+          "y": 99.5,
+          "width": 467,
+          "height": 603.78125
+        },
+        "changedPixels": [
+          1306,
+          1306
+        ],
+        "pixelsAboveOneRgbLevel": [
+          1124,
+          1124
+        ],
+        "peakRgbDelta": [
+          67,
+          67
+        ],
+        "footerChangedPixels": [
+          118,
+          118
+        ]
+      },
+      {
+        "engine": "chromium",
+        "browser": "156.0.8078.4",
+        "locale": "es",
+        "theme": "light",
+        "viewport": [
+          360,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 221.21875,
+          "width": 360,
+          "height": 678.78125
+        },
+        "changedPixels": [
+          568,
+          568
+        ],
+        "pixelsAboveOneRgbLevel": [
+          368,
+          368
+        ],
+        "peakRgbDelta": [
+          57,
+          57
+        ],
+        "footerChangedPixels": [
+          28,
+          28
+        ]
+      },
+      {
+        "engine": "chromium",
+        "browser": "156.0.8078.4",
+        "locale": "es",
+        "theme": "dark",
+        "viewport": [
+          360,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 221.21875,
+          "width": 360,
+          "height": 678.78125
+        },
+        "changedPixels": [
+          273,
+          273
+        ],
+        "pixelsAboveOneRgbLevel": [
+          163,
+          163
+        ],
+        "peakRgbDelta": [
+          50,
+          50
+        ],
+        "footerChangedPixels": [
+          28,
+          28
+        ]
+      },
+      {
+        "engine": "chromium",
+        "browser": "156.0.8078.4",
+        "locale": "es",
+        "theme": "light",
+        "viewport": [
+          768,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 298.21875,
+          "width": 768,
+          "height": 601.78125
+        },
+        "changedPixels": [
+          548,
+          506
+        ],
+        "pixelsAboveOneRgbLevel": [
+          344,
+          344
+        ],
+        "peakRgbDelta": [
+          57,
+          57
+        ],
+        "footerChangedPixels": [
+          47,
+          5
+        ]
+      },
+      {
+        "engine": "chromium",
+        "browser": "156.0.8078.4",
+        "locale": "es",
+        "theme": "dark",
+        "viewport": [
+          768,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 298.21875,
+          "width": 768,
+          "height": 601.78125
+        },
+        "changedPixels": [
+          250,
+          250
+        ],
+        "pixelsAboveOneRgbLevel": [
+          143,
+          143
+        ],
+        "peakRgbDelta": [
+          50,
+          50
+        ],
+        "footerChangedPixels": [
+          29,
+          29
+        ]
+      },
+      {
+        "engine": "chromium",
+        "browser": "156.0.8078.4",
+        "locale": "es",
+        "theme": "light",
+        "viewport": [
+          1280,
+          900
+        ],
+        "root": {
+          "x": 645,
+          "y": 99.5,
+          "width": 475.484375,
+          "height": 603.78125
+        },
+        "changedPixels": [
+          382,
+          382
+        ],
+        "pixelsAboveOneRgbLevel": [
+          249,
+          249
+        ],
+        "peakRgbDelta": [
+          141,
+          141
+        ],
+        "footerChangedPixels": [
+          29,
+          29
+        ]
+      },
+      {
+        "engine": "chromium",
+        "browser": "156.0.8078.4",
+        "locale": "es",
+        "theme": "dark",
+        "viewport": [
+          1280,
+          900
+        ],
+        "root": {
+          "x": 645,
+          "y": 99.5,
+          "width": 475.484375,
+          "height": 603.78125
+        },
+        "changedPixels": [
+          5357,
+          5357
+        ],
+        "pixelsAboveOneRgbLevel": [
+          243,
+          243
+        ],
+        "peakRgbDelta": [
+          101,
+          101
+        ],
+        "footerChangedPixels": [
+          720,
+          720
+        ]
+      },
+      {
+        "engine": "firefox",
+        "browser": "157.0",
+        "locale": "es",
+        "theme": "light",
+        "viewport": [
+          360,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 221.1999969482422,
+          "width": 360,
+          "height": 678.8000030517578
+        },
+        "changedPixels": [
+          491,
+          491
+        ],
+        "pixelsAboveOneRgbLevel": [
+          448,
+          448
+        ],
+        "peakRgbDelta": [
+          57,
+          57
+        ],
+        "footerChangedPixels": [
+          3,
+          3
+        ]
+      },
+      {
+        "engine": "firefox",
+        "browser": "157.0",
+        "locale": "es",
+        "theme": "dark",
+        "viewport": [
+          360,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 221.1999969482422,
+          "width": 360,
+          "height": 678.8000030517578
+        },
+        "changedPixels": [
+          243,
+          243
+        ],
+        "pixelsAboveOneRgbLevel": [
+          153,
+          153
+        ],
+        "peakRgbDelta": [
+          50,
+          50
+        ],
+        "footerChangedPixels": [
+          3,
+          3
+        ]
+      },
+      {
+        "engine": "firefox",
+        "browser": "157.0",
+        "locale": "es",
+        "theme": "light",
+        "viewport": [
+          768,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 298.20001220703125,
+          "width": 768,
+          "height": 601.7999877929688
+        },
+        "changedPixels": [
+          491,
+          491
+        ],
+        "pixelsAboveOneRgbLevel": [
+          444,
+          444
+        ],
+        "peakRgbDelta": [
+          57,
+          57
+        ],
+        "footerChangedPixels": [
+          3,
+          3
+        ]
+      },
+      {
+        "engine": "firefox",
+        "browser": "157.0",
+        "locale": "es",
+        "theme": "dark",
+        "viewport": [
+          768,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 298.20001220703125,
+          "width": 768,
+          "height": 601.7999877929688
+        },
+        "changedPixels": [
+          241,
+          241
+        ],
+        "pixelsAboveOneRgbLevel": [
+          153,
+          153
+        ],
+        "peakRgbDelta": [
+          50,
+          50
+        ],
+        "footerChangedPixels": [
+          3,
+          3
+        ]
+      },
+      {
+        "engine": "firefox",
+        "browser": "157.0",
+        "locale": "es",
+        "theme": "light",
+        "viewport": [
+          1280,
+          900
+        ],
+        "root": {
+          "x": 645,
+          "y": 99.5,
+          "width": 475.4833984375,
+          "height": 603.7999877929688
+        },
+        "changedPixels": [
+          225,
+          225
+        ],
+        "pixelsAboveOneRgbLevel": [
+          204,
+          204
+        ],
+        "peakRgbDelta": [
+          141,
+          141
+        ],
+        "footerChangedPixels": [
+          3,
+          3
+        ]
+      },
+      {
+        "engine": "firefox",
+        "browser": "157.0",
+        "locale": "es",
+        "theme": "dark",
+        "viewport": [
+          1280,
+          900
+        ],
+        "root": {
+          "x": 645,
+          "y": 99.5,
+          "width": 475.4833984375,
+          "height": 603.7999877929688
+        },
+        "changedPixels": [
+          239,
+          239
+        ],
+        "pixelsAboveOneRgbLevel": [
+          198,
+          198
+        ],
+        "peakRgbDelta": [
+          100,
+          100
+        ],
+        "footerChangedPixels": [
+          3,
+          3
+        ]
+      },
+      {
+        "engine": "webkit",
+        "browser": "27.2",
+        "locale": "es",
+        "theme": "light",
+        "viewport": [
+          360,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 221.21875,
+          "width": 360,
+          "height": 678.78125
+        },
+        "changedPixels": [
+          1536,
+          1536
+        ],
+        "pixelsAboveOneRgbLevel": [
+          1260,
+          1260
+        ],
+        "peakRgbDelta": [
+          80,
+          80
+        ],
+        "footerChangedPixels": [
+          128,
+          128
+        ]
+      },
+      {
+        "engine": "webkit",
+        "browser": "27.2",
+        "locale": "es",
+        "theme": "dark",
+        "viewport": [
+          360,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 221.21875,
+          "width": 360,
+          "height": 678.78125
+        },
+        "changedPixels": [
+          1173,
+          1173
+        ],
+        "pixelsAboveOneRgbLevel": [
+          1003,
+          1003
+        ],
+        "peakRgbDelta": [
+          67,
+          67
+        ],
+        "footerChangedPixels": [
+          116,
+          116
+        ]
+      },
+      {
+        "engine": "webkit",
+        "browser": "27.2",
+        "locale": "es",
+        "theme": "light",
+        "viewport": [
+          768,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 298.21875,
+          "width": 768,
+          "height": 601.78125
+        },
+        "changedPixels": [
+          629,
+          629
+        ],
+        "pixelsAboveOneRgbLevel": [
+          381,
+          381
+        ],
+        "peakRgbDelta": [
+          15,
+          15
+        ],
+        "footerChangedPixels": [
+          128,
+          128
+        ]
+      },
+      {
+        "engine": "webkit",
+        "browser": "27.2",
+        "locale": "es",
+        "theme": "dark",
+        "viewport": [
+          768,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 298.21875,
+          "width": 768,
+          "height": 601.78125
+        },
+        "changedPixels": [
+          283,
+          283
+        ],
+        "pixelsAboveOneRgbLevel": [
+          141,
+          141
+        ],
+        "peakRgbDelta": [
+          13,
+          13
+        ],
+        "footerChangedPixels": [
+          116,
+          116
+        ]
+      },
+      {
+        "engine": "webkit",
+        "browser": "27.2",
+        "locale": "es",
+        "theme": "light",
+        "viewport": [
+          1280,
+          900
+        ],
+        "root": {
+          "x": 645,
+          "y": 99.5,
+          "width": 475.484375,
+          "height": 603.78125
+        },
+        "changedPixels": [
+          347,
+          347
+        ],
+        "pixelsAboveOneRgbLevel": [
+          218,
+          218
+        ],
+        "peakRgbDelta": [
+          111,
+          111
+        ],
+        "footerChangedPixels": [
+          100,
+          100
+        ]
+      },
+      {
+        "engine": "webkit",
+        "browser": "27.2",
+        "locale": "es",
+        "theme": "dark",
+        "viewport": [
+          1280,
+          900
+        ],
+        "root": {
+          "x": 645,
+          "y": 99.5,
+          "width": 475.484375,
+          "height": 603.78125
+        },
+        "changedPixels": [
+          349,
+          349
+        ],
+        "pixelsAboveOneRgbLevel": [
+          206,
+          206
+        ],
+        "peakRgbDelta": [
+          79,
+          79
+        ],
+        "footerChangedPixels": [
+          106,
+          106
+        ]
+      },
+      {
+        "engine": "chromium",
+        "browser": "156.0.8078.4",
+        "locale": "ar",
+        "theme": "light",
+        "viewport": [
+          360,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 221.21875,
+          "width": 360,
+          "height": 678.78125
+        },
+        "changedPixels": [
+          578,
+          578
+        ],
+        "pixelsAboveOneRgbLevel": [
+          378,
+          378
+        ],
+        "peakRgbDelta": [
+          67,
+          67
+        ],
+        "footerChangedPixels": [
+          4,
+          4
+        ]
+      },
+      {
+        "engine": "chromium",
+        "browser": "156.0.8078.4",
+        "locale": "ar",
+        "theme": "dark",
+        "viewport": [
+          360,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 221.21875,
+          "width": 360,
+          "height": 678.78125
+        },
+        "changedPixels": [
+          291,
+          291
+        ],
+        "pixelsAboveOneRgbLevel": [
+          178,
+          178
+        ],
+        "peakRgbDelta": [
+          45,
+          45
+        ],
+        "footerChangedPixels": [
+          4,
+          4
+        ]
+      },
+      {
+        "engine": "chromium",
+        "browser": "156.0.8078.4",
+        "locale": "ar",
+        "theme": "light",
+        "viewport": [
+          768,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 298.21875,
+          "width": 768,
+          "height": 601.78125
+        },
+        "changedPixels": [
+          508,
+          508
+        ],
+        "pixelsAboveOneRgbLevel": [
+          350,
+          350
+        ],
+        "peakRgbDelta": [
+          28,
+          28
+        ],
+        "footerChangedPixels": [
+          4,
+          4
+        ]
+      },
+      {
+        "engine": "chromium",
+        "browser": "156.0.8078.4",
+        "locale": "ar",
+        "theme": "dark",
+        "viewport": [
+          768,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 298.21875,
+          "width": 768,
+          "height": 601.78125
+        },
+        "changedPixels": [
+          239,
+          239
+        ],
+        "pixelsAboveOneRgbLevel": [
+          150,
+          150
+        ],
+        "peakRgbDelta": [
+          27,
+          27
+        ],
+        "footerChangedPixels": [
+          4,
+          4
+        ]
+      },
+      {
+        "engine": "chromium",
+        "browser": "156.0.8078.4",
+        "locale": "ar",
+        "theme": "light",
+        "viewport": [
+          1280,
+          900
+        ],
+        "root": {
+          "x": 168,
+          "y": 99.5,
+          "width": 467,
+          "height": 603.78125
+        },
+        "changedPixels": [
+          451,
+          451
+        ],
+        "pixelsAboveOneRgbLevel": [
+          228,
+          228
+        ],
+        "peakRgbDelta": [
+          30,
+          30
+        ],
+        "footerChangedPixels": [
+          31,
+          31
+        ]
+      },
+      {
+        "engine": "chromium",
+        "browser": "156.0.8078.4",
+        "locale": "ar",
+        "theme": "dark",
+        "viewport": [
+          1280,
+          900
+        ],
+        "root": {
+          "x": 168,
+          "y": 99.5,
+          "width": 467,
+          "height": 603.78125
+        },
+        "changedPixels": [
+          4034,
+          4034
+        ],
+        "pixelsAboveOneRgbLevel": [
+          229,
+          229
+        ],
+        "peakRgbDelta": [
+          27,
+          27
+        ],
+        "footerChangedPixels": [
+          609,
+          609
+        ]
+      },
+      {
+        "engine": "firefox",
+        "browser": "157.0",
+        "locale": "ar",
+        "theme": "light",
+        "viewport": [
+          360,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 221.1999969482422,
+          "width": 360,
+          "height": 678.8000030517578
+        },
+        "changedPixels": [
+          495,
+          495
+        ],
+        "pixelsAboveOneRgbLevel": [
+          450,
+          450
+        ],
+        "peakRgbDelta": [
+          11,
+          11
+        ],
+        "footerChangedPixels": [
+          1,
+          1
+        ]
+      },
+      {
+        "engine": "firefox",
+        "browser": "157.0",
+        "locale": "ar",
+        "theme": "dark",
+        "viewport": [
+          360,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 221.1999969482422,
+          "width": 360,
+          "height": 678.8000030517578
+        },
+        "changedPixels": [
+          257,
+          257
+        ],
+        "pixelsAboveOneRgbLevel": [
+          159,
+          159
+        ],
+        "peakRgbDelta": [
+          11,
+          11
+        ],
+        "footerChangedPixels": [
+          1,
+          1
+        ]
+      },
+      {
+        "engine": "firefox",
+        "browser": "157.0",
+        "locale": "ar",
+        "theme": "light",
+        "viewport": [
+          768,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 298.20001220703125,
+          "width": 768,
+          "height": 601.7999877929688
+        },
+        "changedPixels": [
+          492,
+          492
+        ],
+        "pixelsAboveOneRgbLevel": [
+          446,
+          446
+        ],
+        "peakRgbDelta": [
+          11,
+          11
+        ],
+        "footerChangedPixels": [
+          1,
+          1
+        ]
+      },
+      {
+        "engine": "firefox",
+        "browser": "157.0",
+        "locale": "ar",
+        "theme": "dark",
+        "viewport": [
+          768,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 298.20001220703125,
+          "width": 768,
+          "height": 601.7999877929688
+        },
+        "changedPixels": [
+          252,
+          252
+        ],
+        "pixelsAboveOneRgbLevel": [
+          155,
+          155
+        ],
+        "peakRgbDelta": [
+          11,
+          11
+        ],
+        "footerChangedPixels": [
+          1,
+          1
+        ]
+      },
+      {
+        "engine": "firefox",
+        "browser": "157.0",
+        "locale": "ar",
+        "theme": "light",
+        "viewport": [
+          1280,
+          900
+        ],
+        "root": {
+          "x": 168,
+          "y": 99.5,
+          "width": 467,
+          "height": 603.7999877929688
+        },
+        "changedPixels": [
+          223,
+          223
+        ],
+        "pixelsAboveOneRgbLevel": [
+          201,
+          201
+        ],
+        "peakRgbDelta": [
+          31,
+          31
+        ],
+        "footerChangedPixels": [
+          1,
+          1
+        ]
+      },
+      {
+        "engine": "firefox",
+        "browser": "157.0",
+        "locale": "ar",
+        "theme": "dark",
+        "viewport": [
+          1280,
+          900
+        ],
+        "root": {
+          "x": 168,
+          "y": 99.5,
+          "width": 467,
+          "height": 603.7999877929688
+        },
+        "changedPixels": [
+          249,
+          249
+        ],
+        "pixelsAboveOneRgbLevel": [
+          199,
+          199
+        ],
+        "peakRgbDelta": [
+          24,
+          24
+        ],
+        "footerChangedPixels": [
+          1,
+          1
+        ]
+      },
+      {
+        "engine": "webkit",
+        "browser": "27.2",
+        "locale": "ar",
+        "theme": "light",
+        "viewport": [
+          360,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 221.21875,
+          "width": 360,
+          "height": 678.78125
+        },
+        "changedPixels": [
+          845,
+          845
+        ],
+        "pixelsAboveOneRgbLevel": [
+          593,
+          593
+        ],
+        "peakRgbDelta": [
+          89,
+          89
+        ],
+        "footerChangedPixels": [
+          127,
+          127
+        ]
+      },
+      {
+        "engine": "webkit",
+        "browser": "27.2",
+        "locale": "ar",
+        "theme": "dark",
+        "viewport": [
+          360,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 221.21875,
+          "width": 360,
+          "height": 678.78125
+        },
+        "changedPixels": [
+          506,
+          506
+        ],
+        "pixelsAboveOneRgbLevel": [
+          356,
+          356
+        ],
+        "peakRgbDelta": [
+          74,
+          74
+        ],
+        "footerChangedPixels": [
+          118,
+          118
+        ]
+      },
+      {
+        "engine": "webkit",
+        "browser": "27.2",
+        "locale": "ar",
+        "theme": "light",
+        "viewport": [
+          768,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 298.21875,
+          "width": 768,
+          "height": 601.78125
+        },
+        "changedPixels": [
+          631,
+          631
+        ],
+        "pixelsAboveOneRgbLevel": [
+          379,
+          379
+        ],
+        "peakRgbDelta": [
+          11,
+          11
+        ],
+        "footerChangedPixels": [
+          127,
+          127
+        ]
+      },
+      {
+        "engine": "webkit",
+        "browser": "27.2",
+        "locale": "ar",
+        "theme": "dark",
+        "viewport": [
+          768,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 298.21875,
+          "width": 768,
+          "height": 601.78125
+        },
+        "changedPixels": [
+          296,
+          296
+        ],
+        "pixelsAboveOneRgbLevel": [
+          138,
+          138
+        ],
+        "peakRgbDelta": [
+          11,
+          11
+        ],
+        "footerChangedPixels": [
+          118,
+          118
+        ]
+      },
+      {
+        "engine": "webkit",
+        "browser": "27.2",
+        "locale": "ar",
+        "theme": "light",
+        "viewport": [
+          1280,
+          900
+        ],
+        "root": {
+          "x": 168,
+          "y": 99.5,
+          "width": 467,
+          "height": 603.78125
+        },
+        "changedPixels": [
+          580,
+          580
+        ],
+        "pixelsAboveOneRgbLevel": [
+          425,
+          425
+        ],
+        "peakRgbDelta": [
+          89,
+          89
+        ],
+        "footerChangedPixels": [
+          127,
+          127
+        ]
+      },
+      {
+        "engine": "webkit",
+        "browser": "27.2",
+        "locale": "ar",
+        "theme": "dark",
+        "viewport": [
+          1280,
+          900
+        ],
+        "root": {
+          "x": 168,
+          "y": 99.5,
+          "width": 467,
+          "height": 603.78125
+        },
+        "changedPixels": [
+          569,
+          569
+        ],
+        "pixelsAboveOneRgbLevel": [
+          419,
+          419
+        ],
+        "peakRgbDelta": [
+          74,
+          74
+        ],
+        "footerChangedPixels": [
+          118,
+          118
+        ]
+      },
+      {
+        "engine": "chromium",
+        "browser": "156.0.8078.4",
+        "locale": "he",
+        "theme": "light",
+        "viewport": [
+          360,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 221.21875,
+          "width": 360,
+          "height": 678.78125
+        },
+        "changedPixels": [
+          535,
+          535
+        ],
+        "pixelsAboveOneRgbLevel": [
+          356,
+          356
+        ],
+        "peakRgbDelta": [
+          67,
+          67
+        ],
+        "footerChangedPixels": [
+          2,
+          2
+        ]
+      },
+      {
+        "engine": "chromium",
+        "browser": "156.0.8078.4",
+        "locale": "he",
+        "theme": "dark",
+        "viewport": [
+          360,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 221.21875,
+          "width": 360,
+          "height": 678.78125
+        },
+        "changedPixels": [
+          251,
+          251
+        ],
+        "pixelsAboveOneRgbLevel": [
+          151,
+          151
+        ],
+        "peakRgbDelta": [
+          45,
+          45
+        ],
+        "footerChangedPixels": [
+          2,
+          2
+        ]
+      },
+      {
+        "engine": "chromium",
+        "browser": "156.0.8078.4",
+        "locale": "he",
+        "theme": "light",
+        "viewport": [
+          768,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 298.21875,
+          "width": 768,
+          "height": 601.78125
+        },
+        "changedPixels": [
+          496,
+          496
+        ],
+        "pixelsAboveOneRgbLevel": [
+          342,
+          342
+        ],
+        "peakRgbDelta": [
+          15,
+          15
+        ],
+        "footerChangedPixels": [
+          2,
+          2
+        ]
+      },
+      {
+        "engine": "chromium",
+        "browser": "156.0.8078.4",
+        "locale": "he",
+        "theme": "dark",
+        "viewport": [
+          768,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 298.21875,
+          "width": 768,
+          "height": 601.78125
+        },
+        "changedPixels": [
+          221,
+          221
+        ],
+        "pixelsAboveOneRgbLevel": [
+          135,
+          135
+        ],
+        "peakRgbDelta": [
+          13,
+          13
+        ],
+        "footerChangedPixels": [
+          2,
+          2
+        ]
+      },
+      {
+        "engine": "chromium",
+        "browser": "156.0.8078.4",
+        "locale": "he",
+        "theme": "light",
+        "viewport": [
+          1280,
+          900
+        ],
+        "root": {
+          "x": 168,
+          "y": 99.5,
+          "width": 467,
+          "height": 603.78125
+        },
+        "changedPixels": [
+          381,
+          381
+        ],
+        "pixelsAboveOneRgbLevel": [
+          218,
+          218
+        ],
+        "peakRgbDelta": [
+          30,
+          30
+        ],
+        "footerChangedPixels": [
+          26,
+          26
+        ]
+      },
+      {
+        "engine": "chromium",
+        "browser": "156.0.8078.4",
+        "locale": "he",
+        "theme": "dark",
+        "viewport": [
+          1280,
+          900
+        ],
+        "root": {
+          "x": 168,
+          "y": 99.5,
+          "width": 467,
+          "height": 603.78125
+        },
+        "changedPixels": [
+          4275,
+          4275
+        ],
+        "pixelsAboveOneRgbLevel": [
+          213,
+          213
+        ],
+        "peakRgbDelta": [
+          25,
+          25
+        ],
+        "footerChangedPixels": [
+          626,
+          626
+        ]
+      },
+      {
+        "engine": "firefox",
+        "browser": "157.0",
+        "locale": "he",
+        "theme": "light",
+        "viewport": [
+          360,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 221.1999969482422,
+          "width": 360,
+          "height": 678.8000030517578
+        },
+        "changedPixels": [
+          488,
+          488
+        ],
+        "pixelsAboveOneRgbLevel": [
+          445,
+          445
+        ],
+        "peakRgbDelta": [
+          11,
+          11
+        ],
+        "footerChangedPixels": [
+          0,
+          0
+        ]
+      },
+      {
+        "engine": "firefox",
+        "browser": "157.0",
+        "locale": "he",
+        "theme": "dark",
+        "viewport": [
+          360,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 221.1999969482422,
+          "width": 360,
+          "height": 678.8000030517578
+        },
+        "changedPixels": [
+          240,
+          240
+        ],
+        "pixelsAboveOneRgbLevel": [
+          150,
+          150
+        ],
+        "peakRgbDelta": [
+          11,
+          11
+        ],
+        "footerChangedPixels": [
+          0,
+          0
+        ]
+      },
+      {
+        "engine": "firefox",
+        "browser": "157.0",
+        "locale": "he",
+        "theme": "light",
+        "viewport": [
+          768,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 298.20001220703125,
+          "width": 768,
+          "height": 601.7999877929688
+        },
+        "changedPixels": [
+          485,
+          485
+        ],
+        "pixelsAboveOneRgbLevel": [
+          441,
+          441
+        ],
+        "peakRgbDelta": [
+          11,
+          11
+        ],
+        "footerChangedPixels": [
+          0,
+          0
+        ]
+      },
+      {
+        "engine": "firefox",
+        "browser": "157.0",
+        "locale": "he",
+        "theme": "dark",
+        "viewport": [
+          768,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 298.20001220703125,
+          "width": 768,
+          "height": 601.7999877929688
+        },
+        "changedPixels": [
+          235,
+          235
+        ],
+        "pixelsAboveOneRgbLevel": [
+          146,
+          146
+        ],
+        "peakRgbDelta": [
+          11,
+          11
+        ],
+        "footerChangedPixels": [
+          0,
+          0
+        ]
+      },
+      {
+        "engine": "firefox",
+        "browser": "157.0",
+        "locale": "he",
+        "theme": "light",
+        "viewport": [
+          1280,
+          900
+        ],
+        "root": {
+          "x": 168,
+          "y": 99.5,
+          "width": 467,
+          "height": 603.7999877929688
+        },
+        "changedPixels": [
+          216,
+          216
+        ],
+        "pixelsAboveOneRgbLevel": [
+          196,
+          196
+        ],
+        "peakRgbDelta": [
+          31,
+          31
+        ],
+        "footerChangedPixels": [
+          0,
+          0
+        ]
+      },
+      {
+        "engine": "firefox",
+        "browser": "157.0",
+        "locale": "he",
+        "theme": "dark",
+        "viewport": [
+          1280,
+          900
+        ],
+        "root": {
+          "x": 168,
+          "y": 99.5,
+          "width": 467,
+          "height": 603.7999877929688
+        },
+        "changedPixels": [
+          232,
+          232
+        ],
+        "pixelsAboveOneRgbLevel": [
+          190,
+          190
+        ],
+        "peakRgbDelta": [
+          24,
+          24
+        ],
+        "footerChangedPixels": [
+          0,
+          0
+        ]
+      },
+      {
+        "engine": "webkit",
+        "browser": "27.2",
+        "locale": "he",
+        "theme": "light",
+        "viewport": [
+          360,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 221.21875,
+          "width": 360,
+          "height": 678.78125
+        },
+        "changedPixels": [
+          752,
+          752
+        ],
+        "pixelsAboveOneRgbLevel": [
+          527,
+          527
+        ],
+        "peakRgbDelta": [
+          89,
+          89
+        ],
+        "footerChangedPixels": [
+          104,
+          104
+        ]
+      },
+      {
+        "engine": "webkit",
+        "browser": "27.2",
+        "locale": "he",
+        "theme": "dark",
+        "viewport": [
+          360,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 221.21875,
+          "width": 360,
+          "height": 678.78125
+        },
+        "changedPixels": [
+          408,
+          408
+        ],
+        "pixelsAboveOneRgbLevel": [
+          285,
+          285
+        ],
+        "peakRgbDelta": [
+          74,
+          74
+        ],
+        "footerChangedPixels": [
+          96,
+          96
+        ]
+      },
+      {
+        "engine": "webkit",
+        "browser": "27.2",
+        "locale": "he",
+        "theme": "light",
+        "viewport": [
+          768,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 298.21875,
+          "width": 768,
+          "height": 601.78125
+        },
+        "changedPixels": [
+          602,
+          602
+        ],
+        "pixelsAboveOneRgbLevel": [
+          374,
+          374
+        ],
+        "peakRgbDelta": [
+          11,
+          11
+        ],
+        "footerChangedPixels": [
+          104,
+          104
+        ]
+      },
+      {
+        "engine": "webkit",
+        "browser": "27.2",
+        "locale": "he",
+        "theme": "dark",
+        "viewport": [
+          768,
+          900
+        ],
+        "root": {
+          "x": 0,
+          "y": 298.21875,
+          "width": 768,
+          "height": 601.78125
+        },
+        "changedPixels": [
+          262,
+          262
+        ],
+        "pixelsAboveOneRgbLevel": [
+          129,
+          129
+        ],
+        "peakRgbDelta": [
+          11,
+          11
+        ],
+        "footerChangedPixels": [
+          96,
+          96
+        ]
+      },
+      {
+        "engine": "webkit",
+        "browser": "27.2",
+        "locale": "he",
+        "theme": "light",
+        "viewport": [
+          1280,
+          900
+        ],
+        "root": {
+          "x": 168,
+          "y": 99.5,
+          "width": 467,
+          "height": 603.78125
+        },
+        "changedPixels": [
+          487,
+          487
+        ],
+        "pixelsAboveOneRgbLevel": [
+          359,
+          359
+        ],
+        "peakRgbDelta": [
+          89,
+          89
+        ],
+        "footerChangedPixels": [
+          104,
+          104
+        ]
+      },
+      {
+        "engine": "webkit",
+        "browser": "27.2",
+        "locale": "he",
+        "theme": "dark",
+        "viewport": [
+          1280,
+          900
+        ],
+        "root": {
+          "x": 168,
+          "y": 99.5,
+          "width": 467,
+          "height": 603.78125
+        },
+        "changedPixels": [
+          471,
+          471
+        ],
+        "pixelsAboveOneRgbLevel": [
+          348,
+          348
+        ],
+        "peakRgbDelta": [
+          74,
+          74
+        ],
+        "footerChangedPixels": [
+          96,
+          96
+        ]
+      }
+    ]
+  },
+  "chromeMobile": {
+    "browser": "Google Chrome 159.0.8154.60 via installed Playwright Chrome channel",
+    "viewportsCssPixels": [
+      [
+        390,
+        723
+      ],
+      [
+        412,
+        828
+      ],
+      [
+        412,
+        514
+      ]
+    ],
+    "locales": [
+      "en",
+      "es",
+      "ar",
+      "he"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "summary": {
+      "profiles": 24,
+      "matchingRootGeometry": 24,
+      "matchingLabelsChoicesClocksPresetsAndCaption": 24,
+      "stockCancelPreservesValue": 24,
+      "candidateCancelPreservesValue": 24,
+      "stockCancelReturnsFocus": 24,
+      "candidateCancelReturnsFocus": 24,
+      "changedPixels": [
+        63379,
+        18714
+      ],
+      "pixelsAboveOneRgbLevel": [
+        41899,
+        8217
+      ],
+      "exactPanels": [
+        0,
+        0
+      ],
+      "improved": 16,
+      "unchanged": 8,
+      "regressed": 0
+    },
+    "byViewport": [
+      {
+        "viewport": "390x723",
+        "summary": {
+          "profiles": 8,
+          "matchingRootGeometry": 8,
+          "matchingLabelsChoicesClocksPresetsAndCaption": 8,
+          "stockCancelPreservesValue": 8,
+          "candidateCancelPreservesValue": 8,
+          "stockCancelReturnsFocus": 8,
+          "candidateCancelReturnsFocus": 8,
+          "changedPixels": [
+            29930,
+            7970
+          ],
+          "pixelsAboveOneRgbLevel": [
+            19579,
+            2646
+          ],
+          "exactPanels": [
+            0,
+            0
+          ],
+          "improved": 8,
+          "unchanged": 0,
+          "regressed": 0
+        },
+        "rawReceiptSha256": "f0f17220a56e71aed36e502f847d80c36f6e94fcb5cb95a4f58e1be0ae4b8255",
+        "profiles": [
+          {
+            "engine": "chrome",
+            "browser": "159.0.8154.60",
+            "locale": "en",
+            "theme": "light",
+            "viewport": [
+              390,
+              723
+            ],
+            "root": {
+              "x": 0,
+              "y": 72.3125,
+              "width": 390,
+              "height": 650.6875
+            },
+            "changedPixels": [
+              3728,
+              654
+            ],
+            "pixelsAboveOneRgbLevel": [
+              3198,
+              468
+            ],
+            "peakRgbDelta": [
+              28,
+              28
+            ],
+            "footerChangedPixels": [
+              3125,
+              51
+            ]
+          },
+          {
+            "engine": "chrome",
+            "browser": "159.0.8154.60",
+            "locale": "en",
+            "theme": "dark",
+            "viewport": [
+              390,
+              723
+            ],
+            "root": {
+              "x": 0,
+              "y": 72.3125,
+              "width": 390,
+              "height": 650.6875
+            },
+            "changedPixels": [
+              3696,
+              1293
+            ],
+            "pixelsAboveOneRgbLevel": [
+              1663,
+              187
+            ],
+            "peakRgbDelta": [
+              19,
+              18
+            ],
+            "footerChangedPixels": [
+              2491,
+              88
+            ]
+          },
+          {
+            "engine": "chrome",
+            "browser": "159.0.8154.60",
+            "locale": "es",
+            "theme": "light",
+            "viewport": [
+              390,
+              723
+            ],
+            "root": {
+              "x": 0,
+              "y": 72.3125,
+              "width": 390,
+              "height": 650.6875
+            },
+            "changedPixels": [
+              3722,
+              664
+            ],
+            "pixelsAboveOneRgbLevel": [
+              3198,
+              471
+            ],
+            "peakRgbDelta": [
+              41,
+              53
+            ],
+            "footerChangedPixels": [
+              3122,
+              64
+            ]
+          },
+          {
+            "engine": "chrome",
+            "browser": "159.0.8154.60",
+            "locale": "es",
+            "theme": "dark",
+            "viewport": [
+              390,
+              723
+            ],
+            "root": {
+              "x": 0,
+              "y": 72.3125,
+              "width": 390,
+              "height": 650.6875
+            },
+            "changedPixels": [
+              3933,
+              1479
+            ],
+            "pixelsAboveOneRgbLevel": [
+              1805,
+              192
+            ],
+            "peakRgbDelta": [
+              52,
+              47
+            ],
+            "footerChangedPixels": [
+              2558,
+              104
+            ]
+          },
+          {
+            "engine": "chrome",
+            "browser": "159.0.8154.60",
+            "locale": "ar",
+            "theme": "light",
+            "viewport": [
+              390,
+              723
+            ],
+            "root": {
+              "x": 0,
+              "y": 72.3125,
+              "width": 390,
+              "height": 650.6875
+            },
+            "changedPixels": [
+              3746,
+              663
+            ],
+            "pixelsAboveOneRgbLevel": [
+              3216,
+              486
+            ],
+            "peakRgbDelta": [
+              52,
+              52
+            ],
+            "footerChangedPixels": [
+              3134,
+              51
+            ]
+          },
+          {
+            "engine": "chrome",
+            "browser": "159.0.8154.60",
+            "locale": "ar",
+            "theme": "dark",
+            "viewport": [
+              390,
+              723
+            ],
+            "root": {
+              "x": 0,
+              "y": 72.3125,
+              "width": 390,
+              "height": 650.6875
+            },
+            "changedPixels": [
+              3723,
+              1312
+            ],
+            "pixelsAboveOneRgbLevel": [
+              1634,
+              206
+            ],
+            "peakRgbDelta": [
+              35,
+              35
+            ],
+            "footerChangedPixels": [
+              2476,
+              65
+            ]
+          },
+          {
+            "engine": "chrome",
+            "browser": "159.0.8154.60",
+            "locale": "he",
+            "theme": "light",
+            "viewport": [
+              390,
+              723
+            ],
+            "root": {
+              "x": 0,
+              "y": 72.3125,
+              "width": 390,
+              "height": 650.6875
+            },
+            "changedPixels": [
+              3719,
+              656
+            ],
+            "pixelsAboveOneRgbLevel": [
+              3191,
+              461
+            ],
+            "peakRgbDelta": [
+              75,
+              75
+            ],
+            "footerChangedPixels": [
+              3122,
+              59
+            ]
+          },
+          {
+            "engine": "chrome",
+            "browser": "159.0.8154.60",
+            "locale": "he",
+            "theme": "dark",
+            "viewport": [
+              390,
+              723
+            ],
+            "root": {
+              "x": 0,
+              "y": 72.3125,
+              "width": 390,
+              "height": 650.6875
+            },
+            "changedPixels": [
+              3663,
+              1249
+            ],
+            "pixelsAboveOneRgbLevel": [
+              1674,
+              175
+            ],
+            "peakRgbDelta": [
+              71,
+              71
+            ],
+            "footerChangedPixels": [
+              2497,
+              83
+            ]
+          }
+        ]
+      },
+      {
+        "viewport": "412x828",
+        "summary": {
+          "profiles": 8,
+          "matchingRootGeometry": 8,
+          "matchingLabelsChoicesClocksPresetsAndCaption": 8,
+          "stockCancelPreservesValue": 8,
+          "candidateCancelPreservesValue": 8,
+          "stockCancelReturnsFocus": 8,
+          "candidateCancelReturnsFocus": 8,
+          "changedPixels": [
+            3228,
+            3228
+          ],
+          "pixelsAboveOneRgbLevel": [
+            2532,
+            2532
+          ],
+          "exactPanels": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "unchanged": 8,
+          "regressed": 0
+        },
+        "rawReceiptSha256": "36345a65a4d6404277d8a26ccca8b122a2783b64352e0a04b53197853ab91c72",
+        "profiles": [
+          {
+            "engine": "chrome",
+            "browser": "159.0.8154.60",
+            "locale": "en",
+            "theme": "light",
+            "viewport": [
+              412,
+              828
+            ],
+            "root": {
+              "x": 0,
+              "y": 149.21875,
+              "width": 412,
+              "height": 678.78125
+            },
+            "changedPixels": [
+              550,
+              550
+            ],
+            "pixelsAboveOneRgbLevel": [
+              488,
+              488
+            ],
+            "peakRgbDelta": [
+              39,
+              39
+            ],
+            "footerChangedPixels": [
+              24,
+              24
+            ]
+          },
+          {
+            "engine": "chrome",
+            "browser": "159.0.8154.60",
+            "locale": "en",
+            "theme": "dark",
+            "viewport": [
+              412,
+              828
+            ],
+            "root": {
+              "x": 0,
+              "y": 149.21875,
+              "width": 412,
+              "height": 678.78125
+            },
+            "changedPixels": [
+              288,
+              288
+            ],
+            "pixelsAboveOneRgbLevel": [
+              176,
+              176
+            ],
+            "peakRgbDelta": [
+              26,
+              26
+            ],
+            "footerChangedPixels": [
+              24,
+              24
+            ]
+          },
+          {
+            "engine": "chrome",
+            "browser": "159.0.8154.60",
+            "locale": "es",
+            "theme": "light",
+            "viewport": [
+              412,
+              828
+            ],
+            "root": {
+              "x": 0,
+              "y": 149.21875,
+              "width": 412,
+              "height": 678.78125
+            },
+            "changedPixels": [
+              526,
+              526
+            ],
+            "pixelsAboveOneRgbLevel": [
+              464,
+              464
+            ],
+            "peakRgbDelta": [
+              57,
+              57
+            ],
+            "footerChangedPixels": [
+              3,
+              3
+            ]
+          },
+          {
+            "engine": "chrome",
+            "browser": "159.0.8154.60",
+            "locale": "es",
+            "theme": "dark",
+            "viewport": [
+              412,
+              828
+            ],
+            "root": {
+              "x": 0,
+              "y": 149.21875,
+              "width": 412,
+              "height": 678.78125
+            },
+            "changedPixels": [
+              264,
+              264
+            ],
+            "pixelsAboveOneRgbLevel": [
+              152,
+              152
+            ],
+            "peakRgbDelta": [
+              50,
+              50
+            ],
+            "footerChangedPixels": [
+              3,
+              3
+            ]
+          },
+          {
+            "engine": "chrome",
+            "browser": "159.0.8154.60",
+            "locale": "ar",
+            "theme": "light",
+            "viewport": [
+              412,
+              828
+            ],
+            "root": {
+              "x": 0,
+              "y": 149.21875,
+              "width": 412,
+              "height": 678.78125
+            },
+            "changedPixels": [
+              534,
+              534
+            ],
+            "pixelsAboveOneRgbLevel": [
+              472,
+              472
+            ],
+            "peakRgbDelta": [
+              52,
+              52
+            ],
+            "footerChangedPixels": [
+              4,
+              4
+            ]
+          },
+          {
+            "engine": "chrome",
+            "browser": "159.0.8154.60",
+            "locale": "ar",
+            "theme": "dark",
+            "viewport": [
+              412,
+              828
+            ],
+            "root": {
+              "x": 0,
+              "y": 149.21875,
+              "width": 412,
+              "height": 678.78125
+            },
+            "changedPixels": [
+              272,
+              272
+            ],
+            "pixelsAboveOneRgbLevel": [
+              160,
+              160
+            ],
+            "peakRgbDelta": [
+              35,
+              35
+            ],
+            "footerChangedPixels": [
+              4,
+              4
+            ]
+          },
+          {
+            "engine": "chrome",
+            "browser": "159.0.8154.60",
+            "locale": "he",
+            "theme": "light",
+            "viewport": [
+              412,
+              828
+            ],
+            "root": {
+              "x": 0,
+              "y": 149.21875,
+              "width": 412,
+              "height": 678.78125
+            },
+            "changedPixels": [
+              528,
+              528
+            ],
+            "pixelsAboveOneRgbLevel": [
+              466,
+              466
+            ],
+            "peakRgbDelta": [
+              52,
+              52
+            ],
+            "footerChangedPixels": [
+              2,
+              2
+            ]
+          },
+          {
+            "engine": "chrome",
+            "browser": "159.0.8154.60",
+            "locale": "he",
+            "theme": "dark",
+            "viewport": [
+              412,
+              828
+            ],
+            "root": {
+              "x": 0,
+              "y": 149.21875,
+              "width": 412,
+              "height": 678.78125
+            },
+            "changedPixels": [
+              266,
+              266
+            ],
+            "pixelsAboveOneRgbLevel": [
+              154,
+              154
+            ],
+            "peakRgbDelta": [
+              35,
+              35
+            ],
+            "footerChangedPixels": [
+              2,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "viewport": "412x514",
+        "summary": {
+          "profiles": 8,
+          "matchingRootGeometry": 8,
+          "matchingLabelsChoicesClocksPresetsAndCaption": 8,
+          "stockCancelPreservesValue": 8,
+          "candidateCancelPreservesValue": 8,
+          "stockCancelReturnsFocus": 8,
+          "candidateCancelReturnsFocus": 8,
+          "changedPixels": [
+            30221,
+            7516
+          ],
+          "pixelsAboveOneRgbLevel": [
+            19788,
+            3039
+          ],
+          "exactPanels": [
+            0,
+            0
+          ],
+          "improved": 8,
+          "unchanged": 0,
+          "regressed": 0
+        },
+        "rawReceiptSha256": "4adb31d388af325011dd5e26a1bf997085d3aede0f1ac0413ebc4dc58d2d2753",
+        "profiles": [
+          {
+            "engine": "chrome",
+            "browser": "159.0.8154.60",
+            "locale": "en",
+            "theme": "light",
+            "viewport": [
+              412,
+              514
+            ],
+            "root": {
+              "x": 0,
+              "y": 51.40625,
+              "width": 412,
+              "height": 462.59375
+            },
+            "changedPixels": [
+              3834,
+              624
+            ],
+            "pixelsAboveOneRgbLevel": [
+              3347,
+              497
+            ],
+            "peakRgbDelta": [
+              27,
+              27
+            ],
+            "footerChangedPixels": [
+              0,
+              0
+            ]
+          },
+          {
+            "engine": "chrome",
+            "browser": "159.0.8154.60",
+            "locale": "en",
+            "theme": "dark",
+            "viewport": [
+              412,
+              514
+            ],
+            "root": {
+              "x": 0,
+              "y": 51.40625,
+              "width": 412,
+              "height": 462.59375
+            },
+            "changedPixels": [
+              3709,
+              1238
+            ],
+            "pixelsAboveOneRgbLevel": [
+              1598,
+              261
+            ],
+            "peakRgbDelta": [
+              24,
+              24
+            ],
+            "footerChangedPixels": [
+              0,
+              0
+            ]
+          },
+          {
+            "engine": "chrome",
+            "browser": "159.0.8154.60",
+            "locale": "es",
+            "theme": "light",
+            "viewport": [
+              412,
+              514
+            ],
+            "root": {
+              "x": 0,
+              "y": 51.40625,
+              "width": 412,
+              "height": 462.59375
+            },
+            "changedPixels": [
+              3823,
+              654
+            ],
+            "pixelsAboveOneRgbLevel": [
+              3340,
+              497
+            ],
+            "peakRgbDelta": [
+              27,
+              27
+            ],
+            "footerChangedPixels": [
+              0,
+              0
+            ]
+          },
+          {
+            "engine": "chrome",
+            "browser": "159.0.8154.60",
+            "locale": "es",
+            "theme": "dark",
+            "viewport": [
+              412,
+              514
+            ],
+            "root": {
+              "x": 0,
+              "y": 51.40625,
+              "width": 412,
+              "height": 462.59375
+            },
+            "changedPixels": [
+              3774,
+              1335
+            ],
+            "pixelsAboveOneRgbLevel": [
+              1664,
+              264
+            ],
+            "peakRgbDelta": [
+              24,
+              24
+            ],
+            "footerChangedPixels": [
+              0,
+              0
+            ]
+          },
+          {
+            "engine": "chrome",
+            "browser": "159.0.8154.60",
+            "locale": "ar",
+            "theme": "light",
+            "viewport": [
+              412,
+              514
+            ],
+            "root": {
+              "x": 0,
+              "y": 51.40625,
+              "width": 412,
+              "height": 462.59375
+            },
+            "changedPixels": [
+              3885,
+              620
+            ],
+            "pixelsAboveOneRgbLevel": [
+              3371,
+              498
+            ],
+            "peakRgbDelta": [
+              27,
+              27
+            ],
+            "footerChangedPixels": [
+              0,
+              0
+            ]
+          },
+          {
+            "engine": "chrome",
+            "browser": "159.0.8154.60",
+            "locale": "ar",
+            "theme": "dark",
+            "viewport": [
+              412,
+              514
+            ],
+            "root": {
+              "x": 0,
+              "y": 51.40625,
+              "width": 412,
+              "height": 462.59375
+            },
+            "changedPixels": [
+              3677,
+              1251
+            ],
+            "pixelsAboveOneRgbLevel": [
+              1559,
+              265
+            ],
+            "peakRgbDelta": [
+              24,
+              24
+            ],
+            "footerChangedPixels": [
+              0,
+              0
+            ]
+          },
+          {
+            "engine": "chrome",
+            "browser": "159.0.8154.60",
+            "locale": "he",
+            "theme": "light",
+            "viewport": [
+              412,
+              514
+            ],
+            "root": {
+              "x": 0,
+              "y": 51.40625,
+              "width": 412,
+              "height": 462.59375
+            },
+            "changedPixels": [
+              3869,
+              606
+            ],
+            "pixelsAboveOneRgbLevel": [
+              3367,
+              497
+            ],
+            "peakRgbDelta": [
+              27,
+              27
+            ],
+            "footerChangedPixels": [
+              0,
+              0
+            ]
+          },
+          {
+            "engine": "chrome",
+            "browser": "159.0.8154.60",
+            "locale": "he",
+            "theme": "dark",
+            "viewport": [
+              412,
+              514
+            ],
+            "root": {
+              "x": 0,
+              "y": 51.40625,
+              "width": 412,
+              "height": 462.59375
+            },
+            "changedPixels": [
+              3650,
+              1188
+            ],
+            "pixelsAboveOneRgbLevel": [
+              1542,
+              260
+            ],
+            "peakRgbDelta": [
+              24,
+              24
+            ],
+            "footerChangedPixels": [
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "verification": {
+    "accountLocaleRestored": true,
+    "sourceBrowserTests": "19 passed in tests/browser/date-range-field.test.ts",
+    "typeAndCohortCheck": "pnpm check passed"
+  },
+  "limitations": "The strict whole-panel raster comparator still fails every profile. This run uses synthetic Home Assistant data and an isolated authenticated panel, not the user private instance or genuine Supervisor Ingress. Desktop native Cancel did not return focus in 24 of 72 profiles at 1280px; the candidate returned focus in all 72. Chrome mobile viewports replace physical devices for this iteration; Companion and VoiceOver are deferred. The separate Assist Chip pixel remains in #87; picker raster remains in #95."
+}
