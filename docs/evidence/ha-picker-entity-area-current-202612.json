@@ -1,0 +1,76 @@
+{
+  "status": "partial visual acceptance; issue #95 remains open",
+  "date": "2026-12-17",
+  "reference": {
+    "product": "Home Assistant",
+    "core": "2026.12.2",
+    "frontend": "20261125.5",
+    "containerImageDigest": "sha256:03c0f60f78b6957be16883a996aca11ba3b8bb9cdde4110e6f926a85cdcb2c6d",
+    "source": "Local synthetic HA instance; native ha-entity-picker in automation condition editor and native ha-area-picker in Backup editor",
+    "fixtures": "Two input_boolean entities, one area and one floor with fictitious names"
+  },
+  "candidate": {
+    "coreArchiveSha256": "53eaac0a9b7b6c6b8a16de3840e9cfc0b0d0e719e383002f506b7984eaf22368",
+    "baseRevision": "18bfa2404dd81f3fc45d90f3447ac16f7aac5820",
+    "coreDiffSha256": "dc080482803de4ca11bd9cc23cb40c3f20ba574c644ee522ea7880f98453dd17"
+  },
+  "method": {
+    "matrix": "Entity and Area, Chromium/Firefox/WebKit, Spanish/Arabic, light/dark, 390x723, 412x828, 412x514, 871x840 and 1280x840 CSS px",
+    "installedChromeMatrix": "Google Chrome, Entity and Area, Spanish/Arabic, light/dark, three mobile CSS viewports",
+    "state": "Selected option filtered by name, activated with ArrowDown, with matching native SVG icon path, search placeholder and Roboto/script fallback; device scale 1, reduced motion and settled fonts",
+    "comparison": "Absolute closed-field, focused-search and selected-result-row rectangles plus pixel differences within each rectangle",
+    "baseline": "Before this correction the domain-only Entity row measured 48 px in the kit versus 56 px in HA; the selected active Area row retained the selected fill instead of the native neutral hover fill"
+  },
+  "bundledBrowserResults": {
+    "profiles": 120,
+    "matchingGeometryAndActiveState": 120,
+    "closedField": {
+      "exact": 80,
+      "withinOneRgb": 120,
+      "maxChangedPixelsPerProfile": 4,
+      "maxChannelDelta": 1
+    },
+    "focusedSearch": {
+      "exact": 112,
+      "withinOneRgb": 116,
+      "maxChangedPixelsPerProfile": 34,
+      "maxChannelDelta": 2
+    },
+    "selectedResultRow": {
+      "exact": 80,
+      "withinOneRgb": 88,
+      "maxChangedPixelsPerProfile": 56,
+      "maxChannelDelta": 39
+    },
+    "mobileProfiles": {
+      "count": 72,
+      "focusedSearchExact": 72,
+      "selectedResultRowExact": 72,
+      "closedFieldWithinOneRgb": 72
+    },
+    "desktopProfiles": {
+      "count": 48,
+      "focusedSearchExact": 40,
+      "selectedResultRowExact": 8
+    },
+    "matrixJsonSha256": "b480b75a43b8951c8dfb478aa0e2dd123e91dd7e0b86805fb296530280f65e78",
+    "archivedMatrix": "docs/evidence/ha-picker-entity-area-matrix-202612.json.gz",
+    "archivedMatrixSha256": "a87bf3a883279177ebc1e207e19d79510b5e0870a6dfbf97ee4c26e6877346f8"
+  },
+  "installedChromeResults": {
+    "profiles": 24,
+    "matchingGeometryAndActiveState": 24,
+    "selectedResultRowExact": 24,
+    "closedFieldWithinOneRgb": 24,
+    "focusedSearchMaxChangedPixelsPerProfile": 9,
+    "focusedSearchMaxChannelDelta": 43,
+    "matrixJsonSha256": "8fc7c3ea03ea1f9ef60cc965ca6af6c02b0745eb6c4a5e8025faf5a48edee814",
+    "archivedMatrix": "docs/evidence/ha-picker-entity-area-chrome-202612.json.gz",
+    "archivedMatrixSha256": "db27440b99ad81a84207682b027e873b04163e0fc597603062c7aeec11036434"
+  },
+  "limits": [
+    "This compares three component rectangles, not the complete popup or page. The Entity candidate fixture has only the selected item while native HA has two synthetic entities, so the desktop popup heights differ.",
+    "Desktop selected-row crops include a few pixels of popup edge; their remaining differences are concentrated at that edge and the SVG icon. Chrome search and field borders still have small variable raster differences.",
+    "This synthetic lab is not authenticated Supervisor Ingress acceptance. Physical mobile and VoiceOver are deferred by the user. The separate Chip focus pixel in Chromium/Linux remains deferred in #87."
+  ]
+}

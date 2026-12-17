@@ -283,6 +283,9 @@ export class HaPicker extends LitElement {
     }
     .option[aria-disabled=true] {opacity: .55; cursor: not-allowed;}
     .option[aria-selected=true] {background: var(--_active);}
+    :is([data-kind=entity], [data-kind=area]) .option[aria-selected=true][data-active] {
+      background: var(--_row-highlight); border-radius: var(--ha-border-radius-sm, 4px);
+    }
     .option[data-active]:not([aria-selected=true]) {
       background: var(--_row-highlight); border-radius: var(--ha-border-radius-sm, 4px);
     }
