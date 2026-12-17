@@ -260,15 +260,16 @@ also covers identifiers with an unknown namespace. HA gives those values no
 icon box, so their row text begins 32 px from the edge and their accepted
 field text begins 24 px from the field edge. The native MDI and HA icon
 prefixes retain the slot, and a matching supplied catalog path can paint its
-icon. The full Icon catalog and genuine Ingress acceptance remain open in #95.
+icon. The full Icon catalog remains open in #95; a later authenticated
+Ingress check is recorded below.
 The [current desktop icon comparison](evidence/ha-picker-desktop-icon-fade-202612.json)
 keeps the filtered popup list at its original height and retains the native
 8 px lower fade. In 24 desktop browser profiles, the unmasked whole-frame
 difference fell from 53,292 to 3,908 pixels; all Firefox and WebKit frames
 in the 60-profile matrix are exact. The three compact Chrome viewports keep
 their existing row, field, focus and selection geometry. Strict desktop
-Chromium raster, installed Chrome corner paint, the full native Icon catalog
-and genuine Ingress remain open in #95.
+Chromium raster, installed Chrome corner paint and the full native Icon catalog
+remain open in #95.
 The [packed known-icon panel comparison](evidence/ha-picker-known-icon-full-panel-202612.json)
 aligns the two visible `mdi:abacus` rows after an exact search against Core
 2026.12.2/frontend 20261125.5. All 60 bundled-browser and 20 installed
@@ -291,8 +292,10 @@ same single catalog icon, and `End` plus selection accepted `mdi:zodiac-virgo`
 in both. In installed Chrome the compact panel and first-row bounds matched
 at 390 × 723, 412 × 828 and 412 × 514. This live comparison did not record
 the remote frontend version, compare every unfiltered row's raster, or run the
-kit inside Supervisor Ingress. The native unfiltered virtual scroll extent was
-one CSS pixel taller; these limits remain in #95.
+kit inside Supervisor Ingress. A subsequent read of the remote About page
+confirmed Core 2026.12.2/frontend 20261125.5. The native unfiltered virtual
+scroll extent was one CSS pixel taller; the catalog and raster limits remain
+in #95.
 The [paired full-MDI PNG matrix](evidence/ha-picker-full-mdi-raster-202612.json)
 used the same complete catalog in isolated HA 2026.12.2 and a packed consumer
 in installed Chrome. After allowing the native opening feedback to settle,
@@ -305,8 +308,21 @@ exact. The unfiltered full frames still differed by 2–315 mobile pixels or
 frame was exact. An earlier one-pixel desktop popup edge claim compared HA's
 inner combo box with the kit's outer panel. The actual outer border boxes match
 in all 32 archived desktop profiles for the known-icon matrix and all four
-desktop profiles for the full-MDI matrix. Search border/text differences, every
-unfiltered row, and authenticated Supervisor Ingress remain open in #95.
+desktop profiles for the full-MDI matrix. Search border/text differences and
+every unfiltered row remain open in #95.
+The [authenticated Supervisor Ingress comparison](evidence/ha-picker-ingress-chrome-202612.json)
+used the same packed Core archive in a disposable Home Assistant OS 18.4 VM
+with Core and Supervisor 2026.12.2. The stock app panel served the reference
+app inside its protected iframe. Installed Chrome passed the Area and Icon
+journeys at 390 × 723, 412 × 828, 412 × 514 and 1280 × 840; a synthetic
+Entity picker from the same package passed inside that frame too. All four
+profiles selected Patio and preserved it through a live light/en/LTR to
+dark/es/RTL change, then selected known and custom icon IDs and an entity ID.
+The eight addon assets matched
+their hashes, the uncredentialed Ingress URL returned 401, and there were no
+page errors or horizontal overflows. This confirms representative picker
+behavior and mobile-sheet geometry in authenticated Ingress; it does not
+establish whole-frame raster parity with native HA there.
 An earlier live comparison also isolated a forced-colors difference: HA outlines
 every interactive icon row with a 2 px system-text border and 4 px radius.
 Applying that style to every entity, area and icon row made the two filtered
