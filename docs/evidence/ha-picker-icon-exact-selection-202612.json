@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "issue": "https://github.com/vypdev/ha-ui/issues/95",
+  "date": "2026-12-17",
+  "scope": "Exact-identifier selection state in an open Icon picker; targeted observation, not a whole-panel raster matrix",
+  "reference": {
+    "environment": "Authenticated Home Assistant through the owner's Nabu Casa instance in installed Google Chrome",
+    "entry": "Icon field in the existing Solarium area editor; the editor was not saved",
+    "acceptedId": "mdi:balcony",
+    "search": "mdi:balcony",
+    "visibleOptions": ["mdi:balcony", "mdi:balcony"],
+    "ariaSelected": [true, true],
+    "rowHeightsCssPixels": [48, 48],
+    "compactViewportsCssPixels": [[390, 723], [412, 828], [412, 514]]
+  },
+  "candidate": {
+    "environment": "Local Icon Storybook story in the same Google Chrome window and browser tab group",
+    "acceptedId": "mdi:lightbulb",
+    "search": "mdi:lightbulb",
+    "visibleOptions": ["Light bulb", "mdi:lightbulb"],
+    "ariaSelectedBefore": [true, false],
+    "ariaSelectedAfter": [true, true],
+    "rowHeightsCssPixels": [48, 48],
+    "compactViewportsCssPixels": [[390, 723], [412, 828], [412, 514]],
+    "hover": "Hovering the first selected row used the neutral row fill while the second retained the selected fill, matching the observed reference state."
+  },
+  "change": "The catalog result and typed-value action share an accepted identifier, so both now expose aria-selected=true. Their actions remain distinct.",
+  "limits": [
+    "The two environments use different icon catalogs and labels; this receipt supports selection semantics and row geometry, not exact pixels across the full panels.",
+    "No Home Assistant configuration was changed or saved.",
+    "The broader Icon catalog, installed Chrome border variability and authenticated Supervisor Ingress qualification remain open in issue #95."
+  ]
+}
