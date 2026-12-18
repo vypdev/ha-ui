@@ -879,12 +879,16 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
     focus?.focus({preventScroll: true});
   }
   const view = document.defaultView!;
+  function columnsForWidth(width: number) {
+    const measuredGap = Number.parseFloat(view.getComputedStyle(element).columnGap);
+    const gap = Number.isFinite(measuredGap) ? measuredGap : 0;
+    return Math.max(1, Math.min(3, Math.floor((width + gap) / (320 + gap))));
+  }
   let resizeFrame: number | null = null;
   let desiredCount = 1;
   const observer = new view.ResizeObserver(([entry]) => {
     if (!entry.contentRect.width || !accepted) return;
-    const gap = Number.parseFloat(getComputedStyle(element).columnGap);
-    desiredCount = Math.max(1, Math.min(3, Math.floor((entry.contentRect.width + gap) / (320 + gap))));
+    desiredCount = columnsForWidth(entry.contentRect.width);
     if (resizeFrame !== null || desiredCount === count) return;
     // Moving cards can change the observed height, so write outside the observer delivery.
     resizeFrame = view.requestAnimationFrame(() => {
@@ -915,7 +919,10 @@ export function createRegistryView(document: Document, identity: HTMLElement, to
       if (accepted?.id !== id) reset();
       accepted = {id, data, copy, locale};
       element.hidden = false;
-      if (!count) place(1);
+      if (!count) {
+        const width = element.getBoundingClientRect().width;
+        place(width ? columnsForWidth(width) : 1);
+      }
       if (links.parentElement !== identity) identity.append(links);
       refreshIntegrations(entries, dark);
       commands.refresh(id, data, copy);
