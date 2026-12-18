@@ -66,6 +66,11 @@ retains small corner and shadow differences; Icon and authenticated Ingress
 acceptance remain separate.
 The domain label inherits `--secondary-text-color` from HA; a standalone
 preview can set `--vyp-ha-picker-domain-color` without changing field text.
+For a selected entity whose icon follows its live state, set
+`--vyp-ha-picker-selected-icon-color` on the picker or an ancestor. The field
+icon uses that color while the result list keeps its normal icon color. Update
+the variable when the entity state changes; the picker does not infer a color
+from an entity ID. Forced-colors mode uses the system text color.
 
 An area option can carry its translated floor name as `floor`. The picker
 shows it under the area name in the list and in the selected field, and

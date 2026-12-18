@@ -227,7 +227,7 @@ async function tileConfiguration(page: Page, origin: string) {
  await page.getByRole('button', {name: 'Cancelar', exact: true}).click();
  await dialog.waitFor({state: 'hidden'});
  const dashboard = page.locator('vyp-ha-tile').first();
- assert.equal(await dashboard.locator('[part=label]').textContent(), 'Despacho Luz de lectura');
+ assert.equal(await dashboard.locator('[part=label]').textContent(), 'Luz de lectura');
  assert.equal(await trigger.evaluate(button => button.matches(':focus')), true);
  await page.setViewportSize({width: 390, height: 844});
  await trigger.press('Enter');

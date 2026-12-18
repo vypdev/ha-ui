@@ -55,8 +55,15 @@ export class HaSectionCardEditor extends LitElement {
       font: inherit;
       padding: 0;
       text-align: start;
+      white-space: nowrap;
+      overflow: hidden;
+      max-inline-size: 100%;
     }
-    vyp-ha-tabs {--vyp-ha-tab-border: 1px solid var(--divider-color, #e0e0e0);}
+    vyp-ha-tabs {
+      --vyp-ha-tab-border: 1px solid var(--divider-color, #e0e0e0);
+      --vyp-ha-tab-indicator-color: var(--app-header-selection-bar-color, var(--ha-color-primary-40, #009ac7));
+      --vyp-ha-tab-selected-color: light-dark(var(--ha-color-on-primary-normal, #00639c), var(--ha-color-primary-40, #009ac7));
+    }
     vyp-ha-tabs::part(frame), vyp-ha-tabs::part(bar) {height: 46.5px;}
     vyp-ha-tabs::part(frame) {background: transparent;}
     vyp-ha-tabs::part(item) {
@@ -99,10 +106,9 @@ export class HaSectionCardEditor extends LitElement {
       gap: var(--ha-space-3, 12px);
     }
     .code-toggle {min-inline-size: 44px; margin-inline-end: auto;}
-    .code-toggle::part(label) {white-space: nowrap;}
     .actions > vyp-ha-button:not(.code-toggle) {flex: none;}
     .code-toggle, .cancel {
-      --vyp-ha-primary: light-dark(var(--ha-color-primary-30, #006787), var(--ha-color-on-primary-normal, #90caf9));
+      --vyp-ha-primary: light-dark(var(--ha-color-on-primary-normal, #00639c), var(--ha-color-primary-40, #009ac7));
     }
     .save {
       --vyp-ha-primary: light-dark(var(--ha-color-primary-30, #006787), var(--ha-color-fill-primary-loud-resting, #90caf9));
@@ -119,7 +125,7 @@ export class HaSectionCardEditor extends LitElement {
       .preview {padding: 8px;}
     }
     @media (max-width: 450px) {
-      .code-toggle {--vyp-ha-button-padding: 10px;}
+      .code-toggle {--vyp-ha-button-padding: 10px; margin-inline-start: 16px;}
     }
   `;
 
@@ -280,9 +286,7 @@ export class HaSectionCardEditor extends LitElement {
           <vyp-ha-button class="code-toggle" .state=${buttonState({label: this.#code ? labels.showVisual : labels.showCode, variant: 'plain'})}
             @ha-press-request=${(event: Event) => {
               if (ownEvent(event)) this.#toggleCode();
-            }}>
-            <svg slot="leading" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6 2 12l6 6m8-12 6 6-6 6m-2-14-4 16"/></svg>
-          </vyp-ha-button>` : nothing}
+            }}></vyp-ha-button>` : nothing}
         <vyp-ha-button class="cancel" .state=${buttonState({label: labels.cancel, variant: 'plain'})}
           @ha-press-request=${(event: Event) => {if (ownEvent(event)) this.#action('cancel');}}></vyp-ha-button>
         <vyp-ha-button class="save" .disabled=${!state.dirty || state.saveDisabled} .state=${buttonState({label: labels.save, variant: 'primary',

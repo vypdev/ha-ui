@@ -123,6 +123,7 @@ export class HaPicker extends LitElement {
     svg {display: block; inline-size: 24px; block-size: 24px; flex: none; fill: currentColor;}
     .icon-placeholder {display: block; inline-size: 24px; block-size: 24px; flex: none;}
     .trigger > svg, .option > svg, .arrow, .icon-button {color: var(--_context);}
+    [data-kind=entity] .trigger > svg {color: var(--vyp-ha-picker-selected-icon-color, var(--_context));}
     .arrow {display: grid; place-items: center; inline-size: 32px; flex: none; pointer-events: none;}
     .arrow svg {inline-size: 20px; block-size: 20px;}
     .icon-button {display: grid; place-items: center; inline-size: 32px; block-size: 44px; flex: none; border-radius: 50%; align-self: center;}
@@ -333,6 +334,7 @@ export class HaPicker extends LitElement {
       @supports (forced-color-adjust: auto) {
         .search-clear::before {border-color: ButtonBorder;}
         :is([data-kind=entity], [data-kind=area], [data-kind=icon]) .option > svg {color: CanvasText;}
+        [data-kind=entity] .trigger > svg {color: CanvasText;}
       }
     }
   `;

@@ -48,9 +48,9 @@ export class HaTabs extends LitElement {
     .icon path { opacity:var(--icon-primary-opactity,1); }
     .icon + .label:not([hidden]) { margin-inline-start:var(--vyp-ha-tab-icon-gap,var(--ha-space-2,8px)); }
     [part=item][aria-current=page],[part=item][aria-selected=true] { opacity:1;
-      color:var(--vyp-ha-text,var(--app-header-text-color,var(--primary-text-color,#141414)));
+      color:var(--vyp-ha-tab-selected-color,var(--vyp-ha-text,var(--app-header-text-color,var(--primary-text-color,#141414))));
       border-bottom:2px solid var(--vyp-ha-tab-indicator-color,var(--app-header-selection-bar-color,var(--ha-tab-indicator-color,currentColor))); }
-    @media(hover:hover) { a[part=item]:hover:not([aria-disabled=true]),button[part=item]:hover:not(:disabled) {
+    @media(hover:hover) { a[part=item]:hover:not([aria-disabled=true]):not([aria-current=page]),button[part=item]:hover:not(:disabled):not([aria-selected=true]) {
       color:var(--vyp-ha-text,var(--app-header-text-color,var(--primary-text-color,#141414))); } }
     a[part=item]:focus-visible,button[part=item]:focus-visible { outline:none; }
     a[part=item]:focus-visible .content,button[part=item]:focus-visible .content {

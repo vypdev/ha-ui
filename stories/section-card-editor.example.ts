@@ -16,14 +16,14 @@ import {evaluateDemoServerRule,type ServerConditionEvaluator} from './tile-visib
 
 const copy = {
   en: {
-    title: 'Tile card configuration', edit: 'Edit tile', code: 'Card configuration code',
+    title: 'Tile card configuration', edit: 'Edit tile', code: 'Card configuration code', help: 'Tile card help',
     invalid: 'Enter a valid configuration for this tile.',
     labels: {},
     picker: {columns: 'Width', rows: 'Height', autoHeight: 'Fit height to content'},
   },
   es: {
     title: 'Configuración de tarjeta Mosaico',
-    edit: 'Editar mosaico', code: 'Código de configuración de la tarjeta',
+    edit: 'Editar mosaico', code: 'Código de configuración de la tarjeta', help: 'Ayuda sobre la tarjeta Mosaico',
     invalid: 'Introduce una configuración válida para este mosaico.',
     labels: {
       configuration: 'Configuración', visibility: 'Visibilidad', layout: 'Diseño', recommended: 'Utilizar el tamaño recomendado',
@@ -83,7 +83,7 @@ function describeRecommendation(locale: keyof typeof copy, {columns, rows}: Sect
 export function renderCardEditor(args: SectionsArgs, context: {globals: Record<string, unknown>}) {
   const {locale, theme, motion} = catalogSettings(context.globals);
   const text = copy[locale];
-  const config = {...initialConfiguration, vertical: args.editorPanel === 'layout'};
+  const config: TileConfiguration = {...initialConfiguration, name: ['entity'], vertical: args.editorPanel === 'layout'};
   const recommendation = tileSizeRecommendation(config, text.picker);
   const availability = args.editorAvailability;
   const preview = availability && availability !== 'available' ? {...defaultPreview, availability} : defaultPreview;
@@ -150,6 +150,15 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
           white-space: nowrap;
           text-overflow: ellipsis;
         }
+        .tile-editor-help {
+          display: grid;
+          place-items: center;
+          inline-size: 40px;
+          block-size: 44px;
+          color: var(--ha-color-text-secondary, currentColor);
+        }
+        .tile-editor-help svg {inline-size: 20px; block-size: 20px; fill: none; stroke: currentColor; stroke-width: 2;}
+        .tile-editor-help:focus-visible {outline: 2px solid var(--ha-color-primary-40, #009ac7); outline-offset: -2px;}
       </style>
       ${dashboardVisible ? tile(saved, 'dashboard') : nothing}
       <vyp-ha-button .state=${buttonState({label: text.edit, variant: 'primary'})}
@@ -161,11 +170,18 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
             preview: {...model.dashboard, showInfo: false}});
         }}></vyp-ha-button>
       <vyp-ha-section-card-editor
+        style=${draft.config.entity === 'light.reading' && model.preview.level > 0 && !model.preview.availability
+          ? '--vyp-ha-picker-selected-icon-color: color-mix(in srgb, var(--state-light-active-color, #ffc107) 76%, black)'
+          : ''}
         .state=${sectionCardEditorState({title: text.title, size: customTileSize(draft.size, recommendation), picker: recommendation,
           initialPanel: args.editorPanel, codeEnabled: true, dirty,
           saveDisabled: draft.config.entity === null || invalidCode || invalidVisibility,
           labels: {...text.labels, recommendation: describeRecommendation(locale, recommendation.size)}})}
         .open=${open} @ha-section-card-editor-request=${onRequest}>
+        <a class="tile-editor-help" slot="help" href="https://www.home-assistant.io/dashboards/tile/"
+          target="_blank" rel="noopener noreferrer" aria-label=${text.help} title=${text.help}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 1-1 2.2M12 17.5v.5"/></svg>
+        </a>
         ${renderTileConfiguration({config: draft.config, locale, groups: model.groups, actionMenuOpen: model.actionMenuOpen,
           setActionMenuOpen: actionMenuOpen => update({...model, actionMenuOpen}), update: edit,
           expand: (group, expanded) => update({...model, groups: {...model.groups, [group]: expanded}})})}
