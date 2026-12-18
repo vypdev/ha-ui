@@ -17,13 +17,15 @@ export const initialArgs: PickerArgs = {kind: 'entity', value: null, empty: fals
 const translations = {
   en: {
     entity: 'Entity', area: 'Area', icon: 'Icon', color: 'Color', generic: 'Time zone', lamp: 'Desk lamp', power: 'Power meter', blind: 'Window shade',
-    hallway: 'Hallway', upstairs: 'Upstairs', kitchen: 'Kitchen', office: 'Study',
+    hallway: 'Hallway', upstairs: 'Upstairs', mainFloor: 'Main floor', kitchen: 'Kitchen', office: 'Study',
+    lightDomain: 'Light', sensorDomain: 'Sensor', coverDomain: 'Cover',
     selectEntity: 'Select an entity', selectArea: 'Select an area', selectIcon: 'Select an icon', selectColor: 'Select a color', details: 'Reference devices',
     bulb: 'Light bulb', door: 'Door', sun: 'Sun', mexicoCity: 'Mexico City',
   },
   es: {
     entity: 'Entidad', area: 'Área', icon: 'Icono', color: 'Color', generic: 'Zona horaria', lamp: 'Lámpara de escritorio', power: 'Medidor de potencia', blind: 'Persiana',
-    hallway: 'Recibidor', upstairs: 'Primera planta', kitchen: 'Cocina', office: 'Despacho',
+    hallway: 'Recibidor', upstairs: 'Primera planta', mainFloor: 'Planta principal', kitchen: 'Cocina', office: 'Despacho',
+    lightDomain: 'Luz', sensorDomain: 'Sensor', coverDomain: 'Cubierta',
     selectEntity: 'Seleccionar una entidad', selectArea: 'Seleccionar un área', selectIcon: 'Seleccionar un icono', selectColor: 'Seleccionar un color', details: 'Dispositivos de referencia',
     bulb: 'Bombilla', door: 'Puerta', sun: 'Sol', mexicoCity: 'Ciudad de México',
   },
@@ -36,19 +38,19 @@ const glyphs = {
 };
 
 export function renderExample(controls: PickerArgs, context: {globals: Record<string, unknown>}) {
-  const {locale} = catalogSettings(context.globals);
+  const {locale, theme} = catalogSettings(context.globals);
   const t = translations[locale];
   const entries = {
     entity: [
-      {id: 'light.desk', label: t.lamp, description: t.office, group: t.upstairs, iconPath: glyphs.bulb},
-      {id: 'sensor.power', label: t.power, description: t.kitchen, group: t.hallway},
-      {id: 'cover.window', label: t.blind, description: t.office, group: t.upstairs, unavailable: true},
-    ],
+      {id: 'light.desk', label: t.lamp, description: t.office, domainLabel: t.lightDomain, iconPath: glyphs.bulb},
+      {id: 'sensor.power', label: t.power, description: t.kitchen, domainLabel: t.sensorDomain},
+      {id: 'cover.window', label: t.blind, description: t.office, domainLabel: t.coverDomain, unavailable: true},
+    ].sort((a, b) => a.label.localeCompare(b.label, locale)),
     area: [
-      {id: 'hallway', label: t.hallway, group: t.upstairs},
-      {id: 'kitchen', label: t.kitchen, keywords: ['galley']},
-      {id: 'office', label: t.office, group: t.upstairs, disabled: true},
-    ],
+      {id: 'hallway', label: t.hallway, floor: t.upstairs},
+      {id: 'kitchen', label: t.kitchen, floor: t.mainFloor, keywords: ['galley']},
+      {id: 'office', label: t.office, floor: t.upstairs, disabled: true},
+    ].sort((a, b) => a.label.localeCompare(b.label, locale)),
     icon: [
       {id: 'mdi:lightbulb', label: t.bulb, iconPath: glyphs.bulb, keywords: ['lighting']},
       {id: 'mdi:door', label: t.door, iconPath: glyphs.door},
@@ -66,10 +68,12 @@ export function renderExample(controls: PickerArgs, context: {globals: Record<st
     const state = pickerState({
       kind: args.kind, label: t[args.kind], value: args.value, disabled: args.disabled, locale,
       description: t.details, options: args.empty ? [] : entries[args.kind],
+      ...(args.kind === 'icon' ? {allowCustomValue: true} : {}),
       ...(args.kind === 'icon' && !args.empty ? {suggestedIcons: ['mdi:lightbulb', 'mdi:white-balance-sunny']} : {}),
       labels: {placeholder: placeholders[args.kind]},
     });
-    return html`<div dir=${args.rtl ? 'rtl' : nothing} style="inline-size:min(100%,400px)">
+    // The catalog's contrast-safe legacy primary differs from HA's current picker accent.
+    return html`<div dir=${args.rtl ? 'rtl' : nothing} style="inline-size:min(100%,400px);--primary-color:var(--ha-color-fill-primary-loud-resting,#009ac7);${args.kind === 'entity' ? `--vyp-ha-picker-domain-color:${theme === 'dark' ? '#9b9b9b' : '#5e5e5e'}` : ''}">
       <vyp-ha-picker .state=${state} @ha-picker-request=${(event: PickerEvent) => {
         update({...args, value: event.detail.value});
       }}></vyp-ha-picker>

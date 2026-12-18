@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-17",
+  "issue": "https://github.com/vypdev/ha-ui/issues/95",
+  "scope": "Exact mdi:abacus filtered Icon panel with the same two visible rows; the complete unfiltered MDI catalog is outside this comparison",
+  "reference": {
+    "homeAssistantCore": "2026.12.2",
+    "frontend": "20261125.5",
+    "imageDigest": "sha256:03c0f60f78b6957be16883a996aca11ba3b8bb9cdde4110e6f926a85cdcb2c6d",
+    "environment": "Official HA in an isolated loopback container with a newly onboarded fictitious account"
+  },
+  "candidate": {
+    "package": "@vypdev/ha-ui@0.1.0 packed locally and installed into an independently served Vite consumer",
+    "coreArchiveSha256": "326cc823bc937d71e99c9c77d106b41784a51179063b9128aa45e9e750c4aaae",
+    "sourceRevision": "49db061ea0a7ba8e7f60e988e2768fda0f3629b1",
+    "sourceTree": "9b43eb776b719f3d682b2da0ab80167baf66e4f0",
+    "sameTreeAfterManagedSync": "1fdc9477600a35efdc49ac2259b21ca4c03f90d8",
+    "coreSourceDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "method": {
+    "query": "mdi:abacus",
+    "visibleRows": "The native and candidate filtered screenshots both show the known icon and typed-identifier action with the same displayed ID and SVG path. The candidate's unrelated 40-item fixture catalog is excluded by this exact query.",
+    "matchingInputs": "The same identifier, icon path, search prompt, Roboto-only font input, theme, locale, direction, viewport and browser engine were supplied to both pages.",
+    "capture": "Unmasked entire viewport PNG at DPR 1 with animations disabled and caret hidden. The accepted custom-action ID and returned focus were asserted. Field, search input and custom-row rectangles were measured independently.",
+    "viewportsCssPixels": [[390, 723], [412, 828], [412, 514], [871, 840], [1280, 840]],
+    "locales": {"es": "ltr", "ar": "rtl"},
+    "themes": ["light", "dark"],
+    "replay": "work/picker-current-20261217/README.md, build-final-fixture.mjs, compare-search.mjs and summarize-known.mjs"
+  },
+  "bundledBrowsers": {
+    "versions": ["Chromium 156.0.8078.4", "Firefox 157.0", "WebKit 27.2"],
+    "profiles": 60,
+    "acceptedIdAndReturnedFocus": 60,
+    "matchingSearchPromptAndFieldInputCustomRowBounds": 60,
+    "exactWholeFrames": 46,
+    "withinOneRgbWholeFrames": 52,
+    "maxChangedWholePixels": 719,
+    "maxPixelsAboveOneRgb": 5,
+    "maxChannelDelta": 2,
+    "mobile": {"profiles": 36, "exactWholeFrames": 30, "exactCustomRows": 36, "changedWholePixels": 698, "maxChannelDelta": 1},
+    "desktop": {"profiles": 24, "exactWholeFrames": 16, "exactCustomRows": 20, "changedWholePixels": 4858, "maxChangedCustomRowPixels": 226},
+    "rawMatrixSha256": "6ae10b90b2b51c0a7e7b1a38e112bb5f58eecdee0d63474679e0313b379948af",
+    "archive": "docs/evidence/ha-picker-known-icon-bundled-202612.json.gz",
+    "archiveSha256": "b6b39e6a9b60aab9b72be7b0460a994b6e7fb14687e706df9ccea5f9063d3412"
+  },
+  "installedGoogleChrome": {
+    "version": "159.0.8154.60",
+    "profiles": 20,
+    "acceptedIdAndReturnedFocus": 20,
+    "matchingSearchPromptAndFieldInputCustomRowBounds": 20,
+    "mobile": {"profiles": 12, "exactCustomRows": 12, "changedWholePixels": 1178, "maxChangedWholePixels": 209, "maxChannelDelta": 15},
+    "desktop": {"profiles": 8, "exactCustomRows": 4, "changedWholePixels": 2164, "maxChangedWholePixels": 526},
+    "exactWholeFrames": 0,
+    "maxPixelsAboveOneRgb": 17,
+    "maxChannelDelta": 36,
+    "largestSinglePixelDifference": "One focused-search border pixel at x=338, y=180 in Spanish LTR desktop light; mirrored in Arabic RTL. The desktop dark custom-row text differs only by one RGB level.",
+    "rawMatrixSha256": "74d96e279b018c3f72caa501cd5fa3146baed6b719211181a7af8c03ec0c44c8",
+    "archive": "docs/evidence/ha-picker-known-icon-chrome-202612.json.gz",
+    "archiveSha256": "ddce832ef18eabe03cdcae4ffaf139e3703d09aa212f390ff1e5c8b688fbfe9a"
+  },
+  "repeatability": {
+    "profiles": ["Chromium Spanish light/dark at 390x723 and 1280x840 in installed Google Chrome"],
+    "mobile": "Native and candidate open-panel PNG pixels were identical between two independent repeats. Paired differences were 1 light and 196 dark pixels in both repeats.",
+    "desktop": "The candidate open-panel PNGs were identical between repeats. Native light changed by two pixels and native dark by three; paired differences changed from 21 to 23 and 524 to 526 pixels respectively.",
+    "repeatARawSha256": "9f3fab789548b4468d9724d15df819a0c8a5269bf1a0b0414141cf01597027ea",
+    "repeatBRawSha256": "d11b5a37acbd9710e72d4b09d9ef4da17a3702c75bede932a0a3161258a7c8bf",
+    "repeatAArchive": "docs/evidence/ha-picker-known-icon-repeat-a-202612.json.gz",
+    "repeatAArchiveSha256": "31cba19d2da6e9cef87b07e9f53d409699bdccc79832f7d2cc8691489c30db74",
+    "repeatBArchive": "docs/evidence/ha-picker-known-icon-repeat-b-202612.json.gz",
+    "repeatBArchiveSha256": "87ea3d71b480898c0d2a4f07d481d213f2dcfb9d037933feb91a45ea1377fbc6"
+  },
+  "desktopPopupGeometryCorrection": {
+    "finding": "The earlier one-pixel claim compared different elements: native ha-picker-combo-box content with the candidate panel border box. The native wa-popover .body border box matches the candidate .panel border box.",
+    "matchingOuterBorderBoxes": {"bundledBrowsers": "24/24 desktop profiles", "installedGoogleChrome": "8/8 desktop profiles"},
+    "source": "In each archived raw matrix entry, compare filledPanels.native[class=body].position with filledPanels.installed[class~=panel].position. The one-pixel inset belongs to geometry.native.box, which records the inner combo box. The archived matrices and their hashes are unchanged."
+  },
+  "limits": [
+    "The exact query equalizes the two visible filtered rows; it does not qualify the full native MDI catalog, suggestions, unfiltered scrolling or every icon's SVG and label.",
+    "The desktop outer popup border boxes match in all 32 archived desktop profiles. Field, search input and custom-row geometry matches in all 80 profiles; whole-frame raster differences remain.",
+    "No complete installed Google Chrome frame is pixel exact. RTL compact search glyph/corner and desktop search border still vary; small one-level dark desktop text differences are stable in this run.",
+    "The reference is isolated HA rather than a candidate running inside authenticated Supervisor Ingress. Physical mobile and VoiceOver are deferred by the owner; the separate Chip focus pixel is deferred in #87."
+  ]
+}

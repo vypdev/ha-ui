@@ -124,6 +124,11 @@ async function sectionCardEditor(page: Page, origin: string) {
   assert.equal(preview.x > size.x, true);
   assert.equal(viewportWidth === 1728 ? preview.y < size.y : preview.y > size.y + size.height, true);
   assert.ok(Math.abs(footer.height - 68) < .125, JSON.stringify({viewportWidth, footer}));
+  if (viewportWidth === 320) {
+   const codeLabelFits = await host.locator('.code-toggle').locator('.label').evaluate(label =>
+    label.scrollWidth <= label.clientWidth && label.scrollHeight <= label.clientHeight);
+   assert.equal(codeLabelFits, true, 'The code action remains readable at 320 px');
+  }
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   measured.push({viewport: [viewportWidth, viewportHeight], dialog: [surface.width, surface.height],
    picker: [size.width, size.height], previewPosition: viewportWidth === 1728 ? 'beside editor' : 'after editor',
@@ -227,7 +232,7 @@ async function tileConfiguration(page: Page, origin: string) {
  await page.getByRole('button', {name: 'Cancelar', exact: true}).click();
  await dialog.waitFor({state: 'hidden'});
  const dashboard = page.locator('vyp-ha-tile').first();
- assert.equal(await dashboard.locator('[part=label]').textContent(), 'Despacho Luz de lectura');
+ assert.equal(await dashboard.locator('[part=label]').textContent(), 'Luz de lectura');
  assert.equal(await trigger.evaluate(button => button.matches(':focus')), true);
  await page.setViewportSize({width: 390, height: 844});
  await trigger.press('Enter');
@@ -953,6 +958,24 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     await page.setViewportSize({width:360,height:760});
     const dateRangeField={modes:['sheet','anchored'],localizedSpanishDark:true,presetListAndChips:true,timeCorrection:true,nativeFormAndReset:true,focusRestored:true};
 
+    await page.setViewportSize({width:390,height:723});
+    await visit(page,origin,'forms-date-range--history-toolbar','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
+    const history=page.locator('vyp-ha-date-range-field');
+    const historyTrigger=history.locator('#trigger');
+    await historyTrigger.click();
+    const historyDialog=history.getByRole('dialog',{name:'Seleccionar intervalo de fechas'});
+    assert.equal(await historyDialog.getAttribute('data-mode'),'sheet');
+    assert.equal(await historyDialog.locator('.surface').evaluate(surface=>surface.getBoundingClientRect().left),0);
+    await page.setViewportSize({width:412,height:514});
+    assert.equal(await historyDialog.locator('.surface').evaluate(surface=>surface.scrollHeight>surface.clientHeight),true);
+    await historyDialog.locator('.surface').evaluate(surface=>{surface.scrollTop=surface.scrollHeight;});
+    await page.waitForFunction(()=>(document.querySelector('vyp-ha-date-range-field')?.shadowRoot?.querySelector('footer')?.getBoundingClientRect().bottom??Infinity)<=innerHeight+1);
+    await historyDialog.getByRole('button',{name:'Cancelar',exact:true}).click();
+    await historyDialog.waitFor({state:'hidden'});
+    assert.equal(await historyTrigger.evaluate(trigger=>(trigger.getRootNode() as ShadowRoot).activeElement===trigger),true);
+    const historyRangeMobile={sheetAt390:true,scrollableAt412x514:true,cancelRestoresFocus:true};
+    await page.setViewportSize({width:360,height:760});
+
     await visit(page,origin,'tables-data-table--compact','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
     const table=page.getByRole('table',{name:'Dispositivos de la integración',exact:true});
     assert.equal(await table.getByRole('columnheader',{name:'Área',exact:true}).count(),0);
@@ -1028,20 +1051,24 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     await page.getByRole('button',{name:/^Área Cocina/}).click();
     const areaPanel=page.getByRole('dialog',{name:'Área',exact:true});
     assert.equal(await areaPanel.evaluate(panel=>panel.matches(':modal')&&getComputedStyle(panel).direction==='rtl'),true);
-    assert.equal(await areaPanel.getByRole('option',{name:'Despacho',exact:true}).getAttribute('aria-disabled'),'true');
+    assert.equal(await areaPanel.getByRole('option',{name:/^Despacho.*Primera planta$/}).getAttribute('aria-disabled'),'true');
     await areaPanel.getByRole('combobox',{name:'Buscar',exact:true}).press('Escape');
     await areaPanel.waitFor({state:'hidden'});
     await visit(page,origin,'home-assistant-pickers--icon','&globals=locale:es;theme:dark;width:narrow;motion:reduced');
-    await page.getByRole('button',{name:/^Icono Bombilla/}).click();
+    const iconTrigger=page.getByRole('button',{name:/^Icono Bombilla/});
+    await iconTrigger.click();
     const iconPanel=page.getByRole('dialog',{name:'Icono',exact:true});
-    const iconSearch=iconPanel.getByRole('combobox',{name:'Buscar',exact:true});
+    const iconSearch=iconPanel.getByRole('combobox',{name:'Buscar | Añadir elemento personalizado',exact:true});
     await iconSearch.fill('weather');
     const iconClear=iconPanel.getByRole('button',{name:'Borrar búsqueda',exact:true});
     await iconClear.waitFor();
     await iconSearch.press('Tab');
     assert.equal(await iconClear.evaluate(button=>button.matches(':focus')),true);
     await page.keyboard.press('Enter');
-    await iconClear.waitFor({state:'hidden'});
+    await iconPanel.waitFor({state:'hidden'});
+    assert.equal(await iconTrigger.evaluate(button=>button.matches(':focus')),true);
+    await iconTrigger.click();
+    await iconPanel.waitFor({state:'visible'});
     assert.equal(await iconSearch.inputValue(),'');
     assert.equal(await iconSearch.evaluate(input=>input.matches(':focus')),true);
     await iconSearch.fill('weather');
@@ -1116,7 +1143,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
      try{mobileVisibility=await tileVisibilityTouch(mobile,origin);}finally{await mobile.close();}
     }
     assert.deepEqual({errors,external,badAssets},{errors:[],external:[],badAssets:[]});
-    evidence.push({engine,version:browser.version(),panels,overflow,forms,implicitSubmit,decimalField,textArea,checkbox,select,dialog,card,layout,feedback,compact,settings,nativeDashboard,numberField,dateField,dateRangeField,dataTable,searchFilters,pickers,dashboardPresentation,timeField,sliderField,toastNotice,mobileVisibility,mobileVisibilityOrder,errors,external,badAssets});
+    evidence.push({engine,version:browser.version(),panels,overflow,forms,implicitSubmit,decimalField,textArea,checkbox,select,dialog,card,layout,feedback,compact,settings,nativeDashboard,numberField,dateField,dateRangeField,historyRangeMobile,dataTable,searchFilters,pickers,dashboardPresentation,timeField,sliderField,toastNotice,mobileVisibility,mobileVisibilityOrder,errors,external,badAssets});
    }finally{await browser?.close();await isolated?.dispose();}
   });
   assert.equal(evidence.length,3,'Every supported browser family must pass');

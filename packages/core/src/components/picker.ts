@@ -108,6 +108,7 @@ export class HaPicker extends LitElement {
       display: flex; gap: var(--ha-space-2, 8px); align-items: center; align-self: stretch; flex: 1 1 auto;
       min-inline-size: 0; padding-inline-start: var(--ha-space-4, 16px); text-align: start;
     }
+    [data-kind=icon] .trigger[data-custom-no-icon] {padding-inline-start: 24px;}
     .trigger:focus-visible {outline: none;}
     .trigger:disabled {opacity: 1;}
     :is([data-kind=entity], [data-kind=area], [data-kind=icon]) .trigger:disabled {opacity: .5;}
@@ -120,7 +121,9 @@ export class HaPicker extends LitElement {
     }
     .icon-button:hover:not(:disabled), .option:hover:not([aria-disabled=true]) {background: var(--_hover);}
     svg {display: block; inline-size: 24px; block-size: 24px; flex: none; fill: currentColor;}
+    .icon-placeholder {display: block; inline-size: 24px; block-size: 24px; flex: none;}
     .trigger > svg, .option > svg, .arrow, .icon-button {color: var(--_context);}
+    [data-kind=entity] .trigger > svg {color: var(--vyp-ha-picker-selected-icon-color, var(--_context));}
     .arrow {display: grid; place-items: center; inline-size: 32px; flex: none; pointer-events: none;}
     .arrow svg {inline-size: 20px; block-size: 20px;}
     .icon-button {display: grid; place-items: center; inline-size: 32px; block-size: 44px; flex: none; border-radius: 50%; align-self: center;}
@@ -144,9 +147,13 @@ export class HaPicker extends LitElement {
       --_picker-popup-height: 500px;
       position: absolute; inset: auto; margin: 0; width: min(250px, calc(100vw - 16px));
       min-height: min(var(--_picker-open-height, 0px), var(--_selection-popup-available-height, 100dvh));
-      border: 1px solid var(--wa-color-surface-border, var(--ha-color-border-neutral-quiet, var(--_divider)));
+      border: 1px solid var(--ha-color-border-neutral-quiet,
+        var(--vyp-ha-border, var(--wa-color-surface-border,
+          var(--divider-color, light-dark(#e6e6e6, #5e5e5e)))));
       border-radius: var(--ha-border-radius-md, 8px);
-      box-shadow: var(--ha-box-shadow-m, 0 3px 16px rgb(0 0 0 / .24));
+      box-shadow: var(--ha-box-shadow-m,
+        0 3px 6px -1px light-dark(#0000001a, #00000059),
+        0 8px 16px -2px light-dark(#00000026, #00000073));
       overflow: hidden;
     }
     dialog.panel {
@@ -207,15 +214,16 @@ export class HaPicker extends LitElement {
       display: grid; place-items: center; inline-size: 24px; align-self: stretch; flex: none;
       color: var(--ha-color-text-secondary, var(--_context)); border-radius: 50%;
     }
-    .search:hover {
+    .search:hover:not(:focus-within) {
       border-color: var(--ha-color-border-neutral-normal, var(--_divider));
       background: var(--ha-color-form-background-hover, var(--_surface));
     }
     .search:focus-within {border-color: var(--_focus);}
     .search input {
-      appearance: none; background: transparent; color: var(--vyp-ha-text, var(--primary-text-color, #141414));
+      appearance: none; box-sizing: border-box; block-size: 100%;
+      background: transparent; color: var(--vyp-ha-text, var(--primary-text-color, #141414));
       border: 0; outline: 0; padding: 0; padding-inline-start: var(--ha-space-1, 4px);
-      min-inline-size: 0; flex: 1; align-self: stretch; font: inherit;
+      min-inline-size: 0; flex: 1; align-self: auto; font: inherit;
     }
     .search input::placeholder {
       color: var(--vyp-ha-field-placeholder, var(--ha-color-neutral-60, var(--_context)));
@@ -231,6 +239,7 @@ export class HaPicker extends LitElement {
     .popup .list-wrapper {
       max-block-size: calc(min(70vh, var(--_picker-popup-height), var(--_selection-popup-visible-height, 100dvh)) - 70px);
     }
+    [data-kind=icon] .popup .list-wrapper {flex: 1;}
     @media (max-height: 1000px) {.popup {--_picker-popup-height: 400px;}}
     dialog .list-wrapper {flex: 1;}
     dialog .search + .list-wrapper {overflow: hidden; overscroll-behavior: contain;}
@@ -258,6 +267,7 @@ export class HaPicker extends LitElement {
       display: flex; align-items: center; gap: var(--ha-space-4, 16px);
       cursor: pointer;
     }
+    [data-kind=icon] .option[data-custom-no-icon] {padding-inline-start: 32px;}
     /* Match the native virtual icon rows when the popup starts on a fractional pixel. */
     [data-kind=icon] .popup .option {transform: translateY(0);}
     [data-kind=entity] .option > svg:first-child {margin-inline: 4px;}
@@ -265,8 +275,18 @@ export class HaPicker extends LitElement {
     [data-kind=entity] .detail[data-identifier] {
       font: var(--ha-font-size-xs, 10px)/var(--ha-line-height-normal, 1.6) var(--ha-font-family-code, monospace);
     }
+    [data-kind=entity] .domain-label {
+      flex: 0 1 auto; align-self: flex-end; max-inline-size: 30%; margin-block-end: var(--ha-space-3, 12px);
+      color: var(--vyp-ha-picker-domain-color, var(--secondary-text-color, var(--_context)));
+      font-size: var(--ha-font-size-s, 12px); font-weight: var(--ha-font-weight-normal, 400);
+      line-height: var(--ha-line-height-normal, 1.6);
+      overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    }
     .option[aria-disabled=true] {opacity: .55; cursor: not-allowed;}
     .option[aria-selected=true] {background: var(--_active);}
+    :is([data-kind=entity], [data-kind=area]) .option[aria-selected=true][data-active] {
+      background: var(--_row-highlight); border-radius: var(--ha-border-radius-sm, 4px);
+    }
     .option[data-active]:not([aria-selected=true]) {
       background: var(--_row-highlight); border-radius: var(--ha-border-radius-sm, 4px);
     }
@@ -303,13 +323,18 @@ export class HaPicker extends LitElement {
         content: ""; position: absolute; inset: 50% 0 auto; translate: 0 -50%; box-sizing: border-box;
         block-size: 24px; border: 1px solid transparent; border-radius: 50%; pointer-events: none;
       }
+      :is([data-kind=entity], [data-kind=area], [data-kind=icon]) .option {
+        outline: 2px solid CanvasText; outline-offset: -2px;
+        border-radius: var(--ha-border-radius-sm, 4px);
+      }
       .option[data-active], button:focus-visible {outline: 2px solid Highlight; outline-offset: -2px;}
       :is([data-kind=entity], [data-kind=area], [data-kind=icon]) .option[data-active] {
-        outline-color: transparent;
+        outline-color: CanvasText;
       }
       @supports (forced-color-adjust: auto) {
         .search-clear::before {border-color: ButtonBorder;}
         :is([data-kind=entity], [data-kind=area], [data-kind=icon]) .option > svg {color: CanvasText;}
+        [data-kind=entity] .trigger > svg {color: CanvasText;}
       }
     }
   `;
@@ -324,6 +349,7 @@ export class HaPicker extends LitElement {
   #observedIconMetrics: Element | null = null;
   #open = false;
   #compact = false;
+  #iconBottomFade = false;
   #query = '';
   #active = -1;
   #scroll = 0;
@@ -405,9 +431,11 @@ export class HaPicker extends LitElement {
     }
     this.#open = true;
     this.#height = defaultViewportHeight;
-    const media = window.matchMedia(selectionSheetViewport);
-    this.#compact = media.matches;
+    this.#iconBottomFade = false;
+    // Home Assistant keeps the chosen surface for the lifetime of an open picker.
+    this.#compact = window.matchMedia(selectionSheetViewport).matches;
     this.#layout = new AbortController();
+    window.addEventListener('resize', this.#sheetSwipe.reset, {signal: this.#layout.signal});
     this.#visibility = new ResizeObserver(entries => {
       if (entries.some(({target, contentRect}) => target === this && contentRect.width === 0)) this.#close(false);
       else {
@@ -416,13 +444,6 @@ export class HaPicker extends LitElement {
       }
     });
     this.#visibility.observe(this);
-    media.addEventListener('change', event => {
-      this.#closeSurface();
-      this.#compact = event.matches;
-      this.#pageRange = undefined;
-      this.#pendingScroll = 'restore';
-      this.requestUpdate();
-    }, {signal: this.#layout.signal});
     this.#filter('', true);
   }
 
@@ -469,8 +490,6 @@ export class HaPicker extends LitElement {
       this.#popup.position();
       if (list) list.scrollTop = scroll;
     }
-    const input = this.#input;
-    if (input.value !== this.#query && this.#pendingScroll) input.value = this.#query;
     if (list !== this.#observedList) {
       if (this.#observedList) this.#visibility!.unobserve(this.#observedList);
       this.#observedList = list;
@@ -539,6 +558,13 @@ export class HaPicker extends LitElement {
     const list = this.#observedList;
     if (!list) return;
     updateScrollFades(list);
+    if (this.#state!.kind === 'icon') {
+      const wrapper = list.parentElement!;
+      const bottomFade = wrapper.querySelector<HTMLElement>(':scope > .fade-bottom')!;
+      // The native virtual icon list retains its lower fade during filtering.
+      if (!this.#query.trim()) this.#iconBottomFade = wrapper.hasAttribute('data-bottom');
+      bottomFade.style.opacity = this.#query.trim() && this.#iconBottomFade ? '1' : '';
+    }
     this.#syncPageRange(list);
     const height = list.clientHeight;
     if (height > 0 && height !== this.#height) {
@@ -591,6 +617,14 @@ export class HaPicker extends LitElement {
     this.#input.value = '';
     this.#filter('');
     this.#input.focus({preventScroll: true});
+  }
+
+  #clearSearchKey(event: KeyboardEvent): void {
+    if (!this.#usesNativeSelection || event.key !== 'Enter') return;
+    // HA closes the registry picker when its clear control is activated from the keyboard.
+    // A pointer activation clears the query and leaves the search field ready for input.
+    event.preventDefault();
+    this.#close();
   }
 
   #move(index: number): void {
@@ -732,7 +766,7 @@ export class HaPicker extends LitElement {
     const kind = this.#state!.kind;
     if (kind === 'generic') return option?.iconPath ? glyph(option.iconPath) : nothing;
     if (kind === 'icon' && this.#state!.allowCustomValue && !option?.iconPath) {
-      return html`<span aria-hidden="true"></span>`;
+      return html`<span class="icon-placeholder" aria-hidden="true"></span>`;
     }
     if (kind === 'color' && !option?.iconPath) {
       const color = pickerColorCss(option?.color ?? id);
@@ -742,26 +776,33 @@ export class HaPicker extends LitElement {
     return glyph(option?.iconPath ?? paths[kind]);
   }
 
+  #customIconHasSlot(id: string) {
+    return !id.includes(':') || ['mdi', 'hass', 'hassio', 'hademo'].includes(id.split(':', 1)[0]!);
+  }
+
   #paint(row: PickerRow, selected: string | null, active: PickerSelectableRow | undefined, count: number) {
     const {labels, kind} = this.#state!;
     if ('group' in row) return html`<div class="group-title" aria-hidden="true" ?data-icon-section=${row.iconSection !== undefined}>${row.iconSection
       ? labels[row.iconSection] : row.group}</div>`;
     const addArea = 'suggestedName' in row;
+    const customIcon = !addArea && !!row.customIcon;
     const option = addArea ? undefined : row.option;
+    const customPath = customIcon ? this.#state!.options.find(entry => entry.id.toLowerCase() === option!.id.toLowerCase())?.iconPath : undefined;
+    const customNoIcon = customIcon && !customPath && !this.#customIconHasSlot(option!.id);
     const groupLabel = !addArea && row.iconSection ? labels[row.iconSection] : option?.group;
     const title = addArea ? (row.suggestedName === null ? labels.addArea :
       labels.addAreaSuggestion!.replace('{name}', () => row.suggestedName!)) : row.option.label;
     const detail = option ? this.#detail(option) : '';
-    const selectedOption = !addArea && option?.id === selected
-      && (!row.customIcon || !this.#state!.options.some(entry => entry.id === selected));
+    const selectedOption = !addArea && option?.id === selected;
     const {position} = row;
     return html`<div class="option" part="option" role="option" id=${`option-${position}`} aria-posinset=${position} aria-setsize=${count}
       aria-selected=${selectedOption} aria-disabled=${option?.disabled ?? false} aria-description=${groupLabel || nothing}
-      ?data-active=${row === active} style=${styleMap({blockSize: `${row.height}px`})}
+      ?data-active=${row === active} ?data-custom-no-icon=${customNoIcon} style=${styleMap({blockSize: `${row.height}px`})}
       @mousedown=${(event: MouseEvent) => event.preventDefault()} @click=${() => this.#activate(row)}>
-      ${option ? this.#leading(option, option.id) : glyph(paths.add)}
+      ${customNoIcon ? nothing : customPath ? glyph(customPath) : option ? this.#leading(option, option.id) : glyph(paths.add)}
       <span class="copy"><span>${title}</span>${detail ? html`<span class="detail" ?data-identifier=${detail === option?.id}>${detail}</span>` : nothing}</span>
-      ${selectedOption && kind !== 'generic' ? glyph(paths.check) : nothing}
+      ${kind === 'entity' && option?.domainLabel ? html`<span class="domain-label">${option.domainLabel}</span>` : nothing}
+      ${selectedOption && kind === 'color' ? glyph(paths.check) : nothing}
     </div>`;
   }
 
@@ -802,7 +843,8 @@ export class HaPicker extends LitElement {
           aria-label=${state.labels.search} placeholder=${state.labels.search} @input=${this.#search}
           @compositionend=${this.#search} @keydown=${this.#key}>
         ${this.#query ? html`<button class="search-clear" type="button" tabindex="0" aria-label=${state.labels.clearSearch}
-          @mousedown=${(event: MouseEvent) => event.preventDefault()} @click=${this.#resetSearch}>${glyph(paths.close)}</button>` : nothing}
+          @mousedown=${(event: MouseEvent) => event.preventDefault()} @keydown=${this.#clearSearchKey}
+          @click=${this.#resetSearch}>${glyph(paths.close)}</button>` : nothing}
       </div>
       ${view.emptyBeforeActions || !first ? html`<p class="empty" role="status">
         ${glyph(searching ? paths.search : paths.empty)}
@@ -824,6 +866,8 @@ export class HaPicker extends LitElement {
     const selection = value === null ? undefined : options.find(option => option.id === value);
     const hasColor = kind === 'color' && value !== null && pickerColorCss(value) !== undefined;
     const missing = value !== null && !selection && !hasColor && !allowCustomValue && !suggestedIcons?.includes(value);
+    const customIconValue = kind === 'icon' && allowCustomValue && value !== null && !selection;
+    const customIconNoSlot = customIconValue && !this.#customIconHasSlot(value!);
     const detail = selection ? this.#detail(selection, true) : missing ? labels.missing : '';
     const missingArea = kind === 'area' && missing;
     const topLabel = kind === 'entity';
@@ -834,11 +878,11 @@ export class HaPicker extends LitElement {
     return html`<div lang=${locale} data-kind=${kind}>
       ${topLabel ? html`<span id="picker-label" class="label" ?data-disabled=${disabled}>${label}</span>` : nothing}
       <div class="field" part="field" ?data-missing=${missing} ?data-disabled=${disabled} @click=${this.#start}>
-        <button type="button" class="trigger" part="trigger" aria-haspopup="dialog" aria-expanded=${this.#open}
+        <button type="button" class="trigger" part="trigger" ?data-custom-no-icon=${customIconNoSlot} aria-haspopup="dialog" aria-expanded=${this.#open}
           aria-controls=${this.#open ? 'picker-panel' : nothing} aria-labelledby=${nameRefs}
           aria-describedby=${descriptionRefs || nothing}
           ?disabled=${disabled}>
-          ${value === null ? nothing : missing && topLabel ? glyph(paths.missingEntity) : this.#leading(selection, value)}
+          ${value === null || customIconNoSlot ? nothing : missing && topLabel ? glyph(paths.missingEntity) : this.#leading(selection, value)}
           <span class="copy">
             ${topLabel ? nothing : html`<span id="picker-label" class="overline" ?hidden=${value === null || !!selection?.floor}>${fieldLabel}</span>`}
             <span class="copy" id="picker-value" title=${missingArea ? value : nothing}>

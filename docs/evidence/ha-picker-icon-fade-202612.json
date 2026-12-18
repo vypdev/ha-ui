@@ -1,0 +1,58 @@
+{
+  "issue": 95,
+  "reference": {
+    "core": "2026.12.2",
+    "frontend": "20261125.5",
+    "fixture": "Official PyPI packages on loopback with a disposable account and a synthetic 40-icon catalog. The same custom identifier, labels, theme, locale and direction were supplied to the native and installed pickers. No personal Home Assistant data was used."
+  },
+  "candidate": {
+    "baselineManagedBranchSha": "6adb5f046da81e4549359456b1733841fe882d45",
+    "updatedPickerBlobSha": "7bedd795d39519942bba2a1b5b7921fb982b0f19",
+    "updatedFixtureBundleSha256": "7a57b1d7928adaaafbe3b9babbcf9ade6121bddbb8b8b26018887864ef04a5ad"
+  },
+  "method": {
+    "source": "work/iteration-cleanup/picker-search-frame-4e8de74/replay/compare-search.mjs",
+    "adaptation": "A temporary copy changed the asserted Core version to 2026.12.2 and confirmed the disposable instance's loopback HTTP configuration. The baseline and candidate used the same comparator and browser binaries.",
+    "query": "laboratory:unknown-zeta",
+    "viewportsCssPixels": [[1280, 840], [871, 840], [390, 723], [412, 828], [412, 514]],
+    "localesAndDirection": {"es": "ltr", "ar": "rtl"},
+    "themes": ["light", "dark"],
+    "deviceScaleFactor": 1,
+    "comparison": "Unmasked PNG pixels; caret hidden and animations disabled. Within-tolerance means no RGB channel differs by more than 6. The test also checks accepted ID, focus return and matched field, search and first-row bounds."
+  },
+  "playwrightMatrix": {
+    "browsers": {"chromium": "156.0.8078.4", "firefox": "157.0", "webkit": "27.2"},
+    "profiles": 60,
+    "matchedAcceptedIds": 60,
+    "matchedFieldBounds": 60,
+    "matchedSearchBounds": 60,
+    "matchedFirstRowBounds": 60,
+    "mobile": {
+      "profiles": 36,
+      "baseline": {"exactWholeFrames": 0, "changedWholePixels": 100506},
+      "updated": {"exactWholeFrames": 30, "withinToleranceWholeFrames": 36, "changedWholePixels": 698, "peakChannelDelta": 1, "exactSearchRegions": 36, "exactFirstRows": 36},
+      "remaining": "Six Chromium dark frames have 52–195 changed pixels in the final 1–2 rows of the sheet; every RGB-channel delta is 1. Firefox, WebKit and Chromium light mobile frames are exact."
+    },
+    "desktop": {
+      "profiles": 24,
+      "updatedExactFirstRows": 20,
+      "updatedSearchRegionsWithinTolerance": 24,
+      "remaining": "The desktop popup shadow is visibly nonexact in all 24 full frames. This compact-sheet change does not address it."
+    },
+    "baselineReceiptSha256": "a8fbc6fefc3e1e2a5f414cb815f44c1ef2f937c2ccc0ca6b3243166dab8c5c31",
+    "updatedReceiptSha256": "eeb48824e6acdf440ab3b9e749b047405c2a1ea522a10f84a878c513e9837fcc"
+  },
+  "googleChromeMobile": {
+    "browser": "Google Chrome 159.0.8154.59",
+    "profiles": 12,
+    "viewportsCssPixels": [[390, 723], [412, 828], [412, 514]],
+    "matchedAcceptedIds": 12,
+    "matchedFieldSearchAndRowBounds": 12,
+    "exactFirstRows": 12,
+    "searchRegionsWithinTolerance": 1,
+    "peakSearchChannelDelta": 43,
+    "remaining": "Search-corner antialiasing differs across Chrome captures, as independently observed on the live Chrome profile. The icon sheet fade and first result remain aligned; the full Chrome search raster gate stays open.",
+    "receiptSha256": "17dd28880f46ac9655aab65dd0df1643e29a23d14e608e9f93e73ef1554db27e"
+  },
+  "scopeLimit": "This compares the icon picker custom-ID journey. Entity and area pickers, forced colors, and authenticated Supervisor Ingress on the final candidate remain in #95 and the 0.1.0 qualification gate."
+}

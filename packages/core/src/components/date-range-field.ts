@@ -72,7 +72,9 @@ export class HaDateRangeField extends LitElement {
     .surface[data-presets] { inline-size: min(481px, var(--date-picker-available-width, 100%)); }
     .surface[data-toolbar] {
       --_date-range-preset-min-width: 141px;
-      box-shadow: var(--dialog-box-shadow, var(--ha-box-shadow-l, 0 6px 12px -3px #0000001f, 0 16px 32px -6px #0003));
+      box-shadow: var(--dialog-box-shadow, var(--ha-box-shadow-l,
+        0 6px 12px -3px light-dark(#0000001f, #0006),
+        0 16px 32px -6px light-dark(#0003, #0000008c)));
     }
     .surface[autofocus] { outline: none; }
     [data-mode=anchored] .surface[data-toolbar] {
@@ -102,6 +104,11 @@ export class HaDateRangeField extends LitElement {
     }
     [data-mode=sheet] .surface { inline-size: 100%; border-radius: var(--ha-bottom-sheet-border-radius, 20px) var(--ha-bottom-sheet-border-radius, 20px) 0 0; }
     [data-mode=sheet] .surface[data-toolbar] { max-block-size: 90vh; overflow: auto; }
+    [data-mode=sheet][data-sheet-fade]::after {
+      content: ''; position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 8px;
+      pointer-events: none; background: linear-gradient(rgba(0, 0, 0, .08), transparent);
+      transform: rotate(180deg);
+    }
     [data-mode=sheet] .surface[data-toolbar] .picker { flex: none; overflow: visible; }
     .picker { display: flex; min-block-size: 0; overflow: auto; overscroll-behavior: contain; }
     .presets { box-sizing: border-box; flex: 0 1 145px; min-inline-size: 140px; border-inline-end: 1px solid var(--divider-color, #d5d5d5); }
@@ -127,8 +134,14 @@ export class HaDateRangeField extends LitElement {
     .surface[data-toolbar] .month-name { margin-inline-start: min(48px, 30%); line-height: var(--ha-line-height-normal, 1.6); }
     .month-body { min-block-size: 294px; }
     .month-body .day { position: relative; z-index: 1; }
+    .surface[data-toolbar] .day { font-variant-numeric: tabular-nums; }
     .surface:not([data-toolbar]) .day[data-outside]:not([aria-pressed=true]) { color: var(--vyp-ha-text-secondary, var(--secondary-text-color, #595959)); }
     .surface[data-toolbar] .day[data-outside]:not([aria-pressed=true], :disabled) { opacity: var(--_vyp-ha-date-range-adjacent-day-opacity, .5); }
+    /* Match Cally's inline day buttons in the narrow History sheet. */
+    @media (max-width: 450px) {
+      :host(:dir(ltr)) [data-mode=sheet] .surface[data-toolbar] .day:not([aria-pressed=true]) { display: inline-block; margin: 4px; }
+      :host(:dir(ltr)) [data-mode=sheet] .surface[data-toolbar] .day[aria-pressed=true] { display: block; margin: 0; }
+    }
     td[data-band] .day { inline-size: 100%; block-size: 40px; border-radius: 0; }
     .surface[data-toolbar][data-range-complete] .day[aria-pressed=true]:hover { color: var(--primary-text-color, #141414); }
     td[data-band=start] .day { border-start-start-radius: 50%; border-end-start-radius: 50%; }
@@ -151,17 +164,17 @@ export class HaDateRangeField extends LitElement {
       .preset-chips { display: flex; gap: var(--ha-space-2, 8px); padding: var(--ha-space-3, 12px); overflow: auto; scrollbar-width: none; }
       .preset-chips vyp-ha-chip { flex: none; }
       .range { flex: none; }
-      [data-mode=anchored] .surface[data-toolbar] .range { flex: none; }
-      [data-mode=anchored] .surface[data-toolbar][data-presets] .range { max-inline-size: 100%; }
-      [data-mode=anchored] .surface[data-toolbar] .month-navigation { min-inline-size: 0; }
     }
   `];
 
   readonly #internals = this.attachInternals();
   readonly #modal = new SelectionDialog(this, () => this.#dismiss(), (anchor, surface) => {
-    if (this.#picker?.mode === 'anchored') positionCalendarPicker(anchor, surface, this.state.appearance === 'toolbar' ? 'start' : 'center');
+    if (this.#picker?.mode !== 'anchored') return;
+    const toolbar = this.state.appearance === 'toolbar';
+    positionCalendarPicker(anchor, surface, toolbar ? 'start' : 'center');
   });
   readonly #surfaceResize = new ResizeObserver(this.#modal.position);
+  readonly #sheetResize = new ResizeObserver(() => this.#updateSheetFade());
   #state = dateRangeFieldState({label: 'Date range'});
   #value: DateRange | null = null;
   #defaultValue: DateRange | null = null;
@@ -181,7 +194,7 @@ export class HaDateRangeField extends LitElement {
   get #trigger(): HTMLButtonElement | null { return this.shadowRoot?.querySelector('#trigger') ?? null; }
   get #unavailable(): boolean { return this.disabled || this.#formDisabled || this.state.readOnly; }
   get #dayHasFocus(): boolean { return this.shadowRoot?.activeElement?.classList.contains('day') === true; }
-  get #focusHistoryDialog(): boolean { return this.state.appearance === 'toolbar' && this.#picker?.mode === 'anchored'; }
+  get #focusToolbarSurface(): boolean { return this.state.appearance === 'toolbar'; }
   get state(): DateRangeFieldState { return this.#state; }
   set state(raw: DateRangeFieldState) {
     const previous = this.#state, next = dateRangeFieldState(raw);
@@ -277,9 +290,10 @@ export class HaDateRangeField extends LitElement {
     const {min, max, today: suppliedToday} = this.state;
     const today = suppliedToday ?? localCalendarToday(new Date());
     const active = clampCalendarDate(this.value?.start.date ?? today, min, max);
-    this.#picker = {days: emptyDateRangeDraft, times: {start: null, end: null}, active, activePreset: null, today, mode: calendarPickerMode(this)};
+    const mode = calendarPickerMode(this);
+    this.#picker = {days: emptyDateRangeDraft, times: {start: null, end: null}, active, activePreset: null, today, mode};
     this.#resetDraft(this.#picker, this.value);
-    this.#focusDay = !this.#focusHistoryDialog;
+    this.#focusDay = !this.#focusToolbarSurface;
     this.focus({preventScroll: true});
     this.requestUpdate();
   };
@@ -288,6 +302,7 @@ export class HaDateRangeField extends LitElement {
     this.#picker = null;
     this.#focusDay = false;
     this.#surfaceResize.disconnect();
+    this.#sheetResize.disconnect();
     this.#modal.close();
     this.requestUpdate();
   };
@@ -335,11 +350,22 @@ export class HaDateRangeField extends LitElement {
       const surface = dialog.querySelector<HTMLElement>('.surface')!;
       this.#modal.show(this.#trigger!, dialog, surface);
       if (this.#modal.opened && dialog.dataset.mode === 'anchored') this.#surfaceResize.observe(surface);
+      if (this.#modal.opened && dialog.dataset.mode === 'sheet' && surface.hasAttribute('data-toolbar')) {
+        this.#sheetResize.observe(surface);
+        this.#sheetResize.observe(surface.querySelector<HTMLElement>('.picker')!);
+      }
     }
+    this.#updateSheetFade();
     if (!this.#modal.opened || !this.#focusDay) return;
     this.#focusDay = false;
     dialog.querySelector<HTMLElement>('.day[tabindex="0"]')!.focus();
   }
+  #updateSheetFade = (): void => {
+    const dialog = this.renderRoot.querySelector<HTMLDialogElement>('dialog[data-mode="sheet"]');
+    const surface = dialog?.querySelector<HTMLElement>('.surface[data-toolbar]');
+    if (!dialog || !surface) return;
+    dialog.toggleAttribute('data-sheet-fade', surface.scrollTop + surface.clientHeight < surface.scrollHeight - 1);
+  };
   #preset(preset: DateRangePreset) { this.#finish(preset.value, 'preset', preset.id); }
   #presetKey = (event: KeyboardEvent): void => {
     if (event.isComposing || ['Alt', 'Control', 'Meta', 'Shift'].some(modifier => event.getModifierState(modifier))) return;
@@ -377,23 +403,23 @@ export class HaDateRangeField extends LitElement {
     const rows = presets.map(preset => ({preset, disabled: !this.#bounds(preset.value)}));
     const available = rows.filter(row => !row.disabled);
     const activePreset = available.find(row => row.preset.id === picker.activePreset) ?? available[0];
-    const focusSurface = this.#focusHistoryDialog;
+    const focusSurface = this.#focusToolbarSurface;
     return html`<dialog id="picker" part="dialog" data-mode=${picker.mode} aria-modal="true" aria-label=${labels.title}>
       <div class="surface" part="surface" ?data-presets=${presets.length > 0}
         ?data-toolbar=${toolbar} ?data-range-complete=${completeRange}
-        ?autofocus=${focusSurface} tabindex=${focusSurface ? -1 : nothing}>
+        ?autofocus=${focusSurface} tabindex=${focusSurface ? -1 : nothing} @scroll=${this.#updateSheetFade}>
         ${picker.mode === 'sheet' ? html`<div class="handle" aria-hidden="true"></div>` : nothing}
         <div class="picker" part="picker">
           ${presets.length === 0 ? nothing : html`<div class="presets" part="presets" role="group" aria-label=${labels.presets}>
             <div class="preset-list" @keydown=${toolbar ? this.#presetKey : nothing}>${repeat(rows, ({preset}) => preset.id, row => {
               const {preset, disabled} = row;
-              return html`<button type="button" class="preset" aria-pressed=${String(selected(preset))} ?disabled=${disabled}
+              return html`<button type="button" class="preset" aria-pressed=${toolbar ? nothing : String(selected(preset))} ?disabled=${disabled}
                 tabindex=${toolbar ? (row === activePreset ? 0 : -1) : nothing}
                 @focus=${toolbar ? () => {picker.activePreset = preset.id; this.requestUpdate();} : nothing}
                 @click=${() => this.#preset(preset)}>${preset.label}</button>`;
             })}</div>
             <div class="preset-chips">${repeat(rows, ({preset}) => preset.id, ({preset, disabled}) => html`<vyp-ha-chip
-              .state=${chipState({id: preset.id, label: preset.label, kind: 'filter', selected: selected(preset), disabled})}
+              .state=${chipState({id: preset.id, label: preset.label, kind: 'filter', selected: toolbar ? false : selected(preset), disabled})}
               @ha-chip-request=${(event: Event) => {event.stopPropagation(); this.#preset(preset);}}></vyp-ha-chip>`)}</div>
           </div>`}
           <div class="range" part="calendar">

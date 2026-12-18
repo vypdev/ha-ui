@@ -9,19 +9,21 @@ detail and editor using the public library.
 [Registry composition](docs/registry-composition.md) documents the stylesheet
 that these views import from the installed Core package.
 
-[Visual comparisons](docs/visual-parity.md) cover the recorded states against Home Assistant
-frontend `20261028.8`. Chromium, Firefox and WebKit exercise compiled consumers. Production
-Next.js, Nuxt and SvelteKit fixtures verify the server and client boundary. The registry journey
-also passes through authenticated Supervisor Ingress on Home Assistant OS 18.4/Core 2026.12.0.
-In the official Companion app on an Android 17 emulator, touch saves and cancels edits while
-the system keyboard is visible. Product CI passed at `b4f461c`. Whole-page
-visual parity, physical Android and iOS, and the separate Copilot assessment remain open.
-[Qualification evidence](docs/evidence/native-ui-kit.json)
+[Visual comparisons](docs/visual-parity.md) retain their original reference versions.
+The current [qualification snapshot](docs/qualification-0.1.0.md) distinguishes those historical
+captures from the Home Assistant 2026.12 comparisons, installed consumers and pending gates.
+Chromium, Firefox and WebKit exercise compiled consumers; Chrome also covers 390 × 723,
+412 × 828 and 412 × 514 mobile viewports. Production Next.js, Nuxt and SvelteKit fixtures
+verify the server and client boundary. The three reference pages also run in a standalone
+app, the same document and a separately served iframe; authenticated Supervisor Ingress has
+separate evidence. Physical-device checks and VoiceOver are deferred.
 
-The [public Storybook](https://vypdev.github.io/ha-ui/) and
-[npm preview `0.1.0-next.5`](https://www.npmjs.com/package/@vypdev/ha-ui/v/0.1.0-next.5) show the
-earlier published baseline. The native-kit branch and Gateway/Domus adoption have separate
-acceptance records.
+[Core `0.1.0-next.7`](https://www.npmjs.com/package/@vypdev/ha-ui/v/0.1.0-next.7) and the
+React, Vue, Angular and Svelte adapters are published. The `v0.1.0` GitHub Release is a draft;
+none of the five stable packages has been published. Stable publication waits for independent
+Gateway and Domus acceptance of the exact production candidate. Application adoption is a
+separate gate. The [public Storybook](https://vypdev.github.io/ha-ui/) is available; use the
+[qualification snapshot](docs/qualification-0.1.0.md) for version-specific evidence and limits.
 
 Use Node 24.20.0 and the package manager pinned in package.json:
 

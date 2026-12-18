@@ -80,6 +80,25 @@ test('keeps the anchored palette at its opening height and scrolls the last opti
   expect(flipped.getBoundingClientRect().bottom).toBe(630);
 });
 
+test('preserves consumer popup border tokens while preferring the HA theme border', async () => {
+  const element = await mount(iconPickerState({label: 'Icon', options: [{id: 'mdi:home', label: 'Home', iconPath}]}));
+  element.style.setProperty('--wa-color-surface-border', '#123456');
+  await button('Icon').click();
+  const panel = element.shadowRoot!.querySelector<HTMLElement>('.popup')!;
+  expect(getComputedStyle(panel).borderColor).toBe('rgb(18, 52, 86)');
+
+  element.style.setProperty('--vyp-ha-border', '#654321');
+  expect(getComputedStyle(panel).borderColor).toBe('rgb(101, 67, 33)');
+  element.style.setProperty('--ha-color-border-neutral-quiet', '#abcdef');
+  expect(getComputedStyle(panel).borderColor).toBe('rgb(171, 205, 239)');
+
+  element.style.removeProperty('--ha-color-border-neutral-quiet');
+  element.style.removeProperty('--vyp-ha-border');
+  element.style.removeProperty('--wa-color-surface-border');
+  element.style.setProperty('--divider-color', '#fedcba');
+  expect(getComputedStyle(panel).borderColor).toBe('rgb(254, 220, 186)');
+});
+
 test('keeps the desktop popup aligned with its field when the page scrolls in both axes', async () => {
   const element = await mount(entity());
   const rootStyle = document.documentElement.style;
@@ -208,6 +227,22 @@ test('projects the field label and uses the native hover layer and font override
   expect(getComputedStyle(field, '::before').content).toBe('none');
 });
 
+test('keeps the picker search surface while it is focused and hovered', async () => {
+  const element = await mount(iconPickerState({
+    label: 'Icon', options: [{id: 'mdi:door', label: 'mdi:door'}],
+  }), 390, 723);
+  element.style.setProperty('--vyp-ha-surface-raised', '#fff');
+  element.style.setProperty('--ha-color-form-background-hover', '#e6e6e6');
+  await trigger('Icon').click();
+  const input = search('Search');
+  await input.click();
+  await userEvent.hover(input.element());
+  const box = element.shadowRoot!.querySelector('.search')!;
+  expect(box.matches(':hover')).toBe(true);
+  expect(box.matches(':focus-within')).toBe(true);
+  expect(getComputedStyle(box).backgroundColor).toBe('rgb(255, 255, 255)');
+});
+
 test('uses the HA field, search and row sizes in the compact sheet and desktop popup', async () => {
   const element = await mount(areaPickerState({
     label: 'Area',
@@ -316,6 +351,54 @@ test('uses the HA field, search and row sizes in the compact sheet and desktop p
   }
 });
 
+test.each([[1280, 840], [390, 723], [412, 828], [412, 514]])(
+  'registry search clear follows HA pointer and keyboard behavior at %i × %i', async (width, height) => {
+    const states = [
+      entityPickerState({label: 'Entity', value: 'light.lab', options: [{id: 'light.lab', label: 'Laboratory'}]}),
+      areaPickerState({label: 'Area', value: 'lab', options: [{id: 'lab', label: 'Laboratory'}], allowAddArea: true}),
+      iconPickerState({label: 'Icon', value: 'mdi:lab-flask', options: [{id: 'mdi:lab-flask', label: 'Laboratory flask', iconPath}]}),
+    ];
+    for (const state of states) {
+      const element = await mount(state, width, height);
+      const root = element.shadowRoot!;
+      const requests = vi.fn();
+      element.addEventListener('ha-picker-request', requests);
+      await page.elementLocator(root.querySelector('.trigger')!).click();
+      await element.updateComplete;
+      const input = page.elementLocator(root.querySelector('input')!);
+      await input.fill('lab');
+      await page.elementLocator(root.querySelector('.search-clear')!).click();
+      await element.updateComplete;
+      expect((input.element() as HTMLInputElement).value).toBe('');
+      expect(root.querySelector('.panel')).not.toBeNull();
+      expect(root.activeElement).toBe(input.element());
+
+      await input.fill('lab');
+      root.querySelector<HTMLButtonElement>('.search-clear')!.focus();
+      await userEvent.keyboard('{Enter}');
+      await element.updateComplete;
+      expect(root.querySelector('.panel')).toBeNull();
+      expect(root.activeElement).toBe(root.querySelector('.trigger'));
+      expect(element.state?.value).toBe(state.value);
+      expect(requests).not.toHaveBeenCalled();
+
+      await page.elementLocator(root.querySelector('.trigger')!).click();
+      await element.updateComplete;
+      expect(root.querySelector('input')?.value).toBe('');
+      await input.fill('lab');
+      root.querySelector<HTMLButtonElement>('.search-clear')!.focus();
+      await userEvent.keyboard(' ');
+      await element.updateComplete;
+      expect((input.element() as HTMLInputElement).value).toBe('');
+      expect(root.querySelector('.panel')).not.toBeNull();
+      expect(root.activeElement).toBe(input.element());
+      expect(element.state?.value).toBe(state.value);
+      expect(requests).not.toHaveBeenCalled();
+      element.remove();
+    }
+  },
+);
+
 function touch(target: Element, type: string, time: number, x: number, y: number, contacts = 1, cancelable = true) {
   const points = Array.from({length: contacts}, (_, index) =>
     new Touch({identifier: index, target, clientX: x + index * 10, clientY: y}));
@@ -412,8 +495,9 @@ test('tracks a downward sheet gesture, restores its position on cancellation and
   touch(emptyHandle, 'touchmove', 2160, 180, 156);
   expect(emptySheet.getBoundingClientRect().top).toBe(148);
   await page.viewport(1280, 900);
-  await expect.poll(() => root.querySelector('.popup')?.matches(':popover-open')).toBe(true);
-  expect(emptySheet.style.getPropertyValue('--_sheet-offset')).toBe('');
+  expect(root.querySelector('dialog')).toBe(emptySheet);
+  expect(emptySheet.matches(':modal')).toBe(true);
+  await expect.poll(() => emptySheet.style.getPropertyValue('--_sheet-offset')).toBe('');
 });
 
 test('matches name, description, alias or ID, skips disabled rows and retains state on veto', async () => {
@@ -640,7 +724,7 @@ test('keeps an unknown entity ID visible and restores its label when it reappear
   expect(observed).not.toHaveBeenCalled();
 });
 
-test('renders missing and empty area data, reuses the query across layout changes and closes safely', async () => {
+test('renders missing and empty area data, keeps the opening surface across resize and closes safely', async () => {
   const element = await mount(areaPickerState({label: 'Area', value: 'missing', options: []}), 360, 760);
   element.dir = 'rtl';
   const observed = vi.fn();
@@ -676,17 +760,28 @@ test('renders missing and empty area data, reuses the query across layout change
   expect((await axe.run(element)).violations.map(({id}) => id)).toEqual([]);
   expect(getComputedStyle(document.body).overflowY).toBe('hidden');
   await page.viewport(1280, 800);
-  await expect.poll(() => element.shadowRoot?.querySelector('.popup')?.matches(':popover-open')).toBe(true);
-  expect(getComputedStyle(document.body).overflowY).not.toBe('hidden');
+  expect(element.shadowRoot?.querySelector('dialog')).toBe(sheet);
+  expect(sheet.matches(':modal')).toBe(true);
+  expect(getComputedStyle(document.body).overflowY).toBe('hidden');
   await expect.element(search('Search')).toHaveValue('floor');
   await page.viewport(360, 760);
-  await expect.poll(() => element.shadowRoot?.querySelector('dialog')?.matches(':modal')).toBe(true);
+  expect(element.shadowRoot?.querySelector('dialog')).toBe(sheet);
+  expect(sheet.matches(':modal')).toBe(true);
   expect(getComputedStyle(document.body).overflowY).toBe('hidden');
   await button('Close').click();
   expect(getComputedStyle(document.body).overflowY).not.toBe('hidden');
   expect(element.shadowRoot!.activeElement?.className).toBe('trigger');
   expect(observed).not.toHaveBeenCalled();
+
+  await page.viewport(1280, 800);
   await trigger('Area').click();
+  const anchored = element.shadowRoot!.querySelector('.popup')!;
+  expect(anchored.matches(':popover-open')).toBe(true);
+  await userEvent.fill(search('Search'), 'floor');
+  await page.viewport(360, 760);
+  expect(element.shadowRoot!.querySelector('.popup')).toBe(anchored);
+  expect(anchored.matches(':popover-open')).toBe(true);
+  await expect.element(search('Search')).toHaveValue('floor');
   await userEvent.keyboard('{Escape}');
   await expect.element(popup('Area')).not.toBeInTheDocument();
   await trigger('Area').click();
@@ -694,6 +789,31 @@ test('renders missing and empty area data, reuses the query across layout change
   element.remove();
   expect(dialog.open).toBe(false);
 });
+
+test.each([[390, 723], [412, 828], [412, 514]])(
+  'keeps the native opening surface and search at %i × %i when crossing the breakpoint',
+  async (width, height) => {
+    const element = await mount(areaPickerState({
+      label: 'Area', options: [{id: 'porch', label: 'Porch'}],
+    }), width, height);
+    await trigger('Area').click();
+    const sheet = element.shadowRoot!.querySelector('dialog')!;
+    await userEvent.fill(search('Search'), 'Porch');
+    await page.viewport(1280, 840);
+    expect(element.shadowRoot!.querySelector('dialog')).toBe(sheet);
+    expect(sheet.matches(':modal')).toBe(true);
+    await expect.element(search('Search')).toHaveValue('Porch');
+    await button('Close').click();
+
+    await trigger('Area').click();
+    const anchored = element.shadowRoot!.querySelector('.popup')!;
+    await userEvent.fill(search('Search'), 'Porch');
+    await page.viewport(width, height);
+    expect(element.shadowRoot!.querySelector('.popup')).toBe(anchored);
+    expect(anchored.matches(':popover-open')).toBe(true);
+    await expect.element(search('Search')).toHaveValue('Porch');
+  },
+);
 
 test('moves by a keyboard page in short lists and skips disabled options', async () => {
   const options = Array.from({length: 12}, (_, index) => ({
@@ -937,9 +1057,58 @@ test('shows scroll fades only where options can be reached beyond the visible li
   }
 });
 
+test('retains the native lower fade when filtering a long compact icon catalog', async () => {
+  const options = Array.from({length: 40}, (_, index) => ({
+    id: `mdi:sample-${index}`, label: `Sample ${index}`, iconPath,
+  }));
+  const long = await mount(iconPickerState({label: 'Icon', options, allowCustomValue: true}), 390, 723);
+  await button('Icon').click();
+  const longRoot = long.shadowRoot!;
+  const longFade = longRoot.querySelector<HTMLElement>('.fade-bottom')!;
+  await expect.poll(() => getComputedStyle(longFade).opacity).toBe('1');
+  await userEvent.fill(search('Search | Add custom item'), 'laboratory:unknown-zeta');
+  await expect.element(match('laboratory:unknown-zeta')).toBeVisible();
+  await expect.poll(() => getComputedStyle(longFade).opacity).toBe('1');
+  longRoot.querySelector<HTMLButtonElement>('.sheet-close')!.click();
+  long.remove();
+
+  const short = await mount(iconPickerState({label: 'Icon', options: options.slice(0, 1), allowCustomValue: true}), 412, 828);
+  await button('Icon').click();
+  const shortRoot = short.shadowRoot!;
+  await userEvent.fill(search('Search | Add custom item'), 'laboratory:unknown-zeta');
+  await expect.element(match('laboratory:unknown-zeta')).toBeVisible();
+  expect(getComputedStyle(shortRoot.querySelector('.fade-bottom')!).opacity).toBe('0');
+});
+
+test('keeps the native desktop icon list height and lower fade after filtering', async () => {
+  const options = Array.from({length: 40}, (_, index) => ({
+    id: `mdi:sample-${index}`, label: `Sample ${index}`, iconPath,
+  }));
+  const element = await mount(iconPickerState({label: 'Icon', options, allowCustomValue: true}), 1280, 840);
+  await button('Icon').click();
+  const root = element.shadowRoot!;
+  const wrapper = root.querySelector<HTMLElement>('.popup .list-wrapper')!;
+  const fade = root.querySelector<HTMLElement>('.popup .fade-bottom')!;
+  await expect.poll(() => getComputedStyle(fade).opacity).toBe('1');
+  const initialHeight = wrapper.getBoundingClientRect().height;
+  await userEvent.fill(search('Search | Add custom item'), 'laboratory:unknown-zeta');
+  await expect.element(match('laboratory:unknown-zeta')).toBeVisible();
+  expect(wrapper.getBoundingClientRect().height).toBe(initialHeight);
+  await expect.poll(() => getComputedStyle(fade).opacity).toBe('1');
+  element.remove();
+
+  const short = await mount(iconPickerState({label: 'Icon', options: options.slice(0, 1), allowCustomValue: true}), 1280, 840);
+  await button('Icon').click();
+  const shortFade = short.shadowRoot!.querySelector<HTMLElement>('.popup .fade-bottom')!;
+  await userEvent.fill(search('Search | Add custom item'), 'laboratory:unknown-zeta');
+  await expect.element(match('laboratory:unknown-zeta')).toBeVisible();
+  expect(getComputedStyle(shortFade).opacity).toBe('0');
+});
+
 test('accepts a bounded custom icon as an app-owned value and preserves focus on veto', async () => {
   const config = {label: 'Icon', value: 'mdi:home', options: [
     {id: 'mdi:home', label: 'Home', iconPath},
+    {id: 'mdi:unmapped', label: 'Unmapped'},
     {id: 'mdi:lock', label: 'Lock', iconPath, disabled: true},
   ]};
   const state = iconPickerState({...config, allowCustomValue: true});
@@ -959,7 +1128,12 @@ test('accepts a bounded custom icon as an app-owned value and preserves focus on
   expect(match('mdi:<svg>').element().querySelector('svg')).toBeNull();
   await userEvent.fill(input, 'mdi:home');
   await expect.element(match('Home')).toHaveAttribute('aria-selected', 'true');
-  await expect.element(match('mdi:home')).toHaveAttribute('aria-selected', 'false');
+  expect(match('Home').element().querySelectorAll('svg')).toHaveLength(1);
+  await expect.element(match('mdi:home')).toHaveAttribute('aria-selected', 'true');
+  expect(match('mdi:home').element().querySelectorAll('svg')).toHaveLength(1);
+  await userEvent.fill(input, 'mdi:unmapped');
+  await expect.element(match('Unmapped')).toBeVisible();
+  expect(match('Unmapped').element().querySelector('.icon-placeholder')).not.toBeNull();
   await userEvent.fill(input, 'mdi:lock');
   await expect.element(match('Lock')).toHaveAttribute('aria-disabled', 'true');
   expect(element.shadowRoot!.querySelectorAll('[role=option]')).toHaveLength(1);
@@ -968,7 +1142,9 @@ test('accepts a bounded custom icon as an app-owned value and preserves focus on
 
   await userEvent.fill(input, 'local:porch');
   await expect.element(match('local:porch')).toBeVisible();
-  expect(match('local:porch').element().firstElementChild!.getBoundingClientRect().width).toBe(0);
+  const customRow = match('local:porch').element();
+  expect(customRow.querySelector('.icon-placeholder')).toBeNull();
+  expect(customRow.querySelector('.copy')!.getBoundingClientRect().x - customRow.getBoundingClientRect().x).toBe(32);
   await expect.element(page.getByRole('status')).not.toBeInTheDocument();
   await userEvent.keyboard('{Enter}');
   expect(element.state!.value).toBe('mdi:home');
@@ -982,7 +1158,8 @@ test('accepts a bounded custom icon as an app-owned value and preserves focus on
   await userEvent.keyboard('{Enter}');
   await expect.element(popup('Icon')).not.toBeInTheDocument();
   await expect.element(trigger('Icon')).toHaveAccessibleName('Icon local:porch');
-  expect(trigger('Icon').element().firstElementChild!.getBoundingClientRect().width).toBe(0);
+  expect(trigger('Icon').element().querySelector('.icon-placeholder')).toBeNull();
+  expect(trigger('Icon').element().querySelector('.copy')!.getBoundingClientRect().x - trigger('Icon').element().getBoundingClientRect().x).toBe(24);
   expect(element.shadowRoot!.activeElement).toBe(trigger('Icon').element());
   expect(request.mock.calls).toEqual(Array.from({length: 2}, () => [{kind: 'icon', reason: 'select', value: 'local:porch'}]));
 
@@ -992,9 +1169,11 @@ test('accepts a bounded custom icon as an app-owned value and preserves focus on
   await userEvent.keyboard('{Enter}');
   expect(request).toHaveBeenLastCalledWith({kind: 'icon', reason: 'select', value: 'Back arrow', custom: true});
   await expect.element(trigger('Icon')).toHaveAccessibleName('Icon Back arrow');
+  expect(trigger('Icon').element().querySelector('.icon-placeholder')).not.toBeNull();
   await trigger('Icon').click();
   await userEvent.fill(input, 'Back arrow');
   await expect.element(match('Back arrow')).toHaveAttribute('aria-selected', 'true');
+  expect(match('Back arrow').element().querySelector('.icon-placeholder')).not.toBeNull();
   await userEvent.keyboard('{Escape}');
   expect(fetch).not.toHaveBeenCalled();
 });

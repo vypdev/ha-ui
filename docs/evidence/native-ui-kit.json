@@ -21842,6 +21842,56 @@
     "correction": "Only the toolbar History sheet receives the native 90vh maximum and scrolls the complete surface, including its footer. The regular form sheet and anchored desktop popover retain their existing layouts.",
     "scope": "Chrome viewport emulation is the mobile acceptance method for this iteration. Physical devices and Companion are outside this run. Pixel counts are cropped panel comparisons, not full-page equality."
   },
+  "historyDateRangeLiveToolbar20261216": {
+    "issue": "https://github.com/vypdev/ha-ui/issues/120",
+    "reference": "Live History toolbar in the remote Home Assistant instance on 2026-12-16. A repeat measurement with the effective Chrome viewport verified on the Home Assistant tab showed a bottom sheet at all three requested mobile sizes, consistent with the older isolated fixture. The earlier compact anchored observation was invalidated.",
+    "candidate": "Local Storybook source build of @vypdev/ha-ui 0.1.0 in the same Google Chrome session, with the toolbar control mounted in an isolated story.",
+    "desktopMatchedInputs": {"browser": "Google Chrome 158 on macOS", "locale": "es", "theme": "light", "direction": "ltr", "today": "2026-12-16", "range": {"start": "2026-12-16 13:00", "end": "2026-12-16 16:00"}, "deviceScaleFactor": 2, "themeOverrides": {"primary": "#009ac7", "primaryHover": "#006787", "focus": "#989898"}},
+    "desktop": {"nativePickerCssRect": [646, 100.5, 473.484375, 544.796875], "candidatePickerCssSize": [473.484375, 544.796875], "cropPixels": [947, 1204], "beforeFooterLineHeight": {"changedRgbPixels": 5084, "pixelsAboveSixRgbLevels": 2569}, "afterFooterLineHeight": {"changedRgbPixels": 3133, "pixelsAboveSixRgbLevels": 837, "maximumRgbChannelDifference": 59}, "nativeFooterButtonLineHeightCssPixels": 14},
+    "chromeMobile": {"viewportsCssPixels": [[390, 723], [412, 828], [412, 514]], "effectiveWindowSizeChecked": true, "deviceScaleFactor": 1, "inputs": {"locale": "es", "themeMode": "light", "start": "2026-12-16 16:00", "end": "2026-12-16 19:00", "themeColorsMatchedForRaster": false}, "nativeMode": "bottom sheet", "correctedCandidateMode": "bottom sheet", "nativeAndCandidateSheetCssRects": [[0, 72.3046875, 390, 650.6953125], [0, 149.203125, 412, 678.796875], [0, 51.40625, 412, 462.59375]], "shortViewportSurfaceScrollHeightAndClientHeight": [679, 463], "invalidatedPriorMobileComparison": "The earlier anchored-mode observation and its 889 large-difference pixels at 412x828 were captured after the viewport override was applied to another active tab. Those values do not qualify the true mobile viewport and must not be used as current evidence."},
+    "change": "History now uses the native bottom sheet at the three requested Chrome mobile widths, with the same outer geometry and a scrollable surface at 412x514. The desktop toolbar remains anchored and retains the native 14-pixel footer button line height.",
+    "verification": {"dateRangeBrowserTestsAfterModeCorrection": 18, "directChromePresetSelectionsAfterModeCorrection": 30, "matchingMobileSheetGeometry": 3, "desktopVerificationFromPreviousIncrement": {"dateRangeBrowserTests": 17, "dateFieldBrowserTests": 13, "staticCatalogChecks": 17, "compiledCatalogEngines": ["Chromium", "Firefox", "WebKit"]}},
+    "remaining": "The current mobile sheet has matching outer geometry and accepted preset values, but its full unmasked raster has not been remeasured after this correction. The full locale, theme, direction and packed-consumer raster matrix remains open. Browser viewports stand in for physical devices; VoiceOver and the separate Chip focus pixel are excluded."
+  },
+  "pickerCustomIconSlot20261217": {
+    "issue": "https://github.com/vypdev/ha-ui/issues/95",
+    "receipt": "ha-picker-custom-icon-slot-202612.json",
+    "native": "Home Assistant Core 2026.12.2, frontend 20261125.5, disposable authenticated loopback instance",
+    "correctedCoreArchiveSha256": "4dff8a13fa0b151efeaffa9a1d88935020889f80909bf47b5d14aa68a5eb6b72dd",
+    "unmaskedUnknownNamespaceRowMatrix": {"profiles": 60, "engines": ["Chromium", "Firefox", "WebKit"], "languages": ["es", "ar"], "themes": ["light", "dark"], "changedPixelsBefore": 78608, "changedPixelsAfter": 48, "exactProfilesAfter": 56},
+    "installedChromeMobile": {"profiles": 12, "viewportsCssPixels": [[390, 723], [412, 828], [412, 514]], "changedPixelsBefore": 15882, "changedPixelsAfter": 0},
+    "knownIconRegression": "Bare abacus retains the native blank slot; mdi:abacus paints the supplied icon path. Both custom rows are pixel exact in the checked Chrome mobile profile.",
+    "sourceValidation": {"typeCheck": "passed", "testFiles": 256, "tests": 3703, "coverageAllFourMetricsPercent": 100},
+    "remaining": "Issue #95 remains open for entity and area parity, full icon panel raster and genuine Ingress."
+  },
+  "pickerDesktopIconFade20261217": {
+    "issue": "https://github.com/vypdev/ha-ui/issues/95",
+    "receipt": "ha-picker-desktop-icon-fade-202612.json",
+    "reference": "Isolated Home Assistant Core 2026.12.2/frontend 20261125.5 with a synthetic authenticated Icon picker; baseline and corrected packed Core consumers use the same browser session and fonts-roboto.css.",
+    "fontControl": {"unchangedCoreArchiveSha256": "bfbf8461678e6e4fdfbdef5d599b9244886e22491b0f129df18928233d583593", "profiles": 60, "emptySearchChangedPixelsWithBundledNotoAndPlatformFallback": [27900, 480], "installedChromeMobileChangedPixels": [5533, 49], "interpretation": "The large Arabic placeholder gap was caused by the optional bundled Noto face in the test consumer; the native instance uses the browser platform fallback."},
+    "desktopFade": {"correctedCoreArchiveSha256": "9ad17bb9ee6adcf3acb2dde88dade10454227a259d376951f7ca0e30d667e3bd", "profiles": 60, "desktopImproved": 24, "mobileUnchanged": 36, "regressed": 0, "desktopWholeFrameChangedPixelsBeforeAndAfter": [53292, 3908], "exactWholeFramesBeforeAndAfter": [30, 46], "correctedFirefoxAndWebKitExactWholeFrames": 40, "peakDesktopRgbChannelDifference": 2},
+    "installedChromeMobile": {"profiles": 12, "exactCustomRows": 12, "matchingSelectionAndFocus": 12, "wholeFrameCountsNotStrictlyStable": true},
+    "sourceValidation": {"strictTypeCheck": "passed", "sourceTests": 3704, "testFiles": 256, "coverageAllFourMetricsPercent": 100},
+    "remaining": "Entity and Area selector matrices, strict Chromium/installed Chrome corner paint and genuine Supervisor Ingress remain open under #95."
+  },
+  "historyDateRangeSheetFade20261217": {
+    "issue": "https://github.com/vypdev/ha-ui/issues/120",
+    "receipt": "ha-history-sheet-fade-202612.json",
+    "reference": "Isolated Home Assistant Core 2026.12.2/frontend 20261125.5 with a synthetic authenticated History range; the candidate is a separately packed Core consumer.",
+    "chromeMobile": {"profiles": 24, "viewportsCssPixels": [[390, 723], [412, 828], [412, 514]], "locales": ["en", "es", "ar", "he"], "themes": ["light", "dark"], "changedPixelsBeforeAndAfter": [63379, 18714], "improved": 16, "unchanged": 8, "regressed": 0, "matchingRootGeometryAndSemanticLabels": 24},
+    "desktop": {"profiles": 72, "engines": ["Chromium", "Firefox", "WebKit"], "changedPixelsBeforeAndAfter": [51319, 51277], "improved": 1, "unchanged": 71, "regressed": 0, "matchingRootGeometryAndSemanticLabels": 72},
+    "change": "The History sheet shows Home Assistant's 8 px bottom fade only while content remains below the visible scroll region. It clears when scrolled to the end or when the sheet fits.",
+    "remaining": "Every panel still fails strict exact raster comparison. Genuine Supervisor Ingress acceptance and the separate picker issue remain open. Chrome viewports stand in for physical devices; VoiceOver and the Assist Chip pixel are deferred."
+  },
+  "historyDateRangeCallyDays20261217": {
+    "issue": "https://github.com/vypdev/ha-ui/issues/120",
+    "receipt": "ha-history-cally-days-202612.json",
+    "reference": "Isolated Home Assistant Core 2026.12.2/frontend 20261125.5 with synthetic authenticated History data; the candidate is a separately packed Core consumer.",
+    "desktop": {"profiles": 72, "narrowProfiles": 24, "improved": 4, "unchanged": 20, "regressed": 0, "narrowChangedRgbPixelsBeforeAndAfter": [14358, 11234], "matchingRootGeometry": 72},
+    "googleChromeMobile": {"profiles": 24, "viewportsCssPixels": [[390, 723], [412, 828], [412, 514]], "locales": ["en", "es", "ar", "he"], "themes": ["light", "dark"], "changedRgbPixelsFromPreviousPackedBaseline": 0, "matchingRootGeometryAndSemanticParity": 24},
+    "change": "Only the narrow LTR History toolbar sheet matches the native Cally inline button display and margins for calendar days.",
+    "remaining": "Every desktop panel still fails strict exact raster comparison. Genuine Supervisor Ingress acceptance remains open. Chrome viewport emulation stands in for physical devices; the separate Assist Chip pixel remains deferred."
+  },
   "chipTrailingActionFocus": {
     "baselineRevision": "08bcaaf8857f84f46305b5eba222ea71002472a5",
     "baselineCoreArchiveSha256": "4f676a88b96b9fdae2706e2127795da2d5ef8fc78fb6c6976e112f8199032403",
@@ -21869,5 +21919,17 @@
       "receiptSha256": "e3e4484fc899b514f287e0516b6c36bbfb96cd812f3ce7f896b23ffd6870ebef"
     },
     "remaining": "Strict default first-Tab parity for a fitted root in Chromium/Linux and physical device qualification remain open."
+  },
+  "pickerFinalCandidate20261217": {
+    "coreSourceRevision": "fc09ed6b0aeba0fb26b4cfb57a0f41bac4aee766",
+    "coreArchiveSha256": "23c0372d20e878af43dc3fc3ddd8fd5f604434be30c6d7e83286c641a060afd2",
+    "summary": "docs/evidence/ha-picker-final-candidate-202612.json",
+    "exhaustiveIconRows": "docs/evidence/ha-picker-full-mdi-exhaustive-202612.json",
+    "authenticatedIngress": "docs/evidence/ha-picker-ingress-final-core-202612.json",
+    "bundledProfiles": 180,
+    "installedChromeProfiles": 60,
+    "exhaustiveIconIds": 7447,
+    "exhaustiveMatchedListFrames": 745,
+    "remaining": "Installed Chrome whole-frame raster is not pixel exact. Authenticated Ingress passed representative interactions but has no native whole-frame raster comparison."
   }
 }

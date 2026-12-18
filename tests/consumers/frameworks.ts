@@ -242,6 +242,10 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
         await page.emulateMedia({forcedColors:'active'});
         try {
           assert.equal(await picker.evaluate(el=>getComputedStyle(el).borderTopWidth),'1px');
+          assert.deepEqual(await picker.getByRole('option',{name:'local:porch',exact:true}).evaluate(option=>{
+            const style=getComputedStyle(option);
+            return [style.outlineWidth,style.outlineOffset,style.borderRadius,style.outlineColor===style.color];
+          }),['2px','-2px','4px',true]);
           await search.fill('lam');
           const lamp=picker.getByRole('option',{name:'Lamp',exact:true});
           await lamp.waitFor();
@@ -267,11 +271,13 @@ export async function exerciseFrameworks(root:string,scratch:string,browser:Brow
             return [style.outlineWidth,style.outlineOffset];
           }),['2px','2px']);
           await clear.press('Enter');
-          assert.equal(await search.inputValue(),'');
-          assert.equal(await search.evaluate(el=>el.matches(':focus')),true);
+          await picker.waitFor({state:'hidden'});
+          assert.equal(await icon.locator('.trigger').evaluate(el=>el.matches(':focus')),true);
         } finally {
           await page.emulateMedia({forcedColors:null});
         }
+        await icon.locator('.trigger').click();
+        await picker.waitFor({state:'visible'});
         await search.fill('local');
         await picker.getByRole('option',{name:'local',exact:true}).waitFor();
         assert.equal(await picker.locator('.group-title').count(),0);

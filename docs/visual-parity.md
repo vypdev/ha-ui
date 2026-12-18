@@ -549,3 +549,39 @@ controls. Chromium/Linux uses unmodified first Tab and pointer-exit originals
 in the default matrix. A supplemental check compares the unmodified first Tab
 frames directly with partial rasterization disabled on both pages. See the
 [contract](chip-badge-contract.md) for the recorded keyboard and state behavior.
+
+## Current History sheet in Chrome
+
+The [current History raster receipt](evidence/ha-history-current-raster-202612.json)
+compares unmasked, lossless PNG captures from authenticated HA and the source-built
+catalog after the confirm-button palette correction. At 390×723, 412×828 and
+412×514 CSS pixels, the dark Spanish sheet still fails the strict whole-panel
+raster gate. The 412×828 body differs in 170 of 270,136 pixels; the peak delta
+comes from the page visible behind its rounded corner. The 390×723 footer is
+clipped at the viewport edge and accounts for 2,177 changed pixels in its last
+20 rows. These host and edge effects do not establish a component correction.
+The subsequent [desktop shadow comparison](evidence/ha-history-desktop-shadow-202612.json)
+isolated a real dark-theme difference at 1280×900: the popup geometry, fill,
+border and radius matched, while its fallback shadow used the light-theme
+opacity. The toolbar popup now follows the host color scheme when HA has not
+supplied its shadow token; Chrome confirms the dark native value and retains
+the light fallback. The desktop whole-panel raster remains unqualified.
+The subsequent [packed package matrix](evidence/ha-history-sheet-fade-202612.json)
+compares the isolated HA 2026.12.2 History panel against a packed Core fade candidate
+in 72 desktop and 24 installed Chrome mobile profiles. HA adds an 8 px fade at the
+bottom of a sheet with more content below the viewport. Matching that layer cut
+the mobile aggregate from 63,379 to 18,714 changed pixels; 16 profiles improved
+and eight stayed unchanged. Desktop geometry and semantics matched in all 72
+profiles, while the strict unmasked raster remained nonexact in every profile.
+The receipt identifies the later coverage-only source simplification and its
+separate archive; that exact archive was not part of the full raster matrix.
+The isolated synthetic panel does not complete the genuine authenticated
+Supervisor Ingress journey or the remaining raster work in issue #120.
+The [Cally day-button comparison](evidence/ha-history-cally-days-202612.json)
+then checked a packed History toolbar sheet against the same isolated HA build.
+At 360 CSS pixels, four WebKit English and Spanish profiles improve by a total
+of 3,124 changed RGB pixels; the other 20 narrow profiles retain their previous
+scores. All 24 Google Chrome profiles at 390×723, 412×828 and 412×514 retain
+their previous panel raster, geometry and semantic results. A transient native
+font measurement in one Firefox desktop capture passed on an exact repeat.
+The strict whole-panel raster and genuine Supervisor Ingress journey remain open.

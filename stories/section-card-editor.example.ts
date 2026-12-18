@@ -16,14 +16,14 @@ import {evaluateDemoServerRule,type ServerConditionEvaluator} from './tile-visib
 
 const copy = {
   en: {
-    title: 'Tile card configuration', edit: 'Edit tile', code: 'Card configuration code',
+    title: 'Tile card configuration', edit: 'Edit tile', code: 'Card configuration code', help: 'Tile card help',
     invalid: 'Enter a valid configuration for this tile.',
     labels: {},
     picker: {columns: 'Width', rows: 'Height', autoHeight: 'Fit height to content'},
   },
   es: {
     title: 'Configuración de tarjeta Mosaico',
-    edit: 'Editar mosaico', code: 'Código de configuración de la tarjeta',
+    edit: 'Editar mosaico', code: 'Código de configuración de la tarjeta', help: 'Ayuda sobre la tarjeta Mosaico',
     invalid: 'Introduce una configuración válida para este mosaico.',
     labels: {
       configuration: 'Configuración', visibility: 'Visibilidad', layout: 'Diseño', recommended: 'Utilizar el tamaño recomendado',
@@ -83,7 +83,7 @@ function describeRecommendation(locale: keyof typeof copy, {columns, rows}: Sect
 export function renderCardEditor(args: SectionsArgs, context: {globals: Record<string, unknown>}) {
   const {locale, theme, motion} = catalogSettings(context.globals);
   const text = copy[locale];
-  const config = {...initialConfiguration, vertical: args.editorPanel === 'layout'};
+  const config: TileConfiguration = {...initialConfiguration, name: ['entity'], vertical: args.editorPanel === 'layout'};
   const recommendation = tileSizeRecommendation(config, text.picker);
   const availability = args.editorAvailability;
   const preview = availability && availability !== 'available' ? {...defaultPreview, availability} : defaultPreview;
@@ -136,6 +136,7 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
     const tile = (configuration: TileDraft, port: 'dashboard' | 'preview') => {
       const defaults = tileSizeRecommendation(configuration.config, text.picker);
       const actual = customTileSize(configuration.size, defaults) ?? defaults.size;
+      // HA previews the draft at its configured section width, before the dashboard is saved.
       const columns = actual.columns === 'full' ? 12 : Math.min(12, actual.columns);
       const items = configuration.config.entity === null ? [] : [{id: 'tile', columns, compactColumns: columns,
         rows: actual.rows === 'auto' ? 0 : actual.rows}];
@@ -143,17 +144,29 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
         ${renderConfiguredTile(configuration.config, locale, model[port], state => update({...model, [port]: state}))}
       </vyp-ha-sections>`;
     };
-    return html`<section data-vyp-ha-context="standalone" data-vyp-ha-profile="accessible" data-vyp-ha-theme=${theme} data-vyp-ha-motion=${motion}
+    return html`<section data-vyp-ha-context="standalone" data-vyp-ha-profile=${theme === 'dark' ? 'exact' : 'accessible'} data-vyp-ha-theme=${theme} data-vyp-ha-motion=${motion}
       lang=${locale} dir=${args.rtl ? 'rtl' : nothing}>
       <style>
         .tile-editor-preview vyp-ha-tile::part(label) {
           white-space: nowrap;
           text-overflow: ellipsis;
         }
+        .tile-editor-help {
+          display: grid;
+          place-items: center;
+          inline-size: 48px;
+          block-size: 48px;
+          margin-inline-end: -8px;
+          color: light-dark(var(--ha-color-text-secondary, currentColor), var(--secondary-text-color, #9b9b9b));
+        }
+        .tile-editor-help svg {inline-size: 24px; block-size: 24px; fill: currentColor;}
+        .tile-editor-help:focus-visible {outline: 2px solid var(--ha-color-primary-40, #009ac7); outline-offset: -2px;}
       </style>
       ${dashboardVisible ? tile(saved, 'dashboard') : nothing}
       <vyp-ha-button .state=${buttonState({label: text.edit, variant: 'primary'})}
-        style=${theme === 'dark' ? '--vyp-ha-primary:#90caf9;--vyp-ha-on-accent:#141414' : '--vyp-ha-primary:#006fae;--vyp-ha-on-accent:#fff'}
+        style=${theme === 'dark'
+          ? '--vyp-ha-primary:#90caf9;--vyp-ha-on-accent:#141414;--ha-color-fill-primary-loud-hover:#b9e6fc;--ha-color-fill-primary-loud-active:#7bd4fb'
+          : '--vyp-ha-primary:#006fae;--vyp-ha-on-accent:#fff'}
         @ha-press-request=${(event: Event) => {
           // Pointer activation in Safari does not necessarily focus the launcher.
           (event.currentTarget as HTMLElement).focus({preventScroll: true});
@@ -161,11 +174,18 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
             preview: {...model.dashboard, showInfo: false}});
         }}></vyp-ha-button>
       <vyp-ha-section-card-editor
+        style=${draft.config.entity === 'light.reading' && model.preview.level > 0 && !model.preview.availability
+          ? '--vyp-ha-picker-selected-icon-color: color-mix(in srgb, var(--state-light-active-color, #ffc107) 77%, black)'
+          : ''}
         .state=${sectionCardEditorState({title: text.title, size: customTileSize(draft.size, recommendation), picker: recommendation,
           initialPanel: args.editorPanel, codeEnabled: true, dirty,
           saveDisabled: draft.config.entity === null || invalidCode || invalidVisibility,
           labels: {...text.labels, recommendation: describeRecommendation(locale, recommendation.size)}})}
         .open=${open} @ha-section-card-editor-request=${onRequest}>
+        <a class="tile-editor-help" slot="help" href="https://www.home-assistant.io/dashboards/tile/"
+          target="_blank" rel="noopener noreferrer" aria-label=${text.help} title=${text.help}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11,18H13V16H11V18M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,6A4,4 0 0,0 8,10H10A2,2 0 0,1 12,8A2,2 0 0,1 14,10C14,12 11,11.75 11,15H13C13,12.75 16,12.5 16,10A4,4 0 0,0 12,6Z"/></svg>
+        </a>
         ${renderTileConfiguration({config: draft.config, locale, groups: model.groups, actionMenuOpen: model.actionMenuOpen,
           setActionMenuOpen: actionMenuOpen => update({...model, actionMenuOpen}), update: edit,
           expand: (group, expanded) => update({...model, groups: {...model.groups, [group]: expanded}})})}

@@ -1,0 +1,29 @@
+{
+  "reference": "Home Assistant Core 2026.12.2/frontend 20261125.5",
+  "candidateCoreArchiveSha256": "23c0372d20e878af43dc3fc3ddd8fd5f604434be30c6d7e83286c641a060afd2",
+  "method": "Installed Chrome DPR 1, Spanish dark, 390x723. The native list was sampled every 480 CSS px plus its end; the kit was scrolled to show the same first fully visible ID. Every fully visible row in each paired list PNG was compared without masks. The result covers all 7,447 IDs at least once but does not assert equal numerical scrollTop or whole-frame parity.",
+  "catalogInputAdjustment": "Home Assistant renders mdi:home-assistant with its own 677-character SVG path. The MDI 7.4.47 path supplied in the original fixture was different and caused exactly 208 changed icon pixels in one window. Supplying the native path through the existing iconPath option makes that window exact. No component code changed for this catalog-specific override.",
+  "nativeHomeAssistantPathSha256": "7e6226184efbe706397e20414919f7ab3a68fa1eef3f39c0c7d261f88e07d2f9",
+  "mdiHomeAssistantPathSha256": "2f48510da652e3e6e84b1be8405d060f825cbb0df72afedf9084ee3aeec5537f",
+  "browser": "159.0.8154.108",
+  "viewport": [
+    390,
+    723
+  ],
+  "theme": "dark",
+  "locale": "es",
+  "catalogLength": 7447,
+  "orderedIdsSha256": "fdafd3db510ca0e5c794eacafdf23546662d4a485131d444f0f6836ca64eae96",
+  "counts": {
+    "positions": 745,
+    "exactListFrames": 745,
+    "nonexactListFrames": 0,
+    "maxChangedPixels": 0,
+    "maxChannelDelta": 0,
+    "rowIdMismatches": 0
+  },
+  "coveredExactIds": 7447,
+  "missingCount": 0,
+  "missingFirst": [],
+  "failures": []
+}

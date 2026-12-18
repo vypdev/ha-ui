@@ -1,0 +1,84 @@
+{
+  "issue": 120,
+  "date": "2026-12-17",
+  "candidate": {
+    "kind": "source-built static Storybook",
+    "revision": "a9a0bd6e4388220113e5f4195b92426536be8cef",
+    "mergedCorrection": "e385b0ed60809333ccd7f68dc87585b9ae326b0b"
+  },
+  "reference": "Authenticated current Home Assistant History page in the owner's Google Chrome 159 on macOS",
+  "capture": {
+    "engine": "Google Chrome 159",
+    "devicePixelRatio": 1,
+    "theme": "dark",
+    "locale": "es",
+    "direction": "ltr",
+    "range": "2026-12-17 03:00–06:00",
+    "format": "lossless PNG via Chrome DevTools Page.captureScreenshot",
+    "comparison": "Unmasked RGBA from the first whole CSS pixel inside the sheet top to the viewport bottom; tooling/raster.mjs strict acceptance",
+    "strictTolerance": {
+      "maximumChannelDelta": 6,
+      "maximumMeanChannelDelta": 0.01,
+      "maximumChangedFraction": 0.01,
+      "alphaChanges": 0
+    }
+  },
+  "profiles": [
+    {
+      "viewport": [390, 723],
+      "cropTop": 73,
+      "pixels": 253500,
+      "changedPixels": 3818,
+      "aboveDelta6": 650,
+      "peakChannelDelta": 28,
+      "meanChannelDelta": 0.038695595003287314,
+      "alphaChanges": 0,
+      "strictAccepted": false,
+      "regions": {
+        "topCorner20px": {"pixels": 960, "changed": 186, "aboveDelta6": 136, "peak": 9},
+        "body": {"pixels": 244740, "changed": 1455, "aboveDelta6": 136, "peak": 12},
+        "bottom20px": {"pixels": 7800, "changed": 2177, "aboveDelta6": 378, "peak": 28}
+      },
+      "originalPngSha256": "8f2ff48a3463c474fe0331bde38937aa5f0eea9512f20c64a7975eb54bfb8e56",
+      "candidatePngSha256": "99198c1a68c207a02e2656582c2499dbd103f0fd7a30f17a22a17d292a595e83"
+    },
+    {
+      "viewport": [412, 828],
+      "cropTop": 150,
+      "pixels": 279336,
+      "changedPixels": 332,
+      "aboveDelta6": 194,
+      "peakChannelDelta": 156,
+      "meanChannelDelta": 0.012918731086099417,
+      "alphaChanges": 0,
+      "strictAccepted": false,
+      "regions": {
+        "topCorner20px": {"pixels": 960, "changed": 162, "aboveDelta6": 135, "peak": 156},
+        "body": {"pixels": 270136, "changed": 170, "aboveDelta6": 59, "peak": 24},
+        "bottom20px": {"pixels": 8240, "changed": 0, "aboveDelta6": 0, "peak": 0}
+      },
+      "originalPngSha256": "b8895d5be605ad3f751c865c9f1c15e0a721fb02e8939b1caedc715d60f7857e",
+      "candidatePngSha256": "801b4301bd16a26069b2c6344034745cd9b5923ebdb1e1f8cd5e93a5de6693ca"
+    },
+    {
+      "viewport": [412, 514],
+      "cropTop": 52,
+      "pixels": 190344,
+      "changedPixels": 1983,
+      "aboveDelta6": 198,
+      "peakChannelDelta": 16,
+      "meanChannelDelta": 0.02210734249569201,
+      "alphaChanges": 0,
+      "strictAccepted": false,
+      "regions": {
+        "topCorner20px": {"pixels": 960, "changed": 128, "aboveDelta6": 66, "peak": 16},
+        "body": {"pixels": 181144, "changed": 1205, "aboveDelta6": 132, "peak": 12},
+        "bottom20px": {"pixels": 8240, "changed": 650, "aboveDelta6": 0, "peak": 5}
+      },
+      "originalPngSha256": "ff81b1ef7cbe078f392ca533940032d0bddd13cedf988a14723954cb2c400a60",
+      "candidatePngSha256": "09c84bef9f2ae3ac011a37e5f276d1684b76138dbcdb8311d525fd981d4f2ad7"
+    }
+  ],
+  "interpretation": "All three full-sheet crops fail the strict raster gate. The top corners show different page content behind the rounded sheet; at 412×828 four corner pixels produce the peak delta. The 390×723 difference is concentrated in the clipped footer at the viewport edge. Calendar and label glyph antialiasing accounts for most remaining low-delta body changes. This capture does not isolate a component CSS correction.",
+  "remaining": "Repeat against the installed package with matching host backgrounds, both themes, desktop and mobile layouts, Spanish/English/Arabic/Hebrew, Chromium/Firefox/WebKit, accepted values and genuine authenticated Supervisor Ingress. Physical devices and VoiceOver are deferred by owner direction; issue #87 tracks the separate Chip focus pixel."
+}

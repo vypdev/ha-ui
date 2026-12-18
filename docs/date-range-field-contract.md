@@ -26,11 +26,17 @@ The native form uses one named JSON entry containing the accepted pair. The empt
 
 Set `appearance: 'toolbar'` for the Home Assistant History layout. Previous and next flank the calendar button in keyboard order. The compact caption omits the year for dates in the current year. Supply `today` to fix the reference date across server and browser rendering. On desktop the calendar aligns to the button's inline start, and on tablets the bottom sheet keeps the preset column beside the calendar. The trigger retains the supplied field label in its accessible name. The default `appearance: 'field'` presents the labeled form control.
 
-The History bottom sheet occupies at most 90% of the viewport height. On shorter screens, the preset rail, calendar, time controls and footer scroll together so the footer remains reachable. The ordinary form appearance keeps its own sheet layout.
+The History bottom sheet occupies at most 90% of the viewport height. On shorter screens, the preset rail, calendar, time controls and footer scroll together so the footer remains reachable. An 8 px bottom fade indicates content below the visible region and clears at the scroll end. The ordinary form appearance keeps its own sheet layout.
+
+The shared calendar grid follows the History picker in Home Assistant frontend `20261125.5`: a 280 px table with 40 px columns, 42 px date rows, 12.25 px table text, 14 px weekday and date button text, and 1 px cell padding. The weekday color follows `--disabled-text-color` (`#bdbdbd` in the standalone light theme). Both date fields use these grid styles.
+
+The History toolbar's day numbers use `tabular-nums`, matching the computed style of Home Assistant's Cally day buttons. The ordinary form appearance keeps its existing numeric style.
+
+The **History Toolbar** catalog story shows the ten ranges in Home Assistant's extended History menu using a fixed example clock at 2024-02-29 10:00. Applications provide their own live preset values; the component does not query Home Assistant or calculate relative intervals.
 
 The desktop History popover can widen for long preset labels up to the available viewport width. Preset rows start at the top of the list and use the same inset as other Home Assistant action rows. The list shows a single line per preset and clips long text with an ellipsis while retaining the full accessible name. Localized month captions can wrap within the calendar header. The popover realigns to its opener when its size changes.
 
-The anchored History popover initially focuses the dialog. The preset list takes one Tab stop while it is visible. Arrow Up and Arrow Down move between enabled presets, Home and End reach the first and last, and Page Up and Page Down move by up to ten presets. Enter or Space requests the focused preset. Escape returns focus to the trigger.
+The History picker initially focuses the dialog surface in both the anchored popover and the compact sheet. The first Tab enters the preset list or the first preset chip, respectively, instead of skipping ahead from a focused day. Field appearance initially focuses the active day. History preset rows and compact preset chips act as actions even when their range is current; they do not expose a selected or pressed state. The desktop preset list takes one Tab stop while it is visible. Arrow Up and Arrow Down move between enabled presets, Home and End reach the first and last, and Page Up and Page Down move by up to ten presets. Enter or Space requests the focused preset. Escape returns focus to the trigger.
 
 In the History layout, hovering over a day in a completed range uses the theme's `--primary-text-color` on the range fill. This also applies when the start and end share a day.
 Unselected dates from adjacent months use the same foreground as the current month at half opacity. The accessible profile uses full opacity for these dates. Selected dates keep their range colors.

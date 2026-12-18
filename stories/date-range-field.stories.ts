@@ -34,7 +34,10 @@ export const Default: Story = {
   },
 };
 export const Empty: Story = {args: {value: null}};
-export const HistoryToolbar: Story = {args: {appearance: 'toolbar', timePicker: true}};
+export const HistoryToolbar: Story = {
+  args: {appearance: 'toolbar', timePicker: true},
+  render: (args, context) => renderExample(args, context, true),
+};
 export const ReadOnly: Story = {args: {readOnly: true}};
 export const Disabled: Story = {
   args: {disabled: true},

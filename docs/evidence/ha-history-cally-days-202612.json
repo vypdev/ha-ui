@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "issue": "https://github.com/vypdev/ha-ui/issues/120",
+  "reference": {
+    "product": "Official Home Assistant Core 2026.12.2, frontend 20261125.5",
+    "imageDigest": "sha256:03c0f60f78b6957be16883a996aca11ba3b8bb9cdde4110e6f926a85cdcb2c6d",
+    "environment": "Isolated authenticated Home Assistant panel with synthetic data, frozen clock and restored locale",
+    "font": "fonts-roboto.css",
+    "capture": "DPR 1, paired unmasked PNG panel crops at the same viewport coordinates with disabled animations; anchored desktop surfaces aligned to the native root",
+    "comparator": "Changed RGB pixels and maximum per-channel RGB delta, with no mask or relaxed threshold"
+  },
+  "change": "The LTR History toolbar sheet at viewport widths up to 450 CSS pixels gives unselected day buttons the native Cally inline display and four-pixel margin. Selected days retain a block display and zero margin. Other date-range presentations keep their existing rules.",
+  "archives": {
+    "previousPackedBaselineSha256": "3e646a577f381b68e01a01ac2542249df75c46b1dd4f8a78c18c9f915c89a70e",
+    "unscopedProbeSha256": "1424b74c72b46a78bf36946f7c76b5173371203bbfde5ab61b730601546a30c3",
+    "scopedCandidateSha256": "c1cfafcf1f8b0497aeeef039431273ace082dd8ff03d124a6dd1e3cc029b01c8"
+  },
+  "desktop": {
+    "browsers": ["Chromium 156.0.8078.4", "Firefox 157.0", "WebKit 27.2"],
+    "viewportsCssPixels": [[360, 900], [768, 900], [1280, 900]],
+    "locales": ["en", "es", "ar", "he"],
+    "themes": ["light", "dark"],
+    "profiles": 72,
+    "matchingRootGeometry": 72,
+    "narrowProfiles": {"count": 24, "improved": 4, "unchanged": 20, "regressed": 0, "changedRgbPixelsBeforeAndAfter": [14358, 11234], "tableChangedRgbPixelsBeforeAndAfter": [8336, 5212], "nativePngHashesUnchanged": 24},
+    "improvedProfiles": [
+      {"profile": "webkit-en-360-light", "panelChangedRgbPixels": [1565, 747], "calendarChangedRgbPixels": [1115, 297], "outsideDayChangedRgbPixels": [121, 0]},
+      {"profile": "webkit-en-360-dark", "panelChangedRgbPixels": [1243, 442], "calendarChangedRgbPixels": [1096, 295], "outsideDayChangedRgbPixels": [118, 0]},
+      {"profile": "webkit-es-360-light", "panelChangedRgbPixels": [1536, 776], "calendarChangedRgbPixels": [1057, 297], "outsideDayChangedRgbPixels": [63, 0]},
+      {"profile": "webkit-es-360-dark", "panelChangedRgbPixels": [1173, 428], "calendarChangedRgbPixels": [1040, 295], "outsideDayChangedRgbPixels": [62, 0]}
+    ],
+    "unscopedProbeCheck": "Both candidates produce the same raster scores in all 24 narrow and 24 medium profiles. Only the two WebKit English wide profiles differ, where the scoped candidate retains the previous packed PNG hashes.",
+    "mediumAndWideCheck": "The new selector does not match at 768 or 1280 CSS pixels. Candidate PNG hashes match the previous packed baseline in 47 of 48 such profiles. One Chrome Spanish medium footer capture changed by 42 RGB pixels without a calendar difference; separate Firefox and WebKit native captures drifted. These are capture variations, not evidence of a candidate calendar regression.",
+    "semanticParity": "71 of 72 first-pass profiles matched period labels, choices, clocks, preset descriptors and caption. The Firefox English medium dark native font rendered its preset text one CSS pixel lower in the first pass; a fresh paired repeat restored all five checks without a candidate change. Cancel returned candidate keyboard focus in all 72 profiles.",
+    "rawReceiptSha256": "5c15ac1e08f84f1848148a5051951445ed3e63aefdcaae86fe249053b0982e75",
+    "fontRepeatReceiptSha256": "019a5fdda0701de2b83622a079b03f4681c4b168c68f98288907b0f6f57c539e"
+  },
+  "chromeMobile": {
+    "browser": "Google Chrome 159.0.8154.60 on macOS",
+    "viewportsCssPixels": [[390, 723], [412, 828], [412, 514]],
+    "locales": ["en", "es", "ar", "he"],
+    "themes": ["light", "dark"],
+    "profiles": 24,
+    "changedRgbPixelsAgainstPreviousPackedBaseline": 0,
+    "matchingNativePngHashes": 24,
+    "matchingRootGeometryAndSemanticParity": 24,
+    "localeRestoredAfterEachRun": true,
+    "rawReceiptSha256": {
+      "390x723": "b8465ac3e6a3981e3d3593e3c1c5a73956371ba1fec8070d5f28e84465732b2e",
+      "412x828": "eb7147c8230f2a4876d6a1f5bfd692ec76fd3ce27918618706d21e42e527016e",
+      "412x514": "255fcd05806e21270b88a7b6de69249c8b38eeaa3582361a0648b32031ab1143"
+    }
+  },
+  "verification": {"sourceBrowserTests": "19 passed", "typeAndCohortCheck": "pnpm check passed", "fullSuite": "3703 tests in 256 files passed; statements, branches, functions and lines all 100%"},
+  "remaining": "Strict unmasked whole-panel equality still fails every desktop profile. Genuine authenticated Supervisor Ingress acceptance remains open in issue #120. Chrome viewports stand in for physical devices this iteration; the separate Chip focus pixel remains deferred in issue #87."
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "scope": "Live authenticated Home Assistant Labels icon picker versus a standalone consumer of the packed Core package in installed Google Chrome",
+  "reference": {
+    "surface": "New label dialog, icon picker",
+    "frontendVersion": "Not independently read from the remote instance",
+    "persistentChanges": false,
+    "mdiCatalogCountObserved": 7447,
+    "firstIds": ["mdi:ab-testing", "mdi:abacus", "mdi:abjad-arabic"],
+    "lastId": "mdi:zodiac-virgo"
+  },
+  "candidate": {
+    "coreArchiveSha256": "326cc823bc937d71e99c9c77d106b41784a51179063b9128aa45e9e750c4aaae",
+    "mdiVersion": "7.4.47",
+    "mdiPackage": "https://www.npmjs.com/package/@mdi/svg/v/7.4.47",
+    "homeAssistantCatalogGenerator": "https://github.com/home-assistant/frontend/blob/20261125.5/build-scripts/gulp/gen-icons-json.js",
+    "mdiArchiveSha256": "de92e5dc9ce46c392ab5c53aa7190b19f82b40cb48872a083f788c7e13e91fef",
+    "mdiMetadataSha256": "ed9d7c7a5ca3ce7dee023fb6c1d62715dbec5b27503d268cbc10b9c8894ef3e8",
+    "mdiEntries": 7447,
+    "catalogInputs": "For every @mdi/svg meta.json entry: mdi:name ID and label, the matching SVG path, and keywords from lowercased tags with ' / ' replaced by a space followed by aliases. This is the mapping in Home Assistant frontend 20261125.5 build-scripts/gulp/gen-icons-json.js.",
+    "temporaryConsumerSourceSha256": "0911cd6a3ceb388c6a572efa130dd370ba6252ccb96dd2d63aa43584ba69e079",
+    "builtJavaScript": [
+      {"file": "index-CGknn6Vp.js", "sha256": "ee72771d5b88e13ae5e5e8707c4625079793f9ddc5bf61700d28af438e4df3b9"},
+      {"file": "index-D5xSNNYr.js", "sha256": "e22a88169672fbebc3319b9440eee83244521e8172b63e50f1952e8831be72d1"}
+    ],
+    "unfilteredAriaSetSize": 7447
+  },
+  "observations": {
+    "unfilteredFirstIdsMatch": true,
+    "unfilteredDesktopListExtent": {
+      "referenceScrollHeight": 357457,
+      "candidateScrollHeight": 357456,
+      "visibleHeight": 330,
+      "note": "The native lit-virtualizer exposes one additional scroll pixel; no row displacement was observed in the sampled first and last states."
+    },
+    "desktopEndSelection": {
+      "reference": "mdi:zodiac-virgo",
+      "candidate": "mdi:zodiac-virgo",
+      "referenceChangePersisted": false
+    },
+    "aliasSearch": {
+      "query": "user",
+      "referenceIconResults": 191,
+      "candidateIconResults": 191,
+      "allIconIdsAndOrderMatch": true,
+      "firstIds": ["mdi:account", "mdi:account-alert", "mdi:account-alert-outline", "mdi:account-arrow-down", "mdi:account-arrow-down-outline"],
+      "lastIds": ["mdi:target-account", "mdi:text-account", "mdi:ticket-account", "mdi:tooltip-account", "mdi:video-account"],
+      "customCommand": "Both append a separate 'user' row; the candidate's aria-setsize is 192 because it includes that command, while HA announces 191 icon results."
+    },
+    "multiwordSearch": {
+      "query": "home automation",
+      "referenceIconResults": 1,
+      "candidateIconResults": 1,
+      "matchingIcon": "mdi:home-automation",
+      "separateCustomCommand": "home automation"
+    },
+    "mobileGeometry": [
+      {"viewport": [390, 723], "referencePanel": [0, 48, 390, 675], "candidatePanel": [0, 48, 390, 675], "referenceFirstRow": [0, 116, 390, 48], "candidateFirstRow": [0, 116, 390, 48]},
+      {"viewport": [412, 828], "referencePanel": [0, 48, 412, 780], "candidatePanel": [0, 48, 412, 780], "referenceFirstRow": [0, 116, 412, 48], "candidateFirstRow": [0, 116, 412, 48]},
+      {"viewport": [412, 514], "referencePanel": [0, 48, 412, 466], "candidatePanel": [0, 48, 412, 466], "referenceFirstRow": [0, 116, 412, 48], "candidateFirstRow": [0, 116, 412, 48]}
+    ]
+  },
+  "limits": [
+    "The remote Home Assistant frontend version and exact icon package bytes were not independently read; the live 7447 count and boundary IDs agree with the pinned MDI 7.4.47 metadata.",
+    "The entire unfiltered list was not compared row by row or by unmasked raster. The alias query's 191 results were compared in full order. The unfiltered virtual scroll extent differs by one CSS pixel.",
+    "Only the light Spanish live reference and three requested Chrome mobile viewport geometries were measured here. Earlier synthetic matrices cover other engines, themes and Arabic RTL for narrower picker states.",
+    "The standalone consumer was not installed within an authenticated Supervisor Ingress. Physical mobile and VoiceOver are deferred."
+  ]
+}
