@@ -159,7 +159,7 @@ export class HaDateField extends LitElement {
     const {min, max, today: suppliedToday} = this.state;
     const today = suppliedToday ?? localCalendarToday(new Date());
     this.#picker = {draft: this.value, active: clampCalendarDate(this.value ?? today, min, max), today, mode: calendarPickerMode(this)};
-    this.#focusDay = true;
+    this.#focusDay = false;
     this.focus({preventScroll: true});
     this.requestUpdate();
   }
@@ -185,7 +185,10 @@ export class HaDateField extends LitElement {
     this.#sync();
     const dialog = this.#dialog;
     if (this.#picker === null || !this.isConnected) return;
-    if (!this.#modal.opened) this.#modal.show(this.shadowRoot!.querySelector('.control')!, dialog!, dialog!.querySelector('.surface')!);
+    if (!this.#modal.opened) {
+      this.#modal.show(this.shadowRoot!.querySelector('.control')!, dialog!, dialog!.querySelector('.surface')!);
+      if (this.#modal.opened) dialog!.focus({preventScroll: true});
+    }
     if (!this.#modal.opened || !this.#focusDay) return;
     this.#focusDay = false;
     dialog!.querySelector<HTMLElement>('.day[tabindex="0"]')!.focus();
@@ -213,7 +216,7 @@ export class HaDateField extends LitElement {
     const {locale, labels, min, max, clearable} = this.state;
     const selected = picker.draft === null ? null : calendarDateParts(picker.draft);
     const proposed = picker.draft ?? clampCalendarDate(picker.today, min, max);
-    return html`<dialog id="picker" part="dialog" data-mode=${picker.mode} aria-modal="true" aria-labelledby="picker-title">
+    return html`<dialog id="picker" part="dialog" data-mode=${picker.mode} tabindex="-1" aria-modal="true" aria-labelledby="picker-title">
       <div class="surface" part="surface">
         ${picker.mode === 'sheet' ? html`<div class="handle" aria-hidden="true"></div>` : nothing}
         <header>
