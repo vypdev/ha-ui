@@ -144,7 +144,7 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
         ${renderConfiguredTile(configuration.config, locale, model[port], state => update({...model, [port]: state}))}
       </vyp-ha-sections>`;
     };
-    return html`<section data-vyp-ha-context="standalone" data-vyp-ha-profile="accessible" data-vyp-ha-theme=${theme} data-vyp-ha-motion=${motion}
+    return html`<section data-vyp-ha-context="standalone" data-vyp-ha-profile=${theme === 'dark' ? 'exact' : 'accessible'} data-vyp-ha-theme=${theme} data-vyp-ha-motion=${motion}
       lang=${locale} dir=${args.rtl ? 'rtl' : nothing}>
       <style>
         .tile-editor-preview vyp-ha-tile::part(label) {
@@ -154,16 +154,19 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
         .tile-editor-help {
           display: grid;
           place-items: center;
-          inline-size: 40px;
-          block-size: 44px;
-          color: var(--ha-color-text-secondary, currentColor);
+          inline-size: 48px;
+          block-size: 48px;
+          margin-inline-end: -8px;
+          color: light-dark(var(--ha-color-text-secondary, currentColor), var(--secondary-text-color, #9b9b9b));
         }
-        .tile-editor-help svg {inline-size: 20px; block-size: 20px; fill: none; stroke: currentColor; stroke-width: 2;}
+        .tile-editor-help svg {inline-size: 24px; block-size: 24px; fill: currentColor;}
         .tile-editor-help:focus-visible {outline: 2px solid var(--ha-color-primary-40, #009ac7); outline-offset: -2px;}
       </style>
       ${dashboardVisible ? tile(saved, 'dashboard') : nothing}
       <vyp-ha-button .state=${buttonState({label: text.edit, variant: 'primary'})}
-        style=${theme === 'dark' ? '--vyp-ha-primary:#90caf9;--vyp-ha-on-accent:#141414' : '--vyp-ha-primary:#006fae;--vyp-ha-on-accent:#fff'}
+        style=${theme === 'dark'
+          ? '--vyp-ha-primary:#90caf9;--vyp-ha-on-accent:#141414;--ha-color-fill-primary-loud-hover:#b9e6fc;--ha-color-fill-primary-loud-active:#7bd4fb'
+          : '--vyp-ha-primary:#006fae;--vyp-ha-on-accent:#fff'}
         @ha-press-request=${(event: Event) => {
           // Pointer activation in Safari does not necessarily focus the launcher.
           (event.currentTarget as HTMLElement).focus({preventScroll: true});
@@ -172,7 +175,7 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
         }}></vyp-ha-button>
       <vyp-ha-section-card-editor
         style=${draft.config.entity === 'light.reading' && model.preview.level > 0 && !model.preview.availability
-          ? '--vyp-ha-picker-selected-icon-color: color-mix(in srgb, var(--state-light-active-color, #ffc107) 76%, black)'
+          ? '--vyp-ha-picker-selected-icon-color: color-mix(in srgb, var(--state-light-active-color, #ffc107) 77%, black)'
           : ''}
         .state=${sectionCardEditorState({title: text.title, size: customTileSize(draft.size, recommendation), picker: recommendation,
           initialPanel: args.editorPanel, codeEnabled: true, dirty,
@@ -181,7 +184,7 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
         .open=${open} @ha-section-card-editor-request=${onRequest}>
         <a class="tile-editor-help" slot="help" href="https://www.home-assistant.io/dashboards/tile/"
           target="_blank" rel="noopener noreferrer" aria-label=${text.help} title=${text.help}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 1-1 2.2M12 17.5v.5"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11,18H13V16H11V18M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,6A4,4 0 0,0 8,10H10A2,2 0 0,1 12,8A2,2 0 0,1 14,10C14,12 11,11.75 11,15H13C13,12.75 16,12.5 16,10A4,4 0 0,0 12,6Z"/></svg>
         </a>
         ${renderTileConfiguration({config: draft.config, locale, groups: model.groups, actionMenuOpen: model.actionMenuOpen,
           setActionMenuOpen: actionMenuOpen => update({...model, actionMenuOpen}), update: edit,

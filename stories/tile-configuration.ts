@@ -289,6 +289,12 @@ export function renderTileConfiguration({config, groups, locale, actionMenuOpen,
           --ha-card-border-radius: var(--ha-border-radius-md,8px);
         }
         .tile-configuration-fields {display:grid; gap:16px; padding-block:8px 16px;}
+        .tile-configuration > vyp-ha-picker,
+        .tile-configuration .tile-configuration-fields vyp-ha-picker,
+        .tile-configuration .tile-configuration-fields vyp-ha-select {
+          --vyp-ha-text-secondary: light-dark(var(--secondary-text-color,#5e5e5e),
+            color-mix(in srgb, var(--secondary-text-color,#9b9b9b) 90%, white));
+        }
         .tile-name-mode {display:flex; flex-wrap:wrap; gap:8px;}
         .tile-time-format {display:flex; gap:12px;}
         .tile-time-format > vyp-ha-select {flex:1; --vyp-ha-select-min-inline-size:0px;}
