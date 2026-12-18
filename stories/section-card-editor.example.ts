@@ -136,7 +136,8 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
     const tile = (configuration: TileDraft, port: 'dashboard' | 'preview') => {
       const defaults = tileSizeRecommendation(configuration.config, text.picker);
       const actual = customTileSize(configuration.size, defaults) ?? defaults.size;
-      const columns = actual.columns === 'full' ? 12 : Math.min(12, actual.columns);
+      // The editor previews the card across its pane; section sizing applies to the dashboard.
+      const columns = port === 'preview' || actual.columns === 'full' ? 12 : Math.min(12, actual.columns);
       const items = configuration.config.entity === null ? [] : [{id: 'tile', columns, compactColumns: columns,
         rows: actual.rows === 'auto' ? 0 : actual.rows}];
       return html`<vyp-ha-sections .state=${sectionsState({items})}>

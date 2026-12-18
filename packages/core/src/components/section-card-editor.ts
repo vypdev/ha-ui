@@ -63,14 +63,15 @@ export class HaSectionCardEditor extends LitElement {
     vyp-ha-tabs {
       --vyp-ha-tab-border: 1px solid var(--divider-color, #e0e0e0);
       --vyp-ha-tab-indicator-color: var(--app-header-selection-bar-color, var(--ha-color-primary-40, #009ac7));
-      --vyp-ha-tab-selected-color: light-dark(var(--ha-color-on-primary-normal, #00639c), var(--ha-color-primary-40, #009ac7));
+      --vyp-ha-tab-selected-color: var(--app-header-selection-bar-color, var(--ha-color-primary-40, #009ac7));
     }
     vyp-ha-tabs::part(frame), vyp-ha-tabs::part(bar) {height: 46.5px;}
     vyp-ha-tabs::part(frame) {background: transparent;}
     vyp-ha-tabs::part(item) {
       height: 46.5px;
       min-height: 46.5px;
-      flex: 1 0 auto;
+      flex: 1 1 0%;
+      min-width: auto;
       justify-content: center;
     }
     vyp-ha-tabs::part(content) {align-items: center; min-height: 44.5px; padding: 0 8px;}

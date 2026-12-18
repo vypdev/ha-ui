@@ -68,9 +68,9 @@ const bulb = 'M9 21C9 21.55 9.45 22 10 22H14C14.55 22 15 21.55 15 21V20H9M12 2A7
 const flash = 'M7 2V13H10V22L17 10H13L17 2H7Z';
 const shutter = 'M3 4H21V8H19V20H17V8H7V20H5V8H3V4M8 9H16V11H8V9M8 12H16V14H8V12M8 15H16V17H8V15M8 18H16V20H8V18Z';
 const glyphs = {
-  content: 'M3 4H21V20H3ZM5 6V12H12V6ZM5 15V17H19V15ZM15 7V9H19V7ZM15 11V13H19V11Z',
-  interactions: 'M12 1V5H10V1H12ZM4 5L7 7L6 9L3 7ZM17 7L20 5L21 7L18 9ZM11 7A2 2 0 0 1 13 9V12H17A3 3 0 0 1 20 15L19 19A3 3 0 0 1 16 22H11L5 16L7 14L9 16V9A2 2 0 0 1 11 7Z',
-  features: 'M3 3H21V21H3ZM5 5V19H19V5ZM7 7H9V9H7ZM11 7H17V9H11ZM7 11H9V13H7ZM11 11H17V13H11ZM7 15H9V17H7ZM11 15H17V17H11Z',
+  content: 'M4,9H20V11H4V9M4,13H14V15H4V13Z',
+  interactions: 'M10,9A1,1 0 0,1 11,8A1,1 0 0,1 12,9V13.47L13.21,13.6L18.15,15.79C18.68,16.03 19,16.56 19,17.14V21.5C18.97,22.32 18.32,22.97 17.5,23H11C10.62,23 10.26,22.85 10,22.57L5.1,18.37L5.84,17.6C6.03,17.39 6.3,17.28 6.58,17.28H6.8L10,19V9M11,5A4,4 0 0,1 15,9C15,10.5 14.2,11.77 13,12.46V11.24C13.61,10.69 14,9.89 14,9A3,3 0 0,0 11,6A3,3 0 0,0 8,9C8,9.89 8.39,10.69 9,11.24V12.46C7.8,11.77 7,10.5 7,9A4,4 0 0,1 11,5Z',
+  features: 'M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3M7 7H9V9H7V7M7 11H9V13H7V11M7 15H9V17H7V15M17 17H11V15H17V17M17 13H11V11H17V13M17 9H11V7H17V9Z',
 };
 export const examplePowerReading = 21.5;
 const fixturePicture = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 36 36%22%3E%3Cpath fill=%22%23314257%22 d=%22M0 0h36v36H0z%22/%3E%3Cpath fill=%22%23eac182%22 d=%22M12 7h12l4 14H8zM17 21h2v8h6v2H11v-2h6z%22/%3E%3C/svg%3E';
@@ -275,7 +275,8 @@ export function renderTileConfiguration({config, groups, locale, actionMenuOpen,
   const disclosure = (group: Group, content: unknown) => html`
     <vyp-ha-expansion .state=${expansionState({label: copy[group], outlined: true, expanded: groups[group]})}
       @ha-expansion-request=${(event: ExpansionRequestEvent) => expand(group, event.detail.expanded)}>
-      <svg slot="leading-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+      <svg slot="leading-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"
+        style="color:var(--secondary-text-color,var(--ha-color-text-secondary,#5e5e5e))">
         <path d=${glyphs[group]}></path>
       </svg>
       <div class="tile-configuration-fields">${content}</div>

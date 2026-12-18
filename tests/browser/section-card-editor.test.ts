@@ -290,6 +290,18 @@ it('uses the editor from a consumer and keeps unsaved projected fields out of th
   await expect.element(page.getByText('Porch', {exact: true}).first()).toBeVisible();
 });
 
+it('fills the card editor preview pane while retaining the dashboard section size', async () => {
+  document.body.append(renderCardEditor(initialArgs, {globals: {motion: 'reduced'}}));
+  const dashboard = document.querySelector('vyp-ha-sections')!;
+  await page.getByRole('button', {name: 'Edit tile'}).click();
+  const editor = document.querySelector('vyp-ha-section-card-editor')!;
+  const pane = editor.shadowRoot!.querySelector<HTMLElement>('.preview')!;
+  const preview = editor.querySelector<HaTile>('[slot=preview] vyp-ha-tile')!;
+  await expect.element(page.elementLocator(preview)).toBeVisible();
+  expect(preview.getBoundingClientRect().width / pane.getBoundingClientRect().width).toBeGreaterThan(0.9);
+  expect(dashboard.state.items[0].columns).toBe(6);
+});
+
 it('evaluates a nested condition draft and applies visibility only to the saved dashboard', async () => {
   document.body.append(renderCardEditor({...initialArgs,editorPanel:'visibility'}, {globals:{motion:'reduced'}}));
   const launcher=page.getByRole('button',{name:'Edit tile',exact:true});
