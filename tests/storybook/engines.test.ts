@@ -124,6 +124,11 @@ async function sectionCardEditor(page: Page, origin: string) {
   assert.equal(preview.x > size.x, true);
   assert.equal(viewportWidth === 1728 ? preview.y < size.y : preview.y > size.y + size.height, true);
   assert.ok(Math.abs(footer.height - 68) < .125, JSON.stringify({viewportWidth, footer}));
+  if (viewportWidth === 320) {
+   const codeLabelFits = await host.locator('.code-toggle').locator('.label').evaluate(label =>
+    label.scrollWidth <= label.clientWidth && label.scrollHeight <= label.clientHeight);
+   assert.equal(codeLabelFits, true, 'The code action remains readable at 320 px');
+  }
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   measured.push({viewport: [viewportWidth, viewportHeight], dialog: [surface.width, surface.height],
    picker: [size.width, size.height], previewPosition: viewportWidth === 1728 ? 'beside editor' : 'after editor',

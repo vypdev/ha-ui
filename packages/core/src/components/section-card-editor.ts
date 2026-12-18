@@ -127,6 +127,11 @@ export class HaSectionCardEditor extends LitElement {
     @media (max-width: 450px) {
       .code-toggle {--vyp-ha-button-padding: 10px; margin-inline-start: 16px;}
     }
+    @media (max-width: 350px) {
+      .actions {gap: 6px;}
+      .code-toggle {margin-inline-start: 0;}
+      .code-toggle, .cancel, .save {--vyp-ha-button-padding: 8px;}
+    }
   `;
 
   #state = sectionCardEditorState({title: 'Card configuration'});
