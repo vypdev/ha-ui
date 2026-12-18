@@ -1,0 +1,507 @@
+{
+  "sourceRevision": "f1b2b9cb7beecdc9da0c63387696af4f51cee674",
+  "candidateId": "525b9bf5ae6b5fa4a8fbd790f7aeef4ff488926daa31d17728b8fa7f346e502e",
+  "packageSha256": "5597e32aad6b1ed5f4452d09751aa7dd7eaf0318c33a03e674b1f778fdaa4e7b",
+  "reference": {
+    "core": "2026.12.1",
+    "frontend": "20261125.5",
+    "progressBarBlob": "734f1146cb81d14b9cca9002e8beca7830b72562",
+    "webAwesomeVersion": "3.14.0-ha.2"
+  },
+  "platform": "macOS ARM64",
+  "contexts": [
+    {
+      "name": "standalone",
+      "browserSet": "installed Chrome",
+      "versions": [
+        {
+          "engine": "chromium",
+          "version": "159.0.8154.108"
+        }
+      ],
+      "report": "production-standalone-chrome.json.gz",
+      "reportSha256": "37569acc24161a904f8816149c5c6b36e35e678b26cfe97823670db091da665a",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "viewport": [
+            390,
+            723
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        },
+        {
+          "engine": "chromium",
+          "viewport": [
+            412,
+            828
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        },
+        {
+          "engine": "chromium",
+          "viewport": [
+            412,
+            514
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        },
+        {
+          "engine": "chromium",
+          "viewport": [
+            1280,
+            840
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        }
+      ],
+      "totalPairs": 176,
+      "exactPairs": 176,
+      "knownMarkerPairs": 96,
+      "liveAppearance": [
+        {
+          "engine": "chromium",
+          "transitionMs": 300,
+          "rtlValue": "75",
+          "unknownValue": null,
+          "reducedMotionDuration": "0s"
+        }
+      ]
+    },
+    {
+      "name": "cross-origin iframe",
+      "browserSet": "installed Chrome",
+      "versions": [
+        {
+          "engine": "chromium",
+          "version": "159.0.8154.108"
+        }
+      ],
+      "report": "production-frame-chrome.json.gz",
+      "reportSha256": "e944237567d6b8ca3470e20497226ed4ed6681eb33359d81b931340dd45ac348",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "viewport": [
+            390,
+            723
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        },
+        {
+          "engine": "chromium",
+          "viewport": [
+            412,
+            828
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        },
+        {
+          "engine": "chromium",
+          "viewport": [
+            412,
+            514
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        },
+        {
+          "engine": "chromium",
+          "viewport": [
+            1280,
+            840
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        }
+      ],
+      "totalPairs": 176,
+      "exactPairs": 176,
+      "knownMarkerPairs": 96,
+      "liveAppearance": [
+        {
+          "engine": "chromium",
+          "transitionMs": 300,
+          "rtlValue": "75",
+          "unknownValue": null,
+          "reducedMotionDuration": "0s"
+        }
+      ]
+    },
+    {
+      "name": "standalone",
+      "browserSet": "Playwright Chromium/Firefox/WebKit",
+      "versions": [
+        {
+          "engine": "chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "engine": "firefox",
+          "version": "157.0"
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2"
+        }
+      ],
+      "report": "production-standalone-matrix.json.gz",
+      "reportSha256": "d2e24693e931192aaea69c8e6d482cbc2dd47da4684889a94eaed79742359c23",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "viewport": [
+            390,
+            723
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        },
+        {
+          "engine": "chromium",
+          "viewport": [
+            412,
+            828
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        },
+        {
+          "engine": "chromium",
+          "viewport": [
+            412,
+            514
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        },
+        {
+          "engine": "chromium",
+          "viewport": [
+            1280,
+            840
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        },
+        {
+          "engine": "firefox",
+          "viewport": [
+            390,
+            723
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        },
+        {
+          "engine": "firefox",
+          "viewport": [
+            412,
+            828
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        },
+        {
+          "engine": "firefox",
+          "viewport": [
+            412,
+            514
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        },
+        {
+          "engine": "firefox",
+          "viewport": [
+            1280,
+            840
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        },
+        {
+          "engine": "webkit",
+          "viewport": [
+            390,
+            723
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        },
+        {
+          "engine": "webkit",
+          "viewport": [
+            412,
+            828
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        },
+        {
+          "engine": "webkit",
+          "viewport": [
+            412,
+            514
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        },
+        {
+          "engine": "webkit",
+          "viewport": [
+            1280,
+            840
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        }
+      ],
+      "totalPairs": 528,
+      "exactPairs": 528,
+      "knownMarkerPairs": 288,
+      "liveAppearance": [
+        {
+          "engine": "chromium",
+          "transitionMs": 300,
+          "rtlValue": "75",
+          "unknownValue": null,
+          "reducedMotionDuration": "0s"
+        },
+        {
+          "engine": "firefox",
+          "transitionMs": 300,
+          "rtlValue": "75",
+          "unknownValue": null,
+          "reducedMotionDuration": "0s"
+        },
+        {
+          "engine": "webkit",
+          "transitionMs": 300,
+          "rtlValue": "75",
+          "unknownValue": null,
+          "reducedMotionDuration": "0s"
+        }
+      ]
+    },
+    {
+      "name": "cross-origin iframe",
+      "browserSet": "Playwright Chromium/Firefox/WebKit",
+      "versions": [
+        {
+          "engine": "chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "engine": "firefox",
+          "version": "157.0"
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2"
+        }
+      ],
+      "report": "production-frame-matrix.json.gz",
+      "reportSha256": "5c68054898d2ebc5dd2bfa02c08d126e8377bf20ef33d2ff6f2a7f839951fbe9",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "viewport": [
+            390,
+            723
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        },
+        {
+          "engine": "chromium",
+          "viewport": [
+            412,
+            828
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        },
+        {
+          "engine": "chromium",
+          "viewport": [
+            412,
+            514
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        },
+        {
+          "engine": "chromium",
+          "viewport": [
+            1280,
+            840
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        },
+        {
+          "engine": "firefox",
+          "viewport": [
+            390,
+            723
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        },
+        {
+          "engine": "firefox",
+          "viewport": [
+            412,
+            828
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        },
+        {
+          "engine": "firefox",
+          "viewport": [
+            412,
+            514
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        },
+        {
+          "engine": "firefox",
+          "viewport": [
+            1280,
+            840
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        },
+        {
+          "engine": "webkit",
+          "viewport": [
+            390,
+            723
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        },
+        {
+          "engine": "webkit",
+          "viewport": [
+            412,
+            828
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        },
+        {
+          "engine": "webkit",
+          "viewport": [
+            412,
+            514
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        },
+        {
+          "engine": "webkit",
+          "viewport": [
+            1280,
+            840
+          ],
+          "pairs": 44,
+          "exact": 44,
+          "knownMarkers": 24
+        }
+      ],
+      "totalPairs": 528,
+      "exactPairs": 528,
+      "knownMarkerPairs": 288,
+      "liveAppearance": [
+        {
+          "engine": "chromium",
+          "transitionMs": 300,
+          "rtlValue": "75",
+          "unknownValue": null,
+          "reducedMotionDuration": "0s"
+        },
+        {
+          "engine": "firefox",
+          "transitionMs": 300,
+          "rtlValue": "75",
+          "unknownValue": null,
+          "reducedMotionDuration": "0s"
+        },
+        {
+          "engine": "webkit",
+          "transitionMs": 300,
+          "rtlValue": "75",
+          "unknownValue": null,
+          "reducedMotionDuration": "0s"
+        }
+      ]
+    }
+  ],
+  "totalPairs": 1408,
+  "exactPairs": 1408,
+  "edgeContainment": [
+    {
+      "name": "standalone",
+      "report": "production-standalone-edge-chrome.json.gz",
+      "reportSha256": "76c071cf61c997ec84c6c5a6cba0d72628169a3cb5b545ecb649e0aaff3ff43e",
+      "pairs": 24,
+      "exact": 16,
+      "candidateMaxOverflow": 0,
+      "originalMaxOverflow": 38,
+      "note": "Eight nonexact RTL edge frames reflect the original scroll overflow; the candidate contains it."
+    },
+    {
+      "name": "cross-origin iframe",
+      "report": "production-frame-edge-chrome.json.gz",
+      "reportSha256": "ff6cc16e3a48b5102e3c7be93006e0651b3ff29534277a1df9c7a43ad02519f5",
+      "pairs": 24,
+      "exact": 24,
+      "candidateMaxOverflow": 0,
+      "originalMaxOverflow": 38,
+      "note": "All parent-frame captures are exact; the original child document still reports scroll overflow."
+    }
+  ],
+  "scope": "Full fixture raster and progress behavior at fixed states and animation phases; no physical touch, Companion or newer frontend claim"
+}
