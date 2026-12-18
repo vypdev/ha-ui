@@ -303,11 +303,11 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
       editor = undefined;
       editorId = undefined;
     }
-    refresh();
     const view = device ? detail.element : section === 'helpers' ? helpers : section ? overview : list.element;
     const changedDevice = device && (previous.kind === 'detail' || previous.kind === 'edit') && previous.id !== device.id;
     const changedPage = content.firstElementChild !== view || section !== previousSection || changedDevice;
     if (content.firstElementChild !== view) content.replaceChildren(view);
+    refresh();
     if (changedPage && options.context !== 'embedded') {
       if (options.context === 'standalone') content.scrollTop = 0;
       document.defaultView!.scrollTo({top: 0, behavior: 'instant'});
@@ -461,8 +461,8 @@ export function mountConfiguration(root: HTMLElement, options: ConfigurationOpti
 
   const followSystemTheme = () => {if (appearance.current.theme === 'system') refresh();};
   systemTheme.addEventListener('change', followSystemTheme);
-  show(options.route ?? {kind: 'list'});
   root.append(shell);
+  show(options.route ?? {kind: 'list'});
   return {
     show,
     updateAppearance(input: unknown) {
