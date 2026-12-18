@@ -337,6 +337,11 @@ editor. Use the title to expand the dialog or Ctrl/Command+Shift+Y to switch
 between the visual and code views. The
 app provides the preview and owns its edit model, including parsing code and
 applying visibility rules. The Layout tab contains the reusable size picker.
+The `help` slot accepts an application-owned link or action. The Tile story
+links to Home Assistant's Tile documentation. Set
+`--app-header-selection-bar-color` to follow a host theme's tab indicator;
+the editor otherwise uses HA's primary palette. The selected tab text uses a
+contrast-safe color in the accessible light profile.
 
 Listen for the cancelable, bubbling `ha-section-card-editor-request`. Its detail
 is either `{type: 'layout', size}` or `{type: 'dialog', action}`. Update the draft

@@ -444,7 +444,9 @@ export function renderConfiguredTile(config: TileConfiguration, locale: Locale, 
       .value=${active ? coverPosition ?? 0 : 0} .disabled=${coverPhase === 'unavailable'}
       @ha-slider-commit=${({detail: {value}}: SliderEvent) => changeCover(value === 0 ? 'closed' : 'open', value)}></vyp-ha-slider>`;
   };
-  return html`<vyp-ha-tile slot="tile" style=${styleMap({'--tile-color': color ?? undefined})}
+  const defaultActiveColor = item.dimmable && active
+    ? 'var(--state-light-active-color, var(--state-active-color, #ffc107))' : undefined;
+  return html`<vyp-ha-tile slot="tile" style=${styleMap({'--tile-color': color ?? defaultActiveColor})}
     .state=${tileState({id: item.id, label: label || item.label, iconPath: fallback, layout: config.vertical ? 'vertical' : 'horizontal',
       actionable: tap !== 'none', gestures, iconGestures, active, iconTap: iconTap !== 'none',
       iconLabel: iconTap !== 'none' ? copy[iconTap] : (iconGestures.hold || iconGestures.doubleTap ? copy.icon : ''),
