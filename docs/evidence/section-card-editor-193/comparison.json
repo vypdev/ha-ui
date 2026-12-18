@@ -1,0 +1,35 @@
+{
+  "reference": {
+    "core": "2026.12.1",
+    "frontend": "20261125.5",
+    "browser": "Playwright Chromium 156.0.8078.4",
+    "locale": "es",
+    "theme": "dark",
+    "viewportCssPx": [
+      390,
+      844
+    ],
+    "fixture": "light.reading at 55% (brightness 140), synthetic Spanish labels"
+  },
+  "comparison": {
+    "method": "unmasked exact RGBA byte comparison, paired browser engine and viewport",
+    "changedPixels": 948,
+    "totalPixels": 329160,
+    "changedPercent": 0.288
+  },
+  "screenshots": {
+    "native-chromium-390x844.png": {
+      "path": "native-chromium-390x844.png",
+      "sha256": "44f23e86aafd83141512ab4580ff1a76f08f55353ac06b6f93823f5bdad38c25"
+    },
+    "kit-chromium-390x844.png": {
+      "path": "kit-chromium-390x844.png",
+      "sha256": "1dc150eb58cb9aa99c188b17cee8d8b39946ed78fbca266866835ea8d85e6823"
+    }
+  },
+  "limitations": [
+    "This is one pinned tile-editor state, not universal pixel parity.",
+    "Installed Google Chrome 159 mobile viewport checks are behavioral and visual; its raster was not compared byte-for-byte with Chromium 156.",
+    "Live Home Assistant Core 2026.12.2 has the same frontend 20261125.5; its native editor was inspected but the synthetic entity state was not reproduced there."
+  ]
+}
