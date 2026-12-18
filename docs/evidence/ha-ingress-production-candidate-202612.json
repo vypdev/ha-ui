@@ -1,0 +1,239 @@
+{
+  "candidateId": "525b9bf5ae6b5fa4a8fbd790f7aeef4ff488926daa31d17728b8fa7f346e502e",
+  "sourceRevision": "f1b2b9cb7beecdc9da0c63387696af4f51cee674",
+  "sourceLockSha256": "b1746530da81c0ed39dfbbab3c859d2c2a045ab41ee195bce3fd7725e3346384",
+  "productionCiRun": "https://github.com/vypdev/ha-ui/actions/runs/50335496191",
+  "artifacts": [
+    {
+      "coordinate": "@vypdev/ha-ui",
+      "version": "0.1.0",
+      "sha256": "5597e32aad6b1ed5f4452d09751aa7dd7eaf0318c33a03e674b1f778fdaa4e7b",
+      "size": 1439085
+    },
+    {
+      "coordinate": "@vypdev/ha-ui-angular",
+      "version": "0.1.0",
+      "sha256": "8ff9cef3226999bc65245cc049d70e80673494fa6f76dd9a9dad7d0eff90e765",
+      "size": 38227
+    },
+    {
+      "coordinate": "@vypdev/ha-ui-react",
+      "version": "0.1.0",
+      "sha256": "307c0f2a1ed10c3bb9acb6397fc50bf02197310266f159e4584e83e9df8d8900",
+      "size": 46329
+    },
+    {
+      "coordinate": "@vypdev/ha-ui-svelte",
+      "version": "0.1.0",
+      "sha256": "9d1a4d9cb2459eeec31b7a2c65622e8b92923a9333497234a1b7dd3671c3a5be",
+      "size": 19786
+    },
+    {
+      "coordinate": "@vypdev/ha-ui-vue",
+      "version": "0.1.0",
+      "sha256": "9c3e0f8c79fb71719b56f15f79e56d8525a277bd4f8cb9b7a2a6a93e10777bba",
+      "size": 47399
+    }
+  ],
+  "homeAssistant": {
+    "platform": "Home Assistant OS",
+    "os": "18.4",
+    "core": "2026.12.2",
+    "supervisor": "2026.12.4",
+    "ingress": "authenticated Supervisor"
+  },
+  "browser": "Installed Google Chrome",
+  "packageSha256": "5597e32aad6b1ed5f4452d09751aa7dd7eaf0318c33a03e674b1f778fdaa4e7b",
+  "addonSha256": "ac6558851d147234eccbbc3e428f952cec7702bc401dd13f3b7c56ed8ceaa298",
+  "profiles": [
+    {
+      "viewport": [
+        390,
+        723
+      ],
+      "chrome": "159.0.8154.108",
+      "before": {
+        "revision": "1",
+        "locale": "en-GB",
+        "direction": "ltr",
+        "theme": "light",
+        "overflow": 0
+      },
+      "after": {
+        "revision": "2",
+        "locale": "es",
+        "direction": "rtl",
+        "theme": "dark",
+        "overflow": 0
+      },
+      "areaBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 390,
+        "height": 635
+      },
+      "iconBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 390,
+        "height": 635
+      },
+      "entityBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 390,
+        "height": 635
+      },
+      "entityOverflow": 0,
+      "entitySelected": "sensor.lab_temperature",
+      "areaSelected": "patio",
+      "iconSelected": "mdi:star",
+      "customIconSelected": "mdi:lab-example",
+      "assets": 9,
+      "anonymousStatus": 401,
+      "errors": []
+    },
+    {
+      "viewport": [
+        412,
+        828
+      ],
+      "chrome": "159.0.8154.108",
+      "before": {
+        "revision": "1",
+        "locale": "en-GB",
+        "direction": "ltr",
+        "theme": "light",
+        "overflow": 0
+      },
+      "after": {
+        "revision": "2",
+        "locale": "es",
+        "direction": "rtl",
+        "theme": "dark",
+        "overflow": 0
+      },
+      "areaBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 412,
+        "height": 740
+      },
+      "iconBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 412,
+        "height": 740
+      },
+      "entityBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 412,
+        "height": 740
+      },
+      "entityOverflow": 0,
+      "entitySelected": "sensor.lab_temperature",
+      "areaSelected": "patio",
+      "iconSelected": "mdi:star",
+      "customIconSelected": "mdi:lab-example",
+      "assets": 9,
+      "anonymousStatus": 401,
+      "errors": []
+    },
+    {
+      "viewport": [
+        412,
+        514
+      ],
+      "chrome": "159.0.8154.108",
+      "before": {
+        "revision": "1",
+        "locale": "en-GB",
+        "direction": "ltr",
+        "theme": "light",
+        "overflow": 0
+      },
+      "after": {
+        "revision": "3",
+        "locale": "es",
+        "direction": "rtl",
+        "theme": "dark",
+        "overflow": 0
+      },
+      "areaBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 412,
+        "height": 426
+      },
+      "iconBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 412,
+        "height": 426
+      },
+      "entityBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 412,
+        "height": 426
+      },
+      "entityOverflow": 0,
+      "entitySelected": "sensor.lab_temperature",
+      "areaSelected": "patio",
+      "iconSelected": "mdi:star",
+      "customIconSelected": "mdi:lab-example",
+      "assets": 9,
+      "anonymousStatus": 401,
+      "errors": []
+    },
+    {
+      "viewport": [
+        1280,
+        840
+      ],
+      "chrome": "159.0.8154.108",
+      "before": {
+        "revision": "1",
+        "locale": "en-GB",
+        "direction": "ltr",
+        "theme": "light",
+        "overflow": 0
+      },
+      "after": {
+        "revision": "3",
+        "locale": "es",
+        "direction": "rtl",
+        "theme": "dark",
+        "overflow": 0
+      },
+      "areaBounds": {
+        "x": 502,
+        "y": 393.90625,
+        "width": 532,
+        "height": 249.1875
+      },
+      "iconBounds": {
+        "x": 502,
+        "y": 368,
+        "width": 532,
+        "height": 214
+      },
+      "entityBounds": {
+        "x": 264,
+        "y": 666,
+        "width": 1008,
+        "height": 118
+      },
+      "entityOverflow": 0,
+      "entitySelected": "sensor.lab_temperature",
+      "areaSelected": "patio",
+      "iconSelected": "mdi:star",
+      "customIconSelected": "mdi:lab-example",
+      "assets": 9,
+      "anonymousStatus": 401,
+      "errors": []
+    }
+  ],
+  "scope": "Protected asset integrity, picker interaction and live host appearance propagation; no native whole-frame raster comparison"
+}
