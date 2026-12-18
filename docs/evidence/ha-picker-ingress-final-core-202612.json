@@ -1,0 +1,249 @@
+{
+  "date": "2026-12-18",
+  "issue": "https://github.com/vypdev/ha-ui/issues/95",
+  "pullRequest": "https://github.com/vypdev/ha-ui/pull/191",
+  "reference": {
+    "platform": "Disposable Home Assistant OS 18.4 ARM64 VM; loopback-only ports and fictional account",
+    "homeAssistantCore": "2026.12.2",
+    "supervisor": "2026.12.4",
+    "haosImageSha256": "1616dd368542591f7b144fc4b21fae51c8d1d23b4545a5b3904011d11ed724a3"
+  },
+  "candidate": {
+    "sourceRevision": "54184cf04c55a29fb4ae1e80a27f3ba07a4d39b9",
+    "coreCodeRevision": "fc09ed6b0aeba0fb26b4cfb57a0f41bac4aee766",
+    "package": "@vypdev/ha-ui@0.1.0 locally packed, not published as stable",
+    "packageSha256": "23c0372d20e878af43dc3fc3ddd8fd5f604434be30c6d7e83286c641a060afd2",
+    "addonArchiveSha256": "0c08c2517aedd28a203aa70b658f24757c127398033cf9556df299dba997c988",
+    "assetsPerProfile": 8
+  },
+  "method": {
+    "browser": "Installed Google Chrome 159.0.8154.108 on macOS, DPR 1",
+    "entry": "Stock Home Assistant app panel and Supervisor /api/hassio_ingress/ iframe",
+    "viewportsCssPixels": [
+      [
+        390,
+        723
+      ],
+      [
+        412,
+        828
+      ],
+      [
+        412,
+        514
+      ],
+      [
+        1280,
+        840
+      ]
+    ],
+    "journey": "Select Patio in the Area picker. Change host appearance from light/en-GB/LTR to dark/es/RTL and verify the localized selected area. Select a known mdi:star Icon, then a custom mdi:lab-example Icon. Mount a synthetic Entity picker from the packed component in the protected frame, select sensor.lab_temperature, and verify focus returns. Check all eight served asset SHA-256 values, anonymous 401, no horizontal overflow, and no page errors."
+  },
+  "outcome": {
+    "profilesPassed": 4,
+    "assetHashesMatched": 32,
+    "anonymousIngressStatus": 401,
+    "areaSelection": "patio",
+    "knownIconSelection": "mdi:star",
+    "customIconSelection": "mdi:lab-example",
+    "entitySelection": "sensor.lab_temperature",
+    "appearanceTransitions": 4,
+    "consoleErrors": 0,
+    "horizontalOverflowProfiles": 0
+  },
+  "profiles": [
+    {
+      "viewport": [
+        390,
+        723
+      ],
+      "chrome": "159.0.8154.108",
+      "before": {
+        "revision": "1",
+        "locale": "en-GB",
+        "direction": "ltr",
+        "theme": "light",
+        "overflow": 0
+      },
+      "after": {
+        "revision": "3",
+        "locale": "es",
+        "direction": "rtl",
+        "theme": "dark",
+        "overflow": 0
+      },
+      "areaBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 390,
+        "height": 635
+      },
+      "iconBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 390,
+        "height": 635
+      },
+      "entityBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 390,
+        "height": 635
+      },
+      "entityOverflow": 0,
+      "entitySelected": "sensor.lab_temperature",
+      "areaSelected": "patio",
+      "iconSelected": "mdi:star",
+      "customIconSelected": "mdi:lab-example",
+      "assets": 8,
+      "anonymousStatus": 401,
+      "errors": []
+    },
+    {
+      "viewport": [
+        412,
+        828
+      ],
+      "chrome": "159.0.8154.108",
+      "before": {
+        "revision": "1",
+        "locale": "en-GB",
+        "direction": "ltr",
+        "theme": "light",
+        "overflow": 0
+      },
+      "after": {
+        "revision": "3",
+        "locale": "es",
+        "direction": "rtl",
+        "theme": "dark",
+        "overflow": 0
+      },
+      "areaBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 412,
+        "height": 740
+      },
+      "iconBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 412,
+        "height": 740
+      },
+      "entityBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 412,
+        "height": 740
+      },
+      "entityOverflow": 0,
+      "entitySelected": "sensor.lab_temperature",
+      "areaSelected": "patio",
+      "iconSelected": "mdi:star",
+      "customIconSelected": "mdi:lab-example",
+      "assets": 8,
+      "anonymousStatus": 401,
+      "errors": []
+    },
+    {
+      "viewport": [
+        412,
+        514
+      ],
+      "chrome": "159.0.8154.108",
+      "before": {
+        "revision": "1",
+        "locale": "en-GB",
+        "direction": "ltr",
+        "theme": "light",
+        "overflow": 0
+      },
+      "after": {
+        "revision": "3",
+        "locale": "es",
+        "direction": "rtl",
+        "theme": "dark",
+        "overflow": 0
+      },
+      "areaBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 412,
+        "height": 426
+      },
+      "iconBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 412,
+        "height": 426
+      },
+      "entityBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 412,
+        "height": 426
+      },
+      "entityOverflow": 0,
+      "entitySelected": "sensor.lab_temperature",
+      "areaSelected": "patio",
+      "iconSelected": "mdi:star",
+      "customIconSelected": "mdi:lab-example",
+      "assets": 8,
+      "anonymousStatus": 401,
+      "errors": []
+    },
+    {
+      "viewport": [
+        1280,
+        840
+      ],
+      "chrome": "159.0.8154.108",
+      "before": {
+        "revision": "1",
+        "locale": "en-GB",
+        "direction": "ltr",
+        "theme": "light",
+        "overflow": 0
+      },
+      "after": {
+        "revision": "3",
+        "locale": "es",
+        "direction": "rtl",
+        "theme": "dark",
+        "overflow": 0
+      },
+      "areaBounds": {
+        "x": 502,
+        "y": 393.90625,
+        "width": 532,
+        "height": 249.1875
+      },
+      "iconBounds": {
+        "x": 502,
+        "y": 368,
+        "width": 532,
+        "height": 214
+      },
+      "entityBounds": {
+        "x": 264,
+        "y": 666,
+        "width": 1008,
+        "height": 118
+      },
+      "entityOverflow": 0,
+      "entitySelected": "sensor.lab_temperature",
+      "areaSelected": "patio",
+      "iconSelected": "mdi:star",
+      "customIconSelected": "mdi:lab-example",
+      "assets": 8,
+      "anonymousStatus": 401,
+      "errors": []
+    }
+  ],
+  "limits": [
+    "The reference app has a three-area fixture and the Entity picker used a synthetic one-option state mounted inside the authenticated frame. Full 7,447-icon raster coverage is separate evidence.",
+    "This proves protected serving, layout, interaction and appearance propagation for the exact current Core archive; it does not establish native whole-frame raster parity inside Ingress.",
+    "Physical mobile devices and VoiceOver are deferred by the owner; the separate Chip first-Tab pixel remains deferred in #87."
+  ]
+}

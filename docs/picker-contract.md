@@ -66,6 +66,11 @@ retains small corner and shadow differences; Icon and authenticated Ingress
 acceptance remain separate.
 The domain label inherits `--secondary-text-color` from HA; a standalone
 preview can set `--vyp-ha-picker-domain-color` without changing field text.
+For a selected entity whose icon follows its live state, set
+`--vyp-ha-picker-selected-icon-color` on the picker or an ancestor. The field
+icon uses that color while the result list keeps its normal icon color. Update
+the variable when the entity state changes; the picker does not infer a color
+from an entity ID. Forced-colors mode uses the system text color.
 
 An area option can carry its translated floor name as `floor`. The picker
 shows it under the area name in the list and in the selected field, and
@@ -344,6 +349,17 @@ branded SVG rather than the standard MDI path: applications that need the
 native icon should supply that path in the option's `iconPath`. With the MDI
 path supplied instead, that icon alone changed 208 pixels; with the native
 path supplied, its row is exact. The kit preserves the supplied path.
+
+The [exact-archive Supervisor Ingress replay](evidence/ha-picker-ingress-final-core-202612.json)
+installed the current Core archive (SHA-256 `23c0372d20e878af43dc3fc3ddd8fd5f604434be30c6d7e83286c641a060afd2`)
+in a fresh HA OS 18.4 VM with Core 2026.12.2 and Supervisor 2026.12.4.
+Installed Chrome passed the Area, known and custom Icon, and synthetic Entity
+journeys at 390 × 723, 412 × 828, 412 × 514 and 1280 × 840. All 32 served
+asset hashes matched, the anonymous Ingress URL returned 401, and each live
+light/en-GB/LTR to dark/es/RTL transition preserved selection without page
+errors or horizontal overflow. This qualifies the packed archive inside the
+protected iframe; native whole-frame raster parity inside Ingress remains a
+separate visual acceptance check.
 
 An earlier live comparison also isolated a forced-colors difference: HA outlines
 every interactive icon row with a 2 px system-text border and 4 px radius.

@@ -1015,6 +1015,8 @@ it('uses the accepted position for automatic cover state and omits unavailable o
 it('composes the native tile controls around an application-owned draft and an isolated live preview', async () => {
   document.body.append(renderCardEditor(initialArgs, {globals: {motion: 'reduced'}}));
   await page.getByRole('button', {name: 'Edit tile'}).click();
+  expect(page.getByRole('link', {name: 'Tile card help'}).element().getAttribute('href'))
+    .toBe('https://www.home-assistant.io/dashboards/tile/');
   const editor = document.querySelector('vyp-ha-section-card-editor')!;
   const preview = editor.querySelector('vyp-ha-tile')!;
   const shown = page.elementLocator(preview);
@@ -1024,13 +1026,16 @@ it('composes the native tile controls around an application-owned draft and an i
     await page.getByRole('combobox', {name: label, exact: true}).click();
     await page.getByRole('option', {name: value, exact: true}).click();
   };
-  await shown.getByRole('button', {name: /Study Reading light/u}).click();
+  await shown.getByRole('button', {name: /Reading light/u}).click();
   await expect.element(shown.getByRole('status')).toHaveTextContent('Showing entity information');
   expect(document.querySelector('vyp-ha-tile')!.querySelector('[role=status]')).toBeNull();
-  await shown.getByRole('button', {name: /Study Reading light/u}).click();
+  await shown.getByRole('button', {name: /Reading light/u}).click();
   await expect.element(shown.getByRole('status')).not.toBeInTheDocument();
 
   await expand('Content');
+  await content.getByRole('button', {name: 'Name components'}).click();
+  await page.getByRole('option', {name: 'Device', exact: true}).click();
+  await expect.element(shown.getByText('Reading light Study', {exact: true})).toBeVisible();
   await content.getByRole('button', {name: 'Remove Device', exact: true}).click();
   await expect.element(shown.getByText('Reading light', {exact: true})).toBeVisible();
   await content.getByRole('button', {name: 'Remove Entity', exact: true}).click();
