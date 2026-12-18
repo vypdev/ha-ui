@@ -1,0 +1,178 @@
+{
+  "coreArchiveSha256": "5597e32aad6b1ed5f4452d09751aa7dd7eaf0318c33a03e674b1f778fdaa4e7b",
+  "reference": {
+    "core": "2026.12.1",
+    "frontend": "20261125.5",
+    "frontendCommit": "da96e343e71a4b6eebcff664a3e6b1eedcc91d48",
+    "verifiedBlobs": 22,
+    "manifestSha256": "ef237147ab799a82f067bdd04c8610592dc7c3acf381a77ab1161f23e87fd98f"
+  },
+  "qualification": "Paired, isolated original ha-time-input and installed Core TimeField; matching form geometry under 0.1 CSS px, matching values/options/direction, valid form and edit journeys. The old harness compares only these isolated fixtures.",
+  "totalProfiles": 864,
+  "totalInteractionRecords": 160,
+  "runs": [
+    {
+      "context": "standalone",
+      "browser": "chromium",
+      "browserVersion": "156.0.8078.4",
+      "viewports": [
+        "360x768",
+        "1280x768"
+      ],
+      "profiles": 96,
+      "interactionRecords": 20,
+      "maxLayoutDeltaCssPixels": 0,
+      "maxHeightDeltaCssPixels": 0,
+      "maxFollowingDeltaCssPixels": 0,
+      "receipt": "production-time-standalone-chromium.json.gz",
+      "receiptSha256": "6ba85750511568c827ca621bbee586adcaefa5045120d2089ecbb41ec4090c88",
+      "uncompressedSha256": "af92506f8f2f1eb739f579ce093f3dd1257320beac5d20116ada947dd9d28ac9"
+    },
+    {
+      "context": "standalone",
+      "browser": "firefox",
+      "browserVersion": "157.0",
+      "viewports": [
+        "360x768",
+        "1280x768"
+      ],
+      "profiles": 96,
+      "interactionRecords": 20,
+      "maxLayoutDeltaCssPixels": 0,
+      "maxHeightDeltaCssPixels": 0,
+      "maxFollowingDeltaCssPixels": 0,
+      "receipt": "production-time-standalone-firefox.json.gz",
+      "receiptSha256": "5fb392c10cc45093a3d0af6b3302fc2b88b81837633c9ba6f54690def5154417",
+      "uncompressedSha256": "70e1489d6e978f556702bf205b5f3369385024982418f92f379688a2c16e7d7b"
+    },
+    {
+      "context": "standalone",
+      "browser": "webkit",
+      "browserVersion": "27.2",
+      "viewports": [
+        "360x768",
+        "1280x768"
+      ],
+      "profiles": 96,
+      "interactionRecords": 20,
+      "maxLayoutDeltaCssPixels": 0,
+      "maxHeightDeltaCssPixels": 0,
+      "maxFollowingDeltaCssPixels": 0,
+      "receipt": "production-time-standalone-webkit.json.gz",
+      "receiptSha256": "e08f54caa91228e7e56a2e0e043092676a86ee66489e43e99ebee1d401908316",
+      "uncompressedSha256": "bb09312028a9040290256af3f90ebe1a2daadbcd9811951b0608c7dee51a54d2"
+    },
+    {
+      "context": "standalone",
+      "browser": "installed-chrome",
+      "browserVersion": "159.0.8154.108",
+      "viewports": [
+        "390x723",
+        "412x828",
+        "412x514"
+      ],
+      "profiles": 144,
+      "interactionRecords": 20,
+      "maxLayoutDeltaCssPixels": 0,
+      "maxHeightDeltaCssPixels": 0,
+      "maxFollowingDeltaCssPixels": 0,
+      "receipt": "production-time-standalone-installed-chrome.json.gz",
+      "receiptSha256": "dda26801bafae8d137f8211c9aeaf45e48c26c6a2d5923a14d2912e58f2a30e1",
+      "uncompressedSha256": "64662a823b0963b67072aae25faa21a7568fc7c22f452ab0824237b1fba5d657"
+    },
+    {
+      "context": "cross-origin iframe",
+      "browser": "chromium",
+      "browserVersion": "156.0.8078.4",
+      "viewports": [
+        "360x768",
+        "1280x768"
+      ],
+      "profiles": 96,
+      "interactionRecords": 20,
+      "maxLayoutDeltaCssPixels": 0,
+      "maxHeightDeltaCssPixels": 0,
+      "maxFollowingDeltaCssPixels": 0,
+      "receipt": "production-time-iframe-chromium.json.gz",
+      "receiptSha256": "31302a65639011db7bcbac14b33b0b33bcc36e93923e023231cb1f48a5e21e6b",
+      "uncompressedSha256": "e5862e79560d643ab9b273c5721c3f7fee35e2abf57921d7b4225d110736a201"
+    },
+    {
+      "context": "cross-origin iframe",
+      "browser": "firefox",
+      "browserVersion": "157.0",
+      "viewports": [
+        "360x768",
+        "1280x768"
+      ],
+      "profiles": 96,
+      "interactionRecords": 20,
+      "maxLayoutDeltaCssPixels": 0,
+      "maxHeightDeltaCssPixels": 0,
+      "maxFollowingDeltaCssPixels": 0,
+      "receipt": "production-time-iframe-firefox.json.gz",
+      "receiptSha256": "707624e417a4586520509f299cac686029e500c583712360a047bb638041b0bd",
+      "uncompressedSha256": "d2e0488509c5923cb02157a457ccb9f36e2b2cb361b39cce8973e3c52b87bd6e"
+    },
+    {
+      "context": "cross-origin iframe",
+      "browser": "webkit",
+      "browserVersion": "27.2",
+      "viewports": [
+        "360x768",
+        "1280x768"
+      ],
+      "profiles": 96,
+      "interactionRecords": 20,
+      "maxLayoutDeltaCssPixels": 0,
+      "maxHeightDeltaCssPixels": 0,
+      "maxFollowingDeltaCssPixels": 0,
+      "receipt": "production-time-iframe-webkit.json.gz",
+      "receiptSha256": "a049fdc0b20988997f1228e166c5b1d5158561852cbac6fe1fb9f5b2967c4b9c",
+      "uncompressedSha256": "9e1b74c8b37d5556d3903db86d1d8ffbc41aee3b2f391afc6188b3b71fee65a0"
+    },
+    {
+      "context": "cross-origin iframe",
+      "browser": "installed-chrome",
+      "browserVersion": "159.0.8154.108",
+      "viewports": [
+        "390x723",
+        "412x828",
+        "412x514"
+      ],
+      "profiles": 144,
+      "interactionRecords": 20,
+      "maxLayoutDeltaCssPixels": 0,
+      "maxHeightDeltaCssPixels": 0,
+      "maxFollowingDeltaCssPixels": 0,
+      "receipt": "production-time-iframe-installed-chrome.json.gz",
+      "receiptSha256": "918fad75f1b9c87b5197ebe6a77a204626d50998cd938ef98a6617a3cab8a299",
+      "uncompressedSha256": "f38efbdd416682c47a17113ba7e7390d53c7aa2189bd436ec080d5124b21d03a"
+    }
+  ],
+  "raster": {
+    "scope": "Installed Chrome, Spanish/light/required empty, unmasked form element",
+    "viewports": [
+      "390x723",
+      "412x828",
+      "412x514"
+    ],
+    "clockModes": [
+      "12",
+      "24"
+    ],
+    "totalPixels": 176644,
+    "totalChangedPixels": 6,
+    "report": "production-time-mobile-raster.json",
+    "reportSha256": "9c49923e784f607cbb6931b5a1c8b4185e8d29db4073ed1447e43789e9116c50",
+    "sampleDirectory": "production-time-mobile-samples",
+    "exactPairs": 3,
+    "maximumChangedPixelsPerPair": 2,
+    "maximumChannelDifference": 2
+  },
+  "limits": [
+    "Reference pinned to HA Core 2026.12.1/frontend 20261125.5",
+    "Raster covers the isolated form only in Spanish light required-empty state",
+    "No physical mobile or Companion acceptance"
+  ]
+}

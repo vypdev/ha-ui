@@ -29,3 +29,9 @@ When a validity flag changes, `ha-time-validity-change` bubbles so form adapters
 In the 12-hour display, the hour spinbutton stops at 12. Typing an hour from 13 through 23 explicitly selects that 24-hour time and the accepted value is shown in 12-hour form. A zero or blank hour uses the selected AM or PM period when another segment is filled.
 
 The field defaults to 0 px of outer bottom padding, matching Home Assistant. Use `--ha-input-padding-bottom` when the surrounding form needs a custom gap.
+
+## Pinned production-candidate comparison
+
+The unpublished `0.1.0` Core archive with SHA-256 `5597e32aad6b1ed5f4452d09751aa7dd7eaf0318c33a03e674b1f778fdaa4e7b` was compared with Home Assistant Core 2026.12.1/frontend 20261125.5 using 22 verified original source blobs. The [browser receipt](evidence/production-time-browser-summary.json) links eight detailed profiles covering 864 paired isolated forms and 160 interaction records in Chromium, Firefox, WebKit and installed Chrome, standalone and cross-origin iframe. Segment, label, clear and period geometry, host height and the next control's offset matched in all profiles. Installed Chrome included 390 × 723, 412 × 828 and 412 × 514 CSS pixels.
+
+The six [unmasked mobile form crops](evidence/production-time-mobile-raster.json) use Spanish, light theme and an empty required value in 12- and 24-hour modes. Three are pixel exact; the other three differ by two pixels each, with at most two channel levels of difference. The [paired PNGs](evidence/production-time-mobile-samples) and their hashes are retained. The comparison covers the isolated form and pinned HA version; current whole-page paint, physical touch, virtual keyboards and Companion remain separate acceptance work.

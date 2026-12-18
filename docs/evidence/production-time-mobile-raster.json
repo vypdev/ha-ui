@@ -1,0 +1,74 @@
+{
+  "reference": "Home Assistant Core 2026.12.1/frontend 20261125.5",
+  "capture": "Installed Chrome, Spanish/light/required empty, unmasked form element",
+  "rows": [
+    {
+      "viewport": "390x723",
+      "clock": "12",
+      "width": 358,
+      "height": 79,
+      "pixels": 28282,
+      "changedPixels": 2,
+      "maxChannelDifference": 2,
+      "originalSha256": "baac32fd77dfbd91895e1f1d19fb24f927485776d832f3c0ee09fbcfc6a165a9",
+      "candidateSha256": "4349ec787b32eb73e2c293b00732399ee95014a318ee9e48bf0a5c1919abf12b"
+    },
+    {
+      "viewport": "390x723",
+      "clock": "24",
+      "width": 358,
+      "height": 79,
+      "pixels": 28282,
+      "changedPixels": 0,
+      "maxChannelDifference": 0,
+      "originalSha256": "1fef6edcc8d55f824cd0b8bade8e1bcf3803a9bd59e9545b4f603b024d3ce2b5",
+      "candidateSha256": "1fef6edcc8d55f824cd0b8bade8e1bcf3803a9bd59e9545b4f603b024d3ce2b5"
+    },
+    {
+      "viewport": "412x828",
+      "clock": "12",
+      "width": 380,
+      "height": 79,
+      "pixels": 30020,
+      "changedPixels": 2,
+      "maxChannelDifference": 2,
+      "originalSha256": "ca8712d45144b586f43aa121f47241c177f55680fe3181fc02134dd48618be70",
+      "candidateSha256": "c14b262fee43466a0a0f87f8fb22f43c783b9f106ad8cc260eb0d78d7d3e193f"
+    },
+    {
+      "viewport": "412x828",
+      "clock": "24",
+      "width": 380,
+      "height": 79,
+      "pixels": 30020,
+      "changedPixels": 0,
+      "maxChannelDifference": 0,
+      "originalSha256": "11d715fade42f40db31f459bd3f1ed098bbd818fefa99cb5a232936c365e22bd",
+      "candidateSha256": "11d715fade42f40db31f459bd3f1ed098bbd818fefa99cb5a232936c365e22bd"
+    },
+    {
+      "viewport": "412x514",
+      "clock": "12",
+      "width": 380,
+      "height": 79,
+      "pixels": 30020,
+      "changedPixels": 2,
+      "maxChannelDifference": 2,
+      "originalSha256": "ca8712d45144b586f43aa121f47241c177f55680fe3181fc02134dd48618be70",
+      "candidateSha256": "c14b262fee43466a0a0f87f8fb22f43c783b9f106ad8cc260eb0d78d7d3e193f"
+    },
+    {
+      "viewport": "412x514",
+      "clock": "24",
+      "width": 380,
+      "height": 79,
+      "pixels": 30020,
+      "changedPixels": 0,
+      "maxChannelDifference": 0,
+      "originalSha256": "11d715fade42f40db31f459bd3f1ed098bbd818fefa99cb5a232936c365e22bd",
+      "candidateSha256": "11d715fade42f40db31f459bd3f1ed098bbd818fefa99cb5a232936c365e22bd"
+    }
+  ],
+  "totalChangedPixels": 6,
+  "totalPixels": 176644
+}
