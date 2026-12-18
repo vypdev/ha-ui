@@ -10,7 +10,7 @@ This snapshot records what has been built and checked for the five-package `0.1.
 | Page composition | Shell, header, toolbar, sidebar/drawer, settings sections and form rows, and 12-column dashboard Sections | [Reference application](../examples/consumers/native-ui-kit), [Sections contract](sections-contract.md), and [shell contract](shell-contract.md). The reference pages are list, device detail and editor. |
 | HA presentation | Entity, area and icon pickers; tiles, headings, states and units | [Picker contract](picker-contract.md), [dashboard contract](dashboard-contract.md), and [picker acceptance](evidence/ha-picker-acceptance-202612.md). The packed Core passes the full picker geometry and interaction matrix and the exhaustive mobile icon-row sweep; whole-frame Chrome raster remains nonexact. |
 | Frameworks | One Core renderer with React, Vue, Angular and Svelte bindings | [Framework guide](framework-adapters.md). All five `0.1.0-next.7` packages are published on npm; Core and each adapter have an unpublished `0.1.0` candidate. |
-| Contexts | Standalone, same document and separately served iframe; authenticated Supervisor Ingress has separate observations | [Appearance contract](appearance-contract.md) and [context evidence](evidence/native-ui-kit.json). The host supplies appearance, locale and direction snapshots; the library does not own HA authentication or application operations. |
+| Contexts | Standalone, same document and separately served iframe; authenticated Supervisor Ingress has separate observations | [Appearance contract](appearance-contract.md), [context evidence](evidence/native-ui-kit.json), and [exact-candidate Ingress receipt](evidence/ha-ingress-production-candidate-202612.json). The host supplies appearance, locale and direction snapshots; the library does not own HA authentication or application operations. |
 
 ## Nine-control inventory
 
@@ -55,12 +55,17 @@ The two source revisions have the same Git tree `d560170d7f1aa7b901f01f6b9787fc0
 
 The nine cases cover three pages in three contexts at each viewport, the light/en/LTR to dark/es/RTL change, retained editor draft and focus, return navigation, and no horizontal overflow. The separately served iframe exercises an Ingress-style host; it is not an authenticated Supervisor Ingress acceptance on a live Home Assistant installation. This result also does not establish exact whole-page raster parity.
 
+## Exact production candidate in Supervisor Ingress
+
+On 2026-12-18, the exact `master@f1b2b9cb7beecdc9da0c63387696af4f51cee674` Core `0.1.0` archive (SHA-256 `5597e32aad6b1ed5f4452d09751aa7dd7eaf0318c33a03e674b1f778fdaa4e7b`) was installed in a protected addon on an isolated Home Assistant OS 18.4 instance with Core 2026.12.2 and Supervisor 2026.12.4. The archive is one of the five [production CI artifacts](https://github.com/vypdev/ha-ui/actions/runs/50335496191/artifacts/17245962004) with candidate ID `525b9bf5ae6b5fa4a8fbd790f7aeef4ff488926daa31d17728b8fa7f346e502e`.
+
+The [installed-Chrome receipt](evidence/ha-ingress-production-candidate-202612.json) passed 390 × 723, 412 × 828, 412 × 514, and 1280 × 840 at Chrome 159.0.8154.108. Each authenticated profile verified all nine served addon assets by SHA-256 (36 responses in total), an anonymous 401 for the Ingress URL, Area/Entity/Icon selections including a custom icon, and a live host change from light/en-GB/LTR to dark/es/RTL. Each profile retained zero horizontal overflow and zero page errors. This accepts the current archive's protected serving and interaction path; it does not claim whole-frame pixel parity or cover physical mobile/Companion use.
+
 ## Remaining gates
 
 1. Retain the [#87](https://github.com/vypdev/ha-ui/issues/87) Assist Chip pixel as deferred. Keep the date-range calendar antialiasing and any other nonexact whole-page comparisons visible in the evidence instead of reporting universal pixel parity.
-2. Repeat authenticated Supervisor Ingress acceptance against the exact current Core archive. The archived replay above used a different SHA-256; it cannot qualify the current production package. Physical mobile devices and VoiceOver are deferred by the user; Chrome's 390 × 723, 412 × 828 and 412 × 514 viewports are the current mobile check.
-3. Obtain independent Gateway and Domus acceptance records for the current candidate ID. Those app acceptances are handled separately by the user.
-4. Publish stable npm only after both external acceptances match the production candidate ID. Reconcile the older `v0.1.0` tag, then verify all five npm `latest` tags, make the GitHub Release visible, and deploy the public Storybook from the accepted revision. A successful CI run alone does not publish the package.
+2. Obtain independent Gateway and Domus acceptance records for the current candidate ID. Those app acceptances are handled separately by the user. Physical mobile devices and VoiceOver are deferred; Chrome's 390 × 723, 412 × 828 and 412 × 514 viewports are the current mobile check.
+3. Publish stable npm only after both external acceptances match the production candidate ID. Reconcile the older `v0.1.0` tag, then verify all five npm `latest` tags, make the GitHub Release visible, and deploy the public Storybook from the accepted revision. A successful CI run alone does not publish the package.
 
 ## Release identity
 
