@@ -57,6 +57,7 @@ export class HaSectionCardEditor extends LitElement {
       text-align: start;
       white-space: nowrap;
       overflow: hidden;
+      text-overflow: ellipsis;
       max-inline-size: 100%;
     }
     vyp-ha-tabs {
@@ -266,7 +267,7 @@ export class HaSectionCardEditor extends LitElement {
     return html`<vyp-ha-dialog .open=${this.open} .state=${dialog}
       exportparts="dialog, header, title, body, footer" @keydown=${this.#shortcut}
       @ha-dialog-request=${(event: DialogRequestEvent) => {if (ownEvent(event)) this.#action(event.detail.action);}}>
-      <button slot="title" class="title-toggle" type="button" aria-pressed=${this.#expanded}
+      <button slot="title" class="title-toggle" type="button" aria-pressed=${this.#expanded} title=${state.title}
         @click=${() => {this.#expanded = !this.#expanded; this.requestUpdate();}}>${state.title}</button>
       <slot name="help" slot="header-actions"></slot>
       <div class="content" part="content">
