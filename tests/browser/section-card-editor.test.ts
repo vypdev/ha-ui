@@ -290,16 +290,36 @@ it('uses the editor from a consumer and keeps unsaved projected fields out of th
   await expect.element(page.getByText('Porch', {exact: true}).first()).toBeVisible();
 });
 
-it('fills the card editor preview pane while retaining the dashboard section size', async () => {
+it('previews the draft section width before saving it to the dashboard', async () => {
   document.body.append(renderCardEditor(initialArgs, {globals: {motion: 'reduced'}}));
-  const dashboard = document.querySelector('vyp-ha-sections')!;
+  const dashboard = () => document.querySelector('vyp-ha-sections')!;
   await page.getByRole('button', {name: 'Edit tile'}).click();
-  const editor = document.querySelector('vyp-ha-section-card-editor')!;
-  const pane = editor.shadowRoot!.querySelector<HTMLElement>('.preview')!;
-  const preview = editor.querySelector<HaTile>('[slot=preview] vyp-ha-tile')!;
-  await expect.element(page.elementLocator(preview)).toBeVisible();
-  expect(preview.getBoundingClientRect().width / pane.getBoundingClientRect().width).toBeGreaterThan(0.9);
-  expect(dashboard.state.items[0].columns).toBe(6);
+  const preview = () => document.querySelector<HaTile>('vyp-ha-section-card-editor [slot=preview] vyp-ha-tile')!;
+  const pane = () => document.querySelector('vyp-ha-section-card-editor')!.shadowRoot!.querySelector<HTMLElement>('.preview')!;
+  const widthRatio = () => preview().getBoundingClientRect().width / pane().getBoundingClientRect().width;
+  await expect.element(page.elementLocator(preview())).toBeVisible();
+  expect(widthRatio()).toBeGreaterThan(0.4);
+  expect(widthRatio()).toBeLessThan(0.6);
+  expect(dashboard().state.items[0].columns).toBe(6);
+
+  await page.getByRole('tab', {name: 'Layout'}).click();
+  await page.getByRole('switch', {name: 'Use recommended size'}).click();
+  const width = page.getByRole('slider', {name: 'Width'});
+  (width.element() as HTMLElement).focus();
+  await userEvent.keyboard('{ArrowRight}{ArrowRight}');
+  await expect.element(width).toHaveAttribute('aria-valuenow', '12');
+  expect(widthRatio()).toBeGreaterThan(0.9);
+  expect(dashboard().state.items[0].columns).toBe(6);
+
+  await page.getByRole('button', {name: 'Save'}).click();
+  expect(dashboard().state.items[0].columns).toBe(12);
+  await page.getByRole('button', {name: 'Edit tile'}).click();
+  expect(widthRatio()).toBeGreaterThan(0.9);
+  await page.getByRole('tab', {name: 'Layout'}).click();
+  await page.getByRole('switch', {name: 'Use recommended size'}).click();
+  expect(widthRatio()).toBeLessThan(0.6);
+  await page.getByRole('button', {name: 'Cancel'}).click();
+  expect(dashboard().state.items[0].columns).toBe(12);
 });
 
 it('evaluates a nested condition draft and applies visibility only to the saved dashboard', async () => {
