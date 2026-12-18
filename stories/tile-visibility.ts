@@ -199,6 +199,11 @@ export function renderTileVisibility(panel: VisibilityPanel) {
 
   return html`<div slot="visibility" class="tile-visibility">
     <style>
+      vyp-ha-section-card-editor .tile-visibility vyp-ha-picker,
+      vyp-ha-section-card-editor .tile-visibility vyp-ha-select {
+        --vyp-ha-text-secondary: light-dark(var(--secondary-text-color,#5e5e5e),
+          color-mix(in srgb, var(--secondary-text-color,#9b9b9b) 90%, white));
+      }
       .tile-visibility-fields {display:grid; gap:var(--ha-space-3,12px);}
       .tile-visibility-fields > vyp-ha-number-field {margin-inline:var(--ha-space-5,20px);}
       .tile-visibility .visibility-numeric-bound {display:grid; min-inline-size:0; gap:var(--ha-space-3,12px);}

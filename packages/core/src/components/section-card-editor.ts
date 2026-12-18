@@ -61,22 +61,27 @@ export class HaSectionCardEditor extends LitElement {
       max-inline-size: 100%;
     }
     vyp-ha-tabs {
-      --vyp-ha-tab-border: 1px solid var(--divider-color, #e0e0e0);
+      --vyp-ha-tab-border: 0;
       --vyp-ha-tab-indicator-color: var(--app-header-selection-bar-color, var(--ha-color-primary-40, #009ac7));
       --vyp-ha-tab-selected-color: light-dark(var(--ha-color-on-primary-normal, #00639c), var(--app-header-selection-bar-color, var(--ha-color-primary-40, #009ac7)));
-      --vyp-ha-text-secondary: var(--secondary-text-color, #5e5e5e);
     }
-    vyp-ha-tabs::part(frame), vyp-ha-tabs::part(bar) {height: 46.5px;}
+    vyp-ha-tabs::part(frame), vyp-ha-tabs::part(bar) {height: 46px;}
     vyp-ha-tabs::part(frame) {background: transparent;}
+    vyp-ha-tabs::part(bar) {
+      background: transparent;
+      box-shadow: inset 0 -2px var(--divider-color, #e0e0e0);
+    }
     vyp-ha-tabs::part(item) {
-      height: 46.5px;
-      min-height: 46.5px;
+      height: 46px;
+      min-height: 46px;
       flex: 1 1 0%;
       min-width: auto;
       justify-content: center;
       opacity: 1;
+      --vyp-ha-text-secondary: light-dark(var(--secondary-text-color, #5e5e5e),
+        color-mix(in srgb, var(--primary-text-color, #e1e1e1) 80%, var(--card-background-color, #1c1c1c)));
     }
-    vyp-ha-tabs::part(content) {align-items: center; min-height: 44.5px; padding: 0 8px;}
+    vyp-ha-tabs::part(content) {align-items: center; min-height: 44px; padding: 0 21px;}
     vyp-ha-tabs::part(panel) {padding-block-start: var(--ha-space-4, 16px);}
     .option {
       display: flex;
@@ -112,7 +117,7 @@ export class HaSectionCardEditor extends LitElement {
     .code-toggle {min-inline-size: 44px; margin-inline-end: auto;}
     .actions > vyp-ha-button:not(.code-toggle) {flex: none;}
     .code-toggle, .cancel {
-      --vyp-ha-primary: light-dark(var(--ha-color-on-primary-normal, #00639c), var(--ha-color-primary-40, #009ac7));
+      --vyp-ha-primary: var(--ha-color-on-primary-normal, #00639c);
     }
     .save {
       --vyp-ha-primary: light-dark(var(--ha-color-primary-30, #006787), var(--ha-color-fill-primary-loud-resting, #90caf9));
@@ -129,7 +134,7 @@ export class HaSectionCardEditor extends LitElement {
       .preview {padding: 8px;}
     }
     @media (max-width: 450px) {
-      .code-toggle {--vyp-ha-button-padding: 10px; margin-inline-start: 16px;}
+      .code-toggle {--vyp-ha-button-padding: 10px; margin-inline-start: 0;}
     }
     @media (max-width: 350px) {
       .actions {gap: 6px;}

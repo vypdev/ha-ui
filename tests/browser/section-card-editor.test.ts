@@ -834,6 +834,34 @@ it('keeps the catalog layout example and live preview localized', async () => {
     .toHaveAccessibleDescription('6 columnas × 1 fila');
 });
 
+it('keeps the narrow native tab geometry without leaking tab text color into the entity field', async () => {
+  const viewport: [number, number] = [window.innerWidth, window.innerHeight];
+  await page.viewport(390, 844);
+  try {
+    document.body.append(renderCardEditor(initialArgs, {globals: {locale: 'es', theme: 'dark', motion: 'reduced'}}));
+    await page.getByRole('button', {name: 'Editar mosaico', exact: true}).click();
+    const editor = document.querySelector('vyp-ha-section-card-editor')!;
+    const tabs = editor.shadowRoot!.querySelector('vyp-ha-tabs')!;
+    const items = [...tabs.shadowRoot!.querySelectorAll<HTMLElement>('[part=item]')];
+    const widths = items.map(item => item.getBoundingClientRect().width);
+    expect(widths[0]).toBeGreaterThan(widths[1] + 10);
+    expect(widths[1]).toBeCloseTo(widths[2], 1);
+    const picker = editor.querySelector('vyp-ha-picker')!;
+    const detail = picker.shadowRoot!.querySelector<HTMLElement>('.detail')!;
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 1;
+    const context = canvas.getContext('2d')!;
+    context.fillStyle = getComputedStyle(detail).color;
+    context.fillRect(0, 0, 1, 1);
+    expect([...context.getImageData(0, 0, 1, 1).data].slice(0, 3)).toEqual([165, 165, 165]);
+    const help = editor.querySelector<HTMLElement>('.tile-editor-help')!;
+    expect(help.getBoundingClientRect().width).toBe(48);
+    expect(help.getBoundingClientRect().right).toBe(386);
+  } finally {
+    await page.viewport(...viewport);
+  }
+});
+
 it('recommends native Tile sizes and preserves valid custom values through editing', async () => {
   document.body.append(renderCardEditor(initialArgs,{globals:{motion:'reduced'}}));
   await page.getByRole('button',{name:'Edit tile',exact:true}).click();
