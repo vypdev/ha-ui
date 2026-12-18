@@ -57,7 +57,7 @@ export class HaSectionCardEditor extends LitElement {
       text-align: start;
       white-space: nowrap;
       overflow: hidden;
-      text-overflow: ellipsis;
+      text-overflow: clip;
       max-inline-size: 100%;
     }
     vyp-ha-tabs {
