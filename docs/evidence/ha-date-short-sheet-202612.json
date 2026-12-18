@@ -1,0 +1,29 @@
+{
+  "observedAtUtc": "2026-12-18",
+  "reference": "Authenticated Home Assistant Calendar Add event editor, unsaved draft, Spanish dark theme in installed Chrome",
+  "candidate": "Source-built Date field Storybook story in installed Chrome, Spanish dark theme",
+  "method": "Set each CSS viewport before opening the Date picker, then measure the open sheet and footer with getBoundingClientRect. Close each picker before changing the viewport. The real Calendar editor was closed without saving an event.",
+  "measurementsCssPixels": [
+    {
+      "viewport": [390, 723],
+      "nativeSheet": [0, 198, 390, 525],
+      "candidateBefore": [0, 198, 390, 525],
+      "candidateAfter": [0, 198, 390, 525]
+    },
+    {
+      "viewport": [412, 828],
+      "nativeSheet": [0, 303, 412, 525],
+      "candidateBefore": [0, 303, 412, 525],
+      "candidateAfter": [0, 303, 412, 525]
+    },
+    {
+      "viewport": [412, 514],
+      "nativeSheet": [0, 51.40625, 412, 462.59375],
+      "candidateBefore": [0, 16, 412, 498],
+      "candidateAfter": [0, 51.40625, 412, 462.59375]
+    }
+  ],
+  "nativeShortViewportComputedMaxHeight": "462.6px",
+  "after": "The Date sheet opens in sheet mode, has no horizontal page overflow, and its footer ends at the viewport bottom in all three viewports.",
+  "scope": "This qualifies the Date sheet box and footer placement in the three installed Chrome viewports. The native editor and Storybook have different surrounding pages, dates and clear-button options. It does not claim whole-panel raster parity, a packed production package, physical touch, virtual keyboard or Companion acceptance."
+}

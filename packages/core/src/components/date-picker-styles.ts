@@ -27,7 +27,7 @@ export const datePickerStyles = css`
     inset: 0; margin: auto; block-size: fit-content; max-block-size: calc(100dvh - var(--ha-space-20, 80px));
   }
   [data-mode=sheet] .surface {
-    inset-inline: 0; inset-block-end: 0; inline-size: 100%; max-block-size: calc(100% - var(--ha-space-4, 16px));
+    inset-inline: 0; inset-block-end: 0; inline-size: 100%; max-block-size: 90vh;
     padding-inline: var(--safe-area-inset-left, 0px) var(--safe-area-inset-right, 0px);
     padding-block-end: var(--safe-area-inset-bottom, 0px);
     border-radius: var(--ha-bottom-sheet-border-radius, var(--ha-border-radius-2xl, 20px)) var(--ha-bottom-sheet-border-radius, var(--ha-border-radius-2xl, 20px)) 0 0;

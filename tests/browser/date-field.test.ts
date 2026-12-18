@@ -174,6 +174,23 @@ test('narrow mode uses a bottom sheet with draft, veto, cancel and clear recover
   expect(new FormData(form).get('start')).toBe('');
 });
 
+test('caps the Date sheet at the native height in short mobile viewports', async () => {
+  for (const [width, height] of [[390, 723], [412, 828], [412, 514]]) {
+    await page.viewport(width, height);
+    const {field} = await mount({locale: 'es-ES'}, '2026-12-18');
+    await open(field);
+    const dialog = root(field).querySelector('dialog')!;
+    const surface = root(field).querySelector<HTMLElement>('.surface')!;
+    const bounds = surface.getBoundingClientRect();
+    expect(dialog.dataset.mode).toBe('sheet');
+    expect(bounds.width).toBe(width);
+    expect(bounds.height).toBeCloseTo(Math.min(525, height * .9), 0);
+    expect(bounds.bottom).toBeCloseTo(height, 0);
+    expect(root(field).querySelector('footer')!.getBoundingClientRect().bottom).toBeCloseTo(height, 0);
+    field.remove();
+  }
+});
+
 test('native form validity, reset, restore, external ownership and disabled fieldsets', async () => {
   const {field, form, trigger} = await mount({min: '2024-02-01', max: '2024-02-29', required: true,
     description: 'Choose a scheduled day.'}, null);

@@ -585,3 +585,17 @@ scores. All 24 Google Chrome profiles at 390×723, 412×828 and 412×514 retain
 their previous panel raster, geometry and semantic results. A transient native
 font measurement in one Firefox desktop capture passed on an exact repeat.
 The strict whole-panel raster and genuine Supervisor Ingress journey remain open.
+
+## Date sheet height in short Chrome viewports
+
+The [current Date sheet record](evidence/ha-date-short-sheet-202612.json) compares the
+authenticated Calendar Add event picker with the source-built Date field in installed Chrome.
+Each picker was opened after setting the same viewport. At 390×723 and 412×828 CSS pixels,
+both surfaces retain their 525px intrinsic height. At 412×514, the original caps the drawer at
+90% of the viewport, 462.59375px, while the previous SDK surface reached 498px. Applying the
+same height cap makes all three sheet rectangles match. The footer remains visible and the page
+does not overflow horizontally. The Calendar draft was closed without saving an event.
+
+This measurement qualifies the sheet box, not the complete picker raster or a packed stable
+package. The original and the catalog use different surrounding pages, dates and clear-button
+options; production packaging and broader reference-page acceptance remain separate gates.
