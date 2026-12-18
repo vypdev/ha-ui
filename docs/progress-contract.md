@@ -50,3 +50,16 @@ the absent numeric value for unknown progress and the actual value, maximum and
 spoken text after a state update. The four installed bindings, three production
 SSR shells and production catalog passed in that run. Physical mobile and
 Companion acceptance remain pending.
+
+The [exact `0.1.0` production candidate browser matrix](evidence/production-progress-browser-summary.json)
+compares Core archive SHA-256 `5597e32aad6b1ed5f4452d09751aa7dd7eaf0318c33a03e674b1f778fdaa4e7b`
+with the verified Home Assistant Core 2026.12.1/frontend 20261125.5 original.
+It found 1,408 exact unmasked full-fixture RGBA pairs across installed Google
+Chrome, Chromium, Firefox and WebKit at 390 × 723, 412 × 828, 412 × 514 and
+1280 × 840 in standalone and cross-origin iframe contexts. The pairs include
+light/dark, LTR/RTL, 11 states and 768 visible known-value markers. Eight
+additional standalone RTL edge captures differ because the original extends
+scroll width by 24–38 px while the candidate contains it at 0 px. The matrix
+also checks live state transitions and reduced motion. A newer frontend,
+authenticated Ingress for this component, physical touch and Companion remain
+separate acceptance scopes.
