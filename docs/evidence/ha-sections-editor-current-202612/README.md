@@ -16,6 +16,18 @@ light tile with an explicit 6-column size was used on the package side. The
 native light tile also had an explicit 6-column size. Their visible labels and
 readings differ, so this is a **geometry comparison**, not a pixel match.
 
+After #228 merged, the Action synchronized this branch with `develop` at
+`85c642a570598c56b187c1909bc21ab041c8c937`. The combined Core archive
+has SHA-256 `ae4ed0f7a7b91d8212094a9d45d9a5431d640ab58f222d0b2b940ddf0ed9d729`.
+An extracted file comparison against the Chrome-measured corrected archive
+finds only eight changed files: `src/cohort.ts`, its three compiled files,
+`src/components/date-field.ts`, and its three compiled files. The compiled
+Sections editor and theme stylesheet are byte-identical across those archives;
+their hashes and the exact changed-path list are in the
+[combined archive receipt](combined-archive.json). This supports carrying the
+Sections geometry result to the synchronized source, without implying a new
+Chrome raster capture of that combined archive.
+
 The [native](native-light-geometry.json) and
 [corrected packed](candidate-geometry-after.json) records cover Configuration,
 Visibility and Layout at 390×723, 412×828, 412×514 and 1280×840 CSS pixels,
