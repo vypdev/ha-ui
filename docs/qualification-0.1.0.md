@@ -26,7 +26,7 @@ All nine families are implemented in Core and mapped by the four framework adapt
 | Toast | [Toast](toast-contract.md) | The installed cohort recorded 30 exact original frames and recovery/dismissal journeys; final-candidate whole-page acceptance is separate. |
 | Progress | [Progress](progress-contract.md) | The exact production Core archive matches the pinned HA bar in 1,408 full-fixture browser pairs, including the agreed Chrome mobile viewports. RTL edge containment intentionally avoids the original's scroll overflow; newer frontend and physical-device acceptance remain separate. |
 | Data table | [Data table](data-table-contract.md) | Sorting, grouping and selection are implemented; the registry list participates in the 180-pair page comparison. |
-| Search, filters and actions | [Search/filter/actions](search-filters-contract.md) | Adaptive controls are implemented and the registry list participates in the page comparison; picker-specific raster differences remain in #95. |
+| Search, filters and actions | [Search/filter/actions](search-filters-contract.md) | Adaptive controls are implemented and the registry list participates in the page comparison; whole-page raster remains nonexact in some profiles. |
 
 ## Visual and interaction checks
 
@@ -43,6 +43,14 @@ All nine families are implemented in Core and mapped by the four framework adapt
 - [Chip/Badge installed evidence](evidence/native-ui-kit.json) records 156 exact Chip frames, 60 exact Badge frames and compiled journeys for all four adapters on Linux ARM64. Eight default Chromium first-Tab frames retained a one- or two-pixel difference. The user has deferred that pixel; [#87](https://github.com/vypdev/ha-ui/issues/87) remains open.
 - [Picker component acceptance](evidence/ha-picker-acceptance-202612.md) closes the original geometry, color and selection gap in [#95](https://github.com/vypdev/ha-ui/issues/95): 240 paired browser profiles match closed-field, search and first-result bounds; all 36 installed-Chrome mobile first-result crops and all 745 aligned full-MDI list crops are pixel exact. Small whole-frame Chrome raster differences remain explicitly recorded and are outside the component acceptance.
 - The [Sections tile editor paired screenshots](evidence/section-card-editor-193/comparison.json) compare the same synthetic `light.reading` state at 55% in Spanish dark mode, 390 × 844, on Home Assistant Core 2026.12.1/frontend 20261125.5 and the kit using Playwright Chromium 156. The unmasked exact RGBA difference is 948 of 329,160 pixels (0.288%), down from 14,531 for the pre-adjustment kit capture in that same browser. Installed Chrome 159 also showed no horizontal overflow at 390 × 723, 412 × 828, 412 × 514, or 1280 × 800. The byte comparison covers one pinned state and engine; it does not establish parity with a newer Core or across all browsers.
+
+## Installed Chrome qualification of current develop
+
+On 2026-12-19, the five-package `0.1.0` candidate built from `develop@77d9ca5033411c00093cb3d4dad1160dfb3ccc72` passed `pnpm test:package` locally on macOS ARM64: 19 tests passed, zero failed. Its candidate ID is `5a3ab9dcb0b140608354293d6bc2563a73a17debb606afd976b4abd5b47a8c62`, and its Core archive SHA-256 is `8de2bf44090d741e54a1145ea7917d83b8c88a911260f1543c65b2dd9b03e268`. The [durable receipt](evidence/develop-packed-reference-pages-chrome-202612.json) records the source revision, all five archive hashes, the embedded reference-page result and its raw SHA-256 `bf3ab069baf74635458212fb54a83d35aaaa13000cb07def2d82705f12b34cf7`. The [exact-source CI Check](https://github.com/vypdev/ha-ui/actions/runs/50421500474) ran the repository's bundled-browser configuration; the installed-Chrome result is the separate local run.
+
+The packed reference-page consumer used installed Google Chrome 159.0.8154.108 at 390 × 723, 412 × 828 and 412 × 514 CSS pixels. All nine viewport/context cases passed in standalone, same-document embedded and separately served iframe modes. Each case visited the list, device-detail and editor pages, changed light/en/LTR to dark/es/RTL, preserved an editor draft and keyboard focus, navigated back and reported no horizontal overflow. Independent component visual subprocesses in the 19-test command used bundled Chromium, Firefox and WebKit, rather than the installed Chrome channel.
+
+The iframe is an Ingress-style synthetic host, not authenticated Supervisor Ingress. This result is source-bound to the `develop` archive above; the production candidate on `master@f1b2b9c` and its authenticated Ingress receipt below have different archive hashes. These journeys do not establish whole-page pixel equality, physical mobile or Companion acceptance, or resolution of the [#87](https://github.com/vypdev/ha-ui/issues/87) Chromium/Linux first-focus pixel. VoiceOver is outside the requested scope.
 
 ## Earlier candidate context evidence
 
@@ -66,7 +74,7 @@ The [installed-Chrome receipt](evidence/ha-ingress-production-candidate-202612.j
 ## Remaining gates
 
 1. Retain the [#87](https://github.com/vypdev/ha-ui/issues/87) Assist Chip pixel as deferred. Keep the date-range calendar antialiasing and any other nonexact whole-page comparisons visible in the evidence instead of reporting universal pixel parity.
-2. Obtain independent Gateway and Domus acceptance records for the current candidate ID. Those app acceptances are handled separately by the user. Physical mobile devices and VoiceOver are deferred; Chrome's 390 × 723, 412 × 828 and 412 × 514 viewports are the current mobile check.
+2. Obtain independent Gateway and Domus acceptance records for the current candidate ID. Those app acceptances are handled separately by the user. Physical mobile devices are deferred; Chrome's 390 × 723, 412 × 828 and 412 × 514 viewports are the current mobile check.
 3. Publish stable npm only after both external acceptances match the production candidate ID. Reconcile the older `v0.1.0` tag, then verify all five npm `latest` tags, make the GitHub Release visible, and deploy the public Storybook from the accepted revision. A successful CI run alone does not publish the package.
 
 ## Release identity
