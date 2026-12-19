@@ -307,6 +307,62 @@ test('an inverted control mirrors the painted grip and pointer while retaining s
   expect(slider.value).toBe(100);
 });
 
+test('hue scrubber keeps a centered window and wraps relative pointer motion', async () => {
+  const {slider, form} = await mount({appearance: 'scrubber', max: 360, unit: '°', withTooltip: false});
+  slider.style.inlineSize = '162px';
+  slider.style.setProperty('--control-slider-thickness', '42px');
+  slider.style.setProperty('--control-slider-border-radius', '12px');
+  slider.value = 28;
+  const requests = vi.fn(), commits = vi.fn();
+  slider.addEventListener('ha-slider-request', requests);
+  slider.addEventListener('ha-slider-commit', commits);
+  accept(slider);
+  await slider.updateComplete;
+  const root = slider.shadowRoot!;
+  const track = root.querySelector<HTMLElement>('[part=track]')!;
+  const color = root.querySelector<HTMLElement>('[part=scrubber-track]')!;
+  const window = root.querySelector<HTMLElement>('[part=scrubber-window]')!;
+  expect(track.getBoundingClientRect().height).toBe(42);
+  expect(color.getBoundingClientRect().width).toBe(486);
+  expect(color.getBoundingClientRect().left - track.getBoundingClientRect().left).toBeCloseTo(-93.6, 0);
+  expect(window.getBoundingClientRect().width).toBeCloseTo(16.8, 1);
+  expect(window.getBoundingClientRect().x + window.getBoundingClientRect().width / 2)
+    .toBeCloseTo(track.getBoundingClientRect().x + 81, 1);
+  expect(getComputedStyle(color).backgroundSize).toBe('33.3333% 100%');
+  expect(root.querySelector('[part=indicator]')).toBeNull();
+  expect(input(slider).getAttribute('aria-valuetext')).toBe('28°');
+  expect(new FormData(form).get('brightness')).toBe('28');
+
+  await control().click({position: {x: 81, y: 21}});
+  expect(requests).not.toHaveBeenCalled();
+  slider.value = 360;
+  await control().click({position: {x: 81, y: 21}});
+  expect(slider.value).toBe(360);
+  expect(requests).not.toHaveBeenCalled();
+  slider.value = 28;
+  const drag = (distance: number) => input(slider).addEventListener('pointerdown', event => {
+    input(slider).dispatchEvent(new PointerEvent('pointermove', {pointerId: event.pointerId, clientX: event.clientX + distance}));
+    input(slider).dispatchEvent(new PointerEvent('pointerup', {pointerId: event.pointerId, clientX: event.clientX + distance}));
+  }, {once: true});
+  drag(18);
+  await control().click({position: {x: 81, y: 21}});
+  expect(slider.value).toBe(348);
+  expect(commits.mock.calls.at(-1)?.[0].detail.value).toBe(348);
+  form.dir = 'rtl';
+  slider.value = 28;
+  drag(18);
+  await control().click({position: {x: 81, y: 21}});
+  expect(slider.value).toBe(68);
+  slider.focus();
+  await userEvent.keyboard('{ArrowRight}');
+  expect(slider.value).toBe(67);
+  expect(new FormData(form).get('brightness')).toBe('67');
+  slider.state = state({appearance: 'form'});
+  await slider.updateComplete;
+  expect(slider.hasAttribute('data-scrubber')).toBe(false);
+  expect(root.querySelector('[part=scrubber-track]')).toBeNull();
+});
+
 test('commits completed pointer and native input, while veto and interrupted gestures preserve the model', async () => {
   const {slider} = await mount({appearance: 'control', step: 25});
   const commits = vi.fn();

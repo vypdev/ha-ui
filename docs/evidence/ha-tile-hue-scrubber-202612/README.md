@@ -1,0 +1,11 @@
+# Tile hue scrubber: native behavior and reusable Core control
+
+This increment for [#229](https://github.com/vypdev/ha-ui/issues/229) was compared with an unsaved light Tile edit in installed Google Chrome against Home Assistant Core 2026.12.2/frontend 20261125.5. The native draft was canceled. No private entity identifier, screenshot, or URL is retained.
+
+The native `ha-control-scrubber` paints a 42 px high clipped rail. Its rainbow track is three times the control width and repeats a full red-to-red gradient in each third. A white bordered window stays centered at 16.8×42 px; the track moves underneath it according to the selected hue. At a 446 px control width and hue 28°, the native track measured 1,338 px wide. A 46 px drag to the right changed the value to 342°, wrapping below zero, and Right Arrow advanced to 343°. At the 412 px viewport, the observed one-column preview control measured 356×42 px.
+
+Core `SliderState.appearance: 'scrubber'` now exposes that track/window composition through the existing controlled `vyp-ha-slider` API. It retains native range semantics, form association, request/commit events, keyboard input, disabled handling, and theme variables. The Tile example uses it for hue; all four framework Slider bindings accept the shared state. The browser test checks the 162×42 px feature slot, 486 px color track, centered 16.8 px window, wrapped relative drag, RTL direction, keyboard input, and form value. The separate Tile preview geometry receipt covers 390×723, 412×828 and 412×514.
+
+Installed Chrome was checked again with explicit DevTools metrics for those three viewports: effective widths were 390/412/412 px, the feature measured 151/162/162×42 px at x=28, its color track measured 453/486/486 px, and the window measured 16.8 px. None of the frames had horizontal document overflow. The local example draft was canceled after inspection.
+
+This records component geometry and behavior, not a paired whole-frame raster or every native color control state. Native RTL drag, theme variants, saturation behavior, and the full Tile feature API still need direct comparison. The deferred one-pixel Chip focus issue [#87](https://github.com/vypdev/ha-ui/issues/87) is outside this increment.

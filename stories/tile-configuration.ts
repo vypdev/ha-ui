@@ -616,8 +616,8 @@ export function renderConfiguredTile(config: TileConfiguration, locale: Locale, 
     if (feature.type === 'light-color') {
       const controls = feature.controls ?? 'hue';
       return html`<div slot=${slot} class="tile-color-feature">
-        ${controls !== 'saturation' ? html`<vyp-ha-slider style="flex:1;--control-slider-background:linear-gradient(to right,red,yellow,lime,cyan,blue,magenta,red);--control-slider-background-opacity:1;--control-slider-color:transparent;--control-slider-thickness:42px;--control-slider-border-radius:12px"
-          .state=${sliderState({label: copy.hue, min: 0, max: 360, locale, appearance: 'control', showHandle: true})}
+        ${controls !== 'saturation' ? html`<vyp-ha-slider style="flex:1;--control-slider-thickness:42px;--control-slider-border-radius:12px"
+          .state=${sliderState({label: copy.hue, min: 0, max: 360, locale, unit: '°', appearance: 'scrubber', withTooltip: false})}
           .value=${preview.hue ?? 180} @ha-slider-request=${(event: SliderEvent) => update({...preview, hue: event.detail.value})}></vyp-ha-slider>` : nothing}
         ${controls !== 'hue' ? html`<vyp-ha-button .state=${buttonState({label: copy.saturation, variant: 'outlined'})}
           @ha-press-request=${() => update({...preview, saturation: ((preview.saturation ?? 70) + 10) % 101})}></vyp-ha-button>` : nothing}
