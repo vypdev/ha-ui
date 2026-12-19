@@ -893,7 +893,7 @@ it('keeps the catalog layout example and live preview localized', async () => {
   await page.getByRole('button', {name: 'Editar mosaico'}).click();
   const dialog = page.getByRole('dialog', {name: 'Configuración de tarjeta Mosaico'});
   const width = page.getByRole('slider', {name: 'Ancho'});
-  await expect.element(width).toHaveAttribute('aria-valuemax', '48');
+  await expect.element(width).toHaveAttribute('aria-valuemax', '12');
   (width.element() as HTMLElement).focus();
   await userEvent.keyboard('{ArrowLeft}');
   await expect.element(width).toHaveAttribute('aria-valuenow', '9');
@@ -950,6 +950,7 @@ it('matches the native desktop editor and preview column widths while retaining 
       const preview = root.querySelector<HTMLElement>('.preview')!;
       expect(editor.getBoundingClientRect().width).toBe(510);
       expect(preview.getBoundingClientRect().width).toBe(498);
+      expect(root.querySelector('vyp-ha-tabs')!.getBoundingClientRect().width).toBe(490);
       if (rtl) expect(editor.getBoundingClientRect().left).toBe(preview.getBoundingClientRect().right);
       else expect(preview.getBoundingClientRect().left).toBe(editor.getBoundingClientRect().right);
       await page.getByRole('button', {name: 'Cancelar', exact: true}).click();

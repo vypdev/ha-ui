@@ -1,0 +1,15 @@
+{
+  "browser": "installed Google Chrome, DPR 1",
+  "profile": "Spanish, dark, LTR, Tile layout tab, 12 columns",
+  "rectOrder": ["x", "y", "width", "height"],
+  "horizontalAxis": [
+    {"viewport": "390x723", "native": [108, 220.09375, 230, 36], "kit": [108, 219.59375, 230, 36]},
+    {"viewport": "412x828", "native": [119, 220.09375, 230, 36], "kit": [119, 219.59375, 230, 36]},
+    {"viewport": "412x514", "native": [119, 220.09375, 230, 36], "kit": [119, 219.59375, 230, 36]},
+    {"viewport": "1280x840", "native": [300, 260.09375, 230, 36], "kit": [300, 259.59375, 230, 36]}
+  ],
+  "nativeDesktopInnerForm": [140, 178.5, 490, 533.9765625],
+  "kitDesktopInnerFormWidth": 490,
+  "nativeColumnCount": 12,
+  "kitColumnCount": 12
+}

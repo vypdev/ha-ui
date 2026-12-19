@@ -130,6 +130,7 @@ export class HaSectionCardEditor extends LitElement {
         grid-template-columns: minmax(0, calc(50% + 6px)) minmax(0, calc(50% - 6px));
         column-gap: 0;
       }
+      .editor {padding-inline-end: var(--ha-space-4, 16px);}
       .editor, .preview {max-block-size: calc(100dvh - 209px); overflow: auto;}
       .preview {align-self: stretch;}
     }

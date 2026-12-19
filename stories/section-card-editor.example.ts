@@ -66,7 +66,7 @@ function tileSizeRecommendation(config: TileConfiguration, labels: typeof copy.e
   const featureRows = inline ? Math.ceil((featureCount - 1) / 2) : featureCount;
   const rows = 1 + Number(config.vertical) + featureRows;
   const minColumns = config.vertical ? 3 : inline ? 12 : 6;
-  return sectionSizePickerState({columnCount: 48, minColumns, minRows: rows, autoRows: rows, labels,
+  return sectionSizePickerState({columnCount: 12, minColumns, minRows: rows, autoRows: rows, labels,
     size: {columns: Math.max(6, minColumns), rows}});
 }
 
