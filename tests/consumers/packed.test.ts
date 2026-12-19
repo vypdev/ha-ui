@@ -155,6 +155,8 @@ test('the actual packed package is reproducible and passes clean DOM-free and re
 import {componentCohort,iconButtonState,switchState,switchChecked} from '@vypdev/ha-ui';
 import {colorTemperatureGradient,DEFAULT_MIN_KELVIN,DEFAULT_MAX_KELVIN} from '@vypdev/ha-ui/light-color';
 if(colorTemperatureGradient(DEFAULT_MIN_KELVIN,DEFAULT_MAX_KELVIN).match(/%/g)?.length!==11)throw Error('Expected packed Kelvin gradient helper');
+import {favoriteColorsState,visibleFavoriteColorCount} from '@vypdev/ha-ui/favorite-colors-contracts';
+if(visibleFavoriteColorCount(151,8)!==3||favoriteColorsState({colors:['#ffffff'],label:'Favorites',actionLabel:'Set favorite'}).colors.length!==1)throw Error('Expected packed Tile favorites contract');
 import {interactiveRowState,listState,moveListFocus,rowPressDetail} from '@vypdev/ha-ui/interactive-row-contracts';
 const nativeList=listState({label:'Configuration',items:[{id:'general',label:'General'}]});
 if(!Object.isFrozen(nativeList.items)||moveListFocus(nativeList,null,'first')!=='general'||interactiveRowState({id:'open',label:'Open'}).href!==null||rowPressDetail({id:'open',kind:'action'}).kind!=='action')throw Error('Expected immutable DOM-free row and list contracts');
@@ -207,6 +209,8 @@ void selected;`);
 import {componentCohort,iconButtonState,switchState,switchChecked} from '@vypdev/ha-ui';
 import {colorTemperatureGradient,DEFAULT_MIN_KELVIN,DEFAULT_MAX_KELVIN} from '@vypdev/ha-ui/light-color';
 if(colorTemperatureGradient(DEFAULT_MIN_KELVIN,DEFAULT_MAX_KELVIN).match(/%/g)?.length!==11)throw Error('Expected packed Kelvin gradient helper');
+import {favoriteColorsState,visibleFavoriteColorCount} from '@vypdev/ha-ui/favorite-colors-contracts';
+if(visibleFavoriteColorCount(334,8)!==8||favoriteColorsState({colors:['#ffffff'],label:'Favorites',actionLabel:'Set favorite'}).colors.length!==1)throw Error('Expected packed Tile favorites contract');
 import {interactiveRowState,listState,moveListFocus,rowPressDetail} from '@vypdev/ha-ui/interactive-row-contracts';
 const nativeList=listState({label:'Configuration',items:[{id:'general',label:'General'}]});
 if(!Object.isFrozen(nativeList.items)||moveListFocus(nativeList,null,'first')!=='general'||interactiveRowState({id:'open',label:'Open'}).href!==null||rowPressDetail({id:'open',kind:'action'}).kind!=='action')throw Error('Expected immutable DOM-free row and list contracts');

@@ -121,6 +121,14 @@
       "types": "./dist/light-color.d.ts",
       "import": "./dist/light-color.js"
     },
+    "./favorite-colors-contracts": {
+      "types": "./dist/favorite-colors-contracts.d.ts",
+      "import": "./dist/favorite-colors-contracts.js"
+    },
+    "./favorite-colors": {
+      "types": "./dist/components/favorite-colors.d.ts",
+      "import": "./dist/components/favorite-colors.js"
+    },
     "./toast-contracts": {
       "types": "./dist/toast-contracts.d.ts",
       "import": "./dist/toast-contracts.js"

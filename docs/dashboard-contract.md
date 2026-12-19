@@ -126,6 +126,27 @@ range. The [Tile comparison receipt](evidence/ha-tile-temperature-gradient-20261
 records an exact 2000–6535 K gradient observed in installed Chrome. The
 shared Slider and Tile slots work through all four framework adapters.
 
+### Light favorite colors
+
+Register `vyp-ha-favorite-colors` with `registerFavoriteColors()` from
+`@vypdev/ha-ui/favorite-colors`, then place it in a Tile feature slot.
+React, Vue, Angular and Svelte expose `FavoriteColors` with a controlled
+`state`, `request` and accepted `intent` callbacks or outputs. Prepare its
+state with `favoriteColorsState({colors, label, actionLabel, disabled})` from
+`@vypdev/ha-ui/favorite-colors-contracts`. Pass resolved `#RRGGBB` colors in
+the light's favorite order and translated labels. The adapter does not read
+the entity registry or operate the light.
+
+The component observes its available width and renders only the leading
+colors that fit with a 32 px minimum button and 8 px gap, matching Home
+Assistant's Tile feature. Each button remains 42 px high by default and
+emits a bubbling, cancelable `ha-favorite-color-request` containing
+`{index, color}`. The application maps that request to the corresponding
+favorite color and supplies any accepted light state. A disabled feature
+emits no request. The [Chrome comparison](evidence/ha-tile-favorite-colors-202612/README.md)
+records the tested 6- and 12-column cases. [Official HA feature](https://github.com/home-assistant/frontend/blob/20261125.5/src/panels/lovelace/card-features/hui-light-color-favorites-card-feature.ts)
+defines the visible-count rule.
+
 ## Headings and badges
 
 `headingState({id, label})` creates an `h2` title. A subtitle defaults

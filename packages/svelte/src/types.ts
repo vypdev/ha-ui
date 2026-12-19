@@ -302,3 +302,12 @@ export interface HeadingProps extends DashboardAttributes {
 }
 
 export interface StateDisplayProps extends DashboardAttributes {state: StateDisplayState;}
+
+import type {FavoriteColorIntent, FavoriteColorsState} from '@vypdev/ha-ui/favorite-colors-contracts';
+import type {FavoriteColorEvent} from '@vypdev/ha-ui/favorite-colors';
+
+export interface FavoriteColorsProps extends DashboardAttributes {
+  state: FavoriteColorsState;
+  onRequest?: (event: FavoriteColorEvent) => void;
+  onIntent?: (intent: FavoriteColorIntent) => void;
+}

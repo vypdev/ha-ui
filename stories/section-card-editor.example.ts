@@ -168,10 +168,6 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
         .tile-color-mode-button::part(button) {min-inline-size: 42px;inline-size: 42px;min-block-size: 42px;block-size: 42px;}
         .tile-color-mode-button::part(surface) {inline-size: 42px;block-size: 42px;border: 0;background: var(--tile-color-mode-fill);}
         .tile-temperature-value {position: absolute;inline-size: 1px;block-size: 1px;overflow: hidden;clip-path: inset(50%);white-space: nowrap;}
-        .tile-favorite-feature {display: grid;grid-template-columns: repeat(var(--tile-favorite-columns,4),minmax(0,1fr));gap: 8px;}
-        .tile-favorite-swatch {flex: 1;min-inline-size: 0;--vyp-ha-button-radius: 12px;}
-        .tile-favorite-swatch::part(button) {inline-size: 100%;min-inline-size: 0;min-block-size: 42px;block-size: 42px;}
-        .tile-favorite-swatch::part(surface) {inline-size: 100%;min-block-size: 42px;block-size: 42px;border-radius: 12px;}
         .tile-toggle-feature {position: relative;block-size: 42px;}
         .tile-control-toggle {inline-size: 100%;--ha-switch-size: 42px;--ha-switch-width: 100%;--ha-switch-thumb-size: 42px;--ha-switch-min-touch-size: 42px;}
         .tile-control-toggle::part(row) {inline-size: 100%;min-block-size: 42px;block-size: 42px;}

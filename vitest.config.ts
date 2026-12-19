@@ -6,6 +6,8 @@ import {svelte} from '@sveltejs/vite-plugin-svelte';
 import {completeCoverage} from './tooling/coverage.mjs';
 const contractSources=Object.fromEntries([
   ['@vypdev/ha-ui/light-color', 'light-color.ts'],
+  ['@vypdev/ha-ui/favorite-colors-contracts', 'favorite-colors-contracts.ts'],
+  ['@vypdev/ha-ui/favorite-colors', 'components/favorite-colors.ts'],
   ['@vypdev/ha-ui/button-toggle-group-contracts', 'button-toggle-group-contracts.ts'],
   ['@vypdev/ha-ui/button-toggle-group', 'components/button-toggle-group.ts'],
   ['@vypdev/ha-ui/dashboard-contracts', 'dashboard-contracts.ts'],
