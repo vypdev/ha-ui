@@ -907,7 +907,7 @@ it('matches native mobile Tile feature row and illustrated choice geometry', asy
       document.body.append(renderCardEditor(initialArgs, {globals: {locale: 'es', theme: 'dark', motion: 'reduced'}}));
       await page.getByRole('button', {name: 'Editar mosaico', exact: true}).click();
       await page.getByRole('button', {name: 'Funcionalidades', exact: true}).click();
-      await page.getByRole('button', {name: 'Añadir funcionalidad', exact: true}).click();
+      await page.getByRole('button', {name: 'Añadir función', exact: true}).click();
       await page.getByRole('menuitem', {name: 'Brillo de la luz', exact: true}).click();
       const editor = document.querySelector('vyp-ha-section-card-editor')!;
       const row = editor.querySelector<HTMLElement>('.tile-feature-row')!.getBoundingClientRect();
@@ -931,12 +931,39 @@ it('matches native mobile Tile feature row and illustrated choice geometry', asy
   }
 });
 
+it('matches the native light Tile feature paint and footer geometry', async () => {
+  const viewport: [number, number] = [window.innerWidth, window.innerHeight];
+  try {
+    await page.viewport(412, 828);
+    document.body.append(renderCardEditor(initialArgs, {globals: {locale: 'es', theme: 'light', motion: 'reduced'}}));
+    await page.getByRole('button', {name: 'Editar mosaico', exact: true}).click();
+    await page.getByRole('button', {name: 'Funcionalidades', exact: true}).click();
+    await page.getByRole('button', {name: 'Añadir función', exact: true}).click();
+    await page.getByRole('menuitem', {name: 'Brillo de la luz', exact: true}).click();
+    const editor = document.querySelector('vyp-ha-section-card-editor')!;
+    const row = editor.querySelector<HTMLElement>('.tile-feature-row')!;
+    const label = row.querySelector('span')!;
+    const group = editor.querySelector('vyp-ha-radio-group')!;
+    const selected = group.shadowRoot!.querySelector('vyp-ha-radio')!.shadowRoot!.querySelector<HTMLElement>('.card')!;
+    const cancel = editor.shadowRoot!.querySelector('vyp-ha-button.cancel')!.shadowRoot!.querySelector('button')!;
+    expect(label.getBoundingClientRect().x).toBe(57);
+    expect(label.getBoundingClientRect().height).toBe(19);
+    expect(getComputedStyle(row).borderTopWidth).toBe('0px');
+    expect(getComputedStyle(selected, '::before').backgroundColor).toBe('rgb(0, 154, 199)');
+    expect(selected.getBoundingClientRect().height).toBeCloseTo(145.99, 0);
+    expect(cancel.getBoundingClientRect().height).toBe(40);
+    expect(group.state.options.map(option => option.label)).toEqual(['Abajo', 'En línea']);
+  } finally {
+    await page.viewport(...viewport);
+  }
+});
+
 it('uses the dark Tile illustrations and mirrors them in RTL', async () => {
   document.body.append(renderCardEditor({...initialArgs, rtl: true},
     {globals: {locale: 'es', theme: 'dark', motion: 'reduced'}}));
   await page.getByRole('button', {name: 'Editar mosaico', exact: true}).click();
   await page.getByRole('button', {name: 'Funcionalidades', exact: true}).click();
-  await page.getByRole('button', {name: 'Añadir funcionalidad', exact: true}).click();
+  await page.getByRole('button', {name: 'Añadir función', exact: true}).click();
   await page.getByRole('menuitem', {name: 'Brillo de la luz', exact: true}).click();
   const group = document.querySelector<HaRadioGroup>('vyp-ha-section-card-editor vyp-ha-radio-group')!;
   const images = [...group.shadowRoot!.querySelectorAll('vyp-ha-radio')].map(host =>

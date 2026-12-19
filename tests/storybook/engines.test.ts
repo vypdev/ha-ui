@@ -123,7 +123,7 @@ async function sectionCardEditor(page: Page, origin: string) {
   assert.ok(Math.abs(size.width - pickerWidth) < .125 && Math.abs(size.height - 286) < .125);
   assert.equal(preview.x > size.x, true);
   assert.equal(viewportWidth === 1728 ? preview.y < size.y : preview.y > size.y + size.height, true);
-  assert.ok(Math.abs(footer.height - 68) < .125, JSON.stringify({viewportWidth, footer}));
+  assert.ok(Math.abs(footer.height - 64) < .125, JSON.stringify({viewportWidth, footer}));
   if (viewportWidth === 320) {
    const codeLabelFits = await host.locator('.code-toggle').locator('.label').evaluate(label =>
     label.scrollWidth <= label.clientWidth && label.scrollHeight <= label.clientHeight);
@@ -194,7 +194,7 @@ async function tileConfiguration(page: Page, origin: string) {
  await group('Funcionalidades').getByText('No hay funcionalidades disponibles para esta entidad.').waitFor();
  await chooseEntity(/Luz de lectura/u);
  const features = group('Funcionalidades');
- await features.getByRole('button', {name: 'Añadir funcionalidad'}).click();
+ await features.getByRole('button', {name: 'Añadir función'}).click();
  await features.getByRole('menuitem', {name: 'Brillo de la luz'}).click();
  assert.equal(await tile.getByRole('slider', {name: 'Brillo de la luz'}).inputValue(), '55');
  await features.getByRole('radio', {name: 'En línea'}).click();

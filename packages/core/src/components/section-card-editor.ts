@@ -116,6 +116,7 @@ export class HaSectionCardEditor extends LitElement {
     }
     .code-toggle {min-inline-size: 44px; margin-inline-end: auto;}
     .actions > vyp-ha-button:not(.code-toggle) {flex: none;}
+    .actions > vyp-ha-button::part(button) {min-height: 40px;}
     .code-toggle, .cancel {
       --vyp-ha-primary: var(--ha-color-on-primary-normal, #00639c);
     }

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "browser": "installed Google Chrome, CSS pixels",
+  "state": "Spanish light LTR Tile editor, one brightness feature, unsaved draft",
+  "native": {
+    "viewport": [412, 828],
+    "featureRow": [25, 452, 358, 60],
+    "featureLabelX": 57,
+    "addButton": [25, 520, 141.4296875, 32],
+    "selectedCard": [25, 600.5, 173, 145.9921875],
+    "selectedLayer": {"background": "rgb(0, 154, 199)", "opacity": 0.2},
+    "cancelButton": [210.5078125, 772, 89.4140625, 40]
+  },
+  "candidate": [
+    {
+      "viewport": [390, 723],
+      "cards": [[25, 599.8984375, 162, 154.7890625], [199, 599.8984375, 162, 154.7890625]]
+    },
+    {
+      "viewport": [412, 828],
+      "featureRow": [25, 451.5, 358, 60],
+      "featureLabelX": 57,
+      "cards": [[25, 599.8984375, 173, 145.9921875], [210, 599.8984375, 173, 145.9921875]],
+      "selectedLayer": {"background": "rgb(0, 154, 199)", "opacity": 0.2},
+      "cancelButton": [210.5078125, 774, 89.4140625, 40]
+    },
+    {
+      "viewport": [412, 514],
+      "cardSize": [173, 145.9921875],
+      "horizontalOverflow": false
+    }
+  ],
+  "limits": ["candidate is a linked source build, not an installed archive", "native and candidate content differ", "whole-frame raster not qualified"]
+}
