@@ -11,7 +11,7 @@ export interface SliderState {
   readonly size: 's' | 'm';
   readonly withMarkers: boolean;
   readonly withTooltip: boolean;
-  readonly appearance?: 'form' | 'control' | 'scrubber';
+  readonly appearance?: 'form' | 'control' | 'scrubber' | 'cursor';
   readonly inverted?: boolean;
   readonly showHandle?: boolean;
   readonly valueKnown?: boolean;
@@ -70,7 +70,7 @@ export function sliderState(raw: unknown): SliderState {
     catch {throw new SliderInputError();}
   }
   if (min >= max || !Number.isFinite(max - min) || step <= 0 || (size !== 's' && size !== 'm')
-    || (appearance !== 'form' && appearance !== 'control' && appearance !== 'scrubber')
+    || (appearance !== 'form' && appearance !== 'control' && appearance !== 'scrubber' && appearance !== 'cursor')
     || (inverted && appearance !== 'control')) {
     throw new SliderInputError();
   }

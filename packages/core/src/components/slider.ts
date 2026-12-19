@@ -202,8 +202,33 @@ export class HaSlider extends LitElement {
       transform: translateX(-50%);
     }
     :host([data-scrubber]) .control[data-dragging] .scrubber-track {transition: none;}
+    :host([data-cursor]) .track::before {opacity: var(--control-slider-background-opacity, 1);}
+    :host([data-cursor]) .track:dir(rtl)::before {transform: scaleX(-1);}
+    .cursor-thumb {
+      --_cursor-size: calc(var(--_control-thickness) / 4);
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: calc(var(--fraction) * (100% - var(--_cursor-size)));
+      inline-size: var(--_cursor-size);
+      border-radius: min(4px, var(--_control-radius));
+      background: white;
+      box-shadow: 0 2px 5px rgb(0 0 0 / .2);
+      transition: left 180ms ease-in-out;
+    }
+    .cursor-thumb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      inline-size: 4px;
+      block-size: 50%;
+      border-radius: 4px;
+      background: var(--secondary-text-color, #5e5e5e);
+    }
+    :host([data-cursor]) .control[data-dragging] .cursor-thumb {transition: none;}
     @media (prefers-reduced-motion: reduce) {:host([data-control]) .indicator {transition: none;}}
     @media (prefers-reduced-motion: reduce) {.scrubber-track {transition: none;}}
+    @media (prefers-reduced-motion: reduce) {.cursor-thumb {transition: none;}}
     @media (forced-colors: active) {
       :is(.track, .indicator, .marker, .thumb) {forced-color-adjust: none;}
       .track {background: GrayText;}
@@ -216,6 +241,8 @@ export class HaSlider extends LitElement {
       :host([data-control]) input:focus-visible ~ .track {outline: 2px solid CanvasText;}
       .scrubber-track {background: Highlight;}
       .scrubber-window {border-color: HighlightText;}
+      .cursor-thumb {background: Highlight;}
+      .cursor-thumb::after {background: HighlightText;}
     }
   `;
 
@@ -230,15 +257,18 @@ export class HaSlider extends LitElement {
   get #input(): HTMLInputElement | null { return this.shadowRoot?.querySelector('input') ?? null; }
   get #unavailable(): boolean { return this.disabled || this.#formDisabled; }
   get #preview(): number | undefined {
-    return this.state.appearance === 'control' || this.state.appearance === 'scrubber' ? this.#gesture?.value : undefined;
+    return this.state.appearance === 'control' || this.state.appearance === 'scrubber'
+      || this.state.appearance === 'cursor' ? this.#gesture?.value : undefined;
   }
 
   get state(): SliderState { return this.#state; }
   set state(raw: SliderState) {
     const previous = this.#state;
     this.#state = sliderState(raw);
-    this.toggleAttribute('data-control', this.state.appearance === 'control' || this.state.appearance === 'scrubber');
+    this.toggleAttribute('data-control', this.state.appearance === 'control' || this.state.appearance === 'scrubber'
+      || this.state.appearance === 'cursor');
     this.toggleAttribute('data-scrubber', this.state.appearance === 'scrubber');
+    this.toggleAttribute('data-cursor', this.state.appearance === 'cursor');
     const {min, max, step, appearance, inverted} = this.state;
     if (previous.min !== min || previous.max !== max || previous.step !== step || previous.appearance !== appearance
       || previous.inverted !== inverted) {
@@ -464,8 +494,9 @@ export class HaSlider extends LitElement {
     const valueFraction = (value - state.min) / (state.max - state.min);
     const fraction = state.inverted ? 1 - valueFraction : valueFraction;
     const position = fraction * 100;
-    const tile = state.appearance === 'control' || state.appearance === 'scrubber';
+    const tile = state.appearance === 'control' || state.appearance === 'scrubber' || state.appearance === 'cursor';
     const scrubber = state.appearance === 'scrubber';
+    const cursor = state.appearance === 'cursor';
     const valueText = known
       ? state.valueText || (tile || state.unit ? formatNumberWithUnit(value, state.locale ?? 'en', state.unit ?? '', null) : nothing)
       : state.unknownValueText || stateDisplayState({locale: state.locale, state: {kind: 'unknown'}}).labels.unknown;
@@ -482,6 +513,7 @@ export class HaSlider extends LitElement {
         <div class="track" part="track" aria-hidden="true">
           ${scrubber ? html`<div class="scrubber-track" part="scrubber-track"></div>
             <div class="scrubber-window" part="scrubber-window"></div>`
+            : cursor ? known ? html`<div class="cursor-thumb" part="cursor-thumb"></div>` : nothing
             : known ? html`<div class="indicator" part="indicator" ?data-handle=${tile && state.showHandle === true}></div>` : nothing}
           ${tile ? nothing : sliderMarkers(state).map(mark => html`<span class="marker" part="marker" style=${styleMap({'--position': mark * 100 + '%'})}></span>`)}
           ${known && !tile ? html`<span class="thumb" part="thumb"></span>` : nothing}

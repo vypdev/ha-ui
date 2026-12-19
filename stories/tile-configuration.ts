@@ -140,6 +140,7 @@ export interface TilePreview {
   readonly coverPosition: number | null;
   readonly hue?: number;
   readonly saturation?: number;
+  readonly activeColorControl?: Readonly<Record<number, 'hue' | 'saturation'>>;
   readonly temperature?: number;
   readonly favorite?: number;
   readonly favoriteColors?: readonly string[];
@@ -615,17 +616,34 @@ export function renderConfiguredTile(config: TileConfiguration, locale: Locale, 
     }
     if (feature.type === 'light-color') {
       const controls = feature.controls ?? 'hue';
-      return html`<div slot=${slot} class="tile-color-feature">
-        ${controls !== 'saturation' ? html`<vyp-ha-slider style="flex:1;--control-slider-thickness:42px;--control-slider-border-radius:12px"
-          .state=${sliderState({label: copy.hue, min: 0, max: 360, locale, unit: '°', appearance: 'scrubber', withTooltip: false})}
-          .value=${preview.hue ?? 180} @ha-slider-request=${(event: SliderEvent) => update({...preview, hue: event.detail.value})}></vyp-ha-slider>` : nothing}
-        ${controls !== 'hue' ? html`<vyp-ha-button .state=${buttonState({label: copy.saturation, variant: 'outlined'})}
-          @ha-press-request=${() => update({...preview, saturation: ((preview.saturation ?? 70) + 10) % 101})}></vyp-ha-button>` : nothing}
+      const hue = typeof preview.hue === 'number' && Number.isFinite(preview.hue)
+        ? Math.max(0, Math.min(360, preview.hue)) : 180;
+      const saturation = typeof preview.saturation === 'number' && Number.isFinite(preview.saturation)
+        ? Math.max(0, Math.min(100, preview.saturation)) : 70;
+      const activeColorControl = controls === 'saturation' ? 'saturation'
+        : controls === 'hue_saturation' ? preview.activeColorControl?.[index] ?? 'hue' : 'hue';
+      const saturationGradient = `linear-gradient(to right,hsl(${hue} 0% 100%),hsl(${hue} 100% 50%))`;
+      const hueGradient = `linear-gradient(to right,hsl(${hue - 60} 100% 50%),hsl(${hue} 100% 50%),hsl(${hue + 60} 100% 50%))`;
+      const hueSlider = html`<vyp-ha-slider style="flex:1;--control-slider-thickness:42px;--control-slider-border-radius:12px"
+        .state=${sliderState({label: copy.hue, min: 0, max: 360, locale, unit: '°', appearance: 'scrubber', withTooltip: false})}
+        .value=${hue} @ha-slider-request=${(event: SliderEvent) => update({...preview, hue: event.detail.value})}></vyp-ha-slider>`;
+      const saturationSlider = html`<vyp-ha-slider style=${styleMap({'flex': '1', '--control-slider-background': saturationGradient,
+        '--control-slider-thickness': '42px', '--control-slider-border-radius': '12px'})}
+        .state=${sliderState({label: copy.saturation, min: 0, max: 100, locale, unit: '%', appearance: 'cursor'})}
+        .value=${saturation} @ha-slider-request=${(event: SliderEvent) => update({...preview, saturation: event.detail.value})}></vyp-ha-slider>`;
+      const modeButton = (mode: 'hue' | 'saturation') => html`<vyp-ha-button class="tile-color-mode-button"
+        style=${styleMap({'--tile-color-mode-fill': mode === 'hue' ? hueGradient : saturationGradient})}
+        .state=${buttonState({label: mode === 'hue' ? copy.hue : copy.saturation, variant: 'plain', iconOnly: true})}
+        @ha-press-request=${() => update({...preview, activeColorControl: {...preview.activeColorControl, [index]: mode}})}></vyp-ha-button>`;
+      return html`<div slot=${slot} class="tile-color-feature" ?data-combined=${controls === 'hue_saturation'}>
+        ${controls === 'hue_saturation' ? activeColorControl === 'hue'
+          ? html`${hueSlider}${modeButton('saturation')}` : html`${modeButton('hue')}${saturationSlider}`
+          : activeColorControl === 'hue' ? hueSlider : saturationSlider}
       </div>`;
     }
     if (feature.type === 'light-color-temp') return html`<div slot=${slot} class="tile-temperature-feature">
-      <vyp-ha-slider style="flex:1;--control-slider-background:linear-gradient(to right,#ff890e 0%,#ff9d42 10%,#ffae67 20%,#ffbc85 30%,#ffc99d 40%,#ffd4b2 50%,#ffdec4 60%,#ffe7d4 70%,#fff0e2 80%,#fff7ef 90%,#fffffb 100%);--control-slider-background-opacity:1;--control-slider-color:transparent;--control-slider-thickness:42px;--control-slider-border-radius:12px"
-        .state=${sliderState({label: copy.colorTemperature, min: 2000, max: 6500, locale, unit: 'K', appearance: 'control', showHandle: true})}
+      <vyp-ha-slider style="flex:1;--control-slider-background:linear-gradient(to right,#ff890e 0%,#ff9d42 10%,#ffae67 20%,#ffbc85 30%,#ffc99d 40%,#ffd4b2 50%,#ffdec4 60%,#ffe7d4 70%,#fff0e2 80%,#fff7ef 90%,#fffffb 100%);--control-slider-thickness:42px;--control-slider-border-radius:12px"
+        .state=${sliderState({label: copy.colorTemperature, min: 2000, max: 6500, locale, unit: 'K', appearance: 'cursor'})}
         .value=${preview.temperature ?? 3049}
         @ha-slider-request=${(event: SliderEvent) => update({...preview, temperature: event.detail.value})}></vyp-ha-slider>
       <span class="tile-temperature-value">${preview.temperature ?? 3049} K</span></div>`;
