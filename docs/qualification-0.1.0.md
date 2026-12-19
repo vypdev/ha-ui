@@ -2,6 +2,10 @@
 
 This snapshot records what has been built and checked for the five-package `0.1.0` candidate. It is not a declaration that the entire [native UI kit contract](../specs/native-ui-kit.md) has passed. The [61-case evidence record](evidence/native-ui-kit.json) contains historical revisions as well as current observations; its original `0.1.0-next.5` source identity must not be read as the identity of the later candidate. The current production candidate is `master@f1b2b9cb7beecdc9da0c63387696af4f51cee674`, identified in [the verified handoff](https://github.com/vypdev/ha-ui/pull/202#issuecomment-7846922337); the older evidence below retains its own source and archive identities.
 
+The [ranked parity gap audit](evidence/ha-parity-gap-audit-20261219/README.md)
+tracks the remaining visual, context and publication work for the current
+`develop` archive, separately from this production-candidate snapshot.
+
 ## Available surfaces
 
 | Surface | Shipped implementation | Evidence and limit |
