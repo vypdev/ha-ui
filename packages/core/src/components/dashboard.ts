@@ -106,6 +106,7 @@ export class HaTile extends LitElement {
       box-shadow: inset 0 0 0 1px var(--_tile-accent);
     }
     .row {display: flex; align-items: center; flex: 1 1 auto; min-inline-size: 0;}
+    .surface[data-features] .row {margin-block-start: calc(-1 * var(--_border));}
     .main {
       position: relative; display: flex; align-items: center; flex: 1 1 auto; min-inline-size: 0;
       box-sizing: border-box; align-self: stretch; gap: 10px; padding-inline: max(0px, calc(10px - var(--_border)));
@@ -199,6 +200,7 @@ export class HaTile extends LitElement {
       --feature-height: var(--ha-space-9, 36px);
     }
     .features {display: block;}
+    .surface[data-features] .features {margin-block-end: calc(-1 * var(--_border));}
     .features::slotted(*) {margin: 0 12px 12px;}
     .features::slotted(vyp-ha-tile-features) {margin: 0;}
     @media (forced-colors: active) {.surface[data-selected] {border-color: Highlight;}}
@@ -236,6 +238,11 @@ export class HaTile extends LitElement {
       this.#bodyActions.cancelPress();
       this.#iconActions.cancelPress();
     }
+  };
+
+  #updateFeatures = (event: Event): void => {
+    const slot = event.target as HTMLSlotElement;
+    slot.parentElement?.toggleAttribute('data-features', slot.assignedElements().length > 0);
   };
 
   #request(kind: TileIntent['kind'], gesture?: TileGesture): void {
@@ -279,7 +286,7 @@ export class HaTile extends LitElement {
         </div>
         <slot class="inline-features" name="inline-features"></slot>
       </div>
-      <slot class="features"></slot>
+      <slot class="features" @slotchange=${this.#updateFeatures}></slot>
     </article>`;
   }
 }
@@ -299,6 +306,7 @@ export class HaTileFeatures extends LitElement {
       column-gap: calc(var(--column-gap, 8px) + 2 * var(--ha-space-3, 12px));
     }
     .grid::slotted(*) {box-sizing: border-box; min-inline-size: 0; margin: 0;}
+    .grid::slotted(vyp-ha-slider) {--control-slider-thickness: var(--feature-height, 42px);}
     .grid[data-two]::slotted(:nth-child(even)) {
       margin-inline-start: calc(-1 * (var(--ha-space-3, 12px) + var(--column-gap, 8px) / 2));
       padding-inline-start: calc(var(--ha-space-3, 12px) + var(--column-gap, 8px) / 2);

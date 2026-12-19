@@ -993,6 +993,10 @@ it('matches native mobile Tile feature row and illustrated choice geometry', asy
       expect(row.x).toBe(25);
       expect(row.width).toBe(width - 54);
       expect(row.height).toBe(60);
+      const tile = editor.querySelector('vyp-ha-tile')!.getBoundingClientRect();
+      const brightness = editor.querySelector('vyp-ha-tile-features vyp-ha-slider')!.getBoundingClientRect();
+      expect(brightness.height).toBe(42);
+      expect(brightness.y - tile.y).toBe(66);
       expect(radio.x).toBe(25);
       expect(radio.width).toBe(width - 54);
       expect(Math.abs(radio.y - (row.y + 124.5))).toBeLessThan(1);
