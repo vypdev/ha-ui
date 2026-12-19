@@ -1,0 +1,9 @@
+# Tile feature list: native structure and mobile geometry
+
+This increment for [#229](https://github.com/vypdev/ha-ui/issues/229) compares the authenticated Home Assistant Tile editor with the Sections example in installed Google Chrome. The native light-card draft was canceled. No private entity identifier, URL, or native screenshot is retained.
+
+At 412×828 in Spanish light/LTR, HA exposes five light feature choices: brightness, color, color temperature, favorite colors, and toggle. Its configuration stores an ordered `features` array, permits repeated types, and stores the color mode as `controls: hue`, `saturation`, or `hue_saturation`. Color and favorites open a nested feature editor. The kit example now uses the same list structure and menu choices, migrates its previous boolean feature drafts, and permits keyboard or pointer reordering. The preview composes the five feature types from Core controls.
+
+The native five-row stack uses 60 px rows at x=25 and width 358 px. The Add feature button starts 8 px below the last row, measures 141.43×32 px, and the feature-position group starts 24 px after it. In installed Chrome the kit matches those measurements at 412×828. At 390×723 and 412×514 its row step remains 60 px, the Add button remains 141.43×32 px, and there is no horizontal overflow. The browser test verifies the three viewport sizes, feature order and duplicates, nested color controls, preview composition, keyboard reordering, and YAML round trip.
+
+The preview's hue and temperature gradients, favorite swatches, and toggle are still qualitative approximations of the native Tile controls. The kit's example editor also handles a fixed catalog of sample entities. This receipt does not establish a full raster match, standalone reusable Tile feature editor, authenticated integration contexts, or real-device behavior. The separate one-pixel Chip focus issue [#87](https://github.com/vypdev/ha-ui/issues/87) remains deferred.

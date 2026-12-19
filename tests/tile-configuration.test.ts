@@ -9,8 +9,9 @@ describe('the Mosaico example code editor', () => {
     expect(parse({name: ''}).name).toBe('');
     expect(parse({name: ['entity', 'device']}).name).toEqual(['entity', 'device']);
     expect(parse({entity: null}).entity).toBeNull();
-    expect(parse({icon: 'mdi:flash', color: 'blue', tap: 'toggle', brightness: true, featurePosition: 'inline'})).toMatchObject({
-      icon: 'mdi:flash', color: 'blue', tap: 'toggle', brightness: true, featurePosition: 'inline',
+    expect(parse({icon: 'mdi:flash', color: 'blue', tap: 'toggle', features: [{type: 'light-brightness'}],
+      featurePosition: 'inline'})).toMatchObject({
+      icon: 'mdi:flash', color: 'blue', tap: 'toggle', features: [{type: 'light-brightness'}], featurePosition: 'inline',
     });
     expect(parse({color: '#012345'}).color).toBe('#012345');
   });
@@ -26,22 +27,39 @@ describe('the Mosaico example code editor', () => {
   });
 
   it('round-trips the cover feature and its inline placement', () => {
-    expect(parse({entity: 'cover.study', coverOpenClose: true, featurePosition: 'inline'})).toMatchObject({
-      entity: 'cover.study', coverOpenClose: true, featurePosition: 'inline',
+    expect(parse({entity: 'cover.study', features: [{type: 'cover-open-close'}], featurePosition: 'inline'})).toMatchObject({
+      entity: 'cover.study', features: [{type: 'cover-open-close'}], featurePosition: 'inline',
     });
   });
 
-  it('round-trips cover position independently and preserves feature order', () => {
-    const position = {entity: 'cover.study', coverPosition: true, featurePosition: 'inline'};
+  it('round-trips cover position independently and preserves feature order and duplicates', () => {
+    const position = {entity: 'cover.study', features: [{type: 'cover-position'}], featurePosition: 'inline'};
     expect(parse(position)).toMatchObject(position);
-    expect(parse(position)).not.toHaveProperty('coverOpenClose');
-    const both = {...position, coverOpenClose: true, firstCoverFeature: 'cover-position'};
+    const both = {...position, features: [{type: 'cover-position'}, {type: 'cover-open-close'}, {type: 'cover-position'}]};
     expect(parse(both)).toMatchObject(both);
-    expect(parse({coverPosition: false})).toMatchObject({coverPosition: false});
-    for (const invalid of [{coverPosition: true}, {entity: 'cover.study', coverPosition: 'yes'},
-      {...position, firstCoverFeature: 'cover-open-close'}, {...both, firstCoverFeature: 'none'}]) {
-      expect(() => parse(invalid)).toThrow('Invalid tile configuration');
+    for (const invalid of [{features: [{type: 'cover-position'}]}, {entity: 'cover.study', features: [{type: 'cover-position', controls: 'hue'}]},
+      {...both, features: [{type: 'cover-open-close'}, {type: 'missing'}]}]) {
+      expect(() => parse(invalid)).toThrow();
     }
+  });
+
+  it('accepts the native light feature list with color control modes and repeated entries', () => {
+    const features = [{type: 'light-color', controls: 'hue_saturation'}, {type: 'light-color'},
+      {type: 'light-color-temp'}, {type: 'light-color-favorites'}, {type: 'toggle'}, {type: 'light-brightness'}];
+    expect(parse({features}).features).toEqual(features);
+    expect(() => parse({features: [{type: 'light-color', controls: 'invalid'}]})).toThrow();
+    expect(() => parse({features: [{type: 'light-brightness', controls: 'hue'}]})).toThrow();
+    expect(() => parse({features: Array.from({length: 17}, () => ({type: 'toggle'}))})).toThrow();
+  });
+
+  it('migrates saved boolean feature drafts without losing cover order', () => {
+    const {features: _features, ...legacy} = initialConfiguration;
+    expect(readTileConfiguration({...legacy, brightness: true}, 'en').features).toEqual([{type: 'light-brightness'}]);
+    expect(readTileConfiguration({...legacy, entity: 'cover.study', coverOpenClose: true, coverPosition: true,
+      firstCoverFeature: 'cover-position'}, 'en').features).toEqual([
+      {type: 'cover-position'}, {type: 'cover-open-close'},
+    ]);
+    expect(() => readTileConfiguration({...legacy, brightness: true, coverPosition: true}, 'en')).toThrow();
   });
 
   it('round-trips both forms of the timestamp format and ordered state content', () => {
@@ -59,11 +77,13 @@ describe('the Mosaico example code editor', () => {
     {name: '\uD800'}, {name: 'x'.repeat(101)}, {name: '\u0000'},
     {icon: 'mdi:missing'}, {color: 'not-a-color'}, {color: undefined},
     {showEntityPicture: 'true'}, {hideState: 0}, {vertical: null}, {tap: 'restart'}, {iconTap: null},
-    {entity: 'sensor.power', tap: 'toggle'}, {entity: 'sensor.power', brightness: true}, {brightness: 'yes'},
+    {entity: 'sensor.power', tap: 'toggle'}, {entity: 'sensor.power', features: [{type: 'light-brightness'}]},
+    {features: 'yes'}, {features: [{type: 'missing'}]}, {features: [{type: 'light-color', unexpected: true}]},
     {entity: 'sensor.power', iconDoubleTap: 'toggle'}, {hold: null},
     {state_content: ['state', 'state']}, {state_content: ['invalid']}, {state_content: null}, {time_format: 'yesterday'},
-    {featurePosition: 'top'}, {featurePosition: 'inline'}, {featurePosition: 'inline', vertical: true, brightness: true},
-    {coverOpenClose: true}, {entity: 'cover.study', coverOpenClose: 'yes'},
+    {featurePosition: 'top'}, {featurePosition: 'inline'}, {featurePosition: 'inline', vertical: true,
+      features: [{type: 'light-brightness'}]},
+    {features: [{type: 'cover-open-close'}]}, {entity: 'cover.study', features: [{type: 'light-color'}]},
   ])('rejects unsupported field values %j', patch => {
     expect(() => parse(patch)).toThrow();
   });
