@@ -187,7 +187,7 @@ export class HaDateField extends LitElement {
     if (this.#picker === null || !this.isConnected) return;
     if (!this.#modal.opened) {
       this.#modal.show(this.shadowRoot!.querySelector('.control')!, dialog!, dialog!.querySelector('.surface')!);
-      if (this.#modal.opened) dialog!.focus({preventScroll: true});
+      dialog!.focus({preventScroll: true});
     }
     if (!this.#modal.opened || !this.#focusDay) return;
     this.#focusDay = false;
