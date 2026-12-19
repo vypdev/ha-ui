@@ -26,7 +26,7 @@ All nine families are implemented in Core and mapped by the four framework adapt
 | Toast | [Toast](toast-contract.md) | The installed cohort recorded 30 exact original frames and recovery/dismissal journeys; final-candidate whole-page acceptance is separate. |
 | Progress | [Progress](progress-contract.md) | The exact production Core archive matches the pinned HA bar in 1,408 full-fixture browser pairs, including the agreed Chrome mobile viewports. RTL edge containment intentionally avoids the original's scroll overflow; newer frontend and physical-device acceptance remain separate. |
 | Data table | [Data table](data-table-contract.md) | Sorting, grouping and selection are implemented; the registry list participates in the 180-pair page comparison. |
-| Search, filters and actions | [Search/filter/actions](search-filters-contract.md) | Adaptive controls are implemented and the registry list participates in the page comparison; picker-specific raster differences remain in #95. |
+| Search, filters and actions | [Search/filter/actions](search-filters-contract.md) | Adaptive controls are implemented and the registry list participates in the page comparison; whole-page raster remains nonexact in some profiles. |
 
 ## Visual and interaction checks
 
@@ -74,7 +74,7 @@ The [installed-Chrome receipt](evidence/ha-ingress-production-candidate-202612.j
 ## Remaining gates
 
 1. Retain the [#87](https://github.com/vypdev/ha-ui/issues/87) Assist Chip pixel as deferred. Keep the date-range calendar antialiasing and any other nonexact whole-page comparisons visible in the evidence instead of reporting universal pixel parity.
-2. Obtain independent Gateway and Domus acceptance records for the current candidate ID. Those app acceptances are handled separately by the user. Physical mobile devices and VoiceOver are deferred; Chrome's 390 × 723, 412 × 828 and 412 × 514 viewports are the current mobile check.
+2. Obtain independent Gateway and Domus acceptance records for the current candidate ID. Those app acceptances are handled separately by the user. Physical mobile devices are deferred; Chrome's 390 × 723, 412 × 828 and 412 × 514 viewports are the current mobile check.
 3. Publish stable npm only after both external acceptances match the production candidate ID. Reconcile the older `v0.1.0` tag, then verify all five npm `latest` tags, make the GitHub Release visible, and deploy the public Storybook from the accepted revision. A successful CI run alone does not publish the package.
 
 ## Release identity
