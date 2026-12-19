@@ -54,6 +54,23 @@ test('radio groups normalize bounded card columns and inert option descriptions'
   ...[null,1,[]].map(option=>({options:[option]})),{options:Array(257).fill({label:'One',value:1})},
   ...[{extra:true},{[Symbol('extra')]:true},{'4294967295':true}].map(extra=>({options:Object.assign(options.slice(),extra)}))])invalid(()=>group(patch));
 });
+test('illustrated radio choices keep bounded light and dark images separate from form values',()=>{
+ const state=group({appearance:'illustrated',columns:2,theme:'dark',options:[
+  {label:'Below',value:'bottom',description:'Stacked features',image:{src:'/bottom.svg',src_dark:'/bottom-dark.svg',flip_rtl:true}},
+  {label:'Inline',value:'inline',image:'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22/%3E'},
+ ]});
+ expect(state).toMatchObject({appearance:'illustrated',columns:2,theme:'dark'});
+ expect(state.options[0].image).toEqual({src:'/bottom.svg',src_dark:'/bottom-dark.svg',flip_rtl:true});
+ expect(state.options[1].image?.src).toMatch(/^data:image\/svg\+xml,/u);
+ expect(Object.isFrozen(state.options[0].image)).toBe(true);
+ expect(radioGroupEntries('bottom',state)).toEqual(['bottom']);
+ for(const patch of [
+  {theme:'dark'}, {appearance:'cards',theme:'light'}, {appearance:'illustrated',theme:'system'},
+  {options:[{label:'No',value:'no',image:'/image.svg'}]},
+  ...['javascript:alert(1)','file:///private/image.svg','data:text/html,hi',''].map(image=>({appearance:'illustrated',options:[{label:'No',value:'no',image}]})),
+  ...[{src:'/image.svg',src_dark:'javascript:alert(1)'},{src:'/image.svg',flip_rtl:'yes'},{src:'/image.svg',extra:true}].map(image=>({appearance:'illustrated',options:[{label:'No',value:'no',image}]})),
+ ])invalid(()=>group(patch));
+});
 test('one scalar value preserves false, zero, strings and null while rejecting arrays/coercion',()=>{
  for(const value of [false,true,0,-1,'', 'literal\n<script>',null])expect(radioSelection(value)).toBe(value);for(const value of [[],[1],{},NaN,Infinity,undefined,()=>1,'\ud800'])invalid(()=>radioSelection(value));
 });

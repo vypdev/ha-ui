@@ -50,6 +50,7 @@ interface ExampleModel {
   readonly invalidCode: boolean;
   readonly groups: typeof closedTileGroups;
   readonly actionMenuOpen: boolean;
+  readonly featureMenuOpen: boolean;
   readonly preview: TilePreview;
   readonly dashboard: TilePreview;
   readonly nextRule: number;
@@ -89,7 +90,7 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
   const preview = availability && availability !== 'available' ? {...defaultPreview, availability} : defaultPreview;
   const original: TileDraft = {config, size: args.double ? recommendation.size : null, visibility: []};
   const controls: ExampleModel = {saved: original, draft: original, open: false, codeText: null, invalidCode: false,
-    groups: closedTileGroups, actionMenuOpen: false, preview, dashboard: preview, nextRule:1};
+    groups: closedTileGroups, actionMenuOpen: false, featureMenuOpen: false, preview, dashboard: preview, nextRule:1};
   const environment = tileVisibilityEnvironment();
   const readingsFor = (draft: TileDraft, preview: TilePreview) => {
     const readings = tileVisibilityReadings(preview);
@@ -110,7 +111,8 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
     const invalidVisibility = evaluateTileVisibility(draft.visibility, previewReadings, viewer, previewServer) === 'invalid';
     const dashboardVisible = open || evaluateTileVisibility(saved.visibility, readingsFor(saved, model.dashboard), viewer, dashboardServer) === 'visible';
     const edit = (patch: Partial<TileConfiguration>) => {
-      update({...model, actionMenuOpen: false, draft: {...draft, config: {...draft.config, ...patch}}, codeText: null, invalidCode: false});
+      update({...model, actionMenuOpen: false, featureMenuOpen: false,
+        draft: {...draft, config: {...draft.config, ...patch}}, codeText: null, invalidCode: false});
     };
     const onRequest = (event: SectionCardEditorEvent) => {
       const {detail} = event;
@@ -170,7 +172,7 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
         @ha-press-request=${(event: Event) => {
           // Pointer activation in Safari does not necessarily focus the launcher.
           (event.currentTarget as HTMLElement).focus({preventScroll: true});
-          update({...model, draft: saved, open: true, groups: closedTileGroups, actionMenuOpen: false,
+          update({...model, draft: saved, open: true, groups: closedTileGroups, actionMenuOpen: false, featureMenuOpen: false,
             preview: {...model.dashboard, showInfo: false}});
         }}></vyp-ha-button>
       <vyp-ha-section-card-editor
@@ -187,6 +189,7 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11,18H13V16H11V18M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,6A4,4 0 0,0 8,10H10A2,2 0 0,1 12,8A2,2 0 0,1 14,10C14,12 11,11.75 11,15H13C13,12.75 16,12.5 16,10A4,4 0 0,0 12,6Z"/></svg>
         </a>
         ${renderTileConfiguration({config: draft.config, locale, groups: model.groups, actionMenuOpen: model.actionMenuOpen,
+          featureMenuOpen: model.featureMenuOpen, setFeatureMenuOpen: featureMenuOpen => update({...model, featureMenuOpen}), theme,
           setActionMenuOpen: actionMenuOpen => update({...model, actionMenuOpen}), update: edit,
           expand: (group, expanded) => update({...model, groups: {...model.groups, [group]: expanded}})})}
         ${renderTileVisibility({locale, rules:draft.visibility, readings:previewReadings, viewer, evaluateServer:previewServer, freshId:'rule-' + model.nextRule,

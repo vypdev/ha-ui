@@ -475,3 +475,145 @@ Complete strict checks, existing progress scenarios, the new installed case and 
 ### 20. References and decisions
 
 Reference Home Assistant Core 2026.12.1 and frontend 20261125.5 at commit `da96e343e71a4b6eebcff664a3e6b1eedcc91d48`, Web Awesome version 3.14.0-ha.2 and source blob `734f1146cb81d14b9cca9002e8beca7830b72562`. The unmodified original defines placement, including its RTL behavior. Containment protects the embedding application's layout.
+
+## Proposed change: Add HA-style illustrated choices for Tile feature editing
+
+- Status: Draft
+- Catalog capability: shared-ui-foundation
+
+### 1. Executive summary
+
+This update adds an HA-style illustrated choice control to the shared native UI kit and a Tile editor consuming example. The retained owner remains `specs/native-ui-kit.md` at immutable revision `3f9fcf665ebc9297252ffab803af9abf9f1551c8`; this delta does not replace its existing contract or cases. Full Tile parity acceptance remains in issue #229.
+
+### 2. Problem, current behavior, and evidence
+
+The issue describes a Tile feature editor reference with a brightness switch and feature-position combo box, while Home Assistant uses an Add feature menu, a removable feature row, and illustrated Bottom/Inline choices. It reports that at 412×828 the native brightness form measures 683.49 CSS px versus 504.5 CSS px in the packed reference. Current RadioGroup card options do not accept illustrations. The broader visual qualification and current native Chrome measurements at 390×723, 412×828, and 412×514 remain with #229. These measurements and current-behavior claims come from the issue narrative; selected-source implementation evidence was not inspected.
+
+### 3. Actors, surfaces, and terminology
+
+The shared control is a controlled, exclusive choice control implemented in Core and exposed through thin React, Vue, Angular, and Svelte bindings. It is intended for third-party applications that need HA-style visual choices without copying private Home Assistant internals or replacing accessible controls with ad hoc markup. The Tile editor is a native-kit reference consuming example; the application owns its draft state, and entity data stays inert.
+
+### 4. Goals, non-goals, and fixed invariants
+
+Goals are to provide labelled illustrated choices with descriptions and optional light and dark images, native SelectBox geometry and behavior, RTL support, disabled states, and keyboard interaction; and to demonstrate the control in a Tile editor with an Add feature menu, removable feature row, and illustrated Bottom/Inline selector. Selection is exclusive only. This extends the shared radio-group family; it does not add multiple selection.
+
+The consuming application supplies the active light or dark appearance explicitly and may update it while the control is mounted. In dark appearance, use `src_dark` when available; otherwise reuse the single supplied image. Do not query private Home Assistant theme state. Images are decorative and have empty alternative text. If an optional image is absent or fails to load, hide it while keeping the label, description, selection control, and usable card visible.
+
+Expose one radio-group label and named radio options. Keep each option's label and description available to assistive technology. Use native radio semantics with arrow keys and Space; announce an accepted selection through control state. A canceled or stale request retains the prior accepted value. A disabled whole control leaves the tab order and does not request selection. A disabled option is skipped during keyboard selection. If an accepted value becomes disabled, keep it visibly selected with disabled styling until the application supplies another accepted value; do not silently select another option or submit the disabled value as a form entry.
+
+The Tile editor remains a consuming reference example, and #229 retains full Tile parity acceptance.
+
+| Requirement | Behavior |
+| --- | --- |
+| HAUI-I231-R1 | Provide a reusable controlled illustrated choice control in Core and React, Vue, Angular, and Svelte bindings, supporting exclusive selection, labels, descriptions, optional light and dark images, native SelectBox geometry and behavior, RTL, disabled states, and keyboard interaction. |
+| HAUI-I231-R2 | Provide a Tile editor consuming example with application-owned draft state, an Add feature menu, a removable feature row, and illustrated Bottom and Inline choices. |
+
+### 5. Current versus proposed product journey
+
+Today, the native-kit Tile editor reference presents feature position as a combo box alongside a brightness switch. The proposed reference adds an “Add feature” menu, a removable feature row, and illustrated “Bottom” and “Inline” choices. At 412×828, the issue reports a 683.49 CSS px native brightness form versus a 504.5 CSS px packed reference. These measurements motivate the delta; full Tile parity and the broader visual qualification remain in issue #229.
+
+An application opens the Tile editor and owns the draft. It adds a feature from the menu, changes its placement using the illustrated exclusive choices, and removes the feature from its row. The shared control exposes accepted selection state; the consuming application decides whether and when to apply edits. Entity data remains inert. The consuming reference is exercised at 390×723, 412×828, and 412×514.
+
+### 6. Functional behavior and state model
+
+Extend the shared radio-group family with a controlled illustrated choice control in Core and thin React, Vue, Angular, and Svelte bindings. Options have a label, description, and optional light and dark images. Selection is exclusive. Match native SelectBox geometry and selection, disabled, keyboard, and RTL behavior.
+
+The application supplies the accepted value and active light or dark appearance, and may update appearance while the control is mounted. In dark appearance, use `src_dark` when available; otherwise use the single supplied image. Images are decorative and have empty alternative text. If an image is missing or fails to load, hide it and keep the label, description, selection control, and usable card visible.
+
+Expose one radio-group label and named radio options. Keep each option’s label and description available to assistive technology. Use native radio semantics, arrow keys, and Space. Reflect and announce only the accepted selection. A canceled or stale request retains the prior accepted value. A disabled whole control leaves the tab order and does not request selection; a disabled option is skipped during keyboard selection. If the accepted value becomes disabled, keep it visibly selected with disabled styling until the application supplies another accepted value. Do not silently select another option or submit the disabled value as a form entry.
+
+The Tile consuming example composes shared components for its Add feature menu and removable feature row, and uses the illustrated control for Bottom and Inline placement. The application owns the draft and applies accepted edits. Keep full Tile parity acceptance in #229. The shared-control behavior and bindings are verified by HAUI-NativeKit-I231-C001; the consuming form and its three viewport sizes are verified by HAUI-NativeKit-I231-C002.
+
+### 7. User-facing configuration
+
+The consuming application configures the option set, labels, descriptions, optional light and dark image sources, controlled accepted value, disabled states, and active appearance. The control does not infer private Home Assistant theme state. The application can update appearance without remounting. In dark appearance, prefer the dark source when provided and fall back to the single image otherwise. Image failure does not disable or remove an option. Tile placement offers the exclusive Bottom and Inline choices; draft ownership and application remain with the consuming application.
+
+### 8. Clean Architecture design
+
+Add illustrated choices to the existing shared radio-group capability: Core owns reusable selection semantics and the framework bindings remain thin adapters for React, Vue, Angular, and Svelte. Keep accepted-value state controlled by the consumer. Appearance, option content, and disabled state enter through the public control contract; selection requests return to the consumer, which accepts or cancels them. Keep entity data inert.
+
+The native-kit Tile editor is a consuming reference, not a second owner of selection policy. Compose the shared control with shared menu and removable-row components, while the application owns draft state and applies accepted edits. Preserve the existing native-kit contract and cases; this is an additive delta to `specs/native-ui-kit.md`.
+
+### 9. UI/UX and content contract
+
+The control presents one labeled radio group of exclusive illustrated choices. Each option exposes its label and description to assistive technology; its image is decorative and has empty alternative text. Use native radio semantics, arrow keys, and Space. Keep the control controlled: user interaction requests a selection, while the application-provided value remains authoritative. If a request is canceled or stale, retain the previously accepted value. Apply native SelectBox geometry and behavior, including RTL layout and visible focus and disabled states. An absent or failed image is hidden while the label, description, selection control, and usable card remain visible. In light appearance, use the light image; in dark appearance, use `src_dark` when supplied and otherwise reuse the single image. The consuming application supplies and may update appearance while the control is mounted; do not read private Home Assistant theme state. A disabled whole control leaves the tab order and does not request selection. A disabled option is skipped during keyboard selection. If an accepted value becomes disabled, keep it visibly selected with disabled styling until the application provides another accepted value; do not silently select another option or submit the disabled value as a form entry. These refinements belong to the retained native-kit contract and the new shared-control case, HAUI-NativeKit-I231-C001.
+
+The Tile reference consuming form uses application-owned draft state, an Add feature menu, a removable feature row, and illustrated Bottom and Inline choices in place of the feature-position combo box. The consuming form should be evaluated at 390×723, 412×828, and 412×514. Its broader visual parity remains governed by issue #229. The reference composition is covered by HAUI-NativeKit-I231-C002.
+
+### 10. Failure, recovery, and cleanup
+
+If an image is missing or fails to load, hide it without breaking the option card or obscuring its accessible label and description. A stale or canceled controlled-selection request leaves the last accepted value intact. The application remains responsible for draft updates and recovery in the Tile reference; removing a feature row or changing its position must not transfer draft ownership to the shared control. Do not silently replace an accepted option that becomes disabled.
+
+### 11. Security, permissions, and privacy
+
+Keep entity data inert in the Tile reference and leave draft ownership with the consuming application. The control receives the active appearance explicitly and must not query private Home Assistant theme state. Decorative images carry no alternative text; labels and descriptions remain exposed through the radio group and named options.
+
+### 12. Observability and operational UX
+
+Selection feedback is the accepted controlled value rendered by the radio state. Preserve the prior accepted value when an interaction request is canceled or stale. Image failure is handled locally by hiding the image while retaining a usable choice. No additional operational telemetry is required by this delta.
+
+### 13. Compatibility, migration, rollout, and rollback
+
+Publish the reusable illustrated choice control in Core and the React, Vue, Angular, and Svelte bindings as thin adapters. The Tile editor remains a native-kit reference consuming example; full Tile parity acceptance stays with #229. This is an exclusive-selection extension of the shared radio-group family, not a multiple-selection control. The immutable retained owner remains `specs/native-ui-kit.md`; this delta adds the controlled illustrated-choice contract and consuming example.
+
+### 14. Testing strategy and numeric budget
+
+Count the two supplied cases: one shared-control case and one Tile reference case, for a total of two. Check that the shared control exposes exclusive selection, labels and descriptions, optional light and dark imagery, RTL, disabled behavior, keyboard interaction, and bindings for React, Vue, Angular, and Svelte. Check the Tile reference at 390×723, 412×828, and 412×514, including app-owned draft state, the Add feature menu, a removable feature row, and illustrated Bottom/Inline choices. Full Tile parity acceptance remains in #229.
+
+| Area | Minimum distinct cases | Behaviors/risks covered |
+|---|---:|---|
+| shared control | 1 | Observable scenarios in the case inventory. |
+| Tile reference | 1 | Observable scenarios in the case inventory. |
+| Total | 2 | Distinct inventory cases; repeated executions do not add cases. |
+
+| Case ID | Area | Requirements | Scenario |
+| --- | --- | --- | --- |
+| HAUI-NativeKit-I231-C001 | shared control | HAUI-I231-R1 | Verify Core selection, images, theme, RTL, disabled and keyboard behavior, and the React, Vue, Angular, and Svelte bindings. |
+| HAUI-NativeKit-I231-C002 | Tile reference | HAUI-I231-R1, HAUI-I231-R2 | Verify the Tile consuming form at 390×723, 412×828, and 412×514 with the application owning the draft, Add feature menu, removable feature row, and illustrated Bottom/Inline selector. Keep full Tile parity acceptance in #229. |
+
+### 15. Documentation and discoverability
+
+Update the owning `specs/native-ui-kit.md` with the reusable illustrated choice control and its Tile consuming example. The Tile editor remains a native-kit reference example; #229 retains full Tile parity acceptance. Keep entity data inert and draft state application-owned. Expose one radio-group label and named radio options; labels and descriptions remain available to assistive technology, while images are decorative. The consuming application supplies and can update light or dark appearance. In dark appearance, use `src_dark` when available and otherwise reuse the supplied image. If an image is missing or fails to load, hide it while keeping the card and its usable controls visible. Whole-control disabled state removes it from tab order; disabled options are skipped for keyboard selection. If an accepted value becomes disabled, keep it visibly selected with disabled styling until the application provides another accepted value; do not silently select a replacement or submit the disabled value. A canceled or stale request retains the prior accepted value. The specification provides format, consistency, and reciprocal ownership outcomes in its publication constraints; concrete verification invocation remains unverified.
+
+| Path | Change |
+| --- | --- |
+| specs/native-ui-kit.md | update |
+
+[specs/native-ui-kit.md](native-ui-kit.md)
+
+### 16. Acceptance scenarios
+
+Verify the shared control in Core and the React, Vue, Angular, and Svelte bindings. Exercise exclusive selection, labels and descriptions, optional light and dark images, appearance changes while mounted, RTL, disabled control and option behavior, and radio keyboard interaction using arrow keys and Space. Confirm accepted selection is reflected in control state, while canceled or stale requests retain the prior accepted value. Confirm absent or failed decorative images do not hide the label, description, selection control, or usable card.
+
+Verify the Tile reference form at 390×723, 412×828, and 412×514. Confirm the application owns draft state, an Add feature menu is available, a feature row can be removed, and the feature-position selector presents illustrated Bottom and Inline choices. Keep full Tile parity acceptance in #229.
+
+### 17. Requirements traceability
+
+`HAUI-I231-R1` is exercised by the shared-control behavior and by the Tile reference’s illustrated selector. `HAUI-I231-R2` is exercised by the Tile reference behavior covering application-owned draft state, the Add feature menu, removable feature row, and illustrated Bottom/Inline choices. The two supplied cases jointly cover both requirements; the shared-control case covers R1, and the Tile reference case covers R1 and R2.
+
+| Requirement | Cases |
+|---|---|
+| HAUI-I231-R1 | HAUI-NativeKit-I231-C001, HAUI-NativeKit-I231-C002 |
+| HAUI-I231-R2 | HAUI-NativeKit-I231-C002 |
+
+### 18. Implementation sequence
+
+1. Extend the shared radio-group family with a controlled illustrated choice contract in Core, then expose it through the React, Vue, Angular, and Svelte bindings. Preserve exclusive accepted-value state and native SelectBox geometry, selection, disabled, and keyboard behavior. Keep the application responsible for accepted values and draft state; do not make the control or Tile example own entity data.
+2. Add focused shared-control coverage for labels, descriptions, optional light and dark decorative images, explicit appearance changes, RTL, whole-control and option disabled behavior, keyboard selection, canceled or stale requests, and all four bindings. Confirm a missing or failed image leaves the option usable and its text available, and that disabled accepted values remain visibly selected until the application supplies another value.
+3. Compose the Tile reference example from shared components: an Add feature menu, removable feature row, and illustrated Bottom/Inline selector. Keep draft state application-owned and exercise the consuming form at 390×723, 412×828, and 412×514. Retain the current owner and its acceptance cases; full Tile parity and the broader visual qualification remain with issue #229.
+4. Check the specification’s requirement-to-case mappings and consistency with its owner and generated catalog view. The concrete invocation and prerequisites for the SDK specification/catalog validation remain unverified in this selected source view. Do not treat a declared command or structural inventory counts as proof that validation ran or that behavior is accepted.
+
+### 19. Definition of Done
+
+- [ ] The controlled illustrated choice control provides exclusive selection in Core and React, Vue, Angular, and Svelte bindings, with labels, descriptions, optional light/dark images, native SelectBox geometry and behavior, explicit appearance updates, RTL, disabled states, and keyboard interaction.
+- [ ] Missing or failed decorative images do not remove or disable an option. The radio group and options expose accessible names and descriptions; arrow keys and Space follow native radio behavior. Canceled or stale requests retain the prior accepted value. A disabled whole control leaves the tab order; a disabled option is skipped; an already accepted value that becomes disabled stays visibly selected until the application provides another accepted value, and is not submitted as a form entry.
+- [ ] The Tile reference consuming example keeps draft state with the application and provides the Add feature menu, removable feature row, and illustrated Bottom/Inline selector at 390×723, 412×828, and 412×514. Full Tile parity acceptance remains in issue #229.
+- [ ] `HAUI-NativeKit-I231-C001` and `HAUI-NativeKit-I231-C002` have concrete acceptance evidence and reciprocal mappings to the requirements they exercise. Existing owner requirements and cases remain authoritative; inventory counts and mappings establish structural consistency only, not behavioral completeness or executed acceptance.
+- [ ] The specification satisfies the required format; internal and cross-document consistency is checked; reciprocal catalog ownership, paths, and evidence agree with the generated view. The concrete invocation and prerequisites for SDK specification/catalog validation remain unverified in this selected source view; no unverified invocation is a required step.
+
+### 20. References and decisions
+
+- Issue: https://github.com/vypdev/ha-ui/issues/231. This delta updates the immutable selected owner at `specs/native-ui-kit.md`, revision `3f9fcf665ebc9297252ffab803af9abf9f1551c8`; the existing owner and its cases remain authoritative.
+- Related issue: https://github.com/vypdev/ha-ui/issues/229 owns full Tile parity acceptance and the broader visual qualification.
+- Decisions: add exclusive illustrated choices to the shared radio-group family; publish the control through Core and the four framework bindings; require the consuming application to provide and update light/dark appearance explicitly; use `src_dark` when available in dark appearance and otherwise reuse the single image. Images are decorative, with empty alternative text. The application owns the Tile draft and accepted selection. Keep entity data inert and do not query private Home Assistant theme state.
+- Follow-up outside this delta: complete the full Tile parity acceptance in issue #229.

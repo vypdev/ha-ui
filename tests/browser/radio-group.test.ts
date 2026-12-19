@@ -32,7 +32,7 @@ test('unhandled and canceled attempts retain accepted selection and current form
  const {group,form}=await mount();group.value=false;await settled(group);radios(group)[1].click();expect(group.value).toBe(false);expect(radios(group).map(radio=>radio.checked)).toEqual([true,false,false]);const cancel=(event:RadioValueEvent)=>event.preventDefault();group.addEventListener('ha-radio-group-request',cancel);radios(group)[2].click();expect(group.value).toBe(false);expect(entries(form)).toEqual([['mode','false']]);group.removeEventListener('ha-radio-group-request',cancel);group.value='all';expect(entries(form)).toEqual([['mode','all']]);
 });
 test('required, unavailable, custom errors and disabled recovery preserve explicit accepted values',async()=>{
- const {group,form}=await mount({required:true,requiredMessage:'Elige una opción.'});group.addEventListener('invalid',event=>event.preventDefault());expect(group.willValidate).toBe(true);expect(group.checkValidity()).toBe(false);await settled(group);expect(group.validationMessage).toBe('Elige una opción.');group.value=1;expect(group.checkValidity()).toBe(true);group.state=state({required:true,options:[{label:'Off',value:false},{label:'Mentions only',value:1,disabled:true},{label:'All updates',value:'all'}]});await settled(group);expect(group.value).toBe(1);expect(group.validity.customError).toBe(true);expect(radios(group).some(radio=>radio.checked)).toBe(false);expect(entries(form)).toEqual([]);accept(group);group.focus();await userEvent.keyboard('{ArrowRight}');await settled(group);expect(group.value).toBe('all');expect(group.checkValidity()).toBe(true);group.setCustomValidity('Review');expect(group.reportValidity()).toBe(false);group.setCustomValidity('');expect(group.validationMessage).toBe('');group.state=state({options:[]});await settled(group);expect(group.shadowRoot!.querySelector('[role=status]')!.textContent).toBe('No options available.');group.focus();group.blur();expect(group.validity.customError).toBe(true);
+ const {group,form}=await mount({required:true,requiredMessage:'Elige una opción.'});group.addEventListener('invalid',event=>event.preventDefault());expect(group.willValidate).toBe(true);expect(group.checkValidity()).toBe(false);await settled(group);expect(group.validationMessage).toBe('Elige una opción.');group.value=1;expect(group.checkValidity()).toBe(true);group.state=state({required:true,options:[{label:'Off',value:false},{label:'Mentions only',value:1,disabled:true},{label:'All updates',value:'all'}]});await settled(group);expect(group.value).toBe(1);expect(group.validity.customError).toBe(true);expect(radios(group).filter(radio=>radio.checked)).toEqual([radios(group)[1]]);expect(input(radios(group)[1]).disabled).toBe(true);expect(entries(form)).toEqual([]);accept(group);group.focus();await userEvent.keyboard('{ArrowRight}');await settled(group);expect(group.value).toBe('all');expect(group.checkValidity()).toBe(true);group.setCustomValidity('Review');expect(group.reportValidity()).toBe(false);group.setCustomValidity('');expect(group.validationMessage).toBe('');group.state=state({options:[]});await settled(group);expect(group.shadowRoot!.querySelector('[role=status]')!.textContent).toBe('No options available.');group.focus();group.blur();expect(group.validity.customError).toBe(true);
 });
 test('disabled and fieldset-first-legend paths gate all children and restore one form entry',async()=>{
  const {group,form}=await mount();group.value='all';group.disabled=true;group.disabled=true;await settled(group);expect(radios(group).every(radio=>input(radio).disabled)).toBe(true);expect(radios(group).map(radio=>radio.checked)).toEqual([false,false,true]);expect(group.willValidate).toBe(false);expect(entries(form)).toEqual([]);group.disabled=false;const fieldset=document.createElement('fieldset'),legend=document.createElement('legend');form.append(fieldset);fieldset.append(legend,group);fieldset.disabled=true;await settled(group);expect(radios(group).every(radio=>input(radio).disabled)).toBe(true);expect(radios(group).map(radio=>radio.checked)).toEqual([false,false,true]);legend.append(group);await settled(group);expect(radios(group).every(radio=>!input(radio).disabled)).toBe(true);expect(entries(form)).toEqual([['mode','all']]);
@@ -73,6 +73,34 @@ test('option cards preserve accessible description, layout, native activation an
  group.state=state({options});await settled(group);expect(customary.shadowRoot!.activeElement).toBe(input(customary));
  expect(entries(form)).toEqual([['mode','customary']]);form.reset();await settled(group);expect(entries(form)).toEqual([['mode','metric']]);
  group.state=state({appearance:'cards',options:[]});await settled(group);expect(group.shadowRoot!.querySelector('[role=status]')!.textContent).toBe('No options available.');
+});
+test('illustrated cards follow supplied appearance and RTL, recover from image failure, and retain a disabled selection',async()=>{
+ const picture=(fill:string)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="94" height="48"><rect width="94" height="48" fill="${fill}"/></svg>`);
+ const light=picture('white'),dark=picture('black');
+ const options=[{label:'Bottom',value:'bottom',description:'Stacked features',image:{src:light,src_dark:dark,flip_rtl:true}},
+  {label:'Inline',value:'inline',description:'Two columns',image:light}];
+ const {group,form}=await mount({appearance:'illustrated',columns:2,theme:'light',options});group.style.width='396px';group.value='bottom';accept(group);await settled(group);
+ const [bottom,inline]=radios(group),grid=group.shadowRoot!.querySelector('[part=radios]')!;
+ expect(getComputedStyle(grid).gridTemplateColumns).toBe('192px 192px');
+ await expect.element(page.getByRole('radio',{name:'Bottom',exact:true})).toHaveAccessibleDescription('Stacked features');
+ expect(bottom.shadowRoot!.querySelector<HTMLImageElement>('img[part=image]')?.src).toBe(light);
+ expect(bottom.shadowRoot!.querySelector('img')?.getAttribute('alt')).toBe('');
+ group.state=state({appearance:'illustrated',columns:2,theme:'dark',options});group.dir='rtl';await settled(group);
+ const image=bottom.shadowRoot!.querySelector<HTMLImageElement>('img[part=image]')!;
+ expect(image.src).toBe(dark);expect(getComputedStyle(image).transform).toMatch(/matrix\(-1,/u);
+ inline.click();await settled(group);expect(group.value).toBe('inline');expect(entries(form)).toEqual([['mode','inline']]);
+ group.value='bottom';group.state=state({appearance:'illustrated',columns:2,theme:'dark',options:[{...options[0],disabled:true},options[1]]});await settled(group);
+ expect(bottom.checked).toBe(true);expect(input(bottom).disabled).toBe(true);expect(entries(form)).toEqual([]);
+ group.state=state({appearance:'illustrated',columns:2,options:[{label:'Bottom',value:'bottom'},options[1]]});await settled(group);
+ expect(bottom.shadowRoot!.querySelector('img')).toBeNull();
+ group.state=state({appearance:'illustrated',columns:2,options:[{label:'Bottom',value:'bottom',image:'/missing.svg'},options[1]]});await settled(group);
+ const stale=bottom.shadowRoot!.querySelector('img')!;
+ bottom._imageSrc=light;
+ stale.dispatchEvent(new Event('error'));await bottom.updateComplete;
+ expect(bottom.shadowRoot!.querySelector<HTMLImageElement>('img')?.src).toBe(light);
+ group.state=state({appearance:'illustrated',columns:2,options:[{label:'Bottom',value:'bottom',image:'/missing.svg'},options[1]]});await settled(group);
+ bottom.shadowRoot!.querySelector('img')!.dispatchEvent(new Event('error'));await bottom.updateComplete;
+ expect(bottom.shadowRoot!.querySelector('img')).toBeNull();expect(bottom.shadowRoot!.querySelector('.label')!.textContent).toBe('Bottom');
 });
 test('malformed name attributes roll back atomically before form serialization',async()=>{
  const {group}=await mount(),errors:unknown[]=[],capture=(event:ErrorEvent)=>{event.preventDefault();errors.push(event.error);};window.addEventListener('error',capture);

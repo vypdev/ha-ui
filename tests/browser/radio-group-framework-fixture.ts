@@ -32,6 +32,17 @@ export function radioGroupAdapterCases(mount:(target:HTMLElement,options:RadioGr
  test('required and reset proposals wait for the application model',async()=>{
   registerRadioGroup();const change=vi.fn(),{host,update}=await attach({state:radioGroupModel({required:true}),value:null,defaultValue:false,onValueChange:change});await settle();host.addEventListener('invalid',event=>event.preventDefault());expect(host.form!.checkValidity()).toBe(false);await update({value:1});await settle();expect(host.form!.checkValidity()).toBe(true);host.form!.reset();expect(change).toHaveBeenCalledExactlyOnceWith(false);expect(host.value).toBe(1);await update({value:false});await settle();expect(radioGroupControl(host).value).toBe('2');
  });
+ test('illustrated choices pass appearance and exclusive intents through the binding',async()=>{
+  registerRadioGroup();const change=vi.fn(),image='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22/%3E';
+  const options=[{value:'bottom',label:'Bottom',description:'Stacked features',image:{src:image,src_dark:image}},{value:'inline',label:'Inline',image}];
+  const {host,update}=await attach({state:radioGroupModel({appearance:'illustrated',columns:2,theme:'light',options}),value:'bottom',onValueChange:change});await settle();
+  expect(host.state.appearance).toBe('illustrated');expect(host.shadowRoot!.querySelectorAll('vyp-ha-radio')).toHaveLength(2);
+  expect(host.shadowRoot!.querySelector('vyp-ha-radio')!.shadowRoot!.querySelector('img')?.getAttribute('alt')).toBe('');
+  await update({state:radioGroupModel({appearance:'illustrated',columns:2,theme:'dark',options})});await settle();expect(host.state.theme).toBe('dark');
+  await radioGroupPropose(host,['1']);expect(change).toHaveBeenCalledExactlyOnceWith('inline');expect(host.value).toBe('bottom');
+  await update({value:'inline'});await settle();expect(radioGroupControl(host).value).toBe('1');
+  await update({disabled:true});await settle();await radioGroupPropose(host,['0']);expect(change).toHaveBeenCalledTimes(1);
+ });
  test('foreign payload validation precedes observers and mutation cannot replace the typed snapshot',async()=>{
   registerRadioGroup();const observer=vi.fn((event:RadioValueEvent)=>Reflect.set(event.detail,'value','mutated')),change=vi.fn(),{host}=await attach({onValueRequest:observer,onValueChange:change});await settle();const errors:unknown[]=[],capture=(event:ErrorEvent)=>{event.preventDefault();errors.push(event.error);};window.addEventListener('error',capture);try{host.dispatchEvent(new CustomEvent('ha-radio-group-request',{detail:{value:[1],reason:'change'},cancelable:true}));}finally{window.removeEventListener('error',capture);}expect(errors).toHaveLength(1);expect(observer).not.toHaveBeenCalled();expect(change).not.toHaveBeenCalled();host.dispatchEvent(new CustomEvent('ha-radio-group-request',{detail:{value:false,reason:'change'},cancelable:true}));expect(change).toHaveBeenCalledExactlyOnceWith(false);
  });
