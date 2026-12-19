@@ -1,0 +1,14 @@
+homeassistant:
+  name: HA UI Reference
+  time_zone: Europe/Madrid
+  country: ES
+  currency: EUR
+frontend:
+config:
+api:
+websocket_api:
+demo:
+logger:
+  default: warning
+recorder:
+  purge_keep_days: 1

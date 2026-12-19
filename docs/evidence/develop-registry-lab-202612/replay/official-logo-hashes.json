@@ -1,0 +1,18 @@
+[
+  {
+    "theme": "light",
+    "previousSha256": "25888e97bfe2d429dc32b53dd14ee14eac15d898b9bb4a47aff5da6a0a8eb075",
+    "officialSha256": "06ffff1edad6ad69f9eb939d372c443d2c9c6805f6c3f40276829069c88d170e",
+    "sameBytes": false,
+    "width": 256,
+    "height": 256
+  },
+  {
+    "theme": "dark",
+    "previousSha256": "25888e97bfe2d429dc32b53dd14ee14eac15d898b9bb4a47aff5da6a0a8eb075",
+    "officialSha256": "25888e97bfe2d429dc32b53dd14ee14eac15d898b9bb4a47aff5da6a0a8eb075",
+    "sameBytes": true,
+    "width": 256,
+    "height": 256
+  }
+]

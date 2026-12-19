@@ -54,6 +54,22 @@ The same archived Core passed the full reference-page journeys in bundled Chromi
 
 The iframe is an Ingress-style synthetic host, not authenticated Supervisor Ingress. This result is source-bound to the `develop` archive above; the production candidate on `master@f1b2b9c` and its authenticated Ingress receipt below have different archive hashes. These journeys do not establish whole-page pixel equality, physical mobile or Companion acceptance, or resolution of the [#87](https://github.com/vypdev/ha-ui/issues/87) Chromium/Linux first-focus pixel. VoiceOver is outside the requested scope.
 
+## Paired whole-page comparison of current develop
+
+On 2026-12-19, the exact `0.1.0` Core archive built from `develop@77d9ca5033411c00093cb3d4dad1160dfb3ccc72` (SHA-256 `8de2bf44090d741e54a1145ea7917d83b8c88a911260f1543c65b2dd9b03e268`) was compared with official Home Assistant Core 2026.12.2 and Frontend 20261125.5. The reference ran in a disposable loopback installation with the Demo integration; the example was built from `develop@17ea600` using that packed Core. The synthetic fixture matched the original's twelve `AC` search results, six Settings notices, localized navigation and decoded Demo artwork. The [full per-profile receipt](evidence/develop-registry-lab-202612/receipt.json), [uncropped PNG pairs](evidence/develop-registry-lab-202612/samples) and [replay](evidence/develop-registry-lab-202612/README.md) identify both sides.
+
+| Page | Accepted whole-viewport pairs | Pixel-exact pairs | Largest changed-pixel count |
+| --- | ---: | ---: | ---: |
+| Device list | 60/60 | 8/60 | 1,951 |
+| Device detail | 60/60 | 20/60 | 1,324 |
+| Device editor | 60/60 | 20/60 | 888 |
+
+The 180 original/installed pairs cover bundled Chromium 156, Firefox 157 and WebKit 27.2, Spanish LTR, English LTR and Arabic RTL, light/dark, and widths 390, 412, 871 and 1280 px at 840 px height and DPR 1. English and Arabic used 390, 871 and 1280 px. Every full-frame pair meets the repository's unmasked RGBA rule: maximum channel difference 6, mean difference 0.01, changed fraction 0.01 and no alpha change. The observed maximum channel difference was 5. All 60 profiles also matched search bounds, detail columns, edit-button bounds, editor bounds and initial name-field focus; the 60 editor interiors were pixel-exact. The whole frames themselves are not universally exact.
+
+Installed Google Chrome 159 was checked separately at the agreed mobile viewports 390 × 723, 412 × 828 and 412 × 514, in Spanish light/dark. With normal GPU rendering, 15/18 full-frame pairs met the same rule in the recorded run; a repeat at 390 × 723 met 2/6 instead of 4/6, showing capture-to-capture variation. The residual above threshold is concentrated in the 30 × 30 px Demo brand image at the upper right of the detail, which also remains visible behind the editor. Its source pixels and on-screen bounds match. With `--disable-gpu` on both reference and example, 18/18 pairs passed across the three viewports. This software result diagnoses the rendering path; it does not replace normal Chrome acceptance. Scratch trials of `object-fit`, flex layout and compositor hints did not yield a stable improvement, so no production CSS was changed.
+
+The paired raster run covers standalone synthetic pages. The [packed cross-browser journeys](evidence/develop-packed-reference-pages-browser-matrix-202612.json) separately cover same-document and cross-origin iframe behavior; the [earlier protected Ingress record](evidence/ha-ingress-production-candidate-202612.json) covers a different Core archive. This run does not establish current-archive authenticated Ingress raster parity or physical mobile/Companion acceptance. The Chromium/Linux Chip focus pixel remains deferred in [#87](https://github.com/vypdev/ha-ui/issues/87). VoiceOver is outside the requested scope.
+
 ## Earlier candidate context evidence
 
 An earlier candidate's packed consumer passed all nine context and mobile-viewport journeys in bundled Chromium and installed Google Chrome on 2026-12-14:
