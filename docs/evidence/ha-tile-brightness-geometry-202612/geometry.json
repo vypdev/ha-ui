@@ -1,0 +1,30 @@
+{
+  "browser": "installed Chrome",
+  "deviceScaleFactor": 1,
+  "locale": "es",
+  "theme": "dark",
+  "direction": "ltr",
+  "state": "Sections Tile editor, explicit 12 columns, one bottom brightness feature",
+  "boxes": [
+    {
+      "viewport": [390, 723],
+      "native": {"tile": [16, 788.2890625, 358, 120], "brightness": [28, 854.2890625, 334, 42]},
+      "kit": {"tile": [16, 787.6875, 358, 120], "brightness": [28, 853.6875, 334, 42]}
+    },
+    {
+      "viewport": [412, 828],
+      "native": {"tile": [16, 779.4921875, 380, 120], "brightness": [28, 845.4921875, 356, 42]},
+      "kit": {"tile": [16, 778.890625, 380, 120], "brightness": [28, 844.890625, 356, 42]}
+    },
+    {
+      "viewport": [412, 514],
+      "native": {"tile": [16, 779.4921875, 380, 120], "brightness": [28, 845.4921875, 356, 42]},
+      "kit": {"tile": [16, 778.890625, 380, 120], "brightness": [28, 844.890625, 356, 42]}
+    },
+    {
+      "viewport": [1280, 840],
+      "native": {"tile": [660, 128, 470, 120], "brightness": [672, 194, 446, 42]},
+      "kit": {"tile": [660, 128, 470, 120], "brightness": [672, 194, 446, 42]}
+    }
+  ]
+}
