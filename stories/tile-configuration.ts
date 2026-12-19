@@ -314,6 +314,12 @@ export function renderTileConfiguration({config, groups, locale, actionMenuOpen,
     features.splice(to, 0, ...features.splice(from, 1));
     update({features});
   };
+  const featureEditButton = (feature: TileFeature, index: number) =>
+    feature.type === 'light-color' || feature.type === 'light-color-favorites' ? html`
+      <vyp-ha-icon-button .state=${iconButtonState({label: `${copy.editFeature}: ${featureLabels[feature.type]}`})}
+        @ha-press-request=${() => setEditingFeature(index)}><svg slot="leading" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+        <path d="M3 17.25V21H6.75L17.81 9.94L14.06 6.19L3 17.25M20.71 7.04A1 1 0 0 0 20.71 5.63L18.37 3.29A1 1 0 0 0 16.96 3.29L15.13 5.12L18.88 8.87L20.71 7.04Z"></path>
+      </svg></vyp-ha-icon-button>` : nothing;
   const featureRow = (feature: TileFeature, index: number) => html`<div class="tile-feature-row"
     @dragover=${(event: DragEvent) => event.preventDefault()}
     @drop=${(event: DragEvent) => {
@@ -336,11 +342,7 @@ export function renderTileConfiguration({config, groups, locale, actionMenuOpen,
         requestAnimationFrame(() => container?.querySelectorAll<HTMLButtonElement>('.tile-feature-grip')[to]?.focus());
       }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8H21V10H3V8M3 14H21V16H3V14Z"></path></svg></button>
     <span>${featureLabels[feature.type]}</span>
-    ${feature.type === 'light-color' || feature.type === 'light-color-favorites' ? html`
-      <vyp-ha-icon-button .state=${iconButtonState({label: `${copy.editFeature}: ${featureLabels[feature.type]}`})}
-        @ha-press-request=${() => setEditingFeature(index)}><svg slot="leading" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-        <path d="M3 17.25V21H6.75L17.81 9.94L14.06 6.19L3 17.25M20.71 7.04A1 1 0 0 0 20.71 5.63L18.37 3.29A1 1 0 0 0 16.96 3.29L15.13 5.12L18.88 8.87L20.71 7.04Z"></path>
-      </svg></vyp-ha-icon-button>` : nothing}
+    ${featureEditButton(feature, index)}
     <vyp-ha-icon-button .state=${iconButtonState({label: `${copy.removeAction} ${featureLabels[feature.type]}`})}
       @ha-press-request=${() => {
         const features = config.features.filter((_, position) => position !== index);

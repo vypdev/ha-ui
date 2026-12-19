@@ -1029,6 +1029,84 @@ it('uses the dark Tile illustrations and mirrors them in RTL', async () => {
   expect(images.map(image => getComputedStyle(image).transform)).toEqual(['matrix(-1, 0, 0, 1, 0, 0)', 'matrix(-1, 0, 0, 1, 0, 0)']);
 });
 
+it('reorders repeated Tile features by drag and keeps invalid drops from changing the draft', async () => {
+  document.body.append(renderCardEditor(initialArgs, {globals: {motion: 'reduced'}}));
+  await page.getByRole('button', {name: 'Edit tile'}).click();
+  await page.getByRole('button', {name: 'Features', exact: true}).click();
+  for (const name of ['Light brightness', 'Light color', 'Light color temperature']) {
+    await page.getByRole('button', {name: 'Add feature', exact: true}).click();
+    await page.getByRole('menuitem', {name, exact: true}).click();
+  }
+  const rows = () => [...document.querySelectorAll<HTMLElement>('.tile-feature-row')];
+  const order = () => rows().map(row => row.querySelector('span')?.textContent);
+  const move = (source: string, target: number) => {
+    const transfer = new DataTransfer();
+    transfer.setData('application/x-vyp-ha-tile-feature', source);
+    rows()[target].dispatchEvent(new DragEvent('dragover', {bubbles: true, cancelable: true, dataTransfer: transfer}));
+    rows()[target].dispatchEvent(new DragEvent('drop', {bubbles: true, cancelable: true, dataTransfer: transfer}));
+  };
+  const transfer = new DataTransfer();
+  rows()[0].querySelector('.tile-feature-grip')!.dispatchEvent(new DragEvent('dragstart',
+    {bubbles: true, cancelable: true, dataTransfer: transfer}));
+  expect(transfer.getData('application/x-vyp-ha-tile-feature')).toBe('0');
+  rows()[0].querySelector('.tile-feature-grip')!.dispatchEvent(new DragEvent('dragstart', {bubbles: true}));
+  move('0', 2);
+  expect(order()).toEqual(['Light color', 'Light color temperature', 'Light brightness']);
+  rows()[0].dispatchEvent(new DragEvent('drop', {bubbles: true, cancelable: true}));
+  move('not-an-index', 1);
+  move('99', 1);
+  move('0', 0);
+  expect(order()).toEqual(['Light color', 'Light color temperature', 'Light brightness']);
+  (rows()[0].querySelector('.tile-feature-grip') as HTMLElement).focus();
+  await userEvent.keyboard('{ArrowUp}{Home}');
+  (rows()[2].querySelector('.tile-feature-grip') as HTMLElement).focus();
+  await userEvent.keyboard('{ArrowDown}');
+  expect(order()).toEqual(['Light color', 'Light color temperature', 'Light brightness']);
+  await page.getByRole('radio', {name: 'Inline', exact: true}).click();
+  document.querySelector('vyp-ha-section-card-editor vyp-ha-picker')!.dispatchEvent(new CustomEvent('ha-picker-request',
+    {detail: {value: 'light.reading'}}));
+  await expect.element(page.getByRole('radio', {name: 'Inline', exact: true})).toBeChecked();
+  expect(order()).toEqual(['Light color', 'Light color temperature', 'Light brightness']);
+});
+
+it('proposes light color, temperature, favorite and toggle changes without mutating the source preview', async () => {
+  const holder = document.createElement('div');
+  document.body.append(holder);
+  const config = {...initialConfiguration, features: [
+    {type: 'light-color' as const, controls: 'hue_saturation' as const},
+    {type: 'light-color' as const, controls: 'saturation' as const},
+    {type: 'light-color-temp' as const}, {type: 'light-color-favorites' as const}, {type: 'toggle' as const},
+  ]};
+  const preview: TilePreview = {level: 55, showInfo: false, lastChanged: 0, lastUpdated: 0,
+    cover: 'closed', coverPosition: null};
+  const update = vi.fn();
+  const show = (next: TilePreview) => render(renderConfiguredTile(config, 'en', next, update), holder);
+  show(preview);
+  const hue = holder.querySelector('vyp-ha-slider')!;
+  expect(hue.value).toBe(180);
+  hue.dispatchEvent(new CustomEvent('ha-slider-request', {detail: {value: 235}}));
+  expect(update.mock.lastCall?.[0]).toMatchObject({hue: 235});
+  const saturation = page.getByRole('button', {name: 'Saturation', exact: true});
+  await saturation.first().click();
+  expect(update.mock.lastCall?.[0]).toMatchObject({saturation: 80});
+  const next = {...preview, hue: 235, saturation: 99, temperature: 4100};
+  show(next);
+  expect(holder.querySelector('vyp-ha-slider')?.value).toBe(235);
+  expect(holder.querySelectorAll('vyp-ha-slider')[1]?.value).toBe(4100);
+  await saturation.first().click();
+  expect(update.mock.lastCall?.[0]).toMatchObject({saturation: 8});
+  holder.querySelectorAll('vyp-ha-slider')[1]!.dispatchEvent(new CustomEvent('ha-slider-request', {detail: {value: 4300}}));
+  expect(update.mock.lastCall?.[0]).toMatchObject({temperature: 4300});
+  await page.getByRole('button', {name: 'Set favorite color 3'}).click();
+  expect(update.mock.lastCall?.[0]).toMatchObject({favorite: 3});
+  const toggle = holder.querySelector('vyp-ha-switch')!;
+  toggle.dispatchEvent(new CustomEvent('ha-switch-request', {detail: {checked: false}}));
+  expect(update.mock.lastCall?.[0]).toMatchObject({level: 0});
+  toggle.dispatchEvent(new CustomEvent('ha-switch-request', {detail: {checked: true}}));
+  expect(update.mock.lastCall?.[0]).toMatchObject({level: 55});
+  expect(preview.level).toBe(55);
+});
+
 it('recommends native Tile sizes and preserves valid custom values through editing', async () => {
   document.body.append(renderCardEditor(initialArgs,{globals:{motion:'reduced'}}));
   await page.getByRole('button',{name:'Edit tile',exact:true}).click();

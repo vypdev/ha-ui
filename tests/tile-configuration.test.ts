@@ -50,6 +50,10 @@ describe('the Mosaico example code editor', () => {
     expect(() => parse({features: [{type: 'light-color', controls: 'invalid'}]})).toThrow();
     expect(() => parse({features: [{type: 'light-brightness', controls: 'hue'}]})).toThrow();
     expect(() => parse({features: Array.from({length: 17}, () => ({type: 'toggle'}))})).toThrow();
+    expect(() => parse({features: [null]})).toThrow();
+    expect(() => parse({features: [Array.from({length: 1})]})).toThrow();
+    expect(() => parse({features: Array.from({length: 1})})).toThrow();
+    expect(() => parse({features: [], brightness: false})).toThrow();
   });
 
   it('migrates saved boolean feature drafts without losing cover order', () => {
