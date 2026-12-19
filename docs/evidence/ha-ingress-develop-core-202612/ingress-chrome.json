@@ -1,0 +1,196 @@
+{
+  "revision": "3a7ee7b52223595cd7da08ebd14ad7b0fb44a2b6",
+  "packageSha256": "8de2bf44090d741e54a1145ea7917d83b8c88a911260f1543c65b2dd9b03e268",
+  "addonSha256": "ad7181abdfede52ca071ce6e786fbff8578d7f22470563069b3f212367c361ad",
+  "core": "2026.12.2",
+  "profiles": [
+    {
+      "viewport": [
+        390,
+        723
+      ],
+      "chrome": "159.0.8154.108",
+      "before": {
+        "revision": "1",
+        "locale": "en-GB",
+        "direction": "ltr",
+        "theme": "light",
+        "overflow": 0
+      },
+      "after": {
+        "revision": "2",
+        "locale": "es",
+        "direction": "rtl",
+        "theme": "dark",
+        "overflow": 0
+      },
+      "areaBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 390,
+        "height": 635
+      },
+      "iconBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 390,
+        "height": 635
+      },
+      "entityBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 390,
+        "height": 635
+      },
+      "entityOverflow": 0,
+      "entitySelected": "sensor.lab_temperature",
+      "areaSelected": "patio",
+      "iconSelected": "mdi:star",
+      "customIconSelected": "mdi:lab-example",
+      "assets": 8,
+      "anonymousStatus": 401,
+      "errors": []
+    },
+    {
+      "viewport": [
+        412,
+        828
+      ],
+      "chrome": "159.0.8154.108",
+      "before": {
+        "revision": "1",
+        "locale": "en-GB",
+        "direction": "ltr",
+        "theme": "light",
+        "overflow": 0
+      },
+      "after": {
+        "revision": "2",
+        "locale": "es",
+        "direction": "rtl",
+        "theme": "dark",
+        "overflow": 0
+      },
+      "areaBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 412,
+        "height": 740
+      },
+      "iconBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 412,
+        "height": 740
+      },
+      "entityBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 412,
+        "height": 740
+      },
+      "entityOverflow": 0,
+      "entitySelected": "sensor.lab_temperature",
+      "areaSelected": "patio",
+      "iconSelected": "mdi:star",
+      "customIconSelected": "mdi:lab-example",
+      "assets": 8,
+      "anonymousStatus": 401,
+      "errors": []
+    },
+    {
+      "viewport": [
+        412,
+        514
+      ],
+      "chrome": "159.0.8154.108",
+      "before": {
+        "revision": "1",
+        "locale": "en-GB",
+        "direction": "ltr",
+        "theme": "light",
+        "overflow": 0
+      },
+      "after": {
+        "revision": "2",
+        "locale": "es",
+        "direction": "rtl",
+        "theme": "dark",
+        "overflow": 0
+      },
+      "areaBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 412,
+        "height": 426
+      },
+      "iconBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 412,
+        "height": 426
+      },
+      "entityBounds": {
+        "x": 0,
+        "y": 88,
+        "width": 412,
+        "height": 426
+      },
+      "entityOverflow": 0,
+      "entitySelected": "sensor.lab_temperature",
+      "areaSelected": "patio",
+      "iconSelected": "mdi:star",
+      "customIconSelected": "mdi:lab-example",
+      "assets": 8,
+      "anonymousStatus": 401,
+      "errors": []
+    },
+    {
+      "viewport": [
+        1280,
+        840
+      ],
+      "chrome": "159.0.8154.108",
+      "before": {
+        "revision": "1",
+        "locale": "en-GB",
+        "direction": "ltr",
+        "theme": "light",
+        "overflow": 0
+      },
+      "after": {
+        "revision": "2",
+        "locale": "es",
+        "direction": "rtl",
+        "theme": "dark",
+        "overflow": 0
+      },
+      "areaBounds": {
+        "x": 502,
+        "y": 393.90625,
+        "width": 532,
+        "height": 249.1875
+      },
+      "iconBounds": {
+        "x": 502,
+        "y": 368,
+        "width": 532,
+        "height": 214
+      },
+      "entityBounds": {
+        "x": 264,
+        "y": 666,
+        "width": 1008,
+        "height": 118
+      },
+      "entityOverflow": 0,
+      "entitySelected": "sensor.lab_temperature",
+      "areaSelected": "patio",
+      "iconSelected": "mdi:star",
+      "customIconSelected": "mdi:lab-example",
+      "assets": 8,
+      "anonymousStatus": 401,
+      "errors": []
+    }
+  ]
+}

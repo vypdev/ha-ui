@@ -1,0 +1,8 @@
+test -d /mnt/data/supervisor/apps/local && test ! -e /mnt/data/supervisor/apps/local/ha_ui_current_core_lab
+curl -fsS --max-time 25 -o /tmp/ha-ui-current-core-20261219.tar.gz http://10.0.2.2:8090/reference-app.tar.gz
+echo 'ad7181abdfede52ca071ce6e786fbff8578d7f22470563069b3f212367c361ad  /tmp/ha-ui-current-core-20261219.tar.gz' | sha256sum -c -
+tar -xf /tmp/ha-ui-current-core-20261219.tar.gz -C /mnt/data/supervisor/apps/local
+ha store reload
+ha apps install local_ha_ui_current_core_lab
+ha apps start local_ha_ui_current_core_lab
+ha apps info local_ha_ui_current_core_lab | grep -q '^state: started$'
