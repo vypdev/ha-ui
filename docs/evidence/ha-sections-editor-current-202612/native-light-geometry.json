@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 1,
+  "source": "Authenticated Home Assistant dashboard; labels and entity IDs omitted",
+  "browser": "Installed Chrome, CSS pixels",
+  "state": "existing light tile with explicit 6-column size, Spanish dark LTR",
+  "profiles": [
+    {
+      "size": "1280x840",
+      "panel": "configuration",
+      "dialog": [
+        128,
+        40,
+        1024,
+        517
+      ],
+      "geometry": {
+        "content": [
+          136,
+          116,
+          1008,
+          365
+        ],
+        "dpr": 1,
+        "editor": [
+          136,
+          116,
+          510,
+          365
+        ],
+        "footer": [
+          128,
+          489,
+          1024,
+          68
+        ],
+        "preview": [
+          646,
+          116,
+          498,
+          365
+        ],
+        "viewport": [
+          1280,
+          840
+        ]
+      }
+    },
+    {
+      "size": "1280x840",
+      "panel": "visibility",
+      "dialog": [
+        128,
+        40,
+        1024,
+        329
+      ],
+      "geometry": {
+        "content": [
+          136,
+          116,
+          1008,
+          177
+        ],
+        "dpr": 1,
+        "editor": [
+          136,
+          116,
+          510,
+          177
+        ],
+        "footer": [
+          128,
+          301,
+          1024,
+          68
+        ],
+        "preview": [
+          646,
+          116,
+          498,
+          177
+        ],
+        "viewport": [
+          1280,
+          840
+        ]
+      }
+    },
+    {
+      "size": "1280x840",
+      "panel": "layout",
+      "dialog": [
+        128,
+        40,
+        1024,
+        748.4765625
+      ],
+      "geometry": {
+        "content": [
+          136,
+          116,
+          1008,
+          596.4765625
+        ],
+        "dpr": 1,
+        "editor": [
+          136,
+          116,
+          510,
+          596.4765625
+        ],
+        "footer": [
+          128,
+          720.4765625,
+          1024,
+          68
+        ],
+        "preview": [
+          646,
+          116,
+          498,
+          596.4765625
+        ],
+        "viewport": [
+          1280,
+          840
+        ]
+      }
+    },
+    {
+      "size": "390x723",
+      "panel": "configuration",
+      "dialog": [
+        0,
+        0,
+        390,
+        723
+      ],
+      "geometry": {
+        "content": [
+          8,
+          76,
+          374,
+          449
+        ],
+        "dpr": 1,
+        "editor": [
+          8,
+          76,
+          374,
+          365
+        ],
+        "footer": [
+          0,
+          655,
+          390,
+          68
+        ],
+        "preview": [
+          8,
+          453,
+          374,
+          72
+        ],
+        "viewport": [
+          390,
+          723
+        ]
+      }
+    },
+    {
+      "size": "390x723",
+      "panel": "visibility",
+      "dialog": [
+        0,
+        0,
+        390,
+        723
+      ],
+      "geometry": {
+        "content": [
+          8,
+          76,
+          374,
+          261
+        ],
+        "dpr": 1,
+        "editor": [
+          8,
+          76,
+          374,
+          177
+        ],
+        "footer": [
+          0,
+          655,
+          390,
+          68
+        ],
+        "preview": [
+          8,
+          265,
+          374,
+          72
+        ],
+        "viewport": [
+          390,
+          723
+        ]
+      }
+    },
+    {
+      "size": "390x723",
+      "panel": "layout",
+      "dialog": [
+        0,
+        0,
+        390,
+        723
+      ],
+      "geometry": {
+        "content": [
+          8,
+          76,
+          374,
+          680.4765625
+        ],
+        "dpr": 1,
+        "editor": [
+          8,
+          76,
+          374,
+          596.4765625
+        ],
+        "footer": [
+          0,
+          655,
+          390,
+          68
+        ],
+        "preview": [
+          8,
+          684.4765625,
+          374,
+          72
+        ],
+        "viewport": [
+          390,
+          723
+        ]
+      }
+    },
+    {
+      "size": "412x828",
+      "panel": "configuration",
+      "dialog": [
+        0,
+        0,
+        412,
+        828
+      ],
+      "geometry": {
+        "content": [
+          8,
+          76,
+          396,
+          449
+        ],
+        "dpr": 1,
+        "editor": [
+          8,
+          76,
+          396,
+          365
+        ],
+        "footer": [
+          0,
+          760,
+          412,
+          68
+        ],
+        "preview": [
+          8,
+          453,
+          396,
+          72
+        ],
+        "viewport": [
+          412,
+          828
+        ]
+      }
+    },
+    {
+      "size": "412x828",
+      "panel": "visibility",
+      "dialog": [
+        0,
+        0,
+        412,
+        828
+      ],
+      "geometry": {
+        "content": [
+          8,
+          76,
+          396,
+          261
+        ],
+        "dpr": 1,
+        "editor": [
+          8,
+          76,
+          396,
+          177
+        ],
+        "footer": [
+          0,
+          760,
+          412,
+          68
+        ],
+        "preview": [
+          8,
+          265,
+          396,
+          72
+        ],
+        "viewport": [
+          412,
+          828
+        ]
+      }
+    },
+    {
+      "size": "412x828",
+      "panel": "layout",
+      "dialog": [
+        0,
+        0,
+        412,
+        828
+      ],
+      "geometry": {
+        "content": [
+          8,
+          76,
+          396,
+          680.4765625
+        ],
+        "dpr": 1,
+        "editor": [
+          8,
+          76,
+          396,
+          596.4765625
+        ],
+        "footer": [
+          0,
+          760,
+          412,
+          68
+        ],
+        "preview": [
+          8,
+          684.4765625,
+          396,
+          72
+        ],
+        "viewport": [
+          412,
+          828
+        ]
+      }
+    },
+    {
+      "size": "412x514",
+      "panel": "configuration",
+      "dialog": [
+        0,
+        0,
+        412,
+        514
+      ],
+      "geometry": {
+        "content": [
+          8,
+          76,
+          396,
+          449
+        ],
+        "dpr": 1,
+        "editor": [
+          8,
+          76,
+          396,
+          365
+        ],
+        "footer": [
+          0,
+          446,
+          412,
+          68
+        ],
+        "preview": [
+          8,
+          453,
+          396,
+          72
+        ],
+        "viewport": [
+          412,
+          514
+        ]
+      }
+    },
+    {
+      "size": "412x514",
+      "panel": "visibility",
+      "dialog": [
+        0,
+        0,
+        412,
+        514
+      ],
+      "geometry": {
+        "content": [
+          8,
+          76,
+          396,
+          261
+        ],
+        "dpr": 1,
+        "editor": [
+          8,
+          76,
+          396,
+          177
+        ],
+        "footer": [
+          0,
+          446,
+          412,
+          68
+        ],
+        "preview": [
+          8,
+          265,
+          396,
+          72
+        ],
+        "viewport": [
+          412,
+          514
+        ]
+      }
+    },
+    {
+      "size": "412x514",
+      "panel": "layout",
+      "dialog": [
+        0,
+        0,
+        412,
+        514
+      ],
+      "geometry": {
+        "content": [
+          8,
+          76,
+          396,
+          680.4765625
+        ],
+        "dpr": 1,
+        "editor": [
+          8,
+          76,
+          396,
+          596.4765625
+        ],
+        "footer": [
+          0,
+          446,
+          412,
+          68
+        ],
+        "preview": [
+          8,
+          684.4765625,
+          396,
+          72
+        ],
+        "viewport": [
+          412,
+          514
+        ]
+      }
+    }
+  ]
+}
