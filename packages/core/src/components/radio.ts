@@ -7,8 +7,11 @@ const nameAttribute={fromAttribute:(raw:string|null)=>raw??''},valueAttribute={f
 /** Native independent radio; accepted exclusivity is scoped by host root, form owner and nonempty name. */
 export class HaRadio extends LitElement {
  static formAssociated=true;static shadowRootOptions={...LitElement.shadowRootOptions,delegatesFocus:true};
- static properties={state:{attribute:false,noAccessor:true},checked:{attribute:false,noAccessor:true},defaultChecked:{attribute:'checked',type:Boolean,noAccessor:true},name:{converter:nameAttribute,noAccessor:true},value:{converter:valueAttribute,noAccessor:true},disabled:{type:Boolean,noAccessor:true},_cardOption:{attribute:'data-card-option',type:Boolean}};
+ static properties={state:{attribute:false,noAccessor:true},checked:{attribute:false,noAccessor:true},defaultChecked:{attribute:'checked',type:Boolean,noAccessor:true},name:{converter:nameAttribute,noAccessor:true},value:{converter:valueAttribute,noAccessor:true},disabled:{type:Boolean,noAccessor:true},_cardOption:{attribute:'data-card-option',type:Boolean},_illustratedOption:{attribute:'data-illustrated-option',type:Boolean},_imageSrc:{attribute:false},_imageFlip:{attribute:false}};
  declare protected _cardOption:boolean|undefined;
+ declare _illustratedOption:boolean|undefined;
+ declare _imageSrc:string|null;
+ declare _imageFlip:boolean|undefined;
  // Geometry and public hooks adapt the attributed HA/Web Awesome radio option; no upstream runtime.
  static styles=css`
   :host{display:inline-flex;flex-direction:column;box-sizing:border-box;min-inline-size:0;max-inline-size:100%;font:var(--wa-form-control-value-font-weight,var(--ha-font-weight-normal,400)) var(--ha-font-size-m,14px)/var(--wa-form-control-value-line-height,1.2) var(--vyp-ha-font-family,var(--ha-font-family-body,var(--primary-font-family,Roboto,Noto,sans-serif)));color:var(--wa-form-control-value-color,var(--vyp-ha-text,var(--primary-text-color,#141414)));-webkit-tap-highlight-color:transparent;}
@@ -47,6 +50,12 @@ export class HaRadio extends LitElement {
   .card .label.hidden{display:none;}
   .card .hint{margin:0;color:var(--vyp-ha-text-secondary,var(--secondary-text-color,#5e5e5e));font-size:var(--ha-font-size-s,12px);
    line-height:var(--ha-line-height-condensed,1.2);font-weight:var(--ha-font-weight-normal,400);}
+  .card.illustrated{flex-direction:column;align-items:center;justify-content:space-between;gap:22px;padding:var(--ha-space-3,12px);}
+  @media(max-width:400px){.card.illustrated{gap:31px;}}
+  .illustrated .card-content{flex:none;}
+  .illustration{position:relative;display:block;max-inline-size:var(--ha-select-box-image-size,96px);max-block-size:var(--ha-select-box-image-size,96px);margin:auto;pointer-events:none;}
+  :host(:dir(rtl)) .illustration.flip{transform:scaleX(-1);}
+  .card:has(.input:disabled) .illustration{opacity:.5;}
   @media(prefers-reduced-motion:reduce){.control,.card::before{transition-duration:0ms;}}
   @media(forced-colors:active){.control{forced-color-adjust:none;border-color:ButtonText;}label:has(>.input:checked) .control{color:Highlight;border-color:Highlight;background:Canvas;}label:has(>.input:focus-visible) .control{outline-color:Highlight;}}
  `;
@@ -55,6 +64,7 @@ export class HaRadio extends LitElement {
  #internals=this.attachInternals();#state=radioState({label:'Value'});#checked=false;#defaultChecked=false;#value='on';#name='';#disabled=false;#formDisabled=false;#dirty=false;#customError='';#showValidation=false;
  #pending:{checked:boolean;reason:RadioChangeReason}|null=null;#fromAttribute=false;#restoringAttribute=false;
  #renderedState:RadioState|null=null;#activationTimer:ReturnType<typeof setTimeout>|undefined;
+ #failedImageSrc:string|null=null;
  constructor(){super();this.addEventListener('invalid',this.#reveal);}
  connectedCallback():void{super.connectedCallback();HaRadio.#members.add(this);if(this.checked)this.#uncheckPeers();HaRadio.#refresh();}
  disconnectedCallback():void{if(this.#activationTimer!==undefined)clearTimeout(this.#activationTimer);this.#activationTimer=undefined;this.#renderedState=null;HaRadio.#members.delete(this);HaRadio.#refresh();super.disconnectedCallback();}
@@ -119,12 +129,12 @@ export class HaRadio extends LitElement {
   target.focus();if(!target.checked){target.#dirty=true;target.#request(true,'change');}
  }
  protected render(){
-  const state=this.state,card=this._cardOption,validity=this.#validity(),message=(this.#showValidation||state.error||this.#customError)?validity.message:'',described=[state.description?'help':'',message?'error':''].filter(Boolean).join(' ');
+  const state=this.state,card=this._cardOption,illustrated=this._illustratedOption,image=this._imageSrc,validity=this.#validity(),message=(this.#showValidation||state.error||this.#customError)?validity.message:'',described=[state.description?'help':'',message?'error':''].filter(Boolean).join(' ');
   const label=html`<span id="label" class=${state.labelHidden?'label hidden':'label'} part="label">${state.label}${state.required?html`<span class="required-marker" aria-hidden="true"></span>`:nothing}</span>`;
   const hint=state.description?html`<span class="hint" id="help" part="hint">${state.description}</span>`:nothing;
   const control=html`<span class="control" part="control" aria-hidden="true"><svg class="checked-icon" part="checked-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8"/></svg></span>`;
-  return html`<label class=${card?'card':state.required?'required':''} part="row" for="control"><input class="input" id="control" type="radio" name="choice" part="input" ?required=${state.required} aria-checked=${String(this.checked)} aria-label=${state.labelHidden?state.label:nothing} aria-labelledby=${card?'label':nothing} aria-invalid=${String(!!message)} aria-describedby=${described||nothing} @change=${()=>this.#change(state)} @click=${this.#click} @keydown=${this.#key} @blur=${this.#reveal}>
-   ${card?html`<span class="card-content">${control}<span class="copy">${label}${hint}</span></span>`:html`${control}${label}`}</label>
+  return html`<label class=${illustrated?'card illustrated':card?'card':state.required?'required':''} part="row" for="control"><input class="input" id="control" type="radio" name="choice" part="input" ?required=${state.required} aria-checked=${String(this.checked)} aria-label=${state.labelHidden?state.label:nothing} aria-labelledby=${card?'label':nothing} aria-invalid=${String(!!message)} aria-describedby=${described||nothing} @change=${()=>this.#change(state)} @click=${this.#click} @keydown=${this.#key} @blur=${this.#reveal}>
+   ${card?html`<span class="card-content">${control}<span class="copy">${label}${hint}</span></span>${illustrated&&image&&this.#failedImageSrc!==image?html`<img class=${this._imageFlip?'illustration flip':'illustration'} part="image" src=${image} alt="" aria-hidden="true" @error=${()=>{if(this._imageSrc===image){this.#failedImageSrc=image;this.requestUpdate();}}}>`:nothing}`:html`${control}${label}`}</label>
    ${card?nothing:hint}${message?html`<div class="error" id="error" part="error" aria-live="polite">${message}</div>`:nothing}`;
  }
 }

@@ -194,10 +194,10 @@ async function tileConfiguration(page: Page, origin: string) {
  await group('Funcionalidades').getByText('No hay funcionalidades disponibles para esta entidad.').waitFor();
  await chooseEntity(/Luz de lectura/u);
  const features = group('Funcionalidades');
- await features.getByRole('switch', {name: 'Brillo de la luz'}).click();
+ await features.getByRole('button', {name: 'Añadir funcionalidad'}).click();
+ await features.getByRole('menuitem', {name: 'Brillo de la luz'}).click();
  assert.equal(await tile.getByRole('slider', {name: 'Brillo de la luz'}).inputValue(), '55');
- await features.getByRole('combobox', {name: 'Posición de funcionalidades'}).click();
- await features.getByRole('option', {name: 'En línea'}).click();
+ await features.getByRole('radio', {name: 'En línea'}).click();
  assert.equal(await tile.locator('vyp-ha-slider').getAttribute('slot'), 'inline-features');
  await disclosure('Contenido').click();
  const content = group('Contenido');

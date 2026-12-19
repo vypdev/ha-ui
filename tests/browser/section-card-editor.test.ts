@@ -899,6 +899,38 @@ it('matches the native desktop editor and preview column widths while retaining 
   }
 });
 
+it('matches native mobile Tile feature row and illustrated choice geometry', async () => {
+  const viewport: [number, number] = [window.innerWidth, window.innerHeight];
+  try {
+    for (const [width, height, cardHeight] of [[390, 723, 154.8], [412, 828, 146], [412, 514, 146]] as const) {
+      await page.viewport(width, height);
+      document.body.append(renderCardEditor(initialArgs, {globals: {locale: 'es', theme: 'dark', motion: 'reduced'}}));
+      await page.getByRole('button', {name: 'Editar mosaico', exact: true}).click();
+      await page.getByRole('button', {name: 'Funcionalidades', exact: true}).click();
+      await page.getByRole('button', {name: 'Añadir funcionalidad', exact: true}).click();
+      await page.getByRole('menuitem', {name: 'Brillo de la luz', exact: true}).click();
+      const editor = document.querySelector('vyp-ha-section-card-editor')!;
+      const row = editor.querySelector<HTMLElement>('.tile-feature-row')!.getBoundingClientRect();
+      const group = editor.querySelector('vyp-ha-radio-group')!;
+      const radio = group.getBoundingClientRect();
+      const cards = [...group.shadowRoot!.querySelectorAll('vyp-ha-radio')].map(host =>
+        host.shadowRoot!.querySelector<HTMLElement>('.card')!.getBoundingClientRect());
+      expect(row.x).toBe(25);
+      expect(row.width).toBe(width - 54);
+      expect(row.height).toBe(60);
+      expect(radio.x).toBe(25);
+      expect(radio.width).toBe(width - 54);
+      expect(Math.abs(radio.y - (row.y + 124.5))).toBeLessThan(1);
+      expect(cards.map(card => card.width)).toEqual([(width - 66) / 2, (width - 66) / 2]);
+      expect(cards.every(card => Math.abs(card.height - cardHeight) < 1)).toBe(true);
+      await page.getByRole('button', {name: 'Cancelar', exact: true}).click();
+      document.body.replaceChildren();
+    }
+  } finally {
+    await page.viewport(...viewport);
+  }
+});
+
 it('recommends native Tile sizes and preserves valid custom values through editing', async () => {
   document.body.append(renderCardEditor(initialArgs,{globals:{motion:'reduced'}}));
   await page.getByRole('button',{name:'Edit tile',exact:true}).click();
@@ -909,8 +941,7 @@ it('recommends native Tile sizes and preserves valid custom values through editi
   const height=page.getByRole('slider',{name:'Height',exact:true});
   const vertical=page.getByRole('switch',{name:'Display vertically',exact:true});
   const chooseFeaturePosition=async (name:string)=>{
-    await page.getByRole('combobox',{name:'Feature position',exact:true}).click();
-    await page.getByRole('option',{name,exact:true}).click();
+    await page.getByRole('radio',{name,exact:true}).click();
   };
   await layout.click();
   await expect.element(recommended).toHaveAccessibleDescription('6 columns × 1 row');
@@ -934,7 +965,8 @@ it('recommends native Tile sizes and preserves valid custom values through editi
 
   await configuration.click();
   await page.getByRole('button',{name:'Features',exact:true}).click();
-  await page.getByRole('switch',{name:'Light brightness',exact:true}).click();
+  await page.getByRole('button',{name:'Add feature',exact:true}).click();
+  await page.getByRole('menuitem',{name:'Light brightness',exact:true}).click();
   await chooseFeaturePosition('Inline');
   await layout.click();
   await expect.element(recommended).toHaveAccessibleDescription('12 columns × 1 row');
@@ -955,17 +987,20 @@ it('previews cover commands and saves their placement without running a device o
   await page.getByRole('button', {name: /Entity Reading light/u}).click();
   await page.getByRole('option', {name: /Shutter/u}).click();
   await page.getByRole('button', {name: 'Features', exact: true}).click();
-  const enableCover = page.getByRole('switch', {name: 'Cover open and close'});
-  await enableCover.click();
+  const enableCover = async () => {
+    await page.getByRole('button', {name: 'Add feature', exact: true}).click();
+    await page.getByRole('menuitem', {name: 'Cover open and close', exact: true}).click();
+  };
+  await enableCover();
   const cover = page.getByRole('group', {name: 'Shutter controls'});
   const open = cover.getByRole('button', {name: 'Open', exact: true});
   const close = cover.getByRole('button', {name: 'Close', exact: true});
   await expect.element(close).toBeDisabled();
   await cover.getByRole('button', {name: 'Stop', exact: true}).click();
   await expect.element(close).toBeDisabled();
-  await enableCover.click();
+  await page.getByRole('button', {name: 'Remove Cover open and close', exact: true}).click();
   await expect.element(cover).not.toBeInTheDocument();
-  await enableCover.click();
+  await enableCover();
   await open.click();
   await expect.element(open).toBeDisabled();
   await expect.element(close).toBeEnabled();
@@ -974,8 +1009,7 @@ it('previews cover commands and saves their placement without running a device o
   await expect.element(open).toBeEnabled();
   await close.click();
   await expect.element(close).toBeDisabled();
-  await page.getByRole('combobox', {name: 'Feature position', exact: true}).click();
-  await page.getByRole('option', {name: 'Inline', exact: true}).click();
+  await page.getByRole('radio', {name: 'Inline', exact: true}).click();
   const editor = document.querySelector('vyp-ha-section-card-editor')!;
   expect(editor.querySelector('vyp-ha-cover-controls')?.slot).toBe('inline-features');
   await page.getByRole('button', {name:'Content',exact:true}).click();
@@ -1006,29 +1040,38 @@ it('composes cover position in either order and isolates accepted preview values
   await page.getByRole('button', {name: /Entity Reading light/u}).click();
   await page.getByRole('option', {name: /Shutter/u}).click();
   await page.getByRole('button', {name: 'Features', exact: true}).click();
-  const position = page.getByRole('switch', {name: 'Cover position', exact: true});
-  const controls = page.getByRole('switch', {name: 'Cover open and close', exact: true});
+  const addFeature = async (name: string) => {
+    await page.getByRole('button', {name: 'Add feature', exact: true}).click();
+    await page.getByRole('menuitem', {name, exact: true}).click();
+  };
+  const position = () => addFeature('Cover position');
+  const controls = () => addFeature('Cover open and close');
   const preview = document.querySelector<HaTile>('vyp-ha-section-card-editor [slot=preview] vyp-ha-tile')!;
   const slider = () => preview.querySelector('vyp-ha-slider');
   const choose = async (label: string, value: string) => {
-    await page.getByRole('combobox', {name: label, exact: true}).click();
-    await page.getByRole('option', {name: value, exact: true}).click();
+    if (label === 'Feature position') await page.getByRole('radio', {name: value, exact: true}).click();
+    else {
+      await page.getByRole('combobox', {name: label, exact: true}).click();
+      await page.getByRole('option', {name: value, exact: true}).click();
+    }
   };
   const expectRecommended = async (description: string) => {
     await page.getByRole('tab', {name: 'Layout', exact: true}).click();
     await expect.element(page.getByRole('switch', {name: 'Use recommended size', exact: true})).toHaveAccessibleDescription(description);
     await page.getByRole('tab', {name: 'Configuration', exact: true}).click();
   };
-  await position.click();
+  await position();
   expect(slider()?.value).toBe(0);
   await expectRecommended('6 columns × 2 rows');
   await choose('Feature position', 'Inline');
   expect(preview.querySelector('vyp-ha-slider')!.slot).toBe('inline-features');
   await expectRecommended('12 columns × 1 row');
-  await controls.click();
-  expect(preview.querySelector('vyp-ha-slider')!.slot).toBe('');
-  expect(preview.querySelector('vyp-ha-cover-controls')!.slot).toBe('inline-features');
+  await controls();
+  expect(preview.querySelector('vyp-ha-slider')!.slot).toBe('inline-features');
+  expect(preview.querySelector('vyp-ha-cover-controls')!.slot).toBe('');
   await expectRecommended('12 columns × 2 rows');
+  await choose('First feature', 'Cover open and close');
+  expect(preview.querySelector('vyp-ha-cover-controls')!.slot).toBe('inline-features');
   await choose('First feature', 'Cover position');
   expect(preview.querySelector('vyp-ha-slider')!.slot).toBe('inline-features');
   expect(preview.querySelector('vyp-ha-cover-controls')!.slot).toBe('');
@@ -1059,9 +1102,9 @@ it('composes cover position in either order and isolates accepted preview values
   await page.getByRole('button', {name: 'Edit tile'}).click();
   expect(slider()?.value).toBe(0);
   await page.getByRole('button', {name: 'Features', exact: true}).click();
-  await controls.click();
+  await page.getByRole('button', {name: 'Remove Cover open and close', exact: true}).click();
   expect(preview.querySelector('vyp-ha-slider')!.slot).toBe('inline-features');
-  await position.click();
+  await page.getByRole('button', {name: 'Remove Cover position', exact: true}).click();
   expect(slider()).toBeNull();
   await page.getByRole('button', {name: 'Show code editor', exact: true}).click();
   expect(parseYaml((code.element() as HTMLTextAreaElement).value)).toMatchObject({coverPosition: false,
@@ -1163,17 +1206,20 @@ it('composes the native tile controls around an application-owned draft and an i
   await shown.getByRole('button', {name: /Reading light Off/u}).click();
   await expect.element(shown.getByText('55%', {exact: true})).toBeVisible();
   await expand('Features');
-  const brightness = page.getByRole('switch', {name: 'Light brightness'});
-  await brightness.click();
-  await choose('Feature position', 'Inline');
+  const brightness = async () => {
+    await page.getByRole('button', {name: 'Add feature', exact: true}).click();
+    await page.getByRole('menuitem', {name: 'Light brightness', exact: true}).click();
+  };
+  await brightness();
+  await page.getByRole('radio', {name: 'Inline', exact: true}).click();
   const slider = shown.getByRole('slider', {name: 'Light brightness', exact: true});
   await expect.element(slider).toHaveValue('55');
   (slider.element() as HTMLElement).focus();
   await userEvent.keyboard('{ArrowRight}');
   await expect.element(slider).toHaveValue('56');
-  await brightness.click();
+  await page.getByRole('button', {name: 'Remove Light brightness', exact: true}).click();
   await expect.element(slider).not.toBeInTheDocument();
-  await brightness.click();
+  await brightness();
 
   await page.getByRole('button', {name: /Entity Reading light/u}).click();
   await page.getByRole('option', {name: /Power meter/u}).click();
