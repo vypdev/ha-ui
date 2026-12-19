@@ -163,6 +163,10 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
           min-inline-size: 0;
         }
         .tile-color-feature, .tile-temperature-feature {display: flex;align-items: center;gap: 8px;}
+        .tile-color-feature[data-combined] {gap: 12px;}
+        .tile-color-mode-button {flex: none;inline-size: 42px;--vyp-ha-button-height: 42px;--vyp-ha-button-radius: 12px;}
+        .tile-color-mode-button::part(button) {min-inline-size: 42px;inline-size: 42px;min-block-size: 42px;block-size: 42px;}
+        .tile-color-mode-button::part(surface) {inline-size: 42px;block-size: 42px;border: 0;background: var(--tile-color-mode-fill);}
         .tile-temperature-value {position: absolute;inline-size: 1px;block-size: 1px;overflow: hidden;clip-path: inset(50%);white-space: nowrap;}
         .tile-favorite-feature {display: grid;grid-template-columns: repeat(var(--tile-favorite-columns,4),minmax(0,1fr));gap: 8px;}
         .tile-favorite-swatch {flex: 1;min-inline-size: 0;--vyp-ha-button-radius: 12px;}

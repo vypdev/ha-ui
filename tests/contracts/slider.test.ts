@@ -19,12 +19,15 @@ test('requires a bounded immutable slider configuration and finite values', () =
   expect(sliderState({label: 'Position', appearance: 'control', inverted: true})).toMatchObject({inverted: true});
   expect(sliderState({label: 'Hue', appearance: 'scrubber', max: 360, unit: '°'}))
     .toMatchObject({appearance: 'scrubber', max: 360, unit: '°'});
+  expect(sliderState({label: 'Saturation', appearance: 'cursor', unit: '%'}))
+    .toMatchObject({appearance: 'cursor', unit: '%'});
   expect(sliderState({label: 'Volume', inverted: false})).toEqual(sliderState({label: 'Volume'}));
   expect(sliderState({label: 'Volume', locale: 'DE-de', unit: '%'})).toMatchObject({locale: 'de-DE', unit: '%'});
   for (const invalid of [null, 3, [], {}, {label: ''}, {label: 'A'.repeat(257)}, {label: 'Volume', step: 0},
     {...raw, min: 1.5}, {...raw, max: Infinity}, {...raw, min: -Number.MAX_VALUE, max: Number.MAX_VALUE},
     {...raw, max: null}, {...raw, step: 'any'}, {...raw, size: 'l'}, {...raw, withMarkers: 'true'},
     {...raw, appearance: 'tile'}, {...raw, inverted: true}, {...raw, appearance: 'scrubber', inverted: true},
+    {...raw, appearance: 'cursor', inverted: true},
     {...raw, appearance: 'control', inverted: 'true'},
     {...raw, showHandle: 'true'}, {...raw, valueKnown: null}, {...raw, unknownValueText: 'A'.repeat(257)},
     {...raw, locale: 'invalid_locale'}, {...raw, unit: 'A'.repeat(25)},

@@ -310,6 +310,12 @@ gesture adapt Home Assistant frontend 20261125.5 ha-control-scrubber
 form association rather than including the upstream runtime.
 https://github.com/home-assistant/frontend/blob/20261125.5/src/components/ha-control-scrubber.ts
 
+The saturation cursor track, full-height grip and combined hue/saturation
+control geometry adapt Home Assistant frontend 20261125.5 ha-control-slider
+(Apache-2.0). The kit retains its native range input, controlled requests and
+form association rather than including the upstream runtime.
+https://github.com/home-assistant/frontend/blob/20261125.5/src/components/ha-control-slider.ts
+
 Toast surface and inset geometry adapt Home Assistant frontend 20261028.8
 ha-toast (Apache-2.0) with controlled app requests and separate live regions.
 https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-toast.ts

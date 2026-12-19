@@ -363,6 +363,44 @@ test('hue scrubber keeps a centered window and wraps relative pointer motion', a
   expect(root.querySelector('[part=scrubber-track]')).toBeNull();
 });
 
+test('color cursor follows the accepted value over a full-height gradient', async () => {
+  const {slider, form} = await mount({appearance: 'cursor', unit: '%'});
+  slider.style.inlineSize = '162px';
+  slider.style.setProperty('--control-slider-thickness', '42px');
+  slider.style.setProperty('--control-slider-background', 'linear-gradient(to right, white, red)');
+  slider.value = 84;
+  accept(slider);
+  await slider.updateComplete;
+  const root = slider.shadowRoot!;
+  const track = root.querySelector<HTMLElement>('[part=track]')!;
+  const cursor = root.querySelector<HTMLElement>('[part=cursor-thumb]')!;
+  expect(track.getBoundingClientRect().height).toBe(42);
+  expect(getComputedStyle(track, '::before').opacity).toBe('1');
+  expect(cursor.getBoundingClientRect().width).toBe(10.5);
+  expect(cursor.getBoundingClientRect().left - track.getBoundingClientRect().left).toBeCloseTo(127.26, 1);
+  expect(input(slider).getAttribute('aria-valuetext')).toBe('84%');
+  expect(new FormData(form).get('brightness')).toBe('84');
+  await control().click({position: {x: 81, y: 21}});
+  expect(slider.value).toBe(50);
+  slider.focus();
+  await userEvent.keyboard('{ArrowRight}');
+  expect(slider.value).toBe(51);
+  form.dir = 'rtl';
+  slider.value = 84;
+  await slider.updateComplete;
+  expect(cursor.getBoundingClientRect().left - track.getBoundingClientRect().left).toBeCloseTo(24.24, 1);
+  expect(getComputedStyle(track, '::before').transform).toBe('matrix(-1, 0, 0, 1, 0, 0)');
+  await control().click({position: {x: 20, y: 21}});
+  expect(slider.value).toBe(88);
+  slider.state = state({appearance: 'cursor', valueKnown: false});
+  await slider.updateComplete;
+  expect(root.querySelector('[part=cursor-thumb]')).toBeNull();
+  slider.state = state({appearance: 'form'});
+  await slider.updateComplete;
+  expect(slider.hasAttribute('data-cursor')).toBe(false);
+  expect(root.querySelector('[part=cursor-thumb]')).toBeNull();
+});
+
 test('commits completed pointer and native input, while veto and interrupted gestures preserve the model', async () => {
   const {slider} = await mount({appearance: 'control', step: 25});
   const commits = vi.fn();
