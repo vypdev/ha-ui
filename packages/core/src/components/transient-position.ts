@@ -66,8 +66,11 @@ export class TransientPosition implements ReactiveController {
   const computed=getComputedStyle(surface),size={width:Number.parseFloat(computed.width)*zoom,height:Number.parseFloat(computed.height)*zoom},[requested,alignment]=placement.split('-');
   let side=requested;
   const spaces:Record<string,number>={top:box.top-top-gap,bottom:bottom-box.bottom-gap,left:box.left-left-gap,right:right-box.right-gap},opposites:Record<string,string>={top:'bottom',bottom:'top',left:'right',right:'left'};
+  const safeTop=Number.parseFloat(computed.getPropertyValue('--safe-area-inset-top'))||0;
+  const safeBottom=Number.parseFloat(computed.getPropertyValue('--safe-area-inset-bottom'))||0;
+  const effectiveSpaces:Record<string,number>={...spaces,top:spaces.top-safeTop,bottom:spaces.bottom-safeBottom};
   const extent=side==='top'||side==='bottom'?size.height:size.width,opposite=opposites[side];
-  if(spaces[side]<extent&&spaces[opposite]>spaces[side])side=opposite;
+  if(effectiveSpaces[side]<extent&&effectiveSpaces[opposite]>effectiveSpaces[side])side=opposite;
   if(this.options.constrainToSide&&(side==='top'||side==='bottom')){const available=Math.max(0,spaces[side])/zoom+'px';surface.style.maxHeight='max(0px, calc('+available+' - var(--safe-area-inset-'+side+', 0px)))';const constrained=getComputedStyle(surface);size.height=Number.parseFloat(constrained.height)*zoom;}
   let x=box.left+(box.width-size.width)/2,y=box.top+(box.height-size.height)/2;
   if(side==='top'||side==='bottom'){
