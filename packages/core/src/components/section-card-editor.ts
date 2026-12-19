@@ -125,6 +125,10 @@ export class HaSectionCardEditor extends LitElement {
     }
     .code-toggle svg {display: block; inline-size: 20px; block-size: 20px; fill: none; stroke: currentColor; stroke-width: 2;}
     @media (min-width: 1000px) {
+      .content {
+        grid-template-columns: minmax(0, calc(50% + 6px)) minmax(0, calc(50% - 6px));
+        column-gap: 0;
+      }
       .editor, .preview {max-block-size: calc(100dvh - 209px); overflow: auto;}
       .preview {align-self: stretch;}
     }

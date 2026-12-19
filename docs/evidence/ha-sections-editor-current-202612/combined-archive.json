@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "synchronizedCommit": "85c642a570598c56b187c1909bc21ab041c8c937",
+  "chromeMeasuredArchiveSha256": "ce023c9af72dd2b8d90f8d9ca2e11746575cc3ebb1331a39b4b7c4f9fd7f6af4",
+  "combinedArchiveSha256": "ae4ed0f7a7b91d8212094a9d45d9a5431d640ab58f222d0b2b940ddf0ed9d729",
+  "identicalFiles": {
+    "dist/components/section-card-editor.js": "f00a7494a87679ed2deb9cfdc136ca5f0697881e98abddfa79d2de3248b42fcc",
+    "styles/theme.css": "9a90fcbc62ad302d06fb16cd842a6c18963147b64c2ea4a04580fb490e4230a9"
+  },
+  "changedPaths": [
+    "dist/cohort.d.ts",
+    "dist/cohort.js",
+    "dist/cohort.js.map",
+    "dist/components/date-field.d.ts.map",
+    "dist/components/date-field.js",
+    "dist/components/date-field.js.map",
+    "src/cohort.ts",
+    "src/components/date-field.ts"
+  ]
+}

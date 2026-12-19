@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "viewport": [412, 828],
+  "state": "unsaved light tile with one brightness feature, Spanish dark LTR",
+  "native": {
+    "controls": ["Add feature menu", "brightness feature row", "Below and Inline illustrated radio options"],
+    "below": {"editorHeight": 683.4921875, "previewHeight": 136},
+    "inline": {"editorHeight": 683.4921875, "previewHeight": 72}
+  },
+  "packed": {
+    "controls": ["brightness switch", "feature position combo box"],
+    "below": {"editorHeight": 504.5, "previewHeight": 136},
+    "inline": {"editorHeight": 504.5, "previewHeight": 72}
+  },
+  "note": "The two editors use different entity labels; only control structure and panel geometry are compared. Both drafts were canceled."
+}
