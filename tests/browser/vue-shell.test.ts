@@ -1,6 +1,6 @@
 import {dashboardAdapterCases} from './dashboard-framework-fixture.js';
 import {createApp, h, nextTick, shallowRef} from 'vue';
-import {AppShell, Toast, DataTable, SearchFilters, Picker, Heading, StateDisplay, Tile} from '../../packages/vue/src/index.js';
+import {AppShell, Toast, DataTable, SearchFilters, Picker, Heading, StateDisplay, Tile, TileFeatures} from '../../packages/vue/src/index.js';
 import {shellAdapterCases,toastAdapterCases,dataTableAdapterCases,searchFiltersAdapterCases,pickerAdapterCases} from './shell-framework-fixture.js';
 
 shellAdapterCases(async (target, initial) => {
@@ -66,7 +66,9 @@ dashboardAdapterCases(async (target, initial) => {
     return h('div', null, [
       h(Heading, {state: heading, onRequest: onHeadingRequest, onIntent: onHeadingIntent}, project ? {default: () => h('span', null, 'Projected badge')} : undefined),
       h(Tile, {state: tile, onRequest: onTileRequest, onIntent: onTileIntent}, project ? {
-        default: () => h('p', null, 'Feature settings'), inlineFeatures: () => h('span', null, 'Inline adjustment'),
+        default: () => h(TileFeatures, {position: 'inline'}, {default: () => [
+          h('p', null, 'Feature settings'), h('p', null, 'Extra settings')]}),
+        inlineFeatures: () => h('span', null, 'Inline adjustment'),
       } : undefined),
       h(StateDisplay, {state: display}),
     ]);

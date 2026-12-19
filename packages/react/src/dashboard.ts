@@ -1,7 +1,7 @@
 'use client';
 import {createElement, useLayoutEffect, useRef, type HTMLAttributes, type ReactNode} from 'react';
 import {headingIntent, tileIntent, type HeadingIntent, type HeadingState, type StateDisplayState, type TileIntent, type TileState} from '@vypdev/ha-ui/dashboard-contracts';
-import type {HaHeading, HaStateDisplay, HaTile, HeadingEvent, TileEvent} from '@vypdev/ha-ui/dashboard';
+import type {HaHeading, HaStateDisplay, HaTile, HaTileFeatures, HeadingEvent, TileEvent, TileFeaturePosition} from '@vypdev/ha-ui/dashboard';
 
 export interface TileProps extends Pick<HTMLAttributes<HaTile>, 'id' | 'className' | 'style' | 'dir' | 'lang'> {
   state: TileState;
@@ -27,6 +27,15 @@ export function Tile({state, children, inlineFeatures, onRequest, onIntent, ...a
   }, [onRequest, onIntent]);
   return createElement('vyp-ha-tile', {...attributes, ref},
     inlineFeatures === undefined ? null : createElement('div', {slot: 'inline-features'}, inlineFeatures), children);
+}
+
+export interface TileFeaturesProps extends Pick<HTMLAttributes<HaTileFeatures>, 'id' | 'className' | 'style' | 'dir' | 'lang'> {
+  position?: TileFeaturePosition;
+  children?: ReactNode;
+}
+
+export function TileFeatures({position = 'bottom', children, ...attributes}: TileFeaturesProps) {
+  return createElement('vyp-ha-tile-features', {...attributes, position}, children);
 }
 
 export interface HeadingProps extends Pick<HTMLAttributes<HaHeading>, 'id' | 'className' | 'style' | 'dir' | 'lang'> {

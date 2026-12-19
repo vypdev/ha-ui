@@ -4,7 +4,7 @@ import {afterEach} from 'vitest';
 import {Component, signal} from '@angular/core';
 import {TestBed} from '@angular/core/testing';
 import {BrowserTestingModule, platformBrowserTesting} from '@angular/platform-browser/testing';
-import {AppShell, Toast, DataTable, SearchFilters, Picker, Heading, StateDisplay, Tile} from '../../packages/angular/src/index.js';
+import {AppShell, Toast, DataTable, SearchFilters, Picker, Heading, StateDisplay, Tile, TileFeatures} from '../../packages/angular/src/index.js';
 import {initialShell, shellAdapterCases, initialToast,initialDataTable,initialSearchFilters,initialPicker,pickerAdapterCases,searchFiltersAdapterCases,toastAdapterCases,dataTableAdapterCases,type ShellOptions,type ToastOptions,type DataTableOptions,type SearchFiltersOptions,type PickerOptions} from './shell-framework-fixture.js';
 
 TestBed.initTestEnvironment(BrowserTestingModule, platformBrowserTesting());
@@ -111,12 +111,12 @@ pickerAdapterCases(async (target, initial) => {
   }, unmount: async () => {fixture.destroy(); fixture.nativeElement.remove();}};
 });
 
-@Component({standalone: true, imports: [Heading, Tile, StateDisplay], template: `
+@Component({standalone: true, imports: [Heading, Tile, TileFeatures, StateDisplay], template: `
   <vyp-ha-heading [state]="options().heading" (request)="options().onHeadingRequest?.($event)" (intent)="options().onHeadingIntent?.($event)">
     @if (options().project) {<span>Projected badge</span>}
   </vyp-ha-heading>
   <vyp-ha-tile [state]="options().tile" (request)="options().onTileRequest?.($event)" (intent)="options().onTileIntent?.($event)">
-    @if (options().project) {<p>Feature settings</p><span slot="inline-features">Inline adjustment</span>}
+    @if (options().project) {<vyp-ha-tile-features position="inline"><p>Feature settings</p><p>Extra settings</p></vyp-ha-tile-features><span slot="inline-features">Inline adjustment</span>}
   </vyp-ha-tile>
   <vyp-ha-state-display [state]="options().display" />
 `})

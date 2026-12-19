@@ -10,6 +10,7 @@ import {TilePointerActions} from './tile-actions.js';
 
 export type TileEvent = CustomEvent<TileIntent>;
 export type HeadingEvent = CustomEvent<HeadingIntent>;
+export type TileFeaturePosition = 'bottom' | 'inline';
 
 const foundation = css`
   :host {
@@ -191,14 +192,15 @@ export class HaTile extends LitElement {
       pointer-events: none;
     }
     .availability-badge svg {inline-size: 12px; block-size: 12px;}
-    .inline-features::slotted(*) {margin-inline-end: 12px; min-inline-size: 0; max-inline-size: 50%;}
-    .inline-features::slotted(vyp-ha-cover-controls) {
-      flex: none; inline-size: calc(50% - var(--column-gap, 0px) / 2 - var(--ha-space-3, 12px));
-      margin-inline-end: var(--ha-space-3, 12px);
+    .inline-features::slotted(*) {
+      box-sizing: border-box; flex: none; min-inline-size: 0;
+      inline-size: calc(50% - var(--column-gap, 8px) / 2 - var(--ha-space-3, 12px));
+      padding: 0 calc(var(--ha-space-3, 12px) - var(--_border)); padding-inline-start: 0;
       --feature-height: var(--ha-space-9, 36px);
     }
     .features {display: block;}
     .features::slotted(*) {margin: 0 12px 12px;}
+    .features::slotted(vyp-ha-tile-features) {margin: 0;}
     @media (forced-colors: active) {.surface[data-selected] {border-color: Highlight;}}
   `];
   #state?: TileState;
@@ -279,6 +281,53 @@ export class HaTile extends LitElement {
       </div>
       <slot class="features"></slot>
     </article>`;
+  }
+}
+
+/** Layout for the feature controls projected below a Tile's primary row. */
+export class HaTileFeatures extends LitElement {
+  static properties = {position: {reflect: true, noAccessor: true}};
+  static styles = css`
+    :host {
+      display: block; box-sizing: border-box; min-inline-size: 0;
+      padding: 0 calc(var(--ha-space-3, 12px) - var(--ha-card-border-width, 1px)) var(--ha-space-3, 12px);
+    }
+    :host([hidden]) {display: none;}
+    .grid {display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ha-card-feature-gap, 12px);}
+    .grid[data-two] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: calc(var(--column-gap, 8px) + 2 * var(--ha-space-3, 12px));
+    }
+    .grid::slotted(*) {box-sizing: border-box; min-inline-size: 0; margin: 0;}
+    .grid[data-two]::slotted(:nth-child(even)) {
+      margin-inline-start: calc(-1 * (var(--ha-space-3, 12px) + var(--column-gap, 8px) / 2));
+      padding-inline-start: calc(var(--ha-space-3, 12px) + var(--column-gap, 8px) / 2);
+      border-inline-start: 1px solid var(--ha-color-border-neutral-quiet, var(--divider-color, #d5d5d5));
+    }
+    .grid[data-two]::slotted(:last-child:nth-child(odd)) {grid-column: 1 / -1;}
+  `;
+
+  #position: TileFeaturePosition = 'bottom';
+  #count = 0;
+
+  get position(): TileFeaturePosition {return this.#position;}
+  set position(value: TileFeaturePosition) {
+    const previous = this.#position;
+    this.#position = value === 'inline' ? 'inline' : 'bottom';
+    this.requestUpdate('position', previous);
+  }
+
+  #sync = (event: Event): void => {
+    const count = (event.target as HTMLSlotElement).assignedElements().length;
+    if (count !== this.#count) {
+      this.#count = count;
+      this.requestUpdate();
+    }
+  };
+
+  protected render() {
+    return html`<slot class="grid" ?data-two=${this.position === 'inline' && this.#count > 1}
+      @slotchange=${this.#sync}></slot>`;
   }
 }
 
@@ -493,11 +542,15 @@ export class HaHeading extends LitElement {
 }
 
 markComponent(HaTile, 'vyp-ha-tile');
+markComponent(HaTileFeatures, 'vyp-ha-tile-features');
 markComponent(HaHeading, 'vyp-ha-heading');
 markComponent(HaStateDisplay, 'vyp-ha-state-display');
 
 export function registerTile(registry: CustomElementRegistry | undefined = globalThis.customElements): typeof HaTile {
   return registerComponent(registry, 'vyp-ha-tile', HaTile, 'registerTile requires a browser CustomElementRegistry');
+}
+export function registerTileFeatures(registry: CustomElementRegistry | undefined = globalThis.customElements): typeof HaTileFeatures {
+  return registerComponent(registry, 'vyp-ha-tile-features', HaTileFeatures, 'registerTileFeatures requires a browser CustomElementRegistry');
 }
 export function registerHeading(registry: CustomElementRegistry | undefined = globalThis.customElements): typeof HaHeading {
   return registerComponent(registry, 'vyp-ha-heading', HaHeading, 'registerHeading requires a browser CustomElementRegistry');
@@ -509,6 +562,7 @@ export function registerStateDisplay(registry: CustomElementRegistry | undefined
 declare global {
   interface HTMLElementTagNameMap {
     'vyp-ha-tile': HaTile;
+    'vyp-ha-tile-features': HaTileFeatures;
     'vyp-ha-heading': HaHeading;
     'vyp-ha-state-display': HaStateDisplay;
   }

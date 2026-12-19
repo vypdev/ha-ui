@@ -597,7 +597,7 @@ export function renderConfiguredTile(config: TileConfiguration, locale: Locale, 
     const inline = index === 0 && config.featurePosition === 'inline';
     const slot = inline ? 'inline-features' : nothing;
     if (feature.type === 'light-brightness') return html`<vyp-ha-slider slot=${slot}
-      style=${inline ? 'width:34%' : ''}
+      style=${inline ? '--control-slider-thickness:42px' : ''}
       .state=${sliderState({label: copy.brightness, min: 0, max: 100, locale, unit: '%', appearance: 'control'})}
       .value=${preview.level} @ha-slider-request=${(event: SliderEvent) => changeLevel(event.detail.value)}></vyp-ha-slider>`;
     if (feature.type === 'cover-open-close') return html`<vyp-ha-cover-controls slot=${slot}
@@ -610,8 +610,6 @@ export function renderConfiguredTile(config: TileConfiguration, locale: Locale, 
     if (feature.type === 'cover-position') {
       const featureColor = 'var(--tile-color, var(--state-cover-open-color, var(--state-cover-active-color, var(--state-active-color, var(--primary-color, #00639c)))))';
       return html`<vyp-ha-slider slot=${slot} style=${styleMap({
-        'flex': inline ? 'none' : undefined,
-        'inline-size': inline ? 'calc(50% - var(--column-gap, 0px) / 2 - var(--ha-space-3, 12px))' : undefined,
         '--control-slider-color': featureColor, '--control-slider-background': featureColor,
         '--control-slider-thickness': inline ? 'var(--ha-space-9, 36px)' : 'var(--feature-height, 42px)',
         '--control-slider-border-radius': 'var(--feature-border-radius, var(--ha-border-radius-lg, 12px))',
@@ -683,6 +681,11 @@ export function renderConfiguredTile(config: TileConfiguration, locale: Locale, 
   };
   const defaultActiveColor = item.dimmable && active
     ? 'var(--state-light-active-color, var(--state-active-color, #ffc107))' : undefined;
+  const inlineCount = config.featurePosition === 'inline' ? 1 : 0;
+  const inlineFeature = inlineCount ? config.features.slice(0, 1).map(tileFeature) : nothing;
+  const belowFeatures = config.features.slice(inlineCount).map((feature, index) => tileFeature(feature, index + inlineCount));
+  const below = belowFeatures.length
+    ? html`<vyp-ha-tile-features position=${config.featurePosition}>${belowFeatures}</vyp-ha-tile-features>` : nothing;
   return html`<vyp-ha-tile slot="tile" style=${styleMap({'--tile-color': color ?? defaultActiveColor})}
     .state=${tileState({id: item.id, label: label || item.label, iconPath: fallback, layout: config.vertical ? 'vertical' : 'horizontal',
       actionable: tap !== 'none', gestures, iconGestures, active, iconTap: iconTap !== 'none',
@@ -695,7 +698,8 @@ export function renderConfiguredTile(config: TileConfiguration, locale: Locale, 
       else if (action === 'toggle') changeLevel(active ? 0 : 55);
     }}>
       ${picture ? html`<img slot="icon" alt="" src=${picture}>` : nothing}
-      ${config.features.map(tileFeature)}
+      ${inlineFeature}
+      ${below}
       ${preview.showInfo ? html`<div role="status">${copy.previewInfo}</div>` : nothing}
     </vyp-ha-tile>`;
 }

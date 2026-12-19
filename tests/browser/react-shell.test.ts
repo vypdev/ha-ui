@@ -2,7 +2,7 @@ import {dashboardAdapterCases} from './dashboard-framework-fixture.js';
 import {vi} from 'vitest';
 import {act, createElement as h, StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
-import {AppShell, Toast, DataTable, SearchFilters, Picker, Heading, StateDisplay, Tile} from '../../packages/react/src/index.js';
+import {AppShell, Toast, DataTable, SearchFilters, Picker, Heading, StateDisplay, Tile, TileFeatures} from '../../packages/react/src/index.js';
 import {shellAdapterCases,toastAdapterCases,dataTableAdapterCases,searchFiltersAdapterCases,pickerAdapterCases} from './shell-framework-fixture.js';
 
 vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
@@ -72,7 +72,8 @@ dashboardAdapterCases(async (target, initial) => {
       options.project ? h('span', null, 'Projected badge') : undefined),
     h(Tile, {state: options.tile, onRequest: options.onTileRequest, onIntent: options.onTileIntent,
       inlineFeatures: options.project ? h('span', null, 'Inline adjustment') : undefined},
-      options.project ? h('p', null, 'Feature settings') : undefined),
+      options.project ? h(TileFeatures, {position: 'inline'},
+        h('p', null, 'Feature settings'), h('p', null, 'Extra settings')) : undefined),
     h(StateDisplay, {state: options.display}))));
   await render();
   return {update: async patch => {options = {...options, ...patch}; await render();},

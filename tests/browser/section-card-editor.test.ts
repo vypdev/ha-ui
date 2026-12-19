@@ -3,7 +3,7 @@ import {afterEach, expect, it, vi} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
 import {registerSections, registerSectionCardEditor, type SectionCardEditorEvent} from '../../packages/core/src/components/sections.js';
 import {registerField} from '../../packages/core/src/components/field.js';
-import {registerTile, type HaTile} from '../../packages/core/src/components/dashboard.js';
+import {registerTile, registerTileFeatures, type HaTile} from '../../packages/core/src/components/dashboard.js';
 import {registerFavoriteColors} from '../../packages/core/src/components/favorite-colors.js';
 import {registerCoverControls} from '../../packages/core/src/components/cover-controls.js';
 import {registerExpansion} from '../../packages/core/src/components/expansion.js';
@@ -19,8 +19,9 @@ import {registerTextArea} from '../../packages/core/src/components/textarea.js';
 import {screenQueries} from '../../stories/tile-visibility-context.js';
 import {registerVisibilityEditor,type HaVisibilityEditor} from '../../packages/core/src/components/visibility.js';
 import {renderTileVisibility} from '../../stories/tile-visibility.js';
-import {render} from 'lit';
+import {html, nothing, render} from 'lit';
 import {sectionCardEditorState} from '../../packages/core/src/sections-contracts.js';
+import {tileState} from '../../packages/core/src/dashboard-contracts.js';
 import {renderCardEditor} from '../../stories/section-card-editor.example.js';
 import {initialArgs} from '../../stories/sections.example.js';
 import {initialConfiguration, renderConfiguredTile, type TilePreview} from '../../stories/tile-configuration.js';
@@ -28,6 +29,7 @@ import {initialConfiguration, renderConfiguredTile, type TilePreview} from '../.
 registerSectionCardEditor();
 registerField();
 registerTile();
+registerTileFeatures();
 registerFavoriteColors();
 registerCoverControls();
 registerExpansion();
@@ -43,6 +45,77 @@ registerTextArea();
 registerVisibilityEditor();
 registerSections();
 afterEach(() => document.body.replaceChildren());
+
+it('lays out inline Tile features in the same one, two, and wide rows as Home Assistant', async () => {
+  const viewport = [window.innerWidth, window.innerHeight] as const;
+  try {
+    for (const [width, height] of [[390, 723], [412, 828], [412, 514]] as const) {
+      await page.viewport(width, height);
+      const holder = document.createElement('div');
+      holder.style.cssText = 'inline-size:calc(100% - 32px);margin-inline:16px';
+      document.body.append(holder);
+      const feature = (id: number) => html`<div data-feature=${id} style="block-size:42px;background:#ddd"></div>`;
+      const show = (position: 'bottom' | 'inline', count: number, dir = 'ltr') => render(html`
+        <vyp-ha-tile dir=${dir} .state=${tileState({id: 'light.example', label: 'Light'})}>
+          ${position === 'inline' ? html`<div slot="inline-features" data-feature="0" style="block-size:42px;background:#ddd"></div>` : nothing}
+          <vyp-ha-tile-features position=${position}>
+            ${Array.from({length: count}, (_, index) => feature(index + 1))}
+          </vyp-ha-tile-features>
+        </vyp-ha-tile>`, holder);
+      show('inline', 3);
+      const wrapper = holder.querySelector('vyp-ha-tile-features')!;
+      await vi.waitFor(() => expect(wrapper.shadowRoot!.querySelector('slot')?.hasAttribute('data-two')).toBe(true));
+      const boxes = () => [...wrapper.children].map(element => element.getBoundingClientRect());
+      const inline = holder.querySelector('[slot=inline-features]')!.getBoundingClientRect();
+      const [first, second, last] = boxes();
+      expect(inline.x).toBe(width === 412 ? 222 : 211);
+      expect(inline.width).toBe(width === 412 ? 173 : 162);
+      expect(Math.abs(first.y - second.y)).toBeLessThan(1);
+      expect(first.x).toBe(28);
+      expect(first.width).toBe((width - 88) / 2);
+      expect(second.x).toBeGreaterThan(first.right);
+      expect(Math.abs(first.width - second.width)).toBeLessThan(20);
+      expect(last.y).toBeGreaterThan(first.bottom);
+      expect(last.width).toBe(width - 56);
+      expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(width);
+      show('inline', 1);
+      await vi.waitFor(() => expect(wrapper.shadowRoot!.querySelector('slot')?.hasAttribute('data-two')).toBe(false));
+      expect(boxes()[0].width).toBeGreaterThan(first.width * 2);
+      show('bottom', 3);
+      await wrapper.updateComplete;
+      expect(boxes().every(box => Math.abs(box.width - boxes()[0].width) < 1)).toBe(true);
+      expect(boxes()[1].y).toBeGreaterThan(boxes()[0].bottom);
+      show('inline', 3, 'rtl');
+      await vi.waitFor(() => expect(wrapper.shadowRoot!.querySelector('slot')?.hasAttribute('data-two')).toBe(true));
+      expect(boxes()[0].x).toBeGreaterThan(boxes()[1].x);
+      holder.remove();
+    }
+  } finally {
+    await page.viewport(...viewport);
+  }
+});
+
+it('projects only the first inline feature when there is no below row', () => {
+  const holder = document.createElement('div');
+  document.body.append(holder);
+  const preview: TilePreview = {level: 55, showInfo: false, lastChanged: 0, lastUpdated: 0,
+    cover: 'closed', coverPosition: null};
+  const first = {type: 'light-brightness' as const};
+  const second = {type: 'light-color' as const};
+  const show = (features: readonly (typeof first | typeof second)[], featurePosition: 'bottom' | 'inline') =>
+    render(renderConfiguredTile({...initialConfiguration, features, featurePosition}, 'en', preview, () => {}), holder);
+  show([first], 'inline');
+  expect(holder.querySelector('vyp-ha-slider')?.slot).toBe('inline-features');
+  expect(holder.querySelector('vyp-ha-tile-features')).toBeNull();
+  show([first, second], 'inline');
+  expect(holder.querySelector('vyp-ha-tile-features')?.position).toBe('inline');
+  expect(holder.querySelector('vyp-ha-tile-features')?.children).toHaveLength(1);
+  show([first, second], 'bottom');
+  expect(holder.querySelector('vyp-ha-tile-features')?.position).toBe('bottom');
+  expect(holder.querySelector('vyp-ha-tile-features')?.children).toHaveLength(2);
+  show([], 'bottom');
+  expect(holder.querySelector('vyp-ha-tile-features')).toBeNull();
+});
 
 async function mount(state: object = {}) {
   const opener = document.createElement('button');
@@ -1298,7 +1371,8 @@ it('composes cover position in either order and isolates accepted preview values
   const vertical = page.getByRole('switch', {name: 'Display vertically'});
   await vertical.click();
   expect(preview.querySelector('vyp-ha-slider')!.slot).toBe('');
-  expect(Array.from(preview.children, feature => feature.localName)).toEqual(['vyp-ha-slider', 'vyp-ha-cover-controls']);
+  expect(Array.from(preview.querySelector('vyp-ha-tile-features')!.children, feature => feature.localName))
+    .toEqual(['vyp-ha-slider', 'vyp-ha-cover-controls']);
   await expectRecommended('6 columns × 4 rows');
   await vertical.click();
   await choose('Inline');
