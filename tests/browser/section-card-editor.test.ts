@@ -12,7 +12,7 @@ import {registerMenu} from '../../packages/core/src/components/menu.js';
 import {registerSlider} from '../../packages/core/src/components/slider.js';
 import {registerNumberField} from '../../packages/core/src/components/number-field.js';
 import {registerCheckbox} from '../../packages/core/src/components/checkbox.js';
-import {registerRadioGroup} from '../../packages/core/src/components/radio-group.js';
+import {registerRadioGroup, type HaRadioGroup} from '../../packages/core/src/components/radio-group.js';
 import {registerTimeField} from '../../packages/core/src/components/time-field.js';
 import {registerTextArea} from '../../packages/core/src/components/textarea.js';
 import {screenQueries} from '../../stories/tile-visibility-context.js';
@@ -938,7 +938,7 @@ it('uses the dark Tile illustrations and mirrors them in RTL', async () => {
   await page.getByRole('button', {name: 'Funcionalidades', exact: true}).click();
   await page.getByRole('button', {name: 'Añadir funcionalidad', exact: true}).click();
   await page.getByRole('menuitem', {name: 'Brillo de la luz', exact: true}).click();
-  const group = document.querySelector('vyp-ha-section-card-editor vyp-ha-radio-group')!;
+  const group = document.querySelector<HaRadioGroup>('vyp-ha-section-card-editor vyp-ha-radio-group')!;
   const images = [...group.shadowRoot!.querySelectorAll('vyp-ha-radio')].map(host =>
     host.shadowRoot!.querySelector<HTMLImageElement>('img')!);
   expect(images.map((image, index) => image.src === group.state.options[index].image?.src_dark)).toEqual([true, true]);
@@ -1123,6 +1123,32 @@ it('composes cover position in either order and isolates accepted preview values
   await page.getByRole('button', {name: 'Show code editor', exact: true}).click();
   expect(parseYaml((code.element() as HTMLTextAreaElement).value)).toMatchObject({coverPosition: false,
     coverOpenClose: false, featurePosition: 'bottom'});
+});
+
+it('preserves cover add order and a valid default when the explicit order is removed', async () => {
+  document.body.append(renderCardEditor(initialArgs, {globals: {motion: 'reduced'}}));
+  await page.getByRole('button', {name: 'Edit tile'}).click();
+  await page.getByRole('button', {name: /Entity Reading light/u}).click();
+  await page.getByRole('option', {name: /Shutter/u}).click();
+  await page.getByRole('button', {name: 'Features', exact: true}).click();
+  for (const label of ['Cover open and close', 'Cover position']) {
+    await page.getByRole('button', {name: 'Add feature', exact: true}).click();
+    await page.getByRole('menuitem', {name: label, exact: true}).click();
+  }
+  const editor = document.querySelector('vyp-ha-section-card-editor')!;
+  const preview = editor.querySelector('vyp-ha-tile')!;
+  const menu = editor.querySelector('.tile-feature-menu')!;
+  menu.dispatchEvent(new CustomEvent('ha-menu-select',
+    {detail: {id: 'unknown-feature', kind: 'action'}, bubbles: true, composed: true, cancelable: true}));
+  expect(preview.querySelector('vyp-ha-cover-controls')).not.toBeNull();
+  await page.getByRole('button', {name: 'Show code editor', exact: true}).click();
+  const code = page.getByRole('textbox', {name: 'Card configuration code'});
+  const yaml = (code.element() as HTMLTextAreaElement).value;
+  expect(parseYaml(yaml)).toMatchObject({coverOpenClose: true, coverPosition: true,
+    firstCoverFeature: 'cover-open-close'});
+  await code.fill(yaml.replace(/^firstCoverFeature: cover-open-close\n/mu, ''));
+  const order = [...editor.querySelectorAll('vyp-ha-select')].find(host => host.state?.label === 'First feature');
+  expect(order?.value).toBe('cover-open-close');
 });
 
 it('presents the native fallback readings and only disables unavailable cover position', async () => {

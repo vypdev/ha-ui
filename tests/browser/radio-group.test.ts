@@ -91,6 +91,13 @@ test('illustrated cards follow supplied appearance and RTL, recover from image f
  inline.click();await settled(group);expect(group.value).toBe('inline');expect(entries(form)).toEqual([['mode','inline']]);
  group.value='bottom';group.state=state({appearance:'illustrated',columns:2,theme:'dark',options:[{...options[0],disabled:true},options[1]]});await settled(group);
  expect(bottom.checked).toBe(true);expect(input(bottom).disabled).toBe(true);expect(entries(form)).toEqual([]);
+ group.state=state({appearance:'illustrated',columns:2,options:[{label:'Bottom',value:'bottom'},options[1]]});await settled(group);
+ expect(bottom.shadowRoot!.querySelector('img')).toBeNull();
+ group.state=state({appearance:'illustrated',columns:2,options:[{label:'Bottom',value:'bottom',image:'/missing.svg'},options[1]]});await settled(group);
+ const stale=bottom.shadowRoot!.querySelector('img')!;
+ bottom._imageSrc=light;
+ stale.dispatchEvent(new Event('error'));await bottom.updateComplete;
+ expect(bottom.shadowRoot!.querySelector<HTMLImageElement>('img')?.src).toBe(light);
  group.state=state({appearance:'illustrated',columns:2,options:[{label:'Bottom',value:'bottom',image:'/missing.svg'},options[1]]});await settled(group);
  bottom.shadowRoot!.querySelector('img')!.dispatchEvent(new Event('error'));await bottom.updateComplete;
  expect(bottom.shadowRoot!.querySelector('img')).toBeNull();expect(bottom.shadowRoot!.querySelector('.label')!.textContent).toBe('Bottom');
