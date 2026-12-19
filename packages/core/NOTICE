@@ -1,5 +1,12 @@
 ha-ui authored source: Copyright 2026 vypdev, MIT license (see LICENSE).
 
+The illustrated radio choice layout follows Home Assistant frontend 20261125.5
+ha-select-box, Apache License 2.0:
+https://github.com/home-assistant/frontend/blob/20261125.5/src/components/ha-select-box.ts
+The Tile editor example includes Home Assistant's four light and dark
+tile_features_position SVG illustrations from public/static/images/form at
+that revision. See LICENSES/Home-Assistant-Apache-2.0.txt.
+
 The location-condition migration adapts Home Assistant frontend 20261125.4,
 including its character substitutions for unresolved zone names, Apache License 2.0:
 https://github.com/home-assistant/frontend/blob/20261125.4/src/panels/lovelace/editor/conditions/types/ha-card-condition-location.ts

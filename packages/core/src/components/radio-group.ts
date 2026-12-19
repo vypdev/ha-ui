@@ -16,9 +16,10 @@ export class HaRadioGroup extends LitElement {
   vyp-ha-radio{margin-block:.375em;min-inline-size:0;max-inline-size:100%;}
   vyp-ha-radio:first-child{margin-block-start:0;}vyp-ha-radio:last-child{margin-block-end:0;}
   .horizontal{flex-direction:row;}.horizontal vyp-ha-radio{margin-block:0;margin-inline:.5em;}.horizontal vyp-ha-radio:first-child{margin-inline-start:0;}.horizontal vyp-ha-radio:last-child{margin-inline-end:0;}
-  .options.cards{display:grid;grid-template-columns:repeat(var(--_columns),minmax(0,1fr));gap:var(--ha-space-3,12px);}
-  fieldset:has(.cards) legend{margin-block-end:var(--ha-space-2,8px);}
-  .cards vyp-ha-radio{margin:0;}
+  .options.cards,.options.illustrated{display:grid;grid-template-columns:repeat(var(--_columns),minmax(0,1fr));gap:var(--ha-space-3,12px);}
+  fieldset:has(.cards,.illustrated) legend{margin-block-end:var(--ha-space-2,8px);}
+  fieldset:has(.illustrated) legend{margin-block-end:2px;}
+  .cards vyp-ha-radio,.illustrated vyp-ha-radio{margin:0;}
   .hint,.error{display:block;min-inline-size:0;margin-block-start:.5em;overflow-wrap:anywhere;}
   .hint{color:var(--wa-form-control-hint-color,inherit);font-weight:var(--wa-form-control-hint-font-weight,inherit);line-height:var(--wa-form-control-hint-line-height,inherit);font-size:var(--wa-font-size-smaller,inherit);}
   .error{font-size:var(--ha-font-size-xs,10px);line-height:1.2;color:var(--vyp-ha-danger,var(--ha-color-on-danger-quiet,var(--error-color,#b3261e)));}
@@ -61,7 +62,7 @@ export class HaRadioGroup extends LitElement {
   const disabled=this.disabled||this.#formDisabled,entries=radioGroupEntries(this.value,this.state),restoration=radioGroupRestoreState(this.value);
   this.#internals.setFormValue(disabled||!this.name||entries.length===0?null:entries[0],restoration);
   for(const [index,radio] of this.#radios.entries()){
-   const option=this.state.options[index];radio.disabled=disabled||option===undefined||option.disabled;radio.checked=option!==undefined&&!option.disabled&&option.value===this.value;
+   const option=this.state.options[index];radio.disabled=disabled||option===undefined||option.disabled;radio.checked=option!==undefined&&option.value===this.value;
   }
   const validity=radioGroupValidity(this.value,this.state,this.#customError);this.#internals.setValidity(validity.flags,validity.message,this.#control??undefined);
  }
@@ -77,11 +78,11 @@ export class HaRadioGroup extends LitElement {
   if(option.value===this.value){this.#sync();return;}this.#dirty=true;this.#request(option.value,'change');
  }
  protected render(){
-  const state=this.state,value=this.value,cards=state.appearance==='cards',validity=radioGroupValidity(value,state,this.#customError),message=(this.#showValidation||state.error||this.#customError)?validity.message:'',described=[state.description?'help':'',message?'error':''].filter(Boolean).join(' ');
+  const state=this.state,value=this.value,cards=state.appearance==='cards',illustrated=state.appearance==='illustrated',validity=radioGroupValidity(value,state,this.#customError),message=(this.#showValidation||state.error||this.#customError)?validity.message:'',described=[state.description?'help':'',message?'error':''].filter(Boolean).join(' ');
   return html`<fieldset class=${state.required?'required':''} part="form-control" role="radiogroup" aria-labelledby="label" aria-describedby=${described||nothing} aria-required=${String(state.required)} aria-invalid=${String(!!message)} aria-disabled=${String(this.disabled||this.#formDisabled)} aria-orientation=${cards?nothing:state.orientation}>
    <legend id="label" part="form-control-label">${state.label}${state.required?html`<span class="required-marker" aria-hidden="true"></span>`:nothing}</legend>
-   <div class=${cards?'options cards':state.orientation==='horizontal'?'options horizontal':'options'} style=${cards?'--_columns:'+Math.min(state.columns??3,state.options.length||1):nothing} part="radios" @ha-radio-request=${(event:RadioChangeEvent)=>this.#change(event,state,value)}>
-    ${state.options.map((option,index)=>html`<vyp-ha-radio part="option" ?data-card-option=${cards} .state=${radioState({label:option.label,description:option.description})} name="group" .value=${String(index)} .checked=${option.value===value&&!option.disabled} .disabled=${option.disabled||this.disabled||this.#formDisabled}></vyp-ha-radio>`)}
+   <div class=${cards?'options cards':illustrated?'options illustrated':state.orientation==='horizontal'?'options horizontal':'options'} style=${cards||illustrated?'--_columns:'+Math.min(state.columns??3,state.options.length||1):nothing} part="radios" @ha-radio-request=${(event:RadioChangeEvent)=>this.#change(event,state,value)}>
+    ${state.options.map((option,index)=>html`<vyp-ha-radio part="option" ?data-card-option=${cards||illustrated} ?data-illustrated-option=${illustrated} ._imageSrc=${illustrated?(state.theme==='dark'?option.image?.src_dark??option.image?.src:option.image?.src)??null:null} ._imageFlip=${illustrated&&option.image?.flip_rtl===true} .state=${radioState({label:option.label,description:option.description})} name="group" .value=${String(index)} .checked=${option.value===value} .disabled=${option.disabled||this.disabled||this.#formDisabled}></vyp-ha-radio>`)}
    </div>
    ${state.options.length===0?html`<span role="status">${state.emptyMessage}</span>`:nothing}
    ${state.description?html`<div class="hint" id="help" part="hint">${state.description}</div>`:nothing}${message?html`<div class="error" id="error" part="error" aria-live="polite">${message}</div>`:nothing}

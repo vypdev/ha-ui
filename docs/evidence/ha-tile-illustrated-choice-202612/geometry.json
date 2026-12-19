@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "browser": "installed Google Chrome, CSS pixels",
+  "state": "Spanish dark LTR Tile editor, one brightness feature, unsaved draft",
+  "reference": "Home Assistant frontend 20261125.5",
+  "profiles": [
+    {
+      "viewport": [412, 828],
+      "native": {"editorHeight": 683.4921875, "featureRow": [25, 452, 358, 60], "addButton": [25, 520, 141.43, 32], "position": [25, 576, 358, 170.49], "cards": [[25, 600.5, 173, 145.99], [210, 600.5, 173, 145.99]]},
+      "candidate": {"editorHeight": 686.4921875, "featureRow": [25, 451.5, 358, 60], "addButton": [25, 519.5, 149.02, 32], "position": [25, 575.5, 358, 169.99], "cards": [[25, 599.9, 173, 145.59], [210, 599.9, 173, 145.59]]}
+    },
+    {
+      "viewport": [390, 723],
+      "native": {"cardSize": [162, 154.79]},
+      "candidate": {"featureRowSize": [336, 60], "cardSize": [162, 154.59]}
+    },
+    {
+      "viewport": [412, 514],
+      "native": {"cardWidth": 173, "editorWidth": 396},
+      "candidate": {"cardSize": [173, 145.59], "editorWidth": 396},
+      "note": "Vertical origin varies with scroll position."
+    }
+  ]
+}

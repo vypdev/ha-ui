@@ -3,7 +3,7 @@ import {renderExample,type Args} from '../../stories/radio.example.js';
 import {registerRadioGroup} from '../../packages/core/src/components/radio-group.js';
 import {registerButton} from '../../packages/core/src/components/button.js';
 import type {HaRadio} from '../../packages/core/src/components/radio.js';
-const defaults:Args={independent:true,value:null,defaultValue:null,required:false,disabled:false,error:false,cancel:false,horizontal:false,longLabel:false,disableSelected:false,empty:false,rtl:false,submitted:null};
+const defaults:Args={independent:true,illustrated:false,value:null,defaultValue:null,required:false,disabled:false,error:false,cancel:false,horizontal:false,longLabel:false,disableSelected:false,empty:false,rtl:false,submitted:null};
 async function mount(patch:Partial<Args>={}){registerRadioGroup();registerButton();const view=renderExample({...defaults,...patch},{globals:{locale:'en',theme:'light',width:'wide',motion:'reduced'}});document.body.append(view);await settle(view);return view;}
 async function settle(view:HTMLElement){await Promise.all([...view.querySelectorAll('vyp-ha-radio')].map(host=>host.updateComplete));}
 const controls=(view:HTMLElement)=>[...view.querySelectorAll<HaRadio>('vyp-ha-radio')];
