@@ -97,3 +97,5 @@ export {Picker} from './picker.js';
 export type {PickerProps} from './picker.js';
 export {Heading, StateDisplay, Tile} from './dashboard.js';
 export type {HeadingProps, StateDisplayProps, TileProps} from './dashboard.js';
+export {FavoriteColors} from './favorite-colors.js';
+export type {FavoriteColorsProps} from './favorite-colors.js';

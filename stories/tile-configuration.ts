@@ -23,6 +23,8 @@ import type {SliderEvent} from '@vypdev/ha-ui/slider';
 import {switchState} from '@vypdev/ha-ui/switch-contracts';
 import type {SwitchChangeEvent} from '@vypdev/ha-ui/switch';
 import {colorTemperatureGradient, DEFAULT_MAX_KELVIN, DEFAULT_MIN_KELVIN} from '@vypdev/ha-ui/light-color';
+import {favoriteColorsState} from '@vypdev/ha-ui/favorite-colors-contracts';
+import type {FavoriteColorEvent} from '@vypdev/ha-ui/favorite-colors';
 
 const labels = {
   en: {
@@ -197,7 +199,8 @@ function selectedContent(config: TileConfiguration): readonly ContentKey[] {
 const lightFeatureTypes: readonly TileFeatureType[] =
   ['light-brightness', 'light-color', 'light-color-temp', 'light-color-favorites', 'toggle'];
 const coverFeatureTypes: readonly TileFeatureType[] = ['cover-open-close', 'cover-position'];
-const sampleFavoriteColors = ['#ff890e', '#ffc18d', '#ffe4cf', '#fffffb'] as const;
+const sampleFavoriteColors = ['#ff890e', '#ffc18d', '#ffe4cf', '#fffffb',
+  '#d79aff', '#80b9ff', '#7fe0d1', '#b9db81'] as const;
 
 function parseFeatures(raw: unknown, entity: string | null): readonly TileFeature[] {
   if (!Array.isArray(raw) || raw.length > 16) throw new Error('Invalid tile features');
@@ -666,14 +669,12 @@ export function renderConfiguredTile(config: TileConfiguration, locale: Locale, 
           @ha-slider-request=${(event: SliderEvent) => update({...preview, temperature: event.detail.value})}></vyp-ha-slider>
         <span class="tile-temperature-value">${temperatureKnown ? `${temperature} K` : '—'}</span></div>`;
     }
-    if (feature.type === 'light-color-favorites') return html`<div slot=${slot} role="group" aria-label=${copy.lightColorFavorites}
-      class="tile-favorite-feature" style=${styleMap({'--tile-favorite-columns': String(Math.min(4, Math.max(1, favoriteColors.length)))})}>
-      ${favoriteColors.map((favoriteColor, favorite) => html`<vyp-ha-button class="tile-favorite-swatch"
-        style=${styleMap({'--vyp-ha-primary': favoriteColor, '--vyp-ha-button-height': '42px'})}
-        .state=${buttonState({label: `${copy.favoriteAction} ${favorite}`, variant: 'primary', iconOnly: true,
-          pressed: preview.favorite === favorite})}
-        @ha-press-request=${() => update({...preview, favorite})}></vyp-ha-button>`)}
-      </div>`;
+    if (feature.type === 'light-color-favorites') return html`<vyp-ha-favorite-colors slot=${slot}
+      class="tile-favorite-feature"
+      .state=${favoriteColorsState({colors: favoriteColors, label: copy.lightColorFavorites,
+        actionLabel: copy.favoriteAction, disabled: preview.availability === 'unavailable'})}
+      @ha-favorite-color-request=${({detail}: FavoriteColorEvent) => update({...preview, favorite: detail.index})}
+    ></vyp-ha-favorite-colors>`;
     return html`<div slot=${slot} class="tile-toggle-feature"><vyp-ha-switch class="tile-control-toggle" ?data-on=${active}
       .state=${switchState({label: copy.toggle, labelHidden: true})}
       .checked=${active} @ha-switch-request=${(event: SwitchChangeEvent) => changeLevel(event.detail.checked ? 55 : 0)}></vyp-ha-switch>

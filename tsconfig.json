@@ -24,6 +24,12 @@
       "@vypdev/ha-ui/light-color": [
         "./packages/core/src/light-color.ts"
       ],
+      "@vypdev/ha-ui/favorite-colors-contracts": [
+        "./packages/core/src/favorite-colors-contracts.ts"
+      ],
+      "@vypdev/ha-ui/favorite-colors": [
+        "./packages/core/src/components/favorite-colors.ts"
+      ],
       "@vypdev/ha-ui/contracts": [
         "./packages/core/src/contracts.ts"
       ],
