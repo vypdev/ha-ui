@@ -86,6 +86,7 @@ export type {PickerProps} from './types.js';
 export {default as Heading} from './Heading.svelte';
 export {default as StateDisplay} from './StateDisplay.svelte';
 export {default as Tile} from './Tile.svelte';
-export type {HeadingProps, StateDisplayProps, TileProps} from './types.js';
+export {default as TileFeatures} from './TileFeatures.svelte';
+export type {HeadingProps, StateDisplayProps, TileProps, TileFeaturesProps} from './types.js';
 export {default as FavoriteColors} from './FavoriteColors.svelte';
 export type {FavoriteColorsProps} from './types.js';

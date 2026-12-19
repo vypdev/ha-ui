@@ -12,7 +12,7 @@ import {registerExpansion} from '@vypdev/ha-ui/expansion';
 import {registerCheckbox} from '@vypdev/ha-ui/checkbox';
 import {registerSelect} from '@vypdev/ha-ui/select';
 import {registerField} from '@vypdev/ha-ui/field';
-import {registerStateDisplay, registerTile} from '@vypdev/ha-ui/dashboard';
+import {registerStateDisplay, registerTile, registerTileFeatures} from '@vypdev/ha-ui/dashboard';
 import {registerCoverControls} from '@vypdev/ha-ui/cover-controls';
 import {registerPicker} from '@vypdev/ha-ui/picker';
 import {registerNumberField} from '@vypdev/ha-ui/number-field';
@@ -27,7 +27,7 @@ import {renderCardEditor} from './stories/section-card-editor.example.js';
 
 for (const register of [registerSections, registerSectionCardEditor, registerVisibilityEditor, registerTabs,
   registerButton, registerIconButton, registerSwitch, registerList, registerTooltip, registerMenu,
-  registerExpansion, registerCheckbox, registerSelect, registerField, registerStateDisplay, registerTile,
+  registerExpansion, registerCheckbox, registerSelect, registerField, registerStateDisplay, registerTile, registerTileFeatures,
   registerCoverControls, registerPicker, registerNumberField, registerTimeField, registerSlider,
   registerDialog, registerCard, registerGrid, registerRow, registerFeedback]) register();
 

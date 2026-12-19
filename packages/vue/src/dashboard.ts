@@ -1,7 +1,7 @@
 import {defineComponent, h, onMounted, onBeforeUnmount, shallowRef, watch, type PropType} from 'vue';
 import {nativeHostAttributes} from './native-host-attributes.js';
 import {headingIntent, tileIntent, type HeadingIntent, type HeadingState, type StateDisplayState, type TileIntent, type TileState} from '@vypdev/ha-ui/dashboard-contracts';
-import type {HaHeading, HaStateDisplay, HaTile, HeadingEvent, TileEvent} from '@vypdev/ha-ui/dashboard';
+import type {HaHeading, HaStateDisplay, HaTile, HeadingEvent, TileEvent, TileFeaturePosition} from '@vypdev/ha-ui/dashboard';
 
 export const Tile = defineComponent({
   name: 'HaUiTile',
@@ -22,6 +22,15 @@ export const Tile = defineComponent({
     onBeforeUnmount(() => ref.value!.removeEventListener('ha-tile-request', handle));
     return () => h('vyp-ha-tile', {...nativeHostAttributes(attrs), ref},
       [slots.inlineFeatures ? h('div', {slot: 'inline-features'}, slots.inlineFeatures()) : null, slots.default?.()]);
+  },
+});
+
+export const TileFeatures = defineComponent({
+  name: 'HaUiTileFeatures',
+  inheritAttrs: false,
+  props: {position: {type: String as PropType<TileFeaturePosition>, default: 'bottom'}},
+  setup(props, {attrs, slots}) {
+    return () => h('vyp-ha-tile-features', {...nativeHostAttributes(attrs), position: props.position}, slots.default?.());
   },
 });
 

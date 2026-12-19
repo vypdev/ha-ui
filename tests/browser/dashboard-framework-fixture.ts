@@ -1,6 +1,6 @@
 import {afterEach, expect, test, vi} from 'vitest';
 import {page} from 'vitest/browser';
-import {registerHeading, registerStateDisplay, registerTile, type HeadingEvent, type TileEvent} from '../../packages/core/src/components/dashboard.js';
+import {registerHeading, registerStateDisplay, registerTile, registerTileFeatures, type HeadingEvent, type TileEvent} from '../../packages/core/src/components/dashboard.js';
 import {headingState, stateDisplayState, tileState, type HeadingIntent, type HeadingState, type StateDisplayState,
   type TileIntent, type TileState} from '../../packages/core/src/dashboard-contracts.js';
 
@@ -30,6 +30,7 @@ export function dashboardAdapterCases(mount: (target: HTMLElement, options: Dash
   test('projects dashboard features and badges and maps cancelable action requests without leaking them on teardown', async () => {
     registerHeading();
     registerTile();
+    registerTileFeatures();
     registerStateDisplay();
     const target = document.createElement('div');
     target.style.width = '380px';
@@ -51,6 +52,10 @@ export function dashboardAdapterCases(mount: (target: HTMLElement, options: Dash
       });
       await expect.element(page.getByText('Inline adjustment', {exact: true})).toBeVisible();
       await expect.element(page.getByText('Feature settings', {exact: true})).toBeVisible();
+      await expect.element(page.getByText('Extra settings', {exact: true})).toBeVisible();
+      const featureGroup = tile.querySelector('vyp-ha-tile-features')!;
+      expect(featureGroup.position).toBe('inline');
+      await vi.waitFor(() => expect(featureGroup.shadowRoot!.querySelector('slot')?.hasAttribute('data-two')).toBe(true));
       await expect.element(page.getByText('Projected badge', {exact: true})).toBeVisible();
       tile.querySelector('p')!.dispatchEvent(new CustomEvent('ha-tile-request', {detail: tileDetail, bubbles: true, composed: true}));
       heading.querySelector('span')!.dispatchEvent(new CustomEvent('ha-heading-request', {detail: headingDetail, bubbles: true, composed: true}));

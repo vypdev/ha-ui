@@ -282,7 +282,7 @@ export interface PickerProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'c
 }
 
 import type {HeadingIntent, HeadingState, StateDisplayState, TileIntent, TileState} from '@vypdev/ha-ui/dashboard-contracts';
-import type {HeadingEvent, TileEvent} from '@vypdev/ha-ui/dashboard';
+import type {HeadingEvent, TileEvent, TileFeaturePosition} from '@vypdev/ha-ui/dashboard';
 
 type DashboardAttributes = Pick<HTMLAttributes<HTMLElement>, 'id' | 'class' | 'style' | 'lang' | 'dir'>;
 
@@ -292,6 +292,11 @@ export interface TileProps extends DashboardAttributes {
   inlineFeatures?: Snippet;
   onRequest?: (event: TileEvent) => void;
   onIntent?: (intent: TileIntent) => void;
+}
+
+export interface TileFeaturesProps extends DashboardAttributes {
+  position?: TileFeaturePosition;
+  children?: Snippet;
 }
 
 export interface HeadingProps extends DashboardAttributes {

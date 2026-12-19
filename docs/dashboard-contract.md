@@ -1,8 +1,8 @@
 # Dashboard presentation
 
-Import the shared theme. Call `registerTile()`, `registerHeading()` and
+Import the shared theme. Call `registerTile()`, `registerTileFeatures()`, `registerHeading()` and
 `registerStateDisplay()` from `@vypdev/ha-ui/dashboard` in the browser as
-needed. React, Vue, Angular and Svelte expose `Tile`, `Heading` and
+needed. React, Vue, Angular and Svelte expose `Tile`, `TileFeatures`, `Heading` and
 `StateDisplay`. Prepare state on the server with the package root or
 `@vypdev/ha-ui/dashboard-contracts`.
 
@@ -60,10 +60,19 @@ only the enabled gestures can emit commands. The four framework adapters forward
 the same intent. The [Home Assistant action handler](https://github.com/home-assistant/frontend/blob/20261125.4/src/panels/lovelace/common/directives/action-handler-directive.ts)
 defines the reference timings.
 
-Project features under the tile through the default slot. Use the `inline-features` slot beside
-the main content. React and Svelte call the named input `inlineFeatures`.
-Vue uses the `inlineFeatures` slot. Angular uses the native slot attribute.
-Projected controls keep their own actions and are separate focus targets.
+Put features below the Tile in `<vyp-ha-tile-features position="bottom">`.
+For HA's inline arrangement, project the first feature into the Tile's
+`inline-features` slot and put the rest in
+`<vyp-ha-tile-features position="inline">`. The wrapper lays out one remaining
+feature at full width or two per row; the last feature spans both columns
+when its row has no partner. It follows the inherited `--column-gap` and
+works in RTL. React and Svelte call the named input `inlineFeatures`;
+Vue uses the `inlineFeatures` slot; Angular uses the native slot attribute.
+Each adapter also exports `TileFeatures` with `position` and projected
+children. Projected controls keep their own actions and focus targets.
+The [HA feature layout](https://github.com/home-assistant/frontend/blob/20261125.5/src/panels/lovelace/card-features/common/feature-layout.ts)
+and [feature grid](https://github.com/home-assistant/frontend/blob/20261125.5/src/panels/lovelace/card-features/hui-card-features.ts)
+define the reference arrangement.
 
 ### Cover controls
 
@@ -102,7 +111,8 @@ it. The app can show progress while Home Assistant confirms the reading.
 
 Position and Open/Stop/Close may appear independently or together. With
 inline placement, put the first feature in `inline-features` and the remainder
-in the default slot. Place both in order in the default slot for bottom
+in a `TileFeatures` wrapper with `position="inline"`. Place both in order in
+the wrapper with `position="bottom"` for bottom
 placement and for vertical Tiles. Match the color to the Tile by setting
 `--control-slider-color` and `--control-slider-background`. The original
 position feature uses the open-state tint for a closed cover.

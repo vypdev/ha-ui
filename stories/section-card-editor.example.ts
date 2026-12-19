@@ -158,8 +158,6 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
         }
         .tile-color-feature, .tile-temperature-feature, .tile-favorite-feature, .tile-toggle-feature {
           box-sizing: border-box;
-          margin-inline: 11px;
-          inline-size: calc(100% - 22px);
           min-inline-size: 0;
         }
         .tile-color-feature, .tile-temperature-feature {display: flex;align-items: center;gap: 8px;}
