@@ -22,6 +22,15 @@ the available width and its 40 px track follows the Home Assistant control
 slider. Use `showHandle: true` to reserve space for the grip at the start of
 the brightness or volume range.
 
+Use `appearance: 'scrubber'` for hue from 0 to 360°. Its centered window stays
+fixed while a repeating rainbow track moves underneath it; pointer dragging
+is relative and wraps at the hue boundary. Use `appearance: 'cursor'` for a
+gradient such as saturation or color temperature. Its white grip occupies
+one quarter of `--control-slider-thickness` and follows the accepted value.
+The cursor and background gradient reverse in RTL. Set
+`--control-slider-background` to the gradient and
+`--control-slider-thickness: 42px` for the Tile feature size.
+
 For a cover position use `appearance: 'control'`, `inverted: true`,
 `showHandle: true` and `unit: '%'`. The pointer value decreases from left
 to right in LTR and increases from left to right in RTL. At 0% the fill spans
@@ -39,9 +48,10 @@ Supply `locale` and `unit` for a localized reading such as `40%`. `valueText`
 can provide a custom announcement. The tooltip uses the same text.
 
 Set `valueKnown: false` when the initial reading is unknown. The control
-omits the fill, handle and form value and announces `unknownValueText` when
-provided. The numeric value still gives keyboard editing a valid starting
-point. Set `valueKnown: true` when the application accepts a reading.
+omits the fill or cursor, handle and form value and announces
+`unknownValueText` when provided. The numeric value still gives keyboard
+editing a valid starting point. Set `valueKnown: true` when the application
+accepts a reading.
 
 The cancelable `ha-slider-request` carries a numeric `value` and an
 `input`, `reset`, `restore` or `autocomplete` reason. Supply the accepted
@@ -63,4 +73,5 @@ while the gesture is in progress.
 Shared variables include `--ha-slider-track-size`, `--ha-slider-track-color`,
 `--ha-slider-indicator-color`, `--ha-slider-thumb-color` and the Home
 Assistant tooltip tokens. Parts are `control`, `input`, `track`, `indicator`,
-`thumb`, `marker`, `hint` and `tooltip`.
+`thumb`, `marker`, `scrubber-track`, `scrubber-window`, `cursor-thumb`, `hint`
+and `tooltip`.

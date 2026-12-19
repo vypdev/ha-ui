@@ -79,6 +79,7 @@ export {numberFieldIntent, numberFieldState, numberFieldValue, numberFieldValidi
 export type {NumberFieldIntent, NumberFieldReason, NumberFieldState, NumberFieldValue} from './number-field-contracts.js';
 export {sliderIntent, sliderMarkers, sliderPosition, sliderState, sliderValue, SliderInputError} from './slider-contracts.js';
 export type {SliderIntent, SliderReason, SliderState} from './slider-contracts.js';
+export {colorTemperatureGradient, DEFAULT_MIN_KELVIN, DEFAULT_MAX_KELVIN} from './light-color.js';
 export {toastIntent, toastState, ToastInputError} from './toast-contracts.js';
 export type {ToastIntent, ToastState} from './toast-contracts.js';
 export {dateFieldIntent, dateFieldState, dateFieldValue, dateFieldValidity, formatDateFieldValue, DateFieldInputError} from './date-field-contracts.js';

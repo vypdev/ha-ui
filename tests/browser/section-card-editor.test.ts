@@ -1126,6 +1126,35 @@ it('proposes light color, temperature, favorite and toggle changes without mutat
   expect(preview.level).toBe(55);
 });
 
+it('uses entity Kelvin bounds and omits the temperature cursor when the value is unknown', async () => {
+  const holder = document.createElement('div');
+  document.body.append(holder);
+  const config = {...initialConfiguration, features: [{type: 'light-color-temp' as const}]};
+  const base: TilePreview = {level: 55, showInfo: false, lastChanged: 0, lastUpdated: 0,
+    cover: 'closed', coverPosition: null};
+  const show = (next: TilePreview) => render(renderConfiguredTile(config, 'en', next, () => {}), holder);
+  show({...base, temperature: null, temperatureMinKelvin: 2000, temperatureMaxKelvin: 6535});
+  const slider = holder.querySelector('vyp-ha-slider')!;
+  await slider.updateComplete;
+  expect(slider.state).toMatchObject({min: 2000, max: 6535, valueKnown: false});
+  expect(slider.value).toBe(2000);
+  expect(slider.shadowRoot?.querySelector('[part=cursor-thumb]')).toBeNull();
+  expect(holder.querySelector('.tile-temperature-value')?.textContent).toBe('—');
+  expect(slider.style.getPropertyValue('--control-slider-background'))
+    .toContain('#ff890e 0%,#ff9d42 10%');
+  show({...base, temperature: 9999, temperatureMinKelvin: 2000, temperatureMaxKelvin: 6535});
+  await slider.updateComplete;
+  expect(slider.value).toBe(6535);
+  expect(slider.state.valueKnown).not.toBe(false);
+  expect(slider.shadowRoot?.querySelector('[part=cursor-thumb]')).not.toBeNull();
+  expect(holder.querySelector('.tile-temperature-value')?.textContent).toBe('6535 K');
+  show({...base, temperature: NaN, temperatureMinKelvin: 7000, temperatureMaxKelvin: 6500});
+  await slider.updateComplete;
+  expect(slider.state).toMatchObject({min: 2700, max: 6500, valueKnown: false});
+  expect(slider.value).toBe(2700);
+  expect(slider.shadowRoot?.querySelector('[part=cursor-thumb]')).toBeNull();
+});
+
 it('recommends native Tile sizes and preserves valid custom values through editing', async () => {
   document.body.append(renderCardEditor(initialArgs,{globals:{motion:'reduced'}}));
   await page.getByRole('button',{name:'Edit tile',exact:true}).click();

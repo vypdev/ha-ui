@@ -153,6 +153,8 @@ test('the actual packed package is reproducible and passes clean DOM-free and re
     await assert.rejects(readFile(join(cache,'metadata-v1.3/registry.npmjs.org/lit.json')),{code:'ENOENT'});
     await writeFile(join(consumer, 'contract.ts'), `import {navigationState, type NavigationKind} from '@vypdev/ha-ui/contracts';
 import {componentCohort,iconButtonState,switchState,switchChecked} from '@vypdev/ha-ui';
+import {colorTemperatureGradient,DEFAULT_MIN_KELVIN,DEFAULT_MAX_KELVIN} from '@vypdev/ha-ui/light-color';
+if(colorTemperatureGradient(DEFAULT_MIN_KELVIN,DEFAULT_MAX_KELVIN).match(/%/g)?.length!==11)throw Error('Expected packed Kelvin gradient helper');
 import {interactiveRowState,listState,moveListFocus,rowPressDetail} from '@vypdev/ha-ui/interactive-row-contracts';
 const nativeList=listState({label:'Configuration',items:[{id:'general',label:'General'}]});
 if(!Object.isFrozen(nativeList.items)||moveListFocus(nativeList,null,'first')!=='general'||interactiveRowState({id:'open',label:'Open'}).href!==null||rowPressDetail({id:'open',kind:'action'}).kind!=='action')throw Error('Expected immutable DOM-free row and list contracts');
@@ -203,6 +205,8 @@ void selected;`);
     await execute(process.execPath, [resolve(root, 'node_modules/typescript/bin/tsc'), '-p', 'tsconfig.json'], {cwd: consumer});
     const probe = await execute(process.execPath, ['--input-type=module', '-e', `import {navigationState} from '@vypdev/ha-ui/contracts';
 import {componentCohort,iconButtonState,switchState,switchChecked} from '@vypdev/ha-ui';
+import {colorTemperatureGradient,DEFAULT_MIN_KELVIN,DEFAULT_MAX_KELVIN} from '@vypdev/ha-ui/light-color';
+if(colorTemperatureGradient(DEFAULT_MIN_KELVIN,DEFAULT_MAX_KELVIN).match(/%/g)?.length!==11)throw Error('Expected packed Kelvin gradient helper');
 import {interactiveRowState,listState,moveListFocus,rowPressDetail} from '@vypdev/ha-ui/interactive-row-contracts';
 const nativeList=listState({label:'Configuration',items:[{id:'general',label:'General'}]});
 if(!Object.isFrozen(nativeList.items)||moveListFocus(nativeList,null,'first')!=='general'||interactiveRowState({id:'open',label:'Open'}).href!==null||rowPressDetail({id:'open',kind:'action'}).kind!=='action')throw Error('Expected immutable DOM-free row and list contracts');
