@@ -931,6 +931,20 @@ it('matches native mobile Tile feature row and illustrated choice geometry', asy
   }
 });
 
+it('uses the dark Tile illustrations and mirrors them in RTL', async () => {
+  document.body.append(renderCardEditor({...initialArgs, rtl: true},
+    {globals: {locale: 'es', theme: 'dark', motion: 'reduced'}}));
+  await page.getByRole('button', {name: 'Editar mosaico', exact: true}).click();
+  await page.getByRole('button', {name: 'Funcionalidades', exact: true}).click();
+  await page.getByRole('button', {name: 'Añadir funcionalidad', exact: true}).click();
+  await page.getByRole('menuitem', {name: 'Brillo de la luz', exact: true}).click();
+  const group = document.querySelector('vyp-ha-section-card-editor vyp-ha-radio-group')!;
+  const images = [...group.shadowRoot!.querySelectorAll('vyp-ha-radio')].map(host =>
+    host.shadowRoot!.querySelector<HTMLImageElement>('img')!);
+  expect(images.map((image, index) => image.src === group.state.options[index].image?.src_dark)).toEqual([true, true]);
+  expect(images.map(image => getComputedStyle(image).transform)).toEqual(['matrix(-1, 0, 0, 1, 0, 0)', 'matrix(-1, 0, 0, 1, 0, 0)']);
+});
+
 it('recommends native Tile sizes and preserves valid custom values through editing', async () => {
   document.body.append(renderCardEditor(initialArgs,{globals:{motion:'reduced'}}));
   await page.getByRole('button',{name:'Edit tile',exact:true}).click();

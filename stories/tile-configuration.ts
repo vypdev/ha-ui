@@ -74,9 +74,9 @@ const flash = 'M7 2V13H10V22L17 10H13L17 2H7Z';
 const shutter = 'M3 4H21V8H19V20H17V8H7V20H5V8H3V4M8 9H16V11H8V9M8 12H16V14H8V12M8 15H16V17H8V15M8 18H16V20H8V18Z';
 const featureArtwork = {
   bottom: {src: new URL('./assets/tile_features_position_bottom.svg', import.meta.url).href,
-    src_dark: new URL('./assets/tile_features_position_bottom_dark.svg', import.meta.url).href},
+    src_dark: new URL('./assets/tile_features_position_bottom_dark.svg', import.meta.url).href, flip_rtl: true},
   inline: {src: new URL('./assets/tile_features_position_inline.svg', import.meta.url).href,
-    src_dark: new URL('./assets/tile_features_position_inline_dark.svg', import.meta.url).href},
+    src_dark: new URL('./assets/tile_features_position_inline_dark.svg', import.meta.url).href, flip_rtl: true},
 };
 const glyphs = {
   content: 'M4,9H20V11H4V9M4,13H14V15H4V13Z',
