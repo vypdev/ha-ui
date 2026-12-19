@@ -1,4 +1,4 @@
-import {LitElement, html, nothing} from 'lit';
+import {LitElement, css, html, nothing} from 'lit';
 import {calendarDateParts, clampCalendarDate, localCalendarToday} from '../calendar-date.js';
 import {calendarFormatter as formatter, calendarIcon as icon, calendarPickerMode, positionCalendarPicker,
   renderCalendarMonth, type CalendarPickerMode} from './calendar-month.js';
@@ -30,7 +30,11 @@ export class HaDateField extends LitElement {
     defaultValue: {attribute: false, noAccessor: true},
     disabled: {type: Boolean, noAccessor: true},
   };
-  static styles = [HaTextField.styles, datePickerStyles];
+  static styles = [HaTextField.styles, datePickerStyles, css`
+    th { line-height: normal; }
+    .day { font-variant-numeric: tabular-nums; }
+    footer button { border: 1px solid transparent; min-inline-size: 0; padding-block: 0; }
+  `];
 
   readonly #internals = this.attachInternals();
   readonly #modal = new SelectionDialog(this, () => this.#dismiss(), (anchor, surface) => {if (this.#picker?.mode === 'anchored') positionCalendarPicker(anchor, surface);});

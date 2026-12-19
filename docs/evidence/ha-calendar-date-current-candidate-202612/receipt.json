@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "issue": "https://github.com/vypdev/ha-ui/issues/227",
+  "reference": "Official Home Assistant OS 18.4, Core 2026.12.2, frontend 20261125.5",
+  "source": {
+    "beforeArchiveSha256": "8de2bf44090d741e54a1145ea7917d83b8c88a911260f1543c65b2dd9b03e268",
+    "afterArchiveSha256": "795e25ca0060ae87697e65e8438025ce1fb58144a115610a6bb2698bf91beeee",
+    "finalArchiveSha256": "57e566a8ec1d9e731d58934c59699f7b3ce1824c56fdd8f3f0b4f975ea201143",
+    "archiveDelta": "Only src/cohort.ts and dist/cohort.{js,js.map,d.ts} differ; DateField and every other packaged file are byte-identical.",
+    "afterDateFieldSourceSha256": "a85bfc5bce8da8c0ce77a6b6c621e1ec7309d7d3f2b55c7d0743d397798d0ba9",
+    "input": "Calendar Add event, unsaved Start date 2026-12-19, es/dark/LTR, secondary-text-color #9b9b9b",
+    "browser": "Installed Google Chrome 159, DPR 1",
+    "capture": "Fresh tab per viewport; Chrome CDP Page.captureScreenshot PNG; pointer away from picker"
+  },
+  "profiles": [
+    {
+      "viewport": "390x723",
+      "cropOriginY": 198,
+      "hostDependent": false,
+      "pngSha256": {
+        "native": "b45c1ca447423e7ede4da2a0b1489914ef054975fbe3d1e2a1e167732413a8bc",
+        "matched": "086d2582884405e650924370722636a11f6c96d10a4e3940d1e0d1689c01639c",
+        "candidate": "edb969213a0c073ba4b90a0266198c8edf8bf76070c4b00c83b34ec78add05dd"
+      },
+      "wholePanel": {
+        "before": {
+          "pixels": 204750,
+          "changed": 2048,
+          "above6": 966,
+          "peak": 220,
+          "alphaChanged": 0
+        },
+        "after": {
+          "pixels": 204750,
+          "changed": 972,
+          "above6": 2,
+          "peak": 24,
+          "alphaChanged": 0
+        }
+      },
+      "interiorDiagnostic": {
+        "before": {
+          "pixels": 169750,
+          "changed": 2016,
+          "above6": 953,
+          "peak": 220,
+          "alphaChanged": 0
+        },
+        "after": {
+          "pixels": 169750,
+          "changed": 954,
+          "above6": 2,
+          "peak": 24,
+          "alphaChanged": 0
+        }
+      }
+    },
+    {
+      "viewport": "412x828",
+      "cropOriginY": 303,
+      "hostDependent": false,
+      "pngSha256": {
+        "native": "06af8b2f7e78426ac0f5f51368093526154d496067b9f432b588e95202dd1af7",
+        "matched": "2e03d786f164092cdb3dea4bc98fc19a08d5dbf5b6b5d642c83a95e164b063a6",
+        "candidate": "820c531b66c96a785c8d98a6174a5ea426fd05601b14a1ea37e021113acc1f3d"
+      },
+      "wholePanel": {
+        "before": {
+          "pixels": 216300,
+          "changed": 2049,
+          "above6": 966,
+          "peak": 220,
+          "alphaChanged": 0
+        },
+        "after": {
+          "pixels": 216300,
+          "changed": 973,
+          "above6": 2,
+          "peak": 24,
+          "alphaChanged": 0
+        }
+      },
+      "interiorDiagnostic": {
+        "before": {
+          "pixels": 180420,
+          "changed": 2016,
+          "above6": 953,
+          "peak": 220,
+          "alphaChanged": 0
+        },
+        "after": {
+          "pixels": 180420,
+          "changed": 954,
+          "above6": 2,
+          "peak": 24,
+          "alphaChanged": 0
+        }
+      }
+    },
+    {
+      "viewport": "412x514",
+      "cropOriginY": 51,
+      "hostDependent": false,
+      "pngSha256": {
+        "native": "11d835963cd4c71ca3c60d621435e1dfdcc6c79d39d1c2e489d790097d8b1d9f",
+        "matched": "fb515bae8886f254bc17e2c637a709a02457f6017034255e44613ffe5dc47d06",
+        "candidate": "800a49095eb54be35a2b8932156328487981da1f5306df8396b640bfc6d859d2"
+      },
+      "wholePanel": {
+        "before": {
+          "pixels": 190756,
+          "changed": 3993,
+          "above6": 1174,
+          "peak": 220,
+          "alphaChanged": 0
+        },
+        "after": {
+          "pixels": 190756,
+          "changed": 2790,
+          "above6": 204,
+          "peak": 65,
+          "alphaChanged": 0
+        }
+      },
+      "interiorDiagnostic": {
+        "before": {
+          "pixels": 157356,
+          "changed": 3483,
+          "above6": 959,
+          "peak": 220,
+          "alphaChanged": 0
+        },
+        "after": {
+          "pixels": 157356,
+          "changed": 2294,
+          "above6": 2,
+          "peak": 24,
+          "alphaChanged": 0
+        }
+      }
+    },
+    {
+      "viewport": "1280x840-panel",
+      "cropOriginY": 157,
+      "hostDependent": true,
+      "pngSha256": {
+        "native": "b1d9a2ad1000bff5c3b0fe9d9120f9f1b4bb764003b669b7ee62b97cfecfe0dd",
+        "matched": "6161069b97381d01520b7caeaa915707a5b7651295ce144e956291c783ad5e5e",
+        "candidate": "d4b5d73252d55428b61083297f98f3f368ea21a05715c7c0be28714080d6bae9"
+      },
+      "wholePanel": {
+        "before": {
+          "pixels": 168320,
+          "changed": 5677,
+          "above6": 4427,
+          "peak": 220,
+          "alphaChanged": 0
+        },
+        "after": {
+          "pixels": 168320,
+          "changed": 5351,
+          "above6": 4153,
+          "peak": 197,
+          "alphaChanged": 0
+        }
+      },
+      "interiorDiagnostic": null
+    }
+  ],
+  "selectedDraft": {
+    "viewport": "390x723",
+    "draftDay": "2026-12-20",
+    "pngSha256": {
+      "native": "3463c90ac16528cc486b8b9e4e8169c9c75cdb0da025cc7754eb46189dc32f89",
+      "candidate": "c6e5e691ea27cfd17d2e59bae59e0380007f414cc60803bf138dca85f65cd525"
+    },
+    "wholePanel": {
+      "pixels": 204750,
+      "changed": 985,
+      "above6": 2,
+      "peak": 24,
+      "alphaChanged": 0
+    },
+    "behavior": "Cancel retained 2026-12-19; OK updated the unsaved editor/controlled field to 2026-12-20; both returned focus to Start date."
+  }
+}
