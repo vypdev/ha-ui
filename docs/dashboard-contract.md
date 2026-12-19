@@ -108,6 +108,24 @@ placement and for vertical Tiles. Match the color to the Tile by setting
 position feature uses the open-state tint for a closed cover.
 [Slider contract](./slider-contract.md) · [Home Assistant position feature](https://github.com/home-assistant/frontend/blob/20261125.4/src/panels/lovelace/card-features/hui-cover-position-card-feature.ts)
 
+### Light color temperature
+
+Use the Cursor slider for a light's Kelvin feature. Import
+`colorTemperatureGradient`, `DEFAULT_MIN_KELVIN` and `DEFAULT_MAX_KELVIN`
+from `@vypdev/ha-ui/light-color`. Supply the entity's
+`min_color_temp_kelvin` and `max_color_temp_kelvin`, falling back to those
+defaults, then set `--control-slider-background` to the generated gradient.
+Pass the same bounds to `sliderState({label, min, max, unit: 'K',
+appearance: 'cursor'})`. Set `valueKnown: false` when the light has no
+`color_temp_kelvin` reading; the rail remains visible without a cursor.
+Set `disabled` for an unavailable light. The application handles the
+`ha-slider-request` intent and supplies the next accepted value.
+
+The helper reproduces Home Assistant's eleven color stops for the supplied
+range. The [Tile comparison receipt](evidence/ha-tile-temperature-gradient-202612/README.md)
+records an exact 2000–6535 K gradient observed in installed Chrome. The
+shared Slider and Tile slots work through all four framework adapters.
+
 ## Headings and badges
 
 `headingState({id, label})` creates an `h2` title. A subtitle defaults

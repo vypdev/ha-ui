@@ -117,6 +117,10 @@
       "types": "./dist/components/slider.d.ts",
       "import": "./dist/components/slider.js"
     },
+    "./light-color": {
+      "types": "./dist/light-color.d.ts",
+      "import": "./dist/light-color.js"
+    },
     "./toast-contracts": {
       "types": "./dist/toast-contracts.d.ts",
       "import": "./dist/toast-contracts.js"

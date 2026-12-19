@@ -316,6 +316,12 @@ control geometry adapt Home Assistant frontend 20261125.5 ha-control-slider
 form association rather than including the upstream runtime.
 https://github.com/home-assistant/frontend/blob/20261125.5/src/components/ha-control-slider.ts
 
+The exported Kelvin defaults, temperature-to-RGB conversion and 11-stop
+light feature gradient adapt Home Assistant frontend 20261125.5 (Apache-2.0).
+The app supplies entity range and current value; Core performs no HA operation.
+https://github.com/home-assistant/frontend/blob/20261125.5/src/common/color/convert-light-color.ts
+https://github.com/home-assistant/frontend/blob/20261125.5/src/dialogs/more-info/components/lights/light-color-temp-picker.ts
+
 Toast surface and inset geometry adapt Home Assistant frontend 20261028.8
 ha-toast (Apache-2.0) with controlled app requests and separate live regions.
 https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-toast.ts

@@ -22,6 +22,7 @@ import {sliderState} from '@vypdev/ha-ui/slider-contracts';
 import type {SliderEvent} from '@vypdev/ha-ui/slider';
 import {switchState} from '@vypdev/ha-ui/switch-contracts';
 import type {SwitchChangeEvent} from '@vypdev/ha-ui/switch';
+import {colorTemperatureGradient, DEFAULT_MAX_KELVIN, DEFAULT_MIN_KELVIN} from '@vypdev/ha-ui/light-color';
 
 const labels = {
   en: {
@@ -141,7 +142,9 @@ export interface TilePreview {
   readonly hue?: number;
   readonly saturation?: number;
   readonly activeColorControl?: Readonly<Record<number, 'hue' | 'saturation'>>;
-  readonly temperature?: number;
+  readonly temperature?: number | null;
+  readonly temperatureMinKelvin?: number;
+  readonly temperatureMaxKelvin?: number;
   readonly favorite?: number;
   readonly favoriteColors?: readonly string[];
 }
@@ -641,12 +644,28 @@ export function renderConfiguredTile(config: TileConfiguration, locale: Locale, 
           : activeColorControl === 'hue' ? hueSlider : saturationSlider}
       </div>`;
     }
-    if (feature.type === 'light-color-temp') return html`<div slot=${slot} class="tile-temperature-feature">
-      <vyp-ha-slider style="flex:1;--control-slider-background:linear-gradient(to right,#ff890e 0%,#ff9d42 10%,#ffae67 20%,#ffbc85 30%,#ffc99d 40%,#ffd4b2 50%,#ffdec4 60%,#ffe7d4 70%,#fff0e2 80%,#fff7ef 90%,#fffffb 100%);--control-slider-thickness:42px;--control-slider-border-radius:12px"
-        .state=${sliderState({label: copy.colorTemperature, min: 2000, max: 6500, locale, unit: 'K', appearance: 'cursor'})}
-        .value=${preview.temperature ?? 3049}
-        @ha-slider-request=${(event: SliderEvent) => update({...preview, temperature: event.detail.value})}></vyp-ha-slider>
-      <span class="tile-temperature-value">${preview.temperature ?? 3049} K</span></div>`;
+    if (feature.type === 'light-color-temp') {
+      const requestedMin = preview.temperatureMinKelvin ?? DEFAULT_MIN_KELVIN;
+      const requestedMax = preview.temperatureMaxKelvin ?? DEFAULT_MAX_KELVIN;
+      const validRange = Number.isFinite(requestedMin) && Number.isFinite(requestedMax)
+        && requestedMin > 0 && requestedMin < requestedMax && Number.isFinite(requestedMax - requestedMin);
+      const min = validRange ? requestedMin : DEFAULT_MIN_KELVIN;
+      const max = validRange ? requestedMax : DEFAULT_MAX_KELVIN;
+      const requestedTemperature = preview.temperature === null ? min : preview.temperature ?? 3049;
+      const temperatureKnown = preview.temperature !== null && Number.isFinite(requestedTemperature);
+      const temperature = temperatureKnown
+        ? Math.max(min, Math.min(max, requestedTemperature)) : min;
+      return html`<div slot=${slot} class="tile-temperature-feature">
+        <vyp-ha-slider style=${styleMap({'flex': '1',
+          '--control-slider-background': colorTemperatureGradient(min, max),
+          '--control-slider-thickness': '42px', '--control-slider-border-radius': '12px',
+          '--control-slider-inset-shadow': 'inset 0 1px 3px rgba(0,0,0,.08)'})}
+          .state=${sliderState({label: copy.colorTemperature, min, max, locale, unit: 'K', appearance: 'cursor',
+            valueKnown: temperatureKnown})}
+          .value=${temperature}
+          @ha-slider-request=${(event: SliderEvent) => update({...preview, temperature: event.detail.value})}></vyp-ha-slider>
+        <span class="tile-temperature-value">${temperatureKnown ? `${temperature} K` : '—'}</span></div>`;
+    }
     if (feature.type === 'light-color-favorites') return html`<div slot=${slot} role="group" aria-label=${copy.lightColorFavorites}
       class="tile-favorite-feature" style=${styleMap({'--tile-favorite-columns': String(Math.min(4, Math.max(1, favoriteColors.length)))})}>
       ${favoriteColors.map((favoriteColor, favorite) => html`<vyp-ha-button class="tile-favorite-swatch"
