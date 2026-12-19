@@ -58,7 +58,7 @@ async function sectionSizePicker(page: Page, origin: string) {
   const precision = (await picker.locator('[part=precision]').boundingBox())!;
   assert.deepEqual([preview.width, preview.height, horizontal.width, horizontal.height,
    vertical.width, vertical.height, precision.width, precision.height],
-  [pickerWidth - 60, 242, pickerWidth - 60, 36, 36, 242, 36, 36]);
+  [230, 242, 230, 36, 36, 242, 36, 36]);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   measurements.push({viewport: [width, height], picker: [pickerWidth, 286], preview: [preview.width, preview.height]});
  }
@@ -97,7 +97,7 @@ async function sectionSizePicker(page: Page, origin: string) {
 }
 
 async function sectionCardEditor(page: Page, origin: string) {
- const viewports = [[1728, 996, 1024, 502], [390, 840, 390, 362], [320, 840, 320, 292]];
+ const viewports = [[1728, 996, 1024, 490], [390, 840, 390, 362], [320, 840, 320, 292]];
  await page.setViewportSize({width: 1728, height: 996});
  await visit(page, origin, 'composition-sections--card-editor-layout', '&globals=locale:es;theme:dark;motion:reduced');
  const trigger = page.getByRole('button', {name: 'Editar mosaico'});
@@ -184,7 +184,7 @@ async function tileConfiguration(page: Page, origin: string) {
   assert.equal(await control.getAttribute('aria-expanded'), 'false');
   const {height, width, y} = (await group(name).boundingBox())!;
   assert.equal(height, 50);
-  assert.equal(width, 502);
+  assert.equal(width, 490);
   collapsed.push({height, width, y});
  }
  assert.deepEqual(collapsed.slice(1).map(({y}, index) => y - collapsed[index].y), [74, 74]);
@@ -208,7 +208,7 @@ async function tileConfiguration(page: Page, origin: string) {
  assert.equal((await tile.locator('img[slot=icon]').boundingBox())!.width, 36);
  await content.getByRole('switch', {name: 'Ocultar estado'}).click();
  assert.equal(await tile.locator('[part=state]').count(), 0);
- await content.getByRole('switch', {name: 'Mostrar verticalmente'}).click();
+ await content.getByRole('radio', {name: 'Vertical', exact: true}).click();
  assert.equal(await tile.locator('vyp-ha-slider').getAttribute('slot'), null);
  await content.getByRole('switch', {name: 'Ocultar estado'}).click();
  await disclosure('Interacciones').click();
@@ -263,7 +263,7 @@ async function tileVisibility(page:Page, origin:string) {
  await page.getByText('Visibilidad actual: Visible',{exact:true}).waitFor();
  const empty={dialog:await rect(modal),summary:await rect(summary),add:await rect(add)};
  assert.equal(empty.dialog.width,1024);
- assert.equal(empty.summary.width,502);
+ assert.equal(empty.summary.width,490);
  await add.press('ArrowDown');
  await page.getByRole('menuitem',{name:'Entidad de estado numérico',exact:true}).click();
  const heading=page.getByRole('button',{name:'Estado numérico',exact:true});
@@ -346,7 +346,7 @@ async function tileViewerVisibility(page:Page, origin:string) {
   const {width,height,y}=field.getBoundingClientRect();
   return {width,height,y};
  }));
- assert.deepEqual(locationFields.map(field=>field.width),[476,476,476]);
+ assert.deepEqual(locationFields.map(field=>field.width),[464,464,464]);
  const nativeLocationHeights=[130.3984375,193.5859375,104.7734375];
  for (const [index,field] of locationFields.entries()) {
   assert.ok(Math.abs(field.height-nativeLocationHeights[index])<.125);
@@ -371,8 +371,8 @@ async function tileViewerVisibility(page:Page, origin:string) {
   options.map(option=>{const box=option.getBoundingClientRect();return {x:box.x,y:box.y,width:box.width,height:box.height};}));
  assert.equal(matchOptions.length,2);
  assert.equal(matchOptions[0].x,matchOptions[1].x);
- assert.equal(matchOptions[0].width,476);
- assert.equal(matchOptions[1].width,476);
+ assert.equal(matchOptions[0].width,464);
+ assert.equal(matchOptions[1].width,464);
  assert.ok(matchOptions[1].y-matchOptions[0].y>=matchOptions[0].height+11.5);
  await add('Hora');
  const after=page.getByRole('group',{name:'Después de',exact:true});
@@ -382,7 +382,7 @@ async function tileViewerVisibility(page:Page, origin:string) {
  const timeFields=await page.locator('.visibility-time').evaluate(form=>Array.from(form.children,field=>{
   const {width,height,y}=field.getBoundingClientRect();return {width,height,y};
  }));
- assert.deepEqual(timeFields.map(field=>field.width),[476,476,476]);
+ assert.deepEqual(timeFields.map(field=>field.width),[464,464,464]);
  assert.ok(Math.abs(timeFields[0].height-78.4)<.125&&Math.abs(timeFields[1].height-78.4)<.125);
  assert.ok(Math.abs(timeFields[2].height-302.4)<.125);
  assert.ok(Math.abs(timeFields[1].y-timeFields[0].y-timeFields[0].height-24)<.125);

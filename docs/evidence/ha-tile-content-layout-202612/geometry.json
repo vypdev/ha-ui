@@ -1,0 +1,21 @@
+{
+  "browser": "installed Google Chrome",
+  "locale": "es",
+  "theme": "dark",
+  "direction": "ltr",
+  "deviceScaleFactor": 1,
+  "measure": "horizontal option and its SVG, CSS px, [x, y, width, height]",
+  "rows": [
+    {"viewport": [390, 723], "nativeCard": [25, 901, 162, 126], "kitCard": [25, 767.8984375, 162, 126], "nativeImage": [59, 958, 94, 40], "kitImage": [59, 824.8984375, 94, 40]},
+    {"viewport": [412, 828], "nativeCard": [25, 901, 173, 126], "kitCard": [25, 767.8984375, 173, 126], "nativeImage": [64.5, 958, 94, 40], "kitImage": [64.5, 824.8984375, 94, 40]},
+    {"viewport": [412, 514], "nativeCard": [25, 901, 173, 126], "kitCard": [25, 767.8984375, 173, 126], "nativeImage": [64.5, 958, 94, 40], "kitImage": [64.5, 824.8984375, 94, 40]},
+    {"viewport": [1280, 840], "nativeCard": [153, 795, 226, 126], "kitCard": [153, 807.8984375, 226, 126], "nativeImage": [219, 852, 94, 40], "kitImage": [219, 864.8984375, 94, 40]}
+  ],
+  "assetSha256": {
+    "tile_content_layout_horizontal.svg": "dc531463a4bfb60d48b48f5952eede91db0457e4fefec654b4f2ec5fb53a7efc",
+    "tile_content_layout_horizontal_dark.svg": "55e54f7735acaa974590123bf42364aa7e0f2bbb4b7d0a6a33da371c90b755ee",
+    "tile_content_layout_vertical.svg": "786b03aba1d34daa49ca22ee16d25b6296af9f27c0acf85dbc35802eb6ccdf5e",
+    "tile_content_layout_vertical_dark.svg": "969409a5a1de83e7c5d31469347f81ee4ce33a8731fcc74dbf8aeafd2c628fe0"
+  },
+  "verticalSelection": {"nativeChecked": true, "kitChecked": true, "nativeRecommended": "6 columnas × 2 filas", "kitRecommended": "6 columnas × 2 filas"}
+}
