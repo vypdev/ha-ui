@@ -156,6 +156,27 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
           white-space: nowrap;
           text-overflow: ellipsis;
         }
+        .tile-color-feature, .tile-temperature-feature, .tile-favorite-feature, .tile-toggle-feature {
+          box-sizing: border-box;
+          margin-inline: 11px;
+          inline-size: calc(100% - 22px);
+          min-inline-size: 0;
+        }
+        .tile-color-feature, .tile-temperature-feature {display: flex;align-items: center;gap: 8px;}
+        .tile-temperature-value {position: absolute;inline-size: 1px;block-size: 1px;overflow: hidden;clip-path: inset(50%);white-space: nowrap;}
+        .tile-favorite-feature {display: grid;grid-template-columns: repeat(var(--tile-favorite-columns,4),minmax(0,1fr));gap: 8px;}
+        .tile-favorite-swatch {flex: 1;min-inline-size: 0;--vyp-ha-button-radius: 12px;}
+        .tile-favorite-swatch::part(button) {inline-size: 100%;min-inline-size: 0;min-block-size: 42px;block-size: 42px;}
+        .tile-favorite-swatch::part(surface) {inline-size: 100%;min-block-size: 42px;block-size: 42px;border-radius: 12px;}
+        .tile-toggle-feature {position: relative;block-size: 42px;}
+        .tile-control-toggle {inline-size: 100%;--ha-switch-size: 42px;--ha-switch-width: 100%;--ha-switch-thumb-size: 42px;--ha-switch-min-touch-size: 42px;}
+        .tile-control-toggle::part(row) {inline-size: 100%;min-block-size: 42px;block-size: 42px;}
+        .tile-control-toggle::part(input) {inline-size: 100%;}
+        .tile-control-toggle::part(control) {inline-size: 100%;block-size: 42px;border: 0;border-radius: 12px;background: color-mix(in srgb,var(--tile-color,#ffc107) 15%,var(--card-background-color,#fff));}
+        .tile-control-toggle::part(thumb) {position: absolute;inset-inline-start: 0;inline-size: 50%;block-size: 42px;border: 0;border-radius: 12px;box-shadow: none;translate: 0;background: color-mix(in srgb,var(--tile-color,#ffc107) 65%,var(--card-background-color,#fff));}
+        .tile-control-toggle[data-on]::part(thumb) {translate: 100%;}
+        .tile-control-toggle[data-on]:dir(rtl)::part(thumb) {translate: -100%;}
+        .tile-control-toggle-icon {position: absolute;inset-block-start: 11px;inset-inline-end: calc(25% - 10px);inline-size: 20px;block-size: 20px;pointer-events: none;color: white;}
         .tile-editor-help {
           display: grid;
           place-items: center;
