@@ -50,8 +50,7 @@ export class HaRadio extends LitElement {
   .card .label.hidden{display:none;}
   .card .hint{margin:0;color:var(--vyp-ha-text-secondary,var(--secondary-text-color,#5e5e5e));font-size:var(--ha-font-size-s,12px);
    line-height:var(--ha-line-height-condensed,1.2);font-weight:var(--ha-font-weight-normal,400);}
-  .card.illustrated{flex-direction:column;align-items:center;justify-content:space-between;gap:22px;padding:var(--ha-space-3,12px);}
-  @media(max-width:400px){.card.illustrated{gap:31px;}}
+  .card.illustrated{flex-direction:column;align-items:center;justify-content:space-between;gap:var(--ha-space-2,8px);padding:var(--ha-space-3,12px);}
   .illustrated .card-content{flex:none;}
   .illustration{position:relative;display:block;max-inline-size:var(--ha-select-box-image-size,96px);max-block-size:var(--ha-select-box-image-size,96px);margin:auto;pointer-events:none;}
   :host(:dir(rtl)) .illustration.flip{transform:scaleX(-1);}

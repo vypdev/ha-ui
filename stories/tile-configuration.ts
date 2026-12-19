@@ -58,10 +58,10 @@ const labels = {
     more: 'Más información', toggle: 'Alternar', none: 'Nada',
     hold: 'Comportamiento de mantener pulsado', iconHold: 'Comportamiento del icono al mantener pulsado',
     doubleTap: 'Comportamiento de doble toque', iconDoubleTap: 'Comportamiento del icono al tocar dos veces',
-    addAction: 'Añadir interacción', removeAction: 'Quitar', addFeature: 'Añadir funcionalidad',
+    addAction: 'Añadir interacción', removeAction: 'Quitar', addFeature: 'Añadir función',
     light: 'Luz de lectura', study: 'Despacho', power: 'Medidor de potencia', kitchen: 'Cocina',
-    brightness: 'Brillo de la luz', current_position: 'Posición actual', position: 'Posición de funcionalidades', bottom: 'Inferior', inline: 'En línea',
-    bottomDescription: 'Funcionalidades debajo de la tarjeta', inlineDescription: 'Funcionalidades junto al contenido de la tarjeta',
+    brightness: 'Brillo de la luz', current_position: 'Posición actual', position: 'Posición de las características', bottom: 'Abajo', inline: 'En línea',
+    bottomDescription: 'Muestra todas las características apiladas', inlineDescription: 'Muestra las funciones en dos columnas, empezando junto al nombre',
     shutter: 'Persiana', coverControls: 'Abrir y cerrar persiana', coverLabels: {group: 'Controles de persiana', open: 'Abrir', stop: 'Detener', close: 'Cerrar'},
     coverPosition: 'Posición de la persiana', firstFeature: 'Primera funcionalidad',
     coverStates: {closed: 'Cerrado', open: 'Abierto', opening: 'Abriendo', closing: 'Cerrando'},
@@ -330,12 +330,12 @@ export function renderTileConfiguration({config, groups, locale, actionMenuOpen,
         .tile-time-format > vyp-ha-select {flex:1; --vyp-ha-select-min-inline-size:0px;}
         .tile-optional-action {display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px;}
         .tile-configuration-fields > vyp-ha-menu {justify-self:start; max-inline-size:100%;}
-        .tile-feature-row {box-sizing:border-box;display:flex;align-items:center;gap:12px;min-block-size:60px;margin-inline:4px;margin-block-start:4px;padding:7px 12px;border:1px solid var(--divider-color,#d5d5d5);border-radius:8px;--ha-icon-button-size:36px;}
-        .tile-feature-row > span {flex:1;min-inline-size:0;}
+        .tile-feature-row {box-sizing:border-box;display:flex;align-items:center;gap:8px;min-block-size:60px;margin-inline:4px;margin-block-start:4px;padding:7px 0;--ha-icon-button-size:36px;}
+        .tile-feature-row > span {flex:1;min-inline-size:0;font-size:14px;line-height:19px;}
         .tile-feature-grip {inline-size:24px;block-size:24px;fill:var(--secondary-text-color,#5e5e5e);}
         .tile-feature-menu {margin-inline:4px;--vyp-ha-button-height:32px;--vyp-ha-button-padding:8px;--vyp-ha-button-icon-size:16px;--ha-font-size-m:12px;--ha-dropdown-font-size:14px;--vyp-ha-surface:var(--secondary-background-color,#e6e6e6);--vyp-ha-border:transparent;}
         .tile-configuration-fields:has(>.tile-feature-row) > .tile-feature-menu {margin-block-start:-14px;}
-        .tile-configuration-fields:has(>.tile-feature-row) > vyp-ha-radio-group {margin-inline:4px;margin-block-start:2px;}
+        .tile-configuration-fields:has(>.tile-feature-row) > vyp-ha-radio-group {margin-inline:4px;margin-block-start:2px;--vyp-ha-primary:var(--ha-color-primary-40,#009ac7);}
         .tile-feature-menu svg {inline-size:16px;block-size:16px;fill:currentColor;}
       </style>
       <vyp-ha-picker .state=${entityPickerState({label: copy.entity, locale, options: options.map(({id, label, description, iconPath}) =>

@@ -194,7 +194,7 @@ async function tileConfiguration(page: Page, origin: string) {
  await group('Funcionalidades').getByText('No hay funcionalidades disponibles para esta entidad.').waitFor();
  await chooseEntity(/Luz de lectura/u);
  const features = group('Funcionalidades');
- await features.getByRole('button', {name: 'Añadir funcionalidad'}).click();
+ await features.getByRole('button', {name: 'Añadir función'}).click();
  await features.getByRole('menuitem', {name: 'Brillo de la luz'}).click();
  assert.equal(await tile.getByRole('slider', {name: 'Brillo de la luz'}).inputValue(), '55');
  await features.getByRole('radio', {name: 'En línea'}).click();
