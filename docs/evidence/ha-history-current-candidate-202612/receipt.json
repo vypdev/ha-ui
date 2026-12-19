@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "issue": "https://github.com/vypdev/ha-ui/issues/225",
+    "reference": "Official Home Assistant OS 18.4, Core 2026.12.2, frontend 20261125.5",
+    "page": "History date-range panel, 2026-12-19, 06:00–09:00, es/dark/LTR",
+    "archiveSha256": "8de2bf44090d741e54a1145ea7917d83b8c88a911260f1543c65b2dd9b03e268",
+    "browser": "Installed Google Chrome 159, DPR 1",
+    "capture": "Chrome CDP Page.captureScreenshot PNG, fresh tab per mobile viewport, pointer away from panel"
+  },
+  "mobile": [
+    {
+      "viewport": "390x723",
+      "cropTop": 73,
+      "nativeSha256": "fe504f91493a714105b85858301d6e5453447a90923ee0e3f6455980c5a0dbb9",
+      "packedSha256": "bc6e9eb496c26462503b4272e11bd88cfa019abb9c9c30f60766511b9d23a8c8",
+      "wholeSheet": {
+        "pixels": 253500,
+        "changed": 1638,
+        "above6": 116,
+        "peak": 23,
+        "alphaChanged": 0
+      },
+      "interiorDiagnostic": {
+        "pixels": 216300,
+        "changed": 1268,
+        "above6": 4,
+        "peak": 7,
+        "alphaChanged": 0
+      }
+    },
+    {
+      "viewport": "412x828",
+      "cropTop": 150,
+      "nativeSha256": "3bfabea7bf1ec009a05bc73a6caf1e8eec4ab1af57482090c0f17ce24c2d31fc",
+      "packedSha256": "5d381705328890a522f7018444f0cca5935f18b3ddbf01f84622f7044bf56223",
+      "wholeSheet": {
+        "pixels": 279336,
+        "changed": 186,
+        "above6": 22,
+        "peak": 24,
+        "alphaChanged": 0
+      },
+      "interiorDiagnostic": {
+        "pixels": 240312,
+        "changed": 26,
+        "above6": 8,
+        "peak": 24,
+        "alphaChanged": 0
+      }
+    },
+    {
+      "viewport": "412x514",
+      "cropTop": 52,
+      "nativeSha256": "f23d419120faa02c3ec78d9dbbcb2e30bc450d3b6414f2e0136b5db418663279",
+      "packedSha256": "37310ed53278b741f939d864dbc0e82e063a4030ae14099a8422cee3d899a310",
+      "wholeSheet": {
+        "pixels": 190344,
+        "changed": 1403,
+        "above6": 96,
+        "peak": 17,
+        "alphaChanged": 0
+      },
+      "interiorDiagnostic": {
+        "pixels": 159960,
+        "changed": 1018,
+        "above6": 0,
+        "peak": 1,
+        "alphaChanged": 0
+      }
+    }
+  ],
+  "desktop": {
+    "native": {
+      "sha256": "241ffd6e4c0c99d7593ddc3822c58954270ff2f3e892985ac77547bc94490b48",
+      "width": 475,
+      "height": 604
+    },
+    "packed": {
+      "sha256": "36bcd068222b33e8d25a9b6623279bea79169b707ca2ce472818cdf8bb80e101",
+      "width": 475,
+      "height": 604
+    },
+    "nativeRectCss": [
+      646,
+      100.5,
+      473.484375,
+      601.796875
+    ],
+    "packedSurfaceRectCss": [
+      209,
+      49,
+      475.484375,
+      603.796875
+    ],
+    "interpretation": "Panel crops are a visual desktop reference. Half-pixel host anchoring and outer-versus-inner rects preclude a same-origin pixel verdict."
+  }
+}
