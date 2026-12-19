@@ -108,6 +108,17 @@ test('long menus subtract the actual chosen-side safe area and retain scrolling'
  const items=Array.from({length:24},(_,index)=>({id:String(index),label:'Application action '+index})),{menu}=await mount({open:true,items});await settled(menu);const bottom=Number.parseFloat(getComputedStyle(surface(menu)).maxHeight);menu.style.setProperty('--safe-area-inset-bottom','24px');menu.requestUpdate();await settled(menu);expect(Number.parseFloat(getComputedStyle(surface(menu)).maxHeight)).toBeCloseTo(bottom-24,3);expect(surface(menu).scrollHeight).toBeGreaterThan(surface(menu).clientHeight);
  const spacer=document.createElement('div');spacer.style.height=Math.max(30,innerHeight-180)+'px';menu.before(spacer);menu.state=state({open:true,placement:'top-start',items});await settled(menu);expect(popover(menu).dataset.placement).toBe('top-start');const top=Number.parseFloat(getComputedStyle(surface(menu)).maxHeight);menu.style.setProperty('--safe-area-inset-top','16px');menu.requestUpdate();await settled(menu);expect(Number.parseFloat(getComputedStyle(surface(menu)).maxHeight)).toBeCloseTo(top-16,3);expect(surface(menu).getBoundingClientRect().top).toBeGreaterThanOrEqual(10);
 });
+test('menu flips above its trigger when a reserved footer consumes the lower space',async()=>{
+ vi.spyOn(window.visualViewport!,'height','get').mockReturnValue(514);
+ const spacer=document.createElement('div');spacer.style.height='230px';document.body.append(spacer);
+ const {menu}=await mount({trigger:'button',items:Array.from({length:5},(_,index)=>({id:String(index),label:'Feature '+index}))});
+ menu.style.setProperty('--safe-area-inset-bottom','64px');
+ menu.state=state({...menu.state,open:true});await settled(menu);
+ expect(popover(menu).dataset.placement).toBe('top-start');
+ const paint=menu.shadowRoot!.querySelector<HaButton>('[data-trigger]')!.shadowRoot!.querySelector<HTMLElement>('[part=surface]')!;
+ expect(surface(menu).getBoundingClientRect().bottom).toBeLessThanOrEqual(paint.getBoundingClientRect().top);
+ expect(surface(menu).getBoundingClientRect().top).toBeGreaterThanOrEqual(10);
+});
 test.each(['CSS zoom', 'unzoomed fallback'])('End and Home scroll the menu locally with %s', async mode => {
  const descriptor = Object.getOwnPropertyDescriptor(Element.prototype, 'currentCSSZoom')!;
  if (mode === 'unzoomed fallback') Reflect.deleteProperty(Element.prototype, 'currentCSSZoom');
