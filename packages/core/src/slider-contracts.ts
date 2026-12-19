@@ -11,7 +11,7 @@ export interface SliderState {
   readonly size: 's' | 'm';
   readonly withMarkers: boolean;
   readonly withTooltip: boolean;
-  readonly appearance?: 'form' | 'control';
+  readonly appearance?: 'form' | 'control' | 'scrubber';
   readonly inverted?: boolean;
   readonly showHandle?: boolean;
   readonly valueKnown?: boolean;
@@ -70,7 +70,8 @@ export function sliderState(raw: unknown): SliderState {
     catch {throw new SliderInputError();}
   }
   if (min >= max || !Number.isFinite(max - min) || step <= 0 || (size !== 's' && size !== 'm')
-    || (appearance !== 'form' && appearance !== 'control') || (inverted && appearance !== 'control')) {
+    || (appearance !== 'form' && appearance !== 'control' && appearance !== 'scrubber')
+    || (inverted && appearance !== 'control')) {
     throw new SliderInputError();
   }
   return Object.freeze({
@@ -80,7 +81,7 @@ export function sliderState(raw: unknown): SliderState {
     min, max, step, size,
     withMarkers: flag('withMarkers', false),
     withTooltip: flag('withTooltip', true),
-    ...(appearance === 'control' ? {appearance} : {}),
+    ...(appearance === 'form' ? {} : {appearance}),
     ...(inverted ? {inverted} : {}),
     ...(flag('showHandle', false) ? {showHandle: true} : {}),
     ...(flag('valueKnown', true) ? {} : {valueKnown: false}),

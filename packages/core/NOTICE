@@ -304,6 +304,12 @@ Assistant frontend 20261028.8 ha-slider (Apache-2.0) and Web Awesome
 proposals and form association.
 https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-slider.ts
 
+The centered hue scrubber track, repeating gradient, window and relative wrap
+gesture adapt Home Assistant frontend 20261125.5 ha-control-scrubber
+(Apache-2.0). The kit retains its native range input, controlled requests and
+form association rather than including the upstream runtime.
+https://github.com/home-assistant/frontend/blob/20261125.5/src/components/ha-control-scrubber.ts
+
 Toast surface and inset geometry adapt Home Assistant frontend 20261028.8
 ha-toast (Apache-2.0) with controlled app requests and separate live regions.
 https://github.com/home-assistant/frontend/blob/20261028.8/src/components/ha-toast.ts

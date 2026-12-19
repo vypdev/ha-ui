@@ -992,7 +992,16 @@ it('composes the native light feature list, duplicate Color rows and nested cont
       await userEvent.keyboard('{ArrowDown}');
       expect(featureOrder().slice(0, 3)).toEqual(['Color de la luz', 'Color de la luz', 'Temperatura de color de la luz']);
       expect(editor.querySelectorAll('vyp-ha-tile vyp-ha-slider')).toHaveLength(3);
-      expect(editor.querySelectorAll('vyp-ha-tile [role=group] vyp-ha-button')).toHaveLength(8);
+      const favorites = [...editor.querySelectorAll<HTMLElement>('vyp-ha-tile [role=group] vyp-ha-button')];
+      expect(favorites).toHaveLength(4);
+      expect(favorites.map(button => button.getBoundingClientRect().height)).toEqual([42, 42, 42, 42]);
+      const tileBox = editor.querySelector('vyp-ha-tile')!.getBoundingClientRect();
+      const temperatureBox = editor.querySelector('vyp-ha-tile .tile-temperature-feature')!.getBoundingClientRect();
+      expect(temperatureBox.x - tileBox.x).toBe(12);
+      expect(temperatureBox.width).toBe(tileBox.width - 24);
+      expect(favorites[0].getBoundingClientRect().width).toBe((temperatureBox.width - 24) / 4);
+      const toggleBox = editor.querySelector('vyp-ha-tile .tile-toggle-feature')!.getBoundingClientRect();
+      expect([toggleBox.width, toggleBox.height]).toEqual([temperatureBox.width, 42]);
       await page.getByRole('button', {name: 'Editar función: Color de la luz'}).first().click();
       await page.getByRole('radio', {name: 'Tono y saturación', exact: true}).click();
       await expect.element(page.getByRole('button', {name: 'Saturación', exact: true})).toBeVisible();
@@ -1104,6 +1113,10 @@ it('proposes light color, temperature, favorite and toggle changes without mutat
   expect(update.mock.lastCall?.[0]).toMatchObject({level: 0});
   toggle.dispatchEvent(new CustomEvent('ha-switch-request', {detail: {checked: true}}));
   expect(update.mock.lastCall?.[0]).toMatchObject({level: 55});
+  show({...next, favoriteColors: ['#000000', 'invalid', '#ffffff']});
+  expect(holder.querySelectorAll('vyp-ha-tile [role=group] vyp-ha-button')).toHaveLength(2);
+  show({...next, favoriteColors: Array.from({length: 8}, (_, index) => `#${index.toString(16).padStart(6, '0')}`)});
+  expect(holder.querySelectorAll('vyp-ha-tile [role=group] vyp-ha-button')).toHaveLength(8);
   expect(preview.level).toBe(55);
 });
 

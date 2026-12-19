@@ -142,6 +142,7 @@ export interface TilePreview {
   readonly saturation?: number;
   readonly temperature?: number;
   readonly favorite?: number;
+  readonly favoriteColors?: readonly string[];
 }
 
 export const initialConfiguration: TileConfiguration = {
@@ -192,6 +193,7 @@ function selectedContent(config: TileConfiguration): readonly ContentKey[] {
 const lightFeatureTypes: readonly TileFeatureType[] =
   ['light-brightness', 'light-color', 'light-color-temp', 'light-color-favorites', 'toggle'];
 const coverFeatureTypes: readonly TileFeatureType[] = ['cover-open-close', 'cover-position'];
+const sampleFavoriteColors = ['#ff890e', '#ffc18d', '#ffe4cf', '#fffffb'] as const;
 
 function parseFeatures(raw: unknown, entity: string | null): readonly TileFeature[] {
   if (!Array.isArray(raw) || raw.length > 16) throw new Error('Invalid tile features');
@@ -583,6 +585,7 @@ export function renderConfiguredTile(config: TileConfiguration, locale: Locale, 
     update({...preview, cover, coverPosition, lastChanged, lastUpdated});
   };
   const color = config.color && (config.color.startsWith('#') ? config.color : `var(--${config.color}-color)`);
+  const favoriteColors = (preview.favoriteColors ?? sampleFavoriteColors).filter(value => /^#[0-9a-f]{6}$/iu.test(value));
   const tileFeature = (feature: TileFeature, index: number) => {
     const inline = index === 0 && config.featurePosition === 'inline';
     const slot = inline ? 'inline-features' : nothing;
@@ -612,31 +615,33 @@ export function renderConfiguredTile(config: TileConfiguration, locale: Locale, 
     }
     if (feature.type === 'light-color') {
       const controls = feature.controls ?? 'hue';
-      return html`<div slot=${slot} class="tile-color-feature" style="display:flex;gap:8px;align-items:center;min-width:0">
-        ${controls !== 'saturation' ? html`<vyp-ha-slider style="flex:1;--control-slider-background:linear-gradient(to right,red,yellow,lime,cyan,blue,magenta,red);--control-slider-background-opacity:1;--control-slider-color:transparent"
-          .state=${sliderState({label: copy.hue, min: 0, max: 360, locale, appearance: 'control', showHandle: true})}
+      return html`<div slot=${slot} class="tile-color-feature">
+        ${controls !== 'saturation' ? html`<vyp-ha-slider style="flex:1;--control-slider-thickness:42px;--control-slider-border-radius:12px"
+          .state=${sliderState({label: copy.hue, min: 0, max: 360, locale, unit: '°', appearance: 'scrubber', withTooltip: false})}
           .value=${preview.hue ?? 180} @ha-slider-request=${(event: SliderEvent) => update({...preview, hue: event.detail.value})}></vyp-ha-slider>` : nothing}
         ${controls !== 'hue' ? html`<vyp-ha-button .state=${buttonState({label: copy.saturation, variant: 'outlined'})}
           @ha-press-request=${() => update({...preview, saturation: ((preview.saturation ?? 70) + 10) % 101})}></vyp-ha-button>` : nothing}
       </div>`;
     }
-    if (feature.type === 'light-color-temp') return html`<div slot=${slot} style="display:flex;align-items:center;gap:8px;min-width:0">
-      <vyp-ha-slider style="flex:1;--control-slider-background:linear-gradient(to right,#ffa000,#fff,#a9d8ff);--control-slider-background-opacity:1;--control-slider-color:transparent"
+    if (feature.type === 'light-color-temp') return html`<div slot=${slot} class="tile-temperature-feature">
+      <vyp-ha-slider style="flex:1;--control-slider-background:linear-gradient(to right,#ff890e 0%,#ff9d42 10%,#ffae67 20%,#ffbc85 30%,#ffc99d 40%,#ffd4b2 50%,#ffdec4 60%,#ffe7d4 70%,#fff0e2 80%,#fff7ef 90%,#fffffb 100%);--control-slider-background-opacity:1;--control-slider-color:transparent;--control-slider-thickness:42px;--control-slider-border-radius:12px"
         .state=${sliderState({label: copy.colorTemperature, min: 2000, max: 6500, locale, unit: 'K', appearance: 'control', showHandle: true})}
         .value=${preview.temperature ?? 3049}
         @ha-slider-request=${(event: SliderEvent) => update({...preview, temperature: event.detail.value})}></vyp-ha-slider>
-      <span>${preview.temperature ?? 3049} K</span></div>`;
+      <span class="tile-temperature-value">${preview.temperature ?? 3049} K</span></div>`;
     if (feature.type === 'light-color-favorites') return html`<div slot=${slot} role="group" aria-label=${copy.lightColorFavorites}
-      style="display:flex;gap:6px;min-width:0;flex-wrap:wrap">
-      ${Array.from({length: 8}, (_, favorite) => html`<vyp-ha-button
-        style=${`--vyp-ha-button-padding:0;--vyp-ha-button-height:36px;--vyp-ha-primary:hsl(${favorite * 45} 80% 60%)`}
+      class="tile-favorite-feature" style=${styleMap({'--tile-favorite-columns': String(Math.min(4, Math.max(1, favoriteColors.length)))})}>
+      ${favoriteColors.map((favoriteColor, favorite) => html`<vyp-ha-button class="tile-favorite-swatch"
+        style=${styleMap({'--vyp-ha-primary': favoriteColor, '--vyp-ha-button-height': '42px'})}
         .state=${buttonState({label: `${copy.favoriteAction} ${favorite}`, variant: 'primary', iconOnly: true,
           pressed: preview.favorite === favorite})}
-        @ha-press-request=${() => update({...preview, favorite})}><svg slot="leading" viewBox="0 0 24 24" aria-hidden="true"
-          width="24" height="24" fill="currentColor"><circle cx="12" cy="12" r="9"></circle></svg></vyp-ha-button>`)}
+        @ha-press-request=${() => update({...preview, favorite})}></vyp-ha-button>`)}
       </div>`;
-    return html`<vyp-ha-switch slot=${slot} .state=${switchState({label: copy.toggle})}
-      .checked=${active} @ha-switch-request=${(event: SwitchChangeEvent) => changeLevel(event.detail.checked ? 55 : 0)}></vyp-ha-switch>`;
+    return html`<div slot=${slot} class="tile-toggle-feature"><vyp-ha-switch class="tile-control-toggle" ?data-on=${active}
+      .state=${switchState({label: copy.toggle, labelHidden: true})}
+      .checked=${active} @ha-switch-request=${(event: SwitchChangeEvent) => changeLevel(event.detail.checked ? 55 : 0)}></vyp-ha-switch>
+      <svg class="tile-control-toggle-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d=${item.iconPath}></path></svg>
+    </div>`;
   };
   const defaultActiveColor = item.dimmable && active
     ? 'var(--state-light-active-color, var(--state-active-color, #ffc107))' : undefined;
