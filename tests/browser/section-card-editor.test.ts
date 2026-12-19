@@ -862,6 +862,43 @@ it('keeps the narrow native tab geometry without leaking tab text color into the
   }
 });
 
+it('matches the native desktop editor and preview column widths while retaining the mobile gap', async () => {
+  const viewport: [number, number] = [window.innerWidth, window.innerHeight];
+  try {
+    for (const rtl of [false, true]) {
+      await page.viewport(1280, 840);
+      document.body.append(renderCardEditor({...initialArgs, double: true, rtl},
+        {globals: {locale: 'es', theme: 'dark', motion: 'reduced'}}));
+      await page.getByRole('button', {name: 'Editar mosaico', exact: true}).click();
+      const root = document.querySelector('vyp-ha-section-card-editor')!.shadowRoot!;
+      const editor = root.querySelector<HTMLElement>('.editor')!;
+      const preview = root.querySelector<HTMLElement>('.preview')!;
+      expect(editor.getBoundingClientRect().width).toBe(510);
+      expect(preview.getBoundingClientRect().width).toBe(498);
+      if (rtl) expect(editor.getBoundingClientRect().left).toBe(preview.getBoundingClientRect().right);
+      else expect(preview.getBoundingClientRect().left).toBe(editor.getBoundingClientRect().right);
+      await page.getByRole('button', {name: 'Cancelar', exact: true}).click();
+      document.body.replaceChildren();
+    }
+    for (const [width, height] of [[390, 723], [412, 828], [412, 514]] as const) {
+      await page.viewport(width, height);
+      document.body.append(renderCardEditor({...initialArgs, double: true},
+        {globals: {locale: 'es', theme: 'dark', motion: 'reduced'}}));
+      await page.getByRole('button', {name: 'Editar mosaico', exact: true}).click();
+      const root = document.querySelector('vyp-ha-section-card-editor')!.shadowRoot!;
+      const editor = root.querySelector<HTMLElement>('.editor')!.getBoundingClientRect();
+      const preview = root.querySelector<HTMLElement>('.preview')!.getBoundingClientRect();
+      expect(editor.width).toBe(width - 16);
+      expect(preview.width).toBe(width - 16);
+      expect(preview.top - editor.bottom).toBe(12);
+      await page.getByRole('button', {name: 'Cancelar', exact: true}).click();
+      document.body.replaceChildren();
+    }
+  } finally {
+    await page.viewport(...viewport);
+  }
+});
+
 it('recommends native Tile sizes and preserves valid custom values through editing', async () => {
   document.body.append(renderCardEditor(initialArgs,{globals:{motion:'reduced'}}));
   await page.getByRole('button',{name:'Edit tile',exact:true}).click();

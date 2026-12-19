@@ -1,0 +1,9 @@
+{
+  "pairs": 12,
+  "maxCoordinateDeltaCssPixels": 0.5,
+  "archiveSha256": "ce023c9af72dd2b8d90f8d9ca2e11746575cc3ebb1331a39b4b7c4f9fd7f6af4",
+  "nativeGeometrySha256": "aab52b0b1c3a47023e8747dcf9c67ec9ac970dee750ebe6a368656b3a0db9d08",
+  "correctedGeometrySha256": "fbbad03e61de3a1bb2024accb2ff047c6cd85b17a9f83766079641e54c3c0eb1",
+  "featureGapSha256": "dbb18e0f5d8db8faee402c50661726da10a976bd166a409ccd84a350d50ac0be",
+  "featureEditorHeightGapCssPixels": 178.9921875
+}
