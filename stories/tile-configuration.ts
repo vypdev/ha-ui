@@ -401,7 +401,7 @@ export function renderTileConfiguration({config, groups, locale, actionMenuOpen,
         style="color:var(--secondary-text-color,var(--ha-color-text-secondary,#5e5e5e))">
         <path d=${glyphs[group]}></path>
       </svg>
-      <div class="tile-configuration-fields">${content}</div>
+      <div class="tile-configuration-fields ${group === 'features' ? 'tile-feature-fields' : ''}">${content}</div>
     </vyp-ha-expansion>`;
   const activeFeature = editingFeature === null ? undefined : config.features[editingFeature];
   if (activeFeature?.type === 'light-color' || activeFeature?.type === 'light-color-favorites') {
@@ -437,6 +437,8 @@ export function renderTileConfiguration({config, groups, locale, actionMenuOpen,
           --ha-card-border-radius: var(--ha-border-radius-md,8px);
         }
         .tile-configuration-fields {display:grid; gap:16px; padding-block:8px 16px;}
+        .tile-feature-fields {padding-block:20px 12px;}
+        .tile-feature-fields:has(>.tile-feature-row) {padding-block-start:12px;}
         .tile-configuration > vyp-ha-picker,
         .tile-configuration .tile-configuration-fields vyp-ha-picker,
         .tile-configuration .tile-configuration-fields vyp-ha-select {
@@ -454,6 +456,7 @@ export function renderTileConfiguration({config, groups, locale, actionMenuOpen,
         .tile-feature-grip:focus-visible {outline:2px solid var(--ha-color-focus,#989898);outline-offset:0;}
         .tile-feature-grip svg {inline-size:24px;block-size:24px;fill:currentColor;}
         .tile-feature-menu {margin-inline:4px;--vyp-ha-button-height:32px;--vyp-ha-button-padding:14px;--vyp-ha-button-icon-size:20px;--ha-font-size-m:14px;--ha-dropdown-font-size:14px;--vyp-ha-surface:var(--ha-color-fill-primary-normal-resting,#dff3fc);--vyp-ha-text:var(--ha-color-on-primary-normal,#006fae);--vyp-ha-border:transparent;}
+        @media (max-height:600px) {.tile-feature-menu {--safe-area-inset-bottom:64px;}}
         .tile-feature-menu::part(trigger-button) {min-height:32px;min-width:0;--ha-color-fill-neutral-normal-resting:var(--ha-color-fill-primary-normal-hover,#c2e9fa);}
         .tile-feature-menu::part(trigger-surface) {padding-inline-start:10px;}
         .tile-configuration-fields:has(>.tile-feature-row) {row-gap:0;padding-block-start:12px;}

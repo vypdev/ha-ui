@@ -1,0 +1,29 @@
+{
+  "browser": "installed Chrome",
+  "deviceScaleFactor": 1,
+  "locale": "es",
+  "theme": "dark",
+  "direction": "ltr",
+  "state": "Sections Tile editor, Features expanded, empty feature list, Add feature menu open",
+  "method": "CSS getBoundingClientRect; compact menu pair measured after resizing the open menu; direct open at 412x514 separately checked",
+  "viewports": [
+    {
+      "width": 390,
+      "height": 723,
+      "native": {"trigger": [25, 460, 141.4296875, 32], "firstOptionTop": 497, "placement": "bottom"},
+      "kit": {"trigger": [25, 459.5, 141.4296875, 32], "firstOptionTop": 496.5, "placement": "bottom"}
+    },
+    {
+      "width": 412,
+      "height": 828,
+      "native": {"trigger": [25, 460, 141.4296875, 32], "firstOptionTop": 497, "placement": "bottom"},
+      "kit": {"trigger": [25, 459.5, 141.4296875, 32], "firstOptionTop": 496.5, "placement": "bottom"}
+    },
+    {
+      "width": 412,
+      "height": 514,
+      "native": {"trigger": [25, 460, 141.4296875, 32], "firstOptionTop": 255, "placement": "top"},
+      "kit": {"trigger": [25, 459.5, 141.4296875, 32], "firstOptionTop": 254.5, "placement": "top"}
+    }
+  ]
+}
