@@ -29,11 +29,12 @@ async function mount(state = {}, value: DateFieldValue = '2024-02-28') {
 function accept(field: HaDateField) {
   field.addEventListener('ha-date-value-request', event => { if (!event.defaultPrevented) field.value = event.detail.value; });
 }
-async function open(field: HaDateField) {
+async function open(field: HaDateField, focusDay = true) {
   input(field).focus();
   await userEvent.keyboard('{Enter}');
   await field.updateComplete;
   expect(root(field).querySelector('dialog')?.open).toBe(true);
+  if (focusDay) root(field).querySelector<HTMLElement>('.day[tabindex="0"]')!.focus();
 }
 afterEach(async () => {
   document.body.replaceChildren();
@@ -112,6 +113,23 @@ test('keeps the selected date filled when the pointer rests on it', async () => 
   expect(requests).not.toHaveBeenCalled();
 });
 
+test('opens with dialog focus and first Tab reaches Close like Home Assistant', async () => {
+  for (const [width, height] of [[390, 723], [412, 828], [412, 514]]) {
+    await page.viewport(width, height);
+    const {field, trigger} = await mount({locale: 'es-ES'}, '2026-12-18');
+    await open(field, false);
+    const dialog = root(field).querySelector('dialog')!;
+    const selected = day(field, '2026-12-18');
+    expect(root(field).activeElement).toBe(dialog);
+    expect(selected.matches(':focus-visible')).toBe(false);
+    await userEvent.keyboard('{Tab}');
+    expect(root(field).activeElement).toBe(root(field).querySelector('header .icon'));
+    await userEvent.keyboard('{Escape}');
+    expect(root(field).activeElement).toBe(trigger);
+    field.remove();
+  }
+});
+
 test('keyboard moves across months and years, honors RTL and returns focus on Escape', async () => {
   const {field, trigger} = await mount({min: null, firstWeekday: 1}, '2024-01-31');
   field.dir = 'rtl';
@@ -153,7 +171,8 @@ test('narrow mode uses a bottom sheet with draft, veto, cancel and clear recover
   expect(getComputedStyle(handle, '::before').width).toBe('40px');
   const narrowTitle = root(field).querySelector('h2')!.getBoundingClientRect();
   expect([narrowTitle.left - surface.left, surface.right - narrowTitle.right]).toEqual([56, 56]);
-  expect(active(field)).toBe('2024-02-15');
+  expect(root(field).activeElement).toBe(root(field).querySelector('dialog'));
+  expect(day(field, '2024-02-15').tabIndex).toBe(0);
   await click(field, '.confirm');
   expect(field.value).toBeNull();
   expect(root(field).querySelector('dialog')?.open).toBe(true);
@@ -312,7 +331,8 @@ test('today defaults to the current local day and a pointer dismissal restores i
   trigger.click();
   trigger.click();
   await field.updateComplete;
-  expect(active(field)).toBe(localDate);
+  expect(root(field).activeElement).toBe(root(field).querySelector('dialog'));
+  expect(day(field, localDate).tabIndex).toBe(0);
   expect(day(field, localDate).getAttribute('aria-current')).toBe('date');
   await click(field, '[aria-label="Close"]');
   expect(root(field).activeElement).toBe(trigger);

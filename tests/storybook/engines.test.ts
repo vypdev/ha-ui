@@ -894,6 +894,7 @@ test('the compiled component families retain behavior in Chromium, Firefox and W
     const calendar=page.getByRole('dialog');
     await calendar.waitFor();
     assert.equal(await calendar.getAttribute('data-mode'),'sheet');
+    await calendar.locator('[data-date="2024-02-29"]').focus();
     await page.keyboard.press('ArrowLeft');
     await page.keyboard.press('Enter');
     assert.equal(await calendar.locator('[data-date="2024-03-01"]').getAttribute('aria-pressed'),'true');
