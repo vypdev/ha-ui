@@ -1,0 +1,53 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {cp,mkdir,readFile,writeFile,symlink} from 'node:fs/promises';
+import {resolve,join} from 'node:path';
+import {build} from 'vite';
+
+const work=import.meta.dirname;
+const repository=process.cwd();
+const example='examples/consumers/native-ui-kit';
+const base=process.env.SOURCE_REVISION ?? execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const sha=payload=>createHash('sha256').update(payload).digest('hex');
+const selected=process.argv.slice(2);
+for(const variant of (selected.length?selected:['baseline','matched'])){
+ const candidate=variant==='matched';
+ const archive=process.env.CORE_PACKAGE_ARCHIVE ? resolve(process.env.CORE_PACKAGE_ARCHIVE) : candidate?join(work,(process.env.ARCHIVE_FOLDER ?? 'candidate-package')+'/vypdev-ha-ui-0.1.0-next.5.tgz'):resolve('work/iteration-cleanup/registry-composition-089d531/packed/vypdev-ha-ui-0.1.0-next.5.tgz');
+ const coreSha256=sha(await readFile(archive));
+ if(process.env.CORE_PACKAGE_ARCHIVE)assert.equal(coreSha256,process.env.EXPECTED_CORE_PACKAGE_SHA);
+ if(!candidate)assert.equal(coreSha256,'4dd7bc504823791b119549738cacfb5b12c6c491bda18c63a84b4cecc3c7c6c5');
+ const installation=process.env.KIT_INSTALLATION ?? (candidate?'fix':'baseline-fix');
+ const installed=join(work,installation,'node_modules/@vypdev/ha-ui');
+ await mkdir(installed,{recursive:true});
+ execFileSync('tar',['-xf',archive,'-C',installed,'--strip-components','1']);
+ const name=process.env.KIT_BUILD_NAME ?? `editor-${variant}`;
+ const outDir=join(work,name);
+ const root=join(work,`${name}-app`);
+ await mkdir(root,{recursive:true});
+ const files=execFileSync('git',['archive',base,example],{cwd:repository});
+ execFileSync('tar',['-xf','-','--strip-components','3','-C',root],{input:files});
+ await mkdir(join(root,'node_modules/@vypdev'),{recursive:true});
+ const alias=join(root,'node_modules/@vypdev/ha-ui');
+ await symlink(installed,alias).catch(error=>{if(error.code!=='EEXIST')throw error;});
+ for(const source of ['sample.ts','captured-list.ts','navigation.ts']) await cp(join(work,'matched',source),join(root,source));
+ await cp(join(work,'assets'),join(root,'public'),{recursive:true});
+ function replace(content,find,next){assert.ok(typeof find==='string'?content.includes(find):find.test(content));return content.replace(find,next);}
+ const main=join(root,'main.ts');
+ let code=await readFile(main,'utf8');
+ code=replace(code,"import {mountConfiguration}","import {rows,catalog} from './captured-list.js';\nimport {mountConfiguration}");
+ code=replace(code,'const app = mountConfiguration(root, {','const app = mountConfiguration(root, {\n  devices: rows, registryCatalog: catalog, registryLabels: [],');
+ await writeFile(main,code);
+ const config=join(root,'configuration.ts');
+ code=await readFile(config,'utf8');
+ code=replace(code,"import '@vypdev/ha-ui/registry.css';","import '@vypdev/ha-ui/registry.css';\nimport {navigation,resources} from './navigation.js';");
+ code=replace(code,'sidebarTitle: copy.navigation',"sidebarTitle: 'Home Assistant'");
+ code=replace(code,/    sidebar\.state = listState\([\s\S]*?\n    sidebarControl\.state/u,`    sidebar.state = listState({label: copy.navigation, appearance: 'sidebar', items: navigation});
+    sidebarFooter.state = listState({kind: 'navigation', label: copy.resources, appearance: 'sidebar', items: resources});
+    sidebarControl.state`);
+ await writeFile(config,code);
+ await build({root,configFile:false,base:'./',logLevel:'warn',build:{outDir,emptyOutDir:true}});
+ const artifacts=Object.fromEntries(await Promise.all(['model.ts','arabic.ts','device-view.ts','registry-view.ts','main.ts','configuration.ts','index.html','captured-list.ts','sample.ts','navigation.ts'].map(async name=>[name,sha(await readFile(join(root,name)))])));
+ await writeFile(join(work,`${name}-identity.json`),JSON.stringify({variant,base,coreSha256,artifacts},null,2)+'\n');
+ console.log(JSON.stringify({variant,base,coreSha256,artifacts}));
+}

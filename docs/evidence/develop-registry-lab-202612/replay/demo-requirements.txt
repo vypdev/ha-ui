@@ -1,0 +1,17 @@
+fnv-hash-fast==2.0.3
+gazetteer-matcher==1.1.0
+gTTS==2.5.4
+ha-ffmpeg==3.2.2
+hassil==3.13.1
+home-assistant-frontend==20261125.5
+home-assistant-intents==2026.12.1
+infrared-protocols==10.9.0
+mutagen==1.48.1
+psutil-home-assistant==0.0.1
+PyMetno==0.14.0
+pymicro-vad==1.0.1
+pyspeex-noise==1.0.2
+PyTurboJPEG==1.8.3
+radios==2.0.1
+rf-protocols==4.3.0
+SQLAlchemy==2.1.9
