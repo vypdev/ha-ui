@@ -22,6 +22,7 @@ export async function configureVisualInteractiveList(page:Page,original:boolean,
   let styles=document.getElementById('row-reference-context');if(!styles){styles=document.createElement('style');styles.id='row-reference-context';document.head.append(styles);}styles.textContent=selectedContext;
   const fixture=document.getElementById('fixture')!;fixture.style.display='block';fixture.replaceChildren();
   const items:InteractiveRowState[]=(config.family==='list'?['General','Automations','Areas']:['General']).map((label,index)=>({id:'item-'+index,label:config.long&&index===0?'Gestiona las preferencias, áreas compartidas y dispositivos de esta aplicación':label,description:config.compact?'':config.metadata?'Configure three application preferences':'Configure this application',href:config.link||config.mixed&&index!==0?'#item-'+index:null,disabled:!!config.disabled||index===1,current:!!config.selected&&index===0,pressed:null,iconPath:null}));
+  if(!original&&config.family==='list')await customElements.whenDefined('vyp-ha-list');
   const host=original?document.createElement('ha-list-nav'):config.family==='list'?document.createElement('vyp-ha-list'):document.createElement('div');host.id='measured-list';
   if(!original&&config.family==='list')(host as HaList).state={kind:config.link?'navigation':'list',label:'Configuration',items,wrapFocus:false};
   if(original)host.setAttribute('aria-label','Configuration');fixture.append(host);
