@@ -493,10 +493,11 @@ export function renderTileConfiguration({config, groups, locale, actionMenuOpen,
         .tile-optional-action {display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px;}
         .tile-configuration-fields > vyp-ha-menu {justify-self:start; max-inline-size:100%;}
         .tile-feature-row {box-sizing:border-box;display:flex;align-items:center;gap:8px;min-block-size:60px;margin-inline:4px;margin-block-start:4px;padding:7px 0;--ha-icon-button-size:36px;}
-        .tile-feature-row > span {flex:1;min-inline-size:0;font-size:14px;line-height:19px;}
-        .tile-feature-grip {display:grid;place-items:center;flex:none;inline-size:24px;block-size:24px;padding:0;border:0;background:transparent;color:var(--primary-text-color,#212121);cursor:grab;}
+        .tile-feature-row > span {flex:1;min-inline-size:0;font-size:16px;font-weight:400;line-height:19px;}
+        .tile-feature-grip {display:grid;place-items:center;flex:none;inline-size:24px;block-size:24px;padding:0;border:0;background:transparent;color:var(--secondary-text-color,#5e5e5e);cursor:grab;}
         .tile-feature-grip:focus-visible {outline:2px solid var(--ha-color-focus,#989898);outline-offset:0;}
         .tile-feature-grip svg {inline-size:24px;block-size:24px;fill:currentColor;}
+        .tile-feature-row > vyp-ha-icon-button {color:var(--secondary-text-color,#5e5e5e);}
         .tile-feature-menu {margin-inline:4px;--vyp-ha-button-height:32px;--vyp-ha-button-padding:14px;--vyp-ha-button-icon-size:20px;--ha-font-size-m:14px;--ha-dropdown-font-size:14px;--vyp-ha-surface:var(--ha-color-fill-primary-normal-resting,#dff3fc);--vyp-ha-text:var(--ha-color-on-primary-normal,#006fae);--vyp-ha-border:transparent;}
         @media (max-height:600px) {.tile-feature-menu {--safe-area-inset-bottom:64px;}}
         .tile-feature-menu::part(trigger-button) {min-height:32px;min-width:0;--ha-color-fill-neutral-normal-resting:var(--ha-color-fill-primary-normal-hover,#c2e9fa);}
@@ -687,7 +688,8 @@ export function renderConfiguredTile(config: TileConfiguration, locale: Locale, 
     const inline = index === 0 && config.featurePosition === 'inline';
     const slot = inline ? 'inline-features' : nothing;
     if (feature.type === 'light-brightness') return html`<vyp-ha-slider slot=${slot}
-      style=${inline ? '--control-slider-thickness:42px' : ''}
+      style=${styleMap({'--control-slider-color': 'var(--tile-color)', '--control-slider-background': 'var(--tile-color)',
+        '--control-slider-thickness': inline ? '42px' : null})}
       .state=${sliderState({label: copy.brightness, min: 0, max: 100, locale, unit: '%', appearance: 'control'})}
       .value=${preview.level} @ha-slider-request=${(event: SliderEvent) => changeLevel(event.detail.value)}></vyp-ha-slider>`;
     if (feature.type === 'cover-open-close') return html`<vyp-ha-cover-controls slot=${slot}
