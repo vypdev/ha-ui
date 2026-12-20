@@ -72,6 +72,9 @@ no decision about whether a confirmation succeeded.
 
 Long content scrolls within the body. The header and footer stay visible; the edges show
 when more content is available. Those cues honor reduced motion.
+The footer keeps its generic `10px 16px 14px` padding by default; a composed editor can
+set `--dialog-footer-padding` on the dialog to match a different HA footer, as the
+Sections Tile editor does with `12px 16px 16px`.
 
 When a native keyboard reduces the visual viewport at normal zoom, an adaptive
 sheet fits above the keyboard and keeps its header and footer available. The

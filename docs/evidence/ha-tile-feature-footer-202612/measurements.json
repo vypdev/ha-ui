@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "browser": "installed Google Chrome",
+  "theme": "dark",
+  "locale": "es",
+  "direction": "ltr",
+  "deviceScaleFactor": 1,
+  "state": "unsaved Tile editor with one light brightness feature",
+  "profiles": [
+    {
+      "viewport": [390, 723],
+      "nativeCancel": [188.5078125, 667, 89.4140625, 40],
+      "beforeCancel": [188.5078125, 669, 89.4140625, 40],
+      "afterCancel": [188.5078125, 667, 89.4140625, 40],
+      "nativeCodeButton": [16, 667, 160.5078125, 40],
+      "afterCodeButton": [16, 667, 160.5078125, 40],
+      "nativeAddFeatureY": 520,
+      "afterAddFeatureY": 519.5
+    },
+    {
+      "viewport": [412, 828],
+      "nativeCancel": [210.5078125, 772, 89.4140625, 40],
+      "beforeCancel": [210.5078125, 774, 89.4140625, 40],
+      "afterCancel": [210.5078125, 772, 89.4140625, 40],
+      "nativeCodeButton": [16, 772, 182.5078125, 40],
+      "beforeCodeButton": [16, 774, 176.21875, 40],
+      "afterCodeButton": [16, 772, 182.5078125, 40],
+      "nativeAddFeatureY": 520,
+      "afterAddFeatureY": 519.5
+    },
+    {
+      "viewport": [412, 514],
+      "nativeCancel": [210.5078125, 458, 89.4140625, 40],
+      "beforeCancel": [210.5078125, 460, 89.4140625, 40],
+      "afterCancel": [210.5078125, 458, 89.4140625, 40],
+      "nativeCodeButton": [16, 458, 182.5078125, 40],
+      "beforeCodeButton": [16, 460, 176.21875, 40],
+      "afterCodeButton": [16, 458, 182.5078125, 40],
+      "nativeAddFeatureY": 520,
+      "afterAddFeatureY": 519.5
+    },
+    {
+      "viewport": [1280, 840],
+      "nativeDialog": [128, 40, 1024, 783],
+      "beforeDialog": [128, 40, 1024, 760],
+      "afterDialog": [128, 40, 1024, 783],
+      "nativeDialogMaxHeight": 792,
+      "afterDialogMaxHeight": 792,
+      "nativeCancel": [950.5078125, 767, 89.4140625, 40],
+      "beforeCancel": [950.5078125, 746, 89.4140625, 40],
+      "afterCancel": [950.5078125, 767, 89.4140625, 40],
+      "nativeAddFeatureY": 560,
+      "afterAddFeatureY": 559.5
+    }
+  ]
+}

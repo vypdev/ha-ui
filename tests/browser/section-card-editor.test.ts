@@ -1092,6 +1092,41 @@ it('matches the native light Tile feature paint and footer geometry', async () =
   }
 });
 
+it('matches the native Tile feature editor footer at mobile sizes and the expanded desktop height', async () => {
+  const viewport: [number, number] = [window.innerWidth, window.innerHeight];
+  try {
+    for (const [width, height] of [[390, 723], [412, 828], [412, 514], [1280, 840]] as const) {
+      await page.viewport(width, height);
+      document.body.append(renderCardEditor(initialArgs, {globals: {locale: 'es', theme: 'dark', motion: 'reduced'}}));
+      await page.getByRole('button', {name: 'Editar mosaico', exact: true}).click();
+      await page.getByRole('button', {name: 'Funcionalidades', exact: true}).click();
+      await page.getByRole('button', {name: 'Añadir función', exact: true}).click();
+      await page.getByRole('menuitem', {name: 'Brillo de la luz', exact: true}).click();
+      const root = document.querySelector('vyp-ha-section-card-editor')!.shadowRoot!;
+      const surface = root.querySelector('vyp-ha-dialog')!.shadowRoot!;
+      const dialog = surface.querySelector('dialog')!.getBoundingClientRect();
+      const footer = surface.querySelector('footer')!.getBoundingClientRect();
+      const code = root.querySelector('vyp-ha-button.code-toggle')!.shadowRoot!.querySelector('button')!;
+      const cancel = root.querySelector('vyp-ha-button.cancel')!.shadowRoot!.querySelector('button')!;
+      expect(footer.height).toBe(68);
+      expect(cancel.getBoundingClientRect().height).toBe(40);
+      if (width < 1000) {
+        expect(dialog.height).toBe(height);
+        expect(cancel.getBoundingClientRect().bottom).toBe(height - 16);
+        expect(code.getBoundingClientRect().right + 12).toBeCloseTo(cancel.getBoundingClientRect().left, 1);
+        if (width === 412) expect(code.querySelector('.label')!.getBoundingClientRect().height).toBeGreaterThan(28);
+      } else {
+        expect([dialog.x, dialog.y, dialog.width, dialog.height]).toEqual([128, 40, 1024, 783]);
+        expect(cancel.getBoundingClientRect().y).toBe(767);
+      }
+      await page.getByRole('button', {name: 'Cancelar', exact: true}).click();
+      document.body.replaceChildren();
+    }
+  } finally {
+    await page.viewport(...viewport);
+  }
+});
+
 it('composes the native light feature list, duplicate Color rows and nested controls at mobile widths', async () => {
   const viewport: [number, number] = [window.innerWidth, window.innerHeight];
   try {

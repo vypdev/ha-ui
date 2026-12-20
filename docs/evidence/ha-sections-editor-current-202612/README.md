@@ -1,5 +1,7 @@
 # Sections tile editor: current geometry and feature gap
 
+This receipt describes its pinned earlier archive. Later merged feature-menu and illustrated-choice work removed the control gap recorded below. The [live brightness follow-up](../ha-tile-feature-footer-202612/README.md) measures the newer editor at the agreed mobile sizes and desktop; full #229 acceptance remains open.
+
 This is the ongoing comparison for [issue #229](https://github.com/vypdev/ha-ui/issues/229).
 The original is an authenticated Home Assistant Sections dashboard in installed
 Chrome; entity IDs, names, URL and full screenshots are deliberately excluded
