@@ -13,7 +13,9 @@ All eight pairs improve. The scoped changes use HA's loud primary fill/on-color 
 
 ## Remaining differences
 
-The **412×514 natural scroll state differs** after selecting Brightness. Native HA keeps its dialog body at `scrollTop=0` and scrolls the expanded Features container to `95`; the candidate scrolls the dialog body to `150`. The screenshot comparison resets both to top and therefore does not claim parity for this interaction. Native HA also leaves Save enabled after an orientation choice is reverted; the example disables it. The synthetic light supports only Brightness and Toggle, whereas the Storybook sample offers five light features. Future menu parity comparisons need matching light capabilities. These remain in #229 alongside RTL, masonry and broader acceptance. The [Chip focus pixel](https://github.com/vypdev/ha-ui/issues/87) stays deferred. Physical mobile and Companion were not tested.
+An immediate post-click probe initially suggested a **412×514 scroll difference** while HA's expansion animation was still running. After allowing the animation to settle, the [paired scroll trace](scroll-stable.json) shows matching dialog body scroll offsets, scroll heights and viewport heights at all three stages: expanded, feature menu open and Brightness selected. The [replay script](replay/scroll-anatomy.mjs) records the hierarchy and waits 500 ms after each interaction. The paint screenshots still reset both scroll containers to the top to compare the same visible region.
+
+Native HA leaves Save enabled after an orientation choice is reverted; the example disables it. The synthetic light supports only Brightness and Toggle, whereas the Storybook sample offers five light features. Future menu parity comparisons need matching light capabilities. These remain in #229 alongside RTL, masonry and broader acceptance. The [Chip focus pixel](https://github.com/vypdev/ha-ui/issues/87) stays deferred. Physical mobile and Companion were not tested.
 
 ## Replay
 
@@ -26,3 +28,5 @@ FEATURE_SIZE=390x723 FEATURE_THEME=light node replay/feature-probe.mjs
 ```
 
 The script writes native and packaged PNGs beside itself and prints the `PAINT` counts. Do not set the optional `FEATURE_*_COLOR` or `FEATURE_ROW_TEXT` exploratory flags when reproducing this matrix. The script resets the synthetic dashboard at the end and saves no native draft.
+
+To reproduce the settled scroll trace, copy `replay/scroll-anatomy.mjs` into the same temporary replay directory and run `node replay/scroll-anatomy.mjs` with the candidate archive and story installed. It prints a JSON record for each native and candidate stage; the `body` values in `scroll-stable.json` are `[scrollTop, scrollHeight, clientHeight]`.

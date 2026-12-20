@@ -31,4 +31,11 @@ for (const theme of ['light', 'dark']) {
   }
 }
 assert.deepEqual(totals, {light: {baseline: 36551, candidate: 13950}, dark: {baseline: 24689, candidate: 12657}});
-console.log(JSON.stringify({pairs: paint.length, totals, checkedFiles: Object.keys(receipt.sha256).length}, null, 2));
+const scroll = read('scroll-stable.json');
+assert.equal(scroll.length, 6);
+for (const stage of ['expanded', 'menu', 'brightness']) {
+  assert.deepEqual(scroll.find(row => row.stage === `native-${stage}`).body,
+    scroll.find(row => row.stage === `kit-${stage}`).body);
+}
+console.log(JSON.stringify({pairs: paint.length, totals, settledScrollStages: 3,
+  checkedFiles: Object.keys(receipt.sha256).length}, null, 2));
