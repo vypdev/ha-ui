@@ -26,12 +26,12 @@ it('matches the measured picker and axis geometry at native editor widths', asyn
   };
   for (const width of [490, 362, 292]) {
     host.style.width = width + 'px';
-    expect(rect('picker')).toEqual([width - 16, 286]);
+    expect(rect('picker')).toEqual([274, 286]);
     expect(rect('precision')).toEqual([36, 36]);
-    expect(rect('columns')).toEqual([width - 60, 36]);
+    expect(rect('columns')).toEqual([230, 36]);
     expect(rect('rows')).toEqual([36, 242]);
-    expect(rect('preview')).toEqual([width - 60, 242]);
-    expect(rect('selection')).toEqual([(width - 60) / 2, 60]);
+    expect(rect('preview')).toEqual([230, 242]);
+    expect(rect('selection')).toEqual([115, 60]);
   }
   expect(registerSectionSizePicker()).toBe(customElements.get(host.localName));
   expect(() => registerSectionSizePicker({get: () => class extends HTMLElement {}} as unknown as CustomElementRegistry)).toThrow();

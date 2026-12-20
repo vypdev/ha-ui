@@ -31,7 +31,8 @@ const labels = {
     entity: 'Entity', selectEntity: 'Select an entity', content: 'Content', interactions: 'Interactions', features: 'Features',
     name: 'Name', composed: 'Composed', custom: 'Custom', nameParts: 'Name components', device: 'Device',
     icon: 'Icon', selectIcon: 'Select an icon', bulb: 'Light bulb', flash: 'Lightning bolt', color: 'Color',
-    stateColor: 'State color', image: 'Show entity picture', hideState: 'Hide state', vertical: 'Display vertically',
+    stateColor: 'State color', image: 'Show entity picture', hideState: 'Hide state',
+    contentLayout: 'Content layout', horizontal: 'Horizontal', vertical: 'Vertical',
     stateContent: 'State content', timeFormat: 'Time format', timeStyle: 'Time format style', auto: 'Auto', short: 'Short', long: 'Long',
     state: 'State', last_changed: 'Last changed', last_updated: 'Last updated', timestampFormats: {
       relative: 'Relative', total: 'Total', date: 'Date', time: 'Time', datetime: 'Date and time',
@@ -55,7 +56,8 @@ const labels = {
     entity: 'Entidad', selectEntity: 'Selecciona una entidad', content: 'Contenido', interactions: 'Interacciones', features: 'Funcionalidades',
     name: 'Nombre', composed: 'Compuesto', custom: 'Personalizado', nameParts: 'Componentes del nombre', device: 'Dispositivo',
     icon: 'Icono', selectIcon: 'Selecciona un icono', bulb: 'Bombilla', flash: 'Rayo', color: 'Color',
-    stateColor: 'Color del estado', image: 'Mostrar imagen de entidad', hideState: 'Ocultar estado', vertical: 'Mostrar verticalmente',
+    stateColor: 'Color del estado', image: 'Mostrar imagen de entidad', hideState: 'Ocultar estado',
+    contentLayout: 'Diseño del contenido', horizontal: 'Horizontal', vertical: 'Vertical',
     stateContent: 'Contenido del estado', timeFormat: 'Formato de hora', timeStyle: 'Estilo del formato de hora',
     auto: 'Automático', short: 'Corto', long: 'Largo', state: 'Estado', last_changed: 'Último cambio',
     last_updated: 'Última actualización', timestampFormats: {
@@ -89,6 +91,12 @@ const featureArtwork = {
     src_dark: new URL('./assets/tile_features_position_bottom_dark.svg', import.meta.url).href, flip_rtl: true},
   inline: {src: new URL('./assets/tile_features_position_inline.svg', import.meta.url).href,
     src_dark: new URL('./assets/tile_features_position_inline_dark.svg', import.meta.url).href, flip_rtl: true},
+};
+const contentLayoutArtwork = {
+  horizontal: {src: new URL('./assets/tile_content_layout_horizontal.svg', import.meta.url).href,
+    src_dark: new URL('./assets/tile_content_layout_horizontal_dark.svg', import.meta.url).href},
+  vertical: {src: new URL('./assets/tile_content_layout_vertical.svg', import.meta.url).href,
+    src_dark: new URL('./assets/tile_content_layout_vertical_dark.svg', import.meta.url).href},
 };
 const glyphs = {
   content: 'M4,9H20V11H4V9M4,13H14V15H4V13Z',
@@ -463,6 +471,7 @@ export function renderTileConfiguration({config, groups, locale, actionMenuOpen,
         .tile-configuration-fields:has(>.tile-feature-row) > .tile-feature-row {margin-block-start:0;}
         .tile-configuration-fields:has(>.tile-feature-row) > .tile-feature-menu {margin-block-start:8px;}
         .tile-configuration-fields:has(>.tile-feature-row) > vyp-ha-radio-group {margin-inline:4px;margin-block-start:24px;--vyp-ha-primary:var(--ha-color-primary-40,#009ac7);}
+        .tile-content-layout {margin-inline:4px;--vyp-ha-primary:var(--ha-color-primary-40,#009ac7);}
         .tile-feature-menu svg {inline-size:20px;block-size:20px;fill:currentColor;}
       </style>
       <vyp-ha-picker .state=${entityPickerState({label: copy.entity, locale, options: options.map(({id, label, description, iconPath}) =>
@@ -494,7 +503,15 @@ export function renderTileConfiguration({config, groups, locale, actionMenuOpen,
             disabled: (value === 'brightness' && !dimmable) || (value === 'current_position' && !isCover)})), selection,
           values => update({state_content: values.length > 1 ? values : values[0]}), true)}
         ${timeControls}
-        ${toggle(copy.vertical, config.vertical, vertical => update(vertical ? {vertical, featurePosition: 'bottom'} : {vertical}))}
+        <vyp-ha-radio-group class="tile-content-layout"
+          .state=${radioGroupState({label: copy.contentLayout, appearance: 'illustrated', columns: 2, theme,
+            options: [{value: 'horizontal', label: copy.horizontal, image: contentLayoutArtwork.horizontal},
+              {value: 'vertical', label: copy.vertical, image: contentLayoutArtwork.vertical}]})}
+          .value=${config.vertical ? 'vertical' : 'horizontal'}
+          @ha-radio-group-request=${(event: RadioValueEvent) => {
+            const vertical = event.detail.value === 'vertical';
+            update(vertical ? {vertical, featurePosition: 'bottom'} : {vertical});
+          }}></vyp-ha-radio-group>
       `)}
       ${disclosure('interactions', html`
         ${select(copy.tap, actionOptions('more'), config.tap, tap => update({tap}))}
@@ -533,7 +550,7 @@ export function renderTileConfiguration({config, groups, locale, actionMenuOpen,
               update({features: [...config.features, {type: feature.type}]});
             }
           }}><svg slot="trigger-leading" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13H13V19H11V13H5V11H11V5H13V11H19V13Z"></path></svg></vyp-ha-menu>
-        ${config.features.length ? html`<vyp-ha-radio-group
+        ${config.features.length ? html`<vyp-ha-radio-group class="tile-feature-position"
           .state=${radioGroupState({label: copy.position, appearance: 'illustrated', columns: 2, theme,
             options: [{value: 'bottom', label: copy.bottom, description: copy.bottomDescription, image: featureArtwork.bottom},
               {value: 'inline', label: copy.inline, description: copy.inlineDescription, image: featureArtwork.inline,

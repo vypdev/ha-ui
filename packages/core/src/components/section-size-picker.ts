@@ -43,6 +43,8 @@ export class HaSectionSizePicker extends LitElement {
     :host([hidden]) {display: none;}
     .picker {
       display: grid;
+      max-inline-size: 274px;
+      margin-inline: auto;
       grid-template-columns: 36px minmax(0, 1fr);
       grid-template-rows: 36px auto;
       gap: var(--ha-space-2, 8px);

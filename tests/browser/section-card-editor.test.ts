@@ -893,7 +893,7 @@ it('keeps the catalog layout example and live preview localized', async () => {
   await page.getByRole('button', {name: 'Editar mosaico'}).click();
   const dialog = page.getByRole('dialog', {name: 'Configuración de tarjeta Mosaico'});
   const width = page.getByRole('slider', {name: 'Ancho'});
-  await expect.element(width).toHaveAttribute('aria-valuemax', '48');
+  await expect.element(width).toHaveAttribute('aria-valuemax', '12');
   (width.element() as HTMLElement).focus();
   await userEvent.keyboard('{ArrowLeft}');
   await expect.element(width).toHaveAttribute('aria-valuenow', '9');
@@ -903,10 +903,11 @@ it('keeps the catalog layout example and live preview localized', async () => {
   await expect.element(page.getByRole('slider', {name: 'Altura'})).toHaveAttribute('aria-valuetext', 'Ajustar altura al contenido');
   await page.getByRole('tab', {name: 'Configuración'}).click();
   await page.getByRole('button', {name: 'Contenido', exact: true}).click();
-  await page.getByRole('switch', {name: 'Mostrar verticalmente'}).click();
+  await page.getByRole('radio', {name: 'Vertical', exact: true}).click();
+  await expect.element(page.getByRole('radio', {name: 'Vertical', exact: true})).toBeChecked();
   await page.getByRole('tab', {name: 'Diseño'}).click();
   await expect.element(page.getByRole('switch', {name: 'Utilizar el tamaño recomendado'}))
-    .toHaveAccessibleDescription('6 columnas × 1 fila');
+    .toHaveAccessibleDescription('6 columnas × 2 filas');
 });
 
 it('keeps the narrow native tab geometry without leaking tab text color into the entity field', async () => {
@@ -950,6 +951,7 @@ it('matches the native desktop editor and preview column widths while retaining 
       const preview = root.querySelector<HTMLElement>('.preview')!;
       expect(editor.getBoundingClientRect().width).toBe(510);
       expect(preview.getBoundingClientRect().width).toBe(498);
+      expect(root.querySelector('vyp-ha-tabs')!.getBoundingClientRect().width).toBe(490);
       if (rtl) expect(editor.getBoundingClientRect().left).toBe(preview.getBoundingClientRect().right);
       else expect(preview.getBoundingClientRect().left).toBe(editor.getBoundingClientRect().right);
       await page.getByRole('button', {name: 'Cancelar', exact: true}).click();
@@ -986,7 +988,7 @@ it('matches native mobile Tile feature row and illustrated choice geometry', asy
       await page.getByRole('menuitem', {name: 'Brillo de la luz', exact: true}).click();
       const editor = document.querySelector('vyp-ha-section-card-editor')!;
       const row = editor.querySelector<HTMLElement>('.tile-feature-row')!.getBoundingClientRect();
-      const group = editor.querySelector('vyp-ha-radio-group')!;
+      const group = editor.querySelector<HaRadioGroup>('vyp-ha-radio-group.tile-feature-position')!;
       const radio = group.getBoundingClientRect();
       const cards = [...group.shadowRoot!.querySelectorAll('vyp-ha-radio')].map(host =>
         host.shadowRoot!.querySelector<HTMLElement>('.card')!.getBoundingClientRect());
@@ -1010,6 +1012,34 @@ it('matches native mobile Tile feature row and illustrated choice geometry', asy
   }
 });
 
+it('matches native Tile content layout choice and illustration geometry', async () => {
+  const viewport: [number, number] = [window.innerWidth, window.innerHeight];
+  try {
+    for (const [width, height, x, cardWidth] of [[390, 723, 25, 162], [412, 828, 25, 173],
+      [412, 514, 25, 173], [1280, 840, 153, 226]] as const) {
+      await page.viewport(width, height);
+      document.body.append(renderCardEditor(initialArgs, {globals: {locale: 'es', theme: 'dark', motion: 'reduced'}}));
+      await page.getByRole('button', {name: 'Editar mosaico', exact: true}).click();
+      await page.getByRole('button', {name: 'Contenido', exact: true}).click();
+      const group = document.querySelector<HaRadioGroup>('.tile-content-layout')!;
+      const options = [...group.shadowRoot!.querySelectorAll('vyp-ha-radio')];
+      const cards = options.map(option => option.shadowRoot!.querySelector<HTMLElement>('.card')!);
+      const images = options.map(option => option.shadowRoot!.querySelector<HTMLImageElement>('img')!);
+      expect(cards.map(card => [card.getBoundingClientRect().x, card.getBoundingClientRect().width,
+        card.getBoundingClientRect().height])).toEqual([[x, cardWidth, 126], [x + cardWidth + 12, cardWidth, 126]]);
+      expect(images.map(image => [image.getBoundingClientRect().width, image.getBoundingClientRect().height]))
+        .toEqual([[94, 40], [94, 72]]);
+      expect(images.map((image, index) => image.src === group.state.options[index].image?.src_dark))
+        .toEqual([true, true]);
+      await expect.element(page.getByRole('radio', {name: 'Horizontal', exact: true})).toBeChecked();
+      await page.getByRole('button', {name: 'Cancelar', exact: true}).click();
+      document.body.replaceChildren();
+    }
+  } finally {
+    await page.viewport(...viewport);
+  }
+});
+
 it('matches the native light Tile feature paint and footer geometry', async () => {
   const viewport: [number, number] = [window.innerWidth, window.innerHeight];
   try {
@@ -1022,7 +1052,7 @@ it('matches the native light Tile feature paint and footer geometry', async () =
     const editor = document.querySelector('vyp-ha-section-card-editor')!;
     const row = editor.querySelector<HTMLElement>('.tile-feature-row')!;
     const label = row.querySelector('span')!;
-    const group = editor.querySelector('vyp-ha-radio-group')!;
+    const group = editor.querySelector<HaRadioGroup>('vyp-ha-radio-group.tile-feature-position')!;
     const selected = group.shadowRoot!.querySelector('vyp-ha-radio')!.shadowRoot!.querySelector<HTMLElement>('.card')!;
     const cancel = editor.shadowRoot!.querySelector('vyp-ha-button.cancel')!.shadowRoot!.querySelector('button')!;
     expect(label.getBoundingClientRect().x).toBe(57);
@@ -1113,7 +1143,7 @@ it('uses the dark Tile illustrations and mirrors them in RTL', async () => {
   await page.getByRole('button', {name: 'Funcionalidades', exact: true}).click();
   await page.getByRole('button', {name: 'Añadir función', exact: true}).click();
   await page.getByRole('menuitem', {name: 'Brillo de la luz', exact: true}).click();
-  const group = document.querySelector<HaRadioGroup>('vyp-ha-section-card-editor vyp-ha-radio-group')!;
+  const group = document.querySelector<HaRadioGroup>('vyp-ha-section-card-editor vyp-ha-radio-group.tile-feature-position')!;
   const images = [...group.shadowRoot!.querySelectorAll('vyp-ha-radio')].map(host =>
     host.shadowRoot!.querySelector<HTMLImageElement>('img')!);
   expect(images.map((image, index) => image.src === group.state.options[index].image?.src_dark)).toEqual([true, true]);
@@ -1245,7 +1275,8 @@ it('recommends native Tile sizes and preserves valid custom values through editi
   const recommended=page.getByRole('switch',{name:'Use recommended size',exact:true});
   const width=page.getByRole('slider',{name:'Width',exact:true});
   const height=page.getByRole('slider',{name:'Height',exact:true});
-  const vertical=page.getByRole('switch',{name:'Display vertically',exact:true});
+  const vertical=page.getByRole('radio',{name:'Vertical',exact:true});
+  const horizontal=page.getByRole('radio',{name:'Horizontal',exact:true});
   const chooseFeaturePosition=async (name:string)=>{
     await page.getByRole('radio',{name,exact:true}).click();
   };
@@ -1257,7 +1288,7 @@ it('recommends native Tile sizes and preserves valid custom values through editi
   await layout.click();
   await expect.element(recommended).toHaveAccessibleDescription('6 columns × 2 rows');
   await configuration.click();
-  await vertical.click();
+  await horizontal.click();
   await layout.click();
   await expect.element(recommended).toHaveAccessibleDescription('6 columns × 1 row');
 
@@ -1372,13 +1403,14 @@ it('composes cover position in either order and isolates accepted preview values
   await expectRecommended('12 columns × 2 rows');
 
   await page.getByRole('button', {name: 'Content', exact: true}).click();
-  const vertical = page.getByRole('switch', {name: 'Display vertically'});
+  const vertical = page.getByRole('radio', {name: 'Vertical', exact: true});
+  const horizontal = page.getByRole('radio', {name: 'Horizontal', exact: true});
   await vertical.click();
   expect(preview.querySelector('vyp-ha-slider')!.slot).toBe('');
   expect(Array.from(preview.querySelector('vyp-ha-tile-features')!.children, feature => feature.localName))
     .toEqual(['vyp-ha-slider', 'vyp-ha-cover-controls']);
   await expectRecommended('6 columns × 4 rows');
-  await vertical.click();
+  await horizontal.click();
   await choose('Inline');
   slider()!.focus();
   await userEvent.keyboard('{PageUp}');
@@ -1515,9 +1547,9 @@ it('composes the native tile controls around an application-owned draft and an i
   await content.getByRole('switch', {name: 'Hide state'}).click();
   expect(preview.state?.display).toBeNull();
   await content.getByRole('switch', {name: 'Hide state'}).click();
-  await content.getByRole('switch', {name: 'Display vertically'}).click();
+  await content.getByRole('radio', {name: 'Vertical', exact: true}).click();
   expect(preview.state?.layout).toBe('vertical');
-  await content.getByRole('switch', {name: 'Display vertically'}).click();
+  await content.getByRole('radio', {name: 'Horizontal', exact: true}).click();
   expect(preview.state?.layout).toBe('horizontal');
 
   await expand('Interactions');
