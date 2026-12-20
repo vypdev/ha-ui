@@ -1,0 +1,7 @@
+# Tile Save state after reverting orientation
+
+This continues [#229](https://github.com/vypdev/ha-ui/issues/229) and the [packed Tile Brightness comparison](../ha-tile-brightness-chrome-20261220/README.md). The reference is the same disposable synthetic Home Assistant Core **2026.12.2** installation with frontend **20261125.5**, pinned by digest in the earlier evidence. Installed Google Chrome **159.0.8154.108** ran at **412×514** CSS pixels in Spanish and light mode.
+
+The [native trace](native-trace.ndjson) shows that the initial tile configuration omits `vertical` and `features_position`. Selecting Vertical writes `vertical:true` and `features_position:"bottom"`. Returning to Horizontal leaves explicit `vertical:false` and `features_position:"bottom"`, so Save stays enabled. After cancelling and reopening, Save is disabled again. The example now keeps an edited flag for the current dialog session and clears it on dismissal. Its Chrome browser test checks the same Save sequence at **390×723, 412×828, 412×514 and 1280×840** CSS pixels.
+
+To reproduce, use the [previous synthetic replay setup](../ha-sections-packed-chrome-20261220/README.md#replay) and copy [save-reversion.mjs](replay/save-reversion.mjs) beside its `lab.mjs`. Run `node replay/save-reversion.mjs`; it prints synthetic card values and never saves the draft. Keep the disposable `session.json` out of the repository. Physical mobile and Companion were not tested.

@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-20",
+  "native": "Home Assistant Core 2026.12.2, frontend 20261125.5",
+  "browser": "Google Chrome 159.0.8154.108",
+  "sha256": {
+    "README.md": "64723d769de509d09046c52d2b9133ff94234b190bada7848b7cb0f41dbaddb0",
+    "geometry.ndjson": "fbf668bed9f35645fbb3ed35195c7d54faf8fed27b48413199a1545f9e5fb595",
+    "spanish-diagnostic.ndjson": "8892a37f941bfa48198b539c2c2c3e271bf2d220682c37aa854d683c15ef1f28",
+    "replay/rtl-probe.mjs": "2ae0b9a000029eda23cab495676c3cd318a8cbea81623529ebec8a81f17ed389",
+    "replay/package-page.ts": "15901286fc3c84c9d6f9d15cf9f67ee3ff199550521c0508cf57db34f4ebb3be",
+    "verify.mjs": "a856b484465d53e6403ed8af97e7326da3532c5e626c16bb05bc907c2129c6e8"
+  }
+}

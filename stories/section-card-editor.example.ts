@@ -48,6 +48,7 @@ interface ExampleModel {
   readonly open: boolean;
   readonly codeText: string | null;
   readonly invalidCode: boolean;
+  readonly edited: boolean;
   readonly groups: typeof closedTileGroups;
   readonly actionMenuOpen: boolean;
   readonly featureMenuOpen: boolean;
@@ -91,7 +92,7 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
   const availability = args.editorAvailability;
   const preview = availability && availability !== 'available' ? {...defaultPreview, availability} : defaultPreview;
   const original: TileDraft = {config, size: args.double ? recommendation.size : null, visibility: []};
-  const controls: ExampleModel = {saved: original, draft: original, open: false, codeText: null, invalidCode: false,
+  const controls: ExampleModel = {saved: original, draft: original, open: false, codeText: null, invalidCode: false, edited: false,
     groups: closedTileGroups, actionMenuOpen: false, featureMenuOpen: false, editingFeature: null,
     preview, dashboard: preview, nextRule:1};
   const environment = tileVisibilityEnvironment();
@@ -104,7 +105,8 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
     const {saved, draft, open, codeText, invalidCode} = model;
     const recommendation = tileSizeRecommendation(draft.config, text.picker);
     const configWithVisibility = (item: TileDraft) => ({...item.config, visibility:serializeTileRules(item.visibility)});
-    const dirty = JSON.stringify(configWithVisibility(saved)) !== JSON.stringify(configWithVisibility(draft))
+    // HA serializes explicit defaults after an edit, so reverting a control still leaves a saveable draft.
+    const dirty = model.edited || JSON.stringify(configWithVisibility(saved)) !== JSON.stringify(configWithVisibility(draft))
       || saved.size?.columns !== draft.size?.columns || saved.size?.rows !== draft.size?.rows;
     const previewReadings = readingsFor(draft, model.preview);
     const viewer = environment.context();
@@ -114,17 +116,18 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
     const invalidVisibility = evaluateTileVisibility(draft.visibility, previewReadings, viewer, previewServer) === 'invalid';
     const dashboardVisible = open || evaluateTileVisibility(saved.visibility, readingsFor(saved, model.dashboard), viewer, dashboardServer) === 'visible';
     const edit = (patch: Partial<TileConfiguration>) => {
-      update({...model, actionMenuOpen: false, featureMenuOpen: false,
+      update({...model, edited: true, actionMenuOpen: false, featureMenuOpen: false,
         editingFeature: patch.entity === undefined ? model.editingFeature : null,
         draft: {...draft, config: {...draft.config, ...patch}}, codeText: null, invalidCode: false});
     };
     const onRequest = (event: SectionCardEditorEvent) => {
       const {detail} = event;
       if (detail.type === 'layout') {
-        update({...model, draft: {...draft, size: detail.size}});
+        update({...model, edited: true, draft: {...draft, size: detail.size}});
       } else {
         const accepted = detail.action === 'confirm' ? draft : saved;
-        update({...model, saved: accepted, draft: accepted, open: false, editingFeature: null, codeText: null, invalidCode: false});
+        update({...model, saved: accepted, draft: accepted, open: false, editingFeature: null, codeText: null,
+          invalidCode: false, edited: false});
       }
     };
     const editCode = (event: InputEvent) => {
@@ -133,10 +136,10 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
         const document = parseDocument(next);
         if (document.errors.length || document.warnings.length) throw new Error('Invalid card YAML');
         const values:unknown = document.toJS({maxAliasCount:0});
-        update({...model, codeText: next, editingFeature: null, draft: {...draft, config: readTileConfiguration(values, locale),
+        update({...model, edited: true, codeText: next, editingFeature: null, draft: {...draft, config: readTileConfiguration(values, locale),
           visibility:readTileRules(values)}, invalidCode:false});
       } catch {
-        update({...model, codeText: next, invalidCode: true});
+        update({...model, edited: true, codeText: next, invalidCode: true});
       }
     };
     const tile = (configuration: TileDraft, port: 'dashboard' | 'preview') => {
@@ -195,7 +198,7 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
         @ha-press-request=${(event: Event) => {
           // Pointer activation in Safari does not necessarily focus the launcher.
           (event.currentTarget as HTMLElement).focus({preventScroll: true});
-          update({...model, draft: saved, open: true, groups: closedTileGroups, actionMenuOpen: false, featureMenuOpen: false,
+          update({...model, draft: saved, open: true, edited: false, groups: closedTileGroups, actionMenuOpen: false, featureMenuOpen: false,
             editingFeature: null,
             preview: {...model.dashboard, showInfo: false}});
         }}></vyp-ha-button>
@@ -218,7 +221,8 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
           setActionMenuOpen: actionMenuOpen => update({...model, actionMenuOpen}), update: edit,
           expand: (group, expanded) => update({...model, groups: {...model.groups, [group]: expanded}})})}
         ${renderTileVisibility({locale, rules:draft.visibility, readings:previewReadings, viewer, evaluateServer:previewServer, freshId:'rule-' + model.nextRule,
-          update:visibility => update({...model, draft:{...draft, visibility}, nextRule:model.nextRule+1, codeText:null, invalidCode:false})})}
+          update:visibility => update({...model, edited: true, draft:{...draft, visibility}, nextRule:model.nextRule+1,
+            codeText:null, invalidCode:false})})}
         <div slot="code">
           <textarea aria-label=${text.code} aria-invalid=${String(invalidCode)} rows="6"
             style="box-sizing:border-box;width:100%;font-family:var(--code-font-family,monospace);color:inherit;background:var(--card-background-color)"
