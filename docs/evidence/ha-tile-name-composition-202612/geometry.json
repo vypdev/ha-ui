@@ -1,0 +1,22 @@
+{
+  "context": {
+    "browser": "installed Chrome",
+    "theme": "dark",
+    "locale": "es",
+    "direction": "ltr",
+    "deviceScaleFactor": 1,
+    "reference": "authenticated Home Assistant Tile card editor",
+    "candidate": "composition-sections--card-editor"
+  },
+  "composed": [
+    {"viewport": [390, 723], "homeAssistant": {"name": [25, 304, 336, 96], "mode": [146.4, 304, 214.6, 32], "chip": [37, 356, 128.3, 32], "add": [173.3, 356, 90.8, 32], "icon": [25, 424, 336, 56]}, "library": {"name": [25, 304, 336, 96], "firstModePaint": [146.4, 304, 98.1, 32], "chip": [37, 356, 128.3, 32], "add": [173.3, 356, 90.8, 32], "icon": [25, 424, 336, 56]}},
+    {"viewport": [412, 828], "homeAssistant": {"name": [25, 304, 358, 96], "mode": [168.4, 304, 214.6, 32], "chip": [37, 356, 128.3, 32], "add": [173.3, 356, 90.8, 32], "icon": [25, 424, 358, 56]}, "library": {"name": [25, 304, 358, 96], "firstModePaint": [168.4, 304, 98.1, 32], "chip": [37, 356, 128.3, 32], "add": [173.3, 356, 90.8, 32], "icon": [25, 424, 358, 56]}},
+    {"viewport": [412, 514], "homeAssistant": {"name": [25, 304, 358, 96], "mode": [168.4, 304, 214.6, 32], "chip": [37, 356, 128.3, 32], "add": [173.3, 356, 90.8, 32], "icon": [25, 424, 358, 56]}, "library": {"name": [25, 304, 358, 96], "firstModePaint": [168.4, 304, 98.1, 32], "chip": [37, 356, 128.3, 32], "add": [173.3, 356, 90.8, 32], "icon": [25, 424, 358, 56]}},
+    {"viewport": [1280, 840], "homeAssistant": {"name": [153, 344, 464, 96], "mode": [402.4, 344, 214.6, 32], "chip": [165, 396, 128.3, 32], "add": [301.3, 396, 90.8, 32], "icon": [153, 464, 228, 56]}, "library": {"name": [153, 355.5, 464, 96], "firstModePaint": [402.4, 355.5, 98.1, 32], "chip": [165, 407.5, 128.3, 32], "add": [301.3, 407.5, 90.8, 32], "icon": [153, 475.5, 228, 56]}}
+  ],
+  "customMobile": {
+    "viewport": [390, 723],
+    "homeAssistant": {"field": [25, 344, 336, 56], "input": [41, 344, 304, 56], "icon": [25, 424, 336, 56]},
+    "library": {"field": [25, 344, 336, 56], "input": [41, 344, 304, 56], "icon": [25, 424, 336, 56]}
+  }
+}
