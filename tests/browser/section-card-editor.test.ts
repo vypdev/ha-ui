@@ -1396,6 +1396,31 @@ it('recommends native Tile sizes and preserves valid custom values through editi
   await expect.element(height).toHaveAttribute('aria-valuenow','3');
 });
 
+it('keeps the Tile draft saveable after reverting orientation and resets on dismissal', async () => {
+  const viewport: [number, number] = [window.innerWidth, window.innerHeight];
+  try {
+    for (const [width, height] of [[390, 723], [412, 828], [412, 514], [1280, 840]] as const) {
+      await page.viewport(width, height);
+      document.body.append(renderCardEditor(initialArgs, {globals: {locale: 'es', theme: 'light', motion: 'reduced'}}));
+      const launch = page.getByRole('button', {name: 'Editar mosaico', exact: true});
+      const save = page.getByRole('button', {name: 'Guardar', exact: true});
+      await launch.click();
+      await expect.element(save).toHaveAttribute('aria-disabled', 'true');
+      await page.getByRole('button', {name: 'Contenido', exact: true}).click();
+      await page.getByRole('radio', {name: 'Vertical', exact: true}).click();
+      await page.getByRole('radio', {name: 'Horizontal', exact: true}).click();
+      await expect.element(save).toHaveAttribute('aria-disabled', 'false');
+      await page.getByRole('button', {name: 'Cancelar', exact: true}).click();
+      await launch.click();
+      await expect.element(save).toHaveAttribute('aria-disabled', 'true');
+      await page.getByRole('button', {name: 'Cancelar', exact: true}).click();
+      document.body.replaceChildren();
+    }
+  } finally {
+    await page.viewport(...viewport);
+  }
+});
+
 it('previews cover commands and saves their placement without running a device operation', async () => {
   document.body.append(renderCardEditor(initialArgs, {globals: {motion: 'reduced'}}));
   await page.getByRole('button', {name: 'Edit tile'}).click();

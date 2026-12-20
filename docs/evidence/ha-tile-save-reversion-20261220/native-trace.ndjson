@@ -1,0 +1,4 @@
+{"stage":"initial","value":{"type":"tile","entity":"light.reading"},"saveEnabled":false}
+{"stage":"vertical","value":{"type":"tile","entity":"light.reading","vertical":true,"features_position":"bottom"},"saveEnabled":true}
+{"stage":"returned-horizontal","value":{"type":"tile","entity":"light.reading","vertical":false,"features_position":"bottom"},"saveEnabled":true}
+{"stage":"reopened-after-cancel","value":{"type":"tile","entity":"light.reading","vertical":false,"features_position":"bottom"},"saveEnabled":false}
