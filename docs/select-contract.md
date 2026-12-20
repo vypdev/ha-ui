@@ -55,6 +55,8 @@ The default layout places the chips above the add action.
 For ordered compositions such as a Tile name, set `reorderable: true` on an inline multiple
 dropdown and supply a localized `moveLabel` (default Move). Selected chips and native form entries
 then follow the accepted model order. Each chip has a drag handle for mouse or touch pointers;
+its 18 px glyph sits inside a 44 px native button target. Short chips reserve 88 px to keep
+the drag and Remove targets separate.
 Alt+Left/Right moves it one visual position (reversed in RTL), and Alt+Up/Down moves it one
 model position. These gestures emit the existing cancelable `ha-select-request` with a proposed
 array. The application must accept the request to change the value. Reordering cannot be combined

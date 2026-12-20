@@ -148,6 +148,18 @@ test('reorderable inline chips keep model order and propose keyboard and pointer
  expect(host.value).toEqual([1,false]);
  expect(release).toHaveBeenCalledWith(7);
 });
+test('ordered chip drag targets remain usable beside the remove control for short labels',async()=>{
+ const {host}=await mount({chipLayout:'inline',reorderable:true,
+  options:[{value:1,label:'X'},{value:false,label:'Y'}]});
+ const scope=page.elementLocator(host);
+ const move=scope.getByRole('button',{name:'Move X',exact:true}).element().getBoundingClientRect();
+ const remove=scope.getByRole('button',{name:'Remove X',exact:true}).element().getBoundingClientRect();
+ const chip=host.shadowRoot!.querySelector('.multi-chip')!.getBoundingClientRect();
+ const icon=scope.getByRole('button',{name:'Move X',exact:true}).element().querySelector('.multi-icon')!.getBoundingClientRect();
+ expect([move.width,move.height,icon.width,icon.height]).toEqual([44,44,18,18]);
+ expect(chip.width).toBeGreaterThanOrEqual(88);
+ expect(move.right).toBeLessThan(remove.left);
+});
 test('ordered chips reject stale, canceled and out-of-field drags without changing the model',async()=>{
  const {host,seen}=await mount({chipLayout:'inline',reorderable:true});
  const handle=page.elementLocator(host).getByRole('button',{name:'Move Maintenance',exact:true}).element() as HTMLButtonElement;

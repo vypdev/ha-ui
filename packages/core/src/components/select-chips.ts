@@ -36,7 +36,9 @@ export const selectChipsStyles=css`
  .multi-chip:has(.multi-chip-leading){--_chip-label-inset:var(--ha-space-2,8px);}
  .multi-chip-leading{position:relative;display:flex;flex:none;margin-inline-end:var(--ha-space-2,8px);}
  .multi-chip-leading .multi-icon{width:var(--ha-input-chip-icon-size,18px);height:var(--ha-input-chip-icon-size,18px);}
- .multi-drag{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;inline-size:18px;block-size:18px;padding:0;border:0;background:transparent;color:inherit;cursor:grab;touch-action:none;}
+ .multi-chip:has(.multi-drag){min-inline-size:88px;}
+ .multi-chip-leading:has(.multi-drag){inline-size:18px;block-size:18px;}
+ .multi-drag{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;inline-size:44px;block-size:44px;padding:0;border:0;background:transparent;color:inherit;cursor:grab;touch-action:none;}
  .multi-drag:active{cursor:grabbing;}.multi-drag:focus-visible{outline:var(--vyp-ha-focus-ring,var(--wa-focus-ring,solid 2px #989898));outline-offset:2px;}
  .multi-chip[data-dragging]{z-index:5;pointer-events:none;opacity:.85;}
  .multi-chip-label{position:relative;display:block;min-width:0;padding-block:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:var(--ha-font-weight-normal,400) var(--ha-font-size-m,14px)/20px var(--vyp-ha-font-family,var(--ha-font-family-body,var(--primary-font-family,Roboto,Noto,sans-serif)));}

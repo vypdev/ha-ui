@@ -8,4 +8,6 @@ Home Assistant also shows the restore control after entering a nonempty custom n
 
 At 390 × 723, 412 × 828, and 412 × 514 CSS pixels, installed Chrome displayed the ordered chips, Add action, and restore control within the field without horizontal clipping. A pointer drag of Device after Area updated the preview in the 390 × 723 viewport. Clicking restore returned the single Device chip and removed the restore control in the 412 × 514 viewport. The shorter viewport kept the editor footer visible. The same browser compared the Home Assistant control at 390 × 723 and 412 × 514.
 
+The drag glyph remains 18 × 18 px, while its native button measures 44 × 44 px. A short-label browser case verifies that this target and the chip's Remove button do not overlap horizontally.
+
 The shared select contract proposes a new ordered array; it does not mutate an application draft until the application accepts the request. Browser tests cover pointer and keyboard movement, accepted model order, form entry order, and the Tile editor's restore action. This evidence covers desktop Chrome with mobile viewport dimensions, not physical mobile devices or other browsers.
