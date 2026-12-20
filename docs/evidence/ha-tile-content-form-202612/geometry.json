@@ -1,0 +1,10 @@
+{
+  "conditions": {"theme":"dark","locale":"es","direction":"ltr","devicePixelRatio":1,"browser":"installed Chrome"},
+  "rectFormat": ["x","y","width","height"],
+  "mobile": [
+    {"viewport":[390,723],"homeAssistant":{"color":[25,504,336,56],"helper":[25,568,336,28],"imageRow":[25,620,336,24],"hideRow":[25,700,336,24],"addAction":[33,812.5,85.45,32],"verticalOption":[199,901,162,126]},"library":{"color":[25,504,336,56],"helper":[25,568,336,28],"imageRow":[25,620,336,24],"hideRow":[25,700,336,24],"addAction":[33,812.5,85.8,32],"verticalOption":[199,900.9,162,126]}},
+    {"viewport":[412,828],"homeAssistant":{"color":[25,504,358,56],"helper":[25,568,358,28],"imageRow":[25,620,358,24],"hideRow":[25,700,358,24],"addAction":[33,812.5,85.45,32],"verticalOption":[210,901,173,126]},"library":{"color":[25,504,358,56],"helper":[25,568,358,28],"imageRow":[25,620,358,24],"hideRow":[25,700,358,24],"addAction":[33,812.5,85.8,32],"verticalOption":[210,900.9,173,126]}},
+    {"viewport":[412,514],"homeAssistant":{"color":[25,504,358,56],"helper":[25,568,358,28],"imageRow":[25,620,358,24],"hideRow":[25,700,358,24],"addAction":[33,812.5,85.45,32],"verticalOption":[210,901,173,126]},"library":{"color":[25,504,358,56],"helper":[25,568,358,28],"imageRow":[25,620,358,24],"hideRow":[25,700,358,24],"addAction":[33,812.5,85.8,32],"verticalOption":[210,900.9,173,126]}}
+  ],
+  "desktop": {"viewport":[1280,840],"homeAssistant":{"color":[389,464,228,56],"helper":[389,528,228,42],"imageRow":[153,594,228,24],"hideRow":[389,594,228,24],"addAction":[161,706.5,85.45,32],"verticalOption":[391,795,226,126]},"library":{"color":[389,475.5,228,56],"helper":[389,539.5,228,42],"imageRow":[153,605.5,228,24],"hideRow":[389,605.5,228,24],"addAction":[161,718,85.8,32],"verticalOption":[391,806.4,226,126]}}
+}

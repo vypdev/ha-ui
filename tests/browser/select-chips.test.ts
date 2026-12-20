@@ -18,6 +18,14 @@ test('multiple dropdown paints selected chips and opens a named modal search wit
  await expect.element(dialog(host)).not.toBeVisible();await add(host).click();await expect.element(dialog(host)).toBeVisible();expect(host.shadowRoot!.activeElement).toBe(search(host).element());
  await expect.element(page.elementLocator(host).getByRole('option',{name:'Maintenance',exact:true})).not.toBeInTheDocument();await expect.element(page.elementLocator(host).getByRole('option',{name:'Archived',exact:true})).toBeDisabled();expect(seen).toHaveLength(0);
 });
+test('multiple action keeps the field name on its group and names the button by visible text',async()=>{
+ const {host}=await mount({label:'State content',actionLabel:'Add'});
+ const group=page.elementLocator(host).getByRole('group',{name:'State content',exact:true});
+ const trigger=group.getByRole('button',{name:'Add',exact:true});
+ expect(trigger.element().textContent).toBe('Add');
+ await trigger.click();
+ await expect.element(page.elementLocator(host).getByRole('dialog',{name:'State content',exact:true})).toBeVisible();
+});
 test('search and keyboard commit propose one immutable typed addition without accepting it for the app',async()=>{
  const{host,seen,form}=await mount();await add(host).click();await search(host).fill('shop');await userEvent.keyboard('{ArrowDown}{Enter}');
  expect(seen).toHaveLength(1);expect(seen[0].detail).toEqual({value:[1,false,'1'],reason:'change'});expect(Object.isFrozen(seen[0].detail.value)).toBe(true);expect(host.value).toEqual([1,false]);expect([...new FormData(form)]).toEqual([['category','1'],['category','false']]);await expect.element(dialog(host)).not.toBeVisible();expect(host.shadowRoot!.activeElement).toBe(add(host).element());

@@ -896,7 +896,7 @@ export class HaPicker extends LitElement {
           @click=${this.#clear}>${glyph(paths.close)}</button>` : nothing}
         <span class="arrow">${glyph(paths.expand)}</span>
       </div>
-      ${description ? html`<p class="helper" id="picker-description">${description}</p>` : nothing}
+      ${description ? html`<p class="helper" part="helper" id="picker-description">${description}</p>` : nothing}
       ${this.#open ? (this.#compact
         ? html`<dialog class="panel" part="panel" id="picker-panel" aria-labelledby="picker-label"
           @cancel=${this.#cancel} @click=${this.#outside}

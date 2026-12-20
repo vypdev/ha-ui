@@ -1350,7 +1350,7 @@ it('previews cover commands and saves their placement without running a device o
   const editor = document.querySelector('vyp-ha-section-card-editor')!;
   expect(editor.querySelector('vyp-ha-cover-controls')?.slot).toBe('inline-features');
   await page.getByRole('button', {name:'Content',exact:true}).click();
-  const content = page.getByRole('button', {name:'State content',exact:true});
+  const content = page.getByRole('group', {name:'State content',exact:true}).getByRole('button',{name:'Add',exact:true});
   await content.click();
   await page.getByRole('option', {name:'Current position',exact:true}).click();
   if (content.element().getAttribute('aria-expanded') === 'true') await userEvent.keyboard('{Escape}');
@@ -1633,7 +1633,7 @@ it('edits ordered state content, reveals timestamp options and preserves the dra
   document.body.append(renderCardEditor(initialArgs, {globals: {motion: 'reduced'}}));
   await page.getByRole('button', {name: 'Edit tile', exact: true}).click();
   await page.getByRole('button', {name: 'Content', exact: true}).click();
-  const content = page.getByRole('button', {name: 'State content', exact: true});
+  const content = page.getByRole('group', {name: 'State content', exact: true}).getByRole('button', {name: 'Add', exact: true});
   const format = page.getByRole('combobox', {name: 'Time format', exact: true});
   const style = page.getByRole('combobox', {name: 'Time format style', exact: true});
   const choose = async (control: typeof content, option: string) => {
@@ -1702,7 +1702,7 @@ it('uses automatic light brightness until an explicit State choice is saved', as
   await toggle.click();
   await expect.element(preview.getByText('55%',{exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Content',exact:true}).click();
-  const content=page.getByRole('button',{name:'State content',exact:true});
+  const content=page.getByRole('group',{name:'State content',exact:true}).getByRole('button',{name:'Add',exact:true});
   await content.click();
   await page.getByRole('option',{name:'State',exact:true}).click();
   if (content.element().getAttribute('aria-expanded') === 'true') await userEvent.keyboard('{Escape}');
