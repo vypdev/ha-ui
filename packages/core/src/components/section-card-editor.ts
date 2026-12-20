@@ -33,6 +33,7 @@ export class HaSectionCardEditor extends LitElement {
     vyp-ha-dialog {
       --dialog-surface-margin-top: var(--ha-space-10, 40px);
       --dialog-content-padding: var(--ha-space-2, 8px);
+      --dialog-footer-padding: 12px var(--ha-space-4, 16px) 16px;
     }
     .content {
       display: grid;
@@ -126,6 +127,7 @@ export class HaSectionCardEditor extends LitElement {
     }
     .code-toggle svg {display: block; inline-size: 20px; block-size: 20px; fill: none; stroke: currentColor; stroke-width: 2;}
     @media (min-width: 1000px) {
+      vyp-ha-dialog {--ha-dialog-max-height: calc(var(--safe-height, 100dvh) - 48px);}
       .content {
         grid-template-columns: minmax(0, calc(50% + 6px)) minmax(0, calc(50% - 6px));
         column-gap: 0;
@@ -140,7 +142,7 @@ export class HaSectionCardEditor extends LitElement {
       .preview {padding: 8px;}
     }
     @media (max-width: 450px) {
-      .code-toggle {--vyp-ha-button-padding: 10px; margin-inline-start: 0;}
+      .code-toggle {margin-inline-start: 0;}
     }
     @media (max-width: 350px) {
       .actions {gap: 6px;}
