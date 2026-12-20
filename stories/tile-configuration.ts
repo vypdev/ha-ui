@@ -473,7 +473,6 @@ export function renderTileConfiguration({config, groups, locale, actionMenuOpen,
         .tile-name {display:grid;gap:8px;margin-inline:4px;margin-block-end:8px;}
         .tile-name-mode {display:flex;align-items:center;justify-content:space-between;gap:8px;block-size:32px;}
         .tile-name-mode > span {font-size:14px;line-height:normal;}
-        .tile-name-mode vyp-ha-button-toggle-group {--ha-color-fill-primary-loud-resting:var(--ha-color-fill-primary-normal-resting,#dff3fc);--ha-color-on-primary-loud:var(--ha-color-on-primary-normal,#006fae);}
         .tile-name vyp-ha-select {--ha-select-multiple-padding-bottom:0px;}
         .tile-name > vyp-ha-field {block-size:56px;padding-block-end:0;}
         .tile-name vyp-ha-select::part(field) {box-sizing:border-box;min-block-size:56px;padding:12px;border-radius:4px;background:color-mix(in srgb,var(--primary-text-color,#212121) 5%,transparent);}
