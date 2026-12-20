@@ -237,6 +237,12 @@
       "@vypdev/ha-ui/sections": [
         "./packages/core/src/components/sections.ts"
       ],
+      "@vypdev/ha-ui/masonry-contracts": [
+        "./packages/core/src/masonry-contracts.ts"
+      ],
+      "@vypdev/ha-ui/masonry-view": [
+        "./packages/core/src/components/masonry-view.ts"
+      ],
       "@vypdev/ha-ui/visibility-contracts": [
         "./packages/core/src/visibility-contracts.ts"
       ],

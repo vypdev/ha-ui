@@ -5,6 +5,8 @@ import {playwright} from '@vitest/browser-playwright';
 import {svelte} from '@sveltejs/vite-plugin-svelte';
 import {completeCoverage} from './tooling/coverage.mjs';
 const contractSources=Object.fromEntries([
+  ['@vypdev/ha-ui/masonry-contracts', 'masonry-contracts.ts'],
+  ['@vypdev/ha-ui/masonry-view', 'components/masonry-view.ts'],
   ['@vypdev/ha-ui/light-color', 'light-color.ts'],
   ['@vypdev/ha-ui/favorite-colors-contracts', 'favorite-colors-contracts.ts'],
   ['@vypdev/ha-ui/favorite-colors', 'components/favorite-colors.ts'],
