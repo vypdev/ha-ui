@@ -59,6 +59,8 @@ export type {SectionItem, SectionsState, SectionsViewItem, SectionsViewState, Se
   SectionCreateRequest, SectionCreationLabels, SectionsViewSidebar, SectionsViewPanel, SectionsViewPanelChange} from './sections-contracts.js';
 export type {SectionCardSize, SectionSizePickerState, SectionSizeRequest} from './sections-contracts.js';
 export type {SectionCardEditorState, SectionCardEditorPanel, SectionCardEditorRequest} from './sections-contracts.js';
+export {MasonryInputError, masonryViewState, masonryColumnCount, distributeMasonry} from './masonry-contracts.js';
+export type {MasonryViewItem, MasonryViewState} from './masonry-contracts.js';
 export {migrateLegacyLocationCondition, subscribeHomeAssistantCondition, testHomeAssistantCondition, visibilityEditorState,
   VisibilityInputError} from './visibility-contracts.js';
 export type {ConditionAbortSignal, HomeAssistantCondition, HomeAssistantConditionConnection, HomeAssistantConditionResult,

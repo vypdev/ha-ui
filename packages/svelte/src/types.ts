@@ -209,6 +209,7 @@ import type {ProgressState} from '@vypdev/ha-ui/progress-contracts';
 export interface ProgressProps extends Pick<HTMLAttributes<HTMLElement>,'id'|'class'|'style'|'lang'|'dir'>{state:ProgressState;}
 
 import type {SectionsState, SectionsViewState, SectionSizePickerState, SectionCardEditorState} from '@vypdev/ha-ui/sections-contracts';
+import type {MasonryViewState} from '@vypdev/ha-ui/masonry-contracts';
 import type {SectionSizeEvent, SectionCardEditorEvent, SectionCardsReorderEvent, SectionsReorderEvent, SectionCardTransferEvent,
   SectionCreateEvent, SectionsViewPanelChangeEvent} from '@vypdev/ha-ui/sections';
 
@@ -231,6 +232,10 @@ export interface SectionsProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 
   state: SectionsState;
   cards?: Readonly<Record<string, Snippet>>;
   onReorderRequest?: (event: SectionCardsReorderEvent) => void;
+}
+export interface MasonryViewProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'class' | 'style' | 'lang' | 'dir'> {
+  state: MasonryViewState;
+  cards?: Readonly<Record<string, Snippet>>;
 }
 export interface SectionsViewProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'class' | 'style' | 'lang' | 'dir'> {
   state: SectionsViewState;

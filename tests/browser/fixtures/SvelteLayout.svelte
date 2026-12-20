@@ -3,6 +3,7 @@
  import Grid from '../../../packages/svelte/src/Grid.svelte';
  import Sections from '../../../packages/svelte/src/Sections.svelte';
  import SectionsView from '../../../packages/svelte/src/SectionsView.svelte';
+ import MasonryView from '../../../packages/svelte/src/MasonryView.svelte';
  import SectionSizePicker from '../../../packages/svelte/src/SectionSizePicker.svelte';
  import SectionCardEditor from '../../../packages/svelte/src/SectionCardEditor.svelte';
  import {sectionsState,sectionsViewState} from '../../../packages/core/src/sections-contracts.js';
@@ -26,6 +27,8 @@
 {#snippet header()}<h2>Dashboard header</h2>{/snippet}
 {#snippet footer()}<p>Dashboard footer</p>{/snippet}
 {#snippet sidePanel()}<input aria-label="Sidebar test draft" />{/snippet}
+{#snippet masonryOne()}Masonry card one{/snippet}
+{#snippet masonryTwo()}Masonry card two{/snippet}
 <SectionsView state={current.view??dashboardView} sections={current.otherSection ? {group,other} : {group}}
  {header} {footer} onReorderRequest={current.onSectionsReorder} onTransferRequest={current.onTransfer} onCreateRequest={current.onCreate} onPanelChange={current.onPanelChange} sidebar={current.sidebar ? sidePanel : undefined}/>
 <SectionsView state={emptyView}/>
@@ -38,3 +41,4 @@
   {#snippet preview()}<p>Tile preview</p>{/snippet}
  </SectionCardEditor>
 {/if}
+{#if current.masonry}<MasonryView state={current.masonry} cards={{one:masonryOne,two:masonryTwo}} />{/if}

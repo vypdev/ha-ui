@@ -4,6 +4,8 @@ import type {HaSections, HaSectionsView, SectionCardsReorderEvent, SectionsReord
 import {defineComponent,h,onBeforeUnmount,onMounted,shallowRef,watch,type PropType,type ShallowRef} from 'vue';
 import type {GridState,RowState} from '@vypdev/ha-ui/layout-contracts';
 import type {HaGrid,HaRow} from '@vypdev/ha-ui/layout';
+import type {MasonryViewState} from '@vypdev/ha-ui/masonry-contracts';
+import type {HaMasonryView} from '@vypdev/ha-ui/masonry-view';
 import {nativeHostAttributes} from './native-host-attributes.js';
 
 function useHost<T extends HTMLElement&{state:S|undefined},S>(state:()=>S){
@@ -26,6 +28,15 @@ export const Grid=defineComponent({
   const ref=useHost<HaGrid,GridState>(()=>props.state);
   return()=>h('vyp-ha-grid',{...nativeHostAttributes(attrs),ref},slots.default?.());
  },
+});
+
+export const MasonryView = defineComponent({
+  name: 'HaUiMasonryView', inheritAttrs: false,
+  props: {state: {type: Object as PropType<MasonryViewState>, required: true}},
+  setup(props, {attrs, slots}) {
+    const ref = useHost<HaMasonryView, MasonryViewState>(() => props.state);
+    return () => h('vyp-ha-masonry-view', {...nativeHostAttributes(attrs), ref}, slots.default?.());
+  },
 });
 
 function useLayoutRequest<T extends HTMLElement, E extends keyof HTMLElementEventMap>(

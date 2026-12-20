@@ -7,11 +7,14 @@ import {registerSections,registerSectionsView,registerSectionSizePicker,register
  type SectionSizeEvent,type SectionCardEditorEvent,type SectionCardTransferEvent,type SectionCreateEvent,type SectionCardsReorderEvent,type SectionsReorderEvent,type SectionsViewPanelChangeEvent} from '../../packages/core/src/components/sections.js';
 import {sectionsState, sectionsViewState, sectionSizePickerState, type SectionsState, type SectionsViewState,
   type SectionSizePickerState, sectionCardEditorState, type SectionCardEditorState} from '../../packages/core/src/sections-contracts.js';
+import {masonryViewState, type MasonryViewState} from '../../packages/core/src/masonry-contracts.js';
+import {registerMasonryView, type HaMasonryView} from '../../packages/core/src/components/masonry-view.js';
 
 export const dashboard = sectionsState({label: 'Dashboard', items: [{id: 'main', columns: 12}]});
 export const dashboardView = sectionsViewState({label: 'Household dashboard', items: [{id: 'group', columns: 2}]});
 
 export interface LayoutOptions{dashboard?: SectionsState;view?: SectionsViewState;grid:GridState;row:RowState;project:boolean;onReview:()=>void;
+ masonry?: MasonryViewState;
  onCardsReorder?: (event: SectionCardsReorderEvent) => void; onSectionsReorder?: (event: SectionsReorderEvent) => void;
  otherSection?: SectionsState; onTransfer?: (event: SectionCardTransferEvent) => void; onCreate?: (event: SectionCreateEvent) => void;
  sizePicker?: SectionSizePickerState; onSizeRequest?: (event: SectionSizeEvent) => void;
@@ -21,6 +24,26 @@ type Mount={update(patch:Partial<LayoutOptions>):Promise<void>;unmount():Promise
 
 export function layoutAdapterCases(mount:(target:HTMLElement,initial:LayoutOptions)=>Promise<Mount>):void{
  afterEach(()=>document.body.replaceChildren());
+ test('binds a separate Masonry view and updates cards without remounting', async () => {
+  registerMasonryView();
+  const target = document.createElement('main'); document.body.append(target);
+  const first = masonryViewState({label: 'Masonry dashboard', items: [{id: 'one', size: 1}, {id: 'two', size: 1}]});
+  const app = await mount(target, {grid: gridState({}), row: rowState({label: 'Tasks'}), project: false, onReview: vi.fn(), masonry: first});
+  try {
+   const host = target.querySelector('vyp-ha-masonry-view') as HaMasonryView;
+   await host.updateComplete;
+   expect(host.state).toEqual(first);
+   expect(host.hasAttribute('state')).toBe(false);
+   expect(host.querySelectorAll('[slot]').length).toBe(2);
+   await expect.element(page.getByRole('group', {name: 'Masonry dashboard'})).toBeVisible();
+   const next = masonryViewState({label: 'Updated Masonry', items: [{id: 'one', size: 1, hidden: true}, {id: 'two', size: 2}]});
+   await app.update({masonry: next}); await host.updateComplete;
+   expect(target.querySelector('vyp-ha-masonry-view')).toBe(host);
+   expect(host.state).toEqual(next);
+   expect(host.shadowRoot!.querySelectorAll('.card').length).toBe(1);
+  } finally {await app.unmount();}
+  expect(target.querySelector('vyp-ha-masonry-view')).toBeNull();
+ });
  test('projects native row controls into a responsive grid and updates typed state without remounting',async()=>{
   registerGrid();registerRow();registerSections();registerSectionsView();const target=document.createElement('main'),onReview=vi.fn();target.dataset.testid='layout-app';document.body.append(target);
   const app=await mount(target,{grid:gridState({label:'Tasks'}),row:rowState({label:'Household supplies'}),project:false,onReview});

@@ -333,6 +333,14 @@
       "types": "./dist/components/sections.d.ts",
       "import": "./dist/components/sections.js"
     },
+    "./masonry-contracts": {
+      "types": "./dist/masonry-contracts.d.ts",
+      "import": "./dist/masonry-contracts.js"
+    },
+    "./masonry-view": {
+      "types": "./dist/components/masonry-view.d.ts",
+      "import": "./dist/components/masonry-view.js"
+    },
     "./visibility-contracts": {
       "types": "./dist/visibility-contracts.d.ts",
       "import": "./dist/visibility-contracts.js"
