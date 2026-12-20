@@ -330,8 +330,18 @@ it('uses the editor from a consumer and keeps unsaved projected fields out of th
   await content.click();
   await custom.click();
   await expect.element(name).toHaveValue('');
+  expect(name.element().getAttribute('placeholder')).toBe('Reading light');
+  const restoreName = page.getByRole('button', {name: 'Restore default name', exact: true});
+  await expect.element(restoreName).not.toBeInTheDocument();
   await name.fill('Porch');
   await expect.element(page.getByText('Porch', {exact: true})).toBeVisible();
+  await expect.element(restoreName).toBeVisible();
+  await restoreName.click();
+  await expect.element(page.getByRole('button', {name: 'Composed', exact: true})).toHaveAttribute('aria-pressed', 'true');
+  await expect.element(name).not.toBeInTheDocument();
+  await expect.element(restoreName).not.toBeInTheDocument();
+  await custom.click();
+  await name.fill('Porch');
   await custom.click();
   await expect.element(name).toHaveValue('Porch');
   const composed = page.getByRole('button', {name: 'Composed', exact: true});
@@ -365,6 +375,19 @@ it('uses the editor from a consumer and keeps unsaved projected fields out of th
   await page.getByRole('button', {name: 'Save'}).click();
   await expect.element(dialog).not.toBeInTheDocument();
   await expect.element(page.getByText('Porch', {exact: true}).first()).toBeVisible();
+});
+
+it('keeps custom name editing available while the entity selection is empty', async () => {
+  document.body.append(renderCardEditor(initialArgs, {globals: {}}));
+  await page.getByRole('button', {name: 'Edit tile'}).click();
+  await page.getByRole('button', {name: 'Clear selection', exact: true}).click();
+  await page.getByRole('button', {name: 'Content', exact: true}).click();
+  await page.getByRole('button', {name: 'Custom', exact: true}).click();
+  const name = page.getByRole('textbox', {name: 'Name'});
+  expect(name.element().getAttribute('placeholder')).toBe('');
+  await name.fill('Manual');
+  await expect.element(page.getByRole('button', {name: 'Restore default name', exact: true})).toBeVisible();
+  await page.getByRole('button', {name: 'Cancel', exact: true}).click();
 });
 
 it('previews the draft section width before saving it to the dashboard', async () => {
