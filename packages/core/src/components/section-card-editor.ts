@@ -124,8 +124,8 @@ export class HaSectionCardEditor extends LitElement {
       --vyp-ha-primary: var(--ha-color-on-primary-normal, #00639c);
     }
     .save {
-      --vyp-ha-primary: light-dark(var(--ha-color-primary-30, #006787), var(--ha-color-fill-primary-loud-resting, #90caf9));
-      --vyp-ha-on-accent: light-dark(#fff, #141414);
+      --vyp-ha-primary: var(--ha-color-fill-primary-loud-resting, #009ac7);
+      --vyp-ha-on-accent: var(--ha-color-on-primary-loud, #fff);
     }
     .code-toggle svg {display: block; inline-size: 20px; block-size: 20px; fill: none; stroke: currentColor; stroke-width: 2;}
     @media (min-width: 1000px) {

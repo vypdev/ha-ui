@@ -1,0 +1,10 @@
+[
+  {"viewport":"390x723","theme":"light","native":[390,723],"baseline":{"changed":7999,"aboveSix":7468},"candidate":{"changed":4051,"aboveSix":3608}},
+  {"viewport":"390x723","theme":"dark","native":[390,723],"baseline":{"changed":5190,"aboveSix":4395},"candidate":{"changed":3908,"aboveSix":3176}},
+  {"viewport":"412x828","theme":"light","native":[412,828],"baseline":{"changed":9101,"aboveSix":8369},"candidate":{"changed":5153,"aboveSix":4509}},
+  {"viewport":"412x828","theme":"dark","native":[412,828],"baseline":{"changed":6241,"aboveSix":5307},"candidate":{"changed":4959,"aboveSix":4088}},
+  {"viewport":"412x514","theme":"light","native":[412,514],"baseline":{"changed":3796,"aboveSix":3540},"candidate":{"changed":789,"aboveSix":577}},
+  {"viewport":"412x514","theme":"dark","native":[412,514],"baseline":{"changed":947,"aboveSix":525},"candidate":{"changed":606,"aboveSix":198}},
+  {"viewport":"1280x840","theme":"light","native":[1024,783],"baseline":{"changed":18101,"aboveSix":17174},"candidate":{"changed":6107,"aboveSix":5256}},
+  {"viewport":"1280x840","theme":"dark","native":[1024,783],"baseline":{"changed":15412,"aboveSix":14462},"candidate":{"changed":6084,"aboveSix":5195}}
+]

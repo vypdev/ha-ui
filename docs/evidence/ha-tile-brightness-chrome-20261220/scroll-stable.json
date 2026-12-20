@@ -1,0 +1,50 @@
+[
+  {
+    "stage": "native-expanded",
+    "body": [
+      0,
+      528,
+      378
+    ]
+  },
+  {
+    "stage": "kit-expanded",
+    "body": [
+      0,
+      528,
+      378
+    ]
+  },
+  {
+    "stage": "native-menu",
+    "body": [
+      150,
+      528,
+      377
+    ]
+  },
+  {
+    "stage": "kit-menu",
+    "body": [
+      150,
+      528,
+      377
+    ]
+  },
+  {
+    "stage": "native-brightness",
+    "body": [
+      150,
+      846,
+      377
+    ]
+  },
+  {
+    "stage": "kit-brightness",
+    "body": [
+      150,
+      846,
+      377
+    ]
+  }
+]

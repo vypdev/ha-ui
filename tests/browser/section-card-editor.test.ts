@@ -1084,11 +1084,22 @@ it('matches the native light Tile feature paint and footer geometry', async () =
     const editor = document.querySelector('vyp-ha-section-card-editor')!;
     const row = editor.querySelector<HTMLElement>('.tile-feature-row')!;
     const label = row.querySelector('span')!;
+    const grip = row.querySelector<HTMLElement>('.tile-feature-grip')!;
+    const remove = row.querySelector<HTMLElement>('vyp-ha-icon-button')!;
+    const slider = editor.querySelector<HTMLElement>('vyp-ha-tile-features vyp-ha-slider')!;
     const group = editor.querySelector<HaRadioGroup>('vyp-ha-radio-group.tile-feature-position')!;
     const selected = group.shadowRoot!.querySelector('vyp-ha-radio')!.shadowRoot!.querySelector<HTMLElement>('.card')!;
     const cancel = editor.shadowRoot!.querySelector('vyp-ha-button.cancel')!.shadowRoot!.querySelector('button')!;
+    const save = editor.shadowRoot!.querySelector<HTMLElement>('vyp-ha-button.save')!;
     expect(label.getBoundingClientRect().x).toBe(57);
     expect(label.getBoundingClientRect().height).toBe(19);
+    expect(getComputedStyle(label).fontSize).toBe('16px');
+    expect(getComputedStyle(label).fontWeight).toBe('400');
+    expect(getComputedStyle(grip).color).toBe(getComputedStyle(remove).color);
+    expect(getComputedStyle(slider.shadowRoot!.querySelector('.indicator')!).backgroundColor)
+      .toBe('rgb(255, 193, 7)');
+    expect(getComputedStyle(save).getPropertyValue('--vyp-ha-primary').trim())
+      .toBe(getComputedStyle(save).getPropertyValue('--ha-color-fill-primary-loud-resting').trim());
     expect(getComputedStyle(row).borderTopWidth).toBe('0px');
     expect(getComputedStyle(selected, '::before').backgroundColor).toBe('rgb(0, 154, 199)');
     expect(selected.getBoundingClientRect().height).toBeCloseTo(145.99, 0);
