@@ -1529,9 +1529,22 @@ it('composes the native tile controls around an application-owned draft and an i
   await expect.element(shown.getByRole('status')).not.toBeInTheDocument();
 
   await expand('Content');
+  const restoreName = content().getByRole('button', {name: 'Restore default name', exact: true});
+  await expect.element(restoreName).not.toBeInTheDocument();
   await content().getByRole('button', {name: 'Add', exact: true}).first().click();
   await page.getByRole('option', {name: 'Area', exact: true}).click();
   await expect.element(shown.getByText('Reading light Study', {exact: true})).toBeVisible();
+  await expect.element(restoreName).toBeVisible();
+  const moveDevice = () => content().getByRole('button', {name: 'Move Device', exact: true}).element();
+  moveDevice().dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowRight', altKey: true, bubbles: true, cancelable: true}));
+  await expect.element(shown.getByText('Study Reading light', {exact: true})).toBeVisible();
+  moveDevice().dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowLeft', altKey: true, bubbles: true, cancelable: true}));
+  await expect.element(shown.getByText('Reading light Study', {exact: true})).toBeVisible();
+  await restoreName.click();
+  await expect.element(shown.getByText('Reading light', {exact: true})).toBeVisible();
+  await expect.element(restoreName).not.toBeInTheDocument();
+  await content().getByRole('button', {name: 'Add', exact: true}).first().click();
+  await page.getByRole('option', {name: 'Area', exact: true}).click();
   await content().getByRole('button', {name: 'Remove Area', exact: true}).click();
   await expect.element(shown.getByText('Reading light', {exact: true})).toBeVisible();
   await content().getByRole('button', {name: 'Add', exact: true}).first().click();

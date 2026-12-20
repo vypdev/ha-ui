@@ -52,6 +52,13 @@ the close handle and a downward swipe from the top of the options dismiss the
 sheet and return focus to Add. Use `closeLabel` to localize the close handle
 (default Close, 1..256 Unicode points).
 The default layout places the chips above the add action.
+For ordered compositions such as a Tile name, set `reorderable: true` on an inline multiple
+dropdown and supply a localized `moveLabel` (default Move). Selected chips and native form entries
+then follow the accepted model order. Each chip has a drag handle for mouse or touch pointers;
+Alt+Left/Right moves it one visual position (reversed in RTL), and Alt+Up/Down moves it one
+model position. These gestures emit the existing cancelable `ha-select-request` with a proposed
+array. The application must accept the request to change the value. Reordering cannot be combined
+with `editChipLabel`, and other select modes reject `reorderable: true`.
 Options may supply `iconPath` as a decorative 24 by 24 SVG path and `color` as an
 opaque six-digit hex color. The multiple dropdown shows the icon on the chip and in
 the picker. The picker shows a color swatch and the selected chip uses that color
@@ -100,7 +107,7 @@ Scrolling a long menu preserves its position and does not reposition its anchor.
 scroll or resize retains that offset within the final available menu height, so an offscreen
 option can be brought into view and selected without another row moving under the pointer.
 
-The default multiple dropdown displays chips in model order. Both layouts keep the
+The default multiple dropdown displays chips in model order. Both ordinary layouts keep the
 accepted model in its original order and serialize successful entries in option order.
 Selected values are excluded from search choices; search uses a trimmed case-insensitive label
 substring. Disabled choices remain visible and cannot be added. A 256-value model cannot grow.

@@ -9,8 +9,11 @@ import {preserveSelectionFocus} from './selection-events.js';
 import {SelectionSheetSwipe} from './selection-sheet.js';
 type Host=ReactiveControllerHost&HTMLElement&{readonly state:SelectState;readonly value:SelectSelection;readonly disabled:boolean};
 type Frame={state:SelectState;value:SelectSelection;disabled:boolean};
+type ChipDrag={frame:Frame;index:number;pointerId:number;handle:HTMLButtonElement;chip:HTMLElement;
+ startX:number;startY:number;active:boolean;centers:readonly {x:number;y:number}[]};
 const closePath='M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z';
 const addPath='M3 16H10V14H3M18 14V10H16V14H12V16H16V20H18V16H22V14M14 6H3V8H14M14 10H3V12H14V10Z';
+const dragPath='M21 11H3V9H21V11M21 13H3V15H21V13Z';
 const plusPath='M19 13H13V19H11V13H5V11H11V5H13V11H19Z';
 const checkPath='M21 7L9 19L3.5 13.5L4.91 12.09L9 16.17L19.59 5.59L21 7Z';
 const searchPath='M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z';
@@ -33,6 +36,9 @@ export const selectChipsStyles=css`
  .multi-chip:has(.multi-chip-leading){--_chip-label-inset:var(--ha-space-2,8px);}
  .multi-chip-leading{position:relative;display:flex;flex:none;margin-inline-end:var(--ha-space-2,8px);}
  .multi-chip-leading .multi-icon{width:var(--ha-input-chip-icon-size,18px);height:var(--ha-input-chip-icon-size,18px);}
+ .multi-drag{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;inline-size:18px;block-size:18px;padding:0;border:0;background:transparent;color:inherit;cursor:grab;touch-action:none;}
+ .multi-drag:active{cursor:grabbing;}.multi-drag:focus-visible{outline:var(--vyp-ha-focus-ring,var(--wa-focus-ring,solid 2px #989898));outline-offset:2px;}
+ .multi-chip[data-dragging]{z-index:5;pointer-events:none;opacity:.85;}
  .multi-chip-label{position:relative;display:block;min-width:0;padding-block:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:var(--ha-font-weight-normal,400) var(--ha-font-size-m,14px)/20px var(--vyp-ha-font-family,var(--ha-font-family-body,var(--primary-font-family,Roboto,Noto,sans-serif)));}
  .multi-chip:has(.multi-edit){min-inline-size:min(100%,88px);}
  .multi-edit{position:relative;display:flex;flex:1;align-items:center;min-width:0;height:44px;padding:0;padding-inline-start:var(--_chip-label-inset);margin-inline-start:calc(-1 * var(--_chip-label-inset));border:0;border-radius:inherit;background:transparent;color:inherit;cursor:pointer;}
@@ -117,6 +123,7 @@ export const selectChipsStyles=css`
 export class SelectChips implements ReactiveController {
  #frame:Frame|null=null;#rendered:Frame|null=null;#opened=false;#query='';#active=-1;#dialog:SelectionDialog;
  #category:string|null=null;
+ #drag:ChipDrag|null=null;
  #sheetSwipe=new SelectionSheetSwipe(()=>this.#dismiss());
  constructor(private readonly host:Host,private readonly propose:(value:readonly SelectValue[])=>void,private readonly enabled:()=>boolean){host.addController(this);this.#dialog=new SelectionDialog(host,()=>this.#dismiss());}
  get #root():ShadowRoot{return this.host.shadowRoot!;}
@@ -136,7 +143,7 @@ export class SelectChips implements ReactiveController {
  #requestAction(detail:SelectActionDetail):void{
   this.host.dispatchEvent(new CustomEvent('ha-select-action-request',{detail:Object.freeze(detail),bubbles:true,composed:true,cancelable:true}));
  }
- close():void{this.#dialog.close();if(this.#opened||this.#query){this.#opened=false;this.#query='';this.#active=-1;this.host.requestUpdate();}}
+ close():void{this.#clearDrag();this.#dialog.close();if(this.#opened||this.#query){this.#opened=false;this.#query='';this.#active=-1;this.host.requestUpdate();}}
  #dismiss=():void=>{
   const restore=this.host.state.chipLayout==='inline'&&this.#root.querySelector('#multi-dialog')?.contains(this.#root.activeElement);
   this.close();
@@ -184,6 +191,52 @@ export class SelectChips implements ReactiveController {
   (origin as HTMLButtonElement).focus({preventScroll:true});
   if(this.#valid(frame))this.#requestAction({kind:'edit',value});
  }
+ #clearDrag():ChipDrag|null{
+  const drag=this.#drag;if(!drag)return null;
+  this.#drag=null;drag.chip.style.removeProperty('transform');drag.chip.removeAttribute('data-dragging');
+  if(drag.handle.hasPointerCapture(drag.pointerId))drag.handle.releasePointerCapture(drag.pointerId);
+  return drag;
+ }
+ #moveSelection(frame:Frame,from:number,to:number):void{
+  if(!this.#valid(frame)||from===to||to<0||to>=this.#values(frame).length)return;
+  const next=[...this.#values(frame)];next.splice(to,0,next.splice(from,1)[0]);this.propose(next);
+ }
+ #startDrag(frame:Frame,index:number,event:PointerEvent):void{
+  if(!this.#valid(frame)||this.#drag||event.button!==0||!event.isPrimary)return;
+  const handle=event.currentTarget as HTMLButtonElement,chip=handle.closest<HTMLElement>('.multi-chip');
+  if(!chip||handle.disabled)return;
+  const centers=[...this.#root.querySelectorAll<HTMLElement>('.multi-chip')].map(element=>{
+   const rect=element.getBoundingClientRect();return{x:rect.x+rect.width/2,y:rect.y+rect.height/2};
+  });
+  handle.setPointerCapture(event.pointerId);
+  this.#drag={frame,index,pointerId:event.pointerId,handle,chip,startX:event.clientX,startY:event.clientY,active:false,centers};
+ }
+ #moveDrag(event:PointerEvent):void{
+  const drag=this.#drag;if(!drag||event.pointerId!==drag.pointerId||!this.#valid(drag.frame))return;
+  const dx=event.clientX-drag.startX,dy=event.clientY-drag.startY;
+  if(!drag.active&&Math.hypot(dx,dy)<4)return;
+  drag.active=true;drag.chip.setAttribute('data-dragging','');drag.chip.style.transform=`translate(${dx}px, ${dy}px)`;
+ }
+ #finishDrag(event:PointerEvent):void{
+  const drag=this.#drag;if(!drag||event.pointerId!==drag.pointerId)return;
+  const valid=this.#valid(drag.frame),bounds=this.#root.querySelector('.multi')?.getBoundingClientRect();
+  this.#clearDrag();
+  if(!valid||!drag.active||!bounds||event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom)return;
+  let target=drag.index,distance=Infinity;
+  for(const [index,center] of drag.centers.entries()){
+   const next=Math.hypot(event.clientX-center.x,event.clientY-center.y);
+   if(next<distance){target=index;distance=next;}
+  }
+  this.#moveSelection(drag.frame,drag.index,target);
+ }
+ #keyDrag(frame:Frame,index:number,event:KeyboardEvent):void{
+  if(!this.#valid(frame)||!event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+  const rtl=getComputedStyle(this.host).direction==='rtl';
+  const direction=event.key==='ArrowLeft'?(rtl?1:-1):event.key==='ArrowRight'?(rtl?-1:1):
+   event.key==='ArrowUp'?-1:event.key==='ArrowDown'?1:0;
+  if(!direction)return;
+  event.preventDefault();event.stopPropagation();this.#moveSelection(frame,index,index+direction);
+ }
  #choose(frame:Frame,index:number,origin?:EventTarget|null):void{
   if(!this.#valid(frame)||!this.#opened||!this.#dialog.opened||!this.#choices(frame).includes(index)||this.#unavailable(frame,index))return;
   if(origin!==undefined&&origin!==this.#root.getElementById('multi-option-'+index))return;
@@ -205,6 +258,7 @@ export class SelectChips implements ReactiveController {
   if(movement===null)return;event.preventDefault();const choices=this.#choices(frame),options=choices.map(index=>({disabled:this.#unavailable(frame,index)}));
   const selected=moveSelectOption(options,choices.indexOf(this.#active),movement);this.#active=selected<0?-1:choices[selected];this.host.requestUpdate();
  }
+ hostUpdate():void{this.#clearDrag();}
  hostUpdated():void{
   this.#rendered=this.#frame;if(!this.#opened)return;
   if(!this.#dialog.opened){
@@ -225,7 +279,13 @@ export class SelectChips implements ReactiveController {
   const renderChip=({index,option}:typeof chips[number])=>{
    const label=option?.label??state.unavailableMessage;
    const color=option?.color;
-   const content=html`${option?.iconPath===undefined?nothing:html`<span class="multi-chip-leading" part="chip-icon" aria-hidden="true">${icon(option.iconPath)}</span>`}
+   const content=html`${state.reorderable?html`<span class="multi-chip-leading" part="chip-icon"><button class="multi-drag" part="move-chip" type="button"
+     aria-label=${`${state.moveLabel} ${label}`} aria-keyshortcuts="Alt+ArrowLeft Alt+ArrowRight Alt+ArrowUp Alt+ArrowDown"
+     ?disabled=${disabled} @pointerdown=${(event:PointerEvent)=>this.#startDrag(frame,index,event)}
+     @pointermove=${(event:PointerEvent)=>this.#moveDrag(event)} @pointerup=${(event:PointerEvent)=>this.#finishDrag(event)}
+     @pointercancel=${()=>this.#clearDrag()} @lostpointercapture=${()=>this.#clearDrag()}
+     @keydown=${(event:KeyboardEvent)=>this.#keyDrag(frame,index,event)}>${icon(dragPath)}</button></span>`:
+     option?.iconPath===undefined?nothing:html`<span class="multi-chip-leading" part="chip-icon" aria-hidden="true">${icon(option.iconPath)}</span>`}
     <span class="multi-chip-label">${label}</span>`;
    return html`
     <div class="multi-chip" part="chip" role=${inline?nothing:'listitem'} ?data-disabled=${disabled}
@@ -234,7 +294,7 @@ export class SelectChips implements ReactiveController {
      <button class="multi-remove" part="remove" id=${'multi-remove-'+index} type="button" ?disabled=${disabled} aria-label=${state.removeLabel+' '+label} @click=${(event:MouseEvent)=>this.#remove(frame,index,event.currentTarget)}><span class="multi-remove-paint" part="remove-surface">${icon(closePath)}</span></button>
     </div>`;
   };
-  if(inline){
+  if(inline&&!state.reorderable){
    const order=new Map(state.options.map((option,index)=>[option.value,index]));
    chips.sort((a,b)=>(order.get(a.item)??order.size)-(order.get(b.item)??order.size));
   }
