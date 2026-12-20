@@ -1,0 +1,46 @@
+homeassistant:
+  name: Sections Editor Reference
+  time_zone: Europe/Madrid
+  country: ES
+  currency: EUR
+frontend:
+config:
+api:
+websocket_api:
+lovelace:
+http:
+recorder:
+  purge_keep_days: 1
+logger:
+  default: warning
+input_boolean:
+  fixture_reading:
+    initial: true
+template:
+  - light:
+      - name: Reading light
+        unique_id: sections_editor_reading
+        default_entity_id: light.reading
+        icon: mdi:lightbulb
+        state: "{{ is_state('input_boolean.fixture_reading', 'on') }}"
+        level: "{{ 140 }}"
+        turn_on:
+          - action: input_boolean.turn_on
+            target:
+              entity_id: input_boolean.fixture_reading
+        turn_off:
+          - action: input_boolean.turn_off
+            target:
+              entity_id: input_boolean.fixture_reading
+        set_level:
+          - action: input_boolean.turn_on
+            target:
+              entity_id: input_boolean.fixture_reading
+    sensor:
+      - name: Power meter
+        unique_id: sections_editor_power
+        default_entity_id: sensor.power
+        icon: mdi:flash
+        state: "{{ 21.5 }}"
+        device_class: power
+        unit_of_measurement: W

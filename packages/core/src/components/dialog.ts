@@ -80,6 +80,9 @@ export class HaDialog extends LitElement {
   }
   .content{display:flow-root;}
   ${scrollFadeStyles}
+  .content-wrapper > .fade-top, .content-wrapper > .fade-bottom {
+   background:linear-gradient(to bottom,var(--dialog-scroll-fade-color,var(--ha-color-shadow-scrollable-fade,#00000014)),transparent);
+  }
   .footer{display:flex;justify-content:flex-end;flex-wrap:wrap;align-items:center;flex:none;gap:var(--ha-space-3,12px);padding:var(--dialog-footer-padding,10px var(--ha-space-4,16px) 14px);}
   .footer[hidden]{display:none;}.footer slot{display:contents;}
   ::slotted(div[slot=footer]){display:flex;flex-wrap:wrap;align-items:center;gap:var(--ha-space-3,12px);}

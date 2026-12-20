@@ -34,6 +34,7 @@ export class HaSectionCardEditor extends LitElement {
       --dialog-surface-margin-top: var(--ha-space-10, 40px);
       --dialog-content-padding: var(--ha-space-2, 8px);
       --dialog-footer-padding: 12px var(--ha-space-4, 16px) 16px;
+      --dialog-scroll-fade-color: transparent;
     }
     .content {
       display: grid;
@@ -91,8 +92,9 @@ export class HaSectionCardEditor extends LitElement {
       min-block-size: 65.6px;
       box-sizing: border-box;
       gap: var(--ha-space-3, 12px);
-      padding: 13.6px var(--ha-space-3, 12px);
+      padding: 13.6px var(--ha-space-4, 16px);
       font-size: var(--ha-font-size-m, 14px);
+      font-weight: var(--ha-font-weight-normal, 400);
       line-height: 19.2px;
       cursor: pointer;
     }
@@ -105,7 +107,7 @@ export class HaSectionCardEditor extends LitElement {
       clip-path: inset(50%);
       white-space: nowrap;
     }
-    .support {color: var(--vyp-ha-text-secondary, var(--secondary-text-color, #5e5e5e));}
+    .support {font-size: var(--ha-font-size-s, 12px); color: var(--vyp-ha-text-secondary, var(--secondary-text-color, #5e5e5e));}
     vyp-ha-section-size-picker {margin-block: var(--ha-space-4, 16px);}
     .actions {
       display: flex;

@@ -84,6 +84,7 @@ function describeRecommendation(locale: keyof typeof copy, {columns, rows}: Sect
 
 export function renderCardEditor(args: SectionsArgs, context: {globals: Record<string, unknown>}) {
   const {locale, theme, motion} = catalogSettings(context.globals);
+  const profile = context.globals.haProfile === 'exact' ? 'exact' : theme === 'dark' ? 'exact' : 'accessible';
   const text = copy[locale];
   const config: TileConfiguration = {...initialConfiguration, vertical: args.editorPanel === 'layout'};
   const recommendation = tileSizeRecommendation(config, text.picker);
@@ -149,7 +150,7 @@ export function renderCardEditor(args: SectionsArgs, context: {globals: Record<s
         ${renderConfiguredTile(configuration.config, locale, model[port], state => update({...model, [port]: state}))}
       </vyp-ha-sections>`;
     };
-    return html`<section data-vyp-ha-context="standalone" data-vyp-ha-profile=${theme === 'dark' ? 'exact' : 'accessible'} data-vyp-ha-theme=${theme} data-vyp-ha-motion=${motion}
+    return html`<section data-vyp-ha-context="standalone" data-vyp-ha-profile=${profile} data-vyp-ha-theme=${theme} data-vyp-ha-motion=${motion}
       lang=${locale} dir=${args.rtl ? 'rtl' : nothing}>
       <style>
         .tile-editor-preview vyp-ha-tile::part(label) {
