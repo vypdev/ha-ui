@@ -46,7 +46,7 @@ const copy = {
     floor: 'Límite inferior de lectura', ceiling: 'Límite superior de lectura', templateResult: 'Resultado de la condición', templatePending: 'Esta expresión se evalúa en Home Assistant.',
     state: 'Estado de la entidad', numeric_state: 'Entidad de estado numérico', numericRow:'Estado numérico', and: 'Y', or: 'O', not: 'No',
     screen:'Pantalla', time:'Hora', user:'Usuario', location:'Ubicación', template:'Plantilla', sun:'Sol', zone:'Zona', device:'Dispositivo',
-    brightness: 'Brillo', voltage:'Tensión', empty:'No hay condiciones de visibilidad.',
+    brightness: 'Brillo', voltage:'Tensión', empty:'No se han establecido condiciones de visibilidad.',
     labels: {add:'Añadir condición', actions:'Menú de la condición', duplicate:'Duplicar', remove:'Eliminar', earlier:'Mover hacia arriba', later:'Mover hacia abajo',
       drag:'Mover', dragInstructions:'Pulsa Espacio y después Arriba o Abajo para mover una condición. Pulsa Escape para salir.'},
     status: {

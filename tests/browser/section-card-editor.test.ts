@@ -314,6 +314,13 @@ it('keeps acceptance with the integration and distinguishes pending, disabled an
   expect(() => registerSectionCardEditor({get: () => class extends HTMLElement {}} as unknown as CustomElementRegistry)).toThrow();
 });
 
+it('keeps the light catalog accessible while allowing exact HA paint in paired references', () => {
+  const accessible = renderCardEditor(initialArgs, {globals: {theme: 'light'}});
+  const exact = renderCardEditor(initialArgs, {globals: {theme: 'light', haProfile: 'exact'}});
+  expect(accessible.querySelector('section')?.getAttribute('data-vyp-ha-profile')).toBe('accessible');
+  expect(exact.querySelector('section')?.getAttribute('data-vyp-ha-profile')).toBe('exact');
+});
+
 it('uses the editor from a consumer and keeps unsaved projected fields out of the committed preview', async () => {
   document.body.append(renderCardEditor(initialArgs, {globals: {}}));
   const launch = page.getByRole('button', {name: 'Edit tile'});

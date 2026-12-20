@@ -75,6 +75,9 @@ when more content is available. Those cues honor reduced motion.
 The footer keeps its generic `10px 16px 14px` padding by default; a composed editor can
 set `--dialog-footer-padding` on the dialog to match a different HA footer, as the
 Sections Tile editor does with `12px 16px 16px`.
+`--dialog-scroll-fade-color` changes only the dialog body's scroll cue; the
+Sections Tile editor uses `transparent` because the native editor has no cue
+above its fixed footer in the short mobile sheet.
 
 When a native keyboard reduces the visual viewport at normal zoom, an adaptive
 sheet fits above the keyboard and keeps its header and footer available. The
