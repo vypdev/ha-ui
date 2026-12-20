@@ -63,6 +63,13 @@ describe('Masonry view in Chromium', () => {
         ? [[272, 64, 492, 56], [272, 128, 492, 56], [272, 192, 492, 110], [272, 310, 492, 56], [772, 64, 492, 56]]
         : [[8, 64, width - 16, 56], [8, 128, width - 16, 56], [8, 192, width - 16, 110],
           [8, 310, width - 16, 56], [8, 374, width - 16, 56]]);
+      const brightness = host.querySelector('vyp-ha-tile[slot="brightness"]')!;
+      const row = brightness.shadowRoot!.querySelector('.row')!.getBoundingClientRect();
+      const slider = brightness.querySelector('vyp-ha-slider')!.getBoundingClientRect();
+      expect([row.y, row.height]).toEqual([192, 56]);
+      expect([slider.x, slider.y, slider.width, slider.height]).toEqual([
+        actual[2][0] + 12, 248, actual[2][2] - 24, 42,
+      ]);
     } finally {document.body.style.margin = previousMargin; await page.viewport(...previous);}
   });
   it.each([[390, 723], [412, 828], [412, 514], [1280, 840]])('matches native tile geometry at %i×%i viewport', async (width, height) => {
