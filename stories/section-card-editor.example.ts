@@ -85,7 +85,7 @@ function describeRecommendation(locale: keyof typeof copy, {columns, rows}: Sect
 export function renderCardEditor(args: SectionsArgs, context: {globals: Record<string, unknown>}) {
   const {locale, theme, motion} = catalogSettings(context.globals);
   const text = copy[locale];
-  const config: TileConfiguration = {...initialConfiguration, name: ['entity'], vertical: args.editorPanel === 'layout'};
+  const config: TileConfiguration = {...initialConfiguration, vertical: args.editorPanel === 'layout'};
   const recommendation = tileSizeRecommendation(config, text.picker);
   const availability = args.editorAvailability;
   const preview = availability && availability !== 'available' ? {...defaultPreview, availability} : defaultPreview;

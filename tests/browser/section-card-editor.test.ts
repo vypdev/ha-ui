@@ -3,6 +3,7 @@ import {afterEach, expect, it, vi} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
 import {registerSections, registerSectionCardEditor, type SectionCardEditorEvent} from '../../packages/core/src/components/sections.js';
 import {registerField} from '../../packages/core/src/components/field.js';
+import {registerButtonToggleGroup} from '../../packages/core/src/components/button-toggle-group.js';
 import {registerTile, registerTileFeatures, type HaTile} from '../../packages/core/src/components/dashboard.js';
 import {registerFavoriteColors} from '../../packages/core/src/components/favorite-colors.js';
 import {registerCoverControls} from '../../packages/core/src/components/cover-controls.js';
@@ -28,6 +29,7 @@ import {initialConfiguration, renderConfiguredTile, type TilePreview} from '../.
 
 registerSectionCardEditor();
 registerField();
+registerButtonToggleGroup();
 registerTile();
 registerTileFeatures();
 registerFavoriteColors();
@@ -1514,7 +1516,7 @@ it('composes the native tile controls around an application-owned draft and an i
   const editor = document.querySelector('vyp-ha-section-card-editor')!;
   const preview = editor.querySelector('vyp-ha-tile')!;
   const shown = page.elementLocator(preview);
-  const content = page.elementLocator(editor.querySelector('vyp-ha-expansion')!);
+  const content = () => page.elementLocator(editor.querySelector('vyp-ha-expansion')!);
   const expand = (name: string) => page.getByRole('button', {name, exact: true}).click();
   const choose = async (label: string, value: string) => {
     await page.getByRole('combobox', {name: label, exact: true}).click();
@@ -1527,29 +1529,33 @@ it('composes the native tile controls around an application-owned draft and an i
   await expect.element(shown.getByRole('status')).not.toBeInTheDocument();
 
   await expand('Content');
-  await content.getByRole('button', {name: 'Name components'}).click();
-  await page.getByRole('option', {name: 'Device', exact: true}).click();
+  await content().getByRole('button', {name: 'Add', exact: true}).first().click();
+  await page.getByRole('option', {name: 'Area', exact: true}).click();
   await expect.element(shown.getByText('Reading light Study', {exact: true})).toBeVisible();
-  await content.getByRole('button', {name: 'Remove Device', exact: true}).click();
+  await content().getByRole('button', {name: 'Remove Area', exact: true}).click();
   await expect.element(shown.getByText('Reading light', {exact: true})).toBeVisible();
-  await content.getByRole('button', {name: 'Remove Entity', exact: true}).click();
+  await content().getByRole('button', {name: 'Add', exact: true}).first().click();
+  await page.getByRole('option', {name: 'Floor', exact: true}).click();
+  await expect.element(shown.getByText('Reading light Upper floor', {exact: true})).toBeVisible();
+  await content().getByRole('button', {name: 'Remove Floor', exact: true}).click();
+  await content().getByRole('button', {name: 'Remove Device', exact: true}).click();
   expect(preview.state?.label).toBe('Reading light');
-  await content.getByRole('button', {name: 'Icon Select an icon'}).click();
+  await content().getByRole('button', {name: 'Icon Select an icon'}).click();
   await page.getByRole('option', {name: 'Lightning bolt', exact: true}).click();
   expect(preview.state?.iconPath).toBe('M7 2V13H10V22L17 10H13L17 2H7Z');
-  await content.getByRole('button', {name: 'Color State color'}).click();
+  await content().getByRole('button', {name: 'Color State color'}).click();
   await page.getByRole('option', {name: 'Blue', exact: true}).click();
   expect(preview.style.getPropertyValue('--tile-color')).toBe('var(--blue-color)');
-  await content.getByRole('switch', {name: 'Show entity picture'}).click();
+  await content().getByRole('switch', {name: 'Show entity picture'}).click();
   const img = preview.querySelector('img')!;
   await img.decode();
   expect(img.getBoundingClientRect().width).toBe(36);
-  await content.getByRole('switch', {name: 'Hide state'}).click();
+  await content().getByRole('switch', {name: 'Hide state'}).click();
   expect(preview.state?.display).toBeNull();
-  await content.getByRole('switch', {name: 'Hide state'}).click();
-  await content.getByRole('radio', {name: 'Vertical', exact: true}).click();
+  await content().getByRole('switch', {name: 'Hide state'}).click();
+  await content().getByRole('radio', {name: 'Vertical', exact: true}).click();
   expect(preview.state?.layout).toBe('vertical');
-  await content.getByRole('radio', {name: 'Horizontal', exact: true}).click();
+  await content().getByRole('radio', {name: 'Horizontal', exact: true}).click();
   expect(preview.state?.layout).toBe('horizontal');
 
   await expand('Interactions');
