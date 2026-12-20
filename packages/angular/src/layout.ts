@@ -4,6 +4,8 @@ import type {HaSections, HaSectionsView, SectionCardsReorderEvent, SectionsReord
 import {Component,ElementRef,EventEmitter,Input,Output,Renderer2,inject,type OnChanges,type OnDestroy} from '@angular/core';
 import type {GridState,RowState} from '@vypdev/ha-ui/layout-contracts';
 import type {HaGrid,HaRow} from '@vypdev/ha-ui/layout';
+import type {MasonryViewState} from '@vypdev/ha-ui/masonry-contracts';
+import type {HaMasonryView} from '@vypdev/ha-ui/masonry-view';
 @Component({selector:'vyp-ha-row',standalone:true,template:'<ng-content />'})
 export class Row implements OnChanges {
  @Input({required:true}) state!:RowState;
@@ -17,6 +19,14 @@ export class Grid implements OnChanges {
  readonly #host=inject<ElementRef<HaGrid>>(ElementRef).nativeElement;
  readonly #renderer=inject(Renderer2);
  ngOnChanges():void{this.#renderer.setProperty(this.#host,'state',this.state);}
+}
+
+@Component({selector: 'vyp-ha-masonry-view', standalone: true, template: '<ng-content />'})
+export class MasonryView implements OnChanges {
+  @Input({required: true}) state!: MasonryViewState;
+  readonly #host = inject<ElementRef<HaMasonryView>>(ElementRef).nativeElement;
+  readonly #renderer = inject(Renderer2);
+  ngOnChanges(): void {this.#renderer.setProperty(this.#host, 'state', this.state);}
 }
 
 @Component({selector: 'vyp-ha-sections', standalone: true, template: '<ng-content />'})

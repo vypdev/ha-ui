@@ -5,6 +5,8 @@ import type {HaSections, HaSectionsView, SectionCardsReorderEvent, SectionsReord
 import {createElement,useLayoutEffect,useRef,type HTMLAttributes,type ReactNode,type RefObject} from 'react';
 import type {GridState,RowState} from '@vypdev/ha-ui/layout-contracts';
 import type {HaGrid,HaRow} from '@vypdev/ha-ui/layout';
+import type {MasonryViewState} from '@vypdev/ha-ui/masonry-contracts';
+import type {HaMasonryView} from '@vypdev/ha-ui/masonry-view';
 
 type HostAttributes=Pick<HTMLAttributes<HTMLElement>,'id'|'className'|'style'|'dir'|'lang'>;
 export interface RowProps extends HostAttributes {state:RowState;leading?:ReactNode;trailing?:ReactNode;}
@@ -24,6 +26,12 @@ export function Row({state,leading,trailing,...attributes}:RowProps){
 export function Grid({state,children,...attributes}:GridProps){
  const ref=useHost<HaGrid,GridState>(state);
  return createElement('vyp-ha-grid',{...attributes,ref},children);
+}
+
+export interface MasonryViewProps extends HostAttributes {state: MasonryViewState; children?: ReactNode;}
+export function MasonryView({state, children, ...attributes}: MasonryViewProps) {
+  const ref = useHost<HaMasonryView, MasonryViewState>(state);
+  return createElement('vyp-ha-masonry-view', {...attributes, ref}, children);
 }
 
 export interface SectionsProps extends HostAttributes {
