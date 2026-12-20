@@ -69,6 +69,10 @@ test('native entries keep option order, typed distinctions and disabled/unknown 
  const config=state({multiple:true,options:[...options,{value:true,label:'Disabled',disabled:true}]});
  expect(selectEntries(['1',1,false,'',true,'missing'],config)).toEqual(['1','1','false','']);expect(selectEntries([1],state())).toEqual([]);expect(selectEntries(null,state())).toEqual([]);expect(selectEntries('',state())).toEqual(['']);expect(Object.isFrozen(selectEntries(1,state()))).toBe(true);
 });
+test('reorderable inline chips submit successful entries in selected order',()=>{
+ const config=state({multiple:true,mode:'dropdown',chipLayout:'inline',reorderable:true});
+ expect(selectEntries([false,1,'missing'],config)).toEqual(['false','1']);
+});
 
 test('rejects all unsupported array own keys, missing option values and malformed restore strings',()=>{
  invalid(()=>selectSelection(Object.assign([1],{[Symbol('x')]:1})));invalid(()=>selectSelection(Object.assign([1],{'4294967295':1})));invalid(()=>state({options:[{label:'Missing value'}]}));invalid(()=>selectName(undefined));invalid(()=>selectRestoreValue('\ud800'));
@@ -88,6 +92,11 @@ test('multiple dropdown chip layout supports an explicit wrapping row',()=>{
  for(const closeLabel of ['',null,'Close\nnow'])invalid(()=>state({closeLabel}));
  expect(state({multiple:true,actionLabel:'Añadir'}).actionLabel).toBe('Añadir');
  for(const actionLabel of ['',null,'Add\nnow'])invalid(()=>state({actionLabel}));
+ expect(state({multiple:true,mode:'dropdown',chipLayout:'inline',reorderable:true,moveLabel:'Mover'})).toMatchObject({reorderable:true,moveLabel:'Mover'});
+ for(const patch of [{reorderable:true},{multiple:true,reorderable:true},
+  {multiple:true,mode:'dropdown',reorderable:true},{moveLabel:'Move'},
+  {multiple:true,mode:'dropdown',chipLayout:'inline',reorderable:true,moveLabel:''},
+  {multiple:true,mode:'dropdown',chipLayout:'inline',reorderable:true,editChipLabel:'Edit'}])invalid(()=>state(patch));
 });
 
 test('multiple dropdown decorations are bounded inert option data',()=>{

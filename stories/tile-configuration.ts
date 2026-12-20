@@ -32,7 +32,8 @@ const labels = {
   en: {
     entity: 'Entity', selectEntity: 'Select an entity', content: 'Content', interactions: 'Interactions', features: 'Features',
     name: 'Name', composed: 'Composed', custom: 'Custom', nameParts: 'Name components',
-    floor: 'Floor', area: 'Area', device: 'Device',
+    floor: 'Floor', area: 'Area', device: 'Device', move: 'Move', searchName: 'Search name',
+    restoreName: 'Restore default name',
     icon: 'Icon', selectIcon: 'Select an icon', bulb: 'Light bulb', flash: 'Lightning bolt', color: 'Color',
     stateColor: 'State color', colorHelp: 'The inactive state (for example, off or closed) will not be colored.',
     image: 'Show entity picture', hideState: 'Hide state', add: 'Add',
@@ -59,7 +60,8 @@ const labels = {
   es: {
     entity: 'Entidad', selectEntity: 'Selecciona una entidad', content: 'Contenido', interactions: 'Interacciones', features: 'Funcionalidades',
     name: 'Nombre', composed: 'Compuesto', custom: 'Personalizado', nameParts: 'Componentes del nombre',
-    floor: 'Planta', area: 'Área', device: 'Dispositivo',
+    floor: 'Planta', area: 'Área', device: 'Dispositivo', move: 'Mover', searchName: 'Buscar nombre',
+    restoreName: 'Restaurar el nombre predeterminado',
     icon: 'Icono', selectIcon: 'Selecciona un icono', bulb: 'Bombilla', flash: 'Rayo', color: 'Color',
     stateColor: 'Color del estado', colorHelp: 'El estado inactivo (por ejemplo, apagado o cerrado) no se coloreará.',
     image: 'Mostrar imagen de entidad', hideState: 'Ocultar estado', add: 'Añadir',
@@ -118,7 +120,6 @@ const extraActions = ['hold', 'iconHold', 'doubleTap', 'iconDoubleTap'] as const
 type ExtraAction = typeof extraActions[number];
 type ExtraActions = Partial<Record<ExtraAction, Action | undefined>>;
 const nameParts = ['floor', 'area', 'device', 'entity'] as const;
-const nameDragIcon = 'M21 11H3V9H21V11M21 13H3V15H21V13Z';
 type NamePart = typeof nameParts[number];
 const contentKeys = ['state', 'last_changed', 'last_updated', 'brightness', 'current_position'] as const;
 type ContentKey = typeof contentKeys[number];
@@ -382,6 +383,10 @@ export function renderTileConfiguration({config, groups, locale, actionMenuOpen,
   const defaultIconAction = dimmable ? 'toggle' : 'none';
   const availableActions = extraActions.filter(key => config[key] === undefined);
   const customName = typeof config.name === 'string';
+  const restoreDefaultName = () => html`<button class="tile-name-reset" type="button" aria-label=${copy.restoreName}
+    @click=${() => update({name: ['device']})}><svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 5a7 7 0 1 1-6.65 9.18l1.9-.63A5 5 0 1 0 12 7c-1.42 0-2.7.59-3.61 1.53L11 11H4V4l2.97 2.97A6.96 6.96 0 0 1 12 5Z"></path>
+    </svg></button>`;
   const selection = selectedContent(config);
   const showTimeFormat = !config.hideState && (selection.includes('last_changed') || selection.includes('last_updated'));
   const format = config.time_format;
@@ -474,8 +479,15 @@ export function renderTileConfiguration({config, groups, locale, actionMenuOpen,
         .tile-name-mode {display:flex;align-items:center;justify-content:space-between;gap:8px;block-size:32px;}
         .tile-name-mode > span {font-size:14px;line-height:normal;}
         .tile-name vyp-ha-select {--ha-select-multiple-padding-bottom:0px;}
-        .tile-name > vyp-ha-field {block-size:56px;padding-block-end:0;}
+        .tile-name-custom {position:relative;block-size:56px;}
+        .tile-name-custom > vyp-ha-field {block-size:56px;padding-block-end:0;}
+        .tile-name-custom:has(.tile-name-reset) vyp-ha-field::part(input) {padding-inline-end:40px;}
         .tile-name vyp-ha-select::part(field) {box-sizing:border-box;min-block-size:56px;padding:12px;border-radius:4px;background:color-mix(in srgb,var(--primary-text-color,#212121) 5%,transparent);}
+        .tile-name-composed {position:relative;}
+        .tile-name-composed:has(.tile-name-reset) vyp-ha-select::part(field) {padding-inline-end:40px;}
+        .tile-name-reset {position:absolute;inset-block-start:50%;inset-inline-end:12px;transform:translateY(-50%);display:grid;place-items:center;inline-size:24px;block-size:24px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--primary-text-color,#fff);cursor:pointer;}
+        .tile-name-reset svg {inline-size:20px;block-size:20px;fill:currentColor;}
+        .tile-name-reset:focus-visible {outline:2px solid var(--ha-color-focus,#989898);outline-offset:2px;}
         .tile-time-format {display:flex; gap:12px;}
         .tile-time-format > vyp-ha-select {flex:1; --vyp-ha-select-min-inline-size:0px;}
         .tile-optional-action {display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px;}
@@ -527,18 +539,20 @@ export function renderTileConfiguration({config, groups, locale, actionMenuOpen,
                 if (event.detail.value === 'custom' && !customName) update({name: ''});
               }}></vyp-ha-button-toggle-group>
           </div>
-          ${customName ? html`<vyp-ha-field .state=${textFieldState({label: copy.name})} .value=${config.name}
+          ${customName ? html`<div class="tile-name-custom"><vyp-ha-field .state=${textFieldState({label: copy.name,
+              placeholder: selected?.label ?? ''})} .value=${config.name}
             @ha-value-request=${(event: FieldValueEvent) => {
               const name = Array.from(event.detail.value.toWellFormed()).slice(0, 100).join('').replace(/[\u0000-\u001f\u007f-\u009f]/gu, '');
               update({name});
-            }}></vyp-ha-field>`
-            : html`<vyp-ha-select role="toolbar" aria-labelledby="tile-name-label"
+            }}></vyp-ha-field>${config.name.length ? restoreDefaultName() : nothing}</div>`
+            : html`<div class="tile-name-composed"><vyp-ha-select role="toolbar" aria-labelledby="tile-name-label"
               .state=${selectState({label: copy.nameParts, options: nameParts.map(value =>
-                ({value, label: copy[value], disabled: false, iconPath: nameDragIcon})), mode: 'dropdown', clearable: true,
-              multiple: true, chipLayout: 'inline', actionLabel: copy.add})}
+                ({value, label: copy[value], disabled: false})), mode: 'dropdown', clearable: true,
+              multiple: true, chipLayout: 'inline', actionLabel: copy.add, reorderable: true, moveLabel: copy.move,
+              searchLabel: copy.searchName, searchPlaceholder: copy.searchName})}
               .value=${config.name}
               @ha-select-request=${(event: SelectValueEvent) => update({name: event.detail.value as readonly NamePart[]})}>
-            </vyp-ha-select>`}
+            </vyp-ha-select>${config.name.length === 1 && config.name[0] === 'device' ? nothing : restoreDefaultName()}</div>`}
         </div>
         <vyp-ha-picker .state=${iconPickerState({label: copy.icon, locale, value: config.icon, options: icons(locale),
           labels: {placeholder: copy.selectIcon}})}
