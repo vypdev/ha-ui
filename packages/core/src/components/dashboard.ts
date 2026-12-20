@@ -107,6 +107,7 @@ export class HaTile extends LitElement {
     }
     .row {display: flex; align-items: center; flex: 1 1 auto; min-inline-size: 0;}
     .surface[data-features] .row {margin-block-start: calc(-1 * var(--_border));}
+    .surface[data-features] .main {min-block-size: var(--row-height, 56px);}
     .main {
       position: relative; display: flex; align-items: center; flex: 1 1 auto; min-inline-size: 0;
       box-sizing: border-box; align-self: stretch; gap: 10px; padding-inline: max(0px, calc(10px - var(--_border)));

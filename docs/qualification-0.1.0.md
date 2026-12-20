@@ -20,14 +20,18 @@ the earlier apparent mismatch was measured during an animation.
 The new, separate [Masonry view](evidence/ha-masonry-view-chrome-20261220/README.md)
 has Core and React, Vue, Angular and Svelte bindings. Installed Chrome 159
 matched all 20 Tile rectangles in the five-card pinned HA Core 2026.12.2
-reference at 390 × 723, 412 × 828, 412 × 514 and 1280 × 840. This is
-**layout geometry** acceptance, not whole-frame paint, gesture or live-entity
-acceptance. The [exact-head CI run](https://github.com/vypdev/ha-ui/actions/runs/50595382223)
+reference at 390 × 723, 412 × 828, 412 × 514 and 1280 × 840. The later
+[paired static Tile paint record](evidence/ha-masonry-paint-chrome-20261220/README.md)
+extends this to 40 light/dark card pairs, with exact geometry and matching
+surface styles; 992–1,068 pixels across the five cards still differ by more
+than six channel levels, mainly at borders and the brightness slider. This is
+**static card geometry and near-matched paint**, not whole-frame paint,
+gesture or live-entity acceptance. The [exact-head CI run](https://github.com/vypdev/ha-ui/actions/runs/50595382223)
 for #250 passed; the local source run had 3,777 tests with 100% measured
 coverage and the packed reference-page matrix passed 27/27 browser cases.
 
 [#229](https://github.com/vypdev/ha-ui/issues/229) remains open for paired
-Masonry paint, matched Tile-editor variants, focus and gestures, live entity
+remaining Masonry paint, matched Tile-editor variants, focus and gestures, live entity
 updates, and broader theme/direction states. The one Chip focus pixel remains
 deferred in #87. These new `develop` merges require a fresh five-package
 candidate identity and the external Gateway/Domus acceptance before stable
