@@ -86,6 +86,8 @@ test('multiple dropdown chip layout supports an explicit wrapping row',()=>{
  expect(state({multiple:true,mode:'dropdown'}).chipLayout).toBeUndefined();
  expect(state({chipLayout:'inline',closeLabel:'Cerrar'}).closeLabel).toBe('Cerrar');
  for(const closeLabel of ['',null,'Close\nnow'])invalid(()=>state({closeLabel}));
+ expect(state({multiple:true,actionLabel:'Añadir'}).actionLabel).toBe('Añadir');
+ for(const actionLabel of ['',null,'Add\nnow'])invalid(()=>state({actionLabel}));
 });
 
 test('multiple dropdown decorations are bounded inert option data',()=>{

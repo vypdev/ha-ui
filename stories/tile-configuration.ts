@@ -31,7 +31,8 @@ const labels = {
     entity: 'Entity', selectEntity: 'Select an entity', content: 'Content', interactions: 'Interactions', features: 'Features',
     name: 'Name', composed: 'Composed', custom: 'Custom', nameParts: 'Name components', device: 'Device',
     icon: 'Icon', selectIcon: 'Select an icon', bulb: 'Light bulb', flash: 'Lightning bolt', color: 'Color',
-    stateColor: 'State color', image: 'Show entity picture', hideState: 'Hide state',
+    stateColor: 'State color', colorHelp: 'The inactive state (for example, off or closed) will not be colored.',
+    image: 'Show entity picture', hideState: 'Hide state', add: 'Add',
     contentLayout: 'Content layout', horizontal: 'Horizontal', vertical: 'Vertical',
     stateContent: 'State content', timeFormat: 'Time format', timeStyle: 'Time format style', auto: 'Auto', short: 'Short', long: 'Long',
     state: 'State', last_changed: 'Last changed', last_updated: 'Last updated', timestampFormats: {
@@ -56,7 +57,8 @@ const labels = {
     entity: 'Entidad', selectEntity: 'Selecciona una entidad', content: 'Contenido', interactions: 'Interacciones', features: 'Funcionalidades',
     name: 'Nombre', composed: 'Compuesto', custom: 'Personalizado', nameParts: 'Componentes del nombre', device: 'Dispositivo',
     icon: 'Icono', selectIcon: 'Selecciona un icono', bulb: 'Bombilla', flash: 'Rayo', color: 'Color',
-    stateColor: 'Color del estado', image: 'Mostrar imagen de entidad', hideState: 'Ocultar estado',
+    stateColor: 'Color del estado', colorHelp: 'El estado inactivo (por ejemplo, apagado o cerrado) no se coloreará.',
+    image: 'Mostrar imagen de entidad', hideState: 'Ocultar estado', add: 'Añadir',
     contentLayout: 'Diseño del contenido', horizontal: 'Horizontal', vertical: 'Vertical',
     stateContent: 'Contenido del estado', timeFormat: 'Formato de hora', timeStyle: 'Estilo del formato de hora',
     auto: 'Automático', short: 'Corto', long: 'Largo', state: 'Estado', last_changed: 'Último cambio',
@@ -286,8 +288,9 @@ export function readTileConfiguration(raw: unknown, locale: Locale): TileConfigu
 }
 
 function select<T>(label: string, options: readonly Pick<SelectOption, 'value' | 'label' | 'disabled'>[],
-  value: T, apply: (next: T) => void, multiple = false) {
-  return html`<vyp-ha-select .state=${selectState({label, options, mode: 'dropdown', clearable: multiple, multiple, chipLayout: 'inline'})}
+  value: T, apply: (next: T) => void, multiple = false, actionLabel?: string) {
+  return html`<vyp-ha-select .state=${selectState({label, options, mode: 'dropdown', clearable: multiple, multiple, chipLayout: 'inline',
+    ...(actionLabel === undefined ? {} : {actionLabel})})}
     .value=${value} @ha-select-request=${(event: SelectValueEvent) => apply(event.detail.value as T)}></vyp-ha-select>`;
 }
 
@@ -409,7 +412,7 @@ export function renderTileConfiguration({config, groups, locale, actionMenuOpen,
         style="color:var(--secondary-text-color,var(--ha-color-text-secondary,#5e5e5e))">
         <path d=${glyphs[group]}></path>
       </svg>
-      <div class="tile-configuration-fields ${group === 'features' ? 'tile-feature-fields' : ''}">${content}</div>
+      <div class="tile-configuration-fields ${group === 'features' ? 'tile-feature-fields' : group === 'content' ? 'tile-content-fields' : ''}">${content}</div>
     </vyp-ha-expansion>`;
   const activeFeature = editingFeature === null ? undefined : config.features[editingFeature];
   if (activeFeature?.type === 'light-color' || activeFeature?.type === 'light-color-favorites') {
@@ -440,11 +443,17 @@ export function renderTileConfiguration({config, groups, locale, actionMenuOpen,
   return html`
     <div slot="configuration" class="tile-configuration">
       <style>
-        .tile-configuration {display:grid; gap:24px;}
+        .tile-configuration {display:grid; gap:24px;container-type:inline-size;}
         .tile-configuration vyp-ha-expansion {
           --ha-card-border-radius: var(--ha-border-radius-md,8px);
         }
         .tile-configuration-fields {display:grid; gap:16px; padding-block:8px 16px;}
+        .tile-content-fields {padding-block-start:12.5px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));column-gap:0;}
+        .tile-content-fields > :is(.tile-name-mode,.tile-state-content,.tile-content-layout,.tile-time-format,vyp-ha-select,vyp-ha-field) {grid-column:1/-1;}
+        @container (min-width:440px) {
+          .tile-content-fields {padding-block-start:24px;}
+          .tile-configuration .tile-content-fields > .tile-color {margin-block-start:0;}
+        }
         .tile-feature-fields {padding-block:20px 12px;}
         .tile-feature-fields:has(>.tile-feature-row) {padding-block-start:12px;}
         .tile-configuration > vyp-ha-picker,
@@ -471,7 +480,24 @@ export function renderTileConfiguration({config, groups, locale, actionMenuOpen,
         .tile-configuration-fields:has(>.tile-feature-row) > .tile-feature-row {margin-block-start:0;}
         .tile-configuration-fields:has(>.tile-feature-row) > .tile-feature-menu {margin-block-start:8px;}
         .tile-configuration-fields:has(>.tile-feature-row) > vyp-ha-radio-group {margin-inline:4px;margin-block-start:24px;--vyp-ha-primary:var(--ha-color-primary-40,#009ac7);}
-        .tile-content-layout {margin-inline:4px;--vyp-ha-primary:var(--ha-color-primary-40,#009ac7);}
+        .tile-content-layout {margin-inline:4px;margin-block-start:8px;--vyp-ha-primary:var(--ha-color-primary-40,#009ac7);}
+        .tile-configuration-fields > vyp-ha-picker,
+        .tile-configuration-fields > vyp-ha-switch,
+        .tile-state-content {margin-inline:4px;}
+        .tile-color::part(helper) {box-sizing:border-box;inline-size:100%;padding-inline:16px;font-size:12px;line-height:normal;letter-spacing:.4px;}
+        .tile-content-fields > .tile-color {margin-block-start:8px;}
+        .tile-configuration-fields > vyp-ha-switch {min-block-size:56px;}
+        .tile-configuration-fields > vyp-ha-switch::part(row) {
+          min-block-size:24px;block-size:24px;flex-direction:row-reverse;justify-content:space-between;
+        }
+        .tile-configuration-fields > vyp-ha-switch::part(input) {inset-inline-start:auto;inset-inline-end:0;}
+        .tile-configuration-fields > vyp-ha-switch::part(label) {margin-inline-start:0;line-height:24px;}
+        .tile-color + vyp-ha-switch,
+        .tile-configuration-fields > vyp-ha-switch + vyp-ha-switch,
+        .tile-state-content {margin-block-start:8px;}
+        .tile-state-content {display:grid;gap:8px;font-size:14px;line-height:normal;}
+        .tile-state-content > vyp-ha-select {padding:8px;--ha-select-multiple-padding-bottom:0px;}
+        .tile-state-content vyp-ha-select::part(action) {gap:3px;padding-inline:8px;}
         .tile-feature-menu svg {inline-size:20px;block-size:20px;fill:currentColor;}
       </style>
       <vyp-ha-picker .state=${entityPickerState({label: copy.entity, locale, options: options.map(({id, label, description, iconPath}) =>
@@ -494,14 +520,15 @@ export function renderTileConfiguration({config, groups, locale, actionMenuOpen,
         <vyp-ha-picker .state=${iconPickerState({label: copy.icon, locale, value: config.icon, options: icons(locale),
           labels: {placeholder: copy.selectIcon}})}
           @ha-picker-request=${(event: PickerEvent) => update({icon: event.detail.value})}></vyp-ha-picker>
-        <vyp-ha-picker .state=${colorPickerState({label: copy.color, locale, value: config.color, labels: {placeholder: copy.stateColor}})}
+        <vyp-ha-picker class="tile-color" .state=${colorPickerState({label: copy.color, description: copy.colorHelp,
+          locale, value: config.color, labels: {placeholder: copy.stateColor}})}
           @ha-picker-request=${(event: PickerEvent) => update({color: event.detail.value})}></vyp-ha-picker>
         ${toggle(copy.image, config.showEntityPicture, showEntityPicture => update({showEntityPicture}))}
         ${toggle(copy.hideState, config.hideState, hideState => update(hideState ? {hideState, state_content: undefined} : {hideState}))}
-        ${config.hideState ? nothing : select<readonly ContentKey[]>(copy.stateContent,
+        ${config.hideState ? nothing : html`<div class="tile-state-content"><span>${copy.stateContent}</span>${select<readonly ContentKey[]>(copy.stateContent,
           contentKeys.map(value => ({value, label: copy[value],
             disabled: (value === 'brightness' && !dimmable) || (value === 'current_position' && !isCover)})), selection,
-          values => update({state_content: values.length > 1 ? values : values[0]}), true)}
+          values => update({state_content: values.length > 1 ? values : values[0]}), true, copy.add)}</div>`}
         ${timeControls}
         <vyp-ha-radio-group class="tile-content-layout"
           .state=${radioGroupState({label: copy.contentLayout, appearance: 'illustrated', columns: 2, theme,

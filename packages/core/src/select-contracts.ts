@@ -22,6 +22,7 @@ export interface SelectState {
  readonly requiredMessage:string;readonly unavailableMessage:string;readonly clearable:boolean;readonly clearLabel:string;
  readonly mode:SelectMode;readonly searchLabel:string;readonly searchPlaceholder:string;readonly notFoundMessage:string;readonly removeLabel:string;
  readonly chipLayout?:SelectChipLayout;
+ readonly actionLabel?:string;
  readonly closeLabel?:string;
  readonly createOption?:SelectCreateOption;
  readonly editChipLabel?:string;
@@ -46,7 +47,7 @@ function boolean(raw:unknown):boolean{if(raw===undefined)return false;if(typeof 
 function text(raw:unknown,maximum:number,empty:boolean,fallback:string):string{const value=raw===undefined?fallback:raw;if(!presentationText(value,maximum,empty))invalid();return value;}
 /** Closed immutable options/configuration; selection has its own independently ordered model port. */
 export function selectState(raw:unknown):SelectState{
- const source=object(raw,['label','options','description','placeholder','emptyMessage','error','required','multiple','size','requiredMessage','unavailableMessage','clearable','clearLabel','mode','searchLabel','searchPlaceholder','notFoundMessage','removeLabel','chipLayout','closeLabel','createOption','editChipLabel','categoryFilter'],['label','options']);
+ const source=object(raw,['label','options','description','placeholder','emptyMessage','error','required','multiple','size','requiredMessage','unavailableMessage','clearable','clearLabel','mode','searchLabel','searchPlaceholder','notFoundMessage','removeLabel','chipLayout','actionLabel','closeLabel','createOption','editChipLabel','categoryFilter'],['label','options']);
  const categoryFilter=source.categoryFilter===undefined?undefined:selectCategoryFilter(source.categoryFilter);
  const categoryIds=new Set(categoryFilter?.options.map(option=>option.id));
  const seen=new Set<SelectValue>(),options:SelectOption[]=[];
@@ -66,7 +67,7 @@ export function selectState(raw:unknown):SelectState{
  const {chipLayout}=source;
  if(chipLayout!==undefined&&chipLayout!=='stacked'&&chipLayout!=='inline')invalid();
  const {createOption,editChipLabel}=source;
- return Object.freeze({label:text(source.label,256,false,''),options:Object.freeze(options),description:text(source.description,512,true,''),placeholder:text(source.placeholder,256,true,'Select an option'),emptyMessage:text(source.emptyMessage,512,false,'No options available.'),error:text(source.error,512,true,''),required:boolean(source.required),multiple,size,requiredMessage:text(source.requiredMessage,512,false,'Select an option.'),unavailableMessage:text(source.unavailableMessage,512,false,'Select an available option.'),clearable:source.clearable===undefined?true:boolean(source.clearable),clearLabel:text(source.clearLabel,256,false,'Clear selection'),mode:mode as SelectMode,searchLabel:text(source.searchLabel,256,false,'Search options'),searchPlaceholder:text(source.searchPlaceholder,256,true,'Search'),notFoundMessage:text(source.notFoundMessage,512,false,'No matching options.'),removeLabel:text(source.removeLabel,256,false,'Remove'),...(chipLayout===undefined?{}:{chipLayout}),...(source.closeLabel===undefined?{}:{closeLabel:text(source.closeLabel,256,false,'')}),...(createOption===undefined?{}:{createOption:selectCreateOption(createOption)}),...(editChipLabel===undefined?{}:{editChipLabel:text(editChipLabel,256,false,'')}),...(categoryFilter===undefined?{}:{categoryFilter})});
+ return Object.freeze({label:text(source.label,256,false,''),options:Object.freeze(options),description:text(source.description,512,true,''),placeholder:text(source.placeholder,256,true,'Select an option'),emptyMessage:text(source.emptyMessage,512,false,'No options available.'),error:text(source.error,512,true,''),required:boolean(source.required),multiple,size,requiredMessage:text(source.requiredMessage,512,false,'Select an option.'),unavailableMessage:text(source.unavailableMessage,512,false,'Select an available option.'),clearable:source.clearable===undefined?true:boolean(source.clearable),clearLabel:text(source.clearLabel,256,false,'Clear selection'),mode:mode as SelectMode,searchLabel:text(source.searchLabel,256,false,'Search options'),searchPlaceholder:text(source.searchPlaceholder,256,true,'Search'),notFoundMessage:text(source.notFoundMessage,512,false,'No matching options.'),removeLabel:text(source.removeLabel,256,false,'Remove'),...(chipLayout===undefined?{}:{chipLayout}),...(source.actionLabel===undefined?{}:{actionLabel:text(source.actionLabel,256,false,'')}),...(source.closeLabel===undefined?{}:{closeLabel:text(source.closeLabel,256,false,'')}),...(createOption===undefined?{}:{createOption:selectCreateOption(createOption)}),...(editChipLabel===undefined?{}:{editChipLabel:text(editChipLabel,256,false,'')}),...(categoryFilter===undefined?{}:{categoryFilter})});
 }
 function selectCategoryFilter(raw:unknown):SelectCategoryFilter{
  const source=object(raw,['label','options'],['label','options']);
